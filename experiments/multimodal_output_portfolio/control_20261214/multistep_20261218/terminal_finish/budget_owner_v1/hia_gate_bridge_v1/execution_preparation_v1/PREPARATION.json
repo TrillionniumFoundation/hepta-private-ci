@@ -1,0 +1,105 @@
+{
+  "schema": "hia-owner-one-execution-preparation-v1",
+  "source_commit": "40c9d14ae846e570b58bc878b8155509243b958f",
+  "launcher": {
+    "bytes": 12584,
+    "git_blob": "9bb01964898ad10b078659b20016144f17344588",
+    "sha256": "6b0bf6d445beb644a605b22790b331740bfe008d9e7a00faceef03da940de117"
+  },
+  "request": {
+    "bytes": 126770,
+    "git_blob": "b4be3716e8ed5dc47aae5fa2629dfcd0dfe58fb6",
+    "sha256": "56529126fb5d7b458e3bb3be8ee60892765c6945bc0e575a7b1dd2cc27969911"
+  },
+  "stdin": {
+    "bytes": 105119,
+    "git_blob": "d9d9222265e2bd491fcb5809281bf60a605d027e",
+    "sha256": "c1d956a44deab351d9ec755160efe17374dd310a393aa2ba99f3f8d3d202597b"
+  },
+  "source_files": {
+    "DESIGN_ZH.md": {
+      "bytes": 4539,
+      "git_blob": "6d44b3998ec5772e96a4ce34a5f2760e6cf7fbde",
+      "sha256": "c5479e80ae3b20969469632c722d86d4592d71976e4d863119c319fe9c59f6d5"
+    },
+    "PROTOCOL.json": {
+      "bytes": 11382,
+      "git_blob": "0e6e58a46aa126a92ed600182849727b68b4f106",
+      "sha256": "6cdc936bab48bf47b8221de4447596d8d4a0579ecd9a6cbb1f89b2e129e6996e"
+    },
+    "audit.py": {
+      "bytes": 11602,
+      "git_blob": "9d1ebe95d464814156318555f36911e6d42709b3",
+      "sha256": "07322aa00fe1169171598467b9f28f038da977876f05c4d628b58c1864cd2c7c"
+    },
+    "continuation.py": {
+      "bytes": 3446,
+      "git_blob": "0d2e5e92bbc23d0973a9a970fce629a969538e90",
+      "sha256": "58998917af11f31c1500f5ba87f9b006aa72ecdae99531f5edc04c247d19a899"
+    },
+    "run_continuation.py": {
+      "bytes": 16323,
+      "git_blob": "bad086d5c19253728537a1e96b3ebf53c7f4caab",
+      "sha256": "326e5c7487e3ae0ba79d608fbcc4a5c3cf92df3c456624355687fb6b18bc3c4c"
+    },
+    "owner.py": {
+      "bytes": 9681,
+      "git_blob": "d996e5914e52bc479d8919493af649fc98f085d6",
+      "sha256": "f29bcfb735ff40b9c516315ba1ee94e51b5cf7f5635927fa8a4aad41bdf70930"
+    },
+    "adapter.py": {
+      "bytes": 6687,
+      "git_blob": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
+      "sha256": "2215924b3a120285a758d63b10415756ce70b644ed4fdd650a86add648b8e8c9"
+    },
+    "schema_admission.py": {
+      "bytes": 4653,
+      "git_blob": "64e8f1f0ab07e98bc2d5aa73eee2a6e2082357c8",
+      "sha256": "d89dab8f9515ff0f1e5c692fd125af2d6c0ee67619a7cf131638e52c97914707"
+    },
+    "hia_choice.py": {
+      "bytes": 5073,
+      "git_blob": "dfa882ba8f593add92121edb9a032009bd38bc97",
+      "sha256": "1b8abffad36e4699f449c8ec11270c1300f7c00213ba01e7d06c077cf91be8fb"
+    },
+    "audit_hia.py": {
+      "bytes": 4731,
+      "git_blob": "47cc310b95952b258ec15490ad696c172d21d35e",
+      "sha256": "bb9e29744eb4563b9f6d5f14a0c43d7dcb0f96454b672cfd68ad7206887b9462"
+    },
+    "READ_ONLY_ELF.json": {
+      "bytes": 3754,
+      "git_blob": "96f1965581a16bdfdaa6a9b82cdd2274bed3fe4d",
+      "sha256": "28bda1dbdce5e9e07858190a52f5994857e5e78dcd8d0f05e5c8017668cca570"
+    },
+    "muni_gate.so": {
+      "bytes": 13728,
+      "git_blob": "44e30028f9dd1ddcf5b9aa829cd92d31379f74a6",
+      "sha256": "784f46fa14700d775369fe57cde39b8413f1007bcfc8cfe706ffe5046c0fc2a4"
+    }
+  },
+  "key": "ndu81f0-hia-owner-40c9d14a-v1",
+  "AST_only": true,
+  "native_loaded_or_called": false,
+  "model_calls": 0,
+  "native_start_issued": false,
+  "published_text_readback_exact": true,
+  "binary_representation": "Only muni_gate.so is base64; decode then verify the original Git blob and SHA before writing/loading.",
+  "resources": {
+    "timeout_seconds": 300,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 100,
+    "nice": 5,
+    "blas_threads": 1
+  },
+  "destination": "/home/qian-qi/HeptaRuntimeTasks/ndu-hia-owner-40c9d14a-81f0-v1",
+  "expected_new_batch_nfe": 16,
+  "expected_native_calls": 3,
+  "expected_native_precheck_rejections": 2,
+  "legacy_audit_groups": 12,
+  "new_gate_audit_groups": 3,
+  "prior_known_batch_nfe": 18,
+  "prior_historical_unknown_retained": true,
+  "no_replay": true,
+  "no_compilation_or_permission_change": true
+}

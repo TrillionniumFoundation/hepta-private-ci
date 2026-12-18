@@ -1,0 +1,84 @@
+--- schema-v2-launcher
++++ hia-owner-launcher
+@@ -1,5 +1,6 @@
+-"""Once execution of frozen schema-v2 science; old paid failure and unknown launch are retained."""
++"""One frozen HIA scalar-gate to real-owner path; preserve all earlier execution costs."""
+ from datetime import datetime, timezone
++import base64
+ import hashlib
+ import importlib.metadata
+ import json
+@@ -20,13 +21,17 @@
+ EQUAL = Path("/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1/sources")
+ EXPECTED = {
+     "continuation.py": "0d2e5e92bbc23d0973a9a970fce629a969538e90",
+-    "run_continuation.py": "6d070b3ce89fa79a2545aa11a39082700787ed26",
+     "audit.py": "9d1ebe95d464814156318555f36911e6d42709b3",
+-    "DESIGN_ZH.md": "77f20a16c17753dbc43186e395c9d960a9472d19",
+-    "PROTOCOL.json": "1ca93c93477e52157429e486832847f2d67f92c4",
+     "schema_admission.py": "64e8f1f0ab07e98bc2d5aa73eee2a6e2082357c8",
++    "hia_choice.py": "dfa882ba8f593add92121edb9a032009bd38bc97",
++    "run_continuation.py": "bad086d5c19253728537a1e96b3ebf53c7f4caab",
++    "audit_hia.py": "47cc310b95952b258ec15490ad696c172d21d35e",
++    "muni_gate.so": "44e30028f9dd1ddcf5b9aa829cd92d31379f74a6",
++    "DESIGN_ZH.md": "6d44b3998ec5772e96a4ce34a5f2760e6cf7fbde",
++    "READ_ONLY_ELF.json": "96f1965581a16bdfdaa6a9b82cdd2274bed3fe4d",
++    "PROTOCOL.json": "0e6e58a46aa126a92ed600182849727b68b4f106",
+     "owner.py": "d996e5914e52bc479d8919493af649fc98f085d6",
+-    "adapter.py": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599",
++    "adapter.py": "ff0e8f60935725ca91ce0b90fe6e1684cdcfc599"
+ }
+ 
+ 
+@@ -60,11 +65,14 @@
+     raise ValueError("Exactly the registered source set and root commit required")
+ sources = {}
+ for name, value in bundle["files"].items():
+-    if type(value) is not str or identity(value.encode())["git_blob"] != EXPECTED[name]:
++    if type(value) is not str:
++        raise ValueError("Registered string source representation required: " + name)
++    data = base64.b64decode(value, validate=True) if name == "muni_gate.so" else value.encode()
++    if identity(data)["git_blob"] != EXPECTED[name]:
+         raise ValueError("Frozen source content differs: " + name)
+-    sources[name] = value.encode()
++    sources[name] = data
+ protocol = json.loads(sources["PROTOCOL.json"])
+-destination = ASSET.parent / ("ndu-real-continuation-schema-" + COMMIT[:8] + "-81f0-v1")
++destination = ASSET.parent / ("ndu-hia-owner-" + COMMIT[:8] + "-81f0-v1")
+ destination.mkdir(exist_ok=False)
+ directory, output = destination / "sources", destination / "results"
+ directory.mkdir()
+@@ -72,16 +80,18 @@
+                 "--prefix-root", str(PREFIX), "--finish-root", str(FINISH), "--equal-sources", str(EQUAL),
+                 "--owner-source", str(directory / "owner.py"), "--adapter-source", str(directory / "adapter.py"),
+                 "--output", str(output)]
+-audit_argv = [sys.executable, "-B", str(directory / "audit.py"), "--output", str(output),
++audit_argv = [sys.executable, "-B", str(directory / "audit_hia.py"), "--output", str(output),
+               "--prefix-root", str(PREFIX), "--protocol", str(directory / "PROTOCOL.json")]
+ source_binding = {name: identity(data) for name, data in sources.items()}
+ start = {"schema": "muni-continuation-outer-v1", "created_utc": datetime.now(timezone.utc).isoformat(),
+          "source_commit": COMMIT, "launcher_git_blob": LAUNCHER, "source_input_sha256": hashlib.sha256(raw).hexdigest(),
+          "source_files": source_binding, "science_argv": science_argv, "audit_argv": audit_argv,
+          "destination": str(destination), "resources": protocol["runtime"], "science_dispatched": False,
+-         "science_version": 2, "execution_version": 1, "prior_fence": PRIOR_FENCE,
++         "science_profile": "hia-gate-shared-owner-v1", "execution_version": 1, "prior_fence": PRIOR_FENCE,
+          "prior_failed_execution": protocol["prior_failure"],
+-         "relationship_to_original": "New frozen schema repair and separately paid path. Old known 2 calls remain charged; original first-launch history remains unknown."}
++         "prior_continuation_success": protocol["prior_continuation_success"],
++         "native_artifact": protocol["native_artifact"], "binary_source_encoding": {"muni_gate.so": "base64"},
++         "relationship_to_original": "New HIA bridge path. Earlier known 2 failed plus 16 successful calls remain paid; first-launch history remains unknown."}
+ write_new(destination / "START.json", start)
+ started, current, fatal = time.monotonic(), None, None
+ phases, equal_before, equal_after, reference_before, reference_after, source_after = {}, {}, {}, {}, {}, {}
+@@ -154,6 +164,11 @@
+             audit = json.loads((output / "AUDIT.json").read_text())
+             if not audit["complete"] or audit["fatal"] is not None or len(audit["checks"]) != 12:
+                 raise RuntimeError("Independent audit exit and result disagree")
++            hia_audit = json.loads((output / "HIA_AUDIT.json").read_text())
++            if (not hia_audit["complete"] or hia_audit["fatal"] is not None
++                    or len(hia_audit["checks"]) != 3 or not all(row["passed"] for row in hia_audit["checks"])
++                    or hia_audit["native_gate_calls"] != 0 or hia_audit["model_calls"] != 0):
++                raise RuntimeError("Independent native/owner audit did not close")
+     equal_after = {name: identity((EQUAL / name).read_bytes()) for name in equal_before}
+     reference_after = {name: identity((PREFIX / name).read_bytes()) for name in reference_before}
+     source_after = {name: identity((directory / name).read_bytes()) for name in EXPECTED}
