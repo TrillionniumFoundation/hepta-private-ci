@@ -1,0 +1,187 @@
+{
+  "schema": "hepta.encoder-operator-sufficiency.author-self-check.v1",
+  "status": "DRAFT_PENDING_ROOT_MATHEMATICAL_REVIEW",
+  "subject": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ENCODER_OPERATOR_SUFFICIENCY_AND_INNOVATION_ZH.md",
+    "git_blob": "563885ed02b1b663f536ea202e0e571e1c862a2c",
+    "bytes": 21909,
+    "lines": 321,
+    "sha256": "2c8c30549d9a6a47463b7d96f11ce008e0eb902674b241f2b44a6d545bf7abc1",
+    "git_raw_readback_equal": true
+  },
+  "methods": [
+    "direct symbolic proof and substitution",
+    "frozen source text reading",
+    "pure UTF-8 byte length and SHA256",
+    "Git original text readback"
+  ],
+  "mathematical_self_checks": [
+    {
+      "id": "M1",
+      "result": "finite histories and finite nonempty menus; declared history policies concatenate; monotonicity needed for Bellman optimum"
+    },
+    {
+      "id": "M2",
+      "result": "intertwining on every allowed lifted continuation plus exact terminal and same menus implies exact quotient optimum by backward induction"
+    },
+    {
+      "id": "M3",
+      "result": "all-u is sufficient, not claimed necessary for equality of one optimized task; fitted zero continuation does not identify an operator"
+    },
+    {
+      "id": "M4",
+      "result": "approximate optimal value and fixed lifted policy are separately covered; e_t=epsilon_t+L_t*e_next, terminal and empty products explicit"
+    },
+    {
+      "id": "M5",
+      "result": "2*e_0+delta_opt follows by inserting two compressed values; shared-class and information gaps are not hidden inside model fitting"
+    },
+    {
+      "id": "M6",
+      "result": "per-node model optimization residual uses compressed operator barL_t, not silently the true L_t"
+    },
+    {
+      "id": "M7",
+      "result": "entropic L=gamma; half-L1 TV logarithmic bound includes union support span, same goal and no double-counted reward error"
+    },
+    {
+      "id": "M8",
+      "result": "same four Bernoulli/constant marginals with equal versus unequal paired bits give deterministic joint reward 1 versus 0"
+    },
+    {
+      "id": "M9",
+      "result": "same Brownian basis, g=kappa*z and G=x: X=plus/minus W has same marginal law but Y0=plus/minus kappa*T; explicit substitution and L2 conditions"
+    },
+    {
+      "id": "M10",
+      "result": "orthogonal noise-coordinate relabeling transforms both g(z) to g(Q^T z') and sigma to sigma*Q^T; it is distinguished from changing the joint model"
+    },
+    {
+      "id": "M11",
+      "result": "finite positive-weight example for 0<kappa<1 is monotone and 1-Lipschitz yet distinguishes paired terminal variables with equal marginals"
+    },
+    {
+      "id": "M12",
+      "result": "global y contraction guarantees a root; finite-domain root existence and discrete positive sensitivity remain separate; g=2z violates comparison despite Ly=0"
+    },
+    {
+      "id": "M13",
+      "result": "finite-noise centered payoff may need an orthogonal martingale; the three-atom squared-noise example has nonzero residual"
+    },
+    {
+      "id": "M14",
+      "result": "aliasing deterministic worst regret 1 and randomized worst expectation/entropic regret at least 1/2; no Jensen claim for arbitrary monotone operators"
+    },
+    {
+      "id": "M15",
+      "result": "low rank in ideal reals is not actual support collision or F32 bit equality; no actual encoder information sufficiency inferred"
+    },
+    {
+      "id": "M16",
+      "result": "partial-observation reference remains observable history; ordinary belief, risk mass and fixed-eta filter conditions are separate"
+    },
+    {
+      "id": "M17",
+      "result": "production input dimension is 1 through 512 rather than universally 512; Q24 and exact configured-length checks do not establish state sufficiency"
+    },
+    {
+      "id": "M18",
+      "result": "HIA checked integer terminal numerator is a downstream algebraic component, not a general BSDE/CE solver or upstream statistical guarantee"
+    }
+  ],
+  "sources": [
+    {
+      "id": 1,
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/GENERAL_RECURSIVE_NDU_FORWARD_HJB_VARIATION_ZH.md",
+      "git_blob": "36379dc312b6d3b3e73d632354f23522c8493995",
+      "bytes": 21655,
+      "sha256": "5a9aa90d1b43ba1de188242b0fdabcbb14c381dc7fb942486dec4258544c6dec",
+      "read_scope": "full 309 physical lines",
+      "commit": "051a882d35226ae4ac8fff761a7729cf34faa8e5"
+    },
+    {
+      "id": 2,
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/NDU_MODEL_ERROR_AND_PORTFOLIO_REGRET_ZH.md",
+      "git_blob": "72ff1b2d2f92cf35dabba316bebf6d54072f4739",
+      "bytes": 16313,
+      "sha256": "6675b7ed795f0c9bd364f7c930f5eb3970f4a6b101a5c7094045465aa0d8626a",
+      "read_scope": "full 233 physical lines; original Git re-read equal",
+      "commit": "3715dd2a5141750d542feabbdd003e03c36310b8"
+    },
+    {
+      "id": 3,
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_canonical_source_review/NDU_CANONICAL_BRIDGE_ZH.md",
+      "git_blob": "1d197431fdf8206e484fd130f4d109c3f46ed6a5",
+      "bytes": 26253,
+      "sha256": "ab1ae0bcf6f038b98055ada49ad95a2b7aeeb9d658e353dfcb54afc5acac862d",
+      "read_scope": "full document; no claim of re-reading every external paper it cites"
+    },
+    {
+      "id": 4,
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ENCODER_INFORMATION_STATE_NDU_ZH.md",
+      "git_blob": "c6d8b4f9d456f376c14b4dfc2e0024ad5586b5a1",
+      "bytes": 12342,
+      "sha256": "fa2ab97dc6a8431eed2ee686b012e239a6f7bad87226e7eba4ebf25f3e9b1399",
+      "read_scope": "full document"
+    },
+    {
+      "id": 5,
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/FINITE_RISK_WEIGHTED_FILTER_CONTROL_ZH.md",
+      "git_blob": "f1c8589028a296b8593b0430174042c6c0fb8d7c",
+      "bytes": 14483,
+      "sha256": "842f45f5cd6a9010377b598037f9e183267ce2c8be03cc5622e0299db1a7f655",
+      "read_scope": "full 252 physical lines; historical draft status not copied into present execution status"
+    },
+    {
+      "id": 6,
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_worker_typed_v2/neural_media_model.py",
+      "git_blob": "91620b4daa31f7d36a7846b03a01f93424516f66",
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c",
+      "read_scope": "full 209 physical lines including final empty line; shape/initial/advance/checkpoint meaning",
+      "commit": "fc46c116600bc1e40e1c3308d6c57624887a4213"
+    },
+    {
+      "id": 7,
+      "path": "codex-rs/hepta-neuron/src/runtime_types.rs",
+      "git_blob": "79eb64c6dbbcb8cf09f6178352fc73c626eae2f4",
+      "bytes": 21476,
+      "sha256": "e9d8f982810b4f76bcc000644acaa596af2dfd369ffb2ff371ec17f41f1b097b",
+      "read_scope": "read ranges 22-27,149-196,459-504; fixed-commit file identity fetched independently",
+      "commit": "fc46c116600bc1e40e1c3308d6c57624887a4213"
+    },
+    {
+      "id": 8,
+      "path": "codex-rs/hepta-neuron/src/runtime.rs",
+      "git_blob": "2495a6f7ade8534c8a144e592d83171d78194311",
+      "bytes": 15566,
+      "sha256": "eb83a9458ab100a12ef6154f21cc59ec7b7f5b4d580d692e9edc0f9328517a5a",
+      "read_scope": "read model_request 185-205; fixed-commit file identity fetched independently",
+      "commit": "fc46c116600bc1e40e1c3308d6c57624887a4213"
+    },
+    {
+      "id": 9,
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/hia_dyadic_terminal_v1/risk_terminal_numerator.core.json",
+      "git_blob": "febda1d67eaf556e09b4ad69b0c9ea88a0dbc81a",
+      "bytes": 1329,
+      "sha256": "3bda058c97028a12fcb96b8a4509593afcef1a5b5c82a9d34ada0530efd13d88",
+      "read_scope": "full 49 physical lines; actual historical execution package not re-run",
+      "commit": "fc46c116600bc1e40e1c3308d6c57624887a4213"
+    }
+  ],
+  "limits": {
+    "continuous_general_encoded_DPP_newly_proved": false,
+    "real_encoder_uniform_operator_error_established": false,
+    "real_population_TV_established": false,
+    "full_neural_global_optimality_established": false,
+    "candidate_AST_or_import": false,
+    "candidate_execution": false,
+    "model_forward": false,
+    "RNG": false,
+    "H_calls": false,
+    "ref_changes": false,
+    "new_experiment_or_numeric_constant_gate": false,
+    "past_experiment_status_reclassified": false,
+    "independent_ROOT_review_complete": false
+  }
+}

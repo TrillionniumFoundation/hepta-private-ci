@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "-c",
+      "import sys,json,hashlib\nraw=sys.stdin.buffer.read(1048577)\nif len(raw)>1048576: raise ValueError('bounded input exceeded')\np=json.loads(raw)\nif set(p)!={'schema','records'} or p['schema']!='hepta.root.byte-inspection.v1' or not 1<=len(p['records'])<=96: raise ValueError('input schema')\nrows=[]\nfor item in p['records']:\n if set(item)!={'key','text','expected'} or type(item['text']) is not str: raise ValueError('data strings only')\n b=item['text'].encode('utf-8'); got={'bytes':len(b),'sha256':hashlib.sha256(b).hexdigest(),'git_blob':hashlib.sha1(b'blob '+str(len(b)).encode()+b'\\0'+b).hexdigest()}\n ok=all(got[k]==v for k,v in item['expected'].items())\n rows.append(dict(key=item['key'],observed=got,expected=item['expected'],matches=ok))\nout={'schema':'hepta.root.byte-inspection.result.v1','python':sys.version,'candidate_execution':False,'candidate_AST':False,'filesystem_payload_read_or_write':False,'network_requests':0,'input_bytes':len(raw),'records':rows,'all_match':all(r['matches'] for r in rows)}\nprint(json.dumps(out,sort_keys=True,ensure_ascii=True,allow_nan=False),flush=True)\nraise SystemExit(0 if out['all_match'] else 2)\n"
+    ],
+    "created_unix_ms": 1797634908091,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a28b63dfbb-774e-6759",
+    "idempotency_key": "ndu-root-rollover-v3-byte-reception-mac-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a28b63dfbb-774e-6759",
+    "request_digest": "385b47d86fc86cd0b31335cae47ea988d70354632a31e4c5583a86a3be08d6fc",
+    "request_fingerprint": 4060918483918548176,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a28b63dfbb-774e-6759"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 86364,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a28b63dfbb-774e-6759"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
