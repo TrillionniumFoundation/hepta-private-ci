@@ -1,8 +1,8 @@
-use super::*;
 use super::super::DriverModelHandle;
 use super::super::DriverNeuronFeatureObservation;
 use super::super::DriverRunObservation;
 use super::super::ModelManifest;
+use super::*;
 #[cfg(unix)]
 use codex_hepta_contracts::claim_final_use;
 use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
@@ -46,14 +46,14 @@ impl ModelDriver for Driver {
         Ok(DriverRunObservation {
             terminal_observed: true,
             succeeded: !self.fail_terminal,
-            output_digest: Some("9".repeat(/*n*/64)),
+            output_digest: Some("9".repeat(/*n*/ 64)),
             consumed_tokens: 16,
             observed_memory_bytes: 1_024,
         })
     }
 
     fn unload(&mut self, _handle: DriverModelHandle) -> Result<(), Error> {
-        self.loaded = self.loaded.saturating_sub(/*rhs*/1);
+        self.loaded = self.loaded.saturating_sub(/*rhs*/ 1);
         Ok(())
     }
 }
@@ -84,7 +84,7 @@ impl NeuronFeatureDriver for Driver {
             succeeded: !self.fail_terminal,
             encoder_digest: request.encoder_digest.clone(),
             head_digest: if self.corrupt_neuron_head {
-                "f".repeat(/*n*/64)
+                "f".repeat(/*n*/ 64)
             } else {
                 request.head_digest.clone()
             },
@@ -112,20 +112,20 @@ fn grant() -> ResourceGrant {
         maximum_models: 2,
         maximum_active_requests: 4,
         maximum_memory_bytes: 4_096,
-        semantic_digest: "1".repeat(/*n*/64),
+        semantic_digest: "1".repeat(/*n*/ 64),
     }
 }
 
 fn manifest() -> ModelManifest {
     ModelManifest {
         model_id: "model.1".to_string(),
-        model_digest: "2".repeat(/*n*/64),
-        weights_digest: "3".repeat(/*n*/64),
-        tokenizer_digest: "4".repeat(/*n*/64),
-        preprocessor_digest: "5".repeat(/*n*/64),
-        quantization_digest: "6".repeat(/*n*/64),
-        runtime_digest: "7".repeat(/*n*/64),
-        device_digest: "8".repeat(/*n*/64),
+        model_digest: "2".repeat(/*n*/ 64),
+        weights_digest: "3".repeat(/*n*/ 64),
+        tokenizer_digest: "4".repeat(/*n*/ 64),
+        preprocessor_digest: "5".repeat(/*n*/ 64),
+        quantization_digest: "6".repeat(/*n*/ 64),
+        runtime_digest: "7".repeat(/*n*/ 64),
+        device_digest: "8".repeat(/*n*/ 64),
         maximum_tokens: 128,
     }
 }
@@ -134,12 +134,12 @@ fn request() -> WorkerRequest {
     WorkerRequest {
         request_id: "request.1".to_string(),
         reservation_id: "reservation.1".to_string(),
-        model_digest: "2".repeat(/*n*/64),
-        payload_digest: "3".repeat(/*n*/64),
+        model_digest: "2".repeat(/*n*/ 64),
+        payload_digest: "3".repeat(/*n*/ 64),
         maximum_tokens: 64,
         deadline_ms: 9_000,
-        lease_payload_digest: "3".repeat(/*n*/64),
-        reservation_model_digest: "2".repeat(/*n*/64),
+        lease_payload_digest: "3".repeat(/*n*/ 64),
+        reservation_model_digest: "2".repeat(/*n*/ 64),
         reservation_maximum_tokens: 64,
         cancelled: false,
     }
@@ -148,10 +148,10 @@ fn request() -> WorkerRequest {
 fn neuron_feature_request() -> NeuronFeatureRequest {
     let mut value = NeuronFeatureRequest {
         authorization: request(),
-        encoder_digest: "a".repeat(/*n*/64),
-        head_digest: "b".repeat(/*n*/64),
+        encoder_digest: "a".repeat(/*n*/ 64),
+        head_digest: "b".repeat(/*n*/ 64),
         weights_digest: manifest().weights_digest,
-        input_digest: "c".repeat(/*n*/64),
+        input_digest: "c".repeat(/*n*/ 64),
         feature_vector_q24: vec![1 << 22, -(1 << 21)],
         expected_output_width: 5,
     };
@@ -176,7 +176,7 @@ fn scoped_shared_stem_fixture() -> (
         scope_id: StableId::new("scope.1").expect("valid Scope"),
         principal_id: StableId::new("principal.1").expect("valid Principal"),
         stem_model_id: StableId::new("jina-v5-text-nano").expect("Stem"),
-        stem_generation: Generation::new(/*value*/3).expect("generation"),
+        stem_generation: Generation::new(/*value*/ 3).expect("generation"),
         authority_epoch: 2,
         lease_expires_at_ms: 8_000,
         stem_weights_digest: Digest32::of_bytes(b"verified-stem-by-owner"),
@@ -251,21 +251,23 @@ fn approved_fixture_authorization(
 #[test]
 fn scoped_stem_dispatches_through_loaded_driver_and_keeps_authority_denied() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.scoped".to_string(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("valid worker");
     worker
-        .load_model(/*now_ms*/100, manifest())
+        .load_model(/*now_ms*/ 100, manifest())
         .expect("actual Head loaded");
     let (source, access, head, features, auth) = scoped_shared_stem_fixture();
     let expected = bind_stem_feature_request_v1(&source, &access, head.clone(), &features)
         .expect("typed source binding");
     let result = worker
-        .run_bound_stem_feature_receipt_v1(/*now_ms*/100, &source, &access, head, &features, auth)
+        .run_bound_stem_feature_receipt_v1(
+            /*now_ms*/ 100, &source, &access, head, &features, auth,
+        )
         .expect("real Worker Driver dispatch");
     assert_eq!(result.stem_feature_ref_digest, expected.feature_ref_digest);
     // Golden digests are independently generated by the Python research
@@ -296,27 +298,32 @@ fn scoped_stem_dispatches_through_loaded_driver_and_keeps_authority_denied() {
     assert!(!result.authority.grants_any());
     assert!(!result.worker_receipt.authority.grants_any());
     assert_eq!(result.final_use_entry_evidence, None);
-    assert_eq!(validate_stem_final_use_entry_evidence_v1(&result), Err(Error::FinalUseDenied));
+    assert_eq!(
+        validate_stem_final_use_entry_evidence_v1(&result),
+        Err(Error::FinalUseDenied)
+    );
 }
 
 #[test]
 fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.scoped".to_string(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("loaded");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded");
 
     let (source, access, head, features, auth) = scoped_shared_stem_fixture();
     let mut forged = auth.clone();
-    forged.lease_payload_digest = "d".repeat(/*n*/64);
+    forged.lease_payload_digest = "d".repeat(/*n*/ 64);
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &access,
             head.clone(),
@@ -330,7 +337,7 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
     other_principal.principal_id = StableId::new("another-principal").expect("ID");
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &other_principal,
             head.clone(),
@@ -343,7 +350,7 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
     other_scope.scope_id = StableId::new("scope.other").expect("Scope");
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &other_scope,
             head.clone(),
@@ -356,7 +363,7 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
     stale.authority_epoch = 3;
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &stale,
             head.clone(),
@@ -369,7 +376,7 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
     incorrect_clock.now_ms = 99;
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &incorrect_clock,
             head.clone(),
@@ -381,7 +388,9 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
     let mut revoked = access.clone();
     revoked.revocation_observed = true;
     assert_eq!(
-        worker.run_bound_stem_feature_receipt_v1(/*now_ms*/100, &source, &revoked, head, &features, auth),
+        worker.run_bound_stem_feature_receipt_v1(
+            /*now_ms*/ 100, &source, &revoked, head, &features, auth
+        ),
         Err(Error::FeatureContract)
     );
 }
@@ -389,21 +398,23 @@ fn scoped_stem_never_repairs_forged_lease_or_borrows_another_scope() {
 #[test]
 fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.scoped".to_string(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("loaded");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded");
 
     let (source, access, head, features, auth) = scoped_shared_stem_fixture();
     let mut altered_head = head.clone();
     altered_head.head_weights_digest = Digest32::of_bytes(b"unloaded-weights");
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &access,
             altered_head,
@@ -416,7 +427,7 @@ fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() {
     changed_feature[0] += 1;
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &access,
             head.clone(),
@@ -429,7 +440,7 @@ fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() {
     wrong_request_id.request_id = "request.other".to_string();
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &access,
             head,
@@ -443,14 +454,16 @@ fn scoped_stem_rejects_wrong_head_weights_and_feature_mutation() {
 #[test]
 fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.scope-replay".to_string(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("loaded Head");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded Head");
     let (original, access, head, features, authorization) = scoped_shared_stem_fixture();
 
     let mut other_source = original.clone();
@@ -462,7 +475,7 @@ fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() {
     // still rejected because the signed-payload *claim* is scoped.
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &other_source,
             &other_access,
             head.clone(),
@@ -477,7 +490,7 @@ fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() {
     other_access.principal_id = other_source.principal_id.clone();
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &other_source,
             &other_access,
             head,
@@ -492,17 +505,19 @@ fn scoped_stem_worker_payload_cannot_replay_across_principals_or_scopes() {
 fn scoped_stem_respects_worker_grant_expiry_and_driver_output_validation() {
     let (source, access, head, features, auth) = scoped_shared_stem_fixture();
     let mut expired_worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.scoped".to_string(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("worker");
-    expired_worker.load_model(/*now_ms*/100, manifest()).expect("loaded");
+    expired_worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded");
     assert_eq!(
         expired_worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/10_000,
+            /*now_ms*/ 10_000,
             &source,
             &access,
             head.clone(),
@@ -516,11 +531,21 @@ fn scoped_stem_respects_worker_grant_expiry_and_driver_output_validation() {
         corrupt_neuron_head: true,
         ..Driver::default()
     };
-    let mut corrupt = InferenceWorker::new(/*now_ms*/100, "worker.corrupt".to_string(), /*generation*/3, grant(), driver)
-        .expect("worker");
-    corrupt.load_model(/*now_ms*/100, manifest()).expect("loaded");
+    let mut corrupt = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.corrupt".to_string(),
+        /*generation*/ 3,
+        grant(),
+        driver,
+    )
+    .expect("worker");
+    corrupt
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded");
     assert_eq!(
-        corrupt.run_bound_stem_feature_receipt_v1(/*now_ms*/100, &source, &access, head, &features, auth),
+        corrupt.run_bound_stem_feature_receipt_v1(
+            /*now_ms*/ 100, &source, &access, head, &features, auth
+        ),
         Err(Error::FeatureOutputMismatch)
     );
 }
@@ -528,20 +553,22 @@ fn scoped_stem_respects_worker_grant_expiry_and_driver_output_validation() {
 #[test]
 fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.token".to_string(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("loaded");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded");
 
     let mut too_large_for_model = neuron_feature_request();
     too_large_for_model.authorization.maximum_tokens = 129;
     too_large_for_model.authorization.reservation_maximum_tokens = 129;
     assert_eq!(
-        worker.run_neuron_features(/*now_ms*/100, "model.1", too_large_for_model),
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", too_large_for_model),
         Err(Error::TokenLimit)
     );
 
@@ -549,7 +576,7 @@ fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
     exceeds_reservation.authorization.maximum_tokens = 65;
     exceeds_reservation.authorization.reservation_maximum_tokens = 64;
     assert_eq!(
-        worker.run_neuron_features(/*now_ms*/100, "model.1", exceeds_reservation),
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", exceeds_reservation),
         Err(Error::TokenLimit)
     );
 
@@ -558,7 +585,7 @@ fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
     auth.reservation_maximum_tokens = 129;
     assert_eq!(
         worker.run_bound_stem_feature_receipt_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &access,
             head.clone(),
@@ -572,7 +599,9 @@ fn neuron_feature_runtime_enforces_real_model_and_reservation_token_ceilings() {
     auth.maximum_tokens = 65;
     auth.reservation_maximum_tokens = 64;
     assert_eq!(
-        worker.run_bound_stem_feature_receipt_v1(/*now_ms*/100, &source, &access, head, &features, auth),
+        worker.run_bound_stem_feature_receipt_v1(
+            /*now_ms*/ 100, &source, &access, head, &features, auth
+        ),
         Err(Error::TokenLimit)
     );
 }
@@ -583,11 +612,19 @@ fn neuron_driver_total_reported_peak_cannot_bypass_memory_resource_grant() {
         excessive_neuron_transient: true,
         ..Driver::default()
     };
-    let mut worker =
-        InferenceWorker::new(/*now_ms*/100, "worker.memory".to_string(), /*generation*/3, grant(), driver).expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("loaded");
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.memory".to_string(),
+        /*generation*/ 3,
+        grant(),
+        driver,
+    )
+    .expect("worker");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded");
     assert_eq!(
-        worker.run_neuron_features(/*now_ms*/100, "model.1", neuron_feature_request()),
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
         Err(Error::ModelCapacity)
     );
     // The current worker permanently fences an over-reported physical result.
@@ -596,7 +633,7 @@ fn neuron_driver_total_reported_peak_cannot_bypass_memory_resource_grant() {
     assert!(worker.poisoned);
     assert_eq!(worker.driver.neuron_calls, 1);
     assert_eq!(
-        worker.run_neuron_features(/*now_ms*/100, "model.1", neuron_feature_request()),
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
         Err(Error::IndeterminateLifecycle)
     );
     assert_eq!(worker.driver.neuron_calls, 1);
@@ -604,13 +641,22 @@ fn neuron_driver_total_reported_peak_cannot_bypass_memory_resource_grant() {
         excessive_neuron_transient: true,
         ..Driver::default()
     };
-    let mut bound_worker =
-        InferenceWorker::new(/*now_ms*/100, "worker.bound-memory".into(), /*generation*/3, grant(), driver)
-            .expect("independent bound worker");
-    bound_worker.load_model(/*now_ms*/100, manifest()).expect("loaded");
+    let mut bound_worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.bound-memory".into(),
+        /*generation*/ 3,
+        grant(),
+        driver,
+    )
+    .expect("independent bound worker");
+    bound_worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded");
     let (source, access, head, features, auth) = scoped_shared_stem_fixture();
     assert_eq!(
-        bound_worker.run_bound_stem_feature_receipt_v1(/*now_ms*/100, &source, &access, head, &features, auth),
+        bound_worker.run_bound_stem_feature_receipt_v1(
+            /*now_ms*/ 100, &source, &access, head, &features, auth
+        ),
         Err(Error::ModelCapacity)
     );
     assert!(bound_worker.poisoned);
@@ -644,7 +690,7 @@ fn signed_stem_final_use_fixture(
         grant_id: "stem-final-use-test-grant".into(),
         nonce: [77; 32],
         binding,
-        not_before_unix_ms: now.saturating_sub(/*rhs*/1_000),
+        not_before_unix_ms: now.saturating_sub(/*rhs*/ 1_000),
         expires_at_unix_ms: now + 30_000,
     };
     let signature = issuer
@@ -652,8 +698,11 @@ fn signed_stem_final_use_fixture(
         .to_bytes()
         .to_vec();
     let directory = tempfile::tempdir().expect("test final-use home");
-    std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(/*mode*/0o700))
-        .expect("protected test authority directory");
+    std::fs::set_permissions(
+        directory.path(),
+        std::fs::Permissions::from_mode(/*mode*/ 0o700),
+    )
+    .expect("protected test authority directory");
     let authority = codex_hepta_contracts::FinalUseAuthority::open_state_dir(
         directory.path(),
         grant.signer_id.clone(),
@@ -676,20 +725,20 @@ fn signed_stem_final_use_fixture(
 #[test]
 fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.verified".to_string(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("worker");
     worker
-        .load_model(/*now_ms*/100, manifest())
+        .load_model(/*now_ms*/ 100, manifest())
         .expect("load real Head fixture");
     let (source, access, head, features, authorization) = scoped_shared_stem_fixture();
     let expected = worker
         .expected_stem_final_use_binding_v1(
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             &source,
             &access,
             head.clone(),
@@ -705,16 +754,14 @@ fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
     let (authority, signed, _directory) = signed_stem_final_use_fixture(expected.clone());
     let token = claim_final_use(&authority, &signed, &expected)
         .expect("cryptographically verified one-use test token");
-    let token_witness_digest =
-        Digest32::from_array(token.witness_sha256());
-    let revocation_head_digest =
-        Digest32::from_array(token.claimed_revocation_head_sha256());
+    let token_witness_digest = Digest32::from_array(token.witness_sha256());
+    let revocation_head_digest = Digest32::from_array(token.claimed_revocation_head_sha256());
     let revocation_revision = token.claimed_revocation_revision();
     let observed = worker
         .run_verified_stem_feature_receipt_v1(
             &authority,
             token,
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             VerifiedStemFeatureDispatchV1 {
                 source: &source,
                 access: &access,
@@ -736,25 +783,42 @@ fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
         .expect("real consumed final-use token witness");
     assert_eq!(evidence.claimed_authority_epoch, 2);
     assert_eq!(evidence.claimed_revocation_revision, revocation_revision);
-    assert_eq!(evidence.claimed_revocation_head_digest, revocation_head_digest);
+    assert_eq!(
+        evidence.claimed_revocation_head_digest,
+        revocation_head_digest
+    );
     assert_eq!(evidence.verified_token_witness_digest, token_witness_digest);
-    assert_eq!(evidence.worker_receipt_digest, observed.worker_receipt.receipt_digest);
-    assert_eq!(Some(evidence.final_use_binding_digest), observed.final_use_binding_digest);
+    assert_eq!(
+        evidence.worker_receipt_digest,
+        observed.worker_receipt.receipt_digest
+    );
+    assert_eq!(
+        Some(evidence.final_use_binding_digest),
+        observed.final_use_binding_digest
+    );
     assert!(!evidence.linked_evidence_digest.is_zero());
     let mut tampered = observed.clone();
-    tampered.worker_receipt.receipt_digest =
-        Digest32::of_bytes(b"forged Worker receipt");
-    assert_eq!(validate_stem_final_use_entry_evidence_v1(&tampered), Err(Error::FinalUseDenied));
+    tampered.worker_receipt.receipt_digest = Digest32::of_bytes(b"forged Worker receipt");
+    assert_eq!(
+        validate_stem_final_use_entry_evidence_v1(&tampered),
+        Err(Error::FinalUseDenied)
+    );
     let mut tampered = observed.clone();
     tampered
         .final_use_entry_evidence
         .as_mut()
         .expect("evidence")
         .claimed_revocation_revision += 1;
-    assert_eq!(validate_stem_final_use_entry_evidence_v1(&tampered), Err(Error::FinalUseDenied));
+    assert_eq!(
+        validate_stem_final_use_entry_evidence_v1(&tampered),
+        Err(Error::FinalUseDenied)
+    );
     let mut tampered = observed.clone();
     tampered.stem_feature_ref_digest = Digest32::of_bytes(b"another scope");
-    assert_eq!(validate_stem_final_use_entry_evidence_v1(&tampered), Err(Error::FinalUseDenied));
+    assert_eq!(
+        validate_stem_final_use_entry_evidence_v1(&tampered),
+        Err(Error::FinalUseDenied)
+    );
     assert!(!observed.worker_receipt.receipt_digest.is_zero());
     assert!(!observed.authority.grants_any());
     assert!(!observed.worker_receipt.authority.grants_any());
@@ -769,21 +833,27 @@ fn signed_final_use_enters_the_native_worker_and_remains_nonpromoting() {
 #[test]
 fn final_use_different_signed_request_or_authority_is_rejected() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100,
+        /*now_ms*/ 100,
         "worker.signed-replay".into(),
-        /*generation*/3,
+        /*generation*/ 3,
         grant(),
         Driver::default(),
     )
     .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("load");
+    worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
     let (source, access, head, features, auth) = scoped_shared_stem_fixture();
     let binding = worker
-        .expected_stem_final_use_binding_v1(/*now_ms*/100, &source, &access, head.clone(), &features, &auth)
+        .expected_stem_final_use_binding_v1(
+            /*now_ms*/ 100,
+            &source,
+            &access,
+            head.clone(),
+            &features,
+            &auth,
+        )
         .expect("frozen request proposal");
     let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
-    let token = claim_final_use(&authority, &signed, &binding)
-        .expect("trusted test claim");
+    let token = claim_final_use(&authority, &signed, &binding).expect("trusted test claim");
     let mut amended_auth = auth.clone();
     amended_auth.maximum_tokens -= 1;
     // The Worker payload remains the same but the request/Reservation tuple
@@ -792,7 +862,7 @@ fn final_use_different_signed_request_or_authority_is_rejected() {
         worker.run_verified_stem_feature_receipt_v1(
             &authority,
             token,
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             VerifiedStemFeatureDispatchV1 {
                 source: &source,
                 access: &access,
@@ -815,7 +885,7 @@ fn final_use_different_signed_request_or_authority_is_rejected() {
         worker.run_verified_stem_feature_receipt_v1(
             &authority,
             foreign_token,
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             VerifiedStemFeatureDispatchV1 {
                 source: &source,
                 access: &access,
@@ -831,17 +901,28 @@ fn final_use_different_signed_request_or_authority_is_rejected() {
 #[cfg(unix)]
 #[test]
 fn final_use_revocation_after_claim_fences_worker_effect_entry() {
-    let mut worker =
-        InferenceWorker::new(/*now_ms*/100, "worker.revoked".into(), /*generation*/3, grant(), Driver::default())
-            .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("load");
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.revoked".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver::default(),
+    )
+    .expect("worker");
+    worker.load_model(/*now_ms*/ 100, manifest()).expect("load");
     let (source, access, head, features, auth) = scoped_shared_stem_fixture();
     let binding = worker
-        .expected_stem_final_use_binding_v1(/*now_ms*/100, &source, &access, head.clone(), &features, &auth)
+        .expected_stem_final_use_binding_v1(
+            /*now_ms*/ 100,
+            &source,
+            &access,
+            head.clone(),
+            &features,
+            &auth,
+        )
         .expect("frozen binding");
     let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
-    let token = claim_final_use(&authority, &signed, &binding)
-        .expect("valid signed claim");
+    let token = claim_final_use(&authority, &signed, &binding).expect("valid signed claim");
     authority
         .update_revocations(codex_hepta_contracts::FinalUseRevocations {
             authority_epoch: 2,
@@ -853,7 +934,7 @@ fn final_use_revocation_after_claim_fences_worker_effect_entry() {
         worker.run_verified_stem_feature_receipt_v1(
             &authority,
             token,
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             VerifiedStemFeatureDispatchV1 {
                 source: &source,
                 access: &access,
@@ -865,7 +946,6 @@ fn final_use_revocation_after_claim_fences_worker_effect_entry() {
         Err(Error::FinalUseDenied),
     );
 }
-
 
 #[test]
 fn final_use_entry_evidence_digest_has_independent_python_rust_golden() {
@@ -902,14 +982,26 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
         indeterminate: true,
         ..Driver::default()
     };
-    let mut worker =
-        InferenceWorker::new(/*now_ms*/100, "worker.signed-unknown".into(), /*generation*/3, grant(), driver)
-            .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("loaded Head");
+    let mut worker = InferenceWorker::new(
+        /*now_ms*/ 100,
+        "worker.signed-unknown".into(),
+        /*generation*/ 3,
+        grant(),
+        driver,
+    )
+    .expect("worker");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("loaded Head");
     let (source, access, head, features, authorization) = scoped_shared_stem_fixture();
     let binding = worker
         .expected_stem_final_use_binding_v1(
-            /*now_ms*/100, &source, &access, head.clone(), &features, &authorization,
+            /*now_ms*/ 100,
+            &source,
+            &access,
+            head.clone(),
+            &features,
+            &authorization,
         )
         .expect("current proposal");
     let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
@@ -918,7 +1010,7 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
         .run_verified_stem_feature_receipt_v1(
             &authority,
             token,
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             VerifiedStemFeatureDispatchV1 {
                 source: &source,
                 access: &access,
@@ -928,7 +1020,10 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
             },
         )
         .expect("typed indeterminate observation");
-    assert_eq!(observed.worker_receipt.status, NeuronFeatureTerminalStatusV1::Indeterminate);
+    assert_eq!(
+        observed.worker_receipt.status,
+        NeuronFeatureTerminalStatusV1::Indeterminate
+    );
     assert!(observed.worker_receipt.drive_q24.is_empty());
     assert!(observed.worker_receipt.prediction_q24.is_empty());
     assert_eq!(validate_stem_final_use_entry_evidence_v1(&observed), Ok(()));
@@ -938,12 +1033,17 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
     assert_eq!(worker.driver.neuron_calls, 1);
     assert_eq!(
         worker.expected_stem_final_use_binding_v1(
-            /*now_ms*/100, &source, &access, head, &features, &authorization,
+            /*now_ms*/ 100,
+            &source,
+            &access,
+            head,
+            &features,
+            &authorization,
         ),
         Err(Error::IndeterminateLifecycle)
     );
     assert_eq!(
-        worker.run_neuron_features(/*now_ms*/100, "model.1", neuron_feature_request()),
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
         Err(Error::IndeterminateLifecycle)
     );
     assert_eq!(worker.driver.neuron_calls, 1);
@@ -953,18 +1053,31 @@ fn signed_stem_indeterminate_observation_preserves_the_current_worker_fence() {
 #[test]
 fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() {
     let mut worker = InferenceWorker::new(
-        /*now_ms*/100, "worker.signed-aggregate".into(), /*generation*/3, grant(), Driver::default(),
+        /*now_ms*/ 100,
+        "worker.signed-aggregate".into(),
+        /*generation*/ 3,
+        grant(),
+        Driver::default(),
     )
     .expect("worker");
-    worker.load_model(/*now_ms*/100, manifest()).expect("selected Head");
+    worker
+        .load_model(/*now_ms*/ 100, manifest())
+        .expect("selected Head");
     let mut other = manifest();
     other.model_id = "model.other".into();
-    other.model_digest = "d".repeat(/*n*/64);
-    worker.load_model(/*now_ms*/100, other).expect("other resident Head");
+    other.model_digest = "d".repeat(/*n*/ 64);
+    worker
+        .load_model(/*now_ms*/ 100, other)
+        .expect("other resident Head");
     let (source, access, head, features, authorization) = scoped_shared_stem_fixture();
     let binding = worker
         .expected_stem_final_use_binding_v1(
-            /*now_ms*/100, &source, &access, head.clone(), &features, &authorization,
+            /*now_ms*/ 100,
+            &source,
+            &access,
+            head.clone(),
+            &features,
+            &authorization,
         )
         .expect("proposal does not waive the later resource accounting");
     let (authority, signed, _directory) = signed_stem_final_use_fixture(binding.clone());
@@ -973,7 +1086,7 @@ fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() {
         worker.run_verified_stem_feature_receipt_v1(
             &authority,
             token,
-            /*now_ms*/100,
+            /*now_ms*/ 100,
             VerifiedStemFeatureDispatchV1 {
                 source: &source,
                 access: &access,
@@ -989,7 +1102,7 @@ fn signed_stem_keeps_other_loaded_models_inside_the_current_memory_envelope() {
     assert!(worker.poisoned);
     assert_eq!(worker.driver.neuron_calls, 1);
     assert_eq!(
-        worker.run_neuron_features(/*now_ms*/100, "model.1", neuron_feature_request()),
+        worker.run_neuron_features(/*now_ms*/ 100, "model.1", neuron_feature_request()),
         Err(Error::IndeterminateLifecycle)
     );
     assert_eq!(worker.driver.neuron_calls, 1);

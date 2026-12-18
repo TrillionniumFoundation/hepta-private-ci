@@ -386,8 +386,7 @@ impl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {
         let claimed_revocation_revision = verified_use.claimed_revocation_revision();
         let claimed_revocation_head_digest =
             Digest32::from_array(verified_use.claimed_revocation_head_sha256());
-        let verified_token_witness_digest =
-            Digest32::from_array(verified_use.witness_sha256());
+        let verified_token_witness_digest = Digest32::from_array(verified_use.witness_sha256());
         if claimed_revocation_revision == 0
             || claimed_revocation_head_digest.is_zero()
             || verified_token_witness_digest.is_zero()
