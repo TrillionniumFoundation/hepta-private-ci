@@ -191,7 +191,7 @@ Negative tests cover denied capabilities, cross-owner writes, stale or revoked g
 
 The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/knowledge.graph.md) specifies this module's algorithm and pilot ceilings. The current durable writer deliberately performs one bounded complete-generation rebuild for each logical mutation; `apply_incremental_delta` remains the independent equivalence/reference path until measurements justify selecting it as the durable runtime algorithm.
 
-[codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs](../../../codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs) is the PERF-LIBRARY qualification probe. Its default fixture performs 256 real `remember_with_kg` transactions with 16 entities and 128 relations each, reaching 4,096 physical nodes and 32,768 physical edges, then samples product retrieval/GraphOneHop and ordinary reopen. It emits mutation/query/reopen p50/p95/p99, integer throughput, database/WAL bytes, RSS and Linux CPU ticks. The repository defines no host-independent millisecond threshold for PERF-LIBRARY, so this receipt is measurement evidence only; target-host/release qualification must supply the actual acceptance budget before full-generation versus durable-incremental selection changes.
+[codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs](../../../codex-rs/hepta-memory/src/cognitive_kg_benchmark_tests.rs) is the PERF-LIBRARY qualification probe. Its default fixture performs 256 real `remember_with_kg` transactions with 16 entities and 128 relations each, reaching 4,096 logical nodes and 32,768 logical edges, then samples product retrieval/GraphOneHop and ordinary reopen. It emits mutation/query/reopen p50/p95/p99, integer throughput, database/WAL bytes, RSS and Linux CPU ticks. The repository defines no host-independent millisecond threshold for PERF-LIBRARY, so this receipt is measurement evidence only; target-host/release qualification must supply the actual acceptance budget before full-generation versus durable-incremental selection changes.
 
 [Shared performance and capacity requirements](../README.md#shared-performance-and-capacity) define the measurement/overload obligations for a selected host.
 
@@ -312,3 +312,57 @@ The bootstrap source-location obligation for `knowledge.graph` is implemented by
 - `codex-rs/hepta-kg`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. The cross-owner cognitive integration additionally depends on the `codex-hepta-memory` oracle/store tests and the Agentd product qualification suite; prompt-factor composition additionally depends on prompt.registry, the prompt-factor adapter tests and prompt.optimizer graph-consumer tests. These are source/test identities until an exact-candidate run records a passing receipt. The default Agentd crate profile now selects the scoped cognitive writer and fails closed when its store is unavailable, while ordinary Codex/App Server remains default-off. This receipt grants no model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Indexed query and owner cache boundaries
+
+The durable writer still computes one complete bounded canonical generation per
+logical mutation. G14 `revision_facts_v1` storage keeps immutable revision facts
+and generation receipts instead of copying every logical node and edge for each
+generation. This storage representation does not select incremental computation
+as the production writer.
+
+[`VerifiedKnowledgeGenerationV2`](../../../codex-rs/hepta-kg/src/indexed_query.rs)
+validates its owned immutable generation once and indexes incident edges in
+canonical order. Repeated indexed queries share selection and receipt construction
+with the full-scan reference path. They evaluate time-dependent support on every
+query, deduplicate edges reached through multiple seeds, retain exact omission
+counts and clone only returned edges and live supports. The index itself proves
+neither currentness nor authority.
+
+The cognitive read adapter in
+[`cognitive_retrieval.rs`](../../../codex-rs/hepta-memory/src/cognitive_retrieval.rs)
+caches the verified generation and its support index once per scope and generation
+within one owner SQLite read transaction. It checks the persisted generation
+digest for each seed and retains the final source-head and revision eligibility
+checks. The related observation helper is in
+[`cognitive_retrieval_observation.rs`](../../../codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs).
+The cache carries no authorization or currentness decision across requests.
+
+Current query entry points have distinct input contracts.
+`query_relations_external` applies external seed/filter admission and a bounded
+support-work budget, returning no partial receipt on exhaustion. The
+[prompt optimizer](../../../codex-rs/hepta-prompt-optimizer/src/graph.rs) uses that
+external entry point. The ordinary `query_relations` and indexed
+`query_relations_with_work` interfaces serve already trusted generation owners;
+they do not acquire those external limits merely by sharing a result type.
+Generation validation, current-source selection and caller authorization remain
+at their respective owner boundaries. An output edge count is neither a byte
+budget nor a host-independent latency guarantee.
+
+[`generation_tests.rs`](../../../codex-rs/hepta-kg/src/generation_tests.rs)
+contains the current successors of the former query-closure tests: duplicate
+support rejection through validation and construction, full/indexed receipt
+parity across temporal and relation filters, typed stale-digest rejection,
+repeated sparse-query work accounting, and temporal endpoint/support behavior.
+These are executable source references, not an execution receipt.
+The explicitly ignored
+[`qualification_kg_history_reopen_no_resurrection`](../../../codex-rs/hepta-memory/src/cognitive_kg_history_tests.rs)
+preserves correction history, reopens after deletion and checks that historical
+facts cannot resurrect. Its execution is separate from ordinary package tests
+and from the capacity measurement.
+
+Capacity and contention evidence must retain the complete workload and identify
+the actual source, build profile, CPU, memory, kernel, storage, toolchain and
+ambient load. Shared CI timing is not target-host qualification. The current
+source mapping and this guide grant no production, product-execution,
+independent-acceptance, activation or release claim.

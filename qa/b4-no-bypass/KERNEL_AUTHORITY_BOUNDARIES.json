@@ -49,7 +49,8 @@
         "issuer_key_ids",
         "frontier",
         "capacity",
-        "revocation_head"
+        "revocation_head",
+        "revocation_head_sha256"
       ]
     },
     {
@@ -168,7 +169,10 @@
       ],
       "allowedCallers": [
         "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+        "codex-rs/hepta-agentd/src/automation_effect_host_pon_config.rs",
         "codex-rs/hepta-agentd/src/bin/hepta-agentd-browser.rs",
+        "codex-rs/hepta-agentd/src/native_memory_host_bootstrap.rs",
+        "codex-rs/hepta-agentd/src/production_authority.rs",
         "codex-rs/hepta-contracts/src/final_use_control.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
       ]
@@ -197,8 +201,11 @@
         "codex-rs/hepta-automation/src/authorized_effect.rs",
         "codex-rs/hepta-contracts/src/final_use.rs",
         "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+        "codex-rs/hepta-memory/src/production_cognitive_entry.rs",
+        "codex-rs/hepta-memory/src/production_hos2_dispatch.rs",
         "codex-rs/hepta-memory/src/production_writer.rs",
         "codex-rs/hepta-ndu/src/owner.rs",
+        "codex-rs/hepta-ndu/src/owner_current.rs",
         "codex-rs/hepta-operations/src/durable_store.rs",
         "codex-rs/hepta-prompt-registry/src/admission.rs",
         "codex-rs/hepta-prompt-registry/src/durable.rs",
@@ -263,9 +270,10 @@
         "FinalUseAuthority\\s*::\\s*(?:with_verified_use|enter_verified_use)\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-memory/src/production_hos2_dispatch.rs",
         "codex-rs/hepta-memory/src/production_writer.rs",
         "codex-rs/hepta-ndu/src/owner.rs",
-        "codex-rs/hepta-operations/src/durable_store.rs",
+        "codex-rs/hepta-ndu/src/owner_current.rs",
         "codex-rs/hepta-prompt-registry/src/admission.rs",
         "codex-rs/hepta-prompt-registry/src/durable.rs",
         "codex-rs/hepta-runtime/src/organs.rs"
@@ -351,6 +359,7 @@
         "FinalUseRevocationFeedVerifier\\s*::\\s*new_with_keys\\s*\\("
       ],
       "allowedCallers": [
+        "codex-rs/hepta-agentd/src/native_memory_host_bootstrap.rs",
         "codex-rs/hepta-contracts/src/final_use_controlled.rs",
         "codex-rs/hepta-matrixd/src/final_use.rs"
       ]
@@ -388,7 +397,8 @@
         "FinalUseRevocationFeedVerifier\\s*::\\s*apply\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-bao-adapter/src/final_use_host.rs"
+        "codex-rs/hepta-bao-adapter/src/final_use_host.rs",
+        "codex-rs/hepta-ndu/src/owner_current.rs"
       ]
     },
     {
@@ -574,7 +584,8 @@
       ],
       "allowedCallers": [
         "codex-rs/hepta-automation/src/authorized_effect.rs",
-        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs"
+        "codex-rs/hepta-infer-worker-host/src/final_use_authorizer.rs",
+        "codex-rs/hepta-operations/src/durable_store.rs"
       ]
     },
     {
@@ -586,7 +597,8 @@
         "FinalUseAuthority\\s*::\\s*with_verified_use_async\\s*\\("
       ],
       "allowedCallers": [
-        "codex-rs/hepta-automation/src/authorized_effect.rs"
+        "codex-rs/hepta-automation/src/authorized_effect.rs",
+        "codex-rs/hepta-memory/src/production_cognitive_entry.rs"
       ]
     }
   ]

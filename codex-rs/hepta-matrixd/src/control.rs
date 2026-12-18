@@ -1,5 +1,6 @@
 use std::future::Future;
 use std::io::ErrorKind;
+#[cfg(unix)]
 use std::path::Path;
 use std::path::PathBuf;
 use std::pin::Pin;
@@ -28,7 +29,9 @@ use codex_hepta_matrix_protocol::MatrixdSnapshot;
 use codex_hepta_matrix_store::MatrixDurableError;
 use codex_hepta_matrix_store::MatrixDurableStore;
 use codex_hepta_matrix_store::PendingApprovalKind;
-use codex_uds::UnixListener;
+use codex_uds::OwnerLocalIncoming;
+use codex_uds::OwnerLocalListener;
+#[cfg(unix)]
 use codex_uds::UnixStream;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncReadExt;
@@ -43,6 +46,7 @@ use tokio_util::sync::CancellationToken;
 use crate::MatrixBridgeError;
 use crate::RemoteMatrixAppServerTransport;
 
+#[cfg(any(unix, windows))]
 const CONNECTION_CAPACITY: usize = 32;
 const IO_TIMEOUT: Duration = Duration::from_secs(2);
 const MAX_ERROR_MESSAGE_CHARS: usize = 512;
@@ -331,7 +335,8 @@ impl MatrixdControlState {
 }
 
 pub(crate) struct MatrixdControlServer {
-    listener: UnixListener,
+    listener: OwnerLocalListener,
+    #[cfg(unix)]
     socket_path: PathBuf,
     state: Arc<MatrixdControlState>,
     cancellation: CancellationToken,
@@ -339,21 +344,40 @@ pub(crate) struct MatrixdControlServer {
 }
 
 impl MatrixdControlServer {
+    #[cfg(any(unix, windows))]
     pub(crate) async fn bind(
         socket_path: PathBuf,
         state: Arc<MatrixdControlState>,
         cancellation: CancellationToken,
     ) -> Result<Self, MatrixdControlError> {
+        #[cfg(unix)]
         prepare_socket(&socket_path).await?;
-        let listener = UnixListener::bind(&socket_path).await?;
+        let listener = OwnerLocalListener::bind(&socket_path).await?;
+        #[cfg(unix)]
         set_owner_only(&socket_path).await?;
         Ok(Self {
             listener,
+            #[cfg(unix)]
             socket_path,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
         })
+    }
+
+    #[cfg(not(any(unix, windows)))]
+    pub(crate) async fn bind(
+        _socket_path: PathBuf,
+        _state: Arc<MatrixdControlState>,
+        _cancellation: CancellationToken,
+    ) -> Result<Self, MatrixdControlError> {
+        // codex_uds cannot authenticate the accepted peer on this platform.
+        // Refuse before creating directories or touching a rendezvous path.
+        Err(std::io::Error::new(
+            ErrorKind::Unsupported,
+            "matrixd owner control requires kernel peer user identity",
+        )
+        .into())
     }
 
     pub(crate) async fn run(mut self) -> Result<(), MatrixdControlError> {
@@ -375,6 +399,7 @@ impl MatrixdControlServer {
     }
 }
 
+#[cfg(unix)]
 impl Drop for MatrixdControlServer {
     fn drop(&mut self) {
         if let Err(error) = std::fs::remove_file(&self.socket_path)
@@ -389,10 +414,10 @@ impl Drop for MatrixdControlServer {
 }
 
 async fn serve_connection(
-    stream: UnixStream,
+    stream: OwnerLocalIncoming,
     state: Arc<MatrixdControlState>,
 ) -> Result<(), MatrixdControlError> {
-    stream.ensure_current_user_peer()?;
+    let stream = stream.authenticate().await?;
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_MATRIXD_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
@@ -416,6 +441,7 @@ async fn serve_connection(
     Ok(())
 }
 
+#[cfg(unix)]
 async fn prepare_socket(socket_path: &Path) -> Result<(), MatrixdControlError> {
     let parent = socket_path.parent().ok_or_else(|| {
         MatrixdControlError::Invalid("matrixd control socket has no parent directory".to_string())
@@ -466,11 +492,6 @@ async fn set_owner_only(path: &Path) -> Result<(), MatrixdControlError> {
     use std::os::unix::fs::PermissionsExt;
 
     tokio::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600)).await?;
-    Ok(())
-}
-
-#[cfg(not(unix))]
-async fn set_owner_only(_path: &Path) -> Result<(), MatrixdControlError> {
     Ok(())
 }
 
@@ -551,9 +572,13 @@ mod tests {
     use codex_hepta_matrix_store::PendingApprovalDraft;
     use codex_hepta_paths::HeptaAgentLayout;
     use codex_hepta_paths::HeptaFleetRoot;
+    #[cfg(any(unix, windows))]
+    use codex_uds::OwnerLocalStream;
     use pretty_assertions::assert_eq;
     use tempfile::TempDir;
+    #[cfg(any(unix, windows))]
     use tokio::io::AsyncBufReadExt;
+    #[cfg(any(unix, windows))]
     use tokio::io::AsyncWriteExt;
 
     use super::*;
@@ -563,7 +588,7 @@ mod tests {
     const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
     #[derive(Default)]
-    struct FakeTransport {
+    pub(super) struct FakeTransport {
         cancellations: Mutex<Vec<(String, String)>>,
         resolutions: Mutex<Vec<(RequestId, PendingApprovalKind, LocalApprovalDecision)>>,
     }
@@ -625,7 +650,7 @@ mod tests {
         }
     }
 
-    fn agent_id() -> TestResult<AgentId> {
+    pub(super) fn agent_id() -> TestResult<AgentId> {
         Ok(AgentId::parse(AGENT_ID)?)
     }
 
@@ -669,7 +694,7 @@ mod tests {
         })
     }
 
-    async fn state(
+    pub(super) async fn state(
         temp: &TempDir,
         fake: Arc<FakeTransport>,
     ) -> TestResult<(Arc<MatrixdControlState>, Arc<MatrixdConnectionState>)> {
@@ -863,6 +888,7 @@ mod tests {
         Ok(())
     }
 
+    #[cfg(unix)]
     #[tokio::test]
     async fn missing_control_socket_path_is_preparable_without_a_listener() -> TestResult {
         let temp = TempDir::new()?;
@@ -874,19 +900,47 @@ mod tests {
         Ok(())
     }
 
+    #[cfg(any(unix, windows))]
     #[tokio::test]
     async fn health_tracks_real_task_state_and_owner_uds_serves_exact_identity() -> TestResult {
+        #[cfg(unix)]
         let mut builder = tempfile::Builder::new();
+        #[cfg(unix)]
         builder.prefix("hmx-");
-        let socket_tmp = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR").map(PathBuf::from);
-        let temp = if let Some(socket_tmp) = &socket_tmp {
+        // An explicit short root must be usable as given; do not silently
+        // fall back to a different filesystem when the caller selects it.
+        #[cfg(unix)]
+        let temp = if let Some(socket_tmp) = std::env::var_os("HEPTA_TEST_SOCKET_TMPDIR") {
+            let socket_tmp = std::path::PathBuf::from(socket_tmp);
             if !socket_tmp.is_absolute() {
-                return Err("HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory".into());
+                return Err(
+                    "HEPTA_TEST_SOCKET_TMPDIR must be an absolute existing directory".into(),
+                );
             }
-            builder.tempdir_in(socket_tmp.canonicalize()?)?
+            let socket_tmp = socket_tmp.canonicalize()?;
+            if !socket_tmp.is_dir() {
+                return Err("HEPTA_TEST_SOCKET_TMPDIR must be a directory".into());
+            }
+            #[cfg(unix)]
+            {
+                use std::os::unix::fs::PermissionsExt;
+                builder.permissions(std::fs::Permissions::from_mode(/*mode*/ 0o700));
+            }
+            let candidate = builder.tempdir_in(socket_tmp)?;
+            let layout = layout(&candidate, &agent_id()?)?;
+            if layout
+                .matrixd_control_socket()
+                .as_os_str()
+                .as_encoded_bytes()
+                .len()
+                >= 104
+            {
+                return Err("fixture socket exceeds portable Unix limit".into());
+            }
+            candidate
         } else {
-            // Keep the default fixture on the caller's private filesystem when
-            // it fits. Retain the short fallback for Darwin or a deep TMPDIR.
+            // Keep the caller's private filesystem when the real socket fits.
+            // Retain the short root on Darwin and for long Linux TMPDIRs.
             #[cfg(target_os = "linux")]
             {
                 let candidate = builder.tempdir()?;
@@ -904,26 +958,23 @@ mod tests {
                 }
             }
             #[cfg(not(target_os = "linux"))]
-            builder.tempdir_in("/tmp")?
+            {
+                builder.tempdir_in("/tmp")?
+            }
         };
+        #[cfg(windows)]
+        let temp = TempDir::new()?;
+        let fake = Arc::new(FakeTransport::default());
+        let (state, connections) = state(&temp, fake).await?;
         let socket = layout(&temp, &agent_id()?)?
             .matrixd_control_socket()
             .to_path_buf();
-        if socket_tmp.is_some() && socket.as_os_str().as_encoded_bytes().len() >= 104 {
-            return Err(format!(
-                "test socket exceeds the portable Unix socket limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
-                socket.display(),
-            )
-            .into());
-        }
-        let fake = Arc::new(FakeTransport::default());
-        let (state, connections) = state(&temp, fake).await?;
         let cancel = CancellationToken::new();
         let server =
             MatrixdControlServer::bind(socket.clone(), Arc::clone(&state), cancel.clone()).await?;
         let task = tokio::spawn(server.run());
 
-        let mut stream = UnixStream::connect(&socket).await?;
+        let mut stream = OwnerLocalStream::connect(&socket).await?;
         let request = MatrixdRequest {
             schema_version: MATRIXD_CONTROL_SCHEMA_VERSION,
             request_id: 41,
@@ -941,35 +992,18 @@ mod tests {
                 .await
         }
         .await;
-        if cfg!(windows) {
-            // AF_UNIX cannot prove the peer's user identity on Windows. The
-            // production guard must close the connection before serving it.
-            assert!(
-                matches!(received, Ok(0))
-                    || matches!(received, Err(ref error) if matches!(
-                        error.kind(),
-                        ErrorKind::ConnectionReset | ErrorKind::BrokenPipe
-                    )),
-                "an unverified peer must be disconnected: {received:?}"
-            );
-            assert!(
-                response.is_empty(),
-                "no authority-bearing reply may be sent"
-            );
-        } else {
-            received?;
-            let response: MatrixdResponse = serde_json::from_slice(&response)?;
-            assert_eq!(response.release_id, "release-1");
-            assert!(matches!(
-                response.payload,
-                MatrixdPayload::Health(MatrixdHealth {
-                    lifecycle: MatrixdLifecycle::Degraded,
-                    agentd_connected: false,
-                    matrix_sync_connected: false,
-                    ..
-                })
-            ));
-        }
+        received?;
+        let response: MatrixdResponse = serde_json::from_slice(&response)?;
+        assert_eq!(response.release_id, "release-1");
+        assert!(matches!(
+            response.payload,
+            MatrixdPayload::Health(MatrixdHealth {
+                lifecycle: MatrixdLifecycle::Degraded,
+                agentd_connected: false,
+                matrix_sync_connected: false,
+                ..
+            })
+        ));
 
         connections.set_agentd_connected(true);
         connections.set_matrix_sync_connected(true);
@@ -981,3 +1015,7 @@ mod tests {
         Ok(())
     }
 }
+
+#[cfg(test)]
+#[path = "control_platform_tests.rs"]
+mod platform_tests;

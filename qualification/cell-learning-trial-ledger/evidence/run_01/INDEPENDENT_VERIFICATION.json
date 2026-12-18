@@ -1,0 +1,384 @@
+{
+  "cases": [
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_exact_admission_profile_source_and_actual_semantic_budget/owner.sqlite",
+      "trials": []
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_full_vector_rollback_and_failed_trials_use_row_capacity/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "314bb99e7943fb810a074adea9d4d689f67244259917e6a1c97ee1ffd877be24",
+          "status": "failed",
+          "trial_id": "known-failure:0"
+        },
+        {
+          "request_digest": "953324579bf4d74f52dab58ebf24b6475c606ddff16c260ac43a77d19b07107f",
+          "status": "failed",
+          "trial_id": "known-failure:1"
+        },
+        {
+          "request_digest": "ea3e26f69406cc3806354cab359b69cc823d97fd18d1cc7d85b57d9f1e17f9f2",
+          "status": "failed",
+          "trial_id": "known-failure:2"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 1,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_meter_refuses_wrong_dimensions_and_stops_before_extra_dispatch/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "7954380e6bef8e137f9c90b0c7080c366638284a54c15d48abd00084238f56de",
+          "status": "failed",
+          "trial_id": "trial:one"
+        },
+        {
+          "request_digest": "ffcbccd836b7937dae7d4c2628673acf418f96a010ff968440913e27cfe2241d",
+          "status": "failed",
+          "trial_id": "wrong-dimensions"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 2,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 1,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_native_dimensions_reservation_restart_exact_replay/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "87cbb5f08b53ae45d38d667adef6ab1d0246344d23cfd596cf1b3ccab9f9be6b",
+          "status": "completed",
+          "trial_id": "trial:one"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 1,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_original_candidate_producer_charged_without_adoption/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "83c58e14574d027717c9f8fe6b561d4c839b22d11f3b1e6ed9b8d7457b1710e5",
+          "status": "completed",
+          "trial_id": "trial:one"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 1,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_policy_epoch_and_hook_cannot_replenish_allowance/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "87cbb5f08b53ae45d38d667adef6ab1d0246344d23cfd596cf1b3ccab9f9be6b",
+          "status": "completed",
+          "trial_id": "trial:one"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 1,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_process_exit_after_commit_replays_persisted_receipt/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "dbb23ad73591bfb00a44667751d5897d4cad7e70bf96509a0023b4ca8e56b32f",
+          "status": "completed",
+          "trial_id": "trial:after-commit"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 0,
+          "held": 3,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 1,
+          "total": 8
+        }
+      },
+      "database": "cases/test_process_exit_after_native_call_blocks_alias_run_and_policy/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "cda768e6164f80a8d4ed6ab7d15ef191a8266995733af764817a474cca9989bd",
+          "status": "pending",
+          "trial_id": "trial:after-call"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 0,
+          "held": 3,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 1,
+          "total": 8
+        }
+      },
+      "database": "cases/test_process_exit_before_dispatch_keeps_full_reservation/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "f0d8c464a8955264e8951e047a5e0d91d8fab40d821ba36608e1bfcc756e2a4e",
+          "status": "pending",
+          "trial_id": "trial:before"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 2,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_raised_call_is_charged_and_alias_cannot_retry/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "87cbb5f08b53ae45d38d667adef6ab1d0246344d23cfd596cf1b3ccab9f9be6b",
+          "status": "failed",
+          "trial_id": "trial:one"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 1,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_readback_counters_must_match_issued_sequence/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "414d679d8be4df4aa1c78c18226e33163a5674e2cbd2230f03f49435bbbe0d47",
+          "status": "completed",
+          "trial_id": "trial:after-proof"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 1,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_readback_requires_complete_sequence_then_exact_replay/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "414d679d8be4df4aa1c78c18226e33163a5674e2cbd2230f03f49435bbbe0d47",
+          "status": "completed",
+          "trial_id": "trial:after-proof"
+        }
+      ]
+    },
+    {
+      "allowance": {
+        "host_sgd": {
+          "charged": 0,
+          "held": 0,
+          "total": 2
+        },
+        "native5": {
+          "charged": 1,
+          "held": 0,
+          "total": 8
+        },
+        "native7": {
+          "charged": 0,
+          "held": 0,
+          "total": 8
+        }
+      },
+      "database": "cases/test_two_processes_reserve_same_semantic_work_once/owner.sqlite",
+      "trials": [
+        {
+          "request_digest": "2756a7409e33145cf8e79b9b078a98664760fc0f63b60e56608335ce7935fd2a",
+          "status": "completed",
+          "trial_id": "trial:race-a"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "actual_native_calls": 12,
+    "child_native_calls": 5,
+    "databases": 26,
+    "history_rows": 40,
+    "host_sequence_invocations": 1,
+    "native_sequence_invocations": 11,
+    "parent_native_calls": 7,
+    "pending_trials": 2,
+    "process_interruptions": 5,
+    "sequence_invocations": 12,
+    "terminal_trials": 13,
+    "training_step_contribution": 64,
+    "trials": 15
+  },
+  "development_only": false,
+  "limits": "Trusted host and immutable per-meter contribution map; no FLOP, energy, OS resource enforcement, or RSI claim.",
+  "passed": true,
+  "schema": "hepta.learning-trial-ledger-independent-check.v1",
+  "source_commit": "0afcec2be103fcf55aa8029c87439566c8f6e2e7"
+}

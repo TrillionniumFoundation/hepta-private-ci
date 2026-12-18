@@ -84,12 +84,18 @@ fn risk_budget_survives_file_recovery_and_rejects_replay_excess_and_policy_rebin
     let first = named_plan("first", /*alpha_ppm*/ 50_000)?;
     owner.consume(&first)?;
     let first_anchor = owner.anchor();
-    let first_bytes = owner.store_mut().inner_mut().locked_file_bytes()?;
+    let first_bytes = owner
+        .store_for_test()
+        .inner_for_test()
+        .snapshot_bytes_for_test()?;
     assert_eq!(owner.consume(&first), Err(FencedHoldoutError::Rejected));
     assert_eq!(
         (
             owner.anchor(),
-            owner.store_mut().inner_mut().locked_file_bytes()?
+            owner
+                .store_for_test()
+                .inner_for_test()
+                .snapshot_bytes_for_test()?
         ),
         (first_anchor, first_bytes)
     );
@@ -127,7 +133,10 @@ fn risk_budget_survives_file_recovery_and_rejects_replay_excess_and_policy_rebin
     assert_eq!(owner.consume(&first), Err(FencedHoldoutError::Rejected));
     owner.consume(&named_plan("second", /*alpha_ppm*/ 50_000)?)?;
     let full_anchor = owner.anchor();
-    let full_bytes = owner.store_mut().inner_mut().locked_file_bytes()?;
+    let full_bytes = owner
+        .store_for_test()
+        .inner_for_test()
+        .snapshot_bytes_for_test()?;
     assert_eq!(
         owner.consume(&named_plan("third", /*alpha_ppm*/ 50_000)?),
         Err(FencedHoldoutError::Rejected)
@@ -135,7 +144,10 @@ fn risk_budget_survives_file_recovery_and_rejects_replay_excess_and_policy_rebin
     assert_eq!(
         (
             owner.anchor(),
-            owner.store_mut().inner_mut().locked_file_bytes()?
+            owner
+                .store_for_test()
+                .inner_for_test()
+                .snapshot_bytes_for_test()?
         ),
         (full_anchor, full_bytes)
     );
@@ -246,13 +258,16 @@ fn competing_fence_and_nonappend_transitions_cannot_reset_budget_history() -> Te
     let empty = FinalHoldoutCasRecordV1::new(
         policy.binding(),
         fence(/*generation*/ 3),
-        FinalHoldoutJournalV1::new().snapshot(),
+        FinalHoldoutJournalV1::new().snapshot().try_into()?,
     )?;
     assert_eq!(
         store.compare_and_swap(policy.binding(), Some(current.state_digest), &empty),
         Err(FinalHoldoutCasStoreError::Rejected)
     );
-    let mut journal = FinalHoldoutJournalV1::from_snapshot(current.journal.clone())?;
+    let mut journal = crate::holdout_envelope::HoldoutJournalV2::from_snapshot_with_record_limit(
+        current.journal.clone(),
+        1_000_000,
+    )?;
     journal.consume(
         journal.head_digest(),
         &named_plan("batch-a", /*alpha_ppm*/ 10_000)?,
@@ -336,3 +351,6 @@ fn uncertain_committed_write_remains_spent_and_poisoned_until_reconciled() -> Te
     );
     Ok(())
 }
+
+#[path = "paired_risk_budget_tests.rs"]
+mod paired_risk;

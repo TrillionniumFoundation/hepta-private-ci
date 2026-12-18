@@ -1,0 +1,81 @@
+{
+  "protocol": {
+    "version": "hcsn-independent-recall-v1",
+    "declared_utc": "2026-12-14T05:24:43Z",
+    "task": "retrieve the two marked noisy scalar observations in chronological order",
+    "target_origin": "independent uniform random values; no financial or neural teacher",
+    "seeds": [
+      2026121401,
+      2026121402,
+      2026121403
+    ],
+    "training_rows": 256,
+    "evaluation_rows": 512,
+    "training_length": 12,
+    "long_evaluation_length": 24,
+    "training_observation_noise": 0.02,
+    "noisy_evaluation_noise": 0.1,
+    "interval_range": [
+      0.5,
+      1.5
+    ],
+    "long_evaluation_interval_multiplier": 2.0,
+    "hidden_units": 8,
+    "gru_hidden_units": 7,
+    "dtype": "float64",
+    "device": "cpu",
+    "torch_threads": 1,
+    "learning_rate": 0.01,
+    "gradient_norm_limit": 5.0,
+    "ridge_lambda_squared_sum": 0.2,
+    "training_objective": "(sum squared residuals + lambda * sum squared readout weights including bias) / training_rows",
+    "equal_step_budget": 150,
+    "equal_wall_budget_seconds": 10.0,
+    "wall_mode_max_steps": 20000,
+    "arms": [
+      "financial_endogenous_bp",
+      "financial_linear_bp",
+      "local_endogenous_bp",
+      "local_linear_bp",
+      "financial_endogenous_ridge",
+      "gru_bp"
+    ],
+    "metrics": [
+      "per-output test MSE",
+      "mean test MSE",
+      "test MAE",
+      "sign agreement",
+      "completed updates",
+      "training wall seconds",
+      "evaluation wall seconds",
+      "parameter roles",
+      "gradient clipping count",
+      "failure count"
+    ],
+    "evaluation_use": "terminal evaluation only; no validation tuning or checkpoint selection",
+    "wall_budget_policy": "complete the current optimizer update, then stop at the first measured budget crossing; report overshoot; include fresh final ridge re-encoding and solve in total training cost",
+    "order": "seed-specific deterministic rotation of arms; both budgets reset identical initialization",
+    "scope": "small CPU local-profile diagnostic; no optimized Transformer, SSM, SNN, biological spiking, energy, large-model or CUDA throughput claim",
+    "limitations": "only liquidity varies inside the previously qualified narrow physical box; the ordinary log-boundary is a first-order matched replacement; local channels retain boundary-contact coefficients from the physical model; all arms use a common newly designed gated recurrence, not the previously interval-certified spiking flow"
+  },
+  "validation": {
+    "checks": {
+      "kernel_identity": true,
+      "recurrence_ridge_envelope_gradient": true,
+      "matched_initial_state": true,
+      "independent_train_test_arrays": true,
+      "two_marked_values": true
+    },
+    "status": "pass",
+    "envelope_gradient_max_scaled_error": 6.078216794640505e-17
+  },
+  "torch": "2.13.0+cpu",
+  "numpy": "2.3.5",
+  "sources": {
+    "research/hcsn_free_boundary_20261214/recall_benchmark.py": "68d92961b63e277afa47e4253e247b6a9ae8ccb4d178eea0f6d0d2a90c49a74c",
+    "research/hcsn_free_boundary_20261214/recall_protocol.json": "947a06f919174ee79ceb760f7901fcc4a1b5eb03b8ce8ff14c59762de3078ffc",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  },
+  "runs": [],
+  "completed": false
+}

@@ -190,3 +190,7 @@ fn verify_private_mode(
 fn invalid(message: impl Into<String>) -> QualificationError {
     QualificationError::Invalid(message.into())
 }
+
+#[cfg(all(test, windows))]
+#[path = "durable_windows_tests.rs"]
+mod windows_directory_sync_tests;

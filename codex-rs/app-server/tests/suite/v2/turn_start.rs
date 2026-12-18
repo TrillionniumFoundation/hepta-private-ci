@@ -68,6 +68,11 @@ use codex_app_server_protocol::TurnSteerParams;
 use codex_app_server_protocol::UserInput as V2UserInput;
 use codex_app_server_protocol::WarningNotification;
 use codex_core::test_support::all_model_presets;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_AUTH_TOKEN_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_ID_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_ENVIRONMENT_ID_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_NOISE_REGISTRY_URL_ENV_VAR;
+use codex_exec_server::CODEX_EXEC_SERVER_URL_ENV_VAR;
 use codex_exec_server::LOCAL_ENVIRONMENT_ID;
 use codex_features::Feature;
 use codex_protocol::config_types::CollaborationMode;
@@ -4945,12 +4950,25 @@ async fn command_execution_notifications_include_trusted_plugin_id() -> Result<(
 
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
+        // This fixture installs a trusted plugin in the host's CODEX_HOME.
+        .without_auto_env()
+        .with_env_overrides(&[
+            (CODEX_EXEC_SERVER_URL_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_REGISTRY_URL_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_ENVIRONMENT_ID_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_AUTH_TOKEN_ENV_VAR, None),
+            (CODEX_EXEC_SERVER_NOISE_CHATGPT_ACCOUNT_ID_ENV_VAR, None),
+        ])
         .build_initialized()
         .await?;
     let ThreadStartResponse { thread, .. } = mcp
-        .start_thread(ThreadStartParams {
-            model: Some("mock-model".to_string()),
-            ..Default::default()
+        .request(|request_id| ClientRequest::ThreadStart {
+            request_id,
+            params: ThreadStartParams {
+                model: Some("mock-model".to_string()),
+                cwd: Some(codex_home.path().display().to_string()),
+                ..Default::default()
+            },
         })
         .await?;
     let _: TurnStartResponse = mcp

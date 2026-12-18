@@ -142,7 +142,7 @@ impl<'a> Crate<'a> {
     /// otherwise return None.
     pub fn parent_active_config(
         &self,
-    ) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
         match self.parent {
             Some(parent) => parent.active_config(),
             None => Ok(None),
@@ -152,7 +152,9 @@ impl<'a> Crate<'a> {
     /// Identify the config which should be used for this crate, and
     /// the crate (either this crate or one of it's parents)
     /// associated with that config.
-    pub fn active_config(&self) -> Result<Option<(&'_ Crate, &'_ I18nConfig)>, I18nConfigError> {
+    pub fn active_config(
+        &self,
+    ) -> Result<Option<(&'_ Crate<'_>, &'_ I18nConfig)>, I18nConfigError> {
         debug!("Resolving active config for {0}", self);
         match &self.i18n_config {
             Some(config) => {
@@ -245,7 +247,7 @@ impl<'a> Crate<'a> {
             .ok()
             .unwrap_or(None)
         {
-            Some(parent_path) => match Crate::from(parent_path, None, "i18n.toml") {
+            Some(parent_path) => match Crate::from(parent_path, /*parent*/ None, "i18n.toml") {
                 Ok(parent_crate) => {
                     debug!("Found parent ({0}) of {1}.", parent_crate, self);
                     Some(parent_crate)

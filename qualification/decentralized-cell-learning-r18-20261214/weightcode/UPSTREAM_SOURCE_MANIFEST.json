@@ -1,0 +1,1223 @@
+{
+  "schema": "r18-weightcode-source-inputs-v1",
+  "repository": "https://github.com/Gen-Verse/WeightCode",
+  "commit": "297c24db4b63c09a78d3552ac5f90865eaf95c9a",
+  "tree": "554c809685c73b0fad6467cc3ec28968e4b3ca67",
+  "files": [
+    {
+      "path": "LICENSE",
+      "git_sha": "8823c03da2731585aba0e69ee34309fa3185008a",
+      "bytes": 1065
+    },
+    {
+      "path": "pyproject.toml",
+      "git_sha": "80b7b0db8226b4cf1d984f522c8079bb97608b4e",
+      "bytes": 1287
+    },
+    {
+      "path": "uv.lock",
+      "git_sha": "3bafef01e73215ad66daceff8143cbf33221c187",
+      "bytes": 258595
+    },
+    {
+      "path": "weightcode/__init__.py",
+      "git_sha": "0846f24eccd6494be83f97a46c07d3934e803d19",
+      "bytes": 26
+    },
+    {
+      "path": "weightcode/__main__.py",
+      "git_sha": "23b0a7f3cb3052eae3a8725b2762f6f088812d0e",
+      "bytes": 70
+    },
+    {
+      "path": "weightcode/analysis/__init__.py",
+      "git_sha": "f97d1921a387ba61fcb12acaea197229dc288b92",
+      "bytes": 110
+    },
+    {
+      "path": "weightcode/analysis/align.py",
+      "git_sha": "713e86e1c3adbad71643ac96d86bcc635116c475",
+      "bytes": 17712
+    },
+    {
+      "path": "weightcode/analysis/arxiv_headroom.py",
+      "git_sha": "0eedadab16e1601ee2965037871182bdabe1dd52",
+      "bytes": 15459
+    },
+    {
+      "path": "weightcode/analysis/compare_patches.py",
+      "git_sha": "10c340bd34e0be96ee6413a2d7d7fc3a1d4b7a3d",
+      "bytes": 31387
+    },
+    {
+      "path": "weightcode/analysis/fscil_validity.py",
+      "git_sha": "c3e6156d8df09f5d517f4482e87849351910f59a",
+      "bytes": 9660
+    },
+    {
+      "path": "weightcode/analysis/graphnew_cs.py",
+      "git_sha": "858dc574e6ed1b561a3aceab8225dbf4927c63c9",
+      "bytes": 8083
+    },
+    {
+      "path": "weightcode/analysis/graphnew_validity.py",
+      "git_sha": "0fb71a50175303a3f9e4a93300ae891a8ae77183",
+      "bytes": 5740
+    },
+    {
+      "path": "weightcode/analysis/nullspace.py",
+      "git_sha": "fc17dcd9481c9af9e1ffd4a18e6db0bead3a0332",
+      "bytes": 11466
+    },
+    {
+      "path": "weightcode/analysis/session_info.py",
+      "git_sha": "b7fdae2c2f6fa3b1d394b01b68eb73266c433b95",
+      "bytes": 34724
+    },
+    {
+      "path": "weightcode/analysis/vit_internal.py",
+      "git_sha": "0d8bf850b8549761fd56164cced42270c1ee13d4",
+      "bytes": 24195
+    },
+    {
+      "path": "weightcode/application/__init__.py",
+      "git_sha": "1abc06b98732f45d1aab9f6a0c57f00b101ef729",
+      "bytes": 103
+    },
+    {
+      "path": "weightcode/application/bundles.py",
+      "git_sha": "87a01fb0627ebcf69fe09be2f09a062ed49bfd0b",
+      "bytes": 9439
+    },
+    {
+      "path": "weightcode/application/cli.py",
+      "git_sha": "026b1e97607388e69dfda36e0fb8cc407c4e1cb1",
+      "bytes": 8812
+    },
+    {
+      "path": "weightcode/application/data.py",
+      "git_sha": "dbfffa49c678b85ddeacd78f6753019c3b321a3b",
+      "bytes": 1954
+    },
+    {
+      "path": "weightcode/application/editor.py",
+      "git_sha": "3ee8f4aca20a62bf61fe1f4e858bc5c623821221",
+      "bytes": 6468
+    },
+    {
+      "path": "weightcode/application/resnet.py",
+      "git_sha": "c5fcee7a19e706f55d08af465826ab7c6478c994",
+      "bytes": 6131
+    },
+    {
+      "path": "weightcode/application/runtime.py",
+      "git_sha": "d275551235ae19fde6b16f5db36ceb9eeccb9a19",
+      "bytes": 19164
+    },
+    {
+      "path": "weightcode/application/server.py",
+      "git_sha": "5bd16e9dd05cdb0fab5084272259bc24c5437fe7",
+      "bytes": 1980
+    },
+    {
+      "path": "weightcode/audit/__init__.py",
+      "git_sha": "5fd9e24f9d0b93fb7f952df964c261555df43226",
+      "bytes": 15421
+    },
+    {
+      "path": "weightcode/audit/absval.py",
+      "git_sha": "e0c811c1dd63ebe814726eb59b0932ee45fff4d1",
+      "bytes": 9447
+    },
+    {
+      "path": "weightcode/audit/interp.py",
+      "git_sha": "a9229b2552fd252ba57559d66692187762e3059e",
+      "bytes": 236212
+    },
+    {
+      "path": "weightcode/audit/judge.py",
+      "git_sha": "1da045791acb1c1595b19f53be70a7aa9d165106",
+      "bytes": 18515
+    },
+    {
+      "path": "weightcode/audit/judge_prompt.md",
+      "git_sha": "7d59a903420bbe12fc9eb7b6084c1a240c5c2959",
+      "bytes": 6802
+    },
+    {
+      "path": "weightcode/audit/report.py",
+      "git_sha": "f28859f67e66e0322adf89435da61610e6c2d72b",
+      "bytes": 10695
+    },
+    {
+      "path": "weightcode/audit/session.py",
+      "git_sha": "a8a9a6c08bbec9721fdc34c14a4a3cf7eb017db5",
+      "bytes": 17546
+    },
+    {
+      "path": "weightcode/audit/syntactic.py",
+      "git_sha": "4ac51f54080671063ebd50fa966efe21ec02f96f",
+      "bytes": 10082
+    },
+    {
+      "path": "weightcode/baselines/__init__.py",
+      "git_sha": "ce76a4a2f36d0a73457f623760a7262a1caf0155",
+      "bytes": 114
+    },
+    {
+      "path": "weightcode/baselines/fit/__init__.py",
+      "git_sha": "cb61487d633fb8e56de1a291440aa0f1b0190843",
+      "bytes": 772
+    },
+    {
+      "path": "weightcode/baselines/fit/bnrefs.py",
+      "git_sha": "f52d077ff951504617bb8c8d68e5b5ac5548cc19",
+      "bytes": 17402
+    },
+    {
+      "path": "weightcode/baselines/fit/checked_reference_stream.py",
+      "git_sha": "e1234949fb3f61a53942a0b3840e5f981f00447e",
+      "bytes": 31941
+    },
+    {
+      "path": "weightcode/baselines/fit/cli.py",
+      "git_sha": "30ad636f190e7f702f52a54e9cc249973253d0dc",
+      "bytes": 16986
+    },
+    {
+      "path": "weightcode/baselines/fit/controls.py",
+      "git_sha": "c55b3123b0f767f0e0b4470ddbc33c94415e3d26",
+      "bytes": 19832
+    },
+    {
+      "path": "weightcode/baselines/fit/d2struct.py",
+      "git_sha": "018cdf7de635e1c862f148fb3326d3a319b3bfa0",
+      "bytes": 11580
+    },
+    {
+      "path": "weightcode/baselines/fit/e14refs.py",
+      "git_sha": "91dfa52972ac3f4870260c24a032e11f5e65973d",
+      "bytes": 22257
+    },
+    {
+      "path": "weightcode/baselines/fit/edits.py",
+      "git_sha": "21d35401c8dc7a7d5f9c7a71fb552403c45ca80e",
+      "bytes": 11889
+    },
+    {
+      "path": "weightcode/baselines/fit/f1s.py",
+      "git_sha": "364bb24aa0a77e69cf9214355c887f53586b47c7",
+      "bytes": 31433
+    },
+    {
+      "path": "weightcode/baselines/fit/f4.py",
+      "git_sha": "15fa773754befd892b6ab7261a9a46f1726a465d",
+      "bytes": 12336
+    },
+    {
+      "path": "weightcode/baselines/fit/fscilrefs.py",
+      "git_sha": "8a9efced4a7ce44481279679f501cc6437e4e894",
+      "bytes": 48228
+    },
+    {
+      "path": "weightcode/baselines/fit/ftcompare.py",
+      "git_sha": "d730e7c745aae901c72a9d53cd36d43b96295cad",
+      "bytes": 27006
+    },
+    {
+      "path": "weightcode/baselines/fit/grad.py",
+      "git_sha": "050a510d856548cc26c313a88d3871f28ab75647",
+      "bytes": 24796
+    },
+    {
+      "path": "weightcode/baselines/fit/graphrefs.py",
+      "git_sha": "71e602fa90dc8e856c9f77d023cc6445b7fee058",
+      "bytes": 43487
+    },
+    {
+      "path": "weightcode/baselines/fit/imprint.py",
+      "git_sha": "90c91dcfbc8cce8b0b9bbae002a1372a3477fab4",
+      "bytes": 22270
+    },
+    {
+      "path": "weightcode/baselines/fit/labeleq.py",
+      "git_sha": "b9b1c14007e22740af680d792091baa77d388221",
+      "bytes": 37595
+    },
+    {
+      "path": "weightcode/baselines/fit/lnrefs.py",
+      "git_sha": "1383502a8b3ac441d365ee2036bd705ed81174c5",
+      "bytes": 15436
+    },
+    {
+      "path": "weightcode/baselines/fit/reference_stream.py",
+      "git_sha": "ea7ea7022507fc557f7d9e2f4210ec9f060b481c",
+      "bytes": 20689
+    },
+    {
+      "path": "weightcode/baselines/fit/ridge.py",
+      "git_sha": "12c4de49a2e7bcff37b9fdf8577a9da91aecfd52",
+      "bytes": 14648
+    },
+    {
+      "path": "weightcode/baselines/fit/rules.py",
+      "git_sha": "e787f3df70d05ddb2ea405735d7558bd02681c4b",
+      "bytes": 38161
+    },
+    {
+      "path": "weightcode/baselines/fit/runner.py",
+      "git_sha": "c896b0cc9ae3bfd7f1de595c3135d19d5e02cfeb",
+      "bytes": 60267
+    },
+    {
+      "path": "weightcode/baselines/fit/scanrefs.py",
+      "git_sha": "ffdba0601512317c752447783af2c406c51ecc59",
+      "bytes": 42017
+    },
+    {
+      "path": "weightcode/baselines/fit/seqgrad.py",
+      "git_sha": "b10356ea66ca4a5a1cc49a8dcc8224431c9f42c3",
+      "bytes": 15834
+    },
+    {
+      "path": "weightcode/baselines/fit/torch_forward.py",
+      "git_sha": "657f019ea55b1d259d7776509f8d4c326baf54b1",
+      "bytes": 28212
+    },
+    {
+      "path": "weightcode/baselines/instance_io.py",
+      "git_sha": "fce463a812a5aa2301eb2308bfe87902a94dabc9",
+      "bytes": 8083
+    },
+    {
+      "path": "weightcode/baselines/search/__init__.py",
+      "git_sha": "6c858033adff273236bfb79ed8495584f97dae5e",
+      "bytes": 1334
+    },
+    {
+      "path": "weightcode/baselines/search/arachne.py",
+      "git_sha": "3b89db4ec267c5f2f9c0fcaa897d7db66057ad47",
+      "bytes": 19306
+    },
+    {
+      "path": "weightcode/baselines/search/care.py",
+      "git_sha": "be944dd946797d389790c1ceaf8758b3b8d03526",
+      "bytes": 18585
+    },
+    {
+      "path": "weightcode/baselines/search/evidence.py",
+      "git_sha": "ac6b40bee77cd519e2c1dc31ebd4ec11fec5046f",
+      "bytes": 6547
+    },
+    {
+      "path": "weightcode/baselines/search/limits.py",
+      "git_sha": "aecf3eed40fdd898e44d27e445e873161981c893",
+      "bytes": 8621
+    },
+    {
+      "path": "weightcode/baselines/search/netspec.py",
+      "git_sha": "de93e17351e5ade1ea1aa714d6d5112b658995f6",
+      "bytes": 16861
+    },
+    {
+      "path": "weightcode/baselines/search/patches.py",
+      "git_sha": "a14ea383753edd21975276cb986fbf53793edeeb",
+      "bytes": 2918
+    },
+    {
+      "path": "weightcode/baselines/search/runner.py",
+      "git_sha": "d4ada0a677694d05ee00699ee87ab1fea053604f",
+      "bytes": 24281
+    },
+    {
+      "path": "weightcode/baselines/search/selection.py",
+      "git_sha": "68877c417fab875a71fbf3906149b7d7db6288bb",
+      "bytes": 2657
+    },
+    {
+      "path": "weightcode/common/__init__.py",
+      "git_sha": "a02a9d4ae70ade6204250bf8467b550f9acd335d",
+      "bytes": 97
+    },
+    {
+      "path": "weightcode/common/identity.py",
+      "git_sha": "669fa9f965b6b36dd249dcfe10899f40f49e3f94",
+      "bytes": 3213
+    },
+    {
+      "path": "weightcode/common/paths.py",
+      "git_sha": "8510aa90aa7b5c8d5123efe9c2413d2d62486959",
+      "bytes": 1787
+    },
+    {
+      "path": "weightcode/data/__init__.py",
+      "git_sha": "585684902090b1e9d5637da4d00912a19519eded",
+      "bytes": 286
+    },
+    {
+      "path": "weightcode/data/arxiv.py",
+      "git_sha": "d90781c22f763c4c4c56233e8effe345c41b5bd4",
+      "bytes": 29040
+    },
+    {
+      "path": "weightcode/data/arxiv_classes.py",
+      "git_sha": "98a9508434b695c649247bff6c0fac39b0181dda",
+      "bytes": 7736
+    },
+    {
+      "path": "weightcode/data/build.py",
+      "git_sha": "f9ab56c0f34d1b2f2b044a01d2bb3e5889311fac",
+      "bytes": 11721
+    },
+    {
+      "path": "weightcode/data/cifar100_fscil.py",
+      "git_sha": "aaad663033d3861defaf1c3ae40260c08e43a4f4",
+      "bytes": 23507
+    },
+    {
+      "path": "weightcode/data/colored.py",
+      "git_sha": "e48bedd696341af04e73e5d35dc358faeb1457eb",
+      "bytes": 5867
+    },
+    {
+      "path": "weightcode/data/conditions.py",
+      "git_sha": "eb8246b7a5b094b0a430b1f0d6f96ac100cab5c3",
+      "bytes": 35699
+    },
+    {
+      "path": "weightcode/data/e10.py",
+      "git_sha": "7bd37eeca726c0cadf437ed7fbc61e1d7bc83887",
+      "bytes": 10382
+    },
+    {
+      "path": "weightcode/data/e11.py",
+      "git_sha": "93ff49fd0c53bdb0f96135f31d902ff78bf2ec25",
+      "bytes": 7726
+    },
+    {
+      "path": "weightcode/data/e12.py",
+      "git_sha": "d28cd7e9704f92258f925353253db79c50a7b837",
+      "bytes": 8862
+    },
+    {
+      "path": "weightcode/data/e14.py",
+      "git_sha": "5aeb8573d2aeb4d2aea3afa88c96740200c47df8",
+      "bytes": 31726
+    },
+    {
+      "path": "weightcode/data/imagenet_val.py",
+      "git_sha": "9c7ee1e9b74043f5befb1f70c7fc6e04975a7634",
+      "bytes": 10595
+    },
+    {
+      "path": "weightcode/data/registry.py",
+      "git_sha": "7941195151c37ba1e3981602aed66f27b0e84fa6",
+      "bytes": 3567
+    },
+    {
+      "path": "weightcode/data/scan.py",
+      "git_sha": "6bd986fa011f40a2d9a757811da78ec2945f8136",
+      "bytes": 26693
+    },
+    {
+      "path": "weightcode/data/scan_build.py",
+      "git_sha": "350a9609aa3ad6f6cfcaa614dc39a2ca71c47be7",
+      "bytes": 13130
+    },
+    {
+      "path": "weightcode/data/seqops.py",
+      "git_sha": "785440e396bdffea7ffe1f3f5aa8d24c7d012f4c",
+      "bytes": 30812
+    },
+    {
+      "path": "weightcode/data/seqops_build.py",
+      "git_sha": "24d2ba3c2919fed2cd0649132da12a903697a67d",
+      "bytes": 13388
+    },
+    {
+      "path": "weightcode/data/sources.py",
+      "git_sha": "2a494ad8537bdb421279f0e350cdc082dc790fb2",
+      "bytes": 5808
+    },
+    {
+      "path": "weightcode/data/splits.py",
+      "git_sha": "7a195c814575192b3d95b7184ef5d90be7cb5c5b",
+      "bytes": 4274
+    },
+    {
+      "path": "weightcode/data/store.py",
+      "git_sha": "42ed560d0d15b63525678251a66e5b2d073508dc",
+      "bytes": 9961
+    },
+    {
+      "path": "weightcode/data/t04.py",
+      "git_sha": "4e07410f9a18c3708a5fb50a350fdf0c582e43a2",
+      "bytes": 26346
+    },
+    {
+      "path": "weightcode/data/t04_build.py",
+      "git_sha": "b660037b140f7ec4d9d5b85545be4cf3221c6bb3",
+      "bytes": 18394
+    },
+    {
+      "path": "weightcode/data/t07_range_index.py",
+      "git_sha": "8c2489e556c1164bf720bd2a4940069e0321052e",
+      "bytes": 12309
+    },
+    {
+      "path": "weightcode/evalkit/__init__.py",
+      "git_sha": "564a38e8136d5c7e1f33c7d3bd4142d8c2b79473",
+      "bytes": 119
+    },
+    {
+      "path": "weightcode/evalkit/companions.py",
+      "git_sha": "3a425bcc6fc2951cc3c1efcba0574e84ecedddcf",
+      "bytes": 11658
+    },
+    {
+      "path": "weightcode/evalkit/devreadout.py",
+      "git_sha": "66b266e07331ab27076d2edd35136c13986bf663",
+      "bytes": 54419
+    },
+    {
+      "path": "weightcode/evalkit/e10.py",
+      "git_sha": "fc46a4b1fd87e69b1f110551eacf38debb876e3a",
+      "bytes": 2592
+    },
+    {
+      "path": "weightcode/evalkit/e14.py",
+      "git_sha": "b0553cbea0f0ca971a61d29022e92465ef594836",
+      "bytes": 60453
+    },
+    {
+      "path": "weightcode/evalkit/e14read.py",
+      "git_sha": "5fcdf7f151a50c6e4eabe6e283b4989d7739a71a",
+      "bytes": 12434
+    },
+    {
+      "path": "weightcode/evalkit/evidence.py",
+      "git_sha": "66a633d43620ec9f8e6e4479f0ed2e7af4d8cc8a",
+      "bytes": 8215
+    },
+    {
+      "path": "weightcode/evalkit/fewshot.py",
+      "git_sha": "f8158fcd87e41a8c7633d3e1ebfd0d1ef37fd865",
+      "bytes": 38343
+    },
+    {
+      "path": "weightcode/evalkit/fscil.py",
+      "git_sha": "76a171fba5dfd3d15420ed7b020c60215e4e85af",
+      "bytes": 59727
+    },
+    {
+      "path": "weightcode/evalkit/graphnew.py",
+      "git_sha": "745814abcc15f36515b98dbc40f0a19f2bf4cd65",
+      "bytes": 44581
+    },
+    {
+      "path": "weightcode/evalkit/instances.py",
+      "git_sha": "472fc28531abd39ca669f54ca21e513b0bd19d9e",
+      "bytes": 58375
+    },
+    {
+      "path": "weightcode/evalkit/metrics.py",
+      "git_sha": "c66102b9b25506943d686ef27af0506bf7b6a83a",
+      "bytes": 13697
+    },
+    {
+      "path": "weightcode/evalkit/patch_check.py",
+      "git_sha": "a5fbd9622e506f7c657ef68d08467cbf52f14998",
+      "bytes": 13201
+    },
+    {
+      "path": "weightcode/evalkit/scan_t11.py",
+      "git_sha": "ebc8a0f4584ab26d5983135451aa4bedf4382993",
+      "bytes": 33018
+    },
+    {
+      "path": "weightcode/evalkit/scanskill.py",
+      "git_sha": "d62190ef41627f80cc77042bbd2095c0cabc492f",
+      "bytes": 46539
+    },
+    {
+      "path": "weightcode/evalkit/sealed.py",
+      "git_sha": "3e7d517473aaa4309e5d0108dc14e4440fce3f5e",
+      "bytes": 23242
+    },
+    {
+      "path": "weightcode/evalkit/sealed_e14.py",
+      "git_sha": "71e9eb80617e18d595591754fc693384e7457513",
+      "bytes": 11952
+    },
+    {
+      "path": "weightcode/evalkit/sealed_finals.py",
+      "git_sha": "f091baa5f8bb922f3575c467f8d57104a7dda49d",
+      "bytes": 97416
+    },
+    {
+      "path": "weightcode/evalkit/sealed_range.py",
+      "git_sha": "5994e49ca77c0f7e8d6706c13633e13f786fc8e4",
+      "bytes": 15343
+    },
+    {
+      "path": "weightcode/evalkit/sealed_scan.py",
+      "git_sha": "d1a90e1d9f4e568ba3a70e8f0285074c889310ed",
+      "bytes": 9020
+    },
+    {
+      "path": "weightcode/evalkit/sealed_t04.py",
+      "git_sha": "2ca7ddec08a277607cb7dce856c510f0062f7ead",
+      "bytes": 56708
+    },
+    {
+      "path": "weightcode/evalkit/seqskill.py",
+      "git_sha": "0fa62efde0572cd00a5b683fcb9bb3e427287da5",
+      "bytes": 42801
+    },
+    {
+      "path": "weightcode/evalkit/student_evidence.py",
+      "git_sha": "91585ab4beb368fb344e69889c2ea0fc5c8867f2",
+      "bytes": 6351
+    },
+    {
+      "path": "weightcode/evalkit/t03_native.py",
+      "git_sha": "7450f880e81ae4f16aa420c3f424310af9566080",
+      "bytes": 8632
+    },
+    {
+      "path": "weightcode/evalkit/targets.py",
+      "git_sha": "abaf5eb5ba5a1c938fa9723b6aea3a3820ab1c5a",
+      "bytes": 35394
+    },
+    {
+      "path": "weightcode/examples/__init__.py",
+      "git_sha": "fc09fec9e5f1b9969671a4602d4cfd8e35db79a8",
+      "bytes": 804
+    },
+    {
+      "path": "weightcode/examples/fetch.py",
+      "git_sha": "9d86c517d5950e4f2d4863931e88eef87652daf7",
+      "bytes": 5106
+    },
+    {
+      "path": "weightcode/examples/imagenet.py",
+      "git_sha": "473113815995f86363c2ead76b6dbf3d6347883e",
+      "bytes": 16393
+    },
+    {
+      "path": "weightcode/examples/replay.py",
+      "git_sha": "908b0d3c248a182234ba9fd29529fc51ccf11a3d",
+      "bytes": 8438
+    },
+    {
+      "path": "weightcode/examples/scan.py",
+      "git_sha": "b46996b919cb6caa85337628f27ee84d0fa53299",
+      "bytes": 8286
+    },
+    {
+      "path": "weightcode/harness/__init__.py",
+      "git_sha": "7446639d96be335c8ee989a055b2a412accb136a",
+      "bytes": 741
+    },
+    {
+      "path": "weightcode/harness/applying.py",
+      "git_sha": "6b1b19afec7b20eea115ebea8faa3ec43fa5b0d0",
+      "bytes": 11869
+    },
+    {
+      "path": "weightcode/harness/arms.py",
+      "git_sha": "6a102383078fc566d314944adb815c0332fd7842",
+      "bytes": 9365
+    },
+    {
+      "path": "weightcode/harness/clean.py",
+      "git_sha": "6e9b1d5efe6fac74a350f7d1bdb6e95d584e32f1",
+      "bytes": 8140
+    },
+    {
+      "path": "weightcode/harness/e10.py",
+      "git_sha": "042e060fcb470f773c8fc9c2ca1458ec60ad1aaf",
+      "bytes": 11065
+    },
+    {
+      "path": "weightcode/harness/e11.py",
+      "git_sha": "6770f361f3a53f967d66a1daa8ed6d3af4769377",
+      "bytes": 21526
+    },
+    {
+      "path": "weightcode/harness/e12.py",
+      "git_sha": "284a680a4adb52c3a4c117f938dfeeccab1a5506",
+      "bytes": 9244
+    },
+    {
+      "path": "weightcode/harness/experience.py",
+      "git_sha": "efd6a1665e0b259229d725f42434608e6b00a53a",
+      "bytes": 82837
+    },
+    {
+      "path": "weightcode/harness/fewshot.py",
+      "git_sha": "946a56ebc629a43d9f15dd9807c7394092338f05",
+      "bytes": 12749
+    },
+    {
+      "path": "weightcode/harness/finalize.py",
+      "git_sha": "fdcba0fcb609395b9aa304a59efb2b65032a86e9",
+      "bytes": 44939
+    },
+    {
+      "path": "weightcode/harness/frozen_edit.py",
+      "git_sha": "c6fd0b0bbd24511308e799d7806a44122da29428",
+      "bytes": 20241
+    },
+    {
+      "path": "weightcode/harness/fscil.py",
+      "git_sha": "f74bdbab1b2cdf5629758426da721a659bca4cac",
+      "bytes": 63118
+    },
+    {
+      "path": "weightcode/harness/fscil_lineage.py",
+      "git_sha": "9bc01913f8195d893c184cdabe50daa0c1c1bc79",
+      "bytes": 49795
+    },
+    {
+      "path": "weightcode/harness/graphnew.py",
+      "git_sha": "d0991fb4300496639f51eba561b3a4840e22028c",
+      "bytes": 21307
+    },
+    {
+      "path": "weightcode/harness/instance.py",
+      "git_sha": "059b1e89dfc2ee474dfdfde91a5b3b6a484aea83",
+      "bytes": 28902
+    },
+    {
+      "path": "weightcode/harness/jsonio.py",
+      "git_sha": "4211718ab45d4d9e1fe0a9969715b6354e38abbe",
+      "bytes": 3417
+    },
+    {
+      "path": "weightcode/harness/launch.py",
+      "git_sha": "06d57badccbb948dd9173629cde25b4dc92aee62",
+      "bytes": 14544
+    },
+    {
+      "path": "weightcode/harness/leaks.py",
+      "git_sha": "459547af47753c69f48926677a6a2f3cb571fafe",
+      "bytes": 13365
+    },
+    {
+      "path": "weightcode/harness/ledger.py",
+      "git_sha": "be96d2e44856c6c5b4837e4f809a58b46a44bf67",
+      "bytes": 16811
+    },
+    {
+      "path": "weightcode/harness/library.py",
+      "git_sha": "087f63b9e695687869756cf5cad4683eb3f09c92",
+      "bytes": 9303
+    },
+    {
+      "path": "weightcode/harness/loop.py",
+      "git_sha": "7e2027345269688e995bcc2b5c3a154dbc2aeffe",
+      "bytes": 69651
+    },
+    {
+      "path": "weightcode/harness/loop_stream.py",
+      "git_sha": "4c146bedfabf0bf2e879301bcea56b1b93e78f9d",
+      "bytes": 70222
+    },
+    {
+      "path": "weightcode/harness/mcp_server.py",
+      "git_sha": "a403e897cda9ed1a4aa5eddddc406e258a4a340a",
+      "bytes": 12592
+    },
+    {
+      "path": "weightcode/harness/policyskill.py",
+      "git_sha": "0085505675c32e223c15eb2719a880373be6c7c6",
+      "bytes": 20800
+    },
+    {
+      "path": "weightcode/harness/program.py",
+      "git_sha": "6c3fbfc6e531c8b9a905ba05dc7e58c081f9247e",
+      "bytes": 17266
+    },
+    {
+      "path": "weightcode/harness/program_stream.py",
+      "git_sha": "a9f32965da30d57205944c88dd2978c6d5b65249",
+      "bytes": 17967
+    },
+    {
+      "path": "weightcode/harness/prompts.py",
+      "git_sha": "9f2bca3009244b66ad9b77775c8af73f307adeef",
+      "bytes": 50386
+    },
+    {
+      "path": "weightcode/harness/prompts/system.md",
+      "git_sha": "18210c7e739312e435b38f29ff3975e5179b92d1",
+      "bytes": 2845
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN.md",
+      "git_sha": "7b64a5b0bbd2e84f247ba766694260df598e282d",
+      "bytes": 2973
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_fewshot.md",
+      "git_sha": "e8abe0401ab9f69e1d9ed4fde326b1e7d1d27091",
+      "bytes": 3062
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_fscil.md",
+      "git_sha": "a9256401f426b2c1db57730f36ed1f9141ddac3f",
+      "bytes": 3458
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_graphnew.md",
+      "git_sha": "3ce57361dc296d7651251b4bc10f6c6daf7e44ba",
+      "bytes": 3231
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_policyskill.md",
+      "git_sha": "7ba4d6d5fb3b64d682b5064d945d37ee1cb58b02",
+      "bytes": 3312
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_scan.md",
+      "git_sha": "13168007bdd1379604f2365539c9c6f427187fdc",
+      "bytes": 3488
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_seqskill.md",
+      "git_sha": "9ab988755a193e6f405138d1fa37ec8315c4f2f7",
+      "bytes": 3224
+    },
+    {
+      "path": "weightcode/harness/prompts/system_LEARN_seqskill_rule.md",
+      "git_sha": "329ed3194dc49156f5c89aa9da147cb55c257273",
+      "bytes": 3333
+    },
+    {
+      "path": "weightcode/harness/prompts/system_M2NL.md",
+      "git_sha": "fea590b3b89e46c88cb452a8686fd5906e05d1b8",
+      "bytes": 2634
+    },
+    {
+      "path": "weightcode/harness/prompts/task_DECOY.md",
+      "git_sha": "f0f54ec8955e9777bed92a77cdbad27d4a2c0407",
+      "bytes": 2143
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN.md",
+      "git_sha": "23d74ad6f007a44ab44bbfcb8b3380f30049939f",
+      "bytes": 3066
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_BLIND.md",
+      "git_sha": "522f1821ab3270db8533a0d7eed7b024aab990c2",
+      "bytes": 2766
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_fscil.md",
+      "git_sha": "4d2786c193091ae76a0616e0607e33be590cabd6",
+      "bytes": 3364
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_graphnew.md",
+      "git_sha": "7cbcee124a45e5f7cce827121f0d705821974649",
+      "bytes": 3222
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_policyskill.md",
+      "git_sha": "2154e04c6d8a2b24638213f992a9d479bbbe9ae7",
+      "bytes": 3157
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_rule.md",
+      "git_sha": "6853e9d9ef6e027dfa6d3cea9887f0e0e5e6815d",
+      "bytes": 3022
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_scan.md",
+      "git_sha": "b95c82262679f166e2ac18de28ada97f1a8b416c",
+      "bytes": 3052
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_seqskill.md",
+      "git_sha": "138bf14a40d7b429816332e3a7718015026c9902",
+      "bytes": 3023
+    },
+    {
+      "path": "weightcode/harness/prompts/task_LEARN_seqskill_rule.md",
+      "git_sha": "9c00bfc867e6d788db2433550b34d1db90e9f802",
+      "bytes": 2994
+    },
+    {
+      "path": "weightcode/harness/prompts/task_M1.md",
+      "git_sha": "882df90f416c31111d127713fb49ebaf0742bcab",
+      "bytes": 1789
+    },
+    {
+      "path": "weightcode/harness/prompts/task_M2.md",
+      "git_sha": "f0f54ec8955e9777bed92a77cdbad27d4a2c0407",
+      "bytes": 2143
+    },
+    {
+      "path": "weightcode/harness/prompts/task_M2NL.md",
+      "git_sha": "5d239961d5f7f31bc292b81b122b58daeb9cbca1",
+      "bytes": 2089
+    },
+    {
+      "path": "weightcode/harness/prompts/task_NOWEIGHT.md",
+      "git_sha": "85a39966e2bc62ed10991f82a5e79fb0c3a66360",
+      "bytes": 2407
+    },
+    {
+      "path": "weightcode/harness/prompts/task_REWRITE.md",
+      "git_sha": "add408a8c354d2b1324e1a1c08fd2631a17dcdae",
+      "bytes": 2281
+    },
+    {
+      "path": "weightcode/harness/provenance.py",
+      "git_sha": "595aaeb451c7b1668fd966a5ebac24a5c878d9f9",
+      "bytes": 7902
+    },
+    {
+      "path": "weightcode/harness/retention.py",
+      "git_sha": "a2291add317ac850fa5cce65d06335fdfc6adfe0",
+      "bytes": 5966
+    },
+    {
+      "path": "weightcode/harness/reuse_matrix.py",
+      "git_sha": "a03ec35135f548e5482bda8a209f0d3108d29bf5",
+      "bytes": 26285
+    },
+    {
+      "path": "weightcode/harness/runner.py",
+      "git_sha": "442df758774f599f404552e5f6cc362b7dddc9a1",
+      "bytes": 64067
+    },
+    {
+      "path": "weightcode/harness/scripted.py",
+      "git_sha": "8bf5510634197070a7c05668217443f7bd8895cf",
+      "bytes": 7905
+    },
+    {
+      "path": "weightcode/harness/seqskill.py",
+      "git_sha": "c43a4e5e7179a3718b968dc478cd5b315e9c2209",
+      "bytes": 37206
+    },
+    {
+      "path": "weightcode/harness/session.py",
+      "git_sha": "203da532bc9f982699f4a5b8cd6a7a68c1743635",
+      "bytes": 5482
+    },
+    {
+      "path": "weightcode/harness/snapshot.py",
+      "git_sha": "c005e14ddf2d31687ffec7b820e5bdf94e77b921",
+      "bytes": 7560
+    },
+    {
+      "path": "weightcode/harness/stream.py",
+      "git_sha": "c5ce7362655d969423a1e45ae1ddc7ca5cebfc99",
+      "bytes": 8546
+    },
+    {
+      "path": "weightcode/harness/t04.py",
+      "git_sha": "47b11900de5709d49914f0288edee04e452e3aa5",
+      "bytes": 9070
+    },
+    {
+      "path": "weightcode/harness/tools.py",
+      "git_sha": "bec5bf1ea5a7f4dd744a834f8c07ead5434fd161",
+      "bytes": 68807
+    },
+    {
+      "path": "weightcode/harness/transfer.py",
+      "git_sha": "76d6e3cb88858ad7dd9585196b796b6124a6fff3",
+      "bytes": 19573
+    },
+    {
+      "path": "weightcode/harness/trial.py",
+      "git_sha": "9b692c3788cf74750da0fd1780c1665cca63240c",
+      "bytes": 66183
+    },
+    {
+      "path": "weightcode/models/__init__.py",
+      "git_sha": "e97a39f6e6ffd2b4a81a9a880d6e096a8bb1556e",
+      "bytes": 118
+    },
+    {
+      "path": "weightcode/models/arch.py",
+      "git_sha": "8e06dd34c46bcee43e6375555500a54209379e24",
+      "bytes": 8326
+    },
+    {
+      "path": "weightcode/models/calibration.py",
+      "git_sha": "3af19f4458acaf9c02355584465230cb4987f572",
+      "bytes": 11626
+    },
+    {
+      "path": "weightcode/models/cct_autoaug.py",
+      "git_sha": "1b1ed7360ce4ba3fee8180ad00f86994a8093133",
+      "bytes": 8229
+    },
+    {
+      "path": "weightcode/models/e10_export.py",
+      "git_sha": "20771d45321dfecab15f6c466976fee49c482938",
+      "bytes": 11632
+    },
+    {
+      "path": "weightcode/models/e11_export.py",
+      "git_sha": "3696aec09ce7d0605cbf6083465c97ca373b1e67",
+      "bytes": 11836
+    },
+    {
+      "path": "weightcode/models/e12_export.py",
+      "git_sha": "801bdeb5717882dc61f0512871fe65bceed844ad",
+      "bytes": 12097
+    },
+    {
+      "path": "weightcode/models/e14_export.py",
+      "git_sha": "ad10d896e2bb133cf80ade27d58c3b5ef4d80ea3",
+      "bytes": 14199
+    },
+    {
+      "path": "weightcode/models/e14_policy.py",
+      "git_sha": "042d3963186b8cf028a88df0cd778ea6c6d14248",
+      "bytes": 21247
+    },
+    {
+      "path": "weightcode/models/export.py",
+      "git_sha": "75f1d6a05df9151681530469b5385e16e2f8f2af",
+      "bytes": 11473
+    },
+    {
+      "path": "weightcode/models/forward_gen.py",
+      "git_sha": "e275cea7db3cc69d16088a006979259ec29c31a1",
+      "bytes": 17397
+    },
+    {
+      "path": "weightcode/models/fscil_export.py",
+      "git_sha": "449f8eb6967dfe6cb3630338dcfbc78c5a12a835",
+      "bytes": 29604
+    },
+    {
+      "path": "weightcode/models/gcn.py",
+      "git_sha": "729d938d90c85f1403eb6c7158ee9f1262bc1790",
+      "bytes": 13266
+    },
+    {
+      "path": "weightcode/models/gcn_export.py",
+      "git_sha": "299895c518e108da68002de3d3de0e00963770e8",
+      "bytes": 24405
+    },
+    {
+      "path": "weightcode/models/importer.py",
+      "git_sha": "d12d3f9968d339b1ddb2e04122c53611716e4a6d",
+      "bytes": 16950
+    },
+    {
+      "path": "weightcode/models/parity.py",
+      "git_sha": "1a503e8c74a1415f0c20c7626aac3638696d0826",
+      "bytes": 3246
+    },
+    {
+      "path": "weightcode/models/resnet18native.py",
+      "git_sha": "043f1484b7aa81a36de9f67e0733c2918e4c9615",
+      "bytes": 16582
+    },
+    {
+      "path": "weightcode/models/resnet18up.py",
+      "git_sha": "2f47e13f893e63d0e4ad752796d2b7829d0a6ec2",
+      "bytes": 29840
+    },
+    {
+      "path": "weightcode/models/resnet20.py",
+      "git_sha": "467688898b3d139ed9dd46141b3ae01570385c56",
+      "bytes": 24017
+    },
+    {
+      "path": "weightcode/models/resnet20a.py",
+      "git_sha": "1e720476f62d0c5e3ae9119877ccb29f674f9ff9",
+      "bytes": 20861
+    },
+    {
+      "path": "weightcode/models/runinfo.py",
+      "git_sha": "e31e34e1625910185e118ef17e461cb67aaed0d8",
+      "bytes": 3336
+    },
+    {
+      "path": "weightcode/models/scan_export.py",
+      "git_sha": "9467c5c1a232471a3dd782666ca3a629b025fb13",
+      "bytes": 14788
+    },
+    {
+      "path": "weightcode/models/seq_export.py",
+      "git_sha": "deae20712de65b80e9da6d85d06f0ad8c2d40197",
+      "bytes": 16710
+    },
+    {
+      "path": "weightcode/models/spec.py",
+      "git_sha": "293f3597882c07363f00b1f05a91e1aacc3823b3",
+      "bytes": 6095
+    },
+    {
+      "path": "weightcode/models/templates/forward_e14_policy.py.tmpl",
+      "git_sha": "9ac8fb9cb8444c7c3c916b367259ccbe9ecb84f5",
+      "bytes": 7253
+    },
+    {
+      "path": "weightcode/models/templates/forward_gcn.py.tmpl",
+      "git_sha": "3894fc77dedfc6177d87be7f8e294a762ff430f4",
+      "bytes": 6705
+    },
+    {
+      "path": "weightcode/models/templates/forward_numpy.py.tmpl",
+      "git_sha": "e2b75344ccdee2ae5240ee27de440983bcd47c82",
+      "bytes": 6465
+    },
+    {
+      "path": "weightcode/models/templates/forward_resnet18native.py.tmpl",
+      "git_sha": "c618cfb1e9e8c2c7499a0eb693dc3c62eb8db13f",
+      "bytes": 9568
+    },
+    {
+      "path": "weightcode/models/templates/forward_resnet18native_u8.py.tmpl",
+      "git_sha": "ad85a4fb6887fef7d90cd105f0fdef0432140bcc",
+      "bytes": 9826
+    },
+    {
+      "path": "weightcode/models/templates/forward_resnet18up.py.tmpl",
+      "git_sha": "b55325941e1e17bba338c92cfe4d5711f5c36ecd",
+      "bytes": 10731
+    },
+    {
+      "path": "weightcode/models/templates/forward_resnet20.py.tmpl",
+      "git_sha": "f282af07b959443cb4cc170a847859c99dafb4f1",
+      "bytes": 8503
+    },
+    {
+      "path": "weightcode/models/templates/forward_resnet20a.py.tmpl",
+      "git_sha": "8fcf7abe1ebc85a4d7c98dae504c0c213c81b90a",
+      "bytes": 8072
+    },
+    {
+      "path": "weightcode/models/templates/forward_seq.py.tmpl",
+      "git_sha": "b3a5ed724bcebe466777671e2cdddfd3349fe958",
+      "bytes": 5972
+    },
+    {
+      "path": "weightcode/models/templates/forward_vit_synth.py.tmpl",
+      "git_sha": "606bffd5d58e1f1e97a095b7e9a42955c308cd66",
+      "bytes": 9606
+    },
+    {
+      "path": "weightcode/models/templates/forward_vitlite.py.tmpl",
+      "git_sha": "4462a127e6f8f4fda8f0ba89bbb1b48c20adf3a8",
+      "bytes": 9376
+    },
+    {
+      "path": "weightcode/models/train.py",
+      "git_sha": "d2704b328947f3b302262c20819ebc0d4336f751",
+      "bytes": 8741
+    },
+    {
+      "path": "weightcode/models/train_scan.py",
+      "git_sha": "cd9b641138f1538ed54865644b16e066b7c2be6b",
+      "bytes": 9360
+    },
+    {
+      "path": "weightcode/models/train_seq.py",
+      "git_sha": "a67ed43ecdc0f3fd5719577ab3addf49bf572aff",
+      "bytes": 7950
+    },
+    {
+      "path": "weightcode/models/transformer.py",
+      "git_sha": "058e42d1100bb67e9ddc0c444a80dd92428e5cb8",
+      "bytes": 13902
+    },
+    {
+      "path": "weightcode/models/vit_synth.py",
+      "git_sha": "596bbc9e8b3fa73e7455ee2990e79857c467699d",
+      "bytes": 33056
+    },
+    {
+      "path": "weightcode/models/vitlite.py",
+      "git_sha": "c5084fa8830637c467668f68a757a44f10d6e3f3",
+      "bytes": 29478
+    },
+    {
+      "path": "weightcode/patch/__init__.py",
+      "git_sha": "4e22450484067cb9b72003c0ca12113220950418",
+      "bytes": 1275
+    },
+    {
+      "path": "weightcode/patch/describe.py",
+      "git_sha": "f2d18f90c7b4a6b4aac80c95d8a4d38e2fb68390",
+      "bytes": 7698
+    },
+    {
+      "path": "weightcode/patch/errors.py",
+      "git_sha": "57a71bdabc12bcd4c1160baa82922bcc588aea0f",
+      "bytes": 2143
+    },
+    {
+      "path": "weightcode/patch/executor.py",
+      "git_sha": "b21d2538af3d1c8851c93d007469b17221f06721",
+      "bytes": 11501
+    },
+    {
+      "path": "weightcode/patch/files.py",
+      "git_sha": "baafc39540c58bb90f32e8445da52ac3ddb7e6e2",
+      "bytes": 10449
+    },
+    {
+      "path": "weightcode/patch/limits.py",
+      "git_sha": "c11f7a88a6c7b1703777af2d250d256a1e95fcad",
+      "bytes": 8837
+    },
+    {
+      "path": "weightcode/patch/ops.py",
+      "git_sha": "dd3346de490ed364971c25865af30ebcf64a80f9",
+      "bytes": 36865
+    },
+    {
+      "path": "weightcode/sandbox/__init__.py",
+      "git_sha": "79a73d6928df48beeebccd74ac6fc5d7fcc28dd6",
+      "bytes": 1327
+    },
+    {
+      "path": "weightcode/sandbox/host.py",
+      "git_sha": "f731ad048719a79f2a2fd42dbd63be976283acc3",
+      "bytes": 47970
+    },
+    {
+      "path": "weightcode/sandbox/kernel.py",
+      "git_sha": "7b4f6e4bb81f3e67cb3af102c499f0a6c6db0a1f",
+      "bytes": 8453
+    },
+    {
+      "path": "weightcode/sandbox/program.py",
+      "git_sha": "dfdb142a6a5424d62e49627f688779be5ca9500c",
+      "bytes": 13265
+    },
+    {
+      "path": "weightcode/sandbox/program_driver.py",
+      "git_sha": "3a204c68266a20fad97351c2d517b0a2c9c2ff39",
+      "bytes": 9711
+    },
+    {
+      "path": "weightcode/sandbox/selftest.py",
+      "git_sha": "38b306e9a2d11fc723f4d67d40ed3321d6b73052",
+      "bytes": 22355
+    },
+    {
+      "path": "weightcode/sandbox/unisolated_launcher.py",
+      "git_sha": "a70c6c0cf563eea67bebfe950e310d5851b7aa58",
+      "bytes": 1640
+    }
+  ],
+  "read_program": {
+    "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+    "bytes": 6851
+  },
+  "protocol_sha256": "137da8a20dba63e499d954925a366b6cc543a776a84cab2483c9671f04fc75b1"
+}

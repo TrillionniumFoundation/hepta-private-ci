@@ -1,0 +1,42 @@
+{
+  "all_worker_exit_codes_zero": true,
+  "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+  "python": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+  "schema": "hepta-pft-cloud-pair-v1",
+  "scope": "Frozen mathematical qualification on CPU. No LLM training, full-parameter recovery, speedup, or production adoption is claimed.",
+  "source_sha256": "552c5d043fe1c1660a6b400e0b6ee3e6293b72200e437ba956bd5d7bc25fdaab",
+  "tasks": [
+    {
+      "returncode": 0,
+      "task": "affine",
+      "timed_out": false,
+      "wall_ns_including_child": 8615709452,
+      "worker_sha256": "fe2bc78fbee4834c350a898383aff0b5d96764e921e252ac3db632b1125d7372"
+    },
+    {
+      "returncode": 0,
+      "task": "reward",
+      "timed_out": false,
+      "wall_ns_including_child": 4199390380,
+      "worker_sha256": "ad6bc287faff0b8211118c6ff5913bff8b91c49ce274beee82d5ce87e7c969a4"
+    }
+  ],
+  "versions": {
+    "mpmath": "1.3.0",
+    "numpy": "2.4.6",
+    "scipy": "1.16.3"
+  },
+  "wall_ns_including_workers": 8645620218,
+  "worker_source_manifest": {
+    "affine": {
+      "bytes": 37153,
+      "original_file": "affine_cloud_task.py",
+      "sha256": "fe2bc78fbee4834c350a898383aff0b5d96764e921e252ac3db632b1125d7372"
+    },
+    "reward": {
+      "bytes": 35213,
+      "original_file": "reward_cloud_task.py",
+      "sha256": "ad6bc287faff0b8211118c6ff5913bff8b91c49ce274beee82d5ce87e7c969a4"
+    }
+  }
+}

@@ -1,0 +1,79 @@
+{
+  "schema": "hepta-pft-r1-artifact-verification-v1",
+  "verified": true,
+  "files": [
+    {
+      "path": "hepta-execution-manifest.json",
+      "bytes": 1174,
+      "sha256": "fab8faae8280db2c07681d9cd0cbb7c70e10cb6607a87fdad198459dbfa7096d"
+    },
+    {
+      "path": "candidate_r0.npz",
+      "bytes": 530456,
+      "sha256": "5884c2f8fbc9731678329ffc1a1260495dfb7cffc9c565fd478281dd051bb961"
+    },
+    {
+      "path": "candidate_r16.npz",
+      "bytes": 1019419,
+      "sha256": "068eb44443da2971bd7b733aa402a097be75ef7044c9d9db64b4af3f93335efe"
+    },
+    {
+      "path": "candidate_r4.npz",
+      "bytes": 971643,
+      "sha256": "7dd641138dccc17b111de46c2fa8142b5ce93937363c0e6653c205bdd968e092"
+    },
+    {
+      "path": "fresh_negative.npz",
+      "bytes": 236519,
+      "sha256": "298ba7f43d85b62b2878f62f140d9037442037631a764ec2dc6f4f0bd145d558"
+    },
+    {
+      "path": "fresh_training.npz",
+      "bytes": 862163,
+      "sha256": "7d4ea6b231b9a4e231609d6de5c98d31232913ea186f2c5d6d2860f729968b82"
+    },
+    {
+      "path": "results.json",
+      "bytes": 186583,
+      "sha256": "cf436a6768d6327909137b4fbe057e758f3499bb7c194cace1b6e3883c04efd9"
+    },
+    {
+      "path": "selection.json",
+      "bytes": 22857,
+      "sha256": "d0c4cec7ffabe9b287824fd7cd83c37756ff2aed2a568d428735f95f19f4cee7"
+    },
+    {
+      "path": "submitted_source.json",
+      "bytes": 1110,
+      "sha256": "fa9e3f4510a7b6e6b402bc6e975f4461a3332cb7292d6c312492eda7e89fed0a"
+    },
+    {
+      "path": "task.json",
+      "bytes": 17403,
+      "sha256": "a1104fd2fa118af1c457d97798077f72163ed327e5b8404ecab1f587da32c4a1"
+    },
+    {
+      "path": "logs/stdout.log",
+      "bytes": 9639,
+      "sha256": "86f055ebfdd8e189dac4b5931140d7d6b3b9cf9d40d8f829aa3f251bb8b0a140",
+      "complete": true
+    }
+  ],
+  "verified_file_count": 11,
+  "verified_total_bytes": 3858966,
+  "manifest_matches_collection_receipt": true,
+  "submitted_payload_matches_frozen_wrapper": true,
+  "selection_source_candidate_and_task_hashes_match": true,
+  "selection_precedes_test_log_events": true,
+  "provider_events_and_runtime_log_timestamps_monotonic": true,
+  "generation_rows_recounted": 72,
+  "generated_sequences_recounted": 1152,
+  "device": "cuda",
+  "gpu": "Tesla T4",
+  "observations": {
+    "prefixes": 6577,
+    "tokens": 119512,
+    "batches": 446
+  },
+  "qualification": "Hash/provenance and stored-sequence verification; no model rerun and no independent reexecution of unsaved full logit arrays."
+}

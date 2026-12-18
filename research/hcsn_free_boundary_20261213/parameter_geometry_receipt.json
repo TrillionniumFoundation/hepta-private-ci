@@ -1,0 +1,349 @@
+{
+  "status": "pass",
+  "checks": {
+    "finite_model_scaling": true,
+    "six_invariants_preserved": true,
+    "currency_fixed_x_derivative": true,
+    "time_fixed_x_derivative": true,
+    "two_normalized_ad_null_directions": true,
+    "fixed_asset_currency_chain": true,
+    "fixed_asset_time_null": true,
+    "fixed_asset_currency_is_not_null": true,
+    "fixed_asset_finite_currency_shift": true,
+    "common_scale_invisible_to_normalized_channels": true
+  },
+  "scope": "static contact parameter gauges in the existing box; no full-rank, dynamical-clock, novelty or speed claim",
+  "device": "cpu",
+  "dtype": "float64",
+  "cuda_tested": false,
+  "torch": "2.13.0+cpu",
+  "base": [
+    0.08,
+    0.02,
+    0.27,
+    6.390000000000001,
+    61.68,
+    0.23,
+    0.035,
+    1.0
+  ],
+  "x_grid": [
+    -0.1,
+    -0.09000000000000001,
+    -0.08,
+    -0.07,
+    -0.060000000000000005,
+    -0.05,
+    -0.04000000000000001,
+    -0.030000000000000006,
+    -0.020000000000000004,
+    -0.010000000000000004,
+    0.0,
+    0.009999999999999997,
+    0.019999999999999997,
+    0.03,
+    0.039999999999999994,
+    0.049999999999999996,
+    0.06,
+    0.06999999999999999,
+    0.08,
+    0.09,
+    0.09999999999999998,
+    0.10999999999999999,
+    0.11999999999999998,
+    0.12999999999999998,
+    0.13999999999999999,
+    0.15,
+    0.15999999999999998,
+    0.16999999999999998,
+    0.18,
+    0.18999999999999997,
+    0.19999999999999998,
+    0.21,
+    0.21999999999999997,
+    0.22999999999999998,
+    0.24,
+    0.25,
+    0.26,
+    0.26999999999999996,
+    0.27999999999999997,
+    0.29,
+    0.3
+  ],
+  "log_scales": [
+    -0.002,
+    -0.001,
+    0.001,
+    0.002
+  ],
+  "invariant_order": [
+    "r*m",
+    "delta*m",
+    "liquidity*m",
+    "sigma*sqrt(m)",
+    "tax",
+    "C*m/P"
+  ],
+  "base_invariants": [
+    0.08,
+    0.02,
+    0.035,
+    0.23,
+    0.27,
+    0.10359922178988328
+  ],
+  "finite_scalings": [
+    {
+      "kind": "currency",
+      "log_scale": -0.002,
+      "parameters": [
+        0.08,
+        0.02,
+        0.27,
+        6.377232771484259,
+        61.5567632778011,
+        0.23,
+        0.035,
+        1.0
+      ],
+      "invariant_error": 0.0,
+      "output_error": 5.395400693670434e-16,
+      "normalized_channel_max_abs_error": 5.551115123125783e-16,
+      "equity_aggregate_debt_error": 4.701523681773746e-16
+    },
+    {
+      "kind": "currency",
+      "log_scale": -0.001,
+      "parameters": [
+        0.08,
+        0.02,
+        0.27,
+        6.383613193935267,
+        61.61835082972257,
+        0.23,
+        0.035,
+        1.0
+      ],
+      "invariant_error": 1.2575025003466956e-17,
+      "output_error": 4.3994083713368736e-16,
+      "normalized_channel_max_abs_error": 4.440892098500626e-16,
+      "equity_aggregate_debt_error": 1.2909054567296694e-15
+    },
+    {
+      "kind": "currency",
+      "log_scale": 0.001,
+      "parameters": [
+        0.08,
+        0.02,
+        0.27,
+        6.396393196065267,
+        61.74171085028257,
+        0.23,
+        0.035,
+        1.0
+      ],
+      "invariant_error": 0.0,
+      "output_error": 3.237240416202261e-16,
+      "normalized_channel_max_abs_error": 3.3306690738754696e-16,
+      "equity_aggregate_debt_error": 9.115698412526588e-16
+    },
+    {
+      "kind": "currency",
+      "log_scale": 0.002,
+      "parameters": [
+        0.08,
+        0.02,
+        0.27,
+        6.402792788524263,
+        61.80348344228114,
+        0.23,
+        0.035,
+        1.0
+      ],
+      "invariant_error": 0.0,
+      "output_error": 3.299556278502655e-16,
+      "normalized_channel_max_abs_error": 3.3306690738754696e-16,
+      "equity_aggregate_debt_error": 6.710471500688221e-16
+    },
+    {
+      "kind": "time",
+      "log_scale": -0.002,
+      "parameters": [
+        0.08016016010672003,
+        0.020040040026680007,
+        0.27,
+        6.402792788524263,
+        61.68,
+        0.23023011503834293,
+        0.035070070046690015,
+        0.9980019986673331
+      ],
+      "invariant_error": 1.2849803525754125e-17,
+      "output_error": 8.798816742673747e-16,
+      "normalized_channel_max_abs_error": 8.881784197001252e-16,
+      "equity_aggregate_debt_error": 9.655228037300787e-16
+    },
+    {
+      "kind": "time",
+      "log_scale": -0.001,
+      "parameters": [
+        0.08008004001333667,
+        0.020020010003334168,
+        0.27,
+        6.396393196065267,
+        61.68,
+        0.23011502875479226,
+        0.0350350175058348,
+        0.999000499833375
+      ],
+      "invariant_error": 2.2565508630592612e-17,
+      "output_error": 8.798816742673747e-16,
+      "normalized_channel_max_abs_error": 8.881784197001252e-16,
+      "equity_aggregate_debt_error": 1.010531298106979e-15
+    },
+    {
+      "kind": "time",
+      "log_scale": 0.001,
+      "parameters": [
+        0.07992003998667001,
+        0.019980009996667502,
+        0.27,
+        6.383613193935267,
+        61.68,
+        0.22988502874520894,
+        0.03496501749416813,
+        1.0010005001667084
+      ],
+      "invariant_error": 2.2565508630592612e-17,
+      "output_error": 6.59911255700531e-16,
+      "normalized_channel_max_abs_error": 6.661338147750939e-16,
+      "equity_aggregate_debt_error": 7.2991054277963e-16
+    },
+    {
+      "kind": "time",
+      "log_scale": 0.002,
+      "parameters": [
+        0.07984015989338665,
+        0.019960039973346663,
+        0.27,
+        6.377232771484259,
+        61.68,
+        0.22977011496167626,
+        0.03493006995335666,
+        1.0020020013340003
+      ],
+      "invariant_error": 2.2565508630592612e-17,
+      "output_error": 5.499260464171092e-16,
+      "normalized_channel_max_abs_error": 5.551115123125783e-16,
+      "equity_aggregate_debt_error": 8.421094150891492e-16
+    }
+  ],
+  "currency_raw_tangent": [
+    0.0,
+    0.0,
+    0.0,
+    6.390000000000001,
+    61.68,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "time_raw_tangent": [
+    -0.08,
+    -0.02,
+    0.0,
+    -6.390000000000001,
+    0.0,
+    -0.115,
+    -0.035,
+    1.0
+  ],
+  "metrics": {
+    "currency_fixed_x_ad_error": 5.603156827405087e-16,
+    "time_fixed_x_ad_max_abs": 1.7763568394002505e-14,
+    "normalized_gauge_null_max_abs": 5.603156827405087e-16,
+    "fixed_asset_currency_chain_error": 3.6295432934912223e-16,
+    "fixed_asset_time_ad_max_abs": 1.7763568394002505e-14,
+    "fixed_asset_currency_channel_norm": 1.730897429020626,
+    "fixed_asset_currency_finite_errors": [
+      1.9959461780086113e-16,
+      3.267421866552309e-16,
+      2.413384788881945e-16,
+      1.5029521558315445e-16
+    ],
+    "common_scaled_asset_errors": [
+      1.9927933193368378e-16,
+      2.875652515113173e-16,
+      3.2667993529640894e-16,
+      3.2667993529640894e-16
+    ]
+  },
+  "jacobian_shape": [
+    82,
+    8
+  ],
+  "jacobian_coordinates": "log r, log delta, raw tax, log C, log P, log sigma, log liquidity, log m",
+  "singular_values": [
+    0.79590516937344,
+    0.2247703233153328,
+    0.010394994107770639,
+    0.0009879686177246285,
+    6.206322097757205e-05,
+    8.38257624495969e-06,
+    8.824607380634027e-16,
+    4.963510377833685e-16
+  ],
+  "ranks_at_relative_thresholds": {
+    "1e-06": 6,
+    "1e-08": 6,
+    "1e-10": 6
+  },
+  "first_over_sixth_singular_value": 94947.5610021448,
+  "rank_interpretation": "two exact independent gauges prove rank <= 6; sampled singular values do not prove full six-parameter identifiability",
+  "fixed_asset_margins": [
+    -0.025,
+    0.0,
+    0.075,
+    0.2
+  ],
+  "fixed_asset_currency_channel_derivatives": [
+    [
+      0.0,
+      0.8638924550193889
+    ],
+    [
+      0.0,
+      0.88576199663835
+    ],
+    [
+      -0.45894334120004715,
+      0.5294252401067842
+    ],
+    [
+      -0.9675424008647759,
+      0.1950975358554425
+    ]
+  ],
+  "fixed_asset_expected_minus_state_derivatives": [
+    [
+      -0.0,
+      0.8638924550193895
+    ],
+    [
+      -0.0,
+      0.8857619966383501
+    ],
+    [
+      -0.45894334120004704,
+      0.5294252401067847
+    ],
+    [
+      -0.9675424008647759,
+      0.19509753585544232
+    ]
+  ],
+  "sources": {
+    "research/hcsn_free_boundary_20261213/parameter_geometry.py": "b96c9988e2ec934353e97aac6c7a1faaf1fc1c7d14ca50d778e21c75d7f9cd93",
+    "tools/hcsn/native_contact_20261213/tensor_kernel.py": "46299907b5e98541b8763048ef8c10fcb6e50cbe32c8e4f6444c1ba9ddc3b8d3"
+  }
+}

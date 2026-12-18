@@ -116,13 +116,20 @@ async fn collect_output_until_exit(
 ) -> (Vec<u8>, i32) {
     let mut collected = Vec::new();
     let deadline = tokio::time::Instant::now() + tokio::time::Duration::from_millis(timeout_ms);
+    let mut output_open = true;
     tokio::pin!(exit_rx);
 
     loop {
         tokio::select! {
-            res = output_rx.recv() => {
-                if let Ok(chunk) = res {
-                    collected.extend_from_slice(&chunk);
+            res = output_rx.recv(), if output_open => {
+                match res {
+                    Ok(chunk) => collected.extend_from_slice(&chunk),
+                    Err(tokio::sync::broadcast::error::RecvError::Lagged(_)) => {}
+                    Err(tokio::sync::broadcast::error::RecvError::Closed) => {
+                        // Output EOF does not acknowledge process exit. Disable
+                        // this ready branch while retaining the original deadline.
+                        output_open = false;
+                    }
                 }
             }
             res = &mut exit_rx => {
@@ -149,6 +156,34 @@ async fn collect_output_until_exit(
             }
         }
     }
+}
+
+#[tokio::test]
+async fn output_collector_waits_for_exit_after_output_closes() -> anyhow::Result<()> {
+    let expected_output = b"__collector_output__".to_vec();
+    let (output_tx, output_rx) = tokio::sync::broadcast::channel(2);
+    output_tx.send(expected_output.clone())?;
+    drop(output_tx);
+    let (exit_tx, exit_rx) = tokio::sync::oneshot::channel();
+    let collected = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 5_000);
+    tokio::pin!(collected);
+
+    // Actually poll the collector after the output sender has closed, while
+    // the exit sender remains live. EOF must not become a fabricated exit.
+    let pending = std::future::poll_fn(|cx| {
+        std::task::Poll::Ready(std::future::Future::poll(collected.as_mut(), cx).is_pending())
+    })
+    .await;
+    assert!(
+        pending,
+        "closed output must still wait for the real exit signal"
+    );
+    exit_tx
+        .send(37)
+        .map_err(|_| anyhow::anyhow!("collector must retain the exit receiver"))?;
+    let observed = tokio::time::timeout(std::time::Duration::from_secs(2), collected).await?;
+    assert_eq!(observed, (expected_output, 37));
+    Ok(())
 }
 
 async fn wait_for_output_contains(
@@ -888,7 +923,14 @@ time.sleep(10)
         )
         .await?;
         let (session, mut output_rx, exit_rx) = combine_spawned_output(spawned);
-        let child_pid = wait_for_marker_pid(&mut output_rx, marker, /*timeout_ms*/ 2_000).await?;
+        let child_pid = wait_for_marker_pid(&mut output_rx, marker, /*timeout_ms*/ 2_000)
+            .await
+            .map_err(|error| {
+                error.context(format!(
+                    "PTY detached shutdown pid marker: {}",
+                    session.pty_io_diagnostic_snapshot(),
+                ))
+            })?;
         let writer = session.writer_sender();
         writer.send(vec![b'x'; 1024 * 1024]).await?;
         writer.send(b"pending".to_vec()).await?;
@@ -899,7 +941,13 @@ time.sleep(10)
             "__codex_input_ready__",
             /*timeout_ms*/ 2_000,
         )
-        .await?;
+        .await
+        .map_err(|error| {
+            error.context(format!(
+                "PTY detached shutdown input ready: {}",
+                session.pty_io_diagnostic_snapshot(),
+            ))
+        })?;
         assert_eq!(writer.capacity(), writer.max_capacity() - 1);
         drop(writer);
         let session = match shutdown {
@@ -1078,7 +1126,7 @@ async fn pty_dropped_output_receiver_keeps_draining_child() -> anyhow::Result<()
         "import signal, sys\nsignal.alarm(10)\nsys.stdout.buffer.write(b'x' * (4 * 1024 * 1024))";
     for inherited_fds in [&[][..], &[preserved_fd.as_raw_fd()][..]] {
         let SpawnedProcess {
-            session: _session,
+            session,
             stdout_rx,
             exit_rx,
             ..
@@ -1095,8 +1143,20 @@ async fn pty_dropped_output_receiver_keeps_draining_child() -> anyhow::Result<()
         drop(stdout_rx);
         // Leave room for the child's ten-second alarm to produce a failing
         // exit status if its large write stops draining.
-        let code = tokio::time::timeout(std::time::Duration::from_secs(12), exit_rx).await??;
-        assert_eq!(code, 0, "child should finish even when output is discarded");
+        let code = tokio::time::timeout(std::time::Duration::from_secs(12), exit_rx)
+            .await
+            .map_err(|error| {
+                anyhow::Error::new(error).context(format!(
+                    "PTY dropped receiver: {}",
+                    session.pty_io_diagnostic_snapshot(),
+                ))
+            })??;
+        assert_eq!(
+            code,
+            0,
+            "child should finish even when output is discarded; {}",
+            session.pty_io_diagnostic_snapshot(),
+        );
     }
     Ok(())
 }
@@ -1144,7 +1204,9 @@ print('__complete__', flush=True)
     let (output, code) = collect_output_until_exit(output_rx, exit_rx, /*timeout_ms*/ 12_000).await;
     assert_eq!(
         (code, String::from_utf8_lossy(&output).trim()),
-        (0, "__complete__")
+        (0, "__complete__"),
+        "PTY close stdin: {}",
+        session.pty_io_diagnostic_snapshot(),
     );
     Ok(())
 }
@@ -1394,7 +1456,14 @@ async fn pty_preserving_inherited_fds_keeps_python_repl_running() -> anyhow::Res
     let newline = "\n";
     // A literal sent through the PTY can be echoed before Python evaluates
     // it. Wait for output from the interpreter's startup command instead.
-    wait_for_python_repl_ready(&mut output_rx, /*timeout_ms*/ 5_000, ready_marker).await?;
+    wait_for_python_repl_ready(&mut output_rx, /*timeout_ms*/ 5_000, ready_marker)
+        .await
+        .map_err(|error| {
+            error.context(format!(
+                "PTY preserved-fd REPL readiness: {}",
+                session.pty_io_diagnostic_snapshot(),
+            ))
+        })?;
     let marker = "__codex_preserved_py_pid:";
     writer
         .send(

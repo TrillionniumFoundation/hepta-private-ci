@@ -1,34 +1,72 @@
-//! Named non-test learning/self-iteration producer for governed plasticity.
+//! Internal lifetime holder for Agentd's governed plasticity runtime.
 //!
-//! This adapter is intentionally internal to Agentd. It owns no mutable writer,
-//! trust root, owner-evidence store or authority. AgentdState retains it as the
-//! only product-side producer façade; the long-lived runtime owner still
-//! re-resolves current owner frontiers, revalidates independent
-//! Generator/Observer/Evaluator evidence and withholds success until the
-//! rollback-domain anchor commit succeeds.
-
+//! Production keeps the bounded runtime handle alive with AgentdState. Explicit
+//! self-iteration and ordinary parameter/topology qualification submissions use
+//! this same holder. The public runtime handle remains the production submission
+//! API; no current production caller submits through AgentdState. No automatic learning scheduler
+//! is installed here. This holder owns no writer, trust root or authority. The
+//! long-lived runtime owner still revalidates current frontiers and independent
+//! evidence before acknowledging the rollback-domain anchor commit.
+#[cfg(test)]
 use codex_hepta_intelligence::ParameterPlasticityProductReceiptV1;
+#[cfg(test)]
 use codex_hepta_intelligence::ParameterPlasticityProductRequestV1;
+#[cfg(test)]
 use codex_hepta_intelligence::TopologyPlasticityProductReceiptV1;
+#[cfg(test)]
 use codex_hepta_intelligence::TopologyPlasticityProductRequestV1;
 
+#[cfg(test)]
 use crate::PlasticityRuntimeCallErrorV1;
 use crate::PlasticityRuntimeHandleV1;
 
-/// Product-side learning producer bound to one Agentd generation.
+/// Bounded runtime lifetime holder bound to one Agentd generation.
 ///
 /// It contains only the bounded runtime handle and cannot access proposal
 /// writers, anchor stores, trust roots or authoritative owner stores.
 #[derive(Clone)]
 pub(crate) struct AgentdLearningPlasticityProducerV1 {
+    #[cfg(test)]
     handle: PlasticityRuntimeHandleV1,
+    #[cfg(not(test))]
+    _keepalive: PlasticityRuntimeHandleV1,
 }
 
 impl AgentdLearningPlasticityProducerV1 {
     pub(crate) fn new(handle: PlasticityRuntimeHandleV1) -> Self {
-        Self { handle }
+        Self {
+            #[cfg(test)]
+            handle,
+            #[cfg(not(test))]
+            _keepalive: handle,
+        }
     }
 
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_parameter(
+        &self,
+        submission: crate::SelfIterationParameterSubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationParameterReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_parameter(submission, now, cancellation)
+            .await
+    }
+
+    #[cfg(test)]
+    pub(crate) async fn submit_self_iteration_topology(
+        &self,
+        submission: crate::SelfIterationTopologySubmissionV1,
+        now: u64,
+        cancellation: tokio_util::sync::CancellationToken,
+    ) -> Result<crate::SelfIterationTopologyReceiptV1, PlasticityRuntimeCallErrorV1> {
+        self.handle
+            .propose_self_iteration_topology(submission, now, cancellation)
+            .await
+    }
+
+    #[cfg(test)]
     pub(crate) async fn submit_parameter(
         &self,
         request: ParameterPlasticityProductRequestV1,
@@ -37,6 +75,7 @@ impl AgentdLearningPlasticityProducerV1 {
         self.handle.propose_parameter(request, now).await
     }
 
+    #[cfg(test)]
     pub(crate) async fn submit_topology(
         &self,
         request: TopologyPlasticityProductRequestV1,

@@ -1,0 +1,497 @@
+{
+  "chain": {
+    "delta": {
+      "added": 16,
+      "added_commit": 18,
+      "current": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "moved": 2,
+      "old": "59bd6ae4223caff6695dc9cf2ee2cdcdc6df5e88",
+      "removed": 0
+    },
+    "interface": {
+      "checker": {
+        "blobs": 1,
+        "heads": 207,
+        "main": "4b7818c7b95e4c12f396ad5e7ee8621b8c1b8955",
+        "pair": {
+          "checker": 207,
+          "consensus": 207,
+          "hia": 14,
+          "ledger": 22,
+          "lock": 207,
+          "tests": 7
+        },
+        "path": "formal/pon-nakamoto-v1/joint_production_tail_v1.py"
+      },
+      "consensus": {
+        "blobs": 1,
+        "heads": 208,
+        "main": "2213a39b14c03d9476c35b80a30fcb8414d459f0",
+        "pair": {
+          "checker": 207,
+          "consensus": 208,
+          "hia": 14,
+          "ledger": 22,
+          "lock": 208,
+          "tests": 7
+        },
+        "path": "trillionnium/crates/trnm-pon-node/src/consensus.rs"
+      },
+      "hia": {
+        "blobs": 1,
+        "heads": 14,
+        "main": null,
+        "pair": {
+          "checker": 14,
+          "consensus": 14,
+          "hia": 14,
+          "ledger": 0,
+          "lock": 14,
+          "tests": 0
+        },
+        "path": "hia/platform/worker_ingress_flush_update/qualify.py"
+      },
+      "ledger": {
+        "blobs": 2,
+        "heads": 22,
+        "main": null,
+        "pair": {
+          "checker": 22,
+          "consensus": 22,
+          "hia": 0,
+          "ledger": 22,
+          "lock": 22,
+          "tests": 7
+        },
+        "path": "scripts/dev_clustered_usefulness.py"
+      },
+      "lock": {
+        "blobs": 13,
+        "heads": 208,
+        "main": "19530b3bce6b679ae87cb5b92b0578faf781c0b3",
+        "pair": {
+          "checker": 207,
+          "consensus": 208,
+          "hia": 14,
+          "ledger": 22,
+          "lock": 208,
+          "tests": 7
+        },
+        "path": "trillionnium/Cargo.lock"
+      },
+      "tests": {
+        "blobs": 1,
+        "heads": 7,
+        "main": null,
+        "pair": {
+          "checker": 7,
+          "consensus": 7,
+          "hia": 0,
+          "ledger": 7,
+          "lock": 7,
+          "tests": 7
+        },
+        "path": "scripts/test_dev_clustered_usefulness_v2.py"
+      }
+    }
+  },
+  "hepta": {
+    "delta": {
+      "added": 52,
+      "added_commit": 95,
+      "added_lines": 13861,
+      "current": "7f467abbd6d64bf4c939010d2f0863499f3fd09c",
+      "deleted_lines": 570,
+      "moved": 44,
+      "old": "98a3f57d140d50f3c5d6f75b666c196f5c54443a",
+      "paths": 86,
+      "removed": 1001
+    },
+    "interface": {
+      "cell": {
+        "blobs": 7,
+        "heads": 2564,
+        "main": "2ed26e46ec0628a227982d1a57d6879074138361",
+        "pair": {
+          "cell": 2564,
+          "coordinator": 2078,
+          "encoder": 853,
+          "head": 853,
+          "hia": 3,
+          "language": 540,
+          "memory": 501,
+          "population": 985,
+          "program": 108,
+          "roles": 29,
+          "rollout": 367,
+          "route": 193,
+          "split": 853,
+          "split_projection": 72,
+          "state_split": 75,
+          "terminal": 1
+        },
+        "path": "codex-rs/hepta-neuron/src/cell.rs"
+      },
+      "coordinator": {
+        "blobs": 13,
+        "heads": 2079,
+        "main": "6c8d0a6970c1fc17a95b8392f41988db108339e4",
+        "pair": {
+          "cell": 2078,
+          "coordinator": 2079,
+          "encoder": 368,
+          "head": 368,
+          "hia": 0,
+          "language": 540,
+          "memory": 356,
+          "population": 877,
+          "program": 0,
+          "roles": 28,
+          "rollout": 365,
+          "route": 48,
+          "split": 368,
+          "split_projection": 48,
+          "state_split": 51,
+          "terminal": 0
+        },
+        "path": "codex-rs/hepta-learning-artifacts/src/learning_iteration.rs"
+      },
+      "encoder": {
+        "blobs": 15,
+        "heads": 1108,
+        "main": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+        "pair": {
+          "cell": 853,
+          "coordinator": 368,
+          "encoder": 1108,
+          "head": 1108,
+          "hia": 3,
+          "language": 0,
+          "memory": 651,
+          "population": 413,
+          "program": 108,
+          "roles": 5,
+          "rollout": 368,
+          "route": 199,
+          "split": 915,
+          "split_projection": 72,
+          "state_split": 75,
+          "terminal": 1
+        },
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs"
+      },
+      "head": {
+        "blobs": 4,
+        "heads": 1108,
+        "main": "43e2259fd71a000c953cad69b85f024e506de1e3",
+        "pair": {
+          "cell": 853,
+          "coordinator": 368,
+          "encoder": 1108,
+          "head": 1108,
+          "hia": 3,
+          "language": 0,
+          "memory": 651,
+          "population": 413,
+          "program": 108,
+          "roles": 5,
+          "rollout": 368,
+          "route": 199,
+          "split": 915,
+          "split_projection": 72,
+          "state_split": 75,
+          "terminal": 1
+        },
+        "path": "codex-rs/hepta-neuron/src/cell_head.rs"
+      },
+      "hia": {
+        "blobs": 1,
+        "heads": 3,
+        "main": null,
+        "pair": {
+          "cell": 3,
+          "coordinator": 0,
+          "encoder": 3,
+          "head": 3,
+          "hia": 3,
+          "language": 0,
+          "memory": 3,
+          "population": 0,
+          "program": 0,
+          "roles": 0,
+          "rollout": 0,
+          "route": 3,
+          "split": 3,
+          "split_projection": 0,
+          "state_split": 0,
+          "terminal": 0
+        },
+        "path": "research/cell-r10/hia/input/hia_sources.zip"
+      },
+      "language": {
+        "blobs": 3,
+        "heads": 540,
+        "main": null,
+        "pair": {
+          "cell": 540,
+          "coordinator": 540,
+          "encoder": 0,
+          "head": 0,
+          "hia": 0,
+          "language": 540,
+          "memory": 0,
+          "population": 540,
+          "program": 0,
+          "roles": 0,
+          "rollout": 0,
+          "route": 0,
+          "split": 0,
+          "split_projection": 0,
+          "state_split": 0,
+          "terminal": 0
+        },
+        "path": "scripts/hepta_cells/hia_component.py"
+      },
+      "memory": {
+        "blobs": 6,
+        "heads": 658,
+        "main": "a9b29febd6f1b240d2d3d0403f2016016bddf40e",
+        "pair": {
+          "cell": 501,
+          "coordinator": 356,
+          "encoder": 651,
+          "head": 651,
+          "hia": 3,
+          "language": 0,
+          "memory": 658,
+          "population": 305,
+          "program": 0,
+          "roles": 4,
+          "rollout": 355,
+          "route": 196,
+          "split": 504,
+          "split_projection": 72,
+          "state_split": 75,
+          "terminal": 1
+        },
+        "path": "codex-rs/hepta-memory-retrieval/src/memory_cell.rs"
+      },
+      "population": {
+        "blobs": 3,
+        "heads": 985,
+        "main": null,
+        "pair": {
+          "cell": 985,
+          "coordinator": 877,
+          "encoder": 413,
+          "head": 413,
+          "hia": 0,
+          "language": 540,
+          "memory": 305,
+          "population": 985,
+          "program": 108,
+          "roles": 3,
+          "rollout": 305,
+          "route": 0,
+          "split": 413,
+          "split_projection": 0,
+          "state_split": 0,
+          "terminal": 0
+        },
+        "path": "scripts/hepta_cells/population.py"
+      },
+      "program": {
+        "blobs": 2,
+        "heads": 108,
+        "main": null,
+        "pair": {
+          "cell": 108,
+          "coordinator": 0,
+          "encoder": 108,
+          "head": 108,
+          "hia": 0,
+          "language": 0,
+          "memory": 0,
+          "population": 108,
+          "program": 108,
+          "roles": 0,
+          "rollout": 0,
+          "route": 0,
+          "split": 108,
+          "split_projection": 0,
+          "state_split": 0,
+          "terminal": 0
+        },
+        "path": "scripts/hepta_cells/improvement_program.py"
+      },
+      "roles": {
+        "blobs": 1,
+        "heads": 30,
+        "main": null,
+        "pair": {
+          "cell": 29,
+          "coordinator": 28,
+          "encoder": 5,
+          "head": 5,
+          "hia": 0,
+          "language": 0,
+          "memory": 4,
+          "population": 3,
+          "program": 0,
+          "roles": 30,
+          "rollout": 5,
+          "route": 2,
+          "split": 5,
+          "split_projection": 0,
+          "state_split": 0,
+          "terminal": 0
+        },
+        "path": "codex-rs/hepta-neuron/src/cell_roles.rs"
+      },
+      "rollout": {
+        "blobs": 2,
+        "heads": 850,
+        "main": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+        "pair": {
+          "cell": 367,
+          "coordinator": 365,
+          "encoder": 368,
+          "head": 368,
+          "hia": 0,
+          "language": 0,
+          "memory": 355,
+          "population": 305,
+          "program": 0,
+          "roles": 5,
+          "rollout": 850,
+          "route": 51,
+          "split": 368,
+          "split_projection": 49,
+          "state_split": 49,
+          "terminal": 0
+        },
+        "path": "codex-rs/hepta-ndu/src/generation_rollout.rs"
+      },
+      "route": {
+        "blobs": 1,
+        "heads": 199,
+        "main": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+        "pair": {
+          "cell": 193,
+          "coordinator": 48,
+          "encoder": 199,
+          "head": 199,
+          "hia": 3,
+          "language": 0,
+          "memory": 196,
+          "population": 0,
+          "program": 0,
+          "roles": 2,
+          "rollout": 51,
+          "route": 199,
+          "split": 199,
+          "split_projection": 72,
+          "state_split": 72,
+          "terminal": 1
+        },
+        "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs"
+      },
+      "split": {
+        "blobs": 3,
+        "heads": 915,
+        "main": "60e66fe5b1ecbbd8e2b63f137fa645f56c17771f",
+        "pair": {
+          "cell": 853,
+          "coordinator": 368,
+          "encoder": 915,
+          "head": 915,
+          "hia": 3,
+          "language": 0,
+          "memory": 504,
+          "population": 413,
+          "program": 108,
+          "roles": 5,
+          "rollout": 368,
+          "route": 199,
+          "split": 915,
+          "split_projection": 72,
+          "state_split": 75,
+          "terminal": 1
+        },
+        "path": "codex-rs/hepta-agentd/src/cell_split_owner.rs"
+      },
+      "split_projection": {
+        "blobs": 1,
+        "heads": 72,
+        "main": "e4485b9a76dc18b00cf79de3624c062bae9bc33e",
+        "pair": {
+          "cell": 72,
+          "coordinator": 48,
+          "encoder": 72,
+          "head": 72,
+          "hia": 0,
+          "language": 0,
+          "memory": 72,
+          "population": 0,
+          "program": 0,
+          "roles": 0,
+          "rollout": 49,
+          "route": 72,
+          "split": 72,
+          "split_projection": 72,
+          "state_split": 72,
+          "terminal": 0
+        },
+        "path": "codex-rs/hepta-plasticity/src/cell_split_topology.rs"
+      },
+      "state_split": {
+        "blobs": 3,
+        "heads": 479,
+        "main": "8bb63c98841c35f1c387c7a96cfca5c1280f87bc",
+        "pair": {
+          "cell": 75,
+          "coordinator": 51,
+          "encoder": 75,
+          "head": 75,
+          "hia": 0,
+          "language": 0,
+          "memory": 75,
+          "population": 0,
+          "program": 0,
+          "roles": 0,
+          "rollout": 49,
+          "route": 72,
+          "split": 75,
+          "split_projection": 72,
+          "state_split": 479,
+          "terminal": 0
+        },
+        "path": "codex-rs/hepta-neuron/src/cell_split.rs"
+      },
+      "terminal": {
+        "blobs": 1,
+        "heads": 1,
+        "main": null,
+        "pair": {
+          "cell": 1,
+          "coordinator": 0,
+          "encoder": 1,
+          "head": 1,
+          "hia": 0,
+          "language": 0,
+          "memory": 1,
+          "population": 0,
+          "program": 0,
+          "roles": 0,
+          "rollout": 0,
+          "route": 1,
+          "split": 1,
+          "split_projection": 0,
+          "state_split": 0,
+          "terminal": 1
+        },
+        "path": "qualification/decentralized-cell-learning-r17-20261214/native/native_blocks.rs"
+      }
+    }
+  }
+}

@@ -16,6 +16,11 @@ ordered and checksum-bound:
 9. `0009_authbus_replay.sql`
 10. `0010_authbus_outbox.sql`
 11. `0011_qualification_evidence.sql`
+12. `0012_authbus_recovery.sql`
+13. `0018_authbus_time_floor.sql`
+14. `0019_seed_authbus_time_floor.sql`
+
+Versions `0013` through `0017` are not members of this lineage.
 
 Unknown, missing, incomplete, failed or checksum-mismatched migration rows cause
 store open to **fail closed**. They are never treated as an empty, current or
@@ -42,6 +47,18 @@ manifest checks, canonical qualification-row reconstruction/digest verification,
 lineage validation, provider projections/effect validation and foreign-key
 checks. `open_existing_read_only` requires an existing complete lineage and
 never creates or migrates it.
+
+Migration `0012` records the AuthBus replay checkpoint, pending successor
+publication and retired issuer epochs. The schema is part of the same exact
+migration and integrity checks; its existence does not supply an independently
+retained external witness.
+
+Migration `0018` creates the singleton AuthBus time floor and rejects changes
+to its identity, backward or non-advancing time updates, non-successor revisions,
+and deletion. Migration `0019` seeds only the untouched initial floor from
+retained outbox, checkpoint and retired-epoch observations. Delivery deadlines
+and signed expirations are excluded. These local records do not supply an
+independent anti-rollback oracle.
 
 ## Concurrency
 

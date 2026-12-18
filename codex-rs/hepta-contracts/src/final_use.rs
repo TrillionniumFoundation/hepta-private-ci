@@ -541,6 +541,16 @@ impl FinalUseAuthority {
         Ok(state.head.clone())
     }
 
+    /// Read-only identity of the complete current revocation head.
+    /// This does not claim a grant, advance the frontier, or authorize an effect.
+    pub fn revocation_head_sha256(&self) -> Result<[u8; 32], FinalUseError> {
+        let head = self.revocation_head()?;
+        let head_bytes = serde_json::to_vec(&head).map_err(|_| FinalUseError::InvalidTrust)?;
+        let mut head_witness = b"hepta.kernel.authority.revocation-head.v1\0".to_vec();
+        head_witness.extend_from_slice(&head_bytes);
+        Ok(Sha256::digest(&head_witness).into())
+    }
+
     /// Called only by the trusted host, not from a provider response or grant.
     /// Revocations are monotonic within an epoch and are never silently dropped.
     pub fn update_revocations(&self, head: FinalUseRevocations) -> Result<(), FinalUseError> {

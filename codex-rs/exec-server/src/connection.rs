@@ -26,6 +26,9 @@ use tokio_tungstenite::tungstenite::Message;
 use tracing::debug;
 use tracing::warn;
 
+#[cfg(all(test, not(windows)))]
+use crate::client::stdio_initialization_phases;
+
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
@@ -300,10 +303,16 @@ impl JsonRpcConnection {
         W: AsyncWrite + Unpin + Send + 'static,
     {
         let (outgoing_tx, mut outgoing_rx) = mpsc::channel(CHANNEL_CAPACITY);
+        #[cfg(all(test, not(windows)))]
+        let stdio_observation = stdio_initialization_phases::bind_stdio_writer(&outgoing_tx);
         let (incoming_tx, incoming_rx) = mpsc::channel(CHANNEL_CAPACITY);
         let (disconnected_tx, disconnected_rx) = watch::channel(false);
 
         let reader_label = connection_label.clone();
+        #[cfg(all(test, not(windows)))]
+        let stdio_observation_for_reader = stdio_observation.clone();
+        #[cfg(all(test, not(windows)))]
+        let stdio_observation_for_writer = stdio_observation;
         let incoming_tx_for_reader = incoming_tx.clone();
         let disconnected_tx_for_reader = disconnected_tx.clone();
         // Read one byte past the payload limit so an unterminated oversized
@@ -318,6 +327,13 @@ impl JsonRpcConnection {
                 let read_result = (&mut reader).take(read_limit).read_line(&mut line).await;
                 match read_result {
                     Ok(0) => {
+                        #[cfg(all(test, not(windows)))]
+                        if let Some(observation) = &stdio_observation_for_reader {
+                            observation.record(
+                                stdio_initialization_phases::Phase::ReadEnded,
+                                /*detail*/ 0,
+                            );
+                        }
                         send_disconnected(
                             &incoming_tx_for_reader,
                             &disconnected_tx_for_reader,
@@ -340,6 +356,13 @@ impl JsonRpcConnection {
                                 Ok(_) => {}
                                 Err(err) if err.kind() == std::io::ErrorKind::UnexpectedEof => {}
                                 Err(err) => {
+                                    #[cfg(all(test, not(windows)))]
+                                    if let Some(observation) = &stdio_observation_for_reader {
+                                        observation.record(
+                                            stdio_initialization_phases::Phase::ReadError,
+                                            i64::from(err.raw_os_error().unwrap_or_default()),
+                                        );
+                                    }
                                     send_disconnected(
                                         &incoming_tx_for_reader,
                                         &disconnected_tx_for_reader,
@@ -368,6 +391,16 @@ impl JsonRpcConnection {
                         }
                         match serde_json::from_str::<JSONRPCMessage>(&line) {
                             Ok(message) => {
+                                #[cfg(all(test, not(windows)))]
+                                if let Some(observation) = stdio_observation_for_reader
+                                    .as_ref()
+                                    .filter(|observation| observation.matches_reply(&message))
+                                {
+                                    observation.record(
+                                        stdio_initialization_phases::Phase::ResponseParsed,
+                                        i64::from(matches!(&message, JSONRPCMessage::Error(_))),
+                                    );
+                                }
                                 if incoming_tx_for_reader
                                     .send(JsonRpcConnectionEvent::message(message))
                                     .await
@@ -377,6 +410,19 @@ impl JsonRpcConnection {
                                 }
                             }
                             Err(err) => {
+                                #[cfg(all(test, not(windows)))]
+                                if let Some(observation) = &stdio_observation_for_reader {
+                                    let category = match err.classify() {
+                                        serde_json::error::Category::Io => 1,
+                                        serde_json::error::Category::Syntax => 2,
+                                        serde_json::error::Category::Data => 3,
+                                        serde_json::error::Category::Eof => 4,
+                                    };
+                                    observation.record(
+                                        stdio_initialization_phases::Phase::ResponseParseError,
+                                        category,
+                                    );
+                                }
                                 send_malformed_message(
                                     &incoming_tx_for_reader,
                                     Some(format!(
@@ -388,6 +434,13 @@ impl JsonRpcConnection {
                         }
                     }
                     Err(err) => {
+                        #[cfg(all(test, not(windows)))]
+                        if let Some(observation) = &stdio_observation_for_reader {
+                            observation.record(
+                                stdio_initialization_phases::Phase::ReadError,
+                                i64::from(err.raw_os_error().unwrap_or_default()),
+                            );
+                        }
                         send_disconnected(
                             &incoming_tx_for_reader,
                             &disconnected_tx_for_reader,
@@ -405,7 +458,25 @@ impl JsonRpcConnection {
         let writer_task = tokio::spawn(async move {
             let mut writer = BufWriter::new(writer);
             while let Some(message) = outgoing_rx.recv().await {
+                #[cfg(all(test, not(windows)))]
+                let request_observation = stdio_observation_for_writer
+                    .as_ref()
+                    .filter(|observation| observation.matches_request(&message));
+                #[cfg(all(test, not(windows)))]
+                if let Some(observation) = request_observation {
+                    observation.record(
+                        stdio_initialization_phases::Phase::RequestWriteBegin,
+                        /*detail*/ 0,
+                    );
+                }
                 if let Err(err) = write_jsonrpc_line_message(&mut writer, &message).await {
+                    #[cfg(all(test, not(windows)))]
+                    if let Some(observation) = request_observation {
+                        observation.record(
+                            stdio_initialization_phases::Phase::RequestWriteError,
+                            i64::from(err.raw_os_error().unwrap_or_default()),
+                        );
+                    }
                     send_disconnected(
                         &incoming_tx,
                         &disconnected_tx,
@@ -415,6 +486,14 @@ impl JsonRpcConnection {
                     )
                     .await;
                     break;
+                }
+                #[cfg(all(test, not(windows)))]
+                if let Some(observation) = request_observation {
+                    // The existing helper returns Ok only after its actual flush.
+                    observation.record(
+                        stdio_initialization_phases::Phase::RequestFlushed,
+                        /*detail*/ 0,
+                    );
                 }
             }
         });

@@ -1,0 +1,260 @@
+{
+  "schema": "hcsn.audiomnist.fixed-feature-reuse.v1",
+  "prepared_date": "2026-12-14",
+  "new_training_executed": false,
+  "dataset": {
+    "repository": "https://github.com/soerenab/AudioMNIST",
+    "revision": "630d7dab4c040882834de6fa21baf9a60372accd",
+    "name": "AudioMNIST",
+    "original_observation": "Real mono spoken-digit recordings, fixed nonlearned acoustic preprocessing; this bundle contains feature inputs and class labels, not raw PCM or old-model predictions."
+  },
+  "historical_archive": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "9db378b9a7d1f6d317eca0ddc2afa2d6abed9aba",
+    "manifest_path": "qualification/hcsn_finite_multilayer_edit_20261128/inputs/manifest.json",
+    "manifest_sha256": "d38d6227ab3df9fb42ebf016d5068d25bea251a0e4f9cc293286b2d892935682",
+    "archive_bytes": 3844328,
+    "archive_sha256": "5af9faa6687077562ef244ca3b89eeced87f105dae5fcfee7873e6f0e343f265",
+    "local_manifest": "source_archive_manifest.json",
+    "selected_members_original_bytes_preserved": true,
+    "all_17_original_archive_members_checked": true
+  },
+  "panels": {
+    "new_cal": {
+      "filename": "new_cal.npz",
+      "bytes": 171212,
+      "sha256": "a9076ed42c7fddd3726249a5ae06badfb8d566f437cac0c6555333b90a81aae6",
+      "shape": [
+        480,
+        6,
+        16
+      ],
+      "dtype": "float32",
+      "labels_dtype": "int64",
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "class_counts": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "speaker_ids": [
+        "01",
+        "04",
+        "07",
+        "10"
+      ],
+      "speaker_count": 4,
+      "fields": [
+        "x",
+        "y",
+        "speaker",
+        "record"
+      ],
+      "all_features_finite": true,
+      "historical_archive_member": "prior/new_cal.npz"
+    },
+    "new_dev": {
+      "filename": "new_dev.npz",
+      "bytes": 170700,
+      "sha256": "92b21f06f0eae6024b06968c8d24ed138eef80eedd1da25b894cba84965a9b02",
+      "shape": [
+        480,
+        6,
+        16
+      ],
+      "dtype": "float32",
+      "labels_dtype": "int64",
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "class_counts": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48,
+        48
+      ],
+      "speaker_ids": [
+        "13",
+        "16",
+        "19",
+        "22"
+      ],
+      "speaker_count": 4,
+      "fields": [
+        "x",
+        "y",
+        "speaker",
+        "record"
+      ],
+      "all_features_finite": true,
+      "historical_archive_member": "prior/new_dev.npz"
+    },
+    "new_test": {
+      "filename": "new_test.npz",
+      "bytes": 510156,
+      "sha256": "ba83a9c2ecf5f29460231d517e05166aa28d32473fc71f6c702ee3375b454bc7",
+      "shape": [
+        1440,
+        6,
+        16
+      ],
+      "dtype": "float32",
+      "labels_dtype": "int64",
+      "classes": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9
+      ],
+      "class_counts": [
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144,
+        144
+      ],
+      "speaker_ids": [
+        "25",
+        "28",
+        "31",
+        "34",
+        "37",
+        "40",
+        "43",
+        "46",
+        "49",
+        "52",
+        "55",
+        "58"
+      ],
+      "speaker_count": 12,
+      "fields": [
+        "x",
+        "y",
+        "speaker",
+        "record"
+      ],
+      "all_features_finite": true,
+      "historical_archive_member": "prior/new_test.npz"
+    }
+  },
+  "pairwise_overlap_counts": {
+    "new_cal__new_dev": {
+      "speaker": 0,
+      "record": 0,
+      "pcm_sha256": 0
+    },
+    "new_cal__new_test": {
+      "speaker": 0,
+      "record": 0,
+      "pcm_sha256": 0
+    },
+    "new_dev__new_test": {
+      "speaker": 0,
+      "record": 0,
+      "pcm_sha256": 0
+    }
+  },
+  "prospective_role_policy": {
+    "new_cal": "training",
+    "new_dev": "heldout_only_after_training_no_model_selection",
+    "new_test": "heldout_only_after_training_no_model_selection",
+    "history_disclosure": "These exact panels and speaker identities have been used in previous studies. Their use is not a claim of globally unseen data or untouched external confirmation."
+  },
+  "waveform_provenance": {
+    "selected_manifest": "sources_audiomnist_selected.tsv",
+    "selected_rows": 2400,
+    "selected_manifest_sha256": "feb66aa99a7c09468fd3f9f8b380188b49bf837eab659c561ef81b04161d2582",
+    "selection": "Header plus unchanged source-manifest lines whose split is new_cal/new_dev/new_test; original order retained. Derived filtered file, not the full original manifest.",
+    "original_manifest_member": "prior/sources.tsv",
+    "original_manifest_sha256": "be46a9cf4d12d831ddd81378bedf60ea4ee8e67948fd27d8ea86b379583b8f32",
+    "raw_waveform_bytes_in_this_bundle": false,
+    "all_selected_records_match_filename_label_speaker": true,
+    "all_selected_pcm_hashes_unique_across_three_panels": true
+  },
+  "feature_pipeline": {
+    "preserved_source": "feature_extraction_source.py",
+    "source_sha256": "2b9764e40ab0adf2305f92f841058ef213dc7a3657b0fd6bc31f8bf990efc758",
+    "historical_path": "qualification/hcsn_finite_multilayer_edit_20261128/data.py",
+    "uses_labels": false,
+    "uses_cross_sample_statistics": false,
+    "stages": [
+      "Read mono waveform and source sample rate.",
+      "Resample to 8000 Hz via scipy.signal.resample_poly.",
+      "Subtract each waveform mean; divide by its own RMS floored at 1e-8.",
+      "Pad to >=256 samples if required.",
+      "256-sample Hann windows with hop 64; real FFT squared magnitude.",
+      "16 triangular mel-spaced bands with 18 edges from 30 to 4000 Hz.",
+      "log1p band powers; average in six temporal bins; float32 output."
+    ],
+    "trained_frontend": false,
+    "new_model_standardization": "If used, estimate normalization from new_cal.x only. Do not import old parent model normalizers, weights or logits.",
+    "model_input_allowed": "x only",
+    "metadata_not_model_inputs": [
+      "y",
+      "speaker",
+      "record"
+    ]
+  },
+  "license": {
+    "identifier": "MIT",
+    "original_copyright": "Copyright (c) 2018 soerenab",
+    "retained_file": "LICENSE.AudioMNIST.txt",
+    "bytes": 1065,
+    "sha256": "35b1c571b8ddbbe2887fecbc7169956f38e36d0da2863b812f8a2fda62d77583",
+    "git_blob_sha1": "9c5e4e214101e919a8882135c2d51ce730bf0182",
+    "pinned_url": "https://github.com/soerenab/AudioMNIST/blob/630d7dab4c040882834de6fa21baf9a60372accd/LICENSE",
+    "retrieval": "GitHub fetch_file exact repository/path/ref in base64; decoded Git blob SHA verified.",
+    "paper_doi": "10.1016/j.jfranklin.2023.11.038"
+  },
+  "claims_excluded": [
+    "raw-waveform end-to-end feature learning",
+    "new model trained by historical evidence",
+    "previously untouched global test corpus",
+    "multimodal foundation-model training or superiority"
+  ]
+}

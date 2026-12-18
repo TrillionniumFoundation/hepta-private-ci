@@ -47,6 +47,7 @@ pub(crate) struct FleetHarness {
     supervisor_config: SupervisorConfig,
     agent_ids: Vec<AgentId>,
     started: bool,
+    failed_control_operation: Option<(AgentId, &'static str)>,
 }
 
 impl FleetHarness {
@@ -63,7 +64,7 @@ impl FleetHarness {
         config.health_timeout = READY_TIMEOUT;
         config.drain_timeout = Duration::from_secs(2);
         config.stop_grace = Duration::from_secs(1);
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) =
             Supervisor::recover(registry.clone(), driver, config.clone(), Instant::now())?;
         ensure!(
@@ -80,6 +81,7 @@ impl FleetHarness {
             supervisor_config: config,
             agent_ids: Vec::new(),
             started: false,
+            failed_control_operation: None,
         })
     }
 
@@ -110,7 +112,7 @@ impl FleetHarness {
         let manifest = AgentManifest::new(agent_id.clone(), binding, resources)?;
         let record = self.registry.register(manifest)?;
         self.agent_ids.push(agent_id.clone());
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) = Supervisor::recover(
             self.registry.clone(),
             driver,
@@ -251,6 +253,16 @@ impl FleetHarness {
             generation,
         )
         .map_err(Into::into)
+    }
+
+    /// Emit already buffered diagnostics only after the ordinary cleanup path.
+    #[allow(dead_code)]
+    pub(crate) fn record_failed_control_operation(
+        &mut self,
+        agent_id: &AgentId,
+        operation: &'static str,
+    ) {
+        self.failed_control_operation = Some((agent_id.clone(), operation));
     }
 
     pub(crate) async fn wait_ready(
@@ -423,6 +435,17 @@ impl Drop for FleetHarness {
                 break;
             }
             std::thread::sleep(Duration::from_millis(20));
+        }
+        if let Some((agent_id, operation)) = self.failed_control_operation.as_ref() {
+            let snapshot = self.supervisor.snapshot(agent_id);
+            let diagnostics = readiness_diagnostics(
+                snapshot.as_ref(),
+                /*last_health*/ "not resampled during failed-control cleanup",
+            );
+            eprintln!(
+                "failed control operation {operation} for {agent_id}; \
+                 available diagnostics after ordinary cleanup: {diagnostics}"
+            );
         }
     }
 }

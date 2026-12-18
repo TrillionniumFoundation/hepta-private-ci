@@ -96,7 +96,7 @@ fn manifest() -> LearningArtifactManifestV2 {
         expires_at: 1_000,
     }
 }
-fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
+pub(super) fn configuration(directory: &TempDir) -> LearningArtifactOwnerServiceConfigV1 {
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(scope());
     let scope_digest = withdrawals.scope_digest().fixture("scope digest");
     LearningArtifactOwnerServiceConfigV1 {
@@ -309,11 +309,13 @@ fn owner_service_durable_drain_survives_reopen_and_exact_retry() {
     let mut service = LearningArtifactOwnerService::open(config.clone()).fixture("service");
     service.begin_drain_durable().fixture("persist stop");
     service.begin_drain_durable().fixture("exact stop retry");
+    assert!(service.durable_drain_requested());
     assert!(service.status(20).draining);
     assert!(!service.status(20).ready);
     drop(service);
 
     let mut reopened = LearningArtifactOwnerService::open(config).fixture("recover durable stop");
+    assert!(reopened.durable_drain_requested());
     assert!(reopened.status(20).draining);
     assert!(!reopened.status(20).ready);
     let request = publish_request(&reopened);
@@ -334,19 +336,19 @@ fn owner_service_invalid_durable_drain_does_not_acknowledge_or_reopen() {
 
     assert!(matches!(
         service.begin_drain_durable(),
-        Err(LearningArtifactOwnerServiceError::Host(
-            ArtifactOwnerHostError::IdentityConflict
-        ))
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::InvalidData
     ));
+    assert!(!service.durable_drain_requested());
+    assert!(!service.is_drained());
     assert!(service.status(20).draining);
     assert!(!service.status(20).ready);
     drop(service);
 
     assert!(matches!(
         LearningArtifactOwnerService::open(config),
-        Err(LearningArtifactOwnerServiceError::Host(
-            ArtifactOwnerHostError::IdentityConflict
-        ))
+        Err(LearningArtifactOwnerServiceError::ControlIo(error))
+            if error.kind() == std::io::ErrorKind::InvalidData
     ));
 }
 
@@ -704,3 +706,6 @@ fn owner_service_readonly_ack_survives_expiry_and_shutdown_without_mutation() {
 
 #[path = "owner_service_current_view_tests.rs"]
 mod current_view;
+
+#[path = "owner_service_drain_tests.rs"]
+mod drain;

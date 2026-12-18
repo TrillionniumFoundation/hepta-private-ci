@@ -1,0 +1,21 @@
+{
+  "command": "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python -B qualification/cell-native-policy-consumer/run.py --research-root <f63b4feb-checkout> --upstream-source <b98332e-source> --source-commit 74f5aa007682097b2bcda14ae2f93acb5ff07105 --output <new-output>",
+  "development_001_failure": "Owner JSON byte budget rejected the full provenance object digest, after exact native training reproduction and before any new serving data. The complete failed source/output prefix is retained. The fix hashes an explicit provenance file; no owner limit was relaxed.",
+  "development_002_phase": 1700,
+  "execution_location": "local Linux x86-64 CPU; no cloud or GPU claim",
+  "formal_001_phase": 1701,
+  "formal_attempts": 1,
+  "formal_external_stderr_bytes": 0,
+  "formal_process_exit": 0,
+  "new_inferential_claims": 0,
+  "notes": [
+    "Frozen native parameter bytes and new owner-bound bundle identity are distinct identities.",
+    "Observation receipts include actual runtime observations; bundle provenance differs across runs.",
+    "Native MEM reproduction is an explicit candidate-only host workflow; only PRED production is invoked through the original LEARN ToolCell in this package.",
+    "Serving feedback accumulates eligibility and does not update accepted parameters."
+  ],
+  "protocol_sha256": "9c2173c8ef862eaef3bd231246e481bbd6e20ad4218f087ed3a42a0c1a37bbc2",
+  "schema": "hepta.native-policy-consumer-execution.v1",
+  "selected_or_discarded_formal_runs": 0,
+  "source_commit": "74f5aa007682097b2bcda14ae2f93acb5ff07105"
+}
