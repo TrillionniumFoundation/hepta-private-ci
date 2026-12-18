@@ -48,6 +48,7 @@ use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
 use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
 use bound_training::SharedTerminalSourceRelationV1;
 pub use retrieval_dataset::SharedRetrievalDatasetEvidenceV1;
+pub use retrieval_dataset::SharedRetrievalDatasetHistoryV1;
 pub use retrieval_dataset::SharedRetrievalDatasetV1;
 pub use retrieval_dataset::SharedRetrievalOutcomeRelationV1;
 

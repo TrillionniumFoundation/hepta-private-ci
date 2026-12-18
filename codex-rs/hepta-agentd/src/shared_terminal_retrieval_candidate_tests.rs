@@ -33,6 +33,9 @@ use support::source_bindings_from;
 use support::train;
 use support::train_request;
 
+#[path = "shared_terminal_retrieval_restore_tests.rs"]
+mod restore;
+
 #[tokio::test]
 async fn original_owners_to_retrieval_dataset_candidate_publication_load_and_readonly_predictions()
 {

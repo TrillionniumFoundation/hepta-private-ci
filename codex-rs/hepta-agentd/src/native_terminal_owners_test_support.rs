@@ -39,11 +39,35 @@ pub(crate) enum WitnessMode {
 pub(crate) struct Signing {
     pub now: u64,
     pub verifier: Arc<LearningEvidenceVerifierV1>,
+    pub activated_trust: ActivatedLearningTrustV1,
+    root: LearningTrustRootV1,
+    distribution: SignedLearningTrustDistributionV1,
     pub principals: Vec<AuthenticatedPrincipalV1>,
     keys: [SigningKey; 3],
 }
 
 impl Signing {
+    /// A real root-authenticated successor for the cold-recovery regression.
+    /// This changes the original writer's trust, never its physical records.
+    pub fn revoke_observer(&self, writer: &mut LedgerWriter, now: u64) -> TestResult<()> {
+        let mut distribution = self.distribution.clone();
+        distribution.distribution.generation += 1;
+        distribution.distribution.effective_at = now;
+        distribution.issued_at = now;
+        let observer = distribution
+            .distribution
+            .trust
+            .signers
+            .iter_mut()
+            .find(|signer| signer.roles.contains(&LearningEvidenceRoleV1::Observer))
+            .ok_or("fixture Observer missing")?;
+        observer.revoked_at = Some(now);
+        distribution.signature = SigningKey::from_bytes(&[99; 32])
+            .sign(&distribution.signing_bytes()?)
+            .to_bytes();
+        writer.rotate_trust(&self.root, distribution, now)?;
+        Ok(())
+    }
     pub fn sign(
         &self,
         role: LearningEvidenceRoleV1,
@@ -181,7 +205,7 @@ pub(crate) fn learning_with_binding(
         signature: [0; 64],
     };
     distribution.signature = root_key.sign(&distribution.signing_bytes()?).to_bytes();
-    let activated = activate_learning_trust(&root, distribution, None, now)?;
+    let activated = activate_learning_trust(&root, distribution.clone(), None, now)?;
     let verifier = Arc::new(activated.verifier().clone());
     let create = |name: &str| {
         OpenOptions::new()
@@ -206,12 +230,15 @@ pub(crate) fn learning_with_binding(
         }
     };
     let parent = open_directory(path)?;
-    let writer = LedgerWriter::from_durable(ledger, witness, activated, &parent, &parent)?;
+    let writer = LedgerWriter::from_durable(ledger, witness, activated.clone(), &parent, &parent)?;
     Ok((
         writer,
         Signing {
             now,
             verifier,
+            activated_trust: activated,
+            root,
+            distribution,
             principals,
             keys,
         },

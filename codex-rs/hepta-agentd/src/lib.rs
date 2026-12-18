@@ -74,6 +74,7 @@ pub use shared_terminal_cell::AgentdSharedReplayHostV1;
 pub use shared_terminal_cell::PublishedSharedTerminalCandidateV1;
 pub use shared_terminal_cell::PublishedSharedTerminalModelV1;
 pub use shared_terminal_cell::SharedRetrievalDatasetEvidenceV1;
+pub use shared_terminal_cell::SharedRetrievalDatasetHistoryV1;
 pub use shared_terminal_cell::SharedRetrievalDatasetV1;
 pub use shared_terminal_cell::SharedRetrievalOutcomeRelationV1;
 pub use shared_terminal_cell::SharedTerminalCandidateV1;

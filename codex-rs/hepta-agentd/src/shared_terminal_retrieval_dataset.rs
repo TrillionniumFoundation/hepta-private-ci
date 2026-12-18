@@ -6,7 +6,9 @@ use codex_hepta_bellman_operator::TerminalCellProfileV1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_ledger::DatasetFreezePlanV2;
 use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
+use codex_hepta_learning_ledger::HistoricalRetrievalDatasetLineageV1;
 use codex_hepta_learning_ledger::LedgerWriter;
+use codex_hepta_learning_ledger::MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1;
 use codex_hepta_learning_ledger::RetrievalDatasetLineageReceiptV1;
 use codex_hepta_learning_ledger::RetrievalOutcomeRelationRequestV1;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
@@ -24,6 +26,83 @@ use crate::decode_native_retrieval_terminal_capture_payload_v2;
 const MAX_RELATIONS: usize = 128;
 const MAX_CAPTURE_BYTES: usize = 32 * 1024;
 const MAX_TOTAL_CAPTURE_BYTES: usize = 1024 * 1024;
+
+/// Bounded historical input, never a current owner observation. Decoding checks
+/// the original signed envelope's framing; only RestoreRetrieval can re-admit it
+/// through the configured Memory source and both original Ledger owners.
+#[derive(Clone, Debug)]
+pub struct SharedRetrievalDatasetHistoryV1 {
+    historical: HistoricalRetrievalDatasetLineageV1,
+    encoded_bytes: usize,
+}
+
+impl SharedRetrievalDatasetHistoryV1 {
+    pub fn decode(bytes: &[u8]) -> Result<Self, SharedTerminalCellError> {
+        if !(1..=MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1).contains(&bytes.len()) {
+            return Err(SharedTerminalCellError::Binding(
+                "retrieval history byte bound",
+            ));
+        }
+        let history = Self {
+            historical: HistoricalRetrievalDatasetLineageV1::decode(bytes)?,
+            encoded_bytes: bytes.len(),
+        };
+        history.validate_bounds()?;
+        Ok(history)
+    }
+
+    /// Apply the runtime's stricter relation and aggregate capture limits before
+    /// a request is admitted to its existing bounded queue.
+    pub(crate) fn validate_bounds(&self) -> Result<(), SharedTerminalCellError> {
+        if !(1..=MAX_RETRIEVAL_DATASET_HISTORY_BYTES_V1).contains(&self.encoded_bytes) {
+            return Err(SharedTerminalCellError::Binding(
+                "retrieval history byte bound",
+            ));
+        }
+        let requests = self.historical.relation_requests();
+        if !(1..=MAX_RELATIONS).contains(&requests.len()) {
+            return Err(SharedTerminalCellError::Binding(
+                "retrieval dataset relation count",
+            ));
+        }
+        let total = requests.iter().try_fold(0usize, |total, request| {
+            if !(1..=MAX_CAPTURE_BYTES).contains(&request.capture_bytes.len()) {
+                return None;
+            }
+            total.checked_add(request.capture_bytes.len())
+        });
+        if total.is_none_or(|bytes| bytes > MAX_TOTAL_CAPTURE_BYTES) {
+            return Err(SharedTerminalCellError::Binding(
+                "retrieval dataset aggregate byte bound",
+            ));
+        }
+        Ok(())
+    }
+
+    fn evidence(&self) -> Result<SharedRetrievalDatasetEvidenceV1, SharedTerminalCellError> {
+        self.validate_bounds()?;
+        let relations = self
+            .historical
+            .relation_requests()
+            .into_iter()
+            .map(|request| {
+                SharedRetrievalOutcomeRelationV1::new(
+                    request.capture_bytes.to_vec(),
+                    request.outcome_predecessor,
+                    SignedNativeTerminalOutcomeV1 {
+                        outcome: request.outcome.clone(),
+                        outcome_evidence: request.outcome_evidence.clone(),
+                        relation_evidence: request.relation_evidence.clone(),
+                    },
+                )
+            })
+            .collect::<Result<Vec<_>, _>>()?;
+        SharedRetrievalDatasetEvidenceV1::new(
+            self.historical.evaluator_evidence().clone(),
+            relations,
+        )
+    }
+}
 
 /// Original signed material retained after a native terminal append. Construction
 /// checks shape and bounds; the learning owner verifies both signatures and rows.
@@ -174,6 +253,44 @@ pub struct SharedRetrievalDatasetV1 {
 }
 
 impl SharedRetrievalDatasetV1 {
+    /// Export the original owner receipt and complete signed claims. This is a
+    /// historical record: export does not extend current trust, source consent,
+    /// witness acknowledgment or any candidate's permission to train or publish.
+    pub fn export_history(&self) -> Result<Vec<u8>, SharedTerminalCellError> {
+        self.evidence.validate_bounds()?;
+        Ok(HistoricalRetrievalDatasetLineageV1::encode(
+            &self.receipt,
+            &self.evidence.evaluator,
+            &self.evidence.requests(),
+        )?)
+    }
+
+    pub(crate) fn restore(
+        learning: &LedgerWriter,
+        retrieval: &LedgerWriter,
+        history: SharedRetrievalDatasetHistoryV1,
+        source: &SharedExperienceUseV1,
+        now: u64,
+    ) -> Result<Self, SharedTerminalCellError> {
+        let evidence = history.evidence()?;
+        evidence.require_owner(source.consumer().agent_id())?;
+        for relation in &evidence.relations {
+            relation.require_source(source)?;
+        }
+        // Only the current configured owners may mint this private owned
+        // receipt. The original B3 admission verifies full V3 membership at its
+        // acknowledged historical prefix, active sources and current signatures.
+        let admitted = learning.admit_retrieval_dataset_lineage_history_v1(
+            retrieval,
+            &history.historical,
+            now,
+        )?;
+        Ok(Self {
+            receipt: admitted.receipt().clone(),
+            evidence,
+        })
+    }
+
     #[must_use]
     pub fn dataset(&self) -> &DatasetSnapshotReceiptV3 {
         self.receipt.dataset()

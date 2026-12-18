@@ -60,7 +60,7 @@ fn trusted(
     }
 }
 
-fn activated_trust() -> ActivatedLearningTrustV1 {
+pub(crate) fn activated_trust() -> ActivatedLearningTrustV1 {
     let trust = LearningEvidenceTrustV1 {
         scope_digest: digest("scope"),
         objective_digest: digest("objective"),

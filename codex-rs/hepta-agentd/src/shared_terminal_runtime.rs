@@ -401,6 +401,10 @@ impl SharedTerminalRuntimeOwnerV1 {
             Request::FreezeRetrieval { plan, evidence } => Reply::RetrievalDataset(Box::new(
                 self.freeze_retrieval_dataset(plan, *evidence, state, cancellation)?,
             )),
+            Request::RestoreRetrieval { policy_id, history } => Reply::RetrievalDataset(Box::new(
+                self.restore_retrieval_dataset(policy_id, *history, state, cancellation)
+                    .await?,
+            )),
             Request::TrainRetrievalBound {
                 policy_id,
                 dataset,

@@ -12,6 +12,7 @@ use crate::AgentdSharedReplayHostV1;
 use crate::AgentdState;
 use crate::IntuitionPolicyLearningSink;
 use crate::SharedRetrievalDatasetEvidenceV1;
+use crate::SharedRetrievalDatasetHistoryV1;
 use crate::SharedRetrievalDatasetV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
@@ -91,6 +92,31 @@ impl SharedTerminalRuntimeOwnerV1 {
             SharedTerminalClockV1::NativeMilliseconds,
             |learning, retrieval, now| {
                 SharedRetrievalDatasetV1::freeze(learning, retrieval, plan, evidence, now)
+            },
+        )?)
+    }
+
+    pub(super) async fn restore_retrieval_dataset(
+        &self,
+        policy_id: Sha256Digest,
+        history: SharedRetrievalDatasetHistoryV1,
+        state: &AgentdState,
+        cancellation: &CancellationToken,
+    ) -> Result<SharedRetrievalDatasetV1, SharedTerminalRuntimeErrorV1> {
+        history.validate_bounds()?;
+        // The Memory await holds neither Ledger mutex. Sample time only inside
+        // the original retrieval -> learning owner pair after that await.
+        let source = self.replay.read_source(&policy_id).await?;
+        Ok(Self::with_retrieval_owners(
+            &self.learning,
+            state,
+            cancellation,
+            SharedTerminalClockV1::NativeMilliseconds,
+            |learning, retrieval, now| {
+                let dataset =
+                    SharedRetrievalDatasetV1::restore(learning, retrieval, history, &source, now)?;
+                dataset.require_owner(&self.agent_id)?;
+                Ok(dataset)
             },
         )?)
     }

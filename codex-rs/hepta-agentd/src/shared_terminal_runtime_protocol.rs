@@ -29,6 +29,7 @@ use crate::HcsnPenModelErrorV1;
 use crate::HcsnPenModelPredictionV1;
 use crate::PublishedSharedTerminalCandidateV1;
 use crate::SharedRetrievalDatasetEvidenceV1;
+use crate::SharedRetrievalDatasetHistoryV1;
 use crate::SharedRetrievalDatasetV1;
 use crate::SharedTerminalCandidateV1;
 use crate::SharedTerminalCellError;
@@ -84,6 +85,10 @@ pub enum SharedTerminalRuntimeRequestV1 {
     FreezeRetrieval {
         plan: DatasetFreezePlanV2,
         evidence: Box<SharedRetrievalDatasetEvidenceV1>,
+    },
+    RestoreRetrieval {
+        policy_id: Sha256Digest,
+        history: Box<SharedRetrievalDatasetHistoryV1>,
     },
     TrainRetrievalBound {
         policy_id: Sha256Digest,
@@ -278,6 +283,9 @@ impl SharedTerminalRuntimeHandleV1 {
         }
         if let SharedTerminalRuntimeRequestV1::FreezeRetrieval { evidence, .. } = &request {
             evidence.validate_bounds()?;
+        }
+        if let SharedTerminalRuntimeRequestV1::RestoreRetrieval { history, .. } = &request {
+            history.validate_bounds()?;
         }
         if let SharedTerminalRuntimeRequestV1::TrainBound {
             source_bindings, ..
