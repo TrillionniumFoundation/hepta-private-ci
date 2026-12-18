@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.global-ndu-risk-clock.finite-reference.v1",
+  "stage": "source-before-single-bounded-execution",
+  "objective": "CE_eta0 of the actual accumulated discounted finite path return",
+  "comparison": "The risk-reset recursion is a valid different objective, not a surrogate proof of the global static objective.",
+  "graph": "root observed joint reward/discount/cost, then safe or risky delivery",
+  "risk_parameters": [0.0, 1e-8, 0.125, 1.0, 4.0],
+  "discount_profiles": [[1.0, 1.0], [1.0, 0.125], [0.5, 0.25], [1.0, 0.0]],
+  "physical_budgets": [3, 4],
+  "root_joint_costs": [1, 2],
+  "terminal_safe_cost": 1,
+  "terminal_risky_cost": 2,
+  "comparison_unit": "fixed feasible finite policy and direct outcome enumeration",
+  "scalar_tolerance": 2e-12,
+  "independent_decimal_precision": 70,
+  "discount_tangent": {
+    "payoffs": [-1.0, 2.5],
+    "probabilities": [0.5, 0.5],
+    "initial_eta": 1.0,
+    "discount": 0.125,
+    "finite_difference_steps": [0.001, 0.0001, 0.00001],
+    "final_tolerance": 1e-8,
+    "incorrect_comparison": "omit D*dCE_(etaD)/d(etaD)*eta from the discount derivative"
+  },
+  "required_structural_checks": [
+    "budget2 has no feasible completion",
+    "budget3 excludes risky on cost2 root outcome",
+    "budget4 admits all4 deterministic policies",
+    "eta0 agrees with expected discounted reward",
+    "unit discounts make the constant-risk tower exact",
+    "zero discount removes future utility but preserves physical feasibility",
+    "risk-clock optimum equals direct global optimum",
+    "risk-reset optimum differs on the specified eta1 discount[1,0.125] case",
+    "recomputed global value of reset-selected policy is lower in that case",
+    "for every profile and eta, feasible optimum is nondecreasing from budget3 to4"
+  ],
+  "execution_limits": {
+    "outer_wall_seconds": 60,
+    "cpu_seconds": 30,
+    "per_process_address_space_bytes": 536870912,
+    "threads": 1,
+    "model_calls": 0
+  },
+  "scope": "Finite known-law scalar control reference; no new learned policy, multimodal run, NDU preference identification or general HJB existence claim."
+}

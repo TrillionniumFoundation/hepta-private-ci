@@ -1,0 +1,30 @@
+{
+  "schema": "global-ndu-risk-clock-static-peer-review-v1",
+  "reviewer": "law_derivatives",
+  "result": "mathematical_pass_for_registered_history_tree",
+  "science_executed": false,
+  "sha256": {
+    "clock.py": "d362279d7d0af7abb6a50bdf298d59ae9b946a4a6fadc1404fb01d8e3e036fb3",
+    "enumerate_paths.py": "9ec72da514a3190bbf165a375d5466d65f1e0accee68992d9703290702d5bc39",
+    "verify.py": "aad7469eb551bb431be46efeb4447d47f5cdfe1d371cf611bed618ffd8b56deb",
+    "PROTOCOL.json": "a0ad7d919bfede3766c5a337f4a55c8d1900ba97f053344f36d5827f546cd774",
+    "DERIVATION_ZH.md": "f74c027478acd59d9c721e776be00a556206b8c11b2ff3a23b9dc7ea1675e734"
+  },
+  "passed": [
+    "Exact conditional scaling CE_eta0(P+A*R)=P+A*CE_(eta0*A)(R); eta'=eta*D tower, including eta0 and D0 limits.",
+    "Physical budget is undiscounted and every positive-probability branch must complete. Budget2 infeasible; budget3 has2 policies; budget4 has4.",
+    "Node-map policy enumeration is explicitly confined to the root/fast/slow observable history tree; no generic merged-DAG completeness claim.",
+    "Finite optimization, deterministic-action sufficiency and joint reward/discount/cost treatment are correct.",
+    "Slow risky CE>=143/256>1/2; fast eta1 prefers safe. Positive slow mass and discount give strict global improvement.",
+    "Discount tangent V+eta*D*V_eta equals direct tilted mean. Other state/budget/law chains are explicitly retained.",
+    "Formal continue-region HJB includes -delta*V-delta*eta*V_eta and the correct entropic diffusion/jump terms under the stated reset convention.",
+    "Decimal70 directly expands cumulative path rewards/discounts and physical costs; no production CE/Bellman helper reuse. Registered dyadic atom values are exactly represented.",
+    "Static expected count203:120 fixed-policy,40 optimum,10 unit-discount,20 budget,12 later structural/tangent,1 source-identity records."
+  ],
+  "nonblocking_notes": [
+    "The centered CE algebra assumes exact unit probability mass although generic input admission allows1e-14 error. All registered .5/1 laws have exact mass1; do not generalize to nearly normalized raw measures/tiny eta.",
+    "Direct CE values use Decimal70; counterexample gap subtraction outside localcontext uses default28 digits. Strict inequality unaffected; adjust precision description or keep subtraction inside70-digit context.",
+    "verify.py writes CASES only at the end. Boolean failures are retained, but unexpected exceptions lose preceding in-memory rows. Add incremental/finally recording before freeze if all partial attempts must be retained.",
+    "Define PDE A^a=sigma^a sigma^a^T to distinguish covariance from cumulative discount A_t."
+  ]
+}
