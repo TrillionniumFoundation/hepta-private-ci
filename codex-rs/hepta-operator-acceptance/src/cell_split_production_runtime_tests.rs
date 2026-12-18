@@ -122,6 +122,38 @@ fn missing_owner_fails_closed_before_lifecycle_receipt() {
 }
 
 #[test]
+fn generation_fence_requires_a_representable_successor() {
+    let mut configuration = config();
+    configuration.parent_generation = u64::MAX - 1;
+    configuration.child_generation = u64::MAX;
+    let runtime = ProductionTargetHostRuntime::new(configuration);
+    assert!(
+        !runtime
+            .blocked_packet()
+            .blocked_inputs
+            .contains(&"child-generation-fence".to_owned())
+    );
+
+    let mut configuration = config();
+    configuration.parent_generation = u64::MAX;
+    configuration.child_generation = u64::MAX;
+    let mut runtime = ProductionTargetHostRuntime::new(configuration);
+    assert_eq!(
+        runtime
+            .load_child_artifact()
+            .expect_err("invalid generation"),
+        CellSplitTargetHostRuntimeErrorV1::InvalidConfiguration("generation fence")
+    );
+    assert!(
+        runtime
+            .blocked_packet()
+            .blocked_inputs
+            .contains(&"child-generation-fence".to_owned())
+    );
+    assert_eq!(runtime.phase(), None);
+}
+
+#[test]
 fn wrong_trust_root_is_structured_and_does_not_call_owner() {
     let mut configuration = config();
     configuration.artifact_owner = Some(Arc::new(BoundArtifact(ProductionOwnerBindingV1 {
