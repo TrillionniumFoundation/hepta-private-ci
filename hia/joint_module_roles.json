@@ -1547,6 +1547,28 @@
       "source_git_blob": "9e6f1f6dd6ce155728a9734021dd67f8ef694516",
       "source_sha256": "07484cb081df108a0ecbe07d9a27e7ceb7f480c9f10978cd8509fd5d1e9953a6",
       "source_revision": "bb920e148b33670571a0e23ef7e5e7ea2166d4e8"
+    },
+    {
+      "module": "cognitive_learned_order",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_learned_order.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing PinnedCognitiveRanker::rank under hia-native: descending full signed FixedQ32 prediction values with stable original candidate index ties, after original model support checks. The typed adapter validates the exact frame and complete permutation before updating context items. Signed CURRENT revalidation, artifact/model admission, authority, original whole-ranking abstention, learning and all writers remain with their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_learned_order_abi.py",
+      "source_revision": "d65199b84afc029d5ea0b7646e29734e929a82d7",
+      "source_git_blob": "62ddb785cae214647aeaa5d850bfe3dcb1ccb619",
+      "source_sha256": "ea941d12e63d13a2a0a44c9bd6e082fdfdde30b15a601a07b4ce6fea962cd4d1"
     }
   ],
   "platform_components": [

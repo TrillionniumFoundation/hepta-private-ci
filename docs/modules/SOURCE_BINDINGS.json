@@ -180,12 +180,14 @@
       "sourceEvidenceRoots": [
         "codex-rs/hepta-agentd",
         "hia/cognitive_context_delivery.hepta",
-        "codex-rs/utils/hia-native/src/context_delivery.rs"
+        "codex-rs/utils/hia-native/src/context_delivery.rs",
+        "hia/cognitive_learned_order.hepta",
+        "codex-rs/utils/hia-native/src/learned_order.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.8B-READINESS",
       "technicalDocument": "docs/modules/runtime.agentd/TECHNICAL.md",
-      "interpretation": "evidence_roots_are_non_authoritative_and_documentation_readiness_is_not_implementation;_the_existing_cognitive_context_read_path_has_an_opt_in_HIA_post_serialization_budget_then_limit_decision;_Rust_retains_authority_materialization_exact_JSON_receipts_revalidation_learning_and_all_state_owners;_full_Agentd_and_external_provider_qualification_remain_separate"
+      "interpretation": "evidence_roots_are_non_authoritative_and_documentation_readiness_is_not_implementation;_the_existing_cognitive_context_read_path_has_an_opt_in_HIA_post_serialization_budget_then_limit_decision;_Rust_retains_authority_materialization_exact_JSON_receipts_revalidation_learning_and_all_state_owners;_full_Agentd_and_external_provider_qualification_remain_separate;_the_opt_in_learned_order_kernel_performs_original_signed_prediction_order_with_stable_candidate_index_ties_after_model_support_checks;_the_existing_ranker_retains_signed_CURRENT_revalidation_model_selection_read_authority_and_owner_effects"
     },
     {
       "module": "runtime.codex",
@@ -511,12 +513,14 @@
         "hia/memory_claim_transition.hepta",
         "codex-rs/utils/hia-native/src/memory_claim_transition.rs",
         "hia/memory_outcome_transition.hepta",
-        "codex-rs/utils/hia-native/src/memory_outcome_transition.rs"
+        "codex-rs/utils/hia-native/src/memory_outcome_transition.rs",
+        "hia/cognitive_revalidation.hepta",
+        "codex-rs/utils/hia-native/src/revalidation.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-1-STORE",
       "technicalDocument": "docs/modules/cognitive.store/TECHNICAL.md",
-      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_is_the_registered_product_callsite_and_executable_test_source_fact;_IMPLEMENTATION_MAP.productionImplementation_and_productExecutionProved_remain_false_pending_exact_candidate_execution_and_external_bootstrap_evidence;_cognitive_retrieval_rank_is_a_partial_read_only_HIA_computation_selected_by_codex-hepta-memory/hia-native;_its_Rust_owner_adapter_and_shared_ABI_bridge_do_not_replace_SQLite_queries_authorization_revalidation_transactions_or_the_authoritative_writer; opt-in HIA pure claim and outcome decisions are delegated from the existing CognitiveStore/ProductionDurableWriter transaction and replay callsites; SQL, CAS, outbox writes, external effects and recovery remain with the original owner; frozen 4333 behavior oracles are retained; default activation and release remain separate"
+      "interpretation": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_is_the_registered_product_callsite_and_executable_test_source_fact;_IMPLEMENTATION_MAP.productionImplementation_and_productExecutionProved_remain_false_pending_exact_candidate_execution_and_external_bootstrap_evidence;_cognitive_retrieval_rank_is_a_partial_read_only_HIA_computation_selected_by_codex-hepta-memory/hia-native;_its_Rust_owner_adapter_and_shared_ABI_bridge_do_not_replace_SQLite_queries_authorization_revalidation_transactions_or_the_authoritative_writer; opt-in HIA pure claim and outcome decisions are delegated from the existing CognitiveStore/ProductionDurableWriter transaction and replay callsites; SQL, CAS, outbox writes, external effects and recovery remain with the original owner; frozen 4333 behavior oracles are retained; default activation and release remain separate; opt-in cognitive_revalidation streams the complete original post-query Memory explanation and binding into the HIA pure comparison; batch authorization, one SQLite read transaction, head-revision priority, explanation loading and every authoritative write remain with cognitive.store; NativeBoundary is explicit and never selects the Rust comparison as fallback"
     },
     {
       "module": "cognitive.read",

@@ -210,6 +210,28 @@ uses `tests/support/native_capture_driver_host.rs` and
 replay a provider effect. These paths identify source obligations, not execution
 PASS results. Qualification receipts must bind the final integrated source.
 
+### Physical output to a retrieval-bound candidate
+
+The Worker retained-relation API connects the original acknowledged V2 capture
+to the existing FreezeRetrieval and TrainRetrievalBound requests. It reads the
+original journal and performs only HistoricalDecision and HistoricalOutcome
+queries; it does not replay provider/Observer effects or create another writer.
+Freeze still checks the full signed relation set against both original owners,
+and training retains current Memory Replay and Generator checks.
+
+`tests/support/native_retrieval_candidate_loop_tests.rs` is the source fixture
+for this composition. It uses the actual Agentd/App Server/Worker request path
+and a local deterministic provider fixture, separates the observed physical
+output from its evaluation target, rejects incomplete and duplicate relations,
+and checks same-episode Decision substitutions, cold journal reads, duplicate
+requests and later Memory permission loss. Historical receipt comparisons keep
+the original append identity and use the independently verified current witness
+frontier; both ledger files, both witness files and the journal remain unchanged
+by the read-only bridge. Its candidate table is read-only and
+does not acquire production activation authority. Complete default/native owner
+qualification and the final merged source still require their original gates;
+this navigation records source obligations only.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
@@ -332,6 +354,8 @@ Current focused test sources (source references, not pass receipts):
 - [codex-rs/hepta-agentd/src/runtime_tests.rs](../../../codex-rs/hepta-agentd/src/runtime_tests.rs) verifies that bounded shutdown keeps reconciliation live until terminal observation.
 - [codex-rs/hepta-agentd/src/cognitive_context_tests.rs](../../../codex-rs/hepta-agentd/src/cognitive_context_tests.rs); named case: `context_reads_real_owner_content_and_removes_committed_tombstones`.
 - [codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs](../../../codex-rs/hepta-agentd/src/authbus_dispatch_tests.rs); named case: `lost_queue_reply_recovers_from_sqlite_using_lookup_only_and_exact_receipt`.
+
+- `codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs`; named case: `candidate_loop::actual_retrieval_output_to_acknowledged_learning_and_next_candidate_without_replay`. This source obligation keeps the original physical fixture and complete owner scopes.
 
 In `codex-rs`, run `just test -p codex-hepta-agentd`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/runtime.agentd.md) separately labels target acceptance designs.
 
@@ -477,3 +501,29 @@ This receipt records repository source bindings for the current documentation ca
 - Exact module-local source/test provenance is recorded as `currentSourceEvidence` and is verified by the Agentd process qualification workflow; the legacy repository-wide `sourceBase` remains a separate common baseline until the repository-wide migration.
 - Consumer callsites and durable owner stores remain an explicit follow-up when not listed above.
 - Production implementation, runtime composition, independent acceptance, activation, and release remain false until their separate evidence gates pass.
+
+## 18. Opt-in HIA learned prediction ordering
+
+The existing `PinnedCognitiveRanker::rank` supplies supported prediction values to
+`hia/cognitive_learned_order.hepta` when `hia-native` is enabled. Each signed
+FixedQ32 raw value keeps all 64 bits. The selector orders larger values first and
+retains the original candidate order for ties. The original 1024-candidate bound
+and whole-ranking abstention for unsupported model cells remain part of the
+ranker contract.
+
+`cognitive_learned_order_native.rs` encodes the borrowed frame and validates the
+complete returned permutation before updating any context item. It rejects an
+incorrect extent, version or count, duplicate indices and indices outside the
+admitted input. A native boundary failure returns through the existing ranker
+unavailability path. The ranker continues to own identity, authenticated CURRENT
+views, artifact revalidation and model prediction; the existing domain owners
+continue to handle learning records and external effects.
+
+The byte contract is `hia/cognitive_learned_order.buffer_contract.json`. The raw
+ABI gate extracts the original Rust comparator from its frozen fixture and
+checks full signed boundaries, stable ties, framing, memory regions and parallel
+calls. Typed boundary cases live in
+`codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs`; loaded-model
+consumer cases remain in `cognitive_ranker_tests.rs`. Current locked aggregate
+builds and the complete Agentd consumers under both feature configurations are
+the admission gates for each integrated source tree.

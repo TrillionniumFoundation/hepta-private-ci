@@ -462,9 +462,10 @@
         }
       ],
       "tests": [
-        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs"
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs"
       ],
-      "sourceSemantics": "The existing bounded runtime request uses configured retrieval and learning owners, in that lock order, to retain original Observer material and the original Evaluator with an unchanged V3 dataset. Bounds are checked before owner queue admission; no synchronous owner guard crosses an await."
+      "sourceSemantics": "The existing bounded runtime request uses configured retrieval and learning owners, in that lock order, to retain original Observer material and the original Evaluator with an unchanged V3 dataset. Bounds are checked before owner queue admission; no synchronous owner guard crosses an await. The physical-output source fixture feeds the original signed relation recovered read-only from the Worker V2 journal through this same request. Independent evaluation targets remain distinct from physical execution status. That fixture is a source obligation and does not itself assert a passed full owner or deployment gate."
     },
     {
       "operation": "train_retrieval_bound",
@@ -482,9 +483,10 @@
         }
       ],
       "tests": [
-        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs"
+        "codex-rs/hepta-agentd/src/shared_terminal_retrieval_candidate_tests.rs",
+        "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs"
       ],
-      "sourceSemantics": "Constructs a bounded terminal-cell candidate only after current Memory Replay support, exact original source revision, both owner bindings, full retrieval lineage and signed decision replay bindings agree. The candidate retains process-local original evidence and its lineage digest; no durable candidate codec, restart recovery, production model selection or HIA host replacement is established."
+      "sourceSemantics": "Constructs a bounded terminal-cell candidate only after current Memory Replay support, exact original source revision, both owner bindings, full retrieval lineage and signed decision replay bindings agree. The candidate retains process-local original evidence and its lineage digest; no durable candidate codec, restart recovery, production model selection or HIA host replacement is established. The physical-output source fixture feeds the original signed relation recovered read-only from the Worker V2 journal through this same request. Independent evaluation targets remain distinct from physical execution status. That fixture is a source obligation and does not itself assert a passed full owner or deployment gate."
     },
     {
       "operation": "revalidate_retrieval_candidate_from_owners",
@@ -740,6 +742,43 @@
         "codex-rs/hepta-agentd/src/shared_terminal_retrieval_publication_restore_tests.rs"
       ],
       "sourceSemantics": "Consume RestoreRetrievalPublication through the existing configured runtime owner. Read the original acknowledged publication first; await current Memory without holding either Ledger mutex; then acquire original retrieval followed by learning owner and sample current now inside the owner scope. Re-admit the complete original dataset and signatures, rerun only original pure training, and compare exact source-use digest, complete payload and prepared manifest/admission. Reconstruct a historical Publication through read-only original ACK lookup and independently anchored current Artifacts validation. Never call publish, replay a side effect, repair a witness, or create another writer. Failure after a known ACK retains that real receipt. Original Load must read the actual stored payload to create a fresh model; every use still revalidates current Memory, both Ledgers and Artifacts."
+    },
+    {
+      "operation": "rank_admitted_cognitive_candidates",
+      "designOperation": "stable_learned_order_after_original_model_support",
+      "nativeSymbol": "pub(crate) fn rank(",
+      "sourcePath": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_composed_partial_hia_opt_in_not_product_qualified",
+      "authority": "existing_verified_artifact_view_and_read_admission_no_writer_transfer",
+      "ownerEntrypoint": {
+        "role": "owner_entrypoint",
+        "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+        "symbol": "pub(crate) fn rank(",
+        "buildTarget": "codex-hepta-agentd"
+      },
+      "delegatedCallees": [
+        {
+          "symbol": "order",
+          "path": "codex-rs/hepta-agentd/src/cognitive_learned_order_native.rs"
+        },
+        {
+          "symbol": "cognitive_learned_order",
+          "path": "codex-rs/utils/hia-native/src/learned_order.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/cognitive_learned_order.hepta"
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+        "codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs",
+        "hia/tests/test_cognitive_learned_order_abi.py",
+        "hia/tests/cognitive_learned_order_original.py"
+      ],
+      "sourceSemantics": "After the original owner identity, signed CURRENT view and candidate revalidation checks, every supported model prediction retains its full signed FixedQ32 raw value. The opt-in HIA selector returns decreasing values with increasing original indices for ties. The typed host requires the exact reply extent, version and count plus a complete unique in-range permutation before changing any item. Unsupported model cells keep the original whole-ranking abstention. Native failures use the existing ranker-unavailable error boundary. The original model, artifact state, read authority and learning writers retain their existing roles."
     }
   ],
   "repositoryControlledGaps": [

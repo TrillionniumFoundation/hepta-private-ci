@@ -201,6 +201,14 @@ The [current native implementation](../../../qualification/module-execution-doss
 
 [Shared concurrency and transaction requirements](../README.md#shared-concurrency-and-transactions) apply at the corresponding owner boundary.
 
+### Optional HIA retrieval revalidation
+
+`CognitiveStore::revalidate_memory_candidates` keeps its original read boundary: authorize every binding scope, open one SQLite read transaction, process bindings in order, check each actual Memory head, and load the authorized explanation. With `codex-hepta-memory/hia-native`, only the subsequent pure comparison delegates through `cognitive_revalidation_native::revalidate` and `codex_utils_hia_native::cognitive_revalidation` to `hia/cognitive_revalidation.hepta`.
+
+The pure decision retains the original drift priority: scope, content hash, verification, lifecycle, validity, ordered citation identity, complete source binding, KG generation, KG digest, then current eligibility. `HeadRevision` remains the preceding SQLite decision. Optional zero values, full signed times and unsigned revisions, duplicate citations, exact ordering and complete string bytes retain their existing meaning. The borrowed-buffer ABI uses fixed 1,280-byte frames, 32-byte replies and a private 128-byte workspace; paired 512-byte chunks stream complete original values without a new total-length or citation-count cap.
+
+The default Rust comparison and immutable original source fixtures remain the behavior reference. An HIA call or reply failure returns `CognitiveStoreError::NativeBoundary`; it never invokes the Rust comparison as a fallback. This delegation performs no query, append, CAS, recovery or external effect and grants no writer capability to `memory.retrieval`. The existing transaction and physical-send final-use requirements remain in force.
+
 ## 8. Failure semantics, recovery and rollback
 
 Use the error/recovery path linked by the [current native implementation](../../../qualification/module-execution-dossiers/detail/cognitive.store.md#8-current-native-implementation) and the module-specific fault cases in the [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/cognitive.store.md). Descriptor-bound writable recovery is source-implemented, but an independently authenticated current-cut witness and externally verified production authority remain mandatory host inputs; source fixtures cannot manufacture either fact or replace an external reconciler.
@@ -251,6 +259,8 @@ Current focused test sources (source references, not pass receipts):
 In `codex-rs`, run `just test -p codex-hepta-memory -p codex-hepta-cognitive-store`. The command is a test invocation, not a stored result. Inspect the exact-candidate output for passes, failures and skips. The [module-specific implementation design](../../../qualification/module-execution-dossiers/detail/cognitive.store.md) separately labels target acceptance designs.
 
 [Shared verification and qualification requirements](../README.md#shared-verification-and-qualification) retain the source/merge, failure, compilation and independent-evidence obligations.
+
+The HIA revalidation slice additionally retains the complete original Memory owner suite in both feature modes. `cognitive_revalidation_native_tests.rs` exercises actual native comparison, complete-byte and ordering boundaries, and adapter-level native failure/reply rejection. `cognitive_revalidation_owner_tests.rs::revalidation_preserves_real_owner_drift_order_without_appending_before_and_after_reopen` uses the real SQLite owner, original authorization, stale bindings, table-row counts and a real close/reopen. Existing batch tests retain the one-read-snapshot requirement while KG generation changes between attachments. `hia/tests/test_cognitive_revalidation_abi.py` compares immutable original Rust behavior to the current admitted native build, including malformed protocol frames and independent concurrent workspaces. These source references specify obligations; exact-run receipts determine results. They do not certify the complete product, a performance improvement, default activation or writer retirement.
 
 ## 13. Implementation sequence and work packages
 

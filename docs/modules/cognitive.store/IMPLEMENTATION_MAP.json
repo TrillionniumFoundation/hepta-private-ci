@@ -381,6 +381,51 @@
           "path": "hia/cognitive_retrieval_rank.hepta"
         }
       ]
+    },
+    {
+      "operation": "revalidate_memory_candidates",
+      "nativeSymbol": "revalidate_memory_candidates",
+      "sourcePath": "codex-rs/hepta-memory/src/cognitive_retrieval.rs",
+      "state": "source_implemented_partial_hia_opt_in_not_product_qualified",
+      "authority": "existing_store_read_authority_only_no_writer_replacement",
+      "tests": [
+        "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs::retrieval_rrf_is_deterministic_explainable_and_revalidated",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs::retrieval_fails_closed_across_agent_and_workspace_scope",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_tests.rs::batch_revalidation_is_ordered_and_uses_one_read_snapshot_across_generation_drift",
+        "codex-rs/hepta-memory/src/cognitive_revalidation_owner_tests.rs::revalidation_preserves_real_owner_drift_order_without_appending_before_and_after_reopen",
+        "codex-rs/hepta-memory/src/cognitive_revalidation_native_tests.rs",
+        "hia/tests/test_cognitive_revalidation_abi.py",
+        "hia/tests/cognitive_revalidation_original.py",
+        "hia/tests/fixtures/cognitive_revalidation/original.json",
+        "hia/tests/fixtures/cognitive_revalidation/cognitive_retrieval.rs.txt",
+        "hia/tests/fixtures/cognitive_revalidation/cognitive_model.rs.txt"
+      ],
+      "sourcePathExists": true,
+      "designOperation": "owner_snapshot_bound_read_only_revalidation",
+      "mappingClass": "owner_native",
+      "delegatedCallees": [
+        {
+          "symbol": "revalidate_memory_candidates_with_after_each",
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs"
+        },
+        {
+          "symbol": "revalidate_memory_candidate_tx",
+          "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs"
+        },
+        {
+          "symbol": "revalidate",
+          "path": "codex-rs/hepta-memory/src/cognitive_revalidation_native.rs"
+        },
+        {
+          "symbol": "cognitive_revalidation",
+          "path": "codex-rs/utils/hia-native/src/revalidation.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/cognitive_revalidation.hepta"
+        }
+      ],
+      "sourceSemantics": "With hia-native, only the complete post-query comparison delegates to HIA. Batch authorization, one ordered SQLite read transaction, actual head-revision priority and authorized explanation loading remain with CognitiveStore. The pure comparison preserves exact values, ordered citation identity, original drift priority and final eligibility without adding a total-length or citation-count cap. NativeBoundary returns explicitly and never selects the Rust comparison as fallback. SQLite commit, authoritative mutation, recovery, owner identity and physical-send final-use checks remain with their existing owners."
     }
   ],
   "repositoryControlledGaps": [
@@ -389,7 +434,8 @@
     "Define and qualify long-term ancestry-safe retention/pruning beyond bounded paging; logical tombstones must not be reported as physical erasure, backup deletion, derived-artifact revocation or model unlearning.",
     "Keep productionImplementation false until the normal-runtime sealed capability path compiles/tests on the exact candidate and product execution evidence is current.",
     "Standalone deployment must receive an independently authenticated current-cut witness and externally verified live production authority from its host; Agentd must not self-mint either.",
-    "Qualify the partial read-only RRF path with codex-hepta-memory/hia-native enabled and disabled on the exact candidate and merge tree, including real SQLite owner consumers and native-boundary failures. Frozen-source ABI equivalence does not qualify the complete Memory owner or migrate queries, authorization, revalidation, transactions, recovery or the authoritative writer."
+    "Qualify the partial read-only RRF path with codex-hepta-memory/hia-native enabled and disabled on the exact candidate and merge tree, including real SQLite owner consumers and native-boundary failures. Frozen-source ABI equivalence does not qualify the complete Memory owner or migrate queries, authorization, revalidation, transactions, recovery or the authoritative writer.",
+    "Qualify cognitive_revalidation on the exact source and final merge tree with full Memory default/native inventories, original SQLite stress/reopen deadlines, real authorization and one-snapshot batch behavior, zero appended rows and explicit native-boundary rejection. Standalone ABI parity and scoped fix do not establish whole Memory or product qualification, move the writer, or enable HIA by default."
   ],
   "externalEvidenceGates": [
     "independent semantic review",
