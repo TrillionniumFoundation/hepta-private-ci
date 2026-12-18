@@ -1,0 +1,373 @@
+--- 430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/src/automation_effect_host.rs
++++ 14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-agentd/src/automation_effect_host.rs
+@@ -326,27 +326,25 @@
+             .settle_authorized_taskflow_effect_observation(run_id, step_id, attempt, &fence)
+             .await
+             .map_err(|error| {
+                 AgentdError::Protocol(format!(
+                     "settle durable authorized effect observation: {error}"
+                 ))
+             })?
+         {
+             match local {
+                 AuthorizedEffectRecoveryResult::Observed(receipt)
+                     if receipt.observation != Some(TaskFlowStepObservation::Indeterminate) =>
+                 {
+-                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(Box::new(
+-                        receipt,
+-                    )));
++                    return Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt));
+                 }
+                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                     return Ok(AgentdAutomationEffectReconcileOutcome::ProvenAbsent);
+                 }
+                 AuthorizedEffectRecoveryResult::Observed(_) => {}
+             }
+         }
+         let provider_intent = self.provider_intent(&pending)?;
+         match self.adapter.lookup_for_intent(&provider_intent).await {
+             ProviderEffectLookup::Ack(ack) => {
+                 let Some(receipt) = terminal_receipt_from_ack(&ack) else {
+                     return Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate);
+@@ -357,27 +355,27 @@
+                         step_id,
+                         attempt,
+                         &fence,
+                         AuthorizedEffectRecovery::Observed(receipt),
+                         now_ms,
+                     )
+                     .await
+                     .map_err(|error| {
+                         AgentdError::Protocol(format!(
+                             "reconcile authorized effect terminal observation: {error}"
+                         ))
+                     })? {
+-                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(
+-                        AgentdAutomationEffectReconcileOutcome::Observed(Box::new(receipt)),
+-                    ),
++                    AuthorizedEffectRecoveryResult::Observed(receipt) => {
++                        Ok(AgentdAutomationEffectReconcileOutcome::Observed(receipt))
++                    }
+                     AuthorizedEffectRecoveryResult::ProvenAbsent => Err(AgentdError::Protocol(
+                         "status lookup cannot manufacture provider absence".to_string(),
+                     )),
+                 }
+             }
+             ProviderEffectLookup::Conflict { .. } => Err(AgentdError::Protocol(
+                 "provider reports a same-key payload conflict".to_string(),
+             )),
+             ProviderEffectLookup::NotFound | ProviderEffectLookup::Unknown => {
+                 Ok(AgentdAutomationEffectReconcileOutcome::Indeterminate)
+             }
+         }
+--- 430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs
++++ 14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-agentd/tests/support/native_capture_driver_host.rs
+@@ -58,24 +58,27 @@
+             return Err("HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory".into());
+         }
+         // On Linux, Bazel may put TMPDIR under writable scratch ancestors
+         // that the production Observer correctly rejects. The root-owned
+         // sticky system directory also keeps the Darwin socket path short.
+         #[cfg(any(target_os = "linux", target_os = "macos"))]
+         let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
+             fixture.tempdir_in(socket_tmp)?
+         } else {
+             // Keep the existing native-capture override when no common socket
+             // root was requested.
+             let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
++            #[cfg(target_os = "linux")]
++            let fixture_root =
++                fixture_root.or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"));
+             fixture.tempdir_in(
+                 fixture_root
+                     .as_deref()
+                     .map_or_else(|| Path::new("/tmp"), Path::new),
+             )?
+         };
+         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+         let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
+             fixture.tempdir_in(socket_tmp)?
+         } else {
+             let root = fixture.tempdir()?;
+             let fleet = HeptaFleetRoot::parse(root.path().canonicalize()?.join("fleet"))?;
+--- 430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-automation/src/authorized_effect.rs
++++ 14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-automation/src/authorized_effect.rs
+@@ -551,25 +551,32 @@
+ pub enum AuthorizedEffectRecovery {
+     /// The registered provider owner proves the immutable dispatch identity was
+     /// never accepted. This is the only recovery that permits a fresh attempt.
+     ProvenAbsent { proof_digest: Sha256Digest },
+     /// The provider owner reports the already-observed outcome. This never
+     /// dispatches; it only appends evidence and repairs TaskFlow projection.
+     Observed(AuthorizedEffectProviderReceipt),
+ }
+ 
+ #[derive(Clone, Debug, Eq, PartialEq)]
+ pub enum AuthorizedEffectRecoveryResult {
+     ProvenAbsent,
+-    Observed(TaskFlowStepReceipt),
++    Observed(Box<TaskFlowStepReceipt>),
++}
++
++#[cfg(test)]
++#[test]
++fn recovery_result_keeps_receipts_out_of_line() {
++    let size = std::mem::size_of::<AuthorizedEffectRecoveryResult>();
++    assert!(size <= 32, "recovery result occupied {size} bytes");
+ }
+ 
+ #[derive(Debug, Error)]
+ pub enum AuthorizedEffectError {
+     #[error(transparent)]
+     TaskFlow(#[from] TaskFlowError),
+     #[error("final-use authority rejected the effect: {0}")]
+     FinalUse(FinalUseError),
+     #[error("final-use binding does not match the durable TaskFlow intent/payload")]
+     BindingMismatch,
+     #[error("durable provider-contact evidence exists; reconcile it before any retry")]
+     RecoveryRequired,
+@@ -776,25 +783,25 @@
+             ensure_attempt_binding(
+                 &existing,
+                 &intent_digest,
+                 payload_digest,
+                 &binding_digest,
+                 expected_binding,
+                 command_id,
+             )?;
+             return match self
+                 .settle_effect_dispatch_attempt(&existing, fence)
+                 .await?
+             {
+-                AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(receipt),
++                AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(*receipt),
+                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                     Err(AuthorizedEffectError::ProvenAbsentNeedsNewAttempt)
+                 }
+             };
+         }
+ 
+         let provider_effect_key = driver.provider_effect_key(intent)?;
+         let token = authority
+             .claim(signed_grant, expected_binding)
+             .map_err(AuthorizedEffectError::FinalUse)?;
+         let nonce_digest = Sha256Digest::for_bytes(&signed_grant.grant.nonce);
+         let start = self
+@@ -817,25 +824,25 @@
+         let durable = match start {
+             EffectDispatchStart::Inserted(durable) => durable,
+             EffectDispatchStart::Existing(durable) => {
+                 ensure_attempt_binding(
+                     &durable,
+                     &intent_digest,
+                     payload_digest,
+                     &binding_digest,
+                     expected_binding,
+                     command_id,
+                 )?;
+                 return match self.settle_effect_dispatch_attempt(&durable, fence).await? {
+-                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(receipt),
++                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(*receipt),
+                     AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                         Err(AuthorizedEffectError::ProvenAbsentNeedsNewAttempt)
+                     }
+                 };
+             }
+         };
+ 
+         let request = AuthorizedEffectRequest {
+             provider_effect_key: durable.provider_effect_key.as_ref(),
+             operation_intent: &operation_intent,
+             intent,
+             intent_digest: &intent_digest,
+@@ -883,25 +890,25 @@
+         validate_receipt_digest(&provider.receipt_digest)?;
+         let durable = self
+             .record_effect_dispatch_observation(
+                 &intent.run_id,
+                 &intent.step_id,
+                 intent.attempt,
+                 provider.outcome.ledger_kind(),
+                 &provider.receipt_digest,
+                 now_ms,
+             )
+             .await?;
+         match self.settle_effect_dispatch_attempt(&durable, fence).await? {
+-            AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(receipt),
++            AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(*receipt),
+             AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                 Err(AuthorizedEffectError::ProvenAbsentNeedsNewAttempt)
+             }
+         }
+     }
+ 
+     /// Read one exact durable provider-contact attempt by its immutable
+     /// TaskFlow identity. This avoids bounded-list intersection in product
+     /// reconciliation and never authorizes redispatch.
+     pub async fn authorized_taskflow_effect_attempt(
+         &self,
+         run_id: &str,
+@@ -996,25 +1003,25 @@
+             ensure_attempt_binding(
+                 &existing,
+                 &intent_digest,
+                 payload_digest,
+                 &binding_digest,
+                 expected_binding,
+                 command_id,
+             )?;
+             return match self
+                 .settle_effect_dispatch_attempt(&existing, fence)
+                 .await?
+             {
+-                AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(receipt),
++                AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(*receipt),
+                 AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                     Err(AuthorizedEffectError::ProvenAbsentNeedsNewAttempt)
+                 }
+             };
+         }
+ 
+         let token = authority
+             .claim(signed_grant, expected_binding)
+             .map_err(AuthorizedEffectError::FinalUse)?;
+         let nonce_digest = Sha256Digest::for_bytes(&signed_grant.grant.nonce);
+         let start = self
+             .begin_effect_dispatch_attempt(
+@@ -1036,25 +1043,25 @@
+         let durable = match start {
+             EffectDispatchStart::Inserted(durable) => durable,
+             EffectDispatchStart::Existing(durable) => {
+                 ensure_attempt_binding(
+                     &durable,
+                     &intent_digest,
+                     payload_digest,
+                     &binding_digest,
+                     expected_binding,
+                     command_id,
+                 )?;
+                 return match self.settle_effect_dispatch_attempt(&durable, fence).await? {
+-                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(receipt),
++                    AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(*receipt),
+                     AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                         Err(AuthorizedEffectError::ProvenAbsentNeedsNewAttempt)
+                     }
+                 };
+             }
+         };
+ 
+         let request = AuthorizedProviderEffectRequest {
+             operation_intent: &operation_intent,
+             intent,
+             intent_digest: &intent_digest,
+             binding: expected_binding,
+@@ -1100,25 +1107,25 @@
+         validate_receipt_digest(&provider.receipt_digest)?;
+         let durable = self
+             .record_effect_dispatch_observation(
+                 &intent.run_id,
+                 &intent.step_id,
+                 intent.attempt,
+                 provider.outcome.ledger_kind(),
+                 &provider.receipt_digest,
+                 now_ms,
+             )
+             .await?;
+         match self.settle_effect_dispatch_attempt(&durable, fence).await? {
+-            AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(receipt),
++            AuthorizedEffectRecoveryResult::Observed(receipt) => Ok(*receipt),
+             AuthorizedEffectRecoveryResult::ProvenAbsent => {
+                 Err(AuthorizedEffectError::ProvenAbsentNeedsNewAttempt)
+             }
+         }
+     }
+ 
+     /// Return bounded provider-contact attempts that have no durable provider
+     /// observation yet. A restart reconciler must hand these immutable
+     /// identities to the registered downstream effect owner; this scan never
+     /// redispatches and never interprets absence of a local row as provider
+     /// absence.
+     pub async fn pending_authorized_taskflow_effects(
+@@ -1271,25 +1278,25 @@
+                     "provider observation precedes durable step claim".to_string(),
+                 )
+                 .into());
+             }
+         };
+ 
+         self.quarantine_effect_run(durable, fence, observation)
+             .await?;
+         if let Some(terminal) = outcome.reconcile_outcome() {
+             self.reconcile_effect_run(durable, fence, observation, terminal)
+                 .await?;
+         }
+-        Ok(AuthorizedEffectRecoveryResult::Observed(step))
++        Ok(AuthorizedEffectRecoveryResult::Observed(Box::new(step)))
+     }
+ 
+     async fn quarantine_effect_run(
+         &self,
+         durable: &EffectDispatchAttempt,
+         fence: &TaskFlowFence,
+         observation: &crate::effect_dispatch_ledger::EffectDispatchObservation,
+     ) -> Result<(), AuthorizedEffectError> {
+         let run = self
+             .taskflow_run(&durable.run_id)
+             .await?
+             .ok_or_else(|| TaskFlowError::Corrupt("effect TaskFlow run vanished".to_string()))?;
+--- 430f7da79585611adc14e192c1c349aa822f37ee/codex-rs/hepta-infer-worker-host/tests/final_use_process.rs
++++ 14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/codex-rs/hepta-infer-worker-host/tests/final_use_process.rs
+@@ -1,17 +1,18 @@
+ #![cfg(target_os = "linux")]
+ 
+ use std::collections::BTreeSet;
+ use std::error::Error as StdError;
+ use std::os::unix::fs::PermissionsExt;
++use std::path::Path;
+ use std::path::PathBuf;
+ use std::process::Stdio;
+ use std::time::Duration;
+ 
+ use codex_hepta_contracts::FinalUseBinding;
+ use codex_hepta_contracts::FinalUseRevocations;
+ use codex_hepta_infer_worker_host::final_use_authorizer::FinalUseAuthorizerConfig;
+ use codex_hepta_infer_worker_host::final_use_authorizer::IssuerProcessIdentityConfig;
+ use codex_hepta_infer_worker_host::final_use_authorizer::UnixFinalUseAuthorizer;
+ use codex_hepta_infer_worker_host::native_app_server::TurnStartAuthorizer;
+ use ed25519_dalek::SigningKey;
+ use sha2::Digest;
+@@ -19,26 +20,32 @@
+ use tokio::io::AsyncReadExt;
+ use tokio::process::Command;
+ use tokio::time::timeout;
+ 
+ #[path = "../src/final_use_issuer_test_support.rs"]
+ mod issuer_fixture;
+ 
+ type Result<T> = std::result::Result<T, Box<dyn StdError + Send + Sync>>;
+ 
+ #[tokio::test]
+ async fn linux_connected_peer_is_bound_before_and_after_grant_exchange() -> Result<()> {
+     // Bazel's scratch ancestors are not necessarily trusted by the issuer.
+-    // Use the system sticky directory and retain the test's private child.
+-    let directory = tempfile::tempdir_in("/tmp")?;
++    // Use the system sticky directory by default, or the same explicit private
++    // test location as the native capture fixtures. Both use the real checks.
++    let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
++    let directory = tempfile::tempdir_in(
++        fixture_root
++            .as_deref()
++            .map_or_else(|| Path::new("/tmp"), Path::new),
++    )?;
+     std::fs::set_permissions(directory.path(), std::fs::Permissions::from_mode(0o700))?;
+     let socket = directory.path().join("process-bound.sock");
+     let signer = SigningKey::from_bytes(&[45; 32]);
+     let issuer = codex_utils_cargo_bin::cargo_bin("test_final_use_issuer")?;
+     let mut peer = Command::new(&issuer)
+         .arg(&socket)
+         .stdin(Stdio::piped())
+         .stdout(Stdio::piped())
+         .stderr(Stdio::inherit())
+         .kill_on_drop(true)
+         .spawn()?;
+     let mut reader = peer
