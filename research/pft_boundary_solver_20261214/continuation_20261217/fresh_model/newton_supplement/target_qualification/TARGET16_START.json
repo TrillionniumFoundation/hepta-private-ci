@@ -1,0 +1,42 @@
+{
+  "args": {
+    "host": "rog",
+    "executable": "/home/qian-qi/.venvs/rocm10/bin/python",
+    "args": [
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/qualify_newton_against_v5.py",
+      "--worker-source",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5",
+      "--original-source-freeze",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5/SOURCE_FREEZE.json",
+      "--supplement-manifest",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/NEWTON_SOURCE_FREEZE.json",
+      "--supplement-manifest-sha256",
+      "36cd0fee8c9191e7e7335d54159bc8c7744a8de7c009c8db525fbfc1e2388cba",
+      "--out",
+      "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/qualification_v2_01"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218",
+    "env": {
+      "PYTHONPATH": "/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-canonical-env-v1/deps",
+      "OMP_NUM_THREADS": "4",
+      "MKL_NUM_THREADS": "4",
+      "OPENBLAS_NUM_THREADS": "4"
+    },
+    "cpu_quota_percent": 400,
+    "memory_max_bytes": 6442450944,
+    "nice": 10,
+    "timeout_seconds": 300,
+    "idempotency_key": "pft66c-newton-v2-target16-36cd0fee-20261218-v1"
+  },
+  "result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/qualify_newton_against_v5.py\",\n      \"--worker-source\",\n      \"/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5\",\n      \"--original-source-freeze\",\n      \"/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-worker-qualification-v5/SOURCE_FREEZE.json\",\n      \"--supplement-manifest\",\n      \"/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/NEWTON_SOURCE_FREEZE.json\",\n      \"--supplement-manifest-sha256\",\n      \"36cd0fee8c9191e7e7335d54159bc8c7744a8de7c009c8db525fbfc1e2388cba\",\n      \"--out\",\n      \"/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218/qualification_v2_01\"\n    ],\n    \"created_unix_ms\": 1797576326242,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/pft66c-natural14m-newton-v2-qualification-20261218\",\n    \"env_keys\": [\n      \"MKL_NUM_THREADS\",\n      \"OMP_NUM_THREADS\",\n      \"OPENBLAS_NUM_THREADS\",\n      \"PYTHONPATH\"\n    ],\n    \"executable\": \"/home/qian-qi/.venvs/rocm10/bin/python\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"rog\",\n    \"id\": \"1a287e5fc62-774e-484a\",\n    \"idempotency_key\": \"pft66c-newton-v2-target16-36cd0fee-20261218-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a287e5fc62-774e-484a\",\n    \"request_digest\": \"6029abaee34b33d98700a84d975c7e397bf75ffb7688b29e64a1b0d781ecb97b\",\n    \"request_fingerprint\": 6929258269312234457,\n    \"ssh_target\": \"rog-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a287e5fc62-774e-484a\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a287e5fc62-774e-484a\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  }
+}

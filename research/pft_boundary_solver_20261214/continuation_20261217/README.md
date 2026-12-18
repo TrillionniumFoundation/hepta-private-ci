@@ -2,6 +2,8 @@
 
 This continues the existing PFT research line and preserves the original ridge objective and kernel.
 
+Latest executed update: [original fit recovered, all18 candidates and independent selection audit](fresh_model/ORIGINAL_FIT_RECOVERY_20261218.zh-CN.md). Newton has also passed the actual16-test frozen-Torch target qualification. The earlier9/18/unknown snapshot below is historical; the original job is now confirmed succeeded. Final evaluation is still pending.
+
 - [Audit and current scope](AUDIT.zh-CN.md)
 - [Inverse-field derivation](INVERSE_FIELD_DERIVATION.zh-CN.md)
 - [Independent completeness proof](independent_review/PSD_COMPLETENESS_REVIEW.zh-CN.md)

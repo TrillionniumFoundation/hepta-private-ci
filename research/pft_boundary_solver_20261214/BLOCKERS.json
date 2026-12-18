@@ -157,8 +157,8 @@
     {
       "id": "PFT-13",
       "question": "Does the current method improve fresh large-model prompts from endpoint-only supervision?",
-      "status": "fresh_model_forward_executed_original_fit_reconciliation_pending",
-      "achieved": "Frozen v5 Pythia-14M worker passed 20 actual qualifications and executed 2944 training/calibration prompts, 376832 input-token visits. Original contiguous stdout has 9/18 completion events: five B nonconverged flags, four D converged flags and one eligible D flag; only two B full reports were independently read. Newton v2 passed 14 local checks and two independent initialization-failure replays, with all original failures and exact snapshots preserved.",
+      "status": "original_fresh_fit_completed_selection_independently_audited_final_quality_pending",
+      "achieved": "Frozen v5 passed20 qualifications and executed2944 training/calibration prompts (376832 tokens). Original job recovered succeeded/exit0 with all18 candidates; nineD converged and six calibration eligible, zeroB passed the original convergence gate. Original seal b903770e independently audited across18 candidates; chosen D_rho1e-06_beta16 and B=parent. Full failed-candidate costs preserved. Newtonv2 has14 local,2 independent failure-path checks and actual16 frozen-Torch target checks; natural supplement and final evaluation are separate.",
       "evidence": [
         "REPORT.zh-CN.md",
         "audit/RUNTIME_HIA_AUDIT.zh-CN.md",
@@ -166,9 +166,10 @@
         "continuation_20261217/fresh_model/PROTOCOL.md",
         "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW.zh-CN.md",
         "continuation_20261217/recovery/ORIGINAL_JOB_RECOVERY_RECEIPT_v2.json",
-        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW_V2.zh-CN.md"
+        "continuation_20261217/fresh_model/newton_supplement/ROOT_STATIC_REVIEW_V2.zh-CN.md",
+        "continuation_20261217/fresh_model/ORIGINAL_FIT_RECOVERY_20261218.zh-CN.md"
       ],
-      "remaining": "Recover original fit job 1a287af7ccf-774e-464e without resubmission, verify sealed selection independently, then execute frozen final evaluation. Full quality/retention and complete-grid cost gates remain open; supplementary optimizer cannot replace original failed candidates. Supplementary final source still requires actual 16-test frozen-Torch qualification; nine training-only supplement candidates have not executed."
+      "remaining": "Execute frozen final evaluation after independent confirmation protocol freeze. Original B grid failed convergence and cannot support complete same-quality cost comparison. The supplementary optimizer must retain the original failures and independently train, physically install, calibrate, seal and evaluate."
     },
     {
       "id": "PFT-14",
@@ -590,12 +591,19 @@
       "scientific_input_token_visits": 376832,
       "final_test_observed": false,
       "original_fit_job": "1a287af7ccf-774e-464e",
-      "transport_reconciliation_pending": true,
-      "observed_candidate_completion_events": 9,
-      "sealed_selection_observed": false,
+      "transport_reconciliation_pending": false,
+      "observed_candidate_completion_events": 18,
+      "sealed_selection_observed": true,
       "newton_local_tests": 14,
       "newton_independent_initial_failure_tests": 2,
-      "newton_target_16_qualification_executed": false
+      "newton_target_16_qualification_executed": true,
+      "original_fit_state": "succeeded",
+      "original_fit_exit_code": 0,
+      "selection_sha256": "b903770e3d9222eb1700563d1f2c2380af3c85a6741f57f65997953ee6cf7ad8",
+      "independent_selection_audit_passed": true,
+      "independent_selection_audit_sha256": "c581e783745f207d29c3d5dc966894c16d65acb7eec6f614a04614726e8e6007",
+      "newton_target_16_qualification_passed": true,
+      "newton_target_16_qualification_sha256": "2a437f88bf17527f9c88762c9966121495d6157c211bf22721a431df760d5b21"
     },
     "finite_terminal_inverse": {
       "finite_independent_tests": 11,
