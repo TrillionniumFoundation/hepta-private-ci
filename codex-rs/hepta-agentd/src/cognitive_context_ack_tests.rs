@@ -9,6 +9,7 @@ use std::sync::atomic::Ordering;
 use std::time::Duration;
 use std::time::Instant;
 
+use codex_hepta_cognitive_store::DurableCognitiveStoreError as CognitiveStoreError;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_learning_ledger::RetrievalAssignmentFact;
@@ -417,8 +418,11 @@ async fn manual_monotonic_clock_preserves_the_original_one_second_ack_boundary()
         fixture.plans.clock.advance(elapsed);
         let result = fixture.acknowledge(&response).await;
         if expected_appends == 0 {
-            let error = result.unwrap_err().to_string();
-            assert!(error.contains("context plan monotonic lease expired"));
+            assert!(matches!(
+                result,
+                Err(CognitiveContextError::Store(CognitiveStoreError::Conflict(message)))
+                    if message == "context plan monotonic lease expired"
+            ));
             fixture.assert_no_append();
         } else {
             result.unwrap();
