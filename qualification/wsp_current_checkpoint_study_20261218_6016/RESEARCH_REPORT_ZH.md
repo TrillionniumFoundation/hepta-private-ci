@@ -264,6 +264,14 @@ J_\omega(Q)=\sum_{w,l}\omega_{w,l}V_{w,l}^{\pi_Q}(s_{0,w}),
 
 预检工作进程 13.666 秒，监督器 14.058 秒，CPU 12.282 秒，峰值 RSS 44,688 KiB；新增 Actor、head forward、求解、DP、世界均为 0。它建立输入与保护范围，尚不证明这些共享权重条件可行。冻结输入 NPZ 为 576,308 字节，SHA256 `e175023ff8c0e68077f7dc2409a9430cd4af0951c67bedaf09b516aeab7362c8`。
 
+独立审阅进一步逐世界对齐全部 161 个并集 bitmap，而非只比较总数。以 hidden49 原字节、合法 mask 和固定终止分数原字为 key，1,387 行均为唯一 key，没有找到精确表示别名冲突。这仅通过一种必要条件，不证明共享线性条件、盒约束或 F32 条件可行。只读分组首次因报告序列化失败，修改 UTF-8 写出后完成，两个尝试和空失败文件均保留。
+
+### 8.4 First-Passage／Reset 的循环价值条件
+
+对包含重复 reset 的系统，需要把事件间收益和折现转移核显式写出。非负核 K 的谱半径小于 1 时，候选相对参考的差值满足 `Δ=(I−K_candidate)^−1 a_reference`；若完整相关闭包上的参考优势逐项非负，则根价值也不退化。有限 DAG 自动满足幂零条件；循环系统要另证收敛。近似参考值的残差、首达核误差和 F32 行为误差应进入同一保留预算，不能只检查无误差公式。
+
+对一般递归 NDU，可用实际价值算子的单调性和收缩性给出对应的不动点比较证明；这些性质须对真实实现建立。完整推导、局部误差放大界及与现有 Pareto／Q32 排序的区别见 [Reset 与 NDU 策略改进推导](RESET_NDU_POLICY_IMPROVEMENT_ZH.md)。本轮没有把这组条件当作 HCSN 已通过的运行验收。
+
 ## 九、HIA / HeptaRuntime 子系统
 
 目标架构如下；质量准入与事务执行各自有明确证据。
@@ -282,7 +290,7 @@ flowchart TD
 
 真实 MCP 完成四会话、13 调用，含两次 HIA support、八个绑定/配置拒绝和 17,592 字节父模型恢复。四会话均 EOF 正常退出，无 signal 兜底。新增 Actor、DP、质量样本均为 0。
 
-另外，既有 HIA 机器码可达性 kernel 已实际运行新的完整策略闭包：322/322 次原生调用返回成功，并逐 bit 与直接读取原世界 JSON 的独立 stack oracle 相同。两 law 独立计算后的并集同样为 1,387 状态，输入 buffer 和边界 canary 保持不变。工作进程 23.207 秒、监督器 23.448 秒、峰值 RSS 34,800 KiB；没有新编译、Actor、优化器、价值 DP 或模型权重写入。这完成的是给定策略图的原生支持计算，不能单独证明该策略已由某个新 checkpoint 实现。
+另外，既有 HIA 机器码可达性 kernel 已实际运行新的完整策略闭包：322/322 次原生调用返回成功，并逐 bit 与直接读取原世界 JSON 的独立 stack oracle 相同。两 law 独立计算后的并集同样为 1,387 状态，输入 buffer 和边界 canary 保持不变。工作进程 23.207 秒、监督器 23.448 秒、峰值 RSS 34,800 KiB；没有新编译、Actor、优化器、价值 DP 或模型权重写入。这完成的是给定策略图的原生支持计算，不能单独证明该策略已由某个新 checkpoint 实现。[完整原生闭包与独立对账证据](https://github.com/TrillionniumFoundation/hepta-runtime/tree/957ab559b0e8bdb09395d9fb874a3f05a56c140f/experiments/weight/bp4_pistar_native_closure_20261218) 已发布。
 
 事务、离散图和已实现 HIA 入口有实际执行证据；现有 ridge/Cholesky/QR 与部分线性求值仍用 Rust 浮点。整数、buffer、bool 操作与机器码后端不自动构成完整 F32/F64 优化器。
 
