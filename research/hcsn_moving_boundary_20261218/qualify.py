@@ -122,6 +122,7 @@ def main():
         raise FileExistsError("retain existing results; choose a fresh output path")
     torch.set_num_threads(1)
     protocol = json.loads((ROOT / "protocol.json").read_text())["numeric"]
+    initial_sources = source_identity()
     started = time.perf_counter()
     records = []
     all_passed = True
@@ -246,19 +247,23 @@ def main():
                 checks["finite_difference"] = (
                     fd_error <= protocol["finite_difference_absolute_tolerance"]
                 )
-        record["checks"] = checks
+        record["checks"] = {key: bool(value) for key, value in checks.items()}
         record["passed"] = bool(all(checks.values()))
         all_passed = all_passed and record["passed"]
         records.append(record)
         print(
             json.dumps({"case": case["name"], "passed": record["passed"]}), flush=True
         )
+    if source_identity() != initial_sources:
+        raise RuntimeError(
+            "source files changed during execution; reject source attribution"
+        )
     result = {
         "schema": "hepta.hcsn.moving-boundary.numeric-results.v1",
         "passed": all_passed,
         "finished_utc": datetime.now(timezone.utc).isoformat(),
         "wall_seconds": time.perf_counter() - started,
-        "source_sha256": source_identity(),
+        "source_sha256": initial_sources,
         "environment": {
             "python": platform.python_version(),
             "platform": platform.platform(),
