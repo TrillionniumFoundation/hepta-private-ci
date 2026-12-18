@@ -1,0 +1,9 @@
+# Root 发布范围
+
+Root 全文静读四新模块1101行、最初合同及三处最终合同修正，并读独立peer5976ba734a6fed626a2803a701f8d6b3616b8a5a；原严格区间e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40不改字节。
+
+先提交codec/model/tree及105行合同，共756行；第二提交worker450行、原reference242行、peer86行及本短说明，分别保持既定非机械行数门。四个新源路径在父2716fcc逐件返回404，没有覆盖已存在代码。
+
+DELIVERY的pending字段保留其生成时点；随后独立静审已通过，真实bank、64次encoder、父资源监督和首次运行仍未通过。当前未AST、import、Torch、codec、gradient、interval或候选执行。
+
+本实现把真实序列化有限law与surrogate proposal分开；严格提交只证明同一有限训练目标的改善。完整prefix媒体与全梯度未全保存，独立重评分/重建范围按合同和peer报告。
