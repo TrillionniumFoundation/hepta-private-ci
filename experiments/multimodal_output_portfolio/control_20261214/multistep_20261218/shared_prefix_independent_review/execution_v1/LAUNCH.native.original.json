@@ -1,0 +1,39 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"Run the frozen independent result reader once; no model or producer imports.\"\"\"\nimport ast\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport resource\nimport subprocess\nimport sys\nimport time\n\nstarted = time.perf_counter()\ntask = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-prefix-independent-review-268a92e-81f0-v1\")\nasset = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1\")\narchive = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2/ORIGINAL_RESULTS.zip\")\nadmission_path = asset / \"admission_prepared_v3/admission.json\"\nadmission_bytes = admission_path.read_bytes()\nif hashlib.sha256(admission_bytes).hexdigest() != \"7065e79927b01ec4b8a769d8d17152fdcdf314fd09d9c4415c2fd1ab92052371\":\n    raise ValueError(\"Original admission identity differs\")\noriginal = Path(json.loads(admission_bytes)[\"scientific_output\"])\nif original != asset / \"science\" or Path(sys.prefix).resolve() != (asset / \"venv\").resolve():\n    raise ValueError(\"Exact original input and Python environment required\")\npayload = json.loads(sys.stdin.read(131073))\nexpected = {\"audit_prefix.py\": \"b8f80dd40f7aa84c38924a3e5764203c129f4769\",\n            \"INPUTS.json\": \"45d98e99fe1eedea7f3591c6f6da469b1b96bd0a\"}\nif set(payload) != set(expected):\n    raise ValueError(\"Exact reader source payload set required\")\nverified = {}\nfor name, oid in expected.items():\n    raw = payload[name].encode()\n    actual = hashlib.sha1((\"blob \" + str(len(raw)) + \"\\0\").encode() + raw).hexdigest()\n    if actual != oid:\n        raise ValueError(\"Frozen Git blob differs: \" + name)\n    verified[name] = {\"git_blob\": actual, \"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest()}\nast.parse(payload[\"audit_prefix.py\"], filename=\"audit_prefix.py\")\ntask.mkdir(exist_ok=False)\nfor name, text in payload.items():\n    with (task / name).open(\"x\") as handle:\n        handle.write(text)\nbinding = {\"schema\": \"ndu-prefix-independent-reader-execution-v1\",\n           \"source_commit\": \"268a92e5c813ddc6373c7cbcd5ebf8653a5e124e\",\n           \"verified_sources\": verified, \"admission_sha256\": hashlib.sha256(admission_bytes).hexdigest(),\n           \"archive\": str(archive), \"original\": str(original), \"prefix\": sys.prefix,\n           \"requested_wall_seconds\": 60, \"child_timeout_seconds\": 50,\n           \"requested_memory_max_bytes\": 1073741824, \"requested_cpu_quota_percent\": 100,\n           \"scientific_source_executed\": False, \"new_model_execution\": False}\nwith (task / \"SOURCE_BINDING.json\").open(\"x\") as handle:\n    handle.write(json.dumps(binding, indent=2) + \"\\n\")\ncommand = [sys.executable, \"-I\", \"-B\", str(task / \"audit_prefix.py\"),\n           \"--pins\", str(task / \"INPUTS.json\"), \"--archive\", str(archive),\n           \"--original\", str(original), \"--output\", str(task / \"results\")]\ntimed_out = False\nwith (task / \"STDOUT.raw.txt\").open(\"xb\") as out, (task / \"STDERR.raw.txt\").open(\"xb\") as err:\n    try:\n        child = subprocess.run(command, stdout=out, stderr=err, timeout=50, check=False)\n        code = child.returncode\n    except subprocess.TimeoutExpired:\n        code, timed_out = 124, True\nresult_path = task / \"results/RESULT.json\"\nend = {\"schema\": \"ndu-prefix-independent-reader-end-v1\", \"returncode\": code, \"timed_out\": timed_out,\n       \"wall_seconds_full_wrapper\": time.perf_counter() - started,\n       \"self_cpu_seconds\": time.process_time(),\n       \"child_cpu_seconds\": resource.getrusage(resource.RUSAGE_CHILDREN).ru_utime + resource.getrusage(resource.RUSAGE_CHILDREN).ru_stime,\n       \"child_peak_rss_bytes\": resource.getrusage(resource.RUSAGE_CHILDREN).ru_maxrss * 1024,\n       \"result_exists\": result_path.is_file(),\n       \"result_sha256\": hashlib.sha256(result_path.read_bytes()).hexdigest() if result_path.is_file() else None,\n       \"stdout_bytes\": (task / \"STDOUT.raw.txt\").stat().st_size,\n       \"stderr_bytes\": (task / \"STDERR.raw.txt\").stat().st_size}\nwith (task / \"END.json\").open(\"x\") as handle:\n    handle.write(json.dumps(end, indent=2) + \"\\n\")\nprint(json.dumps(end))\nsys.exit(code)\n"
+    ],
+    "created_unix_ms": 1797587244913,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [
+      "MKL_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS"
+    ],
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a2888c9771-774e-4e02",
+    "idempotency_key": "ndu81f0-prefix-independent-review-268a92e-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2888c9771-774e-4e02",
+    "request_digest": "13b98d5af1fc2f027dca815d69043520d005a40227758433fd6102c57a9fe09e",
+    "request_fingerprint": 1421322579158511362,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a2888c9771-774e-4e02"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a2888c9771-774e-4e02"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
