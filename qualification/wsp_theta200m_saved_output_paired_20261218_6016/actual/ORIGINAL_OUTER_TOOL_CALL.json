@@ -1,0 +1,16 @@
+{
+  "continuation_context": "Root had fully approved and frozen the exact request before stream disconnection. Child resumed that original argv once. Exclusive launch intent and absent output directory were checked; no new model/optimizer was introduced.",
+  "request": {
+    "cmd": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12 -I -S - <<'PY'\nimport hashlib,json,os,pathlib\np=pathlib.Path('/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/EXECUTION_REQUEST_FROZEN.json');b=p.read_bytes()\nassert hashlib.sha256(b).hexdigest()=='adb4fe0d379e5bafc1ad0a3cbe1d1f41e48faf70f00c5e06d4a17dbea259328d'\nr=json.loads(b);assert r['status']=='ROOT_REVIEWED_ONE_EXECUTION'\nassert not (p.parent/'LAUNCH_INTENT.json').exists()\nassert not pathlib.Path('/tmp/wsp601614-theta-paired-saved-output-execution-20261218-v1').exists()\nos.execv(r['argv'][0],r['argv'])\nPY",
+    "max_output_tokens": 2000,
+    "workdir": "/tmp",
+    "yield_time_ms": 1000
+  },
+  "response": {
+    "chunk_id": "3c7af8",
+    "exit_code": 0,
+    "original_token_count": 376,
+    "output": "{\"approval_sha256\": \"8c9ee475f0eb1570273718176933fbb47fefd3b51e735a06bdb09319db18b0bb\", \"attempt\": 1, \"automatic_retries\": 0, \"budgets\": {\"affinity_cores\": 1, \"cleanup_wall_seconds\": 2, \"parent_cpu_hard_seconds\": 7, \"parent_cpu_soft_seconds\": 5, \"subprocess_wall_seconds\": 15, \"worker_address_space_bytes\": 268435456, \"worker_cpu_hard_seconds\": 6, \"worker_cpu_soft_seconds\": 5}, \"command\": [\"/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12\", \"-I\", \"-S\", \"/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/bootstrap.py\", \"/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/saved_output_reader.py\", \"/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/PROTOCOL_FROZEN.json\", \"0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587\", \"/tmp/wsp601614-theta-paired-saved-output-execution-20261218-v1/RESULT.json\", \"0\"], \"envelope_sha256\": \"655c015242cd028ca1248a83c449c959be73299d96115974ef17f2b5c3f134a3\", \"launch_error\": null, \"limit_scope\": \"CPU and address-space limits are per process; parent separately bounded.\", \"new_model_forward\": 0, \"new_optimizer\": 0, \"pid\": 6, \"protocol_sha256\": \"0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587\", \"returncode\": 0, \"schema\": \"theta.saved-output.audit.execution-receipt.v1\", \"timed_out\": false, \"wall_seconds_from_popen_stage\": 0.4680701859979308, \"worker_result_exists\": true, \"worker_sha256\": \"4a2a162f904ad9b8ebdd003e3be706e58f97e23f3092bbb9cc9ebb1ab26ab1e3\"}\n",
+    "wall_time_seconds": 0.482366315
+  }
+}

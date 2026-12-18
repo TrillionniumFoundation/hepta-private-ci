@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.theta.saved-output.root-execution-review.v1",
+  "reviewer": "root",
+  "approved": true,
+  "envelope_sha256": "655c015242cd028ca1248a83c449c959be73299d96115974ef17f2b5c3f134a3",
+  "protocol_sha256": "0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587",
+  "worker_sha256": "4a2a162f904ad9b8ebdd003e3be706e58f97e23f3092bbb9cc9ebb1ab26ab1e3",
+  "source_archive_sha256": "213b718c48326d39825de1c1574e60158501391bc2a4e7349bea0a9e2e055ae1",
+  "source_manifest_sha256": "7ae5cb2fa99b4e78145b77d1bcd884a04fed175d3feba8beb289c6eb1b6b5768",
+  "source_contents_verified": 14,
+  "current_source_protocol_and_all_four_original_inputs_fully_reviewed": true,
+  "input_and_execution_pins_verified": 11,
+  "metadata_archive_all229_original_contents_independently_verified": true,
+  "mathematical_checks": [
+    "Finite F32 integer order including equal signed zero and strict-update first argmax.",
+    "Three original saved prediction vectors and aggregate correct counts bound to original RESULT.",
+    "Correct 2x2 pairing and eight joint correctness pattern definitions; no new independent examples.",
+    "Strict safetensors extents/dtypes/shapes, common label/index bytes and before/after input identities."
+  ],
+  "resource_checks": [
+    "Child limits set in bootstrap, no preexec_fn; parent CPU hard lowered after Popen.",
+    "Child wait15s plus cleanup2s; initial identity checks/Popen are not claimed inside that wait.",
+    "Fresh execution directory and exclusive launch intent; no retries."
+  ],
+  "execution_scope": "Exactly one saved-output verifier; no model load/forward/backward/optimizer/endpoint selection.",
+  "new_scientific_calls_before_approval": 0,
+  "peer_review_status": "Additional neuron static review requested; root complete review is the explicit frozen execution gate."
+}

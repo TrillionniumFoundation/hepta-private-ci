@@ -1,0 +1,195 @@
+{
+  "created_utc": "2026-12-18T20:02:32Z",
+  "envelope_sha256": "655c015242cd028ca1248a83c449c959be73299d96115974ef17f2b5c3f134a3",
+  "execution_root_absent_at_review": true,
+  "findings": [
+    "Finite binary32 integer ordering handles sign, negative magnitude order, and both signed zeros; replacing best only on strict greater preserves first argmax. NaN/Inf words are rejected before ordering.",
+    "Safetensors exact names/dtypes/shapes and nonoverlapping gap-free spans are checked. Labels and indices are fixed by original hashes and byte equality across all three arms; indices must equal range(10000).",
+    "Original RESULT binds fixed arm order, saved per-example file hashes/bytes/names, expected 8512/3964/5875 correct counts, and original label/index hashes. No label indexing or sample reselection is introduced.",
+    "Three fixed pairs count correctness cells and prediction disagreement separately. Eight patterns use original/baseline/refined bit order. Retention/reconstruction-recovery formulas match that order, and all sample totals remain 10000.",
+    "Only Python stdlib is imported. No model, inference, optimizer, checkpoint decoding, new endpoints, tests, or significance analysis. This is post-hoc saved-output counting, not independent model reproduction.",
+    "Four input files are fully pinned at launcher preflight and read/hash/stat checked before/after worker analysis. All declared counts are emitted only after successful completion; failure does not claim complete row counts.",
+    "Launcher binds explicit root approval to the exact envelope/protocol/worker; O_EXCL intent and fresh execution directory prevent duplicate science. There is no retry path.",
+    "Child resource limits are applied before runpy worker under -I -S. Child CPU soft/hard=5/6 seconds, AS256MiB, affinity one CPU. Parent is lowered after Popen so child does not inherit an insufficient hard cap.",
+    "15-second child wait begins after Popen; initial pins/Popen and at most 2-second cleanup are outside that wait as disclosed. A fatal CPU/FS limit may leave no worker RESULT; parent/partial outputs preserve failure, not success."
+  ],
+  "launch_intent_absent_at_review": true,
+  "material_blockers": [],
+  "new_endpoint_selection": 0,
+  "new_model_forward": 0,
+  "new_optimizer_steps": 0,
+  "new_pair_counts": 0,
+  "new_saved_output_argmax": 0,
+  "new_worker_executions": 0,
+  "nonblocking_notes": [
+    "The worker module docstring still calls the prepared code a draft. Actual status and root-approval gates determine execution; no scientific ambiguity in the frozen protocol.",
+    "PYTHONHASHSEED in child env is ignored by -I, but the audited loops/order are fixed and JSON is sort_keys; no randomized algorithm depends on hash ordering.",
+    "Existing whole-file identities are checked, without executing any worker/source function or decoding saved logit/prediction payloads."
+  ],
+  "protocol_sha256": "0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587",
+  "review_type": "full_source_and_identity_static_review_before_execution",
+  "reviewed_full_sources": [
+    "saved_output_reader.py",
+    "launch_once.py",
+    "bootstrap.py"
+  ],
+  "reviewer": "/root/neuron_audit",
+  "schema": "theta.saved-output.neuron-static-peer.v1",
+  "verified_checks": [
+    {
+      "bytes": 4062,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/DESIGN_AND_SCOPE_ZH.md",
+      "sha256": "730343e0f7a4553f2121c484fece870d6dd73eb2777fa860351d6f83becb59ef"
+    },
+    {
+      "bytes": 2380,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/EXECUTION_ENVELOPE_FROZEN.json",
+      "sha256": "655c015242cd028ca1248a83c449c959be73299d96115974ef17f2b5c3f134a3"
+    },
+    {
+      "bytes": 871,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/EXECUTION_REQUEST_TEMPLATE.json",
+      "sha256": "a4c57377ea7b0cc86457843b01d68e810b5ea4cbe2934b3703cd00caca61ae5c"
+    },
+    {
+      "bytes": 458,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/NUMERIC_PROFILE_PREPARATION.json",
+      "sha256": "0f38bdd19bf18e4e67c7d398013d8bc6d0dee2909c2a5af53d39978194111586"
+    },
+    {
+      "bytes": 3819,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/PREPARATION_IDENTITY.json",
+      "sha256": "edac9ebac43cbab6779cc662f9c9fb613c8c71c9b6b98a9362282d0b994fb516"
+    },
+    {
+      "bytes": 618,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/PRE_REVIEW_IDENTITY_CORRECTION.patch",
+      "sha256": "c7d7ce04cecdc47b04d521b1e2b58ebd4857ead820ff827e05d51fea3aa97039"
+    },
+    {
+      "bytes": 3029,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+      "sha256": "0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587"
+    },
+    {
+      "bytes": 745,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/bootstrap.py",
+      "sha256": "8b0e2a8cea2049808a9013a7c05c8dd2213ca8f742401fc8e383a293def59d1b"
+    },
+    {
+      "bytes": 6900,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/launch_once.py",
+      "sha256": "359271233149a27d18388c394e9a35fcf4d7d60c101a066bdfb3b3564f6abe82"
+    },
+    {
+      "bytes": 2380,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/pre_review_identity_correction/EXECUTION_ENVELOPE_FROZEN.json",
+      "sha256": "c74e99581c190968524055b500c261dcb95cb1834470ddf4d6afd0f05880ac4c"
+    },
+    {
+      "bytes": 3819,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/pre_review_identity_correction/PREPARATION_IDENTITY.json",
+      "sha256": "8e20921f30347bf2b63832209b58715334a4179deb0de042735395d4a6af53b1"
+    },
+    {
+      "bytes": 3029,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/pre_review_identity_correction/PROTOCOL_FROZEN.json",
+      "sha256": "b33e2e74fdfd21f40fb4611b45562a2ea7e380a3d3204fdcd1a281bf460dca74"
+    },
+    {
+      "bytes": 16048,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/pre_review_identity_correction/saved_output_reader.py",
+      "sha256": "2c8f7082fe8896d2bb5ca6018a5ba84f2e6591b1192a290caf380bcadf727391"
+    },
+    {
+      "bytes": 16083,
+      "kind": "source_manifest",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/saved_output_reader.py",
+      "sha256": "4a2a162f904ad9b8ebdd003e3be706e58f97e23f3092bbb9cc9ebb1ab26ab1e3"
+    },
+    {
+      "bytes": 745,
+      "kind": "envelope_pin",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/bootstrap.py",
+      "role": "bootstrap",
+      "sha256": "8b0e2a8cea2049808a9013a7c05c8dd2213ca8f742401fc8e383a293def59d1b"
+    },
+    {
+      "bytes": 6900,
+      "kind": "envelope_pin",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/launch_once.py",
+      "role": "launcher",
+      "sha256": "359271233149a27d18388c394e9a35fcf4d7d60c101a066bdfb3b3564f6abe82"
+    },
+    {
+      "bytes": 458,
+      "kind": "envelope_pin",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/NUMERIC_PROFILE_PREPARATION.json",
+      "role": "profile",
+      "sha256": "0f38bdd19bf18e4e67c7d398013d8bc6d0dee2909c2a5af53d39978194111586"
+    },
+    {
+      "bytes": 3029,
+      "kind": "envelope_pin",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/PROTOCOL_FROZEN.json",
+      "role": "protocol",
+      "sha256": "0cefc11b96ec35a1fedba23c49fe5c2baa6c8cca800609d6477ccf61ae601587"
+    },
+    {
+      "bytes": 16083,
+      "kind": "envelope_pin",
+      "path": "/tmp/wsp601614-theta-paired-saved-output-preparation-20261218-v1/saved_output_reader.py",
+      "role": "worker",
+      "sha256": "4a2a162f904ad9b8ebdd003e3be706e58f97e23f3092bbb9cc9ebb1ab26ab1e3"
+    },
+    {
+      "bytes": 13363368,
+      "kind": "envelope_pin",
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+      "role": "python",
+      "sha256": "ffa91f4fb142089dcfe1b2b874ce8641ef1a6f55c2505b8a81ca687ed7b8e796"
+    },
+    {
+      "bytes": 640304,
+      "kind": "original_saved_input_whole_hash",
+      "path": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/metadata_archive_verified/task/scientific_run_v2/original.per_example.safetensors",
+      "role": "original",
+      "sha256": "d6522af1556fdc52cee47be4e6be2ad0cf27a378a78cdce4f3ab4999c331ed50"
+    },
+    {
+      "bytes": 640304,
+      "kind": "original_saved_input_whole_hash",
+      "path": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/metadata_archive_verified/task/scientific_run_v2/decoded_baseline.per_example.safetensors",
+      "role": "decoded_baseline",
+      "sha256": "0255d03e3a0cf352de74111aa877b16df8fe235f0936193043e2d23eb6bf5dcb"
+    },
+    {
+      "bytes": 640304,
+      "kind": "original_saved_input_whole_hash",
+      "path": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/metadata_archive_verified/task/scientific_run_v2/latent_adam_step10.per_example.safetensors",
+      "role": "latent_adam_step10",
+      "sha256": "2aa3d942251bf06d77df1bcc28bb14e4f22d335218e4321959d10ce85c64c7c9"
+    },
+    {
+      "bytes": 7353,
+      "kind": "original_saved_input_whole_hash",
+      "path": "/tmp/wsp601614-theta-archive-recovery-20261218-v2/metadata_archive_verified/task/scientific_run_v2/RESULT.json",
+      "role": "original_result",
+      "sha256": "0adeaa00a955bc197a054014705199dc7f92db30c4b152070124bac1e74b8978"
+    }
+  ],
+  "worker_sha256": "4a2a162f904ad9b8ebdd003e3be706e58f97e23f3092bbb9cc9ebb1ab26ab1e3"
+}
