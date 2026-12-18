@@ -281,9 +281,20 @@
       "sourcePathExists": true,
       "mappingClass": "owner_native",
       "state": "source_navigation_only_product_binding_not_proved",
-      "delegatedCallees": [],
-      "tests": [],
-      "authority": "none"
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-objective/src/objective_admission.rs",
+          "symbol": "admit_objective_v1"
+        }
+      ],
+      "tests": [
+        {
+          "path": "codex-rs/hepta-intelligence/src/objective_run_tests.rs",
+          "symbol": "invalid_utc_timestamps_leave_the_destination_journal_unchanged"
+        }
+      ],
+      "authority": "none",
+      "sourceSemantics": "The existing product composition obtains Objective admission before any destination run-start journal lookup or append. The opt-in HIA UTC parser is reached through that original admission boundary. Malformed observation and deadline timestamps fail with the existing admission error and leave the destination journal untouched. Durable publication remains owned by the original run-start journal; the UTC kernel has no journal, writer or effect capability. Current-source full qualification and deployment activation remain separate requirements."
     },
     {
       "operation": "compile_exercised_prompt_context_v1",
