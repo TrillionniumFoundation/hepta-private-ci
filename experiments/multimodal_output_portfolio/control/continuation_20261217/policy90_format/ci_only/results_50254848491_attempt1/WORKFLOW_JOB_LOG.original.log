@@ -1,0 +1,403 @@
+﻿2026-12-18T09:01:53.0453758Z Current runner version: '2.338.2'
+2026-12-18T09:01:53.0479741Z ##[group]Runner Image Provisioner
+2026-12-18T09:01:53.0480687Z Hosted Compute Agent
+2026-12-18T09:01:53.0481317Z Version: 20261111.635
+2026-12-18T09:01:53.0482005Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-18T09:01:53.0482817Z Build Date: 2026-11-11T01:49:01Z
+2026-12-18T09:01:53.0483541Z Worker ID: {b58a6d7a-9e78-435d-a2cc-68bae95853c5}
+2026-12-18T09:01:53.0484374Z Region: eastus
+2026-12-18T09:01:53.0485115Z Cloud: Azure
+2026-12-18T09:01:53.0485679Z ##[endgroup]
+2026-12-18T09:01:53.0487282Z ##[group]Operating System
+2026-12-18T09:01:53.0488040Z Ubuntu
+2026-12-18T09:01:53.0488658Z 24.04.5
+2026-12-18T09:01:53.0489225Z LTS
+2026-12-18T09:01:53.0489773Z ##[endgroup]
+2026-12-18T09:01:53.0490394Z ##[group]Runner Image
+2026-12-18T09:01:53.0491079Z Image: ubuntu-24.04
+2026-12-18T09:01:53.0491693Z Version: 20261129.29.1
+2026-12-18T09:01:53.0492956Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-18T09:01:53.0494569Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-18T09:01:53.0496045Z ##[endgroup]
+2026-12-18T09:01:53.0497243Z ##[group]GITHUB_TOKEN Permissions
+2026-12-18T09:01:53.0499196Z Contents: read
+2026-12-18T09:01:53.0499921Z Metadata: read
+2026-12-18T09:01:53.0500517Z ##[endgroup]
+2026-12-18T09:01:53.0502646Z Secret source: Actions
+2026-12-18T09:01:53.0503819Z Cache mode: write
+2026-12-18T09:01:53.0504582Z Prepare workflow directory
+2026-12-18T09:01:53.0898174Z Prepare all required actions
+2026-12-18T09:01:53.0969346Z Getting action download info
+2026-12-18T09:01:53.4547087Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-18T09:01:53.6208039Z Download action repository 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405' (SHA:a309ff8b426b58ec0e2a45f0f869d46889d02405)
+2026-12-18T09:01:53.7208443Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-18T09:01:53.8879726Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-18T09:01:54.1210030Z Complete job name: format-only
+2026-12-18T09:01:54.2136277Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-18T09:01:54.2137533Z with:
+2026-12-18T09:01:54.2138071Z   ref: 29d14d2e3b87eca6930b56e57aa2a31d5ca806b3
+2026-12-18T09:01:54.2138739Z   persist-credentials: false
+2026-12-18T09:01:54.2139284Z   fetch-depth: 128
+2026-12-18T09:01:54.2139753Z   fetch-tags: false
+2026-12-18T09:01:54.2140214Z   lfs: false
+2026-12-18T09:01:54.2140683Z   submodules: false
+2026-12-18T09:01:54.2141188Z   sparse-checkout-cone-mode: false
+2026-12-18T09:01:54.2150760Z   sparse-checkout: /.github/workflows/ndu-policy90-format-only.yml
+/AGENTS.md
+/justfile
+/scripts/format.py
+/scripts/just-shell.py
+/codex-rs/rust-toolchain.toml
+/experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only/
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/policy90_reference.py
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/verify_policy90.py
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/bounded_parent/run_policy90_parent.py
+/experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/run_policy90_fmt.py
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy90_mechanism/bounded_parent/frozen_phase.py
+/experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/frozen_phase.py
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/prepared_batch_v2/results/github_actions_50228551485_attempt1/recovery/download_original_zip.py
+/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/posthoc_review_20261218/recompute_original_arrays.py
+
+2026-12-18T09:01:54.2160957Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-18T09:01:54.2165180Z   token: ***
+2026-12-18T09:01:54.2165675Z   ssh-strict: true
+2026-12-18T09:01:54.2166144Z   ssh-user: git
+2026-12-18T09:01:54.2166607Z   clean: true
+2026-12-18T09:01:54.2167083Z   show-progress: true
+2026-12-18T09:01:54.2167602Z   set-safe-directory: true
+2026-12-18T09:01:54.2168447Z env:
+2026-12-18T09:01:54.2168917Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:54.2169456Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:54.2170472Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:54.2171502Z ##[endgroup]
+2026-12-18T09:01:54.4908278Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-18T09:01:54.4911132Z ##[group]Getting Git version info
+2026-12-18T09:01:54.4912486Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-18T09:01:54.4914357Z [command]/usr/bin/git version
+2026-12-18T09:01:54.4982085Z git version 2.56.1
+2026-12-18T09:01:54.5008992Z ##[endgroup]
+2026-12-18T09:01:54.5025182Z Temporarily overriding HOME='/home/runner/work/_temp/dfe1fd15-0d17-4518-b99a-d3d926b7f097' before making global git config changes
+2026-12-18T09:01:54.5029876Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T09:01:54.5034106Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-18T09:01:54.5088149Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-18T09:01:54.5092740Z ##[group]Initializing the repository
+2026-12-18T09:01:54.5097382Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-18T09:01:54.5216742Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-18T09:01:54.5220982Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-18T09:01:54.5225066Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-18T09:01:54.5228833Z hint: call:
+2026-12-18T09:01:54.5231031Z hint:
+2026-12-18T09:01:54.5233311Z hint: 	git config --global init.defaultBranch <name>
+2026-12-18T09:01:54.5236316Z hint:
+2026-12-18T09:01:54.5239016Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-18T09:01:54.5243203Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-18T09:01:54.5247281Z hint:
+2026-12-18T09:01:54.5249512Z hint: 	git branch -m <name>
+2026-12-18T09:01:54.5251479Z hint:
+2026-12-18T09:01:54.5254988Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-18T09:01:54.5259465Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-18T09:01:54.5267550Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-18T09:01:54.5322791Z ##[endgroup]
+2026-12-18T09:01:54.5325113Z ##[group]Disabling automatic garbage collection
+2026-12-18T09:01:54.5327597Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-18T09:01:54.5376825Z ##[endgroup]
+2026-12-18T09:01:54.5379855Z ##[group]Setting up auth
+2026-12-18T09:01:54.5382201Z Removing SSH command configuration
+2026-12-18T09:01:54.5385386Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T09:01:54.5434085Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T09:01:54.5849951Z Removing HTTP extra header
+2026-12-18T09:01:54.5859050Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T09:01:54.5931908Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T09:01:54.6177596Z Removing includeIf entries pointing to credentials config files
+2026-12-18T09:01:54.6183555Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T09:01:54.6229248Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T09:01:54.6474015Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-18T09:01:54.6527946Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:54.6575362Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:54.6630263Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:54.6674045Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:54.6713364Z ##[endgroup]
+2026-12-18T09:01:54.6716421Z ##[group]Fetching the repository
+2026-12-18T09:01:54.6724441Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=128 origin 29d14d2e3b87eca6930b56e57aa2a31d5ca806b3
+2026-12-18T09:01:55.0696367Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-18T09:01:55.0700120Z  * branch            29d14d2e3b87eca6930b56e57aa2a31d5ca806b3 -> FETCH_HEAD
+2026-12-18T09:01:55.0713705Z [command]/usr/bin/git rev-parse --verify --quiet 29d14d2e3b87eca6930b56e57aa2a31d5ca806b3^{object}
+2026-12-18T09:01:55.0752213Z 29d14d2e3b87eca6930b56e57aa2a31d5ca806b3
+2026-12-18T09:01:55.0847488Z ##[endgroup]
+2026-12-18T09:01:55.0850135Z ##[group]Determining the checkout info
+2026-12-18T09:01:55.0853146Z ##[endgroup]
+2026-12-18T09:01:55.0855770Z ##[group]Setting up sparse checkout
+2026-12-18T09:01:55.0857340Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-18T09:01:55.0860860Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-18T09:01:55.0862931Z .git/info/sparse-checkout
+2026-12-18T09:01:55.0866230Z ##[endgroup]
+2026-12-18T09:01:55.0867784Z ##[group]Checking out the ref
+2026-12-18T09:01:55.0869636Z [command]/usr/bin/git checkout --progress --force 29d14d2e3b87eca6930b56e57aa2a31d5ca806b3
+2026-12-18T09:01:55.4762043Z Note: switching to '29d14d2e3b87eca6930b56e57aa2a31d5ca806b3'.
+2026-12-18T09:01:55.4764030Z 
+2026-12-18T09:01:55.4765568Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-18T09:01:55.4768842Z changes and commit them, and you can discard any commits you make in this
+2026-12-18T09:01:55.4772135Z state without impacting any branches by switching back to a branch.
+2026-12-18T09:01:55.4774019Z 
+2026-12-18T09:01:55.4775113Z If you want to create a new branch to retain commits you create, you may
+2026-12-18T09:01:55.4778148Z do so (now or later) by using -c with the switch command. Example:
+2026-12-18T09:01:55.4779713Z 
+2026-12-18T09:01:55.4780171Z   git switch -c <new-branch-name>
+2026-12-18T09:01:55.4780934Z 
+2026-12-18T09:01:55.4781363Z Or undo this operation with:
+2026-12-18T09:01:55.4782077Z 
+2026-12-18T09:01:55.4782454Z   git switch -
+2026-12-18T09:01:55.4782979Z 
+2026-12-18T09:01:55.4783889Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-18T09:01:55.4786244Z 
+2026-12-18T09:01:55.4788040Z HEAD is now at 29d14d2 Fix bounded format gate Git index threading and preserve original failure
+2026-12-18T09:01:55.4792531Z ##[endgroup]
+2026-12-18T09:01:55.4845835Z [command]/usr/bin/git log -1 --format=%H
+2026-12-18T09:01:55.4886634Z 29d14d2e3b87eca6930b56e57aa2a31d5ca806b3
+2026-12-18T09:01:55.4898984Z ##[group]Removing auth
+2026-12-18T09:01:55.4900437Z Removing SSH command configuration
+2026-12-18T09:01:55.4905780Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T09:01:55.4959851Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T09:01:55.5255852Z Removing HTTP extra header
+2026-12-18T09:01:55.5262672Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T09:01:55.5320307Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T09:01:55.5611809Z Removing includeIf entries pointing to credentials config files
+2026-12-18T09:01:55.5616244Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T09:01:55.5656284Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-18T09:01:55.5661404Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-18T09:01:55.5665911Z includeif.gitdir:/github/workspace/.git.path
+2026-12-18T09:01:55.5669086Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T09:01:55.5678073Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-18T09:01:55.5716091Z /home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.5732408Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.5786868Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-18T09:01:55.5823656Z /home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.5846135Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.5905043Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-18T09:01:55.5946653Z /github/runner_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.5958268Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.6028920Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-18T09:01:55.6063489Z /github/runner_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.6074196Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config
+2026-12-18T09:01:55.6118325Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T09:01:55.6404058Z Removing credentials config '/home/runner/work/_temp/git-credentials-f5a5e8f7-527a-46fa-9c33-47f0973b24fb.config'
+2026-12-18T09:01:55.6413823Z ##[endgroup]
+2026-12-18T09:01:55.6797446Z ##[group]Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+2026-12-18T09:01:55.6799032Z with:
+2026-12-18T09:01:55.6799866Z   python-version: 3.12.16
+2026-12-18T09:01:55.6800834Z   architecture: x64
+2026-12-18T09:01:55.6801731Z   check-latest: false
+2026-12-18T09:01:55.6810605Z   token: ***
+2026-12-18T09:01:55.6811490Z   update-environment: true
+2026-12-18T09:01:55.6812514Z   allow-prereleases: false
+2026-12-18T09:01:55.6813503Z   freethreaded: false
+2026-12-18T09:01:55.6814400Z env:
+2026-12-18T09:01:55.6815333Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:55.6816427Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:55.6818396Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:55.6820452Z ##[endgroup]
+2026-12-18T09:01:55.8193432Z ##[group]Installed versions
+2026-12-18T09:01:55.8236888Z Successfully set up CPython (3.12.16)
+2026-12-18T09:01:55.8239132Z ##[endgroup]
+2026-12-18T09:01:55.8498818Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-18T09:01:55.8500415Z with:
+2026-12-18T09:01:55.8501222Z   tool: just@1.51.0
+2026-12-18T09:01:55.8502100Z   checksum: true
+2026-12-18T09:01:55.8502992Z   fallback: cargo-binstall
+2026-12-18T09:01:55.8503941Z env:
+2026-12-18T09:01:55.8505048Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:55.8506040Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:55.8507943Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:55.8510148Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8511830Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T09:01:55.8513509Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8515159Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8516754Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8518313Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T09:01:55.8519607Z ##[endgroup]
+2026-12-18T09:01:55.8613501Z ##[start-action display=Run set -eu;id=just.__run]
+2026-12-18T09:01:55.8711027Z ##[group]Run set -eu
+2026-12-18T09:01:55.8712627Z [36;1mset -eu[0m
+2026-12-18T09:01:55.8714150Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-18T09:01:55.8716993Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-18T09:01:55.8720565Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-18T09:01:55.8723869Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-18T09:01:55.8726201Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-18T09:01:55.8728334Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-18T09:01:55.8730125Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-18T09:01:55.8731684Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-18T09:01:55.8733263Z [36;1m    else[0m
+2026-12-18T09:01:55.8734664Z [36;1m      apk --no-cache add bash[0m
+2026-12-18T09:01:55.8736738Z [36;1m    fi[0m
+2026-12-18T09:01:55.8738311Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-18T09:01:55.8740043Z [36;1m  else[0m
+2026-12-18T09:01:55.8741755Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-18T09:01:55.8743893Z [36;1m    exit 1[0m
+2026-12-18T09:01:55.8745450Z [36;1m  fi[0m
+2026-12-18T09:01:55.8746812Z [36;1mfi[0m
+2026-12-18T09:01:55.8817544Z shell: /usr/bin/sh -e {0}
+2026-12-18T09:01:55.8818538Z env:
+2026-12-18T09:01:55.8819335Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:55.8820278Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:55.8822146Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:55.8824338Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8826248Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T09:01:55.8828209Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8829737Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8831231Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.8832736Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T09:01:55.8834007Z ##[endgroup]
+2026-12-18T09:01:55.8947569Z ##[end-action id=just.__run;outcome=success;conclusion=success;duration_ms=33]
+2026-12-18T09:01:55.8975977Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=just.__run_2]
+2026-12-18T09:01:55.9020025Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-18T09:01:55.9021781Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-18T09:01:55.9067791Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T09:01:55.9069074Z env:
+2026-12-18T09:01:55.9069849Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:55.9071019Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:55.9072927Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:55.9075231Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.9076853Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T09:01:55.9078509Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.9079987Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.9081480Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:55.9083076Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T09:01:55.9084393Z   INPUT_TOOL: just@1.51.0
+2026-12-18T09:01:55.9085430Z   INPUT_CHECKSUM: true
+2026-12-18T09:01:55.9086372Z   INPUT_FALLBACK: cargo-binstall
+2026-12-18T09:01:55.9095617Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-18T09:01:55.9097168Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-18T09:01:55.9098774Z ##[endgroup]
+2026-12-18T09:01:55.9330751Z info: host platform: x86_64_linux
+2026-12-18T09:01:55.9444413Z ##[warning]just@1.51.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-18T09:01:55.9447035Z info: install-action does not support just@1.51.0; fallback to cargo-binstall
+2026-12-18T09:01:55.9469038Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-18T09:01:55.9807175Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-18T09:01:56.0869172Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-18T09:01:56.2091113Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-18T09:01:56.2093587Z + cargo-binstall binstall -V
+2026-12-18T09:01:56.2104403Z 1.15.11
+2026-12-18T09:01:56.2246924Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2026-12-18T09:01:57.5708279Z  WARN The package just v1.51.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-18T09:01:57.5709385Z  INFO This will install the following binaries:
+2026-12-18T09:01:57.5710079Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-18T09:01:57.5710696Z  INFO Installing binaries...
+2026-12-18T09:01:57.5727813Z  INFO Done in 1.360827373s
+2026-12-18T09:01:57.5749394Z ##[end-action id=just.__run_2;outcome=success;conclusion=success;duration_ms=1677]
+2026-12-18T09:01:57.5816281Z ##[group]Run python -I -B "$NDU_FORMAT_GATE/run_format_ci.py" \
+2026-12-18T09:01:57.5816808Z [36;1mpython -I -B "$NDU_FORMAT_GATE/run_format_ci.py" \[0m
+2026-12-18T09:01:57.5817224Z [36;1m  --out "$RUNNER_TEMP/ndu-policy90-format-only"[0m
+2026-12-18T09:01:57.5860087Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T09:01:57.5860454Z env:
+2026-12-18T09:01:57.5860662Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:57.5860921Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:57.5861428Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:57.5862244Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:57.5862721Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T09:01:57.5863160Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:57.5863551Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:57.5863984Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:57.5864390Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T09:01:57.5865012Z   NDU_PYTHON_OUTCOME: success
+2026-12-18T09:01:57.5865277Z   NDU_JUST_OUTCOME: success
+2026-12-18T09:01:57.5865520Z ##[endgroup]
+2026-12-18T09:01:58.3796728Z {"passed": true, "actual_just_fmt_invoked": true}
+2026-12-18T09:01:58.3953041Z ##[group]Run out="$RUNNER_TEMP/ndu-policy90-format-only"
+2026-12-18T09:01:58.3953531Z [36;1mout="$RUNNER_TEMP/ndu-policy90-format-only"[0m
+2026-12-18T09:01:58.3953880Z [36;1mmkdir -p "$out"[0m
+2026-12-18T09:01:58.3954212Z [36;1mprintf '%s\n' "$NDU_STEPS_JSON" > "$out/workflow_steps.json"[0m
+2026-12-18T09:01:58.3954688Z [36;1mprintf '%s\n' "$NDU_EVENT_JSON" > "$out/workflow_context.json"[0m
+2026-12-18T09:01:58.3955563Z [36;1msha256sum "$out/workflow_steps.json" "$out/workflow_context.json" > "$out/workflow_metadata.sha256"[0m
+2026-12-18T09:01:58.3997687Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-18T09:01:58.3998048Z env:
+2026-12-18T09:01:58.3998259Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:58.3998506Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:58.3999015Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:58.3999658Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4000110Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T09:01:58.4000577Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4000973Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4001380Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4001775Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T09:01:58.4003549Z   NDU_STEPS_JSON: {
+  "checkout": {
+    "outputs": {
+      "commit": "29d14d2e3b87eca6930b56e57aa2a31d5ca806b3",
+      "ref": ""
+    },
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "python": {
+    "outputs": {
+      "python-version": "3.12.16",
+      "python-path": "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python"
+    },
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "just": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  },
+  "format": {
+    "outputs": {},
+    "outcome": "success",
+    "conclusion": "success"
+  }
+}
+2026-12-18T09:01:58.4005765Z   NDU_EVENT_JSON: {"sha":"29d14d2e3b87eca6930b56e57aa2a31d5ca806b3","run_id":"50254848491","run_attempt":"1"}
+2026-12-18T09:01:58.4006268Z ##[endgroup]
+2026-12-18T09:01:58.4162114Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-18T09:01:58.4162571Z with:
+2026-12-18T09:01:58.4162822Z   name: ndu-policy90-format-only-50254848491-1
+2026-12-18T09:01:58.4163205Z   path: /home/runner/work/_temp/ndu-policy90-format-only/
+2026-12-18T09:01:58.4163555Z   include-hidden-files: true
+2026-12-18T09:01:58.4163809Z   if-no-files-found: error
+2026-12-18T09:01:58.4164044Z   retention-days: 30
+2026-12-18T09:01:58.4164340Z   compression-level: 6
+2026-12-18T09:01:58.4164578Z   overwrite: false
+2026-12-18T09:01:58.4165017Z env:
+2026-12-18T09:01:58.4165224Z   PYTHONUNBUFFERED: 1
+2026-12-18T09:01:58.4165476Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-18T09:01:58.4165985Z   NDU_FORMAT_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/ci_only
+2026-12-18T09:01:58.4166580Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4167259Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-18T09:01:58.4167696Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4168083Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4168471Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-18T09:01:58.4168861Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-18T09:01:58.4169188Z ##[endgroup]
+2026-12-18T09:01:58.5859679Z (node:2511) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-18T09:01:58.5860437Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-18T09:01:58.6087411Z With the provided path, there will be 57 files uploaded
+2026-12-18T09:01:58.6093701Z Artifact name is valid!
+2026-12-18T09:01:58.6094228Z Root directory input is valid!
+2026-12-18T09:01:58.8337133Z Beginning upload of artifact content to blob storage
+2026-12-18T09:01:58.9114278Z (node:2511) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-18T09:01:58.9650004Z Uploaded bytes 89571
+2026-12-18T09:01:58.9840664Z Finished uploading artifact content to blob storage!
+2026-12-18T09:01:58.9842121Z SHA256 digest of uploaded artifact zip is f3788acd70888c42ff907248ff08e11303c14dd355c1546fadb2646f6ae626f4
+2026-12-18T09:01:58.9843523Z Finalizing artifact upload
+2026-12-18T09:01:59.3260251Z Artifact ndu-policy90-format-only-50254848491-1.zip successfully finalized. Artifact ID 17210652704
+2026-12-18T09:01:59.3261755Z Artifact ndu-policy90-format-only-50254848491-1 has been successfully uploaded! Final size is 89571 bytes. Artifact ID is 17210652704
+2026-12-18T09:01:59.3267251Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50254848491/artifacts/17210652704
+2026-12-18T09:01:59.3472499Z Post job cleanup.
+2026-12-18T09:01:59.4823468Z Post job cleanup.
+2026-12-18T09:01:59.5849418Z [command]/usr/bin/git version
+2026-12-18T09:01:59.5898876Z git version 2.56.1
+2026-12-18T09:01:59.5949847Z Temporarily overriding HOME='/home/runner/work/_temp/fa8e2c99-7db1-4fd3-947d-eadc7b32ecc9' before making global git config changes
+2026-12-18T09:01:59.5951651Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-18T09:01:59.5957344Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-18T09:01:59.6001677Z Removing SSH command configuration
+2026-12-18T09:01:59.6010611Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-18T09:01:59.6051972Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-18T09:01:59.6396143Z Removing HTTP extra header
+2026-12-18T09:01:59.6397182Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-18T09:01:59.6478775Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-18T09:01:59.6797409Z Removing includeIf entries pointing to credentials config files
+2026-12-18T09:01:59.6807071Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-18T09:01:59.6860726Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-18T09:01:59.7304158Z Cleaning up orphan processes
+2026-12-18T09:01:59.7685738Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/
