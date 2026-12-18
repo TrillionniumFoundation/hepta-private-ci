@@ -53,6 +53,7 @@ impl Error for NativeAbiError {}
 #[cfg(any(
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
+    feature = "agent-run-transition",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -240,3 +241,8 @@ pub use agent_run_deadline::agent_run_deadline;
 mod prompt_lifecycle_revision;
 #[cfg(feature = "prompt-lifecycle-revision")]
 pub use prompt_lifecycle_revision::prompt_lifecycle_revision;
+
+#[cfg(feature = "agent-run-transition")]
+mod agent_run_transition;
+#[cfg(feature = "agent-run-transition")]
+pub use agent_run_transition::agent_run_transition;

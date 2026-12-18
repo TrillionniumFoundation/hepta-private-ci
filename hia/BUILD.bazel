@@ -51,3 +51,9 @@ filegroup(
     srcs = ["tests/fixtures/agent_run_deadline/original_step.rs"],
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
 )
+
+filegroup(
+    name = "agent_run_transition_original_fixture",
+    srcs = ["tests/fixtures/agent_run_transition/original_owner.rs"],
+    visibility = ["//codex-rs/hepta-agentd:__pkg__"],
+)

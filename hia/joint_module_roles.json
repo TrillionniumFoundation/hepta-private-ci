@@ -1817,6 +1817,29 @@
       "source_git_blob": "38d8caba0d4c1cb0b6b0204bf768ae416097d1ab",
       "source_sha256": "50a29a73a668742a52fcafcce345253c34c77a7be514bf812a04b7eeeb2eba14",
       "authored_from_revision": "a9858fa6b02fef35553b98f3fa9eda5cd0aa4dd9"
+    },
+    {
+      "module": "agent_run_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/agent_run_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "AgentRunCoordinator::mark_dispatched and observe_terminal are called by AgentdState state_control request routes run_mark_dispatched and run_observe_terminal. The coordinator retains run-map lookup, identity validation, ownership and receipt construction; HIA decides the state transition and preserves original partial overflow mutations.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd"
+        }
+      ],
+      "raw_abi_gate": "test_agent_run_transition_abi.py",
+      "source_revision": null,
+      "source_origin": "new HIA implementation; exact original owner methods retained in fixtures/agent_run_transition using the existing full b976 deadline source fixture",
+      "source_git_blob": "16bb40414234c4ec2a4d0deadf353b9cf9a8a2d9",
+      "source_sha256": "9e5696c876e3303a241f3afa4795c4e1b6fe2dc6452481d6200d8d851c95ed42"
     }
   ],
   "platform_components": [
