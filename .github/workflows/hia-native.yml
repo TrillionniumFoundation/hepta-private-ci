@@ -252,6 +252,8 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stdout
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/logs/*.stderr
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.json
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.jsonl
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*-runtime.py
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/reports/*.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/native/build.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/nextest.toml

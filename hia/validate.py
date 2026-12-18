@@ -440,9 +440,14 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
                 check=lambda _: memory_fixture_policy.admit_configuration(owner_config, owner_config_sha256))
             deps += (admitted,)
         if support_state is not None:
-            admitted = run.stage(name + "-support-admission", depends=deps,
-                check=lambda _: support_module.recheck(
-                    repo, owner_config, env, support_state))
+            def support_admission(_):
+                if support_module is app_server_test_support:
+                    require(selection is not None and selection["status"] == "passed",
+                            "App support requires its actual compiled test selection")
+                    return support_module.admit_runtime(repo, owner_config, env, support_state,
+                                                        selection["result"], run.output)
+                return support_module.recheck(repo, owner_config, env, support_state)
+            admitted = run.stage(name + "-support-admission", depends=deps, check=support_admission)
             deps += (admitted,)
         # Preserve an earlier manual/cached run before requiring a fresh receipt.
         if junit.exists():
@@ -461,7 +466,8 @@ def owner_tests(run, repo, owners, native, config, environment, dependencies, ru
             # Retain input failures independently, including after a failing test.
             run.stage(name + "-support-posthash", depends=support_dependencies,
                 check=lambda _: support_module.recheck(
-                    repo, owner_config, env, support_state))
+                    repo, owner_config, env, support_state,
+                    **({"completed": True} if support_module is app_server_test_support else {})))
 
 
 

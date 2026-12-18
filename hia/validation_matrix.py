@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 
+import app_server_test_support as app_support
 import agentd_fixture_policy as agentd
 import crash_fixture_policy as fixtures
 import exec_server_version_support as exec_support
@@ -196,6 +197,10 @@ def check_evidence(repo, root, summary):
             if package == agentd.PACKAGE:
                 agentd_results[mode][owner["profile"]] = result
         require(result["tests"] == recorded["tests"], "JUnit count differs from stage receipt: " + name)
+        if package == fixtures.app_server_fixture_policy.PACKAGE:
+            app_support.replay_runtime(root, prefix, selected,
+                                       stages[prefix + "-support-build"]["result"],
+                                       stages[prefix + "-support-posthash"]["result"])
         if package == fixtures.artifact_fixture_policy.PACKAGE:
             current = {key: (row["bytes"], row["sha256"])
                        for key, row in result["fixture_reports"].items()}
