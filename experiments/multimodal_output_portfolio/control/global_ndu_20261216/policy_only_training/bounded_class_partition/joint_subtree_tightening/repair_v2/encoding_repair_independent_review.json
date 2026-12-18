@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.joint_subtree.lossless_encoding_integration_independent_review.v2",
+  "reviewer": "repo_audit",
+  "decision": "PASS_STATIC_SCOPE",
+  "pins": {
+    "codec": "f29c2e430e176cd4f4e569cd19a935cfb34b2fd0",
+    "main": "7559396ed889d9b1fdbad3c9067ee1c0116f1084",
+    "runner": "5c2b632b374f8b62ad173c1d2f3557ca53987547",
+    "stage": "e9d081c71c7e96ee850846087631e077c43e01b0",
+    "manifest": "13adea632a98d914f4c625ac491eb3607f3a335b",
+    "protocol": "fe505392301a7b5c9ccd6023682425c27765532b",
+    "author_static_diff": "239125fd52edd411c2c39f27f80a76c8a54736da"
+  },
+  "read_scope": [
+    "Full protocol and167-line stager; all changed main/runner blocks and their loader, validator and emission context.",
+    "Independent old/new line diff and explicit exact inverse replacements; no changed numerical logic.",
+    "Identical103-line codec retains its previous full review. Unchanged mathematical core and original619-line runner rely on their prior full reviews, not a new execution."
+  ],
+  "prior_reviews": {
+    "codec": "8a6f092bc48f064211d4f1ce54f8afc98b8915fa",
+    "core": "031781cf1306b64e176081b7340c3b1645fa62a0",
+    "runner": "b23239aaae5f1454989d17924fa3f0ee31106886"
+  },
+  "actual_reverse_checks": {
+    "main_inverse_byte_exact": true,
+    "stage_inverse_byte_exact": true,
+    "runner_inverse_byte_exact": true,
+    "fixed_tree_field_overhead_saved": 454,
+    "total_28_tree_fixed_savings": 12712,
+    "no_actual_candidate_functions_called": true
+  },
+  "actual_byte_closure": {
+    "kind": "static_bytes_only_no_candidate_import_or_execution",
+    "manifest": {
+      "bytes": 3681,
+      "sha256": "369b34eafa1b6cd4d8e8e2d306571d698ab517ec2b5fcca4f242f36e7c0c4da6",
+      "git_blob": "13adea632a98d914f4c625ac491eb3607f3a335b"
+    },
+    "stager": {
+      "bytes": 7694,
+      "sha256": "ce9241dc93c7e584743bab9547998cd2a136f13d066783f6c8dba42054d8a1fb",
+      "git_blob": "e9d081c71c7e96ee850846087631e077c43e01b0"
+    },
+    "source_count": 12,
+    "source_bytes": 171052,
+    "input_count": 19,
+    "input_bytes": 5237853,
+    "bundles": {
+      "bundle_01.json": {
+        "bytes": 65528,
+        "sha256": "9d8a3cb4245315deaddd7576bfabc90ea2bec8f685314a915ef9756571e35b74",
+        "git_blob": "62733d4db5ee4d8783863209a64d66885c46aa71"
+      },
+      "bundle_02.json": {
+        "bytes": 63075,
+        "sha256": "c0d9302ca8631e232a98725697336e35b9e1d45cc4bbdbbd091d18ece1105b69",
+        "git_blob": "540630d44ab618b647d9d7eb50ecb02ef32ce3f4"
+      },
+      "bundle_03.json": {
+        "bytes": 63968,
+        "sha256": "917defb682daa8492fe89f5bee5b2afb6eaa4203cba340854493bb2060ed609b",
+        "git_blob": "fa1af73ce0524ecb4ca94a653d443ed80788084b"
+      },
+      "bundle_04.json": {
+        "bytes": 37008,
+        "sha256": "312228e2a25783b15a6442ab58f673b9174d1c196214ef85854d054800437c2f",
+        "git_blob": "1d695b5e0101d411c62ef07e830831e8ee5adc05"
+      }
+    },
+    "runner_manifest_pins_match": true,
+    "local_new_sources_match": true,
+    "incoming_bytes": 233260,
+    "staged_retained_upper": 477542,
+    "independent_successful_receipt_upper_with_32_char_float": 4102,
+    "declared_receipt_upper": 4135,
+    "prelaunch_upper": 587193,
+    "prelaunch_limit": 589824,
+    "margin": 2631
+  },
+  "wiring": [
+    "Child compiles admitted same-raw codec bytes before the importing main. The original CDF prohibition still precedes partition_rows loading.",
+    "Main differs only by importing pack and calling it in place of prior.encoded(report); math,16 prompts,19 inputs,448 trees/896 extrema,tail,fees,mesh and candidate remain unchanged.",
+    "pack demands canonical unpack(pack(record)) byte equality. All28 trees retain both complete primal certificates,leaf/internal L/U/I codes,interior indices,objective/root words,constraint SHA and allocation SHA. Other report fields remain unchanged.",
+    "Child and parent independently unpack the actual wire bytes into the original logical validator. The parent compiles already admitted raw codec bytes after group quiescence; no unverified path import or child-summary-only validation.",
+    "Child records wire identity and logical_bytes after publication. Original wire hashes,source/snapshot and input before-after checks,complete16,tree counts and verdict validation remain.",
+    "Logical decode does not independently optimize the LP or replace the proof of laminar optimality; it preserves the old validator's stated scope."
+  ],
+  "resources": [
+    "Create-only new TASK ends in joint-subtree-tightening-20261217-v2. Original failed v1 remains untouched.",
+    "Exact runner inverse confirms clock,CPU30/31,CORE0,nice15,observed256MiB RSS,60s whole phase,shared2s cleanup,reaping and final publication logic are unchanged.",
+    "64KiB per-prompt wire,32KiB original logical dictionary,1MiB child payload and2MiB new-task output caps remain. New256KiB logical ceiling is additional in-memory admission, not an expanded output budget.",
+    "First bundle65528 has only8 bytes spare; transfer exact original bytes with no reformatting or extra newline.",
+    "Read-only Node builtins decoded4 bundles and independently matched12 raw sources and all bytes/SHA256/Git identities;11 PINS plus own runner match manifest. No candidate source was imported.",
+    "The19 original input declarations still total5237853 bytes, separately accounted exactly as before.",
+    "Successful stage receipt bound recomputed as4102 bytes with a32-character elapsed token, below declared4135. Prelaunch587193<589824 leaves2631 bytes.",
+    "Protocol/reviews/provider outer logs stay outside TASK. These are logical-byte envelopes, not physical filesystem/quota reservations."
+  ],
+  "failure_history": {
+    "receipt": "b4b652b80c6336b2f650b02a50ce08d6c62da69a",
+    "readme": "ff458c4d91a0c65a09cc0477ca95006ccac9b5a2",
+    "old_serializer_already_compact": true,
+    "completed_prompts": [],
+    "first_prompt_primal_not_recovered": true,
+    "numerical_success_not_credited": true
+  },
+  "remaining_actual_gates": [
+    "No Python AST/import,codec round trip,LP/CDF,16-prompt or provider execution performed here.",
+    "12712-byte fixed field-key saving is static schema arithmetic, not an observed first-prompt fit.",
+    "Actual64KiB wire and aggregate cap fit remains an execution gate. Any overflow must fail and retain available prefix; no deletion,cap increase or automatic retry authorized.",
+    "This review establishes no strict candidate gain,statistical acceptance or full original-run numerical success."
+  ],
+  "blockers": [],
+  "execution": {
+    "candidate_AST": false,
+    "candidate_import": false,
+    "candidate_functions": false,
+    "LP": false,
+    "CDF": false,
+    "actor_or_RNG": false,
+    "native_or_VM": false,
+    "H": false,
+    "ref_update": false,
+    "readonly_Node_identity_checks": true
+  }
+}
