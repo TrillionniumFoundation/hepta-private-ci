@@ -301,6 +301,16 @@ J_\omega(Q)=\sum_{w,l}\omega_{w,l}V_{w,l}^{\pi_Q}(s_{0,w}),
 
 完整逐世界数据、失败行、恢复回执和冻结协议见 [完整 161 世界配对审核](../wsp_bp4_exact_recovery_original_audit_20261218_6016/README_ZH.md)。固定存储参数与保守连续集合的区别见 [存储参数可行性推导](STORED_PARAMETER_FEASIBILITY_ZH.md)；该推导解释两类检查为何可以不同，不追溯修改原门。
 
+#### 8.5.1 精确 KKT 重建完成连续规划
+
+进一步冻结并执行了一次有理数 4×4 求解：支持只取原 SLSQP 保存的四个正乘子，使用原精确 RHS。全部 3,423 行、294 盒约束、非负乘子、驻点和互补性通过，原始—对偶差精确为零，证明原冻结连续内问题的唯一最优解；目标约 6.000779827091099e−8。它与原 binary64 端点最大坐标差约 1.7728190390942723e−17。
+
+直接精确 RN32 后，147 个参数词及完整 safetensors SHA 仍为原 direct 文件，存储执行余量界全过。因完整模型身份相同，可复用既有原 Actor 证据，避免再次前向或训练；原 F64 planning=false 永久保留，新有理数构造另记。存储词再次代入预留存储误差的连续内域仍有两行违反，也保留。
+
+worker 33.168531829998756 秒、监督 33.34904027099947 秒，额外 1 次精确线性求解、0 新 SLSQP/backward/Actor/DP/世界。独立程序不导入原约束类或 codec，以共同分母整数乘加验证全部约束、KKT 和纯整数 RN32，十项检查全过；worker 0.5807600999996794 秒、监督 0.7286598549999326 秒。它重用冻结约束和见证，不能把这段复核时间与整个训练流水线直接比较。
+
+本结果不证明 F32 网格或全局 NDU 最优，未更改线上采用门。[完整方法与实测证据](../wsp_exact_active_set_q147_20261218_6016/README_ZH.md) 已记录原失败和新增成本。
+
 ### 8.6 Belief49 的直接编辑条件与本例的不可修复方向
 
 原代码采用 clipped sigmoid，SUBMIT0/1 的实数分数记为 −g/g，其中 g=2σ(clip(z))−1。固定 Q 时，使某 continuation 分数 c 以余量压过两终止分数，转成 g 的上下界；内部可逆范围可再变为 `log((1+g)/(1−g))` 的 logit 区间。固定 H49 后这是 B49 的线性约束，可求最小加权参数变化。STOP 因顺序最先，可在两终止分数都为零且其他分数非正时获胜；同时严格压过 ±g 不可行。
@@ -311,7 +321,7 @@ J_\omega(Q)=\sum_{w,l}\omega_{w,l}V_{w,l}^{\pi_Q}(s_{0,w}),
 
 旧 fresh128 已经被读取分析，不再作为未见测试。已将此前 3,824 个物理签名与其 128 个完整签名逐项核对，得到无重复的 3,952 条排除账本；新文件 SHA 为 `0e68393c91278d7478fc3252f04bceba790b624c632baa431f7af1dccbcf61e9`。这次只读合并没有生成世界、随机数、Actor 或 DP。
 
-下一轮拟冻结 P、R、BP4 及本节两个固定端点，沿原生成分布使用新 64 IID＋64 OOD 世界，先绑定全部排除签名、源码和预算，再取一次新熵。两种 law 作配对分析，重点报告 direct−training、各自−BP4 和逐世界 floor，alpha=0，不由新结果重新选权重。当前仍处于封套准备，尚无本轮新世界结果。账本原件见 `qualification/wsp_exposure_ledger_3952_20261218_6016`。
+下一轮拟冻结 P、R、BP4 及本节两个固定端点，沿原生成分布使用新 64 IID＋64 OOD 世界，先绑定全部排除签名、源码和预算，再取一次新熵。两种 law 作配对分析，重点报告 direct−training、各自−BP4 和逐世界 floor，alpha=0，不由新结果重新选权重。协议 c10cc650012f76e430616e2de360b1eea0c11d52ab9a8ad4141fce657330ddaf 已通过双人源码复核并推 Git 1971bd373d6ff8a4bcf185910d0e71f7c5d9b4d6；新熵前全部身份锁定，尚无本轮新世界结果。账本原件见 `qualification/wsp_exposure_ledger_3952_20261218_6016`。
 
 ## 九、HIA / HeptaRuntime 子系统
 
@@ -335,7 +345,11 @@ flowchart TD
 
 另一个已完成的 HIA 机器码内核从原保存 F64 分数与合法 mask 计算 first-legal-argmax：161 世界共 71,433 行，再加 72 组边界/拒绝控制，共 233 次原生调用，其中 170 正向、63 拒绝，全部符合独立预期；输入和 canary 保持不变。worker 27.22239018790424 秒、监督 27.70440940093249 秒、峰值 RSS 36,752 KiB。一次早先导出检查失败也保留；累计 assembly/emit=2、实际 link=1、native=233。0 Actor、DP、求解器或模型修改。这仍是分数到动作，不能称为参数前向。[源码与完整回执](https://github.com/TrillionniumFoundation/hepta-runtime/tree/9ab8d5e62cc1ac399fb8cd7184d38b02b8609a50/experiments/weight/hia_f64_first_legal_argmax_20261218/qualified_v2) 已发布。
 
-正在单独准备研究版 HIA 浮点头：以真实 SSE2 add/mul/float-widen 指令执行 48 项顺序点积与独立 bias，保存、设定和恢复 MXCSR，并用独立整数 IEEE oracle 检查边界。它显式定义自己的逐运算舍入合同，不冒充原 BLAS bitwise 相同；原分数与新分数需分别满足同一精确点积误差界，再验证决策余量。当前只有静态源码审阅，尚未新增编译或原生执行，不能算作完成的数值后端。
+研究版 HIA 浮点头已通过真实机器码阶段 1 验证：SSE2 add/mul/float-widen 执行 48 项顺序点积及独立 bias，显式保存、设置和恢复 MXCSR。141 次 native 全过：39 组 MXCSR 的 78 个原语 batch（225,654 个字结果）、7 个 head batch（2,059 行）、56 个拒绝控制，均与独立整数 IEEE oracle 相同，输入、canary 和环境恢复通过。worker 3.479597613999431 秒、监督 3.948459354998704 秒、RSS 40,520 KiB。
+
+首次尝试因实验错误声明 2 MiB 而在 link/native 前被原 1 MiB ABI 拒绝。修订仅将实验 head 批量上限收窄为 2,048，原语上限仍 4,096；52 份编译器源不变，没有放宽 ABI。累计 assembly=4、emit=2、link=1、native=141，失败原件保留。ELF 为 34,384 字节，SHA a91b8a073120cb9f650c7bde48736e57bb7149586bd3ad3b68a88c9f4191c76d。
+
+本阶段 0 Actor/优化/DP，尚未验证原保存 71,433 状态。顺序点积合同与原 BLAS 不同，不能称 bitwise 等价；下一阶段需逐项验证旧、新分数相对精确点积的误差界及最终动作。完整实验源、ELF 和回执已[发布](https://github.com/TrillionniumFoundation/hepta-runtime/tree/bdecfcdb171b1d466a85b033375ab4e489eaffcd/experiments/weight/hia_f64_head_seq48_20261218/stage1)。
 
 事务、离散图和已实现 HIA 入口有实际执行证据；现有 ridge/Cholesky/QR 与部分线性求值仍用 Rust 浮点。整数、buffer、bool 操作与机器码后端不自动构成完整 F32/F64 优化器。
 
@@ -367,7 +381,7 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 
 已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧新世界挑战恢复、固定 B 权重求解与拒绝、相同 BP4 起点两端点的完整 161 世界原 Actor 质量验证、Belief49 修复边界推导、3,952 条曝光账本、原生支持和 argmax 内核、MCP 回滚验证。
 
-尚需闭合：两固定端点的未见世界保留和收益、非根支持状态退化的范围、直接法原连续门失败；Pocket4 历史样本的祖先暴露、新鲜输入与未来评估窗口；ACT 与全局 utility 的目标连接；HIA 浮点头的实际编译及执行、完整数值规划、真实 Actor 绑定和安装/生产采用闭环。第 8.5 节已解决的是设计根上的共享 Q147 行为实现和质量，不能继续列成未执行，也不能扩大为所有 blocker 已闭合。
+尚需闭合：两固定端点的未见世界保留和收益、非根支持状态退化的范围；Pocket4 历史样本的祖先暴露、新鲜输入与未来评估窗口；ACT 与全局 utility 的目标连接；HIA 浮点头的完整保存状态验证、精确规划见证的原生接受、完整数值规划、真实 Actor 绑定和安装/生产采用闭环。原直接 F64 失败已有独立有理数构造解决其连续内问题，旧失败记录不变。第 8.5 节已解决的是设计根上的共享 Q147 行为实现和质量，不能继续列成未执行，也不能扩大为所有 blocker 已闭合。
 
 当前证据支持受约束的直接权重修复，并要求同时比较训练与非权重控制；尚不能宣布当前交易模型未来收益提升或 WSP 全面替代 BP。
 
@@ -383,6 +397,8 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 - qualification/wsp_checkpoint_graph_audit_20261217_77ebb/price_act_objective_boundary：实际 utility 的功能依赖证明。
 - qualification/wsp_readonly_routes_pocket_review_20261218_6016：当时 Kaggle readiness、真实 Pocket4 独立输入缺口和三项静态审阅。
 - qualification/wsp_bp4_exact_recovery_original_audit_20261218_6016：同 BP4 起点配对完整原 Actor 审核、非根退化、实际恢复成本与原门。
+- qualification/wsp_exact_active_set_q147_20261218_6016：精确 KKT 唯一连续最优、同一 F32 身份与独立整数复核。
+- qualification/wsp_bp4_five_endpoint_fresh128_20261218_6016/frozen：五固定端点新世界比较冻结协议。
 - qualification/wsp_exposure_ledger_3952_20261218_6016：3,952 条已曝光物理签名、原件与验证回执。
 - qualification/wsp_pocket4_original_request_recovery_20261218_6016：当前候选原 no-forward 记录、截断目录清单和请求对账。
 - 本目录 BELIEF_B49_DIRECT_EDIT_ZH.md、STORED_PARAMETER_FEASIBILITY_ZH.md、RESET_NDU_POLICY_IMPROVEMENT_ZH.md：直接编辑与误差传播推导。
