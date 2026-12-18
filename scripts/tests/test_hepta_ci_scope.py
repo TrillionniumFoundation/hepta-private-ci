@@ -308,6 +308,9 @@ class ScopeTests(unittest.TestCase):
                 )
 
             git("init", "-q")
+            # Keep this temporary fixture free of unowned background maintenance.
+            git("config", "maintenance.auto", "false")
+            git("config", "gc.auto", "0")
             git("config", "user.name", "Scope Test")
             git("config", "user.email", "scope@localhost")
             old = root / "codex-rs/hepta-infer-core/src/old.rs"

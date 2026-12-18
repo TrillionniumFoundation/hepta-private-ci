@@ -1111,14 +1111,13 @@ async fn v2_fixture_migrates_forward_preserving_memory_and_revoking_legacy_proje
         .expect("migration does not fabricate Notes fence terminals"),
         0
     );
+    let expected_versions: Vec<i64> = (1..=24).collect();
     assert_eq!(
-        sqlx::query_scalar::<_, String>(
-            "SELECT group_concat(version, ',') FROM (SELECT version FROM _sqlx_migrations ORDER BY version)",
-        )
-        .fetch_one(&migrated.pool)
-        .await
-        .expect("migration ledger"),
-        "1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23"
+        sqlx::query_scalar::<_, i64>("SELECT version FROM _sqlx_migrations ORDER BY version")
+            .fetch_all(&migrated.pool)
+            .await
+            .expect("migration ledger"),
+        expected_versions
     );
 
     let shared_experience_migration =

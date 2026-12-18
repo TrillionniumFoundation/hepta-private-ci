@@ -9,13 +9,12 @@ retain the complete current terminal-observation journal payload. HOS2 uses
 request-bound native evidence and keeps unknown observations non-retryable unless
 the original writer recorded an exact pre-boundary rejection proof.
 
-Current migrations 0016 and 0017 remain byte-for-byte unchanged. The HOS2 SQL is
-appended as 0018; all 139 required schema objects remain checked. The combined
-oracle is derived from migration text and checked against the three pre-existing
-parent, HOS2 and current oracles. This source integration has not executed
-SQLite, any historical control, the Linux device, a model or a qualification
-workflow. It provides no kernel, physical durability or production qualification
-result. Normal resolver and platform compilation remain required.
+Current migrations 0001 through 0023 remain byte-for-byte unchanged. The HOS2
+proof table remains in 0018 and its insert-immutability guard is appended as
+0024. All 152 required schema objects remain checked. The schema hash is
+independently derived from the migration definitions and binds their exact
+stored SQL. Owning-package tests and platform qualification are recorded
+separately from the schema migration.
 
 The original workflow is retained as inert historical source under
 `qualification/main-consolidation/hos2-beb4/retained-workflow/`; it is not an
@@ -60,8 +59,11 @@ it is not used as an operation-order dependency.
 
 Migration `0018_operation_pre_boundary_rejections.sql` adds the immutable proof
 table and an expression index over the original outbox's boot, space and
-hexadecimal sequence fields. Original migrations 0001 through 0015 are not
-rewritten. The compiled schema oracle includes all four new schema objects.
+hexadecimal sequence fields. Migration
+`0024_pre_boundary_rejection_insert_guard.sql` prevents overwriting an existing
+proof through either declared key or its SQLite row identity. All prior
+migration bytes remain unchanged. The compiled schema oracle binds the exact
+insert guard alongside the existing update and delete guards.
 This does not create an automatic production upgrade bypass: the original
 exact-cut recovery entry refuses a store whose schema/migration lineage differs
 from its authenticated current cut. Existing deployments must use their
@@ -273,6 +275,10 @@ unknown, no source permit can be produced.
 | `hepta-agentd/src/production_writer_host.rs`, `runtime.rs` | Actual attached issuer and recovery-loop composition |
 | `hepta-agentd/src/hos2_device.rs` | Explicit Linux HOS2 file, bootstrap, ioctl and history capability transport |
 
+`production_hos2_proof_tests.rs` checks preservation of complete proof rows,
+the 0023-to-0024 upgrade with unchanged earlier ledger entries, and refusal of
+an altered insert-guard definition on reopen. It uses the existing owner and
+external test-issuer fixture.
 `production_hos2_tests.rs` uses the real SQLite owner and original FinalUse
 nonce store. `production_hos2_ordering_tests.rs` exercises concurrent admission,
 forged terminal strings, durable terminal-prefix retirement, and lost native
