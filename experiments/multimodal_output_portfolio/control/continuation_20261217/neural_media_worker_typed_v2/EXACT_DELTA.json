@@ -1,0 +1,104 @@
+{
+  "model_base": "ba632fa504946c2a1f5d90898bc90dbe1fe1b085",
+  "worker_base": "2e63e87a3420cf9753f15137d477eae175240d0f",
+  "model_replacements": [
+    {
+      "before": "\"\"\"Shared neural parameters; continuous objective is proposal-only.",
+      "after": "\"\"\"Typed-initial V2 neural parameters; continuous objective is proposal-only."
+    },
+    {
+      "before": "PARAMETERS = 827187",
+      "after": "PARAMETERS = 827123\nFUSION = \"typed-text-image-audio-video-4x768-to-4x4-v2\""
+    },
+    {
+      "before": "SHAPES = [(\"adapter_w\", (16, 772)), (\"adapter_b\", (16,)),",
+      "after": "SHAPES = [(\"adapter_w\", (4, 4, 768)), (\"adapter_b\", (4, 4)),"
+    },
+    {
+      "before": "                    self.weights[name].copy_(0.02 * torch.randn(\n                        self.weights[name].shape, generator=generator, dtype=torch.float32, device=\"cpu\"))",
+      "after": "                    # Keep the V1 draw shapes/order; discard its 64 mask coefficients.\n                    shape = (16, 772) if name == \"adapter_w\" else self.weights[name].shape\n                    sample = 0.02 * torch.randn(\n                        shape, generator=generator, dtype=torch.float32, device=\"cpu\")\n                    if name == \"adapter_w\":\n                        sample = sample[:, :768].reshape(4, 4, 768)\n                    self.weights[name].copy_(sample)\n                    del sample"
+    },
+    {
+      "before": "        return {\"seed\": SEED, \"generator_before_hex\": before.hex(),\n                \"generator_after_hex\": after.hex(), \"data_sampling\": False}",
+      "after": "        return {\"seed\": SEED, \"generator_before_hex\": before.hex(),\n                \"generator_after_hex\": after.hex(), \"data_sampling\": False,\n                \"initial_fusion\": FUSION, \"parameters\": PARAMETERS,\n                \"initializer_draw_plan\": \"V1 shapes/order; adapter row blocks, omit mask columns\"}"
+    },
+    {
+      "before": "        mean = (embedding * mask[:, None]).sum(0) / mask.sum()\n        return torch.tanh(self.linear(\"adapter\", torch.cat((mean, mask))))",
+      "after": "        blocks = [torch.tanh(TF.linear(embedding[m], self.weights[\"adapter_w\"][m],\n                                     self.weights[\"adapter_b\"][m])) * mask[m]\n                  for m in range(4)]\n        return torch.cat(blocks)"
+    },
+    {
+      "before": "        return blob, {\"layout\": layout, \"parameters\": PARAMETERS,\n                      \"static_output_feedback\": self.static, \"sha256\": codec.digest(blob)}",
+      "after": "        return blob, {\"layout\": layout, \"parameters\": PARAMETERS, \"initial_fusion\": FUSION,\n                      \"static_output_feedback\": self.static, \"sha256\": codec.digest(blob)}"
+    }
+  ],
+  "worker_replacements": [
+    {
+      "before": "\"\"\"Candidate only: frozen natural bank -> neural proposals -> exact finite-law gates.",
+      "after": "\"\"\"Typed-initial V2 candidate: frozen natural bank -> neural proposals -> finite-law gates."
+    },
+    {
+      "before": "REPORT = {\"schema\": \"natural-neural-media-finite-ndu-v1\", \"completed\": False,",
+      "after": "REPORT = {\"schema\": \"natural-neural-media-finite-ndu-typed-initial-v2\", \"completed\": False,"
+    },
+    {
+      "before": "    torch = model_api.torch\n",
+      "after": "    torch = model_api.torch\n    need(model_api.PARAMETERS == 827123 and model_api.FUSION\n         == \"typed-text-image-audio-video-4x768-to-4x4-v2\", \"typed initial V2 architecture\")\n"
+    },
+    {
+      "before": "                   \"input_bank\": bank_info, \"input_identities\": input_identities,",
+      "after": "                   \"input_bank\": bank_info, \"input_identities\": input_identities,\n                   \"initial_fusion\": model_api.FUSION, \"trainable_parameters\": model_api.PARAMETERS,"
+    },
+    {
+      "before": "{\"schema\": \"neural-media-artifact-manifest-v1\",",
+      "after": "{\"schema\": \"neural-media-artifact-manifest-typed-initial-v2\","
+    }
+  ],
+  "both_inverse_text_checks": true,
+  "candidate_execution": false,
+  "new_model": {
+    "git_blob": "91620b4daa31f7d36a7846b03a01f93424516f66",
+    "bytes": 9560,
+    "lines": 209,
+    "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c"
+  },
+  "new_worker": {
+    "git_blob": "f6e0d6c34c785af1c5bcb9ad8aa2d7ff1f9f60cb",
+    "bytes": 23109,
+    "lines": 453,
+    "sha256": "f599aed6e3ebc1e331f2180c7048fcbe8b158128d8a650548b641b8187349a1f"
+  },
+  "unchanged_files": {
+    "neural_media_codecs.py": {
+      "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb",
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+      "bytes": 7793,
+      "lines": 194
+    },
+    "neural_media_tree.py": {
+      "git_blob": "15d0c6b38aeb922751cbaf5d9e2ab8a167adfa16",
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+      "bytes": 11638,
+      "lines": 259
+    },
+    "empirical_entropic_interval.py": {
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "bytes": 8862,
+      "lines": 242
+    }
+  },
+  "static_parameter_arithmetic": {
+    "oldAdapter": 12368,
+    "newAdapter": 12304,
+    "flow": 1968,
+    "policy": 115,
+    "head": 812736,
+    "old_parameters": 827187,
+    "new_parameters": 827123,
+    "old_checkpoint_bytes": 3308748,
+    "new_checkpoint_bytes": 3308492,
+    "new_17_checkpoint_bytes": 56244364,
+    "saved_bytes": 4352,
+    "source_inverse_checks": true
+  }
+}
