@@ -769,13 +769,16 @@ fn full_metrics_wal_rejects_batch_before_backend() {
     // Release the ledger lock before reading the raw fixture through another handle.
     drop(metrics);
     eprintln!(
-        "metrics capacity test: raw digest before begin {:?}",
+        "metrics capacity test: raw bytes before begin {:?}",
         started.elapsed()
     );
     let length_before = std::fs::metadata(&fixture.0).expect("metadata").len();
-    let digest_before = Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes"));
+    // Preserve the complete physical image for exact equality after denial.
+    // This avoids two additional whole-file digest passes while retaining
+    // both complete production replays and the unchanged capacity budget.
+    let bytes_before = std::fs::read(&fixture.0).expect("durable bytes");
     eprintln!(
-        "metrics capacity test: raw digest before complete {:?}",
+        "metrics capacity test: raw bytes before complete {:?}",
         started.elapsed()
     );
     eprintln!("metrics capacity test: replay 2 begin");
@@ -820,17 +823,18 @@ fn full_metrics_wal_rejects_batch_before_backend() {
         "metrics capacity test: capacity refusal complete {:?}",
         started.elapsed()
     );
-    eprintln!("metrics capacity test: raw digest after begin");
+    eprintln!("metrics capacity test: raw bytes after begin");
     assert_eq!(
         std::fs::metadata(&fixture.0).expect("metadata").len(),
         length_before
     );
-    assert_eq!(
-        Digest32::of_bytes(&std::fs::read(&fixture.0).expect("durable bytes")),
-        digest_before,
+    let bytes_after = std::fs::read(&fixture.0).expect("durable bytes");
+    assert!(
+        bytes_after == bytes_before,
+        "capacity denial changed the complete durable image",
     );
     eprintln!(
-        "metrics capacity test: raw digest after complete {:?}",
+        "metrics capacity test: raw bytes after complete {:?}",
         started.elapsed()
     );
 }
