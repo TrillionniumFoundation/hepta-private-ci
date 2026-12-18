@@ -211,6 +211,12 @@ def main():
                            ("cargo-version", ["cargo", "--version"])):
             if command(output, name, argv, cwd):
                 raise RuntimeError(f"{name} failed")
+        if command(output, "example-unit-tests", [
+            "just", "test", "--locked", "-p", "codex-hepta-neuron",
+            "--example", "head_sdd_compile"
+        ], cwd):
+            raise RuntimeError("example unit tests failed")
+        receipt["example_unit_tests_passed"] = True
         if command(output, "build-example", ["cargo", "build", "--locked", "-p",
                    "codex-hepta-neuron", "--example", "head_sdd_compile"], cwd):
             raise RuntimeError("native example build failed")
