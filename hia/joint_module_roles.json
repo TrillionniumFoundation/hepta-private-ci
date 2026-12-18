@@ -1491,6 +1491,38 @@
       "raw_abi_gate": "test_learning_ledger_append_abi.py",
       "source_sha256": "b68e70406791564c778f76c7f5bba722e873f9f2d633f8ceb5338768da80a7b4",
       "source_git_blob": "cab8ccad7c61bdb6a3b1a54c53af6062bcc9f328"
+    },
+    {
+      "module": "memory_outcome_transition",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/memory_outcome_transition.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing Memory local_lease_outbox advance_outcome_state, one event at a time after the original seen-kind insertion and each caller's ordered row/owner/hash checks. HIA returns the exact successor or original corruption decision; Rust retains full String identity, maps, reply rejection and error text. SQL transaction/CAS, authoritative writes, generation filtering, journal hashes and effects retain their existing owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-memory",
+          "path": "codex-rs/hepta-memory"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-memory",
+              "path": "codex-rs/hepta-memory"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_memory_outcome_transition_abi.py",
+      "source_revision": "0b2664409502a0edc38c6ff95fba7922d620a771",
+      "source_git_blob": "5392a564d5603e5c079f45986690cd6b7ffc5016",
+      "source_sha256": "ad2e2e0d03a0a00a331e8f8e1484555209198e05288be8f1ae1f5b5464689f75"
     }
   ],
   "platform_components": [
