@@ -61,8 +61,7 @@ impl FrozenOwnerTerminalJointV1 {
         control: &WorkControlV1,
     ) -> Result<OwnerTerminalNumericObservationV1, OwnerTerminalJointError> {
         let samples = self.frozen.plan.samples.len();
-        let base_work = self.frozen.dataset.snapshot.source_record_digests.len()
-            + 4 * samples;
+        let base_work = self.frozen.dataset.snapshot.source_record_digests.len() + 4 * samples;
         // Freeze bounds source rows and samples by 4096; fit bounds each atom set.
         admit(control, (base_work + samples) as u64)?;
         let point = evaluate_terminal_joint_from_owner_v1(owner, self, action, now, control)?;
@@ -73,10 +72,13 @@ impl FrozenOwnerTerminalJointV1 {
             estimate.value_f64.to_bits()
         );
         for (index, atom) in estimate.source.atoms.iter().enumerate() {
-            control.checkpoint((base_work + index + 1) as u64)
+            control
+                .checkpoint((base_work + index + 1) as u64)
                 .map_err(OwnerTerminalJointError::WorkControl)?;
             if atom.next_state_id != self.terminal_boundary_id {
-                return Err(OwnerTerminalJointError::Unsupported("numeric terminal boundary"));
+                return Err(OwnerTerminalJointError::Unsupported(
+                    "numeric terminal boundary",
+                ));
             }
             if index != 0 {
                 input_json.push(',');
@@ -88,7 +90,9 @@ impl FrozenOwnerTerminalJointV1 {
                 atom.outcome.raw()
             ).map_err(|_| OwnerTerminalJointError::Unsupported("numeric input encoding"))?;
             if input_json.len() + 2 > MAX_INPUT_BYTES {
-                return Err(OwnerTerminalJointError::Unsupported("numeric input byte limit"));
+                return Err(OwnerTerminalJointError::Unsupported(
+                    "numeric input byte limit",
+                ));
             }
         }
         input_json.push_str("]}");
@@ -98,9 +102,11 @@ impl FrozenOwnerTerminalJointV1 {
             point.output_digest.as_array(),
             input_digest.as_array(),
         ]);
-        owner.revalidate_dataset_snapshot(self.dataset(), now)
+        owner
+            .revalidate_dataset_snapshot(self.dataset(), now)
             .map_err(OwnerTerminalJointError::Ledger)?;
-        control.checkpoint((base_work + estimate.source.atoms.len()) as u64)
+        control
+            .checkpoint((base_work + estimate.source.atoms.len()) as u64)
             .map_err(OwnerTerminalJointError::WorkControl)?;
         Ok(OwnerTerminalNumericObservationV1 {
             point,

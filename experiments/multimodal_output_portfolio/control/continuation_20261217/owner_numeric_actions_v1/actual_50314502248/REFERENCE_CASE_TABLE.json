@@ -1,0 +1,118 @@
+{
+  "rounding": "Decimal 12 significant digits, lower FLOOR and upper/error CEILING, only display of retained rational bounds",
+  "cases": [
+    {
+      "action": "read",
+      "eta_bits": "3f50000000000000",
+      "eta": {
+        "denominator": "1024",
+        "numerator": "1"
+      },
+      "ce_lower_rounded_down": "0.332899211411",
+      "ce_upper_rounded_up": "0.332899211412",
+      "absolute_point_error_upper_rounded_up": "2.22033183658E-16",
+      "inside_reference_interval": false,
+      "sign_strict": 1,
+      "work": {
+        "exp_squares": 0,
+        "exp_terms": 40,
+        "log_terms": 288
+      }
+    },
+    {
+      "action": "abstain",
+      "eta_bits": "3f50000000000000",
+      "eta": {
+        "denominator": "1024",
+        "numerator": "1"
+      },
+      "ce_lower_rounded_down": "0",
+      "ce_upper_rounded_up": "0",
+      "absolute_point_error_upper_rounded_up": "0",
+      "inside_reference_interval": true,
+      "sign_strict": 0,
+      "work": {
+        "exp_squares": 0,
+        "exp_terms": 0,
+        "log_terms": 96
+      }
+    },
+    {
+      "action": "read",
+      "eta_bits": "3fe6666666666666",
+      "eta": {
+        "denominator": "4503599627370496",
+        "numerator": "3152519739159347"
+      },
+      "ce_lower_rounded_down": "-0.00329301838457",
+      "ce_upper_rounded_up": "-0.00329301838456",
+      "absolute_point_error_upper_rounded_up": "1.28923692150E-16",
+      "inside_reference_interval": false,
+      "sign_strict": -1,
+      "work": {
+        "exp_squares": 2,
+        "exp_terms": 40,
+        "log_terms": 288
+      }
+    },
+    {
+      "action": "abstain",
+      "eta_bits": "3fe6666666666666",
+      "eta": {
+        "denominator": "4503599627370496",
+        "numerator": "3152519739159347"
+      },
+      "ce_lower_rounded_down": "0",
+      "ce_upper_rounded_up": "0",
+      "absolute_point_error_upper_rounded_up": "0",
+      "inside_reference_interval": true,
+      "sign_strict": 0,
+      "work": {
+        "exp_squares": 0,
+        "exp_terms": 0,
+        "log_terms": 96
+      }
+    },
+    {
+      "action": "read",
+      "eta_bits": "4030000000000000",
+      "eta": {
+        "denominator": "1",
+        "numerator": "16"
+      },
+      "ce_lower_rounded_down": "-0.931336731959",
+      "ce_upper_rounded_up": "-0.931336731958",
+      "absolute_point_error_upper_rounded_up": "7.25534349004E-18",
+      "inside_reference_interval": false,
+      "sign_strict": -1,
+      "work": {
+        "exp_squares": 6,
+        "exp_terms": 40,
+        "log_terms": 288
+      }
+    },
+    {
+      "action": "abstain",
+      "eta_bits": "4030000000000000",
+      "eta": {
+        "denominator": "1",
+        "numerator": "16"
+      },
+      "ce_lower_rounded_down": "0",
+      "ce_upper_rounded_up": "0",
+      "absolute_point_error_upper_rounded_up": "0",
+      "inside_reference_interval": true,
+      "sign_strict": 0,
+      "work": {
+        "exp_squares": 0,
+        "exp_terms": 0,
+        "log_terms": 96
+      }
+    }
+  ],
+  "work_totals": {
+    "exp_squares": 8,
+    "exp_terms": 120,
+    "log_terms": 1152
+  }
+}

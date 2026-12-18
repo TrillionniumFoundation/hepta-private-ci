@@ -1,0 +1,370 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs
+index 7a89b0179653d05e581f4193f9e8e6635e10bc30..c57bedf6c07d5905853f9539e636a631528cc951 100644
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs
+@@ -37,7 +37,9 @@ impl FrozenTerminalCellV1 {
+         };
+         control.checkpoint(0).map_err(work_error)?;
+         if now < self.frozen_at {
+-            return Err(TerminalCellError::Unsupported("fit predates dataset freeze"));
++            return Err(TerminalCellError::Unsupported(
++                "fit predates dataset freeze",
++            ));
+         }
+         let required_operations = self
+             .plan
+@@ -55,7 +57,9 @@ impl FrozenTerminalCellV1 {
+         let artifact = fit_tabular_operator_strict_controlled_v3(self.plan, control)
+             .map_err(TerminalCellError::Fit)?;
+         owner.revalidate_dataset_snapshot(&self.dataset, now)?;
+-        control.checkpoint(required_operations).map_err(work_error)?;
++        control
++            .checkpoint(required_operations)
++            .map_err(work_error)?;
+         Ok(artifact)
+     }
+ }
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs
+index cc23fee886473601f6cab13d1abcfa52b6b53fe9..c25a53df549f119a4e83e87c9add272a0b9a9596 100644
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs
+@@ -23,8 +23,11 @@ fn controlled_owner_fit_preserves_actual_artifact_and_ledger() {
+     assert_eq!(actual, expected);
+     assert_eq!(owner.snapshot().unwrap(), before);
+     assert!(!actual.authority.grants_any());
+-    let read = crate::predict_tabular_operator(&actual, &id("constant-profile-state"), &id("read")).unwrap();
+-    let stop = crate::predict_tabular_operator(&actual, &id("constant-profile-state"), &id("abstain")).unwrap();
++    let read = crate::predict_tabular_operator(&actual, &id("constant-profile-state"), &id("read"))
++        .unwrap();
++    let stop =
++        crate::predict_tabular_operator(&actual, &id("constant-profile-state"), &id("abstain"))
++            .unwrap();
+     assert_eq!((read.value, stop.value), (FixedQ32::ONE, FixedQ32::ZERO));
+ }
+ 
+@@ -33,14 +36,20 @@ fn controlled_owner_fit_rejects_short_budget_and_cancelled_control() {
+     let (_fixture, owner, frozen) = setup_controlled();
+     let before = owner.snapshot().unwrap();
+     let (short, _) = WorkControlV1::new(60_000, 3).unwrap();
+-    assert!(matches!(frozen.clone().fit_controlled_v2(&owner, 50, &short),
++    assert!(matches!(
++        frozen.clone().fit_controlled_v2(&owner, 50, &short),
+         Err(TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
+-            LearnedOperatorError::WorkControl(WorkControlError::OperationBudgetExceeded))))));
++            LearnedOperatorError::WorkControl(WorkControlError::OperationBudgetExceeded)
++        )))
++    ));
+     let (cancelled, cancellation) = WorkControlV1::new(60_000, 4).unwrap();
+     cancellation.cancel();
+-    assert!(matches!(frozen.fit_controlled_v2(&owner, 50, &cancelled),
++    assert!(matches!(
++        frozen.fit_controlled_v2(&owner, 50, &cancelled),
+         Err(TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
+-            LearnedOperatorError::WorkControl(WorkControlError::Cancelled))))));
++            LearnedOperatorError::WorkControl(WorkControlError::Cancelled)
++        )))
++    ));
+     assert_eq!(owner.snapshot().unwrap(), before);
+ }
+ 
+@@ -48,14 +57,27 @@ fn controlled_owner_fit_rejects_short_budget_and_cancelled_control() {
+ fn controlled_owner_fit_rejects_changed_owner_evidence_and_old_time() {
+     let (_fixture, mut owner, frozen) = setup_controlled();
+     let (control, _) = WorkControlV1::new(60_000, 4).unwrap();
+-    assert!(matches!(frozen.clone().fit_controlled_v2(&owner, 49, &control),
+-        Err(TerminalCellError::Unsupported("fit predates dataset freeze"))));
+-    append_outcome(&mut owner, observation(
+-        "controlled-correction", "controlled-r", 0, Some("controlled-r.outcome"),
++    assert!(matches!(
++        frozen.clone().fit_controlled_v2(&owner, 49, &control),
++        Err(TerminalCellError::Unsupported(
++            "fit predates dataset freeze"
++        ))
+     ));
++    append_outcome(
++        &mut owner,
++        observation(
++            "controlled-correction",
++            "controlled-r",
++            0,
++            Some("controlled-r.outcome"),
++        ),
++    );
+     let corrected = owner.snapshot().unwrap();
+-    assert!(matches!(frozen.fit_controlled_v2(&owner, 50, &control),
++    assert!(matches!(
++        frozen.fit_controlled_v2(&owner, 50, &control),
+         Err(TerminalCellError::Ledger(ProductionLedgerError::Binding(
+-            "dataset source revoked, corrected or unavailable")))));
++            "dataset source revoked, corrected or unavailable"
++        )))
++    ));
+     assert_eq!(owner.snapshot().unwrap(), corrected);
+ }
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs
+index 6fbb99d15b598dc0b2e7045628622c2976b8c25c..9aee264f758743066c4caec693e3b13368f46e97 100644
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs
+@@ -61,8 +61,7 @@ impl FrozenOwnerTerminalJointV1 {
+         control: &WorkControlV1,
+     ) -> Result<OwnerTerminalNumericObservationV1, OwnerTerminalJointError> {
+         let samples = self.frozen.plan.samples.len();
+-        let base_work = self.frozen.dataset.snapshot.source_record_digests.len()
+-            + 4 * samples;
++        let base_work = self.frozen.dataset.snapshot.source_record_digests.len() + 4 * samples;
+         // Freeze bounds source rows and samples by 4096; fit bounds each atom set.
+         admit(control, (base_work + samples) as u64)?;
+         let point = evaluate_terminal_joint_from_owner_v1(owner, self, action, now, control)?;
+@@ -73,10 +72,13 @@ impl FrozenOwnerTerminalJointV1 {
+             estimate.value_f64.to_bits()
+         );
+         for (index, atom) in estimate.source.atoms.iter().enumerate() {
+-            control.checkpoint((base_work + index + 1) as u64)
++            control
++                .checkpoint((base_work + index + 1) as u64)
+                 .map_err(OwnerTerminalJointError::WorkControl)?;
+             if atom.next_state_id != self.terminal_boundary_id {
+-                return Err(OwnerTerminalJointError::Unsupported("numeric terminal boundary"));
++                return Err(OwnerTerminalJointError::Unsupported(
++                    "numeric terminal boundary",
++                ));
+             }
+             if index != 0 {
+                 input_json.push(',');
+@@ -88,7 +90,9 @@ impl FrozenOwnerTerminalJointV1 {
+                 atom.outcome.raw()
+             ).map_err(|_| OwnerTerminalJointError::Unsupported("numeric input encoding"))?;
+             if input_json.len() + 2 > MAX_INPUT_BYTES {
+-                return Err(OwnerTerminalJointError::Unsupported("numeric input byte limit"));
++                return Err(OwnerTerminalJointError::Unsupported(
++                    "numeric input byte limit",
++                ));
+             }
+         }
+         input_json.push_str("]}");
+@@ -98,9 +102,11 @@ impl FrozenOwnerTerminalJointV1 {
+             point.output_digest.as_array(),
+             input_digest.as_array(),
+         ]);
+-        owner.revalidate_dataset_snapshot(self.dataset(), now)
++        owner
++            .revalidate_dataset_snapshot(self.dataset(), now)
+             .map_err(OwnerTerminalJointError::Ledger)?;
+-        control.checkpoint((base_work + estimate.source.atoms.len()) as u64)
++        control
++            .checkpoint((base_work + estimate.source.atoms.len()) as u64)
+             .map_err(OwnerTerminalJointError::WorkControl)?;
+         Ok(OwnerTerminalNumericObservationV1 {
+             point,
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs
+index 4941e01af3ef080566b2b66b13853098853bde8e..a263d6e02a5e8bcb3df5052f46a580a7146cb2ac 100644
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs
+@@ -22,8 +22,10 @@ fn pairs_json(pairs: &[OwnerTerminalPairV1]) -> String {
+     )).collect::<Vec<_>>().join(",")
+ }
+ 
+-fn emit_numeric_case(candidate: &FrozenOwnerTerminalJointV1,
+-                     observation: &crate::OwnerTerminalNumericObservationV1) {
++fn emit_numeric_case(
++    candidate: &FrozenOwnerTerminalJointV1,
++    observation: &crate::OwnerTerminalNumericObservationV1,
++) {
+     let point = observation.point();
+     let estimate = &point.estimate;
+     let source = &estimate.source;
+@@ -36,34 +38,68 @@ fn emit_numeric_case(candidate: &FrozenOwnerTerminalJointV1,
+         format!("{{\"next_state_id_hex\":\"{}\",\"reward_q32_raw\":{},\"count\":{},\"probability_q32_raw\":{},\"sources\":[{}]}}",
+             hex_id(&atom.next_state_id), atom.outcome.raw(), atom.count, atom.probability.raw(), sources)
+     }).collect::<Vec<_>>().join(",");
+-    let weights = estimate.tilted_weights_f64.iter()
++    let weights = estimate
++        .tilted_weights_f64
++        .iter()
+         .map(|value| format!("\"{:016x}\"", value.to_bits()))
+-        .collect::<Vec<_>>().join(",");
++        .collect::<Vec<_>>()
++        .join(",");
+     let declaration = format!(
+         "{{\"artifact_id_hex\":\"{}\",\"producer_id_hex\":\"{}\",\"generation\":{},\"objective_digest\":\"{}\",\"dataset_digest\":\"{}\",\"sensor_core_digest\":\"{}\",\"training_profile_digest\":\"{}\",\"minimum_samples_per_cell\":{},\"frozen_at\":{},\"fitted_at\":{},\"state_id_hex\":\"{}\",\"terminal_boundary_id_hex\":\"{}\"}}",
+-        hex_id(&plan.artifact_id), hex_id(&plan.producer_id), plan.generation.get(),
+-        plan.objective_digest, plan.dataset_digest, plan.sensor_core_digest, plan.training_profile_digest,
+-        plan.minimum_samples_per_cell, candidate.frozen.frozen_at, candidate.fitted_at,
+-        hex_id(&candidate.state_id), hex_id(&candidate.terminal_boundary_id),
++        hex_id(&plan.artifact_id),
++        hex_id(&plan.producer_id),
++        plan.generation.get(),
++        plan.objective_digest,
++        plan.dataset_digest,
++        plan.sensor_core_digest,
++        plan.training_profile_digest,
++        plan.minimum_samples_per_cell,
++        candidate.frozen.frozen_at,
++        candidate.fitted_at,
++        hex_id(&candidate.state_id),
++        hex_id(&candidate.terminal_boundary_id),
+     );
+     let source_json = format!(
+         "{{\"model_id_hex\":\"{}\",\"dataset_digest\":\"{}\",\"model_digest\":\"{}\",\"state_id_hex\":\"{}\",\"action_id_hex\":\"{}\",\"sample_count\":{},\"estimate_digest\":\"{}\",\"synthetic\":{},\"authority_grants_any\":{},\"atoms\":[{}]}}",
+-        hex_id(&source.model_id), source.dataset_digest, source.model_digest, hex_id(&source.state_id),
+-        hex_id(&source.action_id), source.sample_count, source.estimate_digest, source.synthetic,
+-        source.authority.grants_any(), atoms,
++        hex_id(&source.model_id),
++        source.dataset_digest,
++        source.model_digest,
++        hex_id(&source.state_id),
++        hex_id(&source.action_id),
++        source.sample_count,
++        source.estimate_digest,
++        source.synthetic,
++        source.authority.grants_any(),
++        atoms,
+     );
+     let estimate_json = format!(
+         "{{\"scheme\":\"{}\",\"target_id_hex\":\"{}\",\"target_digest\":\"{}\",\"contract_digest\":\"{}\",\"eta_f64_bits\":\"{:016x}\",\"value_f64_bits\":\"{:016x}\",\"tilted_weights_f64_bits\":[{}],\"weight_sum_f64_bits\":\"{:016x}\",\"output_digest\":\"{}\",\"numerical_error_bound\":null,\"population_error_bound\":null,\"authority_grants_any\":{}}}",
+-        estimate.scheme, hex_id(&estimate.target_id), estimate.target_digest, estimate.contract_digest,
+-        estimate.eta.to_bits(), estimate.value_f64.to_bits(), weights, estimate.weight_sum_f64.to_bits(),
+-        estimate.output_digest, estimate.authority.grants_any(),
++        estimate.scheme,
++        hex_id(&estimate.target_id),
++        estimate.target_digest,
++        estimate.contract_digest,
++        estimate.eta.to_bits(),
++        estimate.value_f64.to_bits(),
++        weights,
++        estimate.weight_sum_f64.to_bits(),
++        estimate.output_digest,
++        estimate.authority.grants_any(),
+     );
+     println!(
+         "HEPTA_OWNER_NUMERIC_V1 {{\"schema\":\"owner-terminal-rust-numeric-observation-v1\",\"fixture_only\":true,\"input_json_hex\":\"{}\",\"input_sha256\":\"{}\",\"observation_digest\":\"{}\",\"owner_scheme\":\"{}\",\"owner_binding_digest\":\"{}\",\"owner_output_digest\":\"{}\",\"evaluated_at\":{},\"terminal_boundary_id_hex\":\"{}\",\"owner_declaration\":{},\"all_source_pairs\":[{}],\"source_pairs\":[{}],\"estimate\":{},\"source\":{}}}",
+-        hex_bytes(observation.input_json().as_bytes()), observation.input_digest(), observation.observation_digest(),
+-        point.scheme, point.owner_binding_digest, point.output_digest, point.evaluated_at,
+-        hex_id(&point.terminal_boundary_id), declaration, pairs_json(&candidate.pairs),
+-        pairs_json(&point.source_pairs), estimate_json, source_json,
++        hex_bytes(observation.input_json().as_bytes()),
++        observation.input_digest(),
++        observation.observation_digest(),
++        point.scheme,
++        point.owner_binding_digest,
++        point.output_digest,
++        point.evaluated_at,
++        hex_id(&point.terminal_boundary_id),
++        declaration,
++        pairs_json(&candidate.pairs),
++        pairs_json(&point.source_pairs),
++        estimate_json,
++        source_json,
+     );
+ }
+ 
+@@ -73,8 +109,11 @@ fn actual_owner_numeric_reference_binding_has_exact_counts_and_input_words() {
+     let mut owner = fixture.writer();
+     let one = FixedQ32::ONE.raw();
+     for (name, action, raw) in [
+-        ("nr-low", "read", -one), ("nr-high-a", "read", one),
+-        ("nr-high-b", "read", one), ("ns-a", "abstain", 0), ("ns-b", "abstain", 0),
++        ("nr-low", "read", -one),
++        ("nr-high-a", "read", one),
++        ("nr-high-b", "read", one),
++        ("ns-a", "abstain", 0),
++        ("ns-b", "abstain", 0),
+     ] {
+         collect(&mut owner, name, action, raw);
+     }
+@@ -82,17 +121,34 @@ fn actual_owner_numeric_reference_binding_has_exact_counts_and_input_words() {
+     let before = owner.snapshot().unwrap();
+     for eta in [1.0 / 1024.0, 0.7, 16.0] {
+         let candidate = fit_terminal_joint_from_owner_v1(
+-            &owner, frozen.clone(), eta, /*now*/ 50, &control(),
+-        ).unwrap();
++            &owner,
++            frozen.clone(),
++            eta,
++            /*now*/ 50,
++            &control(),
++        )
++        .unwrap();
+         for action in ["read", "abstain"] {
+-            let observation = candidate.observe_numeric_from_owner_v1(
+-                &owner, &id(action), /*now*/ 50, &control(),
+-            ).unwrap();
++            let observation = candidate
++                .observe_numeric_from_owner_v1(&owner, &id(action), /*now*/ 50, &control())
++                .unwrap();
+             let estimate = &observation.point().estimate;
+             assert_eq!(estimate.eta.to_bits(), eta.to_bits());
+-            assert_eq!(estimate.source.sample_count, if action == "read" { 3 } else { 2 });
+-            assert_eq!(observation.input_digest(), Digest32::of_bytes(observation.input_json().as_bytes()));
+-            assert_eq!((estimate.numerical_error_bound, estimate.population_error_bound), (None, None));
++            assert_eq!(
++                estimate.source.sample_count,
++                if action == "read" { 3 } else { 2 }
++            );
++            assert_eq!(
++                observation.input_digest(),
++                Digest32::of_bytes(observation.input_json().as_bytes())
++            );
++            assert_eq!(
++                (
++                    estimate.numerical_error_bound,
++                    estimate.population_error_bound
++                ),
++                (None, None)
++            );
+             assert!(!estimate.authority.grants_any());
+             assert!(!estimate.source.authority.grants_any());
+             assert_eq!(owner.snapshot().unwrap(), before);
+@@ -108,19 +164,41 @@ fn numeric_observation_preserves_owner_correction_and_work_admission() {
+     collect(&mut owner, "bound-r", "read", FixedQ32::ONE.raw());
+     collect(&mut owner, "bound-s", "abstain", /*raw*/ 0);
+     let candidate = fit_terminal_joint_from_owner_v1(
+-        &owner, freeze(&owner, "numeric-gates", /*minimum*/ 1),
+-        /*eta*/ 1.0, /*now*/ 50, &control(),
+-    ).unwrap();
+-    let work = candidate.frozen.dataset.snapshot.source_record_digests.len()
++        &owner,
++        freeze(&owner, "numeric-gates", /*minimum*/ 1),
++        /*eta*/ 1.0,
++        /*now*/ 50,
++        &control(),
++    )
++    .unwrap();
++    let work = candidate
++        .frozen
++        .dataset
++        .snapshot
++        .source_record_digests
++        .len()
+         + 5 * candidate.frozen.plan.samples.len();
+     let (too_small, _) = WorkControlV1::new(60_000, (work - 1) as u64).unwrap();
+-    assert!(matches!(candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &too_small),
+-        Err(OwnerTerminalJointError::WorkControl(WorkControlError::OperationBudgetExceeded))));
++    assert!(matches!(
++        candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &too_small),
++        Err(OwnerTerminalJointError::WorkControl(
++            WorkControlError::OperationBudgetExceeded
++        ))
++    ));
+     let (cancelled, cancellation) = WorkControlV1::new(60_000, work as u64).unwrap();
+     cancellation.cancel();
+-    assert!(matches!(candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &cancelled),
+-        Err(OwnerTerminalJointError::WorkControl(WorkControlError::Cancelled))));
+-    append_outcome(&mut owner, observation("bound-corrected", "bound-r", 0, Some("bound-r.outcome")));
+-    assert!(matches!(candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &control()),
+-        Err(OwnerTerminalJointError::Ledger(_))));
++    assert!(matches!(
++        candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &cancelled),
++        Err(OwnerTerminalJointError::WorkControl(
++            WorkControlError::Cancelled
++        ))
++    ));
++    append_outcome(
++        &mut owner,
++        observation("bound-corrected", "bound-r", 0, Some("bound-r.outcome")),
++    );
++    assert!(matches!(
++        candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &control()),
++        Err(OwnerTerminalJointError::Ledger(_))
++    ));
+ }
