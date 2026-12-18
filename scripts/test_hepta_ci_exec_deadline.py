@@ -1,7 +1,5 @@
 """Exercise actual process deadlines; no mocked process or fabricated test success."""
 
-from __future__ import annotations
-
 import contextlib
 import hashlib
 import io
@@ -76,13 +74,18 @@ class CommandDeadlineTests(unittest.TestCase):
             record["returncode"], 0, "parent itself should have exited normally"
         )
         child_pid = int(self.log.read_text().strip())
+        self.assert_descendant_stopped(child_pid)
+
+    def assert_descendant_stopped(self, child_pid):
         # An orphan may briefly remain a zombie until init reaps it. It must no
         # longer execute or retain a pipe after process-group cancellation.
         for _ in range(100):
             stat = Path(f"/proc/{child_pid}/stat")
             try:
                 state = stat.read_text().rsplit(")", 1)[1].split()[0]
-            except FileNotFoundError:
+            except (FileNotFoundError, ProcessLookupError):
+                # Reaping can race either opening the procfs entry (ENOENT) or
+                # reading its contents (ESRCH). Both mean this PID is gone.
                 break
             if state == "Z":
                 break
