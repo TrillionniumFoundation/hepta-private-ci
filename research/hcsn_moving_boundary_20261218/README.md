@@ -134,18 +134,25 @@ The following artifacts retain separate source identities and experimental scope
 | Smooth risk channel | [TP2/C1 proof](MOVING_BOUNDARY_C1_CHANNEL_THEORY.md), [NumPy qualification](SMOOTH_RISK_QUALIFICATION_ZH.md), [full Torch VJP qualification](torch_smooth_validation/RESULTS_ZH.md), [independent review](audit/torch_smooth_review/REVIEW_ZH.md) |
 | Correlated boundary | [Joint Gaussian reduction and independent simulation](JOINT_GAUSSIAN_ZH.md) |
 | Repeated events | [Calendar-time renewal specification](REFRACTORY_RENEWAL_CLOSURE.md), [forward qualification retaining every refinement failure](renewal_validation/RESULTS_ZH.md), [first-order VJP and one Torch update](renewal_vjp/RESULTS_ZH.md) |
+| Smooth feedback oscillations | [Two-state supercritical Hopf existence theorem, with explicit scope](TWO_STATE_HOPF_THEORY_ZH.md) |
+| Boundary-slope changes | [Cusp correction theory](renewal_cusp/THEORY_ZH.md), [retained first-run failures](renewal_cusp/RESULTS_ZH.md), [six-grid refinement qualification](renewal_cusp/REFINEMENT_V2_ZH.md) |
+| Corrected renewal gradients | [Full beta-chain VJP, 104 coordinate comparisons and one update](renewal_cusp_vjp/RESULTS_ZH.md), [independent static review](audit/renewal_cusp_vjp_review/REVIEW_ZH.md) |
 | Direct calibration | [Scalar inverse problem, fresh 272-attempt run and failure analysis](calibration/RESULTS_ZH.md) |
 | Protected C1 edits | [Nine frozen-feature margin edits, independent references and rejected cases](c1_margin_edit/RESULTS_ZH.md), [independent review](audit/c1_margin_edit_review/REVIEW_ZH.md) |
-| Local physical identification | [Perpetual F/G inverse and 14-case qualification](dual_channel_identification/RESULTS_ZH.md), [two-positive-discount inverse, full covariance and frozen protocol](two_discount_identification/README.md) |
+| Local physical identification | [Perpetual F/G inverse and 14-case qualification](dual_channel_identification/RESULTS_ZH.md), [23-case two-discount qualification](two_discount_identification/RESULTS_ZH.md), [same-path close-discount statistical limit](two_discount_identification/SAME_PATH_LIMIT_ZH.md), [renewal rate/variability inverse theory](RENEWAL_RATE_VARIABILITY_INVERSE_ZH.md) |
 | Native adoption | [Explicit research profile](INTEGRATION_PROFILE.json), [HIA numerical contract](HIA_NUMERICAL_CONTRACT_ZH.md) |
 | Compute resources | [Initial provider snapshot](audit/compute_readiness.json), [inconclusive later recheck](audit/COMPUTE_RECHECK_20261218.md) |
+| Executor recovery | [Preserved source identities and remote publication](audit/EXECUTOR_RECOVERY_CUSP_20261218.json), [bounded pocket4 dependency checks](audit/pocket4_fallback_dependency_check_20261218.json) |
 
 ### Reproduction
 
 Experiments require NumPy, SciPy, Torch and mpmath; plots additionally require
 Matplotlib. Exact versions and source hashes are recorded in each result.
-Use fresh output paths; runners preserve previous attempts instead of silently
-replacing them. From this directory, for example:
+Use a fresh output directory for every run. The archived corrected-renewal
+qualifier does not itself refuse existing output paths; use its
+[fresh-directory launcher](renewal_cusp_vjp/RUN_FRESH_README.md), which reserves
+a new directory before starting the child. The recorded first run used an
+equivalent exclusive-directory outer guard. From this directory, for example:
 
 ```bash
 python fixed_diffusion_validation/benchmark.py --output fixed_diffusion_validation/new_run
