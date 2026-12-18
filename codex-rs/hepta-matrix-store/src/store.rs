@@ -92,6 +92,7 @@ const MATRIX_DISPATCH_SCHEMA_SOURCES: &[&str] = &[
     include_str!("../migrations/0016_outbox_fragment_length_index.sql"),
     include_str!("../migrations/0017_matrix_turn_recovery.sql"),
     include_str!("../migrations/0018_matrix_active_redaction_quarantine.sql"),
+    include_str!("../migrations/0019_matrix_turn_recovery_cycle.sql"),
 ];
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq, thiserror::Error)]
@@ -1152,6 +1153,7 @@ impl MatrixDurableStore {
             return Err(MatrixDurableError::Conflict);
         }
         if existing.state == InboxDispatchState::Completed {
+            crate::turn_recovery::clear_turn_recovery_tx(&mut transaction, &draft.event_id).await?;
             transaction.commit().await.map_err(unavailable)?;
             return Ok(existing);
         }
@@ -1211,11 +1213,7 @@ impl MatrixDurableStore {
             completed_at_ms,
         )
         .await?;
-        sqlx::query("DELETE FROM matrix_turn_recovery WHERE event_id = ?")
-            .bind(draft.event_id.as_str())
-            .execute(&mut *transaction)
-            .await
-            .map_err(unavailable)?;
+        crate::turn_recovery::clear_turn_recovery_tx(&mut transaction, &draft.event_id).await?;
         let record = InboxDispatchRecord {
             state: InboxDispatchState::Completed,
             updated_at_ms: completed_at_ms,
@@ -3896,6 +3894,7 @@ async fn verify_store(
     }
     verify_matrix_v2_schema(pool).await?;
     verify_matrix_dispatch_schema(pool).await?;
+    crate::quarantine::verify_storage(pool).await?;
     let row =
         sqlx::query("SELECT schema_version, owner_agent_id FROM matrix_meta WHERE singleton = 1")
             .fetch_one(pool)
