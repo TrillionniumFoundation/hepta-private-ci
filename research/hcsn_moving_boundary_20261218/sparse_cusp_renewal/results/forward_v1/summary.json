@@ -1,0 +1,1351 @@
+{
+  "source_commit": "1130d276cc1ef48f0f2415dda4fb3464b9fd43cc",
+  "started_utc": "2026-12-18T11:12:25.663194+00:00",
+  "stages": [
+    {
+      "name": "case_flat_zero_beta",
+      "result": {
+        "case": {
+          "name": "flat_zero_beta",
+          "theta": [
+            0.05,
+            0.05,
+            0.05,
+            0.05,
+            0.05
+          ],
+          "refractory": 0.2,
+          "required_structure": "Two reachable unit cohorts at j=2,4 are nonzero even though every beta is exactly zero; j=6 has no rho row but remains a count node."
+        },
+        "new_intensity": [
+          0.0,
+          1.2018851233603727,
+          1.0449282964612414,
+          0.7676114355598209,
+          0.8444258760445512,
+          0.8238587346359336,
+          0.7441432343414204,
+          0.7149204493657266,
+          0.6893433315652338
+        ],
+        "old_cusp_intensity": [
+          0.0,
+          1.2018851233603727,
+          1.0449282964612414,
+          0.7676114355598209,
+          0.8444258760445512,
+          0.8238587346359336,
+          0.7441432343414205,
+          0.7149204493657266,
+          0.6893433315652336
+        ],
+        "new_count": 0.6486444815551684,
+        "old_cusp_count": 0.6486444815551684,
+        "maximum_intensity_difference": 1.1102230246251565e-16,
+        "count_difference": 0.0,
+        "macro_repeated_rates": [
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "old_fine_difference_rates": [
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02,
+          0.02
+        ],
+        "maximum_rate_graph_difference": 0.0,
+        "new_beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "old_fine_difference_beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "count_weights": [
+          0.05,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.1,
+          0.05
+        ],
+        "unit_cohorts": [
+          {
+            "macro_index": 2,
+            "release_index": 4,
+            "beta": 0.0,
+            "coefficient_beta_times_J": 0.0,
+            "stored_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.207276682996882,
+              1.1639466238527247,
+              0.7237783654075813,
+              0.5024049943857275
+            ],
+            "independent_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.207276682996882,
+              1.1639466238527247,
+              0.7237783654075813,
+              0.5024049943857276
+            ],
+            "old_reset_table_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.207276682996882,
+              1.1639466238527245,
+              0.7237783654075813,
+              0.5024049943857275
+            ],
+            "stored_grid_mass_by_time": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.7995418153457468,
+              0.6387502072746312,
+              0.5471614278524237,
+              0.4869557648744794
+            ],
+            "maximum_density_difference": 1.1102230246251565e-15,
+            "maximum_old_flux_difference": 2.220446049250313e-16,
+            "checks": {
+              "zero_through_release_instant": true,
+              "bare_atom_birth_nonzero": true,
+              "complete_density_matches_independent_recurrence": true,
+              "complete_flux_matches_independent_recurrence": true,
+              "complete_flux_matches_old_reset_table": true,
+              "finite_nonnegative_unit_density": true
+            },
+            "passed": true
+          },
+          {
+            "macro_index": 4,
+            "release_index": 6,
+            "beta": 0.0,
+            "coefficient_beta_times_J": 0.0,
+            "stored_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.207276682996882,
+              1.1639466238527247
+            ],
+            "independent_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.207276682996882,
+              1.1639466238527247
+            ],
+            "old_reset_table_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.207276682996882,
+              1.1639466238527247
+            ],
+            "stored_grid_mass_by_time": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.7995418153457468,
+              0.6387502072746313
+            ],
+            "maximum_density_difference": 8.881784197001252e-16,
+            "maximum_old_flux_difference": 0.0,
+            "checks": {
+              "zero_through_release_instant": true,
+              "bare_atom_birth_nonzero": true,
+              "complete_density_matches_independent_recurrence": true,
+              "complete_flux_matches_independent_recurrence": true,
+              "complete_flux_matches_old_reset_table": true,
+              "finite_nonnegative_unit_density": true
+            },
+            "passed": true
+          }
+        ],
+        "named_array_bytes": {
+          "theta": 40,
+          "boundary": 72,
+          "macro_rates": 32,
+          "beta": 72,
+          "E": 72,
+          "count_weights": 72,
+          "base_density": 9216,
+          "rho": 18432,
+          "intensity": 72,
+          "profile_times": 72,
+          "profile_grid": 1024,
+          "profile_weights": 1024,
+          "profile_macro_indices": 40,
+          "profile_macro_durations": 32,
+          "profile_active_macro_indices": 16
+        },
+        "estimated_array_bytes": 2225472,
+        "diagnostics": {
+          "normalized_cohorts": 2,
+          "saved_density_bytes": 27648,
+          "retained_array_bytes": 30288,
+          "estimated_array_bytes": 2225472,
+          "minimum_count_weight": 0.05,
+          "minimum_reinjection_weight": 0.1,
+          "maximum_absolute_signed_flux_correction": 0.0,
+          "maximum_local_partition_error": 2.220446049250313e-16,
+          "minimum_local_quadrature_defect": 0.0,
+          "maximum_local_quadrature_defect": 4.218847493575595e-15,
+          "maximum_local_free_endpoint_tail_bound": 6.388263615080028e-46,
+          "terminal_base_grid_mass": 0.7837202815105831,
+          "terminal_mass_interpretation": "Base and unit-cohort masses are diagnostics, not the old active_mass or a global probability identity.",
+          "rejection_scope": "Strict weight positivity and local normalized-cohort checks; not the old cumulative per-cohort guards.",
+          "budget_scope": "Named arrays and conservative workspaces; not process RSS or library caches.",
+          "floating_point_scope": "Direct macro slopes versus old interpolated fine differences can differ by rounding."
+        },
+        "checks": {
+          "diagnostic_boundary_matches_fixed_macro_interpolation": true,
+          "complete_intensity_matches_old_cusp": true,
+          "corrected_count_matches_old_cusp": true,
+          "active_nodes_are_structural_not_beta_selected": true,
+          "rho_shape_keeps_every_reachable_structural_node": true,
+          "off_structure_beta_exact_zero": true,
+          "initial_state_zero": true,
+          "mean_count_uses_corrected_weights": true,
+          "positive_count_weights": true,
+          "positive_reinjection_gate_reported": true,
+          "all_unit_cohorts_pass": true,
+          "flat_beta_exact_zero": true,
+          "zero_coefficient_does_not_delete_unit_density": true,
+          "tape_arrays_read_only": true,
+          "profile_arrays_read_only": true,
+          "named_tape_arrays_within_declared_budget": true,
+          "macro_rates_from_endpoint_slopes": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "case_hump_signed_beta",
+      "result": {
+        "case": {
+          "name": "hump_signed_beta",
+          "theta": [
+            0.12,
+            0.15,
+            0.135,
+            0.1,
+            0.12
+          ],
+          "refractory": 0.2,
+          "required_structure": "Retain both signs of beta and the late j=6 count correction."
+        },
+        "new_intensity": [
+          0.0,
+          1.6075714011124524,
+          1.3848819950822318,
+          0.7284646192339227,
+          0.8204205025677952,
+          0.6811571754650665,
+          0.5550740306196799,
+          0.7744153170217067,
+          0.7637665628983663
+        ],
+        "old_cusp_intensity": [
+          0.0,
+          1.6075714011124524,
+          1.3848819950822313,
+          0.728464619233923,
+          0.8204205025677951,
+          0.6811571754650665,
+          0.55507403061968,
+          0.7744153170217067,
+          0.7637665628983663
+        ],
+        "new_count": 0.6853839508394015,
+        "old_cusp_count": 0.6853839508394015,
+        "maximum_intensity_difference": 4.440892098500626e-16,
+        "count_difference": 0.0,
+        "macro_repeated_rates": [
+          -0.13,
+          -0.13,
+          0.09499999999999993,
+          0.09499999999999993,
+          0.195,
+          0.195,
+          -0.07999999999999995,
+          -0.07999999999999995
+        ],
+        "old_fine_difference_rates": [
+          -0.13000000000000014,
+          -0.12999999999999987,
+          0.09499999999999979,
+          0.09500000000000007,
+          0.195,
+          0.195,
+          -0.07999999999999995,
+          -0.07999999999999995
+        ],
+        "maximum_rate_graph_difference": 1.3877787807814457e-16,
+        "new_beta": [
+          0.0,
+          0.0,
+          -1.1968268412042977,
+          0.0,
+          -0.5319230405352441,
+          0.0,
+          1.4627883614719197,
+          0.0,
+          0.0
+        ],
+        "old_fine_difference_beta": [
+          0.0,
+          -1.4763830173271197e-15,
+          -1.1968268412042962,
+          -1.4763830173271197e-15,
+          -0.5319230405352433,
+          0.0,
+          1.4627883614719197,
+          0.0,
+          0.0
+        ],
+        "count_weights": [
+          0.05,
+          0.1,
+          0.09277570064369928,
+          0.1,
+          0.0968533347640444,
+          0.1,
+          0.10825747397874286,
+          0.1,
+          0.05
+        ],
+        "unit_cohorts": [
+          {
+            "macro_index": 2,
+            "release_index": 4,
+            "beta": -1.1968268412042977,
+            "coefficient_beta_times_J": -1.6574639436149732,
+            "stored_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.7117622140528947,
+              0.8839786250648878,
+              0.8242016909468804,
+              0.634305531881294
+            ],
+            "independent_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.7117622140528947,
+              0.8839786250648878,
+              0.8242016909468806,
+              0.634305531881294
+            ],
+            "old_reset_table_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.7117622140528947,
+              0.8839786250648877,
+              0.8242016909468806,
+              0.6343055318812939
+            ],
+            "stored_grid_mass_by_time": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.8432438994389582,
+              0.7197048682008867,
+              0.627906939359157,
+              0.5554594477531067
+            ],
+            "maximum_density_difference": 8.881784197001252e-16,
+            "maximum_old_flux_difference": 1.1102230246251565e-16,
+            "checks": {
+              "zero_through_release_instant": true,
+              "bare_atom_birth_nonzero": true,
+              "complete_density_matches_independent_recurrence": true,
+              "complete_flux_matches_independent_recurrence": true,
+              "complete_flux_matches_old_reset_table": true,
+              "finite_nonnegative_unit_density": true
+            },
+            "passed": true
+          },
+          {
+            "macro_index": 4,
+            "release_index": 6,
+            "beta": -0.5319230405352441,
+            "coefficient_beta_times_J": -0.43640056824331463,
+            "stored_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.513709336447473,
+              1.3211243563222963
+            ],
+            "independent_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.513709336447473,
+              1.3211243563222963
+            ],
+            "old_reset_table_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.513709336447473,
+              1.3211243563222963
+            ],
+            "stored_grid_mass_by_time": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.7714097201045997,
+              0.5885679433878008
+            ],
+            "maximum_density_difference": 1.3322676295501878e-15,
+            "maximum_old_flux_difference": 0.0,
+            "checks": {
+              "zero_through_release_instant": true,
+              "bare_atom_birth_nonzero": true,
+              "complete_density_matches_independent_recurrence": true,
+              "complete_flux_matches_independent_recurrence": true,
+              "complete_flux_matches_old_reset_table": true,
+              "finite_nonnegative_unit_density": true
+            },
+            "passed": true
+          }
+        ],
+        "named_array_bytes": {
+          "theta": 40,
+          "boundary": 72,
+          "macro_rates": 32,
+          "beta": 72,
+          "E": 72,
+          "count_weights": 72,
+          "base_density": 9216,
+          "rho": 18432,
+          "intensity": 72,
+          "profile_times": 72,
+          "profile_grid": 1024,
+          "profile_weights": 1024,
+          "profile_macro_indices": 40,
+          "profile_macro_durations": 32,
+          "profile_active_macro_indices": 16
+        },
+        "estimated_array_bytes": 2225472,
+        "diagnostics": {
+          "normalized_cohorts": 2,
+          "saved_density_bytes": 27648,
+          "retained_array_bytes": 30288,
+          "estimated_array_bytes": 2225472,
+          "minimum_count_weight": 0.05,
+          "minimum_reinjection_weight": 0.09292000321909988,
+          "maximum_absolute_signed_flux_correction": 0.014953273424679498,
+          "maximum_local_partition_error": 1.1102230246251565e-16,
+          "minimum_local_quadrature_defect": -8.881784197001252e-16,
+          "maximum_local_quadrature_defect": 4.551914400963142e-15,
+          "maximum_local_free_endpoint_tail_bound": 6.388262357638262e-46,
+          "terminal_base_grid_mass": 0.7948233787726848,
+          "terminal_mass_interpretation": "Base and unit-cohort masses are diagnostics, not the old active_mass or a global probability identity.",
+          "rejection_scope": "Strict weight positivity and local normalized-cohort checks; not the old cumulative per-cohort guards.",
+          "budget_scope": "Named arrays and conservative workspaces; not process RSS or library caches.",
+          "floating_point_scope": "Direct macro slopes versus old interpolated fine differences can differ by rounding."
+        },
+        "checks": {
+          "diagnostic_boundary_matches_fixed_macro_interpolation": true,
+          "complete_intensity_matches_old_cusp": true,
+          "corrected_count_matches_old_cusp": true,
+          "active_nodes_are_structural_not_beta_selected": true,
+          "rho_shape_keeps_every_reachable_structural_node": true,
+          "off_structure_beta_exact_zero": true,
+          "initial_state_zero": true,
+          "mean_count_uses_corrected_weights": true,
+          "positive_count_weights": true,
+          "positive_reinjection_gate_reported": true,
+          "all_unit_cohorts_pass": true,
+          "both_beta_signs_retained": true,
+          "late_count_correction_retained": true,
+          "tape_arrays_read_only": true,
+          "profile_arrays_read_only": true,
+          "named_tape_arrays_within_declared_budget": true,
+          "macro_rates_from_endpoint_slopes": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "case_alternating_delay_one",
+      "result": {
+        "case": {
+          "name": "alternating_delay_one",
+          "theta": [
+            0.04,
+            0.06,
+            0.03,
+            0.05,
+            0.04
+          ],
+          "refractory": 0.1,
+          "required_structure": "All three internal macro nodes are reachable; unit births occur at j+d then first contribute at j+d+1."
+        },
+        "new_intensity": [
+          0.0,
+          1.4631006650710867,
+          1.2677980801737416,
+          0.8968686838692961,
+          0.7737957210676375,
+          0.9717624022341719,
+          0.935647976403168,
+          0.7511085692384992,
+          0.6977543388758235
+        ],
+        "old_cusp_intensity": [
+          0.0,
+          1.4631006650710867,
+          1.2677980801737414,
+          0.8968686838692959,
+          0.7737957210676375,
+          0.9717624022341718,
+          0.9356479764031678,
+          0.751108569238499,
+          0.6977543388758234
+        ],
+        "new_count": 0.7325922724402012,
+        "old_cusp_count": 0.7325922724402011,
+        "maximum_intensity_difference": 2.220446049250313e-16,
+        "count_difference": 1.1102230246251565e-16,
+        "macro_repeated_rates": [
+          -0.07999999999999997,
+          -0.07999999999999997,
+          0.16999999999999998,
+          0.16999999999999998,
+          -0.08000000000000002,
+          -0.08000000000000002,
+          0.07,
+          0.07
+        ],
+        "old_fine_difference_rates": [
+          -0.08000000000000002,
+          -0.07999999999999995,
+          0.16999999999999998,
+          0.16999999999999998,
+          -0.08000000000000002,
+          -0.08000000000000002,
+          0.07000000000000005,
+          0.06999999999999998
+        ],
+        "maximum_rate_graph_difference": 4.163336342344337e-17,
+        "new_beta": [
+          0.0,
+          0.0,
+          -1.3298076013381086,
+          0.0,
+          1.329807601338109,
+          0.0,
+          -0.7978845608028655,
+          0.0,
+          0.0
+        ],
+        "old_fine_difference_beta": [
+          0.0,
+          -3.6909575433177994e-16,
+          -1.3298076013381086,
+          0.0,
+          1.329807601338109,
+          0.0,
+          -0.7978845608028658,
+          3.6909575433177994e-16,
+          0.0
+        ],
+        "count_weights": [
+          0.05,
+          0.1,
+          0.09197300071522142,
+          0.1,
+          0.10786666308988904,
+          0.1,
+          0.09549592328432209,
+          0.1,
+          0.05
+        ],
+        "unit_cohorts": [
+          {
+            "macro_index": 2,
+            "release_index": 3,
+            "beta": -1.3298076013381086,
+            "coefficient_beta_times_J": -1.6859275239769025,
+            "stored_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.7787771826526952,
+              1.3205416371267138,
+              0.8776569832098391,
+              0.5037763868987972,
+              0.3586640310156787
+            ],
+            "independent_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.7787771826526952,
+              1.3205416371267138,
+              0.8776569832098391,
+              0.5037763868987972,
+              0.3586640310156787
+            ],
+            "old_reset_table_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              1.7787771826526952,
+              1.3205416371267138,
+              0.877656983209839,
+              0.5037763868987971,
+              0.3586640310156787
+            ],
+            "stored_grid_mass_by_time": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.837435687802343,
+              0.673145408911154,
+              0.5654407491120258,
+              0.5014758000210737,
+              0.45907432277473764
+            ],
+            "maximum_density_difference": 1.3322676295501878e-15,
+            "maximum_old_flux_difference": 1.1102230246251565e-16,
+            "checks": {
+              "zero_through_release_instant": true,
+              "bare_atom_birth_nonzero": true,
+              "complete_density_matches_independent_recurrence": true,
+              "complete_flux_matches_independent_recurrence": true,
+              "complete_flux_matches_old_reset_table": true,
+              "finite_nonnegative_unit_density": true
+            },
+            "passed": true
+          },
+          {
+            "macro_index": 4,
+            "release_index": 5,
+            "beta": 1.329807601338109,
+            "coefficient_beta_times_J": 1.0289994317586475,
+            "stored_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.513709336447473,
+              1.0848718904633734,
+              0.6477378249130821
+            ],
+            "independent_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.513709336447473,
+              1.0848718904633734,
+              0.6477378249130818
+            ],
+            "old_reset_table_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.513709336447473,
+              1.0848718904633734,
+              0.647737824913082
+            ],
+            "stored_grid_mass_by_time": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.7714097201045996,
+              0.6116517522249919,
+              0.5280955300769973
+            ],
+            "maximum_density_difference": 1.3322676295501878e-15,
+            "maximum_old_flux_difference": 1.1102230246251565e-16,
+            "checks": {
+              "zero_through_release_instant": true,
+              "bare_atom_birth_nonzero": true,
+              "complete_density_matches_independent_recurrence": true,
+              "complete_flux_matches_independent_recurrence": true,
+              "complete_flux_matches_old_reset_table": true,
+              "finite_nonnegative_unit_density": true
+            },
+            "passed": true
+          },
+          {
+            "macro_index": 6,
+            "release_index": 7,
+            "beta": -0.7978845608028655,
+            "coefficient_beta_times_J": -0.7465390747185315,
+            "stored_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0597668954634654
+            ],
+            "independent_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0597668954634654
+            ],
+            "old_reset_table_flux": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.0597668954634654
+            ],
+            "stored_grid_mass_by_time": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              0.8127521535361928
+            ],
+            "maximum_density_difference": 0.0,
+            "maximum_old_flux_difference": 0.0,
+            "checks": {
+              "zero_through_release_instant": true,
+              "bare_atom_birth_nonzero": true,
+              "complete_density_matches_independent_recurrence": true,
+              "complete_flux_matches_independent_recurrence": true,
+              "complete_flux_matches_old_reset_table": true,
+              "finite_nonnegative_unit_density": true
+            },
+            "passed": true
+          }
+        ],
+        "named_array_bytes": {
+          "theta": 40,
+          "boundary": 72,
+          "macro_rates": 32,
+          "beta": 72,
+          "E": 72,
+          "count_weights": 72,
+          "base_density": 9216,
+          "rho": 27648,
+          "intensity": 72,
+          "profile_times": 72,
+          "profile_grid": 1024,
+          "profile_weights": 1024,
+          "profile_macro_indices": 40,
+          "profile_macro_durations": 32,
+          "profile_active_macro_indices": 24
+        },
+        "estimated_array_bytes": 2267456,
+        "diagnostics": {
+          "normalized_cohorts": 3,
+          "saved_density_bytes": 36864,
+          "retained_array_bytes": 39512,
+          "estimated_array_bytes": 2267456,
+          "minimum_count_weight": 0.05,
+          "minimum_reinjection_weight": 0.09204113311468741,
+          "maximum_absolute_signed_flux_correction": 0.015805534984218675,
+          "maximum_local_partition_error": 1.1102230246251565e-16,
+          "minimum_local_quadrature_defect": -8.881784197001252e-16,
+          "maximum_local_quadrature_defect": 4.440892098500626e-15,
+          "maximum_local_free_endpoint_tail_bound": 6.388264028020782e-46,
+          "terminal_base_grid_mass": 0.8490807109335516,
+          "terminal_mass_interpretation": "Base and unit-cohort masses are diagnostics, not the old active_mass or a global probability identity.",
+          "rejection_scope": "Strict weight positivity and local normalized-cohort checks; not the old cumulative per-cohort guards.",
+          "budget_scope": "Named arrays and conservative workspaces; not process RSS or library caches.",
+          "floating_point_scope": "Direct macro slopes versus old interpolated fine differences can differ by rounding."
+        },
+        "checks": {
+          "diagnostic_boundary_matches_fixed_macro_interpolation": true,
+          "complete_intensity_matches_old_cusp": true,
+          "corrected_count_matches_old_cusp": true,
+          "active_nodes_are_structural_not_beta_selected": true,
+          "rho_shape_keeps_every_reachable_structural_node": true,
+          "off_structure_beta_exact_zero": true,
+          "initial_state_zero": true,
+          "mean_count_uses_corrected_weights": true,
+          "positive_count_weights": true,
+          "positive_reinjection_gate_reported": true,
+          "all_unit_cohorts_pass": true,
+          "tape_arrays_read_only": true,
+          "profile_arrays_read_only": true,
+          "named_tape_arrays_within_declared_budget": true,
+          "macro_rates_from_endpoint_slopes": true
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "invariances",
+      "result": {
+        "records": {
+          "boundary_translation": {
+            "base": [
+              0.0,
+              1.6075714011124524,
+              1.3848819950822318,
+              0.7284646192339227,
+              0.8204205025677952,
+              0.6811571754650665,
+              0.5550740306196799,
+              0.7744153170217067,
+              0.7637665628983663,
+              0.6853839508394015
+            ],
+            "transformed": [
+              0.0,
+              1.6075714011124524,
+              1.384881995082232,
+              0.7284646192339226,
+              0.8204205025677951,
+              0.6811571754650664,
+              0.5550740306196797,
+              0.7744153170217066,
+              0.7637665628983662,
+              0.6853839508394015
+            ],
+            "maximum_difference": 2.220446049250313e-16,
+            "passed": true
+          },
+          "velocity_compensation": {
+            "base": [
+              0.0,
+              1.6075714011124524,
+              1.3848819950822318,
+              0.7284646192339227,
+              0.8204205025677952,
+              0.6811571754650665,
+              0.5550740306196799,
+              0.7744153170217067,
+              0.7637665628983663,
+              0.6853839508394015
+            ],
+            "transformed": [
+              0.0,
+              1.6075714011124524,
+              1.3848819950822318,
+              0.728464619233923,
+              0.8204205025677955,
+              0.6811571754650666,
+              0.5550740306196799,
+              0.7744153170217067,
+              0.7637665628983662,
+              0.6853839508394015
+            ],
+            "maximum_difference": 3.3306690738754696e-16,
+            "passed": true
+          }
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_start",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_end",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_duplicate",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_fractional",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_trainable_macro",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "times and macro indices are fixed configuration",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_trainable_times",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "times and macro indices are fixed configuration",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_nonuniform_times",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "a uniform time grid is required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_unaligned_refractory",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "positive integer-grid delay within int64 required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_theta_shape",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "one finite theta per fixed macro index is required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_theta_nonfinite",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "one finite theta per fixed macro index is required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_initial_nonpositive",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "finite parameters and positive margins and diffusion required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_reset_nonpositive",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "finite parameters and positive margins and diffusion required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_sigma_nonpositive",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "finite parameters and positive margins and diffusion required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_negative_early_weight",
+      "result": {
+        "expected_exception": "ArithmeticError",
+        "actual_exception": "ArithmeticError",
+        "message": "sparse cusp count weights must be strictly positive",
+        "passed": true,
+        "theta": [
+          0.05,
+          0.6855935093275404,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "computed_beta": [
+          0.0,
+          0.0,
+          -33.8086832025971,
+          0.0,
+          16.90434160129855,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "target_beta": -33.808683202597095,
+        "minimum_reinjection_weight": -0.10000000000000003,
+        "minimum_count_weight": -0.10407634579128311,
+        "constructed_domain_violation": true
+      }
+    },
+    {
+      "name": "domain_negative_late_count",
+      "result": {
+        "expected_exception": "ArithmeticError",
+        "actual_exception": "ArithmeticError",
+        "message": "sparse cusp count weights must be strictly positive",
+        "passed": true,
+        "theta": [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          -1.2821265108818036
+        ],
+        "computed_beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -35.42943920229271,
+          0.0,
+          0.0
+        ],
+        "target_beta": -35.42943920229271,
+        "minimum_reinjection_weight": 0.1,
+        "minimum_count_weight": -0.1,
+        "constructed_domain_violation": true
+      }
+    },
+    {
+      "name": "budget_and_copy",
+      "result": {
+        "declared_estimate_bytes": 2225472,
+        "below_budget_rejection": {
+          "expected_exception": "MemoryError",
+          "actual_exception": "MemoryError",
+          "message": "sparse cusp array estimate 2225472 exceeds budget 2225471",
+          "passed": true
+        },
+        "grid_calls_on_rejection": 0,
+        "checks": {
+          "estimate_matches_published_formula": true,
+          "below_budget_rejected": true,
+          "below_budget_grid_calls_zero": true,
+          "exact_declared_budget_accepts": true,
+          "fixed_times_copied": true,
+          "macro_indices_copied": true,
+          "theta_copied": true
+        },
+        "passed": true
+      }
+    }
+  ],
+  "errors": [],
+  "passed": true,
+  "performance_claim": false,
+  "runtime": {
+    "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "bytecode_disabled": true
+  },
+  "source_hashes_before": {
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "renewal_cusp/cusp.py": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+    "sparse_cusp_renewal/__init__.py": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+    "sparse_cusp_renewal/forward.py": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+    "sparse_cusp_renewal/qualify_forward.py": "40538f9770a211ca5cec1a598a5c1eaa6563a4de582386e243ed48769917bd26",
+    "sparse_cusp_renewal/forward_protocol_v1.json": "81d459d617098ae4d9013e825408850f1e7c4c29a25fc67a3e85e3b600c6a6d1"
+  },
+  "manifest_sha256_before": "49836c3a9b20815cfe9d22fe3a5f860bf5c25b21b8d661292d6601be02f54fe9",
+  "protocol": {
+    "schema": "hepta.hcsn.sparse-cusp-renewal-forward.v1",
+    "status": "static_frozen_waiting_publication_no_scientific_run",
+    "scope": "CPU FP64 forward identity of normalized structural cohorts on a fixed macro boundary family, with independent indexing and explicit domain/budget checks. No continuum-order or performance claim.",
+    "times": [
+      0,
+      0.1,
+      0.2,
+      0.3,
+      0.4,
+      0.5,
+      0.6,
+      0.7,
+      0.8
+    ],
+    "macro_indices": [
+      0,
+      2,
+      4,
+      6,
+      8
+    ],
+    "nodes": 128,
+    "cutoff": 4.0,
+    "mass_tolerance": 1e-08,
+    "array_budget_bytes": 67108864,
+    "initial_margin": 0.18,
+    "reset_margin": 0.12,
+    "drift": 0.02,
+    "sigma": 0.3,
+    "cases": [
+      {
+        "name": "flat_zero_beta",
+        "theta": [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "refractory": 0.2,
+        "required_structure": "Two reachable unit cohorts at j=2,4 are nonzero even though every beta is exactly zero; j=6 has no rho row but remains a count node."
+      },
+      {
+        "name": "hump_signed_beta",
+        "theta": [
+          0.12,
+          0.15,
+          0.135,
+          0.1,
+          0.12
+        ],
+        "refractory": 0.2,
+        "required_structure": "Retain both signs of beta and the late j=6 count correction."
+      },
+      {
+        "name": "alternating_delay_one",
+        "theta": [
+          0.04,
+          0.06,
+          0.03,
+          0.05,
+          0.04
+        ],
+        "refractory": 0.1,
+        "required_structure": "All three internal macro nodes are reachable; unit births occur at j+d then first contribute at j+d+1."
+      }
+    ],
+    "comparison": {
+      "old_cusp_j_and_count_atol": 2e-11,
+      "old_cusp_j_and_count_rtol": 2e-11,
+      "unit_density_atol": 2e-12,
+      "unit_density_rtol": 2e-12,
+      "unit_flux_atol": 2e-12,
+      "unit_flux_rtol": 2e-12,
+      "macro_arithmetic_atol": 2e-13,
+      "references": [
+        "Existing frozen renewal_cusp using the same interpolated fine boundary, with unchanged original guard set.",
+        "Existing frozen renewal_transport reset first-hit tables for unit-cohort flux indexing.",
+        "Separate scalar-cohort recurrence initialized with one bare reset atom, using shared killed kernels, for every stored rho row. This is an independent recurrence/index check, not an independent kernel or continuum reference."
+      ],
+      "floating_point_scope": "Repeated macro slopes and fine-boundary differences are distinct floating-point graphs. Retain both actual J/count and beta/rate differences; no bitwise equality or beta truncation."
+    },
+    "invariances": {
+      "case": "hump_signed_beta",
+      "boundary_translation": 0.7,
+      "boundary_velocity_and_drift_shift": 0.04,
+      "atol": 2e-11,
+      "rtol": 2e-11
+    },
+    "domain_checks": [
+      "macro indices must include zero and the last fine-time index",
+      "macro indices must be strictly increasing integers",
+      "trainable macro indices and time configuration rejected",
+      "nonuniform fixed clock rejected",
+      "nonaligned positive refractory rejected",
+      "theta shape mismatch and nonfinite theta rejected",
+      "nonpositive initial margin, reset margin and sigma rejected",
+      "early negative reinjection weight rejected",
+      "late negative count weight rejected even with no reachable correction cohort at that node"
+    ],
+    "negative_weight_cases": {
+      "base": "flat_zero_beta",
+      "gamma": "2*sqrt(2/pi)",
+      "early": {
+        "j": 2,
+        "target_beta": "-2*dt/E[N-delay-j]",
+        "edit": "increase theta[1] by -target_beta*sigma*macro_duration/(2*gamma)",
+        "expected_exception": "ArithmeticError",
+        "expectation": "The final actually used reinjection weight at j=2 is -dt. Count may also be negative, so either explicitly identified negative weight gate may reject."
+      },
+      "late_count_only": {
+        "j": 6,
+        "target_beta": "-2*dt/E[N-j]",
+        "edit": "change final theta by target_beta*sigma*last_macro_duration/gamma",
+        "expected_exception": "ArithmeticError",
+        "required_message_fragment": "count",
+        "expectation": "All reachable convolution beta remain zero; the inactive-late count weight is -dt."
+      }
+    },
+    "budget": {
+      "purpose": "Verify declared normalized-rho full-window storage is budgeted before any grid allocation, not inherited from a different cohort implementation.",
+      "reference_profile": "same fixed N=8,M=128 flat macro configuration",
+      "formula": "8*((A+1)*(N+1)*M+16*M*M+32*(A+1)*M+24*(N+1)+16*len(macro_indices)), where A counts all structurally reachable internal macro nodes, including beta=0",
+      "reference_estimate_bytes": 2225472,
+      "below_estimate": "one byte below the published profile estimate must raise MemoryError with quadrature_grid call count zero",
+      "exact_estimate": "the same declared estimate must accept profile construction",
+      "accounting": "Retained named arrays must fit the profile estimate; per-cohort rows must include every reachable structural node, including beta=0. Named arrays are not process RSS."
+    },
+    "immutability": [
+      "Profile copies fixed input times and macro indices, then exposes read-only arrays.",
+      "Tape copies theta and exposes read-only path, beta, E, count weights, base density, rho and intensity arrays."
+    ],
+    "execution": {
+      "threads": 1,
+      "bytecode_disabled": true,
+      "publish_source_and_protocol_before_run": true,
+      "fresh_atomic_output_directory": true,
+      "retain_every_case_and_failure": true,
+      "post_run_hash_read_failure_must_still_write_summary": true,
+      "scientific_runs_before_publication": 0,
+      "performance_claim": false,
+      "no_monte_carlo": true
+    },
+    "limits": [
+      "Both used reinjection weights and count weights must be strictly positive. The new interior-domain gate may reject a zero-weight endpoint accepted by the old wrapper.",
+      "Positive weights and local mass guards are not a condition-number or global relative-error certificate for signed correction summation.",
+      "Fixed macro locations, clock, refractory and spatial profile; macro heights and physical inputs only.",
+      "Common accepted numerical domain; old per-cohort rejection/mass semantics are not inherited by aggregate and unit-cohort local guards.",
+      "Normalized rho is a unit transport state and must remain present at beta=0; base_density plus signed weighted corrections is not a new conservation certificate.",
+      "No global second-order claim, automatic continuum convergence, full network, streaming or speed claim.",
+      "No scientific reuse of failed or partially executed attempts as successful results."
+    ]
+  },
+  "source_hashes_after": {
+    "moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+    "renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "renewal_cusp/cusp.py": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15",
+    "sparse_cusp_renewal/__init__.py": "565c8b432fd83ff462f19eba7ab798c31910a6363bbd634e705bd306afc51ad3",
+    "sparse_cusp_renewal/forward.py": "59a6dd73a58af2302296bb6fabc7472e8e4a36a89021bb6e7de7035a61b8f6f6",
+    "sparse_cusp_renewal/qualify_forward.py": "40538f9770a211ca5cec1a598a5c1eaa6563a4de582386e243ed48769917bd26",
+    "sparse_cusp_renewal/forward_protocol_v1.json": "81d459d617098ae4d9013e825408850f1e7c4c29a25fc67a3e85e3b600c6a6d1"
+  },
+  "source_unchanged": true,
+  "manifest_sha256_after": "49836c3a9b20815cfe9d22fe3a5f860bf5c25b21b8d661292d6601be02f54fe9",
+  "manifest_unchanged": true,
+  "post_run_integrity_errors": [],
+  "expected_stages": 20,
+  "finished_utc": "2026-12-18T11:12:25.881207+00:00",
+  "body_seconds": 0.2180490880000434
+}
