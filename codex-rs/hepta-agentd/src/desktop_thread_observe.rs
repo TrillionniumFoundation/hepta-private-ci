@@ -2,6 +2,12 @@
 use super::*;
 use std::time::Instant;
 
+// Retain the typed fresh observation until the original source floor is checked.
+enum CurrentObservation {
+    Notes(codex_hepta_memory::NotesDocumentState),
+    Calculator(codex_hepta_memory::CalculatorState),
+}
+
 impl AgentdDesktopThreadToolRuntime {
     pub(super) async fn observe_recorded(
         &self,
@@ -47,24 +53,54 @@ impl AgentdDesktopThreadToolRuntime {
         let end = Instant::now() + self.adapter.deadline;
         let notes = self.adapter.observer.clone();
         let calculator = self.calculator.clone();
-        let state = tokio::time::timeout(self.adapter.deadline, tokio::task::spawn_blocking(move || {
-            let _root_lifetime = root;
-            let _permit = permit;
-            if Instant::now() >= end {
-                return Err(invalid("original Desktop observation expired before start"));
-            }
-            if notes_selected {
-                let state = notes.observe_document()?;
-                Ok::<_, AgentdError>(json!({"target":state.target,"revision":state.revision,
-                    "text_sha256":state.text_sha256.as_str(),"receipt_pending":state.receipt_pending}))
-            } else {
-                let state = calculator.observe_state()?;
-                Ok(json!({"target":state.target,"revision":state.revision,"state":state.state,
-                    "state_sha256":state.state_sha256.as_str(),"receipt_pending":state.receipt_pending}))
-            }
-        })).await.map_err(|_| invalid("original Desktop readback timed out"))?
-            .map_err(|_| invalid("original Desktop observation worker failed"))??;
+        let state = tokio::time::timeout_at(
+            tokio::time::Instant::from_std(end),
+            tokio::task::spawn_blocking(move || {
+                let _root_lifetime = root;
+                let _permit = permit;
+                if Instant::now() >= end {
+                    return Err(invalid("original Desktop observation expired before start"));
+                }
+                let state = if notes_selected {
+                    CurrentObservation::Notes(notes.observe_document()?)
+                } else {
+                    CurrentObservation::Calculator(calculator.observe_state()?)
+                };
+                if Instant::now() >= end {
+                    return Err(invalid(
+                        "original Desktop observation returned after its deadline",
+                    ));
+                }
+                Ok::<_, AgentdError>(state)
+            }),
+        )
+        .await
+        .map_err(|_| invalid("original Desktop readback timed out"))?
+        .map_err(|_| invalid("original Desktop observation worker failed"))??;
         self.adapter.check_available()?;
+        let state = match state {
+            CurrentObservation::Notes(state) => {
+                tokio::time::timeout_at(
+                    tokio::time::Instant::from_std(end),
+                    self.adapter.writer.validate_notes_document_read(&state),
+                )
+                .await
+                .map_err(|_| invalid("original Desktop Notes read floor check timed out"))?
+                .map_err(|error| invalid(&error.to_string()))?;
+                json!({"target":state.target,"revision":state.revision,
+                    "text_sha256":state.text_sha256.as_str(),"receipt_pending":state.receipt_pending})
+            }
+            CurrentObservation::Calculator(state) => {
+                json!({"target":state.target,"revision":state.revision,"state":state.state,
+                    "state_sha256":state.state_sha256.as_str(),"receipt_pending":state.receipt_pending})
+            }
+        };
+        self.adapter.check_available()?;
+        if Instant::now() >= end {
+            return Err(invalid(
+                "original Desktop readback exceeded its original deadline",
+            ));
+        }
         Ok(state)
     }
 

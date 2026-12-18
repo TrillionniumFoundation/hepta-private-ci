@@ -73,3 +73,25 @@ fn persistent_profile_requires_no_environment_and_records_actual_file_bytes() {
         assert!(inspect(&home).is_err());
     }
 }
+
+#[test]
+fn persistent_finite_profile_requires_the_consuming_factory_restriction() {
+    let valid = parse(ORIGINAL_NOTES_THREAD_EXECUTION_CONFIG.as_bytes()).unwrap();
+    assert_eq!(
+        valid.pointer("/features/hepta_finite_application_tools"),
+        Some(&Value::Bool(true))
+    );
+    let mut missing = valid.clone();
+    missing["features"]
+        .as_object_mut()
+        .unwrap()
+        .remove("hepta_finite_application_tools");
+    assert!(validate_config(&missing).is_err());
+    let mut disabled = valid.clone();
+    disabled["features"]["hepta_finite_application_tools"] = Value::Bool(false);
+    assert!(validate_config(&disabled).is_err());
+    let mut additional = valid;
+    additional["features"]["current_time_reminder"] = Value::Bool(false);
+    additional["features"]["unrelated_future_feature"] = Value::Bool(true);
+    assert!(validate_config(&additional).is_ok());
+}

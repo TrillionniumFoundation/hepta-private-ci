@@ -240,6 +240,7 @@ fn app_server_runtime_options_with_writer(
     if !cognitive_tools_enabled {
         // Applied after managed config and per-request feature overrides.
         required_feature_states.insert(Feature::HeptaMemory, false);
+        required_feature_states.insert(Feature::HeptaFiniteApplicationTools, true);
     }
     let turn_queue_capacity = usize::try_from(identity.resources.turn_queue_capacity)
         .map_err(|_| std::io::Error::other("turn queue capacity does not fit this platform"))?;

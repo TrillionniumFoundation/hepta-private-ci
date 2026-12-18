@@ -933,6 +933,8 @@ mod desktop_thread_tool;
 #[cfg(target_os = "linux")]
 mod notes_action_observer;
 #[cfg(target_os = "linux")]
+mod notes_held_file;
+#[cfg(target_os = "linux")]
 mod notes_literal_control;
 #[cfg(target_os = "linux")]
 mod notes_literal_observation;

@@ -379,9 +379,10 @@ fn inspect_metadata(receipt: &NotesThreadSeedReceipt) -> Result<String, AgentdEr
             "original seed metadata is not its actual in-home regular rollout",
         ));
     }
-    let file = std::fs::File::open(path)?;
+    let held = crate::notes_held_file::HeldFile::open(path)?;
     let mut line = Vec::new();
-    std::io::BufReader::new(file.take(MAX_META_LINE + 1)).read_until(b'\n', &mut line)?;
+    std::io::BufReader::new(held.file().take(MAX_META_LINE + 1)).read_until(b'\n', &mut line)?;
+    held.verify()?;
     if line.is_empty() || line.len() as u64 > MAX_META_LINE || !line.ends_with(b"\n") {
         return Err(invalid(
             "original seed SessionMeta line is absent or exceeds its bound",

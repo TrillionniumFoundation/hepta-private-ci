@@ -26,6 +26,7 @@ web_search = "disabled"
 [agents]
 enabled = false
 [features]
+hepta_finite_application_tools = true
 hepta_memory = false
 hepta_cognitive_write = false
 shell_tool = false
@@ -115,14 +116,8 @@ fn read_config(path: &Path) -> Result<Vec<u8>, AgentdError> {
             "original Notes execution configuration is not a bounded regular file",
         ));
     }
-    let mut options = std::fs::OpenOptions::new();
-    options.read(true);
-    #[cfg(target_os = "linux")]
-    {
-        use std::os::unix::fs::OpenOptionsExt;
-        options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK | libc::O_CLOEXEC);
-    }
-    let file = options.open(path)?;
+    let held = crate::notes_held_file::HeldFile::open(path)?;
+    let file = held.file();
     let before = file.metadata()?;
     if !before.is_file() || before.len() > 65_536 {
         return Err(invalid(
@@ -130,7 +125,7 @@ fn read_config(path: &Path) -> Result<Vec<u8>, AgentdError> {
         ));
     }
     let mut bytes = Vec::new();
-    (&file).take(65_537).read_to_end(&mut bytes)?;
+    file.take(65_537).read_to_end(&mut bytes)?;
     let after = file.metadata()?;
     if bytes.is_empty()
         || bytes.len() > 65_536
@@ -141,6 +136,7 @@ fn read_config(path: &Path) -> Result<Vec<u8>, AgentdError> {
             "original Notes execution configuration exceeds its bound",
         ));
     }
+    held.verify()?;
     Ok(bytes)
 }
 

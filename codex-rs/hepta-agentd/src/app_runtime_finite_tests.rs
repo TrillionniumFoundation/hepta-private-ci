@@ -99,6 +99,7 @@ async fn finite_embedding_keeps_only_the_original_store(
         })
         .is_some()
     );
+    assert!(!standard_features.enabled(Feature::HeptaFiniteApplicationTools));
     for (feature, enabled) in options.required_feature_states {
         features.set_enabled(feature, enabled);
     }
@@ -111,6 +112,7 @@ async fn finite_embedding_keeps_only_the_original_store(
         })
         .is_none()
     );
+    assert!(features.enabled(Feature::HeptaFiniteApplicationTools));
     assert!(features.enabled(Feature::HeptaGovernance));
     assert!(!features.enabled(Feature::HeptaCognitiveWrite));
     Ok(())
