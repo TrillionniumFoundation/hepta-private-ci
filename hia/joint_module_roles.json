@@ -1366,6 +1366,100 @@
       "source_git_blob": "4858465ac5d834ac924d789c45742c47d38c3edc",
       "source_sha256": "5b6fd44e956b82bcf311f80222abf434b7a25114a9edbcc3b463c75fe7b25583",
       "source_revision": "7b813cdf8b8e587b9444424d71fbdf42514a391f"
+    },
+    {
+      "module": "automation_interval_math",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/automation_interval_math.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Four fixed-interval calculations at existing advance_schedule positions: checked baseline, first-after, latest-not-after and initial capped catch-up remaining. The original Rust owner retains database, state, policy, calendar/DST, ordering and signed SQL binds.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-automation",
+          "path": "codex-rs/hepta-automation"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-automation",
+              "path": "codex-rs/hepta-automation"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_automation_interval_math_abi.py",
+      "source_revision": "65368a0a283668a38bd508d10eb1dad0fe0e5467",
+      "source_git_blob": "dfdcfb37e1097a5fa10d0b6c0fa2e6e8291f744b",
+      "source_sha256": "06fc67643cee35b07d188cf0b2b8b711b14f5ba42bec81909d8f38b550944ddc"
+    },
+    {
+      "module": "learning_ledger_event",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/learning_ledger_event.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Private persistent event bytes only: encode the existing typed LedgerEvent transport into the original big-endian bounded event payload and decode that payload back into the typed transport. Rust retains its original core normalize/digest/validate/apply path and canonical core encoding, filesystem operations, locks, journal publication, and JSON protocol.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_learning_ledger_event_abi.py",
+      "source_sha256": "3afddbd6e66f1b0e0ca75caeef94e88183e541393a3c5f5a4783f9039da8139a",
+      "source_git_blob": "2031e8fc087ce2a89ff16f2a65802ee9e9ff6613"
+    },
+    {
+      "module": "learning_ledger_envelope",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/learning_ledger_envelope.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Private durable V1 and segmented V2 byte envelopes: headers, record frame length/complement, frame checksum verification, and V2 segment seal bytes using the Ledger SHA-256 domains. File validation, opened-handle lifetime, read/write/fsync, poison and recovery state, witnesses, and core prepare/apply remain in their original Rust owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-learning-ledger",
+          "path": "codex-rs/hepta-learning-ledger"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-learning-ledger",
+              "path": "codex-rs/hepta-learning-ledger"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_learning_ledger_envelope_abi.py",
+      "source_sha256": "8b44266c9a44fc05920330a6992bd03812ce622ced7bc292861b94bc41f23e46",
+      "source_git_blob": "44d0cb5d23c4512370b42853ed6538103a257fc0"
     }
   ],
   "platform_components": [

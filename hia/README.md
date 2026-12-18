@@ -194,3 +194,25 @@ fixture, whose source revision, blob and hashes are recorded beside it. The
 unified validator supplies its selected Rust compiler explicitly. Consumer tests
 must additionally cover the real journal bytes, reopen behavior and original
 process recovery cases in both default and `hia-native` modes.
+
+## Automation interval calculations
+
+The `automation_interval_math` module computes the existing fixed-interval
+baseline, first-after and latest-not-after timestamps, and the initial capped
+catch-up count. Agentd reaches these decisions through its actual scheduler and
+completion paths. Each calculation stays at the original point in
+`advance_schedule`; the owner retains policy reads, calendar/DST handling,
+transaction ordering, SQL writes, signed database conversions and recovery.
+
+The borrowed-buffer ABI uses a 64-byte request and an 80-byte reply. Calculations
+preserve the complete unsigned 64-bit range, checked arithmetic failures and
+the original private helper behavior for zero divisors. Reply admission binds
+the operation, every input word and the status shape. A malformed native reply
+returns the existing `Corrupt` error without a Rust calculation fallback.
+
+The raw ABI gate compiles the exact original Rust expressions from fixed source
+fixtures and checks both native entry symbols, boundary inputs, refusal behavior
+and concurrent calls. The current Automation package must also pass its complete
+default and `hia-native` suites, including the scheduler tests that reopen the
+store between missed-run admissions. These checks qualify the calculation and
+its current consumers; persistent ownership remains in the existing Rust store.

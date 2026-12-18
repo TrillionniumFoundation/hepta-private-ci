@@ -558,28 +558,43 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if "fd_transfer" in data["platform_components"]:
             checks.append(("fd-build-receipt", "test_fd_transfer_build.py",
                            ["--artifacts", native], "checks"))
-        for module in run.summary["raw_abi_modules"][2:]:
+        domain_modules = list(run.summary["raw_abi_modules"][2:])
+        if "learning_ledger_envelope" in domain_modules:
+            require("learning_ledger_event" in domain_modules,
+                    "Ledger envelope verification requires its joint event gate")
+            # The event gate executes the original Rust oracle and both native
+            # codecs. The envelope gate verifies that exact report and its files.
+            domain_modules.remove("learning_ledger_envelope")
+            domain_modules.append("learning_ledger_envelope")
+        for module in domain_modules:
             arguments = ["--library-dir", native, "--build-profile", "current-locked"]
             if module == "operations_claim_transition" and original_workspace is not None:
                 arguments.extend(["--original-workspace", original_workspace])
             if module == "ndu_fixed" and ndu_original_workspace is not None:
                 arguments.extend(["--original-workspace", ndu_original_workspace])
-            checks.append((f"{module}-abi", f"test_{module}_abi.py",
-                           arguments,
-                           "native_calls"))
+            if module == "learning_ledger_envelope":
+                arguments.extend(["--event-report",
+                                  output / "reports/learning_ledger_event-abi.json"])
+            checks.append((f"{module}-abi", f"test_{module}_abi.py", arguments,
+                           "checks" if module == "learning_ledger_envelope" else "native_calls"))
+        checked_gates = {}
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
             if script in ("test_build_receipt.py", "test_seek_sequence.py",
                           "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
-                          "test_ndu_fixed_abi.py") and "RUSTC" in base:
+                          "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
+                          "test_learning_ledger_event_abi.py") and "RUSTC" in base:
                 command.extend(["--rustc", base["RUSTC"]])
             deps = ((build, rust, oracle) if script in
                     ("test_responses_dispatch_abi.py", "test_operations_claim_transition_abi.py",
                      "test_ndu_fixed_abi.py")
                     else (build, rust))
+            if script == "test_learning_ledger_envelope_abi.py":
+                deps += (checked_gates["learning_ledger_event-abi"],)
             checked = run.stage(name, command, cwd=repo, env=native_env, depends=deps,
                                 check=lambda _, p=report, key=count: positive_report(p, key))
+            checked_gates[name] = checked
             if name == "ndu_fixed-abi":
                 # Retain the complete original 32-byte ABI gate. Its actual Rust
                 # answer stream is the sole arithmetic oracle for both wire formats.

@@ -13,8 +13,14 @@ mod ack_only_nonce;
 mod ack_only_recovery;
 mod causal_v2;
 mod checkpoint;
+#[cfg(feature = "hia-native")]
+mod codec_transport;
 mod dataset_receipt_v3;
 mod durable;
+#[cfg(not(feature = "hia-native"))]
+mod durable_codec;
+#[cfg(feature = "hia-native")]
+#[path = "durable_codec_native.rs"]
 mod durable_codec;
 mod durable_lock;
 mod error;

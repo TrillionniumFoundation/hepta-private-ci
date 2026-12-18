@@ -70,7 +70,10 @@ impl Error for NativeAbiError {}
     feature = "neuron-sparse",
     feature = "supervisor-restart",
     feature = "app-thread-status",
-    feature = "exec-noise-framing"
+    feature = "exec-noise-framing",
+    feature = "automation-interval-math",
+    feature = "learning-ledger-event",
+    feature = "learning-ledger-envelope"
 ))]
 mod borrowed;
 #[cfg(feature = "wire-negotiation")]
@@ -176,3 +179,18 @@ pub mod fd_transfer;
 mod neuron_sparse;
 #[cfg(feature = "neuron-sparse")]
 pub use neuron_sparse::neuron_sparse;
+
+#[cfg(feature = "automation-interval-math")]
+mod automation_interval_math;
+#[cfg(feature = "automation-interval-math")]
+pub use automation_interval_math::automation_interval_math;
+
+#[cfg(feature = "learning-ledger-event")]
+mod learning_ledger_event;
+#[cfg(feature = "learning-ledger-event")]
+pub use learning_ledger_event::learning_ledger_event;
+
+#[cfg(feature = "learning-ledger-envelope")]
+mod learning_ledger_envelope;
+#[cfg(feature = "learning-ledger-envelope")]
+pub use learning_ledger_envelope::learning_ledger_envelope;

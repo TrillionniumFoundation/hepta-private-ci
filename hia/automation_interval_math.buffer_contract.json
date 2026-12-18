@@ -1,0 +1,287 @@
+{
+  "schema": "codex.hia.automation-interval-math-buffer-contract.v1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_automation_interval_math",
+  "source_bytes": 14792,
+  "source_sha256": "06fc67643cee35b07d188cf0b2b8b711b14f5ba42bec81909d8f38b550944ddc",
+  "source_authority": {
+    "schema": "codex.hia.automation-interval-math-original.v1",
+    "revision": "550e68682aa35fc0a2d22e6f63c162310c4b6420",
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "files": {
+      "lifecycle": {
+        "path": "hia/tests/fixtures/automation_interval_math_lifecycle.original.rs",
+        "original_path": "codex-rs/hepta-automation/src/lifecycle.rs",
+        "bytes": 65661,
+        "sha256": "7de2f2aec3decb23ac572138a49bc273786607358a58f95de7e31e28fe9ff443",
+        "git_blob": "c04840b662a6ef28ae2a74fcffce3da166a7d135"
+      },
+      "model": {
+        "path": "hia/tests/fixtures/automation_interval_math_model.original.rs",
+        "original_path": "codex-rs/hepta-automation/src/model.rs",
+        "bytes": 7617,
+        "sha256": "9765d311fa215a7c3c9a9cbb23d8d016a3df67567248fd9b2da151bc942992e9",
+        "git_blob": "9a9b25df05f87ccf61d3990bcda2ab6f5e28aadd"
+      }
+    },
+    "blocks": {
+      "first_after": {
+        "file": "lifecycle",
+        "byte_start": 60584,
+        "byte_end": 61133,
+        "bytes": 549,
+        "sha256": "36059dd8c3f1d4b7504ee453a9eca7d7364fd83111e0a2c1c073e188f2f0f29d",
+        "git_blob": "ae14edd9d0c5a8235f5b8b36a807dfcf96ec9434"
+      },
+      "latest_not_after": {
+        "file": "lifecycle",
+        "byte_start": 61135,
+        "byte_end": 61607,
+        "bytes": 472,
+        "sha256": "6a375ef15aa0b6680138c24733111415fea46fc8259382557825bfcf910fd173",
+        "git_blob": "a92d45ee2ee10bfba36817466231ad738a4769aa"
+      },
+      "baseline": {
+        "file": "lifecycle",
+        "byte_start": 57686,
+        "byte_end": 57795,
+        "bytes": 109,
+        "sha256": "0f29c85f5cf52b1726a0efd5c0f0ae33a667f98457e3be63ce0ce048872b3780",
+        "git_blob": "cac708bb0c68a72c9d4281f65fef5c23a50416ed"
+      },
+      "initial_catch_up_remaining": {
+        "file": "lifecycle",
+        "byte_start": 59218,
+        "byte_end": 59804,
+        "bytes": 586,
+        "sha256": "2ccf780f7159aeaf6bce7a749ac7d9ec314792d8efc07bbb9835edeb590f0dd9",
+        "git_blob": "c139b12407ce84910e9f8d1f171de4743dc5d0bc"
+      },
+      "AutomationError": {
+        "file": "model",
+        "byte_start": 6976,
+        "byte_end": 7617,
+        "bytes": 641,
+        "sha256": "098d0a07bb7a838aeba69b241cc7d37ac7ed7f5ea052fc16b2fdd72597858a69",
+        "git_blob": "05654a0b3b058a4b814c5d218cf6ac3c0914a4f9"
+      }
+    },
+    "adaptation": {
+      "error_type": "Complete original eight-variant AutomationError; only thiserror derive and display attributes removed for a standard-library-only arithmetic executable.",
+      "functions": "Complete original first_after/latest_not_after bodies unchanged; baseline and initial catch-up inline expressions lifted unchanged into typed wrappers.",
+      "panic": "Original divide-by-zero panic is caught only for the exact private-helper zero-divisor domain. Unexpected panics are resumed. Original stderr is retained.",
+      "scope": "Arithmetic oracle only. This is not the Automation crate, SQLite owner, scheduler, authority or recovery qualification."
+    }
+  },
+  "request": {
+    "bytes": 64,
+    "word_encoding": "Eight little-endian u64 words. No signed narrowing or saturation is performed in the request.",
+    "words": [
+      "schema=1",
+      "step",
+      "first",
+      "interval",
+      "now",
+      "maximum",
+      "unused=0",
+      "reserved=0"
+    ],
+    "stages": {
+      "1": {
+        "name": "baseline",
+        "fields": [
+          "scheduled_for_ms:u64",
+          "interval:u64",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "semantics": "Original scheduled_for_ms.checked_add(interval); every u64 result is preserved, including values above i64::MAX."
+      },
+      "2": {
+        "name": "first_after",
+        "fields": [
+          "baseline:u64",
+          "interval:u64",
+          "now_ms:u64",
+          "zero",
+          "zero"
+        ],
+        "semantics": "Original future-baseline early return, then original integer division and checked count/add/multiply/add sequence."
+      },
+      "3": {
+        "name": "latest_not_after",
+        "fields": [
+          "baseline:u64",
+          "interval:u64",
+          "now_ms:u64",
+          "zero",
+          "zero"
+        ],
+        "semantics": "Original future-baseline early return, then original integer division and checked multiply/add sequence."
+      },
+      "4": {
+        "name": "initial_catch_up_remaining",
+        "fields": [
+          "baseline:u64",
+          "interval:u64",
+          "observed_at_ms:u64",
+          "max_occurrences:u16",
+          "zero"
+        ],
+        "semantics": "Original checked subtract/divide/add-one, min(u64::from(max_occurrences)), saturating_sub(1), and u16 conversion. The complete original u16 argument domain is retained."
+      }
+    }
+  },
+  "reply": {
+    "bytes": 80,
+    "words": [
+      "schema=1",
+      "step echoed",
+      "status",
+      "value",
+      "first echoed",
+      "interval echoed",
+      "now echoed",
+      "maximum echoed",
+      "unused echoed=0",
+      "reserved=0"
+    ],
+    "statuses": {
+      "0": "Successful original typed value. InitialCatchUp value fits u16; other steps retain u64.",
+      "1": "Original AutomationError::Invalid from checked arithmetic; value=0.",
+      "2": "Original private first_after/latest_not_after division-by-zero panic, only when interval=0 and baseline<=now; value=0. The native Rust adapter restores panic. Future baseline with zero divisor remains a normal early return."
+    }
+  },
+  "refusal": {
+    "invalid_request": 4294967295,
+    "short_output": 4294967294,
+    "precedence": "Validate source extent=64, workspace extent=0, schema/step/reserved/canonical fields before output capacity. A domain result requires output capacity>=80. No output bytes change on refusal."
+  },
+  "ownership": {
+    "source": "Borrowed read-only original scalar inputs. No result or comparison precomputed by Rust.",
+    "output": "Only the first 80 bytes change on a canonical domain call; tail untouched.",
+    "workspace": "Empty, unused and unchanged."
+  },
+  "native_error_mapping": {
+    "invalid_arithmetic": "Existing AutomationError::Invalid.",
+    "divide_by_zero": "Original private-helper panic, with no Rust arithmetic fallback.",
+    "protocol_boundary": "Existing AutomationError::Corrupt for native invocation failure, wrong return length, malformed/unknown status, echo mismatch or invalid result width. This is a new native protocol failure boundary, not a claim that Corrupt occurred in the original arithmetic."
+  },
+  "production_consumers": [
+    {
+      "path": "codex-rs/hepta-agentd/src/automation.rs",
+      "function": "run_scheduler_loop",
+      "calls": "AutomationScheduler::tick(now_ms)"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/scheduler.rs",
+      "function": "AutomationScheduler::tick",
+      "calls": "AutomationStore::record_occurrence_admitted"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lifecycle.rs",
+      "function": "record_occurrence_admitted",
+      "calls": "advance_schedule only at the existing Overlap::Allow point"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lifecycle.rs",
+      "function": "complete_occurrence",
+      "calls": "advance_schedule only at the existing Overlap::Forbid point"
+    }
+  ],
+  "decision_placement": [
+    "advance_schedule first retains metadata creation, policy load, calendar-v2 branch, original row decode, state/once handling and interval decode.",
+    "Only the baseline expression is replaced, before the existing baseline>observed_at_ms branch.",
+    "Skip and Coalesce retain reset_catch_up await before their respective original private-helper call sites.",
+    "CatchUp retains the original state read, active-path decrement/reset and await order; only the inactive initial remaining calculation is replaced immediately before the original set_catch_up_state await.",
+    "The original UPDATE, to_i64 bind conversions, transaction ownership, error rollback, commit and readback all remain outside HIA at their original points."
+  ],
+  "scope": "Four deterministic interval calculations. Calendar/DST, state rows, leases, authority, persistent ownership, SQL, task admission, worker scheduling and recovery remain with the existing Rust owner.",
+  "qualification_inputs": [
+    {
+      "path": "codex-rs/hepta-automation/src/interval_math_native.rs",
+      "bytes": 2330,
+      "sha256": "402bd1f96fe4cb238b5bd9d643e36b12bae00dc5b91e43aabd8840019b602c7d",
+      "git_blob": "7214ce01a3daabeba20d3e4347077970207c573b"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/interval_math_oracle.rs",
+      "bytes": 2021,
+      "sha256": "0e1ae868a839819473393c66d00f341cd1f941312585374ea25045624d4d4c55",
+      "git_blob": "9b2adc48acdb4cf2d1ee83553e24d47410696e37"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/interval_math_tests.rs",
+      "bytes": 7036,
+      "sha256": "bf4b03046239491c36ac1348abba68c5ebb65e23027e0cfdab0624437dea9c02",
+      "git_blob": "76b34018a808ae1c18d4b36ec5fdad4d7280854b"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/interval_math.rs",
+      "bytes": 2168,
+      "sha256": "8091725724151110bdb0e4015ac8573af2da254da61acb4da59e69f411420f40",
+      "git_blob": "8171c75748f7e4948f3b7c41a5ae71e4b052b916"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lib.rs",
+      "bytes": 8806,
+      "sha256": "aa35548f6b5a9fb8cf44bd21f82f31f373e00eef0ff3b9f9023f9beb0dd03bb7",
+      "git_blob": "ede664f7830b7a11ed8a681f97c82fd170efdc96"
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/lifecycle.rs",
+      "bytes": 64610,
+      "sha256": "a18cfe2968c56b7969f80e63f5e8067e516c30690beccf528feabcaa26352aec",
+      "git_blob": "ca4f6f8d211407863ef39ea41d4b75927dfb40f8"
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/automation.rs",
+      "bytes": 54394,
+      "sha256": "103dc7e98765df835b43bef396bb04664eaea1379247e7400a6f966a70bae0c2",
+      "git_blob": "4e85999249b63c7b95752fcd4971e4357d553497"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/automation_interval_math.rs",
+      "bytes": 624,
+      "sha256": "a2085b43004fbbf4a6ee59a4795e8aaeb4dedadca811911f45de8951ed36bd84",
+      "git_blob": "fe7f7b5f410e6e46572f88cce4d6189c5997d9ce"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_cases.py",
+      "bytes": 2598,
+      "sha256": "b1e26ef2bcee6223d12f16d4937da9c5b6c42b64683c5271e9d55c8761088337",
+      "git_blob": "00785eebdfcaff0ed01a526453baa979f35879bf"
+    },
+    {
+      "path": "hia/tests/automation_interval_math_oracle.py",
+      "bytes": 7288,
+      "sha256": "86c128a5e024f62f8df3b4772f0553adecd0acac822405817c65fc0e17408cb0",
+      "git_blob": "df71d6935a051a3803703ccc03d0d35c336e321d"
+    },
+    {
+      "path": "hia/tests/fixtures/automation_interval_math_lifecycle.original.rs",
+      "bytes": 65661,
+      "sha256": "7de2f2aec3decb23ac572138a49bc273786607358a58f95de7e31e28fe9ff443",
+      "git_blob": "c04840b662a6ef28ae2a74fcffce3da166a7d135"
+    },
+    {
+      "path": "hia/tests/fixtures/automation_interval_math_model.original.rs",
+      "bytes": 7617,
+      "sha256": "9765d311fa215a7c3c9a9cbb23d8d016a3df67567248fd9b2da151bc942992e9",
+      "git_blob": "9a9b25df05f87ccf61d3990bcda2ab6f5e28aadd"
+    },
+    {
+      "path": "hia/tests/fixtures/automation_interval_math_original.manifest.json",
+      "bytes": 2944,
+      "sha256": "dc3d5abef9cc31e6a1bba695a236ad7a8701e9c1438f2039cdc8e740f731c7c6",
+      "git_blob": "f20a9dcb9b49500e64b825a163d4cb509765489c"
+    },
+    {
+      "path": "hia/tests/test_automation_interval_math_abi.py",
+      "bytes": 10344,
+      "sha256": "016239fe3c300c0825090803d58502e78cca3a9d12791db6829ea0a05d9fee87",
+      "git_blob": "f42ff9dbab1d8d1cca29bf0571664cba46025c1a"
+    }
+  ]
+}
