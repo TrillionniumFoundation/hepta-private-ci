@@ -35,10 +35,8 @@ impl Fixture {
     }
 
     fn create(&self, extra: &[(&str, &str)], secret: &[u8]) -> Result<()> {
-        let mut attributes = HashMap::from([
-            ("service", self.name.as_str()),
-            ("username", "legacy-test"),
-        ]);
+        let mut attributes =
+            HashMap::from([("service", self.name.as_str()), ("username", "legacy-test")]);
         attributes.extend(extra.iter().copied());
         self.store
             .ss
@@ -62,10 +60,8 @@ impl Fixture {
     }
 
     fn snapshot(&self) -> Result<Vec<ItemSnapshot>> {
-        let attributes = HashMap::from([
-            ("service", self.name.as_str()),
-            ("username", "legacy-test"),
-        ]);
+        let attributes =
+            HashMap::from([("service", self.name.as_str()), ("username", "legacy-test")]);
         let mut snapshots = Vec::new();
         for path in self.store.ss.find_matching_items(&attributes)? {
             snapshots.push(ItemSnapshot {
@@ -78,10 +74,8 @@ impl Fixture {
     }
 
     fn clear(&self) -> Result<()> {
-        let attributes = HashMap::from([
-            ("service", self.name.as_str()),
-            ("username", "legacy-test"),
-        ]);
+        let attributes =
+            HashMap::from([("service", self.name.as_str()), ("username", "legacy-test")]);
         for path in self.store.ss.find_matching_items(&attributes)? {
             self.store.ss.delete(&path)?;
         }
