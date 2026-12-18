@@ -1,0 +1,102 @@
+{
+  "schema": "fixed-discount-frontier-protocol-v1",
+  "profile": "post-observation finite catalogue diagnosis",
+  "source_of_results": "af109cd7b848ccc6f82389e1a2f874cf1a64d428",
+  "theory_git_blob": "b1d90022f74c335f5682987ffdf5d708df779280",
+  "independent_math_review_git_blob": "b2758068eaee6d40d5d3fc71c2c5307f87ecf292",
+  "source_files": {
+    "thresholds.py": {
+      "bytes": 2111,
+      "git_blob": "5061cd1e46978d1ae11172d1c73ef477b97a2de9",
+      "sha256": "54c9adb0fcf317c7a85bc0ac67b2e93eb978252a9965bd32535b63f84807f35a",
+      "lines": 52
+    },
+    "diagnose.py": {
+      "bytes": 12692,
+      "git_blob": "8c07e1e745f15fba8396b5b07876f45aee9c30d9",
+      "sha256": "7d28c8c8bdc0b47c786419aa5e694b53987bab1cc96d79e0d83ecfeea1ed52b1",
+      "lines": 227
+    },
+    "METHOD_ZH.md": {
+      "bytes": 1985,
+      "git_blob": "7e1175b7d2c661d4ff267b4d0827fe4d7bba03c6",
+      "sha256": "b5310a2e9a5ba43c48c1013e4a1a5d93edc67b722d81dd2afa5c77a863861896",
+      "lines": 17
+    }
+  },
+  "input_files": {
+    "BATCH_METRICS.json.gz": {
+      "compressed": {
+        "bytes": 6312,
+        "git_blob": "186d6961468845e0674c34a54c88c9725c230725",
+        "sha256": "ffa997ec283135daf60ab3b354124bb722e7497796665ec5181210adcae2de5e"
+      },
+      "decoded": {
+        "bytes": 39059,
+        "git_blob": "af76c3346adc0698e898066df044ae1650f1a2b7",
+        "sha256": "f4cc3ef5d1f306cfb0c99a3df3791408b90ab4383c6919e1a3e6fcfa2274563e"
+      }
+    },
+    "POLICY_EVALUATION.json.gz": {
+      "compressed": {
+        "bytes": 4951,
+        "git_blob": "3e70a952d2b6f0fb3133c5c678a11e72d528b8eb",
+        "sha256": "245edef0f58e6c04ac9902916bcbbae47b03a35a72d93b8e1cf67c1abfa1a91a"
+      },
+      "decoded": {
+        "bytes": 125561,
+        "git_blob": "e243621e7f8b85c215bb838bf2594af8e45452bd",
+        "sha256": "822ac98fecd5713da39d0624a28cc546b387058c487ebb7e6dd1966172012b3c"
+      }
+    }
+  },
+  "expected_rows": 120,
+  "expected_kinds": {
+    "paired_candidate": 48,
+    "risk_neutral_group": 16,
+    "risk_clock_cell": 48,
+    "edge": 8
+  },
+  "decimal_digits": 70,
+  "reference_root_iterations": 192,
+  "float_root_iterations": 80,
+  "root_interval": [
+    0,
+    1
+  ],
+  "absolute_tolerance": 2e-12,
+  "rates": {
+    "kappa": "binary64 math.log(2)/32, treated as an exact represented input by Decimal reference",
+    "price": "1/256",
+    "risk_grid": [
+      0,
+      0.125,
+      1,
+      2
+    ]
+  },
+  "costs": {
+    "finish0": 2,
+    "finish1": 4,
+    "finish7": 16,
+    "euler8": 16,
+    "heun4": 16
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "wall_seconds": 60,
+    "cpu_seconds": 30,
+    "memory_bytes": 268435456,
+    "route": "primary standard-library reader, no model or accelerator",
+    "threads": 1
+  },
+  "execution_attempts": 1,
+  "post_observation": true,
+  "quality_generation_allowed": false,
+  "training_allowed": false,
+  "hyperparameter_selection_allowed": false,
+  "original_acquisition_batch_nfe": 624,
+  "original_acquisition_sample_nfe": 4992,
+  "original_encoding_cost_separate": true,
+  "scope": "Critical parameters diagnose the frozen profile. Per-group means are used only for risk-neutral critical thresholds; nonzero risk uses the complete three-seed empirical exponential moment. No unseen-content guarantee or deployed clipping bound."
+}
