@@ -1,0 +1,73 @@
+{
+  "schema": "convex-colab-bundle-static-preparation-v1",
+  "science_commit": "f24f5f5be086312d4b77fcf35850957786c86838",
+  "static_checks": {
+    "source_commit": "f24f5f5be086312d4b77fcf35850957786c86838",
+    "file_count": 19,
+    "all_19_source_git_sha256_bytes_match": true,
+    "both_formatter_asts_equal": true,
+    "template_and_bundle_differ_only_by_payload_and_manifest": true,
+    "embedded_zip_crc_valid": true,
+    "zero_science_import_or_fit": true,
+    "packed_source_zip_sha256": "4cbd29d2c3363f80b777fa2e1171455d75d9112ad72f57d1a83b0f17e4f5c431",
+    "before": {
+      "COLAB_TEMPLATE.py": {
+        "ast_sha256": "4a376369789b9502fd1fec8a2736c50e09ce13a4cbeed87b560d343217c2592c",
+        "before_sha256": "3c57a655e65f47718f94c2002480a12de29fafb124a2bff5a0d46ca3315cf566"
+      },
+      "COLAB_BUNDLE.py": {
+        "ast_sha256": "988b16571fcf21b8d79e214b21cae66b218d969a44d86eeb1c0c1557cdebc1db",
+        "before_sha256": "99ab5b4222f459e79ae1c465b43b58ecfc22239797dd1b5c871433fa483af1a2"
+      }
+    },
+    "after": {
+      "COLAB_TEMPLATE.py": {
+        "bytes": 10162,
+        "lines": 280,
+        "sha256": "e4bc57d84da99aa2a9b0644ed9fb36c81f95aea90abec0cab21740ae8b85dc86",
+        "git_blob": "d7a772ee9f1453ad9bb619cfeafb0cbec93d5a4c",
+        "ast_sha256": "4a376369789b9502fd1fec8a2736c50e09ce13a4cbeed87b560d343217c2592c"
+      },
+      "COLAB_BUNDLE.py": {
+        "bytes": 69323,
+        "lines": 282,
+        "sha256": "c73ddc978106a68a1b21be6c63ec8f1333f7b8b9248fe2a78c30360a480ec119",
+        "git_blob": "e713096fa1a7b5ef39d0b94b186b1c5e86981a26",
+        "ast_sha256": "988b16571fcf21b8d79e214b21cae66b218d969a44d86eeb1c0c1557cdebc1db"
+      }
+    }
+  },
+  "formatting": {
+    "just_command": "/workspace/scratch/81f07e346b54/tools_81f0/just fmt",
+    "just_result": {
+      "chunk_id": "1bfb3c",
+      "wall_time_seconds": 0.17325618,
+      "exit_code": 0,
+      "original_token_count": 19,
+      "output": "No changed files need formatting. Use --all for a full repository check.\n"
+    },
+    "explicit_ruff_command": "UV_PROJECT_ENVIRONMENT=/workspace/scratch/81f07e346b54/ci_v8_81f0/scripts/.venv UV_OFFLINE=1 /opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/uv run --frozen --project scripts ruff format experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/ce_convex_critic_v1/colab_bundle_v1/COLAB_TEMPLATE.py experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/budget_potential_v1/ce_convex_critic_v1/colab_bundle_v1/COLAB_BUNDLE.py",
+    "explicit_ruff_result": {
+      "chunk_id": "e906f5",
+      "wall_time_seconds": 0.016599058,
+      "exit_code": 0,
+      "original_token_count": 5,
+      "output": "2 files reformatted\n"
+    },
+    "ruff_version": "0.15.13",
+    "scientific_sources_not_reformatted": true
+  },
+  "generated_bundle_is_mechanical_encoding_of_reviewed_template_and_frozen_source_bytes": true,
+  "source_readback_git_blob": "bac06aa991c0c6f3d30db1dc0de034967d98729a",
+  "source_archive": {
+    "git_blob": "d30af9011f208200a6f7a57fb55ac94c37269f65",
+    "bytes": 42070,
+    "sha256": "4cbd29d2c3363f80b777fa2e1171455d75d9112ad72f57d1a83b0f17e4f5c431"
+  },
+  "requests_git_blob": "7b2ec710c309480bc25c6844808d54cad0e6fdc3",
+  "staged": false,
+  "planned": false,
+  "executed": false,
+  "scientific_fits": 0,
+  "new_resource_probes": 0
+}
