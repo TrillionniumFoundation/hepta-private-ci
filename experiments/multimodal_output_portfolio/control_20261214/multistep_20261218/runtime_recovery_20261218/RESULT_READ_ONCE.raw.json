@@ -1,0 +1,34 @@
+{
+  "schema": "prefix-original-result-read-once-v1",
+  "original_job": {
+    "host": "desktop",
+    "job_id": "1a2881ad637-774e-49db",
+    "expected_request_digest": "101510306751efb84cbb43bdb0c1433cdac6eac1432e8cce2fc9a792fb952477"
+  },
+  "request": {
+    "host": "desktop",
+    "paths": [
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-81f0-v1/results/RESULT.json"
+    ],
+    "max_file_bytes": 65536,
+    "max_response_bytes": 131072
+  },
+  "before": {
+    "current_time": "2026-12-18 08:40:39 UTC"
+  },
+  "after": {
+    "current_time": "2026-12-18 08:41:17 UTC"
+  },
+  "reply": {
+    "content": [
+      {
+        "type": "text",
+        "text": "multi-file read could not complete; verify configured read roots, regular single-link files, strict UTF-8 and byte budgets"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  }
+}

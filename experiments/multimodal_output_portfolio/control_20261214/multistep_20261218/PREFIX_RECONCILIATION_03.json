@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.ndu.original-prefix-reconciliation-03.v1",
+  "original_job": {
+    "host": "desktop",
+    "job_id": "1a2881ad637-774e-49db",
+    "request_digest": "101510306751efb84cbb43bdb0c1433cdac6eac1432e8cce2fc9a792fb952477",
+    "source_commit": "764dce2d039e41249d0b403cb08f64d840a6a2de"
+  },
+  "health_observed_utc": "2026-12-18 08:36:21 UTC",
+  "health_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"authenticated\": true,\n  \"diagnostics_redacted\": true,\n  \"host\": \"desktop\",\n  \"measurement\": \"SSH invocation roundtrip including connection setup or reuse, authentication, remote shell startup and fixed response; not ICMP RTT.\",\n  \"platform\": \"linux\",\n  \"reachable\": true,\n  \"schema\": \"hepta-host-health-v1\",\n  \"ssh_roundtrip_ms\": 5377.067542,\n  \"status\": \"healthy\",\n  \"timeout_ms\": 10000,\n  \"transport\": \"ssh\"\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "reconciliation_started": {
+    "current_time": "2026-12-18 08:37:15 UTC"
+  },
+  "reconciliation_finished": {
+    "current_time": "2026-12-18 08:37:42 UTC"
+  },
+  "process_status_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "direct SSH original deadline expired; no automatic retry"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "process_read_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "direct SSH original deadline expired; no automatic retry"
+      }
+    ],
+    "structuredContent": {
+      "error_code": "INVALID_ARGUMENT"
+    },
+    "isError": true
+  },
+  "interpretation": {
+    "execution_outcome": "unknown",
+    "model_started": null,
+    "model_completed": null,
+    "exit_code": null,
+    "completed_cases": null,
+    "replacement_job_started_by_this_observation": false,
+    "route_changed": false,
+    "statement": "One authenticated host challenge succeeded. Both subsequent original-identity status/log reads timed out. These observations establish no historical model execution outcome."
+  }
+}
