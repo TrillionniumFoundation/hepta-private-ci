@@ -1,0 +1,255 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+    Updating git repository `https://github.com/openai-oss-forks/crossterm`
+    Updating git repository `https://github.com/openai-oss-forks/tokio-tungstenite`
+    Updating git repository `https://github.com/openai-oss-forks/tungstenite-rs`
+    Updating crates.io index
+    Updating git repository `https://github.com/dzbarsky/rules_rust`
+    Updating git repository `https://github.com/helix-editor/nucleo.git`
+warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+  Downloaded block-buffer v0.12.0
+  Downloaded spki v0.8.1
+  Downloaded base64ct v1.8.3
+  Downloaded quote v1.0.45
+  Downloaded const-oid v0.10.2
+  Downloaded cfg-if v1.0.4
+  Downloaded block-buffer v0.10.4
+  Downloaded ed25519-dalek v3.0.0
+  Downloaded zeroize v1.9.1
+  Downloaded pkcs8 v0.11.0
+  Downloaded version_check v0.9.5
+  Downloaded crypto-common v0.2.2
+  Downloaded zmij v1.0.19
+  Downloaded subtle v2.6.1
+  Downloaded sha2 v0.10.9
+  Downloaded yansi v1.0.1
+  Downloaded typenum v1.20.0
+  Downloaded serde_derive v1.0.229
+  Downloaded syn v2.0.117
+  Downloaded semver v1.0.27
+  Downloaded crypto-common v0.1.7
+  Downloaded syn v3.0.3
+  Downloaded curve25519-dalek v5.1.0
+  Downloaded serde_json v1.0.157
+  Downloaded itoa v1.0.17
+  Downloaded rustc_version v0.4.1
+  Downloaded pretty_assertions v1.4.1
+  Downloaded memchr v2.8.1
+  Downloaded hybrid-array v0.4.15
+  Downloaded ed25519 v3.0.0
+  Downloaded digest v0.11.3
+  Downloaded cpufeatures v0.3.0
+  Downloaded sha2 v0.11.0
+  Downloaded serde_core v1.0.229
+  Downloaded der v0.8.2
+  Downloaded serde v1.0.229
+  Downloaded diff v0.1.13
+  Downloaded unicode-ident v1.0.22
+  Downloaded signature v3.0.0
+  Downloaded proc-macro2 v1.0.106
+  Downloaded curve25519-dalek-derive v0.1.1
+  Downloaded generic-array v0.14.7
+  Downloaded cpufeatures v0.2.17
+  Downloaded digest v0.10.7
+   Compiling typenum v1.20.0
+   Compiling proc-macro2 v1.0.106
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling version_check v0.9.5
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.22
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling generic-array v0.14.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling hybrid-array v0.4.15
+   Compiling cfg-if v1.0.4
+   Compiling zeroize v1.9.1
+   Compiling const-oid v0.10.2
+   Compiling semver v1.0.27
+   Compiling rustc_version v0.4.1
+   Compiling der v0.8.2
+   Compiling block-buffer v0.12.0
+   Compiling crypto-common v0.2.2
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling serde_core v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+   Compiling digest v0.10.7
+   Compiling digest v0.11.3
+   Compiling spki v0.8.1
+   Compiling curve25519-dalek v5.1.0
+   Compiling syn v2.0.117
+   Compiling zmij v1.0.19
+   Compiling cpufeatures v0.2.17
+   Compiling cpufeatures v0.3.0
+   Compiling sha2 v0.10.9
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling curve25519-dalek-derive v0.1.1
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#curve25519-dalek@5.1.0` which wasn't produced by cargo metadata
+   Compiling pkcs8 v0.11.0
+   Compiling syn v3.0.3
+   Compiling signature v3.0.0
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.229
+   Compiling subtle v2.6.1
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+   Compiling ed25519 v3.0.0
+   Compiling serde_derive v1.0.229
+   Compiling codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-types)
+   Compiling sha2 v0.11.0
+   Compiling memchr v2.8.1
+   Compiling itoa v1.0.17
+   Compiling ed25519-dalek v3.0.0
+   Compiling codex-hepta-cognitive-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-cognitive-types)
+   Compiling codex-hepta-memory-retrieval v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-memory-retrieval)
+   Compiling codex-hepta-intuition v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-intuition)
+   Compiling yansi v1.0.1
+   Compiling diff v0.1.13
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-learning-ledger v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-learning-ledger)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 37.80s
+────────────
+ Nextest run ID dc93e00d-86cb-47ab-8e35-7e0e600e3ccd with nextest profile: local
+    Starting 136 tests across 1 binary (1 test skipped)
+        PASS [   0.004s] (  1/136) codex-hepta-learning-ledger causal_v2::tests::ledger_03_rejects_shared_credential_chain
+        PASS [   0.004s] (  2/136) codex-hepta-learning-ledger causal_v2::tests::ledger_04_validates_terminal_watermark_and_correction_lineage
+        PASS [   0.004s] (  3/136) codex-hepta-learning-ledger causal_v2::tests::ledger_candidate_receipt_binds_generator_relative_completeness
+        PASS [   0.004s] (  4/136) codex-hepta-learning-ledger causal_v2::tests::ledger_credit_batch_enforces_conservation
+        PASS [   0.004s] (  5/136) codex-hepta-learning-ledger causal_v2::tests::ledger_dataset_freeze_is_order_independent_and_rejects_duplicates
+        PASS [   0.697s] (  6/136) codex-hepta-learning-ledger checkpoint::tests::checkpoint_is_content_addressed_and_supports_binary_lookup
+        PASS [   0.005s] (  7/136) codex-hepta-learning-ledger checkpoint::tests::checkpoint_revocation_frontier_changes_without_rewriting_history
+        PASS [   1.393s] (  8/136) codex-hepta-learning-ledger checkpoint::tests::recovery_work_receipt_covers_full_single_segment_record_profile
+        PASS [   0.004s] (  9/136) codex-hepta-learning-ledger dataset_receipt_v3::tests::fixed_q32_dependency_remains_linked_for_dataset_receipts
+        PASS [   0.004s] ( 10/136) codex-hepta-learning-ledger dataset_receipt_v3::tests::ledger_05_dataset_receipt_is_self_verifying
+        PASS [   0.004s] ( 11/136) codex-hepta-learning-ledger dataset_receipt_v3::tests::ledger_05_dataset_receipt_rejects_semantic_field_drift
+        PASS [   0.023s] ( 12/136) codex-hepta-learning-ledger durable::inspection_tests::complete_suffix_needs_current_witness_and_never_returns_old_prefix
+        PASS [   0.006s] ( 13/136) codex-hepta-learning-ledger durable::inspection_tests::corrupted_complete_frame_and_invalid_domains_are_rejected
+        PASS [   0.006s] ( 14/136) codex-hepta-learning-ledger durable::inspection_tests::current_revocations_survive_readonly_projection
+        PASS [   0.005s] ( 15/136) codex-hepta-learning-ledger durable::inspection_tests::missing_and_mismatched_acknowledged_history_never_mutate_file
+        PASS [   0.006s] ( 16/136) codex-hepta-learning-ledger durable::inspection_tests::os_readonly_inspection_matches_writer_and_preserves_bytes
+        PASS [   0.006s] ( 17/136) codex-hepta-learning-ledger durable::inspection_tests::partial_tail_is_never_repaired_by_reader
+        PASS [   0.006s] ( 18/136) codex-hepta-learning-ledger durable::inspection_tests::reader_coexists_with_shared_lock_but_does_not_unlock_another_reader
+        PASS [   0.006s] ( 19/136) codex-hepta-learning-ledger durable::inspection_tests::rejection_releases_own_lock_even_with_transient_duplicate
+        PASS [   0.431s] ( 20/136) codex-hepta-learning-ledger durable::tests::acknowledged_revocation_cannot_disappear_as_a_valid_prefix_or_partial_tail
+        PASS [   0.007s] ( 21/136) codex-hepta-learning-ledger durable::tests::canonical_candidate_permutation_retry_after_later_events_never_appends
+        PASS [   0.006s] ( 22/136) codex-hepta-learning-ledger durable::tests::canonical_event_and_file_match_independent_integer_byte_oracle
+        PASS [   0.006s] ( 23/136) codex-hepta-learning-ledger durable::tests::changed_identity_and_stale_predecessor_reject_without_mutating_either_store
+        PASS [   0.005s] ( 24/136) codex-hepta-learning-ledger durable::tests::codec_rejects_every_truncation_unknown_variant_and_trailing_bytes
+        PASS [   0.020s] ( 25/136) codex-hepta-learning-ledger durable::tests::complete_corruption_invalid_length_prefix_and_rehashed_bad_lineage_reject
+        PASS [   0.128s] ( 26/136) codex-hepta-learning-ledger durable::tests::empty_recovery_is_not_creation_and_existing_history_is_never_overwritten
+        PASS [   0.005s] ( 27/136) codex-hepta-learning-ledger durable::tests::exclusive_writer_fencing_releases_on_drop
+        PASS [   0.006s] ( 28/136) codex-hepta-learning-ledger durable::tests::failed_constructor_releases_acquired_lock_with_transient_duplicate
+        PASS [   0.006s] ( 29/136) codex-hepta-learning-ledger durable::tests::failed_recovery_releases_acquired_lock_before_store_exists
+        PASS [   0.005s] ( 30/136) codex-hepta-learning-ledger durable::tests::failed_write_poisons_memory_and_requires_recovery
+        PASS [   0.006s] ( 31/136) codex-hepta-learning-ledger durable::tests::full_unacknowledged_frame_is_synced_and_deduplicated_on_recover
+        PASS [   0.005s] ( 32/136) codex-hepta-learning-ledger durable::tests::invalid_causal_facts_and_oversized_candidate_sets_fail_before_io
+        PASS [   0.005s] ( 33/136) codex-hepta-learning-ledger durable::tests::malformed_domain_anchor_and_excess_file_reject_without_changes
+        PASS [   0.005s] ( 34/136) codex-hepta-learning-ledger durable::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive
+        PASS [   0.007s] ( 35/136) codex-hepta-learning-ledger durable::tests::persisted_causal_events_replay_exact_core_and_revocation_excludes_descendants
+        PASS [   0.005s] ( 36/136) codex-hepta-learning-ledger durable::tests::record_quota_allows_exact_retry_but_not_a_new_event
+        PASS [   0.006s] ( 37/136) codex-hepta-learning-ledger durable::tests::retrieval_assignment_tag_four_replays_exactly_after_reopen
+        PASS [   0.549s] ( 38/136) codex-hepta-learning-ledger durable::tests::unacknowledged_partial_tail_recovers_exact_predecessor_at_every_cut
+        PASS [   0.007s] ( 39/136) codex-hepta-learning-ledger durable::tests::wrong_anchor_never_repairs_tail_and_matching_early_anchor_preserves_later_frames
+        PASS [   0.004s] ( 40/136) codex-hepta-learning-ledger ledger::tests::append_is_deterministic_and_idempotent
+        PASS [   0.004s] ( 41/136) codex-hepta-learning-ledger ledger::tests::atomic_credit_batch_enforces_terminal_value_and_conservation
+        PASS [   0.004s] ( 42/136) codex-hepta-learning-ledger ledger::tests::atomic_credit_rejects_legacy_outcome_and_credential_or_key_reuse
+        PASS [   0.004s] ( 43/136) codex-hepta-learning-ledger ledger::tests::authenticated_corrections_form_one_linear_head_without_forks
+        PASS [   0.004s] ( 44/136) codex-hepta-learning-ledger ledger::tests::authenticated_outcome_rejects_legacy_decision_ancestry
+        PASS [   0.004s] ( 45/136) codex-hepta-learning-ledger ledger::tests::canonical_runtime_delivery_is_ingested_with_runtime_owned_observer
+        PASS [   0.004s] ( 46/136) codex-hepta-learning-ledger ledger::tests::credit_cannot_be_double_counted
+        PASS [   0.004s] ( 47/136) codex-hepta-learning-ledger ledger::tests::evaluated_policy_cannot_label_its_own_outcome
+        PASS [   0.004s] ( 48/136) codex-hepta-learning-ledger ledger::tests::explicit_unlearning_lineage_revokes_source_and_derived_credit
+        PASS [   0.004s] ( 49/136) codex-hepta-learning-ledger ledger::tests::incomplete_or_duplicate_candidate_sets_fail_closed
+        PASS [   0.105s] ( 50/136) codex-hepta-learning-ledger ledger::tests::indexed_active_reads_match_scan_after_growth_revocation_and_replay
+        PASS [   0.212s] ( 51/136) codex-hepta-learning-ledger ledger::tests::indexed_historical_retry_survives_growth_and_snapshot_recovery
+        PASS [   0.004s] ( 52/136) codex-hepta-learning-ledger ledger::tests::invalid_runtime_delivery_contract_cannot_enter_ledger
+        PASS [   0.004s] ( 53/136) codex-hepta-learning-ledger ledger::tests::outcome_and_credit_cannot_attach_to_revoked_ancestors
+        PASS [   0.004s] ( 54/136) codex-hepta-learning-ledger ledger::tests::prompt_delivery_requires_live_episode_and_independent_runtime_observer
+        PASS [   0.004s] ( 55/136) codex-hepta-learning-ledger ledger::tests::rejected_runtime_delivery_preserves_rejection_lineage
+        PASS [   0.004s] ( 56/136) codex-hepta-learning-ledger ledger::tests::revocation_removes_descendants_and_snapshot_restore_does_not_resurrect
+        PASS [   0.004s] ( 57/136) codex-hepta-learning-ledger ledger::tests::revoked_decision_logically_removes_prompt_delivery_lineage
+        PASS [   0.004s] ( 58/136) codex-hepta-learning-ledger ledger::tests::tampered_snapshot_chain_is_rejected
+        PASS [   0.004s] ( 59/136) codex-hepta-learning-ledger ledger::tests::zero_propensity_and_missing_abstain_fail_closed
+        PASS [   0.030s] ( 60/136) codex-hepta-learning-ledger production::tests::corrupt_or_missing_witness_history_never_falls_back_to_reinitialization
+        PASS [   0.004s] ( 61/136) codex-hepta-learning-ledger production::tests::crash_after_ledger_sync_before_witness_child
+        PASS [   0.105s] ( 62/136) codex-hepta-learning-ledger production::tests::dataset_currentness_tests::acknowledged_correction_still_invalidates_the_old_dataset_after_recovery
+        PASS [   0.087s] ( 63/136) codex-hepta-learning-ledger production::tests::dataset_currentness_tests::dataset_use_waits_for_exact_acknowledgement_and_recovers_without_reappend
+        PASS [   0.064s] ( 64/136) codex-hepta-learning-ledger production::tests::dataset_freeze_counts_decisions_without_any_outcome_as_pending
+        PASS [   0.054s] ( 65/136) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::ledger_binding_recomputes_cuts_watermark_and_outcome_counts
+        PASS [   0.064s] ( 66/136) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::ledger_binding_rejects_a_truncated_frontier_and_matching_prefix
+        PASS [   0.056s] ( 67/136) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::ledger_binding_requires_exact_owner_sources
+        PASS [   0.097s] ( 68/136) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::product_receipt_rebinds_to_its_causal_ledger
+        PASS [   0.073s] ( 69/136) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::product_receipt_rebinds_with_a_retrieval_assignment_before_freeze
+        PASS [   0.113s] ( 70/136) codex-hepta-learning-ledger production::tests::dataset_ledger_binding_tests::product_receipts_rebind_each_objective_in_a_shared_ledger
+        PASS [   0.005s] ( 71/136) codex-hepta-learning-ledger production::tests::directory_durability_requires_an_actual_directory_handle
+        PASS [   0.074s] ( 72/136) codex-hepta-learning-ledger production::tests::historical_append_tests::absent_conflicting_and_canonical_permutation_requests_follow_existing_identity
+        PASS [   0.054s] ( 73/136) codex-hepta-learning-ledger production::tests::historical_append_tests::all_evidence_dimensions_and_even_valid_resigning_must_match_original_commitment
+        PASS [   0.064s] ( 74/136) codex-hepta-learning-ledger production::tests::historical_append_tests::expired_lost_ack_reads_exact_history_before_and_after_owner_reopen
+        PASS [   0.068s] ( 75/136) codex-hepta-learning-ledger production::tests::historical_append_tests::poisoned_witness_is_unreadable_and_reopen_keeps_last_commit_unacknowledged
+        PASS [   0.184s] ( 76/136) codex-hepta-learning-ledger production::tests::historical_append_tests::source_withdrawal_and_signer_revocation_preserve_only_exact_historical_facts
+        PASS [   0.058s] ( 77/136) codex-hepta-learning-ledger production::tests::lost_ack_after_ledger_sync_reconciles_exact_decision_into_witness
+        PASS [   0.065s] ( 78/136) codex-hepta-learning-ledger production::tests::process_death_between_ledger_and_witness_reconciles_without_redispatch
+        PASS [   3.375s] ( 79/136) codex-hepta-learning-ledger production::tests::product_writer_history_growth_keeps_exact_retry_and_witness_after_reopen
+        PASS [   0.099s] ( 80/136) codex-hepta-learning-ledger production::tests::production_writer_closes_authenticated_causal_chain_and_witnesses_each_commit
+        PASS [   0.056s] ( 81/136) codex-hepta-learning-ledger production::tests::production_writer_recovers_against_independent_witness
+        PASS [   0.041s] ( 82/136) codex-hepta-learning-ledger production::tests::production_writer_rotates_root_signed_trust_and_rejects_revocation_and_rollback
+        PASS [   0.005s] ( 83/136) codex-hepta-learning-ledger protocol::tests::credit_and_episode_views_bind_exact_snapshot_history
+        PASS [   0.004s] ( 84/136) codex-hepta-learning-ledger protocol::tests::dataset_v3_has_deterministic_registered_v1_compatibility_view
+        PASS [   0.004s] ( 85/136) codex-hepta-learning-ledger protocol::tests::registered_decision_and_outcome_adapters_round_trip_canonical_json
+        PASS [   0.004s] ( 86/136) codex-hepta-learning-ledger protocol::tests::registered_protocols_reject_unknown_fields
+        PASS [   0.004s] ( 87/136) codex-hepta-learning-ledger retrieval_assignment::tests::bridge_preserves_complete_and_incomplete_assignment_facts
+        PASS [   0.006s] ( 88/136) codex-hepta-learning-ledger retrieval_assignment::tests::delivery_aware_bridge_binds_only_the_final_exposed_subset
+        PASS [   0.005s] ( 89/136) codex-hepta-learning-ledger retrieval_assignment::tests::downstream_policy_and_delivery_propensity_are_bound_separately
+        PASS [   0.019s] ( 90/136) codex-hepta-learning-ledger retrieval_assignment::tests::maximum_retrieval_assignment_fits_existing_bounded_event_frame
+        PASS [   0.005s] ( 91/136) codex-hepta-learning-ledger retrieval_assignment::tests::normalization_preserves_selected_and_delivered_candidate_identity
+        PASS [   0.005s] ( 92/136) codex-hepta-learning-ledger retrieval_assignment::tests::owner_bridge_uses_canonical_digest_indices_not_input_positions
+        PASS [   0.020s] ( 93/136) codex-hepta-learning-ledger retrieval_assignment::tests::retrieval_encoding_has_a_distinct_tag_and_bounded_roundtrip
+        PASS [   0.005s] ( 94/136) codex-hepta-learning-ledger retrieval_assignment::tests::selected_set_exceeding_decoder_capacity_is_rejected_atomically
+        PASS [   0.007s] ( 95/136) codex-hepta-learning-ledger run_start::tests::acknowledged_missing_history_never_repairs_as_success
+        PASS [   0.006s] ( 96/136) codex-hepta-learning-ledger run_start::tests::committed_record_reopens_and_ack_loss_retry_is_idempotent
+        PASS [   0.006s] ( 97/136) codex-hepta-learning-ledger run_start::tests::durable_conflict_roundtrip_replays_exact_receipt_without_runtime_snapshot
+        PASS [   0.005s] ( 98/136) codex-hepta-learning-ledger run_start::tests::durable_run_start_roundtrip_replays_exact_objective_bytes
+        PASS [   0.006s] ( 99/136) codex-hepta-learning-ledger run_start::tests::exact_retry_is_idempotent_but_run_id_drift_conflicts
+        PASS [   0.006s] (100/136) codex-hepta-learning-ledger run_start::tests::incomplete_unacknowledged_tail_recovers_to_last_synced_frame
+        PASS [   0.005s] (101/136) codex-hepta-learning-ledger run_start::tests::objective_payload_digest_mismatch_rejects_before_io
+        PASS [   0.005s] (102/136) codex-hepta-learning-ledger run_start::tests::objective_protocol_digest_mismatch_rejects_before_io
+        PASS [   0.006s] (103/136) codex-hepta-learning-ledger run_start::tests::predecessor_and_binding_are_fenced
+        PASS [   0.007s] (104/136) codex-hepta-learning-ledger run_start::tests::semantic_or_protocol_drift_after_reopen_conflicts
+        PASS [   0.008s] (105/136) codex-hepta-learning-ledger segments::tests::capacity_rejection_and_wrong_successor_never_mutate_the_owner
+        PASS [   0.017s] (106/136) codex-hepta-learning-ledger segments::tests::checkpoint_prevents_missing_empty_successor_and_seal_resurrection
+        PASS [   0.005s] (107/136) codex-hepta-learning-ledger segments::tests::crash_child
+        PASS [   0.007s] (108/136) codex-hepta-learning-ledger segments::tests::cross_segment_causality_revocation_and_historical_retry_keep_one_identity
+        PASS [   4.014s] (109/136) codex-hepta-learning-ledger segments::tests::history_exceeds_v1_record_capacity_without_resetting_chain_or_limits
+        PASS [   0.014s] (110/136) codex-hepta-learning-ledger segments::tests::incomplete_final_frame_is_repaired_only_after_minimum_anchor_validation
+        PASS [   0.005s] (111/136) codex-hepta-learning-ledger segments::tests::original_v1_and_segmented_v2_share_the_real_durable_port_not_a_fixture
+        PASS [   0.011s] (112/136) codex-hepta-learning-ledger segments::tests::process_exit_after_seal_or_successor_preserves_unknown_outcome_without_redispatch
+        PASS [   0.006s] (113/136) codex-hepta-learning-ledger segments::tests::reordered_history_wrong_limits_and_corruption_fail_without_repair
+        PASS [   0.006s] (114/136) codex-hepta-learning-ledger segments::tests::sealed_prefix_is_readable_while_the_new_segment_writer_remains_active
+        PASS [   0.006s] (115/136) codex-hepta-learning-ledger segments::tests::sequential_recovery_keeps_owner_and_releases_each_sealed_predecessor
+        PASS [   0.006s] (116/136) codex-hepta-learning-ledger segments::tests::sequential_recovery_open_error_releases_owner_without_repair
+        PASS [   0.007s] (117/136) codex-hepta-learning-ledger segments::tests::witnessed_sealed_last_segment_can_rotate_but_never_append_after_restart
+        PASS [   0.004s] (118/136) codex-hepta-learning-ledger shadow_tests::bridge_recomputes_intuition_and_appends_complete_candidate_set
+        PASS [   0.004s] (119/136) codex-hepta-learning-ledger shadow_tests::caller_supplied_candidate_set_digest_drift_fails_closed
+        PASS [   0.004s] (120/136) codex-hepta-learning-ledger shadow_tests::exact_shadow_replay_is_idempotent
+        PASS [   0.004s] (121/136) codex-hepta-learning-ledger shadow_tests::low_confidence_is_logged_as_explicit_abstain_with_nonzero_propensity
+        PASS [   0.004s] (122/136) codex-hepta-learning-ledger shadow_tests::reserved_abstain_cannot_be_smuggled_into_policy_candidates
+        PASS [   0.004s] (123/136) codex-hepta-learning-ledger shadow_tests::shadow_bridge_does_not_weaken_independent_terminal_outcome_rules
+        PASS [   0.047s] (124/136) codex-hepta-learning-ledger signed_evidence::tests::distinct_keys_do_not_make_one_controller_independent
+        PASS [   0.048s] (125/136) codex-hepta-learning-ledger signed_evidence::tests::observer_and_evaluator_require_pairwise_independence
+        PASS [   0.037s] (126/136) codex-hepta-learning-ledger signed_evidence::tests::signed_evidence_binds_actual_bytes_and_credential_not_digest_claims
+        PASS [   0.027s] (127/136) codex-hepta-learning-ledger signed_evidence::tests::trust_epoch_revocation_scope_and_expiry_fail_closed
+        PASS [   0.026s] (128/136) codex-hepta-learning-ledger signed_evidence::tests::verified_evidence_current_check_preserves_original_window_and_scheduled_revocation
+        PASS [   0.072s] (129/136) codex-hepta-learning-ledger signed_evidence::tests::verified_evidence_current_check_reads_current_key_role_credential_controller_and_epoch
+        PASS [   0.048s] (130/136) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_bad_signature_generation_skips_and_epoch_rollback
+        PASS [   0.005s] (131/136) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_retroactive_effective_time
+        PASS [   0.005s] (132/136) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rejects_root_substitution_and_revocation
+        PASS [   0.025s] (133/136) codex-hepta-learning-ledger trust_distribution::tests::trust_distribution_rotation_is_monotonic_and_content_addressed
+        PASS [   0.005s] (134/136) codex-hepta-learning-ledger witness::tests::positioned_empty_file_initializes_a_recoverable_witness
+        PASS [   0.005s] (135/136) codex-hepta-learning-ledger witness::tests::witness_advances_monotonically_and_recovers_exact_frontier
+        PASS [   0.004s] (136/136) codex-hepta-learning-ledger witness::tests::witness_rejects_skips_and_binding_mismatch
+────────────
+     Summary [  13.334s] 136 tests run: 136 passed, 1 skipped
