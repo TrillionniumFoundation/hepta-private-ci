@@ -1,5 +1,62 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-17 22:50 纽约：联合接口、真实自然特征实验与条件改进理论
+
+本节是本次最新状态；下方按时间保留的历史段落不回写。最新实际结论：encoder 初始化受控多模态 forward、以递归 NDU 优化动作／停止／预算，是一个可严格定义的研究与实现方向；当前仓库已经有可运行的算术、受限控制与真实图像特征链，但尚未得到四模态端到端训练的质量优势、共享神经参数全局最优或全部生产接线完成的证据。所有负结果和未知执行状态继续保留。
+
+### 全仓清点与实际开发进度
+
+固定 main 为 `8e49e8b6d8ce994d898e19e336b2aa9c6884374c`。全树 12,592 路径、239 Cargo 文件逐件解析、190 workspace 成员（52 Hepta）、3,483 声明依赖边和 1,534 Hepta Rust 路径已清点；模块审阅包含 55 件完整文件（608,824 B／13,194 行）与明确局部范围，不宣称 12,592 文件逐行语义审计。详见 [workspace audit](continuation_20261217/workspace_module_inventory_8e49/)；原始账本和可重复检查随 87041347 发布。
+
+已读链中存在实际 Rust SGD、NumPy Adam/MiniLM、PyTorch joint/GRU/SSM、ridge 与原生路径，不能把仓库统称为 fixture。现有 WorldModel 的均值与后继边际摘要符合风险中性语义；未找到已读消费者将其误接成非线性 NDU 的事实。生产 CellUpdatePort 普通构造与完整消费者接线仍有缺口。SOURCE_BINDINGS 的 cognitive.store 文字与 canonical true 不一致已作一行修复 c0b8feeb，未改变旗标、Rust 或 schema。
+
+### 理论：一般 NDU、编码状态与共同模型／策略改进
+
+[canonical bridge](continuation_20261217/)保留原一般递归 NDU 的 y/z 依赖。固定 eta 的 entropic 目标是一个可严格处理的子类，不能替代整个一般 BSDE driver。正 partition、价值和 BSDE 的噪声系数使用不同语义；非线性价值也不能只依赖平均收益及后继边际。
+
+[联合模型／策略改进](continuation_20261217/JOINT_MODEL_POLICY_IMPROVEMENT_ZH.md)已发布 95baa960。在共同历史空间、固定外部评价与费用、单调有限时域算子下，新模型残差为 T1 V0−V0；差值展开使用新 law 的访问分布和非负 secant 权重，并显式包含 terminal 漂移。仅在旧模型的 Q 上提高策略，不足以证明 encoder／generator 一起改变后变好。小 encoder 参数位移也不自动给出小转移分布误差。完整回滚或对真实新 kernel 的误差控制是部署条件。
+
+[跨文档审阅](continuation_20261217/CROSS_MODEL_THEORY_REVIEW_ZH.md)与精确来源索引已推 2436d003。共同信息状态、隐藏过去费用的指数权重、STOP 的随机完成 law、预算费用与训练评价标尺必须贯通。统一控制误差条件下的 2E+sum(tau) 后悔界，仍不等于共享 85 参数类能表达逐状态最优策略。
+
+### 递归梯度与联合经验原子：实际验收
+
+递归两阶段参考程序的原结果已推 c8df6972：5 组、28 个精确导数、64 历史、4 策略、12 logit 有限差分、5 扩展及 12 拒绝检查通过。正确伴随必须带 g_y 的递归传递；一般 y 依赖的 NDU 不能直接照搬固定 eta 目标的梯度。
+
+[等位移实际比较](global_ndu_20261216/recursive_two_stage/matched_step/results/mac_20261217_v1/)已推 049d1d0e。原相同学习率下，正确方向增益约 0.0000953081，遗漏方向约 0.0001402219，后者更大这一事实完整保留。按相同原概率 L2 位移比较，正确方向高出约 2.07648e−7，严格下界 2.28755e−8。另一个明确构造的共享一维参数类，正确方向提高而遗漏方向降低；它说明机制可能发生，不外推为当前自然模型普遍收益。
+
+[JointAtom 原实际结果](continuation_20261217/joint_observation_reference/results/mac_20261217_v1/)已推 8d5c6faf：原 10 件 65,639 B 与四源身份完整核验，权威 exit 0；3 组／9 backup／11 准确原因拒绝通过。child CPU 0.127834 秒、RSS 23,592,960 B，进程组已消失。接口保留原六字段观测及精确经验联合概率，验证同边际不同耦合导致非线性排序反转。它目前是研究参考接口，没有替代生产 Rust API，也未证明总体 kernel 误差或一般 BSDE 后端。
+
+### 真实图像特征实验：36 组已完成，收益有限
+
+原 desktop job `1a286f5a904-774e-3f92` 已权威 exit 0，无超时。36 计划、288 个生成行及 40 基线行；792 batch／6,336 sample NFE，1,083,095,433,216 MAC。原执行约 153.108 秒，CPU 121.981 秒，峰值 RSS 1,801,265,152 B。固定 8 图、3 噪声、两 posterior、matched/cyclic context 与 1/7/25 步；没有训练、像素生成或四模态输出。此三噪声不是独立图像样本。
+
+| matched posterior | 1 步 MSE | 7 步 MSE | 25 步 MSE | 7 步 raw cosine | 25 步 raw cosine |
+|---|---:|---:|---:|---:|---:|
+| mean latent | 7.534132 | 1.050456 | 0.972217 | 0.887361 | 0.887468 |
+| sampled latent | 7.494114 | 1.086307 | 1.008881 | 0.881295 | 0.881379 |
+
+标准化零基线 MSE=1.029228；一步明显较差。7→25 的 batch NFE 从 14 到 50，matched R1 均为 1；cosine 平均增益很小，第三噪声下两 posterior 均下降。cyclic 的原目标 R1 为 0、移动条件目标排名为 1。所有 seed 与负比较保留，未事后选指标复合分数或挑 seed。
+
+[接线语义审阅](real_backbone/muni_natural_features/NATURAL36_WIRING_SEMANTICS_AUDIT_ZH.md)已推 15d39e7b：未发现 raw CLIP／标准化／后验／CFG／反标准化的具体错位。MSE 在标准化空间，cosine 先逆 affine。mean posterior 仍有 decoder 噪声，不等于生成输出的条件均值。1／7／25 是各自从同一初噪声走到 u=1 的完整网格，不能当作同一在线轨迹前缀或直接作为 STOP action values。
+
+[原 JSON 分析与图](real_backbone/muni_natural_features/desktop_portability_20261217/posthoc_review/)已发布 ed2dafc0／674f68f2。原 11 件产物总 5,469,231 B；当前 5 件小原件已入 Git（a3c2531f），其余六件继续按原 version/SHA 分块取回。outputs.npz 已核连续前缀 1,572,840 B，不能当作完整 NPZ。另一次 readonly 数组核对的原 job 仍 launch_unknown，未以重放伪造成功。
+
+### 受限候选、原生 HIA 与格式
+
+固定 lambda500／85 参数候选的联合子树实际结果已推 2696b94c：16 提示、448 LP、896 extrema、22,176 leaves，无 RNG、训练或新增 CDF；normalized partition 区间 [0.9847339786,1.0016501993]，CE 改善区间 [−0.00235548463,0.02197678106] 仍跨零。accepted=false，理想 law 上尚无严格正收益，更不能替代实际 F64 sampler 误差证明。
+
+有理 HIA 173-op 的真实 830 native + 830 VM 验证已通过，完整 ZIP／ELF／原始 u64 协议证据推 e0bfba12。新 2,304 TT action-value native/VM consumer 的 run50206482207，截至 03:50 UTC 仍 queued；只触发一次，没有把排队写成执行通过或新增重复运行。
+
+实际仓库 `just fmt --base c48dc9df0021443679094df8d0fbedfa1fdf134e` 在代码 head674f68f2 执行 exit0，582 个变更路径逐件物化、匹配 Git，执行前后干净；证据推 87f41b3c。原 formatter 没有选中需格式化路径，不覆盖 research Python／Markdown／JSON 等不归它管理的内容；没有用这个结果代替 Python 静审和实际测试。
+
+### 云恢复与当前开放项
+
+Colab／Kaggle 优先路径实际检查过。当前部署的 research profile 子进程 RLIMIT_FSIZE=128 MiB，而本自然诊断的 MUNI／CLIP 权重约 1.315／0.933 GB，未找到可准入缓存／输入引用；没有修改 profile 或切换账号绕过。desktop 为已经准入的真实 CPU fallback。原部署源码与范围推 48e9f615。
+
+原 Colab request `ndu-generator-step-projection-20261216-attempt2` 的远端科学任务曾报告 terminal0/stopped，但计划 19 件 529,038,200 B 原件仍未完整恢复，18-cell 质量结果不验收。旧未知 collector 的正式后续启动 fence 现已确认，future_original_launch_fenced=true；历史仍 unknown，未重放旧身份。原回执与限制已推 2436d003，继续正常 inspect/collect 恢复。
+
+开放项是实际四模态 generation/terminal scorer/费用闭环、可部署共同状态与联合 law、真实 critic 误差及共享 learner 改进、候选严格正号和 F64 误差、TT新原生原件、原Colab及Natural数组原件完整恢复。上面的分项进展不相加成这些项目全部通过。未创建按小时续研任务；未把下载、排队或会话中断计成连续主动推导时长。
+
 ## 2026-12-17 19:20 纽约：控制推导已发布，输出容量与依赖失败分别修复
 
 [实现合同](continuation_20261217/NDU_OUTPUT_PORTFOLIO_IMPLEMENTATION_ZH.md)与[误差到后悔界](continuation_20261217/CONTROL_ERROR_CHAIN_ZH.md)已推d36fef2f。合同明确encoder控制充分状态、受控forward、STOP与随机decoder费用、一般递归NDU与固定eta指数子类、概率分布上的有界赔率优化、Merton局部二次解、训练梯度和HIA接口。完整history可作控制状态；隐藏过去费用需要保留指数权重与未来的相关性。baseline须与对应时刻score配对。
