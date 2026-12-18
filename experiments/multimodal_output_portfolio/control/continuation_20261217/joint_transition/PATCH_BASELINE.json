@@ -1,0 +1,16 @@
+{
+  "schema": "hepta.joint-transition-patch-baseline.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "research_ref": "refs/heads/research/ndu-controlled-generation-20261213",
+  "research_commit": "581d80327ae75eeaaa6fc7c5e738666303814c2e",
+  "fixed_main": "1c9bba2f4add855f5f47bde99d340bad3b7ab731",
+  "matching_files": [{"path": "codex-rs/hepta-bellman-operator/src/world_model.rs", "git_blob": "556313af114ccfcc3e1215f4da8cd20529f9ae24", "utf8_bytes": 17221, "main_and_research_bytes_equal": true, "sha256": "187d835b25e81fe9b14137d3320f624e2627074aa18a90606aa36d261976bcac"}, {"path": "codex-rs/hepta-bellman-operator/src/lib.rs", "git_blob": "84a4e816121e2534a000906ba3a2c56993284bf1", "utf8_bytes": 12153, "main_and_research_bytes_equal": true, "sha256": "4e692ca113c9afd0a320b96cccbd101d8502f9ca2d746dff7f7add9a5e6d5671"}, {"path": "codex-rs/hepta-bellman-operator/src/work_control.rs", "git_blob": "e5d070ea8162e98353961aa133636c5d965bbfdc", "utf8_bytes": 3472, "main_and_research_bytes_equal": true, "sha256": "d938c2796e21ec0e08718fdac97189cd2b97db255ab345b0689bf5748317288d"}, {"path": "codex-rs/hepta-bellman-operator/Cargo.toml", "git_blob": "5231fed894f15b6e5ba6255523709067ea656e3d", "utf8_bytes": 435, "main_and_research_bytes_equal": true, "sha256": "db68575b26afdda63239bde887d56830f2b46d74c93d4b7bdb567fe51efab352"}],
+  "applicable_agents": {"path": "AGENTS.md", "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a", "read": "full"},
+  "nested_agents_not_found": ["codex-rs/AGENTS.md", "codex-rs/hepta-bellman-operator/AGENTS.md", "codex-rs/hepta-bellman-operator/src/AGENTS.md"],
+  "new_paths_not_found": ["codex-rs/hepta-bellman-operator/src/joint_world_model.rs", "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs"],
+  "type_dependencies": [{"path": "codex-rs/hepta-types/src/identity.rs", "git_blob": "5dd1c69efc956909c17662932ce08daf973c178c", "read_scope": "lines 1-180; StableId bounded private representation, constructor and ordering"}, {"path": "codex-rs/hepta-types/src/fixed.rs", "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13", "read_scope": "full content; FixedQ32, ProbabilityQ32 raw representation"}],
+  "tool_path_probe": {"rustc": null, "cargo": null, "rustfmt": null, "just": null},
+  "rust_build_test_format_status": "not_run",
+  "github_actions_used": "read_only fetch/ref/file; no writes",
+  "h_calls": 0
+}

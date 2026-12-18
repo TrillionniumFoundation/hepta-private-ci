@@ -1,0 +1,525 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/lib.rs b/codex-rs/hepta-bellman-operator/src/lib.rs
+index 84a4e816121e2534a000906ba3a2c56993284bf1..2113de1ac60d38b3457833028fa2052dfc31d820 100644
+--- a/codex-rs/hepta-bellman-operator/src/lib.rs
++++ b/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -19,6 +19,7 @@
+ 
+ mod authenticated;
+ mod dataset_bound;
++mod joint_world_model;
+ mod owner_terminal;
+ pub use owner_terminal::FrozenTerminalCellV1;
+ pub use owner_terminal::TerminalCellError;
+@@ -49,6 +50,13 @@
+ pub use dataset_bound::fit_transition_model_verified_v2;
+ pub use dataset_bound::verify_tabular_operator_plan_v2;
+ pub use dataset_bound::verify_world_model_dataset_v2;
++pub use joint_world_model::JointSampleSourceV1;
++pub use joint_world_model::JointTransitionAtomV1;
++pub use joint_world_model::JointWorldModelPredictionV1;
++pub use joint_world_model::JointWorldModelV1;
++pub use joint_world_model::fit_joint_transition_model;
++pub use joint_world_model::fit_joint_transition_model_controlled_v1;
++pub use joint_world_model::predict_joint_transition;
+ pub use learned::LearnedOperatorError;
+ pub use learned::TabularOperatorArtifactV1;
+ pub use learned::TabularOperatorCellV1;
+diff --git a/codex-rs/hepta-bellman-operator/src/joint_world_model.rs b/codex-rs/hepta-bellman-operator/src/joint_world_model.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/joint_world_model.rs
+@@ -0,0 +1,287 @@
++//! Bounded empirical joint outcome/next-state law; no extrapolation or authority.
++//!
++//! Source rows have no innovation, duration or reset fields. This API does not
++//! invent them, authenticate their owners, or implement an NDU/entropic solver.
++
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::FixedQ32;
++use codex_hepta_types::ProbabilityQ32;
++use codex_hepta_types::StableId;
++
++use crate::WorkControlV1;
++use crate::WorldModelError;
++use crate::WorldModelSampleV1;
++use crate::push_id;
++use crate::world_model::MAX_COMPATIBILITY_SAMPLES;
++
++const MAX_JOINT_ATOMS: usize = 1_024;
++
++/// Exact source membership of one empirical atom, sorted by sample ID.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct JointSampleSourceV1 {
++    pub sample_id: StableId,
++    pub evidence_digest: Digest32,
++}
++
++/// Only rows with the same next state AND exact outcome are merged.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct JointTransitionAtomV1 {
++    pub next_state_id: StableId,
++    pub outcome: FixedQ32,
++    pub count: u32,
++    /// Largest-remainder Q32 approximation; exact mass is count/sample_count.
++    pub probability: ProbabilityQ32,
++    pub sources: Vec<JointSampleSourceV1>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++struct Estimate {
++    sample_count: u32,
++    atoms: Vec<JointTransitionAtomV1>,
++    digest: Digest32,
++}
++
++/// Immutable fitted model. Public predictions are detached inspection values.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct JointWorldModelV1 {
++    model_id: StableId,
++    dataset_digest: Digest32,
++    model_digest: Digest32,
++    estimates: BTreeMap<(StableId, StableId), Estimate>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct JointWorldModelPredictionV1 {
++    pub model_id: StableId,
++    pub dataset_digest: Digest32,
++    pub model_digest: Digest32,
++    pub state_id: StableId,
++    pub action_id: StableId,
++    pub sample_count: u32,
++    pub atoms: Vec<JointTransitionAtomV1>,
++    pub estimate_digest: Digest32,
++    pub synthetic: bool,
++    pub authority: AuthorityPosture,
++}
++
++type AtomSources = BTreeMap<(StableId, i64), Vec<JointSampleSourceV1>>;
++
++/// Fit at most 16,384 distinct source rows and 1,024 joint atoms per pair.
++/// Dataset/evidence digests preserve identity, not owner authentication.
++pub fn fit_joint_transition_model(
++    model_id: StableId,
++    dataset_digest: Digest32,
++    samples: Vec<WorldModelSampleV1>,
++) -> Result<JointWorldModelV1, WorldModelError> {
++    fit(model_id, dataset_digest, samples, /*control*/ None)
++}
++
++/// Same bounded fit with host deadline/cancellation and sample+group work units.
++pub fn fit_joint_transition_model_controlled_v1(
++    model_id: StableId,
++    dataset_digest: Digest32,
++    samples: Vec<WorldModelSampleV1>,
++    control: &WorkControlV1,
++) -> Result<JointWorldModelV1, WorldModelError> {
++    fit(model_id, dataset_digest, samples, Some(control))
++}
++
++fn fit(
++    model_id: StableId,
++    dataset_digest: Digest32,
++    mut samples: Vec<WorldModelSampleV1>,
++    control: Option<&WorkControlV1>,
++) -> Result<JointWorldModelV1, WorldModelError> {
++    checkpoint(control, /*completed*/ 0)?;
++    if dataset_digest.is_zero() {
++        return Err(WorldModelError::EmptyDigest("joint-world-model dataset"));
++    }
++    if samples.is_empty() {
++        return Err(WorldModelError::EmptyDataset);
++    }
++    if samples.len() > MAX_COMPATIBILITY_SAMPLES {
++        return Err(WorldModelError::SampleLimit);
++    }
++    samples.sort_by(|left, right| left.sample_id.cmp(&right.sample_id));
++    if let Some(pair) = samples
++        .windows(2)
++        .find(|pair| pair[0].sample_id == pair[1].sample_id)
++    {
++        return Err(WorldModelError::DuplicateSample(
++            pair[0].sample_id.to_string(),
++        ));
++    }
++    let sample_count = samples.len();
++    let mut seen_evidence = BTreeSet::new();
++    let mut groups: BTreeMap<(StableId, StableId), AtomSources> = BTreeMap::new();
++    for (index, sample) in samples.into_iter().enumerate() {
++        checkpoint(control, index + 1)?;
++        if sample.evidence_digest.is_zero() {
++            return Err(WorldModelError::EmptyDigest(
++                "joint-world-model sample evidence",
++            ));
++        }
++        if !seen_evidence.insert(sample.evidence_digest) {
++            return Err(WorldModelError::DuplicateEvidence);
++        }
++        if !(-FixedQ32::ONE.raw()..=FixedQ32::ONE.raw()).contains(&sample.outcome.raw()) {
++            return Err(WorldModelError::InvalidOutcome);
++        }
++        let group = groups
++            .entry((sample.state_id, sample.action_id))
++            .or_default();
++        group
++            .entry((sample.next_state_id, sample.outcome.raw()))
++            .or_default()
++            .push(JointSampleSourceV1 {
++                sample_id: sample.sample_id,
++                evidence_digest: sample.evidence_digest,
++            });
++        if group.len() > MAX_JOINT_ATOMS {
++            return Err(WorldModelError::BranchLimit);
++        }
++    }
++    let mut model_bytes = b"hepta.bellman-operator.joint-world-model.v1".to_vec();
++    push_id(&mut model_bytes, &model_id);
++    model_bytes.extend_from_slice(dataset_digest.as_array());
++    model_bytes.extend_from_slice(
++        &u32::try_from(groups.len())
++            .map_err(|_| WorldModelError::Arithmetic)?
++            .to_be_bytes(),
++    );
++    let mut estimates = BTreeMap::new();
++    for (index, ((state_id, action_id), sources)) in groups.into_iter().enumerate() {
++        checkpoint(control, sample_count + index + 1)?;
++        let total = u32::try_from(sources.values().map(Vec::len).sum::<usize>())
++            .map_err(|_| WorldModelError::Arithmetic)?;
++        let atoms = probabilities(total, sources)?;
++        let mut bytes = b"hepta.bellman-operator.joint-estimate.v1".to_vec();
++        push_id(&mut bytes, &state_id);
++        push_id(&mut bytes, &action_id);
++        bytes.extend_from_slice(&total.to_be_bytes());
++        bytes.extend_from_slice(
++            &u32::try_from(atoms.len())
++                .map_err(|_| WorldModelError::Arithmetic)?
++                .to_be_bytes(),
++        );
++        for atom in &atoms {
++            push_id(&mut bytes, &atom.next_state_id);
++            bytes.extend_from_slice(&atom.outcome.raw().to_be_bytes());
++            bytes.extend_from_slice(&atom.count.to_be_bytes());
++            bytes.extend_from_slice(&atom.probability.raw().to_be_bytes());
++            for source in &atom.sources {
++                push_id(&mut bytes, &source.sample_id);
++                bytes.extend_from_slice(source.evidence_digest.as_array());
++            }
++        }
++        let digest = Digest32::of_bytes(&bytes);
++        model_bytes.extend_from_slice(digest.as_array());
++        estimates.insert(
++            (state_id, action_id),
++            Estimate {
++                sample_count: total,
++                atoms,
++                digest,
++            },
++        );
++        checkpoint(control, sample_count + index + 1)?;
++    }
++    let model_digest = Digest32::of_bytes(&model_bytes);
++    checkpoint(control, sample_count + estimates.len())?;
++    Ok(JointWorldModelV1 {
++        model_id,
++        dataset_digest,
++        model_digest,
++        estimates,
++    })
++}
++
++/// Return the supported empirical joint law; unknown state/action pairs abstain.
++pub fn predict_joint_transition(
++    model: &JointWorldModelV1,
++    state_id: &StableId,
++    action_id: &StableId,
++) -> Result<JointWorldModelPredictionV1, WorldModelError> {
++    let estimate = model
++        .estimates
++        .get(&(state_id.clone(), action_id.clone()))
++        .ok_or(WorldModelError::UnsupportedStateAction)?;
++    Ok(JointWorldModelPredictionV1 {
++        model_id: model.model_id.clone(),
++        dataset_digest: model.dataset_digest,
++        model_digest: model.model_digest,
++        state_id: state_id.clone(),
++        action_id: action_id.clone(),
++        sample_count: estimate.sample_count,
++        atoms: estimate.atoms.clone(),
++        estimate_digest: estimate.digest,
++        synthetic: true,
++        authority: AuthorityPosture::DENY_ALL,
++    })
++}
++
++fn checkpoint(control: Option<&WorkControlV1>, completed: usize) -> Result<(), WorldModelError> {
++    if let Some(control) = control {
++        control.checkpoint(u64::try_from(completed).map_err(|_| WorldModelError::Arithmetic)?)?;
++    }
++    Ok(())
++}
++
++fn probabilities(
++    total: u32,
++    sources: AtomSources,
++) -> Result<Vec<JointTransitionAtomV1>, WorldModelError> {
++    let scale = ProbabilityQ32::ONE.raw();
++    let denominator = u64::from(total);
++    let mut atoms = Vec::with_capacity(sources.len());
++    let mut remainders = Vec::with_capacity(sources.len());
++    let mut assigned = 0_u64;
++    for ((next_state_id, outcome), sources) in sources {
++        let count = u32::try_from(sources.len()).map_err(|_| WorldModelError::Arithmetic)?;
++        let numerator = u64::from(count)
++            .checked_mul(scale)
++            .ok_or(WorldModelError::Arithmetic)?;
++        let base = numerator
++            .checked_div(denominator)
++            .ok_or(WorldModelError::Arithmetic)?;
++        assigned = assigned
++            .checked_add(base)
++            .ok_or(WorldModelError::Arithmetic)?;
++        remainders.push((atoms.len(), numerator % denominator));
++        atoms.push(JointTransitionAtomV1 {
++            next_state_id,
++            outcome: FixedQ32::from_raw(outcome),
++            count,
++            probability: ProbabilityQ32::from_raw(base).map_err(|_| WorldModelError::Arithmetic)?,
++            sources,
++        });
++    }
++    // BTreeMap iteration already orders (next_state_id, signed outcome).
++    remainders.sort_by(|left, right| right.1.cmp(&left.1).then_with(|| left.0.cmp(&right.0)));
++    let leftover = usize::try_from(scale.checked_sub(assigned).ok_or(WorldModelError::Arithmetic)?)
++        .map_err(|_| WorldModelError::Arithmetic)?;
++    if leftover > remainders.len() {
++        return Err(WorldModelError::Arithmetic);
++    }
++    for (index, _) in remainders.into_iter().take(leftover) {
++        let raw = atoms[index]
++            .probability
++            .raw()
++            .checked_add(1)
++            .ok_or(WorldModelError::Arithmetic)?;
++        atoms[index].probability =
++            ProbabilityQ32::from_raw(raw).map_err(|_| WorldModelError::Arithmetic)?;
++    }
++    if atoms.iter().map(|atom| atom.probability.raw()).sum::<u64>() != scale {
++        return Err(WorldModelError::Arithmetic);
++    }
++    Ok(atoms)
++}
++
++#[cfg(test)]
++#[path = "joint_world_model_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs b/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs
+@@ -0,0 +1,202 @@
++use super::*;
++
++fn id(value: &str) -> StableId {
++    StableId::new(value).expect("test id")
++}
++
++fn digest(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
++
++fn sample(name: &str, next: &str, outcome: i64) -> WorldModelSampleV1 {
++    WorldModelSampleV1 {
++        sample_id: id(name),
++        state_id: id("state"),
++        action_id: id("action"),
++        next_state_id: id(next),
++        outcome: FixedQ32::from_raw(outcome),
++        evidence_digest: digest(name),
++    }
++}
++
++#[test]
++fn pairing_survives_when_mean_and_next_state_marginals_are_identical() {
++    let half = FixedQ32::ONE.raw() / 2;
++    let rows = vec![sample("s1", "next-a", half), sample("s2", "next-b", -half)];
++    let mut crossed = rows.clone();
++    crossed[0].outcome = FixedQ32::from_raw(-half);
++    crossed[1].outcome = FixedQ32::from_raw(half);
++    let old = |rows| crate::fit_transition_model(id("model"), digest("dataset"), rows).unwrap();
++    let (old_a, old_b) = (old(rows.clone()), old(crossed.clone()));
++    assert_eq!(
++        (&old_a.estimates[0].mean_outcome, &old_a.estimates[0].branches),
++        (&old_b.estimates[0].mean_outcome, &old_b.estimates[0].branches)
++    );
++    let joint = |rows| {
++        let model = fit_joint_transition_model(id("model"), digest("dataset"), rows).unwrap();
++        predict_joint_transition(&model, &id("state"), &id("action")).unwrap()
++    };
++    let (a, b) = (joint(rows), joint(crossed));
++    let terminal_law = |row: &JointWorldModelPredictionV1| {
++        row.atoms
++            .iter()
++            .map(|atom| {
++                let continuation = if atom.next_state_id == id("next-a") {
++                    half
++                } else {
++                    -half
++                };
++                (atom.outcome.raw() + continuation, atom.count, atom.probability.raw())
++            })
++            .collect::<Vec<_>>()
++    };
++    let mass = ProbabilityQ32::ONE.raw() / 2;
++    assert_eq!(terminal_law(&a), vec![(2 * half, 1, mass), (-2 * half, 1, mass)]);
++    assert_eq!(terminal_law(&b), vec![(0, 1, mass), (0, 1, mass)]);
++    assert_ne!(a.model_digest, b.model_digest);
++    // For eta>0 these laws give -log(cosh(eta))/eta < 0 versus 0.
++}
++
++#[test]
++fn exact_duplicates_merge_with_sources_and_canonical_remainder_ties() {
++    let rows = vec![
++        sample("s6", "next-b", /*outcome*/ 0),
++        sample("s2", "next-a", /*outcome*/ -1),
++        sample("s4", "next-a", /*outcome*/ 1),
++        sample("s1", "next-a", /*outcome*/ -1),
++        sample("s5", "next-b", /*outcome*/ 0),
++        sample("s3", "next-a", /*outcome*/ 1),
++    ];
++    let fit_rows = |rows| fit_joint_transition_model(id("model"), digest("dataset"), rows).unwrap();
++    let model = fit_rows(rows.clone());
++    let mut reversed = rows.clone();
++    reversed.reverse();
++    let (control, _) =
++        WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 7).unwrap();
++    let controlled =
++        fit_joint_transition_model_controlled_v1(id("model"), digest("dataset"), reversed, &control)
++            .unwrap();
++    assert_eq!(model, controlled);
++    let row = predict_joint_transition(&model, &id("state"), &id("action")).unwrap();
++    let atom = |next: &str, outcome, names: [&str; 2], probability| JointTransitionAtomV1 {
++        next_state_id: id(next),
++        outcome: FixedQ32::from_raw(outcome),
++        count: 2,
++        probability: ProbabilityQ32::from_raw(probability).unwrap(),
++        sources: names
++            .into_iter()
++            .map(|name| JointSampleSourceV1 {
++                sample_id: id(name),
++                evidence_digest: digest(name),
++            })
++            .collect(),
++    };
++    assert_eq!(
++        row.atoms,
++        vec![
++            atom("next-a", /*outcome*/ -1, ["s1", "s2"], /*probability*/ 1_431_655_766),
++            atom("next-a", /*outcome*/ 1, ["s3", "s4"], /*probability*/ 1_431_655_765),
++            atom("next-b", /*outcome*/ 0, ["s5", "s6"], /*probability*/ 1_431_655_765),
++        ]
++    );
++    assert_eq!(row.sample_count, 6);
++    assert!(row.synthetic);
++    assert_eq!(row.authority, AuthorityPosture::DENY_ALL);
++    let mut relabelled = rows;
++    relabelled[0].evidence_digest = digest("new-evidence");
++    let changed =
++        predict_joint_transition(&fit_rows(relabelled), &id("state"), &id("action")).unwrap();
++    assert_ne!(row.estimate_digest, changed.estimate_digest);
++    assert_ne!(row.model_digest, changed.model_digest);
++}
++
++#[test]
++fn known_state_action_pairs_do_not_share_atoms_or_dataset_identity() {
++    let first = sample("s1", "next-a", /*outcome*/ 0);
++    let mut second = sample("s2", "next-b", /*outcome*/ 1);
++    second.action_id = id("other-action");
++    let mut third = sample("s3", "next-c", /*outcome*/ -1);
++    third.state_id = id("other-state");
++    let rows = vec![first, second, third];
++    let model = fit_joint_transition_model(id("model"), digest("dataset"), rows.clone()).unwrap();
++    for (state, action, next, outcome) in [
++        ("state", "action", "next-a", 0),
++        ("state", "other-action", "next-b", 1),
++        ("other-state", "action", "next-c", -1),
++    ] {
++        let row = predict_joint_transition(&model, &id(state), &id(action)).unwrap();
++        let law = row.atoms
++            .iter()
++            .map(|atom| {
++                (atom.next_state_id.clone(), atom.outcome.raw(), atom.count, atom.probability)
++            })
++            .collect::<Vec<_>>();
++        assert_eq!(
++            (row.sample_count, law),
++            (1, vec![(id(next), outcome, 1, ProbabilityQ32::ONE)])
++        );
++    }
++    let changed = fit_joint_transition_model(id("model"), digest("another-dataset"), rows).unwrap();
++    let before = predict_joint_transition(&model, &id("state"), &id("action")).unwrap();
++    let after = predict_joint_transition(&changed, &id("state"), &id("action")).unwrap();
++    assert_eq!(before.atoms, after.atoms);
++    assert_ne!(before.dataset_digest, after.dataset_digest);
++    assert_ne!(before.model_digest, after.model_digest);
++}
++
++#[test]
++fn unsupported_pairs_and_reused_evidence_are_not_new_observations() {
++    let first = sample("s1", "next-a", /*outcome*/ 0);
++    let fit_rows = |rows| fit_joint_transition_model(id("model"), digest("dataset"), rows);
++    let mut second = sample("s2", "next-a", /*outcome*/ 0);
++    second.action_id = id("another-action");
++    second.evidence_digest = first.evidence_digest;
++    assert_eq!(
++        fit_rows(vec![first.clone(), second]),
++        Err(WorldModelError::DuplicateEvidence)
++    );
++    assert_eq!(
++        fit_rows(vec![first.clone(), first.clone()]),
++        Err(WorldModelError::DuplicateSample("s1".into()))
++    );
++    let model = fit_rows(vec![first]).unwrap();
++    for (state, action) in [("unknown", "action"), ("state", "unknown")] {
++        assert_eq!(
++            predict_joint_transition(&model, &id(state), &id(action)),
++            Err(WorldModelError::UnsupportedStateAction)
++        );
++    }
++    let invalid = sample("invalid", "next-a", FixedQ32::ONE.raw() + 1);
++    assert_eq!(fit_rows(vec![invalid]), Err(WorldModelError::InvalidOutcome));
++}
++
++#[test]
++fn joint_support_cap_rejects_instead_of_coarsening_same_next_state() {
++    let rows = (0..=MAX_JOINT_ATOMS)
++        .map(|index| sample(&format!("s{index}"), "next-a", i64::try_from(index).unwrap()))
++        .collect();
++    assert_eq!(
++        fit_joint_transition_model(id("model"), digest("dataset"), rows),
++        Err(WorldModelError::BranchLimit)
++    );
++}
++
++#[test]
++fn controlled_fit_honors_cancellation_and_final_group_budget() {
++    let (control, cancel) =
++        WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 1).unwrap();
++    let rows = vec![sample("s1", "next-a", /*outcome*/ 0)];
++    assert_eq!(
++        fit_joint_transition_model_controlled_v1(
++            id("model"), digest("dataset"), rows.clone(), &control,
++        ),
++        Err(WorldModelError::WorkControl(
++            crate::WorkControlError::OperationBudgetExceeded
++        ))
++    );
++    cancel.cancel();
++    assert_eq!(
++        fit_joint_transition_model_controlled_v1(id("model"), digest("dataset"), rows, &control),
++        Err(WorldModelError::WorkControl(crate::WorkControlError::Cancelled))
++    );
++}
