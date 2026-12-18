@@ -1,0 +1,17 @@
+# 新8完整原件保全与运输事实
+
+唯一科学采集 job1a28948908e-774e-5650 succeeded/0：624 entered/completed batch NFE、4992 sample NFE、342532030464 decoder Linear MAC、无quality。127件完整原包 ORIGINAL_GENERATION_RESULTS.zip 保留所有原始成员，17,598,687 B，SHA256 81e7ed4d802a1199674d2740d5e68a70babcc5b152183cb8d2abec124734b680，Git blob56b4c1bfa1e2d4594b0e7904c78ef8cb514188fc。
+
+远端stdlib打包逐member CRC/size/SHA/bytes校验全部通过。普通单SSH固定版本binary_read取得原ZIP范围0–22；随后同工具同cap从原字节分段补取23–36。全部27个原范围返回和15个分段返回保留，含SSH失败。普通多文件读取对两个原JSON返回泛化失败，也保留原文；未改变read roots/route/权限绕过限制。分段只改变运输组织，原ZIP未改，不是科学重试。
+
+根全文审阅并冻结344b1ac05fdc4fd89a6696d73a42b130a6b2cfc0中的正常gh上传源/请求。唯一job1a28969cbdb-774e-57f1使用既有/usr/bin/gh默认配置对同repo git/blobs POST，实际succeeded/0，原API响应返回完全相同Git blob，stderr为0。未写ref、未安装/登录/切换账号/查token，也未运行模型或质量。根随后以66bcfd6934935649ec124ea6735363c81863d0d4发布唯一canonical路径和精确大小例外；该大原包没有在其他仓库路径重复存放。
+
+普通本地git fetch精确66bcfd和git show精确canonical path成功。完整17,598,687B已实际落地，整体SHA/Git相等。首次提取工具返回running session47063；调用包装器短暂把未出现exit_code当作异常，随后只轮询同一session取得exit0，没有再次派发提取命令。完整原始执行记录均保留。
+
+根审阅并授权的4d1bc03a019e6f71582bf934229eb45983ffd9b5纯字节核验器已一次实际通过：127member CRC/size/SHA、115原science manifest项、全部7源Git、旧POLICY原字节及上传请求体重构size/SHA全部相等。实际核验器自身Git/SHA写入完整report。create-only full_generation_v1/results已就绪。该核验不解释数组、不解析质量metrics、不导入producer/model、不执行策略；评价B由另一条冻结决策先行的链负责。
+
+实际HTTP请求体23,464,950B留在远端自有目录，SHA98efcff8cc771ea0b0010fddf7478a3be5976e44874885aa8279044280cf5152。没有把同一ZIP的base64请求体再存成第二个大仓库文件；完整冻结上传源码定义其精确compact JSON/base64字节，本地核验器已从canonical ZIP重构并验证该SHA。
+
+前两个本地只读归档核验器与隔离输入stager的文件写入器比准备字符串多一个末尾LF。实际执行文件现已逐字读回保全，LOCAL_AUDIT_ACTUAL_SOURCE_BYTES明确差异；主映射改为实际执行字节，另保留prepared副本。可执行语句、科学源、归档和数值均未改，未重跑科学计算。完整generation核验器在执行前即按精确4d1bc03a字节写入。
+
+原encoder v1仍有历史unknown费用，正式future fence不能将其置零或退款。本次完整采集624 NFE和后续反事实部署选路2/4/16的费用分开。COST_SCOPE_ZH另说明固定编码前置费为何不能从总预算消失；其1.16949%示例只是指定MAC口径的算术，不是质量或墙时结论。

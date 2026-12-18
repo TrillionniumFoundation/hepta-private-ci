@@ -57,3 +57,4 @@ output = json.dumps(report, indent=2, sort_keys=True, allow_nan=False) + "\n"
 with (ROOT / "POLICY_LOCAL_VERIFICATION.json").open("x") as handle:
     handle.write(output)
 print(output, end="")
+

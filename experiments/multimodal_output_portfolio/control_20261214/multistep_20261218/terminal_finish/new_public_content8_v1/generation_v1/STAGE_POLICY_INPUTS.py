@@ -56,3 +56,4 @@ out = json.dumps(report, indent=2, sort_keys=True) + "\n"
 with (ROOT / "POLICY_INPUT_STAGING.json").open("x") as handle:
     handle.write(out)
 print(out, end="")
+
