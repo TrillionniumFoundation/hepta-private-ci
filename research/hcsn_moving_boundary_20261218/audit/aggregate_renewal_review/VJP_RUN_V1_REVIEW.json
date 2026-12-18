@@ -1,0 +1,65 @@
+{
+  "summary_sha256": "ebcb7ecf3b61a94397c49e9cd115afb912650605cd24a17d8c62e3eab7e935d3",
+  "source_commit": "b36744266795e7a258275f5f9b17cca365d717a1",
+  "scientific_reexecution": false,
+  "comparison_count": 104,
+  "maximum_fd_error": 6.379137218459618e-10,
+  "raw_stencil_tables_and_maxima_consistent": true,
+  "source_count": 11,
+  "source_before_after_current_equal": true,
+  "stage_count": 61,
+  "stage_kinds": {
+    "output_reserved": 1,
+    "base_point": 2,
+    "finite_difference": 52,
+    "case_complete": 2,
+    "mixed_direction": 2,
+    "contracts_complete": 1,
+    "one_step_complete": 1
+  },
+  "case_metrics": [
+    {
+      "case": "hump_with_reset",
+      "forward_error": 2.220446049250313e-16,
+      "old_gradient_error": 1.7763568394002505e-15,
+      "torch_error": 0.0,
+      "release_check": {
+        "applicable": true,
+        "indices": [
+          3,
+          4
+        ],
+        "reset_gradients": [
+          0.0,
+          -1.9515317275683186
+        ],
+        "passed": true
+      }
+    },
+    {
+      "case": "flat_no_reset",
+      "forward_error": 5.551115123125783e-17,
+      "old_gradient_error": 6.661338147750939e-16,
+      "torch_error": 0.0,
+      "release_check": {
+        "applicable": false,
+        "passed": true
+      }
+    }
+  ],
+  "maximum_direction_error": 6.610146874308498e-10,
+  "recomputed_SGD_scalars_consistent": true,
+  "contract_count": 5,
+  "reported_contracts_all_passed": true,
+  "one_step": {
+    "target": 0.6740977933826227,
+    "before_count": 0.6984458045604436,
+    "after_count": 0.698438899232517,
+    "before_loss": 0.0002964128241576464,
+    "after_loss": 0.0002962447169978805,
+    "loss_reset_gradient": -0.012964616119142229,
+    "before_reset": 0.12,
+    "after_reset": 0.12001296461611914,
+    "passed": true
+  }
+}
