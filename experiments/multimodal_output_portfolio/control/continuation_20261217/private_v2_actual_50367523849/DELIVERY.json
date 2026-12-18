@@ -1,0 +1,174 @@
+{
+  "schema": "hepta.private-v2.actual-checkout-failure.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_root": "experiments/multimodal_output_portfolio/control/continuation_20261217/private_v2_actual_50367523849",
+  "local_directory": "/dev/shm/hepta-ndu-repo-audit-publication/private_v2_actual_50367523849",
+  "run_id": 50367523849,
+  "job_id": 155385454837,
+  "run_attempt": 1,
+  "event_sha": "b8ed08e6391c7ab893523d3fba9639a4af8be088",
+  "intended_product_source": "8c4bc467385f24206fce64d2c05f9e4b4758f16b",
+  "format_base": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+  "actual_conclusion": "failure at exact engineering checkout; fixed product checkout/tools/build/tests/fix/fmt skipped",
+  "observed_cause": "three action-internal Git fetch attempts failed to connect to github.com port 443; all exit128",
+  "scope": {
+    "scientific_trial": false,
+    "candidate_execution": false,
+    "ci_rerun": false,
+    "refs_mutated": false,
+    "normal_original_download_and_data_verification": true,
+    "gate_receipt_exists": false,
+    "JUnit_exists": false,
+    "product_pin_check_executed": false,
+    "source_or_formatter_patch_exists": false,
+    "postprocessed_content_tested": false
+  },
+  "reception": {
+    "artifact_id": 17262113424,
+    "zip": {
+      "bytes": 880,
+      "sha256": "fff07eda2dcb9f03980ceab149482be5cbe4c88045f5ad25affaf322b89be19d",
+      "git_blob": "162536d943c1968b8f60964f502ac2bdc892ddce"
+    },
+    "member_count": 3,
+    "uncompressed_bytes": 1067,
+    "all_crc_and_original_member_hashes_passed": true,
+    "reader_exit_code": 0,
+    "tool_wall_seconds": 0.467436519,
+    "raw_API_or_log_text_preserved": true
+  },
+  "static_same_event_rerun": {
+    "allowed_by_current_helper": false,
+    "actual_expression": "env.get(\"GITHUB_RUN_ATTEMPT\") == \"1\"",
+    "helper_git_blob": "4465495754912bb02e97d955691465f0600c58b6",
+    "source_line": 310,
+    "review_git_blob": "6e0777425257f9c886a1d48db1dbd585e5e0e6f2",
+    "no_rerun_performed": true,
+    "authority": "ROOT alone decides a separately reviewed new engineering execution; original attempt remains unchanged"
+  },
+  "files": [
+    {
+      "path": "original_artifact.zip",
+      "git_blob": "162536d943c1968b8f60964f502ac2bdc892ddce",
+      "bytes": 880,
+      "sha256": "fff07eda2dcb9f03980ceab149482be5cbe4c88045f5ad25affaf322b89be19d"
+    },
+    {
+      "path": "originals/workflow_context.json",
+      "git_blob": "70a66288e9e96f682124879e42984aef0c0b62f0",
+      "bytes": 208,
+      "sha256": "cb9731223f52242635ced7a6afcc82253390587d03f7db6dad15bf20a75870d7"
+    },
+    {
+      "path": "originals/workflow_metadata.sha256",
+      "git_blob": "dfff64efff9fee7a99bd56d8fb4b8f24ac35d807",
+      "bytes": 304,
+      "sha256": "5026f21a66d523e010420f10d23b9ce5f1e37ad09f412208291f5f85bdfdc061"
+    },
+    {
+      "path": "originals/workflow_steps.json",
+      "git_blob": "f4becfbeb715d20ebca5b5c1de45b73e37dded68",
+      "bytes": 555,
+      "sha256": "203154b5d5606bccd36eb8d3b68fdaebe6dcacda408c20ade8eb524baea709b3"
+    },
+    {
+      "path": "receive_originals.py",
+      "git_blob": "2aaf494cf3440ee117ebf40fd6e462c8119e8c57",
+      "bytes": 4826,
+      "sha256": "8b0b35fcd57e6d7a3b109c397f9c1db3fe0f822203063f42ad3079736ad79fe8"
+    },
+    {
+      "path": "workflow_job.log",
+      "git_blob": "ae4440c8b2fa8f6236a90e56d84393d15453ee15",
+      "bytes": 21166,
+      "sha256": "6bc36c9ab78de68d8471c1e689ee5f3049347b8457ce30b807ce6442385f7a37"
+    },
+    {
+      "path": "run.original.json",
+      "git_blob": "b1459294d884381df9b8fe579cbefe6605a2860c",
+      "bytes": 14978,
+      "sha256": "a611032f3947e799032fff58f34ca4536d3dff52d3ca30370d4ffd3688f00146"
+    },
+    {
+      "path": "jobs_tool.original.json",
+      "git_blob": "e51ee20997b6d8d35677b55028698bcf066d7691",
+      "bytes": 2357,
+      "sha256": "9871d4f9cdc2d815acaa3660dfd4a68bd641768c00667a4668bee76e6f95c1b9"
+    },
+    {
+      "path": "artifacts_tool.original.json",
+      "git_blob": "46fa343e2b4c061e8c2250e6dd109e3217ecdc14",
+      "bytes": 1110,
+      "sha256": "05fa1bb2fbad92070c3082736d9388c210ea2ce44c313b113a72d002439961e1"
+    },
+    {
+      "path": "ACTUAL_RECEPTION_INVOCATION.json",
+      "git_blob": "e1b006354bc5c66b300c379b892efe0ac3fdd707",
+      "bytes": 5764,
+      "sha256": "b293965a808b6fbe5d9d2c13c50151b24e708b65272bc83d9b3793c73262ccd2"
+    },
+    {
+      "path": "OPTIONAL_GENERIC_API_ERRORS.original.json",
+      "git_blob": "eed1219fa3a2a2f5a61b3a5de0013e73d85de9af",
+      "bytes": 985,
+      "sha256": "94751724dc0d2760fcd012b5aaf013a512895b46d3e1d79f022514da2d1d0bb5"
+    },
+    {
+      "path": "RECEPTION_VERIFICATION.json",
+      "git_blob": "cb8f59415f707c5e249fab2d1ca4b44606114442",
+      "bytes": 2688,
+      "sha256": "6d10caf2c5b76165bc36f8407d19df1f4ee75c1f0de9aa68df80b44c97665f7a"
+    },
+    {
+      "path": "ACTUAL_REVIEW_ZH.md",
+      "git_blob": "76f31b09c35d575d60968536183a2538fe162503",
+      "bytes": 3293,
+      "sha256": "e4bb4cf5edb005bef6921f675742f06b35e5f6af5b5b2379a77ede717c589753"
+    },
+    {
+      "path": "SAME_EVENT_ATTEMPT_STATIC_REVIEW_ZH.md",
+      "git_blob": "6e0777425257f9c886a1d48db1dbd585e5e0e6f2",
+      "bytes": 2742,
+      "sha256": "c2be30d7153acc455b841bb70491776bd627286636dfcbcf6920ee6a042d55fd"
+    },
+    {
+      "path": "frozen_workflow/run_terminal_table_update_ci.py",
+      "git_blob": "4465495754912bb02e97d955691465f0600c58b6",
+      "bytes": 30625,
+      "lines": 421,
+      "sha256": "5d8b8d4f040f6438005b1cc7d27d00989e6897a392b3e992e4b1dede3ca5fa33"
+    },
+    {
+      "path": "frozen_workflow/ndu-terminal-table-update-engineering-v2.yml",
+      "git_blob": "effe7f0f4e00f0afb3732b0f427280df1867e559",
+      "bytes": 4741,
+      "lines": 114,
+      "sha256": "55008e1f2e96c7497fcbdaea06e1fb52d7b8fcc9624b4660000c799c91a60be9"
+    },
+    {
+      "path": "frozen_workflow/RUN_ACTIONS.json",
+      "git_blob": "1c585622367e103bdf8d948a1ebd194a09355ae3",
+      "bytes": 21941,
+      "lines": 532,
+      "sha256": "4c351af752483ac7da9c0587e2d0801220ec79c690ed0308a99bf8e16915a5cc"
+    }
+  ],
+  "file_count": 17,
+  "total_payload_bytes": 119163,
+  "preservation": {
+    "all_texts_created_and_read_back_identically": true,
+    "binary_git_sha_independently_computed_from_received_bytes": true,
+    "original_zip_size_sha_crc_verified": true,
+    "original_api_errors_preserved_without_alternate_access": true,
+    "original_bom_u64_or_other_log_words_not_rewritten": true
+  },
+  "not_claimed": [
+    "Rust compilation",
+    "test count or test pass",
+    "format completion",
+    "network root cause beyond observed connection failure",
+    "global GitHub outage",
+    "same-event attempt 2 permitted by frozen helper",
+    "cancellation or rerun of any job"
+  ]
+}
