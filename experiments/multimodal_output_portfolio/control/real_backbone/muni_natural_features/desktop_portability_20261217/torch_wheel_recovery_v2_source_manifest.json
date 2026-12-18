@@ -1,0 +1,219 @@
+{
+  "schema": "muni-desktop-torch-recovery-v2-source-and-handoff-candidate",
+  "status": "candidate_pending_final_independent_review_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_repository_directory": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/desktop_portability_20261217/",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1",
+  "input_directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-followup-20261217-v1",
+  "files": [
+    {
+      "path": "recover_torch_wheel_v2.py",
+      "bytes": 14952,
+      "sha256": "888f975c0b93e58626f464e3a846b0cea3b0b308bf52052e2fa1fc553481aaa2",
+      "git_blob": "549529a8457ac296baaecc438c25b9aaeaa65454",
+      "lines": 264,
+      "stage": "create_only_new"
+    },
+    {
+      "path": "torch_wheel_transport_v2.py",
+      "bytes": 14002,
+      "sha256": "83e376c573c08d19960ce7b6ca761427a61b3e42c797e39bd8c81b3d9345ea90",
+      "git_blob": "bbd9fb89d10d372849c896f13f84fb7aaab67876",
+      "lines": 278,
+      "stage": "create_only_new"
+    },
+    {
+      "path": "dependency_resolution_v2.py",
+      "bytes": 15532,
+      "sha256": "d0fb2ec7261e45d44001ea489f9325ff6817ecf0fc0c83aca373daaac7011c86",
+      "git_blob": "0086a4bb065c086bf4679420c1ea50e81cf57249",
+      "lines": 259,
+      "stage": "create_only_new_later_phase"
+    },
+    {
+      "path": "dependency_install_v2.py",
+      "bytes": 10208,
+      "sha256": "5d93e6b91398df303077ad747eb5a37a1e6a5c87b77924ff5acfe280366faa92",
+      "git_blob": "d62315b13147fbf50a64c209bf0c1f656bcf6de2",
+      "lines": 172,
+      "stage": "create_only_new_later_phase"
+    },
+    {
+      "path": "verify_installed_dependencies.py",
+      "bytes": 4188,
+      "sha256": "e725591f643a262db65db15fd57b0653f13dbd1be142716cf3dc86e930d39104",
+      "git_blob": "5d7ca4866f073b20fa74d50dfa6b3f47a8ddbe85",
+      "lines": 82,
+      "stage": "verify_existing_or_create_only"
+    },
+    {
+      "path": "preparation_runtime.py",
+      "bytes": 8864,
+      "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c",
+      "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+      "lines": 198,
+      "stage": "verify_existing_do_not_replace"
+    },
+    {
+      "path": "TORCH_WHEEL_RECOVERY_V2_PROTOCOL_ZH.md",
+      "bytes": 8731,
+      "sha256": "ff13b97fa3cf11706549537a53ab4ce45f00cab6e21fd26dc0559ba79b09ecf6",
+      "git_blob": "3abd30e637d9fc9eeef20da1b5c841154ed57cbc",
+      "lines": 134,
+      "stage": "documentation"
+    },
+    {
+      "path": "v1_timeout_status.json",
+      "bytes": 732,
+      "sha256": "0f8efda74a12287561457b44c452b39dc7d3d3946c73202246aed1837a332a3d",
+      "git_blob": "a55754ae5a939570d598cc7cd2c3e749b3abd0c1",
+      "lines": 37,
+      "stage": "create_only_external_observation"
+    },
+    {
+      "path": "v1_partial_file_info.json",
+      "bytes": 547,
+      "sha256": "b1ae46f523bb11ad7929fa8d3bb07452509fe06e0198a7e06da8d5e117de5a16",
+      "git_blob": "a3ac3b4989cc97a940eeaeea4fc6c188449752ce",
+      "lines": 1,
+      "stage": "create_only_external_observation"
+    },
+    {
+      "path": "v1_original_launch.json",
+      "bytes": 1100,
+      "sha256": "960151e9c62f0b4bf8f013c0e99fd908fabd40c947b8d77e8a817986858b6264",
+      "git_blob": "d434241b317cbb4492d9b5d5edaccac7740160cd",
+      "lines": 35,
+      "stage": "create_only_external_observation"
+    }
+  ],
+  "source_bytes": 78856,
+  "immutable_failed_history": {
+    "dependency_plan": {
+      "job_id": "1a28643a517-774e-35d2",
+      "source_blob": "b43d9bd8025ad0aade2945ec7ceee7948d4cdf9f",
+      "runtime_blob": "5425a96daf1d83f4def0b57ba0f9e67cef726b2c",
+      "actual_exit_code": 4,
+      "final_receipt_bytes": 3479,
+      "final_receipt_sha256": "3079f23761b67bae0fc37cd74d19b62b6a8cab824686e93c3133135a1b6299b8"
+    },
+    "wheel_recovery_v1": {
+      "job_id": "1a286569b8f-774e-3715",
+      "source_blob": "d2d584bbc08b422a1a8cb294b003e64017c70734",
+      "actual_state": "timed_out",
+      "actual_exit_code": 124,
+      "terminal_at_unix_ms": 1797551985152,
+      "self_written_final_receipt_obtained": false,
+      "receipt_absence_proven": false,
+      "request_digest": "5cb1bdd4bb7ee18ae1af62e620667d5bb67f833e8a84f175dd864059d3ff4107",
+      "stopped_prefix": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/torch_wheel_recovery_v1/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl.partial",
+        "bytes": 140232704,
+        "sha256": "2721ddf3ca010325779111eaa78c625f05b44a654246a8448a75947d559ba7cd"
+      }
+    }
+  },
+  "original_cpu_lock": {
+    "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f",
+    "bytes": 2726,
+    "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c"
+  },
+  "complete_wheel": {
+    "name": "torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "bytes": 196253677,
+    "sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f",
+    "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "remaining_bytes": 56020973
+  },
+  "recovery_launch": {
+    "proposed_key": "ndu-natural36-desktop-torch-wheel-recovery-20261217-v2",
+    "host": "desktop",
+    "command": [
+      "/usr/bin/python3",
+      "-I",
+      "-B",
+      "-u",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-followup-20261217-v1/recover_torch_wheel_v2.py"
+    ],
+    "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/torch_wheel_recovery_v2",
+    "whole_parent_seconds": 1800,
+    "command_deadline_seconds_from_parent_start": 1740,
+    "publication_and_rehash_reserve_seconds": 60,
+    "cleanup_seconds": 2,
+    "normal_outer_seconds": 1830,
+    "memory_max_bytes": 536870912,
+    "cpu_percent": 100,
+    "nice": 15,
+    "affinity_count": 1,
+    "rlimit_as_modified": false,
+    "rlimit_fsize_modified": false,
+    "child_network_processes": 1,
+    "range_bytes": 2097152,
+    "read_block_bytes": 65536,
+    "ideal_successful_range_count": 27,
+    "max_logical_range_attempts": 30,
+    "max_transport_resumptions": 3,
+    "max_redirects_per_attempt": 5,
+    "max_socket_timeout_seconds": 30,
+    "automatic_new_job_retry": false,
+    "new_output_observed_cap_bytes": 268435456,
+    "preparation_observed_cap_bytes": 4294967296,
+    "require_root_observed_terminal_exit_zero_and_final_receipt": true
+  },
+  "subsequent_phases": [
+    {
+      "name": "v2_resolution",
+      "proposed_key": "ndu-natural36-desktop-dependency-resolution-20261217-v2",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-u",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-followup-20261217-v1/dependency_resolution_v2.py",
+        "--wheel-receipt-sha256",
+        "<actual_final_successful_v2_parent_receipt_sha256>"
+      ],
+      "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_resolution_v2",
+      "inner_seconds": 1200,
+      "outer_seconds": 1230,
+      "memory_max_bytes": 1073741824,
+      "cpu_percent": 100,
+      "nice": 15,
+      "creates_venv": false,
+      "redownloads_torch": false
+    },
+    {
+      "name": "v2_installation",
+      "proposed_key": "ndu-natural36-desktop-dependency-install-20261217-v2",
+      "command": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-u",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-followup-20261217-v1/dependency_install_v2.py",
+        "--resolution-receipt-sha256",
+        "<actual_final_successful_v2_resolution_receipt_sha256>"
+      ],
+      "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v2",
+      "inner_seconds": 600,
+      "outer_seconds": 630,
+      "memory_max_bytes": 4294967296,
+      "cpu_percent": 100,
+      "nice": 15,
+      "actual_import_child_seconds": 120
+    }
+  ],
+  "future_config_dependency_receipt": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v2/receipt.json",
+  "scientific_source_changes": 0,
+  "scientific_cohort_changes": 0,
+  "scientific_budget_changes": 0,
+  "author_activity": {
+    "javascript_text_and_hash_only": true,
+    "ast": false,
+    "imports": false,
+    "downloads": false,
+    "pip": false,
+    "h_calls": false,
+    "refs_updated": false
+  }
+}
