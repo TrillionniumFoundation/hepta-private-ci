@@ -99,8 +99,11 @@ async fn insert_state_db_thread(
         .mark_backfill_complete(/*last_watermark*/ None)
         .await
         .expect("backfill should be complete");
-    let created_at =
-        codex_utils_time::Timestamp::from_ymd_hms(2025, 1, 3, 12, 0, 0).expect("valid datetime");
+    let created_at = codex_utils_time::Timestamp::from_ymd_hms(
+        /*year*/ 2025, /*month*/ 1, /*day*/ 3, /*hour*/ 12, /*minute*/ 0,
+        /*second*/ 0,
+    )
+    .expect("valid datetime");
     let mut builder = codex_state::ThreadMetadataBuilder::new(
         thread_id,
         rollout_path.to_path_buf(),

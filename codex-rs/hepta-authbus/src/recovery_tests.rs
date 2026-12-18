@@ -57,7 +57,7 @@ async fn advanced_external_checkpoint_rejects_real_old_database_restore() {
     store
         .create_policy(
             policy(Digest32::of_bytes(b"restore-scope")),
-            sample(1, 2_000),
+            sample(/*revision*/ 1, /*wall_time_ms*/ 2_000),
         )
         .await
         .unwrap();
@@ -104,7 +104,10 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
         .await
         .unwrap();
     let created = store
-        .create_policy(policy(scope), sample(1, 2_000))
+        .create_policy(
+            policy(scope),
+            sample(/*revision*/ 1, /*wall_time_ms*/ 2_000),
+        )
         .await
         .unwrap();
     let decision = store
@@ -113,7 +116,7 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
             &created.action,
             scope,
             created.revision,
-            sample(2, 2_100),
+            sample(/*revision*/ 2, /*wall_time_ms*/ 2_100),
         )
         .await
         .unwrap();
@@ -127,7 +130,7 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
                 period_id: id("period:recovery"),
                 limit: 2,
             },
-            sample(3, 2_200),
+            sample(/*revision*/ 3, /*wall_time_ms*/ 2_200),
         )
         .await
         .unwrap();
@@ -142,7 +145,7 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
                 expected_quota_revision: quota.revision,
                 expires_at_ms: 10_000,
             },
-            sample(4, 2_300),
+            sample(/*revision*/ 4, /*wall_time_ms*/ 2_300),
         )
         .await
         .unwrap();
@@ -151,18 +154,24 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
             &first.reservation_id,
             first.revision,
             first.effect_digest,
-            sample(5, 2_400),
+            sample(/*revision*/ 5, /*wall_time_ms*/ 2_400),
         )
         .await
         .unwrap();
-    let before_expiry = store.operational_snapshot(9_999).await.unwrap();
+    let before_expiry = store
+        .operational_snapshot(/*expiry_cutoff_ms*/ 9_999)
+        .await
+        .unwrap();
     assert_eq!(before_expiry.checkpoint, initial_checkpoint);
     assert!(before_expiry.checkpoint_dirty);
     assert_ne!(before_expiry.frontier_digest, initial_checkpoint.digest);
     assert_eq!(before_expiry.active_reservations, 1);
     assert_eq!(before_expiry.expired_active_reservations, 0);
     assert_eq!(before_expiry.oldest_expired_at_ms, None);
-    let at_expiry = store.operational_snapshot(10_000).await.unwrap();
+    let at_expiry = store
+        .operational_snapshot(/*expiry_cutoff_ms*/ 10_000)
+        .await
+        .unwrap();
     assert_eq!(at_expiry.expired_active_reservations, 1);
     assert_eq!(at_expiry.oldest_expired_at_ms, Some(10_000));
     drop(store);
@@ -171,7 +180,7 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
     assert!(reopened.recovery_required().await.unwrap());
     assert!(
         reopened
-            .operational_snapshot(10_000)
+            .operational_snapshot(/*expiry_cutoff_ms*/ 10_000)
             .await
             .unwrap()
             .recovery_required
@@ -188,14 +197,22 @@ async fn restart_fences_new_reservations_until_dispatch_attempts_become_indeterm
                     expected_quota_revision: 2,
                     expires_at_ms: 10_000,
                 },
-                sample(6, 2_500),
+                sample(/*revision*/ 6, /*wall_time_ms*/ 2_500),
             )
             .await,
         Err(AuthBusAuthorityError::RecoveryRequired)
     ));
-    assert!(reopened.reconcile_after_restart(256).await.unwrap());
+    assert!(
+        reopened
+            .reconcile_after_restart(/*limit*/ 256)
+            .await
+            .unwrap()
+    );
     assert!(!reopened.recovery_required().await.unwrap());
-    let recovered_snapshot = reopened.operational_snapshot(10_000).await.unwrap();
+    let recovered_snapshot = reopened
+        .operational_snapshot(/*expiry_cutoff_ms*/ 10_000)
+        .await
+        .unwrap();
     assert_eq!(recovered_snapshot.checkpoint, initial_checkpoint);
     assert_eq!(recovered_snapshot.active_reservations, 1);
     assert_eq!(recovered_snapshot.indeterminate_reservations, 1);

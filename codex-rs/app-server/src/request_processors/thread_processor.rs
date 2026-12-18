@@ -7,6 +7,7 @@ use super::thread_input::ensure_direct_input_allowed;
 use super::*;
 use crate::error_code::method_not_found;
 use codex_app_server_protocol::SelectedCapabilityRoot;
+use codex_app_server_protocol::ThreadHistoryBuilder;
 use codex_app_server_protocol::ThreadRevertParams;
 use codex_app_server_protocol::ThreadRevertResponse;
 use codex_app_server_protocol::ThreadRevertedNotification;
@@ -4412,6 +4413,15 @@ impl ThreadRequestProcessor {
         let InitialHistory::Resumed(resumed_history) = thread_history else {
             return (None, None);
         };
+        // Only a canonical recoverable tail needs its frozen runtime roots.
+        // Completed or otherwise ineligible history must use current config;
+        // an eligible tail still does not override current permission profiles
+        // or Core's exact-context validation and durable revocation.
+        let mut history_builder = ThreadHistoryBuilder::new();
+        for item in resumed_history.history.iter() {
+            history_builder.handle_rollout_item(item);
+        }
+        let has_recovery_candidate = history_builder.recovery_candidate().is_some();
         let mut persisted_runtime_environment = None;
         if let Some(persisted_settings) = latest_persisted_resume_settings(&resumed_history.history)
         {
@@ -4423,7 +4433,8 @@ impl ThreadRequestProcessor {
                 .is_some_and(|overrides| overrides.contains_key("workspace_roots"));
             let has_explicit_permissions =
                 has_permission_override(request_overrides.as_ref(), typesafe_overrides);
-            if typesafe_overrides.workspace_roots.is_none()
+            if has_recovery_candidate
+                && typesafe_overrides.workspace_roots.is_none()
                 && !has_raw_workspace_roots_override
                 && !has_explicit_permissions
             {
@@ -5785,7 +5796,7 @@ fn thread_backwards_cursor_for_sort_key(
         SortDirection::Asc => timestamp.checked_add(TimeDuration::milliseconds(1))?,
         SortDirection::Desc => timestamp.checked_sub(TimeDuration::milliseconds(1))?,
     };
-    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, true))
+    Some(timestamp.to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true))
 }
 
 struct ThreadTurnsPage {
@@ -6339,12 +6350,12 @@ fn summary_from_stored_thread(
         timestamp: Some(
             thread
                 .created_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         updated_at: Some(
             thread
                 .updated_at
-                .to_rfc3339_opts(SecondsFormat::Millis, true),
+                .to_rfc3339_opts(SecondsFormat::Millis, /*use_z*/ true),
         ),
         model_provider: if thread.model_provider.is_empty() {
             fallback_provider.to_string()
@@ -6415,10 +6426,10 @@ fn summary_from_thread_metadata(metadata: &ThreadMetadata) -> ConversationSummar
         metadata.preview.clone(),
         metadata
             .created_at
-            .to_rfc3339_opts(SecondsFormat::Secs, true),
+            .to_rfc3339_opts(SecondsFormat::Secs, /*use_z*/ true),
         metadata
             .updated_at
-            .to_rfc3339_opts(SecondsFormat::Secs, true),
+            .to_rfc3339_opts(SecondsFormat::Secs, /*use_z*/ true),
         metadata.model_provider.clone(),
         metadata.cwd.clone(),
         metadata.cli_version.clone(),

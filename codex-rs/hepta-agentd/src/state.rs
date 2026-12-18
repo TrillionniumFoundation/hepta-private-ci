@@ -27,10 +27,30 @@ use crate::EventBuffer;
 use crate::RunReceipt;
 use crate::RuntimeComposition;
 
+#[path = "notes_objective_state.rs"]
+mod notes_objective;
+pub use notes_objective::AgentdNotesObjectiveConfig;
+
+#[path = "notes_organ_state.rs"]
+mod notes_organ;
+
 #[path = "state_control.rs"]
 mod control;
+#[path = "state_current_objective.rs"]
+mod current_objective;
+pub(crate) use current_objective::CurrentObjectiveReadV1;
 
 pub(crate) struct AgentdState {
+    #[cfg(target_os = "linux")]
+    pub(crate) notes_organ_root: std::sync::OnceLock<Arc<crate::AgentdRootAuthoritySession>>,
+    pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
+    pub(crate) native_memory_factory: std::sync::OnceLock<
+        Arc<crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle>,
+    >,
+    pub(crate) native_memory_cell: std::sync::OnceLock<Arc<crate::AgentdNativeMemoryCell>>,
+    #[cfg(unix)]
+    pub(crate) dev_native_record_host:
+        std::sync::OnceLock<Arc<crate::dev_native_record_host::DevNativeRecordHostV1>>,
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
@@ -69,10 +89,12 @@ struct RuntimeState {
     current_generation: u64,
     lifecycle: AgentLifecycle,
     app_server_ready: bool,
+    notes_organ_ready: bool,
     critical_stores_ready: bool,
     revocation_ready: bool,
     required_ports_ready: bool,
     admission_open: bool,
+    drain_requested: bool,
     fenced: bool,
 }
 
@@ -191,6 +213,13 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            #[cfg(target_os = "linux")]
+            notes_organ_root: std::sync::OnceLock::new(),
+            notes_objective: std::sync::OnceLock::new(),
+            native_memory_factory: std::sync::OnceLock::new(),
+            native_memory_cell: std::sync::OnceLock::new(),
+            #[cfg(unix)]
+            dev_native_record_host: std::sync::OnceLock::new(),
             context_plans: crate::cognitive_context::ContextPlanningHostV1::default(),
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
@@ -210,10 +239,12 @@ impl AgentdState {
                 current_generation: identity.spawn_generation,
                 lifecycle: AgentLifecycle::Starting,
                 app_server_ready: false,
+                notes_organ_ready: false,
                 critical_stores_ready: false,
                 revocation_ready: false,
                 required_ports_ready: false,
                 admission_open: false,
+                drain_requested: false,
                 fenced: false,
             }),
             identity,
@@ -434,10 +465,13 @@ impl AgentdState {
                 AgentLifecycle::Draining | AgentLifecycle::Stopped | AgentLifecycle::Failed
             ) {
                 runtime.app_server_ready = false;
+                runtime.notes_organ_ready = false;
                 runtime.required_ports_ready = false;
+                runtime.drain_requested = true;
             }
             if runtime.lifecycle == AgentLifecycle::Running
-                && runtime.app_server_ready
+                && (runtime.app_server_ready || runtime.notes_organ_ready)
+                && !runtime.drain_requested
                 && runtime.critical_stores_ready
                 && runtime.revocation_ready
                 && runtime.required_ports_ready
@@ -453,6 +487,12 @@ impl AgentdState {
                     generation: record.lifecycle.generation,
                 });
             if runtime.lifecycle == AgentLifecycle::Draining {
+                if let Some(factory) = self.native_memory_factory.get() {
+                    factory.begin_drain();
+                }
+                if let Some(cell) = self.native_memory_cell.get() {
+                    cell.lifecycle.begin_drain();
+                }
                 self.runs
                     .lock()
                     .map_err(poisoned_state)?
@@ -501,6 +541,9 @@ impl AgentdState {
 
     pub(crate) fn mark_app_server_ready(&self) -> Result<(), AgentdError> {
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        if runtime.drain_requested {
+            return Ok(());
+        }
         if !runtime.app_server_ready {
             runtime.app_server_ready = true;
             runtime.required_ports_ready = true;
@@ -520,8 +563,16 @@ impl AgentdState {
     }
 
     pub(crate) fn mark_draining(&self) -> Result<(), AgentdError> {
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_drain();
+        }
+        if let Some(cell) = self.native_memory_cell.get() {
+            cell.lifecycle.begin_drain();
+        }
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
+        runtime.drain_requested = true;
         runtime.app_server_ready = false;
+        runtime.notes_organ_ready = false;
         runtime.required_ports_ready = false;
         runtime.admission_open = false;
         self.app_server_drain.request_drain();
@@ -582,15 +633,27 @@ impl AgentdState {
                 && !runtime.fenced
                 && self.app_server_drain.drained()
                 && running_turns == 0
-                && automation_blockers == 0,
+                && automation_blockers == 0
+                && self
+                    .native_memory_factory
+                    .get()
+                    .is_none_or(|factory| factory.is_drained())
+                && self
+                    .native_memory_cell
+                    .get()
+                    .is_none_or(|cell| cell.lifecycle.is_drained()),
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })
     }
 
     pub(crate) fn mark_fenced(&self) {
+        if let Some(factory) = self.native_memory_factory.get() {
+            factory.begin_shutdown();
+        }
         if let Ok(mut runtime) = self.runtime.lock() {
             runtime.app_server_ready = false;
+            runtime.notes_organ_ready = false;
             runtime.required_ports_ready = false;
             runtime.admission_open = false;
             runtime.fenced = true;
@@ -813,7 +876,7 @@ impl AgentdState {
     }
 
     fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
-        crate::authbus_ingress::require_ready(self)?;
+        crate::authbus_ingress::require_objective_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self
             .runtime
@@ -930,3 +993,11 @@ fn poisoned_state<T>(_error: std::sync::PoisonError<T>) -> AgentdError {
 #[cfg(test)]
 #[path = "state_isolation_tests.rs"]
 mod isolation_tests;
+
+#[cfg(test)]
+#[path = "state_native_memory_drain_tests.rs"]
+mod native_memory_drain_tests;
+
+#[cfg(all(test, unix))]
+#[path = "objective_runtime_current_tests.rs"]
+pub(crate) mod objective_current_tests;

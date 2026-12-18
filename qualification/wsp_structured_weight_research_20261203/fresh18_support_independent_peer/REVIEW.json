@@ -1,0 +1,87 @@
+{
+  "schema": "hepta-fresh18-support-independent-static-peer-v1",
+  "reviewer": "/root/wsp_literature",
+  "reviewed_at_utc": "2026-12-03 07:47:43 UTC",
+  "status": "PASS_CONDITIONAL_MATHEMATICAL_AND_SOURCE_REVIEW",
+  "reviewed_theorem": {
+    "bytes": 18332,
+    "sha256": "683f0a88d88e88cba9d641a65318e5dfc904433cf77b17272ade5204edfc6456"
+  },
+  "reviewed_source_binding_sha256": "bae4d71401c74db758c6b4eb5de5da447770c663e7ca2015872594dc122dfe62",
+  "binding_files_rehashed": 26,
+  "all_declared_bytes_and_sha256_match": true,
+  "work_scope": {
+    "new_entropy": 0,
+    "sampler_calls": 0,
+    "new_graphs": 0,
+    "NN_or_head_forward_calls": 0,
+    "DP_calls": 0,
+    "optimizer_calls": 0,
+    "matrix_or_interval_recalculations": 0,
+    "scientific_modules_imported_or_executed": 0,
+    "constant_verifier_executed": false,
+    "work_done": "Full theorem read, relevant source closure and full native coefficient/constant tables read, independent mathematical derivation checks, file identity hashing only. This is not an executed all-support numerical certificate."
+  },
+  "findings": [
+    {
+      "topic": "Sampling support and state recursion",
+      "status": "PASS",
+      "detail": "public_world uses the declared finite supports. joint_task.successor advances each continuation exactly one tick; only READ decrements budget, broken can only arise from a READ completion failure, and a repair requires broken. At most six physical transitions and three READs imply at most three repairs and three observations. Delay-two pending steps are not omitted; the previously established unfolded-tree bound is a separate input. No completion or proof is inferred from the old 128 observed worlds."
+    },
+    {
+      "topic": "Actual probability arithmetic closure",
+      "status": "PASS_WITH_EXPLICIT_PROFILE_PRECONDITION",
+      "detail": "own_context selects and transforms the stated functions. checked_mm returns the explicit ref, while matmul is an audit. OwnTableLaw.emission, Oracle mass/future mass, outcomes and renewal represent use nonnegative dots of inner dimension 2 or 33. The 2x2 ref is einsum(optimize=False); the proposed total function must bind its exact reduction or replace it with an explicitly declared reference arithmetic definition before entropy. A NumPy version/API name alone does not prove that definition on all inputs. Signed neural dots are not part of this closure."
+    },
+    {
+      "topic": "Stored-table and confusion premises",
+      "status": "PASS_AS_PRIOR_CERTIFICATE_REUSE",
+      "detail": "The fixed 12-table result and its full source/model bindings match their pins. The theorem uses stored F64 positivity and row-defect bounds, not an exact-stochastic fiction or renormalized matrix. Its Tmin>2^-26, row defect<2^-43 and symmetric confusion premise agree with the retained prior receipt records. This review did not rerun the matrix certificate."
+    },
+    {
+      "topic": "Emission, mass and denominator proof",
+      "status": "PASS",
+      "detail": "The coarse c/e bounds and r<=19/20 give emission endpoints 1293/20480 and 19187/20480, each with 13/20480 slack relative to 1/16 and 15/16. gamma132<k=2^-45; d=4k, b=8k, E=64k. Multiplication by T changes total mass by at most factors (1+-k)(1+-d); normalization resets it to (1-u)/(1+k)..(1+u)/(1-k). The six-step bound fits E because 2k+6b=50k and higher-order terms are negligible with a strict rational margin. The bootstrap is sound: initial nonzero masses are 1/2, propagation gives each coordinate>2^-27, a due observation has D in (1/32,1), normalization gives each coordinate>2^-32, and all later nonzero T products exceed 2^-58. No invalid uniform relative bound is being applied to subnormal probabilities."
+    },
+    {
+      "topic": "Posterior, graph mass, fees and X85",
+      "status": "PASS",
+      "detail": "The fixed coordinate array has 16 positive and 17 nonpositive entries. At deadline six, both class masses exceed 2^-28; with E and final sum rounding, the posterior stays strictly between zero and one, with the stated weaker 2^-29 endpoint margin. Emission row masses, the predictive dot and the missing/success branch arithmetic fit the stated 2^-38 and 2^-37 mass defects and the original normalization tolerances. Source charges are nondecreasing: at most three READ costs, three REPAIR costs and six latency increments give a loose total below 1.125; a single maximal READ-plus-latency increment is about .24, with ample margin below .25 after the finite F64 operations. legacy_public_features confirms charges are retained and all 43 public fields, mass and forecast bank obey |X|<=2. These claims remain conditional on the explicit arithmetic premise, not arbitrary BLAS behavior."
+    },
+    {
+      "topic": "Policy-value range without unit mass",
+      "status": "PASS",
+      "detail": "Backward induction on remaining depth h gives -m0^h(1+h/4)<=V<=m0^h for nonnegative outgoing mass<=m0=1+1e-10. Hence the common-world policy span is at most 3.5*m0^6<4. This directly justifies paired differences in [-4,4] and interactions in [-8,8]. Merely knowing an individual |V|<4 would not justify the same paired bound; the theorem correctly uses the stronger common-world span argument."
+    },
+    {
+      "topic": "Native tanh finite extension",
+      "status": "PASS_FOR_FINITE_PRIMITIVE_NOT_ACCURACY",
+      "detail": "The admitted network word bound, 85 terms and |X|<=2 give |z|<2^21. The actual bit-mask/clamp interval mapping and centers yield |y|<=4 on intervals 0..14. The complete 18x16 coefficient table has all Horner coefficients below 2^27 in magnitude. Sixteen fixed steps fit the generous M->8M bound, including harmless underflow. Saturation column 15 has rows 2..17 zero and row 1 equal to one, so it returns finite signed one even for large finite z. The sign-bit OR cannot increase magnitude or make a finite result nonfinite. This is a finite total primitive proof; it does not establish |H|<=1, correct tanh, monotonicity or cross-backend parity."
+    },
+    {
+      "topic": "Native clipped exp finite extension",
+      "status": "PASS_FOR_DECLARED_LITERAL_ARITHMETIC",
+      "detail": "The exact 53x53-bit integer product/floor handles negative and tiny inputs without invalid shifts. The stated L/C literal inequalities bound q, the normal scale exponent and r. R_MASK leaves |r|<2 unchanged. The positive polynomial coefficients and small residual imply positive bounded p16, p and t, so the final exp, one-plus-exp and reciprocal are normal/finite. Stored terminal scores then remain in [-1,1]. The full source and constant words were read; no new machine-checked constant proof, compiler/ISA qualification or correctly-rounded-exp claim is made."
+    },
+    {
+      "topic": "Observation gates and total estimand",
+      "status": "PASS_AS_NEW_PRE_ENTROPY_DESIGN_PREMISE",
+      "detail": "Existing evaluate_hidden explicitly rejects abs(H)>1. The finite extension proof therefore does not prove that existing function always returns successfully. A new protocol may define its total potential policy from the fixed finite primitive and retain H<=1, parity, integrity, budget and archival checks as observation admissions. It must establish that every admitted output equals that declared potential function. No existing gate may silently disappear, and an observation failure is not assigned a numerical zero or a replacement seed."
+    },
+    {
+      "topic": "Unconditional simultaneous coverage",
+      "status": "PASS",
+      "detail": "For total bounded fixed f, correct completed observations and ideal joint interval I, returning I only on any completion event C and the full parameter domain otherwise gives noncoverage=C intersect ideal-noncoverage. OS/resource success need not hold for every seed. This does not imply conditional coverage given C. The number of models, endpoints, n, source identity, input law, intervals and failure rule must be fixed before entropy. The old v2 remains n=null and population_inference_enabled=false."
+    }
+  ],
+  "required_before_new_fresh_execution": [
+    "Approve a new explicit total reference arithmetic/profile and policy estimand, with observation admissions separated in writing.",
+    "Bind the final 19-head source copies, all 18 fixed model identities and the shared trunk/B/graph semantics.",
+    "Qualify the batch interface on predeclared old graphs and demonstrate admitted output equality to the declared estimand.",
+    "Fix n, actual whole-job budgets and simultaneous interval/failure rules before drawing entropy.",
+    "Preserve every technical failure and return no nontrivial population conclusion for an incomplete batch."
+  ],
+  "automatic_population_CI_enabled_by_this_review": false,
+  "source_changes_requested": [],
+  "mathematical_blockers_found_in_stated_conditional_scope": []
+}

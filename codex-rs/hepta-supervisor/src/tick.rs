@@ -34,7 +34,6 @@ impl<D: ProcessDriver> Supervisor<D> {
         slot: &mut AgentSlot<D::Process>,
         now: Instant,
     ) -> Result<(), SupervisorError> {
-        let mut post_exit_fault = None;
         if let Some(mut runtime) = slot.runtime.take() {
             let outcome = match self.tick_runtime(agent_id, slot, &mut runtime, now) {
                 Ok(outcome) => outcome,
@@ -46,8 +45,10 @@ impl<D: ProcessDriver> Supervisor<D> {
             match outcome {
                 RuntimeTickOutcome::Keep => slot.runtime = Some(runtime),
                 RuntimeTickOutcome::Exited { restart_fault } => {
+                    // Keep the fault owned until it is actually reported, including
+                    // when a later release or companion operation fails.
+                    slot.observed_exit_restart_fault = restart_fault;
                     let _ = self.continue_release_change_after_exit(agent_id, slot, now)?;
-                    post_exit_fault = restart_fault;
                 }
             }
         }
@@ -76,7 +77,7 @@ impl<D: ProcessDriver> Supervisor<D> {
             slot.restart_pending = false;
         }
         self.tick_matrix_companion(agent_id, slot, now)?;
-        if let Some(error) = post_exit_fault {
+        if let Some(error) = slot.observed_exit_restart_fault.take() {
             return Err(error);
         }
         Ok(())

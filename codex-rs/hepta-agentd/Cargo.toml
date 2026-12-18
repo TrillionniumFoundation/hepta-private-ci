@@ -32,9 +32,20 @@ test = false
 name = "hepta-agentd-browser"
 path = "src/bin/hepta-agentd-browser.rs"
 test = false
+
+[[bin]]
+name = "hepta-dev-memory-owner"
+path = "src/bin/hepta-dev-memory-owner.rs"
+test = false
+
 [[example]]
 name = "h4_persistent_writer"
 path = "examples/h4_persistent_writer.rs"
+required-features = ["qualification-cognitive-write"]
+
+[[example]]
+name = "native_memory_daemon"
+path = "examples/native_memory_daemon.rs"
 required-features = ["qualification-cognitive-write"]
 
 [lints]
@@ -42,6 +53,7 @@ workspace = true
 
 [dependencies]
 anyhow = { workspace = true }
+arc-swap = { workspace = true }
 codex-app-server = { workspace = true }
 codex-app-server-client = { workspace = true }
 codex-app-server-protocol = { workspace = true }
@@ -70,6 +82,7 @@ codex-hepta-fleet = { workspace = true }
 codex-hepta-intelligence-eval = { path = "../hepta-intelligence-eval" }
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-neuron = { path = "../hepta-neuron" }
+codex-hepta-infer-core = { path = "../hepta-infer-core" }
 codex-hepta-objective = { path = "../hepta-objective" }
 codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-memory = { workspace = true }
@@ -95,6 +108,7 @@ tokio = { workspace = true, features = [
     "fs",
     "io-util",
     "macros",
+    "net",
     "rt-multi-thread",
     "signal",
     "sync",
@@ -103,8 +117,11 @@ tokio = { workspace = true, features = [
 tokio-util = { workspace = true }
 tracing = { workspace = true }
 
+[target.'cfg(target_os = "linux")'.dependencies]
+libc = { workspace = true }
+
 [target.'cfg(unix)'.dependencies]
-rustix = { workspace = true, features = ["fs"] }
+rustix = { workspace = true, features = ["fs", "process"] }
 
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }
@@ -114,13 +131,13 @@ winapi-util = { workspace = true }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger", features = ["qualification-legacy-write"] }
 codex-hepta-operations = { workspace = true }
 codex-hepta-cognitive-types = { path = "../hepta-cognitive-types" }
-codex-hepta-infer-core = { path = "../hepta-infer-core" }
 app_test_support = { workspace = true }
 codex-hepta-infer-worker-host = { path = "../hepta-infer-worker-host", default-features = false }
 codex-hepta-context-compiler = { path = "../hepta-context-compiler" }
 codex-hepta-supervisor = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
+pretty_assertions = { workspace = true }
 sqlx = { workspace = true }
 tempfile = { workspace = true }
 wiremock = { workspace = true }

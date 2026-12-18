@@ -1,0 +1,114 @@
+{
+  "stage_status": {
+    "at_unix_ms": 1796445329050,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a2447c5335-e37d-d7a3",
+    "launch_nonce": "f4c8364ff77c6509d2a43eff18c24134",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 670,
+        "stored": 670
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stage_read": {
+    "audit_recorded": true,
+    "job_id": "1a2447c5335-e37d-d7a3",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b22737461747573223a2022535441474544222c202266696c6573223a205b7b226e616d65223a20227665726966792e7079222c20226279746573223a2032383031352c2022736861323536223a202234633661356664623633626661616330363563333135393437366162303839346464613536376135356530663537333838313561356130353838623731386138227d2c207b226e616d65223a2022504c414e2e6a736f6e222c20226279746573223a20323233352c2022736861323536223a202231303763336163646535383937393135363963656433633039333163316630663633393233323534353534333236623965386134316132313561616236316366227d2c207b226e616d65223a2022434f4e54524f4c5f524553554c542e6a736f6e222c20226279746573223a203530342c2022736861323536223a202236336231313364643630623437313633626562383837336333366430653066316537313635323164323166343730626135356239396661623636623638343662227d2c207b226e616d65223a20225052455345414c5f535543434553534f522e6a736f6e222c20226279746573223a203432332c2022736861323536223a202234643366323162363334343633366661326432366263396236316433663966646430656338653733373032343664346533356231313031643136386262653566227d2c207b226e616d65223a20225052455345414c5f535543434553534f522e64696666222c20226279746573223a20343634322c2022736861323536223a202265363139333539303139396435316630646366356237356165613064313637396132353535363639343566636139393934656361626164333963383966316337227d5d2c2022736369656e74696669635f63616c6c73223a20307d0a",
+      "eof": true,
+      "next_offset": 670,
+      "offset": 0,
+      "size": 670,
+      "text": "{\"status\": \"STAGED\", \"files\": [{\"name\": \"verify.py\", \"bytes\": 28015, \"sha256\": \"4c6a5fdb63bfaac065c3159476ab0894dda567a55e0f5738815a5a0588b718a8\"}, {\"name\": \"PLAN.json\", \"bytes\": 2235, \"sha256\": \"107c3acde589791569ced3c0931c1f0f63923254554326b9e8a41a215aab61cf\"}, {\"name\": \"CONTROL_RESULT.json\", \"bytes\": 504, \"sha256\": \"63b113dd60b47163beb8873c36d0e0f1e716521d21f470ba55b99fab66b6846b\"}, {\"name\": \"PRESEAL_SUCCESSOR.json\", \"bytes\": 423, \"sha256\": \"4d3f21b6344636fa2d26bc9b61d3f9fdd0ec8e7370246d4e35b1101d168bbe5f\"}, {\"name\": \"PRESEAL_SUCCESSOR.diff\", \"bytes\": 4642, \"sha256\": \"e6193590199d51f0dcf5b75aea0d1679a255566945fca9994ecabad39c89f1c7\"}], \"scientific_calls\": 0}\n"
+    }
+  },
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "/home/qian-qi/.local/state/wsp-ndu-bellman-independent-20261205-v1/verify.py",
+      "--plan",
+      "/home/qian-qi/.local/state/wsp-ndu-bellman-independent-20261205-v1/PLAN.json",
+      "--plan-sha256",
+      "107c3acde589791569ced3c0931c1f0f63923254554326b9e8a41a215aab61cf"
+    ],
+    "cwd": "/home/qian-qi/.local/state/wsp-ndu-bellman-independent-20261205-v1",
+    "idempotency_key": "wsp-ndu-bellman-independent-check-20261205-v1",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 19,
+    "timeout_seconds": 240
+  },
+  "launch": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "/home/qian-qi/.local/state/wsp-ndu-bellman-independent-20261205-v1/verify.py",
+        "--plan",
+        "/home/qian-qi/.local/state/wsp-ndu-bellman-independent-20261205-v1/PLAN.json",
+        "--plan-sha256",
+        "107c3acde589791569ced3c0931c1f0f63923254554326b9e8a41a215aab61cf"
+      ],
+      "created_unix_ms": 1796445355936,
+      "cwd": "/home/qian-qi/.local/state/wsp-ndu-bellman-independent-20261205-v1",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a2447cbfa0-e37d-d7b5",
+      "idempotency_key": "wsp-ndu-bellman-independent-check-20261205-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a2447cbfa0-e37d-d7b5",
+      "request_digest": "fecc8665536a26c24bfbc5e00291a1188e4cb8d2f66e13833fb8da08883de3aa",
+      "request_fingerprint": 18360197550631954000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a2447cbfa0-e37d-d7b5"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a2447cbfa0-e37d-d7b5"
+    },
+    "local_record_pending": false,
+    "reused": false
+  }
+}

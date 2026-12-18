@@ -1,0 +1,9 @@
+{
+  "command_session": 58937,
+  "exit_code": 1,
+  "failure_stage": "json.dumps after scientific calculations and figure; no results.json written",
+  "error": "TypeError: Object of type bool is not JSON serializable",
+  "cause": "NumPy bool from second_derivative_check_pass was not converted to Python bool",
+  "correction": "Wrap only this JSON metadata predicate with bool(...). No protocol, model, grid, delta, quadrature or acceptance threshold changed.",
+  "original_script_sha256": "e75ed84d8ce60e1b100272f0ed8823ab303acf2a9759435a824fd5ba10bb5d79"
+}

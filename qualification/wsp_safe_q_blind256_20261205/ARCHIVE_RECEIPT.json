@@ -1,0 +1,106 @@
+{
+  "request": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-B",
+      "-c",
+      "from pathlib import Path\nimport json,hashlib,zipfile,os,time\np=Path('/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2')\nassert hashlib.sha256((p/'evaluation/RESULT.json').read_bytes()).hexdigest()=='c7a6685248c32abe99e8579b615b6891683de415903186170e8ce9c8d5069a8b'\nfiles=[x for x in p.rglob('*') if x.is_file() and '__pycache__' not in x.parts]\nmanifest=[{'path':str(x.relative_to(p)),'bytes':x.stat().st_size,'sha256':hashlib.sha256(x.read_bytes()).hexdigest()} for x in sorted(files)]\nselected=[x for x in files if not str(x.relative_to(p)).startswith('evaluation/') or str(x.relative_to(p)) in ('evaluation/RESULT.json','evaluation/PRE_FORWARD_BINDING.json')]\nzp=p/'COMPACT_EVIDENCE.zip'\nwith zipfile.ZipFile(zp,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:\n for x in sorted(selected):\n  info=zipfile.ZipInfo(str(x.relative_to(p)),date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,x.read_bytes())\n info=zipfile.ZipInfo('REMOTE_FILE_MANIFEST.json',date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,(json.dumps(manifest,sort_keys=True,indent=2)+'\\n').encode())\nprint(json.dumps({'status':'ARCHIVED_NO_MODEL_CALLS','path':str(zp),'bytes':zp.stat().st_size,'sha256':hashlib.sha256(zp.read_bytes()).hexdigest(),'members':len(selected)+1,'raw_manifest_members':len(files),'raw_bytes':sum(x['bytes'] for x in manifest),'free_bytes':os.statvfs(p).f_bavail*os.statvfs(p).f_frsize}),flush=True)\n"
+    ],
+    "cwd": "/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2",
+    "idempotency_key": "wsp-safe-q79-blind256-compact-once-20261205-v1",
+    "timeout_seconds": 60,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 268435456,
+    "nice": 19
+  },
+  "start": {
+    "audit_recorded": true,
+    "job": {
+      "args": [
+        "-B",
+        "-c",
+        "from pathlib import Path\nimport json,hashlib,zipfile,os,time\np=Path('/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2')\nassert hashlib.sha256((p/'evaluation/RESULT.json').read_bytes()).hexdigest()=='c7a6685248c32abe99e8579b615b6891683de415903186170e8ce9c8d5069a8b'\nfiles=[x for x in p.rglob('*') if x.is_file() and '__pycache__' not in x.parts]\nmanifest=[{'path':str(x.relative_to(p)),'bytes':x.stat().st_size,'sha256':hashlib.sha256(x.read_bytes()).hexdigest()} for x in sorted(files)]\nselected=[x for x in files if not str(x.relative_to(p)).startswith('evaluation/') or str(x.relative_to(p)) in ('evaluation/RESULT.json','evaluation/PRE_FORWARD_BINDING.json')]\nzp=p/'COMPACT_EVIDENCE.zip'\nwith zipfile.ZipFile(zp,'x',compression=zipfile.ZIP_DEFLATED,compresslevel=9) as z:\n for x in sorted(selected):\n  info=zipfile.ZipInfo(str(x.relative_to(p)),date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,x.read_bytes())\n info=zipfile.ZipInfo('REMOTE_FILE_MANIFEST.json',date_time=(1980,1,1,0,0,0));info.compress_type=zipfile.ZIP_DEFLATED;z.writestr(info,(json.dumps(manifest,sort_keys=True,indent=2)+'\\n').encode())\nprint(json.dumps({'status':'ARCHIVED_NO_MODEL_CALLS','path':str(zp),'bytes':zp.stat().st_size,'sha256':hashlib.sha256(zp.read_bytes()).hexdigest(),'members':len(selected)+1,'raw_manifest_members':len(files),'raw_bytes':sum(x['bytes'] for x in manifest),'free_bytes':os.statvfs(p).f_bavail*os.statvfs(p).f_frsize}),flush=True)\n"
+      ],
+      "created_unix_ms": 1796434684988,
+      "cwd": "/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2",
+      "env_keys": [],
+      "executable": "/usr/bin/python3",
+      "execution_mode": "operator",
+      "host": "rog",
+      "id": "1a243d9ec3c-e37d-cb11",
+      "idempotency_key": "wsp-safe-q79-blind256-compact-once-20261205-v1",
+      "launch_error": null,
+      "launch_state": "launched",
+      "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a243d9ec3c-e37d-cb11",
+      "request_digest": "ade4cb219878f970098ce35a7aac9e71f8157609a922e435dd5f46a34ba65427",
+      "request_fingerprint": 12530363408403986000,
+      "ssh_target": "rog-ts",
+      "system_jobctl": false,
+      "unit": "hepta-runtime-job-1a243d9ec3c-e37d-cb11"
+    },
+    "launch": {
+      "backend": "systemd",
+      "launcher_pid": null,
+      "ok": true,
+      "unit": "hepta-runtime-job-1a243d9ec3c-e37d-cb11"
+    },
+    "local_record_pending": false,
+    "reused": false
+  },
+  "terminal": {
+    "at_unix_ms": 1796434686997,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a243d9ec3c-e37d-cb11",
+    "launch_nonce": "7214d65bcbdba44eae3b17495681833a",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 322,
+        "stored": 322
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "read": {
+    "audit_recorded": true,
+    "job_id": "1a243d9ec3c-e37d-cb11",
+    "stderr": {
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "eof": true,
+      "next_offset": 322,
+      "offset": 0,
+      "size": 322,
+      "text": "{\"status\": \"ARCHIVED_NO_MODEL_CALLS\", \"path\": \"/home/qian-qi/.local/state/wsp-safe-q79-blind256-20261204-v2/COMPACT_EVIDENCE.zip\", \"bytes\": 1834342, \"sha256\": \"a23c68ebf30bf04e72150cd0e59e30043432d3b7e8229b6944d5f1b98ba1dcd1\", \"members\": 23, \"raw_manifest_members\": 2582, \"raw_bytes\": 411984347, \"free_bytes\": 1750118400}\n"
+    }
+  }
+}

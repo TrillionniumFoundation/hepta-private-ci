@@ -71,9 +71,9 @@ pub(crate) async fn read(
         query,
         limit,
         ranker,
-        None,
-        None,
-        None,
+        /*current_retrieval*/ None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
     .map(|(response, _cut)| response)
@@ -97,8 +97,8 @@ pub(crate) async fn read_with_retrieval_context(
         limit,
         ranker,
         current_retrieval,
-        None,
-        None,
+        /*learning_sink*/ None,
+        /*request_id*/ None,
     )
     .await
     .map(|(response, _cut)| response)
@@ -497,8 +497,8 @@ pub(crate) async fn revalidate(
         items,
         plan,
         ranker,
-        1,
-        None,
+        /*body_generation*/ 1,
+        /*current_retrieval*/ None,
     )
     .await
 }

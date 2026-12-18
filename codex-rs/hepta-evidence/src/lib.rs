@@ -11,6 +11,7 @@ mod frontier_v2;
 mod governance_store;
 mod governance_validation;
 mod historical;
+mod identity_assignment;
 mod provider_claim;
 mod provider_effect_store;
 mod provider_insert;
@@ -60,6 +61,7 @@ pub use provider_effect_store::StoredProviderEffect;
 pub use provider_effect_store::StoredProviderEffectAck;
 pub use provider_effect_store::StoredProviderEffectIntent;
 pub use provider_effect_store::StoredProviderEffectUncertainty;
+pub use provider_store::ProviderTurnEvidenceSnapshot;
 pub use provider_store::StoredProviderAttemptEvidence;
 pub use provider_store::StoredProviderIntent;
 pub use provider_store::StoredProviderReceipt;
@@ -121,6 +123,10 @@ mod provider_tests;
 #[cfg(test)]
 #[path = "provider_claim_tests.rs"]
 mod provider_claim_tests;
+
+#[cfg(test)]
+#[path = "provider_turn_tests.rs"]
+mod provider_turn_tests;
 
 #[cfg(test)]
 #[path = "provider_effect_tests.rs"]

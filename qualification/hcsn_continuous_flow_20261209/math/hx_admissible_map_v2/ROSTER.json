@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.hcsn.hx-admissible-map.roster.v2",
+  "input_coordinates": [
+    "C",
+    "zeta",
+    "z_alpha"
+  ],
+  "output_coordinates": [
+    "P",
+    "alpha",
+    "b",
+    "R"
+  ],
+  "main_cartesian_product": true,
+  "physical_shapes": [
+    {
+      "name": "base",
+      "r": 0.05,
+      "delta": 0.02,
+      "sigma": 0.25,
+      "maturity": 2.0,
+      "tax": 0.25,
+      "liquidity": 0.02
+    },
+    {
+      "name": "short_high_tax",
+      "r": 0.05,
+      "delta": 0.02,
+      "sigma": 0.25,
+      "maturity": 0.02,
+      "tax": 0.95,
+      "liquidity": 0.2
+    },
+    {
+      "name": "long_zero_tax_liquidity",
+      "r": 0.03,
+      "delta": 0.015,
+      "sigma": 0.3,
+      "maturity": 20.0,
+      "tax": 0.0,
+      "liquidity": 0.0
+    },
+    {
+      "name": "low_diffusion",
+      "r": 0.08,
+      "delta": 0.005,
+      "sigma": 0.08,
+      "maturity": 0.25,
+      "tax": 0.5,
+      "liquidity": 0.01
+    },
+    {
+      "name": "high_diffusion",
+      "r": 0.01,
+      "delta": 0.15,
+      "sigma": 0.9,
+      "maturity": 5.0,
+      "tax": 0.75,
+      "liquidity": 0.2
+    }
+  ],
+  "coordinate_rows": [
+    {
+      "name": "central",
+      "C": 6.0,
+      "zeta": 0.5,
+      "z_alpha": 0.0,
+      "epsilon": 0.001
+    },
+    {
+      "name": "small_coupon",
+      "C": 1e-08,
+      "zeta": 0.5,
+      "z_alpha": -8.0,
+      "epsilon": 0.001
+    },
+    {
+      "name": "large_coupon",
+      "C": 100000000.0,
+      "zeta": 0.5,
+      "z_alpha": 8.0,
+      "epsilon": 0.001
+    },
+    {
+      "name": "small_flow",
+      "C": 6.0,
+      "zeta": 1e-08,
+      "z_alpha": -8.0,
+      "epsilon": 0.001
+    },
+    {
+      "name": "large_flow",
+      "C": 6.0,
+      "zeta": 100000000.0,
+      "z_alpha": 8.0,
+      "epsilon": 0.001
+    },
+    {
+      "name": "small_both_low_logit",
+      "C": 1e-08,
+      "zeta": 1e-08,
+      "z_alpha": -20.0,
+      "epsilon": 0.001
+    },
+    {
+      "name": "large_both_high_logit",
+      "C": 100000000.0,
+      "zeta": 100000000.0,
+      "z_alpha": 20.0,
+      "epsilon": 0.001
+    },
+    {
+      "name": "sharp_smoothing",
+      "C": 6.0,
+      "zeta": 0.5,
+      "z_alpha": 0.0,
+      "epsilon": 1e-06
+    },
+    {
+      "name": "cancellation_scale",
+      "C": 100000000.0,
+      "zeta": 1e-08,
+      "z_alpha": 20.0,
+      "epsilon": 1e-06
+    }
+  ],
+  "pressure_cases": [
+    {
+      "name": "alpha_rounds_to_one",
+      "shape": "short_high_tax",
+      "C": 100000000.0,
+      "zeta": 1e-20,
+      "z_alpha": 100.0,
+      "epsilon": 1e-12,
+      "expected_candidate": "admitted_with_full_checks"
+    },
+    {
+      "name": "sigmoid_underflow",
+      "shape": "base",
+      "C": 6.0,
+      "zeta": 0.5,
+      "z_alpha": -1000.0,
+      "epsilon": 0.001,
+      "expected_candidate": "numerical_admission_rejection"
+    },
+    {
+      "name": "recovery_underflow",
+      "shape": "base",
+      "C": 1e-300,
+      "zeta": 1e-300,
+      "z_alpha": -100.0,
+      "epsilon": 0.001,
+      "expected_candidate": "numerical_admission_rejection"
+    },
+    {
+      "name": "output_overflow",
+      "shape": "base",
+      "C": 1e+308,
+      "zeta": 1e+308,
+      "z_alpha": 0.0,
+      "epsilon": 0.001,
+      "expected_candidate": "numerical_admission_rejection"
+    }
+  ],
+  "family": {
+    "chi": "sqrt(1+n_C^2)/1024",
+    "alpha_multiplier": "1023/1024",
+    "same_input_points_as_v1": true,
+    "different_output_parameter_family": true
+  }
+}

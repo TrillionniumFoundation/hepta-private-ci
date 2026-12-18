@@ -55,7 +55,7 @@ fn graph() -> OrganGraphsV1 {
     let port = id("message.v1");
     let safe = FallbackTerminal::SafeState(Digest32::of_bytes(b"safe"));
     OrganGraphsV1 {
-        generation: generation(7),
+        generation: generation(/*value*/ 7),
         organs: vec![
             OrganNodeV1 {
                 id: id("source"),
@@ -248,7 +248,10 @@ fn abi_and_local_fallback_status_are_generation_bound_and_deny_all() {
 
     let abi = host.abi();
     assert_eq!(abi.len(), 3);
-    assert!(abi.iter().all(|entry| entry.generation == generation(7)));
+    assert!(
+        abi.iter()
+            .all(|entry| entry.generation == generation(/*value*/ 7))
+    );
     assert_eq!(abi[0].input_ports, Vec::<StableId>::new());
     assert_eq!(abi[0].output_ports, vec![id("message.v1")]);
     assert!(abi.iter().all(|entry| entry.effect_scope.is_empty()));
@@ -258,7 +261,7 @@ fn abi_and_local_fallback_status_are_generation_bound_and_deny_all() {
     assert!(
         fallback
             .iter()
-            .all(|entry| entry.generation == generation(7))
+            .all(|entry| entry.generation == generation(/*value*/ 7))
     );
     assert!(fallback.iter().all(|entry| entry.available));
     assert_eq!(fallback[0].fallback_targets, vec![id("target.b")]);
@@ -271,22 +274,22 @@ fn migration_callback_runs_before_successor_publication() {
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     let mut migration = MigrationFixture::default();
 
     host.replace_read_only_generation_with_migration(
-        generation(7),
+        generation(/*value*/ 7),
         next,
         handlers(&events),
         &mut migration,
     )
     .expect("migration and cutover");
-    assert_eq!(migration.snapshots, vec![generation(7)]);
+    assert_eq!(migration.snapshots, vec![generation(/*value*/ 7)]);
     assert_eq!(migration.migrations.len(), 1);
-    assert_eq!(migration.migrations[0].0, generation(7));
-    assert_eq!(migration.migrations[0].1, generation(8));
+    assert_eq!(migration.migrations[0].0, generation(/*value*/ 7));
+    assert_eq!(migration.migrations[0].1, generation(/*value*/ 8));
     assert!(migration.rollbacks.is_empty());
-    assert_eq!(host.generation(), generation(8));
+    assert_eq!(host.generation(), generation(/*value*/ 8));
 }
 
 #[test]
@@ -296,7 +299,7 @@ fn migration_failure_rolls_back_and_preserves_predecessor() {
     start_host(&mut host);
     let before = host.statuses();
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     let mut migration = MigrationFixture {
         fail_migrate: true,
         ..MigrationFixture::default()
@@ -304,7 +307,7 @@ fn migration_failure_rolls_back_and_preserves_predecessor() {
 
     let error = host
         .replace_read_only_generation_with_migration(
-            generation(7),
+            generation(/*value*/ 7),
             next,
             handlers(&events),
             &mut migration,
@@ -319,11 +322,16 @@ fn migration_failure_rolls_back_and_preserves_predecessor() {
         } if faults.is_empty()
     ));
     assert_eq!(migration.rollbacks.len(), 1);
-    assert_eq!(host.generation(), generation(7));
+    assert_eq!(host.generation(), generation(/*value*/ 7));
     assert_eq!(host.statuses(), before);
     assert!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"still-live")
-            .is_ok()
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"still-live"
+        )
+        .is_ok()
     );
 }
 
@@ -334,7 +342,7 @@ fn candidate_start_failure_rolls_back_the_snapshot_before_publication() {
     start_host(&mut host);
     let before = host.statuses();
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     let mut failing = FixtureOrgan::new("target.a", Arc::clone(&events));
     failing.start_fault = true;
     let next_handlers: Vec<Box<dyn TrustedReadOnlyOrganV1>> = vec![
@@ -346,7 +354,7 @@ fn candidate_start_failure_rolls_back_the_snapshot_before_publication() {
 
     let error = host
         .replace_read_only_generation_with_migration(
-            generation(7),
+            generation(/*value*/ 7),
             next,
             next_handlers,
             &mut migration,
@@ -360,7 +368,7 @@ fn candidate_start_failure_rolls_back_the_snapshot_before_publication() {
         }
     ));
     assert_eq!(migration.rollbacks.len(), 1);
-    assert_eq!(host.generation(), generation(7));
+    assert_eq!(host.generation(), generation(/*value*/ 7));
     assert_eq!(host.statuses(), before);
 }
 
@@ -370,7 +378,7 @@ fn successor_generation_replaces_a_read_only_organ_and_fences_old_dispatch() {
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     next.organs[2].id = id("target.c");
     let next_handlers = ["source", "target.a", "target.c"]
         .into_iter()
@@ -379,18 +387,28 @@ fn successor_generation_replaces_a_read_only_organ_and_fences_old_dispatch() {
                 as Box<dyn TrustedReadOnlyOrganV1>
         })
         .collect();
-    host.replace_read_only_generation(generation(7), next, next_handlers)
+    host.replace_read_only_generation(generation(/*value*/ 7), next, next_handlers)
         .expect("cutover");
-    assert_eq!(host.generation(), generation(8));
+    assert_eq!(host.generation(), generation(/*value*/ 8));
     assert_eq!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"old"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"old"
+        ),
         Err(OrganRuntimeError::GenerationMismatch {
-            expected: generation(8),
-            actual: generation(7)
+            expected: generation(/*value*/ 8),
+            actual: generation(/*value*/ 7)
         }),
     );
     let deliveries = host
-        .dispatch_once(generation(8), &id("source"), 0, b"new")
+        .dispatch_once(
+            generation(/*value*/ 8),
+            &id("source"),
+            /*output_port*/ 0,
+            b"new",
+        )
         .expect("new route");
     assert_eq!(
         deliveries
@@ -408,7 +426,7 @@ fn candidate_start_failure_preserves_the_predecessor() {
     start_host(&mut host);
     let before = host.statuses();
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     let mut failing = FixtureOrgan::new("target.a", Arc::clone(&events));
     failing.start_fault = true;
     let next_handlers: Vec<Box<dyn TrustedReadOnlyOrganV1>> = vec![
@@ -417,13 +435,18 @@ fn candidate_start_failure_preserves_the_predecessor() {
         Box::new(FixtureOrgan::new("target.b", Arc::clone(&events))),
     ];
     assert!(matches!(
-        host.replace_read_only_generation(generation(7), next, next_handlers),
+        host.replace_read_only_generation(generation(/*value*/ 7), next, next_handlers),
         Err(OrganRuntimeError::StartFailed { .. })
     ));
     assert_eq!(host.statuses(), before);
     assert!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"still-live")
-            .is_ok()
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"still-live"
+        )
+        .is_ok()
     );
 }
 
@@ -440,9 +463,9 @@ fn predecessor_stop_failure_blocks_publication_and_records_cleanup_faults() {
     let mut host = new_host(graph(), old_handlers);
     start_host(&mut host);
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     assert_eq!(
-        host.replace_read_only_generation(generation(7), next, handlers(&events)),
+        host.replace_read_only_generation(generation(/*value*/ 7), next, handlers(&events)),
         Err(OrganRuntimeError::ReplacementStopFailed {
             predecessor_faults: vec![OrganFaultRecordV1 {
                 organ: id("target.a"),
@@ -451,7 +474,7 @@ fn predecessor_stop_failure_blocks_publication_and_records_cleanup_faults() {
             candidate_cleanup_faults: vec![],
         }),
     );
-    assert_eq!(host.generation(), generation(7));
+    assert_eq!(host.generation(), generation(/*value*/ 7));
     assert_eq!(
         host.statuses()
             .iter()
@@ -464,7 +487,12 @@ fn predecessor_stop_failure_blocks_publication_and_records_cleanup_faults() {
         ]
     );
     assert!(matches!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"cannot-route"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"cannot-route"
+        ),
         Err(OrganRuntimeError::OrganNotReady { .. })
     ));
 }
@@ -475,7 +503,12 @@ fn starts_routes_and_stops_in_graph_order_without_authority() {
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
 
-    let deliveries = match host.dispatch_once(generation(7), &id("source"), 0, b"request") {
+    let deliveries = match host.dispatch_once(
+        generation(/*value*/ 7),
+        &id("source"),
+        /*output_port*/ 0,
+        b"request",
+    ) {
         Ok(deliveries) => deliveries,
         Err(error) => panic!("dispatch: {error}"),
     };
@@ -538,14 +571,19 @@ fn handler_fault_quarantines_and_next_dispatch_preflights_every_target() {
     let before = event_log(&events).clone();
 
     assert!(matches!(
-        host.dispatch_once(generation(8), &id("source"), 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 8),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::GenerationMismatch { .. })
     ));
     assert!(matches!(
         host.dispatch_once(
-            generation(7),
+            generation(/*value*/ 7),
             &id("source"),
-            0,
+            /*output_port*/ 0,
             &vec![0; MAX_ORGAN_MESSAGE_BYTES + 1],
         ),
         Err(OrganRuntimeError::InputTooLarge { .. })
@@ -553,13 +591,23 @@ fn handler_fault_quarantines_and_next_dispatch_preflights_every_target() {
     assert_eq!(*event_log(&events), before);
 
     assert!(matches!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::HandleFailed { delivered: 1, .. })
     ));
     let after_fault = event_log(&events).clone();
     assert_eq!(host.statuses()[2].state, HostedOrganStateV1::Quarantined);
     assert!(matches!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::OrganNotReady { .. })
     ));
     assert_eq!(*event_log(&events), after_fault);
@@ -622,7 +670,12 @@ fn oversized_output_quarantines_the_handler() {
     start_host(&mut host);
 
     assert_eq!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"request"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"request"
+        ),
         Err(OrganRuntimeError::OutputTooLarge {
             organ: id("target.a"),
             actual: MAX_ORGAN_MESSAGE_BYTES + 1,
@@ -659,7 +712,7 @@ fn failed_state_restoration_quarantines_predecessor_dispatch() {
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     let mut migration = MigrationFixture {
         fail_migrate: true,
         fail_rollback: true,
@@ -667,7 +720,7 @@ fn failed_state_restoration_quarantines_predecessor_dispatch() {
     };
     let error = host
         .replace_read_only_generation_with_migration(
-            generation(7),
+            generation(/*value*/ 7),
             next,
             handlers(&events),
             &mut migration,
@@ -686,7 +739,12 @@ fn failed_state_restoration_quarantines_predecessor_dispatch() {
             .all(|s| s.state == HostedOrganStateV1::Quarantined)
     );
     assert!(matches!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"no"),
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"no"
+        ),
         Err(OrganRuntimeError::OrganNotReady { .. })
     ));
     assert_eq!(migration.rollbacks.len(), 1);
@@ -698,11 +756,11 @@ fn invalid_successor_does_not_invoke_state_owner() {
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     let mut migration = MigrationFixture::default();
     assert!(
         host.replace_read_only_generation_with_migration(
-            generation(7),
+            generation(/*value*/ 7),
             next,
             Vec::new(),
             &mut migration,
@@ -726,14 +784,14 @@ fn failed_predecessor_stop_preserves_the_rollback_error() {
     let mut host = new_host(graph(), old_handlers);
     start_host(&mut host);
     let mut next = graph();
-    next.generation = generation(8);
+    next.generation = generation(/*value*/ 8);
     let mut migration = MigrationFixture {
         fail_rollback: true,
         ..MigrationFixture::default()
     };
     assert!(matches!(
         host.replace_read_only_generation_with_migration(
-            generation(7),
+            generation(/*value*/ 7),
             next,
             handlers(&events),
             &mut migration,
@@ -743,10 +801,15 @@ fn failed_predecessor_stop_preserves_the_rollback_error() {
             ..
         })
     ));
-    assert_eq!(host.generation(), generation(7));
+    assert_eq!(host.generation(), generation(/*value*/ 7));
     assert!(
-        host.dispatch_once(generation(7), &id("source"), 0, b"no")
-            .is_err()
+        host.dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"no"
+        )
+        .is_err()
     );
 }
 
@@ -765,7 +828,7 @@ fn candidate_cleanup_precedes_state_restoration_even_when_callbacks_fail() {
         target.stop_fault = cleanup_fails;
         candidate_handlers[2] = Box::new(target);
         let mut next = graph();
-        next.generation = generation(8);
+        next.generation = generation(/*value*/ 8);
         let mut migration = MigrationFixture {
             fail_migrate: true,
             fail_rollback: rollback_fails,
@@ -775,7 +838,7 @@ fn candidate_cleanup_precedes_state_restoration_even_when_callbacks_fail() {
 
         let error = host
             .replace_read_only_generation_with_migration(
-                generation(7),
+                generation(/*value*/ 7),
                 next,
                 candidate_handlers,
                 &mut migration,
@@ -810,10 +873,14 @@ fn candidate_cleanup_precedes_state_restoration_even_when_callbacks_fail() {
                 },
             },
         );
-        assert_eq!(host.generation(), generation(7));
+        assert_eq!(host.generation(), generation(/*value*/ 7));
         assert_eq!(
             migration.rollbacks,
-            vec![(generation(7), generation(8), b"state-v1".to_vec())]
+            vec![(
+                generation(/*value*/ 7),
+                generation(/*value*/ 8),
+                b"state-v1".to_vec()
+            )]
         );
         if cleanup_fails || rollback_fails {
             assert!(
@@ -822,7 +889,12 @@ fn candidate_cleanup_precedes_state_restoration_even_when_callbacks_fail() {
                     .all(|status| status.state == HostedOrganStateV1::Quarantined)
             );
             assert!(matches!(
-                host.dispatch_once(generation(7), &id("source"), 0, b"uncertain-cleanup"),
+                host.dispatch_once(
+                    generation(/*value*/ 7),
+                    &id("source"),
+                    /*output_port*/ 0,
+                    b"uncertain-cleanup"
+                ),
                 Err(OrganRuntimeError::OrganNotReady { .. })
             ));
         } else {
@@ -1096,7 +1168,12 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     let mut host = new_host(graph(), handlers(&events));
     start_host(&mut host);
     let baseline = host
-        .dispatch_once(generation(7), &id("source"), 0, b"baseline")
+        .dispatch_once(
+            generation(/*value*/ 7),
+            &id("source"),
+            /*output_port*/ 0,
+            b"baseline",
+        )
         .expect("baseline dispatch");
     let baseline_unrelated = baseline
         .iter()
@@ -1107,14 +1184,14 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
 
     let mut state = StatefulAcceptanceOwner::new();
     for _ in 0..256 {
-        state.record(1);
+        state.record(/*delta*/ 1);
     }
     assert_eq!(state.value, 256);
 
     let mut generation_8 = graph();
-    generation_8.generation = generation(8);
+    generation_8.generation = generation(/*value*/ 8);
     host.replace_read_only_generation_with_migration(
-        generation(7),
+        generation(/*value*/ 7),
         generation_8,
         handlers(&events),
         &mut state,
@@ -1125,11 +1202,11 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     assert!(!state.retired);
 
     let mut failed_generation_9 = graph();
-    failed_generation_9.generation = generation(9);
-    state.fail_candidate = Some(generation(9));
+    failed_generation_9.generation = generation(/*value*/ 9);
+    state.fail_candidate = Some(generation(/*value*/ 9));
     assert!(matches!(
         host.replace_read_only_generation_with_migration(
-            generation(8),
+            generation(/*value*/ 8),
             failed_generation_9,
             handlers(&events),
             &mut state,
@@ -1139,19 +1216,24 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
             ..
         })
     ));
-    assert_eq!(host.generation(), generation(8));
+    assert_eq!(host.generation(), generation(/*value*/ 8));
     assert_eq!(state.schema, 2);
     assert_eq!(state.value, 256);
     assert!(
-        host.dispatch_once(generation(8), &id("source"), 0, b"after-failed-upgrade")
-            .is_ok()
+        host.dispatch_once(
+            generation(/*value*/ 8),
+            &id("source"),
+            /*output_port*/ 0,
+            b"after-failed-upgrade"
+        )
+        .is_ok()
     );
 
     state.fail_candidate = None;
     let mut generation_9 = graph();
-    generation_9.generation = generation(9);
+    generation_9.generation = generation(/*value*/ 9);
     host.replace_read_only_generation_with_migration(
-        generation(8),
+        generation(/*value*/ 8),
         generation_9,
         handlers(&events),
         &mut state,
@@ -1169,7 +1251,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
         expected_predecessor: None,
         destination: id("stateful.feature.effect"),
         payload_digest: Digest32::of_bytes(b"state-value-256"),
-        owner_generation: generation(9),
+        owner_generation: generation(/*value*/ 9),
     };
     let store = DurableOperationStore::open(&path)
         .await
@@ -1191,7 +1273,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
         .claim_next(
             &operation.destination,
             &id("worker:architecture.acceptance"),
-            generation(9),
+            generation(/*value*/ 9),
             Duration::from_secs(30),
         )
         .await
@@ -1200,7 +1282,8 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
 
     let mut forged = operation.clone();
     forged.payload_digest = Digest32::of_bytes(b"forged-payload");
-    let (wrong_authority, wrong_grant, _wrong_dir) = acceptance_authority(&forged, 31);
+    let (wrong_authority, wrong_grant, _wrong_dir) =
+        acceptance_authority(&forged, /*nonce*/ 31);
     assert!(
         store
             .authorize_dispatch(&wrong_authority, &wrong_grant, &claim)
@@ -1218,7 +1301,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
         DurableOperationState::Prepared
     );
 
-    let (authority, grant, _authority_dir) = acceptance_authority(&operation, 32);
+    let (authority, grant, _authority_dir) = acceptance_authority(&operation, /*nonce*/ 32);
     let authorized = store
         .authorize_dispatch(&authority, &grant, &claim)
         .await
@@ -1257,7 +1340,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
             .claim_next(
                 &operation.destination,
                 &id("worker:must-not-redeliver"),
-                generation(10),
+                generation(/*value*/ 10),
                 Duration::from_secs(1),
             )
             .await
@@ -1274,7 +1357,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
         outcome: ReconciliationOutcome::Applied,
         evidence_digest: Digest32::of_bytes(b"destination-observed-applied"),
         observer_id: id("observer:architecture.acceptance"),
-        observer_generation: generation(9),
+        observer_generation: generation(/*value*/ 9),
     };
     let settled = reopened
         .observe_terminal(&operation.scope_id, &operation.operation_id, &terminal)
@@ -1292,7 +1375,10 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     assert_eq!(metrics.active_operations, 0);
     assert_eq!(metrics.terminal_operations, 1);
     assert_eq!(
-        reopened.prune_terminal(u64::MAX, 1).await.expect("prune"),
+        reopened
+            .prune_terminal(u64::MAX, /*limit*/ 1)
+            .await
+            .expect("prune"),
         1
     );
     assert!(matches!(
@@ -1302,7 +1388,7 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     reopened.close().await;
 
     let mut retired = graph();
-    retired.generation = generation(10);
+    retired.generation = generation(/*value*/ 10);
     retired.organs.remove(1);
     retired.initialization = vec![OrganEdge { from: 0, to: 1 }];
     retired.runtime = vec![RuntimeLinkV1 {
@@ -1320,9 +1406,9 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
                 as Box<dyn TrustedReadOnlyOrganV1>
         })
         .collect();
-    state.retire_candidate = Some(generation(10));
+    state.retire_candidate = Some(generation(/*value*/ 10));
     host.replace_read_only_generation_with_migration(
-        generation(9),
+        generation(/*value*/ 9),
         retired,
         retired_handlers,
         &mut state,
@@ -1333,20 +1419,35 @@ async fn stateful_feature_history_replace_failure_retire_preserves_effect_idempo
     assert!(state.retired);
 
     assert_eq!(
-        host.dispatch_once(generation(9), &id("source"), 0, b"stale-generation"),
+        host.dispatch_once(
+            generation(/*value*/ 9),
+            &id("source"),
+            /*output_port*/ 0,
+            b"stale-generation"
+        ),
         Err(OrganRuntimeError::GenerationMismatch {
-            expected: generation(10),
-            actual: generation(9),
+            expected: generation(/*value*/ 10),
+            actual: generation(/*value*/ 9),
         })
     );
     assert_eq!(
-        host.dispatch_once(generation(10), &id("target.a"), 0, b"retired"),
+        host.dispatch_once(
+            generation(/*value*/ 10),
+            &id("target.a"),
+            /*output_port*/ 0,
+            b"retired"
+        ),
         Err(OrganRuntimeError::UnknownSource {
             organ: id("target.a"),
         })
     );
     let current = host
-        .dispatch_once(generation(10), &id("source"), 0, b"after-retirement")
+        .dispatch_once(
+            generation(/*value*/ 10),
+            &id("source"),
+            /*output_port*/ 0,
+            b"after-retirement",
+        )
         .expect("unrelated module remains live");
     assert_eq!(current.len(), 1);
     assert_eq!(current[0].target, id("target.b"));

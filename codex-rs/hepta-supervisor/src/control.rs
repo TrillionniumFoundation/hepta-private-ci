@@ -100,10 +100,10 @@ impl<D: ProcessDriver> Supervisor<D> {
         agent_id: &AgentId,
         slot: &mut AgentSlot<D::Process>,
     ) -> Result<(), SupervisorError> {
-        slot.restart_pending = false;
-        slot.deferred_agent_action = None;
         self.kill_matrix_now(agent_id, slot)?;
         crate::control_admission::ensure_main_exit_unobserved(agent_id, slot)?;
+        slot.restart_pending = false;
+        slot.deferred_agent_action = None;
         self.prepare_termination(agent_id, slot)?;
         let generation = {
             let runtime = active_runtime(agent_id, slot)?;

@@ -1,0 +1,110 @@
+{
+  "scope": "fixed public file schema and literal join only",
+  "parent_source": "a548886d6f5adf3fc2e1d1b9bdb001dfd6227813",
+  "scientific_execution_permitted": false,
+  "admitted_rows": 0,
+  "task_executions": 0,
+  "model_calls": 0,
+  "original_input_payload_bytes": 54023882,
+  "input_files": [
+    {
+      "name": "gym",
+      "repo": "SWE-Gym/SWE-Gym",
+      "revision": "bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb",
+      "path": "data/train-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/SWE-Gym/SWE-Gym/resolve/bb94ed9e39bbeb96a7fcbfb533b80f25a7fd59cb/data/train-00000-of-00001.parquet",
+      "bytes": 43644473,
+      "sha256": "60569cea74bb281f7a5579467436a2bc1932c6e0c5f2f7fa0d084392abd9ad97",
+      "verified": true
+    },
+    {
+      "name": "sft",
+      "repo": "SWE-Gym/OpenHands-SFT-Trajectories",
+      "revision": "4aaa5a4a4b5861f4799d2336908760c190ac3b17",
+      "path": "data/train.success.oss-00000-of-00001.parquet",
+      "url": "https://huggingface.co/datasets/SWE-Gym/OpenHands-SFT-Trajectories/resolve/4aaa5a4a4b5861f4799d2336908760c190ac3b17/data/train.success.oss-00000-of-00001.parquet",
+      "bytes": 10379409,
+      "sha256": "ea4bf37de020e165c5210bedddeef523d8834a89a35a8c65fec24f76f0eae4f1",
+      "verified": true
+    }
+  ],
+  "decoder": {
+    "name": "decoder",
+    "version": "1.33.2",
+    "integrity": "sha512-ShBSTCzDKG+ruyf2LpZ8DkNjYSmMA/VoBiFBQKi3lpQbste0NFGQfrAobgtnqLA+k+WU9dnXYM0wtIxmuid5Cg==",
+    "url": "https://registry.npmjs.org/hyparquet/-/hyparquet-1.33.2.tgz",
+    "bytes": 75029,
+    "sha256": "4403375d61e2f3a44f472fea769e50cd52e11b5b2eb33cd8407ca26c364f74d0",
+    "sha512": "4a10524c2cc3286fabbb27f62e967c0e436361298c03f56806214140a8b796941bb2d7b43451907eb0286e0b67a8b03e93e594f5d9d760cd30b48c66ba27790a",
+    "unpacked_bytes": 307532
+  },
+  "published_reader_and_runtime_identity": [
+    {
+      "path": "/opt/codex/runtimes/codex-primary-runtime/dependencies/node/bin/node",
+      "bytes": 126951512,
+      "sha256": "acbe4b8d9153b841ed0697cbfc4f93e767386620edb745ab9358306c0a6f31aa",
+      "version": "v24.22.3"
+    },
+    {
+      "path": "inspect_sample.mjs",
+      "bytes": 2865,
+      "sha256": "d9751fb252e5d4b522ed2f5ea2cb52d4829e7c057afb09e1b72a8e10e1e0bf6b"
+    },
+    {
+      "path": "inspect_join.mjs",
+      "bytes": 5666,
+      "sha256": "197e421887244df2411f6d63dccc1432a2bfac4e869a66d0fbac81d190a98ad9"
+    }
+  ],
+  "archive": {
+    "path": "EVIDENCE.zip",
+    "bytes": 363584,
+    "sha256": "12ade13e75af646631f416b255470f8f593049a4987b1e90a867ea21994ba90f",
+    "member_count": 10,
+    "manifest_entries": 9,
+    "manifest_sha256": "37327c73d296f5f5043be9dd072490eb308e9ec6e1b6dc4e6870de9b2b056ccd",
+    "all_members_checked": true,
+    "nested_original": {
+      "path": "PRE_BUFFER_ORIGINAL.zip",
+      "bytes": 273036,
+      "sha256": "020d2139abf96aa1890d6697f695db74c8699900524c029970145c3a9c0c3d71",
+      "member_count": 24,
+      "manifest_entries": 23,
+      "all_members_checked": true
+    }
+  },
+  "results": {
+    "task_rows": 2438,
+    "trace_rows": 491,
+    "unique_literal_and_locator_matches": 487,
+    "distinct_unambiguous_task_ids": 290,
+    "ambiguous_trace_rows": [135, 186, 254, 312],
+    "no_match_rows": 0,
+    "distinct_first_user_messages": 293,
+    "distinct_decoded_trajectories": 491
+  },
+  "limits": {
+    "publisher_issued_task_run_binding": false,
+    "success_independently_evaluated": false,
+    "complete_failed_attempt_denominator_available": false,
+    "complete_teacher_cost_available": false,
+    "natural_user_provenance_established": false,
+    "node_executable_bundled": false,
+    "source_parquets_bundled": false
+  },
+  "reader_custody": {
+    "initial_hash_then_path_reopen_retained": true,
+    "published_hash_and_decode_same_buffer": true,
+    "published_outputs_equal_initial_bytes": true,
+    "distinct_joined_tasks_require_locator": true
+  },
+  "repository_formatting": {
+    "first_just_fmt_exit_code": 1,
+    "first_error": "just could not find the shell python3: No such file or directory",
+    "cause": "sparse checkout lacked the justfile working-directory codex-rs",
+    "correction": "materialize the pinned codex-rs/Cargo.toml and its real parent directory",
+    "same_just_fmt_exit_code_after_correction": 0,
+    "result": "No changed files need formatting",
+    "reader_executions_after_final_fmt": 0
+  }
+}

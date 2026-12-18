@@ -19,7 +19,7 @@ fn retained_task_and_model_cutover_are_not_interchangeable() {
             LearningIterationCoordinatorV1::new(request(), owners()).fixture("coordinator");
         for _ in 0..decision_stage {
             coordinator
-                .record(receipt(&coordinator), 20)
+                .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
                 .fixture("stage");
         }
         if decision_stage < 5 {
@@ -33,10 +33,12 @@ fn retained_task_and_model_cutover_are_not_interchangeable() {
                 }
                 _ => panic!("decision fixture"),
             }
-            coordinator.record(decision, 20).fixture("decision");
+            coordinator
+                .record(decision, /*now_unix_seconds*/ 20)
+                .fixture("decision");
         }
         coordinator
-            .record(receipt(&coordinator), 20)
+            .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
             .fixture("selection");
         let before = coordinator.snapshot().clone();
         let mut wrong = receipt(&coordinator);
@@ -74,7 +76,7 @@ fn retained_task_and_model_cutover_are_not_interchangeable() {
             _ => panic!("next-use fixture"),
         };
         assert_eq!(
-            coordinator.record(wrong, 20),
+            coordinator.record(wrong, /*now_unix_seconds*/ 20),
             Err(LearningIterationError::ContextMismatch)
         );
         assert_eq!(coordinator.snapshot(), &before);
@@ -87,7 +89,7 @@ fn retained_use_rejects_wrong_partition_selection_and_missing_owner_receipts() {
         LearningIterationCoordinatorV1::new(request(), owners()).fixture("coordinator");
     for _ in 0..3 {
         coordinator
-            .record(receipt(&coordinator), 20)
+            .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
             .fixture("stage");
     }
     let mut decision = receipt(&coordinator);
@@ -96,9 +98,11 @@ fn retained_use_rejects_wrong_partition_selection_and_missing_owner_receipts() {
     {
         *disposition = LearningEvaluationDispositionV1::NoUpdate;
     }
-    coordinator.record(decision, 20).fixture("decision");
     coordinator
-        .record(receipt(&coordinator), 20)
+        .record(decision, /*now_unix_seconds*/ 20)
+        .fixture("decision");
+    coordinator
+        .record(receipt(&coordinator), /*now_unix_seconds*/ 20)
         .fixture("selection");
     let before = coordinator.snapshot().clone();
     for change in [
@@ -135,7 +139,7 @@ fn retained_use_rejects_wrong_partition_selection_and_missing_owner_receipts() {
             _ => panic!("unknown mutation"),
         }
         assert_eq!(
-            coordinator.record(wrong, 20),
+            coordinator.record(wrong, /*now_unix_seconds*/ 20),
             Err(LearningIterationError::ContextMismatch)
         );
         assert_eq!(coordinator.snapshot(), &before);

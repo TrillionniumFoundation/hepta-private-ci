@@ -1,9 +1,15 @@
 import os
 import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+
+if sys.version_info >= (3, 11):
+    import tomllib
+else:
+    import tomli as tomllib
 
 from scripts.hepta_ci_scope import GROUPS, changed_paths, select
 
@@ -15,6 +21,11 @@ class ScopeTests(unittest.TestCase):
             "codex-rs/hepta-control-plane/src/scope_lane_wal_tests.rs",
             "codex-rs/hepta-control-plane/src/lib.rs",
             "codex-rs/hepta-control-plane/Cargo.toml",
+            "codex-rs/hepta-cell-roles/src/control_wal.rs",
+            "codex-rs/hepta-cell-roles/src/control_wal_windows_identity_tests.rs",
+            "codex-rs/hepta-cell-roles/src/control_owner.rs",
+            "codex-rs/hepta-cell-roles/src/lib.rs",
+            "codex-rs/hepta-cell-roles/Cargo.toml",
         ):
             with self.subTest(path=path):
                 scope = select([path])
@@ -27,6 +38,10 @@ class ScopeTests(unittest.TestCase):
         for path in (
             "codex-rs/Cargo.lock",
             ".github/workflows/hepta-windows-scope-lane-wal.yml",
+            "codex-rs/utils/windows-private-state/src/lib.rs",
+            "codex-rs/utils/windows-private-state/tests/native_volume.rs",
+            ".github/scripts/run_windows_private_state.py",
+            ".github/scripts/test_windows_private_state_gate.py",
             "codex-rs/Cargo.toml",
         ):
             with self.subTest(path=path):
@@ -112,6 +127,29 @@ class ScopeTests(unittest.TestCase):
         self.assertFalse(scope["learning"])
         self.assertFalse(scope["objective"])
         self.assertFalse(scope["full_repo"])
+
+    def test_locked_rustix_v1_resolution_is_unified(self):
+        # Keep this workspace's rustix 1.x package and qualified dependency
+        # edges unified as a repository policy.
+        lock = tomllib.loads(
+            (Path(__file__).resolve().parents[2] / "codex-rs/Cargo.lock").read_text()
+        )
+        packages = lock["package"]
+        versions = {
+            package["version"]
+            for package in packages
+            if package["name"] == "rustix" and package["version"].startswith("1.")
+        }
+        self.assertEqual(len(versions), 1, f"split rustix v1 lock entries: {versions}")
+        (resolved_version,) = versions
+        for package in packages:
+            for dependency in package.get("dependencies", []):
+                if dependency.startswith("rustix 1."):
+                    self.assertEqual(
+                        dependency,
+                        f"rustix {resolved_version}",
+                        f"{package['name']} carries a stale rustix v1 edge",
+                    )
 
     def test_shared_types_and_agentd_keep_cross_domain_coverage(self):
         for path in [

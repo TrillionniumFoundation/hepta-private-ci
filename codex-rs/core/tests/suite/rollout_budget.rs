@@ -181,6 +181,27 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
     const FOLLOW_UP_PROMPT: &str = "report the shared budget";
     const SPAWN_CALL_ID: &str = "spawn-budget-worker";
 
+    fn is_child_request(body: &serde_json::Value) -> bool {
+        body["input"].as_array().is_some_and(|items| {
+            items.iter().any(|item| {
+                item["type"] == "agent_message"
+                    && item["content"].as_array().is_some_and(|content| {
+                        content
+                            .iter()
+                            .any(|part| part["encrypted_content"] == CHILD_PROMPT)
+                    })
+            })
+        })
+    }
+
+    fn is_parent_continuation(body: &serde_json::Value) -> bool {
+        body["input"].as_array().is_some_and(|items| {
+            items.iter().any(|item| {
+                item["type"] == "function_call_output" && item["call_id"] == SPAWN_CALL_ID
+            })
+        })
+    }
+
     let server = start_mock_server().await;
     let spawn_args = json!({
         "message": CHILD_PROMPT,
@@ -202,20 +223,27 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
         ]),
     )
     .await;
-    mount_sse_once_match(
+    let child_response = mount_sse_once_match(
         &server,
-        |request: &wiremock::Request| wire_request_contains(request, "\"type\":\"agent_message\""),
+        |request: &wiremock::Request| {
+            request
+                .body_json::<serde_json::Value>()
+                .is_ok_and(|body| is_child_request(&body))
+        },
         sse(vec![
             ev_response_created("child-1"),
             ev_completed_with_tokens("child-1", /*total_tokens*/ 30),
         ]),
     )
     .await;
-    mount_sse_once_match(
+    // The parent can receive a child completion notice before issuing this
+    // request. Match the parent tool result, not the absence of agent messages.
+    let parent_continuation = mount_sse_once_match(
         &server,
         |request: &wiremock::Request| {
-            wire_request_contains(request, SPAWN_CALL_ID)
-                && !wire_request_contains(request, "\"type\":\"agent_message\"")
+            request
+                .body_json::<serde_json::Value>()
+                .is_ok_and(|body| is_parent_continuation(&body))
         },
         sse(vec![
             ev_response_created("root-2"),
@@ -255,6 +283,24 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
     .await;
     test.submit_turn(FOLLOW_UP_PROMPT).await?;
 
+    // ResponseMock records candidate visits before the additional matcher.
+    // Count each exact request kind, independent of parent/child arrival order.
+    assert_eq!(
+        child_response
+            .requests()
+            .iter()
+            .filter(|request| is_child_request(&request.body_json()))
+            .count(),
+        1,
+    );
+    assert_eq!(
+        parent_continuation
+            .requests()
+            .iter()
+            .filter(|request| is_parent_continuation(&request.body_json()))
+            .count(),
+        1,
+    );
     let requests = follow_up
         .requests()
         .into_iter()

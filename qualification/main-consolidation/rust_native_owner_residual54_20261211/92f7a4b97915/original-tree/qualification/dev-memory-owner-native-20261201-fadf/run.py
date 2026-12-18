@@ -1,0 +1,286 @@
+"""Qualify the separate dev owner on the complete unchanged Agentd package."""
+
+import argparse
+import hashlib
+import importlib.util
+import json
+import os
+from pathlib import Path
+import platform
+import resource
+import shutil
+import subprocess
+import sys
+import time
+
+from report import checked_pins, inventory_report, original_report, require
+
+HERE = Path(__file__).resolve().parent
+PRODUCT = "f641cc8c7e154c2298b2229da0c6a55d79d2e752"
+FORMAT_BASE = "a468dec1a7b91e39c82b82f989c292853ce87294"
+TMP_COMMIT = "ab037520e7eec04f6fbb6e457dcd866f832194a4"
+TMP_PINS = {
+    "short_tmp.py": "4433971929bad54a6961bc064fc8914d21e2e3a12ee8d0242bc8b333c5307845",
+    "test_short_tmp.py": "fc1a9c7b8d36bb708cde15378d64c6944bb76a6aefae7028c8110415b45908a3",
+}
+PACKAGES = {"codex-hepta-agentd": "codex-rs/hepta-agentd"}
+
+
+def sha(raw):
+    return hashlib.sha256(raw).hexdigest()
+
+
+def file_digest(path):
+    with path.open("rb") as stream:
+        return hashlib.file_digest(stream, "sha256").hexdigest()
+
+
+def load(path, name):
+    spec = importlib.util.spec_from_file_location(name, path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def run(args):
+    repo = HERE.parents[1]
+    original_path = repo / "qualification/native-cell-integration-20261201/run_ci.py"
+    require(sha(original_path.read_bytes()) ==
+            "45c1818501555979749acadb3c967ad751cbe91d3e894e08230442381cb2aad0",
+            "original qualification helper changed")
+    original = load(original_path, "original_cell_qualification")
+    output = args.output.resolve()
+    require(not output.is_relative_to(repo), "evidence must be outside source")
+    output.mkdir(parents=True, exist_ok=False)
+    logs = output / "logs"
+    logs.mkdir()
+    commands, tmp = [], None
+    tick, status = time.perf_counter(), "incomplete"
+
+    def command(name, argv, cwd=None, environment=None):
+        original.save(logs / (name + ".intent.json"), dict(
+            name=name, argv=[str(v) for v in argv], cwd=str(cwd or repo / "codex-rs"),
+            completion="unknown until result", environment_overrides=environment or {}))
+        before = resource.getrusage(resource.RUSAGE_CHILDREN)
+        began = time.perf_counter()
+        environment = environment or {}
+        previous = {name: os.environ.get(name) for name in environment}
+        try:
+            os.environ.update(environment)
+            with (logs / (name + ".log")).open("xb") as stream:
+                code = original.run_process(argv, cwd or repo / "codex-rs", stream, 2700)
+        finally:
+            for env_name, value in previous.items():
+                if value is None:
+                    os.environ.pop(env_name, None)
+                else:
+                    os.environ[env_name] = value
+        after = resource.getrusage(resource.RUSAGE_CHILDREN)
+        record = dict(name=name, argv=[str(v) for v in argv], exit_code=code,
+                      environment_overrides=environment,
+                      wall_seconds=time.perf_counter() - began,
+                      child_cpu_seconds=after.ru_utime + after.ru_stime
+                      - before.ru_utime - before.ru_stime)
+        commands.append(record)
+        original.save(logs / (name + ".json"), record)
+        print(json.dumps(record), flush=True)
+        print((logs / (name + ".log")).read_text(errors="replace")[-16000:], flush=True)
+        return code
+
+    def snapshot(label, binaries, expected=None):
+        rows = {}
+        for name, path in binaries.items():
+            try:
+                rows[name] = dict(path=str(path), bytes=path.stat().st_size,
+                                  sha256=file_digest(path))
+            except OSError as error:
+                rows[name] = dict(path=str(path), error=type(error).__name__)
+        original.save(output / (label + ".json"), rows)
+        require(all("sha256" in row for row in rows.values()),
+                "fixture binary snapshot failed: " + label)
+        if expected is not None:
+            for name, row in rows.items():
+                require(row["sha256"] == expected[name]["sha256"]
+                        and row["bytes"] == expected[name]["bytes"],
+                        "fixture executable changed at " + label + ": " + name)
+        return rows
+
+    try:
+        head = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=repo, text=True).strip()
+        require(head == os.environ["EXPECTED_SOURCE"], "unexpected qualifier head")
+        require(not subprocess.check_output(["git", "status", "--porcelain"], cwd=repo),
+                "initial source is dirty")
+        require(subprocess.run(["git", "merge-base", "--is-ancestor", PRODUCT, "HEAD"],
+                               cwd=repo).returncode == 0, "missing exact product ancestor")
+        # This stage may add reporting configuration but cannot edit product Rust.
+        product_delta = subprocess.check_output(
+            ["git", "diff", "--name-only", PRODUCT, "HEAD", "--", "codex-rs"],
+            cwd=repo, text=True).splitlines()
+        require(set(product_delta) <= {"codex-rs/.config/nextest.toml"},
+                "qualification changed the frozen product")
+        pins = checked_pins(repo, HERE / "SOURCE_PINS.json", sha)
+        require(pins["product_source"] == PRODUCT, "source pin document product differs")
+        require(pins["format_base"] == FORMAT_BASE, "source pin document format base differs")
+        helper_root = args.tmp_helper.resolve().parent
+        for name, expected in TMP_PINS.items():
+            raw = (helper_root / name).read_bytes()
+            require(sha(raw) == expected, "owned temporary helper changed")
+            (output / name).write_bytes(raw)
+        helper_repo = helper_root.parents[1]
+        require(subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=helper_repo,
+                                        text=True).strip() == TMP_COMMIT,
+                "owned temporary helper source identity")
+        controls = args.controls_log.read_bytes()
+        require(b"Ran 8 tests" in controls and controls.rstrip().endswith(b"OK"),
+                "original temporary-root controls did not complete")
+        (output / "TEMP_CONTROLS.log").write_bytes(controls)
+        paths = subprocess.check_output([
+            "git", "ls-files", "AGENTS.md", "justfile", "scripts/just-shell.py",
+            "scripts/run-nextest.py", "scripts/format.py", "codex-rs/Cargo.toml",
+            "codex-rs/.cargo/config.toml",
+            "codex-rs/Cargo.lock", "MODULE.bazel", "MODULE.bazel.lock",
+            "codex-rs/.config/nextest.toml", "codex-rs/rust-toolchain.toml",
+            *PACKAGES.values(), str(HERE.relative_to(repo)),
+            ".github/workflows/hepta-dev-memory-owner-native.yml",
+            "qualification/native-cell-integration-20261201/run_ci.py",
+        ], cwd=repo, text=True).splitlines()
+        original.save(output / "SOURCE.json", dict(
+            commit=head, tree=subprocess.check_output(["git", "rev-parse", "HEAD^{tree}"],
+                                                       cwd=repo, text=True).strip(),
+            product_source=PRODUCT, format_base=FORMAT_BASE,
+            files={p: sha((repo / p).read_bytes()) for p in paths if (repo / p).is_file()},
+            packages=PACKAGES, platform=platform.platform(), python=sys.version,
+            original_command_timeout_seconds=2700, retries=0, test_threads=2,
+            binary_freeze_phase="After the complete Agentd test inventory build; before native tests",
+            fixture_binary_byte_retention="Four production executable identities are hashes and sizes; executable bytes are not retained.",
+            nextest_metadata_reference="nextest-rs/nextest@26ebeda79b9ae1d008cf64ddb01984bcaa6e1239",
+            temporary_root_scope="Explicit canonical private short TMP fixture only; "
+                                 "no default long-path production claim.",
+            source_pins=pins, temporary_helper_commit=TMP_COMMIT,
+        ))
+        for path in paths:
+            source = repo / path
+            if source.is_file():
+                require(not source.is_symlink(), "selected source is a symlink: " + path)
+                target_copy = output / "SOURCE_BEFORE" / path
+                target_copy.parent.mkdir(parents=True, exist_ok=True)
+                with target_copy.open("xb") as stream:
+                    stream.write(source.read_bytes())
+        tmp = load(args.tmp_helper.resolve(), "qualified_owned_tmp").OwnedTempRoot()
+        with tmp:
+            require(command("preflight-format", ["just", "fmt", "--check", "--base",
+                                                 FORMAT_BASE]) == 0, "source format preflight")
+            require(command("fixture-binaries", [
+                "cargo", "build", "--locked", "-p", "codex-cli", "--bin", "codex",
+                "-p", "codex-hepta-agentd", "--bin", "codex-hepta-agentd",
+                "--bin", "hepta-agentd-browser", "--bin", "hepta-dev-memory-owner",
+            ]) == 0, "source-built fixture binaries")
+            metadata_path = output / "CARGO_METADATA.json"
+            # Keep Cargo warnings in the complete command log; JSON is stdout only.
+            metadata_capture = (
+                "import subprocess,sys; "
+                "f=open(sys.argv[1],'xb'); "
+                "sys.exit(subprocess.call(sys.argv[2:],stdout=f))"
+            )
+            require(command("cargo-metadata", [sys.executable, "-c", metadata_capture,
+                    str(metadata_path), "cargo", "metadata", "--locked", "--no-deps",
+                    "--format-version=1"]) == 0, "Cargo metadata")
+            metadata = json.loads(metadata_path.read_bytes())
+            target = Path(metadata["target_directory"])
+            binaries = {name: target / "debug" / name for name in
+                        ["codex", "codex-hepta-agentd", "hepta-agentd-browser", "hepta-dev-memory-owner"]}
+            snapshot("INITIAL_FIXTURE_BINARIES", binaries)
+            os.environ["HEPTA_COGNITIVE_TEST_CODEX_EXE"] = str(binaries["codex"])
+            junit = repo / "codex-rs/target/nextest/local/junit.xml"
+            require(not junit.exists(), "stale local-profile JUnit report")
+            selectors = [value for package in PACKAGES for value in ("-p", package)]
+            build_environment = dict(CODEX_REPO_ROOT=str(repo),
+                JUST_SHELL=str(repo / "scripts/just-shell.py"),
+                NEXTEST_PROFILE="local", RUST_MIN_STACK="8388608")
+            binary_list = output / "NEXTEST_INVENTORY.json"
+            # Build every original Agentd target and enumerate its test harness. No tests run here.
+            require(command("complete-test-inventory", [
+                sys.executable, "-c", metadata_capture, str(binary_list),
+                "cargo", "nextest", "list", "--locked", *selectors,
+                "--cargo-metadata", str(metadata_path),
+                "--message-format", "json",
+            ], environment=build_environment) == 0, "complete original test inventory")
+            require(not junit.exists(), "test report appeared during inventory preparation")
+            inventory_report(binary_list)
+            built = json.loads(binary_list.read_bytes())["rust-build-meta"]
+            require(Path(built["target-directory"]).resolve() == target.resolve(),
+                    "nextest artifact target differs")
+            host_ids = [row["id"] for row in metadata["packages"]
+                        if row["name"] == "codex-hepta-agentd"]
+            require(len(host_ids) == 1, "Agentd package identity is ambiguous")
+            owner_bindings = {}
+            for name in ["codex-hepta-agentd", "hepta-agentd-browser", "hepta-dev-memory-owner"]:
+                entries = [row for row in built["non-test-binaries"].get(host_ids[0], [])
+                           if row["name"] == name and row["kind"] == "bin-exe"]
+                require(len(entries) == 1 and
+                        (target / entries[0]["path"]).resolve() == binaries[name].resolve(),
+                        "actual nextest binary binding differs: " + name)
+                owner_bindings[name] = entries[0]
+            original.save(output / "NEXTEST_OWNER_BINDINGS.json", dict(
+                package_id=host_ids[0], entries=owner_bindings,
+                binary_metadata_sha256=file_digest(binary_list)))
+            identities = snapshot("FIXTURE_BINARIES", binaries)
+            code = command("complete-original-agentd", [
+                "just", "test", "--locked", *selectors, "--test-threads", "2", "--retries", "0",
+            ])
+            if junit.is_file():
+                shutil.copyfile(junit, output / "ORIGINAL.junit.xml")
+            snapshot("AFTER_NATIVE_TESTS", binaries, identities)
+            require(code == 0, "complete original package command failed")
+            report = original_report(output / "ORIGINAL.junit.xml",
+                (logs / "complete-original-agentd.log").read_text(errors="replace"), binary_list)
+            original.save(output / "ORIGINAL_TEST_RESULT.json", report)
+            fix_code = command("scoped-fix", ["just", "fix", *selectors])
+            snapshot("AFTER_SCOPED_FIX", binaries, identities)
+            require(fix_code == 0, "scoped fix")
+            format_code = command("final-format", ["just", "fmt", "--base", FORMAT_BASE])
+            snapshot("AFTER_FINAL_FORMAT", binaries, identities)
+            require(format_code == 0, "final format")
+            require(command("diff-check", ["git", "diff", "--check"]) == 0, "diff check")
+            require(not original.changed_sources(repo), "post-tool source changed; retain and review")
+        require(tmp.cleaned and not tmp.path.exists() and tmp.cleanup_error is None,
+                "owned temporary root did not clean")
+        original.save(output / "QUALIFICATION.json", dict(
+            status="passed", required_native_cases=report["required"], counts=report["counts"],
+            complete_packages=list(PACKAGES), tests_after_fix_or_fmt=False,
+            fixture_binary_identity_stable_after_freeze=True,
+            freeze_after_same_scope_build_before_native_tests=True,
+            original_prebuild_identities_retained=True, full_inventory_gate=True,
+            provider_scope="Original controlled Agentd fixtures and actual separate owner CLI subprocesses",
+            owner_actions="Operator configuration and fixture initialization/status only; no cross-UID RPC or Memory authority",
+            memory_rpc=False, memory_mutation=False, cross_uid_process_test=False,
+            semantic_encoder_adapter=False, teacher_correctness=False, training=False,
+            cold_rehydrate=False, adoption=False, reward=False, authority="DENY_ALL",
+        ))
+        status = "completed"
+    finally:
+        primary = sys.exc_info()
+        try:
+            if tmp is not None:
+                original.save(output / "TEMP_ROOT.json", dict(
+                    created=tmp.created, parent=tmp.parent, cleaned=tmp.cleaned,
+                    root_exists=tmp.path.exists(), cleanup_error=tmp.cleanup_error))
+        except Exception as error:
+            print("TEMP_EVIDENCE_ERROR " + repr(error), file=sys.stderr)
+            if primary[0] is None:
+                raise
+        finally:
+            original.seal_evidence(repo, output, status, commands, tick,
+                scope="Complete original Agentd package and three actual separate dev owner CLI controls. "
+                      "All active inventory cases must pass once; original ignored identities retained. No filters, "
+                      "zero retries, two threads, unchanged original per-test deadlines. "
+                      "Waited child CPU and wrapper wall exclude checkout/tool setup and are not "
+                      "billable useful-learning or performance evidence.")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--output", type=Path, required=True)
+    parser.add_argument("--tmp-helper", type=Path, required=True)
+    parser.add_argument("--controls-log", type=Path, required=True)
+    run(parser.parse_args())

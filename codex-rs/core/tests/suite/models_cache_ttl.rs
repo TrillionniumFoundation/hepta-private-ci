@@ -81,7 +81,9 @@ async fn renews_cache_ttl_on_matching_models_etag() -> Result<()> {
         .await;
 
     let cache_path = config.codex_home.join(CACHE_FILE);
-    let stale_time = codex_utils_time::Timestamp::from_timestamp(0, 0).expect("valid epoch");
+    let stale_time =
+        codex_utils_time::Timestamp::from_timestamp(/*seconds*/ 0, /*nanoseconds*/ 0)
+            .expect("valid epoch");
     rewrite_cache_timestamp(&cache_path, stale_time).await?;
 
     // Trigger responses with matching ETag, which should renew the cache TTL without another /models.

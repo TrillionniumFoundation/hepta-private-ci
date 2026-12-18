@@ -206,27 +206,41 @@ impl ArtifactPublicationTransactionV1 {
             .records()
             .last()
             .ok_or(ArtifactPublicationError::RegistryProjectionMismatch)?;
-        if record.predecessor_chain_digest != self.intent.expected_registry_predecessor_head {
-            return Err(ArtifactPublicationError::RegistryPredecessorMismatch);
-        }
-        let v2 = &self.intent.admission.validated_manifest.manifest;
-        let ArtifactEvent::Register { manifest: v1, .. } = &record.event else {
-            return Err(ArtifactPublicationError::RegistryProjectionMismatch);
-        };
-        if v1.artifact_id != v2.artifact_id
-            || v1.kind != v2.kind
-            || v1.generation != v2.generation
-            || v1.content_digest != v2.bytes_digest
-            || v1.producer_id != v2.producer_id
-            || v1.compatibility_digest != v2.compatibility_digest
-            || v1.encoded_size_bytes != v2.encoded_size_bytes
-        {
-            return Err(ArtifactPublicationError::RegistryProjectionMismatch);
+        if matches!(&record.event, ArtifactEvent::Register { .. }) {
+            if record.predecessor_chain_digest != self.intent.expected_registry_predecessor_head {
+                return Err(ArtifactPublicationError::RegistryPredecessorMismatch);
+            }
+            let v2 = &self.intent.admission.validated_manifest.manifest;
+            let ArtifactEvent::Register { manifest: v1, .. } = &record.event else {
+                return Err(ArtifactPublicationError::RegistryProjectionMismatch);
+            };
+            if v1.artifact_id != v2.artifact_id
+                || v1.kind != v2.kind
+                || v1.generation != v2.generation
+                || v1.content_digest != v2.bytes_digest
+                || v1.producer_id != v2.producer_id
+                || v1.compatibility_digest != v2.compatibility_digest
+                || v1.encoded_size_bytes != v2.encoded_size_bytes
+            {
+                return Err(ArtifactPublicationError::RegistryProjectionMismatch);
+            }
+        } else {
+            self.validate_registry_projection(registry)?;
         }
 
         self.registry_receipt = Some(receipt);
         self.phase = ArtifactPublicationPhaseV1::RegistryDurable;
         self.refresh_state_digest();
+        Ok(())
+    }
+
+    /// Validate the complete V2 projection and the bounded state suffix.
+    /// This observation neither advances a phase nor grants publication authority.
+    pub fn validate_registry_projection(
+        &self,
+        registry: &ArtifactRegistry,
+    ) -> Result<(), ArtifactPublicationError> {
+        crate::publication_registry_suffix::validate_registry_suffix(&self.intent, registry)?;
         Ok(())
     }
 
@@ -474,6 +488,7 @@ pub enum ArtifactPublicationError {
     PayloadMismatch,
     RegistryPredecessorMismatch,
     RegistryProjectionMismatch,
+    UnsupportedMultiPredecessorLineage,
     RegistryReceiptMismatch,
     WitnessReceiptMismatch,
     AcknowledgementTime,
@@ -495,6 +510,7 @@ impl StdError for ArtifactPublicationError {
             | Self::PayloadMismatch
             | Self::RegistryPredecessorMismatch
             | Self::RegistryProjectionMismatch
+            | Self::UnsupportedMultiPredecessorLineage
             | Self::RegistryReceiptMismatch
             | Self::WitnessReceiptMismatch
             | Self::AcknowledgementTime
@@ -554,7 +570,7 @@ mod tests {
         LearningArtifactManifestV2 {
             artifact_id: id("artifact-v2"),
             kind: ArtifactKind::Model,
-            generation: generation(2),
+            generation: generation(/*value*/ 2),
             provenance_mode: ProvenanceModeV1::DatasetDerived,
             source_dataset_digests: vec![digest("dataset-a"), digest("dataset-b")],
             lineage_digests: vec![digest("lineage-a"), digest("lineage-b")],
@@ -585,7 +601,7 @@ mod tests {
             manifest: ArtifactManifest {
                 artifact_id: id("artifact-v2"),
                 kind: ArtifactKind::Model,
-                generation: generation(2),
+                generation: generation(/*value*/ 2),
                 predecessor_id: None,
                 content_digest: digest("payload"),
                 objective_digest: digest("objective-index"),
@@ -614,7 +630,7 @@ mod tests {
     fn head_witness(registry: &ArtifactRegistry) -> RegistryHeadWitnessV1 {
         RegistryHeadWitnessV1 {
             registry_id: id("artifact-registry"),
-            generation: generation(2),
+            generation: generation(/*value*/ 2),
             head_digest: registry.snapshot().head_digest,
             predecessor_head_digest: Digest32::ZERO,
             authority_epoch: 5,
@@ -628,7 +644,7 @@ mod tests {
     fn head_requirement() -> RegistryHeadRequirementV1 {
         RegistryHeadRequirementV1 {
             registry_id: id("artifact-registry"),
-            minimum_generation: generation(2),
+            minimum_generation: generation(/*value*/ 2),
             expected_predecessor_head_digest: Digest32::ZERO,
             minimum_authority_epoch: 5,
             now: 20,
@@ -654,7 +670,7 @@ mod tests {
             &withdrawal,
             withdrawal.head_digest(),
             v2_manifest(),
-            20,
+            /*now*/ 20,
         ) {
             Ok(value) => value,
             Err(error) => panic!("valid admission fixture failed: {error}"),
@@ -666,7 +682,7 @@ mod tests {
             &withdrawal,
             &registry,
             Digest32::ZERO,
-            20,
+            /*now*/ 20,
         ) {
             Ok(value) => value,
             Err(error) => panic!("publication preparation failed: {error}"),
@@ -677,14 +693,16 @@ mod tests {
     fn art_07_publication_requires_ordered_durable_phases_before_ack() {
         let mut transaction = prepared();
         assert_eq!(
-            transaction.acknowledge(&withdrawal_registry(), 20),
+            transaction.acknowledge(&withdrawal_registry(), /*now*/ 20),
             Err(ArtifactPublicationError::InvalidPhase)
         );
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
         assert_eq!(
-            transaction.acknowledge(&withdrawal_registry(), 20),
+            transaction.acknowledge(&withdrawal_registry(), /*now*/ 20),
             Err(ArtifactPublicationError::InvalidPhase)
         );
 
@@ -694,12 +712,12 @@ mod tests {
             &registry,
             registry_receipt,
             &withdrawal_registry(),
-            20,
+            /*now*/ 20,
         ) {
             panic!("registry durability failed: {error}");
         }
         assert_eq!(
-            transaction.acknowledge(&withdrawal_registry(), 20),
+            transaction.acknowledge(&withdrawal_registry(), /*now*/ 20),
             Err(ArtifactPublicationError::InvalidPhase)
         );
 
@@ -709,11 +727,11 @@ mod tests {
             &head_requirement(),
             witness_receipt(&witness),
             &withdrawal_registry(),
-            20,
+            /*now*/ 20,
         ) {
             panic!("witness durability failed: {error}");
         }
-        let receipt = match transaction.acknowledge(&withdrawal_registry(), 21) {
+        let receipt = match transaction.acknowledge(&withdrawal_registry(), /*now*/ 21) {
             Ok(value) => value,
             Err(error) => panic!("acknowledgement failed: {error}"),
         };
@@ -742,7 +760,9 @@ mod tests {
         };
         assert_eq!(prepared.phase(), ArtifactPublicationPhaseV1::Prepared);
 
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
         let mut recovered =
@@ -751,7 +771,7 @@ mod tests {
                 Err(error) => panic!("payload recovery failed: {error}"),
             };
         assert_eq!(
-            recovered.acknowledge(&withdrawal_registry(), 20),
+            recovered.acknowledge(&withdrawal_registry(), /*now*/ 20),
             Err(ArtifactPublicationError::InvalidPhase)
         );
 
@@ -760,7 +780,7 @@ mod tests {
             &registry,
             snapshot_receipt(&registry),
             &withdrawal_registry(),
-            20,
+            /*now*/ 20,
         ) {
             panic!("registry durability failed: {error}");
         }
@@ -770,7 +790,7 @@ mod tests {
                 Err(error) => panic!("registry recovery failed: {error}"),
             };
         assert_eq!(
-            recovered.acknowledge(&withdrawal_registry(), 20),
+            recovered.acknowledge(&withdrawal_registry(), /*now*/ 20),
             Err(ArtifactPublicationError::InvalidPhase)
         );
 
@@ -780,7 +800,7 @@ mod tests {
             &head_requirement(),
             witness_receipt(&witness),
             &withdrawal_registry(),
-            20,
+            /*now*/ 20,
         ) {
             panic!("witness durability failed: {error}");
         }
@@ -789,13 +809,19 @@ mod tests {
                 Ok(value) => value,
                 Err(error) => panic!("witness recovery failed: {error}"),
             };
-        assert!(recovered.acknowledge(&withdrawal_registry(), 21).is_ok());
+        assert!(
+            recovered
+                .acknowledge(&withdrawal_registry(), /*now*/ 21)
+                .is_ok()
+        );
     }
 
     #[test]
     fn art_07_withdrawal_advance_blocks_recovered_publication() {
         let mut transaction = prepared();
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
 
@@ -819,7 +845,7 @@ mod tests {
                 &registry,
                 snapshot_receipt(&registry),
                 &withdrawal,
-                21,
+                /*now*/ 21,
             ),
             Err(ArtifactPublicationError::Admission(
                 ArtifactAdmissionError::WithdrawalHeadChanged
@@ -834,7 +860,9 @@ mod tests {
     #[test]
     fn art_07_registry_projection_cannot_swap_payload_or_identity() {
         let mut transaction = prepared();
-        if let Err(error) = transaction.record_payload_durable(digest("payload"), 7) {
+        if let Err(error) =
+            transaction.record_payload_durable(digest("payload"), /*encoded_bytes*/ 7)
+        {
             panic!("payload durability failed: {error}");
         }
         let mut registry = ArtifactRegistry::new();
@@ -843,7 +871,7 @@ mod tests {
             manifest: ArtifactManifest {
                 artifact_id: id("artifact-v2"),
                 kind: ArtifactKind::Model,
-                generation: generation(2),
+                generation: generation(/*value*/ 2),
                 predecessor_id: None,
                 content_digest: digest("wrong-payload"),
                 objective_digest: digest("objective-index"),
@@ -860,9 +888,13 @@ mod tests {
                 &registry,
                 snapshot_receipt(&registry),
                 &withdrawal_registry(),
-                20,
+                /*now*/ 20,
             ),
             Err(ArtifactPublicationError::RegistryProjectionMismatch)
         );
     }
 }
+
+#[cfg(test)]
+#[path = "publication_tests.rs"]
+mod original_publication_tests;

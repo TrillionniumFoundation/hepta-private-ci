@@ -19,8 +19,8 @@ fn request() -> CellSplitCandidateRequestV1 {
         child_a_id: id("cell:child-a"),
         child_b_id: id("cell:child-b"),
         parent_artifact_digest: digest(b"parent"),
-        baseline_generation: generation(1),
-        candidate_generation: generation(2),
+        baseline_generation: generation(/*value*/ 1),
+        candidate_generation: generation(/*value*/ 2),
         window_digest: digest(b"window"),
         evidence: CellSplitEvidenceV1 {
             residual_digest: digest(b"residual"),
@@ -73,7 +73,7 @@ fn rejects_self_evaluation() {
 #[test]
 fn rejects_generation_gap() {
     let mut value = request();
-    value.candidate_generation = generation(3);
+    value.candidate_generation = generation(/*value*/ 3);
     assert_eq!(
         propose_cell_split_candidate_v1(value),
         Err(CellSplitCandidateErrorV1::GenerationNotExactSuccessor)

@@ -113,3 +113,82 @@ async fn semantic_identity_drift_conflicts() {
         Err(DurableOperationError::Conflict(_))
     ));
 }
+
+#[tokio::test]
+async fn reopen_rejects_missing_destination_schema_guard() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("destination.sqlite3");
+    let store = DestinationDedupeStore::open_standalone(&path)
+        .await
+        .expect("open");
+    store.close().await;
+    let pool = crate::sqlite::open_durable_pool(&path)
+        .await
+        .expect("raw open");
+    sqlx::query("DROP TRIGGER destination_operation_dedupe_immutable")
+        .execute(&pool)
+        .await
+        .expect("drop guard");
+    pool.close().await;
+    assert!(matches!(
+        DestinationDedupeStore::open_standalone(&path).await,
+        Err(DurableOperationError::Corrupt(_))
+    ));
+}
+
+#[tokio::test]
+async fn reopen_recomputes_destination_receipt_semantics() {
+    let directory = tempfile::tempdir().expect("tempdir");
+    let path = directory.path().join("destination.sqlite3");
+    let operation = identity(b"receipt semantics");
+    let store = DestinationDedupeStore::open_standalone(&path)
+        .await
+        .expect("open");
+    let DestinationApplyStart::Apply(apply) = store.begin_apply(&operation).await.expect("begin")
+    else {
+        panic!("first application must not be deduped");
+    };
+    apply
+        .commit_applied(Digest32::of_bytes(b"receipt outcome"))
+        .await
+        .expect("commit");
+    store.close().await;
+
+    let pool = crate::sqlite::open_durable_pool(&path)
+        .await
+        .expect("raw open");
+    sqlx::query("DROP TRIGGER destination_operation_dedupe_immutable")
+        .execute(&pool)
+        .await
+        .expect("drop guard");
+    sqlx::query(
+        "UPDATE destination_operation_dedupe SET semantic_digest = ?
+         WHERE destination = ? AND scope_id = ? AND operation_id = ?",
+    )
+    .bind(
+        Digest32::of_bytes(b"tampered receipt")
+            .as_array()
+            .as_slice(),
+    )
+    .bind(operation.destination.as_str())
+    .bind(operation.scope_id.as_str())
+    .bind(operation.operation_id.as_str())
+    .execute(&pool)
+    .await
+    .expect("tamper receipt");
+    sqlx::query(concat!(
+        "CREATE TRIGGER destination_operation_dedupe_immutable BEFORE UPDATE\n",
+        "    ON destination_operation_dedupe\n",
+        "BEGIN\n",
+        "    SELECT RAISE(ABORT, 'destination operation dedupe receipts are immutable');\n",
+        "END",
+    ))
+    .execute(&pool)
+    .await
+    .expect("restore guard");
+    pool.close().await;
+    assert!(matches!(
+        DestinationDedupeStore::open_standalone(&path).await,
+        Err(DurableOperationError::Corrupt(_))
+    ));
+}
