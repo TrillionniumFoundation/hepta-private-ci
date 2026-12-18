@@ -56,8 +56,8 @@ pub struct NotesTargetIdentity {
 impl NotesTargetIdentity {
     pub fn validate(&self) -> Result<(), String> {
         if self.task_id == 0
-            || !lower_hex(&self.session_instance, 32)
-            || !lower_hex(&self.incarnation, 32)
+            || !lower_hex(&self.session_instance, /*length*/ 32)
+            || !lower_hex(&self.incarnation, /*length*/ 32)
         {
             return Err("invalid Notes application identity".to_string());
         }

@@ -247,7 +247,7 @@ fn verify_fence_excludes_original(
         &original_target,
         cancellation_payload,
         StableId::new("fence-proof-check").map_err(|error| error.to_string())?,
-        Generation::new(1).map_err(|error| error.to_string())?,
+        Generation::new(/*value*/ 1).map_err(|error| error.to_string())?,
     )?;
     if cancellation.operation_id != cancellation_operation_id
         || cancellation.original_operation_id != original_operation_id
@@ -285,7 +285,7 @@ pub(super) fn fence_intent(
         || parsed.destination_id != target.destination_id()
         || StableId::new(&parsed.original_operation_id).is_err()
         || parsed.operation_id == parsed.original_operation_id
-        || !lower_hex(&parsed.original_payload_sha256, 64)
+        || !lower_hex(&parsed.original_payload_sha256, /*length*/ 64)
     {
         return Err("Notes fence original binding mismatch".into());
     }
@@ -331,7 +331,7 @@ fn fence_response(
             || original_payload_sha256 != &request.original_payload_sha256
             || *previous_revision != request.expected_revision
             || previous_revision.checked_add(1) != Some(*revision)
-            || !lower_hex(text_sha256, 64))
+            || !lower_hex(text_sha256, /*length*/ 64))
     {
         return Err("Notes fence does not prove original request exclusion".into());
     }
@@ -353,7 +353,7 @@ pub(super) fn terminal_receipt(
         &target,
         payload,
         StableId::new("receipt-check").map_err(|e| e.to_string())?,
-        Generation::new(1).map_err(|e| e.to_string())?,
+        Generation::new(/*value*/ 1).map_err(|e| e.to_string())?,
     )?;
     let (result, raw) = fence_response(
         &target,

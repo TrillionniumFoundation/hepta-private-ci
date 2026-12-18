@@ -45,7 +45,9 @@ impl ExecutionJournal {
     }
 
     pub fn append(&mut self, event: ExecutionRecord) -> Result<String, ExecutionError> {
-        self.append_checked(event, None, None)
+        self.append_checked(
+            event, /*verifier*/ None, /*receipt_verifier*/ None,
+        )
     }
 
     pub fn append_started(
@@ -56,7 +58,7 @@ impl ExecutionJournal {
         self.append_checked(
             ExecutionRecord::ExecutionStarted(event),
             Some(verifier),
-            None,
+            /*receipt_verifier*/ None,
         )
     }
 
@@ -65,7 +67,11 @@ impl ExecutionJournal {
         event: EffectReceipt,
         verifier: &impl EffectReceiptVerifier,
     ) -> Result<String, ExecutionError> {
-        self.append_checked(ExecutionRecord::EffectReceipt(event), None, Some(verifier))
+        self.append_checked(
+            ExecutionRecord::EffectReceipt(event),
+            /*verifier*/ None,
+            Some(verifier),
+        )
     }
 
     fn append_checked(

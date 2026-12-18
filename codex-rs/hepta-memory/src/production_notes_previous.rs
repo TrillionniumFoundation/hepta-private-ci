@@ -168,7 +168,7 @@ impl ProductionDurableWriter {
         request_id: &str,
     ) -> Result<Option<ProductionNotesRecoveryTarget>, ProductionWriterError> {
         self.verify_current_authority().await?;
-        if !lower_hex(request_id, 32) {
+        if !lower_hex(request_id, /*length*/ 32) {
             return Err(ProductionWriterError::Invalid(
                 "invalid Notes recovery nonce".into(),
             ));

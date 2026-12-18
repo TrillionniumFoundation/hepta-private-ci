@@ -190,7 +190,11 @@ impl<T: CognitiveCheckpointTransport> ProtectedCognitiveCheckpoint<T> {
         &self,
         expected: &CognitiveCheckpointReceipt,
     ) -> Result<CognitiveCheckpointReceipt, ObjectiveSenderCheckpointError> {
-        let request = self.request(expected, CognitiveCheckpointCommand::ReadHead, None)?;
+        let request = self.request(
+            expected,
+            CognitiveCheckpointCommand::ReadHead,
+            /*proposal*/ None,
+        )?;
         let receipt = self.exchange(&request).await?;
         if receipt.head.owner_agent_id != expected.head.owner_agent_id
             || receipt.head.publisher_epoch != expected.head.publisher_epoch
@@ -343,7 +347,11 @@ impl<T: CognitiveCheckpointTransport> ProtectedReceiptTransaction<'_, T> {
         }
         if let Ok(next) = self
             .owner
-            .transition(&self.receipt, CognitiveCheckpointCommand::BeginWrites, None)
+            .transition(
+                &self.receipt,
+                CognitiveCheckpointCommand::BeginWrites,
+                /*proposal*/ None,
+            )
             .await
         {
             *self.receipt = next;
@@ -394,7 +402,7 @@ impl<T: CognitiveCheckpointTransport> ProtectedReceiptTransaction<'_, T> {
             .transition(
                 &self.receipt,
                 CognitiveCheckpointCommand::CommitPublication,
-                None,
+                /*proposal*/ None,
             )
             .await?;
         // Stay closed. The next checkout must independently invalidate Current

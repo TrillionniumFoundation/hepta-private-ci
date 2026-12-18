@@ -223,7 +223,7 @@ impl NativeRunControl<'_> {
                         authority.plan,
                         unix_time_ms()?,
                         output,
-                        None,
+                        /*protected_output*/ None,
                     )
                     .await?)
             }
@@ -246,7 +246,7 @@ impl NativeRunControl<'_> {
                             authority.plan,
                             observed_at,
                             output,
-                            None,
+                            /*protected_output*/ None,
                         )
                         .await?);
                 }
@@ -270,7 +270,7 @@ impl NativeRunControl<'_> {
                                     authority.plan,
                                     unix_time_ms()?,
                                     quarantine,
-                                    None,
+                                    /*protected_output*/ None,
                                 )
                                 .await?;
                             return Err(OUTPUT_PROTECTION_FAILURE.into());

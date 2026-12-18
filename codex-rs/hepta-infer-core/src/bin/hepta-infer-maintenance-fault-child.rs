@@ -42,9 +42,9 @@ fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
             "journal and marker must be absolute and no extra arguments are allowed".into(),
         );
     }
-    let mut control = DurableInferenceControl::open(journal, 8)?;
+    let mut control = DurableInferenceControl::open(journal, /*capacity*/ 8)?;
     control.compact_native_journal_with_failpoint(
-        2_000_000,
+        /*now_unix_ms*/ 2_000_000,
         &mut KillBoundary {
             target: stage,
             marker,

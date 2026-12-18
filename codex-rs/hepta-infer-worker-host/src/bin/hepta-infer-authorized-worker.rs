@@ -150,7 +150,8 @@ async fn main() -> Result<()> {
     {
         return Err("external-encrypted output policy requires --output-protector-config".into());
     }
-    let actor = NativeJournalWriterActor::spawn_with_limits(journal, 16_384, limits)?;
+    let actor =
+        NativeJournalWriterActor::spawn_with_limits(journal, /*capacity*/ 16_384, limits)?;
     let mut control = actor.handle();
     let admission = NativeAdmission {
         request_id,

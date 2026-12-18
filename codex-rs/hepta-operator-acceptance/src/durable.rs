@@ -38,7 +38,7 @@ pub(crate) fn secure_root(path: &Path, label: &str) -> Result<PathBuf, Acceptanc
         return Err(invalid(format!("{label} must be absolute")));
     }
     #[cfg(windows)]
-    let _directory = windows::DirectoryGuard::open(path, false)?;
+    let _directory = windows::DirectoryGuard::open(path, /*writable*/ false)?;
     let canonical = path.canonicalize()?;
     if canonical != path {
         return Err(invalid(format!(
@@ -78,7 +78,7 @@ pub(crate) fn verify_secure_directory(path: &Path, label: &str) -> Result<(), Ac
     }
     verify_private_mode(&metadata, label)?;
     #[cfg(windows)]
-    windows::DirectoryGuard::open(path, false)?;
+    windows::DirectoryGuard::open(path, /*writable*/ false)?;
     Ok(())
 }
 
@@ -254,7 +254,7 @@ pub(crate) fn write_private_atomic_replace(
     }
     verify_secure_directory(parent, "sidecar directory")?;
     #[cfg(windows)]
-    let directory = windows::DirectoryGuard::open(parent, true)?;
+    let directory = windows::DirectoryGuard::open(parent, /*writable*/ true)?;
     if let Ok(metadata) = std::fs::symlink_metadata(path) {
         verify_regular_metadata(&metadata, "replaced sidecar artifact")?;
         #[cfg(windows)]

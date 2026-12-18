@@ -114,7 +114,7 @@ impl AppServerModelDriver {
             admission,
             prompt,
             context_query,
-            None,
+            /*intelligence*/ None,
             cancellation,
         )
         .await
@@ -146,7 +146,7 @@ impl AppServerModelDriver {
             admission,
             prompt,
             context_query,
-            None,
+            /*intelligence*/ None,
             cancellation,
         )
         .await
@@ -282,7 +282,7 @@ impl AppServerModelDriver {
             let settled = control
                 .settle_native(&record.request.request_id, output)
                 .await?;
-            return normalized_live_output(settled, None);
+            return normalized_live_output(settled, /*transient_plaintext*/ None);
         }
         let request_id = record.request.request_id;
         let mut pending_capture = None;

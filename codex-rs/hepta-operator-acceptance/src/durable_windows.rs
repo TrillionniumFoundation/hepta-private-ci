@@ -119,14 +119,14 @@ fn leaf(path: &Path) -> Result<&str, AcceptanceError> {
 /// Immutable inputs refuse concurrent write/delete sharing while bytes are read.
 /// Both the file and parent remain held until the caller completes verification.
 pub(super) fn open_input(path: &Path) -> Result<(File, DirectoryGuard), AcceptanceError> {
-    let directory = DirectoryGuard::open(parent(path)?, false)?;
+    let directory = DirectoryGuard::open(parent(path)?, /*writable*/ false)?;
     let file = open_frozen_private_state_child(&directory.file, leaf(path)?)?;
     directory.verify()?;
     Ok((file, directory))
 }
 
 pub(super) fn create_new(path: &Path) -> Result<(File, DirectoryGuard), AcceptanceError> {
-    let directory = DirectoryGuard::open(parent(path)?, true)?;
+    let directory = DirectoryGuard::open(parent(path)?, /*writable*/ true)?;
     let file = create_new_private_state_child(&directory.file, leaf(path)?)?;
     directory.verify()?;
     Ok((file, directory))
@@ -179,7 +179,7 @@ pub(super) fn verify_unchanged(
     label: &str,
 ) -> Result<(), AcceptanceError> {
     let after_handle = FileSnapshot::capture(file, label)?;
-    let directory = DirectoryGuard::open(parent(path)?, false)?;
+    let directory = DirectoryGuard::open(parent(path)?, /*writable*/ false)?;
     // Verification is also used by a retained CREATE_NEW writer. It must not
     // conflict with that writer's own handle; public reads use frozen handles.
     let current_path =
@@ -212,7 +212,7 @@ fn open_without_following(path: &Path) -> Result<File, AcceptanceError> {
 
 pub(super) fn write_new(path: &Path, bytes: &[u8]) -> Result<(), AcceptanceError> {
     let parent = sidecar_parent(path)?;
-    let directory = DirectoryGuard::open(parent, true)?;
+    let directory = DirectoryGuard::open(parent, /*writable*/ true)?;
     let staging = parent.join(format!(".operator-write-{}.tmp", random_hex::<16>()?));
     write_new_file(&staging, bytes)?;
     directory.verify()?;
