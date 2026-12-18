@@ -483,9 +483,7 @@ impl PreparedHostAuthoritySession {
                                                     std::time::Duration::from_millis(
                                                         config.timeout_ms,
                                                     ),
-                                                    std::time::Duration::from_millis(
-                                                        config.lifetime_ms,
-                                                    ),
+                                                    session_end,
                                                 )
                                             });
                                             let original = listeners::serve_bound_lanes(
