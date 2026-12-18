@@ -129,6 +129,19 @@ jobs:
         with:
           tool: just@1.51.0,nextest@0.9.154
 
+      - name: Install fixed DotSlash for existing integration tests
+        run: |
+          dotslash_install_dir="$(mktemp -d "${RUNNER_TEMP}/hia-dotslash.XXXXXX")"
+          curl --fail --location --retry 3 \
+            https://github.com/meta/dotslash/releases/download/v0.5.9/dotslash-ubuntu-22.04.x86_64.v0.5.9.tar.gz \
+            --output "$dotslash_install_dir/dotslash.tar.gz"
+          printf '%s  %s\n' \
+            ba6b6908c69db8264efdb8ee32f4906284ea3b77247c611339b5f60160cc5691 \
+            "$dotslash_install_dir/dotslash.tar.gz" | sha256sum --check --strict
+          tar -xzf "$dotslash_install_dir/dotslash.tar.gz" -C "$dotslash_install_dir"
+          sudo install -m 0755 "$dotslash_install_dir/dotslash" /usr/local/bin/dotslash
+          dotslash --version
+
       - name: Install native build dependencies
         run: |
           sudo apt-get update
@@ -158,6 +171,7 @@ jobs:
           python3 hia/tests/test_exec_server_version_support.py
           python3 hia/tests/test_agentd_fixture_policy.py
           python3 hia/tests/test_app_server_test_support.py
+          python3 hia/tests/test_supervisor_test_support.py
           python3 hia/tests/test_platform_manifest.py
           python3 hia/tests/test_crash_fixture_policy.py
           python3 hia/tests/test_memory_fixture_policy.py

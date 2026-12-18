@@ -592,7 +592,19 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                     else (build, rust))
             if script == "test_learning_ledger_envelope_abi.py":
                 deps += (checked_gates["learning_ledger_event-abi"],)
-            checked = run.stage(name, command, cwd=repo, env=native_env, depends=deps,
+            gate_environment = native_env
+            if script == "test_ndu_fixed_abi.py":
+                # The frozen Rust oracle must use its historical Cargo profiles.
+                # Current consumer build settings belong only to the current lane.
+                removed_profiles = sorted(key for key in native_env
+                                          if key.startswith("CARGO_PROFILE_"))
+                gate_environment = {key: value for key, value in native_env.items()
+                                    if key not in removed_profiles}
+                run.summary["ndu_original_profile_environment"] = {
+                    "removed_current_override_keys": removed_profiles,
+                    "historical_profiles_overridden": False,
+                }
+            checked = run.stage(name, command, cwd=repo, env=gate_environment, depends=deps,
                                 check=lambda _, p=report, key=count: positive_report(p, key))
             checked_gates[name] = checked
             if name == "ndu_fixed-abi":

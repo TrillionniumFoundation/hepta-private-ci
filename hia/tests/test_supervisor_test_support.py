@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import tempfile
 import unittest
+from unittest.mock import patch
 
 import test_validate as fixture
 import supervisor_fixture_policy as policy
@@ -95,6 +96,39 @@ class SupervisorSupportTests(unittest.TestCase):
                 self.assertIn("--locked", command)
                 self.assertEqual(command[command.index("--bin") + 1], support.BINARY_NAME)
                 self.assertEqual("--features" in command, native)
+
+    def test_selection_build_replacement_keeps_the_admitted_support_binary(self):
+        config = self.bound_inputs()
+        self.save(self.messages(False))
+        output = self.root / "output"
+        output.mkdir()
+        temporary = self.root / "t"
+        temporary.mkdir(mode=0o700)
+        environment = {**os.environ, "TMPDIR": str(temporary),
+                       "CARGO_TARGET_DIR": str(self.target)}
+        run = fixture.validate.Run(output)
+        # This routing control emits known Cargo messages; it does not compile
+        # or execute a product binary or claim a product qualification.
+        command = [fixture.sys.executable, "-c",
+                   "print(" + repr(self.path.read_text()) + ", end='')"]
+        with patch.object(support, "support_command", return_value=command):
+            prepared, dependencies, state = support.prepare_support(
+                run, self.repo, False, config, environment, ())
+        self.assertTrue(all(row["status"] == "passed" for row in dependencies))
+        binary = state["support"]["binary"]
+        preserved = Path(binary["path"])
+        original = self.executable.read_bytes()
+        self.assertNotEqual(preserved, self.executable)
+        self.assertFalse(os.path.samefile(preserved, self.executable))
+        self.assertEqual(preserved.read_bytes(), original)
+        self.assertEqual(state["support"]["cargo_binary"]["path"], str(self.executable))
+        self.assertEqual({prepared[key] for key in support.BIN_ENV_KEYS}, {str(preserved)})
+        self.executable.write_bytes(b"later Cargo test build changed the public bin path")
+        self.assertTrue(support.recheck(self.repo, config, prepared, state)["inputs_unchanged"])
+        self.assertEqual(preserved.read_bytes(), original)
+        preserved.write_bytes(b"unexpected change to the preserved helper")
+        with self.assertRaisesRegex(ValueError, "executable changed"):
+            support.recheck(self.repo, config, prepared, state)
 
     def test_wrong_source_profile_features_or_duplicate_helper_are_rejected(self):
         for change in ("source", "manifest", "test-profile", "test-target",

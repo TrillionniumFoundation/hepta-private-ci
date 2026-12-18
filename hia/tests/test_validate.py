@@ -516,7 +516,7 @@ class NduValidationTests(unittest.TestCase):
 
     def test_ndu_gate_receives_exact_rustc_and_is_blocked_by_failed_history(self):
         script = self.repo / "hia/tests/test_ndu_fixed_abi.py"
-        script.write_text("import argparse, json\nfrom pathlib import Path\n"
+        script.write_text("import argparse, json, os\nfrom pathlib import Path\n"
                           "p = argparse.ArgumentParser()\n"
                           "p.add_argument('--library-dir', required=True)\n"
                           "p.add_argument('--build-profile', required=True)\n"
@@ -526,7 +526,8 @@ class NduValidationTests(unittest.TestCase):
                           "a = p.parse_args()\n"
                           "a.report.with_suffix('.argv.json').write_text(json.dumps(dict(\n"
                           "    rustc=a.rustc, profile=a.build_profile, library=a.library_dir,\n"
-                          "    report=str(a.report), original=a.original_workspace, routing_fixture=True)))\n"
+                          "    report=str(a.report), original=a.original_workspace, routing_fixture=True,\n"
+                          "    profiles={k:v for k,v in os.environ.items() if k.startswith('CARGO_PROFILE_')})))\n"
                           "a.report.write_text(json.dumps(dict(passed=True, skipped=0, native_calls=1)))\n")
         rustc = self.root / "selected-real-compiler-path-fixture"
         original = self.root / "prepared-ndu-original"
@@ -534,8 +535,12 @@ class NduValidationTests(unittest.TestCase):
         data = {"lock": {"revision": "a" * 40}, "owners": [], "link_owners": [],
                 "domain_abi_modules": ["ndu_fixed"], "platform_count": 0, "platform_components": []}
         real_stage = validate.Run.stage
+        current_environments = []
+        current_profiles = {"CARGO_PROFILE_DEV_DEBUG": "0", "CARGO_PROFILE_TEST_DEBUG": "0"}
 
         def stage(run, name, command=None, **options):
+            if name == "native-build":
+                current_environments.append(dict(options["env"]))
             if name in ("dispatch-original", "ndu_fixed-abi"):
                 return real_stage(run, name, command, **options)
             result = {"temporary-directory": {"path": str(self.root)}, "manifest": data,
@@ -551,7 +556,8 @@ class NduValidationTests(unittest.TestCase):
                 output = self.root / ("admitted" if admitted else "blocked")
                 output.mkdir()
                 self.declaration.write_text(history if admitted else history.replace(self.expected["sha256"], "b" * 64))
-                with patch.object(validate.Run, "stage", stage), \
+                with patch.dict(os.environ, current_profiles), \
+                     patch.object(validate.Run, "stage", stage), \
                      patch.object(validate, "prepare_runtime_support", return_value={}), \
                      patch.object(validate, "owner_tests"):
                     returned = validate.validate(self.repo, output, self.root / "compiler", None,
@@ -562,7 +568,14 @@ class NduValidationTests(unittest.TestCase):
                     self.assertEqual(json.loads(capture.read_text()), {
                         "rustc": str(rustc), "profile": "current-locked", "library": str(output / "native"),
                         "report": str(output / "reports/ndu_fixed-abi.json"),
-                        "original": str(original), "routing_fixture": True})
+                        "original": str(original), "routing_fixture": True, "profiles": {}})
+                    summary = json.loads((output / "summary.json").read_text())
+                    self.assertEqual(summary["ndu_original_profile_environment"], {
+                        "removed_current_override_keys": sorted(key for key in current_environments[-1]
+                                                                if key.startswith("CARGO_PROFILE_")),
+                        "historical_profiles_overridden": False})
+                    self.assertEqual({key: current_environments[-1][key] for key in current_profiles},
+                                     current_profiles)
                 else:
                     self.assertFalse(capture.exists())
                     summary = json.loads((output / "summary.json").read_text())

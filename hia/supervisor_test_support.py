@@ -247,6 +247,24 @@ def prepare_support(run, repo, native, config, environment, dependencies):
     def admit(item):
         record = admit_artifacts(repo, Path(environment["CARGO_TARGET_DIR"]), native,
                                  Path(item["stdout"]))
+        # Cargo's later test/selection builds may replace its bin path. Preserve
+        # this admitted artifact before those builds run, as the CLI fixture does.
+        binary = record["binary"]
+        original = Path(binary["path"])
+        frozen = run.output / "supervisor-support" / name / BINARY_NAME
+        frozen.parent.mkdir(parents=True, exist_ok=False)
+        with original.open("rb") as source, frozen.open("xb") as destination:
+            shutil.copyfileobj(source, destination)
+            os.fchmod(destination.fileno(), binary["mode"])
+            destination.flush()
+            os.fsync(destination.fileno())
+        preserved = file_record(frozen)
+        require(all(preserved[key] == binary[key] for key in ("bytes", "sha256", "mode"))
+                and file_record(original) == {key: binary[key] for key in preserved}
+                and not os.path.samefile(original, frozen),
+                "Supervisor support changed while preserving its admitted executable")
+        record["cargo_binary"] = binary
+        record["binary"] = {**binary, **preserved}
         state["support"] = record
         for key in BIN_ENV_KEYS:
             environment[key] = record["binary"]["path"]
