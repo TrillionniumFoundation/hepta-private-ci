@@ -413,9 +413,15 @@ def main():
         original_receipt = unique_json(original_raw)
         receipt["original_receipt_sha256"] = base.sha(original_raw)
         receipt["original_qualified"] = original_receipt.get("qualified")
+        receipt["original_error"] = original_receipt.get("error")
         require(
             isinstance(receipt["original_qualified"], bool),
             "original qualification result is absent",
+        )
+        require(
+            isinstance(original_receipt.get("before"), dict)
+            and isinstance(original_receipt.get("after"), dict),
+            "original run lacks complete before/after source receipts",
         )
         require(
             original_receipt["before"] == base.identity()
