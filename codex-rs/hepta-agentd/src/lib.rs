@@ -101,6 +101,9 @@ pub use shared_terminal_runtime::SharedTerminalRuntimeBootstrapV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeErrorV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeHandleV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeModelV1;
+// These are the original owner receipts carried by the Runtime replies.
+pub use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
+pub use codex_hepta_learning_ledger::HistoricalAppendStateV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeRecoveryV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeReplyV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeRequestV1;
