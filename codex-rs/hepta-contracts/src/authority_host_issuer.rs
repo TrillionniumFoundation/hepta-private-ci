@@ -96,9 +96,11 @@ impl HostFinalUseIssuer {
         clock: Arc<dyn AuthorityClock>,
     ) -> Result<Self, AuthorityTrustError> {
         let name = key_name(&signer_id, &key_id, authority_epoch)?;
+        let _lock = root.lock(&format!("{name}.lock"))?;
         let file = root.open_private(&name, OFlags::RDONLY)?;
         let mut bytes = Zeroizing::new(Vec::new());
-        file.take(MAX_RECORD_BYTES + 1)
+        (&file)
+            .take(MAX_RECORD_BYTES + 1)
             .read_to_end(&mut bytes)
             .map_err(unavailable)?;
         if bytes.len() as u64 > MAX_RECORD_BYTES {
@@ -114,6 +116,10 @@ impl HostFinalUseIssuer {
         {
             return Err(AuthorityTrustError::Invalid);
         }
+        // A previous initialization may have renamed the key before a failed
+        // directory sync. A visible key is not yet a durability acknowledgement.
+        file.sync_all().map_err(unavailable)?;
+        root.sync_directory()?;
         clock.now_unix_ms()?;
         Ok(Self::from_record(&record, clock))
     }
