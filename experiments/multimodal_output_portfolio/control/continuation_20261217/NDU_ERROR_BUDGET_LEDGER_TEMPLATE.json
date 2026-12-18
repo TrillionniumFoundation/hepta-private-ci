@@ -1,0 +1,108 @@
+{
+  "schema": "hepta.ndu.closed-loop-error-ledger.proposal.v1",
+  "schema_status": "Research interface proposal; no production consumer or validation code is claimed.",
+  "numerical_evaluation_performed": false,
+  "accepted": false,
+  "all_required_unknowns_must_be_resolved": true,
+  "objective": {
+    "maximize_value": true,
+    "external_driver_pin": null,
+    "external_quality_pin": null,
+    "task_law_and_root_aggregation_pin": null,
+    "cost_units_and_output_completion_contract_pin": null,
+    "target_is_declared_discrete_NDU": null,
+    "continuous_to_discrete_error_bound_if_needed": null
+  },
+  "candidate_pair": {
+    "incumbent_encoder_generator_decoder_policy_pins": null,
+    "candidate_encoder_generator_decoder_policy_pins": null,
+    "shared_information_state_interpretation_pin": null,
+    "initial_encoder_and_initial_cost_layer": null,
+    "legal_controls_and_mask_contract_pin": null,
+    "terminal_completion_and_reserve_contract_pin": null,
+    "failure_totalization_or_complete_fallback_pin": null
+  },
+  "coverage": {
+    "common_horizon_H": null,
+    "positive_budget_rank_or_non_Zeno_evidence_pin": null,
+    "common_reachable_domain_and_successor_closure_pin": null,
+    "clock_remaining_time_age_and_reset_state_pin": null,
+    "outside_domain_error_or_full_fallback_pin": null,
+    "feedback_class_rectangularity_evidence_pin": null,
+    "actual_shared_actor_realizability_is_not_assumed": true
+  },
+  "calibration": {
+    "critic_frozen_before_calibration_pin": null,
+    "joint_outcome_reward_state_innovation_clock_reset_cost_data_pin": null,
+    "conditional_confidence_scope_pin": null,
+    "uniform_or_adaptive_validity_evidence_pin": null,
+    "joint_failure_probability_alpha": null,
+    "all_error_terms_counted_once_evidence_pin": null
+  },
+  "layer_records": [
+    {
+      "k": null,
+      "state_control_domain_pin": null,
+      "scheme_equation_pin": null,
+      "Delta_interval": null,
+      "common_root_and_mixed_point_domain_pin": null,
+      "root_bracket_evidence_pin": null,
+      "kappa_positive_lower_bound": null,
+      "positive_sensitivity_weights_evidence_pin": null,
+      "true_operator_L_upper_bound": null,
+      "innovation_centering_evidence_pin": null,
+      "innovation_covariance_or_Gram_inverse_evidence_pin": null,
+      "B_z_upper_bound": null,
+      "G_hat_upper_bound": null,
+      "e_mu": {
+        "encoder_aliasing": null,
+        "model_fit": null,
+        "calibration": null,
+        "numerical": null,
+        "total_validated_upper_bound": null
+      },
+      "e_z": {
+        "joint_innovation_coupling": null,
+        "model_fit": null,
+        "calibration": null,
+        "centering_Gram_inverse": null,
+        "numerical": null,
+        "total_validated_upper_bound": null
+      },
+      "e_driver_upper_bound": null,
+      "e_Delta_upper_bound": null,
+      "returned_implicit_residual_rho_upper_bound": null,
+      "epsilon_operator_upper_bound": null,
+      "frozen_critic_C_pin": null,
+      "b_critic_Bellman_or_policy_evaluation_residual_upper_bound": null,
+      "actual_deployed_control_and_probability_pin": null,
+      "tau_actual_actor_approximate_greedy_upper_bound_if_used": null,
+      "finite_action_true_Q_intervals_and_strict_gap_evidence_pin_if_used": null
+    }
+  ],
+  "terminal_and_root": {
+    "completed_terminal_or_effective_completion_operator_pin": null,
+    "e_H_upper_bound": null,
+    "incumbent_root_critic_value": null,
+    "candidate_root_critic_value": null,
+    "root_difference_lower_confidence_bound_if_estimated": null,
+    "root_error_already_in_layer_budget": null
+  },
+  "declared_formulas": {
+    "operator_error": "(e_mu + Delta*B_z*e_z + Delta*e_driver + G_hat*e_Delta + rho)/kappa",
+    "critic_error": "E_H=e_H; E_k=L_k*E_(k+1)+epsilon_operator_k+b_k",
+    "propagation_weight": "W_0=1; W_k=product_(j<k) L_j",
+    "feedback_suboptimality_bound": "2*E_0 + sum_(k<H) W_k*tau_k",
+    "candidate_pair_improvement_lower_bound": "Delta_C_lower - E_eval_candidate_0 - E_eval_incumbent_0",
+    "acceptance_condition": "All domain/information/feasibility/confidence/version checks validated and improvement_lower_bound > 0."
+  },
+  "non_claims": [
+    "Null fields do not mean zero error.",
+    "A finite state mechanism check does not establish validity across all reachable natural states.",
+    "A pointwise optimal feedback is not presumed implementable by a shared neural parameter vector.",
+    "A numerical Bellman selector does not prove the learned conditional law is correct.",
+    "General implicit NDU is not presumed equal to a terminal entropic CE.",
+    "No monotonicity or continuous-time guarantee is inherited merely from a BSDE label.",
+    "No experiment, model forward, training, sampling, numerical solver or scientific oracle was executed to produce this template."
+  ]
+}
