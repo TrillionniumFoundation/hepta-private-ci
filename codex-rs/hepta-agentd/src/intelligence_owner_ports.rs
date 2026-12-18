@@ -46,7 +46,7 @@ impl AgentdOwnerPortsV1 {
         }
     }
 
-    fn reject(stage: CanonicalStageV1, label: &'static str) -> CanonicalPortFailureV1 {
+    pub(super) fn reject(stage: CanonicalStageV1, label: &'static str) -> CanonicalPortFailureV1 {
         let evidence = format!("hepta.agentd.intelligence.owner-failure.v1:{stage:?}:{label}");
         CanonicalPortFailureV1 {
             class: CanonicalPortFailureClassV1::Rejected,
