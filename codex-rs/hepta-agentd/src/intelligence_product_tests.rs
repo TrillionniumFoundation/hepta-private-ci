@@ -383,6 +383,23 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
+    fixture_from_objective_with_owners(profile, envelope, objective_context, owners)
+}
+
+fn fixture_from_objective(
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+) -> Fixture {
+    fixture_from_objective_with_owners(profile, envelope, objective_context, owner_bindings())
+}
+
+fn fixture_from_objective_with_owners(
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+    owners: Vec<OwnerBindingV1>,
+) -> Fixture {
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -1061,6 +1078,11 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
     record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
     record.snapshot.generation = running;
+    record.admission.deadline_unix_micros = wall_clock_ms()
+        .expect("current record clock")
+        .checked_add(/*rhs*/ 60_000)
+        .and_then(|deadline| deadline.checked_mul(/*rhs*/ 1_000))
+        .expect("bounded original record deadline");
     let fence = crate::state::objective_run_fence(&identity, running);
     record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
 
@@ -1099,4 +1121,50 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.context_attachment().generation, running);
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
+    let original = crate::AgentRunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms: record.admission.deadline_unix_micros.div_ceil(1_000),
+    };
+    pretty_assertions::assert_eq!(prepared.run_snapshot(), original);
+    pretty_assertions::assert_eq!(prepared.snapshot.body_generation().get(), running);
+    pretty_assertions::assert_ne!(
+        original.request_digest,
+        prepared.envelope.trace_digest.to_string()
+    );
+    pretty_assertions::assert_ne!(
+        original.artifact_set_digest,
+        prepared.envelope.snapshot_digest.to_string()
+    );
+    prepared
+        .require_original_run_start(&record)
+        .expect("complete original RunStart");
+    let mut mixed = prepared.clone();
+    mixed.context_attachment.artifact_set_digest = digest("replacement-artifacts").to_string();
+    assert!(mixed.require_original_run_start(&record).is_err());
+    let mut mixed = prepared.clone();
+    mixed.run_snapshot.generation = running.checked_add(/*rhs*/ 1).expect("next generation");
+    assert!(mixed.require_original_run_start(&record).is_err());
+    pretty_assertions::assert_eq!(
+        prepared.context_attachment(),
+        crate::AgentContextAttachment {
+            run_id: original.run_id,
+            request_digest: original.request_digest,
+            objective_digest: original.objective_digest,
+            body_digest: original.body_digest,
+            artifact_set_digest: original.artifact_set_digest,
+            authority_epoch: original.authority_epoch,
+            generation: original.generation,
+            fence_digest: original.fence_digest,
+            deadline_ms: original.deadline_ms,
+            context_digest: prepared.envelope.context_receipt_digest.to_string(),
+            compilation_receipt_digest: prepared.envelope.envelope_digest.to_string(),
+        }
+    );
 }

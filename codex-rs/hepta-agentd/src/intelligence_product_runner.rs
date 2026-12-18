@@ -2,6 +2,9 @@
 
 use super::*;
 
+#[path = "intelligence_run_start.rs"]
+mod run_start;
+
 impl AgentdIntelligenceProductRunnerV1 {
     pub fn new(
         authority_file: PathBuf,
@@ -83,25 +86,8 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
-        self.prepare_with_run_fence(request, inputs, generation, fence)
+        self.prepare_with_run_fence(request, inputs, generation, fence, None)
             .await
-    }
-
-    /// The signed ObjectiveStart path supplies the previously revalidated durable
-    /// RunStart. Its Running epoch may differ from the daemon's process spawn.
-    pub(crate) async fn prepare_for_run_start(
-        &self,
-        record: &codex_hepta_learning_ledger::RunStartRecordV1,
-        request: CanonicalIntelligenceRunRequestV1,
-        inputs: AgentdIntelligenceOwnerInputsV1,
-    ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
-        self.prepare_with_run_fence(
-            request,
-            inputs,
-            record.snapshot.generation,
-            record.snapshot.fence_digest.to_string(),
-        )
-        .await
     }
 
     async fn prepare_with_run_fence(
@@ -110,6 +96,7 @@ impl AgentdIntelligenceProductRunnerV1 {
         mut inputs: AgentdIntelligenceOwnerInputsV1,
         generation: u64,
         fence_digest: String,
+        original_run: Option<crate::AgentRunSnapshot>,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         let candidate_ids = request
             .legal_candidates
@@ -128,8 +115,15 @@ impl AgentdIntelligenceProductRunnerV1 {
         }
 
         let snapshot = request.snapshot.clone();
-        let timeout_micros = request.budget.total_micros;
         let started_ms = wall_clock_ms()?;
+        let timeout_micros = match &original_run {
+            Some(original) => run_start::remaining_preparation_budget(
+                started_ms,
+                original.deadline_ms,
+                request.budget.total_micros,
+            )?,
+            None => request.budget.total_micros,
+        };
         let timeout_ms = timeout_micros.saturating_add(999) / 1_000;
         let deadline_ms = started_ms
             .checked_add(timeout_ms.max(1))
@@ -190,7 +184,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                 body.extend_from_slice(snapshot.digest().as_array());
                 body.extend_from_slice(&snapshot.body_generation().get().to_be_bytes());
                 let body_digest = Digest32::of_bytes(&body);
-                let run_snapshot = crate::AgentRunSnapshot {
+                let run_snapshot = original_run.unwrap_or_else(|| crate::AgentRunSnapshot {
                     run_id: envelope.run_id.to_string(),
                     request_digest: envelope.trace_digest.to_string(),
                     objective_digest: envelope.objective_digest.to_string(),
@@ -200,7 +194,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                     generation,
                     fence_digest,
                     deadline_ms,
-                };
+                });
                 let context_attachment = crate::AgentContextAttachment {
                     run_id: run_snapshot.run_id.clone(),
                     request_digest: run_snapshot.request_digest.clone(),

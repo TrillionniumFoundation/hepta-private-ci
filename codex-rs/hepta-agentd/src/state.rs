@@ -751,8 +751,8 @@ impl AgentdState {
         let run_snapshot_digest = request.snapshot.digest();
         let intuition_request = inputs.intuition_request.clone();
 
-        // Carry the current, authenticated durable generation and fence into both
-        // the prepared run snapshot and its context attachment.
+        // Carry the complete authenticated RunStart through owner preparation.
+        // Its original deadline also bounds the asynchronous preparation work.
         let outcome = runner
             .prepare_for_run_start(record, request, inputs)
             .await
@@ -782,24 +782,17 @@ impl AgentdState {
                 let first_now = self.require_current_run_start(record)?;
                 let second_now = self.require_current_run_start(record)?;
                 let now_ms = first_now.max(second_now);
-                let snapshot = prepared.run_snapshot();
+                prepared
+                    .require_original_run_start(record)
+                    .map_err(|error| {
+                        AgentdError::Protocol(format!(
+                            "canonical RunStart identity differs: {error}"
+                        ))
+                    })?;
                 let attachment = prepared.context_attachment();
                 let mut runs = self.runs.lock().map_err(poisoned_state)?;
                 let admitted = runs
-                    .start_run(
-                        now_ms,
-                        crate::RunSnapshot {
-                            run_id: snapshot.run_id,
-                            request_digest: snapshot.request_digest,
-                            objective_digest: snapshot.objective_digest,
-                            body_digest: snapshot.body_digest,
-                            artifact_set_digest: snapshot.artifact_set_digest,
-                            authority_epoch: snapshot.authority_epoch,
-                            generation: snapshot.generation,
-                            fence_digest: snapshot.fence_digest,
-                            deadline_ms: snapshot.deadline_ms,
-                        },
-                    )
+                    .start_revalidated_run_start(now_ms, record)
                     .map_err(run_error)?;
                 let run_receipt = runs
                     .attach_context(
@@ -933,6 +926,20 @@ impl AgentdState {
             .map_err(poisoned_state)?
             .expire_deadlines(unix_now_ms()?)
             .map_err(run_error)
+    }
+
+    // Tests inspect the actual coordinator record without opening a
+    // production protocol or exposing the sealed admission envelope.
+    #[cfg(all(test, unix))]
+    pub(crate) fn run_observation_for_tests(
+        &self,
+        run_id: &str,
+    ) -> Result<Option<(crate::RunSnapshot, u64, crate::RunReceipt)>, AgentdError> {
+        Ok(self
+            .runs
+            .lock()
+            .map_err(poisoned_state)?
+            .run_observation(run_id))
     }
 
     pub(crate) fn active_run_count(&self) -> Result<usize, AgentdError> {
