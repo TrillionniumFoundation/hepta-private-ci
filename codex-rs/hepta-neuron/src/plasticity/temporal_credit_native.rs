@@ -188,6 +188,22 @@ impl Accumulator {
         Ok(())
     }
 
+    pub(super) fn step_with_decay(
+        &mut self,
+        action: &TemporalEligibilityActionV1,
+        feedback: &TemporalFeedbackV1,
+        decay: i64,
+    ) -> Result<(), TemporalCreditError> {
+        if !(0..=Q).contains(&decay) {
+            return Err(boundary("real-time decay was not validated"));
+        }
+        let original_base = word(&self.source, 7);
+        put(&mut self.source, 7, decay as u64);
+        let result = self.step(action, feedback, 1);
+        put(&mut self.source, 7, original_base);
+        result
+    }
+
     pub(super) fn finish(
         mut self,
         groups: &[&ParameterGroupMapV1],
@@ -248,3 +264,20 @@ impl Accumulator {
 #[cfg(test)]
 #[path = "temporal_credit_native_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+pub(super) fn with_test_fault<T>(after: usize, mode: u8, operation: impl FnOnce() -> T) -> T {
+    struct Reset;
+    impl Drop for Reset {
+        fn drop(&mut self) {
+            TEST_FAULT.with(|state| state.set((0, 0)));
+        }
+    }
+    TEST_FAULT.with(|state| state.set((after, mode)));
+    let _reset = Reset;
+    operation()
+}
+
+#[cfg(test)]
+#[path = "real_time_credit_accumulator_tests.rs"]
+mod real_time_tests;

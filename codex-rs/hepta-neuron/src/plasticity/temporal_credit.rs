@@ -223,7 +223,7 @@ pub fn accumulate_temporal_credit_q24(
         CreditComputation {
             minimum_sequence: 1,
             #[cfg(feature = "hia-native")]
-            native_temporal: true,
+            native_power: true,
             decay_for_lag: |lag| decay_power_q24(contract.decay_q24, lag),
         },
     )
@@ -247,7 +247,7 @@ pub(super) fn accumulate_credit_with_decay(
         CreditComputation {
             minimum_sequence,
             #[cfg(feature = "hia-native")]
-            native_temporal: false,
+            native_power: false,
             decay_for_lag,
         },
     )
@@ -256,7 +256,7 @@ pub(super) fn accumulate_credit_with_decay(
 struct CreditComputation<F> {
     minimum_sequence: u64,
     #[cfg(feature = "hia-native")]
-    native_temporal: bool,
+    native_power: bool,
     decay_for_lag: F,
 }
 
@@ -271,7 +271,7 @@ fn accumulate_credit_with_engine(
     let CreditComputation {
         minimum_sequence,
         #[cfg(feature = "hia-native")]
-        native_temporal,
+        native_power,
         decay_for_lag,
     } = computation;
     if contract.owner_scope_digest.is_zero()
@@ -337,13 +337,9 @@ fn accumulate_credit_with_engine(
     }
 
     #[cfg(feature = "hia-native")]
-    let mut native = if native_temporal {
-        Some(native::Accumulator::new(
-            &groups, dim, mod_dim, contract, arm,
-        )?)
-    } else {
-        None
-    };
+    let mut native = Some(native::Accumulator::new(
+        &groups, dim, mod_dim, contract, arm,
+    )?);
 
     let mut feedback_sorted: Vec<_> = feedback.iter().collect();
     feedback_sorted.sort_by(|a, b| {
@@ -403,7 +399,13 @@ fn accumulate_credit_with_engine(
         matched += 1;
         #[cfg(feature = "hia-native")]
         if let Some(native) = native.as_mut() {
-            native.step(action, item, lag)?;
+            if native_power {
+                native.step(action, item, lag)?;
+            } else {
+                // The real-time closure computes the original Q48 decay in HIA.
+                // A power of one preserves that already-rounded Q24 value.
+                native.step_with_decay(action, item, decay_for_lag(lag)?)?;
+            }
             continue;
         }
         let decay = decay_for_lag(lag)?;
@@ -627,3 +629,12 @@ mod tests;
 #[cfg(test)]
 #[path = "temporal_credit_original_tests.rs"]
 mod original_tests;
+
+#[cfg(all(test, feature = "hia-native"))]
+pub(super) fn with_native_test_fault<T>(
+    after: usize,
+    mode: u8,
+    operation: impl FnOnce() -> T,
+) -> T {
+    native::with_test_fault(after, mode, operation)
+}

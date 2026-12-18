@@ -123,9 +123,17 @@ def run(args, report):
             "filename": filename, "symbol": symbol, "sha256": sha(directory / filename),
             "counts": dict(probe.counts), "transcript": str(transcript), "transcript_sha256": sha(transcript),
         })
+    # This registered gate also executes the real-time extension against the
+    # same linked object. It inherits the pipeline's already-admitted --rustc.
+    from test_neuron_real_time_credit_abi import run as run_real_time
+    real_time = {}
+    run_real_time(args, real_time)
+    report["real_time_extension"] = real_time
+    report["inputs"].update(real_time["inputs"])
     report["inputs_unchanged"] = recheck_inputs(report)
     assert report["inputs_unchanged"]
     report["native_calls"] = sum(sum(row["counts"].values()) for row in report["native_symbols"])
+    report["total_native_calls"] = report["native_calls"] + real_time["native_calls"]
     report["passed"] = True
 
 
