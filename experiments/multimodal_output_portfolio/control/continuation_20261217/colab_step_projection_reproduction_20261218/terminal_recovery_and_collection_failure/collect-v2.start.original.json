@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib\nimport json\nimport os\nimport sys\nfrom pathlib import Path\n\nrequest_id = \"ndu-generator-step-projection-20261218-reproduction-v1\"\njob_root = Path(\"/home/qian-qi/.local/state/hepta-compute/jobs/6e8d3b504a425a63afd239c685c1f6f6bcfeed44d1325ad8fc62252d790ff3d1\")\ncas_root = Path(\"/home/qian-qi/.local/state/hepta-colab/jobs/artifacts\")\ncli = \"/home/qian-qi/.local/bin/hepta-compute\"\nsource = job_root / \"source.py\"\nsource_sha256 = \"6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866\"\nmax_bytes = 536870912\nrequired_free_bytes = 4 * max_bytes\nif Path.home() != Path(\"/home/qian-qi\"):\n    raise SystemExit(\"Unexpected controller user; collect not started\")\nif not job_root.is_dir() or job_root.is_symlink() or not source.is_file() or source.is_symlink():\n    raise SystemExit(\"Original new-request source is unavailable; collect not started\")\nif source.stat().st_size != 16229 or hashlib.sha256(source.read_bytes()).hexdigest() != source_sha256:\n    raise SystemExit(\"Original new-request source identity mismatch; collect not started\")\nif not Path(cli).is_file() or not os.access(cli, os.X_OK):\n    raise SystemExit(\"Normal hepta-compute CLI unavailable; collect not started\")\nspaces = []\nfor directory in (job_root, cas_root):\n    if not directory.is_dir() or directory.is_symlink():\n        raise SystemExit(\"Known output/cache directory unavailable; collect not started\")\n    space = os.statvfs(directory)\n    available = space.f_bavail * space.f_frsize\n    spaces.append({\"path\": str(directory), \"device\": directory.stat().st_dev,\n                   \"available_bytes\": available, \"required_free_bytes\": required_free_bytes})\n    if available < required_free_bytes:\n        raise SystemExit(\"Insufficient available space; collect not started\")\nprint(json.dumps({\"preflight\": \"new_request_collection_space_and_source\",\n                  \"request_id\": request_id, \"source_sha256\": source_sha256,\n                  \"spaces\": spaces, \"max_bytes\": max_bytes,\n                  \"cloud_scientific_execution_requested\": False,\n                  \"caller_must_first_observe_same_request_remote_terminal\": True}),\n      file=sys.stderr, flush=True)\nenvironment = dict(os.environ)\nenvironment[\"TMPDIR\"] = str(job_root)\nos.execve(cli, [cli, \"collect\", \"--request-id\", request_id,\n               \"--max-bytes\", str(max_bytes)], environment)\n"
+    ],
+    "created_unix_ms": 1797590935585,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a288c4e821-774e-505a",
+    "idempotency_key": "ndu-reproduction-collect-confirmed-terminal-absolute-python-20261218-v2",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a288c4e821-774e-505a",
+    "request_digest": "4df27b95f81ae6bb4fd716b631a6108d2f860ef5f1299cc0affbb21443ca2268",
+    "request_fingerprint": 5616687569327285947,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a288c4e821-774e-505a"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a288c4e821-774e-505a"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
