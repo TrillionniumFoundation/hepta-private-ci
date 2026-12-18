@@ -2,14 +2,11 @@ use std::fs::OpenOptions;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
-#[cfg(unix)]
-use std::process::Command;
 
 use base64::Engine as _;
 use base64::engine::general_purpose::STANDARD;
 use tempfile::TempDir;
 
-#[cfg(unix)]
 use super::SSHSIG_NAMESPACE;
 use super::TRUST_POLICY_SCHEMA;
 use super::TRUST_POLICY_SCOPE;
@@ -19,10 +16,9 @@ use super::TrustPolicy;
 use super::validate_ed25519_blob;
 use crate::durable::canonical_json;
 use crate::durable::sha256;
+use crate::test_support::TestSshKey;
 use crate::test_support::private_tempdir;
-use crate::test_support::test_ssh_identity;
 
-#[cfg(unix)]
 #[test]
 fn sshsig_verifies_only_exact_namespace_against_pinned_policy() {
     let fixture = TrustFixture::new();
@@ -56,18 +52,38 @@ fn sshsig_verifies_only_exact_namespace_against_pinned_policy() {
     assert!(anchor.verify(statement, &wrong).is_err());
 }
 
-#[cfg(not(unix))]
 #[test]
-fn sshsig_requires_the_real_unix_descriptor_backend() {
+fn mutable_binding_cannot_replace_the_privately_pinned_signer() {
+    let fixture = TrustFixture::new();
+    let other = TrustFixture::new();
+    let mut anchor = fixture.load_anchor();
+    anchor.binding.key_fingerprint = other.policy_value.key_fingerprint.clone();
+    let statement = b"pinned signer must survive mutable display metadata";
+    let signature = other.sign(statement, SSHSIG_NAMESPACE, "other-signer");
+    assert!(anchor.verify(statement, &signature).is_err());
+}
+
+#[test]
+fn mutable_binding_cannot_relabel_the_pinned_principal() {
+    let fixture = TrustFixture::new();
+    let mut anchor = fixture.load_anchor();
+    anchor.binding.principal = "other@example".to_string();
+    let statement = b"pinned principal must survive mutable display metadata";
+    let signature = fixture.sign(statement, SSHSIG_NAMESPACE, "other-principal");
+    assert!(anchor.verify(statement, &signature).is_err());
+}
+
+#[test]
+fn stored_signature_base64_is_bounded_before_decoding() {
     let fixture = TrustFixture::new();
     let anchor = fixture.load_anchor();
-    let encoded = STANDARD.encode(crate::test_support::UNSUPPORTED_SSHSIG_TEST_ENVELOPE);
-    let result = anchor.verify_base64(b"canonical operator acceptance statement", &encoded);
-    assert!(matches!(
-        result,
-        Err(crate::AcceptanceError::Invalid(message))
-            if message == "OpenSSH SSHSIG verification requires Unix inherited descriptors"
-    ));
+    let encoded = STANDARD.encode(vec![0; super::MAX_SIGNATURE_BYTES + 4]);
+    let error = anchor
+        .verify_base64(b"statement", &encoded)
+        .err()
+        .expect("reject oversized persisted signature before base64 allocation");
+    assert!(matches!(error, crate::AcceptanceError::Invalid(message)
+        if message == "stored SSHSIG base64 exceeds its read bound"));
 }
 
 #[test]
@@ -130,8 +146,7 @@ fn weak_ed25519_public_key_is_rejected_before_openssh() {
 struct TrustFixture {
     _temporary: TempDir,
     allowed_signers: PathBuf,
-    #[cfg(unix)]
-    key: PathBuf,
+    key: TestSshKey,
     policy: PathBuf,
     policy_sha256: String,
     policy_value: TrustPolicy,
@@ -145,17 +160,18 @@ impl TrustFixture {
             .path()
             .canonicalize()
             .expect("canonical trust root");
-        let identity = test_ssh_identity(&root);
+        let key = TestSshKey::new();
         let allowed_signers = root.join("allowed_signers");
         write_private(
             &allowed_signers,
-            format!("operator@example ssh-ed25519 {}\n", identity.public_blob).as_bytes(),
+            format!("operator@example {}\n", key.public_key()).as_bytes(),
         );
+        let fingerprint = key.fingerprint();
 
         let policy_value = TrustPolicy {
             acceptance_store_root: root.to_string_lossy().into_owned(),
             allowed_signers_sha256: sha256(&std::fs::read(&allowed_signers).unwrap()),
-            key_fingerprint: identity.fingerprint,
+            key_fingerprint: fingerprint,
             maximum_lifetime_seconds: 900,
             principal: "operator@example".to_string(),
             schema: TRUST_POLICY_SCHEMA.to_string(),
@@ -171,8 +187,7 @@ impl TrustFixture {
         Self {
             _temporary: temporary,
             allowed_signers,
-            #[cfg(unix)]
-            key: identity.private_key,
+            key,
             policy,
             policy_sha256,
             policy_value,
@@ -201,20 +216,11 @@ impl TrustFixture {
         self.policy_sha256 = sha256(&bytes);
     }
 
-    #[cfg(unix)]
     fn sign(&self, statement: &[u8], namespace: &str, name: &str) -> PathBuf {
         let statement_path = self.root.join(name);
         write_private(&statement_path, statement);
-        let signed = Command::new("/usr/bin/ssh-keygen")
-            .args(["-Y", "sign", "-f"])
-            .arg(&self.key)
-            .args(["-n", namespace])
-            .arg(&statement_path)
-            .status()
-            .expect("start SSHSIG signer for test fixture");
-        assert!(signed.success(), "create test-only SSHSIG");
         let signature = PathBuf::from(format!("{}.sig", statement_path.display()));
-        set_private_permissions(&signature);
+        write_private(&signature, &self.key.sign(statement, namespace));
         signature
     }
 }
@@ -238,14 +244,4 @@ fn write_private(path: &Path, bytes: &[u8]) {
     }
     let mut file = options.open(path).expect("create private test file");
     file.write_all(bytes).expect("write private test file");
-}
-
-#[cfg(unix)]
-fn set_private_permissions(path: &Path) {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
-            .expect("secure test signature permissions");
-    }
 }

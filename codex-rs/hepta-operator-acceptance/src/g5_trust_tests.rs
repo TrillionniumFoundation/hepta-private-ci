@@ -1,7 +1,5 @@
 use std::path::Path;
 use std::path::PathBuf;
-#[cfg(unix)]
-use std::process::Command;
 
 use pretty_assertions::assert_eq;
 use tempfile::TempDir;
@@ -25,9 +23,8 @@ use super::prepare_g5_challenge;
 use crate::durable::canonical_json;
 use crate::durable::sha256;
 use crate::durable::write_private_new;
+use crate::test_support::TestSshKey;
 use crate::test_support::private_tempdir;
-use crate::test_support::test_ssh_identity;
-#[cfg(unix)]
 use crate::trust::SSHSIG_NAMESPACE;
 
 #[test]
@@ -154,18 +151,7 @@ fn detached_signature_uses_the_supported_verifier_without_granting_authority() {
         trust: fixture.inputs(),
     })
     .expect("prepare challenge");
-    #[cfg(unix)]
     let signature_path = fixture.sign(&challenge_path);
-    #[cfg(not(unix))]
-    let signature_path = {
-        let signature_path = fixture.root.join("unsupported.sig");
-        write_private_new(
-            &signature_path,
-            crate::test_support::UNSUPPORTED_SSHSIG_TEST_ENVELOPE,
-        )
-        .expect("write a structurally valid test envelope");
-        signature_path
-    };
     let assessed = assess_g5_challenge(G5AssessRequest {
         assessment_path: None,
         challenge_path: &challenge_path,
@@ -175,17 +161,9 @@ fn detached_signature_uses_the_supported_verifier_without_granting_authority() {
         signature: G5SignatureInput::Detached(&signature_path),
         trust: fixture.inputs(),
     })
-    .expect("assess independent signature");
-    #[cfg(unix)]
-    {
-        assert_eq!(assessed.status, "SIGNATURE_VERIFIED_NO_AUTHORITY");
-        assert!(assessed.signature_verified);
-    }
-    #[cfg(not(unix))]
-    {
-        assert_eq!(assessed.status, super::ASSESSMENT_STATUS_SIGNATURE_INVALID);
-        assert!(!assessed.signature_verified);
-    }
+    .expect("verify independent signature");
+    assert_eq!(assessed.status, "SIGNATURE_VERIFIED_NO_AUTHORITY");
+    assert!(assessed.signature_verified);
 }
 
 #[test]
@@ -278,8 +256,7 @@ fn read_assessment(path: &Path) -> (G5Assessment, Vec<u8>) {
 struct TrustFixture {
     _temporary: TempDir,
     allowed_signers: PathBuf,
-    #[cfg(unix)]
-    key: PathBuf,
+    key: TestSshKey,
     policy: PathBuf,
     policy_sha256: String,
     revocation: G5RevocationState,
@@ -292,14 +269,14 @@ impl TrustFixture {
     fn new(revoked: bool) -> Self {
         let temporary = private_tempdir("G5 trust fixture");
         let root = temporary.path().canonicalize().expect("canonical root");
-        let identity = test_ssh_identity(&root);
+        let key = TestSshKey::new();
         let allowed_signers = root.join("allowed_signers");
         write_private_new(
             &allowed_signers,
-            format!("operator@example ssh-ed25519 {}\n", identity.public_blob).as_bytes(),
+            format!("operator@example {}\n", key.public_key()).as_bytes(),
         )
         .expect("write allowed signers");
-        let fingerprint = identity.fingerprint;
+        let fingerprint = key.fingerprint();
         let revocation = G5RevocationState {
             effective_at_unix_seconds: 1,
             revoked_challenge_sha256: Vec::new(),
@@ -337,8 +314,7 @@ impl TrustFixture {
         Self {
             _temporary: temporary,
             allowed_signers,
-            #[cfg(unix)]
-            key: identity.private_key,
+            key,
             policy,
             policy_sha256,
             revocation,
@@ -373,28 +349,11 @@ impl TrustFixture {
         self.policy_sha256 = sha256(&policy_bytes);
     }
 
-    #[cfg(unix)]
     fn sign(&self, challenge: &Path) -> PathBuf {
-        let status = Command::new("/usr/bin/ssh-keygen")
-            .args(["-Y", "sign", "-f"])
-            .arg(&self.key)
-            .args(["-n", SSHSIG_NAMESPACE])
-            .arg(challenge)
-            .status()
-            .expect("start SSHSIG signer");
-        assert!(status.success());
+        let statement = std::fs::read(challenge).expect("read fixture challenge");
         let signature = PathBuf::from(format!("{}.sig", challenge.display()));
-        set_private_permissions(&signature);
+        write_private_new(&signature, &self.key.sign(&statement, SSHSIG_NAMESPACE))
+            .expect("write fixture signature");
         signature
-    }
-}
-
-#[cfg(unix)]
-fn set_private_permissions(path: &Path) {
-    #[cfg(unix)]
-    {
-        use std::os::unix::fs::PermissionsExt;
-        std::fs::set_permissions(path, std::fs::Permissions::from_mode(0o600))
-            .expect("private signature permissions");
     }
 }
