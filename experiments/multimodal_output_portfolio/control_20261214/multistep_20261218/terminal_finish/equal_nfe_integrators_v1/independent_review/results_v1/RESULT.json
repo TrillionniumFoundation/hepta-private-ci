@@ -1,0 +1,4230 @@
+{
+  "schema": "equal-nfe-independent-review-v1",
+  "source_commit": "6ab34ced31815bb7d690766c48acd11530eb9abf",
+  "generation_source_commit": "63c8b045b4478c9899cd1198a450214af02670c4",
+  "protocol_sha256": "bb4d553bd89b8201d4482098971831b5d2dea8b8abd8e7ce51436903a627ca5c",
+  "started_utc": "2026-12-18T11:44:33.041523+00:00",
+  "completed_utc": "2026-12-18T11:44:40.209773+00:00",
+  "complete": true,
+  "failures": [],
+  "fatal": null,
+  "checks": 1759,
+  "check_counts": {
+    "path": 24,
+    "field": 192,
+    "trace": 384,
+    "accepted_state": 144,
+    "endpoint": 24,
+    "initial_trace": 24,
+    "timing": 24,
+    "predictor": 48,
+    "embedded_rms": 48,
+    "first_field_pair": 12,
+    "trajectory_coverage": 1,
+    "binding": 1,
+    "layer_cost": 37,
+    "physical_cost": 3,
+    "boundaries": 1,
+    "completion": 1,
+    "study_scope": 1,
+    "source_receipt": 1,
+    "metric_array": 360,
+    "case_summary": 264,
+    "quality_row": 24,
+    "baseline_row": 36,
+    "paired_quality": 72,
+    "quality_group": 30,
+    "diagnostic": 2,
+    "quality_coverage": 1
+  },
+  "max_absolute_numeric_error": 7.105427357601002e-15,
+  "model_executed": false,
+  "producer_imported": false,
+  "training_steps": 0,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "numpy": "2.3.5",
+  "wall_seconds_before_publication": 7.168589671000518,
+  "cpu_seconds_before_publication": 4.988845938,
+  "peak_rss_kib": 67524,
+  "runtime_scope": "Independent artifact reader after imports; not generation latency.",
+  "input_binding": {
+    "generation_source_commit": "63c8b045b4478c9899cd1198a450214af02670c4",
+    "artifact_manifest_sha256": "a726dec0889765413e7927b07f44fbcdc842819c20d41324ffa5fb36a74b51e3",
+    "source_binding_sha256": "28327b553675a42bcd89d474c799eaf0534b338966e1df538a2ae9a00285b3b2",
+    "artifacts": [
+      {
+        "path": "EXECUTED_LEDGER.json",
+        "bytes": 236394,
+        "sha256": "50ad98ba1c6e03ccff452b33d95cf54be42839ea60c4f147f1e0ce9cc9e487dd"
+      },
+      {
+        "path": "MODEL_BINDING.json",
+        "bytes": 50401,
+        "sha256": "b881bedd6883d06bb06d68c69de034c831d8e2f17ebc5b8d9f4adf40ef285550"
+      },
+      {
+        "path": "OUTPUTS.npz",
+        "bytes": 1773113,
+        "sha256": "9cc8c15599a327073c4bab1cf15041938f4e3f95f0b1b1f26413cd5a657ae5b2"
+      },
+      {
+        "path": "PROGRESS.json",
+        "bytes": 189,
+        "sha256": "56ef633da9a4f5a58cdd250a351ad5c61c44ffcce73f1e0babc196bec277aff1"
+      },
+      {
+        "path": "RESULT.json",
+        "bytes": 360155,
+        "sha256": "279c78e1fd0d35df799cc3d2b36828350834e96b04018eedfd280aae1791be38"
+      },
+      {
+        "path": "TRAJECTORIES.npz",
+        "bytes": 7758867,
+        "sha256": "2a86c5e3126ad9224614cf8d25515cce64491e9053f3e8e1a2fc4908b90b496a"
+      }
+    ],
+    "original_files": {
+      "inputs.npz": "0a6de5147e43c50a3f347b55cb8060e096d3a5b979b2a498e8136c2027d533be",
+      "noises.npz": "3b7244ad127dc18abecd9a535934b29f381c757d6e909a5d12b1180ee2e55928",
+      "outputs.npz": "a39b7070922800b53f3abd8434d623e5bda7eb5f156d87b9f084013250380531"
+    },
+    "prefix_bundle_sha256": "59cbbde5704301c34c62e7b6b447912e20e20cf9cdb57c8d8e941e68f4f591d8",
+    "finish_outputs_sha256": "8eb236b805c8eb2eeddf9c00600f03663fa4261a6fe8a12cd98bda3cbb9bd8e8"
+  },
+  "saved_fields_read": 192,
+  "accepted_states_reconstructed": 144,
+  "predictors_reconstructed": 48,
+  "endpoint_arrays_checked": 24,
+  "trace_events_checked": 384,
+  "endpoint_real_model_calls": 24,
+  "instrumented_path_timings": [
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 1.1130051100626588,
+      "instrumented_cpu_seconds": 1.0661930979999994
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 1.0734471753239632,
+      "instrumented_cpu_seconds": 1.0558963319999997
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9848665962927043,
+      "instrumented_cpu_seconds": 0.983729364000002
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9509897152893245,
+      "instrumented_cpu_seconds": 0.9507898230000009
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9529154268093407,
+      "instrumented_cpu_seconds": 0.9515422270000009
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9517808477394283,
+      "instrumented_cpu_seconds": 0.9504843560000005
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9638987239450216,
+      "instrumented_cpu_seconds": 0.9625434840000011
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9837949159555137,
+      "instrumented_cpu_seconds": 0.9834846040000009
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 1.0179326441138983,
+      "instrumented_cpu_seconds": 1.0165488330000017
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9672324950806797,
+      "instrumented_cpu_seconds": 0.9659418620000011
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9670231402851641,
+      "instrumented_cpu_seconds": 0.9658851949999985
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.980770668014884,
+      "instrumented_cpu_seconds": 0.9804479880000017
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9733378691598773,
+      "instrumented_cpu_seconds": 0.9720286930000022
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9593534027226269,
+      "instrumented_cpu_seconds": 0.9588177299999998
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9627688913606107,
+      "instrumented_cpu_seconds": 0.9616474000000004
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 1.023166486993432,
+      "instrumented_cpu_seconds": 1.0195693099999978
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9791575251147151,
+      "instrumented_cpu_seconds": 0.9775066730000006
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9767730431631207,
+      "instrumented_cpu_seconds": 0.9765418320000023
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9814937841147184,
+      "instrumented_cpu_seconds": 0.9801700849999975
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9752941690385342,
+      "instrumented_cpu_seconds": 0.9740895699999967
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 1.024613969027996,
+      "instrumented_cpu_seconds": 1.023225943
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 1.001614520791918,
+      "instrumented_cpu_seconds": 0.9999577540000004
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.9934460553340614,
+      "instrumented_cpu_seconds": 0.9927787989999999
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "batch_nfe": 16,
+      "instrumented_wall_seconds": 0.990727199241519,
+      "instrumented_cpu_seconds": 0.984376134999998
+    }
+  ],
+  "decoder_linear_mac": 210788941824,
+  "linear_layer_invocations": 13824,
+  "batch_nfe_new": 384,
+  "sample_nfe_new": 3072,
+  "historical_acquisition_batch_nfe": {
+    "natural36": 792,
+    "prefix": 600,
+    "finish": 72
+  },
+  "saved_model_tensor_hash_records_compared": 75,
+  "physical_cost_scope": "Saved actual invocation ledger and pinned Linear shapes; not hardware FLOPs.",
+  "metric_arrays_recomputed": 336,
+  "generated_arrays_identity_compared": 24,
+  "case_summary_fields_recomputed": 264,
+  "new_quality_rows_recomputed": 24,
+  "historical_rows_recomputed": 36,
+  "paired_comparisons_recomputed": 72,
+  "groups_recomputed": 30,
+  "rows": [
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0532515859060465,
+        "raw_target_cosine_valid_mean": 0.8867223668221069,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.625,
+        "mean_standardized_norm": 45.1260993880997,
+        "mean_raw_norm": 27.19982126588215
+      },
+      "per_image_mse": [
+        1.2837038910803413,
+        1.9333660557704986,
+        0.5111592031636036,
+        0.9358357687954477,
+        0.702110242328096,
+        1.104500176538535,
+        1.127886080455009,
+        0.8274512691168402
+      ],
+      "per_image_cosine": [
+        0.8491968472349328,
+        0.8284225728635172,
+        0.9575698666524722,
+        0.8852825450890678,
+        0.9522311063379086,
+        0.8854278308341289,
+        0.8843166307642694,
+        0.8513315348005585
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.8730654737342666,
+        "raw_target_cosine_valid_mean": 0.8856900143192759,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.0,
+        "mean_standardized_norm": 40.59188254953594,
+        "mean_raw_norm": 25.167222720823897
+      },
+      "per_image_mse": [
+        1.0102292328320723,
+        1.6701615892198898,
+        0.3836979697052239,
+        0.7897956391829163,
+        0.5386104116879199,
+        0.8800948507025449,
+        0.9962320093146678,
+        0.7157020872288973
+      ],
+      "per_image_cosine": [
+        0.8444283401013457,
+        0.8272495102382712,
+        0.9564913582770251,
+        0.8887248863256225,
+        0.9519438913500105,
+        0.8896814822506988,
+        0.8799783163303875,
+        0.8470223296808451
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3287865362591336,
+        "raw_target_cosine_valid_mean": 0.5048231900027911,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.74696372814094,
+        "mean_raw_norm": 27.05695791220854
+      },
+      "per_image_mse": [
+        4.772560380391447,
+        3.195618440445495,
+        2.837060223778019,
+        2.743550338940496,
+        3.579301388672043,
+        3.3810289464169005,
+        2.570914702453187,
+        3.550257868975482
+      ],
+      "per_image_cosine": [
+        0.34998339680727514,
+        0.474667363867919,
+        0.5527743879054938,
+        0.6176688311384517,
+        0.5341420966466081,
+        0.5592353597591827,
+        0.5737099649845928,
+        0.3764041189128058
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 2.9103999366695614,
+        "raw_target_cosine_valid_mean": 0.5190234336444947,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 40.41283039413917,
+        "mean_raw_norm": 25.031792852822072
+      },
+      "per_image_mse": [
+        4.177918382880628,
+        2.82344661394902,
+        2.511640466153643,
+        2.3138502071588394,
+        3.158046124790039,
+        2.9751223305997123,
+        2.333414567228829,
+        2.9897608005957816
+      ],
+      "per_image_cosine": [
+        0.37134692300225164,
+        0.48792732571821723,
+        0.5705970514337555,
+        0.6329318980099239,
+        0.5576015942626266,
+        0.5624558526243693,
+        0.5748830125176942,
+        0.3944438115871193
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.086593642061808,
+        "raw_target_cosine_valid_mean": 0.881375802645868,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.875,
+        "mean_standardized_norm": 45.105836952685884,
+        "mean_raw_norm": 27.047813435640812
+      },
+      "per_image_mse": [
+        1.3302317933292103,
+        2.0989885171991207,
+        0.5353324563171118,
+        0.9267713214649405,
+        0.7072578985055098,
+        1.0507682598550165,
+        1.2124264087608252,
+        0.8309724810627294
+      ],
+      "per_image_cosine": [
+        0.8444259551754104,
+        0.811025547582757,
+        0.9513942836898047,
+        0.8864056424668388,
+        0.9472245321112782,
+        0.8871342368125413,
+        0.8757985423153931,
+        0.8475976810129201
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.9053353207390661,
+        "raw_target_cosine_valid_mean": 0.8804973921312256,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.0,
+        "mean_standardized_norm": 40.640303462372806,
+        "mean_raw_norm": 25.054667755313382
+      },
+      "per_image_mse": [
+        1.0428056102642598,
+        1.7859884376379342,
+        0.40653111525523883,
+        0.7831790027564356,
+        0.5566310564339084,
+        0.8571060863277199,
+        1.0790813563500006,
+        0.7313599008870315
+      ],
+      "per_image_cosine": [
+        0.8402482109789466,
+        0.8124070184866911,
+        0.9506198224718351,
+        0.889668511723564,
+        0.9467931712577574,
+        0.8887167200320745,
+        0.8710854543155396,
+        0.8444402277833962
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.321373147987782,
+        "raw_target_cosine_valid_mean": 0.504323194522374,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.743406683685215,
+        "mean_raw_norm": 26.903486743768877
+      },
+      "per_image_mse": [
+        4.955541278992359,
+        3.1169065866222283,
+        2.7700323444417307,
+        2.701620251815178,
+        3.4886048999922643,
+        3.501888064579273,
+        2.531777294810477,
+        3.5046144626487448
+      ],
+      "per_image_cosine": [
+        0.3332825714148859,
+        0.47266658153518426,
+        0.5629995012048004,
+        0.6140210331757281,
+        0.539771659920877,
+        0.5526791517564106,
+        0.5670823985163266,
+        0.39208265865477865
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 2.9018057485939712,
+        "raw_target_cosine_valid_mean": 0.5188559361222254,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 40.39009520431369,
+        "mean_raw_norm": 24.891131218059954
+      },
+      "per_image_mse": [
+        4.308027549686046,
+        2.7370121785925208,
+        2.45362052983995,
+        2.289908564954749,
+        3.0994353064887012,
+        3.090948442889926,
+        2.287273600791817,
+        2.9482198155080614
+      ],
+      "per_image_cosine": [
+        0.35661280572176196,
+        0.48731062854164636,
+        0.5811382276979262,
+        0.6288852339454543,
+        0.5609206698834317,
+        0.5555406363978902,
+        0.5695077488008069,
+        0.41093153798888515
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0341679467928342,
+        "raw_target_cosine_valid_mean": 0.8876787348100472,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.75,
+        "mean_standardized_norm": 44.82277764673706,
+        "mean_raw_norm": 27.00285548190146
+      },
+      "per_image_mse": [
+        1.3265215167781812,
+        1.825004547003287,
+        0.5619419587069155,
+        0.89379020471624,
+        0.6004622150923552,
+        1.1238606744759394,
+        1.1605578136777572,
+        0.7812046438919985
+      ],
+      "per_image_cosine": [
+        0.8368102480175877,
+        0.8454077456753841,
+        0.9560944914362199,
+        0.8894829850014702,
+        0.9508276465382737,
+        0.8832087086505709,
+        0.8779862219633773,
+        0.8616118311974942
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.8630713605639954,
+        "raw_target_cosine_valid_mean": 0.8848038828407526,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.0,
+        "mean_standardized_norm": 40.392347190799285,
+        "mean_raw_norm": 24.987113309816568
+      },
+      "per_image_mse": [
+        1.0749520275877142,
+        1.5290219234452993,
+        0.453020612244861,
+        0.7694420135005147,
+        0.4451733465422425,
+        0.9426693695150133,
+        0.9798173664198712,
+        0.7104742252564464
+      ],
+      "per_image_cosine": [
+        0.8290589865530222,
+        0.8448012910331913,
+        0.9529091923310329,
+        0.8925171106767945,
+        0.9499598461308284,
+        0.8860099967846544,
+        0.8716995437190518,
+        0.8514750954974457
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.306972176008114,
+        "raw_target_cosine_valid_mean": 0.5018783982872502,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2961309523809524,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.63251782883717,
+        "mean_raw_norm": 26.878847278920414
+      },
+      "per_image_mse": [
+        4.694199854052077,
+        3.242932204991001,
+        2.845097501507913,
+        2.6567255847365145,
+        3.51220068634089,
+        3.46910967140974,
+        2.4309796907370282,
+        3.604532214289746
+      ],
+      "per_image_cosine": [
+        0.3360617475535877,
+        0.4834739970884588,
+        0.5554648125001226,
+        0.6381747335499964,
+        0.49392536344366716,
+        0.5454570841485349,
+        0.5821165698558546,
+        0.38035287815777974
+      ],
+      "per_image_target_rank": [
+        7,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 2.8855764232111825,
+        "raw_target_cosine_valid_mean": 0.5159575835133086,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 40.31985012124735,
+        "mean_raw_norm": 24.894094212811023
+      },
+      "per_image_mse": [
+        4.077852243366579,
+        2.8076175060723085,
+        2.5328037969230253,
+        2.274493815216592,
+        3.0914642638446623,
+        3.1008678028434957,
+        2.1803970649739393,
+        3.0191148924488584
+      ],
+      "per_image_cosine": [
+        0.3511234904530782,
+        0.5002348097272205,
+        0.5762068914311429,
+        0.6499144614310135,
+        0.512566167242088,
+        0.5532890386959166,
+        0.5835841067547889,
+        0.4007417023712199
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.088102086979326,
+        "raw_target_cosine_valid_mean": 0.8802350731846449,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.625,
+        "mean_standardized_norm": 44.985504961959045,
+        "mean_raw_norm": 26.9963571491066
+      },
+      "per_image_mse": [
+        1.362480673850243,
+        1.8849199482080723,
+        0.563726239378518,
+        0.9380936469576677,
+        0.6055049596952705,
+        1.2866779630718816,
+        1.2474039756034137,
+        0.8160092890695422
+      ],
+      "per_image_cosine": [
+        0.8305104921891162,
+        0.8304885971807905,
+        0.954250782657881,
+        0.879578946170638,
+        0.9465968526483558,
+        0.8658174034689974,
+        0.8711124203235088,
+        0.863525090837871
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.9068263827744927,
+        "raw_target_cosine_valid_mean": 0.8778487976812285,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.75,
+        "mean_standardized_norm": 40.47846395278346,
+        "mean_raw_norm": 24.976877231249425
+      },
+      "per_image_mse": [
+        1.1147332695539593,
+        1.5579446975920177,
+        0.46111078342320705,
+        0.8041511453225733,
+        0.4566605783780408,
+        1.050602820191206,
+        1.0597172203420893,
+        0.749690547392848
+      ],
+      "per_image_cosine": [
+        0.821434886474789,
+        0.8318401018056687,
+        0.9506919373644904,
+        0.8844118818016167,
+        0.9448965474387011,
+        0.8737100489996223,
+        0.8641687488998715,
+        0.8516362286650684
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3311026347861676,
+        "raw_target_cosine_valid_mean": 0.49899414883674753,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2961309523809524,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.88171738192864,
+        "mean_raw_norm": 26.890584302457942
+      },
+      "per_image_mse": [
+        4.759851710742471,
+        3.222268448321117,
+        2.91775490249587,
+        2.5745066064388484,
+        3.645082801575912,
+        3.5434892112669405,
+        2.415254823004474,
+        3.570612574443708
+      ],
+      "per_image_cosine": [
+        0.3093647988416844,
+        0.4808463508123289,
+        0.5468762911542477,
+        0.6439029385899313,
+        0.48542856524870137,
+        0.5399697032149219,
+        0.5951971207271702,
+        0.3903674221049944
+      ],
+      "per_image_target_rank": [
+        7,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 2.896699522681205,
+        "raw_target_cosine_valid_mean": 0.5144763753356206,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 40.48004444687471,
+        "mean_raw_norm": 24.889745529970323
+      },
+      "per_image_mse": [
+        4.098323740819477,
+        2.7945999631251746,
+        2.584690767540215,
+        2.2061383802941874,
+        3.1471036357360256,
+        3.173305132445345,
+        2.1600343142968503,
+        3.009400247192364
+      ],
+      "per_image_cosine": [
+        0.32638124846764965,
+        0.49699289199774105,
+        0.5704281208956261,
+        0.6556689395729749,
+        0.5096991018506649,
+        0.5482637172987035,
+        0.5984537004390386,
+        0.40992328216256624
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0436071778293827,
+        "raw_target_cosine_valid_mean": 0.8885601158373247,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.25,
+        "mean_standardized_norm": 45.11707771212423,
+        "mean_raw_norm": 27.267324301637732
+      },
+      "per_image_mse": [
+        1.2802321751980617,
+        1.7986526304462738,
+        0.5652637643505023,
+        0.9570703895199436,
+        0.6543827312600922,
+        1.161946587551441,
+        1.1324071071106223,
+        0.798902037198125
+      ],
+      "per_image_cosine": [
+        0.8413948521271812,
+        0.832998178882197,
+        0.9567246920589804,
+        0.887125737267918,
+        0.951783684692279,
+        0.8855010279646387,
+        0.883505469359562,
+        0.8694472843458417
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.8627650648517644,
+        "raw_target_cosine_valid_mean": 0.8864128593582694,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.375,
+        "mean_standardized_norm": 40.66233535182785,
+        "mean_raw_norm": 25.185948565389655
+      },
+      "per_image_mse": [
+        1.0167345825015899,
+        1.509289837624589,
+        0.4092888368162348,
+        0.8037986431966821,
+        0.4945176985074082,
+        0.9655927724259068,
+        0.9592961912716715,
+        0.7436019564700329
+      ],
+      "per_image_cosine": [
+        0.8365667789913397,
+        0.8283070787128197,
+        0.9564357582811155,
+        0.8925126739343241,
+        0.9522735111829603,
+        0.8874920621933642,
+        0.8812664209315288,
+        0.8564485906387034
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3433277817464506,
+        "raw_target_cosine_valid_mean": 0.5033686517206925,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.87112366945913,
+        "mean_raw_norm": 27.146026759078467
+      },
+      "per_image_mse": [
+        4.893866666204223,
+        3.0920126495284723,
+        2.8424859908014324,
+        2.745309877424057,
+        3.6294199583907196,
+        3.5471569390518316,
+        2.4308445376813514,
+        3.5655256348895175
+      ],
+      "per_image_cosine": [
+        0.33976583214463907,
+        0.48393799039793345,
+        0.5518652384354301,
+        0.6368630450030954,
+        0.501160701592016,
+        0.556328585652765,
+        0.5794208397878595,
+        0.37760698075180105
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 2.905987810226372,
+        "raw_target_cosine_valid_mean": 0.5193845159884193,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2980654761904762,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 40.34232285968111,
+        "mean_raw_norm": 25.076705505112137
+      },
+      "per_image_mse": [
+        4.272865656217853,
+        2.690858254070244,
+        2.5230753430319215,
+        2.3169801155376146,
+        3.1887416880346584,
+        3.1616123600028416,
+        2.106497314069711,
+        2.9872717508461317
+      ],
+      "per_image_cosine": [
+        0.35639455987573987,
+        0.4955415038727599,
+        0.5713555022116966,
+        0.6478076575397609,
+        0.5290446913243937,
+        0.5703965546107205,
+        0.5815603737195556,
+        0.4029752847527272
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0671585549536247,
+        "raw_target_cosine_valid_mean": 0.88299051280945,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.25,
+        "mean_standardized_norm": 45.17286511102828,
+        "mean_raw_norm": 27.062751751083578
+      },
+      "per_image_mse": [
+        1.343346877466087,
+        1.780837692935978,
+        0.6150377911713,
+        0.9804950336468937,
+        0.673137505636376,
+        1.1571966388013488,
+        1.1289680232449948,
+        0.8582488767260193
+      ],
+      "per_image_cosine": [
+        0.8320094662910839,
+        0.8331230001218004,
+        0.9525911686844354,
+        0.88458453061049,
+        0.9504483051671564,
+        0.8784106426892111,
+        0.8751313270270287,
+        0.8576256618843938
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.8910531312973516,
+        "raw_target_cosine_valid_mean": 0.8797593918729648,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.5,
+        "mean_standardized_norm": 40.71588431596048,
+        "mean_raw_norm": 25.002403985094464
+      },
+      "per_image_mse": [
+        1.0669824740729752,
+        1.4938467428033413,
+        0.45408153528890666,
+        0.8256044740559325,
+        0.520163160471138,
+        0.9809878229668696,
+        0.9760683259718778,
+        0.8106905147477718
+      ],
+      "per_image_cosine": [
+        0.8266411218957384,
+        0.8277815810426049,
+        0.9519848636293994,
+        0.8896473662079865,
+        0.9500383140784817,
+        0.879336394223452,
+        0.8718295686708273,
+        0.8408159252352284
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "method": "uniform8_euler",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3364041861167912,
+        "raw_target_cosine_valid_mean": 0.49667144528670754,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.79563836670945,
+        "mean_raw_norm": 26.877466092433806
+      },
+      "per_image_mse": [
+        4.776908402048643,
+        3.124714848026491,
+        2.8449460181094497,
+        2.7722572897570976,
+        3.5143605271584217,
+        3.5239460242507135,
+        2.486106753489332,
+        3.6479936260941805
+      ],
+      "per_image_cosine": [
+        0.3443524620129668,
+        0.48240395892265875,
+        0.5518467720024278,
+        0.6317657546061584,
+        0.48924492146931053,
+        0.5487565691162535,
+        0.5542152143071302,
+        0.3707859098567544
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "method": "uniform4_heun",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 2.9129917336974973,
+        "raw_target_cosine_valid_mean": 0.5110084492095767,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.27723214285714287,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 40.393249012057595,
+        "mean_raw_norm": 24.86376615063009
+      },
+      "per_image_mse": [
+        4.176489294004818,
+        2.7171848760656996,
+        2.525522327506176,
+        2.350130400374794,
+        3.1115118920568055,
+        3.179459830850974,
+        2.2029048835938227,
+        3.040730365126888
+      ],
+      "per_image_cosine": [
+        0.359749642140283,
+        0.49390321629235934,
+        0.5705376596804074,
+        0.642475716022319,
+        0.5143320128577842,
+        0.56098250627166,
+        0.550388169787049,
+        0.39569867062475167
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        5,
+        3,
+        2
+      ]
+    }
+  ],
+  "historical_baselines": [
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.4981448493357044,
+        "raw_target_cosine_valid_mean": 0.8396789370804922,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.25,
+        "mean_standardized_norm": 47.58963973876021,
+        "mean_raw_norm": 28.49603552678702
+      },
+      "per_image_mse": [
+        1.366144154405353,
+        2.3205587821685874,
+        1.1465177848221806,
+        1.3599742252786988,
+        1.373244820578754,
+        1.6670099288459497,
+        1.5195376521924304,
+        1.2321714463936808
+      ],
+      "per_image_cosine": [
+        0.8233833226668825,
+        0.7907685789187157,
+        0.8828173929940147,
+        0.854815670104601,
+        0.866944881280483,
+        0.8448768950932001,
+        0.8506984619060385,
+        0.8031262936800021
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0569462438162374,
+        "raw_target_cosine_valid_mean": 0.8863717530161151,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.875,
+        "mean_standardized_norm": 45.070263433388135,
+        "mean_raw_norm": 27.188852129715034
+      },
+      "per_image_mse": [
+        1.2707829905034076,
+        1.9712505058722272,
+        0.5166196017549257,
+        0.9301129050455216,
+        0.712060664167039,
+        1.1073665909664883,
+        1.1481205952494447,
+        0.7992560969708453
+      ],
+      "per_image_cosine": [
+        0.8494865294344204,
+        0.8276634927611207,
+        0.9573761461149676,
+        0.8863210504894269,
+        0.9520297511980427,
+        0.8852637411326133,
+        0.8836711598009565,
+        0.8491621531973731
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.9811400413226785,
+        "raw_target_cosine_valid_mean": 0.8868602007736728,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.0,
+        "mean_standardized_norm": 43.632716632314256,
+        "mean_raw_norm": 26.466648403684424
+      },
+      "per_image_mse": [
+        1.1866760367117644,
+        1.8260246238363367,
+        0.44049436755923055,
+        0.8966557703651185,
+        0.605367028814538,
+        1.0097259058547907,
+        1.0746707492160008,
+        0.8095058482236483
+      ],
+      "per_image_cosine": [
+        0.8495737378286863,
+        0.8282507418406512,
+        0.9583829373299234,
+        0.8846614896983918,
+        0.9538924420108821,
+        0.8871026796430946,
+        0.8836580861685589,
+        0.8493594916691936
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.5807858617024144,
+        "raw_target_cosine_valid_mean": 0.4910781006569045,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2980654761904762,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 46.76382603596856,
+        "mean_raw_norm": 28.354793883769936
+      },
+      "per_image_mse": [
+        4.983485000208634,
+        3.4137895993193257,
+        3.1382136360443234,
+        3.07142293942823,
+        4.274155619974488,
+        3.413019135902509,
+        2.636201061394073,
+        3.715999901347733
+      ],
+      "per_image_cosine": [
+        0.3146237574452867,
+        0.474859554978051,
+        0.5356520791725126,
+        0.59241378444639,
+        0.5186452891965111,
+        0.5864572656774035,
+        0.5732983864890249,
+        0.33267468785005627
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        4,
+        3,
+        3,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3412566816361737,
+        "raw_target_cosine_valid_mean": 0.504500445427507,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.82602929763769,
+        "mean_raw_norm": 27.095708624544205
+      },
+      "per_image_mse": [
+        4.80694068599394,
+        3.2252524076680484,
+        2.827388816245574,
+        2.732244148492397,
+        3.5821468629499793,
+        3.4285856204161065,
+        2.5656457765519245,
+        3.561849134771419
+      ],
+      "per_image_cosine": [
+        0.3496981173060928,
+        0.4754584909915186,
+        0.5523772436481552,
+        0.6189481821670412,
+        0.5342047122154082,
+        0.5570490213616541,
+        0.5722422067828926,
+        0.37602558894729343
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.184157892409764,
+        "raw_target_cosine_valid_mean": 0.5076346533755581,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 43.30157633698939,
+        "mean_raw_norm": 26.337168396238404
+      },
+      "per_image_mse": [
+        4.567548961665207,
+        3.019195296389386,
+        2.7475696034229777,
+        2.5766029817397245,
+        3.39875506672823,
+        3.2532750951941316,
+        2.525682185938277,
+        3.384633948200179
+      ],
+      "per_image_cosine": [
+        0.3560562654323505,
+        0.4769241333290363,
+        0.5546141762123641,
+        0.6238062174336375,
+        0.5419970233294465,
+        0.5555662405506623,
+        0.5706183891533791,
+        0.3814947815635885
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.5347855147080773,
+        "raw_target_cosine_valid_mean": 0.8325856794071542,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.25,
+        "mean_standardized_norm": 47.542295066994676,
+        "mean_raw_norm": 28.32227616178209
+      },
+      "per_image_mse": [
+        1.4071474901533358,
+        2.499674882221052,
+        1.2033486822630561,
+        1.3452118146896117,
+        1.390421751647952,
+        1.5718475874472242,
+        1.5875954442028775,
+        1.27303646503951
+      ],
+      "per_image_cosine": [
+        0.8164939665633127,
+        0.7696496955495851,
+        0.8730327176355507,
+        0.8583447458711748,
+        0.8588451354979821,
+        0.8450042342145188,
+        0.8461060296230952,
+        0.7932089103020139
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0896676244611962,
+        "raw_target_cosine_valid_mean": 0.8812169354840604,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.0,
+        "mean_standardized_norm": 45.05572624776136,
+        "mean_raw_norm": 27.035000353029886
+      },
+      "per_image_mse": [
+        1.313876539942706,
+        2.1357723946799383,
+        0.5397995929449909,
+        0.9191134109259825,
+        0.7164082788289492,
+        1.0512131598073238,
+        1.234913046715676,
+        0.8062445718440042
+      ],
+      "per_image_cosine": [
+        0.8449069296454877,
+        0.8102112034396787,
+        0.9512003243690685,
+        0.8878990886305433,
+        0.9470475810193534,
+        0.8871344652123359,
+        0.8749274665590683,
+        0.8464084249969479
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0161247659979191,
+        "raw_target_cosine_valid_mean": 0.8815974969049825,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.0,
+        "mean_standardized_norm": 43.69438927287041,
+        "mean_raw_norm": 26.353982983946622
+      },
+      "per_image_mse": [
+        1.2325754262314932,
+        1.9751912753546925,
+        0.46631329565561686,
+        0.8906605705612902,
+        0.6156822499583349,
+        0.9681091238332451,
+        1.1567366914001211,
+        0.8237294949885584
+      ],
+      "per_image_cosine": [
+        0.8450817115649487,
+        0.8117670327775691,
+        0.9524660412093539,
+        0.885064248916766,
+        0.9489143114401126,
+        0.8882948870279105,
+        0.8751755003883616,
+        0.846016241914837
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.5642187406231485,
+        "raw_target_cosine_valid_mean": 0.49184377531770224,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.625,
+        "mean_reciprocal_rank": 0.30848214285714287,
+        "mean_target_rank": 4.125,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 46.75583685160721,
+        "mean_raw_norm": 28.23200040248364
+      },
+      "per_image_mse": [
+        5.16287165007324,
+        3.376864691160518,
+        3.052007354752733,
+        3.058216128560076,
+        4.110195632018771,
+        3.568641592583941,
+        2.5882449970520955,
+        3.5967078787838136
+      ],
+      "per_image_cosine": [
+        0.30045866971318475,
+        0.4722160105061322,
+        0.5475405264722741,
+        0.5873112337286057,
+        0.5257881538574295,
+        0.5795677099909018,
+        0.5694882819507383,
+        0.35237961632235143
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        3,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.331440580776694,
+        "raw_target_cosine_valid_mean": 0.5041220682442916,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.79513876418688,
+        "mean_raw_norm": 26.928202477520195
+      },
+      "per_image_mse": [
+        4.987920367344876,
+        3.14264159535012,
+        2.7583533070290156,
+        2.689690800947169,
+        3.4885697768233954,
+        3.553107945227769,
+        2.5160950905749138,
+        3.5151457629162945
+      ],
+      "per_image_cosine": [
+        0.33328775105319264,
+        0.47344520976000226,
+        0.5630150346766026,
+        0.6153083204062959,
+        0.5401705670722331,
+        0.5499056846199017,
+        0.5660482808534827,
+        0.3917956975126217
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.17917907946358,
+        "raw_target_cosine_valid_mean": 0.5074146466113797,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 43.321193905120104,
+        "mean_raw_norm": 26.21094343050597
+      },
+      "per_image_mse": [
+        4.734479184792629,
+        2.948048529525465,
+        2.685429853097016,
+        2.536041590263777,
+        3.3281131353563915,
+        3.3661851963781575,
+        2.483687872962888,
+        3.3514472733323166
+      ],
+      "per_image_cosine": [
+        0.33995124044215524,
+        0.47538277455677486,
+        0.5645574678523343,
+        0.6207749692905933,
+        0.5472472118484675,
+        0.5492848093566032,
+        0.5651814792442764,
+        0.3969372202998331
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.4675025698304323,
+        "raw_target_cosine_valid_mean": 0.8420809150503877,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.125,
+        "mean_standardized_norm": 47.259559999417775,
+        "mean_raw_norm": 28.472129051968157
+      },
+      "per_image_mse": [
+        1.5481958712468804,
+        2.0538623573384327,
+        1.0594318896929924,
+        1.3158589606809399,
+        1.3621585811488999,
+        1.5549132212449328,
+        1.5311083072464913,
+        1.314491370043888
+      ],
+      "per_image_cosine": [
+        0.8069641284220046,
+        0.8168982214266797,
+        0.903432474506875,
+        0.8556838487509278,
+        0.8716486408254568,
+        0.8655164822298124,
+        0.8339918309860593,
+        0.7825116932552865
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0401043144445081,
+        "raw_target_cosine_valid_mean": 0.8871561292728969,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.75,
+        "mean_standardized_norm": 44.849827709899834,
+        "mean_raw_norm": 27.011530022261905
+      },
+      "per_image_mse": [
+        1.3364376263807287,
+        1.848971012449056,
+        0.5657394145493092,
+        0.8874890474598907,
+        0.6017206477470084,
+        1.1330471045121537,
+        1.1697085694606721,
+        0.7777210929972466
+      ],
+      "per_image_cosine": [
+        0.8363830466639454,
+        0.8450110759111674,
+        0.9561999580616057,
+        0.8905370389948685,
+        0.9504560286365157,
+        0.8832692747467622,
+        0.8766340328008765,
+        0.8587585783674336
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.966583715686717,
+        "raw_target_cosine_valid_mean": 0.887504939247332,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.0,
+        "mean_standardized_norm": 43.40183923938484,
+        "mean_raw_norm": 26.309608355999753
+      },
+      "per_image_mse": [
+        1.238730677063448,
+        1.7048662144232896,
+        0.4926242920910083,
+        0.8564264156604735,
+        0.5272499597977036,
+        1.0491333547705215,
+        1.0948667987670937,
+        0.7687720129201979
+      ],
+      "per_image_cosine": [
+        0.8368673447365229,
+        0.8451522477557459,
+        0.9564626474897918,
+        0.8901220411721124,
+        0.9522147115133307,
+        0.8845718997989577,
+        0.8773332959981139,
+        0.8573153255140802
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.584318319785478,
+        "raw_target_cosine_valid_mean": 0.4967311137699938,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.375,
+        "mean_reciprocal_rank": 0.29285714285714287,
+        "mean_target_rank": 4.125,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 46.98865614770149,
+        "mean_raw_norm": 28.16855339895628
+      },
+      "per_image_mse": [
+        5.160590132883631,
+        3.552325259667192,
+        3.197467040892334,
+        3.1074284555373293,
+        3.9908218395322055,
+        3.315476947853748,
+        2.743278934086978,
+        3.607157947830409
+      ],
+      "per_image_cosine": [
+        0.3262176679905915,
+        0.4848606196350032,
+        0.5385128226571312,
+        0.6026427768834016,
+        0.5099837854359823,
+        0.5904814595052679,
+        0.5713885037982894,
+        0.34976127425428305
+      ],
+      "per_image_target_rank": [
+        6,
+        7,
+        4,
+        3,
+        4,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.318037672496507,
+        "raw_target_cosine_valid_mean": 0.5012322561855016,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2961309523809524,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.670279428155915,
+        "mean_raw_norm": 26.90010472025166
+      },
+      "per_image_mse": [
+        4.738878439098915,
+        3.2520536467926675,
+        2.852209696658496,
+        2.6771324119104123,
+        3.54292572876934,
+        3.4955982695411003,
+        2.394329178172136,
+        3.591174009028989
+      ],
+      "per_image_cosine": [
+        0.3346206612650498,
+        0.48421243115302093,
+        0.5546128781438732,
+        0.6375972633279994,
+        0.49386359513135414,
+        0.5424599523992957,
+        0.5816091052793164,
+        0.38088216278410336
+      ],
+      "per_image_target_rank": [
+        7,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.164209074106714,
+        "raw_target_cosine_valid_mean": 0.5046444119182175,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 43.23981982643867,
+        "mean_raw_norm": 26.189830857215373
+      },
+      "per_image_mse": [
+        4.4775755950430405,
+        3.0538794267376486,
+        2.7333418781594294,
+        2.504734674596064,
+        3.3372807601501333,
+        3.370610632066057,
+        2.4030270387203507,
+        3.433222587380991
+      ],
+      "per_image_cosine": [
+        0.34051637343588836,
+        0.4869592716958653,
+        0.5604735652023555,
+        0.6409686461904894,
+        0.5007281368082807,
+        0.544814637345311,
+        0.5781117636436311,
+        0.38458290102391873
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.5160807141665638,
+        "raw_target_cosine_valid_mean": 0.8368294204201465,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.125,
+        "mean_standardized_norm": 47.37526043573892,
+        "mean_raw_norm": 28.477815712632616
+      },
+      "per_image_mse": [
+        1.5852307888453254,
+        2.0495640031683977,
+        1.0840587550312206,
+        1.361599805466761,
+        1.3511661859674227,
+        1.7593311823911606,
+        1.6130852851287039,
+        1.3246097073335186
+      ],
+      "per_image_cosine": [
+        0.8035274566490793,
+        0.802006411339382,
+        0.8984567033791895,
+        0.8418811976310041,
+        0.8718741667706464,
+        0.8558017691455774,
+        0.8330083176316089,
+        0.7880793408146842
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0926161252907305,
+        "raw_target_cosine_valid_mean": 0.8796779652924465,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.625,
+        "mean_standardized_norm": 44.98761125869257,
+        "mean_raw_norm": 26.990317275656977
+      },
+      "per_image_mse": [
+        1.3721544262557848,
+        1.9024306110702494,
+        0.5685475975396979,
+        0.9327244628824148,
+        0.6032051326175408,
+        1.286822716680764,
+        1.2599447825825842,
+        0.8150992726968077
+      ],
+      "per_image_cosine": [
+        0.8299300934009695,
+        0.8303209988754205,
+        0.9542203009031671,
+        0.8804554145992597,
+        0.9462588106160217,
+        0.8662282471745606,
+        0.8692573263683882,
+        0.860752530401784
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0158447465777676,
+        "raw_target_cosine_valid_mean": 0.880240656702427,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 4.75,
+        "mean_standardized_norm": 43.493886405143996,
+        "mean_raw_norm": 26.292882588473677
+      },
+      "per_image_mse": [
+        1.2724524197280396,
+        1.7549294481441768,
+        0.49390683365449606,
+        0.8989802054191571,
+        0.5347268905028858,
+        1.194343273287958,
+        1.1734778302231204,
+        0.8039410716623064
+      ],
+      "per_image_cosine": [
+        0.830282607674566,
+        0.831092981746654,
+        0.9548384147763168,
+        0.8805939095685426,
+        0.9475820773043748,
+        0.868475918139831,
+        0.8704208519152196,
+        0.8586384924939117
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.5869449990297024,
+        "raw_target_cosine_valid_mean": 0.49608479211750595,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.3032738095238095,
+        "mean_target_rank": 4.0,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 47.12366660650014,
+        "mean_raw_norm": 28.18561513095349
+      },
+      "per_image_mse": [
+        5.145887129860656,
+        3.485190399324653,
+        3.2192355472066385,
+        3.0411616821521332,
+        4.15953654236747,
+        3.427227048676708,
+        2.693005177966189,
+        3.524316464683171
+      ],
+      "per_image_cosine": [
+        0.2997387052649168,
+        0.48281843085181564,
+        0.5319404928795884,
+        0.6119693942379524,
+        0.5031555028999029,
+        0.5873809792436174,
+        0.5805107139774226,
+        0.3711641175848316
+      ],
+      "per_image_target_rank": [
+        6,
+        7,
+        4,
+        3,
+        3,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3421580030547844,
+        "raw_target_cosine_valid_mean": 0.49821565699507636,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2961309523809524,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.92324978729972,
+        "mean_raw_norm": 26.907231724233807
+      },
+      "per_image_mse": [
+        4.801958592383875,
+        3.228919658027849,
+        2.925553437525354,
+        2.5942030913489114,
+        3.669588654855923,
+        3.57662843680859,
+        2.385638211020624,
+        3.554773942467147
+      ],
+      "per_image_cosine": [
+        0.30780780116866124,
+        0.48155662455222975,
+        0.5460456600784687,
+        0.6433651702055418,
+        0.48511719050596375,
+        0.536459032698238,
+        0.5943816171730939,
+        0.39099215957841366
+      ],
+      "per_image_target_rank": [
+        7,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.1825630118348482,
+        "raw_target_cosine_valid_mean": 0.5022370508740505,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2961309523809524,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 43.43784121495889,
+        "mean_raw_norm": 26.190094706601627
+      },
+      "per_image_mse": [
+        4.530112139620904,
+        3.033389521061911,
+        2.8046098770823398,
+        2.431035243270934,
+        3.4555201543199066,
+        3.4270045753410563,
+        2.3812607274844066,
+        3.397571856497327
+      ],
+      "per_image_cosine": [
+        0.3151474648854855,
+        0.48445999838169074,
+        0.5518482276306371,
+        0.6465644143526598,
+        0.49335237175872065,
+        0.5404836034232872,
+        0.5912392810262213,
+        0.39480104553370127
+      ],
+      "per_image_target_rank": [
+        7,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.4917286046683218,
+        "raw_target_cosine_valid_mean": 0.8351963240479986,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.125,
+        "mean_standardized_norm": 47.6377608588759,
+        "mean_raw_norm": 28.476096963927947
+      },
+      "per_image_mse": [
+        1.391225948260834,
+        1.9167732911974102,
+        1.1392948327368184,
+        1.3941821605129572,
+        1.316213123531923,
+        1.654427276647037,
+        1.7794466384359247,
+        1.3422655660236698
+      ],
+      "per_image_cosine": [
+        0.8069365315373629,
+        0.8147874930942696,
+        0.8940651873848011,
+        0.8499140783269508,
+        0.8795961362851115,
+        0.8325358033877943,
+        0.8163190959148723,
+        0.7874162664528261
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.0543178836127471,
+        "raw_target_cosine_valid_mean": 0.8885563710493706,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.125,
+        "mean_standardized_norm": 45.365430887735535,
+        "mean_raw_norm": 27.35091082981986
+      },
+      "per_image_mse": [
+        1.265309466421017,
+        1.841011895620887,
+        0.5753596997623642,
+        0.9595432347735596,
+        0.6647515185243129,
+        1.1622410253768765,
+        1.1367275601071236,
+        0.8295986683158363
+      ],
+      "per_image_cosine": [
+        0.8421579004892333,
+        0.8331415790966691,
+        0.9566373662467035,
+        0.8870512390670231,
+        0.9514365411454472,
+        0.8855481731357286,
+        0.8835646205267839,
+        0.8689135486873762
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "matched",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.9689267752886767,
+        "raw_target_cosine_valid_mean": 0.8880388678581177,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.25,
+        "mean_standardized_norm": 43.498261402449316,
+        "mean_raw_norm": 26.460022903927992
+      },
+      "per_image_mse": [
+        1.184450148197995,
+        1.6927480826476966,
+        0.481233781903307,
+        0.9099741706379638,
+        0.5672920957958849,
+        1.0720861110331106,
+        1.0673588982666082,
+        0.776270913826847
+      ],
+      "per_image_cosine": [
+        0.8416511540894521,
+        0.8311619976540257,
+        0.9575240979240482,
+        0.8877793324391925,
+        0.9534081360927202,
+        0.8863069989659214,
+        0.8837095184070871,
+        0.8627697072924947
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.5479996824091646,
+        "raw_target_cosine_valid_mean": 0.4929066810552197,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2980654761904762,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 46.82262269374108,
+        "mean_raw_norm": 28.091038752521882
+      },
+      "per_image_mse": [
+        4.914099377737331,
+        3.208192384994007,
+        3.1962440190779713,
+        3.196342562042945,
+        4.177691072643062,
+        3.3268505921582627,
+        2.796040311187168,
+        3.5685371394325682
+      ],
+      "per_image_cosine": [
+        0.34252602172493224,
+        0.49063720806243183,
+        0.5369595774264821,
+        0.6061896729705664,
+        0.50633944925834,
+        0.5620094396898118,
+        0.5402484776190613,
+        0.3583436016901317
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3503206279575073,
+        "raw_target_cosine_valid_mean": 0.5022968993854463,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.85025403503037,
+        "mean_raw_norm": 27.124921698836086
+      },
+      "per_image_mse": [
+        4.922257428467066,
+        3.1006219418728413,
+        2.8444799657616,
+        2.752840056814058,
+        3.620947261115008,
+        3.59491772762766,
+        2.3814111199093198,
+        3.5850895220925056
+      ],
+      "per_image_cosine": [
+        0.3394765775808367,
+        0.48434593103736123,
+        0.5508589783634078,
+        0.6368347950485284,
+        0.5024751156609453,
+        0.5528732625957464,
+        0.5739938140246763,
+        0.3775167207720681
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.190311995616627,
+        "raw_target_cosine_valid_mean": 0.5068033543823819,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 43.36935703535541,
+        "mean_raw_norm": 26.39465883267694
+      },
+      "per_image_mse": [
+        4.6547969570929935,
+        2.924081125991411,
+        2.7396190690446276,
+        2.587329876536378,
+        3.475067072850407,
+        3.4187021910482507,
+        2.3505145941617553,
+        3.372385078207192
+      ],
+      "per_image_cosine": [
+        0.34381905248032,
+        0.48480284245556166,
+        0.5563568528219208,
+        0.6381745526280979,
+        0.5094766750014573,
+        0.5571810603162145,
+        0.5781693631386371,
+        0.3864464362168462
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.489049099981442,
+        "raw_target_cosine_valid_mean": 0.8323403117902616,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.125,
+        "mean_standardized_norm": 47.49291954975325,
+        "mean_raw_norm": 28.242888026950364
+      },
+      "per_image_mse": [
+        1.426878930618533,
+        1.9139396996850238,
+        1.1806197700485987,
+        1.4376667517303907,
+        1.2697391120664687,
+        1.5862885683822368,
+        1.7693621320689477,
+        1.327897835251338
+      ],
+      "per_image_cosine": [
+        0.7981666709800351,
+        0.8151713243880916,
+        0.8891741705481282,
+        0.8459390835006864,
+        0.8818878608257401,
+        0.8313224983317935,
+        0.8066316805776361,
+        0.7904292051699814
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 1.076636261700211,
+        "raw_target_cosine_valid_mean": 0.8829888747598068,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.25,
+        "mean_standardized_norm": 45.39618446808369,
+        "mean_raw_norm": 27.13145777173125
+      },
+      "per_image_mse": [
+        1.3248457346448064,
+        1.8214858161276881,
+        0.6259893805089337,
+        0.9816287341637802,
+        0.6851886983492322,
+        1.1584724820629526,
+        1.1281023996187438,
+        0.8873768481255517
+      ],
+      "per_image_cosine": [
+        0.8325271604488613,
+        0.8333696374480942,
+        0.9525073890139237,
+        0.8847012658280151,
+        0.9500041285691017,
+        0.8783701387201325,
+        0.875382976641058,
+        0.8570483014092681
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "matched",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 0.9946722763423577,
+        "raw_target_cosine_valid_mean": 0.8822975570512135,
+        "recall_at_1": 1.0,
+        "recall_at_3": 1.0,
+        "mean_reciprocal_rank": 1.0,
+        "mean_target_rank": 1.0,
+        "mean_shifted_context_rank": 5.25,
+        "mean_standardized_norm": 43.606647308148645,
+        "mean_raw_norm": 26.280680457719782
+      },
+      "per_image_mse": [
+        1.2386549937141929,
+        1.6748027770204121,
+        0.5298276044908162,
+        0.9363870582503314,
+        0.5867811008841841,
+        1.0732881211844016,
+        1.0769314524097517,
+        0.8407051027847715
+      ],
+      "per_image_cosine": [
+        0.8325460894079226,
+        0.8311568966041416,
+        0.9532465928670606,
+        0.8848600382170954,
+        0.9518591037252493,
+        0.8792711151132534,
+        0.8748223040599893,
+        0.8506183164149957
+      ],
+      "per_image_target_rank": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "method": "prefix7_finish",
+      "actual_single_path_batch_nfe": 16,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.5339906752164385,
+        "raw_target_cosine_valid_mean": 0.48625376359135564,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.2980654761904762,
+        "mean_target_rank": 4.25,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 46.61409393953025,
+        "mean_raw_norm": 27.72768936135504
+      },
+      "per_image_mse": [
+        4.815572010172903,
+        3.228677085621978,
+        3.21907491346079,
+        3.2102313610487485,
+        4.0440084778319685,
+        3.31788834628148,
+        2.8288764295003475,
+        3.6075967778132916
+      ],
+      "per_image_cosine": [
+        0.347957207275581,
+        0.4885791745662657,
+        0.5293677139659443,
+        0.5977376236331601,
+        0.494720292458854,
+        0.5512236057660781,
+        0.5220765502734235,
+        0.35836794079153833
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        5,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "method": "uniform7_euler",
+      "actual_single_path_batch_nfe": 14,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.3476399684873797,
+        "raw_target_cosine_valid_mean": 0.49521441182076203,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 44.82200514331233,
+        "mean_raw_norm": 26.871849930757737
+      },
+      "per_image_mse": [
+        4.807205414316598,
+        3.135358592600133,
+        2.8464480498661033,
+        2.781468755752449,
+        3.512795208493154,
+        3.573567950815367,
+        2.4635510523619133,
+        3.6607247236933205
+      ],
+      "per_image_cosine": [
+        0.3441556310192252,
+        0.482775781899923,
+        0.5507342772396504,
+        0.6318441744475668,
+        0.49020625240940335,
+        0.5446048922904658,
+        0.5465303645291452,
+        0.37086392073071656
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "method": "uniform25_euler",
+      "actual_single_path_batch_nfe": 50,
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "quality": {
+        "requests": 8,
+        "defined_target_cosines": 8,
+        "standardized_mse": 3.1881433391672775,
+        "raw_target_cosine_valid_mean": 0.4995371910868361,
+        "recall_at_1": 0.0,
+        "recall_at_3": 0.5,
+        "mean_reciprocal_rank": 0.29389880952380953,
+        "mean_target_rank": 4.375,
+        "mean_shifted_context_rank": 1.0,
+        "mean_standardized_norm": 43.32170812943486,
+        "mean_raw_norm": 26.141107787243463
+      },
+      "per_image_mse": [
+        4.54475744337662,
+        2.955929122009753,
+        2.7451213151763354,
+        2.615411600711286,
+        3.3703332703246534,
+        3.416089201755081,
+        2.418204015095904,
+        3.4393007448885875
+      ],
+      "per_image_cosine": [
+        0.34779903102565424,
+        0.4831227488198008,
+        0.5559271928631705,
+        0.6329183485552048,
+        0.497692731431947,
+        0.5493779967082612,
+        0.5497342068819381,
+        0.3797252724087122
+      ],
+      "per_image_target_rank": [
+        8,
+        7,
+        3,
+        3,
+        4,
+        6,
+        2,
+        2
+      ]
+    }
+  ],
+  "paired_comparisons": [
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.44489326342965785,
+      "cosine_difference": 0.047043429741614684
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.003694657910190857,
+      "cosine_difference": 0.00035061380599177294
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.07211154458336799,
+      "cosine_difference": -0.00013783395156585776
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6250793756014378,
+      "cosine_difference": 0.046011077238783615
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.1838807700819708,
+      "cosine_difference": -0.0006817386968392958
+    },
+    {
+      "key": "seed1011101_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.10807456758841194,
+      "cosine_difference": -0.0011701864543969265
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.25199932544328085,
+      "cosine_difference": 0.013745089345886585
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.012470145377040165,
+      "cosine_difference": 0.00032274457528402856
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.14462864384936935,
+      "cosine_difference": -0.0028114633727670535
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.670385925032853,
+      "cosine_difference": 0.027945332987590166
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.4308567449666123,
+      "cosine_difference": 0.014522988216987609
+    },
+    {
+      "key": "seed1011101_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.2737579557402028,
+      "cosine_difference": 0.011388780268936527
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.44819187264626925,
+      "cosine_difference": 0.04879012323871379
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.0030739823993881643,
+      "cosine_difference": 0.00015886716180757432
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.07046887606388896,
+      "cosine_difference": -0.00022169425911444662
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6294501939690113,
+      "cosine_difference": 0.047911712724071354
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.18433230372213016,
+      "cosine_difference": -0.0007195433528348616
+    },
+    {
+      "key": "seed1011101_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.11078944525885304,
+      "cosine_difference": -0.0011001047737568825
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.24284559263536654,
+      "cosine_difference": 0.012479419204671716
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.01006743278891209,
+      "cosine_difference": 0.00020112627808233086
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.1421940685242018,
+      "cosine_difference": -0.0030914520890057418
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6624129920291772,
+      "cosine_difference": 0.027012160804523122
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.4296348321827228,
+      "cosine_difference": 0.014733867877933737
+    },
+    {
+      "key": "seed1011101_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.2773733308696089,
+      "cosine_difference": 0.011441289510845665
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.43333462303759807,
+      "cosine_difference": 0.045597819759659486
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.005936367651673935,
+      "cosine_difference": 0.0005226055371503335
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.06758423110611722,
+      "cosine_difference": 0.00017379556271523988
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6044312092664369,
+      "cosine_difference": 0.042722967790364885
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.17703295388051277,
+      "cosine_difference": -0.002352246432144267
+    },
+    {
+      "key": "seed1011102_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.10351235512272161,
+      "cosine_difference": -0.0027010564065793607
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.27734614377736433,
+      "cosine_difference": 0.005147284517256434
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.011065496488392945,
+      "cosine_difference": 0.0006461421017486257
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.14276310190139974,
+      "cosine_difference": -0.00276601363096729
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6987418965742958,
+      "cosine_difference": 0.019226469743314767
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.43246124928532437,
+      "cosine_difference": 0.014725327327806959
+    },
+    {
+      "key": "seed1011102_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.2786326508955317,
+      "cosine_difference": 0.011313171595091043
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.42797862718723767,
+      "cosine_difference": 0.04340565276449837
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.0045140383114044,
+      "cosine_difference": 0.0005571078921984274
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.07225734040155851,
+      "cosine_difference": -5.5835177821261794e-06
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6092543313920711,
+      "cosine_difference": 0.04101937726108196
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.1857897425162378,
+      "cosine_difference": -0.0018291676112179855
+    },
+    {
+      "key": "seed1011102_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.1090183638032749,
+      "cosine_difference": -0.002391859021198539
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.2558423642435348,
+      "cosine_difference": 0.002909356719241585
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.01105536826861675,
+      "cosine_difference": 0.0007784918416711695
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.1485396229513194,
+      "cosine_difference": -0.0032429020373029305
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6902454763484975,
+      "cosine_difference": 0.018391583218114682
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.4454584803735795,
+      "cosine_difference": 0.016260718340544267
+    },
+    {
+      "key": "seed1011102_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.28586348915364335,
+      "cosine_difference": 0.012239324461570167
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.4481214268389391,
+      "cosine_difference": 0.053363791789326154
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.010710705783364416,
+      "cosine_difference": 3.7447879541741003e-06
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.07468040254070607,
+      "cosine_difference": 0.0005212479792070512
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6289635398165574,
+      "cosine_difference": 0.051216535310270817
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.19155281876098273,
+      "cosine_difference": -0.002143511691101163
+    },
+    {
+      "key": "seed1011103_mean_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.10616171043691225,
+      "cosine_difference": -0.001626008499848286
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.204671900662714,
+      "cosine_difference": 0.010461970665472775
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.006992846211056669,
+      "cosine_difference": 0.0010717523352461455
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.1530157861298238,
+      "cosine_difference": -0.003434702661689437
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6420118721827928,
+      "cosine_difference": 0.026477834933199607
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.4443328177311354,
+      "cosine_difference": 0.017087616602972977
+    },
+    {
+      "key": "seed1011103_mean_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.28432418539025495,
+      "cosine_difference": 0.012581161606037394
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.4218905450278174,
+      "cosine_difference": 0.05065020101918838
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.009477706746586323,
+      "cosine_difference": 1.6380496431489533e-06
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.072486278611267,
+      "cosine_difference": 0.0006929557582364687
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.5979959686840904,
+      "cosine_difference": 0.047419080082703235
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.18558313040285934,
+      "cosine_difference": -0.0032294828868419945
+    },
+    {
+      "key": "seed1011103_sampled_matched_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.10361914504500602,
+      "cosine_difference": -0.0025381651782486747
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.19758648909964727,
+      "cosine_difference": 0.0104176816953519
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.01123578237058842,
+      "cosine_difference": 0.0014570334659455009
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform8_euler",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": 0.1482608469495137,
+      "cosine_difference": -0.0028657458001285496
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "prefix7_finish",
+      "batch_nfe_difference": 0,
+      "mse_difference": -0.6209989415189412,
+      "cosine_difference": 0.02475468561822103
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform7_euler",
+      "batch_nfe_difference": 2,
+      "mse_difference": -0.43464823478988235,
+      "cosine_difference": 0.01579403738881463
+    },
+    {
+      "key": "seed1011103_sampled_cyclic_shift_1_steps25",
+      "candidate": "uniform4_heun",
+      "baseline": "uniform25_euler",
+      "batch_nfe_difference": -34,
+      "mse_difference": -0.27515160546978024,
+      "cosine_difference": 0.01147125812274058
+    }
+  ],
+  "groups": [
+    {
+      "method": "prefix7_finish",
+      "context": "matched",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 1.4857920079448192,
+      "mean_defined_cohort_cosine": 0.8389853920596262,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "prefix7_finish",
+      "context": "matched",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 1.5133051096186945,
+      "mean_defined_cohort_cosine": 0.8339184705391874,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "prefix7_finish",
+      "context": "matched",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 1.499548558781757,
+      "mean_defined_cohort_cosine": 0.8364519312994068,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "prefix7_finish",
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 3.571034621299019,
+      "mean_defined_cohort_cosine": 0.493571965160706,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "prefix7_finish",
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 3.561718138289763,
+      "mean_defined_cohort_cosine": 0.49139411034218794,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "prefix7_finish",
+      "context": "cyclic_shift_1",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 3.566376379794391,
+      "mean_defined_cohort_cosine": 0.4924830377514469,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform25_euler",
+      "context": "matched",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 50,
+      "mean_mse": 0.9722168440993574,
+      "mean_defined_cohort_cosine": 0.8874680026263743,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform25_euler",
+      "context": "matched",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 50,
+      "mean_mse": 1.0088805963060148,
+      "mean_defined_cohort_cosine": 0.881378570219541,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform25_euler",
+      "context": "matched",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 50,
+      "mean_mse": 0.990548720202686,
+      "mean_defined_cohort_cosine": 0.8844232864229576,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform25_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 50,
+      "mean_mse": 3.1795596540443682,
+      "mean_defined_cohort_cosine": 0.5063608065587192,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform25_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 50,
+      "mean_mse": 3.1832951434885683,
+      "mean_defined_cohort_cosine": 0.503062962857422,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform25_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 50,
+      "mean_mse": 3.1814273987664685,
+      "mean_defined_cohort_cosine": 0.5047118847080706,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform4_heun",
+      "context": "matched",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 0.8663006330500087,
+      "mean_defined_cohort_cosine": 0.8856355855060993,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform4_heun",
+      "context": "matched",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 0.9010716116036367,
+      "mean_defined_cohort_cosine": 0.8793685272284729,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform4_heun",
+      "context": "matched",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 0.8836861223268228,
+      "mean_defined_cohort_cosine": 0.8825020563672861,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform4_heun",
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 2.9006547233690387,
+      "mean_defined_cohort_cosine": 0.5181218443820742,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform4_heun",
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 2.9038323349908914,
+      "mean_defined_cohort_cosine": 0.5147802535558076,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform4_heun",
+      "context": "cyclic_shift_1",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 2.9022435291799646,
+      "mean_defined_cohort_cosine": 0.5164510489689409,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform7_euler",
+      "context": "matched",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 14,
+      "mean_mse": 1.0504561472911642,
+      "mean_defined_cohort_cosine": 0.8873614177794608,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform7_euler",
+      "context": "matched",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 14,
+      "mean_mse": 1.0863066704840458,
+      "mean_defined_cohort_cosine": 0.8812945918454379,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform7_euler",
+      "context": "matched",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 14,
+      "mean_mse": 1.0683814088876051,
+      "mean_defined_cohort_cosine": 0.8843280048124494,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform7_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 14,
+      "mean_mse": 3.336538327363396,
+      "mean_defined_cohort_cosine": 0.5026765336661517,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform7_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 14,
+      "mean_mse": 3.3404128507729527,
+      "mean_defined_cohort_cosine": 0.49918404568671004,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform7_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 14,
+      "mean_mse": 3.3384755890681745,
+      "mean_defined_cohort_cosine": 0.5009302896764308,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform8_euler",
+      "context": "matched",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 1.0436755701760878,
+      "mean_defined_cohort_cosine": 0.887653739156493,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform8_euler",
+      "context": "matched",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 1.0806180946649195,
+      "mean_defined_cohort_cosine": 0.8815337962133208,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform8_euler",
+      "context": "matched",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 1.0621468324205037,
+      "mean_defined_cohort_cosine": 0.8845937676849069,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform8_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "mean",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 3.3263621646712327,
+      "mean_defined_cohort_cosine": 0.5033567466702445,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform8_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "sampled",
+      "cohorts": 3,
+      "defined_cohort_cosines": 3,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 3.3296266562969135,
+      "mean_defined_cohort_cosine": 0.499996262881943,
+      "descriptive_only_same_eight_content_items": true
+    },
+    {
+      "method": "uniform8_euler",
+      "context": "cyclic_shift_1",
+      "posterior": "both",
+      "cohorts": 6,
+      "defined_cohort_cosines": 6,
+      "single_path_batch_nfe": 16,
+      "mean_mse": 3.3279944104840733,
+      "mean_defined_cohort_cosine": 0.5016765047760938,
+      "descriptive_only_same_eight_content_items": true
+    }
+  ],
+  "diagnostics": {
+    "zero_standardized": {
+      "requests": 8,
+      "defined_target_cosines": 8,
+      "standardized_mse": 1.0292282178465981,
+      "raw_target_cosine_valid_mean": 0.7172480358989554,
+      "recall_at_1": 0.125,
+      "recall_at_3": 0.375,
+      "mean_reciprocal_rank": 0.33973214285714287,
+      "mean_target_rank": 4.5,
+      "mean_shifted_context_rank": 4.5,
+      "mean_standardized_norm": 0.0,
+      "mean_raw_norm": 13.076156713636378
+    },
+    "identity_input": {
+      "requests": 8,
+      "defined_target_cosines": 8,
+      "standardized_mse": 0.0,
+      "raw_target_cosine_valid_mean": 0.9999999999999998,
+      "recall_at_1": 1.0,
+      "recall_at_3": 1.0,
+      "mean_reciprocal_rank": 1.0,
+      "mean_target_rank": 1.0,
+      "mean_shifted_context_rank": 4.625,
+      "mean_standardized_norm": 28.068703648956994,
+      "mean_raw_norm": 19.478823883226056
+    }
+  }
+}

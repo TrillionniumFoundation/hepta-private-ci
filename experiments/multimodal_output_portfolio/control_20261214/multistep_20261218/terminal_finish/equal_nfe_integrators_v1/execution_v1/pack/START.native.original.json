@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"Preserve the completed namespace without importing scientific code.\"\"\"\nimport hashlib\nimport json\nfrom pathlib import Path\nimport stat\nimport zipfile\n\nROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1\")\nSOURCE_FILES = {\"PROTOCOL.json\", \"run_equal.py\", \"admission.py\", \"integrators.py\", \"reporting.py\", \"DESIGN_ZH.md\"}\nRESULT_FILES = {\"RESULT.json\", \"PROGRESS.json\", \"MODEL_BINDING.json\", \"EXECUTED_LEDGER.json\",\n                \"OUTPUTS.npz\", \"TRAJECTORIES.npz\", \"artifact-manifest.json\"}\nEXPECTED = {\"SOURCE_BINDING.json\"} | {\"sources/\" + name for name in SOURCE_FILES} | {\"results/\" + name for name in RESULT_FILES}\narchive = ROOT / \"ORIGINAL_RESULTS.zip\"\nmanifest_path = ROOT / \"ORIGINAL_RESULTS_MANIFEST.json\"\nif archive.exists() or manifest_path.exists():\n    raise FileExistsError(\"Create-only preservation outputs required\")\npaths = {p.relative_to(ROOT).as_posix(): p for p in ROOT.rglob(\"*\") if p.is_file()}\nif set(paths) != EXPECTED or any(p.is_symlink() or not stat.S_ISREG(p.stat().st_mode) for p in paths.values()):\n    raise ValueError(\"Exact completed source/result file set required\")\nraw = {name: p.read_bytes() for name, p in paths.items()}\nif sum(map(len, raw.values())) > 67108864:\n    raise ValueError(\"Preservation source exceeds 64 MiB\")\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\nresult = json.loads(raw[\"results/RESULT.json\"])\nbinding = json.loads(raw[\"SOURCE_BINDING.json\"])\nif (result[\"complete\"] is not True or result[\"failures\"] != []\n        or binding[\"source_commit\"] != \"63c8b045b4478c9899cd1198a450214af02670c4\"\n        or result[\"protocol_sha256\"] != \"18500275edb7958ae738df4874fad7d008f6024800cf9df88362f5407fe2a78c\"):\n    raise ValueError(\"Expected completed frozen experiment required\")\ninner = json.loads(raw[\"results/artifact-manifest.json\"])\nfor item in inner[\"files\"]:\n    data = raw[\"results/\" + item[\"path\"]]\n    if len(data) != item[\"bytes\"] or sha(data) != item[\"sha256\"]:\n        raise ValueError(\"Inner artifact manifest differs\")\nwith zipfile.ZipFile(archive, \"x\", compression=zipfile.ZIP_STORED) as container:\n    for name, data in sorted(raw.items()):\n        info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))\n        info.external_attr = 0o100644 << 16\n        container.writestr(info, data)\nwith zipfile.ZipFile(archive) as container:\n    if container.testzip() is not None or set(container.namelist()) != EXPECTED:\n        raise ValueError(\"ZIP member set/CRC differs\")\n    if any(container.read(name) != data for name, data in raw.items()):\n        raise ValueError(\"ZIP changed original bytes\")\nif any(paths[name].read_bytes() != data for name, data in raw.items()):\n    raise ValueError(\"Original file changed during preservation\")\npacked = archive.read_bytes()\nmanifest = {\"schema\": \"muni-equal-nfe-original-results-manifest-v1\",\n            \"files\": {name: {\"bytes\": len(data), \"sha256\": sha(data)} for name, data in sorted(raw.items())},\n            \"archive_bytes\": len(packed), \"archive_sha256\": sha(packed),\n            \"archive_git_blob\": hashlib.sha1(b\"blob \" + str(len(packed)).encode() + b\"\\0\" + packed).hexdigest(),\n            \"model_or_metric_reexecution\": False, \"original_bytes_unchanged\": True}\nwith manifest_path.open(\"x\") as stream:\n    json.dump(manifest, stream, indent=2)\n    stream.write(\"\\n\")\nquality = result.get(\"post_generation_quality\", {})\nprint(json.dumps({\"archive\": str(archive), \"manifest\": str(manifest_path),\n                  \"manifest_data\": manifest,\n                  \"result_summary\": {k:v for k,v in result.items() if k not in (\"cases\", \"post_generation_quality\")},\n                  \"quality_keys\": list(quality),\n                  \"quality\": {k:v for k,v in quality.items() if k != \"new_rows\"}}, sort_keys=True), flush=True)\n"
+    ],
+    "created_unix_ms": 1797592857783,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a288e23cb7-774e-5177",
+    "idempotency_key": "ndu-equal-nfe-63c8b045-81f0-pack-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a288e23cb7-774e-5177",
+    "request_digest": "428f00e22e1fa9fb18b8ad70348903bb37c5f3fc30df6ae9568df65b8b1dc731",
+    "request_fingerprint": 4796053099609303547,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a288e23cb7-774e-5177"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a288e23cb7-774e-5177"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

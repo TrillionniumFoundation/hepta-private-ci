@@ -1,0 +1,43 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"Bind frozen source and actual limits, then run one equal-NFE trial.\"\"\"\nimport ast\nfrom datetime import datetime, timezone\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport platform\nimport runpy\nimport sys\n\nASSET = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1\")\nPREFIX = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2\")\nFINISH = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-terminal-finish-5a5f5233-81f0-v1\")\nDESTINATION = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-equal-nfe-63c8b045-81f0-v1\")\nCOMMIT = \"63c8b045b4478c9899cd1198a450214af02670c4\"\nINPUT_SHA256 = \"442fcd3b482e505212ecad3c8689ef1644a6e8ac01bb19989baab0fdaa160091\"\nPROTOCOL_SHA256 = \"18500275edb7958ae738df4874fad7d008f6024800cf9df88362f5407fe2a78c\"\nEXPECTED = {\"admission.py\":\"78a8557d1cf3c510ed97cfe5522998272ff8e6cd\",\"integrators.py\":\"07203e54daa46834d3760b614f00d8f5a9e10a7b\",\"reporting.py\":\"8f0b09c1ad0b9e4655909390e53eede7fa6892f3\",\"run_equal.py\":\"a78a064643aed5b133a7aec1054e37c99634f6ed\",\"PROTOCOL.json\":\"8202689a0e242e1503a00399369aca77b9e52fa9\",\"DESIGN_ZH.md\":\"88629decc1ae3366ee0829b7299315807f4d55fd\"}\n\ndef git_blob(data):\n    return hashlib.sha1(b\"blob \" + str(len(data)).encode() + b\"\\0\" + data).hexdigest()\n\nlauncher_raw = sys.orig_argv[sys.orig_argv.index(\"-c\") + 1].encode()\nlauncher_blob = git_blob(launcher_raw)\nif sys.argv != [\"-c\", launcher_blob]:\n    raise ValueError(\"Actual launcher differs from its frozen Git object\")\nif (not sys.flags.isolated or not sys.dont_write_bytecode or sys.platform != \"linux\"\n        or platform.python_version() != \"3.12.3\"\n        or Path(sys.prefix).resolve() != (ASSET / \"venv\").resolve()):\n    raise ValueError(\"Original isolated Linux Python environment required\")\nraw = sys.stdin.buffer.read(1048577)\nif len(raw) > 1048576 or hashlib.sha256(raw).hexdigest() != INPUT_SHA256:\n    raise ValueError(\"Exact frozen source input required\")\nbundle = json.loads(raw)\nif (set(bundle) != {\"source_commit\", \"files\"} or bundle[\"source_commit\"] != COMMIT\n        or set(bundle[\"files\"]) != set(EXPECTED)):\n    raise ValueError(\"Exact published source commit/file set required\")\nsources, identities = {}, {}\nfor name, content in bundle[\"files\"].items():\n    if type(content) is not str or Path(name).name != name:\n        raise ValueError(\"Flat UTF-8 source files required\")\n    data = content.encode()\n    if git_blob(data) != EXPECTED[name]:\n        raise ValueError(\"Published source differs: \" + name)\n    if name.endswith(\".py\"):\n        ast.parse(data)\n    sources[name] = data\n    identities[name] = {\"bytes\": len(data), \"git_blob\": EXPECTED[name],\n                        \"sha256\": hashlib.sha256(data).hexdigest()}\nif hashlib.sha256(sources[\"PROTOCOL.json\"]).hexdigest() != PROTOCOL_SHA256:\n    raise ValueError(\"Frozen scientific protocol differs\")\ncgroup_raw = Path(\"/proc/self/cgroup\").read_text()\nunified = [line.split(\":\", 2)[2] for line in cgroup_raw.splitlines() if line.startswith(\"0::\")]\nif len(unified) != 1 or \"..\" in Path(unified[0]).parts:\n    raise ValueError(\"A verifiable unified cgroup is required\")\ngroup = Path(\"/sys/fs/cgroup\") / unified[0].lstrip(\"/\")\nmemory = (group / \"memory.max\").read_text().strip()\ncpu = (group / \"cpu.max\").read_text().split()\nif memory != \"4294967296\" or len(cpu) != 2 or cpu[0] == \"max\" or int(cpu[0]) != int(cpu[1]):\n    raise ValueError(\"Actual 4 GiB / one CPU quota contract differs\")\nlimits = {\"cgroup\": cgroup_raw, \"memory_max_bytes\": int(memory),\n          \"cpu_max\": cpu, \"memory_scope\": \"Aggregate cgroup MemoryMax\",\n          \"requested_outer_seconds\": 660, \"science_seconds\": 600,\n          \"h_runtime_owns_outer_supervision\": True, \"nice\": os.getpriority(os.PRIO_PROCESS, 0),\n          \"cpu_affinity\": sorted(os.sched_getaffinity(0))}\nDESTINATION.mkdir(exist_ok=False)\ndirectory = DESTINATION / \"sources\"\ndirectory.mkdir()\nfor name, data in sources.items():\n    with (directory / name).open(\"xb\") as stream:\n        stream.write(data)\n    if (directory / name).read_bytes() != data:\n        raise RuntimeError(\"Source readback differs\")\nreceipt = {\n    \"schema\": \"muni-equal-nfe-source-binding-v1\", \"source_commit\": COMMIT,\n    \"source_files\": identities, \"source_input_sha256\": INPUT_SHA256,\n    \"launcher_git_blob\": launcher_blob, \"protocol_sha256\": PROTOCOL_SHA256,\n    \"created_utc\": datetime.now(timezone.utc).isoformat(),\n    \"asset_root\": str(ASSET), \"prefix_root\": str(PREFIX), \"finish_root\": str(FINISH),\n    \"destination\": str(DESTINATION), \"limits\": limits,\n    \"phase\": \"published_source_verified_before_scientific_execution\",\n    \"new_experiment\": True, \"historical_scientific_jobs_replayed\": False,\n}\nwith (DESTINATION / \"SOURCE_BINDING.json\").open(\"x\") as stream:\n    json.dump(receipt, stream, indent=2)\n    stream.write(\"\\n\")\nprint(json.dumps(receipt), flush=True)\nsys.path.insert(0, str(directory))\nsys.argv = [str(directory / \"run_equal.py\"), \"--asset-root\", str(ASSET),\n            \"--prefix-root\", str(PREFIX), \"--finish-root\", str(FINISH),\n            \"--output\", str(DESTINATION / \"results\")]\nrunpy.run_path(sys.argv[0], run_name=\"__main__\")\n",
+      "61d975efa3d329a4558ce670a9aad65ebeef929e"
+    ],
+    "created_unix_ms": 1797592717877,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+    "env_keys": [
+      "CUBLAS_WORKSPACE_CONFIG",
+      "MKL_NUM_THREADS",
+      "OMP_NUM_THREADS",
+      "OPENBLAS_NUM_THREADS",
+      "PYTHONDONTWRITEBYTECODE",
+      "PYTHONUNBUFFERED"
+    ],
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a288e01a35-774e-516c",
+    "idempotency_key": "ndu-equal-nfe-63c8b045-81f0-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a288e01a35-774e-516c",
+    "request_digest": "9a51e5731d4cf33aa12f73b4f0d7dc88b54620872c5f7a8a40af68afc0da4849",
+    "request_fingerprint": 11119921237530047290,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a288e01a35-774e-516c"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a288e01a35-774e-516c"
+  },
+  "local_record_pending": false,
+  "reused": false
+}
