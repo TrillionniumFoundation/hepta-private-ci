@@ -147,9 +147,9 @@ jobs:
       matrix:
         shard: [0, 1, 2, 3]
     runs-on: ubuntu-24.04
-    # The full-workspace fallback retains one feature-unified test run on shard 0.
-    # Allow its cold helper and test compilation without changing per-test limits.
-    timeout-minutes: ${{ matrix.shard == 0 && 120 || 40 }}
+    # Shard 0 can run the complete feature-unified workspace suite. Other shards
+    # need enough time for cold builds without changing any per-test limits.
+    timeout-minutes: ${{ matrix.shard == 0 && 120 || 75 }}
     env:
       CARGO_BUILD_JOBS: "2"
       CARGO_INCREMENTAL: "0"
@@ -304,7 +304,7 @@ jobs:
       - hepta-scoped
       - windows-scope-wal
       - lightweight
-    runs-on: ubuntu-24.04-arm
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
