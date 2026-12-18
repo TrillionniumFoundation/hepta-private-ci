@@ -10,12 +10,14 @@ use codex_hepta_fleet::ReleaseId;
 use crate::AgentCommand;
 use crate::AgentRelease;
 use crate::ProcessDriverError;
+use crate::ProcessExit;
 use crate::ProcessIdentity;
 use crate::ProcessLog;
 use crate::SupervisorConfig;
 use crate::SupervisorError;
 use crate::SupervisorEvent;
 use crate::SupervisorEventKind;
+use crate::lease::ProcessLeaseRemoval;
 use crate::release_transaction::DurableReleaseTransaction;
 use crate::signed_intent::SignedSupervisorIntent;
 
@@ -144,6 +146,11 @@ impl<T> BoundedQueue<T> {
 
 pub(crate) struct AgentSlot<P> {
     pub runtime: Option<AgentRuntime<P>>,
+    /// Exact terminal observation retained until lease and lifecycle cleanup finish.
+    pub observed_exit: Option<ProcessExit>,
+    pub exit_lease_removal: Option<ProcessLeaseRemoval>,
+    /// Preserve an automatic-restart fault across a fallible cleanup retry.
+    pub observed_exit_restart_fault: Option<SupervisorError>,
     pub matrix: MatrixCompanionSlot<P>,
     pub deferred_agent_action: Option<DeferredAgentAction>,
     pub last_command: Option<AgentCommand>,
@@ -175,6 +182,9 @@ impl<P> AgentSlot<P> {
     pub fn new(config: &SupervisorConfig) -> Self {
         Self {
             runtime: None,
+            observed_exit: None,
+            exit_lease_removal: None,
+            observed_exit_restart_fault: None,
             matrix: MatrixCompanionSlot::new(),
             deferred_agent_action: None,
             last_command: None,

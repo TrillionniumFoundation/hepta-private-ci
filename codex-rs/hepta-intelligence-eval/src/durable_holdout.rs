@@ -3,7 +3,7 @@
 //! The host supplies an authorized regular file and an independently retained,
 //! authenticated anchor. It owns directory durability and currentness. This is
 //! deliberately a single-host/cooperative-owner adapter: file locks serialize
-//! cooperating local owners, not hostile writers, cloned handles or remote
+//! cooperating local owners, not hostile writers, unmanaged handles or remote
 //! nodes. Contended production ownership must use `FencedFinalHoldoutOwnerV1`
 //! over a host-provided linearizable `FinalHoldoutCasStoreV1`.
 use std::error::Error;
@@ -210,6 +210,7 @@ impl DurableFinalHoldoutJournalV1 {
         expected: HoldoutAnchorV1,
         plan: &CrossFoldPlanReceiptV1,
     ) -> Result<FinalHoldoutJournalReceiptV1, DurableHoldoutError> {
+        self.file.check_process()?;
         if self.poisoned {
             return Err(DurableHoldoutError::Poisoned);
         }
@@ -261,6 +262,7 @@ impl DurableFinalHoldoutJournalV1 {
         expected: HoldoutAnchorV1,
         plan: &CrossFoldPlanReceiptV1,
     ) -> Result<FinalHoldoutJournalReceiptV1, DurableHoldoutError> {
+        self.file.check_process()?;
         if self.poisoned {
             return Err(DurableHoldoutError::Poisoned);
         }
