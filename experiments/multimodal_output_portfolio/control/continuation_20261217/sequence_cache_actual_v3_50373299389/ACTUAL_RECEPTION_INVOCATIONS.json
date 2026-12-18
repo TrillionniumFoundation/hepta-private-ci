@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.cache-v3.actual-pure-data-invocations.v1",
+  "download": {
+    "argv_source": "download_original_zip.py",
+    "url_from": "normal download_workflow_artifact returned URL supplied on stdin; URL intentionally not persisted",
+    "actual_tool_result": {
+      "chunk_id": "2a92a5",
+      "wall_time_seconds": 0.92575116,
+      "exit_code": 0,
+      "original_token_count": 146,
+      "output": "{\"root\": \"/dev/shm/hepta-ndu-repo-audit-publication/cache_v3_actual_50373299389\", \"zip\": {\"bytes\": 1461857, \"sha256\": \"33c88aafaa4994989a9b620f2df54063310734eba88799c2ada4290469772109\", \"git_blob\": \"d7d50b22862c1a7133bc57312a271ab1072082e1\"}, \"file_count\": 319, \"uncompressed_bytes\": 5894317, \"interesting\": [\"gate/artifact_manifest.json\", \"gate/execution_receipt.json\", \"gate/junit.xml\", \"gate/logs/30_just_test.json\", \"gate/logs/30_just_test.stderr\", \"gate/logs/30_just_test.stdout\", \"gate/logs/36_just_fix.json\", \"gate/logs/36_just_fix.stderr\", \"gate/logs/36_just_fix.stdout\"]}\n"
+    }
+  },
+  "complete_review": {
+    "argv_source": "review_originals.py",
+    "actual_tool_result": {
+      "chunk_id": "bdea29",
+      "wall_time_seconds": 0.172712138,
+      "exit_code": 0,
+      "original_token_count": 183,
+      "output": "{\"evidence_consistent\": true, \"failed_checks\": [], \"zip\": {\"bytes\": 1461857, \"sha256\": \"33c88aafaa4994989a9b620f2df54063310734eba88799c2ada4290469772109\", \"git_blob\": \"d7d50b22862c1a7133bc57312a271ab1072082e1\"}, \"member_count\": 319, \"uncompressed_bytes\": 5894317, \"gate_manifest_entries\": 313, \"source_pin_count\": 34, \"engineering_pin_count\": 2, \"source_bytes\": 778174, \"tests_passed\": true, \"engineering_gate_passed\": false, \"fix_completed\": false, \"fmt_started\": false, \"source_changes\": false, \"checks\": 1302, \"commands\": 42, \"JUnit\": 236, \"required\": 7, \"report_identity\": {\"bytes\": 244240, \"sha256\": \"f31f584ce3a3852a0ae40bc901285e8c1eeffdd0aff5e729b866520bd04a2479\", \"git_blob\": \"b437aedee05bc257bcc7383f8083bdf5cd363e35\"}}\n"
+    }
+  },
+  "intermediate_inspection": {
+    "successful_summary": {
+      "chunk_id": "3cf22f",
+      "wall_time_seconds": 0.000034642,
+      "exit_code": 0,
+      "original_token_count": 895,
+      "output": "{\"source_commit\": \"f6c34307bdd884b577783bac6e5617779eaaaae9\", \"source_tree\": \"d0f02b1772c101b8aea870df5e1fe3b1b362dfce\", \"event\": \"7c6aef7e557b5397e68ec01f46d9dca82f81df26\", \"phases\": {\"build_codex\": {\"argv\": [\"/home/runner/.cargo/bin/cargo\", \"build\", \"--locked\", \"-p\", \"codex-cli\", \"--bin\", \"codex\"], \"elapsed_seconds\": 1203.0998902320862, \"exit_code\": 0, \"group_absent\": true, \"state\": \"completed\", \"timeout_seconds\": 1800}, \"just_fix\": {\"argv\": [\"/home/runner/.cargo/bin/just\", \"fix\", \"-p\", \"codex-hepta-infer-core\", \"-p\", \"codex-hepta-infer-worker-host\"], \"elapsed_seconds\": 600.097060918808, \"error\": \"ValueError('command timeout')\", \"exit_code\": 143, \"group_absent\": true, \"state\": \"timed_out\", \"timed_out\": true, \"timeout_seconds\": 600}, \"just_fmt\": {\"exit_code\": null, \"state\": \"not_started\"}, \"just_test\": {\"argv\": [\"/home/runner/.cargo/bin/just\", \"test\", \"--locked\", \"-p\", \"codex-hepta-infer-core\", \"-p\", \"codex-hepta-infer-worker-host\"], \"elapsed_seconds\": 922.1446831226349, \"exit_code\": 0, \"group_absent\": true, \"state\": \"completed\", \"timeout_seconds\": 1800}}, \"tests\": 236, \"bad\": [], \"suites\": [{\"name\": \"codex-hepta-infer-core\", \"tests\": \"89\", \"skipped\": \"0\", \"errors\": \"0\", \"failures\": \"0\"}, {\"name\": \"codex-hepta-infer-worker-host\", \"tests\": \"138\", \"skipped\": \"0\", \"errors\": \"0\", \"failures\": \"0\"}, {\"name\": \"codex-hepta-infer-worker-host::final_use_process\", \"tests\": \"1\", \"skipped\": \"0\", \"errors\": \"0\", \"failures\": \"0\"}, {\"name\": \"codex-hepta-infer-worker-host::runtime_codex_crash_matrix\", \"tests\": \"4\", \"skipped\": \"0\", \"errors\": \"0\", \"failures\": \"0\"}, {\"name\": \"codex-hepta-infer-worker-host::bin/hepta-infer-worker\", \"tests\": \"4\", \"skipped\": \"0\", \"errors\": \"0\", \"failures\": \"0\"}], \"required_count\": 7, \"required_actual\": [{\"classname\": \"codex-hepta-infer-worker-host\", \"name\": \"model_worker::sequence_cpu_v3::tests::cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation\", \"time\": \"0.018\", \"timestamp\": \"2026-12-18T21:02:00.989+00:00\"}, {\"classname\": \"codex-hepta-infer-worker-host\", \"name\": \"native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone\", \"time\": \"2.998\", \"timestamp\": \"2026-12-18T21:02:02.420+00:00\"}, {\"classname\": \"codex-hepta-infer-core\", \"name\": \"sequence_feature_v3::cache_v4::tests::a_separately_borrowed_mask_keeps_the_retired_entry_charged\", \"time\": \"0.004\", \"timestamp\": \"2026-12-18T21:01:58.566+00:00\"}, {\"classname\": \"codex-hepta-infer-core\", \"name\": \"sequence_feature_v3::cache_v4::tests::empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation\", \"time\": \"0.005\", \"timestamp\": \"2026-12-18T21:01:58.570+00:00\"}, {\"classname\": \"codex-hepta-infer-core\", \"name\": \"sequence_feature_v3::cache_v4::tests::expiry_replacement_charges_old_borrow_and_preserves_expected_hash\", \"time\": \"0.005\", \"timestamp\": \"2026-12-18T21:01:58.575+00:00\"}, {\"classname\": \"codex-hepta-infer-core\", \"name\": \"sequence_feature_v3::cache_v4::tests::fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge\", \"time\": \"0.004\", \"timestamp\": \"2026-12-18T21:01:58.580+00:00\"}, {\"classname\": \"codex-hepta-infer-core\", \"name\": \"sequence_feature_v3::cache_v4::tests::revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop\", \"time\": \"0.005\", \"timestamp\": \"2026-12-18T21:01:58.584+00:00\"}], \"error\": \"ValueError('command timeout')\", \"snapshots\": [\"after_test\", \"before_build\", \"before_test\", \"final\"], \"verified_pins\": 36, \"command_count\": 42, \"worktree_clean\": true, \"test_source_unchanged\": true, \"final_capture_complete\": true, \"elapsed\": 2738.317569463, \"cpu\": 2041.904386}\n"
+    },
+    "initial_shape_inspection_failed_before_data_read": {
+      "chunk_id": "08c2d3",
+      "exit_code": 1,
+      "reason": "Python SyntaxError: closing parenthesis ')' does not match opening parenthesis '{'; pure JSON shape-print inspection only, no source or science execution"
+    },
+    "large_terminal_views_truncated": true,
+    "complete_originals_and_final_report_preserved": true
+  },
+  "candidate_code_executed": false,
+  "AST_or_compile_or_test_run_by_reviewer": false,
+  "Git_refs_or_H_mutations": false
+}
