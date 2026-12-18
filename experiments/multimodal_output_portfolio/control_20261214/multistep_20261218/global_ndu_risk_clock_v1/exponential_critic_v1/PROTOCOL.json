@@ -1,0 +1,232 @@
+{
+  "schema": "hepta.global-ndu-exponential-critic.protocol.v1",
+  "status": "Complete source/protocol prepared before any run of this new profile.",
+  "source_sha256": {
+    "DERIVATION_ZH.md": "40b05790e8c8c367d7f73d3f814ed3c681563ac5a849664b0e78b39f63033f36",
+    "finite_checks.py": "344241005caf32906fe562d0206acec0b5f1215a99db7dc790d4fdaf54e70829",
+    "fit_checks.py": "ead7fb1e12d78891e0305d5d52e3705f30eb05806b886fca6d8d46e6fe98e444",
+    "linear_head.py": "333ae906f56dda8e2e731e4c42eaba72bccf0b5e6e77c7b564a8e7a1c05250c5",
+    "oracle.py": "b25e7ce9e79f8f4ca7bc9f24cafaa192602c993cd2f17bde946987316c6e4e34",
+    "transformed.py": "9ea499df45537d37af8ed68ea68ff5c0d40d476c91a416dcd2235aad8965650a",
+    "verify.py": "8fc3926e277fe0f6316608f40483807d598baab253454fec29f5f555cf8a59fa"
+  },
+  "dependency_commit": "e8278aba866c347d86d48e688955085c1d51e85a",
+  "dependency_sha256": {
+    "../clock.py": "d362279d7d0af7abb6a50bdf298d59ae9b946a4a6fadc1404fb01d8e3e036fb3",
+    "../enumerate_paths.py": "9ec72da514a3190bbf165a375d5466d65f1e0accee68992d9703290702d5bc39"
+  },
+  "risks": [
+    0,
+    1e-14,
+    1e-10,
+    0.125,
+    1,
+    2
+  ],
+  "profiles": [
+    {
+      "name": "unit_c12",
+      "discounts": [
+        1,
+        1
+      ],
+      "root_costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "mixed_c12",
+      "discounts": [
+        1,
+        0.125
+      ],
+      "root_costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "mixed_c21",
+      "discounts": [
+        1,
+        0.125
+      ],
+      "root_costs": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "fractional_c21",
+      "discounts": [
+        0.5,
+        0.25
+      ],
+      "root_costs": [
+        2,
+        1
+      ]
+    },
+    {
+      "name": "zero_c12",
+      "discounts": [
+        1,
+        0
+      ],
+      "root_costs": [
+        1,
+        2
+      ]
+    },
+    {
+      "name": "swapped_d_c12",
+      "discounts": [
+        0.125,
+        1
+      ],
+      "root_costs": [
+        1,
+        2
+      ]
+    }
+  ],
+  "budgets": [
+    3,
+    4
+  ],
+  "probability_contract": "Exactly half/unit atoms with total mass one; no measure repair.",
+  "objective": "Global initial-eta certainty equivalent of the full accumulated discounted return.",
+  "bellman": "U=max E[g_eta(r)+D exp(-eta r) U(successor,B-C,eta D)] with physical completion even when D=0.",
+  "scalar_tolerance": 2e-12,
+  "normal_equation_tolerance": 2e-11,
+  "decimal_precision": 70,
+  "oracle_risk_conversion": "Decimal.from_float of the actual registered binary64 input",
+  "fit": {
+    "actions": [
+      "safe",
+      "risky"
+    ],
+    "degree": 8,
+    "training_nodes": 64,
+    "training_risks": "1+math.cos(math.pi*(2*j+1)/128), j=0,...,63 in this order",
+    "features": "Forward Chebyshev recurrence T_k(eta-1), k=0,...,8",
+    "solver": "Exactly one numpy.linalg.lstsq(design,targets,rcond=None) for both columns",
+    "labels": "Full known-law E g_eta(R), not sampled returns",
+    "coefficient_l1_max": 1048576,
+    "prediction": "Nine separate binary64 products and additions, no FMA or reassociation",
+    "backbone_parameter_updates": 0,
+    "autodiff_steps": 0,
+    "hyperparameter_search": false
+  },
+  "validation_risks": [
+    0,
+    1e-14,
+    1e-10,
+    0.125,
+    1,
+    2,
+    0.03125,
+    0.09375,
+    0.15625,
+    0.21875,
+    0.28125,
+    0.34375,
+    0.40625,
+    0.46875,
+    0.53125,
+    0.59375,
+    0.65625,
+    0.71875,
+    0.78125,
+    0.84375,
+    0.90625,
+    0.96875,
+    1.03125,
+    1.09375,
+    1.15625,
+    1.21875,
+    1.28125,
+    1.34375,
+    1.40625,
+    1.46875,
+    1.53125,
+    1.59375,
+    1.65625,
+    1.71875,
+    1.78125,
+    1.84375,
+    1.90625,
+    1.96875
+  ],
+  "uniform_bound": {
+    "series_degree": 40,
+    "tail": "243 * 2^41 * E|R|^42 / 42! via exact Fraction",
+    "coefficient_term": "Exact l1 difference of degree40 Chebyshev coefficients and actual binary64 head coefficients",
+    "binary64_envelope": "2^-38 * (1+sum(abs(coefficients)))",
+    "rounding_assumption": "Separate IEEE-754 binary64 round-to-nearest operations; finite coefficient norm and no overflow.",
+    "projection": "[-4,min(5/2,255/(256*eta))], eta0 upper5/2; exact rational cap rounded downward",
+    "minimum_projected_moment": "1/256",
+    "domain": [
+      0,
+      2
+    ],
+    "support": [
+      -1,
+      2.5
+    ],
+    "root_U_regret_multiple": 4,
+    "root_CE_regret_multiple": 972,
+    "empirical_validation_max_is_not_uniform_bound": true
+  },
+  "expected_check_counts": {
+    "finite_fixed": 216,
+    "finite_optimal": 72,
+    "budget_monotone": 36,
+    "budget2_infeasible": 6,
+    "zero_discount_policy": 2,
+    "noncontraction": 1,
+    "joint_correlation": 1,
+    "primitive": 24,
+    "naive_instability": 1,
+    "domain_errors": 6,
+    "fit_solve": 1,
+    "training_target": 128,
+    "uniform_bound": 2,
+    "heldout_head": 76,
+    "risk_split": 1,
+    "projection_margin": 18,
+    "fitted_policy": 456,
+    "source_binding": 1
+  },
+  "total_checks": 1048,
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "platform": "linux",
+    "byteorder": "little",
+    "threads": 1,
+    "inner_wall_seconds": 60,
+    "outer_wall_seconds": 90,
+    "cpu_seconds": 60,
+    "address_space_bytes": 1073741824,
+    "model_calls": 0
+  },
+  "artifacts": [
+    "ATTEMPT.json",
+    "CASES.jsonl",
+    "FIT.json",
+    "FIT_ARRAYS.npz",
+    "RESULT.json",
+    "artifact-manifest.json"
+  ],
+  "failure_policy": {
+    "exclusive_output_directory": true,
+    "each_case_append_close_fsync": true,
+    "preserve_all_failed_checks_and_fatal": true,
+    "no_silent_rerun": true,
+    "no_tolerance_or_hyperparameter_change_after_observation": true,
+    "all_policy_regrets_retained": true
+  },
+  "scope": "Finite complete known-law global-CE control and one fixed-feature linear critic solve. Independent risks are function-evaluation points, not independent tasks. No backbone execution, sampled-policy training, multimodal output or new-content generalization claim."
+}
