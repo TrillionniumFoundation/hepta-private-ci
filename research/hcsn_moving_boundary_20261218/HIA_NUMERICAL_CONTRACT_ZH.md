@@ -184,3 +184,21 @@ count-only折点、absolute-to-relative margin链、共同漂移补偿，以及�
 上游同时存在的VJP。若采用量化影子导数，应标明它与整数程序字面导数的
 区别，并在实际整数执行上验证更新收益。已有CPU的成对成本结果只属于
 对应FP64 API，不能作为HIA、GPU或全网络训练速度的测量。
+
+## 8. 将正性余量转成局部舍入预算
+
+[新推导](sparse_cusp_renewal/POSITIVITY_AND_CONDITIONING_ZH.md)证明当前固定网格中
+全部内部count权重为正，已经蕴含所有可达reinjection权重为正；晚节点count仍必须
+单独保留。若内部相对余量delta=min(1,min_j c_j/h)>0，则带符号前向分解的局部
+求和条件数不超过(2−delta)/delta，按实际cohort年龄还能收紧。J=0时使用绝对界。
+
+后端可将一个固定delta下界写入精度profile，再比较权重计算误差与delta*h，
+并用该条件数分配局部累加误差。它控制的是已给定精确分量的局部求和，核误差、
+历史误差和有限逆的传播仍按第7节累计；VJP需自己的伴随误差预算。
+已保存三路径的[事后代数诊断](sparse_cusp_renewal/CONDITIONING_POSTHOC_ZH.md)
+给出最大条件数1、1.04391、1.04085，没有新增模型运行或HIA测量。
+
+[平滑可行坐标](sparse_cusp_renewal/FEASIBLE_BOUNDARY_PARAMETERIZATION_ZH.md)
+可将上述余量转成softplus边界曲率坐标，或在物理参数上使用显式线性约束。
+这仍是理论构造，尚未替换当前训练接口。sigma到边界、绝对状态到margin的链
+以及beta=0的结构方向必须保留；正性可行不代表局部求积或优化条件已经合格。

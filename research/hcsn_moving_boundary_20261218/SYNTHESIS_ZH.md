@@ -329,6 +329,15 @@ O((K+1)NM)、O((K+1)NM²)，另需局部M²工作区。K随N增长时优势不�
 任意独立细节点的同等表达能力。严格正权重和局部质量门不提供signed求和的
 全域相对误差界；新旧接受域、末端状态和连续极限仍分别解释。
 
+进一步的[正性与条件数推导](sparse_cusp_renewal/POSITIVITY_AND_CONDITIONING_ZH.md)
+证明当前count正性已蕴含全部可达reinjection正性，并给出内部计数相对余量
+delta下的局部求和条件数上界(2−delta)/delta。对已有三路径的
+[事后代数分析](sparse_cusp_renewal/CONDITIONING_POSTHOC_ZH.md)得到最大条件数
+1、1.04391、1.04085；没有重跑概率模型，也不把局部取消界当成全递推或梯度误差界。
+[可行边界坐标](sparse_cusp_renewal/FEASIBLE_BOUNDARY_PARAMETERIZATION_ZH.md)
+又将余量写成凸线性约束与覆盖严格内部的softplus参数化，为普通BP和受约束局部
+编辑提供构造；它尚未接入已冻结的训练面板。
+
 ### 6.5 任意折点的指数记忆：理论候选
 
 对于任意多细折点，[指数记忆推导](aggregate_renewal/CUSP_EXPONENTIAL_MEMORY_THEORY_ZH.md)
