@@ -185,15 +185,14 @@ fn loaded_process_predicts_only_the_host_pinned_candidate() {
             .value
             .raw();
         assert_eq!(actual, expected);
-        let observation_path = std::env::var_os("HEPTA_TEST_TABULAR_OBSERVATION")
-            .expect("observation path");
+        let observation_path =
+            std::env::var_os("HEPTA_TEST_TABULAR_OBSERVATION").expect("observation path");
         let mut observation = OpenOptions::new()
             .write(true)
             .create_new(true)
             .open(observation_path)
             .expect("create-only observation");
-        writeln!(observation, "{}:{actual}", std::process::id())
-            .expect("write observation");
+        writeln!(observation, "{}:{actual}", std::process::id()).expect("write observation");
         observation.sync_all().expect("sync observation");
     } else {
         actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface();

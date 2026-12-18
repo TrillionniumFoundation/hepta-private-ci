@@ -1,0 +1,801 @@
+{
+  "all59_passed": true,
+  "required_leafs": [
+    "action_coverage_and_original_unit_raw_bounds_are_not_weakened",
+    "actual_freeze_units_and_new_fit_use_clocks_cancellation_and_support_are_enforced",
+    "actual_owner_pairs_survive_reverse_outcome_order_and_change_risk_ranking",
+    "new_rows_do_not_enter_old_cut_but_real_correction_invalidates_fit_and_use",
+    "distinct_process_load_changes_prediction_and_rolls_back_without_retraining"
+  ],
+  "reruns_observed": 0,
+  "root": {
+    "errors": "0",
+    "failures": "0",
+    "name": "nextest-run",
+    "skipped": "0",
+    "tests": "59",
+    "time": "0.610",
+    "timestamp": "2026-12-18T13:00:39.426+00:00",
+    "uuid": "796f4283-7f96-4138-bf85-16cd0facd976"
+  },
+  "stderr_PASS_rows": [
+    [
+      "1",
+      "authenticated::tests::op_02_signed_applicability_requires_authenticated_independent_evaluator"
+    ],
+    [
+      "2",
+      "authenticated::tests::op_02_signed_regularity_binds_evaluator_identity_and_exact_assessment"
+    ],
+    [
+      "3",
+      "dataset_bound::tests::op_06_tabular_fit_requires_exact_frozen_dataset_evidence"
+    ],
+    [
+      "4",
+      "dataset_bound::tests::op_06_world_model_requires_exact_frozen_dataset_evidence"
+    ],
+    [
+      "5",
+      "dataset_bound::tests::verified_inputs_reject_relabelled_duplicates_before_fitting"
+    ],
+    [
+      "6",
+      "joint_entropic::tests::constant_translation_small_eta_and_identity_binding"
+    ],
+    [
+      "7",
+      "joint_entropic::tests::controlled_evaluation_has_the_same_target_and_bounded_work"
+    ],
+    [
+      "8",
+      "joint_entropic::tests::numerical_domain_rejects_lost_positive_mass_and_overflow"
+    ],
+    [
+      "9",
+      "joint_entropic::tests::pairing_changes_risk_and_public_prediction_cannot_mutate_model"
+    ],
+    [
+      "10",
+      "joint_entropic::tests::target_domain_and_missing_continuation_are_rejected"
+    ],
+    [
+      "11",
+      "joint_entropic::tests::three_samples_use_exact_counts_not_q32_projection"
+    ],
+    [
+      "12",
+      "joint_world_model::tests::controlled_fit_honors_cancellation_and_final_group_budget"
+    ],
+    [
+      "13",
+      "joint_world_model::tests::exact_duplicates_merge_with_sources_and_canonical_remainder_ties"
+    ],
+    [
+      "14",
+      "joint_world_model::tests::joint_support_cap_rejects_instead_of_coarsening_same_next_state"
+    ],
+    [
+      "15",
+      "joint_world_model::tests::known_state_action_pairs_do_not_share_atoms_or_dataset_identity"
+    ],
+    [
+      "16",
+      "joint_world_model::tests::pairing_survives_when_mean_and_next_state_marginals_are_identical"
+    ],
+    [
+      "17",
+      "joint_world_model::tests::unsupported_pairs_and_reused_evidence_are_not_new_observations"
+    ],
+    [
+      "18",
+      "learned::tests::direct_prediction_preserves_full_range_and_ties_even_fits"
+    ],
+    [
+      "19",
+      "learned::tests::direct_predictions_reject_malformed_and_impossible_statistics"
+    ],
+    [
+      "20",
+      "learned::tests::op_05_default_fit_rejects_relabelled_duplicate_evidence"
+    ],
+    [
+      "21",
+      "learned::tests::op_05_tabular_operator_fits_complete_grid_deterministically"
+    ],
+    [
+      "22",
+      "learned::tests::op_05_tabular_operator_rejects_missing_or_underfilled_cells"
+    ],
+    [
+      "23",
+      "learned::tests::op_05_tabular_prediction_is_synthetic_and_domain_bounded"
+    ],
+    [
+      "24",
+      "learned::tests::training_identity_commits_executed_sample_threshold"
+    ],
+    [
+      "25",
+      "learned_strict::tests::op_05_controlled_fit_honors_cancellation"
+    ],
+    [
+      "26",
+      "learned_strict::tests::op_05_indexed_prediction_uses_canonical_grid"
+    ],
+    [
+      "27",
+      "learned_strict::tests::op_05_strict_fit_rejects_relabelled_duplicate_evidence"
+    ],
+    [
+      "28",
+      "loaded::tests::actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface"
+    ],
+    [
+      "29",
+      "loaded::tests::distinct_process_load_changes_prediction_and_rolls_back_without_retraining"
+    ],
+    [
+      "30",
+      "loaded::tests::host_pinning_cannot_admit_impossible_sample_statistics"
+    ],
+    [
+      "31",
+      "loaded::tests::independent_pin_and_all_truncations_are_checked"
+    ],
+    [
+      "32",
+      "loaded::tests::invalid_statistics_grid_and_authority_cannot_be_encoded"
+    ],
+    [
+      "33",
+      "loaded::tests::loaded_process_predicts_only_the_host_pinned_candidate"
+    ],
+    [
+      "34",
+      "owner_terminal::joint::tests::action_coverage_and_original_unit_raw_bounds_are_not_weakened"
+    ],
+    [
+      "35",
+      "owner_terminal::joint::tests::actual_freeze_units_and_new_fit_use_clocks_cancellation_and_support_are_enforced"
+    ],
+    [
+      "36",
+      "owner_terminal::joint::tests::actual_owner_pairs_survive_reverse_outcome_order_and_change_risk_ranking"
+    ],
+    [
+      "37",
+      "owner_terminal::joint::tests::new_rows_do_not_enter_old_cut_but_real_correction_invalidates_fit_and_use"
+    ],
+    [
+      "38",
+      "reference::tests::op_01_farthest_point_sensor_core_is_deterministic"
+    ],
+    [
+      "39",
+      "reference::tests::op_01_tabular_reference_produces_exact_targets_and_gaps"
+    ],
+    [
+      "40",
+      "reference::tests::op_02_applicability_rejects_degenerate_diffusion"
+    ],
+    [
+      "41",
+      "reference::tests::op_02_regularity_admission_enforces_gain_shape_ood_and_error_budget"
+    ],
+    [
+      "42",
+      "reference::tests::reference_receipt_binds_source_evidence_and_equal_output_inputs"
+    ],
+    [
+      "43",
+      "reference::tests::sensor_geometry_rounds_coverage_and_mesh_ratio_conservatively"
+    ],
+    [
+      "44",
+      "reference::tests::sensor_manifest_binds_unselected_candidate_coordinates"
+    ],
+    [
+      "45",
+      "reference::tests::sensor_separation_tracks_all_prior_selected_points"
+    ],
+    [
+      "46",
+      "tests::deterministic_and_canonical"
+    ],
+    [
+      "47",
+      "tests::duplicate_sample_fails"
+    ],
+    [
+      "48",
+      "tests::invalid_gamma_fails_closed"
+    ],
+    [
+      "49",
+      "tests::target_builder_uses_signed_nearest_ties_even_like_reference"
+    ],
+    [
+      "50",
+      "tests::terminal_transition_has_no_bootstrap"
+    ],
+    [
+      "51",
+      "work_control::tests::cancellation_is_monotonic"
+    ],
+    [
+      "52",
+      "work_control::tests::operation_budget_is_enforced"
+    ],
+    [
+      "53",
+      "world_model::tests::op_04_prediction_is_synthetic_and_unsupported_pairs_abstain"
+    ],
+    [
+      "54",
+      "world_model::tests::op_04_transition_model_is_action_conditioned_and_probability_exact"
+    ],
+    [
+      "55",
+      "world_model::tests::op_04_world_model_rejects_relabelled_duplicate_evidence"
+    ],
+    [
+      "56",
+      "world_model::tests::world_model_identity_binds_exact_rows_and_is_permutation_invariant"
+    ],
+    [
+      "57",
+      "world_model::tests::world_model_prediction_checks_resource_caps_before_integrity_work"
+    ],
+    [
+      "58",
+      "world_model::tests::world_model_predictions_reject_modified_fitted_statistics_and_lineage"
+    ],
+    [
+      "59",
+      "world_model::tests::world_model_rejects_duplicate_samples_and_invalid_outcomes"
+    ]
+  ],
+  "suites": [
+    {
+      "errors": "0",
+      "failures": "0",
+      "name": "codex-hepta-bellman-operator",
+      "skipped": "0",
+      "tests": "59"
+    }
+  ],
+  "testcases": [
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "authenticated::tests::op_02_signed_applicability_requires_authenticated_independent_evaluator",
+        "time": "0.032",
+        "timestamp": "2026-12-18T13:00:39.427+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "authenticated::tests::op_02_signed_regularity_binds_evaluator_identity_and_exact_assessment",
+        "time": "0.031",
+        "timestamp": "2026-12-18T13:00:39.459+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "dataset_bound::tests::op_06_tabular_fit_requires_exact_frozen_dataset_evidence",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.490+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "dataset_bound::tests::op_06_world_model_requires_exact_frozen_dataset_evidence",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.493+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "dataset_bound::tests::verified_inputs_reject_relabelled_duplicates_before_fitting",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.497+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_entropic::tests::constant_translation_small_eta_and_identity_binding",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.500+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_entropic::tests::controlled_evaluation_has_the_same_target_and_bounded_work",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.503+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_entropic::tests::numerical_domain_rejects_lost_positive_mass_and_overflow",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.505+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_entropic::tests::pairing_changes_risk_and_public_prediction_cannot_mutate_model",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.508+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_entropic::tests::target_domain_and_missing_continuation_are_rejected",
+        "time": "0.004",
+        "timestamp": "2026-12-18T13:00:39.511+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_entropic::tests::three_samples_use_exact_counts_not_q32_projection",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.515+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_world_model::tests::controlled_fit_honors_cancellation_and_final_group_budget",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.518+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_world_model::tests::exact_duplicates_merge_with_sources_and_canonical_remainder_ties",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.521+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_world_model::tests::joint_support_cap_rejects_instead_of_coarsening_same_next_state",
+        "time": "0.008",
+        "timestamp": "2026-12-18T13:00:39.524+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_world_model::tests::known_state_action_pairs_do_not_share_atoms_or_dataset_identity",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.531+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_world_model::tests::pairing_survives_when_mean_and_next_state_marginals_are_identical",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.534+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "joint_world_model::tests::unsupported_pairs_and_reused_evidence_are_not_new_observations",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.537+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned::tests::direct_prediction_preserves_full_range_and_ties_even_fits",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.539+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned::tests::direct_predictions_reject_malformed_and_impossible_statistics",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.542+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned::tests::op_05_default_fit_rejects_relabelled_duplicate_evidence",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.545+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned::tests::op_05_tabular_operator_fits_complete_grid_deterministically",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.548+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned::tests::op_05_tabular_operator_rejects_missing_or_underfilled_cells",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.551+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned::tests::op_05_tabular_prediction_is_synthetic_and_domain_bounded",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.554+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned::tests::training_identity_commits_executed_sample_threshold",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.556+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned_strict::tests::op_05_controlled_fit_honors_cancellation",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.559+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned_strict::tests::op_05_indexed_prediction_uses_canonical_grid",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.562+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "learned_strict::tests::op_05_strict_fit_rejects_relabelled_duplicate_evidence",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.565+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "loaded::tests::actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.567+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "loaded::tests::distinct_process_load_changes_prediction_and_rolls_back_without_retraining",
+        "time": "0.035",
+        "timestamp": "2026-12-18T13:00:39.570+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "loaded::tests::host_pinning_cannot_admit_impossible_sample_statistics",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.606+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "loaded::tests::independent_pin_and_all_truncations_are_checked",
+        "time": "0.007",
+        "timestamp": "2026-12-18T13:00:39.609+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "loaded::tests::invalid_statistics_grid_and_authority_cannot_be_encoded",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.616+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "loaded::tests::loaded_process_predicts_only_the_host_pinned_candidate",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.619+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "owner_terminal::joint::tests::action_coverage_and_original_unit_raw_bounds_are_not_weakened",
+        "time": "0.093",
+        "timestamp": "2026-12-18T13:00:39.622+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "owner_terminal::joint::tests::actual_freeze_units_and_new_fit_use_clocks_cancellation_and_support_are_enforced",
+        "time": "0.072",
+        "timestamp": "2026-12-18T13:00:39.715+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "owner_terminal::joint::tests::actual_owner_pairs_survive_reverse_outcome_order_and_change_risk_ranking",
+        "time": "0.102",
+        "timestamp": "2026-12-18T13:00:39.787+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "owner_terminal::joint::tests::new_rows_do_not_enter_old_cut_but_real_correction_invalidates_fit_and_use",
+        "time": "0.078",
+        "timestamp": "2026-12-18T13:00:39.889+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::op_01_farthest_point_sensor_core_is_deterministic",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.967+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::op_01_tabular_reference_produces_exact_targets_and_gaps",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.971+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::op_02_applicability_rejects_degenerate_diffusion",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.974+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::op_02_regularity_admission_enforces_gain_shape_ood_and_error_budget",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.977+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::reference_receipt_binds_source_evidence_and_equal_output_inputs",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.979+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::sensor_geometry_rounds_coverage_and_mesh_ratio_conservatively",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.982+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::sensor_manifest_binds_unselected_candidate_coordinates",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.985+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "reference::tests::sensor_separation_tracks_all_prior_selected_points",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.988+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "tests::deterministic_and_canonical",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.990+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "tests::duplicate_sample_fails",
+        "time": "0.002",
+        "timestamp": "2026-12-18T13:00:39.993+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "tests::invalid_gamma_fails_closed",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.996+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "tests::target_builder_uses_signed_nearest_ties_even_like_reference",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:39.998+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "tests::terminal_transition_has_no_bootstrap",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.001+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "work_control::tests::cancellation_is_monotonic",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.004+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "work_control::tests::operation_budget_is_enforced",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.007+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "world_model::tests::op_04_prediction_is_synthetic_and_unsupported_pairs_abstain",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.010+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "world_model::tests::op_04_transition_model_is_action_conditioned_and_probability_exact",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.013+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "world_model::tests::op_04_world_model_rejects_relabelled_duplicate_evidence",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.016+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "world_model::tests::world_model_identity_binds_exact_rows_and_is_permutation_invariant",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.019+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "world_model::tests::world_model_prediction_checks_resource_caps_before_integrity_work",
+        "time": "0.008",
+        "timestamp": "2026-12-18T13:00:40.022+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "world_model::tests::world_model_predictions_reject_modified_fitted_statistics_and_lineage",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.030+00:00"
+      },
+      "child_tags": []
+    },
+    {
+      "attributes": {
+        "classname": "codex-hepta-bellman-operator",
+        "name": "world_model::tests::world_model_rejects_duplicate_samples_and_invalid_outcomes",
+        "time": "0.003",
+        "timestamp": "2026-12-18T13:00:40.033+00:00"
+      },
+      "child_tags": []
+    }
+  ]
+}

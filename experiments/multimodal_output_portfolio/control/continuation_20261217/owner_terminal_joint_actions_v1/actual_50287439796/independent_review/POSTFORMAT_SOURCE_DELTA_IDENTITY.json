@@ -1,0 +1,265 @@
+{
+  "scope": "actual four-file source and full diff static review; no compilation or postprocessing replay",
+  "zip": {
+    "bytes": 1466256,
+    "sha256": "a1d30f2a0978c9dc94b7f14c06fabe212f022ee4e39b744fa8d4e6de48dff929",
+    "git_blob": "c2115da5b335af558d7b5982a2ce22f88839b28a"
+  },
+  "stages": {
+    "before_test": {
+      "patch": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "tracked_changed": [],
+      "untracked": []
+    },
+    "after_test": {
+      "patch": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "tracked_changed": [],
+      "untracked": []
+    },
+    "after_fix": {
+      "patch": {
+        "bytes": 1134,
+        "sha256": "c0253cafa6d61227beb73dc7f97a90b4dac7a7624585924ee7cb1bf6b3f4c6c7",
+        "git_blob": "6cf2f55dfb90c086cbf6218081e24fa4a8dc5202"
+      },
+      "tracked_changed": [
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs"
+      ],
+      "untracked": []
+    },
+    "after_fmt": {
+      "patch": {
+        "bytes": 47859,
+        "sha256": "53568419b0afa299252a5f2f5eec110db6a74999055fcb0e46664559b52e6a02",
+        "git_blob": "5c05c42b827a7c5bcfb8ae74e17927798c40e6ed"
+      },
+      "tracked_changed": [
+        "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs"
+      ],
+      "untracked": []
+    },
+    "final": {
+      "patch": {
+        "bytes": 47859,
+        "sha256": "53568419b0afa299252a5f2f5eec110db6a74999055fcb0e46664559b52e6a02",
+        "git_blob": "5c05c42b827a7c5bcfb8ae74e17927798c40e6ed"
+      },
+      "tracked_changed": [
+        "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs"
+      ],
+      "untracked": []
+    }
+  },
+  "files": {
+    "lib.rs": {
+      "original": {
+        "bytes": 13152,
+        "sha256": "0f9cea76e67dcd5328debf6ba4bf7b14864314586597782a3e7d2f2c3b10ff7c",
+        "git_blob": "7f71245e6812f12273ef1d89b966dcf936b627ae"
+      },
+      "after_fix": {
+        "bytes": 13152,
+        "sha256": "0f9cea76e67dcd5328debf6ba4bf7b14864314586597782a3e7d2f2c3b10ff7c",
+        "git_blob": "7f71245e6812f12273ef1d89b966dcf936b627ae"
+      },
+      "final": {
+        "bytes": 13152,
+        "sha256": "81c5ec1033e96b92443b850c0d095d2dbd71638f19045f55eef5ac74c6f7ed2c",
+        "git_blob": "59662e4c76e1a7c2627b8b1a432ba0037048acb1"
+      },
+      "fmt_equals_final": true,
+      "protected_lines_equal": true,
+      "old_assertions": [],
+      "new_assertions": [],
+      "assertion_sequence_equal": true
+    },
+    "loaded_tests.rs": {
+      "original": {
+        "bytes": 11137,
+        "sha256": "10a77c15e18aa4bced1acabec6d54c5e5f4cd1e6b47ba3138f2bfc8fd212c16e",
+        "git_blob": "f6481d1868e9930059e7317c2bfc586d37e6c7d2"
+      },
+      "after_fix": {
+        "bytes": 11137,
+        "sha256": "10a77c15e18aa4bced1acabec6d54c5e5f4cd1e6b47ba3138f2bfc8fd212c16e",
+        "git_blob": "f6481d1868e9930059e7317c2bfc586d37e6c7d2"
+      },
+      "final": {
+        "bytes": 11123,
+        "sha256": "05589428308c0b533258bc41c1ff4c59585b9d5284027ffd46941c1d69e3de5a",
+        "git_blob": "991a6f8e9187b1eae220b7fa831781bf1cd468a4"
+      },
+      "fmt_equals_final": true,
+      "protected_lines_equal": true,
+      "old_assertions": [
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert_ne!",
+        "assert!"
+      ],
+      "new_assertions": [
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert_ne!",
+        "assert!"
+      ],
+      "assertion_sequence_equal": true
+    },
+    "owner_terminal_joint.rs": {
+      "original": {
+        "bytes": 13005,
+        "sha256": "2c5617c486a5f2bc78013ce2eca8c6e79f56357c8ea35e81a66b44cb56c3c391",
+        "git_blob": "090af9af66f2bafd7bcc068251923d952a8b5457"
+      },
+      "after_fix": {
+        "bytes": 12989,
+        "sha256": "fe8b7c236625d841cb6eea3fcad0c97938b6a03ab6062219ab58f676c046fcd6",
+        "git_blob": "667424d27b6226feb440be494b7b2e0bd5d06585"
+      },
+      "final": {
+        "bytes": 14261,
+        "sha256": "a528c0f55a49f1387a58207497aefa046f781f8b76ef1efd96317b57df93b09e",
+        "git_blob": "b8cb19cedd210d01cafb9876bb7c3213cf9c6446"
+      },
+      "fmt_equals_final": true,
+      "protected_lines_equal": true,
+      "old_assertions": [],
+      "new_assertions": [],
+      "assertion_sequence_equal": true
+    },
+    "owner_terminal_joint_tests.rs": {
+      "original": {
+        "bytes": 16249,
+        "sha256": "7ecd4e445d3a343340cb0575c2e11f79b1d845f792a3e86a0f7f6611f57df49e",
+        "git_blob": "e98ecd47068b900aa2ed1c273d9bab3b306e4f95"
+      },
+      "after_fix": {
+        "bytes": 16249,
+        "sha256": "7ecd4e445d3a343340cb0575c2e11f79b1d845f792a3e86a0f7f6611f57df49e",
+        "git_blob": "e98ecd47068b900aa2ed1c273d9bab3b306e4f95"
+      },
+      "final": {
+        "bytes": 19477,
+        "sha256": "08cecbd2d9477ba6d5954c84bb97a2ead8982b5b7ec275ae567d1a7653e4f52b",
+        "git_blob": "ca1c907ab84ac9007733ed50b98f4345f9bda5f1"
+      },
+      "fmt_equals_final": true,
+      "protected_lines_equal": true,
+      "old_assertions": [
+        "assert_eq!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "assert!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!"
+      ],
+      "new_assertions": [
+        "assert_eq!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert_eq!",
+        "assert!",
+        "assert!",
+        "assert_eq!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "assert!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!",
+        "assert!",
+        "matches!"
+      ],
+      "assertion_sequence_equal": true
+    }
+  }
+}

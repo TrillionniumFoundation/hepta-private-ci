@@ -1,0 +1,18 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
+index 090af9af66f2bafd7bcc068251923d952a8b5457..667424d27b6226feb440be494b7b2e0bd5d06585 100644
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
+@@ -127,11 +127,10 @@ pub fn fit_terminal_joint_from_owner_v1(
+                     return Err(OwnerTerminalJointError::Unsupported("duplicate owner decision"));
+                 }
+             }
+-            LedgerEvent::AuthenticatedOutcomeV2(value) => {
+-                if outcomes.insert(value.record_id.clone(), (value, record.event_digest)).is_some() {
++            LedgerEvent::AuthenticatedOutcomeV2(value)
++                if outcomes.insert(value.record_id.clone(), (value, record.event_digest)).is_some() => {
+                     return Err(OwnerTerminalJointError::Unsupported("duplicate owner outcome"));
+                 }
+-            }
+             // Other causal facts remain in the exact dataset; no targets invented.
+             _ => {}
+         }

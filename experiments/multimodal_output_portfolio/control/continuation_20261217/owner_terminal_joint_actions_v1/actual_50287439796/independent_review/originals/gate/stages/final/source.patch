@@ -1,0 +1,1099 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/lib.rs b/codex-rs/hepta-bellman-operator/src/lib.rs
+index 7f71245e6812f12273ef1d89b966dcf936b627ae..59662e4c76e1a7c2627b8b1a432ba0037048acb1 100644
+--- a/codex-rs/hepta-bellman-operator/src/lib.rs
++++ b/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -23,15 +23,15 @@ mod joint_entropic;
+ mod joint_world_model;
+ mod owner_terminal;
+ pub use owner_terminal::FrozenOwnerTerminalJointV1;
++pub use owner_terminal::FrozenTerminalCellV1;
+ pub use owner_terminal::OwnerTerminalJointError;
+ pub use owner_terminal::OwnerTerminalJointEstimateV1;
+ pub use owner_terminal::OwnerTerminalPairV1;
+-pub use owner_terminal::evaluate_terminal_joint_from_owner_v1;
+-pub use owner_terminal::fit_terminal_joint_from_owner_v1;
+-pub use owner_terminal::FrozenTerminalCellV1;
+ pub use owner_terminal::TerminalCellError;
+ pub use owner_terminal::TerminalCellProfileV1;
++pub use owner_terminal::evaluate_terminal_joint_from_owner_v1;
+ pub use owner_terminal::fit_terminal_cell_from_owner_v1;
++pub use owner_terminal::fit_terminal_joint_from_owner_v1;
+ pub use owner_terminal::freeze_terminal_cell_from_owner_v1;
+ mod learned;
+ mod loaded;
+diff --git a/codex-rs/hepta-bellman-operator/src/loaded_tests.rs b/codex-rs/hepta-bellman-operator/src/loaded_tests.rs
+index f6481d1868e9930059e7317c2bfc586d37e6c7d2..991a6f8e9187b1eae220b7fa831781bf1cd468a4 100644
+--- a/codex-rs/hepta-bellman-operator/src/loaded_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/loaded_tests.rs
+@@ -185,15 +185,14 @@ fn loaded_process_predicts_only_the_host_pinned_candidate() {
+             .value
+             .raw();
+         assert_eq!(actual, expected);
+-        let observation_path = std::env::var_os("HEPTA_TEST_TABULAR_OBSERVATION")
+-            .expect("observation path");
++        let observation_path =
++            std::env::var_os("HEPTA_TEST_TABULAR_OBSERVATION").expect("observation path");
+         let mut observation = OpenOptions::new()
+             .write(true)
+             .create_new(true)
+             .open(observation_path)
+             .expect("create-only observation");
+-        writeln!(observation, "{}:{actual}", std::process::id())
+-            .expect("write observation");
++        writeln!(observation, "{}:{actual}", std::process::id()).expect("write observation");
+         observation.sync_all().expect("sync observation");
+     } else {
+         actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface();
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
+index 090af9af66f2bafd7bcc068251923d952a8b5457..b8cb19cedd210d01cafb9876bb7c3213cf9c6446 100644
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
+@@ -108,74 +108,129 @@ pub fn fit_terminal_joint_from_owner_v1(
+         return Err(OwnerTerminalJointError::Unsupported("fit predates freeze"));
+     }
+     if !eta.is_finite() || eta <= 0.0 {
+-        return Err(OwnerTerminalJointError::Entropic(JointEntropicError::InvalidEta));
++        return Err(OwnerTerminalJointError::Entropic(
++            JointEntropicError::InvalidEta,
++        ));
+     }
+     let terminal_boundary_id = StableId::new("owner-terminal-boundary-v1".to_owned())
+         .map_err(|_| OwnerTerminalJointError::Unsupported("terminal boundary id"))?;
+-    let state_id = frozen.plan.sensor_ids.first().cloned()
++    let state_id = frozen
++        .plan
++        .sensor_ids
++        .first()
++        .cloned()
+         .filter(|state| frozen.plan.sensor_ids.len() == 1 && *state != terminal_boundary_id)
+-        .ok_or(OwnerTerminalJointError::Unsupported("constant state profile"))?;
+-    let records = owner.read_dataset_records(&frozen.dataset, now)
++        .ok_or(OwnerTerminalJointError::Unsupported(
++            "constant state profile",
++        ))?;
++    let records = owner
++        .read_dataset_records(&frozen.dataset, now)
+         .map_err(OwnerTerminalJointError::Ledger)?;
+     let mut decisions = BTreeMap::new();
+     let mut outcomes = BTreeMap::new();
+     for (index, record) in records.into_iter().enumerate() {
+-        control.checkpoint((index + 1) as u64).map_err(OwnerTerminalJointError::WorkControl)?;
++        control
++            .checkpoint((index + 1) as u64)
++            .map_err(OwnerTerminalJointError::WorkControl)?;
+         match &record.event {
+             LedgerEvent::AuthenticatedDecisionV2(value) => {
+-                if decisions.insert(value.episode_id.clone(), (value, record.event_digest)).is_some() {
+-                    return Err(OwnerTerminalJointError::Unsupported("duplicate owner decision"));
++                if decisions
++                    .insert(value.episode_id.clone(), (value, record.event_digest))
++                    .is_some()
++                {
++                    return Err(OwnerTerminalJointError::Unsupported(
++                        "duplicate owner decision",
++                    ));
+                 }
+             }
+-            LedgerEvent::AuthenticatedOutcomeV2(value) => {
+-                if outcomes.insert(value.record_id.clone(), (value, record.event_digest)).is_some() {
+-                    return Err(OwnerTerminalJointError::Unsupported("duplicate owner outcome"));
+-                }
++            LedgerEvent::AuthenticatedOutcomeV2(value)
++                if outcomes
++                    .insert(value.record_id.clone(), (value, record.event_digest))
++                    .is_some() =>
++            {
++                return Err(OwnerTerminalJointError::Unsupported(
++                    "duplicate owner outcome",
++                ));
+             }
+             // Other causal facts remain in the exact dataset; no targets invented.
+             _ => {}
+         }
+     }
+-    let mut counts: BTreeMap<_, usize> = frozen.plan.action_ids.iter()
+-        .cloned().map(|action| (action, 0)).collect();
++    let mut counts: BTreeMap<_, usize> = frozen
++        .plan
++        .action_ids
++        .iter()
++        .cloned()
++        .map(|action| (action, 0))
++        .collect();
+     let mut pairs = Vec::with_capacity(frozen.plan.samples.len());
+     let mut rows = Vec::with_capacity(frozen.plan.samples.len());
+     for sample in &frozen.plan.samples {
+-        let (outcome, outcome_digest) = outcomes.get(&sample.sample_id)
+-            .ok_or(OwnerTerminalJointError::Unsupported("missing owner outcome"))?;
+-        let (decision, decision_digest) = decisions.get(&outcome.episode_id)
+-            .ok_or(OwnerTerminalJointError::Unsupported("missing paired owner decision"))?;
+-        let value = outcome.value.ok_or(OwnerTerminalJointError::Unsupported("missing terminal value"))?;
+-        if *outcome_digest != sample.evidence_digest || value != sample.target
+-            || decision.selected_candidate_id != sample.action_id || sample.sensor_id != state_id
++        let (outcome, outcome_digest) =
++            outcomes
++                .get(&sample.sample_id)
++                .ok_or(OwnerTerminalJointError::Unsupported(
++                    "missing owner outcome",
++                ))?;
++        let (decision, decision_digest) =
++            decisions
++                .get(&outcome.episode_id)
++                .ok_or(OwnerTerminalJointError::Unsupported(
++                    "missing paired owner decision",
++                ))?;
++        let value = outcome.value.ok_or(OwnerTerminalJointError::Unsupported(
++            "missing terminal value",
++        ))?;
++        if *outcome_digest != sample.evidence_digest
++            || value != sample.target
++            || decision.selected_candidate_id != sample.action_id
++            || sample.sensor_id != state_id
+         {
+             return Err(OwnerTerminalJointError::Unsupported("owner sample binding"));
+         }
+         if !(-FixedQ32::ONE.raw()..=FixedQ32::ONE.raw()).contains(&value.raw()) {
+-            return Err(OwnerTerminalJointError::WorldModel(WorldModelError::InvalidOutcome));
++            return Err(OwnerTerminalJointError::WorldModel(
++                WorldModelError::InvalidOutcome,
++            ));
+         }
+-        *counts.get_mut(&decision.selected_candidate_id)
+-            .ok_or(OwnerTerminalJointError::Unsupported("action outside frozen profile"))? += 1;
++        *counts.get_mut(&decision.selected_candidate_id).ok_or(
++            OwnerTerminalJointError::Unsupported("action outside frozen profile"),
++        )? += 1;
+         pairs.push(OwnerTerminalPairV1 {
+-            episode_id: outcome.episode_id.clone(), decision_record_id: decision.record_id.clone(),
+-            decision_event_digest: *decision_digest, outcome_record_id: outcome.record_id.clone(),
++            episode_id: outcome.episode_id.clone(),
++            decision_record_id: decision.record_id.clone(),
++            decision_event_digest: *decision_digest,
++            outcome_record_id: outcome.record_id.clone(),
+             outcome_event_digest: *outcome_digest,
+         });
+         rows.push(WorldModelSampleV1 {
+-            sample_id: outcome.record_id.clone(), state_id: state_id.clone(),
+-            action_id: decision.selected_candidate_id.clone(), next_state_id: terminal_boundary_id.clone(),
+-            outcome: value, evidence_digest: *outcome_digest,
++            sample_id: outcome.record_id.clone(),
++            state_id: state_id.clone(),
++            action_id: decision.selected_candidate_id.clone(),
++            next_state_id: terminal_boundary_id.clone(),
++            outcome: value,
++            evidence_digest: *outcome_digest,
+         });
+-        control.checkpoint((frozen.dataset.snapshot.source_record_digests.len() + rows.len()) as u64)
++        control
++            .checkpoint((frozen.dataset.snapshot.source_record_digests.len() + rows.len()) as u64)
+             .map_err(OwnerTerminalJointError::WorkControl)?;
+     }
+-    if counts.values().any(|count| *count < frozen.plan.minimum_samples_per_cell) {
+-        return Err(OwnerTerminalJointError::Unsupported("minimum samples per action"));
++    if counts
++        .values()
++        .any(|count| *count < frozen.plan.minimum_samples_per_cell)
++    {
++        return Err(OwnerTerminalJointError::Unsupported(
++            "minimum samples per action",
++        ));
+     }
+     pairs.sort_by(|left, right| left.outcome_record_id.cmp(&right.outcome_record_id));
+     let mut contract = SCHEME.as_bytes().to_vec();
+-    for digest in [frozen.plan.objective_digest, frozen.plan.dataset_digest,
+-                   frozen.plan.sensor_core_digest, frozen.plan.training_profile_digest] {
++    for digest in [
++        frozen.plan.objective_digest,
++        frozen.plan.dataset_digest,
++        frozen.plan.sensor_core_digest,
++        frozen.plan.training_profile_digest,
++    ] {
+         contract.extend_from_slice(digest.as_array());
+     }
+     push_id(&mut contract, &state_id);
+@@ -184,25 +239,47 @@ pub fn fit_terminal_joint_from_owner_v1(
+     let target = FrozenJointEntropicTargetV1::new(
+         StableId::new("owner-terminal-observed-ce-target-v1".to_owned())
+             .map_err(|_| OwnerTerminalJointError::Unsupported("terminal target id"))?,
+-        contract_digest, eta, vec![(terminal_boundary_id.clone(), 0.0)],
+-    ).map_err(OwnerTerminalJointError::Entropic)?;
++        contract_digest,
++        eta,
++        vec![(terminal_boundary_id.clone(), 0.0)],
++    )
++    .map_err(OwnerTerminalJointError::Entropic)?;
+     let model = fit_joint_transition_model_controlled_v1(
+-        frozen.plan.artifact_id.clone(), frozen.plan.dataset_digest, rows, control,
+-    ).map_err(OwnerTerminalJointError::WorldModel)?;
++        frozen.plan.artifact_id.clone(),
++        frozen.plan.dataset_digest,
++        rows,
++        control,
++    )
++    .map_err(OwnerTerminalJointError::WorldModel)?;
+     let mut binding = b"hepta.owner-terminal-joint.binding.v1".to_vec();
+     binding.extend_from_slice(contract_digest.as_array());
+     binding.extend_from_slice(pair_digest(&pairs).as_array());
+     push_id(&mut binding, &frozen.plan.artifact_id);
+     push_id(&mut binding, &frozen.plan.producer_id);
+-    for word in [frozen.plan.generation.get(), frozen.plan.minimum_samples_per_cell as u64,
+-                 frozen.frozen_at, now, eta.to_bits()] {
++    for word in [
++        frozen.plan.generation.get(),
++        frozen.plan.minimum_samples_per_cell as u64,
++        frozen.frozen_at,
++        now,
++        eta.to_bits(),
++    ] {
+         binding.extend_from_slice(&word.to_be_bytes());
+     }
+-    owner.revalidate_dataset_snapshot(&frozen.dataset, now).map_err(OwnerTerminalJointError::Ledger)?;
+-    control.checkpoint(work).map_err(OwnerTerminalJointError::WorkControl)?;
++    owner
++        .revalidate_dataset_snapshot(&frozen.dataset, now)
++        .map_err(OwnerTerminalJointError::Ledger)?;
++    control
++        .checkpoint(work)
++        .map_err(OwnerTerminalJointError::WorkControl)?;
+     Ok(FrozenOwnerTerminalJointV1 {
+-        frozen, model, target, state_id, terminal_boundary_id, pairs,
+-        binding_digest: Digest32::of_bytes(&binding), fitted_at: now,
++        frozen,
++        model,
++        target,
++        state_id,
++        terminal_boundary_id,
++        pairs,
++        binding_digest: Digest32::of_bytes(&binding),
++        fitted_at: now,
+     })
+ }
+ 
+@@ -215,41 +292,79 @@ pub fn evaluate_terminal_joint_from_owner_v1(
+     now: u64,
+     control: &WorkControlV1,
+ ) -> Result<OwnerTerminalJointEstimateV1, OwnerTerminalJointError> {
+-    let work = (candidate.frozen.dataset.snapshot.source_record_digests.len()
++    let work = (candidate
++        .frozen
++        .dataset
++        .snapshot
++        .source_record_digests
++        .len()
+         + 4 * candidate.frozen.plan.samples.len()) as u64;
+     admit(control, work)?;
+     if now < candidate.fitted_at {
+-        return Err(OwnerTerminalJointError::Unsupported("evaluation predates fit"));
++        return Err(OwnerTerminalJointError::Unsupported(
++            "evaluation predates fit",
++        ));
+     }
+-    owner.revalidate_dataset_snapshot(candidate.dataset(), now).map_err(OwnerTerminalJointError::Ledger)?;
++    owner
++        .revalidate_dataset_snapshot(candidate.dataset(), now)
++        .map_err(OwnerTerminalJointError::Ledger)?;
+     let estimate = evaluate_joint_entropic_controlled_v1(
+-        &candidate.model, &candidate.state_id, action, &candidate.target, control,
+-    ).map_err(OwnerTerminalJointError::Entropic)?;
+-    let selected: BTreeSet<_> = estimate.source.atoms.iter()
+-        .flat_map(|atom| atom.sources.iter().map(|source| source.sample_id.clone())).collect();
+-    let source_pairs: Vec<_> = candidate.pairs.iter()
+-        .filter(|pair| selected.contains(&pair.outcome_record_id)).cloned().collect();
+-    if selected.len() != estimate.source.sample_count as usize || source_pairs.len() != selected.len() {
+-        return Err(OwnerTerminalJointError::Unsupported("selected owner pair coverage"));
++        &candidate.model,
++        &candidate.state_id,
++        action,
++        &candidate.target,
++        control,
++    )
++    .map_err(OwnerTerminalJointError::Entropic)?;
++    let selected: BTreeSet<_> = estimate
++        .source
++        .atoms
++        .iter()
++        .flat_map(|atom| atom.sources.iter().map(|source| source.sample_id.clone()))
++        .collect();
++    let source_pairs: Vec<_> = candidate
++        .pairs
++        .iter()
++        .filter(|pair| selected.contains(&pair.outcome_record_id))
++        .cloned()
++        .collect();
++    if selected.len() != estimate.source.sample_count as usize
++        || source_pairs.len() != selected.len()
++    {
++        return Err(OwnerTerminalJointError::Unsupported(
++            "selected owner pair coverage",
++        ));
+     }
+     let mut bytes = b"hepta.owner-terminal-joint.estimate.v1".to_vec();
+     bytes.extend_from_slice(candidate.binding_digest.as_array());
+     bytes.extend_from_slice(estimate.output_digest.as_array());
+     bytes.extend_from_slice(pair_digest(&source_pairs).as_array());
+     bytes.extend_from_slice(&now.to_be_bytes());
+-    owner.revalidate_dataset_snapshot(candidate.dataset(), now).map_err(OwnerTerminalJointError::Ledger)?;
+-    control.checkpoint(work).map_err(OwnerTerminalJointError::WorkControl)?;
++    owner
++        .revalidate_dataset_snapshot(candidate.dataset(), now)
++        .map_err(OwnerTerminalJointError::Ledger)?;
++    control
++        .checkpoint(work)
++        .map_err(OwnerTerminalJointError::WorkControl)?;
+     Ok(OwnerTerminalJointEstimateV1 {
+-        scheme: SCHEME, owner_binding_digest: candidate.binding_digest,
+-        terminal_boundary_id: candidate.terminal_boundary_id.clone(), source_pairs, estimate,
+-        evaluated_at: now, output_digest: Digest32::of_bytes(&bytes),
++        scheme: SCHEME,
++        owner_binding_digest: candidate.binding_digest,
++        terminal_boundary_id: candidate.terminal_boundary_id.clone(),
++        source_pairs,
++        estimate,
++        evaluated_at: now,
++        output_digest: Digest32::of_bytes(&bytes),
+     })
+ }
+ 
+ fn admit(control: &WorkControlV1, work: u64) -> Result<(), OwnerTerminalJointError> {
+-    control.checkpoint(/*completed_operations*/ 0).map_err(OwnerTerminalJointError::WorkControl)?;
++    control
++        .checkpoint(/*completed_operations*/ 0)
++        .map_err(OwnerTerminalJointError::WorkControl)?;
+     if work > control.max_operations() {
+-        return Err(OwnerTerminalJointError::WorkControl(WorkControlError::OperationBudgetExceeded));
++        return Err(OwnerTerminalJointError::WorkControl(
++            WorkControlError::OperationBudgetExceeded,
++        ));
+     }
+     Ok(())
+ }
+@@ -258,7 +373,11 @@ fn pair_digest(pairs: &[OwnerTerminalPairV1]) -> Digest32 {
+     let mut bytes = b"hepta.owner-terminal-joint.original-pairs.v1".to_vec();
+     bytes.extend_from_slice(&(pairs.len() as u64).to_be_bytes());
+     for pair in pairs {
+-        for id in [&pair.episode_id, &pair.decision_record_id, &pair.outcome_record_id] {
++        for id in [
++            &pair.episode_id,
++            &pair.decision_record_id,
++            &pair.outcome_record_id,
++        ] {
+             push_id(&mut bytes, id);
+         }
+         bytes.extend_from_slice(pair.decision_event_digest.as_array());
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
+index e98ecd47068b900aa2ed1c273d9bab3b306e4f95..ca1c907ab84ac9007733ed50b98f4345f9bda5f1 100644
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
+@@ -1,5 +1,8 @@
+ //! Real signed durable-ledger fixtures; local test keys grant no runtime authority.
+-#![allow(clippy::unwrap_used, reason = "fixture setup and assertions must fail immediately")]
++#![allow(
++    clippy::unwrap_used,
++    reason = "fixture setup and assertions must fail immediately"
++)]
+ 
+ use super::*;
+ use crate::TerminalCellProfileV1;
+@@ -18,64 +21,114 @@ use std::sync::atomic::Ordering;
+ 
+ static NEXT: AtomicU64 = AtomicU64::new(0);
+ 
+-fn id(value: &str) -> StableId { StableId::new(value.to_owned()).unwrap() }
+-fn digest(value: &str) -> Digest32 { Digest32::of_bytes(value.as_bytes()) }
++fn id(value: &str) -> StableId {
++    StableId::new(value.to_owned()).unwrap()
++}
++fn digest(value: &str) -> Digest32 {
++    Digest32::of_bytes(value.as_bytes())
++}
+ 
+ fn trust() -> LearningEvidenceTrustV1 {
+     let signers = [
+         ("generator", 1, LearningEvidenceRoleV1::Generator),
+         ("observer", 2, LearningEvidenceRoleV1::Observer),
+         ("evaluator", 4, LearningEvidenceRoleV1::Evaluator),
+-    ].into_iter().map(|(name, seed, role)| {
++    ]
++    .into_iter()
++    .map(|(name, seed, role)| {
+         let key = SigningKey::from_bytes(&[seed; 32]);
+         TrustedLearningSignerV1 {
+             principal: AuthenticatedPrincipalV1 {
+-                principal_id: id(name), credential_chain_digest: digest(&format!("{name}-credential")),
++                principal_id: id(name),
++                credential_chain_digest: digest(&format!("{name}-credential")),
+                 signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
+-                scope_digest: digest("scope"), authority_epoch: 7, authenticated_at: 10, expires_at: 100,
++                scope_digest: digest("scope"),
++                authority_epoch: 7,
++                authenticated_at: 10,
++                expires_at: 100,
+             },
+-            controller_id: id(&format!("{name}-controller")), verifying_key: key.verifying_key().to_bytes(),
+-            roles: vec![role], revoked_at: None,
++            controller_id: id(&format!("{name}-controller")),
++            verifying_key: key.verifying_key().to_bytes(),
++            roles: vec![role],
++            revoked_at: None,
+         }
+-    }).collect();
++    })
++    .collect();
+     LearningEvidenceTrustV1 {
+-        scope_digest: digest("scope"), objective_digest: digest("objective"), authority_epoch: 7, signers,
++        scope_digest: digest("scope"),
++        objective_digest: digest("objective"),
++        authority_epoch: 7,
++        signers,
+     }
+ }
+ 
+ fn activated_trust() -> ActivatedLearningTrustV1 {
+     let root_key = SigningKey::from_bytes(&[99; 32]);
+     let root = LearningTrustRootV1 {
+-        root_id: id("test-root"), scope_digest: digest("scope"),
+-        verifying_key: root_key.verifying_key().to_bytes(), valid_from: 1, expires_at: 200, revoked_at: None,
++        root_id: id("test-root"),
++        scope_digest: digest("scope"),
++        verifying_key: root_key.verifying_key().to_bytes(),
++        valid_from: 1,
++        expires_at: 200,
++        revoked_at: None,
+     };
+     let mut signed = SignedLearningTrustDistributionV1 {
+         distribution: LearningTrustDistributionV1 {
+-            distribution_id: id("test-distribution"), generation: 1, effective_at: 20, trust: trust(),
++            distribution_id: id("test-distribution"),
++            generation: 1,
++            effective_at: 20,
++            trust: trust(),
+         },
+-        root_id: root.root_id.clone(), issued_at: 15, expires_at: 90, signature: [0; 64],
++        root_id: root.root_id.clone(),
++        issued_at: 15,
++        expires_at: 90,
++        signature: [0; 64],
+     };
+     signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
+     activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).unwrap()
+ }
+ 
+-fn sign(owner: &LedgerWriter, name: &str, role: LearningEvidenceRoleV1, payload: &[u8]) -> SignedLearningEvidenceV1 {
+-    let seed = match name { "generator" => 1, "observer" => 2, "evaluator" => 4, _ => panic!("fixture signer") };
++fn sign(
++    owner: &LedgerWriter,
++    name: &str,
++    role: LearningEvidenceRoleV1,
++    payload: &[u8],
++) -> SignedLearningEvidenceV1 {
++    let seed = match name {
++        "generator" => 1,
++        "observer" => 2,
++        "evaluator" => 4,
++        _ => panic!("fixture signer"),
++    };
+     let mut evidence = SignedLearningEvidenceV1 {
+-        evidence_id: id(&format!("evidence-{name}")), principal_id: id(name), role,
+-        trust_digest: owner.verifier().trust_digest(), scope_digest: digest("scope"),
+-        objective_digest: digest("objective"), authority_epoch: 7, issued_at: 20, expires_at: 90,
+-        payload_digest: Digest32::of_bytes(payload), signature: [0; 64],
++        evidence_id: id(&format!("evidence-{name}")),
++        principal_id: id(name),
++        role,
++        trust_digest: owner.verifier().trust_digest(),
++        scope_digest: digest("scope"),
++        objective_digest: digest("objective"),
++        authority_epoch: 7,
++        issued_at: 20,
++        expires_at: 90,
++        payload_digest: Digest32::of_bytes(payload),
++        signature: [0; 64],
+     };
+-    evidence.signature = SigningKey::from_bytes(&[seed; 32]).sign(&evidence.signing_bytes()).to_bytes();
++    evidence.signature = SigningKey::from_bytes(&[seed; 32])
++        .sign(&evidence.signing_bytes())
++        .to_bytes();
+     evidence
+ }
+ 
+-struct Fixture { root: PathBuf }
++struct Fixture {
++    root: PathBuf,
++}
+ impl Fixture {
+     fn new() -> Self {
+         let serial = NEXT.fetch_add(1, Ordering::Relaxed);
+-        let root = std::env::temp_dir().join(format!("hepta-owner-terminal-joint-{}-{serial}", std::process::id()));
++        let root = std::env::temp_dir().join(format!(
++            "hepta-owner-terminal-joint-{}-{serial}",
++            std::process::id()
++        ));
+         fs::create_dir(&root).unwrap();
+         Self { root }
+     }
+@@ -83,99 +136,182 @@ impl Fixture {
+         #[cfg(windows)]
+         {
+             use std::os::windows::fs::OpenOptionsExt;
+-            OpenOptions::new().read(true).write(true).custom_flags(0x0200_0000 | 0x0020_0000)
+-                .open(&self.root).unwrap()
++            OpenOptions::new()
++                .read(true)
++                .write(true)
++                .custom_flags(0x0200_0000 | 0x0020_0000)
++                .open(&self.root)
++                .unwrap()
+         }
+         #[cfg(not(windows))]
+         File::open(&self.root).unwrap()
+     }
+     fn writer(&self) -> LedgerWriter {
+-        let file = |name| OpenOptions::new().read(true).write(true).create_new(true).open(self.root.join(name)).unwrap();
++        let file = |name| {
++            OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create_new(true)
++                .open(self.root.join(name))
++                .unwrap()
++        };
+         let max_records = 64;
+         let ledger = DurableLedger::create(file("ledger"), digest("binding"), max_records).unwrap();
+         let witness = LedgerWitnessStore::create(file("witness"), digest("binding")).unwrap();
+-        LedgerWriter::from_durable(ledger, witness, activated_trust(), &self.directory(), &self.directory()).unwrap()
++        LedgerWriter::from_durable(
++            ledger,
++            witness,
++            activated_trust(),
++            &self.directory(),
++            &self.directory(),
++        )
++        .unwrap()
+     }
+ }
+ impl Drop for Fixture {
+-    fn drop(&mut self) { let _ = fs::remove_dir_all(&self.root); }
++    fn drop(&mut self) {
++        let _ = fs::remove_dir_all(&self.root);
++    }
+ }
+ 
+ fn append_decision(owner: &mut LedgerWriter, prefix: &str, selected: &str) -> Digest32 {
+     let candidates = vec![id("read"), id("abstain")];
+     let request = ProductionDecisionV2 {
+-        record_id: id(&format!("{prefix}.decision")), episode_id: id(&format!("{prefix}.episode")),
+-        run_snapshot_digest: digest("run-snapshot"), objective_digest: digest("objective"),
+-        policy_digest: digest("policy"), candidate_ids: candidates.clone(),
+-        selected_candidate_id: id(selected), selected_propensity: ProbabilityQ32::ONE,
++        record_id: id(&format!("{prefix}.decision")),
++        episode_id: id(&format!("{prefix}.episode")),
++        run_snapshot_digest: digest("run-snapshot"),
++        objective_digest: digest("objective"),
++        policy_digest: digest("policy"),
++        candidate_ids: candidates.clone(),
++        selected_candidate_id: id(selected),
++        selected_propensity: ProbabilityQ32::ONE,
+         completeness: CandidateSetCompletenessReceiptV1 {
+-            set_id: id("candidate-set"), state_digest: digest("state"), generator_id: id("generator"),
+-            generator_code_digest: digest("generator-code"), grammar_digest: digest("grammar"),
+-            hard_filter_digest: digest("hard-filter"), truncation_digest: digest("truncation"),
+-            candidates_digest: candidate_ids_digest_v2(&candidates), candidate_count: 2,
+-            omitted_count_bound: 0, canonical_order_digest: candidate_order_digest_v2(&candidates),
++            set_id: id("candidate-set"),
++            state_digest: digest("state"),
++            generator_id: id("generator"),
++            generator_code_digest: digest("generator-code"),
++            grammar_digest: digest("grammar"),
++            hard_filter_digest: digest("hard-filter"),
++            truncation_digest: digest("truncation"),
++            candidates_digest: candidate_ids_digest_v2(&candidates),
++            candidate_count: 2,
++            omitted_count_bound: 0,
++            canonical_order_digest: candidate_order_digest_v2(&candidates),
+             complete_for_generator: true,
+         },
+         support_digest: digest("decision-support"),
+     };
+-    let signed = sign(owner, "generator", LearningEvidenceRoleV1::Generator,
+-        &decision_signing_payload_v2(&request).unwrap());
++    let signed = sign(
++        owner,
++        "generator",
++        LearningEvidenceRoleV1::Generator,
++        &decision_signing_payload_v2(&request).unwrap(),
++    );
+     let head = owner.witness_frontier().unwrap().anchor.chain_digest;
+-    owner.append_decision(head, request, &signed, /*now*/ 50).unwrap().event_digest
++    owner
++        .append_decision(head, request, &signed, /*now*/ 50)
++        .unwrap()
++        .event_digest
+ }
+ 
+-fn observation(record: &str, episode: &str, raw: i64, predecessor: Option<&str>) -> AuthenticatedOutcomeV1 {
++fn observation(
++    record: &str,
++    episode: &str,
++    raw: i64,
++    predecessor: Option<&str>,
++) -> AuthenticatedOutcomeV1 {
+     AuthenticatedOutcomeV1 {
+-        record_id: id(&format!("{record}.outcome-record")), outcome_id: id(&format!("{record}.outcome")),
++        record_id: id(&format!("{record}.outcome-record")),
++        outcome_id: id(&format!("{record}.outcome")),
+         episode_id: id(&format!("{episode}.episode")),
+-        observer: trust().signers.into_iter().find(|s| s.principal.principal_id == id("observer")).unwrap().principal,
+-        observed_at: Some(40), value: Some(FixedQ32::from_raw(raw)), unit_profile_digest: digest("reward-units"),
++        observer: trust()
++            .signers
++            .into_iter()
++            .find(|s| s.principal.principal_id == id("observer"))
++            .unwrap()
++            .principal,
++        observed_at: Some(40),
++        value: Some(FixedQ32::from_raw(raw)),
++        unit_profile_digest: digest("reward-units"),
+         support_digest: digest("outcome-support"),
+         watermark: OutcomeWatermarkV1 {
+-            latest_observable_at: 45, expected_delay_profile_digest: digest("delay-profile"),
+-            terminality: OutcomeTerminalityV1::Terminal, censoring_reason: None,
+-            correction_predecessor: predecessor.map(id), finalized_at: Some(46),
++            latest_observable_at: 45,
++            expected_delay_profile_digest: digest("delay-profile"),
++            terminality: OutcomeTerminalityV1::Terminal,
++            censoring_reason: None,
++            correction_predecessor: predecessor.map(id),
++            finalized_at: Some(46),
+         },
+     }
+ }
+ 
+ fn append_outcome(owner: &mut LedgerWriter, value: AuthenticatedOutcomeV1) -> Digest32 {
+-    let signed = sign(owner, "observer", LearningEvidenceRoleV1::Observer, &outcome_signing_payload_v2(&value));
++    let signed = sign(
++        owner,
++        "observer",
++        LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&value),
++    );
+     let head = owner.witness_frontier().unwrap().anchor.chain_digest;
+-    owner.append_outcome(head, value, &signed, /*now*/ 50).unwrap().event_digest
++    owner
++        .append_outcome(head, value, &signed, /*now*/ 50)
++        .unwrap()
++        .event_digest
+ }
+ 
+ fn collect(owner: &mut LedgerWriter, prefix: &str, action: &str, raw: i64) {
+     append_decision(owner, prefix, action);
+-    append_outcome(owner, observation(prefix, prefix, raw, /*predecessor*/ None));
++    append_outcome(
++        owner,
++        observation(prefix, prefix, raw, /*predecessor*/ None),
++    );
+ }
+ 
+ fn dataset(owner: &LedgerWriter, name: &str) -> DatasetSnapshotReceiptV3 {
+     let plan = DatasetFreezePlanV2 {
+-        snapshot_id: id(name), objective_digest: digest("objective"),
++        snapshot_id: id(name),
++        objective_digest: digest("objective"),
+         inclusion_policy_digest: digest("all-active-owner-episodes"),
+     };
+-    let signed = sign(owner, "evaluator", LearningEvidenceRoleV1::Evaluator,
+-        &dataset_freeze_signing_payload_v2(&owner.snapshot().unwrap(), &plan).unwrap());
++    let signed = sign(
++        owner,
++        "evaluator",
++        LearningEvidenceRoleV1::Evaluator,
++        &dataset_freeze_signing_payload_v2(&owner.snapshot().unwrap(), &plan).unwrap(),
++    );
+     owner.freeze_dataset(plan, &signed, /*now*/ 50).unwrap()
+ }
+ 
+ fn profile(minimum: usize) -> TerminalCellProfileV1 {
+     TerminalCellProfileV1 {
+-        artifact_id: id("observed-terminal-model"), producer_id: id("owner-test-producer"),
+-        generation: Generation::new(/*value*/ 1).unwrap(), sensor_id: id("constant-profile-state"),
+-        objective_digest: digest("objective"), run_snapshot_digest: digest("run-snapshot"),
+-        unit_profile_digest: digest("reward-units"), action_ids: vec![id("read"), id("abstain")],
++        artifact_id: id("observed-terminal-model"),
++        producer_id: id("owner-test-producer"),
++        generation: Generation::new(/*value*/ 1).unwrap(),
++        sensor_id: id("constant-profile-state"),
++        objective_digest: digest("objective"),
++        run_snapshot_digest: digest("run-snapshot"),
++        unit_profile_digest: digest("reward-units"),
++        action_ids: vec![id("read"), id("abstain")],
+         minimum_samples_per_action: minimum,
+     }
+ }
+ 
+ fn control() -> WorkControlV1 {
+-    WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 10_000).unwrap().0
++    WorkControlV1::new(
++        /*max_duration_millis*/ 60_000, /*max_operations*/ 10_000,
++    )
++    .unwrap()
++    .0
+ }
+ 
+ fn freeze(owner: &LedgerWriter, name: &str, minimum: usize) -> FrozenTerminalCellV1 {
+-    freeze_terminal_cell_from_owner_v1(owner, &dataset(owner, name), profile(minimum), /*now*/ 50).unwrap()
++    freeze_terminal_cell_from_owner_v1(
++        owner,
++        &dataset(owner, name),
++        profile(minimum),
++        /*now*/ 50,
++    )
++    .unwrap()
+ }
+ 
+ #[test]
+@@ -183,16 +319,23 @@ fn actual_owner_pairs_survive_reverse_outcome_order_and_change_risk_ranking() {
+     let fixture = Fixture::new();
+     let mut owner = fixture.writer();
+     let one = FixedQ32::ONE.raw();
+-    let rows = [("r-low", "read", -one), ("r-high-a", "read", one),
+-        ("r-high-b", "read", one), ("s-a", "abstain", 0), ("s-b", "abstain", 0)];
++    let rows = [
++        ("r-low", "read", -one),
++        ("r-high-a", "read", one),
++        ("r-high-b", "read", one),
++        ("s-a", "abstain", 0),
++        ("s-b", "abstain", 0),
++    ];
+     let mut decisions = BTreeMap::new();
+     for (name, action, _) in &rows {
+         decisions.insert(name.to_string(), append_decision(&mut owner, name, action));
+     }
+     let mut expected_pairs = Vec::new();
+     for (name, action, raw) in rows.iter().rev() {
+-        let outcome_digest = append_outcome(&mut owner,
+-            observation(name, name, *raw, /*predecessor*/ None));
++        let outcome_digest = append_outcome(
++            &mut owner,
++            observation(name, name, *raw, /*predecessor*/ None),
++        );
+         if *action == "read" {
+             expected_pairs.push(OwnerTerminalPairV1 {
+                 episode_id: id(&format!("{name}.episode")),
+@@ -206,17 +349,64 @@ fn actual_owner_pairs_survive_reverse_outcome_order_and_change_risk_ranking() {
+     expected_pairs.sort_by(|a, b| a.outcome_record_id.cmp(&b.outcome_record_id));
+     let frozen = freeze(&owner, "paired-dataset", /*minimum*/ 2);
+     let mean = crate::fit_terminal_cell_from_owner_v1(&owner, frozen.clone(), /*now*/ 50).unwrap();
+-    let candidate = fit_terminal_joint_from_owner_v1(&owner, frozen, /*eta*/ 1.0, /*now*/ 50, &control()).unwrap();
+-    let read = evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("read"), /*now*/ 50, &control()).unwrap();
+-    let abstain = evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("abstain"), /*now*/ 50, &control()).unwrap();
++    let candidate = fit_terminal_joint_from_owner_v1(
++        &owner,
++        frozen,
++        /*eta*/ 1.0,
++        /*now*/ 50,
++        &control(),
++    )
++    .unwrap();
++    let read = evaluate_terminal_joint_from_owner_v1(
++        &owner,
++        &candidate,
++        &id("read"),
++        /*now*/ 50,
++        &control(),
++    )
++    .unwrap();
++    let abstain = evaluate_terminal_joint_from_owner_v1(
++        &owner,
++        &candidate,
++        &id("abstain"),
++        /*now*/ 50,
++        &control(),
++    )
++    .unwrap();
+     assert_eq!(read.source_pairs, expected_pairs);
+-    assert_eq!(read.estimate.source.atoms.iter().map(|atom| (atom.outcome.raw(), atom.count)).collect::<Vec<_>>(),
+-        vec![(-one, 1), (one, 2)]);
+-    assert!(read.estimate.source.atoms.iter().all(|atom| atom.next_state_id == read.terminal_boundary_id));
+-    assert!(mean.cells.iter().find(|cell| cell.action_id == id("read")).unwrap().mean_target > FixedQ32::ZERO);
++    assert_eq!(
++        read.estimate
++            .source
++            .atoms
++            .iter()
++            .map(|atom| (atom.outcome.raw(), atom.count))
++            .collect::<Vec<_>>(),
++        vec![(-one, 1), (one, 2)]
++    );
++    assert!(
++        read.estimate
++            .source
++            .atoms
++            .iter()
++            .all(|atom| atom.next_state_id == read.terminal_boundary_id)
++    );
++    assert!(
++        mean.cells
++            .iter()
++            .find(|cell| cell.action_id == id("read"))
++            .unwrap()
++            .mean_target
++            > FixedQ32::ZERO
++    );
+     assert!(read.estimate.value_f64 < 0.0);
+     assert_eq!(abstain.estimate.value_f64, 0.0);
+-    assert_eq!((read.estimate.numerical_error_bound, read.estimate.population_error_bound), (None, None));
++    assert_eq!(
++        (
++            read.estimate.numerical_error_bound,
++            read.estimate.population_error_bound
++        ),
++        (None, None)
++    );
+     assert!(!read.estimate.authority.grants_any());
+     assert!(!read.estimate.source.authority.grants_any());
+ }
+@@ -228,15 +418,58 @@ fn new_rows_do_not_enter_old_cut_but_real_correction_invalidates_fit_and_use() {
+     collect(&mut owner, "r", "read", FixedQ32::ONE.raw());
+     collect(&mut owner, "s", "abstain", /*raw*/ 0);
+     let frozen = freeze(&owner, "initial", /*minimum*/ 1);
+-    let candidate = fit_terminal_joint_from_owner_v1(&owner, frozen.clone(), /*eta*/ 1.0, /*now*/ 50, &control()).unwrap();
+-    let before = evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("read"), /*now*/ 50, &control()).unwrap();
++    let candidate = fit_terminal_joint_from_owner_v1(
++        &owner,
++        frozen.clone(),
++        /*eta*/ 1.0,
++        /*now*/ 50,
++        &control(),
++    )
++    .unwrap();
++    let before = evaluate_terminal_joint_from_owner_v1(
++        &owner,
++        &candidate,
++        &id("read"),
++        /*now*/ 50,
++        &control(),
++    )
++    .unwrap();
+     collect(&mut owner, "later", "read", /*raw*/ 0);
+-    assert_eq!(evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("read"), /*now*/ 50, &control()).unwrap(), before);
+-    append_outcome(&mut owner, observation("corrected-r", "r", /*raw*/ 0, Some("r.outcome")));
+-    assert!(matches!(fit_terminal_joint_from_owner_v1(&owner, frozen, /*eta*/ 1.0, /*now*/ 50, &control()),
+-        Err(OwnerTerminalJointError::Ledger(_))));
+-    assert!(matches!(evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("read"), /*now*/ 50, &control()),
+-        Err(OwnerTerminalJointError::Ledger(_))));
++    assert_eq!(
++        evaluate_terminal_joint_from_owner_v1(
++            &owner,
++            &candidate,
++            &id("read"),
++            /*now*/ 50,
++            &control()
++        )
++        .unwrap(),
++        before
++    );
++    append_outcome(
++        &mut owner,
++        observation("corrected-r", "r", /*raw*/ 0, Some("r.outcome")),
++    );
++    assert!(matches!(
++        fit_terminal_joint_from_owner_v1(
++            &owner,
++            frozen,
++            /*eta*/ 1.0,
++            /*now*/ 50,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::Ledger(_))
++    ));
++    assert!(matches!(
++        evaluate_terminal_joint_from_owner_v1(
++            &owner,
++            &candidate,
++            &id("read"),
++            /*now*/ 50,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::Ledger(_))
++    ));
+ }
+ 
+ #[test]
+@@ -247,12 +480,37 @@ fn action_coverage_and_original_unit_raw_bounds_are_not_weakened() {
+     collect(&mut owner, "r-b", "read", FixedQ32::ONE.raw());
+     collect(&mut owner, "s", "abstain", /*raw*/ 0);
+     let insufficient = freeze(&owner, "insufficient-action", /*minimum*/ 2);
+-    assert!(matches!(fit_terminal_joint_from_owner_v1(&owner, insufficient, /*eta*/ 1.0, /*now*/ 50, &control()),
+-        Err(OwnerTerminalJointError::Unsupported("minimum samples per action"))));
+-    collect(&mut owner, "outside-raw-domain", "read", FixedQ32::ONE.raw() + 1);
++    assert!(matches!(
++        fit_terminal_joint_from_owner_v1(
++            &owner,
++            insufficient,
++            /*eta*/ 1.0,
++            /*now*/ 50,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::Unsupported(
++            "minimum samples per action"
++        ))
++    ));
++    collect(
++        &mut owner,
++        "outside-raw-domain",
++        "read",
++        FixedQ32::ONE.raw() + 1,
++    );
+     let out_of_range = freeze(&owner, "raw-domain", /*minimum*/ 1);
+-    assert!(matches!(fit_terminal_joint_from_owner_v1(&owner, out_of_range, /*eta*/ 1.0, /*now*/ 50, &control()),
+-        Err(OwnerTerminalJointError::WorldModel(WorldModelError::InvalidOutcome))));
++    assert!(matches!(
++        fit_terminal_joint_from_owner_v1(
++            &owner,
++            out_of_range,
++            /*eta*/ 1.0,
++            /*now*/ 50,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::WorldModel(
++            WorldModelError::InvalidOutcome
++        ))
++    ));
+ }
+ 
+ #[test]
+@@ -264,27 +522,115 @@ fn actual_freeze_units_and_new_fit_use_clocks_cancellation_and_support_are_enfor
+     let data = dataset(&owner, "gates");
+     let mut wrong_unit = profile(/*minimum*/ 1);
+     wrong_unit.unit_profile_digest = digest("different-unit");
+-    assert!(crate::freeze_terminal_cell_from_owner_v1(&owner, &data, wrong_unit, /*now*/ 50).is_err());
++    assert!(
++        crate::freeze_terminal_cell_from_owner_v1(&owner, &data, wrong_unit, /*now*/ 50).is_err()
++    );
+     let mut wrong_actions = profile(/*minimum*/ 1);
+     wrong_actions.action_ids = vec![id("read")];
+-    assert!(crate::freeze_terminal_cell_from_owner_v1(&owner, &data, wrong_actions, /*now*/ 50).is_err());
+-    let frozen = freeze_terminal_cell_from_owner_v1(&owner, &data, profile(/*minimum*/ 1), /*now*/ 50).unwrap();
+-    assert!(matches!(fit_terminal_joint_from_owner_v1(&owner, frozen.clone(), /*eta*/ 1.0, /*now*/ 49, &control()),
+-        Err(OwnerTerminalJointError::Unsupported("fit predates freeze"))));
+-    assert!(matches!(fit_terminal_joint_from_owner_v1(&owner, frozen.clone(), f64::NAN, /*now*/ 50, &control()),
+-        Err(OwnerTerminalJointError::Entropic(JointEntropicError::InvalidEta))));
+-    let (tiny, _) = WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 1).unwrap();
+-    assert!(matches!(fit_terminal_joint_from_owner_v1(&owner, frozen.clone(), /*eta*/ 1.0, /*now*/ 50, &tiny),
+-        Err(OwnerTerminalJointError::WorkControl(WorkControlError::OperationBudgetExceeded))));
+-    let (cancelled, cancellation) = WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 10_000).unwrap();
++    assert!(
++        crate::freeze_terminal_cell_from_owner_v1(&owner, &data, wrong_actions, /*now*/ 50)
++            .is_err()
++    );
++    let frozen =
++        freeze_terminal_cell_from_owner_v1(&owner, &data, profile(/*minimum*/ 1), /*now*/ 50)
++            .unwrap();
++    assert!(matches!(
++        fit_terminal_joint_from_owner_v1(
++            &owner,
++            frozen.clone(),
++            /*eta*/ 1.0,
++            /*now*/ 49,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::Unsupported("fit predates freeze"))
++    ));
++    assert!(matches!(
++        fit_terminal_joint_from_owner_v1(
++            &owner,
++            frozen.clone(),
++            f64::NAN,
++            /*now*/ 50,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::Entropic(
++            JointEntropicError::InvalidEta
++        ))
++    ));
++    let (tiny, _) = WorkControlV1::new(
++        /*max_duration_millis*/ 60_000, /*max_operations*/ 1,
++    )
++    .unwrap();
++    assert!(matches!(
++        fit_terminal_joint_from_owner_v1(
++            &owner,
++            frozen.clone(),
++            /*eta*/ 1.0,
++            /*now*/ 50,
++            &tiny
++        ),
++        Err(OwnerTerminalJointError::WorkControl(
++            WorkControlError::OperationBudgetExceeded
++        ))
++    ));
++    let (cancelled, cancellation) = WorkControlV1::new(
++        /*max_duration_millis*/ 60_000, /*max_operations*/ 10_000,
++    )
++    .unwrap();
+     cancellation.cancel();
+-    assert!(matches!(fit_terminal_joint_from_owner_v1(&owner, frozen.clone(), /*eta*/ 1.0, /*now*/ 50, &cancelled),
+-        Err(OwnerTerminalJointError::WorkControl(WorkControlError::Cancelled))));
+-    let candidate = fit_terminal_joint_from_owner_v1(&owner, frozen, /*eta*/ 1.0, /*now*/ 50, &control()).unwrap();
+-    assert!(matches!(evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("missing"), /*now*/ 50, &control()),
+-        Err(OwnerTerminalJointError::Entropic(JointEntropicError::WorldModel(WorldModelError::UnsupportedStateAction)))));
+-    assert!(matches!(evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("read"), /*now*/ 49, &control()),
+-        Err(OwnerTerminalJointError::Unsupported("evaluation predates fit"))));
+-    assert!(matches!(evaluate_terminal_joint_from_owner_v1(&owner, &candidate, &id("read"), /*now*/ 50, &cancelled),
+-        Err(OwnerTerminalJointError::WorkControl(WorkControlError::Cancelled))));
++    assert!(matches!(
++        fit_terminal_joint_from_owner_v1(
++            &owner,
++            frozen.clone(),
++            /*eta*/ 1.0,
++            /*now*/ 50,
++            &cancelled
++        ),
++        Err(OwnerTerminalJointError::WorkControl(
++            WorkControlError::Cancelled
++        ))
++    ));
++    let candidate = fit_terminal_joint_from_owner_v1(
++        &owner,
++        frozen,
++        /*eta*/ 1.0,
++        /*now*/ 50,
++        &control(),
++    )
++    .unwrap();
++    assert!(matches!(
++        evaluate_terminal_joint_from_owner_v1(
++            &owner,
++            &candidate,
++            &id("missing"),
++            /*now*/ 50,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::Entropic(
++            JointEntropicError::WorldModel(WorldModelError::UnsupportedStateAction)
++        ))
++    ));
++    assert!(matches!(
++        evaluate_terminal_joint_from_owner_v1(
++            &owner,
++            &candidate,
++            &id("read"),
++            /*now*/ 49,
++            &control()
++        ),
++        Err(OwnerTerminalJointError::Unsupported(
++            "evaluation predates fit"
++        ))
++    ));
++    assert!(matches!(
++        evaluate_terminal_joint_from_owner_v1(
++            &owner,
++            &candidate,
++            &id("read"),
++            /*now*/ 50,
++            &cancelled
++        ),
++        Err(OwnerTerminalJointError::WorkControl(
++            WorkControlError::Cancelled
++        ))
++    ));
+ }
