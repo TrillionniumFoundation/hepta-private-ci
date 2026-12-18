@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "139b0daafc8dff1ba0fb51d3ced85ba72ba70ac3",
-    "tree": "6be5379379ad8b4fa78b80b0c30124aae25a571a"
+    "commit": "802356dae901a96d2610429406538a30f88726e1",
+    "tree": "5205ba4fd6b2f2aac7a03fcd5e6fdd6da1c37fec"
   },
   "laneId": "LANE-B-RUNTIME",
   "module": "runtime.agentd",
@@ -864,7 +864,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/Cargo.lock",
-      "object": "8fb2a2c33d882798f808a5ac5b1d5a9ed1f1b57f"
+      "object": "915da8ff5c0c45b9d46a740607a94d6cd618b2de"
     },
     {
       "path": "codex-rs/Cargo.toml",
@@ -872,11 +872,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd",
-      "object": "acdcd22b9b3b225c6d42015c96028e849ea505b5"
+      "object": "31fe40ff8c88a93202a03267116324090936a4da"
     },
     {
       "path": "codex-rs/hepta-agentd/Cargo.toml",
-      "object": "7479d8448db3369f8d05efb442d5f697973199fd"
+      "object": "5123a0f592afa44e562a7a3679e42ab2fcba13c4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_context_ack_tests.rs",
+      "object": "cd49aa20ecffbf5641d0b546be76d6f4eb57f481"
     },
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_budget_tests.rs",
@@ -897,6 +901,26 @@
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_context_tests.rs",
       "object": "21b5cb0e03f66fc86645a73fd978626ce1e9638a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_learned_order_native.rs",
+      "object": "1861bc804c8f05125782f124c38bbbf4d7f602ec"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_learned_order_native_tests.rs",
+      "object": "a30e9c4f8fd81008f6299c2ac4b2fd77d61f6838"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
+      "object": "39008a0f1c7457e667eb9b9ed103aad92928e0cf"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cognitive_ranker_tests.rs",
+      "object": "f95dcb66b276ac380b193457f4f27a4e2a514bd8"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/control_connection_shutdown_tests.rs",
+      "object": "e26dbf5a83142aa9abdf41e514abb0db1db9bc23"
     },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
@@ -1000,7 +1024,15 @@
     },
     {
       "path": "codex-rs/hepta-agentd/tests/native_retrieval_terminal_capture_durable.rs",
-      "object": "e65d384c35c307b6ba7e8d4745970eba94deccc6"
+      "object": "53b850847c3cea294a62c02b9e0d311b512e147f"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_evaluated_retrieval_candidate_loop_tests.rs",
+      "object": "bd4e39eb0c2574beda0836418220d285b7efa2cd"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/native_retrieval_candidate_loop_tests.rs",
+      "object": "60b4e570d2b716baee14c44b5be506ed667b27a3"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
@@ -1076,11 +1108,11 @@
     },
     {
       "path": "codex-rs/utils/hia-native/Cargo.toml",
-      "object": "1f3c3a5b0ed058c05cf9e99afb225bca43ce69ae"
+      "object": "41b4633bd19d1c026eb1e6ca52994dc240e40ff5"
     },
     {
       "path": "codex-rs/utils/hia-native/build.rs",
-      "object": "3180c7e30ca872c5886aa5e46a9fe7ee04b74381"
+      "object": "95fb8e9f89129e2854cf4ca8ea26c74f5d8a58e9"
     },
     {
       "path": "codex-rs/utils/hia-native/src/context_delivery.rs",
@@ -1091,12 +1123,16 @@
       "object": "8ad9b62e948b173214a2a6a41e09ea42cb438e4c"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/learned_order.rs",
+      "object": "21b9a9b3356dd192b2603364252ffaf30e6a9d41"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/lib.rs",
-      "object": "f3a677db302af3ebdbee598c81f6680a652d00eb"
+      "object": "293e99a124ccb48d6efa55c9c2e02cc865d38d48"
     },
     {
       "path": "docs/modules/runtime.agentd/TECHNICAL.md",
-      "object": "390b240b177fa8ab6eff7f0ba36ab1aec8c63564"
+      "object": "cc3f984683288a2005a05a4765a6cc2d87a06e28"
     },
     {
       "path": "hia/agentd_fixture_policy.py",
@@ -1107,12 +1143,16 @@
       "object": "e93164215207f60dd9386a15e0784e29adf4682e"
     },
     {
+      "path": "hia/cognitive_learned_order.hepta",
+      "object": "62ddb785cae214647aeaa5d850bfe3dcb1ccb619"
+    },
+    {
       "path": "hia/context_v1_selection.hepta",
       "object": "e20fa4fd1aea453828574056aa837d3121f0e463"
     },
     {
       "path": "hia/joint_module_roles.json",
-      "object": "b251819886e7f45541bc92289b73454d9ac88c73"
+      "object": "d5dc31c9c37a2a7f412586a13e9512249f3dcd1d"
     },
     {
       "path": "hia/ndu_pareto.hepta",
@@ -1125,6 +1165,10 @@
     {
       "path": "hia/tests/cognitive_context_delivery_original.py",
       "object": "cba92749ec5a19f16c143bf8a5d9ecf85fd0d6f2"
+    },
+    {
+      "path": "hia/tests/cognitive_learned_order_original.py",
+      "object": "af890272dd36944b8ba982431019b9722d03a039"
     },
     {
       "path": "hia/tests/context_v1_consumer_cases.py",
@@ -1151,6 +1195,10 @@
       "object": "613d36c70f876c90a6db04f9d62023acd2f7e439"
     },
     {
+      "path": "hia/tests/test_cognitive_learned_order_abi.py",
+      "object": "3eef0e9a4f13e91c92978b0ee61dacec1cc0ed9b"
+    },
+    {
       "path": "hia/tests/test_context_v1_selection_abi.py",
       "object": "f886a307759bea7aee1e2666f1c9bb1ea1c73ad2"
     },
@@ -1164,7 +1212,7 @@
     },
     {
       "path": "hia/toolchain.json",
-      "object": "02de110bcb76b390216c763a727c4de05cbb79ec"
+      "object": "3584c3b8853ed61727fbcd54b6092aaf411dfb80"
     },
     {
       "path": "hia/validate.py",
