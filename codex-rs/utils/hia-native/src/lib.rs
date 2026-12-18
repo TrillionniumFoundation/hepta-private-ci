@@ -1,0 +1,271 @@
+//! Safe slice boundary for admitted HIA native modules.
+//!
+//! The bridge owns the FFI calls. Domain crates retain their typed protocols
+//! and can continue to forbid unsafe code. Every enabled symbol is linked by
+//! the shared HIA build helper, which checks source and compiler identities.
+
+use std::error::Error;
+use std::fmt;
+
+/// The memory limit of the locked borrowed-buffer execution profile.
+const MAX_BUFFER_BYTES: usize = 1_048_576;
+
+/// Identifies the borrowed buffer rejected before native execution.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NativeBuffer {
+    Source,
+    Output,
+    Workspace,
+}
+
+/// An ABI failure, distinct from domain errors encoded in a valid reply.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum NativeAbiError {
+    BufferTooLarge { buffer: NativeBuffer, actual: usize },
+    InvalidRequest,
+    InsufficientBuffer,
+    InvalidResult(u64),
+}
+
+impl fmt::Display for NativeAbiError {
+    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
+        match self {
+            Self::BufferTooLarge { buffer, actual } => {
+                write!(
+                    formatter,
+                    "{buffer:?} buffer has {actual} bytes; native limit is {MAX_BUFFER_BYTES}"
+                )
+            }
+            Self::InvalidRequest => formatter.write_str("native module rejected the request frame"),
+            Self::InsufficientBuffer => {
+                formatter.write_str("native module requires a larger buffer")
+            }
+            Self::InvalidResult(value) => write!(
+                formatter,
+                "native module returned an invalid length or status: {value}"
+            ),
+        }
+    }
+}
+
+impl Error for NativeAbiError {}
+
+#[cfg(any(
+    feature = "artifact-registry-decision",
+    feature = "prompt-lifecycle-revision",
+    feature = "agent-run-deadline",
+    feature = "agent-run-transition",
+    feature = "wire-negotiation",
+    feature = "wire-frame",
+    feature = "types-fixed",
+    feature = "types-identity",
+    feature = "wire-digest",
+    feature = "operations-lease-snapshot",
+    feature = "operations-claim-transition",
+    feature = "memory-outcome-transition",
+    feature = "memory-claim-transition",
+    feature = "operations-terminal-transition",
+    feature = "objective-feasibility",
+    feature = "cognitive-revision",
+    feature = "cognitive-retrieval-rank",
+    feature = "context-selection",
+    feature = "context-v1-selection",
+    feature = "cognitive-context-delivery",
+    feature = "ndu-pareto",
+    feature = "ndu-scalarization",
+    feature = "numeric-rescale",
+    feature = "neuron-sparse",
+    feature = "neuron-plasticity",
+    feature = "memory-cell-q12",
+    feature = "supervisor-restart",
+    feature = "app-thread-status",
+    feature = "exec-noise-framing",
+    feature = "automation-interval-math",
+    feature = "learning-ledger-event",
+    feature = "learning-ledger-envelope",
+    feature = "learning-ledger-append",
+    feature = "learning-ledger-retrieval"
+))]
+mod borrowed;
+#[cfg(feature = "wire-negotiation")]
+mod wire;
+
+#[cfg(feature = "wire-negotiation")]
+pub use wire::wire_negotiation;
+
+#[cfg(feature = "wire-frame")]
+mod frame;
+#[cfg(feature = "wire-frame")]
+pub use frame::wire_frame;
+
+#[cfg(feature = "types-fixed")]
+mod fixed;
+#[cfg(feature = "types-fixed")]
+pub use fixed::types_fixed;
+
+#[cfg(feature = "types-identity")]
+mod identity;
+#[cfg(feature = "types-identity")]
+pub use identity::types_identity;
+
+#[cfg(feature = "wire-digest")]
+mod digest;
+#[cfg(feature = "wire-digest")]
+pub use digest::wire_digest;
+
+#[cfg(feature = "operations-lease-snapshot")]
+mod lease_snapshot;
+#[cfg(feature = "operations-lease-snapshot")]
+pub use lease_snapshot::operations_lease_snapshot;
+
+#[cfg(feature = "operations-claim-transition")]
+mod claim_transition;
+#[cfg(feature = "operations-claim-transition")]
+pub use claim_transition::operations_claim_transition;
+
+#[cfg(feature = "memory-outcome-transition")]
+mod memory_outcome_transition;
+#[cfg(feature = "memory-outcome-transition")]
+pub use memory_outcome_transition::memory_outcome_transition;
+
+#[cfg(feature = "memory-claim-transition")]
+mod memory_claim_transition;
+#[cfg(feature = "memory-claim-transition")]
+pub use memory_claim_transition::memory_claim_transition;
+
+#[cfg(feature = "operations-terminal-transition")]
+mod terminal_transition;
+#[cfg(feature = "operations-terminal-transition")]
+pub use terminal_transition::operations_terminal_transition;
+
+#[cfg(feature = "objective-feasibility")]
+mod objective;
+#[cfg(feature = "objective-feasibility")]
+pub use objective::objective_feasibility;
+
+#[cfg(feature = "cognitive-revision")]
+mod cognitive;
+#[cfg(feature = "cognitive-revision")]
+pub use cognitive::cognitive_revision;
+
+#[cfg(feature = "cognitive-retrieval-rank")]
+mod retrieval_rank;
+#[cfg(feature = "cognitive-retrieval-rank")]
+pub use retrieval_rank::cognitive_retrieval_rank;
+
+#[cfg(feature = "context-selection")]
+mod context_selection;
+#[cfg(feature = "context-selection")]
+pub use context_selection::context_selection;
+
+#[cfg(feature = "context-v1-selection")]
+mod context_v1_selection;
+#[cfg(feature = "context-v1-selection")]
+pub use context_v1_selection::context_v1_selection;
+
+#[cfg(feature = "cognitive-context-delivery")]
+mod context_delivery;
+#[cfg(feature = "cognitive-context-delivery")]
+pub use context_delivery::cognitive_context_delivery;
+
+#[cfg(feature = "ndu-pareto")]
+mod ndu_pareto;
+#[cfg(feature = "ndu-pareto")]
+pub use ndu_pareto::ndu_pareto;
+
+#[cfg(feature = "ndu-scalarization")]
+mod ndu_scalarization;
+#[cfg(feature = "ndu-scalarization")]
+pub use ndu_scalarization::ndu_scalarization;
+
+#[cfg(feature = "numeric-rescale")]
+mod numeric_rescale;
+#[cfg(feature = "numeric-rescale")]
+pub use numeric_rescale::numeric_rescale;
+
+#[cfg(feature = "supervisor-restart")]
+mod supervisor_restart;
+#[cfg(feature = "supervisor-restart")]
+pub use supervisor_restart::supervisor_restart;
+
+#[cfg(feature = "app-thread-status")]
+mod app_thread_status;
+#[cfg(feature = "app-thread-status")]
+pub use app_thread_status::app_thread_status;
+
+#[cfg(feature = "exec-noise-framing")]
+mod exec_noise_framing;
+#[cfg(feature = "exec-noise-framing")]
+pub use exec_noise_framing::exec_noise_framing;
+
+#[cfg(feature = "fd-transfer")]
+pub mod fd_transfer;
+
+#[cfg(feature = "neuron-sparse")]
+mod neuron_sparse;
+#[cfg(feature = "neuron-sparse")]
+pub use neuron_sparse::neuron_sparse;
+
+#[cfg(feature = "memory-cell-q12")]
+mod memory_cell_q12;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_clip;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_dot;
+#[cfg(feature = "memory-cell-q12")]
+pub use memory_cell_q12::memory_cell_q12_logits;
+
+#[cfg(feature = "automation-interval-math")]
+mod automation_interval_math;
+#[cfg(feature = "automation-interval-math")]
+pub use automation_interval_math::automation_interval_math;
+
+#[cfg(feature = "learning-ledger-event")]
+mod learning_ledger_event;
+#[cfg(feature = "learning-ledger-event")]
+pub use learning_ledger_event::learning_ledger_event;
+
+#[cfg(feature = "learning-ledger-envelope")]
+mod learning_ledger_envelope;
+#[cfg(feature = "learning-ledger-envelope")]
+pub use learning_ledger_envelope::learning_ledger_envelope;
+
+#[cfg(feature = "learning-ledger-append")]
+mod learning_ledger_append;
+#[cfg(feature = "learning-ledger-append")]
+pub use learning_ledger_append::learning_ledger_append;
+
+#[cfg(feature = "agent-run-deadline")]
+mod agent_run_deadline;
+#[cfg(feature = "agent-run-deadline")]
+pub use agent_run_deadline::agent_run_deadline;
+
+#[cfg(feature = "prompt-lifecycle-revision")]
+mod prompt_lifecycle_revision;
+#[cfg(feature = "prompt-lifecycle-revision")]
+pub use prompt_lifecycle_revision::prompt_lifecycle_revision;
+
+#[cfg(feature = "agent-run-transition")]
+mod agent_run_transition;
+#[cfg(feature = "agent-run-transition")]
+pub use agent_run_transition::agent_run_transition;
+
+#[cfg(feature = "learning-ledger-retrieval")]
+mod learning_ledger_retrieval;
+#[cfg(feature = "learning-ledger-retrieval")]
+pub use learning_ledger_retrieval::learning_ledger_retrieval;
+
+#[cfg(feature = "neuron-plasticity")]
+mod neuron_plasticity;
+#[cfg(feature = "neuron-plasticity")]
+pub use neuron_plasticity::neuron_plasticity;
+
+#[cfg(feature = "artifact-registry-decision")]
+mod artifact_registry_decision;
+#[cfg(feature = "artifact-registry-decision")]
+pub use artifact_registry_decision::artifact_registry_decision;
+
+#[cfg(feature = "neuron-temporal-credit")]
+mod neuron_temporal_credit;
+#[cfg(feature = "neuron-temporal-credit")]
+pub use neuron_temporal_credit::neuron_temporal_credit;

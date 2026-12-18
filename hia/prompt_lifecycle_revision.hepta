@@ -1,0 +1,174 @@
+hia-asm.v1 hepta.hia.program.v8 codex_prompt_lifecycle_revision
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  size:usize = buffer.len(source)
+  required:usize = const() {"value":56}
+  exact:bool = compare.eq(size,required)
+  branch exact header(source,output) invalid()
+block header(h_source:readbuf,h_output:mutbuf)
+  p0:usize = const() {"value":0}
+  schema:u64 = call(h_source,p0) {"function":"read_word"}
+  p1:usize = const() {"value":8}
+  action:u64 = call(h_source,p1) {"function":"read_word"}
+  p2:usize = const() {"value":16}
+  present:u64 = call(h_source,p2) {"function":"read_word"}
+  p3:usize = const() {"value":24}
+  state:u64 = call(h_source,p3) {"function":"read_word"}
+  p4:usize = const() {"value":32}
+  revision:u64 = call(h_source,p4) {"function":"read_word"}
+  p5:usize = const() {"value":40}
+  reason:u64 = call(h_source,p5) {"function":"read_word"}
+  p6:usize = const() {"value":48}
+  cutoff:u64 = call(h_source,p6) {"function":"read_word"}
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  two:u64 = const() {"value":2}
+  three:u64 = const() {"value":3}
+  version_ok:bool = compare.eq(schema,one)
+  action_ok:bool = compare.le(action,two)
+  present_ok:bool = compare.le(present,one)
+  state_ok:bool = compare.le(state,three)
+  revision_ok:bool = compare.ne(revision,zero)
+  reason_ok:bool = compare.le(reason,one)
+  has_factor:bool = compare.eq(present,one)
+  no_state:bool = compare.eq(state,zero)
+  state_canonical:bool = bool.or(has_factor,no_state)
+  no_cutoff:bool = compare.eq(cutoff,zero)
+  not_retire:bool = compare.ne(action,zero)
+  retire_canonical:bool = bool.or(not_retire,no_cutoff)
+  no_factor:bool = compare.eq(present,zero)
+  no_reason:bool = compare.eq(reason,zero)
+  empty_a:bool = bool.and(no_factor,no_state)
+  empty_b:bool = bool.and(no_reason,no_cutoff)
+  empty:bool = bool.and(empty_a,empty_b)
+  not_advance:bool = compare.ne(action,two)
+  advance_canonical:bool = bool.or(not_advance,empty)
+  ok_a:bool = bool.and(version_ok,action_ok)
+  ok_b:bool = bool.and(present_ok,state_ok)
+  ok_c:bool = bool.and(revision_ok,reason_ok)
+  ok_d:bool = bool.and(state_canonical,retire_canonical)
+  ok_e:bool = bool.and(ok_a,ok_b)
+  ok_f:bool = bool.and(ok_c,ok_d)
+  ok_g:bool = bool.and(ok_e,ok_f)
+  valid:bool = bool.and(ok_g,advance_canonical)
+  branch valid capacity(h_source,h_output,action,present,state,revision,reason,cutoff) invalid()
+block capacity(c_source:readbuf,c_output:mutbuf,c_action:u64,c_present:u64,c_state:u64,c_revision:u64,c_reason:u64,c_cutoff:u64)
+  output_size:usize = buffer.len(c_output)
+  minimum:usize = const() {"value":72}
+  enough:bool = compare.ge(output_size,minimum)
+  branch enough decide(c_source,c_output,c_action,c_present,c_state,c_revision,c_reason,c_cutoff) short()
+block decide(d_source:readbuf,d_output:mutbuf,d_action:u64,d_present:u64,d_state:u64,d_revision:u64,d_reason:u64,d_cutoff:u64)
+  advance_action:u64 = const() {"value":2}
+  advance_only:bool = compare.eq(d_action,advance_action)
+  branch advance_only advance(d_source,d_output,d_revision) reason_check(d_source,d_output,d_action,d_present,d_state,d_revision,d_reason,d_cutoff)
+block reason_check(r_source:readbuf,r_output:mutbuf,r_action:u64,r_present:u64,r_state:u64,r_revision:u64,r_reason:u64,r_cutoff:u64)
+  r_zero:u64 = const() {"value":0}
+  missing_reason:bool = compare.eq(r_reason,r_zero)
+  empty_reason_code:u64 = const() {"value":1}
+  branch missing_reason emit(r_source,r_output,empty_reason_code,r_zero) cutoff_check(r_source,r_output,r_action,r_present,r_state,r_revision,r_cutoff)
+block cutoff_check(t_source:readbuf,t_output:mutbuf,t_action:u64,t_present:u64,t_state:u64,t_revision:u64,t_cutoff:u64)
+  t_zero:u64 = const() {"value":0}
+  revoke_action:u64 = const() {"value":1}
+  revoking:bool = compare.eq(t_action,revoke_action)
+  empty_cutoff:bool = compare.eq(t_cutoff,t_zero)
+  invalid_cutoff:bool = bool.and(revoking,empty_cutoff)
+  transition_code:u64 = const() {"value":3}
+  branch invalid_cutoff emit(t_source,t_output,transition_code,t_zero) presence(t_source,t_output,t_action,t_present,t_state,t_revision)
+block presence(p_source:readbuf,p_output:mutbuf,p_action:u64,p_present:u64,p_state:u64,p_revision:u64)
+  p_zero:u64 = const() {"value":0}
+  absent:bool = compare.eq(p_present,p_zero)
+  missing_factor_code:u64 = const() {"value":2}
+  branch absent emit(p_source,p_output,missing_factor_code,p_zero) lifecycle(p_source,p_output,p_action,p_state,p_revision)
+block lifecycle(l_source:readbuf,l_output:mutbuf,l_action:u64,l_state:u64,l_revision:u64)
+  l_zero:u64 = const() {"value":0}
+  admitted:u64 = const() {"value":1}
+  revoked:u64 = const() {"value":3}
+  retiring:bool = compare.eq(l_action,l_zero)
+  retirement_allowed:bool = compare.eq(l_state,admitted)
+  revocation_allowed:bool = compare.ne(l_state,revoked)
+  allowed:bool = select(retiring,retirement_allowed,revocation_allowed)
+  illegal_code:u64 = const() {"value":3}
+  branch allowed advance(l_source,l_output,l_revision) emit(l_source,l_output,illegal_code,l_zero)
+block advance(a_source:readbuf,a_output:mutbuf,a_revision:u64)
+  maximum:u64 = const() {"value":18446744073709551615}
+  overflow:bool = compare.eq(a_revision,maximum)
+  overflow_code:u64 = const() {"value":4}
+  a_zero:u64 = const() {"value":0}
+  branch overflow emit(a_source,a_output,overflow_code,a_zero) increment(a_source,a_output,a_revision)
+block increment(i_source:readbuf,i_output:mutbuf,i_revision:u64)
+  increment_value:u64 = const() {"value":1}
+  successor:u64 = int.add.checked(i_revision,increment_value)
+  accepted:u64 = const() {"value":0}
+  jump emit(i_source,i_output,accepted,successor)
+block emit(e_source:readbuf,e_output:mutbuf,e_status:u64,e_next:u64)
+  first:usize = const() {"value":0}
+  second:usize = const() {"value":8}
+  _ = call(e_output,first,e_status) {"function":"write_word"}
+  _ = call(e_output,second,e_next) {"function":"write_word"}
+  jump echo(e_source,e_output,first)
+block echo(x_source:readbuf,x_output:mutbuf,x_index:usize)
+  extent:usize = const() {"value":56}
+  more:bool = compare.lt(x_index,extent)
+  branch more copy(x_source,x_output,x_index) done()
+block copy(b_source:readbuf,b_output:mutbuf,b_index:usize)
+  gap:usize = const() {"value":16}
+  at:usize = int.add.checked(b_index,gap)
+  byte:u8 = buffer.load(b_source,b_index)
+  _ = buffer.store(b_output,at,byte)
+  step:usize = const() {"value":1}
+  next_index:usize = int.add.checked(b_index,step)
+  jump echo(b_source,b_output,next_index)
+block done()
+  written:u32 = const() {"value":72}
+  ret(written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn read_word(b1_source:readbuf,b1_position:usize) -> (u64) effects(read,trap) entry(entry)
+block entry(b1_source:readbuf,b1_position:usize)
+  b1_first:usize = const() {"value":0}
+  b1_initial:u64 = const() {"value":0}
+  jump loop(b1_source,b1_position,b1_first,b1_initial)
+block loop(b2_l_source:readbuf,b2_l_position:usize,b2_l_index:usize,b2_l_value:u64)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_source,b2_l_position,b2_l_index,b2_l_value) done(b2_l_value)
+block byte(b3_b_source:readbuf,b3_b_position:usize,b3_b_index:usize,b3_b_value:u64)
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  b3_octet:u8 = buffer.load(b3_b_source,b3_at)
+  b3_word:u64 = int.cast(b3_octet) {"mode":"checked"}
+  b3_index_word:u64 = int.cast(b3_b_index) {"mode":"checked"}
+  b3_eight:u64 = const() {"value":8}
+  b3_shift:u64 = int.mul.checked(b3_index_word,b3_eight)
+  b3_shifted:u64 = int.shl.checked(b3_word,b3_shift)
+  b3_combined:u64 = bit.or(b3_b_value,b3_shifted)
+  b3_one:usize = const() {"value":1}
+  b3_next:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_source,b3_b_position,b3_next,b3_combined)
+block done(b4_d_value:u64)
+  ret(b4_d_value)
+end
+fn write_word(b1_output:mutbuf,b1_position:usize,b1_value:u64) -> () effects(write,trap) entry(entry)
+block entry(b1_output:mutbuf,b1_position:usize,b1_value:u64)
+  b1_first:usize = const() {"value":0}
+  jump loop(b1_output,b1_position,b1_value,b1_first)
+block loop(b2_l_output:mutbuf,b2_l_position:usize,b2_l_value:u64,b2_l_index:usize)
+  b2_limit:usize = const() {"value":8}
+  b2_more:bool = compare.lt(b2_l_index,b2_limit)
+  branch b2_more byte(b2_l_output,b2_l_position,b2_l_value,b2_l_index) done()
+block byte(b3_b_output:mutbuf,b3_b_position:usize,b3_b_value:u64,b3_b_index:usize)
+  b3_octet:u8 = int.cast(b3_b_value) {"mode":"wrap"}
+  b3_at:usize = int.add.checked(b3_b_position,b3_b_index)
+  _ = buffer.store(b3_b_output,b3_at,b3_octet)
+  b3_eight:u64 = const() {"value":8}
+  b3_next_value:u64 = int.shr.checked(b3_b_value,b3_eight)
+  b3_one:usize = const() {"value":1}
+  b3_next_index:usize = int.add.checked(b3_b_index,b3_one)
+  jump loop(b3_b_output,b3_b_position,b3_next_value,b3_next_index)
+block done()
+  ret()
+end

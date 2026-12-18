@@ -1,0 +1,224 @@
+{
+  "schema": "codex.hia.operations-terminal-transition-buffer-contract.v1",
+  "source_bytes": 17273,
+  "source_sha256": "3309342c5827446a32a36bb477f83b908ca33ab4a0539843c03689098d3064b3",
+  "source_git_blob": "b35cd1b6a2b1a79e7d64b6fa4bfbebba3a303e34",
+  "compiler_revision": "ef784f65c50bcc3c72ffffbb715caadcf0f96b44",
+  "entry": "f0",
+  "native_symbol": "codex_hia_operations_terminal_transition",
+  "profile": "borrowed-buffers-u32-v1",
+  "scope": "Only the observe_terminal receipt-tuple replay/conflict, allowed terminal transition and checked revision increment; later outbox acknowledged no-op and checked fence increment. The persistent owner and original SQL order are retained.",
+  "request": {
+    "bytes": 416,
+    "word_encoding": "u64 little-endian",
+    "fields": [
+      {
+        "offset": 0,
+        "name": "version",
+        "value": 1
+      },
+      {
+        "offset": 8,
+        "name": "step",
+        "values": {
+          "terminal": 1,
+          "outbox": 2
+        }
+      },
+      {
+        "offset": 16,
+        "name": "state",
+        "terminal": [
+          "Prepared",
+          "Dispatching",
+          "Dispatched",
+          "Indeterminate",
+          "Applied",
+          "NotApplied",
+          "Quarantined"
+        ],
+        "outbox": [
+          "Queued",
+          "Leased",
+          "Acknowledged",
+          "Indeterminate",
+          "Quarantined"
+        ]
+      },
+      {
+        "offset": 24,
+        "name": "incoming_outcome",
+        "values": [
+          "Applied",
+          "NotApplied",
+          "Quarantined"
+        ],
+        "outbox_value": 0
+      },
+      {
+        "offset": 32,
+        "name": "revision_or_fence",
+        "type": "u64",
+        "behavior": "checked +1 only if this decision applies; no signed cast or saturation"
+      },
+      {
+        "offset": 40,
+        "name": "stored_outcome",
+        "values": [
+          "None",
+          "Some(Applied)",
+          "Some(NotApplied)",
+          "Some(Quarantined)"
+        ]
+      },
+      {
+        "offset": 48,
+        "name": "stored_presence_bits",
+        "bits": {
+          "evidence": 1,
+          "observer_id": 2,
+          "observer_generation": 4
+        }
+      },
+      {
+        "offset": 56,
+        "name": "stored_generation",
+        "type": "u64",
+        "none": 0,
+        "some": "nonzero"
+      },
+      {
+        "offset": 64,
+        "name": "incoming_generation",
+        "type": "u64",
+        "constraint": "nonzero"
+      },
+      {
+        "offset": 72,
+        "name": "stored_observer_id_bytes",
+        "max": 128
+      },
+      {
+        "offset": 80,
+        "name": "incoming_observer_id_bytes",
+        "min": 1,
+        "max": 128
+      },
+      {
+        "offset": 88,
+        "name": "reserved",
+        "value": 0
+      },
+      {
+        "offset": 96,
+        "name": "stored_evidence_digest",
+        "bytes": 32,
+        "none": "all zero"
+      },
+      {
+        "offset": 128,
+        "name": "incoming_evidence_digest",
+        "bytes": 32
+      },
+      {
+        "offset": 160,
+        "name": "stored_observer_id",
+        "bytes": 128,
+        "padding": "zero after declared length"
+      },
+      {
+        "offset": 288,
+        "name": "incoming_observer_id",
+        "bytes": 128,
+        "padding": "zero after declared length"
+      }
+    ],
+    "outbox_tail_rule": "Bytes 40..416 are all zero; incoming_outcome is zero",
+    "identity_rule": "The typed Rust consumer supplies complete existing StableId bytes. No truncation or normalization. The raw byte ABI validates representation and bounds, not StableId grammar.",
+    "receipt_rule": "No zero-evidence rejection or observer-generation authority check is added here; those existing owner checks stay before this reducer."
+  },
+  "reply": {
+    "bytes": 80,
+    "words": [
+      "version=1",
+      "step",
+      "action",
+      "target_state_or_zero",
+      "next_counter_or_zero",
+      "original_state",
+      "original_counter",
+      "incoming_outcome",
+      "stored_presence_bits",
+      "reserved=0"
+    ],
+    "actions": {
+      "replay_or_noop": 0,
+      "apply": 1,
+      "conflict": 2,
+      "invalid_transition": 3,
+      "capacity": 4
+    },
+    "nonapply_rule": "target and next_counter are zero",
+    "accepted_return": 80,
+    "invalid_return": 4294967295,
+    "short_return": 4294967294
+  },
+  "ordering": [
+    "Validate fixed byte representation before output capacity; no buffer writes on either refusal",
+    "Owner receipt.validate and observer-generation check remain before operation reducer",
+    "Terminal tuple replay/conflict precedes revision overflow and does not compare terminal state tag to receipt outcome",
+    "Prepared rejects before revision overflow",
+    "Original checked u64 increment precedes original signed to_i64 bind at unchanged SQL bind site",
+    "Original ledger UPDATE remains before outbox load and outbox reducer",
+    "Outbox Acknowledged returns no-op even at u64::MAX; other states checked-add without saturation",
+    "Original fence to_i64 bind remains after the first ledger UPDATE; failure leaves transaction rollback to the original owner",
+    "Readback and COMMIT stay in original positions"
+  ],
+  "memory": {
+    "source": "read-only",
+    "output": "write only first 80 bytes on accepted return; preserve tail",
+    "workspace": "never read or written",
+    "internal_allocations": 0
+  },
+  "original_fixture": {
+    "path": "hia/tests/fixtures/operations_terminal_transition_original.json",
+    "sha256": "64d55d26123ca5525ade4f2935c7bf4b4c37526d0a55fafe69cddca7b8fc19c1",
+    "revision": "2f52184ee0493e557503c07022bb19f7f2ac66a4",
+    "tree": "269d76d9c82cce1d898a55c002bc6cf87fcb89b6"
+  },
+  "selected_original_blocks": {
+    "operation": {
+      "sha256": "58d9bc2ab83e9d6015fe917f30b601205a46d3feb0b89070d85a590cee3d9a31",
+      "bytes": 1346
+    },
+    "outbox": {
+      "sha256": "db6c0bdbcb574f7d8ad88992a7db636c61c0e54e271f27bd03455986ac238ed7",
+      "bytes": 218
+    }
+  },
+  "qualification_inputs": {
+    "codex-rs/hepta-operations/src/durable_store.rs": "3116d15dcc38d9d560c18f1b79ab9b76b9cdd7c1ea3db36f0982d3defe682727",
+    "codex-rs/hepta-operations/src/lib.rs": "b4a59d59d07b10c8a75e61feb36871814aefd73c15f27be39126cc385c6bd311",
+    "codex-rs/hepta-operations/Cargo.toml": "379e6dd0cbd2c63c5e3c9d72aab95b1fb57827b884238e2f8c012a6d0ee3c613",
+    "codex-rs/hepta-operations/src/durable_store_tests.rs": "4380be13562edaf7bfb961916c17c6058d0fc6e0a2932714b0309d6f67997ba0",
+    "hia/tests/operations_terminal_transition_vectors.py": "b04d7330efd46b57f8e8fad9461113ad852068891480dab3af7c1cbe05a23699",
+    "codex-rs/hepta-operations/src/terminal_transition.rs": "b22eee01845b9e3a0ec472edcc16aef4f5e11c49383aa1ca2d3891a8ca7b98e8",
+    "codex-rs/hepta-operations/src/terminal_transition_oracle.rs": "ae73d57fa46202b198e837f7f1518b99a2d6ec0d834b7ad859a3b90ea6a88997",
+    "codex-rs/utils/hia-native/src/terminal_transition.rs": "31eb23c4558acf3c2ef232b85648dd40057971ced9f096deea970a8ee455d111",
+    "codex-rs/hepta-operations/src/terminal_transition_native.rs": "b3f0d0201a3b7b2fc2524bc6d99f5fe592adceb318b59fb654ea9ef8335bb09a",
+    "codex-rs/hepta-operations/src/terminal_transition_tests.rs": "03d3e781f0bc37c42402cda1262e737bb5042ca6d5960bc1c4f6ef50e6193fdb",
+    "codex-rs/hepta-operations/src/terminal_transition_store_tests.rs": "785584375d0a359175f720cdf1ef61f8f34d9d4b6d140e7e15fdd9e6346b8294",
+    "codex-rs/hepta-operations/src/terminal_transition_native_tests.rs": "f0e010df1ddff958fff8f6bf270ebfa6f3a1cadc39a4b958919c656df308376f",
+    "hia/tests/test_operations_terminal_transition_abi.py": "c20fe8e8985bc63b2d7a8db418cb50b511c5e94725a9f03093e6deb00e69893c",
+    "codex-rs/hepta-operations/src/terminal_midtransaction_crash_tests.rs": "c3da2a450b7944d2071e930fe405ddc8bce0b85cbbf286c96ec8198b025fa750"
+  },
+  "qualification_boundaries": {
+    "public_ef_assemble": "Bind the exact HIA source to the fixed public EF checker; store actual results outside the product tree.",
+    "public_ef_reference": "Finite public VM observations use the transparent Python byte model; they do not execute native machine code or the original Rust expressions.",
+    "native_abi": "Run this module's raw ABI gate on the admitted current full native build and retain source/lock/artifact before/after hashes.",
+    "rust_original_expression_differential": "The actual native owner tests compare both decisions to the retained original Rust expressions using current durable model types.",
+    "sqlite_transaction_tests": "Execute the actual temporary-database rollback, signed-boundary and reopen tests in both default and native owner modes.",
+    "whole_operations_store_migrated": false
+  },
+  "registration_status": "root integration pending; no shared registry was changed by this candidate"
+}

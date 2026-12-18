@@ -59,7 +59,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-types"
+        "codex-rs/hepta-types",
+        "hia/numeric_rescale.hepta",
+        "codex-rs/utils/hia-native/src/numeric_rescale.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "PLATFORM-0-TYPE-BOUNDARY",
@@ -399,7 +403,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-agentd"
+        "codex-rs/hepta-agentd",
+        "hia/cognitive_context_delivery.hepta",
+        "codex-rs/utils/hia-native/src/context_delivery.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "P0.8B-READINESS",
@@ -760,7 +766,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-ndu"
+        "codex-rs/hepta-ndu",
+        "hia/ndu_pareto.hepta",
+        "codex-rs/utils/hia-native/src/ndu_pareto.rs",
+        "hia/types_fixed.hepta",
+        "codex-rs/utils/hia-native/src/fixed.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "NDU-0-PREFERENCE-UTILITY-CONTRACTS",
@@ -812,7 +822,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-neuron"
+        "codex-rs/hepta-neuron",
+        "hia/neuron_sparse.hepta",
+        "codex-rs/utils/hia-native/src/neuron_sparse.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "BIO-0-NEURON-INTUITION-CONTRACTS",
@@ -1012,7 +1024,11 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-context-compiler"
+        "codex-rs/hepta-context-compiler",
+        "hia/context_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_selection.rs",
+        "hia/context_v1_selection.hepta",
+        "codex-rs/utils/hia-native/src/context_v1_selection.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "CTX-1-CONTEXT-COMPILER",
@@ -1160,7 +1176,9 @@
       "production_implementation": true,
       "sourceEvidenceRoots": [
         "codex-rs/hepta-cognitive-store",
-        "codex-rs/hepta-memory"
+        "codex-rs/hepta-memory",
+        "hia/cognitive_retrieval_rank.hepta",
+        "codex-rs/utils/hia-native/src/retrieval_rank.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-1-STORE",
@@ -1250,7 +1268,9 @@
       "source_root_present": true,
       "production_implementation": false,
       "sourceEvidenceRoots": [
-        "codex-rs/hepta-memory-retrieval"
+        "codex-rs/hepta-memory-retrieval",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
+        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",

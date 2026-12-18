@@ -10,12 +10,24 @@ name = "codex_hepta_neuron"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+hia-native = [
+    "codex-hepta-types/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/neuron-sparse",
+    "codex-utils-hia-native/neuron-plasticity",
+    "codex-utils-hia-native/neuron-temporal-credit",
+    "codex-utils-hia-native/memory-cell-q12",
+]
+
 [lints]
 workspace = true
 
 [dependencies]
 codex-hepta-infer-core = { path = "../hepta-infer-core" }
 codex-hepta-types = { path = "../hepta-types" }
+codex-utils-hia-native = { path = "../utils/hia-native", optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 

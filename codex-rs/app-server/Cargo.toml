@@ -24,7 +24,16 @@ doctest = false
 [lints]
 workspace = true
 
+[features]
+default = []
+hia-native = [
+    "codex-core/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/app-thread-status",
+]
+
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-utils-time = { workspace = true }
 codex-hepta-prompt-extension = { workspace = true }
 anyhow = { workspace = true }

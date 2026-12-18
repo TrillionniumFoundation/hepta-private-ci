@@ -1,0 +1,56 @@
+{
+  "schema": "codex.hia.learning-ledger-byte-contract.v1",
+  "source_revision": "63a335b4773019e3f5c6ab191503427ed6dcc0d1",
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "buffers_nonoverlapping": true,
+  "abi_errors": {
+    "invalid_request": 4294967295,
+    "insufficient_buffer": 4294967294
+  },
+  "invalid_request_writes": {
+    "source": false,
+    "output": false,
+    "workspace": false
+  },
+  "successful_calls_preserve": {
+    "source": true,
+    "output_guards": true,
+    "output_suffix": true,
+    "workspace_guards": true
+  },
+  "retained_rust_scope": "Original persistent codec fragments with all 22 real historical production Types modules and real SHA2. Not a whole original crate.",
+  "rust_retains": [
+    "core normalization, canonical event digest, validation and apply",
+    "JSON protocol",
+    "File I/O, locks, fsync, poison and witness/recovery transitions"
+  ],
+  "gate": {
+    "event": "test_learning_ledger_event_abi.py",
+    "envelope": "test_learning_ledger_envelope_abi.py",
+    "joint_schema": "codex.hia.learning-ledger-joint-abi.v1",
+    "joint_original_cases": 5502,
+    "joint_native_calls": 11046,
+    "native_only_controls": 21,
+    "envelope_new_calls": 0,
+    "envelope_required_checks": "Full original journal, byte streams, four symbols, current complete native build and input custody"
+  },
+  "qualification_scope": "Acceptance obligations; actual execution receipts are external.",
+  "module": "learning_ledger_event",
+  "hia_source_sha256": "3afddbd6e66f1b0e0ca75caeef94e88183e541393a3c5f5a4783f9039da8139a",
+  "workspace": {
+    "bytes": 32,
+    "words_little_endian_u64": [
+      "version=1",
+      "operation=0 encode,1 decode",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "read_only": true
+  },
+  "source_maximum_bytes": 1048576,
+  "output_maximum_bytes": 1048576,
+  "persistent_payload_limit": 65536,
+  "format": "hepta.learning-ledger.event.v1 domain, exact original one-byte tags 0..9, big-endian persisted scalars and original bounded UTF-8 IDs",
+  "typed_transport": "Little-endian u64 tags/counts/scalars, byte-preserving IDs, raw 32-byte digests. Rust performs typed transport only.",
+  "validation": "Preserve all ten original event variants, length/overflow/UTF-8/enum/count/trailing-data ordering. Two-pass native refusal writes no output or workspace."
+}

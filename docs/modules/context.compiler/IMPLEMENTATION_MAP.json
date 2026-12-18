@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "4c2fe474101d4756202edd6d44e24588de144654",
-    "tree": "a8ad7887e95fc6693040ece09f32e7c38c3a4320"
+    "commit": "4ef23147934d6c9d4116646e0f02caba950ce709",
+    "tree": "b3b3aae760e4dc37d10e3b376a201b5d41c77769"
   },
   "laneId": "LANE-C-MEMORY",
   "module": "context.compiler",
@@ -25,43 +25,94 @@
       "operation": "compile",
       "nativeSymbol": "compile",
       "sourcePath": "codex-rs/hepta-context-compiler/src/lib.rs",
-      "state": "legacy_compatibility_source_implemented_not_product_composed",
+      "state": "source_composed_legacy_agentd_partial_hia_opt_in_not_product_qualified",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-context-compiler/src/lib_tests.rs"
+        "codex-rs/hepta-context-compiler/src/lib_tests.rs",
+        "codex-rs/hepta-context-compiler/src/context_v1_selection_native_tests.rs",
+        "hia/tests/test_context_v1_selection_abi.py",
+        "hia/tests/context_v1_consumer_oracle.py"
       ],
       "sourcePathExists": true,
       "designOperation": "compile",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs"
+        },
+        {
+          "symbol": "context_v1_selection",
+          "path": "codex-rs/utils/hia-native/src/context_v1_selection.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/context_v1_selection.hepta"
+        }
+      ],
+      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained."
     },
     {
       "operation": "compile_with_requirements",
       "nativeSymbol": "compile_with_requirements",
       "sourcePath": "codex-rs/hepta-context-compiler/src/requirements.rs",
-      "state": "legacy_compatibility_source_implemented_not_product_composed",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-context-compiler/src/requirements_tests.rs"
+        "codex-rs/hepta-context-compiler/src/requirements_tests.rs",
+        "codex-rs/hepta-context-compiler/src/context_v1_selection_native_tests.rs",
+        "hia/tests/test_context_v1_selection_abi.py",
+        "hia/tests/context_v1_consumer_oracle.py"
       ],
       "sourcePathExists": true,
       "designOperation": "compile_with_requirements",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs"
+        },
+        {
+          "symbol": "context_v1_selection",
+          "path": "codex-rs/utils/hia-native/src/context_v1_selection.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/context_v1_selection.hepta"
+        }
+      ],
+      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained."
     },
     {
       "operation": "compile_candidate_bound",
       "nativeSymbol": "compile_candidate_bound",
       "sourcePath": "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
-      "state": "legacy_compatibility_source_implemented_not_product_composed",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs"
+        "codex-rs/hepta-context-compiler/src/candidate_bound_tests.rs",
+        "codex-rs/hepta-context-compiler/src/context_v1_selection_native_tests.rs",
+        "hia/tests/test_context_v1_selection_abi.py",
+        "hia/tests/context_v1_consumer_oracle.py"
       ],
       "sourcePathExists": true,
       "designOperation": "compile_candidate_bound",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs"
+        },
+        {
+          "symbol": "context_v1_selection",
+          "path": "codex-rs/utils/hia-native/src/context_v1_selection.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/context_v1_selection.hepta"
+        }
+      ],
+      "sourceSemantics": "Original preflight, mandatory requirement validation and role/StableId order stay in the host. HIA computes the exact full u128 mandatory sum for up to 4096 nonzero u64 token counts, then the original ordered optional selection. The existing InsufficientContext payload and all successful requirement, compilation and candidate-bound receipt bytes are retained."
     },
     {
       "operation": "verify_admission_snapshot_v2",
@@ -109,15 +160,31 @@
       "operation": "compile_v2",
       "nativeSymbol": "compile_v2",
       "sourcePath": "codex-rs/hepta-context-compiler/src/v2.rs",
-      "state": "source_implemented_not_product_composed",
+      "state": "source_implemented_partial_hia_opt_in_not_product_composed",
       "authority": "none",
       "tests": [
-        "codex-rs/hepta-context-compiler/src/v2_tests.rs"
+        "codex-rs/hepta-context-compiler/src/v2_tests.rs",
+        "codex-rs/hepta-context-compiler/src/v2/context_selection_native_tests.rs",
+        "hia/tests/test_context_selection_abi.py",
+        "hia/tests/context_selection_original.py"
       ],
       "sourcePathExists": true,
       "designOperation": "compile_context",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "symbol": "select",
+          "path": "codex-rs/hepta-context-compiler/src/v2/context_selection_native.rs"
+        },
+        {
+          "symbol": "codex_utils_hia_native::context_selection",
+          "path": "codex-rs/utils/hia-native/src/context_selection.rs"
+        },
+        {
+          "symbol": "f0",
+          "path": "hia/context_selection.hepta"
+        }
+      ]
     },
     {
       "operation": "record_serialization",
@@ -219,17 +286,29 @@
     {
       "sourcePath": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "nativeSymbol": "compile_context",
-      "state": "compiled_legacy_owner_adapter_not_verified_v2_ingress"
+      "state": "existing_agentd_v1_consumer_partial_hia_opt_in_not_verified_v2_ingress"
     }
   ],
   "sourceObjects": [
+    {
+      "path": "codex-rs/Cargo.lock",
+      "object": "f590396d3c65467a4a024d0a084514b525959abb"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "object": "596fef86a32d78399764e9b621ec1a86c96383c2"
+    },
     {
       "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
       "object": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
     },
     {
       "path": "codex-rs/hepta-context-compiler",
-      "object": "e214f4be6e1268dcc22a4b6532a7595b4d4e05c8"
+      "object": "af8a275004727459f9691661d2996ae25216c07a"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/Cargo.toml",
+      "object": "721f097e8ecc0cf06f02e7882f2d739f27869526"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/candidate_bound.rs",
@@ -240,8 +319,16 @@
       "object": "28c5a29b1dd4108c3570c3189a8a414ae5728795"
     },
     {
+      "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native.rs",
+      "object": "6ef77f6d7d650a3e877b8758fd40d81acc4a0bf9"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/context_v1_selection_native_tests.rs",
+      "object": "4f503e0ef0d406d50dd81d6540e64b32fe9b31c3"
+    },
+    {
       "path": "codex-rs/hepta-context-compiler/src/lib.rs",
-      "object": "e9a046f93b4eb987ccca3c192c186205f088697a"
+      "object": "efb4b088c269a8c993a94f0dfc80331d090ea6ac"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/lib_tests.rs",
@@ -257,11 +344,19 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2.rs",
-      "object": "e47d9c98df94b05ca1fd179a019cc420774ac961"
+      "object": "f2a42a2838570b83bbba704fdb60a25b9defb696"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/v2/context_selection_native.rs",
+      "object": "fb5fd764c8cc6dac50e06dcdc7eb2bccf998f402"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/src/v2/context_selection_native_tests.rs",
+      "object": "9c758f9278e8ce52fbe2b2118e6d6e9942f31b97"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/v2_tests.rs",
-      "object": "d8f7712f641ec944545be5f4061d28173288a8c0"
+      "object": "629649f727c57d56a18d25392ceb3d38c94b915d"
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire.rs",
@@ -269,11 +364,79 @@
     },
     {
       "path": "codex-rs/hepta-context-compiler/src/wire_tests.rs",
-      "object": "cface04709c5dee4f6cba410e137d4df3c1c46d6"
+      "object": "40de98a705a96ba2fb81ee5993e0d1f1b7928d0e"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/Cargo.toml",
+      "object": "08b33d2b972295e278d02fb8070110bce59e8ff5"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/build.rs",
+      "object": "53b879adcbdca12a910f975ab00c673c8b7d810a"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/context_selection.rs",
+      "object": "aace4ba46dc25b9c87c0ef9668e6e8425835a6c1"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/context_v1_selection.rs",
+      "object": "8ad9b62e948b173214a2a6a41e09ea42cb438e4c"
+    },
+    {
+      "path": "codex-rs/utils/hia-native/src/lib.rs",
+      "object": "89d3c472411386889dd37839af85ee6dfba123b9"
     },
     {
       "path": "docs/modules/context.compiler/TECHNICAL.md",
       "object": "bba347eebcdf9a9e93afaf5ae26798dee368bd0e"
+    },
+    {
+      "path": "hia/context_selection.hepta",
+      "object": "411b3d0a99b4533449b533dd6c59d291d7525e3f"
+    },
+    {
+      "path": "hia/context_v1_selection.hepta",
+      "object": "e20fa4fd1aea453828574056aa837d3121f0e463"
+    },
+    {
+      "path": "hia/joint_module_roles.json",
+      "object": "50ad3c5a907484bce291fc2a11d02dd62c77483b"
+    },
+    {
+      "path": "hia/tests/context_selection_original.py",
+      "object": "4aaf33801ba21eb7fbdb2c6e0d94522cd09e4896"
+    },
+    {
+      "path": "hia/tests/context_v1_consumer_cases.py",
+      "object": "03120c992912c9a0bc8bc02eb81e8374c64da650"
+    },
+    {
+      "path": "hia/tests/context_v1_consumer_oracle.py",
+      "object": "c3e984b653fe00c715e072c43340d3ab418c293b"
+    },
+    {
+      "path": "hia/tests/context_v1_selection_original.py",
+      "object": "cd4f433961f6f968863df602feff8ba1f916faa7"
+    },
+    {
+      "path": "hia/tests/fixtures/context_selection",
+      "object": "f81273ebae21c5882f7962d5b559641f27057f4a"
+    },
+    {
+      "path": "hia/tests/fixtures/context_v1_selection",
+      "object": "a6684ec550e172db38fb82a08f642bc69de860b6"
+    },
+    {
+      "path": "hia/tests/test_context_selection_abi.py",
+      "object": "29133b7e4a960c110dc1606fda245f265235f343"
+    },
+    {
+      "path": "hia/tests/test_context_v1_selection_abi.py",
+      "object": "f886a307759bea7aee1e2666f1c9bb1ea1c73ad2"
+    },
+    {
+      "path": "hia/toolchain.json",
+      "object": "777e8d8d33d594445c3ce11b6e44238a07171d29"
     }
   ]
 }

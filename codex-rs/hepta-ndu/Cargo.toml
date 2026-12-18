@@ -10,12 +10,24 @@ name = "codex_hepta_ndu"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+default = []
+hia-native = [
+    "codex-hepta-types/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/ndu-pareto",
+    "codex-utils-hia-native/ndu-scalarization",
+    "codex-utils-hia-native/types-fixed",
+]
+
 [lints]
 workspace = true
 
 [dependencies]
 codex-hepta-contracts = { path = "../hepta-contracts" }
 codex-hepta-types = { path = "../hepta-types" }
+
+codex-utils-hia-native = { workspace = true, optional = true }
 
 [dev-dependencies]
 ed25519-dalek = { workspace = true }

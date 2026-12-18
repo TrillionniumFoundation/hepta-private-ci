@@ -28,7 +28,11 @@ use crate::evaluation_digest::EvaluationDigestInput;
 use crate::evaluation_digest::digest_evaluation;
 use crate::evaluation_digest::digest_profile;
 use crate::evaluation_digest::push_axis_values;
+#[cfg(feature = "hia-native")]
+use crate::scalarization_native::score_frontier;
+#[cfg(not(feature = "hia-native"))]
 use crate::scoring::pareto_frontier;
+#[cfg(not(feature = "hia-native"))]
 use crate::scoring::score_frontier;
 
 const MAX_CONTRIBUTIONS: usize = 4096;
@@ -141,11 +145,18 @@ pub fn evaluate_candidates_with_policy(
         return Err(NduError::AbstainInfeasible);
     }
 
+    #[cfg(not(feature = "hia-native"))]
     let mut frontier = pareto_frontier(
         &evaluated_candidates,
         &profile.dimensions,
         &validated_policy.tolerances,
     );
+    #[cfg(feature = "hia-native")]
+    let mut frontier = crate::pareto_native::frontier(
+        &evaluated_candidates,
+        &profile.dimensions,
+        &validated_policy.tolerances,
+    )?;
     frontier.sort_by(candidate_order);
     let scalarization_profile_digest = scalarization
         .as_ref()

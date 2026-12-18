@@ -11,6 +11,7 @@ use crate::cognitive_intelligence_writer::LEGACY_ZERO_FACT_CONTRACT;
 use crate::cognitive_model::CognitiveAccess;
 use crate::cognitive_model::CognitiveScope;
 use crate::cognitive_model::KgFactSetDraft;
+#[cfg(not(feature = "hia-native"))]
 use crate::cognitive_model::MAX_MEMORY_BYTES;
 use crate::cognitive_model::MemoryDraft;
 use crate::cognitive_model::MemoryLifecycleState;
@@ -188,26 +189,39 @@ impl CognitiveStore {
         let current_scope = decode_scope(&row)?;
         let current_lifecycle: String = row.try_get("lifecycle").map_err(unavailable)?;
         self.authorize(access, &current_scope)?;
-        if &current_scope != draft.scope_ref() {
-            return Err(CognitiveStoreError::AccessDenied(
-                "memory scope cannot change across revisions".to_string(),
-            ));
-        }
-        let expected_revision = i64::try_from(expected_revision)
-            .map_err(|_| CognitiveStoreError::Invalid("revision exceeds i64".to_string()))?;
-        if current_revision != expected_revision {
-            return Err(CognitiveStoreError::Conflict(format!(
-                "expected memory revision {expected_revision}, found {current_revision}"
-            )));
-        }
-        if current_lifecycle == "tombstoned" && draft.lifecycle == MemoryLifecycleState::Active {
-            return Err(CognitiveStoreError::Conflict(
-                "a tombstoned memory cannot be resurrected by correction".to_string(),
-            ));
-        }
-        let next_revision = current_revision
-            .checked_add(1)
-            .ok_or_else(|| CognitiveStoreError::Corrupt("memory revision overflow".to_string()))?;
+        #[cfg(feature = "hia-native")]
+        let next_revision = crate::cognitive_revision_native::next_revision(
+            current_revision,
+            expected_revision,
+            &current_scope,
+            &current_lifecycle,
+            draft,
+        )?;
+        #[cfg(not(feature = "hia-native"))]
+        let next_revision = {
+            if &current_scope != draft.scope_ref() {
+                return Err(CognitiveStoreError::AccessDenied(
+                    "memory scope cannot change across revisions".to_string(),
+                ));
+            }
+            let expected_revision = i64::try_from(expected_revision)
+                .map_err(|_| CognitiveStoreError::Invalid("revision exceeds i64".to_string()))?;
+            if current_revision != expected_revision {
+                return Err(CognitiveStoreError::Conflict(format!(
+                    "expected memory revision {expected_revision}, found {current_revision}"
+                )));
+            }
+            if current_lifecycle == "tombstoned" && draft.lifecycle == MemoryLifecycleState::Active
+            {
+                return Err(CognitiveStoreError::Conflict(
+                    "a tombstoned memory cannot be resurrected by correction".to_string(),
+                ));
+            }
+
+            current_revision.checked_add(1).ok_or_else(|| {
+                CognitiveStoreError::Corrupt("memory revision overflow".to_string())
+            })?
+        };
         insert_revision(
             transaction,
             &self.owner_agent_id,
@@ -292,6 +306,7 @@ impl CognitiveStore {
     }
 }
 
+#[cfg(not(feature = "hia-native"))]
 impl MemoryRevisionDraft {
     fn scope_ref(&self) -> &CognitiveScope {
         &self.scope
@@ -404,6 +419,14 @@ async fn verify_citations(
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+pub(crate) fn validate_revision_draft(
+    draft: &MemoryRevisionDraft,
+) -> Result<(), CognitiveStoreError> {
+    crate::cognitive_revision_native::validate_revision_draft(draft)
+}
+
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn validate_revision_draft(
     draft: &MemoryRevisionDraft,
 ) -> Result<(), CognitiveStoreError> {

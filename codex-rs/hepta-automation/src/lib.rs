@@ -19,6 +19,7 @@ mod dispatch_recovery;
 mod effect_dispatch_ledger;
 mod hcsn_job;
 mod hcsn_taskflow;
+mod interval_math;
 mod lifecycle;
 mod model;
 mod neural_circuit;

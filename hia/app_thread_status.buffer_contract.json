@@ -1,0 +1,141 @@
+{
+  "schema": "codex.hia.app-thread-status-buffer-contract.v1",
+  "source_sha256": "407b7593998dc6598a5d0fab538fc6a63eb1b1fcac10f98b38bf8cec8f566cf0",
+  "source_bytes": 13050,
+  "source_authority": {
+    "revision": "f46cb805edc6235d354ec45ae23ee1a82d681cd7",
+    "tree": "0816a11435b5b1932a8c7f1fe8716b33478c5f95",
+    "path": "codex-rs/app-server/src/thread_status.rs",
+    "git_blob": "4f0a83e7056b987b52ae372a49ade989a5c527e6",
+    "sha256": "bb89187e4e1cddf27e34bb49223bac046a07afaf54f40ab0e51824cf1c6716c8",
+    "bytes": 28222,
+    "entry_points": [
+      "ThreadWatchManager::upsert_thread",
+      "ThreadWatchManager::upsert_thread_silently",
+      "ThreadWatchManager::remove_thread",
+      "ThreadWatchManager::note_turn_started",
+      "ThreadWatchManager::note_turn_completed",
+      "ThreadWatchManager::note_turn_interrupted",
+      "ThreadWatchManager::note_thread_shutdown",
+      "ThreadWatchManager::note_system_error",
+      "ThreadWatchManager::note_permission_requested",
+      "ThreadWatchManager::note_user_input_requested",
+      "ThreadWatchManager::note_active_guard_released",
+      "resolve_thread_status"
+    ]
+  },
+  "byte_order": "little",
+  "input": {
+    "bytes": 64,
+    "words": [
+      "protocol=1",
+      "operation",
+      "state_bits",
+      "permission_count",
+      "user_input_count",
+      "resolve_status_tag",
+      "has_in_progress_turn",
+      "reserved=0"
+    ],
+    "state_bits": {
+      "1": "map entry present",
+      "2": "is_loaded",
+      "4": "running",
+      "8": "has_system_error"
+    },
+    "counter_max": 4294967295,
+    "absent_state": "state_bits=permission_count=user_input_count=0",
+    "operations": {
+      "0": "Project current state; preserve all facts and emit no notification.",
+      "1": "Load/upsert, preserving all other facts.",
+      "2": "Silent load/upsert, preserving facts and suppressing server notification only.",
+      "3": "Remove map entry; notify only when a present previous status was not NotLoaded.",
+      "4": "Start turn; load, set running, clear error, preserve counters.",
+      "5": "Complete turn; load, clear running and both counters, preserve error.",
+      "6": "Interrupt turn; same fact transition as completion.",
+      "7": "Shutdown; preserve map entry and error, unload and clear running/counters.",
+      "8": "System error; load, clear running/counters, set error.",
+      "9": "Load and saturating-increment permission counter.",
+      "10": "Load and saturating-decrement permission counter, even after removal/shutdown.",
+      "11": "Load and saturating-increment user-input counter.",
+      "12": "Load and saturating-decrement user-input counter, even after removal/shutdown.",
+      "13": "Resolve status tag only; promote Idle/NotLoaded with a real in-progress turn. Rust returns the original status value, including its complete Active Vec, when not promoted."
+    },
+    "resolve_only": "operation=13 requires zero state/counters, status 0..3 and progress 0..1; all other operations require status=progress=0"
+  },
+  "output": {
+    "bytes": 80,
+    "words": [
+      "protocol=1",
+      "operation_echo",
+      "next_state_bits",
+      "next_permission_count",
+      "next_user_input_count",
+      "projected_status_tag",
+      "active_flag_mask",
+      "emit_notification",
+      "promote",
+      "reserved=0"
+    ],
+    "tags": {
+      "0": "NotLoaded",
+      "1": "Idle",
+      "2": "SystemError",
+      "3": "Active"
+    },
+    "active_flag_mask": {
+      "1": "WaitingOnApproval",
+      "2": "WaitingOnUserInput"
+    },
+    "projection_order": [
+      "NotLoaded when not loaded",
+      "Active when running or either counter is positive",
+      "SystemError when has_system_error",
+      "Idle"
+    ],
+    "flag_order": [
+      "WaitingOnApproval",
+      "WaitingOnUserInput"
+    ],
+    "resolve_existing_active_vector": "Never reconstructed from the bitmask: the native resolve request carries only the tag, and the owner returns the original Rust enum/vector unchanged."
+  },
+  "abi": {
+    "entry_profile": "borrowed-buffers-u32-v1",
+    "symbol": "codex_hia_app_thread_status",
+    "success_return": 80,
+    "invalid_return": 4294967295,
+    "short_return": 4294967294,
+    "invalid_before_short": true,
+    "request_length_exact": true,
+    "source_unchanged": true,
+    "workspace_unchanged": true,
+    "workspace_length_exact": 0,
+    "output_unchanged_on_abi_rejection": true,
+    "output_suffix_unchanged": true,
+    "unaligned_buffers_supported": true
+  },
+  "consumer": {
+    "package": "codex-app-server",
+    "feature": "hia-native",
+    "bridge_feature": "app-thread-status",
+    "malformed_response": "Panic before Rust map mutation; existing APIs return (), so there is no fabricated domain result and no Rust fallback. This native boundary policy requires product review and qualification.",
+    "default_feature_behavior": "Use the retained Rust oracle. Native tests compile it for differential comparison, while native product code does not compile it.",
+    "rust_owner_retains": [
+      "Mutex and HashMap ownership",
+      "watch subscribers and running-turn count",
+      "notification send order and async I/O",
+      "guard lifetime and asynchronous Drop scheduling",
+      "full public ThreadStatus values"
+    ]
+  },
+  "original_oracle": {
+    "path": "hia/tests/oracles/app_thread_status_f46.rs",
+    "bytes": 10744,
+    "sha256": "aa216c87e7f96d0b2b2bbf4899ec49dec21af13d983ac858949b03cb9ba342a6",
+    "provenance_path": "hia/tests/oracles/app_thread_status_f46.provenance.json",
+    "provenance_sha256": "d0cadc2a7e1888ee58436d4aaaf4bd9c70f643b4ce0a747d654982205eef59ee",
+    "compiled_from_literal_original_expressions": true,
+    "complete_original_crate_compiled": false
+  },
+  "qualification_policy": "Native build, raw ABI and original/current product suites must be independently executed against the actual integrated tree; no historical qualification transfers."
+}

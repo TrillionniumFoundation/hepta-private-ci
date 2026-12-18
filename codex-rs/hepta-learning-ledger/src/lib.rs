@@ -11,10 +11,18 @@
 mod ack_only_nonce;
 #[cfg(feature = "qualification-ack-only-recovery")]
 mod ack_only_recovery;
+#[cfg(feature = "hia-native")]
+mod append_transition_native;
 mod causal_v2;
 mod checkpoint;
+#[cfg(feature = "hia-native")]
+mod codec_transport;
 mod dataset_receipt_v3;
 mod durable;
+#[cfg(not(feature = "hia-native"))]
+mod durable_codec;
+#[cfg(feature = "hia-native")]
+#[path = "durable_codec_native.rs"]
 mod durable_codec;
 mod durable_lock;
 mod error;
@@ -24,6 +32,8 @@ mod model;
 mod production;
 mod protocol;
 mod retrieval_assignment;
+#[cfg(feature = "hia-native")]
+mod retrieval_validation_native;
 mod run_start;
 mod segment_codec;
 mod segments;

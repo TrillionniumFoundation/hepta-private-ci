@@ -1,9 +1,14 @@
+#[cfg(not(feature = "hia-native-noise-framing"))]
 use bytes::Buf;
 use bytes::Bytes;
 use bytes::BytesMut;
 use codex_exec_server_protocol::JSONRPCMessage;
 
 use crate::ExecServerError;
+
+#[cfg(feature = "hia-native-noise-framing")]
+#[path = "message_framing_native.rs"]
+mod native;
 
 const LENGTH_PREFIX_BYTES: usize = size_of::<u32>();
 pub(crate) const MAX_NOISE_JSONRPC_MESSAGE_LEN: usize = 64 * 1024 * 1024;
@@ -31,6 +36,7 @@ pub(crate) fn frame_message(message: &[u8]) -> Result<Vec<u8>, ExecServerError> 
     Ok(framed)
 }
 
+#[cfg(not(feature = "hia-native-noise-framing"))]
 fn message_length_prefix(message_len: usize) -> Result<[u8; LENGTH_PREFIX_BYTES], ExecServerError> {
     if message_len == 0 || message_len > MAX_NOISE_JSONRPC_MESSAGE_LEN {
         return Err(ExecServerError::Protocol(
@@ -38,6 +44,11 @@ fn message_length_prefix(message_len: usize) -> Result<[u8; LENGTH_PREFIX_BYTES]
         ));
     }
     Ok((message_len as u32).to_be_bytes())
+}
+
+#[cfg(feature = "hia-native-noise-framing")]
+fn message_length_prefix(message_len: usize) -> Result<[u8; LENGTH_PREFIX_BYTES], ExecServerError> {
+    native::message_length_prefix(message_len)
 }
 
 /// Incrementally reconstructs authenticated JSON-RPC messages from Noise records.
@@ -69,7 +80,13 @@ pub(crate) struct MessageDecoder {
 }
 
 impl MessageDecoder {
+    #[cfg(feature = "hia-native-noise-framing")]
+    pub(crate) fn push(&mut self, plaintext_record: &[u8]) -> Result<Vec<Bytes>, ExecServerError> {
+        native::push(&mut self.buffered, plaintext_record)
+    }
+
     /// Append one decrypted record and return all complete framed messages.
+    #[cfg(not(feature = "hia-native-noise-framing"))]
     pub(crate) fn push(&mut self, plaintext_record: &[u8]) -> Result<Vec<Bytes>, ExecServerError> {
         if plaintext_record.len() > NOISE_RECORD_PLAINTEXT_LEN {
             return Err(ExecServerError::Protocol(

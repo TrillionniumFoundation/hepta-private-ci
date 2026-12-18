@@ -9,6 +9,17 @@ name = "codex_hepta_memory"
 path = "src/lib.rs"
 doctest = false
 
+[features]
+hia-native = [
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/cognitive-revision",
+    "codex-utils-hia-native/cognitive-retrieval-rank",
+    "codex-utils-hia-native/memory-outcome-transition",
+    "codex-utils-hia-native/memory-claim-transition",
+    "codex-hepta-types/hia-native",
+    "codex-hepta-operations/hia-native",
+]
+
 [lints]
 workspace = true
 
@@ -25,6 +36,7 @@ codex-hepta-operations = { path = "../hepta-operations" }
 codex-hepta-types = { path = "../hepta-types" }
 codex-state = { workspace = true }
 codex-utils-absolute-path = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
 futures = { workspace = true, features = ["std"] }
