@@ -47,6 +47,7 @@ required_boundary_ids = [
   "bao_registered_final_use_host",
   "authority_lease_open_state",
   "authority_lease_put",
+  "authority_lease_replace_existing",
   "authority_lease_revoke",
   "authority_lease_prune",
   "authority_lease_epoch_advance",
@@ -400,6 +401,15 @@ product_callers = []
 caller_markers = []
 
 [[boundary]]
+id = "authority_lease_replace_existing"
+symbol = "AuthorityLeaseRegistry::replace_existing_lease"
+call_pattern = '\breplace_existing_lease\s*\('
+definition_path = "codex-rs/hepta-contracts/src/authority_lease_replace.rs"
+definition_markers = ["pub fn replace_existing_lease(", "self.lock_state()?", "state.revocations.contains_key(&expected.lease_id)", "if current == &replacement", "if current != expected", "self.persist_or_fence(&mut state, next)?"]
+product_callers = ["codex-rs/hepta-agentd/src/authority_host_issuer_renewal.rs"]
+caller_markers = ["replace_existing_lease(", "&plan.previous_lease", "plan.renewed_lease.clone()"]
+
+[[boundary]]
 id = "authority_lease_revoke"
 symbol = "AuthorityLeaseRegistry::revoke"
 definition_path = "codex-rs/hepta-contracts/src/authority_lease.rs"
@@ -637,3 +647,8 @@ forbidden = ["FinalUseAuthority::open_state_dir", "FinalUseAuthority::open_state
 path = "codex-rs/hepta-intelligence/src/cell_composite_current.rs"
 required = ["load_selected_candidate","CellCompositeHeadV1::from_artifact","composite.definition_digest() != request.manifest.runtime_tuple_digest","self.unavailable = true;","let started_at = host_clock();","let observed_at = host_clock();","let checked_at = host_clock();",".revalidate_current_registry_view(view, now)",".verify(selection, view, now)",".admit_manifest(manifest.clone(), now)","full.manifest_digest != selection.support_digest",".with_current(after, |_| ())"]
 forbidden = ["AllowVerifier", "permit_all", "AuthorityPosture::ALLOW_ALL"]
+
+[[protected_file]]
+path = "codex-rs/hepta-contracts/src/authority_lease_replace.rs"
+required = ["pub fn replace_existing_lease(", "replacement.revision != next_revision(expected.revision)?", "self.lock_state()?", "state.authority_epoch != expected.authority_epoch", "state.revocations.contains_key(&expected.lease_id)", "ok_or(AuthorityLeaseError::LeaseNotFound)", "if current == &replacement", "if current != expected", "self.persist_or_fence(&mut state, next)?"]
+forbidden = ["put_lease(", "put_lease_selected("]
