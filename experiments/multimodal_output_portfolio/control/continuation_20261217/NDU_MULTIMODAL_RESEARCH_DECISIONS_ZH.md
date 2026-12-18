@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接本轮仓库审计、条件推导和实际实验，给出一个可执行的设计判断。本页已接入g_z、count-tail v5、Natural36全原件与独立数组复核、完整TT prepared归档、新encoder元数据及policy90实际机制；执行身份和时间见对应原始回执。本页不是新增实验报告。
+本页连接仓库审计、条件推导与实际实验。当前新增固定网格共享前缀及完整独立复核、正单调有限求解、不可变 joint/count-N Rust 接口、总体误差与自适应反例、真实早期格式成功及新 Rust 工程门。全部失败、负结果、未知执行与来源范围保留。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
 
 ## 1. 判断
 
@@ -10,9 +10,9 @@ encoder 将输入变为受控 forward 的初始条件，再用递归 NDU 配置�
 
 固定主仓 main 8e49e8b6d8ce994d898e19e336b2aa9c6884374c 的全树/模块覆盖见 [workspace audit](workspace_module_inventory_8e49/)。已清点 12,592 路径、239 Cargo 文件及 190 workspace 成员；55 件完整源码/文档与明确局部范围的语义审阅不等于全树逐行证明。真实学习链、Hepta Cell 和原生执行部件已经存在，剩余工作集中在共同控制语义及端到端接线。该清点固定了来源；未审阅文件仍须按实际覆盖账本处理。
 
-最新main为1c9bba2f4add855f5f47bde99d340bad3b7ab731，完整增量仅4个Rust路径（2新增），当前文件12,594、Hepta Rust路径1,536，其余Cargo/workspace清点不变。新增累计holdout风险预算接到原CAS/file-store/runner；ROOT全文审阅两新文件及两完整修改片段，未重跑Rust测试。[最新增量与并行复核](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)记录其可用范围。
+已完成 main 1c9bba2f4add855f5f47bde99d340bad3b7ab731 的四个 Rust 路径增量（两新增），该版本盘点 12,594 文件、1,536 Hepta Rust 路径，其余 Cargo/workspace 清点不变。新增累计 holdout 风险预算接到原 CAS/file-store/runner；ROOT 全文审阅两新文件及两完整修改片段，未重跑该增量 Rust 测试。[原增量审阅](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)保留其范围。新观察 main 009f20254945e6a3b7220c9f43a22a0522d35940 又合并 provider-turn snapshot，正在单独审其窄差分；不能将旧盘点或阅读范围自动称为最新全仓逐行审计。
 
-本轮[生产接线增量审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)另实际全文19件源码、5件局部，逐件去重关系在清单中。已有Q32动态owner证据和独立评价的参数proposal生产路径，也有从真实Decision/Outcome派生的窄terminal训练、发布、加载、预测链。通用CellUpdatePort适配、实际候选权重物化与152参数/自然多模态消费者仍有缺口；world model输入虽然成对，输出却只保留均值与next-state边际，尚未提供一般NDU需要的联合随机结构。这一修订不将静态实现存在写成本轮运行成功。
+[生产接线增量审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)全文 19 件、局部 5 件，逐件去重关系保留。已有 Q32 动态 owner 证据/独立评价 proposal，以及真实 Decision/Outcome 派生的窄 terminal 训练、发布、载入、预测链。旧 world model 输出仅保留均值与 next-state 边际；新 14ef7d2/e8732f2 已补不可变 joint/count-N 模型及固定风险备份源，不应继续说任何联合接口都不存在。新源的实际 crate 测试、owner→joint 消费者、完整 critic、候选权重物化和 152 参数/自然多模态路径尚待各自验收。静态实现不等于本轮生产运行成功。
 
 ## 2. 精确定义对象
 
@@ -82,6 +82,44 @@ V_0^*-V_0^\pi\le2E_0+
 需要的联合law一般是(r,S',创新,时钟,reset,费用)，仅保存(r,S')也未必足够。z的误差可按1/sqrt(Delta)放大，均值误差为0不保证z误差为0。该界使用实际actor的tau，不把不可实现的逐态oracle代替共享网络。它也没有证明非凸训练达到全局最优。
 
 对两份完整候选分别做policy evaluation，真实改善的接受下界为Delta_C_lower−E_eval,1−E_eval,0；只有严格为正才接受。外部目标、共同输入、完成要求及统计事件必须一致。新的账本模板保留未测量常数为null，没有用有限机制门虚构自然任务误差界。
+
+### 3.2 保持正权的离散算子与实际经验求值
+
+[正倾斜方案及证明](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/456c9b00836c70911b003f597ddc858023c751e2)从 driver 对 z 的凸共轭入手，使用真正正的倾斜密度而不是可能带负权的 Euler 权重。有限 facet 分支具有明确的正分母、隐式 y 条件和比较界；对连续控制域的 facet 近似误差、Gaussian law 的指数矩与时间离散一致性仍须单列。固定 η 的 entropic 分支属于另一个明确的 concave quadratic driver 子类，不能不经验证套同一个凸共轭定理。
+
+[Python 有限参考及实际原件](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b451a9adf7e1eebbb81626a421815dee7c0ad61d)已完成 6 组、18 次成功求值、43 次预期拒绝。正权经验原子给有限分布上的单调性；不能据此宣称经验 law 已近似任意高维总体或连续 BSDE 已收敛。
+
+研究分支 [14ef7d2](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/14ef7d2238cf9cd394f8ab4e489a47ceb7e0bcd9)将原成对样本保存在不可变 JointWorldModelV1 中：只合并相同 next-state 与相同 reward raw word，整数计数和 sample/evidence 来源保留。Q32 概率投影是另一个有明确舍入误差的视图，不替代精确 count/N。
+
+[e8732f2 的固定风险备份](joint_entropic_rust/)通过模型内部查询联合原子，要求冻结 target 给全部预测后继提供 continuation；不接受 caller 临时造出的公开 prediction 作为不可变模型。其明确的实数目标为
+
+\[
+\widehat B C=-\eta^{-1}\log\!\left[
+  \frac1N\sum_i c_i e^{-\eta(r_i+C(s_i'))}
+\right].
+\]
+
+实现以最小 payoff 中心化、补偿求和和 log1p/expm1 稳定化，拒绝非法输入、缺失后继、非有限中间量和正权数值消失。稳定计算不是严格舍入界；numerical_error_bound 与 population_error_bound 保持 None。状态、费用、终端、时钟和 reset 由外部明确合同给出，当前 API 没有凭空补造它们。实际 Rust 工程门见第 10 节。
+
+### 3.3 经验 law 到真实 NDU：可用保证与确定反例
+
+[总体联合 entropic 推导](population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md)已经完整独审。对连续无原子总体，任何有限经验表的 raw TV 都等于 1；因此“更多经验原子”本身不能提供小 TV 误差。另一方面，固定一个完整 payoff 的期望可以用独立校准直接控制，不必先估整个高维 law。
+
+条件于训练信息，先冻结完整 continuation、η、节点语义、样本数和真实总体范围 \(l\le X=r+C(S')\le u\)，再取有效条件 IID 校准样本。记 \(D=u-l\)，同时控制 M 个冻结 payoff 时，
+
+\[
+t_N=\sqrt{\frac{\log(2M/\delta)}{2N}},\qquad
+|B_PC-B_{Q_N}C|
+\le \min\!\left\{D,\frac{\log[1+(e^{\eta D}-1)t_N]}{\eta}\right\}.
+\]
+
+文稿给出 MGF/Chernoff 和 log-ratio 的完整推导、data-dependent partition 区间、统一覆盖类和共同 metric 下的 Wasserstein 界。总体范围不能取样本 min/max；完整有限表不能默认覆盖未列后继。
+
+一个完全落在当前容量内的反例是：16,384 个均匀后继、1,024 个 IID 样本，看到样本后令已见 continuation=1、未见=0。经验 CE=1，而总体 CE<1/15，所以每次实现误差都大于 14/15；错误地套一个事前固定 target 的界却会声称小于 1/8。immutable、digest 和真实 IID 原始行同时存在，仍不能取消 target 的事后选择偏差。
+
+实际 [固定算术检查](population_joint_entropic/ACTUAL_RESULTS_ZH.md)唯一执行成功，CPU 0.25555 秒；未取样或调用模型。范围宽 1、M=1、δ=1/20、N=16,384 时，η=0.1/1/5 的公式半径点值约为 0.011153/0.018067/0.188320。它们是既定假设下的保守数值诊断，Decimal 两精度一致没有替代严格有向区间。
+
+对固定 η 的共同状态/动作/完成合同，真实 backup 是 1-Lipschitz，因此统计、数值与表示误差可进入第 3.1 节的 \(L_k=1\) 递推。实际 actor 的逐节点差仍需测量或证明。更直接的验收是两份完整冻结策略的根评价：仅当 \(C_0^1-C_0^0-E_0^1-E_0^0>0\) 在有效联合事件上成立，才支持真实改善。一般 \(g_z\) 分支还需联合 \(XW/\Delta\)、全部坐标置信预算及正确范数，不能用当前 \((r,S')\) 表补造创新或时钟信息。
 
 ## 4. Merton 型子问题的正确位置
 
@@ -186,9 +224,9 @@ parent aggregate CPU为7.9549199999999995秒，publication前elapsed为14.618227
 
 已有 Natural36 不是这个在线闭环。它是固定 8 图的同图像特征重构，36 个预设计划，既没有 NDU learner，也没有像素或四模态输出。1/7/25 步各自完成 [0,1] 网格，共享初噪声而不共享中间状态。若作为整条宏动作，必须收取整条轨迹费用；若要 STOP/CONTINUE，需要同一中间状态、同一后继推进语义及可部署的 continuation。
 
-并行764dce2d039e41249d0b403cb08f64d840a6a2de已新增[固定网格cursor及事前协议](../real_backbone/muni_natural_features/shared_prefix_20261218/)。ROOT读完两份完整源码和协议：同一25步master grid分1/6/18步推进，1与7处保存后创建新cursor恢复，绑定真实状态、时间、context、模型、精度和NFE预算，并要求最终与已存25步端点及600条调用轨迹逐字一致。此处记录源码及验收设计，尚不据此填入执行成功；它没有接NDU actor、评价中间输出或证明进程崩溃恢复。实际完成后可关闭同进程固定网格分段恢复这一项，仍不能直接关闭自然控制收益。
+764dce2d039e41249d0b403cb08f64d840a6a2de 的[固定网格 cursor](../real_backbone/muni_natural_features/shared_prefix_20261218/)现已完成独立 V2 科学执行：同一 25 步 master grid 分 1/6/18 步，在 1、7 处创建新 cursor 恢复；12 端点与原 25 步输出逐字一致，600 batch/4,800 sample 调用，36 checkpoint，18 个拒绝场景均无新增调用且状态不变。它仅证明同进程固定网格分段恢复，没有执行 online NDU actor 或评价中间自然质量，也不证明崩溃恢复。
 
-后续93e1c9e/66de0b5已保存唯一科学请求job1a2881ad637-774e-49db及原identity对账；该请求返回launch_unknown。正常status/read先超时，随后原管理目录不存在；ROOT另核原launcher明确的SOURCE_BINDING和结果manifest业务路径，当次也未找到业务目录。这些观察没有给出权威exit或模型结果，不据此宣称从未执行，也不把源码冻结写成数值通过。并发提交完整保留，未启动替代科学请求。
+原请求 1a2881ad637-774e-49db 的 launch_unknown 历史及未来启动 fence 保留。新的独立 V2 job 1a28849b2e8-774e-4bbb 已有权威成功退出与完整原件，不能据此补写原未知请求。afff73a 保存 1,243,496 B、49 成员 ZIP；2038c6c 的[原件独立 reader](../real_backbone/muni_natural_features/shared_prefix_20261218/independent_v2/independent_review/)又核 42 个 NPZ、865 个 NPY header、12 端点、全部 600 trace、36 checkpoint 与成本账本，CPU 0.619590425 秒，无 Torch/NumPy/model/RNG。旧 1/7 独立全网格仍没有被当成这批共享前缀。
 
 本轮真实结果在 matched 条件下显示：一步标准化 MSE 约7.5，明显较差；7→25 的 NFE 从14到50，raw cosine 平均收益极小，第三噪声还下降；25步 MSE 两 posterior 均低于标准化零基线，但八图检索不能代替独立语义质量。原负比较和所有 seed 保留。[接线静审](../real_backbone/muni_natural_features/NATURAL36_WIRING_SEMANTICS_AUDIT_ZH.md)未找到足以解释这些现象的具体归一化/后验/CFG 接错。
 
@@ -219,17 +257,24 @@ HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio �
 | 项目 | 已有证据 | 还缺的决定性证据 |
 |---|---|---|
 | 共同控制状态 | encoder/历史充分性的条件证明 | 真实可达域充分性或可用近似误差界 |
-| 非线性备份 | 经验 JointAtom 与9个backup/11拒绝实际通过 | 总体联合 law、可信目标与外层 driver 接线 |
+| 非线性备份 | JointAtom 原参考、正单调有限 Python、joint/count-N 与 entropic Rust 源、总体条件界 | 新 Rust 实测、owner/critic 消费者、严格数值包络与自然校准 |
 | controller 训练 | 有限递归梯度/等位移严格参考 | 同模型实际 critic 与共享权重端到端收益 |
 | 共享策略 | 原85四态障碍、90解析修复、1152零扩展与四态F64机制、零点有限步证明 | 实际费用、152参数生产接线、全状态训练及独立自然收益；旧v5比率仍跨1 |
 | 实际数值 | 有理HIA控制核与原生执行 | 浮点生成/采样误差到控制目标的总界 |
-| 自然输入 | 固定图像特征链36组已执行；已有 FieldSession/FINISH 源码 | 自然请求与因果特征接线、独立质量评价及四模态输出 |
+| 自然输入 | Natural36 及共享前缀 V2 完整原件/独立复核；已有 FieldSession/FINISH | 自然请求/因果特征/费用与 online NDU 接线，独立质量及四模态媒体输出 |
 | 工程闭环 | 账本、回执、回滚与局部实现 | 生产消费者、完整重启/版本/费用一致性 |
 | 原件完整性 | JointAtom、v5、Natural36全部11件与独立数组复算、TT完整2304及ZIP、policy90完整结果已核 | 原Colab19件完整恢复；原未知作业保留历史状态账本 |
 
 不能用一个完成百分比把这些不同性质的任务合并。理论可行、接口可执行、有限算法正确、真实学习收益和生产完成是不同结论；每一项应由其对应证据关闭。
 
 ## 10. 当前资源与执行选择
+
+2026-12-18 新的[Colab 实际提交](colab_step_projection_reproduction_20261218/actual_submission/)已在 924c75f 保全：09:10 正常 plan 为 ready 的 qiqian/T4；唯一 execute 取得原 allocation/bind/submit_local 确认，但 run 观察超时，09:32:36 业务状态为 RECONCILIATION_REQUIRED。外层 exit 0 不是科学运行成功。对同一业务的正常 inspect 管理启动仍未知，没有重发 execute/allocate；旧十九件数据与新 reproduction 严格分开。
+
+早期格式修复后的 run50254848491/attempt1 已实际通过，12 命令 exit 0，真实 just fmt 执行，完整 89,571 B/57 成员 ZIP 与全部 53 manifest 文件已在 88f2a69 归档。它绑定旧 29d14d2，不能覆盖新 e873 Rust 代码。Mac 两次新 Rust 门都未进入测试，V2 原 checkout 超时/cleanup EPERM 与后续 PID 只读观察见 [Mac 最终记录](mac_crate_gate/results_v2/)。
+
+新的 [Actions 工程门](joint_crate_actions_v1/)由 e85af9e 发布，真实源固定 e873、base b451，完整原 workspace 上运行 just test 后 just fmt；run50272875469 首次观察 queued。最终源码已通过 root 与独立静审，尚不能记成 Rust 测试成功。以下段落保留历史资源与失败原貌。
+
 
 最新复核为2026-12-18 07:47 UTC：[正常资源查询原件](resource_recheck_20261218_0747/)显示Colab qiqian/T4已authenticated=true、ready=true、profile_binding_ready=true，active_runtime_count=0；资格仍不保证分配。Kaggle三个已配置账号仍HTTP_ERROR。两个查询实际exit0且日志完整，没有新云科学任务或账户轮换。下段05:42结果保留为当时选择desktop机制验收的历史依据，不能继续据此称Colab当前未认证。
 

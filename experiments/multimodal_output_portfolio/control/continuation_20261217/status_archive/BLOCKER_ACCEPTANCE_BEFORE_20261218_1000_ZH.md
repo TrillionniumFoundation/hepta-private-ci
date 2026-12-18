@@ -1,0 +1,160 @@
+# 原目标剩余 blocker 的可验收定义
+
+## 来源与审计范围
+
+基准为研究稿commit `e30a41aefd6e218f1d8da811ca8b7e79dbafbdf8` [R]、fixed-main审计与阅读账本[A][L]；另接本轮已完成的TT原件交付[T]及root实际回收的policy90结果[P]，并补记已发布的Natural36独立数组复算[N]。
+本稿只整理关闭条件，没有新增科学运行。原149行稿在403期间以消息交付；当前版补记后续已发表原件，不改写旧失败或unknown。本稿未重复执行NPZ复算。
+旧审计固定main `8e49e8b6d8ce994d898e19e336b2aa9c6884374c`：12,592路径盘点、239 Cargo manifest、190 workspace member；语义范围仍为55全文（35代码/20文档）、4部分阅读，独立5源去重后另增2源。[A][L]
+盘点不等于逐行证明；未读文件、宏/cfg、外部插件与新分支继续按其实际覆盖记账。下文接线缺口限定已审来源，不作全仓绝对不存在的推断。
+
+ROOT后续已审main 1c9bba2的4路径增量及研究分支764dce2固定网格cursor三件来源，见[LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)。一般NDU误差界与独审已在4800151发布；生产常数待实证，cursor源码冻结不等于已执行通过。
+
+最新资源观察、三锚恢复和共享前缀唯一请求见[07:47后续原件](resource_recheck_20261218_0747/)。Colab已ready=true而Kaggle仍HTTP_ERROR；旧19数据仍缺，shared-prefix实际请求为unknown。独立格式run50250701225已失败，原因是Git status的threaded lstat资源错误，实际just fmt尚未调用；该工程门与已验收科学门分列。
+
+## 已关闭的有限门
+
+| 项目 | 实际证据 | 仍有的范围限制 |
+|---|---|---|
+| TT完整有限一致性 | run50228551485/attempt1：2304 native、2304 fresh VM；原参数/u64/host tuple及全部VM report SHA一致 | 固定1152状态×两赔率，不是全输入backend证明 |
+| TT原资源门 | CPU3.794407 s、runner wall4.142101 s，原20/21 CPU、60wall、256MiB及group_absent=true | 没有扩大预算，也不是通用加速基准 |
+| TT完整ZIP与原件对应 | artifact17198943305；1,386,552 B；Git160c20d81c41437493df76db1749ad5d604d0190；170成员/CRC、日志5原件全部闭合 | 旧2069条前缀的SIGXCPU失败原样保留 |
+| policy90固定机制 | root回收verification6c7efe756fdb621f9fc1d8dd85352e92331e97b3：1152状态四组bit equality、maxabs0；额外4态修复门通过 | 源码映射/这些返回权重机制通过；非训练、新自然收益、全状态改进或全局最优；本稿未追加核验格式原件 |
+| Natural36原件及独立指标复算 | 原11件/NPZ校验通过；1264项比较，最大绝对差9.992007221626409e-16；并行发布e9c25fed81c562b20283d3cc1295d4d5da8088f3。[N] | 无模型/RNG调用；旧任务历史状态仍unknown |
+
+e30a原件表中的prepared完整ZIP缺口已由[T]关闭；不应再为这一门重跑原2304工作量。
+JointAtom、g_y/g_z有限参考、85类四态障碍及90参数实数修复保留各自证明域；v5总体比率仍跨1、accepted=false。[R]
+policy90结果在本稿中明确归因root的实际回收；本稿作者未重新执行或将旧55文件语义范围扩大为新全仓审计。
+
+## B0：固定共同目标与“全局最优”的证明域
+
+现状：控制形式、encoder充分性、双层导数和联合改进已有条件论证；一般driver、真实可达域和全参数全局最优尚未合成一项实际验收。[R]
+
+- 固定任务分布、外部评价profile、初始条件/噪声、信息状态、动作、预算和terminal kernel；声明联合root效用的聚合方式，不能混用平均conditional CE。
+
+- 分开实际共同执行的多输出资源向量与随机选择动作概率；质量、共享噪声、阶段费用及终端完成须进入同一联合law。
+
+- 明确一般递归driver或固定η的entropic子类，验证所用定理的良定性、单调性/可积性及数值适用域；模型更新前后使用同一评价目标。
+
+- 如声明ε最优，事前固定状态/策略/参数类和ε，把状态近似、joint-law/critic、离散化/尾部、F64、求解和优化残差按正确单位接入一个可核界。
+
+- 经验改进、共享权重驻点、有限格点或局部KKT按实际层次验收；它们不能关闭一般非凸全参数全局最优的声明。
+
+关闭证据：可执行共同合同、假设/域、对应证明或可核误差界，以及训练与推理实现对该合同的身份绑定。
+
+## B1：生产learner与CellUpdatePort接线
+
+现状：[生产接线增量审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)已全文核19个源码（5旧全文复核、2旧局部补全、12新增全文），另5个局部。已有Q32动态owner证据→独立评价→参数proposal，以及从真实Decision/Outcome派生的窄terminal训练、发布、加载、预测生产链。通用CellUpdatePortV1显式实现仍仅见测试，Q24 IndependentModulatorV1缺安全首构造入口；这些缺口不能泛化成全部生产learner/modulator不存在。静态存在不冒称本轮运行成功。
+
+- 为明确profile接通非测试learner adapter，绑定真实数据/目标、trainable mask、预算、候选参数及source frontier/generation/dataset版本。
+
+- 在真实owner路径完成观测→拟合/更新→propose_cell_update→候选资格→载入→后续请求；保留参数前后差异并核更新仅落在准许mask。
+
+- 如采用三因子plasticity，由owner验证独立observation receipt后安全构造/传递modulator；不能公开私有字段或把预测当独立事实来跳过该条件。
+
+- 集成验收覆盖陈旧版本、错误dataset/evidence、参数/预算越界、no-change及失败回滚；冷启动/恢复后实际载入同一候选，费用不漏记或重记。
+
+关闭证据：普通构建与调用入口、真实集成测试、训练/选择原件、权重身份和owner载入/恢复/回滚回执；独立fit脚本或接口定义不足以单独关闭此门。
+
+## B2：joint NDU critic与递归备份
+
+现状：实际WorldModelSampleV1已有成对(state,action,next_state,outcome,evidence)，但拟合预测归约成mean outcome与next-state边际；摘要承诺原配对不等于预测接口保留联合law。既有owner-derived terminal路线可复用，通用dataset成员校验本身不重算每个数值字段。JointAtom有限参考已运行；总体联合law、critic与外层driver/learner仍需接通。见[逐件源码与配对反例](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。[A][R]
+
+- 保留旧V1用途，增加同一state/action下的joint predictor/backup，明确outcome、next-state、创新、时钟/持有时长、reset和费用的联合配对、权重、terminal、精度、来源和模型/critic版本；实际scheme不需要某字段时给出条件化简依据。
+
+- 从真实经验或已声明模型构造训练目标，提供可消费的continuation与不确定性；caller-supplied target或source digest本身不等于已学习的joint critic。
+
+- 在真实producer→dataset→learner→backup链验证同边际不同配对产生不同值；核终止、缺失支持、失配版本、拒绝路径及Q32/F64舍入。
+
+- 一般driver实现g_y/g_z链和伴随；联合更新encoder/generator/decoder时保留dq、dp、dr、dG及所需hypergradient，不能沿旧law的Q自动验收新模型。
+
+- 给声明可达域的heldout校准/残差或可用误差界；冻结外部评价，实际critic、反事实查询及评分分别计入训练/推理费用。
+
+关闭证据：联合接口、实际critic checkpoint、原配对数据/预测/target、独立备份与导数核对、终端/版本/误差合同及真正的控制消费者。
+
+## B3：自然任务中的在线控制与收益
+
+现状：Natural36是8图、36预设计划的特征重构；1/7/25各自完成[0,1]，共享初噪声而不共享中间cursor。已有FieldSession/rollout，缺自然请求、因果特征及完整费用接线。[F]
+
+固定25步cursor的后续源码已在764dce2冻结；93e1c9e/66de0b5保存一次科学请求及原identity对账，结果仍unknown。源码与未知提交不替代12端点/600轨迹验收，更不关闭NDU控制收益。
+
+- 复用同一固定网格和已付费FieldSession，接合法FINISH/CONTINUE；遵守B=1与统计量形状约束，适配后重新绑定tensor身份。
+
+- 冻结Observation→features并核callback/closure信息来源；只能使用当时可获得且计费的信息，不能免费使用未来field、target或离线bank。
+
+- 现FINISH以当前已付费field作至u=1的Euler大步并反标准化；实际媒体decoder、评分及费用另接，不能解释成免费执行剩余细网格。
+
+- 运行前固定独立任务/split、训练与选择预算、主指标、最低有效增益δ、置信/多比较规则、初噪声耦合和失败处理；旧heldout上设计的χ不构成fresh泛化。
+
+- 在同模型、可行域及费用下比较固定预算、随机合法、风险中性与NDU；目标已可访问时保留identity-copy。caption等缺模态任务先通过资产与条件适配门。
+
+- 保留全部seed、负结果和失败；报告encoder、features/policy、CFG、finish、decoder、scorer、离线bank及训练的真实成本，分列质量、一致性、失败率和root目标。
+
+收益门须满足预声明效应与不确定性条件；只接线、一次正样本、四态机制通过或区间变窄，只关闭各自局部门。
+
+## B4：真实四模态encoder→Hepta forward→decoder
+
+现状：EmbeddingGemma2固定revision的API/config/模型卡已取得；元数据不能证明完整权重、四模态实际数值执行或固定生成器的条件兼容。[R]
+
+- 逐资产核固定revision、完整bytes/LFS SHA、依赖、tokenizer/pooling、音频采样、视频帧时序、图像/文字预处理、允许dtype和长度，实际运行四类输入并记录资源。
+
+- 接通context、初始latent/噪声和后续Hepta Cell/neuron更新，保存可追溯forward；同维embedding或feature拼接不构成生成闭环。
+
+- 固定decoder的条件适配须有独立任务证据与适用域；同为768维、相同cosine或八图岭回归不能证明生成条件law相同。
+
+- 每种输出实际生成文字、音频波形、图像像素、视频帧/时间信息；固定必需模态mask、完成条件和terminal decoder/费用，未完成latent不能计作已交付媒体。
+
+- 事前覆盖支持矩阵中的各输入/输出与多输入、多输出组合，测试缺模态、长度/格式和失败处理；未覆盖组合明确未支持。
+
+关闭证据：真实资产/权重、预处理/适配/encoder/Hepta forward/decoder调用与checkpoint、可查看或播放的媒体、同版本终端质量和完整费用；特征垂直切片仍按切片范围报告。
+
+## B5：HIA张量、梯度与GPU能力
+
+本项针对神经模型HIA原生/目标设备部署的声明；明确标注的HIA控制核＋外部张量后端可先推进研究，不据此把外部执行改名为HIA原生。[R]
+
+- 对实际模型路径列所需tensor布局、dtype/cast、reduction、attention、状态/缓存、梯度/伴随和目标设备覆盖矩阵。
+
+- 给出对应lowering、ABI、内存/异步状态及数值合同；在真实GPU/NPU运行固定前向与所需反向，保存编译产物、设备/依赖、输入权重和资源回执。
+
+- 与固定可信参考比较实际输出/loss/梯度，采用事前输入域与误差规则；影响控制目标的误差接入B0/B2，不将整数VM一致性外推至神经张量。
+
+- 所有外部Python/PyTorch/host fallback明确列出；仅当声明范围的整条路径具备相应证据，才关闭该范围的原生部署门。
+
+关闭证据：覆盖表、原生产物/实际设备回执、数值与资源报告、checkpoint载入/恢复；无需重跑已闭合2304整数控制核。
+
+## B6：旧Colab19原件与NPZ历史状态
+
+原execute的5,418 B现已按原SHA完整恢复，execute/manifest/terminal三锚齐全；fresh inspect的8,934 B与21项原manifest一致。原CAS完整限定遍历只见2个日志，19数据尚未恢复，outputs/release也未取得。三锚恢复只关闭身份来源缺口，不能代替ZIP/member/训练/heldout验收。
+
+正式fence旧collector未来启动后，正常collection-only v3明确failed/exit2，返回COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS；日志完整，空间预检通过。当前正常provider路径不再可取旧数据。独立复现可提供新的方法验收证据，但不得替代旧原件身份或改变其历史账本。
+
+- Colab19件按原manifest恢复原bytes、size/SHA/Git身份、job/attempt与日志来源，核总量和完整映射；新同名文件或后续重跑不能补写为旧原件。
+
+- 原NPZ任务当前目录不存在，只说明当前读取失败，历史执行/业务结果仍unknown；以原job身份查status/stdout/stderr/产物，没有证据就保留unknown。
+
+- 新的Natural36独立数组复算已完成并发布，原11件与NPZ检查均通过；该验收来自新身份的只读复算，不是对旧unknown任务的补写。[N]
+
+- 新复算的1264项比较最大绝对差为9.992007221626409e-16，未调用模型或RNG；该指标复算门已关闭，不需再次做同一复算。自然控制收益和新训练结论仍按B3验收。[N]
+
+原件恢复、当前指标可重复性和历史任务状态分别记账：Natural36新原件/指标复算门已关闭；旧Colab19及原unknown job的历史证据按原状态保留。旧job未知不阻断新复算验收。
+
+## 推进与最终关闭规则
+
+优先形成B0共同合同并推进B1/B2/B3完整垂直链；B4资产/适配、B5算子和B6恢复可并行准备，实际运行遵循已准入资源所有权。
+计算优先正常heptaruntime的Colab/Kaggle，记录实际ready/分配/job和限制，按已授权可用后端继续；历史认证/HTTP阻断不是科学失败，也不由文档或源码自动消失。[R]
+每项关闭同时需要固定源/输入/模型/目标、事前验收、实际完整原件、独立核对与剩余适用域；源审、计划、文件存在和实际通过分账。
+policy90格式验收及本稿发表身份按对应原件记账；本稿未新增格式运行。此前GitHub写入403是历史运输阻断，后续发布已恢复，不能继续据此称全部原件未推送。
+全局训练/推理和生产目标仍取决于B0–B4联合闭环；HIA原生声明再加B5，剩余历史原件恢复按B6。累计时长、总百分比或单个局部门都不能替代这些证据。
+
+## 固定来源
+
+[R]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e30a41aefd6e218f1d8da811ca8b7e79dbafbdf8/experiments/multimodal_output_portfolio/control/continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md
+[A]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e30a41aefd6e218f1d8da811ca8b7e79dbafbdf8/experiments/multimodal_output_portfolio/control/continuation_20261217/workspace_module_inventory_8e49/WORKSPACE_MODULE_AND_TRAINING_AUDIT_ZH.md
+[L]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e30a41aefd6e218f1d8da811ca8b7e79dbafbdf8/experiments/multimodal_output_portfolio/control/continuation_20261217/workspace_module_inventory_8e49/source_reading_ledger.json
+[F]: https://github.com/TrillionniumFoundation/hepta-private-ci/blob/e30a41aefd6e218f1d8da811ca8b7e79dbafbdf8/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/NATURAL36_WORDING_AND_CONTROLLER_GAP_ZH.md
+[T]: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50228551485
+[P]: https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/6c7efe756fdb621f9fc1d8dd85352e92331e97b3
+[N]: https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e9c25fed81c562b20283d3cc1295d4d5da8088f3
+
+固定源blob：研究稿9dabaa6a09919ee04137aff8252fe66156d6504b；模块审计cb5228f1be2eda7cf6c09c4a232b6b6a72804e19；账本6b7fcd3f0d6f7e26285beaa49066e49817b34a7e；自然接口9ece25bde147e20dec8684241997fd76715c35cd。
+[T]完整DELIVERY=0827b8a0a02efa2d9ce25212c19f9ac309fc7331，独审7a3fb1cb37313bd7452317682af7ef4959b5e5cd。
+[P]policy90源码静审6854f2edccbfdabd97aabb98cd9136f5f198f4df；实际verification6c7efe756fdb621f9fc1d8dd85352e92331e97b3由root回收并报告，本稿不冒称再次运行或独立重算。

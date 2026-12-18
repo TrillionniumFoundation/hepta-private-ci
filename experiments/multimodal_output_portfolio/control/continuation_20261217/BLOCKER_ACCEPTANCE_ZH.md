@@ -9,7 +9,9 @@
 
 ROOT后续已审main 1c9bba2的4路径增量及研究分支764dce2固定网格cursor三件来源，见[LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)。一般NDU误差界与独审已在4800151发布；生产常数待实证，cursor源码冻结不等于已执行通过。
 
-最新资源观察、三锚恢复和共享前缀唯一请求见[07:47后续原件](resource_recheck_20261218_0747/)。Colab已ready=true而Kaggle仍HTTP_ERROR；旧19数据仍缺，shared-prefix实际请求为unknown。独立格式run50250701225已失败，原因是Git status的threaded lstat资源错误，实际just fmt尚未调用；该工程门与已验收科学门分列。
+原 07:47 资源、三锚恢复与未知请求见[历史原件](resource_recheck_20261218_0747/)。当前更新：共享前缀独立 V2 的完整原件与独立 reader 已在 afff73a/2038c6c 闭合；旧未知请求未被改写。格式修复后的 run50254848491 已实际成功调用 just fmt，原失败仍保留。新 e873 Rust crate 验证是独立的 run50272875469，发布时仅 queued。
+
+总体数学与 count/N 实现已继续推进：456c9b0 正倾斜证明、b451a9a 有限 Python 实际检查、14ef7d2 joint Rust、e8732f2 entropic Rust、08b8ffd 总体误差证明与固定算术原件。它们不自动关闭自然采样、生产所有权或真实策略收益。main 最新观察 009f202 的窄增量仍在核对，旧语义覆盖数不自动扩大。
 
 ## 已关闭的有限门
 
@@ -24,6 +26,15 @@ ROOT后续已审main 1c9bba2的4路径增量及研究分支764dce2固定网格cu
 e30a原件表中的prepared完整ZIP缺口已由[T]关闭；不应再为这一门重跑原2304工作量。
 JointAtom、g_y/g_z有限参考、85类四态障碍及90参数实数修复保留各自证明域；v5总体比率仍跨1、accepted=false。[R]
 policy90结果在本稿中明确归因root的实际回收；本稿作者未重新执行或将旧55文件语义范围扩大为新全仓审计。
+
+新增已关闭的有限事项：
+
+| 项目 | 实际证据 | 尚未覆盖 |
+| --- | --- | --- |
+| 固定网格共享前缀 | V2 12 端点、600 trace、36 checkpoint；独立 reader 865 NPY header、全 trace/状态核对，2038c6c | 新自然质量、online NDU、进程崩溃恢复 |
+| 正单调有限 Python 求值 | b451a9a：6 组/18 成功/43 预期拒绝，完整实际原件 | 一般连续 NDU、总体法则与生产 Rust |
+| 经验到总体的条件推导 | 08b8ffd：冻结 payoff、统一类、W1 界与容量内自适应反例，固定算术检查 exit 0 | 自然 IID、全域 range/support、严格 F64 包络 |
+| 早期格式门 | 88f2a69：run50254848491 实际 just fmt 与完整成功 ZIP | e873 新 Rust crate 的编译/测试 |
 
 ## B0：固定共同目标与“全局最优”的证明域
 
@@ -57,7 +68,9 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 ## B2：joint NDU critic与递归备份
 
-现状：实际WorldModelSampleV1已有成对(state,action,next_state,outcome,evidence)，但拟合预测归约成mean outcome与next-state边际；摘要承诺原配对不等于预测接口保留联合law。既有owner-derived terminal路线可复用，通用dataset成员校验本身不重算每个数值字段。JointAtom有限参考已运行；总体联合law、critic与外层driver/learner仍需接通。见[逐件源码与配对反例](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。[A][R]
+现状：旧 WorldModelSampleV1 的配对输入仍被旧预测归约为 mean outcome 和 next-state 边际。新 14ef7d2 JointWorldModelV1 已保留不可变联合原子、完整来源与整数 count/N；e8732f2 的固定风险 entropic backup 从该模型内部查询，并要求冻结 continuation 覆盖全部预测后继。旧接口保留。新源经过独立审查，但本页尚无实际 Rust 测试成功；Mac 两次均未进入测试，Actions 门已提交。
+
+新增 [总体误差证明](population_joint_entropic/POPULATION_JOINT_ENTROPIC_ZH.md)说明：连续总体的 raw empirical TV=1；数据选择出的 target 即使完整、不可变并有 digest，也不能套单固定函数 IID 界。可用路线是先冻结完整 payoff 后独立校准，或事前统一函数类/共同几何 W1 事件。严格数值误差当前仍 None。实际 owner 取样、总体支持/范围、完整 continuation、critic 残差和真正的部署消费者依旧开放，不能由源 API 替代。见[生产审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)。
 
 - 保留旧V1用途，增加同一state/action下的joint predictor/backup，明确outcome、next-state、创新、时钟/持有时长、reset和费用的联合配对、权重、terminal、精度、来源和模型/critic版本；实际scheme不需要某字段时给出条件化简依据。
 
@@ -75,7 +88,7 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 现状：Natural36是8图、36预设计划的特征重构；1/7/25各自完成[0,1]，共享初噪声而不共享中间cursor。已有FieldSession/rollout，缺自然请求、因果特征及完整费用接线。[F]
 
-固定25步cursor的后续源码已在764dce2冻结；93e1c9e/66de0b5保存一次科学请求及原identity对账，结果仍unknown。源码与未知提交不替代12端点/600轨迹验收，更不关闭NDU控制收益。
+原 764dce2 固定 25 步 cursor 的首请求仍保留 unknown 历史。正式未来启动 fence 后，独立 V2 已实际完成 12 端点、600 trace、36 checkpoint，完整 ZIP 在 afff73a；2038c6c 又从原 bytes 独立复核所有端点/trace/checkpoint。该同进程分段恢复门已关闭，无需重跑；在线控制器、因果特征、完整费用和自然 NDU 收益仍按下列条件验收。
 
 - 复用同一固定网格和已付费FieldSession，接合法FINISH/CONTINUE；遵守B=1与统计量形状约束，适配后重新绑定tensor身份。
 
@@ -137,12 +150,14 @@ policy90结果在本稿中明确归因root的实际回收；本稿作者未重�
 
 原件恢复、当前指标可重复性和历史任务状态分别记账：Natural36新原件/指标复算门已关闭；旧Colab19及原unknown job的历史证据按原状态保留。旧job未知不阻断新复算验收。
 
+新业务 request ndu-generator-step-projection-20261218-reproduction-v1 是独立 reproduction。正常 plan/唯一 execute 已取得原分配、绑定及本地提交确认，但科学运行观察超时，业务状态 RECONCILIATION_REQUIRED；管理 inspect-v4 仍 launch_unknown。没有十九件新输出或实际科学成功证据。完整原返回见 [actual_submission](colab_step_projection_reproduction_20261218/actual_submission/)。原件身份、历史未知和新结果三者分开保留。
+
 ## 推进与最终关闭规则
 
 优先形成B0共同合同并推进B1/B2/B3完整垂直链；B4资产/适配、B5算子和B6恢复可并行准备，实际运行遵循已准入资源所有权。
 计算优先正常heptaruntime的Colab/Kaggle，记录实际ready/分配/job和限制，按已授权可用后端继续；历史认证/HTTP阻断不是科学失败，也不由文档或源码自动消失。[R]
 每项关闭同时需要固定源/输入/模型/目标、事前验收、实际完整原件、独立核对与剩余适用域；源审、计划、文件存在和实际通过分账。
-policy90格式验收及本稿发表身份按对应原件记账；本稿未新增格式运行。此前GitHub写入403是历史运输阻断，后续发布已恢复，不能继续据此称全部原件未推送。
+policy90 对应早期格式门已按 88f2a69 原件登记真实成功；新 Rust 工程门和自然科学门独立。此前 GitHub 写入 403 是历史运输阻断，后续发布已恢复，不能继续据此称全部原件未推送。
 全局训练/推理和生产目标仍取决于B0–B4联合闭环；HIA原生声明再加B5，剩余历史原件恢复按B6。累计时长、总百分比或单个局部门都不能替代这些证据。
 
 ## 固定来源
