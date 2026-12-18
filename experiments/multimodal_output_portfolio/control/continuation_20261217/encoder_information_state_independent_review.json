@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.ndu.encoder-information-state.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "review_type": "full mathematical text review and exact local byte identity",
+  "verdict": "PASS_NO_MATHEMATICAL_BLOCKER_WITH_STATED_ASSUMPTIONS",
+  "reviewed_source": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ENCODER_INFORMATION_STATE_NDU_ZH.md",
+    "git_blob": "c6d8b4f9d456f376c14b4dfc2e0024ad5586b5a1",
+    "bytes": 12342,
+    "lines": 169,
+    "sha256": "fa2ab97dc6a8431eed2ee686b012e239a6f7bad87226e7eba4ebf25f3e9b1399"
+  },
+  "checks": [
+    {
+      "section": "2, equation (1), Proposition 1",
+      "finding": "Joint (incremental reward, next encoded state) law, identical nonempty compact feasible probability sets, terminal information sufficiency, and a policy class closed under pasting give the stated finite-history backward induction. Positive finite exponential moments make the action objective continuous. This compares the full observation-admissible history class; it does not assert shared-85 representability."
+    },
+    {
+      "section": "2 and 5, reward timing",
+      "finding": "The observed-before-next-decision reward assumption supports the entropic tower step. A hidden terminal reward is completed by its conditional partition. Hidden accumulated reward correlated with the future instead requires the stated cost-weighted conditional measure or another sufficient state; an ordinary posterior alone is not asserted sufficient."
+    },
+    {
+      "section": "3, equation (3)",
+      "finding": "The two histories have the same per-action mean 1/2 and deterministic next latent, while the safe action reverses. With quality paid as the sole increment and G=0, every merged-state policy has partition exp(-eta/2)*(1+cosh(eta/2))/2. The full-history safe policy attains CE=1/2, and Jensen bounds every competitor by 1/2. Hence the exact positive loss is the displayed logarithm divided by eta. The example does not rely on violating terminal-state sufficiency."
+    },
+    {
+      "section": "4, equations (4) and (5)",
+      "finding": "With TV defined as sup over events, expectation error for a function of width W is at most delta*W, with no extra factor two. A common union-support reward-plus-continuation width D gives the symmetric CE bound log1p(delta*expm1(eta*D))/eta. Combining law error with sup-norm CE nonexpansion gives E_k=E_(k+1)+kappa. The deployment loss 2E_0+sum tau_k is valid for a uniformly bounded model Bellman selection error on the same model and the continuation used in the policy-improvement comparison. The note explicitly requires all relevant histories and both optimal and evaluated-policy ranges."
+    },
+    {
+      "section": "4, equation (6)",
+      "finding": "For the same reward-plus-continuation function W on a common metric space, the exponential Lipschitz constant eta*L*exp(-eta*inf W), divided by the positive expectation lower bound, gives log(1+eta*L*exp(eta*D)*w)/eta. A numerical L, Wasserstein bound, and common range are necessary; small feature MSE is not substituted for them."
+    },
+    {
+      "section": "7, equation (7)",
+      "finding": "The separate continuation, driver, and joint-law errors give L_k*E_(k+1)+epsilon_Phi+S_k*delta_k. This is a bound for the declared discrete recursive operator, not entropic nonexpansion. The stated order condition 1+Delta*g_y>=0 is separately needed for a monotone Bellman/global policy interpretation. No Z-dependent BSDE result or continuous-time limit follows automatically."
+    },
+    {
+      "section": "6 and 8, evidence boundary",
+      "finding": "Changing encoder meaning invalidates an unchanged old model/critic certificate. Native selector and TT request results cover downstream integer behavior, not semantic encoder sufficiency, population TV, full multimodal generation, or global optimization of shared neural parameters."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_limits": [
+    "This review reads the complete 169-line note and verifies its exact bytes; it does not re-audit every repository source or canonical NDU manuscript cited by the note.",
+    "The cited JMLR paper was not re-read in this review; the review does not expand the author's stated primary-source reading scope.",
+    "The Bellman tau condition is uniform for the model's exact operator and the appropriate continuation, not a fitted-critic residual averaged over training states.",
+    "All bounds are conditional mathematical statements. No actual learned encoder error, sampling bias, neural representability, or numerical total error has been certified here."
+  ],
+  "execution": {
+    "text_and_json_reads": true,
+    "node_byte_hashes": true,
+    "python_ast": false,
+    "python_import": false,
+    "numerical_oracle": false,
+    "CDF_or_LP": false,
+    "RNG_or_training": false,
+    "native_or_VM": false,
+    "H_provider": false,
+    "ref_update": false
+  }
+}
