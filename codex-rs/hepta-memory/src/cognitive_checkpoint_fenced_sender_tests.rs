@@ -1,12 +1,14 @@
 //! Original protected readback cannot turn a fenced live cut into new Current.
 
 use super::*;
-use anyhow::Result;
 use pretty_assertions::assert_eq;
 
+type TestError = Box<dyn std::error::Error + Send + Sync>;
+type TestResult<T> = std::result::Result<T, TestError>;
+
 #[tokio::test]
-async fn fenced_sender_retry_reads_the_exact_independent_current_without_republishing() -> Result<()>
-{
+async fn fenced_sender_retry_reads_the_exact_independent_current_without_republishing()
+-> TestResult<()> {
     let fixture = ManagedFixture::new().await;
     let sender = fixture.sender();
     let ticket = sender.retain_before_send(request()).await?;
@@ -25,7 +27,9 @@ async fn fenced_sender_retry_reads_the_exact_independent_current_without_republi
         tokio::select! {
             _ = fixture.peer.published.notified() => {}
             outcome = &mut retaining => {
-                anyhow::bail!("observation completed before the held Current reply: {outcome:?}");
+                return Err(std::io::Error::other(format!(
+                    "observation completed before the held Current reply: {outcome:?}"
+                )).into());
             }
         }
         // Cancel this same public call after real CommitPublication, before ACK.
@@ -37,7 +41,7 @@ async fn fenced_sender_retry_reads_the_exact_independent_current_without_republi
         .peer
         .receipt
         .lock()
-        .map_err(|_| anyhow::anyhow!("peer receipt lock poisoned"))?
+        .map_err(|_| std::io::Error::other("peer receipt lock poisoned"))?
         .clone();
     assert_eq!(current.head.phase, CognitiveCheckpointPhase::Current);
     assert_eq!(current.head.last_current, cut);
@@ -49,7 +53,7 @@ async fn fenced_sender_retry_reads_the_exact_independent_current_without_republi
         .peer
         .commands
         .lock()
-        .map_err(|_| anyhow::anyhow!("peer command lock poisoned"))?
+        .map_err(|_| std::io::Error::other("peer command lock poisoned"))?
         .clear();
 
     sender.retain_observation(&ticket, &observed).await?;
@@ -58,7 +62,7 @@ async fn fenced_sender_retry_reads_the_exact_independent_current_without_republi
             .peer
             .commands
             .lock()
-            .map_err(|_| anyhow::anyhow!("peer command lock poisoned"))?
+            .map_err(|_| std::io::Error::other("peer command lock poisoned"))?
             .as_slice(),
         &[CognitiveCheckpointCommand::ReadHead]
     );
@@ -67,7 +71,7 @@ async fn fenced_sender_retry_reads_the_exact_independent_current_without_republi
             .peer
             .receipt
             .lock()
-            .map_err(|_| anyhow::anyhow!("peer receipt lock poisoned"))?,
+            .map_err(|_| std::io::Error::other("peer receipt lock poisoned"))?,
         current
     );
     assert_eq!(fixture.store.recovery_anchor().await?, cut);
@@ -100,7 +104,7 @@ async fn fenced_sender_retry_reads_the_exact_independent_current_without_republi
             .peer
             .commands
             .lock()
-            .map_err(|_| anyhow::anyhow!("peer command lock poisoned"))?
+            .map_err(|_| std::io::Error::other("peer command lock poisoned"))?
             .as_slice(),
         &[CognitiveCheckpointCommand::ReadHead]
     );
@@ -110,7 +114,8 @@ async fn fenced_sender_retry_reads_the_exact_independent_current_without_republi
 }
 
 #[tokio::test]
-async fn fenced_sender_retry_cannot_promote_dirty_after_unknown_sqlite_settlement() -> Result<()> {
+async fn fenced_sender_retry_cannot_promote_dirty_after_unknown_sqlite_settlement() -> TestResult<()>
+{
     let fixture = ManagedFixture::new().await;
     let sender = fixture.sender();
     let ticket = sender.retain_before_send(request()).await?;
@@ -131,7 +136,7 @@ async fn fenced_sender_retry_cannot_promote_dirty_after_unknown_sqlite_settlemen
         .peer
         .receipt
         .lock()
-        .map_err(|_| anyhow::anyhow!("peer receipt lock poisoned"))?
+        .map_err(|_| std::io::Error::other("peer receipt lock poisoned"))?
         .clone();
     assert_eq!(dirty.head.phase, CognitiveCheckpointPhase::Dirty);
     assert_ne!(dirty.head.last_current, cut);
@@ -148,9 +153,9 @@ async fn fenced_sender_retry_cannot_promote_dirty_after_unknown_sqlite_settlemen
             .await?;
         ready_tx
             .send(())
-            .map_err(|_| anyhow::anyhow!("test observer ended"))?;
+            .map_err(|_| std::io::Error::other("test observer ended"))?;
         std::future::pending::<()>().await;
-        Ok::<(), anyhow::Error>(())
+        Ok::<(), TestError>(())
     });
     if let Err(error) = ready_rx.await {
         owner_work.await??;
@@ -163,7 +168,7 @@ async fn fenced_sender_retry_cannot_promote_dirty_after_unknown_sqlite_settlemen
         .peer
         .commands
         .lock()
-        .map_err(|_| anyhow::anyhow!("peer command lock poisoned"))?
+        .map_err(|_| std::io::Error::other("peer command lock poisoned"))?
         .clear();
 
     assert!(matches!(
@@ -175,7 +180,7 @@ async fn fenced_sender_retry_cannot_promote_dirty_after_unknown_sqlite_settlemen
             .peer
             .commands
             .lock()
-            .map_err(|_| anyhow::anyhow!("peer command lock poisoned"))?
+            .map_err(|_| std::io::Error::other("peer command lock poisoned"))?
             .as_slice(),
         &[CognitiveCheckpointCommand::ReadHead]
     );
@@ -184,7 +189,7 @@ async fn fenced_sender_retry_cannot_promote_dirty_after_unknown_sqlite_settlemen
             .peer
             .receipt
             .lock()
-            .map_err(|_| anyhow::anyhow!("peer receipt lock poisoned"))?,
+            .map_err(|_| std::io::Error::other("peer receipt lock poisoned"))?,
         dirty
     );
     assert_eq!(fixture.store.recovery_anchor().await?, cut);

@@ -2,18 +2,21 @@
 
 use super::test_support::*;
 use super::*;
-use anyhow::Result;
 use pretty_assertions::assert_eq;
 use std::sync::atomic::AtomicBool;
 
+type TestError = Box<dyn std::error::Error + Send + Sync>;
+type TestResult<T> = std::result::Result<T, TestError>;
+
 #[tokio::test]
-async fn fenced_retention_keeps_duplicate_keys_but_cannot_mint_a_new_ticket() -> Result<()> {
+async fn fenced_retention_keeps_duplicate_keys_but_cannot_mint_a_new_ticket() -> TestResult<()> {
     let fixture = Fixture::new().await;
     *fixture
         .checkpoint
         .mode
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint mode lock poisoned"))? = CheckpointMode::Refuse;
+        .map_err(|_| std::io::Error::other("checkpoint mode lock poisoned"))? =
+        CheckpointMode::Refuse;
     let sender = fixture.sender();
     assert!(matches!(
         sender.retain_before_send(request()).await,
@@ -25,7 +28,7 @@ async fn fenced_retention_keeps_duplicate_keys_but_cannot_mint_a_new_ticket() ->
         .checkpoint
         .seen
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint record lock poisoned"))?
+        .map_err(|_| std::io::Error::other("checkpoint record lock poisoned"))?
         .len();
 
     let original_request = request();
@@ -36,7 +39,7 @@ async fn fenced_retention_keeps_duplicate_keys_but_cannot_mint_a_new_ticket() ->
     distinct["message_id"] = serde_json::json!("another-objective-message");
     distinct["sequence"] = serde_json::json!(8);
     distinct["body"]["run_id"] = serde_json::json!("another-objective-run");
-    let decode = |value: &serde_json::Value| -> Result<ObjectiveSenderRequest> {
+    let decode = |value: &serde_json::Value| -> TestResult<ObjectiveSenderRequest> {
         Ok(ObjectiveSenderRequest::from_original(
             serde_json::to_string(value)?,
             original_request.origin().clone(),
@@ -92,7 +95,7 @@ async fn fenced_retention_keeps_duplicate_keys_but_cannot_mint_a_new_ticket() ->
             .checkpoint
             .seen
             .lock()
-            .map_err(|_| anyhow::anyhow!("checkpoint record lock poisoned"))?
+            .map_err(|_| std::io::Error::other("checkpoint record lock poisoned"))?
             .len(),
         calls
     );
@@ -100,7 +103,7 @@ async fn fenced_retention_keeps_duplicate_keys_but_cannot_mint_a_new_ticket() ->
 }
 
 #[tokio::test]
-async fn fenced_observation_retry_reacknowledges_only_exact_retained_bytes() -> Result<()> {
+async fn fenced_observation_retry_reacknowledges_only_exact_retained_bytes() -> TestResult<()> {
     let fixture = Fixture::new().await;
     let sender = fixture.sender();
     let ticket = sender.retain_before_send(request()).await?;
@@ -113,7 +116,8 @@ async fn fenced_observation_retry_reacknowledges_only_exact_retained_bytes() -> 
         .checkpoint
         .mode
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint mode lock poisoned"))? = CheckpointMode::Refuse;
+        .map_err(|_| std::io::Error::other("checkpoint mode lock poisoned"))? =
+        CheckpointMode::Refuse;
     assert!(matches!(
         sender.retain_observation(&ticket, &observed).await,
         Err(ObjectiveSenderError::AcknowledgementUnknown)
@@ -124,12 +128,13 @@ async fn fenced_observation_retry_reacknowledges_only_exact_retained_bytes() -> 
         .checkpoint
         .mode
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint mode lock poisoned"))? = CheckpointMode::Accept;
+        .map_err(|_| std::io::Error::other("checkpoint mode lock poisoned"))? =
+        CheckpointMode::Accept;
     let before_retry = fixture
         .checkpoint
         .seen
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint record lock poisoned"))?
+        .map_err(|_| std::io::Error::other("checkpoint record lock poisoned"))?
         .len();
 
     assert!(matches!(
@@ -145,7 +150,7 @@ async fn fenced_observation_retry_reacknowledges_only_exact_retained_bytes() -> 
             .checkpoint
             .seen
             .lock()
-            .map_err(|_| anyhow::anyhow!("checkpoint record lock poisoned"))?
+            .map_err(|_| std::io::Error::other("checkpoint record lock poisoned"))?
             .len(),
         before_retry
     );
@@ -179,7 +184,7 @@ async fn fenced_observation_retry_reacknowledges_only_exact_retained_bytes() -> 
             .checkpoint
             .seen
             .lock()
-            .map_err(|_| anyhow::anyhow!("checkpoint record lock poisoned"))?
+            .map_err(|_| std::io::Error::other("checkpoint record lock poisoned"))?
             .len(),
         before_retry + 1
     );
@@ -200,7 +205,7 @@ async fn fenced_observation_retry_reacknowledges_only_exact_retained_bytes() -> 
 }
 
 #[tokio::test]
-async fn fenced_local_cancellation_reack_preserves_rows_and_never_rearms() -> Result<()> {
+async fn fenced_local_cancellation_reack_preserves_rows_and_never_rearms() -> TestResult<()> {
     let fixture = Fixture::new().await;
     let sender = fixture.sender();
     let ticket = sender.retain_before_send(request()).await?;
@@ -208,7 +213,8 @@ async fn fenced_local_cancellation_reack_preserves_rows_and_never_rearms() -> Re
         .checkpoint
         .mode
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint mode lock poisoned"))? = CheckpointMode::Refuse;
+        .map_err(|_| std::io::Error::other("checkpoint mode lock poisoned"))? =
+        CheckpointMode::Refuse;
     assert!(matches!(
         sender.retain_local_cancellation(&ticket).await,
         Err(ObjectiveSenderError::AcknowledgementUnknown)
@@ -218,13 +224,14 @@ async fn fenced_local_cancellation_reack_preserves_rows_and_never_rearms() -> Re
         .checkpoint
         .seen
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint record lock poisoned"))?
+        .map_err(|_| std::io::Error::other("checkpoint record lock poisoned"))?
         .len();
     *fixture
         .checkpoint
         .mode
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint mode lock poisoned"))? = CheckpointMode::Accept;
+        .map_err(|_| std::io::Error::other("checkpoint mode lock poisoned"))? =
+        CheckpointMode::Accept;
     sender.retain_local_cancellation(&ticket).await?;
     assert!(fixture.writer.checkpoint_fenced());
     assert_eq!(fixture.store.recovery_anchor().await?, retained);
@@ -233,7 +240,7 @@ async fn fenced_local_cancellation_reack_preserves_rows_and_never_rearms() -> Re
             .checkpoint
             .seen
             .lock()
-            .map_err(|_| anyhow::anyhow!("checkpoint record lock poisoned"))?
+            .map_err(|_| std::io::Error::other("checkpoint record lock poisoned"))?
             .len(),
         calls + 1
     );
@@ -274,7 +281,7 @@ impl ObjectiveSenderCheckpoint for PublicationOnlyCheckpoint {
 }
 
 #[tokio::test]
-async fn fenced_retry_never_calls_a_publication_only_checkpoint() -> Result<()> {
+async fn fenced_retry_never_calls_a_publication_only_checkpoint() -> TestResult<()> {
     let fixture = Fixture::new().await;
     let sender = fixture.sender();
     let ticket = sender.retain_before_send(request()).await?;
@@ -287,7 +294,8 @@ async fn fenced_retry_never_calls_a_publication_only_checkpoint() -> Result<()> 
         .checkpoint
         .mode
         .lock()
-        .map_err(|_| anyhow::anyhow!("checkpoint mode lock poisoned"))? = CheckpointMode::Refuse;
+        .map_err(|_| std::io::Error::other("checkpoint mode lock poisoned"))? =
+        CheckpointMode::Refuse;
     assert!(matches!(
         sender.retain_observation(&ticket, &observed).await,
         Err(ObjectiveSenderError::AcknowledgementUnknown)
@@ -304,7 +312,7 @@ async fn fenced_retry_never_calls_a_publication_only_checkpoint() -> Result<()> 
     ));
     assert!(!publication.called.load(Ordering::SeqCst));
     assert_eq!(fixture.store.recovery_anchor().await?, cut);
-    assert_eq!(retry.snapshot(&ticket).await?.observations, vec![observed]);
+    assert!(retry.snapshot(&ticket).await?.observations == vec![observed]);
     assert!(fixture.writer.checkpoint_fenced());
     assert!(!fixture.store.commit_gate.commit_allowed());
     assert!(matches!(
