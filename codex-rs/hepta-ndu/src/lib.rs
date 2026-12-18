@@ -9,6 +9,7 @@
 
 #![forbid(unsafe_code)]
 
+mod candidate_quarantine;
 mod coefficient_profile;
 mod conditional_moments;
 mod covariance;
@@ -16,6 +17,7 @@ mod covariance_profile;
 mod error;
 mod evaluation_digest;
 mod evaluator;
+mod evidence_v2;
 mod feature_evidence;
 mod feedback_generation;
 mod feedback_generation_protocol;
@@ -266,3 +268,17 @@ pub use operational_metrics::validate_backup_policy_v1;
 pub use operational_metrics::validate_restore_drill_receipt_v1;
 pub use operational_metrics::validate_restore_drill_receipt_v2;
 pub use protocol::solve_preference_target_with_context_v1;
+
+pub use candidate_quarantine::CandidateQuarantineReasonV1;
+pub use candidate_quarantine::NduEvaluationReceiptV3;
+pub use candidate_quarantine::QuarantinedCandidateV1;
+pub use candidate_quarantine::evaluate_candidates_with_quarantine;
+pub use evidence_v2::NduEvidenceV2Error;
+pub use evidence_v2::NduIterationReceiptV2;
+pub use evidence_v2::ZQ24ConversionReceiptV2;
+pub use evidence_v2::bind_solver_iteration_receipt_v2;
+pub use evidence_v2::convert_z_to_original_q24_v2;
+pub use evidence_v2::migrate_iteration_receipt_v1;
+pub use evidence_v2::migrate_z_q24_receipt_v1;
+pub use evidence_v2::validate_iteration_receipt_v1;
+pub use evidence_v2::validate_z_q24_receipt_v1;
