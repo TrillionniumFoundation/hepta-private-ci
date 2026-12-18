@@ -44,9 +44,83 @@ fn freeze(
 }
 
 fn append_observation(fixture: &mut RelationFixture, suffix: &str) -> Claims {
+    // The original owner permits only one Outcome lineage root per episode.
+    // Each additional root therefore has its own authenticated Decision.
+    let mut original = decision();
+    original.record_id = id(&format!("decision-{suffix}"));
+    original.episode_id = id(&format!("episode-{suffix}"));
+    let decision_evidence = sign(
+        fixture.learning.verifier(),
+        "generator",
+        LearningEvidenceRoleV1::Generator,
+        &must(decision_signing_payload_v2(&original)),
+    );
+    let before = must(fixture.learning.witness_frontier())
+        .anchor
+        .chain_digest;
+    let decision_append = must(fixture.learning.append_decision(
+        before,
+        original.clone(),
+        &decision_evidence,
+        50,
+    ));
+    let mut capture = fixture.capture.clone();
+    capture.native_use.native_request_id = format!("native-operation-{suffix}");
+    capture.native_use.physical_record_digest = digest(&format!("physical-{suffix}")).to_string();
+    capture.native_use.native_request_digest = digest(&format!("request-{suffix}")).to_string();
+    capture.native_use.native_dispatch_digest = digest(&format!("dispatch-{suffix}")).to_string();
+    // Preserve the original independent V1 fixture serializer's exact order,
+    // replacing the new run/Decision and its actual append digest.
+    let input = &capture.terminal_v1_bytes;
+    let domain = b"hepta.agentd.native-terminal-capture.v1\0";
+    assert_eq!(&input[..domain.len()], domain);
+    let mut bytes = domain.to_vec();
+    let mut offset = domain.len();
+    for index in 0..12 {
+        let size = u64::from_be_bytes(must(input[offset..offset + 8].try_into())) as usize;
+        offset += 8;
+        let existing = &input[offset..offset + size];
+        let value = match index {
+            1 => original.episode_id.as_str().as_bytes(),
+            2 => capture.native_use.native_request_id.as_bytes(),
+            7 => original.record_id.as_str().as_bytes(),
+            _ => existing,
+        };
+        bytes.extend_from_slice(&(value.len() as u64).to_be_bytes());
+        bytes.extend_from_slice(value);
+        offset += size;
+    }
+    for index in 0..14 {
+        let value = match index {
+            8 => decision_append.event_digest.as_array(),
+            9 => original.support_digest.as_array(),
+            10 => original.run_snapshot_digest.as_array(),
+            _ => &input[offset..offset + 32],
+        };
+        bytes.extend_from_slice(value);
+        offset += 32;
+    }
+    bytes.extend_from_slice(&input[offset..]);
+    capture.terminal_v1_bytes = bytes;
+    let native = &capture.native_use;
+    capture.native_use.selector_binding_digest = must(
+        codex_hepta_cognitive_types::native_retrieval_selector_binding_digest_v1(
+            &native.native_request_id,
+            native.dispatch_revision,
+            &native.native_request_digest,
+            &native.native_dispatch_digest,
+            &native.owner_context_digest,
+            &capture.retrieval.selector,
+        ),
+    )
+    .to_string();
+    let mut capture_bytes = CAPTURE_DOMAIN.to_vec();
+    capture_bytes.extend_from_slice(&must(serde_json::to_vec(&capture)));
     let mut observation = fixture.claims.outcome.clone();
     observation.record_id = id(&format!("outcome-record-{suffix}"));
     observation.outcome_id = id(&format!("outcome-{suffix}"));
+    observation.episode_id = original.episode_id;
+    observation.support_digest = Digest32::of_bytes(&capture_bytes);
     observation.watermark.correction_predecessor = None;
     let payload = outcome_signing_payload_v2(&observation);
     let evidence = sign(
@@ -60,20 +134,18 @@ fn append_observation(fixture: &mut RelationFixture, suffix: &str) -> Claims {
         "observer",
         LearningEvidenceRoleV1::Observer,
         &relation_payload(
-            Digest32::of_bytes(&fixture.claims.capture),
+            Digest32::of_bytes(&capture_bytes),
             Digest32::of_bytes(&payload),
         ),
     );
-    let predecessor = must(fixture.learning.witness_frontier())
-        .anchor
-        .chain_digest;
+    let predecessor = decision_append.chain_digest;
     must(
         fixture
             .learning
             .append_outcome(predecessor, observation.clone(), &evidence, 50),
     );
     Claims {
-        capture: fixture.claims.capture.clone(),
+        capture: capture_bytes,
         outcome_predecessor: predecessor,
         outcome: observation,
         outcome_evidence: evidence,
@@ -148,7 +220,7 @@ fn original_v3_and_signed_evaluator_payload_survive_lineage_and_complete_reopen(
 }
 
 #[test]
-fn every_included_outcome_is_required_once_and_one_decision_can_have_two_outcomes() {
+fn every_included_decision_and_outcome_is_required_once() {
     let mut fixture = RelationFixture::new(true, OutcomeTerminalityV1::Terminal, |_| {});
     let second = append_observation(&mut fixture, "second");
     let (plan, evaluator) = signed_plan(&fixture.learning);
@@ -191,7 +263,7 @@ fn every_included_outcome_is_required_once_and_one_decision_can_have_two_outcome
     ));
     assert_eq!(receipt.dataset(), &original);
     assert_eq!(receipt.source_footprint().len(), 2);
-    assert_eq!(
+    assert_ne!(
         receipt.source_footprint()[0].decision,
         receipt.source_footprint()[1].decision
     );
@@ -206,7 +278,7 @@ fn every_included_outcome_is_required_once_and_one_decision_can_have_two_outcome
         &[fixture.claims.request(), second.request()],
         50,
     ));
-    assert_eq!(current.dataset_records().len(), 3);
+    assert_eq!(current.dataset_records().len(), 4);
     assert_eq!(fixture.bytes(), bytes);
 }
 
@@ -617,6 +689,34 @@ fn an_unacknowledged_original_outcome_never_becomes_a_dataset_by_reading() {
     fixture.claims.outcome_predecessor = predecessor;
     let (plan, evaluator) = signed_plan(&fixture.learning);
     let bytes = fixture.bytes();
+    assert!(matches!(
+        fixture.learning.freeze_retrieval_dataset_lineage_v1(
+            &fixture.retrieval,
+            plan,
+            &evaluator,
+            &[fixture.claims.request()],
+            50,
+        ),
+        Err(ProductionLedgerError::Durable(DurableLedgerError::Poisoned))
+    ));
+    assert_eq!(fixture.bytes(), bytes);
+    // Recover only the independently witnessed prefix, without any append.
+    // The fresh witness is no longer poisoned but remains one record behind.
+    let LedgerWriter {
+        backend,
+        witness,
+        trust,
+    } = fixture.learning;
+    drop(witness);
+    fixture.learning = LedgerWriter {
+        backend,
+        witness: must(LedgerWitnessStore::recover(
+            must(File::open(fixture.learning_files.root.join("witness"))),
+            binding(),
+        )),
+        trust,
+    };
+    let (plan, evaluator) = signed_plan(&fixture.learning);
     assert!(matches!(
         fixture.learning.freeze_retrieval_dataset_lineage_v1(
             &fixture.retrieval,
