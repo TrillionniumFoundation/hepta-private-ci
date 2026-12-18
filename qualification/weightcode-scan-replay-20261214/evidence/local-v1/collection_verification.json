@@ -1,0 +1,93 @@
+{
+  "schema": "weightcode-scan-collection-verification-v1",
+  "artifact_hashes_verified": 31,
+  "payload_binding_verified": true,
+  "executed_source_binding_verified": true,
+  "model_forward_executed_by_verifier": false,
+  "program_executed_by_verifier": false,
+  "verifier_numpy": "2.3.5",
+  "independent_identity": {
+    "base_canonical_sha256": "9cee872c639d5d419cf759c9cff80ec86462b5533fdb64252220efd0a93126bc",
+    "child_canonical_sha256": "6c9bc3bdaf347dfb6c868a71f17506bea58ab51f82707f236692604dc34198a0",
+    "changed_scalar_count": 257,
+    "weight_count": 803975,
+    "test_canonical_sha256": "32f4aea890601a2193db6b704c3475fe3408812b391f79a455f1e9a15d6c393a"
+  },
+  "independent_counts": {
+    "new": {
+      "n": 2568,
+      "base_correct": 0,
+      "child_correct": 2563,
+      "fixed": 2563,
+      "broken": 0
+    },
+    "old": {
+      "n": 1000,
+      "base_correct": 996,
+      "child_correct": 996,
+      "fixed": 0,
+      "broken": 0
+    }
+  },
+  "strict_checks": {
+    "base_canonical_sha256": true,
+    "child_canonical_sha256": true,
+    "changed_scalar_count": true,
+    "weight_count": true,
+    "test_canonical_sha256": true,
+    "new_n": true,
+    "new_base_correct": true,
+    "new_child_correct": true,
+    "old_n": true,
+    "old_base_correct": true,
+    "old_child_correct": true
+  },
+  "strict_replication_passed": true,
+  "ablations": {
+    "embedding_only": {
+      "state": "completed",
+      "verified_as_completed": true,
+      "counts": {
+        "new": {
+          "n": 2568,
+          "base_correct": 0,
+          "child_correct": 0,
+          "fixed": 0,
+          "broken": 0
+        },
+        "old": {
+          "n": 1000,
+          "base_correct": 996,
+          "child_correct": 996,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "changed_scalar_count": 128,
+      "canonical_sha256": "9ebb60fa5b49822018bf173fec8fecfe1db2d9c83e62fc3ef27862230fae371d"
+    },
+    "output_only": {
+      "state": "completed",
+      "verified_as_completed": true,
+      "counts": {
+        "new": {
+          "n": 2568,
+          "base_correct": 0,
+          "child_correct": 683,
+          "fixed": 683,
+          "broken": 0
+        },
+        "old": {
+          "n": 1000,
+          "base_correct": 996,
+          "child_correct": 996,
+          "fixed": 0,
+          "broken": 0
+        }
+      },
+      "changed_scalar_count": 129,
+      "canonical_sha256": "55dd4bf7854be5438f932a1b58db9e67f40e94a60a9bd5af9c9189cd4dd70b04"
+    }
+  },
+  "container_hashes_and_canonical_parameter_hashes_distinguished": true
+}
