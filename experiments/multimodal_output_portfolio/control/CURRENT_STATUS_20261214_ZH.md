@@ -1,5 +1,15 @@
 # 递归 NDU、多输出生成与实际执行：当前状态
 
+## 2026-12-18：Natural36 全部原件已核验，原数组指标复算通过
+
+本节更新 Natural36 当前回收状态，下方带时间的历史记录保留。固定研究快照 `1623d7d57460810f42101669b00e70ed435f0f16` 已有完整 11 件、5,469,231 B 原件；逐 Git blob、原 manifest 的 bytes/SHA256、四个 NPZ 的 CRC 与 `allow_pickle=False` 全数组读取均通过。`outputs.npz` 完整 2,945,275 B。旧“仅 5 件／outputs 只有前缀”对该快照已过时；原下载/上传失败没有被删除或改写。
+
+[只读数组复核](real_backbone/muni_natural_features/posthoc_review_20261218/README_ZH.md)与[紧凑原始身份/结果 JSON](real_backbone/muni_natural_features/posthoc_review_20261218/REVIEW.json)已按实际 science admission 绑定原 `run_quality` 与指标源。615 个 outputs 数组完整读取，其中 41 个生成/基线数组作为输入、574 个派生指标重算；138 个 paired 数组及原 JSON 汇总重算通过。1,264 项比较最大绝对误差 9.992007221626409e−16。没有模型 forward、RNG、训练、H 访问或新科学样本。
+
+原质量结论保持有限：matched 的 7→25 步 raw cosine 平均增益仅 mean 约 0.000106585 / sampled 约 0.000083978，第三噪声两者均下降；R@1 均为 1。7 步 MSE 高于标准化零基线，25 步低于该基线。1/7/25 各自从同一初噪声积分到 u=1，12 组的首次更新状态已不同，不能视为一条轨迹前缀或直接用作在线 STOP action values。shared-prefix 所需的持久 cursor、明确 terminal rule、真实费用和同状态条件值接口见复核文档，未启动新模型作业。
+
+本次闭合的是 Natural36 原件回收和派生指标核查；旧 Colab 18-cell 原件、实际四模态生成、critic/learner 改进和完整生产接线仍按各自证据推进。
+
 ## 2026-12-17 22:50 纽约：联合接口、真实自然特征实验与条件改进理论
 
 本节是本次最新状态；下方按时间保留的历史段落不回写。最新实际结论：encoder 初始化受控多模态 forward、以递归 NDU 优化动作／停止／预算，是一个可严格定义的研究与实现方向；当前仓库已经有可运行的算术、受限控制与真实图像特征链，但尚未得到四模态端到端训练的质量优势、共享神经参数全局最优或全部生产接线完成的证据。所有负结果和未知执行状态继续保留。
