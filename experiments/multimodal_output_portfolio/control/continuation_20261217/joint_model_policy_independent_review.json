@@ -1,0 +1,72 @@
+{
+  "schema": "ndu-joint-model-policy-independent-runtime-review-v1",
+  "status": "static_review_no_mathematical_blocker_found",
+  "subject": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/JOINT_MODEL_POLICY_IMPROVEMENT_ZH.md",
+    "git_blob": "6925356adbc596d4a3f064b65b810f79d42e5338",
+    "bytes": 14057,
+    "sha256": "b2f7040c66ddb4dd30af178a552d2a4f7e528f49f0799121feb19037a00fb565",
+    "lines": 190
+  },
+  "scope": {
+    "full_subject_read": true,
+    "all_equations_1_through_13_reviewed": true,
+    "referenced_documents_new_full_read": false,
+    "reference_scope": "No claim of re-reviewing all four referenced documents or proving their assumptions for current models.",
+    "AST": false,
+    "imports": false,
+    "numerical_execution": false,
+    "new_experiments": false,
+    "H_calls": 0,
+    "ref_changes": 0
+  },
+  "findings": [
+    {
+      "topic": "Common state and objective",
+      "conclusion": "The note explicitly requires a common information/history interpretation, old continuation defined also on new-law reachable states, fixed scorer/risk/cost units, a separately included initial law/cost layer, and common finite horizon via absorption. These are necessary limitations when encoder/decoder/kernel/masks change."
+    },
+    {
+      "topic": "Equation (1) operator scope",
+      "conclusion": "The theorem is about the explicitly selected sum_a pi E[Phi(...,v(S'))] operator. It is not silently a theorem for Phi(E[v]) or an arbitrary continuous BSDE. The last paragraph of section 2 correctly requires a valid monotone discretization including Z/noise before any BSDE embedding."
+    },
+    {
+      "topic": "Equations (2)-(4) residual and secants",
+      "conclusion": "Backward monotonicity proves pointwise improvement. D_k=m_k+E_1[c_k D_(k+1)|S_k] is exact; choosing c=0 at D=0 keeps the product identity. Products C_k are adapted to the full new trajectory filtration and nonnegative, so iterated conditional expectation gives the stated performance-difference identity. Strict improvement needs positive weighted visitation, not just a margin at an unreachable or flattened state."
+    },
+    {
+      "topic": "Equation (5) propagation",
+      "conclusion": "For deterministic uniform nonnegative L_j and epsilon_j, replacing C_k by product_j<k L_j gives the claimed worst-case degradation bound. This permits L>1; it does not assume the entropic or discounted nonexpansion of a different operator."
+    },
+    {
+      "topic": "Equations (6)-(8) drift/TV/new masks",
+      "conclusion": "Adding and subtracting the old-kernel action evaluation under the actual new policy gives the exact two-term decomposition. With TV=sup_A|P-Q|, a function span S yields expectation drift <=S delta; adding the direct Phi perturbation e is correct. A new action with undefined old kernel cannot use this decomposition. The lower-new-action minus upper-old-value interval gate remains valid without common action sets. Error terms already in those intervals are not charged twice."
+    },
+    {
+      "topic": "Equations (9)-(10) entropic case",
+      "conclusion": "For fixed eta>0 and common additive reward expressed in root units, positive linear kernels and effective conditional terminal partition yield the stated telescoping identity under the new joint law. Visible realized reward and information sufficiency are explicitly required. Hidden-past reward cannot be handled by dropping risk-weighted state/mass, as the note correctly states."
+    },
+    {
+      "topic": "Equations (11)-(12) sign, costs and loss",
+      "conclusion": "Partition is minimized; the old-policy margin subtracts generator/kernel drift. Negative reward magnifies W. From D_Z<=B and positive old Z, old CE minus new CE <=log(1+B/Z_old)/eta <=log(1+B/m0)/eta. The terminal quality error is correctly converted to partition units via expm1 rather than added as a raw CE error."
+    },
+    {
+      "topic": "Coupling and critic errors",
+      "conclusion": "The bound for an absolute critic partition error is E_1[exp(-eta r)]e. A same-coupling bound on reward plus old continuation implies multiplicative exp(+-eta e) action-partition bounds without absolute continuity. Both require the declared joint coupling and sufficient common state, not a latent-distance proxy."
+    },
+    {
+      "topic": "Exact counterexamples",
+      "conclusion": "For eta=log 2, old Z=3/4, old-kernel policy proposal Z=11/16, but actual new Z=5/(8 sqrt2)+3/8>3/4 follows from 25>18. The small-step derivative is exp(-1)-1<0 under old kernel versus 3/e-1>0 under joint change; e<3 establishes the reversal analytically. No numerical evaluation or RNG was used."
+    },
+    {
+      "topic": "Fallback and finite-step claims",
+      "conclusion": "Returning only the old policy under a changed model does not make the residual zero. Full state interpretation/model/mask/terminal consistency or an explicit outside-domain error remains necessary. The smoothness lower bound with gradient error e and segment Hessian norm L is correct. The note does not claim shared85/147 closure, global neural optimization, current uniform certificates, or observed model benefits."
+    }
+  ],
+  "nonblocking_clarifications": [],
+  "limitations": [
+    "This is a conditional finite-candidate theorem, not evidence that present encoder information sufficiency or uniform law/critic bounds are established.",
+    "The complete effective terminal operator must be specified once, including actual decoder and fees, to avoid hidden double charging.",
+    "The exact new law is used throughout; old-law sampled gradients or pointwise confidence intervals do not automatically verify these uniform residual gates."
+  ],
+  "decision": "Static mathematical review passes within the explicit scope; no execution or deployment authorized by this review."
+}
