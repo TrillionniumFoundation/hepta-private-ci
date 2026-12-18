@@ -1,6 +1,8 @@
 // Shared build-script support. Validates input/artifact identity, not compiler
 // correctness or authenticity against a malicious owner of the whole build.
 
+include!("cargo_native_producer.rs");
+
 const HIA_LINK_FIELDS: &[&str] = &[
     "module",
     "target",
@@ -379,7 +381,11 @@ pub fn link_native(module: &str) {
         .unwrap_or_else(|| panic!("receipt newline"))
         .split('\n')
         .collect();
-    assert_eq!(lines[0], "codex.hia.static-link.v1");
+    let mode = hia_link_mode(
+        lines[0],
+        "codex.hia.static-link.v1",
+        "codex.hia.static-link.v2",
+    );
     assert_eq!(
         lines.len(),
         HIA_LINK_FIELDS.len() + 1,
@@ -399,7 +405,7 @@ pub fn link_native(module: &str) {
     let archive_name = format!("lib{symbol}.a");
     for (key, expected) in [
         ("module", module),
-        ("mode", "native-selfhost"),
+        ("mode", mode),
         ("target", "x86_64-unknown-linux-gnu"),
         ("symbol", &symbol),
         ("object", &object_name),
@@ -430,7 +436,7 @@ pub fn link_native(module: &str) {
     let report = std::str::from_utf8(&report).unwrap_or_else(|_| panic!("build JSON UTF8"));
     for (key, expected) in [
         ("status", "\"built\""),
-        ("build_mode", "\"native-selfhost\""),
+        ("build_mode", &format!("\"{mode}\"")),
         ("compiler_fixed_point", "true"),
     ] {
         assert_eq!(
@@ -451,6 +457,7 @@ pub fn link_native(module: &str) {
             "build/receipt disagreement"
         );
     }
+    hia_admit_producer(&root, &dir, report, mode, get("compiler_sha256"));
     for generation in ["B1", "B2", "B3"] {
         hia_checked(
             &dir.join("bootstrap")

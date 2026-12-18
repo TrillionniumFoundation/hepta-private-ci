@@ -130,5 +130,6 @@ def write_receipt(output, record, report_hash):
                                "policy_text_sha256", "adapter_object_sha256", "adapter_text_sha256",
                                "archive_sha256")},
     }
-    raw = "codex.hia.fd-static-link.v1\n" + "".join(f"{k}={values[k]}\n" for k in FIELDS)
+    version = "v2" if record["schema"] == "codex.hia.native-build.v2" else "v1"
+    raw = f"codex.hia.fd-static-link.{version}\n" + "".join(f"{k}={values[k]}\n" for k in FIELDS)
     (output / "fd_transfer.link").write_text(raw, encoding="ascii")

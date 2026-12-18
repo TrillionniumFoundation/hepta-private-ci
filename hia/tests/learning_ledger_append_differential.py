@@ -14,6 +14,8 @@ import time
 import sys
 import traceback
 
+from native_producer_admission import admit as admit_source_producer, native_mode
+
 sys.dont_write_bytecode = True
 
 
@@ -197,8 +199,11 @@ def main():
         report['original_input'] = support.record(input_path)
         built, build_identity = support.read_json(binding['native_build']['build']['path'],
                                                   binding['native_build']['build']['sha256'])
+        if native_mode(built):
+            for path in admit_source_producer(Path(binding['native_build']['build']['path']).parent, built):
+                before.append(support.record(path))
         support.require(build_identity == binding['native_build']['build']
-                        and built['status'] == 'built' and built['build_mode'] == 'native-selfhost'
+                        and built['status'] == 'built'
                         and built['modules']['learning_ledger_append'] == binding['native_build']['module'],
                         'actual complete build and append module record')
         support.require(binding['original_compilation']['returncode'] == 0 and

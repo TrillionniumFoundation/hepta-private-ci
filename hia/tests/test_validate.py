@@ -591,8 +591,19 @@ class NduValidationTests(unittest.TestCase):
                      "--ndu-original-workspace", str(original)]
         with patch.object(sys, "argv", arguments), patch.object(validate, "validate", return_value=0) as gate:
             self.assertEqual(validate.main(), 0)
-        self.assertEqual(gate.call_args.args[-2:], (None, original.resolve()))
+        self.assertIsNone(gate.call_args.kwargs["original_workspace"])
+        self.assertEqual(gate.call_args.kwargs["ndu_original_workspace"], original.resolve())
+        self.assertIsNone(gate.call_args.kwargs["native_source_producer"])
         self.assertEqual(gate.call_args.args[:2], (self.repo.resolve(), output.resolve()))
+        producer = self.root / "native-source-selection.json"
+        producer.write_text("{}\n")
+        producer_arguments = arguments.copy()
+        producer_arguments[producer_arguments.index("--output") + 1] = str(self.root / "producer-output")
+        producer_arguments.extend(["--native-source-producer", str(producer)])
+        with patch.object(sys, "argv", producer_arguments), patch.object(validate, "validate", return_value=0) as gate:
+            self.assertEqual(validate.main(), 0)
+        self.assertEqual(gate.call_args.kwargs["ndu_original_workspace"], original.resolve())
+        self.assertEqual(gate.call_args.kwargs["native_source_producer"], producer.resolve())
         for index, (option, value) in enumerate((
             ("--ndu-original-workspace", self.repo),
             ("--ndu-original-workspace", self.repo / "codex-rs"),

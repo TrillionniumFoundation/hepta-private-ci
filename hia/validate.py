@@ -473,7 +473,7 @@ def write_nextest_configuration(repo, config, store):
 
 
 def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=None,
-             ndu_original_workspace=None):
+             ndu_original_workspace=None, native_source_producer=None):
     run = Run(output)
     if targets:
         run.summary["cargo_targets"] = {key: str(value) for key, value in targets.items()}
@@ -531,8 +531,12 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         if rust["status"] == "passed":
             base["RUSTC"] = rust["result"]["path"]
         native = output / "native"
-        build = run.stage("native-build", [sys.executable, repo / "hia/build.py", "--hepta-root",
-                          hepta, "--output", native], cwd=repo, env=base, depends=(source, compiler))
+        build_command = [sys.executable, repo / "hia/build.py", "--hepta-root", hepta, "--output", native]
+        if native_source_producer is not None:
+            build_command.extend(["--native-source-producer", native_source_producer])
+            run.summary["native_source_selection"] = {
+                "path": str(native_source_producer), "sha256": sha(native_source_producer)}
+        build = run.stage("native-build", build_command, cwd=repo, env=base, depends=(source, compiler))
         native_env = {**base, "CODEX_HIA_NATIVE_LIB_DIR": str(native)}
         run.summary["environment"] = {key: native_env.get(key) for key in
             ("HIA_SOURCE", "HEPTA_SOURCE", "CODEX_HIA_NATIVE_LIB_DIR", "RUSTC", "TMPDIR")}
@@ -698,6 +702,8 @@ def main():
                         help="print immutable Git oracle inputs for explicit setup; never fetch")
     parser.add_argument("--hepta-root", type=Path, default=os.environ.get("HIA_SOURCE"))
     parser.add_argument("--rustc", type=Path, help="actual rustc binary; default: rustup which rustc")
+    parser.add_argument("--native-source-producer", type=Path,
+                        help="explicit pinned native producer selection; forwarded without fallback")
     parser.add_argument("--default-target-dir", type=Path, help="external reusable default Cargo cache")
     parser.add_argument("--native-target-dir", type=Path, help="separate external native Cargo cache")
     parser.add_argument("--operations-original-workspace", type=Path,
@@ -737,7 +743,10 @@ def main():
         output.mkdir(parents=True, exist_ok=False)
     except FileExistsError:
         parser.error("--output already exists; preserve prior attempts and choose a new directory")
-    return validate(repo, output, hepta, args.rustc, targets, original, ndu_original)
+    producer = args.native_source_producer.resolve(strict=True) if args.native_source_producer else None
+    return validate(repo, output, hepta, args.rustc, targets=targets,
+                    original_workspace=original, ndu_original_workspace=ndu_original,
+                    native_source_producer=producer)
 
 
 if __name__ == "__main__":

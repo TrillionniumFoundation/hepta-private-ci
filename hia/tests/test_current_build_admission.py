@@ -89,6 +89,25 @@ def main():
                    lambda raw: raw.replace(b"mode=native-selfhost", b"mode=seed-only"))
             damage("changed-unified-machine-object", artifacts / "unified_diff.o",
                    lambda raw: bytes([raw[0] ^ 1]) + raw[1:], unified)
+            if original["schema"] == "codex.hia.native-build.v2":
+                for name in ("producer.elf", "execution.elf", "manifest.json", "cold.json",
+                             "selection.json", "sources.hiapack", "result.hiapack", "producer-receipt.json"):
+                    damage("changed-native-producer-" + name, artifacts / "native-producer" / name,
+                           lambda raw: raw + b"\n")
+                producer_path = artifacts / "native-producer/producer-receipt.json"
+                for key, value in (("budget_cpu_seconds", 11), ("seals", 0), ("returncode", 18)):
+                    producer_raw = producer_path.read_bytes()
+                    build_raw = (artifacts / "build.json").read_bytes()
+                    try:
+                        data = json.loads(producer_raw); data[key] = value
+                        producer_path.write_text(json.dumps(data, indent=2) + "\n")
+                        build = json.loads(build_raw)
+                        build["native_producer_receipt_sha256"] = hashlib.sha256(producer_path.read_bytes()).hexdigest()
+                        (artifacts / "build.json").write_text(json.dumps(build, indent=2) + "\n")
+                        check("rehashed-producer-" + key, network, False)
+                    finally:
+                        producer_path.write_bytes(producer_raw)
+                        (artifacts / "build.json").write_bytes(build_raw)
             report["bootstrap_sha256"] = original["compiler_sha256"]
             report["build_report_sha256"] = hashlib.sha256(
                 (args.artifacts / "build.json").read_bytes()).hexdigest()

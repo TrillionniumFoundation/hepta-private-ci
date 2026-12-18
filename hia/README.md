@@ -33,6 +33,66 @@ silently use a different compiler or substitute a Rust implementation for a
 failed native reply. Rust consumers retain host I/O, allocation and the remaining
 product responsibilities during migration.
 
+## Explicit native source producer
+
+The build driver also accepts `--native-source-producer /absolute/selection.json`.
+This option is mutually exclusive with `--seed-only` and fails on any selection,
+cold-qualification, process, resource, framing or artifact mismatch. It does not
+retry compilation with the ordinary loader.
+
+The selection has exactly these fields; each SHA256 pins the bytes at its absolute
+path before execution:
+
+```json
+{
+  "schema": "codex.hia.native-source-selection.v1",
+  "producer": {"path": "/absolute/hia-source-build", "sha256": "<64 lowercase hex>"},
+  "manifest": {"path": "/absolute/producer-build.json", "sha256": "<64 lowercase hex>"},
+  "cold_report": {"path": "/absolute/cold.json", "sha256": "<64 lowercase hex>"}
+}
+```
+
+Use the official pinned Hepta `tools/build_hia_source_build.py` output and its
+matching successful `tools/replay_hia_selfhost_cold.py` report. The repository
+still rebuilds real B1/B2/B3, requires the locked fixed point, and checks the
+producer's complete official source manifest against that cold qualification.
+Core checking and the exact `selfhost_elf` header projection happen before the
+native source CLI compiles the selected components. A closed HIAREL01 batch
+contains every locked module and platform policy; every returned source and
+object is checked. Missing or partial output cannot produce link receipts.
+
+This mode writes `codex.hia.native-build.v2`, a distinct
+`native-selfhost-source-bundle-v1` mode and v2 pure/FD link records. The native
+execution receipt binds the captured selection, official ELF and manifest, cold
+report, complete input/output packages, executable actually run, and current
+producer/budget/Cargo helper sources. Cargo checks these identities in addition
+to its existing lock, B1/B2/B3, source, symbol, machine-text and archive checks.
+The default mode keeps its v1 representation; both modes bind the shared Cargo
+admission dependency.
+
+The original disposable-compiler limits remain effective: CPU 10 seconds,
+address space 256 MiB, stack 8 MiB, regular-file writes 16 MiB, 32 descriptors,
+zero core size, non-dumpable process, and 20 seconds wall time. The native batch
+gets one such budget for the entire batch, a stricter aggregate limit than
+starting a fresh budget per module. Per-member source/output and compiler
+workspace remain 1 MiB. A fixed Linux x86-64 assembly entry adapter sets and
+reads back the limits after exec, then transfers control to the original entry.
+Its constants follow the pinned native observer; a pre-exec dumpability setting
+alone would not survive an ordinary exec. The driver accepts only the qualified
+producer's closed static ELF layout, retains its original bytes, records the
+changed execution image separately, and runs sealed captured bytes with an
+empty PATH. This adapter is a **transitional host boundary**, not an HIA module.
+
+Remaining boundaries and the next concrete code work are:
+
+| Boundary still in use | Next implementation and acceptance condition |
+| --- | --- |
+| Python config capture, source framing and ELF entry wrapping; GNU as/objcopy for the fixed startup adapter | Add a bounded HIA entry packer with the same post-exec limit checks; compare the complete executable and retained-stack entry behavior against the current adapter. |
+| GNU objcopy for ELF symbol naming and scalar empty-relocation normalization | Add a closed HIA ELF naming transform for the admitted pure and FD policy profiles; preserve every text byte and reject new imports, symbols or nonempty relocations. |
+| GNU ar/as/ld for archives, the FD syscall adapter and shared ABI fixtures | Add deterministic HIA archive emission for the existing one-member pure and ordered two-member FD profiles, including the symbol index; retain exact member and link-result comparisons. General native linking remains separately qualified work. |
+| Python JSON receipts, source/cold custody and Cargo admission parsing | Emit and verify one bounded, canonical HIA receipt format with the same source/object/archive bindings and mutation refusals; keep actual process supervision and durable publication explicitly owned until separately migrated. |
+| CPython B0 and official cold replay; Rust Agentd runtime I/O | These remain real dependencies. Producer success does not establish a Python-free cold installer or an HIA-owned Agentd event loop, clock, readiness, UDS listener or durable database. |
+
 ## Validation and migration
 
 Use the current compiler and current consumer tests to qualify a new tree. The

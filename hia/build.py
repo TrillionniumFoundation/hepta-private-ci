@@ -171,7 +171,7 @@ def write_link_receipt(output, name, row, record, report_hash):
     abi = row["codex_link_abi"]
     fields = {
         "module": name, "target": record["toolchain"]["target"],
-        "mode": "native-selfhost", "revision": record["toolchain"]["revision"],
+        "mode": record["build_mode"], "revision": record["toolchain"]["revision"],
         "symbol": abi["symbol"], "object": abi["object"], "archive": abi["archive"],
         "archive_member": "hia.o", "source_sha256": row["source_sha256"],
         "toolchain_lock_sha256": record["toolchain_lock_sha256"],
@@ -181,7 +181,8 @@ def write_link_receipt(output, name, row, record, report_hash):
         "archive_sha256": abi["archive_sha256"],
         "compiler_sha256": record["compiler_sha256"], "build_report_sha256": report_hash,
     }
-    raw = "codex.hia.static-link.v1\n" + "".join(f"{key}={fields[key]}\n" for key in LINK_FIELDS)
+    version = "v2" if record["schema"] == "codex.hia.native-build.v2" else "v1"
+    raw = f"codex.hia.static-link.{version}\n" + "".join(f"{key}={fields[key]}\n" for key in LINK_FIELDS)
     (output / f"{name}.link").write_text(raw, encoding="ascii")
 
 
@@ -200,7 +201,10 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--hepta-root", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
-    parser.add_argument("--seed-only", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--seed-only", action="store_true")
+    mode.add_argument("--native-source-producer", type=Path,
+                      help="explicit pinned producer/manifest/cold selection JSON; never falls back")
     args = parser.parse_args()
     lock_path = ROOT / "toolchain.json"
     lock_bytes = lock_path.read_bytes()
@@ -208,6 +212,8 @@ def main():
     driver_bytes = driver_path.read_bytes()
     helper_path = ROOT / "cargo_build.rs"
     helper_bytes = helper_path.read_bytes()
+    producer_helper_path = ROOT / "cargo_native_producer.rs"
+    producer_helper_bytes = producer_helper_path.read_bytes()
     lock = json.loads(lock_bytes)
     platform_inputs = fd_build.capture(ROOT, lock)
     expected_bootstrap = lock.get("bootstrap_sha256")
@@ -236,6 +242,7 @@ def main():
         "toolchain": lock, "toolchain_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
         "build_driver_sha256": hashlib.sha256(driver_bytes).hexdigest(),
         "cargo_helper_sha256": hashlib.sha256(helper_bytes).hexdigest(),
+        "producer_cargo_helper_sha256": hashlib.sha256(producer_helper_bytes).hexdigest(),
         "build_mode": "seed-only" if args.seed_only else "native-selfhost",
         "bootstrap_generations": [], "modules": {},
         "whole_codex_rewritten": False, "production_dispatch_migrated": False,
@@ -269,6 +276,23 @@ def main():
                 raise RuntimeError("native compiler differs from the locked bootstrap SHA256")
             record["compiler_qualification_scope"] = "three generation rebuild; component differential tests separate"
         source_inputs = dict(platform_inputs)
+        source_inputs[producer_helper_path] = producer_helper_bytes
+        component_compile = compile_stage
+        if args.native_source_producer:
+            import native_source_producer as producer
+
+            record.update(schema=producer.SCHEMA, build_mode=producer.MODE)
+            prepared = {}
+            for name in [*lock["modules"], *lock.get("platform_components", [])]:
+                path = ROOT / f"{name}.hepta"
+                source_inputs[path] = path.read_bytes()
+                checked = assemble_program(source_inputs[path])
+                entry_profile(lock, name, checked.as_dict())
+                prepared[name] = selfhost_object_source(source_inputs[path], checked.as_dict())
+            component_compile, receipt_sha, producer_inputs = producer.compile_components(
+                args.native_source_producer, compiler, prepared, output)
+            record["native_producer_receipt_sha256"] = receipt_sha
+            source_inputs.update(producer_inputs)
         for name in lock["modules"]:
             source_path = ROOT / f"{name}.hepta"
             source = source_path.read_bytes()
@@ -286,7 +310,7 @@ def main():
                 )
             else:
                 object_source = selfhost_object_source(source, checked.as_dict())
-                obj, receipt = compile_stage(output, name, compiler, object_source,
+                obj, receipt = component_compile(output, name, compiler, object_source,
                                              output_extension=".o")
                 row["compilation"] = receipt
                 row["object_inventory"] = (inspect_scalar_object(obj.read_bytes())
@@ -363,7 +387,7 @@ def main():
             source_inputs[source_path] = source
             checked = assemble_program(source)
             record["platform_components"][name] = fd_build.build(
-                ROOT, output, compiler, source, checked, compile_stage, inspect_selfhost_object,
+                ROOT, output, compiler, source, checked, component_compile, inspect_selfhost_object,
                 inspect_object_symbols, selfhost_object_source, text_section)
         if git(hepta, "rev-parse", "HEAD") != lock["revision"] or git(hepta, "status", "--porcelain"):
             raise RuntimeError("Hepta checkout changed during build")
