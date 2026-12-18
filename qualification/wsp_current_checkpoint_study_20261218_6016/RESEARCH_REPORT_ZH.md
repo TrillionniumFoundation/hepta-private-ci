@@ -10,6 +10,8 @@
 
 早先以 R 为几何参考的 Q147 候选，其连续目标严格上下界差约 4.06e-11，但四个根退化，逐根不劣 BP4 的价值门失败，因此仍保留原拒绝决定。这说明精确求解参数问题不能替代端到端验证。固定 B 又继承 BP4 历史训练成本，不能因本轮 target backward=0 就宣称替代全部训练。
 
+随后完成一次预冻结五端点新128世界比较：D在全部根与BP4精确相等，T一根改善、一根退化、平均略高于D；两者均继承17世界的max(P,R)根保留缺口。直接法没有取得新环境平均收益优势。D另有5个非根退化，不能称全状态安全。第8.7节保留完整结果、成本和4080曝光账本。
+
 Pocket4 Laya/ModernBERT、Fit53、HCSNQ001 是不同模型。研究用 Fit53 的改善不能写成当前交易模型已经改善。
 
 ## 二、Pocket4 实际模型和训练收益
@@ -74,6 +76,18 @@ ACT 表示采纳回答／升级处理，不是 BUY/SELL。末层输入 256 维�
 
 ACT 改善需要绑定真实结果的正确采纳、错误采纳和升级成本合同。若 ACT 改变未来采样或状态分布，必须重新求值，不能复用固定数据上的不变性。
 
+### 2.4 历史样本、父谱系与ACT64可行性
+
+从两个已冻结历史job取回62个OBSERVED行：11月2日19个、10月30日43个；其余140条为censored，未伪造为标签。62份输入、预测及outcome的哈希链、因果状态和300秒成熟条件通过；两历史qualification.state均为REJECTED。351份完整小文件逐SHA核验，8份部署源码和3个Laya Git blob匹配。
+
+62行与当前32个PRICE训练输入、ACT选定40行、完整ACT源394行的input/anchor/original-row交集均为0。ACT源的394行包含45个closed plan，确定性20对选择可重建，实际80步、160次呈现。116个更早源文件引用的hash保留，但未逐一重新读取它们全部内容。
+
+真正已训练父是76d6b1…，原记录17个唯一梯度行、19个scored行、16步；8e3ba4…是其ZERO_DELTA起点，并非另一份缺失训练父。父原dataset完整字节未取回，不能给出祖先行级零交集结论。当前job明确禁止复用旧probe用于晋升，历史标签仍不是新鲜holdout。
+
+实装ACT包含PRICE置信特征，改PRICE必须重算h256；ACT-only可固定表示。前64列rank-one可表达任意64维二分类对比，已推导最小修改凸问题、Farkas不可行性见证与椭球预算判据。原v2研究输出已使用p≥5/6门及|logit差|>10T的OOD弃权，始终无交易授权；理想实数ACT区间是T log5≤d≤10T，实际须复核FP64 softmax和阈值舍入。训练均衡比例与训练温度均不证明自然总体正确率校准。详见[ACT64直接编辑推导](POCKET4_ACT64_DIRECT_EDIT_ZH.md)。
+
+两条预选历史输入的父／相应历史child／当前child六次完整forward尚在准备，未将底座哈希或两logit缓存当作实测h256。
+
 ## 三、截至 12 月 18 日的主要公开成果
 
 这些是作者报告，不能与本轮实际复现混写。
@@ -83,6 +97,7 @@ ACT 改善需要绑定真实结果的正确采纳、错误采纳和升级成本�
 | [Sparks of WSP](https://rikiyat.github.io/blog/weight-space-programming/)，11-02 | 展示 GPT 阅读小网络、构造策略、局部修复语言模型 | 行为证据与权重阅读结合，不假定矩阵语义唯一 |
 | [WeightCode](https://arxiv.org/abs/2611.25476)，v2 11-26 | 可重建的参数程序及公开任务 | 逐字重建，部件和随机方向消融 |
 | [From Diagnosis to Repair](https://arxiv.org/abs/2612.14947)，12-09 | 缺陷定位和编辑行选择关键；受限简单算法有竞争力 | 加入相同参数范围的数值基线 |
+| [FWSP](https://arxiv.org/html/2611.34612v4)，v4 12-07 | 将代理规划与解析编译分开，讨论固定表示的线性输出空间界 | logit拟合残差不等于动作不可行；公开practice比较和有限保留指标不能扩大为独立普适保证 |
 | [Sim-to-real policy repair](https://arxiv.org/abs/2612.17806)，12-11 | 研究固定 rollout 预算下直接策略修复 | 同时计算反馈与求解成本 |
 | [WSP Needs a Standard Library](https://arxiv.org/abs/2612.22773)，12-14 | 静态代数和修改验证原语，222 次运行、20 任务 | Runtime 提供有明确合同的工具 |
 | [Can WSP Replace GRPO?](https://arxiv.org/abs/2612.25872)，12-16 | 5 模型×4任务；原答案可解析子集中 WSP 改善 1/20、GRPO 12/20；约束解码可匹配格式收益 | 区分格式恢复与内容提升，纳入不改权重的对照 |
@@ -317,11 +332,29 @@ worker 33.168531829998756 秒、监督 33.34904027099947 秒，额外 1 次精�
 
 本例原 READ 已战胜更早索引的合法 WAIT，故 Q_READ>Q_WAIT。仅改 B 不会改变这个固定次序，不能令 WAIT 成为最终动作；无需反复训练 B 来检验这一不可能方向。该结论还要求实际 continuation FP64 words 保持不变。新 B/Q 同时编辑一般不再是单个凸问题；真实 sigmoid 与点积舍入必须纳入误差界或用实际 Actor 验证。推导与原源码绑定见 [Belief49 直接编辑推导](BELIEF_B49_DIRECT_EDIT_ZH.md)。
 
-### 8.7 已曝光样本账本与下一次泛化比较
+### 8.7 已曝光样本账本与五端点新环境比较
 
 旧 fresh128 已经被读取分析，不再作为未见测试。已将此前 3,824 个物理签名与其 128 个完整签名逐项核对，得到无重复的 3,952 条排除账本；新文件 SHA 为 `0e68393c91278d7478fc3252f04bceba790b624c632baa431f7af1dccbcf61e9`。这次只读合并没有生成世界、随机数、Actor 或 DP。
 
-下一轮拟冻结 P、R、BP4 及本节两个固定端点，沿原生成分布使用新 64 IID＋64 OOD 世界，先绑定全部排除签名、源码和预算，再取一次新熵。两种 law 作配对分析，重点报告 direct−training、各自−BP4 和逐世界 floor，alpha=0，不由新结果重新选权重。协议 c10cc650012f76e430616e2de360b1eea0c11d52ab9a8ad4141fce657330ddaf 已通过双人源码复核并推 Git 1971bd373d6ff8a4bcf185910d0e71f7c5d9b4d6；新熵前全部身份锁定，尚无本轮新世界结果。账本原件见 `qualification/wsp_exposure_ledger_3952_20261218_6016`。
+P、R、BP4、直接D和训练T五个完整端点随后冻结，沿原生成分布执行一次新64 IID＋64 OOD。协议c10cc650…30ddaf与全部67文件先推Git 1971bd373d6ff8a4bcf185910d0e71f7c5d9b4d6并独立回读，之后才取一次新熵。全部128世界在Actor=0时落盘；实际128个唯一新物理签名，历史拒绝0、重复0。两种law是同世界的配对结果，不能当成256个独立样本。alpha=0，没有依据结果更改或选择权重。
+
+| 比较 | independent根均值差 | learned根均值差 | 每种law好／同／坏 |
+|---|---:|---:|---:|
+| D−BP4 | 0 | 0 | 0／128／0 |
+| T−BP4 | +0.0014783410681071653 | +0.0014963877681027117 | 1／126／1 |
+| D−T | −0.0014783410681071653 | −0.0014963877681027117 | 1／126／1 |
+
+T的改善发生在iid_10，根增益为+0.21922765671771716／+0.2215376343171471；ood_56两law均−0.03。因此T在IID64平均为+0.0034254321362143306／+0.0034615255362054234，在OOD64均为−0.00046875。D两个域均为零，不能宣称其新环境平均收益优于训练。
+
+D相对BP4仍有每law5个非根状态退化，位于iid_01和ood_27；最坏为−0.22450052197800766／−0.2808558780744041。T有每law49个状态退化、53个改善，13世界至少一状态退化。D对应5负、7正、2世界。根保留不等于任意状态安全；BP4/D/T的Belief、logit和终端原字门通过，Brier/logloss相同，没有Belief校准收益。
+
+BP4、D、T均在相同17世界至少一种law低于max(P,R)根值；independent15世界、learned16世界。D保留了BP4的根，同时继承其全局floor缺口。精确KKT最优只针对固定连续最小距离问题，不意味着在所有离散策略中NDU最优。
+
+实算56,392状态×5=281,960次原Actor，1,280次精确DP、563,920次状态更新，0新优化或backward。科学CPU130.599863秒，supervisor child CPU131.582902秒、wall158.622711秒，100ms采样峰值进程组RSS129,355,776字节；采样峰值不等于瞬时硬界。独立原始root有理数汇总5841项通过，0.457743秒；逐state计数在这次独立检查中仅从原逐世界汇总求和。
+
+结果及失败/成本原件已发布[802e5881](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/802e5881e451611028f5075e64ad4876c2ab9a87/qualification/wsp_bp4_five_endpoint_fresh128_20261218_6016/results)。原RESULT SHA92644320a5613975a897ba6803cab08ca4e64ad954871d6b26b9d7a317c97770。critical完整97原件已Library保全；18MB全353原件档案包含逐状态数组，转存进度另有回执，不凭远端存在宣称完成。
+
+本轮128已追加旧3952，交集0、并集4080，旧原始字节前缀不变。新完整JSONL SHA b33e4379e0ef4e04da050cc313ffbe6a262351a01c74db6c53cbb67ce56d63fa。新128已经曝光，后续只能作为诊断/设计数据，不能重复声称未见测试；账本合并本身没有生成下一轮实验。
 
 ## 九、HIA / HeptaRuntime 子系统
 
@@ -351,6 +384,8 @@ flowchart TD
 
 本阶段 0 Actor/优化/DP，尚未验证原保存 71,433 状态。顺序点积合同与原 BLAS 不同，不能称 bitwise 等价；下一阶段需逐项验证旧、新分数相对精确点积的误差界及最终动作。完整实验源、ELF 和回执已[发布](https://github.com/TrillionniumFoundation/hepta-runtime/tree/bdecfcdb171b1d466a85b033375ab4e489eaffcd/experiments/weight/hia_f64_head_seq48_20261218/stage1)。
 
+保存状态阶段首个封套在任何native调用前拒绝：审阅错误地要求BP4与migration来源R的B行也相同，而H49仅依赖w1/b1。两body逐F32完全一致，B的48权重及1 bias是BP4已合法训练的变化。原0native失败、worker约0.153秒与supervisor约0.543秒已保全。修订只收窄为body相等并报告B差异；终端仍原BP4 replay词，原kernel、整数参考、gamma误差门、动作门和预算不变。新协议1415b93e…38a4c29c已审阅，结果另行记录。
+
 事务、离散图和已实现 HIA 入口有实际执行证据；现有 ridge/Cholesky/QR 与部分线性求值仍用 Rust 浮点。整数、buffer、bool 操作与机器码后端不自动构成完整 F32/F64 优化器。
 
 完整 HIA 数值路径还需要浮点/定点语义、区间非线性与线性代数库、跨后端舍入、真实 Actor 到策略图的绑定和安装入口验收。给定图的可达 bitset 不能单独证明图由目标 checkpoint 产生，也不能代替 NDU 准入。
@@ -373,15 +408,15 @@ flowchart TD
 
 Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓存每行只含两个 parent logits，不能替代 256 维输入表示。原目录请求后来取回，2,500 条 cap 中有 2,489 个目录、11 个文件，仍是截断清单。当前候选绑定的实际 no-forward-trial.json 为 NO_FORWARD_TRIAL，理由 NO_CONTINUOUS_OPEN_WINDOW_FITS、training=32、additional independent=0；其内部 checked_at 是 11 月 5 日，不是今日市场判断。该记录说明这个候选未完成前向试验，不证明设备上不存在其他历史标签。另一个旧 SQLite 请求终态仍未知，没有重启冒充新结果。新选定历史预测与结果的祖先训练暴露正在核对，尚未宣称它们对当前权重独立。具体恢复回执见 `qualification/wsp_pocket4_original_request_recovery_20261218_6016`。
 
-随后一次新云入口只读核对的 job 为 launch_unknown，原幂等请求返回 reused，原 job 目录缺失，无法确定 evaluate 是否执行（0..1）；状态记为 CURRENT_PROVIDER_READINESS_UNKNOWN，而不是 ready=false。本次没有 plan/execute、资源分配或科学任务。新完整 Actor 比较仍须满足原数值身份和完整输入准入。
+随后一次新云入口只读核对的 job 为 launch_unknown，原幂等请求返回 reused，原 job 目录缺失，无法确定 evaluate 是否执行（0..1）；状态记为 CURRENT_PROVIDER_READINESS_UNKNOWN，而不是 ready=false。本次没有 plan/execute、资源分配或科学任务。新五端点完整Actor比较最终使用已绑定原数值身份的desktop：完整46文件2,380,186字节，已测压缩编码最小675,830字节，超过历史Colab源码262,144字节路由上限；未建立合格的独立完整输入通道，未进行云/desktop双重实验。
 
 控制接口超时和共享工作区重置后，三个 Library 包按原 SHA 恢复，GitHub head/tree 回读一致。未知启动使用原完整 payload 和原幂等身份对账；reused=false 如实保留。恢复文件和重读源码未计为新模型实验。
 
 ## 十一、交付及尚未闭合的目标
 
-已完成官方复现/消融、实际 checkpoint 和校准拆分、真实首次分歧/单步反事实、旧新世界挑战恢复、固定 B 权重求解与拒绝、相同 BP4 起点两端点的完整 161 世界原 Actor 质量验证、Belief49 修复边界推导、3,952 条曝光账本、原生支持和 argmax 内核、MCP 回滚验证。
+已完成官方复现/消融、实际checkpoint和校准拆分、真实首次分歧/单步反事实、旧挑战恢复、固定B权重求解与拒绝、同BP4起点的直接/训练完整161世界验证、一次五端点新128检验、精确KKT同字节与独立复核、Belief49/ACT64修复边界、4080曝光账本、Pocket历史62行和ACT394谱系检查、原生支持/argmax/浮点头阶段1、MCP回滚验证。
 
-尚需闭合：两固定端点的未见世界保留和收益、非根支持状态退化的范围；Pocket4 历史样本的祖先暴露、新鲜输入与未来评估窗口；ACT 与全局 utility 的目标连接；HIA 浮点头的完整保存状态验证、精确规划见证的原生接受、完整数值规划、真实 Actor 绑定和安装/生产采用闭环。原直接 F64 失败已有独立有理数构造解决其连续内问题，旧失败记录不变。第 8.5 节已解决的是设计根上的共享 Q147 行为实现和质量，不能继续列成未执行，也不能扩大为所有 blocker 已闭合。
+尚需闭合：新环境仍存在的17世界floor缺口与非根退化的因果范围；Pocket4父原训练dataset、实际前向重建与未来窗口；ACT到全局utility的目标连接；HIA完整保存状态验证、精确规划见证的原生接受、完整数值规划、真实Actor绑定和安装/生产采用闭环。两个固定端点的新128比较已经执行，不能继续记为待测；其负结果也不能删除或解释为已修复。原F64规划失败已由独立有理数构造解决连续内问题，旧失败记录不变。
 
 当前证据支持受约束的直接权重修复，并要求同时比较训练与非权重控制；尚不能宣布当前交易模型未来收益提升或 WSP 全面替代 BP。
 
@@ -402,5 +437,6 @@ Pocket4 的 frozen PRICE 表示缓存为进程内缓存；closed-ACT 持久缓�
 - qualification/wsp_exposure_ledger_3952_20261218_6016：3,952 条已曝光物理签名、原件与验证回执。
 - qualification/wsp_pocket4_original_request_recovery_20261218_6016：当前候选原 no-forward 记录、截断目录清单和请求对账。
 - 本目录 BELIEF_B49_DIRECT_EDIT_ZH.md、STORED_PARAMETER_FEASIBILITY_ZH.md、RESET_NDU_POLICY_IMPROVEMENT_ZH.md：直接编辑与误差传播推导。
+- 本目录 POCKET4_ACT64_DIRECT_EDIT_ZH.md：实际ACT64可行性、代价/弃权门、均衡训练与NDU边界。
 
 实际小 checkpoint、私有输入和完整运行原件另存证据包。Git 保存代码、协议、身份及聚合结果；结论的适用范围由固定输入与数值语义决定。
