@@ -79,3 +79,7 @@ impl SqliteReadBarrier {
         self.pool.close().await;
     }
 }
+
+#[cfg(test)]
+#[path = "sqlite_read_barrier_tests.rs"]
+mod tests;
