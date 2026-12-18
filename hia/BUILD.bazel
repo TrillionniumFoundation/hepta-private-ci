@@ -68,3 +68,9 @@ filegroup(
     srcs = ["tests/fixtures/agent_run_transition/original_owner.rs"],
     visibility = ["//codex-rs/hepta-agentd:__pkg__"],
 )
+
+filegroup(
+    name = "neuron_plasticity_original_fixture",
+    srcs = ["tests/fixtures/neuron_plasticity/original_step.rs"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)

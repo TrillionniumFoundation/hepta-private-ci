@@ -1871,6 +1871,42 @@
       "raw_abi_gate": "test_learning_ledger_retrieval_abi.py",
       "source_sha256": "f16590c084a56d919ad735c23fb628f23b0b5e01ec3f31fe135f914267cdfdd4",
       "source_git_blob": "d5e54ce60376682604845c5c941535d9258c601a"
+    },
+    {
+      "module": "neuron_plasticity",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_plasticity.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "accumulate_plasticity: bounded per-sample eligibility accumulation and mean, canonical validated parameter-group dot products, two-stage ties-even Q24 multiplication, group clipping and toward-zero global L1 projection. Existing host owns validation order, identities, all digests and DENY_ALL authority; temporal-credit and real-time-credit are not migrated.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-plasticity"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-plasticity"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_plasticity_abi.py",
+      "source_revision": null,
+      "source_git_blob": "d8ab5e0efa65afbc06f3fac2fcd44d7e5e49a3f5",
+      "source_sha256": "d21618a76bb6b30fa500154dd717107b3e133c41c3a1af49deafced0974c5293",
+      "authored_from_revision": "89c28748d90420bdc77b93e702e60c15a88e9930",
+      "abi_contract": "hia/neuron_plasticity.contract.json"
     }
   ],
   "platform_components": [

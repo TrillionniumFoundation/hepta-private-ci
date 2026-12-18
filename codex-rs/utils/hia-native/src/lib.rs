@@ -74,6 +74,7 @@ impl Error for NativeAbiError {}
     feature = "ndu-scalarization",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
+    feature = "neuron-plasticity",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "app-thread-status",
@@ -252,3 +253,8 @@ pub use agent_run_transition::agent_run_transition;
 mod learning_ledger_retrieval;
 #[cfg(feature = "learning-ledger-retrieval")]
 pub use learning_ledger_retrieval::learning_ledger_retrieval;
+
+#[cfg(feature = "neuron-plasticity")]
+mod neuron_plasticity;
+#[cfg(feature = "neuron-plasticity")]
+pub use neuron_plasticity::neuron_plasticity;

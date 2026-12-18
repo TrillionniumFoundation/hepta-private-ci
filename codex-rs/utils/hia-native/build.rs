@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_NEURON_PLASTICITY").is_some() {
+        link_native("neuron_plasticity");
+    }
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_TRANSITION").is_some() {
         link_native("agent_run_transition");
     }
