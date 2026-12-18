@@ -1,10 +1,9 @@
 """First-order adjoint of the accepted, fixed-grid cusp-corrected map."""
 
-from dataclasses import dataclass
 import math
+from dataclasses import dataclass
 
 import numpy as np
-
 from renewal_cusp.cusp import _weight_plan
 from renewal_transport import renewal_transport
 from renewal_vjp.manual import RenewalProfile
@@ -34,7 +33,11 @@ class CuspTape:
         """Joint VJP of intensity and corrected count, with one cohort replay."""
         profile = self.profile
         n, delay = len(profile.times) - 1, profile.delay_steps
-        upstream = np.zeros(n + 1) if upstream is None else np.array(upstream, dtype=float, copy=True)
+        upstream = (
+            np.zeros(n + 1)
+            if upstream is None
+            else np.array(upstream, dtype=float, copy=True)
+        )
         if upstream.shape != (n + 1,) or not np.isfinite(upstream).all():
             raise ValueError("one finite intensity adjoint per time is required")
         if np.ndim(count_upstream) != 0 or not math.isfinite(float(count_upstream)):
@@ -95,7 +98,9 @@ def evaluate(profile, boundary, initial_margin, reset_margin, drift, sigma):
     extra_bytes = 8 * (2 * (n + 1) ** 2 + 20 * (n + 1))
     estimate = profile.estimated_array_bytes + extra_bytes
     if estimate > profile.array_budget_bytes:
-        raise MemoryError(f"cusp array estimate {estimate} exceeds budget {profile.array_budget_bytes}")
+        raise MemoryError(
+            f"cusp array estimate {estimate} exceeds budget {profile.array_budget_bytes}"
+        )
     boundary = np.array(boundary, dtype=float, copy=True)
     scalars = list(map(float, [initial_margin, reset_margin, drift, sigma]))
     _, beta, errors, count_weights, delay, minimum, _ = _weight_plan(
@@ -104,19 +109,51 @@ def evaluate(profile, boundary, initial_margin, reset_margin, drift, sigma):
     if np.min(count_weights) <= 0 or (minimum is not None and minimum <= 0):
         raise ArithmeticError("VJP requires the strictly positive-weight interior")
     parent = renewal_transport(
-        profile.times, boundary, *scalars, profile.refractory,
-        nodes=profile.nodes, cutoff=profile.cutoff, mass_tolerance=profile.mass_tolerance,
+        profile.times,
+        boundary,
+        *scalars,
+        profile.refractory,
+        nodes=profile.nodes,
+        cutoff=profile.cutoff,
+        mass_tolerance=profile.mass_tolerance,
     )
-    initial, reset = parent["initial_first_hit_density"], parent["reset_first_hit_density"]
+    initial, reset = (
+        parent["initial_first_hit_density"],
+        parent["reset_first_hit_density"],
+    )
     intensity = np.zeros(n + 1)
     for i in range(1, n + 1):
         upper = i - delay
-        weights = profile.dt + beta[:upper] * errors[upper - np.arange(upper)] if upper > 0 else np.empty(0)
-        reinjection = float((intensity[:upper] * weights) @ reset[delay:i, i]) if upper > 0 else 0.0
+        weights = (
+            profile.dt + beta[:upper] * errors[upper - np.arange(upper)]
+            if upper > 0
+            else np.empty(0)
+        )
+        reinjection = (
+            float((intensity[:upper] * weights) @ reset[delay:i, i])
+            if upper > 0
+            else 0.0
+        )
         intensity[i] = initial[i] + reinjection
     mean_count = float(count_weights @ intensity)
-    if not np.isfinite(intensity).all() or np.any(intensity < 0) or not math.isfinite(mean_count) or mean_count < 0:
+    if (
+        not np.isfinite(intensity).all()
+        or np.any(intensity < 0)
+        or not math.isfinite(mean_count)
+        or mean_count < 0
+    ):
         raise ArithmeticError("cusp output left the finite nonnegative domain")
     for array in (boundary, intensity, reset, beta, errors, count_weights):
         array.setflags(write=False)
-    return CuspTape(profile, boundary, *scalars, intensity, reset, beta, errors, count_weights, mean_count, estimate)
+    return CuspTape(
+        profile,
+        boundary,
+        *scalars,
+        intensity,
+        reset,
+        beta,
+        errors,
+        count_weights,
+        mean_count,
+        estimate,
+    )

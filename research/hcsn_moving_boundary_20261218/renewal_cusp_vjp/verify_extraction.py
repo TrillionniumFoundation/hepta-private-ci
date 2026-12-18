@@ -17,10 +17,15 @@ class _CanonicalNames(ast.NodeTransformer):
 
 
 def _tail(function):
-    first = next(i for i, node in enumerate(function.body)
-                 if isinstance(node, ast.Assign)
-                 and any(isinstance(target, ast.Name) and target.id == "density"
-                         for target in node.targets))
+    first = next(
+        i
+        for i, node in enumerate(function.body)
+        if isinstance(node, ast.Assign)
+        and any(
+            isinstance(target, ast.Name) and target.id == "density"
+            for target in node.targets
+        )
+    )
     body = ast.Module(body=function.body[first:], type_ignores=[])
     return ast.dump(_CanonicalNames().visit(body), include_attributes=False)
 
@@ -29,9 +34,21 @@ def verify():
     origin = (HERE.parent / "renewal_vjp/manual.py").read_bytes()
     extracted = (HERE / "cohort.py").read_bytes()
     origin_tree, new_tree = ast.parse(origin), ast.parse(extracted)
-    cls = next(node for node in origin_tree.body if isinstance(node, ast.ClassDef) and node.name == "RenewalTape")
-    old_function = next(node for node in cls.body if isinstance(node, ast.FunctionDef) and node.name == "vjp")
-    new_function = next(node for node in new_tree.body if isinstance(node, ast.FunctionDef) and node.name == "cohort_vjp")
+    cls = next(
+        node
+        for node in origin_tree.body
+        if isinstance(node, ast.ClassDef) and node.name == "RenewalTape"
+    )
+    old_function = next(
+        node
+        for node in cls.body
+        if isinstance(node, ast.FunctionDef) and node.name == "vjp"
+    )
+    new_function = next(
+        node
+        for node in new_tree.body
+        if isinstance(node, ast.FunctionDef) and node.name == "cohort_vjp"
+    )
     old_tail, new_tail = _tail(old_function), _tail(new_function)
     result = {
         "origin_commit": ORIGIN_COMMIT,

@@ -1,4 +1,4 @@
-"""Qualified only by this directory's own frozen finite-quadrature panel."""
+"""Finite-quadrature adjoints; consult this directory's qualification records."""
 
 from .manual import CuspTape, RenewalProfile, evaluate
 

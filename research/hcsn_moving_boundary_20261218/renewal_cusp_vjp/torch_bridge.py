@@ -13,8 +13,12 @@ class _CuspFunction(torch.autograd.Function):
         ctx.save_for_backward(boundary, initial_margin, reset_margin, drift, sigma)
         ctx.set_materialize_grads(False)
         ctx.tape = evaluate(
-            profile, boundary.detach().numpy(), initial_margin.item(),
-            reset_margin.item(), drift.item(), sigma.item(),
+            profile,
+            boundary.detach().numpy(),
+            initial_margin.item(),
+            reset_margin.item(),
+            drift.item(),
+            sigma.item(),
         )
         return (
             torch.from_numpy(np.array(ctx.tape.intensity, copy=True)),
@@ -32,8 +36,12 @@ class _CuspFunction(torch.autograd.Function):
         )
         names = ("boundary", "initial_margin", "reset_margin", "drift", "sigma")
         return (
-            *[torch.as_tensor(result["gradients"][name], dtype=t.dtype, device=t.device)
-              for name, t in zip(names, tensors)],
+            *[
+                torch.as_tensor(
+                    result["gradients"][name], dtype=t.dtype, device=t.device
+                )
+                for name, t in zip(names, tensors)
+            ],
             None,
         )
 
@@ -50,14 +58,24 @@ class CuspRenewal(torch.nn.Module):
         self.profile = profile
 
     def forward(self, boundary, initial_margin, reset_margin, drift, sigma):
-        if (not isinstance(boundary, torch.Tensor) or boundary.dtype != torch.float64
-                or boundary.device.type != "cpu" or boundary.ndim != 1
-                or boundary.numel() != len(self.profile.times)):
-            raise ValueError("a CPU/FP64 boundary vector matching the fixed times is required")
+        if (
+            not isinstance(boundary, torch.Tensor)
+            or boundary.dtype != torch.float64
+            or boundary.device.type != "cpu"
+            or boundary.ndim != 1
+            or boundary.numel() != len(self.profile.times)
+        ):
+            raise ValueError(
+                "a CPU/FP64 boundary vector matching the fixed times is required"
+            )
         scalars = []
         for value in (initial_margin, reset_margin, drift, sigma):
             if isinstance(value, torch.Tensor):
-                if value.dtype != torch.float64 or value.device.type != "cpu" or value.ndim != 0:
+                if (
+                    value.dtype != torch.float64
+                    or value.device.type != "cpu"
+                    or value.ndim != 0
+                ):
                     raise ValueError("physical tensors must be CPU/FP64 scalars")
                 scalars.append(value)
             else:

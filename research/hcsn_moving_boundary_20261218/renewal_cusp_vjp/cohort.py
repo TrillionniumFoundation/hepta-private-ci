@@ -9,7 +9,6 @@ its new callers require their own qualification and do not inherit old results.
 """
 
 import numpy as np
-
 from moving_boundary import killed_kernel
 from renewal_transport import affine_hit_density
 from renewal_vjp.manual import _flux_partials, _kernel_partials
@@ -19,10 +18,12 @@ def cohort_vjp(state, bar_initial_flux, bar_reset_flux):
     """One replay and reverse, for supplied adjoints of the cohort flux tables."""
     profile = state.profile
     n, m = len(profile.times) - 1, profile.nodes
-    if (np.shape(bar_initial_flux) != (n + 1,)
-            or np.shape(bar_reset_flux) != (n + 1, n + 1)
-            or not np.isfinite(bar_initial_flux).all()
-            or not np.isfinite(bar_reset_flux).all()):
+    if (
+        np.shape(bar_initial_flux) != (n + 1,)
+        or np.shape(bar_reset_flux) != (n + 1, n + 1)
+        or not np.isfinite(bar_initial_flux).all()
+        or not np.isfinite(bar_reset_flux).all()
+    ):
         raise ValueError("finite adjoints matching the cohort flux tables required")
     a = state.drift - np.diff(state.boundary) / profile.dt
     # The normalized-AST comparison starts at this density assignment.
@@ -53,9 +54,7 @@ def cohort_vjp(state, bar_initial_flux, bar_reset_flux):
     del density
     saved_mass_bytes = sum(mass.nbytes for mass in masses if mass is not None)
     if saved_mass_bytes > profile.estimated_array_bytes:
-        raise MemoryError(
-            "saved cohort masses exceeded the declared array estimate"
-        )
+        raise MemoryError("saved cohort masses exceeded the declared array estimate")
 
     bar_a, bar_sigma = np.zeros(n), 0.0
     bar_x0, bar_xr = 0.0, 0.0
