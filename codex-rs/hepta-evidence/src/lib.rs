@@ -1,8 +1,11 @@
 #![forbid(unsafe_code)]
 
+mod authbus_crypto_profile;
+mod authbus_issuer_floor;
 mod authbus_outbox;
 mod authbus_outbox_record;
 mod authbus_outbox_worker;
+mod authbus_owner_policy;
 mod authbus_recovery;
 mod authbus_store;
 mod authbus_time;
@@ -34,6 +37,7 @@ pub use authbus_outbox_record::AuthBusDeliveryState;
 pub use authbus_outbox_record::AuthBusDeliveryStatus;
 pub use authbus_outbox_record::AuthBusLease;
 pub use authbus_outbox_record::AuthBusOutboxError;
+pub use authbus_outbox_record::AuthBusRetainedDelivery;
 pub use authbus_recovery::AuthBusRecoveryError;
 pub use authbus_recovery::ReplayCheckpoint;
 pub use authbus_store::AuthBusAdmissionError;
@@ -151,3 +155,7 @@ mod authbus_outbox_quarantine_tests;
 #[cfg(test)]
 #[path = "qualification_tests.rs"]
 mod qualification_tests;
+
+#[cfg(test)]
+#[path = "authbus_profile_compat_tests.rs"]
+mod authbus_profile_compat_tests;

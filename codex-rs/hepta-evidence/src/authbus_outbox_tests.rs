@@ -115,6 +115,26 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
         .ack_authbus_delivery(&issuer, &delivery.lease, ack)
         .await
         .unwrap();
+    let before = second
+        .authbus_delivery_status(status.delivery_id)
+        .await
+        .unwrap();
+    let observed = second
+        .retained_authbus_delivery(status.delivery_id)
+        .await
+        .unwrap();
+    assert_eq!(observed.message.claims, message.claims);
+    assert_eq!(observed.message.signature, message.signature);
+    assert_eq!(observed.payload, b"payload");
+    assert_eq!(observed.status, before);
+    assert_eq!(
+        second
+            .authbus_delivery_status(status.delivery_id)
+            .await
+            .unwrap(),
+        before,
+        "retained observation must not claim, renew, acknowledge or requeue delivery"
+    );
     assert!(matches!(
         second
             .ack_authbus_delivery(&issuer, &delivery.lease, ack)
@@ -440,7 +460,7 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
          INSERT INTO authbus_outbox
          SELECT randomblob(32), 'issuer:synthetic:' || ((x - 1) / ?),
                 key_epoch, 'fixture:' || x, subject_id, scope_digest,
-                payload_digest, sequence, expires_at_ms, signature, payload,
+                payload_digest, sequence, expires_at_ms, auth_version, signature, payload,
                 state, fence, attempts, worker_id, lease_until_ms, available_at_ms,
                 created_at_ms, updated_at_ms, terminal_at_ms, acknowledgement
          FROM authbus_outbox, n WHERE delivery_id = ?",
@@ -451,6 +471,11 @@ async fn bounded_capacity_prunes_only_terminal_history_and_keeps_replay_consumed
     .execute(&store.pool)
     .await
     .unwrap();
+    let global_count: i64 = sqlx::query_scalar("SELECT COUNT(*) FROM authbus_outbox")
+        .fetch_one(&store.pool)
+        .await
+        .unwrap();
+    assert_eq!(global_count, AUTHBUS_OUTBOX_MAX_ROWS);
     let global_active: i64 = sqlx::query_scalar(
         "SELECT COUNT(*) FROM authbus_outbox WHERE state IN ('queued', 'leased')",
     )
@@ -660,7 +685,7 @@ async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
          SELECT randomblob(32), issuer_id,
                 randomblob(8),
                 'issuer-cap:' || x, subject_id, scope_digest, payload_digest,
-                sequence, expires_at_ms, signature, payload, state, fence, attempts,
+                sequence, expires_at_ms, auth_version, signature, payload, state, fence, attempts,
                 worker_id, lease_until_ms, available_at_ms, created_at_ms,
                 updated_at_ms, terminal_at_ms, acknowledgement
          FROM authbus_outbox, n

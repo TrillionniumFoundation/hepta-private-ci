@@ -119,6 +119,12 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
         std::slice::from_ref(&thread),
         /*revoked*/ false,
     )?;
+    let absent_id =
+        codex_hepta_types::Digest32::of_bytes(b"unused-authbus-text-lookup").to_string();
+    ensure!(
+        control.authbus_text_lookup(absent_id).await?.is_none(),
+        "lookup of an unsubmitted delivery did not report typed absence"
+    );
     let request = signed_text(&agent.agent_id, &key, &thread, /*sequence*/ 1)?;
     let admitted = control.submit_authbus_text(request.clone()).await?;
     let accepted = wait_queue_accepted(&control, &admitted.delivery_id).await?;
@@ -152,6 +158,13 @@ async fn signed_text_crosses_real_queue_once_and_current_trust_rejects_invalid_i
             .await?
             == accepted,
         "status RPC disagrees with the durable accepted delivery"
+    );
+    ensure!(
+        control
+            .authbus_text_lookup(accepted.delivery_id.clone())
+            .await?
+            == Some(accepted.clone()),
+        "lookup RPC disagrees with the retained accepted delivery"
     );
     let mut invalid_signature = signed_text(&agent.agent_id, &key, &thread, /*sequence*/ 2)?;
     invalid_signature.signature_hex = "00".repeat(64);
