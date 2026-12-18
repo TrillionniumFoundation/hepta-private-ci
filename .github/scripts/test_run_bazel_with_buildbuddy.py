@@ -266,6 +266,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
             "RUNNER_OS": "Linux",
             "BUILDBUDDY_API_KEY": "test-only-token",
+            "BAZEL_NATIVE_DISK_CACHE": "/restored/native",
         }
         args = [
             "wrapper",
@@ -299,7 +300,8 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             native.assert_not_called()
             command = execute.call_args.args[1]
         self.assertIn("--config=buildbuddy-generic-native", command)
-        self.assertEqual(command[-3:], args[-3:])
+        self.assertIn("--disk_cache=/restored/native", command)
+        self.assertEqual(command[-4:-1], args[-3:])
 
     def test_v8_native_failures_do_not_enter_the_existing_macos_rbe_retry(self) -> None:
         bash = shutil.which("bash")
@@ -308,7 +310,7 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
             Path(__file__).resolve().parents[2] / ".github/workflows/v8-canary.yml"
         ).read_text()
         step = workflow.split("      - name: Build Bazel V8 release pair\n", 1)[1]
-        step = step.split("      - name: Stage release pair\n", 1)[0]
+        step = step.split("\n      - name:", 1)[0]
         shell = textwrap.dedent(step.split("        run: |\n", 1)[1])
         for config, status, expected_calls in (
             ("ci-macos-native", 0, 1),
@@ -785,6 +787,105 @@ class RunBazelWithBuildBuddyTest(unittest.TestCase):
         )
 
         self.assertEqual(result.returncode, 37, result.stderr)
+
+    def test_private_native_disk_cache_precedes_program_arguments(self) -> None:
+        for runner_os in ("Linux", "macOS"):
+            for command in ("build", "test", "run", "coverage"):
+                for api_key in ("", "fixture-key"):
+                    with self.subTest(
+                        runner_os=runner_os, command=command, keyed=bool(api_key)
+                    ):
+                        env = {
+                            "GITHUB_ACTIONS": "true",
+                            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+                            "RUNNER_OS": runner_os,
+                            "BAZEL_NATIVE_DISK_CACHE": "/cache/native actions",
+                            "BUILDBUDDY_API_KEY": api_key,
+                        }
+                        args = [
+                            command,
+                            "--config=ci-v8-native",
+                            "//fixture:target",
+                            "--",
+                            "--disk_cache=/program/argument",
+                            "--nodisk_cache",
+                        ]
+                        actual = (
+                            run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                                args, env
+                            )
+                        )
+                        separator = actual.index("--")
+                        self.assertEqual(actual[separator:], args[-3:])
+                        self.assertEqual(
+                            [
+                                arg
+                                for arg in actual[:separator]
+                                if arg.startswith("--disk_cache=")
+                            ],
+                            ["--disk_cache=/cache/native actions"],
+                        )
+                        self.assertIn("--config=ci-v8-native", actual[:separator])
+
+    def test_private_native_disk_cache_preserves_explicit_caller_policy(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BAZEL_NATIVE_DISK_CACHE": "/restored/native",
+        }
+        for options in (
+            ["--disk_cache=/caller/cache"],
+            ["--disk_cache", "/caller/cache"],
+            ["--disk_cache="],
+            ["--disk_cache", ""],
+            ["--nodisk_cache"],
+        ):
+            with self.subTest(options=options):
+                args = ["build", "--config=ci-linux-native", *options, "//fixture:t"]
+                actual = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                    args, env
+                )
+                self.assertEqual(actual, args)
+
+    def test_native_disk_cache_requires_private_unix_action_execution(self) -> None:
+        env = {
+            "GITHUB_ACTIONS": "true",
+            "GITHUB_REPOSITORY": "TrillionniumFoundation/hepta-private-ci",
+            "RUNNER_OS": "Linux",
+            "BAZEL_NATIVE_DISK_CACHE": "/restored/native",
+        }
+        cases = [
+            (["build", "--config=ci-linux-native"], {"GITHUB_ACTIONS": ""}),
+            (
+                ["build", "--config=ci-linux-native"],
+                {"GITHUB_REPOSITORY": "openai/codex"},
+            ),
+            (["build", "--config=ci-windows"], {"RUNNER_OS": "Windows"}),
+            (["build", "--config=ci-linux-native"], {"BAZEL_NATIVE_DISK_CACHE": ""}),
+            (["build", "--config=caller-custom"], {}),
+            (["build", "--config=remote"], {}),
+            (
+                [
+                    "build",
+                    "--config=ci-linux-native",
+                    "--remote_executor=grpc://caller",
+                ],
+                {},
+            ),
+            *(
+                ([command, "--config=ci-linux-native"], {})
+                for command in ("query", "cquery", "aquery", "info", "shutdown")
+            ),
+        ]
+        for args, overrides in cases:
+            with self.subTest(args=args, overrides=overrides):
+                actual = run_bazel_with_buildbuddy.bazel_args_with_remote_config(
+                    args, env | overrides
+                )
+                self.assertFalse(
+                    any(arg.startswith("--disk_cache=") for arg in actual), actual
+                )
 
 
 if __name__ == "__main__":

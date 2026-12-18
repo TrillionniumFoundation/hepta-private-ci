@@ -371,6 +371,20 @@ def bazel_args_with_remote_config(
             arg.startswith(option_prefix) for arg in configured_args[:separator_idx]
         )
     ]
+    native_disk_cache = env.get("BAZEL_NATIVE_DISK_CACHE")
+    if (
+        native_disk_cache
+        and args[command_idx] in {"build", "test", "run", "coverage"}
+        and env.get("RUNNER_OS") in {"Linux", "macOS"}
+        and is_private_native_invocation(args, env)
+        and not any(
+            arg.split("=", 1)[0] in {"--disk_cache", "--nodisk_cache"}
+            for arg in configured_args[:separator_idx]
+        )
+    ):
+        # The workflow restores this cache; preserve explicit caller opt-outs.
+        cache_args.append(f"--disk_cache={native_disk_cache}")
+
     return [
         *configured_args[:separator_idx],
         *cache_args,
