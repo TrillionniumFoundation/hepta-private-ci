@@ -1,0 +1,52 @@
+{
+  "actual_calls": {
+    "Actor": 0,
+    "DP": 0,
+    "Library_save": 0,
+    "archive_or_model_byte_reads": 0,
+    "endpoint_selection": 0,
+    "extraction": 0,
+    "optimizer": 0,
+    "remote": 0,
+    "rename": 0,
+    "verifier_import": 0,
+    "verifier_run": 0
+  },
+  "execution_conditions": [
+    "Run only after all remote/local writers and receiver calls for this original partial have reached a terminal state.",
+    "Freeze the exact verifier SHA, protocol, result path and bounded one-time invocation before running it; no resource limits are embedded in this file itself.",
+    "Retain the outer execution exit/stdout/stderr on failure; the verifier intentionally has no passed JSON on exceptions."
+  ],
+  "passed": [
+    "Exactly all 2423 aligned original offsets are required, with no extra accepted-directory entry.",
+    "Every complete chunk receipt is checked against offset, exact last-chunk extent, source version and actual partial range SHA.",
+    "The pinned existing-accepted binding is read and all 176 original receipt bytes are compared with their original sizes and SHA.",
+    "The same pinned partial inode is opened read-only; regular-file/link/size identity is checked before reading.",
+    "The complete 158747076-byte ZIP hash is compared to original bf478a1d88c331c854cdca78c18d5915dc0b9cdbd4208f589c3277559444586a before any member is interpreted.",
+    "Exactly three unique ZIP members are required. The bounded manifest must match original SHA5e2c2070629af81ece7ed30322883c80cda4e4bc5d44eb1a4069a3a81cacd77c and original scientific protocol/result identity.",
+    "The two fixed endpoint member names, 85383224-byte sizes and full hashes are checked. Members are streamed in 1MiB blocks, capped at expected size; full reading triggers ZipExtFile CRC validation.",
+    "No member is extracted or deserialized as a model. Only bytes and small JSON metadata are interpreted.",
+    "Before/after device, inode, size, mtime_ns and ctime_ns must remain identical. Atime is correctly excluded because the verification itself can update it.",
+    "The final result is create-only; no success is emitted unless every gate passed."
+  ],
+  "recorded_utc": "2026-12-18T21:18:46.492064+00:00",
+  "required_revision": [
+    {
+      "finding": "A receipt without a transport key defaults to original_h_binary_read at every offset, including offsets outside the frozen 176 exclusions. old_records/new_records are incremented but never gated. Thus full byte validation could pass while the frozen route provenance contract was violated.",
+      "id": "Z1",
+      "minimal_fix": "Bind original_h_binary_read exactly to offset//65536 in the frozen excluded set; require the new sidecar route plus exact protocol SHA everywhere else. Compare the original binding offset set and actual old/new counts to that frozen partition (176 and2247 for this protocol).",
+      "nonclaim": "This does not permit an incorrect ZIP/checkpoint to bypass the complete SHA checks; it is a missing immutable transport-classification gate.",
+      "scope": "Transport provenance, not archive byte integrity"
+    }
+  ],
+  "result": "REVISION_REQUESTED_FOR_FROZEN_TRANSPORT_CLASSIFICATION",
+  "reviewer": "/root/neuron_audit",
+  "schema": "hepta.theta-endpoint-final-zip.static-review.v1",
+  "scope": "Read-only source review. No verifier execution/import, archive/model reads or decodes, remote requests, scientific calculation, extraction, rename or Library save.",
+  "source_modified": false,
+  "source_reviewed": {
+    "bytes": 6564,
+    "path": "verify_complete_archive.py",
+    "sha256": "3cb692128d7efe8ce05ad9e1e9f5a04efe4c3753d578695b11788c56fc5aa16b"
+  }
+}

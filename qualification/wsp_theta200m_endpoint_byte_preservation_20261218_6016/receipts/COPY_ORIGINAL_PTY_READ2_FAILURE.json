@@ -1,0 +1,26 @@
+{
+  "schema_version": 1,
+  "request": {
+    "host": "ai395",
+    "session_id": "dpty-7a1c229a1c02b478b8e4f568f57683e59f11f22e4bbd531bfde725d4308465d6",
+    "offset": 0,
+    "limit": 16384,
+    "raw_bytes": true
+  },
+  "response": {
+    "status": "fulfilled",
+    "value": {
+      "content": [
+        {
+          "type": "text",
+          "text": "remote helper on ai395-lan failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 22"
+        }
+      ],
+      "structuredContent": {
+        "error_code": "INVALID_ARGUMENT"
+      },
+      "isError": true
+    }
+  },
+  "interpretation": "Original source-copy PTY read-only reconciliation failed. Copy effect and terminal state remain unknown; this read is not a new launch. Complete prior launch/request/source frozen separately."
+}

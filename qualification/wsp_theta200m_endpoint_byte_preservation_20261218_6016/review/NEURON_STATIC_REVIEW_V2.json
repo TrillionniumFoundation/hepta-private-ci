@@ -1,0 +1,113 @@
+{
+  "execution_counts": {
+    "Actor": 0,
+    "DP": 0,
+    "new_PTY": 0,
+    "new_archive_byte_decodes": 0,
+    "new_remote_reads": 0,
+    "optimizer": 0,
+    "receiver_calls": 0,
+    "receiver_controls": 0,
+    "receiver_imports": 0,
+    "scientific_execution": 0
+  },
+  "existing_metadata_review_reused": {
+    "binding_sha256": "1099d2ef065d3a6672a884982806edda89f283ea4bed3955f0a4e1e5a33681b9",
+    "old_176_receipt_file_SHA_and_identity_checks": "Performed in the original static review; not repeated against raw archive bytes.",
+    "original_review_sha256": "ead445134a2fa765a6b74442387ee800736b7b0a468a6a1728b8b4059d8c4349"
+  },
+  "independent_diff_checks": {
+    "all_three_source_pins_match": true,
+    "bootstrap_source_unchanged": true,
+    "copy_sidecars_source_unchanged": true,
+    "excluded_176_indices_unchanged": true,
+    "limits_unchanged": true,
+    "new_receiver_AST_parses": true,
+    "old_source_sha256": "4ceaee33138b24687672d528583bf9649435df99e4a05f1f817c3002725e3497",
+    "original_archive_identity_unchanged": true,
+    "original_reviewed_source_retained_exactly": "pre_review/receive_batch_9075.py",
+    "protocol_changed_keys_only": [
+      "controller_read_rules",
+      "prelaunch_revision",
+      "source_files"
+    ]
+  },
+  "operational_boundaries": [
+    "Before the first remote data response is requested, the controller must initialize ingress, failures, ingress_dedup, attempts and pages directories plus receiver.lock in the frozen transfer root. This is a local initialization precondition, not a receiver qualification run.",
+    "The new raw-ingress guarantee starts once its create-only write/fsync succeeds; disk failure during that first write or a fatal process kill cannot be described as a complete durable response. Preserve the partial file and original tool record instead of overwriting it.",
+    "Successful batch accepted=True refers to supplied pages; only completed_original_chunk_indices/common accepted receipts count fully recovered original chunks.",
+    "If housekeeping fails after the successful receipt and both reconstruction checks, the original bytes remain reconstructable from that durable receipt and partial. Preserve the actual nonzero exit/stage; do not relabel every post-acceptance housekeeping error as data validation failure.",
+    "Create-only writes and flock prevent conflicting accepted identities but do not constitute an all-or-nothing multi-file transaction or a crash-atomic JSON writer.",
+    "The final full original ZIP SHA, three members, both original checkpoint hashes and source manifest checks remain required before the unique original archive Library save. No local or remote tool limit is increased."
+  ],
+  "pins": [
+    {
+      "bytes": 12235,
+      "path": "receive_batch.py",
+      "sha256": "d56931c16d07a016b240fadbd730d4cd3a4e9841353c7bba93915075124d100c"
+    },
+    {
+      "bytes": 5042,
+      "path": "PROTOCOL_FROZEN.json",
+      "sha256": "157db887d7d4f1238d5709d9a2b9f7d23fb38196a6380cee0491bb3dfec8e989"
+    },
+    {
+      "bytes": 18015,
+      "path": "REQUEST_FROZEN.json",
+      "sha256": "749f8e8761d676d1c4a394a8d1cc80dd2abe789a80f57b894a6e07b5a79b188b"
+    },
+    {
+      "bytes": 8149,
+      "path": "INGRESS_PRESERVATION_DIFF.patch",
+      "sha256": "b2674e58d98e04d5f7542d4c90da0c93f5fd8aab6e07323f6231b7f64e1ded85"
+    },
+    {
+      "bytes": 9075,
+      "path": "pre_review/receive_batch_9075.py",
+      "sha256": "4ceaee33138b24687672d528583bf9649435df99e4a05f1f817c3002725e3497"
+    },
+    {
+      "bytes": 4155,
+      "path": "pre_review/PROTOCOL_FROZEN.json",
+      "sha256": "2481c4a879fcce18610abf6c52a75c084656128584351b1eaf4fc250a8a8bf0b"
+    },
+    {
+      "bytes": 49967,
+      "path": "EXISTING_ACCEPTED_BINDING.json",
+      "sha256": "1099d2ef065d3a6672a884982806edda89f283ea4bed3955f0a4e1e5a33681b9"
+    },
+    {
+      "bytes": 6737,
+      "path": "NEURON_STATIC_REVIEW_V1.json",
+      "sha256": "ead445134a2fa765a6b74442387ee800736b7b0a468a6a1728b8b4059d8c4349"
+    }
+  ],
+  "previous_finding_resolution": {
+    "C1": "Closed by the frozen controller contract prohibiting simultaneous identical batch/attempt and requiring distinct concurrent batches to cover disjoint original chunk indices. The receiver lock still serializes page mutations.",
+    "R1": "Closed. After trusted protocol/output-root setup, exact stdin envelope bytes are create-only written and fsynced before response JSON parsing, page validation, or partial mutation. Every later validation/write exception retains that ingress, with stage/trace capture where possible.",
+    "successful_ingress_deduplication": "The complete successful attempt receipt includes both original response and ingress templates/hashes. Actual bytes are then read from the same pinned partial inode to reconstruct both byte strings and verify their original identities before only the redundant successful ingress is removed."
+  },
+  "recorded_utc": "2026-12-18T21:14:36.939658+00:00",
+  "result": "NO_SUBSTANTIVE_BLOCKER_IN_REVIEWED_RECEIVER_AND_PROTOCOL",
+  "reviewer": "/root/neuron_audit",
+  "schema": "hepta.theta-endpoint-batch.receiver.static-review.v2",
+  "scope": "Complete revised receiver plus exact old/new diff and protocol changes. Pure static source/receipt-metadata verification; no imported receiver functions, new page reads, decoded archive bytes, or scientific computation. Remote copier/bootstrap execution remains separately reviewed.",
+  "source_modified_by_reviewer": false,
+  "static_check_history": [
+    {
+      "attempt": 1,
+      "detail": "The reviewer initially selected pre_review/receive_batch.py, which is the earlier 8816-byte source (SHA22e89209529e91db7e41416de30a357e8278f9de58acbf32e597c2ec0da7d10a), not the explicitly preserved reviewed 9075-byte version. The SHA assertion failed; no receiver import or function call occurred.",
+      "kind": "metadata pin path selection",
+      "result": "FAILED_BEFORE_SOURCE_EXECUTION",
+      "tool_chunk_id": "fcc4d4"
+    },
+    {
+      "attempt": 2,
+      "detail": "Selected pre_review/receive_batch_9075.py by actual whole-file SHA, then checked the unchanged input contract and three allowed protocol changes. No source or scientific input was altered.",
+      "kind": "metadata pin path selection",
+      "result": "PASS",
+      "tool_chunk_id": "aee31b"
+    }
+  ],
+  "timing": "The implementing agent reported zero remote copy/data requests before this review; this reviewer did not independently query or launch any remote process."
+}

@@ -1,0 +1,73 @@
+{
+  "conclusion": "These retained sources do not provide a256KiB or1MiB PTY read-page contract. Requesting a larger number alone will not improve paging; fixed64KiB binary_read is already larger. No upper bound was changed, no transport job or model ran.",
+  "findings": [
+    {
+      "fact": "Controller-scoped ring is4MiB; MAX_READ_BYTES is16KiB. Read limit clamps to16KiB. dpty sessions dispatch to persistent terminal.",
+      "lines": [
+        24,
+        25,
+        170,
+        542,
+        546,
+        583
+      ],
+      "path": "src/mcp/runtime/pty.rs"
+    },
+    {
+      "fact": "MAX_RPC256KiB is RPC frame input bound, not read-page size. PAGE16KiB and read_page clamps1..PAGE, with at most3extra bytes only for UTF8 completion. raw bytes remain <=16KiB.",
+      "lines": [
+        25,
+        26,
+        105,
+        109,
+        116,
+        143,
+        148
+      ],
+      "path": "src/mcp/runtime/terminal_host.py"
+    },
+    {
+      "fact": "Target daemon appends complete stream to disk output.log; no fixed total archive cap in this loop. It records write/drain/sync errors and output_complete only if EOF and seen==stored.",
+      "lines": [
+        238,
+        248,
+        299,
+        304
+      ],
+      "path": "src/mcp/runtime/terminal_host.py"
+    },
+    {
+      "fact": "Operator path forwards limit to target; it does not remove target PAGE cap.",
+      "lines": [
+        387,
+        396
+      ],
+      "path": "src/mcp/runtime/terminal.rs"
+    }
+  ],
+  "new_models": 0,
+  "new_pty_starts": 0,
+  "new_remote_calls": 0,
+  "repository_full_name": "TrillionniumFoundation/hepta-runtime",
+  "reviewer": "/root/hia_runtime_audit",
+  "schema": "hepta.runtime.pty-transfer-source-review.v1",
+  "scope": "Static retained-source result only; installed live controller/target implementation identity was not newly measured.",
+  "source_commit": "c6917f1f82346425ccf94e61bf7282d7416c786f",
+  "source_pins": [
+    {
+      "bytes": 23863,
+      "path": "src/mcp/runtime/pty.rs",
+      "sha256": "ce2a0074ee3dcf323ce096282c33506952650f69178ff8720dd9f02517785d37"
+    },
+    {
+      "bytes": 15784,
+      "path": "src/mcp/runtime/terminal_host.py",
+      "sha256": "efd2222278a9ceb237f1ad733b182f9eeee2f4b83a281b0b396504275275e939"
+    },
+    {
+      "bytes": 15432,
+      "path": "src/mcp/runtime/terminal.rs",
+      "sha256": "40fe6bad9f5e6c571c94b396140aed06e9a8d54dadfeecf4cff932a2e5907dce"
+    }
+  ]
+}

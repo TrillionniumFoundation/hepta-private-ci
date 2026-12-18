@@ -1,0 +1,121 @@
+{
+  "approval_scope": "Static technical conclusion only. Does not claim any new model or scientific qualification and does not replace execution authorization required by the parent task.",
+  "execution_counts": {
+    "DP": 0,
+    "bootstrap_executions": 0,
+    "copy_worker_calls": 0,
+    "copy_worker_imports": 0,
+    "model_forwards": 0,
+    "new_PTY": 0,
+    "optimizer": 0,
+    "original_archive_rebuilds": 0,
+    "receiver_calls": 0,
+    "remote_requests": 0
+  },
+  "explicit_boundaries": [
+    "SIGALRM120 is installed inside worker.main after bootstrap decoding, exclusive control writes/fsync and worker protocol validation. REQUEST_FROZEN.json does not specify an independent outer timeout. Therefore120seconds is the post-installation worker alarm window, not a proved end-to-end bootstrap deadline. Current method explicitly calls it wall SIGALRM120; no source change is required for that scoped claim.",
+    "RLIMIT_CPU applies to this same process and thus counts earlier bootstrap CPU, while reported CPU_seconds subtracts the worker module CPU baseline; reported worker CPU is not the total bootstrap-plus-worker CPU.",
+    "Fatal resource signals, filesystem write failure, or failure before output-root creation may leave no final RESULT. The retained unique control directory, partial sidecar directory and actual original process/tool evidence must not be represented as a complete success or as authorization to start a new copy identity.",
+    "Create-only file writes with fsync are not a crash-atomic multi-file transaction and the code does not fsync each containing directory. Preserve partial files and failure status after interruption.",
+    "The final pass proves equality to the pinned opened-source bytes and before/after full SHA; the reviewer has not observed the live remote source or launched this request.",
+    "Receive_batch.py was hash-checked and AST-parsed by this reviewer, but was not independently reviewed in full here. Its complete revised receiver review is the separately pinned NEURON_STATIC_REVIEW_V2.json; the current review does not replace its ingress, partial-inode and final archive gates."
+  ],
+  "input_identity": {
+    "accepted_binding_indices_equal_all_176_exclusions": true,
+    "accepted_chunk_bytes": 11534336,
+    "accepted_receipt_metadata_count": 176,
+    "complete_archive_read_this_review": false,
+    "expected_sidecar_files": 4493,
+    "last_chunk_bytes": 18884,
+    "new_raw_archive_bytes_read_or_decoded": 0,
+    "original_chunks_total": 2423,
+    "remaining_original_chunks": 2247,
+    "remote_version_read_this_review": false,
+    "source": {
+      "bytes": 158747076,
+      "path": "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1/Theta200M_Actual_Decoded_and_LatentStep10_Endpoints_20261218.private.zip",
+      "sha256": "bf478a1d88c331c854cdca78c18d5915dc0b9cdbd4208f589c3277559444586a",
+      "version": "66306:53255084:158747076:1797621860603143626:1797621860603143626"
+    }
+  },
+  "pins": [
+    {
+      "bytes": 7110,
+      "path": "copy_sidecars.py",
+      "sha256": "da9d226d5a8c0707a9453130101cb34881e1d0ec3023c1c664c544ee72407692"
+    },
+    {
+      "bytes": 1201,
+      "path": "BOOTSTRAP.py",
+      "sha256": "ff82072951c108b673c5123e6eac144337766e202c302e2b4d39e0262b4d56dd"
+    },
+    {
+      "bytes": 12235,
+      "path": "receive_batch.py",
+      "sha256": "d56931c16d07a016b240fadbd730d4cd3a4e9841353c7bba93915075124d100c"
+    },
+    {
+      "bytes": 5042,
+      "path": "PROTOCOL_FROZEN.json",
+      "sha256": "157db887d7d4f1238d5709d9a2b9f7d23fb38196a6380cee0491bb3dfec8e989"
+    },
+    {
+      "bytes": 18015,
+      "path": "REQUEST_FROZEN.json",
+      "sha256": "749f8e8761d676d1c4a394a8d1cc80dd2abe789a80f57b894a6e07b5a79b188b"
+    },
+    {
+      "bytes": 866,
+      "path": "READY_FOR_STATIC_REVIEW.json",
+      "sha256": "09616b3fd72509bac405361a840717f3da6aceabf0bb18f1c60e471c9c4dbcfe"
+    },
+    {
+      "bytes": 2346,
+      "path": "METHOD_FOR_REVIEW_ZH.md",
+      "sha256": "9b55d773de7f5b179a2815fe66185a0c427f8368d04ec19820908bff86769eb8"
+    },
+    {
+      "bytes": 49967,
+      "path": "EXISTING_ACCEPTED_BINDING.json",
+      "sha256": "1099d2ef065d3a6672a884982806edda89f283ea4bed3955f0a4e1e5a33681b9"
+    },
+    {
+      "bytes": 6509,
+      "path": "NEURON_STATIC_REVIEW_V2.json",
+      "sha256": "2cfa9256aa39db1e2f091ac4ebd91c648119594753e5c94ff68e63397732d161"
+    }
+  ],
+  "recorded_utc": "2026-12-18T21:21:55.276173+00:00",
+  "request_binding": {
+    "both_inline_SHA_arguments_match": true,
+    "cwd": "/home/qq/.local/state/hepta-research/wsp601614-theta200m-20261218-v1/archives_reproduction_v1",
+    "executable": "/usr/bin/python3",
+    "host": "ai395",
+    "idempotency_key": "wsp601614-theta-endpoint-byte-sidecars-20261218-v1",
+    "inline_bootstrap_equals_file": true,
+    "inline_protocol_equals_file": true,
+    "inline_worker_equals_file": true,
+    "isolated_no_site_flags": [
+      "-I",
+      "-S"
+    ],
+    "no_trailing_argv": true
+  },
+  "result": "NO_SUBSTANTIVE_BLOCKER_IN_FROZEN_BYTE_COPY_AND_BOOTSTRAP",
+  "reviewer": "/root/hia_runtime_audit",
+  "schema": "hepta.theta-endpoint-batch.copy-bootstrap.static-review.v1",
+  "scope": "Complete copy_sidecars.py, BOOTSTRAP.py, frozen protocol, complete request structure and exact embedded bytes; method and receiver peer-review scope. This is a static audit, not a remote execution or output qualification.",
+  "source_findings": [
+    "Atomic exclusive control-directory creation occurs before any worker code runs; worker/protocol files use O_EXCL and O_NOFOLLOW, and are fsynced. A repeated bootstrap cannot replace this control directory.",
+    "The same Python process executes the exact SHA-bound worker after the exact SHA-bound protocol is retained. There is no model import, optimizer, new original archive construction, or extra subprocess.",
+    "The worker opens the canonical original ZIP read-only with O_NOFOLLOW and requires regular, single-link, exact size and exact dev:inode:size:mtime:ctime version. It checks the full original SHA before copying, then fd version after copies, full SHA after copies, and fd version again.",
+    "Only the 2247 nonexcluded original ranges are copied. Their full block SHA and each half SHA, offset, size, archive SHA and archive version are embedded in the sidecars. The source is never opened writable.",
+    "The frozen 176 exclusions exactly equal the offsets in the pinned accepted-receipt metadata binding; this review did not reread those original accepted payloads or requalify the entire ZIP.",
+    "Each raw page is at most 32768 bytes; each encoded UTF-8 sidecar is checked against 42000 bytes, and outputs are create-only. Fixed request caps remain 6 files and 262144 response bytes; response success is still determined by the actual tool and receiver.",
+    "Worker limits are one CPU, RLIMIT_CPU hard90, AS256MiB, FSIZE4MiB per file, NOFILE32 and SIGALRM120. Disk reserve includes worst-case two 42000-byte sidecars per missing block plus64MiB. Sidecar total cap is205000000 bytes.",
+    "The original ZIP is not rebuilt. The small deterministic gzip of the new transport manifest is explicitly disclosed in the frozen scope.",
+    "The frozen controller contract permits only same-key reconciliation for an unknown copy launch and no automatic copy rerun. Failed copy/transfer evidence remains; final whole-ZIP SHA and three original member checks plus Library save-once are still required."
+  ],
+  "source_modified_by_reviewer": false,
+  "timing": "Implementer reported zero remote copy/data requests before review. Reviewer made no remote query; this is a pre-execution source review, not an independent live launch-status assertion."
+}

@@ -1,0 +1,104 @@
+{
+  "execution_counts": {
+    "Actor": 0,
+    "controls": 0,
+    "new_PTY": 0,
+    "new_model_archive": 0,
+    "optimizer": 0,
+    "raw_page_decode": 0,
+    "receiver_function_calls": 0,
+    "receiver_imports": 0,
+    "remote_calls": 0,
+    "value_DP": 0
+  },
+  "existing_metadata_verification": {
+    "accepted_bytes_metadata": 11534336,
+    "excluded_indices_exact_match": true,
+    "frozen_partial_identity_record_hash_matches": true,
+    "raw_archive_bytes_read_or_hashed_in_this_review": 0,
+    "receipt_file_hashes_checked": 176,
+    "receipt_files": 176,
+    "receipt_offsets_and_chunk_sha_fields_checked": 176
+  },
+  "nonblocking_conditions": [
+    {
+      "finding": "attempt_path.exists is tested before the receiver lock and the final attempt receipt is created after releasing the lock. Simultaneous identical local invocations may both pass the initial check and one later fails EEXIST after idempotent page work.",
+      "id": "C1",
+      "required_scope": "Either freeze disjoint batch/attempt local execution or recheck and commit that identity while locked. Current code is fail-closed, not concurrently exactly-once for identical invocations."
+    },
+    {
+      "finding": "accepted=True in a batch receipt means its supplied pages were accepted; a one-half-only batch may complete zero original chunks.",
+      "id": "C2",
+      "required_scope": "Progress uses completed_original_chunk_indices or common original accepted receipts, not batch accepted booleans as full chunk count."
+    },
+    {
+      "finding": "O_EXCL plus write/fsync preserves create-only identity but is not an atomic rename transaction; a process kill may leave a partial JSON record.",
+      "id": "C3",
+      "required_scope": "Do not auto-overwrite malformed records or call this crash-atomic. Retain failed/unknown state and reconcile explicitly."
+    },
+    {
+      "finding": "Returned page hashes/version and embedded original archive identity bind the copy evidence; complete archive identity is still the final full SHA and original member checks.",
+      "id": "C4",
+      "required_scope": "No successful page or batch receipt by itself replaces the original full-archive and member qualification gate."
+    }
+  ],
+  "passed_findings": [
+    "Request host, six distinct paths, 42000-byte per-file limit and 262144-byte response limit are explicit.",
+    "The independent-file snapshot contract is checked rather than falsely claiming atomic remote snapshot.",
+    "Every received page validates exact canonical path, original archive SHA/version, offset/length, page SHA, canonical Base85 and original chunk SHA syntax before partial writes.",
+    "Index bounds and half arithmetic cover all 2423 source chunks; the last 18884-byte chunk requires only half 0.",
+    "The entire response page list and prior page compatibility are checked before this response writes any page; this is validation-before-write, not a transactional all-or-nothing filesystem commit.",
+    "Frozen old 176 complete chunks are excluded; existing complete original chunks without matching page receipts cannot be overwritten.",
+    "Partial opens require pinned original identity, same device/inode/size, regular file and link count 1, then pwrite/fsync/pread.",
+    "A common accepted original-chunk receipt is created only after all required pages exist, their original chunk SHA fields agree, and the actual whole original range matches that SHA.",
+    "Successful original MCP response templates are round-trip checked against the exact supplied response string. The marker contains colon characters outside Python Base85 data alphabet.",
+    "Completed pages and original chunk records can reconcile an interrupted local receipt write when their existing metadata/bytes exactly agree.",
+    "Old binary_read response receipts are not fabricated or converted; new transport receipts name the actual multi-file mechanism."
+  ],
+  "pins": [
+    {
+      "bytes": 9075,
+      "path": "receive_batch.py",
+      "sha256": "4ceaee33138b24687672d528583bf9649435df99e4a05f1f817c3002725e3497"
+    },
+    {
+      "bytes": 4155,
+      "path": "PROTOCOL_FROZEN.json",
+      "sha256": "2481c4a879fcce18610abf6c52a75c084656128584351b1eaf4fc250a8a8bf0b"
+    },
+    {
+      "bytes": 49967,
+      "path": "EXISTING_ACCEPTED_BINDING.json",
+      "sha256": "1099d2ef065d3a6672a884982806edda89f283ea4bed3955f0a4e1e5a33681b9"
+    },
+    {
+      "bytes": 2346,
+      "path": "METHOD_FOR_REVIEW_ZH.md",
+      "sha256": "9b55d773de7f5b179a2815fe66185a0c427f8368d04ec19820908bff86769eb8"
+    },
+    {
+      "bytes": 983,
+      "path": "PARTIAL_IDENTITY_PIN_DIFF.patch",
+      "sha256": "b4b09e48e52dae619e141e4114197843652187ec3209331076c6fbf93af1e6fe"
+    }
+  ],
+  "recorded_utc": "2026-12-18T21:10:20.547260+00:00",
+  "required_revision": [
+    {
+      "finding": "Only a response without a usable files list receives a durable failed-attempt record. Validation exceptions after that branch, including truncated response, missing file fields, bad page/version/SHA, insufficient space, or local existing-page conflicts, exit without retaining the original response in this receiver. Some late exceptions can occur after page or accepted records were already written.",
+      "id": "R1",
+      "impact": "METHOD_FOR_REVIEW_ZH.md currently promises all failed original responses are retained, but that property requires an explicit outer ingress/exception retention contract not present in the reviewed package. This is a forensic retention gap; the guards themselves fail closed and do not establish false acceptance.",
+      "minimal_options": [
+        "Before validating, persist the exact supplied envelope create-only and retain it on every exception; after success a verified template may replace only a separately identified redundant cache, not old receipts.",
+        "Alternatively add an explicit catch-all preservation path covering the entire parse/validation/write sequence, preserving original request/response plus failure stage and whether partial mutations may already exist. Keep hard termination/no-receipt limitations honest."
+      ],
+      "severity": "evidence-retention"
+    }
+  ],
+  "result": "REVISION_REQUIRED_FOR_COMPLETE_FAILED_RESPONSE_RETENTION",
+  "review_timing": "Before any batch transport execution reported to this reviewer; no independent remote status query was performed.",
+  "reviewer": "/root/neuron_audit",
+  "schema": "hepta.theta-endpoint-batch.receiver.static-review.v1",
+  "scope": "Static source and existing receipt metadata review only. No receiver import or function call, no new remote read, no archive-byte decoding, no scientific execution. Remote copier/bootstrap reviewed separately by HIA.",
+  "source_changed": false
+}

@@ -1,0 +1,33 @@
+{
+  "before_first_data_batch": [
+    "Reconcile the single original copy PTY and retain its actual terminal/capture state.",
+    "Read complete actual copier RESULT via official file tools; verify source SHA/version, protocol SHA, passed flag, two source full hashes, zero new model/forward/optimizer/original-ZIP count, and exact excluded/copied ranges.",
+    "Retrieve actual MANIFEST.json.gz under one immutable version in64KiB bounded reads; verify complete compressed SHA/size from actual copier RESULT.",
+    "Decompress at most4MiB and verify complete MANIFEST.json SHA/size from actual copier RESULT; verify source, protocol and exact176excluded chunks.",
+    "Validate manifest unique expected page names, complete coverage of remaining2247 original chunks, per-page extents and source chunk identities; freeze actual result/manifest hashes and deterministic ordered six-file batches."
+  ],
+  "copy_protocol_sha256": "157db887d7d4f1238d5709d9a2b9f7d23fb38196a6380cee0491bb3dfec8e989",
+  "current_state": {
+    "data_batches_started": 0,
+    "model_runs": 0,
+    "original_archive_library_saves": 0,
+    "source_copy_started": false
+  },
+  "final_gate": [
+    "Stop all writers; run reviewed7033B final byte verifier with explicit sourceSHA/protocol/result path and bounded local resources.",
+    "Require exact176old and2247new provenance,2423actual chunk hashes, unchanged old receipts, complete originalZIP SHA, exact3members, original manifestSHA and both complete85383224-byte endpoints.",
+    "Rename the same local inode to original archive name and save originalZIP to Library once. Existing metadata and paired audit Library files are not re-created."
+  ],
+  "for_every_data_request": [
+    "Use at most6paths,42000max_file_bytes and262144max_response_bytes; at most2distinct nonoverlapping batches, never same batch/attempt concurrently.",
+    "Persist exact original MCP request/response as a create-only local payload before controller validation; append bounded UTF8 pieces if required to stay within ordinary OS command argument limits.",
+    "Before the reviewed receiver, compare returned path/size/text SHA against the complete admitted copier manifest. Drift keeps raw payload and controller failure receipt and performs no partial write.",
+    "Reviewed receiver validates whole response, decoded pages, same original inode, actual partial readback and original64KiB block hashes; retains exact original MCP and ingress templates.",
+    "Delete only redundant successful controller payloads after saved receiver receipts reconstruct both original byte strings and hashes. Keep all failed or unknown payloads.",
+    "Stop additional scheduling after3consecutive failed reads. Retry only original paths and admitted identities; no copy restart or experiment."
+  ],
+  "original_zip_sha256": "bf478a1d88c331c854cdca78c18d5915dc0b9cdbd4208f589c3277559444586a",
+  "schema": "hepta.theta-endpoint-batch-controller-input-binding-plan.v1",
+  "scope": "Transport metadata only; no model evaluation, parameter selection, optimizer or original ZIP rebuilding.",
+  "source_copy_execution_count": 1
+}

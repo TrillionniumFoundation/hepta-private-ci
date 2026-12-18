@@ -1,0 +1,14 @@
+--- pre_review/receive_batch.py
++++ receive_batch.py
+@@ -69,7 +69,10 @@
+     for marker,value in restorations:restored=restored.replace(marker,value)
+     need(restored==rj,"full original MCP response exact reconstruction")
+     free=os.statvfs(root);need(free.f_bavail*free.f_frsize>=64*1024*1024+sum(len(x[1]) for x in pending),"64MiB floor")
+-    partial_ident=parse_json((root/"endpoints/PARTIAL_IDENTITY.json").read_bytes());partial=pathlib.Path(partial_ident["path"])
++    identity_raw=(root/"endpoints/PARTIAL_IDENTITY.json").read_bytes()
++    need(sha(identity_raw)==p["local_partial_identity_sha256"],"frozen original partial identity record")
++    partial_ident=parse_json(identity_raw);partial=pathlib.Path(partial_ident["path"])
++    need(root.resolve()==root and partial_ident["size"]==source["bytes"],"canonical local root and exact original extent")
+     lockfd=os.open(out/"receiver.lock",os.O_RDWR|os.O_NOFOLLOW)
+     try:
+         fcntl.flock(lockfd,fcntl.LOCK_EX)

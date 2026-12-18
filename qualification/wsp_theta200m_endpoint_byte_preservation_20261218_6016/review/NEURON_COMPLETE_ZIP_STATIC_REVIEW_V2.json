@@ -1,0 +1,55 @@
+{
+  "diff": {
+    "bytes": 1844,
+    "independently_regenerated_unified_diff_matches": true,
+    "path": "FINAL_VERIFIER_PROVENANCE_DIFF.patch",
+    "sha256": "f130e6efadbde7897424cc2ef5a1c1abf639de8af677749834113daefc0dd6d2"
+  },
+  "execution_counts": {
+    "Actor": 0,
+    "DP": 0,
+    "Library_save": 0,
+    "archive_or_model_byte_reads": 0,
+    "extraction": 0,
+    "optimizer": 0,
+    "remote": 0,
+    "rename": 0,
+    "source_import": 0,
+    "verifier_run": 0
+  },
+  "original_source_preserved": {
+    "bytes": 6564,
+    "path": "pre_review/verify_complete_archive_6564.py",
+    "sha256": "3cb692128d7efe8ce05ad9e1e9f5a04efe4c3753d578695b11788c56fc5aa16b"
+  },
+  "previous_review": {
+    "bytes": 3661,
+    "path": "NEURON_COMPLETE_ZIP_STATIC_REVIEW_V1.json",
+    "sha256": "3c358c3fd8843053bc69ff9aefc76002108777973cb6fbdeb370d812620a6d02"
+  },
+  "recorded_utc": "2026-12-18T21:20:29.794943+00:00",
+  "remaining_execution_contract": "Before the one actual invocation, all writers must be terminal and the exact verifier SHA, protocol, result path and finite resource limits must be bound by the calling receipt. Exceptions require original outer exit/stdout/stderr retention; no passed result is invented.",
+  "resolved_findings": {
+    "Z1": "The frozen excluded index set must be unique, integer and in range. Exactly those offsets require original_h_binary_read provenance; every other offset requires official_read_multiple_files_base85_sidecars_v1 and the exact frozen protocol SHA. Old/new counts are gated to the frozen partition. For this protocol that is176/2247."
+  },
+  "result": "NO_SUBSTANTIVE_BLOCKER_IN_FINAL_ZIP_VERIFIER",
+  "reviewer": "/root/neuron_audit",
+  "schema": "hepta.theta-endpoint-final-zip.static-review.v2",
+  "scope": "Static old/new source diff and syntax only. The complete original source had already been reviewed; no verifier functions were executed and no archive or model bytes were read.",
+  "source": {
+    "bytes": 7033,
+    "path": "verify_complete_archive.py",
+    "sha256": "6460c81b00201ffd50ba81bffd6d1c33e185df27194640fc5d634817913129f8"
+  },
+  "source_modified_by_reviewer": false,
+  "unchanged_qualification": [
+    "2423 exact accepted offsets and actual byte hashes",
+    "176 original receipt whole-file identities",
+    "same original partial device/inode/size and stable mtime/ctime",
+    "full original158747076-byte ZIP hash",
+    "exact three unique members and bounded pinned manifest",
+    "original scientific protocol/result binding",
+    "two exact85383224-byte endpoint members, full streamed SHA and CRC",
+    "no extraction, model deserialization, reconstruction, weights edit, rename or Library save"
+  ]
+}

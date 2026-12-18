@@ -1,0 +1,25 @@
+--- pre_review/verify_complete_archive_6564.py
++++ verify_complete_archive.py
+@@ -22,6 +22,8 @@
+         expected_offsets=list(range(0,SIZE,65536))
+         names={x.name for x in (dr/"accepted").iterdir()}
+         need(names=={"%09d.json"%off for off in expected_offsets},"all and only2423 original chunks")
++        excluded=set(p["excluded_original_chunk_indices"])
++        need(len(excluded)==len(p["excluded_original_chunk_indices"]) and all(type(i)is int and 0<=i<len(expected_offsets) for i in excluded),"exact excluded chunk set")
+         kinds={};old_records=0;new_records=0
+         for offset in expected_offsets:
+             rec=json.loads((dr/"accepted"/("%09d.json"%offset)).read_bytes());n=min(65536,SIZE-offset)
+@@ -29,10 +31,12 @@
+             chunk=os.pread(fd,n,offset);need(len(chunk)==n and sha(chunk)==rec["sha256"],"complete original chunk byte hash")
+             kind=rec.get("transport","original_h_binary_read")
+             kinds[kind]=kinds.get(kind,0)+1
+-            if kind=="original_h_binary_read":old_records+=1
++            if offset//65536 in excluded:
++                need(kind=="original_h_binary_read","only frozen old chunks use old transport provenance");old_records+=1
+             else:
+                 need(kind=="official_read_multiple_files_base85_sidecars_v1" and rec["protocol_sha256"]==a.sha256,"only frozen sidecar route")
+                 new_records+=1
++        need(old_records==len(excluded) and new_records==len(expected_offsets)-len(excluded),"exact176old/2247new provenance partition")
+         binding=pathlib.Path(a.protocol).parent/p["existing_accepted_binding"]["path"]
+         bb=binding.read_bytes();need(len(bb)==p["existing_accepted_binding"]["bytes"] and sha(bb)==p["existing_accepted_binding"]["sha256"],"original excluded receipts binding")
+         old=json.loads(bb)
