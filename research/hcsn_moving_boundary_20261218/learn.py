@@ -67,10 +67,12 @@ def fit(
     validation_counts,
     times,
     cfg,
+    *,
+    model_type=RiskModel,
 ):
     """No test data or generating parameters cross this function boundary."""
     start = time.perf_counter()
-    model = RiskModel(name, times, cfg)
+    model = model_type(name, times, cfg)
     optimizer = torch.optim.Adam(model.parameters(), lr=cfg["learning_rate"])
     z_train = torch.tensor(train_covariates, dtype=torch.float64)
     z_val = torch.tensor(validation_covariates, dtype=torch.float64)
