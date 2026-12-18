@@ -235,7 +235,9 @@ impl DriverHost {
             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,
         )?;
         observe_capture_host_phase(observed_start, "runtime-spawn-start");
-        let mut runtime = tokio::spawn(codex_hepta_agentd::run(
+        // Keep the real Agentd future on the fixture LocalSet; do not require
+        // the test harness to move it between executor threads on ARM.
+        let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(
             config,
             Arg0DispatchPaths {
                 codex_self_exe: Some(executable),
