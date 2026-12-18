@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.private-v2.new-push.root-reception.v1",
+  "observed_parent": "f2db14d04e31a842105cc7ae7454cdf804333b4f",
+  "preimage_git_blob": "1c585622367e103bdf8d948a1ebd194a09355ae3",
+  "new_git_blob": "fcdf2914f90d26b4e27acfc85ff5007f0d79ffc8",
+  "all_prior_json_fields_equal": true,
+  "removing_single_append_recovers_exact_original_text": true,
+  "pins": 68,
+  "pin_bytes": 1087588,
+  "only_new_root_key": "execution_campaign",
+  "campaign": {
+    "schema": "hepta.fixed-source.new-push-execution.v1",
+    "purpose": "one new push event after the original engineering checkout network failure",
+    "workflow_run_attempt_required": 1,
+    "rerun_of_existing_event": false,
+    "prior_failure": {
+      "run_id": 50367523849,
+      "job_id": 155385454837,
+      "run_attempt": 1,
+      "event_sha": "b8ed08e6391c7ab893523d3fba9639a4af8be088",
+      "conclusion": "engineering checkout failed to connect to github.com:443; product checkout and all build/test/fix/fmt skipped",
+      "original_archive": {
+        "artifact_id": 17262113424,
+        "bytes": 880,
+        "sha256": "fff07eda2dcb9f03980ceab149482be5cbe4c88045f5ad25affaf322b89be19d",
+        "git_blob": "162536d943c1968b8f60964f502ac2bdc892ddce"
+      },
+      "complete_job_log": {
+        "bytes": 21166,
+        "sha256": "6bc36c9ab78de68d8471c1e689ee5f3049347b8457ce30b807ce6442385f7a37",
+        "git_blob": "ae4440c8b2fa8f6236a90e56d84393d15453ee15"
+      },
+      "complete_evidence_delivery": "a78915379eda6538869ec1c4fda775d71ed25eef"
+    },
+    "execution_changes": {
+      "product_source": false,
+      "source_tree": false,
+      "format_base": false,
+      "selected_68_source_pins": false,
+      "helper": false,
+      "workflow": false,
+      "tool_versions": false,
+      "resource_limits": false,
+      "test_selection": false,
+      "original_attempt_admission_guard": false
+    },
+    "event_identity": "the new push SHA is observed and verified by the unchanged helper; no old event or run is relabelled",
+    "trigger_authority": "ROOT sole publisher after full original evidence review",
+    "claim": "new attempt is not a compilation or test success; actual result and originals remain to be collected"
+  },
+  "candidate_executed": false,
+  "workflow_result_claimed": false,
+  "root_review": "Read full new campaign and independent peer; compared complete prior/new RUN text and all JSON fields. Existing helper and workflow were reviewed before the original gate; this change adds execution provenance only. Root previously received full failed attempt originals and verified archive/CRC identities."
+}
