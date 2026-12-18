@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.dataset-currentness.exact-text-delta.v1",
+  "candidate_sources": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "preimage": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "git_blob": "d3e1c333a252a995b65872be90696882e92a6dd0",
+      "bytes": 48848,
+      "lines": 1258,
+      "sha256": "f28d1930034ecc1463f21bafe5acf5d0785ceb22931347ab7be0fba3eff9ec88",
+      "added": 7,
+      "deleted": 0
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_dataset_currentness.rs",
+      "preimage": null,
+      "git_blob": "e1bbff7d2fa60751dfe32ae3f13d928dd5168778",
+      "bytes": 837,
+      "lines": 23,
+      "sha256": "ded92aa969c199ee5ce21ade18cc4904af1b8086fed909782c285bca7214261b",
+      "added": 23,
+      "deleted": 0
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "preimage": "db99394dce5e97d1e229b0824374ecc9e083a407",
+      "git_blob": "db28d50203f71b04f0a4c7e9e6fcbdad8c59a175",
+      "bytes": 32213,
+      "lines": 984,
+      "sha256": "ec7eb968cc2b46555ae0006c7329b95a874b0cb9612a898a2ce8c57038e8f528",
+      "added": 3,
+      "deleted": 0
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_currentness_tests.rs",
+      "preimage": null,
+      "git_blob": "50278ad12ddfa5b403e54b344ea6e36acbdb8cc4",
+      "bytes": 7012,
+      "lines": 201,
+      "sha256": "4f7eb936b86f574d3be94e7108d5b7cb4696a08520bc95b1cf36696a4bfa196f",
+      "added": 201,
+      "deleted": 0
+    }
+  ],
+  "production_unique_substitutions": [
+    [
+      "#[path = \"historical_append.rs\"]\nmod historical_append;\n",
+      "#[path = \"historical_append.rs\"]\nmod historical_append;\n#[path = \"production_dataset_currentness.rs\"]\nmod dataset_currentness;\n"
+    ],
+    [
+      "    /// invalidates stale datasets without rewriting their historical receipts.\n",
+      "    /// invalidates stale datasets without rewriting their historical receipts.\n    /// A lagging or unavailable independent witness rejects current dataset use;\n    /// only the existing append/recovery path can acknowledge the pending tail.\n"
+    ],
+    [
+      "    ) -> Result<(), ProductionLedgerError> {\n        verify_dataset_snapshot_receipt_v3(receipt, now)?;\n",
+      "    ) -> Result<(), ProductionLedgerError> {\n        self.require_acknowledged_dataset_frontier()?;\n        verify_dataset_snapshot_receipt_v3(receipt, now)?;\n"
+    ],
+    [
+      "    /// are derived from the snapshot and cannot be supplied by the caller.\n",
+      "    /// are derived from the snapshot and cannot be supplied by the caller.\n    /// The entire current frontier must already be independently acknowledged.\n"
+    ],
+    [
+      "    ) -> Result<DatasetSnapshotReceiptV3, ProductionLedgerError> {\n        let snapshot = self.backend.snapshot()?;\n",
+      "    ) -> Result<DatasetSnapshotReceiptV3, ProductionLedgerError> {\n        self.require_acknowledged_dataset_frontier()?;\n        let snapshot = self.backend.snapshot()?;\n"
+    ]
+  ],
+  "production_inverse_exact": true,
+  "tests_append": "\n#[path = \"dataset_currentness_tests.rs\"]\nmod dataset_currentness_tests;\n",
+  "tests_reverse_exact": true,
+  "unmodified_apis": [
+    "LedgerWriter::new",
+    "LedgerWriter::commit",
+    "snapshot",
+    "records",
+    "append_outcome",
+    "validate_witness_state"
+  ],
+  "AST": false,
+  "compiled": false,
+  "executed": false
+}

@@ -1,0 +1,394 @@
+{
+  "schema": "hepta.main430f.ledger-currentness-and-cost-source-review.v1",
+  "fixed_main": "430f7da79585611adc14e192c1c349aa822f37ee",
+  "reviewer": "repo_audit_v2",
+  "counts": {
+    "full_files": 18,
+    "full_utf8_bytes": 238155,
+    "full_lines": 6269,
+    "test_rust_files": 2,
+    "build_manifests": 3,
+    "non_test_rust_files": 13,
+    "non_test_does_not_assert_compiled_entry": true
+  },
+  "deduplication": {
+    "prior_ledgers": [
+      "21515e30739bf39cbcc2142b0db9c3cb80c36c47",
+      "5680a788b1b20e7e2c515957fcfa1e2fa7893839",
+      "2dc08c0bc3aa8764d7b4fd9e54c9115d4502d34f",
+      "6b7fcd3f0d6f7e26285beaa49066e49817b34a7e",
+      "32928490190fc3e4050378734517d29719e66c10"
+    ],
+    "exact_paths_already_full_in_named_ledgers": [],
+    "all_repository_semantic_audit_complete": false,
+    "not_a_claim_never_read_by_other_agents": true,
+    "production_rs_previous_implementation_review_was_partial_now_full": true
+  },
+  "instructions": {
+    "root_agents": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "root_full_read": true,
+    "normal_not_found_paths_at_fixed_main": [
+      "codex-rs/AGENTS.md",
+      "codex-rs/hepta-learning-ledger/AGENTS.md",
+      "codex-rs/hepta-learning-ledger/src/AGENTS.md"
+    ],
+    "proposed_mutations_only_learning_ledger": true
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "git_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "bytes": 11657,
+      "lines": 311,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "source_id": "L01",
+      "read_ranges": [
+        [
+          1,
+          311
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Cell numerical preparation/decision/commit: real encoder boundary and owner state; no learner cost journal in this module.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "git_blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "bytes": 10643,
+      "lines": 248,
+      "sha256": "a5d7bdff12681240ee31469681190a6bfefbb469a68d8a1c3885d1d589db59c2",
+      "source_id": "L02",
+      "read_ranges": [
+        [
+          1,
+          248
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Real predispatch durable admission and read-only recovery; clocked host queue cost survives error, missing cost remains unknown.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "git_blob": "ed84aa1f01093b3236f4a9ca6037b233765c63d6",
+      "bytes": 10464,
+      "lines": 259,
+      "sha256": "6a36afaf72c24d3e4257aa1729173eb7d697e2cae0fefa7ae6992ad998aed5a5",
+      "source_id": "L03",
+      "read_ranges": [
+        [
+          1,
+          259
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Real shared numerical batching with per-Cell state/receipt identity; no refund or retry from missing receipt.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+      "git_blob": "ea797a9a92e0f24b3321c9f3789e3173c1b51c0a",
+      "bytes": 16961,
+      "lines": 500,
+      "sha256": "a6b091f4eca175cd4d964c727557245c023915136e1885089acd880074bf65f8",
+      "source_id": "L04",
+      "read_ranges": [
+        [
+          1,
+          500
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Existing frame tags commit/reset/inference admission/host queue; not a training-attempt or gradient-credit record.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "git_blob": "eda8f661def69fe931227b99c3385b467e049437",
+      "bytes": 12097,
+      "lines": 280,
+      "sha256": "6f96847647d8d46e47b2254c27177f8d12f2488fa95843c22993e3948b6da1ef",
+      "source_id": "L05",
+      "read_ranges": [
+        [
+          1,
+          280
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Historical witnessed observation/replay boundaries; no new physical inference or continuing authority.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_frozen_credit.rs",
+      "git_blob": "01b9fe97bd4fe77ac47c669e3fae41b8db8b8f28",
+      "bytes": 7655,
+      "lines": 194,
+      "sha256": "f13a749bf00e32e6acb2c7e1d9fc267a14194bad0d940f435364cc17d3670c06",
+      "source_id": "L06",
+      "read_ranges": [
+        [
+          1,
+          194
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Compiled only under frozen-credit-preview; narrow bounded two-direction preview and DENY_ALL, not general NDU learner.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_readback.rs",
+      "git_blob": "19b1a46ddd506833227eaa7ba29de728ab7893f2",
+      "bytes": 3452,
+      "lines": 104,
+      "sha256": "d06f805405b5c122635dee13179e2ea347151590299ce0fbdf768f78bc8e80db",
+      "source_id": "L07",
+      "read_ranges": [
+        [
+          1,
+          104
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Complete acknowledged head required; historical/current witness checks are separate from mutation authority.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+      "git_blob": "a8de8f7d9b01636cac8ae78f7a410cb79578b15f",
+      "bytes": 4408,
+      "lines": 99,
+      "sha256": "0d0c6739bda01d7a67fb27e4d4eea33815355454418c98cd10b32600fc596bdd",
+      "source_id": "L08",
+      "read_ranges": [
+        [
+          1,
+          99
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Witnessed snapshot is owner-observed data; public fields/digest do not authenticate provenance or grant action.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "bytes": 48424,
+      "lines": 1251,
+      "sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+      "source_id": "L09",
+      "read_ranges": [
+        [
+          1,
+          1251
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Actual authenticated writer, witness-lag recovery, dataset freeze/current-use gap; prior implementation-related partial read now completed.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/model.rs",
+      "git_blob": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d",
+      "bytes": 12595,
+      "lines": 348,
+      "sha256": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8",
+      "source_id": "L10",
+      "read_ranges": [
+        [
+          1,
+          348
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Canonical decision/outcome/credit/revocation event model; no training-attempt work-cost event in this defined enum.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/objective_ingress.rs",
+      "git_blob": "ec6440803a0f1284bbc1ef98b5121075fe74dbd4",
+      "bytes": 23939,
+      "lines": 598,
+      "sha256": "990fc15c75a08aa36cfc54fcff7e31d76f4f3723d36000931fb806fdfd6fad5b",
+      "source_id": "L11",
+      "read_ranges": [
+        [
+          1,
+          598
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Repository source fully read; absent from examined lib.rs module declarations, so not counted as demonstrated active production wiring.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production_tests.rs",
+      "git_blob": "db99394dce5e97d1e229b0824374ecc9e083a407",
+      "bytes": 32140,
+      "lines": 981,
+      "sha256": "bb6a84c905a10be37f8248df265ec4144c96986bc6c2e584de4411f035b2d0b2",
+      "source_id": "L12",
+      "read_ranges": [
+        [
+          1,
+          981
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Actual signed fixtures and original lost-ack recovery behavior; no test executed.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
+      "git_blob": "af0c935c3a3a0a7641e2e2d1a8c079811679a662",
+      "bytes": 9237,
+      "lines": 286,
+      "sha256": "04199c73b263dc44ef9a970bd0fd118465a34d3ff970b3d87de9b5833635ea71",
+      "source_id": "L13",
+      "read_ranges": [
+        [
+          1,
+          286
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Independent durable frontier, poison-on-write-error and recovery observation; no automatic acknowledgement inferred.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "bc691719ebbd1af7747814e41fc3cd668a647624",
+      "bytes": 16220,
+      "lines": 314,
+      "sha256": "6f07892fb301027aea18a9cd9b2eb7d3aedee847b4c857f80adb5656cda8c05b",
+      "source_id": "L14",
+      "read_ranges": [
+        [
+          1,
+          314
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Actual module/export graph; establishes optional frozen-credit module and actual objective_runtime/input_replay.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_ledger_binding_tests.rs",
+      "git_blob": "b4f8322c75647c338f56a56746bb4e4cf0f87893",
+      "bytes": 11330,
+      "lines": 302,
+      "sha256": "b55a88b6f1201d1bf249b5031c56bc9e7831d93c09b01d64ff2ef8ad7041899f",
+      "source_id": "L15",
+      "read_ranges": [
+        [
+          1,
+          302
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Exact-source/cut/frontier binding tests and correction context; no test executed.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "git_blob": "ffa6b061fda885aabe867895814c98ff1b3f4092",
+      "bytes": 1024,
+      "lines": 38,
+      "sha256": "e9add29beae221f63e59695052a59655a2c376753005f55d65d2c516636fbf46",
+      "source_id": "L16",
+      "read_ranges": [
+        [
+          1,
+          38
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Actual crate features/dependencies; existing pretty_assertions, no dependency addition.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/BUILD.bazel",
+      "git_blob": "ce203f8169d75948e854cb306d0e68a0f3037ed4",
+      "bytes": 1053,
+      "lines": 30,
+      "sha256": "37f287184ffad9527cc5a46e6e0db76c8f4481ac5c0ac308eede63543d4c6286",
+      "source_id": "L17",
+      "read_ranges": [
+        [
+          1,
+          30
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Actual crate macro and qualification source glob; no build rule change proposed.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "bytes": 4856,
+      "lines": 126,
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "source_id": "L18",
+      "read_ranges": [
+        [
+          1,
+          126
+        ]
+      ],
+      "full_read": true,
+      "semantic_scope": "Actual lib/binary/feature declarations; frozen-credit-preview is opt-in.",
+      "executed": false,
+      "independently_computed_git_sha1_matches": true,
+      "full_saved_bytes_readback_matches": true
+    }
+  ],
+  "search_and_directory_scope": "Search results and directory indexes are discovery only; they are excluded from full-read totals.",
+  "execution": {
+    "candidate_ast": false,
+    "candidate_import": false,
+    "compilation": false,
+    "tests": false,
+    "fmt": false,
+    "model": false,
+    "H": false,
+    "ref_mutations": false,
+    "pure_text_hash_diff_io_only": true
+  },
+  "integrity_checks": "18 full raw files independently verified by Python hashlib SHA1 Git framing, SHA256, length and complete disk readback; candidate source was not imported or executed."
+}

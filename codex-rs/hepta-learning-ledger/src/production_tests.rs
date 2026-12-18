@@ -979,3 +979,6 @@ mod growth;
 
 #[path = "historical_append_tests.rs"]
 mod historical_append_tests;
+
+#[path = "dataset_currentness_tests.rs"]
+mod dataset_currentness_tests;
