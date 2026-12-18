@@ -1,0 +1,80 @@
+{
+  "schema": "first-passage-budget-atomic-ce-reference-v1",
+  "status": "source_preparation_only_no_scientific_run",
+  "derivation": {
+    "relative_path": "../FIRST_PASSAGE_BUDGET_DERIVATION.md",
+    "sha256": "6bc019aabfd62e527c1885ff21e70f6023841e115139d354ed6f6207c18c649d",
+    "scope": "Equations 1-6, 8-11 and selected differentiable special cases of 13-17; not a new first-passage/reset theorem."
+  },
+  "source_sha256": {
+    "kernel.py": "5578dc3dfbadda481fb9ae27a3f0a85d3c9a28207035b0eaf6f99fa2a569b152",
+    "verify.py": "e622faa773e883842c4336fd752b4d869a6d0739595946b9e660ad1aef7c4092"
+  },
+  "execution_gate": "Root publishes the complete source, independently checks remote bytes, then supplies the fixed 40-character commit. No verification before that gate.",
+  "packages": {"numpy": "2.3.5", "scipy": "1.17.0", "mpmath": "1.3.0"},
+  "prepared_python": "3.12.16",
+  "expected_checks": 122,
+  "resources": {"wall_seconds": 60, "cpu_seconds": 45, "address_space_bytes": 1073741824, "blas_threads": 1},
+  "contract": {
+    "process": "X(u)=x+mu*u+sigma*W(u), x<b, constant coefficients during one action",
+    "cap": "T=min(H-t,(B-e_B-k_B)/c_B)",
+    "hit": "0<u<=T; next=(t+u,r,B-c_B*u-k_B); density f_mu(u)",
+    "timeout": "u=T; y<b under unnormalized killed law; next=(t+T,y,B-c_B*T); no reset fee",
+    "zero_cap": "Deterministic timeout at (t,x,B); no zero-time continuation loop is implemented",
+    "physical_units": "B, e_B and k_B use abstract physical work units; c_B uses physical work units per time unit",
+    "floating_budget_domain": "Reject before quadrature if computed hit_at_cap<e_B or timeout<e_B+k_B. No budget clamp or cap adjustment. Budget-branch FD uses c_B=1 and B=2.25 so T=1 and its perturbed endpoints preserve the reserve exactly.",
+    "utility_units": "c_U is utility cost per time unit, k_U is hit-only utility cost; no conversion from physical fees is assumed",
+    "payoff": "q_H=-c_U*u-k_U+exp(-delta*u)*V_H(t+u,r,B-c_B*u-k_B); q_N=-c_U*T+exp(-delta*T)*V_N(t+T,y,B-c_B*T)",
+    "continuation": "Only finite-coefficient Value=bias+time_rate*time+budget_rate*budget+state_tanh*tanh(state/state_scale); no arbitrary callbacks",
+    "risk": "One fixed rho>=0 atomic CE of the joint law; not general dynamic NDU recursion",
+    "gradient_scope": "Kernel returns only fixed-law derivatives for continuation bias. Independently verified cap and mu derivatives are constant-payoff special cases, not general parameter AD."
+  },
+  "numerics": {
+    "quad_epsrel": 2e-11,
+    "quad_epsabs": 1e-13,
+    "quad_limit": 200,
+    "mass_relative_gate": 3e-9,
+    "mass_absolute_gate": 3e-10,
+    "ce_error_gate": 3e-8,
+    "value_abs_tolerance": 3e-8,
+    "gradient_abs_tolerance": 3e-7,
+    "finite_difference_step": 2e-5,
+    "oracle_decimal_digits": 80,
+    "series_order": 40,
+    "normalization": "Raw physical masses are never renormalized or clipped. The small-risk expm1 identity uses the analytic constant integral 1 after separate raw mass checks.",
+    "oracle_error": "Series remainders are exact-real analytic truncation bounds; mp80 arithmetic is not an outward-rounded interval certificate.",
+    "supported_envelope": "All scalar inputs finite, non-boolean and abs<=1e6; rho==0 or rho>=1e-12; sigma,c_B,state_scale>=1e-6; positive cap>=1e-6; 0.025<=a/(sigma*sqrt(T))<=6; abs(mu)*sqrt(T)/sigma<=6; each branch probability>=1e-12; delta*T<=40; abs(payoff bounds)<=1e6 and rho*payoff_range<=32. Outside this envelope reject, do not clip."
+  },
+  "base": {"x": 0, "b": 1, "r": -0.25, "mu": 1, "sigma": 1, "t": 0.5, "H": 3.5, "B": 2, "c_B": 0.75, "k_B": 0.25, "e_B": 1, "c_U": 0.5, "k_U": 0.2, "rho": 1, "delta": 0},
+  "constant_values": {"hit": 0.8, "timeout": -0.3},
+  "constant_cases": [
+    {"id": "positive_subcritical", "change": {"mu": 1, "c_U": 0.2}},
+    {"id": "negative_subcritical", "change": {"mu": -1, "c_U": 0.2}},
+    {"id": "positive_critical", "change": {"mu": 1, "c_U": 0.5}},
+    {"id": "negative_critical", "change": {"mu": -1, "c_U": 0.5}},
+    {"id": "zero_drift_supercritical", "change": {"mu": 0, "c_U": 0.4}},
+    {"id": "positive_supercritical", "change": {"mu": 1, "c_U": 1.2}},
+    {"id": "negative_supercritical", "change": {"mu": -1, "c_U": 1.2}},
+    {"id": "positive_risk_zero", "change": {"mu": 1, "rho": 0, "c_U": 0.3}},
+    {"id": "negative_risk_zero", "change": {"mu": -1, "rho": 0, "c_U": 0.3}},
+    {"id": "zero_drift_risk_zero", "change": {"mu": 0, "rho": 0, "c_U": 0.3}},
+    {"id": "small_risk_limit", "change": {"mu": 1, "rho": 1e-8, "c_U": 0.3}},
+    {"id": "zero_deadline", "change": {"H": 0.5}},
+    {"id": "zero_budget_cap", "change": {"B": 1.25}}
+  ],
+  "additional_cases": [
+    "analytic CDF versus separate hit and killed-law quadrature masses for every evaluated case",
+    "pathwise budget endpoints and hit/timeout fees, including zero cap",
+    "time-and-budget affine continuation compared with shifted closed-transform oracle",
+    "random duration discount compared with independent alternating closed-transform series",
+    "discounted fixed-kernel hit/timeout bias derivatives and central finite differences",
+    "delta=0 cash shift and fixed-kernel constant-value gradient identities",
+    "critical positive/negative drift: deadline, budget-cap and drift derivatives versus independent analytic formulas",
+    "rho=0 cap derivative using flux minus timeout running cost",
+    "state-dependent bounded timeout value: sign, order and CE<=physical expectation",
+    "explicit invalid physical, finite-value, real-root and numerical-envelope domains"
+  ],
+  "outputs": ["ATTEMPT.json", "CASES.jsonl", "RESULT.json"],
+  "failure_policy": "Create output directory and files exclusively; retain each completed case and failure. No overwrite, retry, tolerance relaxation or source mutation during an attempt.",
+  "claims_excluded": ["new F/G/reset mathematics", "arbitrary unbounded continuation", "general law or moving-boundary autodiff", "learned controller", "shared-prefix equivalence", "four-modality training", "global optimal NDU", "infinite-reset nonexplosion"]
+}
