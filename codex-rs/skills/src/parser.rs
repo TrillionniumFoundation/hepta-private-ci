@@ -47,19 +47,21 @@ pub fn parse_skill_frontmatter_metadata(
 ) -> Result<ParsedSkillFrontmatter, SkillParseError> {
     let frontmatter = extract_frontmatter(contents).ok_or(SkillParseError::MissingFrontmatter)?;
 
-    let parsed: SkillFrontmatter = match codex_utils_yaml::from_str(&frontmatter) {
-        Ok(parsed) => Ok(parsed),
-        Err(original_error) => match repair_frontmatter_scalar_fields(&frontmatter) {
-            // Some third-party skills use prose like `description: Build for AWS: ECS`
-            // or `argument-hint: <duration: e.g. 7d>`. Keep the repair line-oriented
-            // so unrelated invalid YAML still surfaces.
-            Some(repaired_frontmatter) => {
-                codex_utils_yaml::from_str(&repaired_frontmatter).map_err(|_| original_error)
-            }
-            None => Err(original_error),
-        },
-    }
-    .map_err(SkillParseError::InvalidYaml)?;
+    let parsed: SkillFrontmatter =
+        match codex_utils_yaml::from_str_with_strict_tags(&frontmatter) {
+            Ok(parsed) => Ok(parsed),
+            Err(original_error) => match repair_frontmatter_scalar_fields(&frontmatter) {
+                // Some third-party skills use prose like `description: Build for AWS: ECS`
+                // or `argument-hint: <duration: e.g. 7d>`. Keep the repair line-oriented
+                // so unrelated invalid YAML still surfaces.
+                Some(repaired_frontmatter) => {
+                    codex_utils_yaml::from_str_with_strict_tags(&repaired_frontmatter)
+                        .map_err(|_| original_error)
+                }
+                None => Err(original_error),
+            },
+        }
+        .map_err(SkillParseError::InvalidYaml)?;
 
     let name = parsed
         .name
@@ -150,7 +152,10 @@ fn repair_frontmatter_scalar_fields(frontmatter: &str) -> Option<String> {
             repaired_lines.push(line.to_string());
             continue;
         }
-        if matches!(first_char, '\'' | '"') {
+        if matches!(first_char, '\'' | '"' | '!' | '&' | '*') {
+            // Preserve explicit YAML structure when repairing other prose.
+            // Quoting a tag, anchor, or alias would change what the parser
+            // validates on the second pass.
             repaired_lines.push(line.to_string());
             continue;
         }

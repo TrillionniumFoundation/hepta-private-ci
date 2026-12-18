@@ -220,6 +220,38 @@ fn pretrust_git_sync_ignores_repository_local_transport_config() {
 
 #[tokio::test]
 async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
+    fn snapshot_fixture(root: &Path) -> Vec<(PathBuf, Option<Vec<u8>>)> {
+        fn collect(root: &Path, directory: &Path, entries: &mut Vec<(PathBuf, Option<Vec<u8>>)>) {
+            for entry in std::fs::read_dir(directory).expect("read fixture directory") {
+                let entry = entry.expect("read fixture entry");
+                let path = entry.path();
+                let relative = path
+                    .strip_prefix(root)
+                    .expect("fixture entry remains under owned root")
+                    .to_path_buf();
+                let kind = entry.file_type().expect("read fixture entry type");
+                if kind.is_dir() {
+                    entries.push((relative, None));
+                    collect(root, &path, entries);
+                } else {
+                    assert!(
+                        kind.is_file(),
+                        "fixture contains only directories and files"
+                    );
+                    entries.push((
+                        relative,
+                        Some(std::fs::read(&path).expect("read fixture file")),
+                    ));
+                }
+            }
+        }
+
+        let mut entries = Vec::new();
+        collect(root, root, &mut entries);
+        entries.sort();
+        entries
+    }
+
     let temp_dir = tempdir().expect("create temporary directory");
     let source = temp_dir.path().join("source");
     let clone = temp_dir.path().join("clone");
@@ -230,6 +262,7 @@ async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
 
     let run_setup_git = |cwd: &Path, args: &[&str]| {
         let output = Command::new("git")
+            .args(["-c", "core.hooksPath=/dev/null"])
             .args(args)
             .current_dir(cwd)
             .output()
@@ -241,25 +274,21 @@ async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
         );
     };
 
-    run_setup_git(&source, &["init", "--quiet"]);
+    run_setup_git(&source, &["init", "--quiet", "--template="]);
     std::fs::write(nested_source.join("HEAD"), "ref: refs/heads/main\n")
         .expect("write tracked nested HEAD");
+    // Ordinary inert repository metadata exercises protected discovery without
+    // installing a hook, filesystem monitor, transport helper or executable.
     std::fs::write(
         nested_source.join("config"),
-        "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n\tfsmonitor = ./payload.sh\n",
+        "[core]\n\trepositoryformatversion = 0\n\tbare = false\n\tworktree = .\n",
     )
     .expect("write tracked nested Git configuration");
     std::fs::write(nested_source.join("objects/.keep"), "").expect("track nested object directory");
     std::fs::write(nested_source.join("refs/.keep"), "")
         .expect("track nested references directory");
-    std::fs::write(
-        nested_source.join("payload.sh"),
-        "#!/bin/sh\nprintf ran > \"$0.ran\"\n",
-    )
-    .expect("write tracked filesystem monitor");
 
     run_setup_git(&source, &["add", "--all"]);
-    run_setup_git(&source, &["add", "--chmod=+x", "nested/payload.sh"]);
     run_setup_git(
         &source,
         &[
@@ -274,7 +303,8 @@ async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
         ],
     );
     let clone_output = Command::new("git")
-        .arg("clone")
+        .args(["-c", "core.hooksPath=/dev/null"])
+        .args(["clone", "--template="])
         .arg(&source)
         .arg(&clone)
         .output()
@@ -286,22 +316,9 @@ async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
     );
 
     let nested = clone.join("nested");
-    let marker = nested.join("payload.sh.ran");
-    let vulnerable = Command::new("git")
-        .args(["status", "--short"])
-        .current_dir(&nested)
-        .output()
-        .expect("run unguarded Git against tracked embedded repository");
-    assert!(
-        vulnerable.status.success(),
-        "unguarded Git should discover the tracked embedded repository: {}",
-        String::from_utf8_lossy(&vulnerable.stderr)
-    );
-    assert!(
-        marker.exists(),
-        "unguarded Git should execute the tracked helper"
-    );
-    std::fs::remove_file(&marker).expect("remove unguarded execution marker");
+    let outside_clone = temp_dir.path().join("outside-clone-canary");
+    std::fs::write(&outside_clone, b"unchanged outside clone").expect("write external canary");
+    let before = snapshot_fixture(temp_dir.path());
 
     let guarded = git_command(Path::new("git"))
         .args(["status", "--short"])
@@ -313,8 +330,14 @@ async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
         "startup Git should reject the repository"
     );
     assert!(
-        !marker.exists(),
-        "startup Git must reject the repository before executing its helper"
+        String::from_utf8_lossy(&guarded.stderr).contains("safe.bareRepository"),
+        "startup Git must reject implicit bare-repository discovery: {}",
+        String::from_utf8_lossy(&guarded.stderr)
+    );
+    assert_eq!(
+        snapshot_fixture(temp_dir.path()),
+        before,
+        "guarded startup Git must preserve every owned fixture path and file byte"
     );
 
     let apply_error = codex_git_utils::apply_git_patch(&codex_git_utils::ApplyGitRequest {
@@ -327,9 +350,10 @@ async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
     assert!(apply_error.to_string().contains("not a git repository"));
     assert!(codex_git_utils::collect_git_info(&nested).await.is_none());
     assert!(codex_git_utils::git_diff_to_remote(&nested).await.is_none());
-    assert!(
-        !marker.exists(),
-        "Rust-owned Git inspection must not execute the tracked helper"
+    assert_eq!(
+        snapshot_fixture(temp_dir.path()),
+        before,
+        "Rust-owned Git inspection must preserve every owned fixture path and file byte"
     );
 
     let explicit_git_dir = git_command(Path::new("git"))
@@ -356,6 +380,15 @@ async fn ordinary_clone_rejects_tracked_embedded_bare_repository() {
         explicit_environment.status.success(),
         "GIT_DIR must continue to permit an explicitly selected repository: {}",
         String::from_utf8_lossy(&explicit_environment.stderr)
+    );
+    assert_eq!(
+        std::fs::read(&outside_clone).expect("read external canary"),
+        b"unchanged outside clone"
+    );
+    assert_eq!(
+        snapshot_fixture(temp_dir.path()),
+        before,
+        "explicit read-only Git selection must also preserve the owned fixture"
     );
 }
 

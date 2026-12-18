@@ -43,6 +43,24 @@ pub fn from_slice<'de, T: Deserialize<'de>>(input: &'de [u8]) -> Result<T, Error
     serde_saphyr::from_slice_with_options(input, options())
 }
 
+/// Deserialize typed metadata while rejecting unsupported explicit YAML tags.
+/// Scalar resolution, standard tags, anchors, and merge handling retain the
+/// shared compatibility options used by [`from_str`].
+pub fn from_str_with_strict_tags<'de, T: Deserialize<'de>>(input: &'de str) -> Result<T, Error> {
+    serde_saphyr::from_str_with_options(input, strict_tag_options())
+}
+
+/// Deserialize UTF-8 metadata with the tag policy of [`from_str_with_strict_tags`].
+pub fn from_slice_with_strict_tags<'de, T: Deserialize<'de>>(input: &'de [u8]) -> Result<T, Error> {
+    serde_saphyr::from_slice_with_options(input, strict_tag_options())
+}
+
+fn strict_tag_options() -> Options {
+    let mut options = options();
+    options.reject_unsupported_tags = true;
+    options
+}
+
 /// Validate a complete YAML value, including nested mappings and non-string keys.
 pub fn validate(input: &str) -> Result<(), Error> {
     from_str::<Node>(input).map(|_| ())
