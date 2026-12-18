@@ -1,0 +1,166 @@
+{
+  "schema": "hepta.congruence.root-artifact-readback.v1",
+  "reviewed_at_utc": "2026-12-14T17:56:41.457515+00:00",
+  "source_commit_actually_tested": "a06881fde377c0fd875db6b84f28ab9e2830dd12",
+  "original_archive_sha256": "193f248dad97815cfc0a1948363a8770635921de46a97ba7ef80d147e42a6415",
+  "original_manifest_sha256": "334286feefa262af2dfe6f0652462f67185c69f8929930c571bb52434b60c893",
+  "all_23_members_equal_manifest_and_extracted_original": true,
+  "source_bindings": [
+    {
+      "path": "codex-rs/hepta-neuron/src/head_congruence_moments.rs",
+      "tested_sha256": "2babe327005b0a5130fff848fe73de3f917f480971c573e707450a62a60fc8ea",
+      "after_fix_fmt_sha256": "2babe327005b0a5130fff848fe73de3f917f480971c573e707450a62a60fc8ea",
+      "bytes_unchanged": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_congruence_moments_tests.rs",
+      "tested_sha256": "56a6bd634116e0ee8208ba5d00f2c04bff838a331f7680ab3b104ad5c46b7fdb",
+      "after_fix_fmt_sha256": "50c82842d3032203b1c1f7b0764312e0b62974603d61f29988fb97b5ff5a5b0b",
+      "bytes_unchanged": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/head_ridge.rs",
+      "tested_sha256": "d24244c6a4d57f7777036c2be6b94f08a6209dd8325d91ab6b6ba9b37cfad05d",
+      "after_fix_fmt_sha256": "d24244c6a4d57f7777036c2be6b94f08a6209dd8325d91ab6b6ba9b37cfad05d",
+      "bytes_unchanged": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "tested_sha256": "6e4e4dfbd7638875d57436cd13067bce14b4d48cbae15a35dfcb8afd7a8c93c2",
+      "after_fix_fmt_sha256": "aae193d74b7124192edecd2515067ec47ac7f5f07e581b8104b6270e44a17b62",
+      "bytes_unchanged": false
+    }
+  ],
+  "actual_test_summary_lines": [
+    "     Summary [   6.795s] 338 tests run: 338 passed, 0 skipped"
+  ],
+  "actual_four_new_test_lines": [
+    "        PASS [   0.003s] ( 77/338) codex-hepta-neuron head_congruence_moments::tests::invalid_changes_of_basis_and_indefinite_gram_are_rejected",
+    "        PASS [   0.003s] ( 83/338) codex-hepta-neuron head_congruence_moments::tests::existing_objective_binding_and_exact_delta_budget_are_preserved",
+    "        PASS [   0.004s] ( 89/338) codex-hepta-neuron head_congruence_moments::tests::singular_and_positive_non_sdd_grams_match_rows_and_closed_form",
+    "        PASS [   0.365s] (337/338) codex-hepta-neuron head_congruence_moments::tests::maximum_profile_handles_large_cancellation_and_rejects_without_row_sum_overflow"
+  ],
+  "all_test_fix_fmt_exit_codes_zero": true,
+  "fix_fmt_patch_reviewed_and_applied": true,
+  "fix_fmt_patch_sha256": "b3aad5f4b0d3aca2247558bd7b66359ec81c0dceb85f1504f42ae932737020d9",
+  "patch_scope": "Test layout and equivalent closure-block removal; lib export ordering. Production congruence and ridge bytes unchanged.",
+  "scientific_or_native_execution_repeated_by_root": false,
+  "tests_repeated_after_fix_fmt": false,
+  "member_readback": [
+    {
+      "path": "NATIVE_SOURCE_MANIFEST.json",
+      "bytes": 990,
+      "sha256": "47e491d0b1e67197dd096e10ef553d1576f1256d3bbf60f03374dee6b31c6b88"
+    },
+    {
+      "path": "RUN_MANIFEST.json",
+      "bytes": 2670,
+      "sha256": "7d7598870adf629c0a8160ff03a45a4dd6f4f6bc3451dc893b4922095ece0104"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 1738,
+      "sha256": "2d368b54d1e502c29ad2b66172d24255de28971c01c7d4f2d84c211c8737c5cc"
+    },
+    {
+      "path": "SOURCE_STAGE_ATTESTATION.json",
+      "bytes": 1615,
+      "sha256": "3a14230fa402f0e60dc710c28192d89447927a4a17fed5d88534d6e54a10357e"
+    },
+    {
+      "path": "TOOLCHAIN.json",
+      "bytes": 895,
+      "sha256": "6a9787ae77288ff6968fed3ffb2f919333c2325b156d4dd747df269f1c934f0a"
+    },
+    {
+      "path": "fix-fmt.patch",
+      "bytes": 9790,
+      "sha256": "b3aad5f4b0d3aca2247558bd7b66359ec81c0dceb85f1504f42ae932737020d9"
+    },
+    {
+      "path": "fix.observation.json",
+      "bytes": 489,
+      "sha256": "6a8ba85835f41c5cea506c5beeb1258745bddd5e43b759a5de7662d6f5345166"
+    },
+    {
+      "path": "fix.stderr.txt",
+      "bytes": 954,
+      "sha256": "9c84d07dd711eebce47c5ee7f5dc1b3fc6818055a67b1d9e162e7027a9c564fd"
+    },
+    {
+      "path": "fix.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fmt.observation.json",
+      "bytes": 515,
+      "sha256": "b3ce66172d7ccb0d1615ff035f6d6548c3fb8d3d3bfc15d73417503a2daaca71"
+    },
+    {
+      "path": "fmt.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "fmt.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__head_congruence_moments.rs.txt",
+      "bytes": 8582,
+      "sha256": "2babe327005b0a5130fff848fe73de3f917f480971c573e707450a62a60fc8ea"
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__head_congruence_moments_tests.rs.txt",
+      "bytes": 8725,
+      "sha256": "50c82842d3032203b1c1f7b0764312e0b62974603d61f29988fb97b5ff5a5b0b"
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__head_ridge.rs.txt",
+      "bytes": 14024,
+      "sha256": "d24244c6a4d57f7777036c2be6b94f08a6209dd8325d91ab6b6ba9b37cfad05d"
+    },
+    {
+      "path": "post-format-sources/codex-rs__hepta-neuron__src__lib.rs.txt",
+      "bytes": 17738,
+      "sha256": "aae193d74b7124192edecd2515067ec47ac7f5f07e581b8104b6270e44a17b62"
+    },
+    {
+      "path": "pre-format-sources/codex-rs__hepta-neuron__src__head_congruence_moments.rs.txt",
+      "bytes": 8582,
+      "sha256": "2babe327005b0a5130fff848fe73de3f917f480971c573e707450a62a60fc8ea"
+    },
+    {
+      "path": "pre-format-sources/codex-rs__hepta-neuron__src__head_congruence_moments_tests.rs.txt",
+      "bytes": 8087,
+      "sha256": "56a6bd634116e0ee8208ba5d00f2c04bff838a331f7680ab3b104ad5c46b7fdb"
+    },
+    {
+      "path": "pre-format-sources/codex-rs__hepta-neuron__src__head_ridge.rs.txt",
+      "bytes": 14024,
+      "sha256": "d24244c6a4d57f7777036c2be6b94f08a6209dd8325d91ab6b6ba9b37cfad05d"
+    },
+    {
+      "path": "pre-format-sources/codex-rs__hepta-neuron__src__lib.rs.txt",
+      "bytes": 17738,
+      "sha256": "6e4e4dfbd7638875d57436cd13067bce14b4d48cbae15a35dfcb8afd7a8c93c2"
+    },
+    {
+      "path": "test.observation.json",
+      "bytes": 595,
+      "sha256": "95df8a4e78b40711971c9ea968a4656c4c8918654a46a894595229b47ba138c1"
+    },
+    {
+      "path": "test.stderr.txt",
+      "bytes": 48855,
+      "sha256": "e296beb64da03e8a9783c7d6b5a09eaaa2d9c1afb26c7bc06079a06ae1fdb769"
+    },
+    {
+      "path": "test.stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}
