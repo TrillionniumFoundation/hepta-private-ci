@@ -1,0 +1,243 @@
+{
+  "LP_method": "highs-ds",
+  "LP_options": {
+    "disp": false,
+    "dual_feasibility_tolerance": 1e-07,
+    "maxiter": 100000,
+    "parallel": false,
+    "presolve": true,
+    "primal_feasibility_tolerance": 1e-07,
+    "random_seed": 0,
+    "simplex_dual_edge_weight_strategy": "steepest-devex",
+    "threads": 1,
+    "time_limit": 30.0
+  },
+  "QP_options": {
+    "dual_feasibility_tolerance": 1e-09,
+    "output_flag": false,
+    "parallel": "off",
+    "presolve": "off",
+    "primal_feasibility_tolerance": 1e-09,
+    "random_seed": 0,
+    "solver": "choose",
+    "threads": 1,
+    "time_limit": 30.0
+  },
+  "automatic_scientific_retry": false,
+  "branch_rules": [
+    "technical/source/model-readback or resource failure: stop, no automatic LP or retry",
+    "qualified QP run returns: only its finite value-valid endpoint is eligible for one exact F32 serialization",
+    "stored exact gate true: stop planning with pending independent original Actor2272 audit",
+    "stored false and same clipped-QP dual gives strict exact necessary-outer separation: proof, no LP",
+    "stored false, no reused exact separation, normal complete QP return: exactly one necessary Phase-I LP, never use LP primal as a candidate",
+    "nonpositive exact separation from LP: unresolved; no target/margin/radius change"
+  ],
+  "execution_root": "/tmp/wsp601614-closed2272-convex-qp-execution-20261218-v1",
+  "fixed_problem": {
+    "BP4_changed_states": 21,
+    "R_ball_omitted_in_proposal_only": true,
+    "changed_state_comparisons": 75,
+    "editable_comparisons": 5714,
+    "fixed_terminal_comparisons": 1814,
+    "full196_squared_distance_to_R_maximum": 16,
+    "immutable": "body, Belief49, captured H and fixed terminal scores",
+    "numerical_reserve": "2^-42",
+    "objective": "one half squared distance to BP4 Q147",
+    "old2241_impossibility_theorem_unchanged": true,
+    "rows": 2272,
+    "strict_editable_comparisons": 2262,
+    "strict_margin": "2^-40",
+    "target_margin": "2^-15",
+    "variables": 147
+  },
+  "gates": {
+    "BP4_remains_selected": true,
+    "candidate_adoption": false,
+    "continuous_inner_ball_feasibility_separate": true,
+    "optimality_requires_exact_certificate": true,
+    "original_Actor2272_not_in_this_envelope": "PENDING",
+    "solver_status_is_proof": false,
+    "stored_F32_behavior_sufficient_gate_independent_of_numerical_status": true
+  },
+  "inputs": {
+    "BP4": {
+      "bytes": 17592,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/inputs/BP4.safetensors",
+      "sha256": "1bdaf05d66424bf5659a4f3fe9bad4a185aec1ae4bb38b5bee97bca8fe05b134"
+    },
+    "H31_capture_freeze": {
+      "bytes": 2895,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/H31_CAPTURE_FROZEN.json",
+      "sha256": "5b462d70abb9366a46364160cdf1c1b0e1434d1afb8bbfcb21983424ce161e7d"
+    },
+    "R": {
+      "bytes": 17592,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/inputs/R.safetensors",
+      "sha256": "4fb6dc02dfd1ed5f6c7622efbe61d0d7650dd195fa3d0a356a12c482eb14e429"
+    },
+    "capture_execution_receipt": {
+      "bytes": 2437,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/EXECUTION_RECEIPT.json",
+      "sha256": "0b7d27045b30ebd639e6ba5ff125d056257ddf85bbd769310b1e3d1b5873343f"
+    },
+    "capture_protocol": {
+      "bytes": 13369,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/source_payload/PROTOCOL_FROZEN.json",
+      "sha256": "4397c827e5fdbc47c21e72d39312defb37d3697bb4c702e5702735469dfdf5df"
+    },
+    "capture_result": {
+      "bytes": 3034,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/RESULT.json",
+      "sha256": "7614474f2f3a9c53860166ce64fcb74f7d368e96c2dfbd39db29cbf179ed03d7"
+    },
+    "capture_selector": {
+      "bytes": 10730,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/CAPTURE_SELECTOR_FROZEN.json",
+      "sha256": "35b4fe67da6b89e39c3ab9d1e8b730e47e359cc106554b1b502aa9f7e512a1e7"
+    },
+    "combined2272": {
+      "bytes": 927081,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/COMBINED2272_PROTECTED_INPUTS.private.npz",
+      "sha256": "03556e8d51d5df67fa319f4bd8ecfd14ce6985ecac2dbe6e1ddf4ca0431eb41a"
+    },
+    "exact_alias_diagnosis": {
+      "bytes": 455,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/EXACT_ALIAS_DIAGNOSIS.json",
+      "sha256": "b754b81311d97bfad5ddf8f64b39e37aec8d93f2692a0962160dc31d818628c3"
+    },
+    "merge_freeze": {
+      "bytes": 11593,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/MERGED_INPUTS_FROZEN.json",
+      "sha256": "dc2caf6ebf6befa4cd86e7d92d3768b4a31a1e7040abf80b0a2ea2de276963a0"
+    },
+    "original_Actor_profile": {
+      "bytes": 2530,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/NUMERIC_PROFILE_BEFORE_CAPTURE.json",
+      "sha256": "91eb9712cadea126f5b9446a63fb9a7f1f3d0f60fc6af54e481ea151d0c0df3a"
+    },
+    "preflight_result": {
+      "bytes": 7674,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/preflight_output/RESULT.json",
+      "sha256": "54b7802cfedc6651a10c9b0c08ca50b961dcfdcca6ecf6def7aea0bf0ec5f3c1"
+    },
+    "preflight_row_identities": {
+      "bytes": 20368,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/preflight_output/ROW_IDENTITIES.npz",
+      "sha256": "4f07c5a7876a758e6184a9bfb03b8283d71c6d29130242459b4497b8e50dbdce"
+    },
+    "row_identities": {
+      "bytes": 197542,
+      "path": "/tmp/wsp601614-closed31-hcapture-control-20261218-v1/verified_originals/output/COMBINED2272_ROW_IDENTITIES.json",
+      "sha256": "054ed274ef2cab13e99f65fed794bec613385179363d7c85b2c952445c1e8cb5"
+    }
+  },
+  "limits": {
+    "affinity": [
+      0
+    ],
+    "each_worker_AS_bytes": 536870912,
+    "each_worker_CPU_seconds_hard": 60,
+    "each_worker_file_size_bytes": 16777216,
+    "each_worker_wall_seconds": 75,
+    "minimum_free_bytes": 33554432,
+    "supervisor_CPU_seconds_hard": 130,
+    "supervisor_CPU_timer_seconds": 10,
+    "supervisor_wall_seconds": 175
+  },
+  "maximum_calls": {
+    "conditional_LP_run": 1,
+    "explicit_QP_run": 1,
+    "finite_F32_candidate": 1,
+    "new_Actor": 0,
+    "new_Boolean_DP": 0,
+    "new_backward": 0,
+    "new_entropy": 0,
+    "new_head_forward": 0,
+    "new_native": 0,
+    "new_value_DP": 0,
+    "new_worlds": 0
+  },
+  "method": {
+    "bytes": 8902,
+    "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/METHOD_FOR_REVIEW_ZH.md",
+    "sha256": "89049c2b3eb0e61eeee2a141469d6d779c0f810f3f56e5136bc9f69441c3ede9"
+  },
+  "numeric_profile": {
+    "bytes": 5860,
+    "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/NUMERIC_PROFILE_FROZEN.json",
+    "sha256": "e681c2b211ca3ee86c05a02bc42ba8ec596803129b754dc4b1af5b98572ef222"
+  },
+  "numeric_scope": "Local approximate convex proposal/multiplier platform, not original Actor migration. Exact certificates bind original saved words and later original Actor gate.",
+  "provenance": {
+    "complete31_evidence_library_id": "libfile_fde3_f-fa451e89b06481918f0e8d14b66aa7d1_8da960a3c0b48191a74898256d846263",
+    "new_labels_and_H_are_exposed_design": true,
+    "original31_capture_protocol_sha256": "4397c827e5fdbc47c21e72d39312defb37d3697bb4c702e5702735469dfdf5df",
+    "preparation_protocol": {
+      "bytes": 2906,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/PREPARATION_PROTOCOL_FROZEN.json",
+      "sha256": "baae803659f6e62a1467104bcadd3a8c0bbd25525cc929ac0aef47860102ac85"
+    }
+  },
+  "python_executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+  "schema": "hepta.closed2272-convex-QP-and-conditional-outer.v1",
+  "solver_interface_static_qualification": {
+    "bytes": 4161,
+    "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/SOLVER_INTERFACE_STATIC_QUALIFICATION.json",
+    "sha256": "5110050c29fd0bbf9dfc7d7cdb4526586ceccd8fff0f0ec2d4e7727fd5a67f76"
+  },
+  "source_pins": {
+    "exact_problem": {
+      "bytes": 15810,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/exact_problem.py",
+      "sha256": "a8132771168bf38de906382acc0111dbb53b2cc1b4c8cf63668904eb2d08bbcb"
+    },
+    "f32_codec": {
+      "bytes": 682,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/f32_codec.py",
+      "sha256": "08d0c0b2ceb65121bca0e993277c4072901f3f2eb922d2cf6e07b1ef72a71722"
+    },
+    "launcher": {
+      "bytes": 7927,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/launch_once.py",
+      "sha256": "f689ebada657448737af5ca0706362970ea0623887bed65672adaf57a3d1b5c2"
+    },
+    "numeric_profile": {
+      "bytes": 3045,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/numeric_profile.py",
+      "sha256": "481b4533fdc0f77d3cc530aae0a3bcecaf2a4927a00d0afa03e781ef9e2d2571"
+    },
+    "outer_worker": {
+      "bytes": 15705,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/outer_worker.py",
+      "sha256": "5c6eeee29257cc24505759dbdf462980c27592ed5a82a5b4ccc88f30dc0c43bc"
+    },
+    "qp_interface": {
+      "bytes": 7053,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/qp_interface.py",
+      "sha256": "d83971178cad631da53bbb4293971648d12823dd0b4233605e6ce1abd1df6eaf"
+    },
+    "qp_worker": {
+      "bytes": 9916,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/qp_worker.py",
+      "sha256": "384a90530166ad87e9a5ce7d5d0472fd3e76957a2fa72ff6ba3f0e8c6ec833c3"
+    },
+    "solver_environment": {
+      "bytes": 1529,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/solver_environment.py",
+      "sha256": "0580e53c439c6ab1277f68e30ee98c483046890c5983d4ce8d5bf1117f3605fe"
+    },
+    "tensor_io_source": {
+      "bytes": 5182,
+      "path": "/tmp/wsp601614-closed2272-convex-qp-preparation-20261218-v1/source/tensor_io_source.py",
+      "sha256": "7c56040ade3c9ecff9e5b6163bb9ed0097373672af58e55284252f7aaee2c9d3"
+    }
+  },
+  "thread_environment": {
+    "BLIS_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  }
+}
