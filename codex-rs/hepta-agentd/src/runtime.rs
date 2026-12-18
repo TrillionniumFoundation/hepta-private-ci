@@ -26,6 +26,9 @@ use crate::RuntimeTasks;
 use crate::app_runtime::run_app_server;
 use crate::automation::spawn_automation_service;
 
+#[path = "production_operation_reconciler.rs"]
+mod production_operation_reconciler;
+
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
 const APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
@@ -586,20 +589,7 @@ async fn run_production_operation_reconciler(
     interval: Duration,
     cancellation: CancellationToken,
 ) -> Result<(), AgentdError> {
-    loop {
-        // Retry only native pre-boundary proofs with a fresh external grant.
-        // The observer below never resends an unknown external effect.
-        // Cancellation is checked before this bounded pair of batches.
-        if cancellation.is_cancelled() {
-            return Ok(());
-        }
-        host.reauthorize_pending(/*limit*/ 256).await?;
-        host.reconcile(/*limit*/ 256).await?;
-        tokio::select! {
-            _ = cancellation.cancelled() => return Ok(()),
-            _ = tokio::time::sleep(interval) => {}
-        }
-    }
+    production_operation_reconciler::run(host, interval, cancellation).await
 }
 
 #[cfg(target_os = "linux")]
@@ -611,22 +601,13 @@ pub(crate) async fn run_notes_operation_reconciler(
 ) -> Result<(), AgentdError> {
     notes.validate_host(&host)?;
     let destination = notes.target.destination_id();
-    loop {
-        // Retry only native pre-boundary proofs with a fresh external grant.
-        // The observer below never resends an unknown external effect.
-        // Cancellation is checked before this bounded pair of batches.
-        if cancellation.is_cancelled() {
-            return Ok(());
-        }
-        host.reauthorize_pending_for_destination(&destination, /*limit*/ 256)
-            .await?;
-        host.reconcile_for_destination(&destination, /*limit*/ 256)
-            .await?;
-        tokio::select! {
-            _ = cancellation.cancelled() => return Ok(()),
-            _ = tokio::time::sleep(interval) => {}
-        }
-    }
+    production_operation_reconciler::run_for_destination(
+        host,
+        &destination,
+        interval,
+        cancellation,
+    )
+    .await
 }
 
 async fn monitor_runtime(
