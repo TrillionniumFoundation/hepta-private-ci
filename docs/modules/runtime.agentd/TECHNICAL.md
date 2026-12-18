@@ -155,6 +155,61 @@ artifact revocation and support withdrawal after loading. This is an owner-path
 behavioral test, not a real-task transfer study, process-isolation proof or
 production Laya service. Selected model state and effect authority are unchanged.
 
+### Retrieval terminal capture and candidate composition
+
+The explicit V2 preparation and commit in
+`native_retrieval_terminal_capture.rs` use the configured retrieval and learning
+owners. Preparation binds the original Decision, Started/native terminal,
+physical record, both Ledger identities and the distinct published, owner and
+additional context digests. The original Observer signs the Outcome and its
+relation separately. Commit rechecks current source permission, the original
+assignment and both signatures before the learning owner appends. Each Ledger
+keeps its original writer and witness; this is not a cross-store transaction.
+A refusal after append retains the actual acknowledgement and cannot authorize
+another provider effect. Ordinary V1 capture and Observe bytes remain unchanged.
+
+`shared_terminal_retrieval_runtime.rs` and
+`shared_terminal_retrieval_dataset.rs` join that signed material to the unchanged
+V3 dataset. The runtime borrows retrieval then learning, without holding either
+synchronous guard across an await. It checks bounded requests before queue
+admission and binds every relation to the current exact Memory Replay source,
+consumer, workspace, policy revision and parameter scope. A new Generator
+attestation cannot replace the original capture's source revision.
+
+Historical dataset storage uses `SharedRetrievalDatasetV1::export_history` and
+the bounded `SharedRetrievalDatasetHistoryV1` decoder. The encoded 16 MiB limit,
+128-relation limit, individual 32 KiB capture limit and 1 MiB aggregate capture
+limit are checked before `RestoreRetrieval` enters the existing runtime queue.
+The request awaits current Memory Replay support before either Ledger mutex is
+held, then uses the original retrieval-to-learning lock order and samples time
+inside that pair. Every retained relation must still match its exact original
+source revision, consumer, workspace, policy and scope. Only the configured
+owners can admit the original full historical V3 membership and acknowledged
+witness prefixes again. Decode and export renew no permission. This restores
+dataset input for fresh admission; candidate/model process restart recovery and
+production activation remain separate obligations.
+
+The existing runtime Publish, Load and Predict requests pass current two-owner
+checks into `shared_terminal_cell.rs`. Publication/load also retain the artifact
+owner's actual snapshot, payload and registry checks. Source loss after a
+publication acknowledgement keeps its receipt while refusing a usable handle;
+a failed prediction source check closes loaded state. The candidate retains a
+process-local lineage object. A durable candidate codec and restart recovery
+remain separate work, as do HIA host replacement and production activation.
+
+Source verification obligations are
+`src/native_retrieval_terminal_capture_tests.rs`,
+`tests/native_retrieval_terminal_capture_durable.rs` and
+`src/shared_terminal_retrieval_candidate_tests.rs` and
+`src/shared_terminal_retrieval_restore_tests.rs`. Historical restore source tests
+cover reopened original owners, unchanged physical files, current Observer/Memory
+revocation, missing original owner and corrupt/trailing/oversized input. The
+durable native fixture
+uses `tests/support/native_capture_driver_host.rs` and
+`tests/support/native_capture_observer_endpoint.rs`; its cold Query must not
+replay a provider effect. These paths identify source obligations, not execution
+PASS results. Qualification receipts must bind the final integrated source.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:

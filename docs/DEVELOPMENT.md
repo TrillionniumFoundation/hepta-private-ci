@@ -613,6 +613,23 @@ Context construction and output. Existing learning events feed the next artifact
 candidate through their authoritative owners. Comparative reads must not create
 duplicate writes or repeat external effects.
 
+The retrieval-to-candidate source composition is documented in the existing
+[Agentd guide](modules/runtime.agentd/TECHNICAL.md) and
+[Ledger guide](modules/learning.ledger/TECHNICAL.md): explicit native V2 terminal
+capture, the read-only relation between two configured Ledger owners, complete
+membership around the unchanged V3 dataset, bounded historical dataset export
+and fresh admission through current Memory and the original owners, and checks at candidate
+publication, loading and prediction. The
+[shared identity encodings](modules/cognitive.types/TECHNICAL.md) and
+[historical selector DTO](modules/kernel.authority/TECHNICAL.md) retain their
+original bytes and existing source owners.
+
+This remains temporary Rust host composition. Original Observer and Evaluator
+signatures, current Memory permission and both Ledger witnesses remain required.
+The historical dataset codec does not establish a durable candidate/model restart
+codec, HIA state ownership or production activation. Listed tests are source obligations;
+execution receipts must bind the final integrated source and its consumers.
+
 Numerical kernels and end-to-end probes may use the existing Rust product hosts
 while the HIA substrate is developed. P6 qualifies their replacements and P7
 retires the temporary hosts. Numerical equivalence and migration compatibility

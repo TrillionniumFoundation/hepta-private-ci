@@ -85,6 +85,24 @@ Adapters translate one registered contract, verify final payload and grant immed
 
 Configuration is immutable for one process generation. Changes affecting authority, schema, compatibility, model identity, objective semantics or resource policy create a new revision or generation. Hidden mutable singletons, unbounded queues and implicit store fallback are prohibited.
 
+### Historical retrieval selector DTO boundary
+
+The existing `codex-hepta-contracts` source root also owns
+`retrieval_selector.rs`. It contains
+`CognitiveRetrievalAssignmentSelectorV1`, its schema constant and the original
+shape validation. Wire bytes, integer precision, explicit null handling and
+unknown-field rejection remain unchanged. AgentProtocol reexports the same type
+at its original path and continues to own the negotiated ACK/current RPC values.
+This placement lets the Ledger use the selector without depending on the
+AgentProtocol transport crate; it does not move either Ledger's data ownership.
+
+Every transported selector remains an untrusted historical lookup coordinate.
+Only the configured original owner can recheck its active record and independent
+witness. A well-formed DTO is not a FinalUse grant, currentness proof, model-use
+receipt or training permission. `retrieval_selector_tests.rs` and the original
+AgentProtocol selector tests specify compatibility obligations; this navigation
+entry does not claim current execution or activation qualification.
+
 ## 5. Contracts, ports and compatibility
 
 Produced target contracts (registration does not imply current product composition; see the traceability table):

@@ -149,6 +149,22 @@
       "designOperation": "decision_and_audit_projection",
       "mappingClass": "owner_native",
       "delegatedCallees": []
+    },
+    {
+      "operation": "cognitive_retrieval_assignment_selector_v1",
+      "designOperation": "cognitive_retrieval_assignment_selector_v1",
+      "nativeSymbol": "pub struct CognitiveRetrievalAssignmentSelectorV1",
+      "sourcePath": "codex-rs/hepta-contracts/src/retrieval_selector.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-contracts/src/retrieval_selector_tests.rs",
+        "codex-rs/hepta-agent-protocol/src/cognitive_retrieval_selector_tests.rs"
+      ],
+      "sourceSemantics": "The already-owned contracts crate holds only the versioned historical selector DTO and its original validation, wire shape, integer precision and unknown-field rejection. AgentProtocol reexports this type at its original path and retains ACK/current RPC transport. The DTO is an untrusted lookup coordinate and supplies no authority, currentness, model-use receipt or training permission."
     }
   ],
   "repositoryControlledGaps": [

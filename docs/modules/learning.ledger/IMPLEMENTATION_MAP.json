@@ -310,6 +310,146 @@
       "authority": "none",
       "sourcePathExists": true,
       "sourceBlob": "4460df7dd872fd4cbc28cb20eb955e0dc627cdaa"
+    },
+    {
+      "operation": "current_retrieval_outcome_relation",
+      "designOperation": "current_retrieval_outcome_relation",
+      "nativeSymbol": "pub fn current_retrieval_outcome_relation<'owner>(",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_wire.rs",
+          "symbol": "pub(super) fn decode("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation_tests.rs"
+      ],
+      "sourceSemantics": "Returns a borrowed read-only view of the exact active retrieval assignment, Decision and Outcome after both configured owner bindings, independent witness prefixes and the original Observer's two signatures pass current checks. Pending and Censored states retain their original meaning. This performs no append, repair, dataset freeze, reward synthesis or authority issuance."
+    },
+    {
+      "operation": "freeze_retrieval_dataset_lineage_v1",
+      "designOperation": "freeze_retrieval_dataset_lineage_v1",
+      "nativeSymbol": "pub fn freeze_retrieval_dataset_lineage_v1(",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+          "symbol": "pub fn freeze_dataset("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_outcome_relation.rs",
+          "symbol": "pub fn current_retrieval_outcome_relation<'owner>("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs"
+      ],
+      "sourceSemantics": "Calls the original V3 freeze with the unchanged Evaluator signing preimage and requires exactly one original signed relation for every included Outcome and coverage of every included Decision. It does not filter the V3 membership, promote an absent Outcome to reward, or place the separate assignment Ledger into the Decision index. The returned envelope is historical owner-created evidence. Its bounded historical encoding can later be decoded only as untrusted input and admitted again through both current original owners."
+    },
+    {
+      "operation": "revalidate_retrieval_dataset_lineage_v1",
+      "designOperation": "revalidate_retrieval_dataset_lineage_v1",
+      "nativeSymbol": "pub fn revalidate_retrieval_dataset_lineage_v1<'owner, 'receipt>(",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_encoding.rs",
+          "symbol": "pub(super) fn original_freeze_payload("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage_tests.rs"
+      ],
+      "sourceSemantics": "Reconstructs the original Evaluator preimage and reads all original signed sources through both current owners. Unrelated witness advancement is allowed only with the retained original prefix; correction, revocation, changed signatures, owner substitution or incomplete membership refuse use without appending or repairing. The view grants no training, CreditAllocator, FinalUse or activation capability."
+    },
+    {
+      "operation": "encode_historical_retrieval_dataset_lineage",
+      "designOperation": "encode_historical_retrieval_dataset_lineage",
+      "nativeSymbol": "pub fn encode(",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs"
+      ],
+      "sourceSemantics": "Serializes an owner-created historical V3 receipt with the original Evaluator and exactly the complete original signed Outcome relations. Ordered sources, original signing preimages, bindings and witness coordinates remain intact. Framing, checked lengths, canonical fields and digest retain a bounded historical input; encoding creates no current evidence or authority."
+    },
+    {
+      "operation": "decode_historical_retrieval_dataset_lineage",
+      "designOperation": "decode_historical_retrieval_dataset_lineage",
+      "nativeSymbol": "pub fn decode(bytes: &[u8]) -> Result<Self, ProductionLedgerError> {",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_wire.rs",
+          "symbol": "pub(super) fn decode("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs"
+      ],
+      "sourceSemantics": "Rejects unknown framing/version, truncation, trailing bytes, corrupted digest, noncanonical payload and bounded-sequence violations before exposing historical claims. It checks internal original receipt/source identity and signatures-as-retained-data; current trust, active membership and acknowledged owners must still pass fresh admission."
+    },
+    {
+      "operation": "admit_historical_retrieval_dataset_lineage",
+      "designOperation": "admit_historical_retrieval_dataset_lineage",
+      "nativeSymbol": "pub fn admit_retrieval_dataset_lineage_history_v1<'owner, 'history>(",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/retrieval_dataset_lineage.rs",
+          "symbol": "pub fn revalidate_retrieval_dataset_lineage_v1<'owner, 'receipt>("
+        },
+        {
+          "path": "codex-rs/hepta-learning-ledger/src/witness.rs",
+          "symbol": "pub(crate) fn has_acknowledged_frontier("
+        }
+      ],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/retrieval_dataset_history_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/witness_history_tests.rs"
+      ],
+      "sourceSemantics": "Only the configured original pair can return a borrowed current view. Admission revalidates original Observer/Evaluator material, both current bindings and active records, requires each exact original witness frontier to have actually been acknowledged, and reconstructs the bounded original V3 prefix using the unchanged membership verifier. Correctly signed subsets, source corrections/revocations and substituted witness coordinates fail without append, repair or new authority."
+    },
+    {
+      "operation": "read_acknowledged_witness_history",
+      "designOperation": "read_acknowledged_witness_history",
+      "nativeSymbol": "pub(crate) fn has_acknowledged_frontier(",
+      "sourcePath": "codex-rs/hepta-learning-ledger/src/witness.rs",
+      "sourcePathExists": true,
+      "mappingClass": "owner_native",
+      "state": "source_implemented_current_candidate_qualification_pending",
+      "authority": "none",
+      "delegatedCallees": [],
+      "tests": [
+        "codex-rs/hepta-learning-ledger/src/witness_history_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/witness_tests.rs"
+      ],
+      "sourceSemantics": "Reads bounded frontiers actually recovered and synced by this independent witness handle or published after successful append sync. Full frontier equality includes segment and sealed/open state, even at the same record sequence. It performs no disk scan, witness repair or inference of acknowledgement from a causal Ledger alone."
     }
   ],
   "repositoryControlledGaps": [

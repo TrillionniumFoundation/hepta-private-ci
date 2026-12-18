@@ -114,6 +114,53 @@ The target [HNMF contract](../../hnmf/TECHNICAL.md) and
 [migration sequence](../../hnmf/MIGRATION.md#7a-shared-experience-delivery-through-existing-owners)
 retain current source, wire and capability states.
 
+### Current retrieval relation and complete V3 lineage
+
+`LedgerWriter::current_retrieval_outcome_relation`, in
+`retrieval_outcome_relation.rs`, borrows the configured retrieval and learning
+owners. It checks the original active assignment, Decision and Outcome, both
+owner bindings and witnessed prefixes, and the original Observer's Outcome and
+relation signatures under current trust. Its returned view cannot be
+constructed or deserialized by a caller. The read adds no Outcome, repairs no
+witness and gives no training permission. Pending and Censored Outcomes retain
+their original states and are never relabelled as reward.
+
+`freeze_retrieval_dataset_lineage_v1` and
+`revalidate_retrieval_dataset_lineage_v1`, in `retrieval_dataset_lineage.rs`,
+wrap the original V3 freeze/derive and Evaluator signing preimage. Every included
+Outcome needs exactly one original signed relation, and every included Decision
+must be covered. An included Decision without an Outcome fails this stricter
+wrapper instead of being silently filtered. RetrievalAssignment records stay in
+their separate Ledger, outside the learning Decision index. Every later use
+rechecks all original sources, signatures, current owners and witness prefixes;
+unrelated tail advancement alone does not replace a source.
+
+`HistoricalRetrievalDatasetLineageV1` stores the original receipt, Evaluator
+material and complete original signed relations in a bounded historical codec.
+Its decoder checks framing, version, checked lengths, canonical fields, digest
+and internal source identity; a decoded value is untrusted historical input.
+`admit_retrieval_dataset_lineage_history_v1` requires both original current
+owners, current signatures and active records, plus exact original witness
+frontiers actually recovered and synced or acknowledged after successful sync.
+The original bounded V3 prefix is reconstructed with the unchanged membership
+verifier. A correctly signed subset or an invented sealed/open witness frontier
+does not become admissible merely because its bytes decode.
+
+The historical codec permits retained dataset inputs to be admitted again. It
+does not serialize a candidate or loaded model, prove their process restart
+recovery, create an Evaluator/CreditAllocator, or confer FinalUse. The crate
+depends on the existing Contracts selector DTO and CognitiveTypes byte helpers;
+Ledger does not acquire an AgentProtocol dependency. ACK and current RPC
+handling stay in AgentProtocol. History admission adds no writer, replayed
+Outcome, witness repair or authority grant.
+
+`retrieval_outcome_relation_tests.rs` and
+`retrieval_dataset_lineage_tests.rs`, `retrieval_dataset_history_tests.rs` and
+`witness_history_tests.rs` are the source obligations for complete
+membership, current trust, corrections/revocations, witness failures and original
+V3 compatibility. Their listing does not assert that this integrated candidate
+has passed its execution gates.
+
 ## 5. Contracts, ports and compatibility
 
 Produced contracts:
