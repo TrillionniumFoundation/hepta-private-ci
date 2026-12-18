@@ -1,0 +1,344 @@
+{
+  "candidate_accepted": false,
+  "groups": [
+    {
+      "exact": {
+        "comparison": {
+          "denominator": "1",
+          "numerator": "8"
+        },
+        "correct_power": {
+          "denominator": "6561",
+          "numerator": "65536"
+        },
+        "discount": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "local_eta_over_log2": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "root_eta_over_log2": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "safe_local_return": {
+          "denominator": "8",
+          "numerator": "3"
+        },
+        "wrong_power": {
+          "denominator": "625",
+          "numerator": "4096"
+        }
+      },
+      "name": "discount_reversal",
+      "passed": true
+    },
+    {
+      "exact": {
+        "eta_over_log2": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "independent_marginal_stitch_partition": {
+          "denominator": "16",
+          "numerator": "25"
+        },
+        "original_partition": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "original_paths": 2,
+        "same_bank_tower": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "stitched_paths": 4
+      },
+      "name": "compatible_bank",
+      "passed": true
+    },
+    {
+      "exact": {
+        "eta_over_log2": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "mean_conditional_ce": {
+          "denominator": "2",
+          "numerator": "1"
+        },
+        "pooled_partition": {
+          "denominator": "4",
+          "numerator": "3"
+        },
+        "squared_partition": {
+          "denominator": "16",
+          "numerator": "9"
+        }
+      },
+      "name": "prompt_aggregation",
+      "passed": true
+    },
+    {
+      "exact": {
+        "D": [
+          {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          {
+            "denominator": "3",
+            "numerator": "1"
+          },
+          {
+            "denominator": "4",
+            "numerator": "1"
+          }
+        ],
+        "G": {
+          "denominator": "5",
+          "numerator": "2"
+        },
+        "delta": [
+          {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          {
+            "denominator": "3",
+            "numerator": "2"
+          },
+          {
+            "denominator": "4",
+            "numerator": "3"
+          }
+        ],
+        "original": {
+          "denominator": "80",
+          "numerator": "43"
+        },
+        "potential": [
+          {
+            "denominator": "5",
+            "numerator": "1"
+          },
+          {
+            "denominator": "7",
+            "numerator": "-2"
+          },
+          {
+            "denominator": "11",
+            "numerator": "3"
+          },
+          {
+            "denominator": "13",
+            "numerator": "4"
+          }
+        ],
+        "r": [
+          {
+            "denominator": "4",
+            "numerator": "1"
+          },
+          {
+            "denominator": "8",
+            "numerator": "-1"
+          },
+          {
+            "denominator": "4",
+            "numerator": "3"
+          }
+        ],
+        "shaped": {
+          "denominator": "80",
+          "numerator": "27"
+        },
+        "shaped_r": [
+          {
+            "denominator": "140",
+            "numerator": "-13"
+          },
+          {
+            "denominator": "616",
+            "numerator": "211"
+          },
+          {
+            "denominator": "572",
+            "numerator": "405"
+          }
+        ]
+      },
+      "name": "potential_shaping",
+      "passed": true
+    },
+    {
+      "exact": {
+        "absorbing_D": [
+          {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        ],
+        "absorbing_return": {
+          "denominator": "8",
+          "numerator": "3"
+        },
+        "absorbing_rewards": [
+          {
+            "denominator": "8",
+            "numerator": "-1"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        "completion_layer": 1,
+        "padded_horizon": 3,
+        "proper_return": {
+          "denominator": "8",
+          "numerator": "3"
+        },
+        "wrong_delayed_return": {
+          "denominator": "1",
+          "numerator": "0"
+        }
+      },
+      "name": "completion_time",
+      "passed": true
+    },
+    {
+      "exact": {
+        "antithetic_asset_payoffs": [
+          [
+            {
+              "denominator": "1",
+              "numerator": "1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "-1"
+            }
+          ],
+          [
+            {
+              "denominator": "1",
+              "numerator": "-1"
+            },
+            {
+              "denominator": "1",
+              "numerator": "1"
+            }
+          ]
+        ],
+        "eta_over_log2": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "fixed_weight_payoffs": [
+          {
+            "denominator": "2",
+            "numerator": "1"
+          },
+          {
+            "denominator": "2",
+            "numerator": "1"
+          }
+        ],
+        "hedged_partition": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "hedged_payoffs": [
+          {
+            "denominator": "1",
+            "numerator": "0"
+          },
+          {
+            "denominator": "1",
+            "numerator": "0"
+          }
+        ],
+        "lottery_partition": {
+          "denominator": "4",
+          "numerator": "5"
+        },
+        "post_output_reweighted_payoffs": [
+          {
+            "denominator": "1",
+            "numerator": "1"
+          },
+          {
+            "denominator": "1",
+            "numerator": "1"
+          }
+        ]
+      },
+      "name": "physical_vs_lottery",
+      "passed": true
+    },
+    {
+      "exact": {
+        "a": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "b": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "eta_over_log2": {
+          "denominator": "1",
+          "numerator": "1"
+        },
+        "exact_prefactor": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "new_eta_over_log2": {
+          "denominator": "1",
+          "numerator": "2"
+        },
+        "new_partition": {
+          "denominator": "4",
+          "numerator": "5"
+        },
+        "old_partition": {
+          "denominator": "8",
+          "numerator": "5"
+        }
+      },
+      "name": "affine_units",
+      "passed": true
+    }
+  ],
+  "new_policy_evaluations": 0,
+  "passed": true,
+  "production_authority": false,
+  "schema": "dynamic-entropic-identities.v1",
+  "source_after": "a654233835bf2b4e9487a33992598a630a9cec09029f04cfad68bba1938ec642",
+  "source_before": "a654233835bf2b4e9487a33992598a630a9cec09029f04cfad68bba1938ec642",
+  "transcendental_evaluations": 0
+}
