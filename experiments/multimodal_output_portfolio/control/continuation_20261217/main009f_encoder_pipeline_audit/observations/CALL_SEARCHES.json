@@ -1,0 +1,1400 @@
+[
+  {
+    "key": "main009f_search_0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/lib.rs",
+            "path": "codex-rs/hepta-infer-core/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/lib.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use shared_feature_snapshot::FeatureSnapshotRefV1;\npub use shared_feature_snapshot::NeuronFeatureRequestMetadataV1;\npub use stem_feature_binding::BoundStemNeuronRequestV1;\npub use stem_feature_binding::SharedStemQ24BufferV1;\npub use stem_feature_binding::StemAccessContextV1;\npub use stem_feature_binding::StemFeatureBindingError;\npub use stem_feature_binding::StemFeatureRefV1;",
+                "matches": [
+                  {
+                    "text": "SharedStemQ24BufferV1",
+                    "indices": [
+                      206,
+                      227
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "#[derive(Clone, Debug)]\npub struct SharedStemQ24BufferV1 {\n    source: StemFeatureRefV1,",
+                "matches": [
+                  {
+                    "text": "SharedStemQ24BufferV1",
+                    "indices": [
+                      35,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl SharedStemQ24BufferV1 {\n    /// Consumes the original bounded Vec once; Arc clones share one allocation.",
+                "matches": [
+                  {
+                    "text": "SharedStemQ24BufferV1",
+                    "indices": [
+                      6,
+                      27
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "path": "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    let source_for_refresh = source.clone();\n    let shared = SharedStemQ24BufferV1::from_unverified_source(source, values.clone())\n        .expect(\"same-source immutable feature buffer\");",
+                "matches": [
+                  {
+                    "text": "SharedStemQ24BufferV1",
+                    "indices": [
+                      62,
+                      83
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    assert!(matches!(\n        SharedStemQ24BufferV1::from_unverified_source(source.clone(), values.clone()),\n        Err(StemFeatureBindingError::FeatureDigestMismatch)",
+                "matches": [
+                  {
+                    "text": "SharedStemQ24BufferV1",
+                    "indices": [
+                      30,
+                      51
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_search_1",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-ndu/src/generation_rollout.rs",
+            "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-ndu/src/generation_rollout.rs",
+            "display_title": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// audio/video mask bits are 1/2/4/8. Non-abstain candidates must produce exactly\n/// the requested modality set. The required `abstain` is a literal zero-effect\n/// alternative, not a successful fulfillment of the generation request.\npub fn evaluate_generation_rollout_v1(\n    input: &str,\n    pins: GenerationRolloutPinsV1,\n) -> Result<GenerationRolloutReceiptV1, GenerationRolloutError> {",
+                "matches": [
+                  {
+                    "text": "evaluate_generation_rollout_v1",
+                    "indices": [
+                      243,
+                      273
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-ndu/src/lib.rs",
+            "path": "codex-rs/hepta-ndu/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-ndu/src/lib.rs",
+            "display_title": "codex-rs/hepta-ndu/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use generation_rollout::GenerationRolloutError;\npub use generation_rollout::GenerationRolloutPinsV1;\npub use generation_rollout::GenerationRolloutReceiptV1;\npub use generation_rollout::evaluate_generation_rollout_v1;\npub use group::GroupBudgetPreflightErrorV1;\npub use group::GroupBudgetPreflightV1;\npub use group::GroupCellObservationV1;",
+                "matches": [
+                  {
+                    "text": "evaluate_generation_rollout_v1",
+                    "indices": [
+                      189,
+                      219
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+            "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+            "display_title": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use super::GenerationRolloutPinsV1;\nuse super::evaluate_generation_rollout_v1;\nuse crate::CandidateRejectionReason;",
+                "matches": [
+                  {
+                    "text": "evaluate_generation_rollout_v1",
+                    "indices": [
+                      47,
+                      77
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    let (input, pins) = fixture();\n    let receipt = evaluate_generation_rollout_v1(&input, pins).expect(\"valid rollout\");\n    assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);",
+                "matches": [
+                  {
+                    "text": "evaluate_generation_rollout_v1",
+                    "indices": [
+                      53,
+                      83
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_search_2",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// Pure, fail-closed assembly of an existing NeuronFeatureRequestV1.\n/// An owner MUST perform real final-use admission and subsequently dispatch\n/// the returned request, verify its terminal result and CAS the checkpoint.\npub fn bind_stem_feature_request_v1(\n    source: &StemFeatureRefV1,\n    access: &StemAccessContextV1,\n    selected_head: StemHeadBindingV1,",
+                "matches": [
+                  {
+                    "text": "bind_stem_feature_request_v1",
+                    "indices": [
+                      231,
+                      259
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/lib.rs",
+            "path": "codex-rs/hepta-infer-core/src/lib.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/lib.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/lib.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use stem_feature_binding::StemFeatureRefV1;\npub use stem_feature_binding::StemFeatureRequestViewV1;\npub use stem_feature_binding::StemHeadBindingV1;\npub use stem_feature_binding::bind_stem_feature_request_v1;\npub use stem_feature_binding::borrow_stem_feature_request_v1;\npub use stem_feature_binding::stem_encoder_pipeline_digest_v1;\npub use stem_feature_binding::stem_feature_vector_digest_v1;",
+                "matches": [
+                  {
+                    "text": "bind_stem_feature_request_v1",
+                    "indices": [
+                      183,
+                      211
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "path": "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/stem_feature_binding_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    assert_eq!(\n        bind_stem_feature_request_v1(&source, &access, head.clone(), &values),\n        Err(StemFeatureBindingError::PrincipalMismatch)",
+                "matches": [
+                  {
+                    "text": "bind_stem_feature_request_v1",
+                    "indices": [
+                      24,
+                      52
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    assert_eq!(\n        bind_stem_feature_request_v1(&source, &access, selected.clone(), &values),\n        Err(StemFeatureBindingError::IncompatibleHead)",
+                "matches": [
+                  {
+                    "text": "bind_stem_feature_request_v1",
+                    "indices": [
+                      24,
+                      52
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_extra_0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "path": "codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "#[derive(Clone, Debug)]\npub struct PinnedQ24ProjectionV1 {\n    config: PinnedQ24ProjectionConfigV1,",
+                "matches": [
+                  {
+                    "text": "PinnedQ24ProjectionV1",
+                    "indices": [
+                      35,
+                      56
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl PinnedQ24ProjectionV1 {\n    pub fn new(config: PinnedQ24ProjectionConfigV1) -> Result<Self, ProjectionErrorV1> {",
+                "matches": [
+                  {
+                    "text": "PinnedQ24ProjectionV1",
+                    "indices": [
+                      6,
+                      27
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_extra_1",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "path": "codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/pinned_projection_v1.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "//! A genuine pretrained Encoder may produce 768-dimensional features, while\n//! the current CPU Cell Head and SharedFeatureCacheV2 accept at most 512.\n//! No caller may silently truncate an Encoder tensor or widen a production",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      111,
+                      131
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "use crate::shared_feature_v2::ImmutableFeatureSnapshotV2;\nuse crate::shared_feature_v2::SharedFeatureCacheV2;\nuse crate::shared_feature_v2::SharedFeatureErrorV2;",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      88,
+                      108
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+            "path": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "#[derive(Debug)]\npub struct SharedFeatureCacheV2 {\n    maximum_entries: usize,",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      28,
+                      48
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl SharedFeatureCacheV2 {\n    pub fn new(maximum_entries: usize, maximum_bytes: usize) -> Result<Self, SharedFeatureErrorV2> {",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      6,
+                      26
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    fn failed_shared_arc_batch_does_not_increment_successful_physical_count() {\n        use codex_hepta_infer_core::shared_feature_v2::SharedFeatureCacheV2;\n        use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      135,
+                      155
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "        };\n        let mut cache = SharedFeatureCacheV2::new(2, 256).expect(\"cache\");\n        let snapshot = cache",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      35,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    use super::*;\n    use codex_hepta_infer_core::shared_feature_v2::SharedFeatureCacheV2;\n    use codex_hepta_types::Generation;",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      69,
+                      89
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "        };\n        let mut cache = SharedFeatureCacheV2::new(8, 4096).expect(\"cache\");\n        cache",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      35,
+                      55
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "\nuse codex_hepta_infer_core::shared_feature_v2::SharedFeatureCacheV2;\nuse codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      48,
+                      68
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    let h2 = driver.register_head(two).expect(\"Cell two\");\n    let mut cache = SharedFeatureCacheV2::new(1, 4096).expect(\"bounded shared cache\");\n    let identity = SharedFeatureIdentityV2 {",
+                "matches": [
+                  {
+                    "text": "SharedFeatureCacheV2",
+                    "indices": [
+                      79,
+                      99
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_discovery_worker_0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "}\n\nimpl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {\n    fn run_shared_neuron_features_batch_v2(\n        &mut self,\n        handle: &DriverModelHandle,\n        requests: &[SharedNeuronFeatureRequestV2],",
+                "matches": [
+                  {
+                    "text": "run_shared_neuron_features_batch_v2",
+                    "indices": [
+                      75,
+                      110
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub(crate) trait NeuronSharedFeatureBatchDriverV2: ModelDriver {\n    fn run_shared_neuron_features_batch_v2(\n        &mut self,",
+                "matches": [
+                  {
+                    "text": "run_shared_neuron_features_batch_v2",
+                    "indices": [
+                      72,
+                      107
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    /// all returned results explicitly deny authorization.\n    pub(crate) fn run_shared_neuron_features_batch_v2(\n        &mut self,",
+                "matches": [
+                  {
+                    "text": "run_shared_neuron_features_batch_v2",
+                    "indices": [
+                      78,
+                      113
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    let observed = worker\n        .run_shared_neuron_features_batch_v2(100, \"model.public-q24.fixture\", vec![r1, r2])\n        .expect(\"two distinct Cell outputs\");",
+                "matches": [
+                  {
+                    "text": "run_shared_neuron_features_batch_v2",
+                    "indices": [
+                      35,
+                      70
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "        let observed = worker\n            .run_shared_neuron_features_batch_v2(100, &selected.model_id, requests)\n            .expect(\"native Q24 multi-Cell batch\");",
+                "matches": [
+                  {
+                    "text": "run_shared_neuron_features_batch_v2",
+                    "indices": [
+                      43,
+                      78
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_discovery_worker_1",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": []
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_search_new_0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// Cell state. The model's SHA identity changes when any frozen weight changes.\npub struct FrozenQ24ProjectionStemV4 {\n    profile: FrozenProjectionProfileV4,",
+                "matches": [
+                  {
+                    "text": "FrozenQ24ProjectionStemV4",
+                    "indices": [
+                      92,
+                      117
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl FrozenQ24ProjectionStemV4 {\n    pub fn new(profile: FrozenProjectionProfileV4) -> Result<Self, StemPhysicalErrorV4> {",
+                "matches": [
+                  {
+                    "text": "FrozenQ24ProjectionStemV4",
+                    "indices": [
+                      6,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "#[path = \"model_worker_stem_v4.rs\"]\nmod frozen_stem_v4;\npub use frozen_stem_v4::FrozenProjectionProfileV4;\npub use frozen_stem_v4::FrozenQ24ProjectionStemV4;\npub use frozen_stem_v4::StemPhysicalBatchReceiptV4;\npub use frozen_stem_v4::StemPhysicalErrorV4;\npub use frozen_stem_v4::StemSourceSequenceV4;",
+                "matches": [
+                  {
+                    "text": "FrozenQ24ProjectionStemV4",
+                    "indices": [
+                      131,
+                      156
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    let mut model =\n        FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Text)).expect(\"fixed weights\");\n    let input = source(&model, FeatureModalityV3::Text);",
+                "matches": [
+                  {
+                    "text": "FrozenQ24ProjectionStemV4",
+                    "indices": [
+                      28,
+                      53
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    let mut model =\n        FrozenQ24ProjectionStemV4::new(profile(FeatureModalityV3::Audio)).expect(\"audio model\");\n    let original = source(&model, FeatureModalityV3::Audio);",
+                "matches": [
+                  {
+                    "text": "FrozenQ24ProjectionStemV4",
+                    "indices": [
+                      28,
+                      53
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_search_new_1",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "/// Reader computation, but NOT an authenticated physical Transformer forward.\n/// All identity, model compatibility, count and work checks precede arithmetic.\n/// A failed batch returns no partial observations.\npub fn evaluate_sequence_heads_v3(\n    fence: &SequenceReadFenceV3,\n    snapshot: &Arc<ImmutableFeatureSequenceV3>,\n    heads: &[Arc<SequenceCellHeadV3>],",
+                "matches": [
+                  {
+                    "text": "evaluate_sequence_heads_v3",
+                    "indices": [
+                      219,
+                      245
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use super::SequenceReadFenceV3;\nuse super::evaluate_sequence_heads_v3;\n",
+                "matches": [
+                  {
+                    "text": "evaluate_sequence_heads_v3",
+                    "indices": [
+                      43,
+                      69
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "        };\n        let reader = evaluate_sequence_heads_v3(&fence, &snapshot, heads)\n            .map_err(|_| StemPhysicalErrorV4::ReaderRejected)?;",
+                "matches": [
+                  {
+                    "text": "evaluate_sequence_heads_v3",
+                    "indices": [
+                      32,
+                      58
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "pub use sequence_cpu_v3::SequenceHeadParametersV3;\npub use sequence_cpu_v3::SequenceReadErrorV3;\npub use sequence_cpu_v3::SequenceReadFenceV3;\npub use sequence_cpu_v3::evaluate_sequence_heads_v3;\n\n#[path = \"model_worker_stem_v4.rs\"]\nmod frozen_stem_v4;",
+                "matches": [
+                  {
+                    "text": "evaluate_sequence_heads_v3",
+                    "indices": [
+                      168,
+                      194
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    );\n    let first = evaluate_sequence_heads_v3(&fence(&a), &a, &[Arc::clone(&cell)]).expect(\"a\");\n    let reversed = evaluate_sequence_heads_v3(&fence(&b), &b, &[cell]).expect(\"b\");",
+                "matches": [
+                  {
+                    "text": "evaluate_sequence_heads_v3",
+                    "indices": [
+                      23,
+                      49
+                    ]
+                  },
+                  {
+                    "text": "evaluate_sequence_heads_v3",
+                    "indices": [
+                      120,
+                      146
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    );\n    let first = evaluate_sequence_heads_v3(&fence(&close), &close, &[Arc::clone(&audio_head)])\n        .expect(\"close\");",
+                "matches": [
+                  {
+                    "text": "evaluate_sequence_heads_v3",
+                    "indices": [
+                      23,
+                      49
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_search_new_2",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "path": "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "#[derive(Clone, Debug, Eq, PartialEq)]\npub struct FeatureSequenceIdentityV3 {\n    /// Includes principal, purpose, generation, authority epoch and COMPLETE",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      50,
+                      75
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl FeatureSequenceIdentityV3 {\n    pub fn digest(&self) -> Result<Digest32, SequenceFeatureErrorV3> {",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      6,
+                      31
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use codex_hepta_infer_core::sequence_feature_v3::FeatureModalityV3;\nuse codex_hepta_infer_core::sequence_feature_v3::FeatureSequenceIdentityV3;\nuse codex_hepta_infer_core::sequence_feature_v3::ImmutableFeatureSequenceV3;",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      117,
+                      142
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    pub now_ms: u64,\n    pub expected_identity: FeatureSequenceIdentityV3,\n    pub expected_content_digest: Digest32,",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      48,
+                      73
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use codex_hepta_infer_core::sequence_feature_v3::FeatureModalityV3;\nuse codex_hepta_infer_core::sequence_feature_v3::FeatureSequenceIdentityV3;\nuse codex_hepta_infer_core::sequence_feature_v3::ImmutableFeatureSequenceV3;",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      117,
+                      142
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "pub struct StemSourceSequenceV4 {\n    pub identity: FeatureSequenceIdentityV3,\n    pub source_bytes: Vec<u8>,",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      52,
+                      77
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "use codex_hepta_infer_core::shared_feature_v2::SharedFeatureIdentityV2;\nuse codex_hepta_types::Generation;\n\nfn identity(modality: FeatureModalityV3) -> FeatureSequenceIdentityV3 {\n    FeatureSequenceIdentityV3 {\n        base: SharedFeatureIdentityV2 {\n            principal_id: StableId::new(\"principal:a\").expect(\"principal\"),",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      152,
+                      177
+                    ]
+                  },
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      184,
+                      209
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "}\n\nfn source(model: &FrozenQ24ProjectionStemV4, modality: FeatureModalityV3) -> StemSourceSequenceV4 {\n    let identity = FeatureSequenceIdentityV3 {\n        base: SharedFeatureIdentityV2 {\n            principal_id: StableId::new(\"principal:a\").expect(\"principal\"),\n            purpose_id: StableId::new(\"reasoning\").expect(\"purpose\"),",
+                "matches": [
+                  {
+                    "text": "FeatureSequenceIdentityV3",
+                    "indices": [
+                      122,
+                      147
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_callsearch_0",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "        }\n    }\n\n    impl NeuronFeatureDriver for BatchMock {\n        fn run_neuron_features(\n            &mut self,\n            _: &DriverModelHandle,",
+                "matches": [
+                  {
+                    "text": "impl",
+                    "indices": [
+                      21,
+                      25
+                    ]
+                  },
+                  {
+                    "text": "NeuronFeatureDriver",
+                    "indices": [
+                      26,
+                      45
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    }\n}\n\nimpl NeuronFeatureDriver for GatedHeadCpuDriverV2 {\n    fn run_neuron_features(\n        &mut self,\n        handle: &DriverModelHandle,",
+                "matches": [
+                  {
+                    "text": "impl",
+                    "indices": [
+                      9,
+                      13
+                    ]
+                  },
+                  {
+                    "text": "NeuronFeatureDriver",
+                    "indices": [
+                      14,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    ) -> Result<DriverNeuronFeatureObservation, Error>;\n}\n\nimpl<D: ModelDriver + NeuronFeatureDriver> InferenceWorker<D> {\n    pub fn run_neuron_features(\n        &mut self,\n        now_ms: u64,",
+                "matches": [
+                  {
+                    "text": "impl",
+                    "indices": [
+                      59,
+                      63
+                    ]
+                  },
+                  {
+                    "text": "NeuronFeatureDriver",
+                    "indices": [
+                      81,
+                      100
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    }\n}\n\nimpl NeuronFeatureDriver for Driver {\n    fn run_neuron_features(\n        &mut self,\n        _handle: &DriverModelHandle,",
+                "matches": [
+                  {
+                    "text": "impl",
+                    "indices": [
+                      9,
+                      13
+                    ]
+                  },
+                  {
+                    "text": "NeuronFeatureDriver",
+                    "indices": [
+                      14,
+                      33
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_callsearch_1",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "\n    /// One actual Encoder forward followed by independently parameterized\n    /// sequence-aware Heads. The returned receipt grants NO model use/effects.\n    pub fn encode_and_read(\n        &mut self,\n        input: &StemSourceSequenceV4,\n        heads: &[Arc<SequenceCellHeadV3>],",
+                "matches": [
+                  {
+                    "text": "encode_and_read",
+                    "indices": [
+                      167,
+                      182
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "    let repeated = model\n        .encode_and_read(&input, &heads, 10, 50)\n        .expect(\"repeated\");",
+                "matches": [
+                  {
+                    "text": "encode_and_read",
+                    "indices": [
+                      34,
+                      49
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "    let a = model\n        .encode_and_read(&original, &[Arc::clone(&head)], 10, 20)\n        .expect(\"audio original\");",
+                "matches": [
+                  {
+                    "text": "encode_and_read",
+                    "indices": [
+                      27,
+                      42
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_callsearch_2",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "#[derive(Clone, Debug, Eq, PartialEq)]\npub struct FrozenProjectionProfileV4 {\n    pub input_width: usize,",
+                "matches": [
+                  {
+                    "text": "FrozenProjectionProfileV4",
+                    "indices": [
+                      50,
+                      75
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "pub struct FrozenQ24ProjectionStemV4 {\n    profile: FrozenProjectionProfileV4,\n    digest: Digest32,",
+                "matches": [
+                  {
+                    "text": "FrozenProjectionProfileV4",
+                    "indices": [
+                      52,
+                      77
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "\n#[path = \"model_worker_stem_v4.rs\"]\nmod frozen_stem_v4;\npub use frozen_stem_v4::FrozenProjectionProfileV4;\npub use frozen_stem_v4::FrozenQ24ProjectionStemV4;\npub use frozen_stem_v4::StemPhysicalBatchReceiptV4;\npub use frozen_stem_v4::StemPhysicalErrorV4;",
+                "matches": [
+                  {
+                    "text": "FrozenProjectionProfileV4",
+                    "indices": [
+                      81,
+                      106
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "display_title": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "}\n\nfn profile(modality: FeatureModalityV3) -> FrozenProjectionProfileV4 {\n    FrozenProjectionProfileV4 {\n        input_width: 2,\n        output_width: 2,\n        weights_q24: vec![Q24, 0, 0, Q24],",
+                "matches": [
+                  {
+                    "text": "FrozenProjectionProfileV4",
+                    "indices": [
+                      46,
+                      71
+                    ]
+                  },
+                  {
+                    "text": "FrozenProjectionProfileV4",
+                    "indices": [
+                      78,
+                      103
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  },
+  {
+    "key": "main009f_callsearch_3",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "results": [
+          {
+            "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "path": "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/009f20254945e6a3b7220c9f43a22a0522d35940/codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "display_title": "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+            "text_matches": [
+              {
+                "property": "content",
+                "fragment": "#[derive(Debug)]\npub struct SequenceFeatureCacheV3 {\n    maximum_entries: usize,",
+                "matches": [
+                  {
+                    "text": "SequenceFeatureCacheV3",
+                    "indices": [
+                      28,
+                      50
+                    ]
+                  }
+                ]
+              },
+              {
+                "property": "content",
+                "fragment": "\nimpl SequenceFeatureCacheV3 {\n    pub fn new(",
+                "matches": [
+                  {
+                    "text": "SequenceFeatureCacheV3",
+                    "indices": [
+                      6,
+                      28
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "isError": false
+    }
+  }
+]
