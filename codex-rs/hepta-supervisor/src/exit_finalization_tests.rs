@@ -52,7 +52,7 @@ struct Process(Arc<Mutex<Calls>>);
 
 impl ManagedProcess for Process {
     fn poll(&mut self, _max_logs: usize) -> Result<ProcessObservation, ProcessDriverError> {
-        let mut calls = self.0.lock().expect("calls");
+        let mut calls = self.0.lock().unwrap_or_else(|_| panic!("calls"));
         calls.polls += 1;
         if calls.poll_fails {
             return Err(ProcessDriverError::new(
@@ -77,7 +77,7 @@ impl ManagedProcess for Process {
     }
 
     fn kill(&mut self) -> Result<(), ProcessDriverError> {
-        self.0.lock().expect("calls").signals += 1;
+        self.0.lock().unwrap_or_else(|_| panic!("calls")).signals += 1;
         Err(ProcessDriverError::new(
             "terminal process must not be signalled again",
         ))
@@ -86,7 +86,7 @@ impl ManagedProcess for Process {
 
 impl Drop for Process {
     fn drop(&mut self) {
-        self.0.lock().expect("calls").drops += 1;
+        self.0.lock().unwrap_or_else(|_| panic!("calls")).drops += 1;
     }
 }
 
