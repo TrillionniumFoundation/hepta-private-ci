@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.hcsn.renewal-cusp.protocol.v1",
+  "scope": "Deterministic continuous polygon, fixed positive reset gap and refractory time. Correct intensity/count quadrature using local leading sqrt terms. No new Monte Carlo, VJP, independent mass certificate or unconditional order theorem.",
+  "development_disclosure": "The unmodified test_cusp.py development attempt is 6/7. Its N=64 no-reset hump hypothesis that correction halves the error failed: baseline error +0.0003822971220229787, corrected -0.00032971180196827987. Four diagnostic grids and the failed receipt are preserved. Those diagnostics are not formal passes. Improvement ratios in this protocol are observations, not universal acceptance gates.",
+  "macro_times": [0.0, 0.25, 0.6, 1.1, 1.6],
+  "cases": {
+    "flat": [0.0, 0.0, 0.0, 0.0, 0.0],
+    "hump": [0.0, 0.045, 0.085, 0.02, -0.025],
+    "alternating": [0.0, -0.03, 0.05, -0.04, 0.035]
+  },
+  "initial_margin": 0.17,
+  "reset_margin": 0.13,
+  "drift": 0.03,
+  "sigma": 0.31,
+  "refractory": 0.2,
+  "cutoff": 4.0,
+  "mass_tolerance": 1e-8,
+  "grids": [[64, 256], [128, 256], [256, 256], [256, 384]],
+  "time_comparison_grids": [[64, 256], [128, 256], [256, 256]],
+  "space_comparison_grids": [[256, 256], [256, 384]],
+  "finest_time_count_change_absolute_tolerance": 0.0002,
+  "space_count_change_absolute_tolerance": 2e-7,
+  "space_intensity_change_absolute_tolerance": 2e-6,
+  "no_reset_grid": [256, 384],
+  "macro_cdf_reference_nodes": 512,
+  "no_reset_cdf_absolute_tolerance": 0.0002,
+  "affine_count_absolute_tolerance": 0.0002,
+  "local_reference": {
+    "kind": "Independent adaptive spatial integral of an explicit pre-jump killed Gaussian density times post-jump affine first-hit flux; source does not call parent cohort/kernel implementations.",
+    "initial_margin": 0.17,
+    "sigma": 0.31,
+    "knot": 0.4,
+    "drift_pairs": [[-0.12, 0.16], [0.15, -0.11], [0.05, 0.05]],
+    "right_time_offsets": [0.001, 0.0001, 0.00001, 0.000001],
+    "last_coefficient_scaled_absolute_tolerance": 0.005,
+    "adaptive_error_estimate_tolerance": 1e-10,
+    "interpretation": "The adaptive error estimate is retained, not a rigorous interval bound. The zero-jump control has an O(h) ordinary time change."
+  },
+  "sqrt_error_identity": {
+    "dt": 0.025,
+    "steps": [1, 2, 7, 32, 256, 1024],
+    "absolute_tolerance": 1e-11,
+    "reference": "Exact 2*(m*dt)^(3/2)/3 minus independently assembled trapezoid values."
+  },
+  "domain_checks": [
+    "negative_count_weights_without_reinjection",
+    "negative_weights_with_reinjection",
+    "positive_actual_weights_despite_sufficient_ratio_4_5"
+  ],
+  "retention": "Publish source/protocol first; refuse an existing output directory. Save each grid, baseline and corrected full intensity vectors, signed differences, all failures and source hashes. Do not retune a threshold or discard an adverse improvement ratio.",
+  "interpretation": "Fine-grid changes and no-reset macro-CDF references are finite numerical checks. The macro-CDF uses a separate time calculation but shares spatial killed-kernel code. Baseline and corrected curves share cohort tables. Ratios and any observed order are descriptive only. No corrected active/refractory conservation claim or speed comparison."
+}
