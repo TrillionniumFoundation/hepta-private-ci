@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.mainline-scoped-delta-observation.v1",
+  "status": "same_main_identity_no_new_source_delta",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "observed_after_ref_read_utc": "2026-12-18 01:43:42 UTC",
+  "request": "Fresh main observation and delta against the existing NDU/Cell/HIA/learning integration audit; no repeated test or merge.",
+  "baseline_main": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+  "observed_main": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+  "reference_resolution": {
+    "tool": "github_fetch_commit",
+    "argument": "main",
+    "resolved_sha": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c"
+  },
+  "comparison": {
+    "base": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+    "head": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+    "status": "identical",
+    "ahead_by": 0,
+    "behind_by": 0,
+    "total_commits": 0,
+    "files": [],
+    "too_large": null
+  },
+  "reviewed_scope": {
+    "requested_categories": [
+      "NDU",
+      "Cell",
+      "HIA",
+      "learning"
+    ],
+    "method": "The fresh remote main ref resolved to the identical previously audited commit. The exact-SHA comparison contains zero changed files for the entire repository; consequently every requested directory has zero changes from that baseline.",
+    "prior_integration_audit_blob": "56beb24610350a14a2ec8f6321d7e3d9ac24527d",
+    "prior_source_manifest_entries": 20,
+    "prior_modality_boundary_audit_blob": "ca2c92e42ef01f7ef232cef249a8b52be4662063",
+    "old_54_source_scan_repeated": false,
+    "old_20_source_review_repeated": false,
+    "new_source_files_read": 0,
+    "prior_audit_json_read_in_this_observation": true,
+    "new_main_integration_findings": [],
+    "previous_integration_gaps": "The prior audit's named source-boundary findings remain applicable to this exact main identity. This observation does not claim those gaps have been implemented, exercised, or closed by research-branch work."
+  },
+  "limitations": [
+    "This is a point-in-time remote-ref observation, not a promise that main cannot advance afterward.",
+    "The fetched commit's canonical.rs patch describes that already-audited historical commit; it is not a new delta from the baseline.",
+    "The 14,255-node / 12,586-file repository inventory is not a claim of line-by-line review of all files.",
+    "No independent fresh main observation of the separate Hepta or NDU repositories is included.",
+    "No new CI/native/VM/science result, deployment, adoption, full multimedia decoder completion, or exhaustive absence proof is inferred."
+  ],
+  "execution": {
+    "source_edits": 0,
+    "ast": 0,
+    "imports": 0,
+    "tests": 0,
+    "rng": 0,
+    "science": 0,
+    "lp": 0,
+    "cdf": 0,
+    "native": 0,
+    "vm": 0,
+    "h_calls": 0,
+    "git_ref_mutations": 0,
+    "merge_operations": 0
+  },
+  "raw_observations": {
+    "main_fetch": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "commit": {
+          "sha": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "message": "Merge pull request #8603 from TrillionniumFoundation/fix/rust-consolidation-evidence-canonical-json-sort-20261217-5757\n\nUse serde_json sorting for canonical Evidence JSON",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "diff": "@@ -1,34 +1,14 @@\n use serde::Serialize;\n-use serde_json::Value;\n \n use crate::EvidenceError;\n \n pub(crate) fn canonical_json<T: Serialize>(value: &T) -> Result<Vec<u8>, EvidenceError> {\n     let mut value = serde_json::to_value(value)\n         .map_err(|error| EvidenceError::Serialization(error.to_string()))?;\n-    sort_value(&mut value);\n+    value.sort_all_objects();\n     serde_json::to_vec(&value).map_err(|error| EvidenceError::Serialization(error.to_string()))\n }\n \n-fn sort_value(value: &mut Value) {\n-    match value {\n-        Value::Array(items) => {\n-            for item in items {\n-                sort_value(item);\n-            }\n-        }\n-        Value::Object(map) => {\n-            let mut entries = std::mem::take(map).into_iter().collect::<Vec<_>>();\n-            entries.sort_by(|(left, _), (right, _)| left.cmp(right));\n-            for (_, item) in &mut entries {\n-                sort_value(item);\n-            }\n-            map.extend(entries);\n-        }\n-        _ => {}\n-    }\n-}\n-\n #[cfg(test)]\n #[path = \"canonical_tests.rs\"]\n mod tests;",
+          "files": [
+            {
+              "filename": "codex-rs/hepta-evidence/src/canonical.rs",
+              "patch": "@@ -1,34 +1,14 @@\n use serde::Serialize;\n-use serde_json::Value;\n \n use crate::EvidenceError;\n \n pub(crate) fn canonical_json<T: Serialize>(value: &T) -> Result<Vec<u8>, EvidenceError> {\n     let mut value = serde_json::to_value(value)\n         .map_err(|error| EvidenceError::Serialization(error.to_string()))?;\n-    sort_value(&mut value);\n+    value.sort_all_objects();\n     serde_json::to_vec(&value).map_err(|error| EvidenceError::Serialization(error.to_string()))\n }\n \n-fn sort_value(value: &mut Value) {\n-    match value {\n-        Value::Array(items) => {\n-            for item in items {\n-                sort_value(item);\n-            }\n-        }\n-        Value::Object(map) => {\n-            let mut entries = std::mem::take(map).into_iter().collect::<Vec<_>>();\n-            entries.sort_by(|(left, _), (right, _)| left.cmp(right));\n-            for (_, item) in &mut entries {\n-                sort_value(item);\n-            }\n-            map.extend(entries);\n-        }\n-        _ => {}\n-    }\n-}\n-\n #[cfg(test)]\n #[path = \"canonical_tests.rs\"]\n mod tests;"
+            }
+          ],
+          "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+          "comments": null,
+          "author": {
+            "login": "ProfHepta",
+            "name": null,
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+            "id": 102159240
+          },
+          "committer": {
+            "login": "web-flow",
+            "name": null,
+            "email": null,
+            "avatar_url": "https://avatars.githubusercontent.com/u/19864447?v=4",
+            "id": 19864447
+          },
+          "created_at": "2026-12-17T23:47:12Z",
+          "git_author_email": null,
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "display_title": "Merge pull request #8603 from TrillionniumFoundation/fix/rust-consolidation-evidence-canonical-json-sort-20261217-5757"
+        },
+        "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+        "title": "Merge pull request #8603 from TrillionniumFoundation/fix/rust-consolidation-evidence-canonical-json-sort-20261217-5757\n\nUse serde_json sorting for canonical Evidence JSON",
+        "diff": "@@ -1,34 +1,14 @@\n use serde::Serialize;\n-use serde_json::Value;\n \n use crate::EvidenceError;\n \n pub(crate) fn canonical_json<T: Serialize>(value: &T) -> Result<Vec<u8>, EvidenceError> {\n     let mut value = serde_json::to_value(value)\n         .map_err(|error| EvidenceError::Serialization(error.to_string()))?;\n-    sort_value(&mut value);\n+    value.sort_all_objects();\n     serde_json::to_vec(&value).map_err(|error| EvidenceError::Serialization(error.to_string()))\n }\n \n-fn sort_value(value: &mut Value) {\n-    match value {\n-        Value::Array(items) => {\n-            for item in items {\n-                sort_value(item);\n-            }\n-        }\n-        Value::Object(map) => {\n-            let mut entries = std::mem::take(map).into_iter().collect::<Vec<_>>();\n-            entries.sort_by(|(left, _), (right, _)| left.cmp(right));\n-            for (_, item) in &mut entries {\n-                sort_value(item);\n-            }\n-            map.extend(entries);\n-        }\n-        _ => {}\n-    }\n-}\n-\n #[cfg(test)]\n #[path = \"canonical_tests.rs\"]\n mod tests;",
+        "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+        "display_title": "Merge pull request #8603 from TrillionniumFoundation/fix/rust-consolidation-evidence-canonical-json-sort-20261217-5757\n\nUse serde_json sorting for canonical Evidence JSON"
+      },
+      "isError": false
+    },
+    "exact_sha_compare": {
+      "content": [
+        {
+          "type": "text",
+          "text": "Action completed."
+        }
+      ],
+      "structuredContent": {
+        "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "base": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+        "head": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+        "status": "identical",
+        "ahead_by": 0,
+        "behind_by": 0,
+        "total_commits": 0,
+        "too_large": null,
+        "base_commit": {
+          "sha": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e49e8b6d8ce994d898e19e336b2aa9c6884374c"
+        },
+        "merge_base_commit": {
+          "sha": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/8e49e8b6d8ce994d898e19e336b2aa9c6884374c"
+        },
+        "files": []
+      },
+      "isError": false
+    },
+    "clock": {
+      "current_time": "2026-12-18 01:43:42 UTC"
+    }
+  }
+}
