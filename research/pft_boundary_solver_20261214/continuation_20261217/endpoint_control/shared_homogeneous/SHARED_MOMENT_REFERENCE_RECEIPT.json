@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.shared-linear-endpoint-reachability.execution-receipt.v1",
+  "executor_label": "hia-mac",
+  "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+  "python_version": "3.14.3",
+  "platform_system": "Darwin",
+  "platform_machine": "arm64",
+  "started_utc": "2026-12-18T04:26:06.025272+00:00",
+  "sources_before": {
+    "shared_moment_reachability.py": {
+      "bytes": 15606,
+      "sha256": "130587fd4a9c7ac995720cc69c9ef6928553d54a6aa50defff3fc1dee4c39063",
+      "git_blob_sha": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3"
+    },
+    "test_shared_moment_reachability.py": {
+      "bytes": 11954,
+      "sha256": "9ea432f7f44152726c40be03ad6e4d71c8a522f49810f224319d45467456211b",
+      "git_blob_sha": "d11a7547230fbbc4379f6d981e6a25f2e16deb4d"
+    },
+    "freeze_shared_moment_reference.py": {
+      "bytes": 4220,
+      "sha256": "640f825ce02286b6a31ca650b0fffed7abfd057e09582c74f13dfffb375a93b4",
+      "git_blob_sha": "8d0da2a8032f5a44069823222de0f92d7b5c839d"
+    }
+  },
+  "pinned_source_blobs_match": true,
+  "scope": {
+    "reference_kind": "exact Fraction algebra for paired-row matrix controls",
+    "real_model_training_executed": false,
+    "native_ingress_changed": false,
+    "scalar_affine_reference_changed": false,
+    "external_source_truth_established": false,
+    "sample_identity_or_overlap_verified": false,
+    "general_minimum_energy_computed": false,
+    "wall_time_is_a_speedup_claim": false
+  },
+  "all_passed": true,
+  "execution_status": "completed",
+  "finished_utc": "2026-12-18T04:26:07.110978+00:00",
+  "test_elapsed_ns": 1074283750,
+  "tests_run": 12,
+  "failures": 0,
+  "errors": 0,
+  "skipped": 0,
+  "unittest_output": "test_all_6561_two_by_two_endpoint_pairs (test_shared_moment_reachability.SharedMomentReachabilityTests.test_all_6561_two_by_two_endpoint_pairs) ... ok\ntest_exact_linear_fit_can_still_collapse_rank (test_shared_moment_reachability.SharedMomentReachabilityTests.test_exact_linear_fit_can_still_collapse_rank) ... ok\ntest_full_rank_orientation_reversal (test_shared_moment_reachability.SharedMomentReachabilityTests.test_full_rank_orientation_reversal) ... ok\ntest_locally_reachable_shards_can_conflict_globally (test_shared_moment_reachability.SharedMomentReachabilityTests.test_locally_reachable_shards_can_conflict_globally) ... ok\ntest_nonorthogonal_basis_pseudoinverse_is_exact (test_shared_moment_reachability.SharedMomentReachabilityTests.test_nonorthogonal_basis_pseudoinverse_is_exact) ... ok\ntest_one_dimensional_homogeneous_sign_constraint (test_shared_moment_reachability.SharedMomentReachabilityTests.test_one_dimensional_homogeneous_sign_constraint) ... ok\ntest_rank_deficient_orientation_is_adjustable (test_shared_moment_reachability.SharedMomentReachabilityTests.test_rank_deficient_orientation_is_adjustable) ... ok\ntest_rational_four_dimensional_merge_orders_and_raw_rows (test_shared_moment_reachability.SharedMomentReachabilityTests.test_rational_four_dimensional_merge_orders_and_raw_rows) ... ok\ntest_same_gram_and_cross_different_target_energy (test_shared_moment_reachability.SharedMomentReachabilityTests.test_same_gram_and_cross_different_target_energy) ... ok\ntest_time_varying_control_does_not_require_single_real_log (test_shared_moment_reachability.SharedMomentReachabilityTests.test_time_varying_control_does_not_require_single_real_log) ... ok\ntest_validation_contracts_and_scope (test_shared_moment_reachability.SharedMomentReachabilityTests.test_validation_contracts_and_scope) ... ok\ntest_zero_rank_and_empty_merge_identity (test_shared_moment_reachability.SharedMomentReachabilityTests.test_zero_rank_and_empty_merge_identity) ... ok\n\n----------------------------------------------------------------------\nRan 12 tests in 1.074s\n\nOK\n",
+  "independent_test_evidence": {
+    "exhaustive_2x2": {
+      "entry_set": [
+        -1,
+        0,
+        1
+      ],
+      "initial_matrices": 81,
+      "target_matrices": 81,
+      "pair_cases": 6561,
+      "independent_oracle": "raw column determinants and stacked-row 2x2 minors",
+      "verdict_counts": {
+        "reachable": 1409,
+        "linear_relations_incompatible": 2384,
+        "rank_collapse": 1616,
+        "orientation_reversal": 1152
+      },
+      "all_raw_endpoint_witnesses_checked": true
+    },
+    "matrix_shard_merge": {
+      "dimension": 4,
+      "paired_rows": 22,
+      "shards": 4,
+      "shard_sizes": [
+        5,
+        6,
+        5,
+        6
+      ],
+      "merge_orders": 24,
+      "binary_tree_shapes": 3,
+      "complete_decisions_checked": 72,
+      "raw_row_endpoint_checks_per_decision": 22,
+      "known_positive_determinant_map_recovered": true,
+      "all_exact_statistics_equal": true,
+      "inputs_unchanged": true
+    },
+    "same_S_B_different_e": {
+      "gram": [
+        [
+          "2"
+        ]
+      ],
+      "cross": [
+        [
+          "2"
+        ]
+      ],
+      "target_energies": [
+        "2",
+        "4"
+      ],
+      "residuals": [
+        "0",
+        "2"
+      ],
+      "different_verdicts": true
+    }
+  },
+  "sources_after": {
+    "shared_moment_reachability.py": {
+      "bytes": 15606,
+      "sha256": "130587fd4a9c7ac995720cc69c9ef6928553d54a6aa50defff3fc1dee4c39063",
+      "git_blob_sha": "a4459b4f3486a35af1c57f0d6e6c1396a4a5d1c3"
+    },
+    "test_shared_moment_reachability.py": {
+      "bytes": 11954,
+      "sha256": "9ea432f7f44152726c40be03ad6e4d71c8a522f49810f224319d45467456211b",
+      "git_blob_sha": "d11a7547230fbbc4379f6d981e6a25f2e16deb4d"
+    },
+    "freeze_shared_moment_reference.py": {
+      "bytes": 4220,
+      "sha256": "640f825ce02286b6a31ca650b0fffed7abfd057e09582c74f13dfffb375a93b4",
+      "git_blob_sha": "8d0da2a8032f5a44069823222de0f92d7b5c839d"
+    }
+  },
+  "sources_unchanged": true
+}
