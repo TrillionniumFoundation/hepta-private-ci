@@ -1354,7 +1354,8 @@ mod prepared_integrity;
 mod observability;
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
-async fn canonical_runner_uses_the_durable_running_generation_and_fence_with_product_qualification() {
+async fn canonical_runner_uses_the_durable_running_generation_and_fence_with_product_qualification()
+{
     use codex_hepta_contracts::AgentId;
     use codex_hepta_fleet::ResourceBudget;
     use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;

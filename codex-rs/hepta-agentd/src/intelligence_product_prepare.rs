@@ -60,12 +60,11 @@ impl AgentdIntelligenceProductRunnerV1 {
         let policy_digest = inputs.intuition_request.policy_digest;
         let policy_generation = inputs.intuition_request.policy_generation;
         let product_qualification = match (&evaluation_mode, &inputs.signed_evaluation) {
-            (AgentdEvaluationModeV1::Signed, Some(AgentdSignedEvaluationInputV2::Product(product))) => {
-                Some(product.qualification.clone())
-            }
-            (AgentdEvaluationModeV1::Product(product), None) => {
-                Some(product.qualification.clone())
-            }
+            (
+                AgentdEvaluationModeV1::Signed,
+                Some(AgentdSignedEvaluationInputV2::Product(product)),
+            ) => Some(product.qualification.clone()),
+            (AgentdEvaluationModeV1::Product(product), None) => Some(product.qualification.clone()),
             _ => None,
         };
         // Reject untrusted or mixed evidence before admitting any blocking work.

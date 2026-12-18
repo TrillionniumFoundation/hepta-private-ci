@@ -74,7 +74,8 @@ pub(crate) fn objective_start_fixture(
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn sealed_product_receipt_completes_existing_owner_preparation_without_granting_authority() {
-    let (value, trust, product) = qualified_fixture(signed::signed_fixture().0, generation(/*value*/ 7));
+    let (value, trust, product) =
+        qualified_fixture(signed::signed_fixture().0, generation(/*value*/ 7));
     let directory = authority_test_directory().unwrap();
     let path = directory.path().join("authority.json");
     write_authority_file(
@@ -110,7 +111,8 @@ async fn sealed_product_receipt_completes_existing_owner_preparation_without_gra
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn sealed_product_receipt_requires_separately_activated_host_trust() {
-    let (value, _, product) = qualified_fixture(signed::signed_fixture().0, generation(/*value*/ 7));
+    let (value, _, product) =
+        qualified_fixture(signed::signed_fixture().0, generation(/*value*/ 7));
     let directory = authority_test_directory().unwrap();
     let path = directory.path().join("authority.json");
     write_authority_file(

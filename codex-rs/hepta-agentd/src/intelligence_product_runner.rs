@@ -98,9 +98,14 @@ impl AgentdIntelligenceProductRunnerV1 {
         fence_bytes.extend_from_slice(&generation.to_be_bytes());
         let fence = Digest32::of_bytes(&fence_bytes).to_string();
         self.prepare_with_run_fence(
-            request, inputs, generation, fence, /*run_start*/ None, evaluation_mode,
+            request,
+            inputs,
+            generation,
+            fence,
+            /*run_start*/ None,
+            evaluation_mode,
         )
-            .await
+        .await
     }
 
     /// Retain the signed regression route through the same original RunStart
@@ -113,7 +118,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         inputs: AgentdIntelligenceOwnerInputsV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_for_run_start_with_evaluation(
-            record, request, inputs, AgentdEvaluationModeV1::Signed,
+            record,
+            request,
+            inputs,
+            AgentdEvaluationModeV1::Signed,
         )
         .await
     }
@@ -128,7 +136,10 @@ impl AgentdIntelligenceProductRunnerV1 {
         product: AgentdProductEvaluationV1,
     ) -> Result<AgentdIntelligenceProductOutcomeV1, AgentdIntelligenceProductError> {
         self.prepare_for_run_start_with_evaluation(
-            record, request, inputs, AgentdEvaluationModeV1::Product(Box::new(product)),
+            record,
+            request,
+            inputs,
+            AgentdEvaluationModeV1::Product(Box::new(product)),
         )
         .await
     }

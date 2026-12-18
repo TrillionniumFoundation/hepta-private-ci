@@ -10,9 +10,9 @@ use codex_hepta_learning_ledger::RunStartRecordV1;
 use crate::AgentdError;
 use crate::AgentdIdentity;
 use crate::AgentdIntelligenceInvocationProviderV1;
-use crate::AgentdProductQualifiedInvocationV1;
 use crate::AgentdIntelligenceProductError;
 use crate::AgentdIntelligenceProductRunnerV1;
+use crate::AgentdProductQualifiedInvocationV1;
 use crate::intelligence_run_start::RunStartProvenance;
 use crate::intelligence_run_start::wall_clock_micros;
 
