@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.ndu-scalarization.actions.delivery.v1",
+  "status": "frozen_static_review_complete_actual_engineering_execution_pending",
+  "destination_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "f3b3d4af1a654c05d3f1f90d94bd9f602e016aed",
+  "source_tree": "930924be291180f99b3cc2df3ae3ad77affcb952",
+  "base_commit": "497f712bc1a73819bac4778a173991b1163459ce",
+  "actual_source_first_parent": "497f712bc1a73819bac4778a173991b1163459ce",
+  "required_ancestry_distance": 1,
+  "source_pin_count": 70,
+  "source_pin_bytes": 1045617,
+  "source_pin_scope": "54 complete NDU src identity reads plus 3 crate manifests and 13 root/workspace/tool sources; not a claim of 54-file semantic audit",
+  "packages": [
+    "codex-hepta-ndu"
+  ],
+  "required_tests": [
+    "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+    "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store"
+  ],
+  "commands": [
+    [
+      "just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-ndu"
+    ],
+    [
+      "just",
+      "fix",
+      "-p",
+      "codex-hepta-ndu"
+    ],
+    [
+      "just",
+      "fmt",
+      "--base",
+      "497f712bc1a73819bac4778a173991b1163459ce"
+    ]
+  ],
+  "budgets": {
+    "workflow_job_minutes": 45,
+    "gate_step_minutes": 36,
+    "shared_command_window_seconds": 2040,
+    "test_seconds": 1200,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "process_group_cleanup_seconds": 2,
+    "final_capture_window_seconds": 90,
+    "physical_memory_quota_claimed": false,
+    "physical_cpu_quota_claimed": false,
+    "short_private_tmp": true,
+    "codex_business_cli_prebuild_required": false
+  },
+  "postprocessed_content_tested": false,
+  "full_crate_required": true,
+  "total_test_count": null,
+  "actual_execution_performed": false,
+  "source_candidate_ast_import_or_test_performed": false,
+  "git_ref_or_workflow_trigger_performed_by_author": false,
+  "root_is_sole_publisher_and_trigger": true,
+  "entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/run_ndu_scalarization_ci.py",
+      "git_blob": "e75848173a82f1e192028e927f0c948e00ac5d1c",
+      "bytes": 25233,
+      "sha256": "27f01c34610c8823d5f6279640d4d2996a5dd0abdedf079197e1afc39938a904",
+      "lines": 357,
+      "mechanical": false
+    },
+    {
+      "path": ".github/workflows/ndu-scalarization-engineering-v1.yml",
+      "git_blob": "fe6b89843da5accab201db73a9360adbb91c31d9",
+      "bytes": 4656,
+      "sha256": "494dca5b2e16401206cf4bd1b564ca04d919f2122afce34706e4ca270dcb0bbe",
+      "lines": 114,
+      "mechanical": false
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/RUN_ACTIONS.json",
+      "git_blob": "80b92d2a20601fa1a1c9fcd7e667bc793f1017e7",
+      "bytes": 17819,
+      "sha256": "d7a25bc9de20c656ec553d1a4490cd7f9372a53ec6f69349320b3f07a69d5cfe",
+      "lines": 456,
+      "mechanical": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/PROTOCOL_ZH.md",
+      "git_blob": "0eb83df3264736887e335d43ac6de1ae71ba1c9d",
+      "bytes": 5519,
+      "sha256": "8a933e5e4ee4371a489fe44a3b872e2513719d64f040e30483a5c10578fc4af5",
+      "lines": 65,
+      "mechanical": false
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/EXACT_DELTA.json",
+      "git_blob": "5c4c428c9f65e59fa9c63fee5e20c980a36aa624",
+      "bytes": 10004,
+      "sha256": "6ea91e1be4aa17d717ab2f487e18968bd784b4910d6fa7cdd49abda647c9a5dd",
+      "lines": 248,
+      "mechanical": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/SOURCE_BINDING.json",
+      "git_blob": "a4cfbf777714596e856b1fa074438a8808fa8939",
+      "bytes": 16933,
+      "sha256": "93ebbf8fce121ad22ca35785000ba3ce9b7e97731167e1ec89981bc8dfdcb6e4",
+      "lines": 433,
+      "mechanical": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1/INDEPENDENT_REVIEW_ZH.md",
+      "git_blob": "442ceb6ccd93d7e8644e3cb7bf90f42fb7057ad3",
+      "bytes": 5144,
+      "sha256": "5557a371e32051c89159755635b8b5d2a4e4a0297d19143892f977d561422cf3",
+      "lines": 61,
+      "mechanical": false
+    }
+  ],
+  "entry_count": 7,
+  "entry_bytes": 85308,
+  "nonmechanical_lines": 597,
+  "independent_review": {
+    "git_blob": "442ceb6ccd93d7e8644e3cb7bf90f42fb7057ad3",
+    "sha256": "5557a371e32051c89159755635b8b5d2a4e4a0297d19143892f977d561422cf3",
+    "all_seventy_source_blobs_refetched_by_peer": true,
+    "helper_substitutions_bidirectionally_exact": 23,
+    "workflow_substitutions_bidirectionally_exact": 10,
+    "unchanged_function_count": 16
+  },
+  "publication_instructions": [
+    "Publish these seven complete bytes at the exact paths; add this DELIVERY.json under destination_directory.",
+    "The new workflow listens only to its own RUN_ACTIONS.json path; ROOT chooses one push event. No existing queued or failed workflow is retriggered or modified.",
+    "Actual build/test logs, complete original JUnit, all three original return codes, fixed-source pre/post checks, final patch and postprocessed_content_tested=false must be received before reporting a result.",
+    "Source commit f3b3d4a remains fixed even if the engineering event head contains later documentation."
+  ],
+  "local_io_status": "The six author payloads were actually written and byte-hashed in /dev/shm/hepta-ndu-repo-audit-publication/ndu_scalarization_actions_v1 before the current executor outage; their durable Git originals are authoritative. Final peer and DELIVERY are Git-only while offline."
+}
