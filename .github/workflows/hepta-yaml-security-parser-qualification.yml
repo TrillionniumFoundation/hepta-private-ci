@@ -62,6 +62,27 @@ jobs:
           git diff --check
           rustc --version --verbose
           cargo --version
+      - name: Require the reviewed lockfile to exclude the legacy YAML packages
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import tomllib
+
+          lock = tomllib.loads(pathlib.Path("codex-rs/Cargo.lock").read_text())
+          legacy = sorted(
+              package["name"]
+              for package in lock["package"]
+              if package["name"] in {"unsafe-libyaml", "serde_yaml"}
+          )
+          if legacy:
+              raise SystemExit("legacy YAML packages remain in Cargo.lock: " + ", ".join(legacy))
+          PY
+      - name: Run complete locked shared parser and skills regressions
+        shell: bash
+        run: |
+          set -euo pipefail
+          just test --locked -p codex-utils-yaml -p codex-skills -p codex-skills-extension --lib --retries 0
       - name: Run complete locked Command Skill import and frontmatter regressions
         shell: bash
         run: |
