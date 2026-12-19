@@ -1,0 +1,27 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/Users/qianqi/HeptaRuntimeTasks/ndu-completion-control-ec2b-20261219-v4/checkout/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking codex-hepta-contracts v0.0.0 (/Users/qianqi/HeptaRuntimeTasks/ndu-completion-control-ec2b-20261219-v4/checkout/codex-rs/hepta-contracts)
+    Checking codex-hepta-types v0.0.0 (/Users/qianqi/HeptaRuntimeTasks/ndu-completion-control-ec2b-20261219-v4/checkout/codex-rs/hepta-types)
+    Checking codex-hepta-ndu v0.0.0 (/Users/qianqi/HeptaRuntimeTasks/ndu-completion-control-ec2b-20261219-v4/checkout/codex-rs/hepta-ndu)
+warning: used `unwrap()` on a `Result` value
+  --> hepta-ndu/tests/generation_completion_feedback.rs:22:5
+   |
+22 | /     FeedbackGenerationSessionV1::new(FeedbackGenerationConfigV1 {
+23 | |         session_id: 7,
+24 | |         budget_macs,
+25 | |         emit_macs: 2,
+...  |
+30 | |     })
+31 | |     .unwrap()
+   | |_____________^
+   |
+   = note: if this value is an `Err`, it will panic
+   = help: for further information visit https://rust-lang.github.io/rust-clippy/rust-1.96.0/index.html#unwrap_used
+   = note: requested on the command line with `-D clippy::unwrap-used`
+
+warning: `codex-hepta-ndu` (test "generation_completion_feedback") generated 1 warning
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 6.28s

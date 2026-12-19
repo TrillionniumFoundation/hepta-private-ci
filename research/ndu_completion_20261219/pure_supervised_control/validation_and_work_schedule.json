@@ -1,0 +1,98 @@
+{
+  "checks": {
+    "distinct_payloads": 76,
+    "exact_enumeration_leaves": 73,
+    "head_update_loop_AST_identical": true,
+    "model_parses": true,
+    "no_full_supervised_policy_call": true,
+    "original_model_prefix_unchanged": true,
+    "pure_entrypoint_does_not_call_ndu_propose": true,
+    "rational_additive_loss_identity": true,
+    "weight_histogram": {
+      "1": 64,
+      "43": 4,
+      "7": 8
+    }
+  },
+  "dimension_counts": {
+    "active_full_step_parameters": 827008,
+    "cached_head_forward_MAC_all_steps": 23524638720,
+    "cached_head_forward_MAC_per_step": 91893120,
+    "full_head_forward_MAC_all_graphs": 930152448,
+    "full_head_forward_MAC_per_graph": 116269056,
+    "full_soft_head_output_F32_coordinates_per_graph": 7266816,
+    "full_soft_head_output_bytes_per_graph": 29067264,
+    "maximum_text_length_assumption": 25,
+    "omitted_policy_forwards_vs_NDU_full_steps": 576,
+    "zero_policy_parameters": 115
+  },
+  "eight_proposal_counters": {
+    "cache_actual_byte_decodes": 512,
+    "cache_actual_head_emissions": 512,
+    "foundation_encoder_forward_calls": 0,
+    "full_supervised_direct_loss_terms": 4864,
+    "full_supervised_local_flow_advances": 512,
+    "full_supervised_local_initial_calls": 64,
+    "full_supervised_loss_graphs": 8,
+    "full_supervised_policy_forward_calls": 0,
+    "full_supervised_soft_head_forwards": 4864,
+    "full_supervised_steps_completed": 8,
+    "original_ndu_steps_completed": 0,
+    "supervised_head_example_predictions": 155648,
+    "supervised_head_loss_graphs": 256,
+    "supervised_head_updates": 256,
+    "supervised_intermediate_checkpoint_bytes_hashed": 26467936,
+    "supervised_local_flow_advances": 512,
+    "supervised_local_initial_calls": 64
+  },
+  "evaluation_schedule": {
+    "actual_trees": 112,
+    "arms": 2,
+    "batches": 14,
+    "checkpoint_bytes": 29776428,
+    "checkpoint_count": 9,
+    "expected_child_files": 245,
+    "oracle_invocations": 2,
+    "proposals_per_arm": 4,
+    "representative_payloads": 64,
+    "strict_invocations": 14,
+    "total_actual_byte_decodes_with_cache": 9024,
+    "total_actual_head_emissions_with_cache": 9024,
+    "tree_actual_head_emissions": 8512,
+    "tree_leaf_scores": 8176,
+    "tree_policy_calls": 1008
+  },
+  "files": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 10473,
+      "sha256": "f7f14db507eb6ef2b5b1e364a8705c3e531c19d4bf052785bad4bf12808bafdb"
+    },
+    "model.patch": {
+      "bytes": 13232,
+      "sha256": "87f1659298e186fd9c7c16f3118cb7790c375eb85798aa337b3380b24d37cae7"
+    },
+    "neural_media_model.py": {
+      "bytes": 30177,
+      "sha256": "bd2155881fccb74e2a8114c46a3e177a55e819ac786edf474dc74ff5906ec3be"
+    }
+  },
+  "schema": "ndu-paired-pure-supervised-static-checks-v1",
+  "scientific_training_run": false,
+  "single_proposal_counters": {
+    "cache_actual_byte_decodes": 64,
+    "cache_actual_head_emissions": 64,
+    "full_supervised_direct_loss_terms": 608,
+    "full_supervised_local_flow_advances": 64,
+    "full_supervised_local_initial_calls": 8,
+    "full_supervised_loss_graphs": 1,
+    "full_supervised_soft_head_forwards": 608,
+    "full_supervised_steps_completed": 1,
+    "supervised_head_example_predictions": 19456,
+    "supervised_head_loss_graphs": 32,
+    "supervised_head_updates": 32,
+    "supervised_intermediate_checkpoint_bytes_hashed": 3308492,
+    "supervised_local_flow_advances": 64,
+    "supervised_local_initial_calls": 8
+  },
+  "torch_runtime_validation": false
+}

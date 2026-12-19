@@ -1,0 +1,36 @@
+{
+  "tested_commit": "128d50e7969cc729032b5f777a6247a9b5e77e66",
+  "tested_tree": "6d415d3d81a37c9314339eb02f550dbff3a9c7e7",
+  "tests": 181,
+  "passed": 181,
+  "skipped": 0,
+  "scope": "just test --locked -p codex-hepta-ndu",
+  "fix_changed_source": false,
+  "fmt_paths": [
+    "codex-rs/hepta-ndu/src/feedback_generation.rs",
+    "codex-rs/hepta-ndu/src/generation_completion.rs",
+    "codex-rs/hepta-ndu/src/generation_completion_tests.rs",
+    "codex-rs/hepta-ndu/tests/generation_completion_feedback.rs"
+  ],
+  "format_review": "Whitespace, trailing commas, and rustfmt wrapping of three test-only expression bodies; no behavior changes. No retest after formatter.",
+  "cargo_lock_unchanged": true,
+  "formatted_source_sha256": {
+    "codex-rs/hepta-ndu/src/feedback_generation.rs": "4110ba2cf5599607403660da2e943a871265ef9543379dd15dc5f1fc2988c9f2",
+    "codex-rs/hepta-ndu/src/generation_completion.rs": "b67572f11b6c7ed2c0a0e6e94366437011283965e6e859adb89334ee28e151aa",
+    "codex-rs/hepta-ndu/src/generation_completion_tests.rs": "9243a74a8811386690aac94903ee8e1446062c63b319b1d293080999f738da9d",
+    "codex-rs/hepta-ndu/tests/generation_completion_feedback.rs": "bc4f6cb9483773da4d66663a9332fed473f98a483e834346dedae2ce4e474120"
+  },
+  "prior_attempts": [
+    {
+      "job_id": "1a28d845ef2-774e-7f17",
+      "failure": "missing promisor object before compilation",
+      "tests_executed": 0
+    },
+    {
+      "job_id": "1a28d8534d8-774e-7f25",
+      "failure": "promised blob retrieval timed out before compilation",
+      "tests_executed": 0
+    }
+  ],
+  "successful_normal_job": "1a28d8cefa4-774e-7f90"
+}

@@ -1,0 +1,39 @@
+{
+  "schema": "ndu-read-only-collector-recovery.v1",
+  "scientific_job_rerun": false,
+  "initial_collector_job_id": "1a28da00a5c-774e-8060",
+  "initial_collector_launch_state_observed": "launch_unknown",
+  "same_key_reconciliation_did_not_relaunch": true,
+  "confirmed_absence_probe": {
+    "audit_recorded": true,
+    "job_id": "1a28da308e0-774e-8082",
+    "stderr": {
+      "bytes_hex": "",
+      "eof": true,
+      "next_offset": 0,
+      "offset": 0,
+      "size": 0,
+      "text": ""
+    },
+    "stdout": {
+      "bytes_hex": "7b226a6f625f6469726563746f72795f657869737473223a2066616c73652c2022617263686976655f657869737473223a2066616c73652c2022726563656970745f657869737473223a2066616c73652c20226d61746368696e675f636f6c6c6563746f725f70696473223a205b5d2c202273797374656d645f65786974223a20302c202273797374656d64223a20224c6f616453746174653d6e6f742d666f756e645c6e41637469766553746174653d696e6163746976655c6e53756253746174653d646561645c6e222c202273797374656d645f737464657272223a2022227d0a",
+      "eof": true,
+      "next_offset": 227,
+      "offset": 0,
+      "size": 227,
+      "text": "{\"job_directory_exists\": false, \"archive_exists\": false, \"receipt_exists\": false, \"matching_collector_pids\": [], \"systemd_exit\": 0, \"systemd\": \"LoadState=not-found\\nActiveState=inactive\\nSubState=dead\\n\", \"systemd_stderr\": \"\"}\n"
+    }
+  },
+  "replacement_collector_start": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\n  \"audit_recorded\": true,\n  \"job\": {\n    \"args\": [\n      \"-I\",\n      \"-B\",\n      \"/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-persistent-proposal-ec2b-20261219-v1-collection/collect_originals.py\"\n    ],\n    \"created_unix_ms\": 1797672722253,\n    \"cwd\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-persistent-proposal-ec2b-20261219-v1-collection\",\n    \"env_keys\": [],\n    \"executable\": \"/usr/bin/python3\",\n    \"execution_mode\": \"operator\",\n    \"host\": \"desktop\",\n    \"id\": \"1a28da4df4d-774e-8098\",\n    \"idempotency_key\": \"ndu-ec2b-s32-terminal-original-collection-v2-after-absent-v1\",\n    \"launch_error\": null,\n    \"launch_state\": \"launched\",\n    \"remote_job_dir\": \"/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a28da4df4d-774e-8098\",\n    \"request_digest\": \"c8d5d31e8268a87e1934688e4e5fc4fb59e9180ff784059b7e9b6ad59095e005\",\n    \"request_fingerprint\": 14471705105615333502,\n    \"ssh_target\": \"desktop-ts\",\n    \"system_jobctl\": false,\n    \"unit\": \"hepta-runtime-job-1a28da4df4d-774e-8098\"\n  },\n  \"launch\": {\n    \"backend\": \"systemd\",\n    \"launcher_pid\": null,\n    \"ok\": true,\n    \"unit\": \"hepta-runtime-job-1a28da4df4d-774e-8098\"\n  },\n  \"local_record_pending\": false,\n  \"reused\": false\n}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "successful_replacement_collector_job_id": "1a28da4df4d-774e-8098",
+  "source_output_mutation": false
+}

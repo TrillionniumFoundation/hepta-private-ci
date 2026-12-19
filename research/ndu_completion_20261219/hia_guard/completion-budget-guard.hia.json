@@ -1,0 +1,480 @@
+{
+  "schema": "hepta.hia.program.v1",
+  "module": "ndu_completion_budget_guard_v1",
+  "exports": [
+    "admissible_actions"
+  ],
+  "functions": [
+    {
+      "name": "admissible_actions",
+      "params": [
+        {
+          "name": "completed_mask",
+          "type": "u8"
+        },
+        {
+          "name": "required_mask",
+          "type": "u8"
+        },
+        {
+          "name": "budget",
+          "type": "u64"
+        },
+        {
+          "name": "spent",
+          "type": "u64"
+        },
+        {
+          "name": "refine_cost",
+          "type": "u64"
+        },
+        {
+          "name": "emit_cost",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u8"
+      ],
+      "effects": [
+        "trap"
+      ],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "completed_mask",
+              "type": "u8"
+            },
+            {
+              "name": "required_mask",
+              "type": "u8"
+            },
+            {
+              "name": "budget",
+              "type": "u64"
+            },
+            {
+              "name": "spent",
+              "type": "u64"
+            },
+            {
+              "name": "refine_cost",
+              "type": "u64"
+            },
+            {
+              "name": "emit_cost",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "compare.ge",
+              "args": [
+                "budget",
+                "spent"
+              ],
+              "out": [
+                {
+                  "name": "budget_valid",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "budget_valid",
+            "then": {
+              "target": "capacity",
+              "args": [
+                "completed_mask",
+                "required_mask",
+                "budget",
+                "spent",
+                "refine_cost",
+                "emit_cost"
+              ]
+            },
+            "else": {
+              "target": "blocked",
+              "args": []
+            }
+          }
+        },
+        {
+          "id": "capacity",
+          "params": [
+            {
+              "name": "c_completed",
+              "type": "u8"
+            },
+            {
+              "name": "c_required",
+              "type": "u8"
+            },
+            {
+              "name": "c_budget",
+              "type": "u64"
+            },
+            {
+              "name": "c_spent",
+              "type": "u64"
+            },
+            {
+              "name": "c_refine",
+              "type": "u64"
+            },
+            {
+              "name": "c_emit",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "c_budget",
+                "c_spent"
+              ],
+              "out": [
+                {
+                  "name": "remaining",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "c_completed",
+                "c_required"
+              ],
+              "out": [
+                {
+                  "name": "covered",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "covered",
+                "c_required"
+              ],
+              "out": [
+                {
+                  "name": "complete",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "c_emit",
+                "remaining"
+              ],
+              "out": [
+                {
+                  "name": "emit_fits",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "complete",
+                "emit_fits"
+              ],
+              "out": [
+                {
+                  "name": "emit_allowed",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "emit_bit",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "empty_bits",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "select",
+              "args": [
+                "emit_allowed",
+                "emit_bit",
+                "empty_bits"
+              ],
+              "out": [
+                {
+                  "name": "emission_mask",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "zero_cost",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "c_refine",
+                "zero_cost"
+              ],
+              "out": [
+                {
+                  "name": "refine_positive",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "c_refine",
+                "remaining"
+              ],
+              "out": [
+                {
+                  "name": "refine_fits",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "refine_positive",
+                "refine_fits"
+              ],
+              "out": [
+                {
+                  "name": "refine_candidate",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "branch",
+            "cond": "refine_candidate",
+            "then": {
+              "target": "reserve",
+              "args": [
+                "remaining",
+                "c_refine",
+                "c_emit",
+                "emission_mask"
+              ]
+            },
+            "else": {
+              "target": "emit_only",
+              "args": [
+                "emission_mask"
+              ]
+            }
+          }
+        },
+        {
+          "id": "reserve",
+          "params": [
+            {
+              "name": "r_remaining",
+              "type": "u64"
+            },
+            {
+              "name": "r_refine",
+              "type": "u64"
+            },
+            {
+              "name": "r_emit",
+              "type": "u64"
+            },
+            {
+              "name": "r_emission_mask",
+              "type": "u8"
+            }
+          ],
+          "ops": [
+            {
+              "op": "int.sub.checked",
+              "args": [
+                "r_remaining",
+                "r_refine"
+              ],
+              "out": [
+                {
+                  "name": "after_refine",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ge",
+              "args": [
+                "after_refine",
+                "r_emit"
+              ],
+              "out": [
+                {
+                  "name": "reserve_valid",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "refine_bit",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "no_refine_bit",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "select",
+              "args": [
+                "reserve_valid",
+                "refine_bit",
+                "no_refine_bit"
+              ],
+              "out": [
+                {
+                  "name": "refinement_mask",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "r_emission_mask",
+                "refinement_mask"
+              ],
+              "out": [
+                {
+                  "name": "allowed_mask",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "allowed_mask"
+            ]
+          }
+        },
+        {
+          "id": "emit_only",
+          "params": [
+            {
+              "name": "e_emission_mask",
+              "type": "u8"
+            }
+          ],
+          "ops": [],
+          "term": {
+            "op": "ret",
+            "values": [
+              "e_emission_mask"
+            ]
+          }
+        },
+        {
+          "id": "blocked",
+          "params": [],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "blocked_mask",
+                  "type": "u8"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "blocked_mask"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
