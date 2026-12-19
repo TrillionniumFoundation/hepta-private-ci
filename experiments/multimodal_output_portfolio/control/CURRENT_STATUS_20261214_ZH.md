@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [aed8961](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/aed896111215a0c735d807837df18a145c4ff21a)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [e86ae3d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/e86ae3d411c5ea7a46bbd4e04864231c77a9737f)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 研究结论与可实现模型
 
@@ -17,13 +17,14 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | 工作 | 已取得结果 | 仍需闭合 |
 | --- | --- | --- |
 | 全仓覆盖 | 固定 main45f4 的12,595个blob路径、research3f02的20,368个blob路径完成盘点，4,353个目录SHA匹配；后续增量按固定文件审阅。全文、局部和词法覆盖账分别保留 | 索引覆盖不等于每个源码文件的完整语义审计；本页不把实验数或静态检查数称作全仓通过 |
-| 四模态初值 | E v11 实际64 forwards、16 packets；冻结EmbeddingGemma2的native图像/音频、文本和视频四有序帧均有原件。4×768 typed向量经四个小头形成16维状态 | encoder未端到端训练；四帧不等于完整时序视频塔。实际参数744,371,488与API744,371,512的24个差异仍未解释 |
+| 四模态初值 | E v11 实际64 forwards、16 packets；冻结EmbeddingGemma2的native图像/音频、文本和视频四有序帧均有原件。4×768 typed向量经四个小头形成16维状态 | encoder未端到端训练；四帧不等于完整时序视频塔。[参数/buffer对账](continuation_20261217/encoder_parameter_buffer_reconciliation_v1/)已闭合24差额：实际权重744,371,992元素减480音频clip和24文本layer_scalar buffer，精确得注册参数744,371,488；API统计实现仍未核 |
 | 实际输出 | UTF8、PNG、WAV、AVI真实字节；小模型827,123参数，16个一秒场景、8train/8eval、损坏输入条件修复 | 无预训练语言decoder/vocoder/长视频生成器；八个eval已成为研发数据。P07_18与train P14_03文字输入/目标/embedding完整重复，旧分层结果保留 |
 | 输入／输出mask分离 | [独立mask回归](continuation_20261217/independent_mask_tree_v2/regression_actual/)实际7树、532次head/emit/decode、63policy、56advance、228quality/219joint；RNG前后5056B原字同。可用视频、请求文字与旧coupled路径得到不同结果 | 旧四臂训练和当前冻结Hildreth包仍沿用原coupled树，不能把新API的回归当训练已经切换 |
 | 原A+B与根margin | 原A+B 12个gated全部HOLD；后续根margin16次applied，三个gated首轮COMMIT、后续HOLD；首轮train文字μ由0升至4356731/6263400。全部490原件已保存 | 根视图正确不覆盖所有反馈状态；仍有BP soft step，未证明完全替代BP。旧评估个别图像/音频/视频下降保留 |
 | 三根视图不等式V1 | [完整490原件](continuation_20261217/three_root_inequality_v1/)与后继诊断保留：16次repair全部拒绝，16次CE通过但B不通过，三gated维持初始，ungated四次soft提交 | 运行成功不等于生成改善。该失败没有通过放宽γ、R8、质量门或删去坏结果消除 |
 | 几何定位 | [实际诊断与保存数据分析](continuation_20261217/three_root_linear_diagnostic_v1/)：270/369负裕量在cast前已存在；24×17增广特征精确rank17。γ与2γ必要编辑范数下界分别约1.7403、2.6795，均小于R8 | 既不能据rank或下界判不可行，也不能据此判存在可行候选；完整统一F32误差界仍缺。旧方案97.48%编辑能量集中在bias，是具体方法改进线索 |
 | 持久成对Hildreth V1 | [实际完整490原件](continuation_20261217/three_root_hildreth_v1/actual/)已完成：16 repair全部在4CPU秒子窗退出，0重构、0应用；462扫、173144组、30981327 rival扫描。16 CE通过/B不通过，12 gated HOLD、4 ungated soft提交。完整75992784B原件经174块接收、CRC、SHA和XOR独立恢复 | 当前结论为预算内求解未完成，不能判F32失败或数学不可行。正推进跨独立槽批处理V2，原质量门/γ/R8不放宽；旧coupled训练仍待独立mask接入 |
+| 批槽Hildreth V2 | [完整新源与实际输入准备](continuation_20261217/three_root_hildreth_slot_batch_v2/)已推e86ae3d；每槽保原依赖顺序，独立槽合批。18文件准备成功，job `1a28e81903b-774e-8b86` 已正常启动 | 实际修复/质量/时间结果尚未到；4CPU/8wall、R8/γ/F32/CE∧B原门不变，不预填提速或成功 |
 | 有限公共历史底线求解器 | V1实际211/211核、2116独立计数表；完整原件保留。公开历史混同、不可观测别名、初值总体质量和严格整数间隙均有固定例 | 公开历史策略比当前共享NN策略类更宽；LP松弛或完整枚举的最优不能直接宣称神经权重全局最优 |
 | 终端流消元V2 | [Colab实际原件](continuation_20261217/public_history_terminal_elimination_v2/actual_colab/)已推30bdd336：237/237、2116表、10新增结构例、12域拒绝；127原始变量→54求解变量且完整恢复全部原列检验。16原件156951B，runtime已释放 | 这是固定解析转移律测试，没有执行模型。不同环境的wall不作速度提升证据；真实训练forest接入与更大问题规模仍未完成 |
 | 真实生成树公开底线 | [V3完整原件](continuation_20261217/live_public_floor_independent_masks_v3/)实际P06_02输入四可用/输出仅文字，76head/emit/decode、73路径。3375个计数策略全部枚举，文字质量均0，floor1/4下精确不可行 | 该固定生成器和有限支持上的调度无法创造文字能力。需先改生成器支持；不是所有Hepta或所有参数的不可行证明 |
