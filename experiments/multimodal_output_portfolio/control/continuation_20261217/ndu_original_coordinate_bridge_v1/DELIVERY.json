@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.research.ndu-original-coordinate-bridge.delivery.v1",
+  "state": "final_static_reviewed_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_application_base": "7ff9f589df37f749516012f453e64ed727470555",
+  "review_package": {
+    "bytes": 4351,
+    "sha256": "5c58da8288c0bbdf357a7dcdb4a8a73f5170a395437bfdd7f85effa33e642674",
+    "git_blob": "374ce5ba34fe32683d130460921743cb83310ab3"
+  },
+  "source_changes": [
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "before": {
+        "bytes": 7871,
+        "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a",
+        "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+        "lines": 223
+      },
+      "after": {
+        "bytes": 8118,
+        "sha256": "b69c0ef93a5de180d0dd3cb4ffb00255debda44e00667cff6faf4ba73be317a8",
+        "git_blob": "8bd0abef9adf60d42a0b03606479f965b0462aec",
+        "lines": 227
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "before": {
+        "bytes": 5149,
+        "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475",
+        "git_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+        "lines": 146
+      },
+      "after": {
+        "bytes": 8598,
+        "sha256": "ac8c692b78b283424494b4e17cd42410b6078c99631ea7868c69e881a834d666",
+        "git_blob": "6faa47601f833b8a93227847410c22cafb70b776",
+        "lines": 233
+      }
+    }
+  ],
+  "source_diff": {
+    "added": 94,
+    "removed": 3
+  },
+  "required_new_tests": [
+    "solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+    "solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion"
+  ],
+  "fullread_scope": {
+    "files": 12,
+    "lines": 2778,
+    "bytes": 102685
+  },
+  "artifacts": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/CONTRACT_ZH.md",
+      "bytes": 4039,
+      "sha256": "df1b90e16b17582d5206d62ba171cfbb4671b4c4df20b97a6cafdebb639d77b0",
+      "git_blob": "f419ce699ccac50ac69c7e71fa380cf8ec196654",
+      "lines": 47,
+      "readback_exact": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/SOURCE_IDENTITIES.json",
+      "bytes": 8839,
+      "sha256": "41019d12ced9dfe8bed91128b1aa864eb4fbca46176ab2d7db0ffb52a4962269",
+      "git_blob": "975b6d6ca61d11fcc28dc803f9f256417d8cf8b7",
+      "lines": 232,
+      "readback_exact": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/EXACT_DELTA.json",
+      "bytes": 7630,
+      "sha256": "60a432a9071c5dfc3fb0b0873f49053e67d89ac48331e442f8d524506b5a4b55",
+      "git_blob": "1c788f6ca290f1af903323c1477a7d4a5b1d36e5",
+      "lines": 92,
+      "readback_exact": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/PATCH.diff",
+      "bytes": 6028,
+      "sha256": "d3f557d6ce51acf46d4c21e07b0f4f30eb053adb89bde9cbf6590df65cb5b5c6",
+      "git_blob": "8d98ef4f2b57f3d1d02b64fda5866b52faeb10ae",
+      "lines": 146,
+      "readback_exact": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/GIT_OBSERVATIONS.json",
+      "bytes": 115382,
+      "sha256": "dd1f1b915c80e50c3b0e1b9cff95b139fb26efc424269bad73211c5a73f6b7b0",
+      "git_blob": "7907b2b619409b42c9ab8daf1c814e47a1ffd277",
+      "lines": 818,
+      "readback_exact": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/STATIC_TEXT_CHECKS.json",
+      "bytes": 8426,
+      "sha256": "bd8e2f9520a624efb311cae168ef7e05b57b53eadf4c26a555a78a25d9cc738d",
+      "git_blob": "85fd85dddcb14eecce28a81ed4786613fb444ae2",
+      "lines": 408,
+      "readback_exact": true
+    }
+  ],
+  "independent_review": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/INDEPENDENT_PEER_ZH.md",
+      "git_blob": "ac726e1b6996aee1c50d4954b981f66fbfc11ed7",
+      "bytes": 8356,
+      "sha256": "1af1ae4feb8d9ed25218015466c76bcbdf99b3e65d9d147fc9de92de06d3986e",
+      "lines": 102,
+      "readback_exact": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_bridge_v1/INDEPENDENT_CHECKS.json",
+      "git_blob": "ed14a04193cc1043b33558700424364fa1796b76",
+      "bytes": 40357,
+      "sha256": "f0c30765ada7ebc66d79c2b40f367f99f91e05c2ee6980b348fc2aecdfd13093",
+      "readback_exact": true
+    }
+  ],
+  "application": {
+    "only_existing_rust_files": 2,
+    "new_rust_files": 0,
+    "fresh_preimages_required": true,
+    "no_generic_whitening_api_change": true,
+    "no_permission_or_cfg_change": true,
+    "contract_may_be_separate": true,
+    "mechanical_evidence_separate_from_source_if_needed": true,
+    "unchanged_frozen_engineering_source": "645aa9e4724c38eda9284b0ce0ed22b5d16152ff",
+    "existing_engineering_event": "7ff9f589df37f749516012f453e64ed727470555",
+    "existing_gate_covers_candidate": false
+  },
+  "explicit_limits": {
+    "compiled": false,
+    "tests_executed": false,
+    "formatted": false,
+    "candidate_ast": false,
+    "numeric_experiment": false,
+    "h_called": false,
+    "tree_commit_ref_modified": false,
+    "source_authenticity_or_runtime_activation_claimed": false
+  },
+  "author_storage": "Git blobs only; no local filesystem presence claimed."
+}

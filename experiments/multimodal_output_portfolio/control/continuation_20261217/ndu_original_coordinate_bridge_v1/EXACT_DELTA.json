@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.research.ndu-original-coordinate-bridge.exact-delta.v1",
+  "source_changes": [
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "before": {
+        "bytes": 7871,
+        "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a",
+        "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+        "lines": 223
+      },
+      "after": {
+        "bytes": 8118,
+        "sha256": "b69c0ef93a5de180d0dd3cb4ffb00255debda44e00667cff6faf4ba73be317a8",
+        "git_blob": "8bd0abef9adf60d42a0b03606479f965b0462aec",
+        "lines": 227
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "before": {
+        "bytes": 5149,
+        "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475",
+        "git_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+        "lines": 146
+      },
+      "after": {
+        "bytes": 8598,
+        "sha256": "ac8c692b78b283424494b4e17cd42410b6078c99631ea7868c69e881a834d666",
+        "git_blob": "6faa47601f833b8a93227847410c22cafb70b776",
+        "lines": 233
+      }
+    }
+  ],
+  "replacements": [
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "label": "coordinate_enum_import",
+      "before": "use crate::AdmittedZConversionProfileV1;\nuse crate::ZEstimateV1;\n",
+      "after": "use crate::AdmittedZConversionProfileV1;\nuse crate::ZCoordinateConventionV1;\nuse crate::ZEstimateV1;\n"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "label": "original_coordinate_contract",
+      "before": "/// Converts only a Z estimate from the exact covariance profile bound into the\n/// admitted coefficient profile. Coordinate conversion and Q24 rounding are\n/// delegated to the separately admitted Z conversion profile.\n",
+      "after": "/// Projects an original-increment Z estimate from the exact covariance profile\n/// bound into the admitted coefficient profile. The conversion profile must also\n/// declare original-increment inputs; regression has already solved in those\n/// coordinates. Q24 rounding remains delegated to that conversion profile.\n"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "label": "reject_second_coordinate_transform",
+      "before": "        || z_conversion.specification.units_digest != profile.specification.units_digest\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if estimate.z.len()",
+      "after": "        || z_conversion.specification.units_digest != profile.specification.units_digest\n        || z_conversion.specification.source_coordinates\n            != ZCoordinateConventionV1::OriginalIncrement\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if estimate.z.len()"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "label": "existing_test_dependency_and_sample_type",
+      "before": "use codex_hepta_types::Digest32;\n\n",
+      "after": "use codex_hepta_types::Digest32;\nuse pretty_assertions::assert_eq;\n\n"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "label": "sample_type_import",
+      "before": "use crate::CovarianceConventionV1;\n",
+      "after": "use crate::ConditionalMomentSampleV1;\nuse crate::CovarianceConventionV1;\n"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "label": "numerical_entry_imports",
+      "before": "use crate::admit_z_conversion_profile;\n",
+      "after": "use crate::admit_z_conversion_profile;\nuse crate::convert_z_to_original_q24;\nuse crate::estimate_conditional_moments;\nuse crate::solve_backward_regression;\n"
+    }
+  ],
+  "append": {
+    "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+    "text": "\nfn solved_original_estimate(\n    convention: CovarianceConventionV1,\n) -> (crate::AdmittedCovarianceProfileV1, ZEstimateV1) {\n    let mut spec = covariance().specification;\n    spec.convention = convention;\n    let covariance = admit_covariance_profile(spec).expect(\"covariance convention\");\n    let mut samples = Vec::new();\n    for a in [-1.0, 1.0] {\n        for b in [-1.0, 1.0] {\n            for c in [-1.0, 1.0] {\n                let x = a + b;\n                let y = a + c;\n                samples.push(ConditionalMomentSampleV1 {\n                    conditioning_digest: digest(\"pre-boundary-stratum\"),\n                    duration_micros: 250_000,\n                    increment: vec![x + 10.0, y + 20.0],\n                    utility: vec![3.0 * x - y + 7.0],\n                });\n            }\n        }\n    }\n    let moments = estimate_conditional_moments(&samples, digest(\"training-fold\"), &covariance)\n        .expect(\"conditional moments\");\n    let estimate = solve_backward_regression(&moments, &covariance).expect(\"regression\");\n    (covariance, estimate)\n}\n\n#[test]\nfn solved_regression_projects_original_coordinates_for_increment_and_rate_profiles() {\n    for convention in [\n        CovarianceConventionV1::Increment,\n        CovarianceConventionV1::RatePerSecond,\n    ] {\n        let (covariance, estimate) = solved_original_estimate(convention);\n        let conversion = conversion();\n        let admitted = admit_ndu_coefficient_profile(\n            specification(&covariance, &conversion),\n            &covariance,\n            &conversion,\n        )\n        .expect(\"profile\");\n        let projected =\n            project_z_estimate_to_coefficient_q24(&estimate, &admitted, &conversion, 5_000)\n                .expect(\"original-coordinate projection\");\n\n        assert_eq!(projected.q24_raw, vec![vec![3 * (1 << 24), -(1 << 24)]]);\n        assert_eq!(projected.source_evidence_digest, estimate.evidence_digest);\n        assert_eq!(projected.authority, AuthorityPosture::DENY_ALL);\n    }\n}\n\n#[test]\nfn solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion() {\n    let (covariance, estimate) = solved_original_estimate(CovarianceConventionV1::Increment);\n    let whitened = admit_z_conversion_profile(NduZConversionProfileV1 {\n        units_digest: digest(\"driver-units\"),\n        driver_dimension: 2,\n        utility_dimension: 1,\n        source_coordinates: ZCoordinateConventionV1::WhitenedIncrement,\n        whitening_lower: vec![vec![2.0, 0.0], vec![1.0, 3.0]],\n        maximum_absolute_z: 100.0,\n    })\n    .expect(\"whitened conversion\");\n    let admitted = admit_ndu_coefficient_profile(\n        specification(&covariance, &whitened),\n        &covariance,\n        &whitened,\n    )\n    .expect(\"generic coefficient profile\");\n\n    assert_eq!(\n        project_z_estimate_to_coefficient_q24(&estimate, &admitted, &whitened, 5_000),\n        Err(NduCoefficientProfileError::ProfileMismatch)\n    );\n\n    let converted =\n        convert_z_to_original_q24(&[vec![5.0, -3.0]], digest(\"whitened-head\"), &whitened)\n            .expect(\"independently whitened coefficients\");\n    assert_eq!(converted.q24_raw(), &[vec![3 * (1 << 24), -(1 << 24)]]);\n    assert_eq!(converted.authority(), AuthorityPosture::DENY_ALL);\n}\n"
+  },
+  "patch_stats": [
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "added": 7,
+      "removed": 3
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "added": 87,
+      "removed": 0
+    }
+  ],
+  "source_added": 94,
+  "source_removed": 3,
+  "policy": "Pure UTF-8 replacements and append; no parser/compiler/runtime."
+}

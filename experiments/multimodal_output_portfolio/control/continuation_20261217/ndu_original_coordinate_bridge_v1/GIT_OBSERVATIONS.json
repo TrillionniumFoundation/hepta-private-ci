@@ -1,0 +1,818 @@
+{
+  "schema": "hepta.research.ndu-original-coordinate-bridge.git-observations.v1",
+  "fresh_application_ref": "7ff9f589df37f749516012f453e64ed727470555",
+  "fresh_application_file_responses": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "use std::error::Error as StdError;\nuse std::fmt;\n\nuse codex_hepta_types::AuthorityPosture;\nuse codex_hepta_types::Digest32;\n\nuse crate::AdmittedCovarianceProfileV1;\nuse crate::AdmittedZConversionProfileV1;\nuse crate::ZEstimateV1;\nuse crate::convert_z_to_original_q24;\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct NduCoefficientProfileV1 {\n    pub artifact_manifest_digest: Digest32,\n    pub normalization_digest: Digest32,\n    pub runtime_tuple_digest: Digest32,\n    pub covariance_profile_digest: Digest32,\n    pub z_conversion_profile_digest: Digest32,\n    pub units_digest: Digest32,\n    pub driver_dimension: usize,\n    pub utility_dimension: usize,\n    pub expires_unix_ms: u64,\n}\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct AdmittedNduCoefficientProfileV1 {\n    specification: NduCoefficientProfileV1,\n    digest: Digest32,\n}\n\nimpl AdmittedNduCoefficientProfileV1 {\n    #[must_use]\n    pub const fn digest(&self) -> Digest32 {\n        self.digest\n    }\n\n    #[must_use]\n    pub const fn artifact_manifest_digest(&self) -> Digest32 {\n        self.specification.artifact_manifest_digest\n    }\n\n    #[must_use]\n    pub const fn normalization_digest(&self) -> Digest32 {\n        self.specification.normalization_digest\n    }\n\n    #[must_use]\n    pub const fn runtime_tuple_digest(&self) -> Digest32 {\n        self.specification.runtime_tuple_digest\n    }\n\n    #[must_use]\n    pub const fn covariance_profile_digest(&self) -> Digest32 {\n        self.specification.covariance_profile_digest\n    }\n\n    #[must_use]\n    pub const fn z_conversion_profile_digest(&self) -> Digest32 {\n        self.specification.z_conversion_profile_digest\n    }\n\n    #[must_use]\n    pub const fn units_digest(&self) -> Digest32 {\n        self.specification.units_digest\n    }\n\n    #[must_use]\n    pub const fn driver_dimension(&self) -> usize {\n        self.specification.driver_dimension\n    }\n\n    #[must_use]\n    pub const fn utility_dimension(&self) -> usize {\n        self.specification.utility_dimension\n    }\n\n    #[must_use]\n    pub const fn expires_unix_ms(&self) -> u64 {\n        self.specification.expires_unix_ms\n    }\n}\n\n#[derive(Clone, Debug, PartialEq)]\npub struct NduCoefficientProjectionV1 {\n    pub q24_raw: Vec<Vec<i64>>,\n    pub source_evidence_digest: Digest32,\n    pub coefficient_profile_digest: Digest32,\n    pub conversion_receipt_digest: Digest32,\n    pub output_digest: Digest32,\n    pub authority: AuthorityPosture,\n}\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum NduCoefficientProfileError {\n    MissingDigest,\n    ProfileMismatch,\n    Dimension,\n    Expiry,\n    Authority,\n}\n\nimpl fmt::Display for NduCoefficientProfileError {\n    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {\n        write!(formatter, \"{self:?}\")\n    }\n}\n\nimpl StdError for NduCoefficientProfileError {}\n\n/// Admits the semantic/numeric coefficient profile only. The artifact manifest\n/// digest is verified against learning.artifacts by the product consumer; this\n/// crate cannot self-authenticate artifact provenance or select an artifact.\npub fn admit_ndu_coefficient_profile(\n    specification: NduCoefficientProfileV1,\n    covariance: &AdmittedCovarianceProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,\n) -> Result<AdmittedNduCoefficientProfileV1, NduCoefficientProfileError> {\n    let digests = [\n        specification.artifact_manifest_digest,\n        specification.normalization_digest,\n        specification.runtime_tuple_digest,\n        specification.covariance_profile_digest,\n        specification.z_conversion_profile_digest,\n        specification.units_digest,\n    ];\n    if digests.iter().any(|digest| digest.is_zero()) {\n        return Err(NduCoefficientProfileError::MissingDigest);\n    }\n    if specification.covariance_profile_digest != covariance.digest\n        || specification.z_conversion_profile_digest != z_conversion.digest\n        || specification.units_digest != covariance.specification.units_digest\n        || specification.units_digest != z_conversion.specification.units_digest\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if specification.driver_dimension != covariance.specification.driver_dimension\n        || specification.utility_dimension != covariance.specification.utility_dimension\n        || specification.driver_dimension != z_conversion.specification.driver_dimension\n        || specification.utility_dimension != z_conversion.specification.utility_dimension\n    {\n        return Err(NduCoefficientProfileError::Dimension);\n    }\n    if specification.expires_unix_ms == 0 {\n        return Err(NduCoefficientProfileError::Expiry);\n    }\n\n    let mut bytes = b\"hepta.ndu.coefficient-profile.v2\\0\".to_vec();\n    for digest in digests {\n        bytes.extend_from_slice(digest.as_array());\n    }\n    bytes.extend_from_slice(&(specification.driver_dimension as u64).to_be_bytes());\n    bytes.extend_from_slice(&(specification.utility_dimension as u64).to_be_bytes());\n    bytes.extend_from_slice(&specification.expires_unix_ms.to_be_bytes());\n    Ok(AdmittedNduCoefficientProfileV1 {\n        specification,\n        digest: Digest32::of_bytes(&bytes),\n    })\n}\n\n/// Converts only a Z estimate from the exact covariance profile bound into the\n/// admitted coefficient profile. Coordinate conversion and Q24 rounding are\n/// delegated to the separately admitted Z conversion profile.\npub fn project_z_estimate_to_coefficient_q24(\n    estimate: &ZEstimateV1,\n    profile: &AdmittedNduCoefficientProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,\n    now_unix_ms: u64,\n) -> Result<NduCoefficientProjectionV1, NduCoefficientProfileError> {\n    if now_unix_ms >= profile.specification.expires_unix_ms {\n        return Err(NduCoefficientProfileError::Expiry);\n    }\n    if estimate.authority.grants_any() {\n        return Err(NduCoefficientProfileError::Authority);\n    }\n    if estimate.evidence_digest.is_zero() {\n        return Err(NduCoefficientProfileError::MissingDigest);\n    }\n    if estimate.covariance_profile_digest != profile.specification.covariance_profile_digest\n        || z_conversion.digest != profile.specification.z_conversion_profile_digest\n        || z_conversion.specification.units_digest != profile.specification.units_digest\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if estimate.z.len() != profile.specification.utility_dimension\n        || estimate\n            .z\n            .iter()\n            .any(|row| row.len() != profile.specification.driver_dimension)\n    {\n        return Err(NduCoefficientProfileError::Dimension);\n    }\n\n    let conversion = convert_z_to_original_q24(&estimate.z, estimate.evidence_digest, z_conversion)\n        .map_err(|_| NduCoefficientProfileError::ProfileMismatch)?;\n    if conversion.authority.grants_any()\n        || conversion.profile_digest != profile.specification.z_conversion_profile_digest\n    {\n        return Err(NduCoefficientProfileError::Authority);\n    }\n\n    let mut bytes = b\"hepta.ndu.coefficient-q24-projection.v1\\0\".to_vec();\n    bytes.extend_from_slice(profile.digest.as_array());\n    bytes.extend_from_slice(estimate.covariance_profile_digest.as_array());\n    bytes.extend_from_slice(estimate.evidence_digest.as_array());\n    bytes.extend_from_slice(conversion.receipt_digest.as_array());\n    for raw in conversion.q24_raw.iter().flatten() {\n        bytes.extend_from_slice(&raw.to_be_bytes());\n    }\n    let output_digest = Digest32::of_bytes(&bytes);\n\n    Ok(NduCoefficientProjectionV1 {\n        q24_raw: conversion.q24_raw,\n        source_evidence_digest: estimate.evidence_digest,\n        coefficient_profile_digest: profile.digest,\n        conversion_receipt_digest: conversion.receipt_digest,\n        output_digest,\n        authority: AuthorityPosture::DENY_ALL,\n    })\n}\n\n#[cfg(test)]\n#[path = \"coefficient_profile_tests.rs\"]\nmod tests;\n",
+          "encoding": "utf-8",
+          "sha": "6643f52aee0c689142323d967f976b76395c7c8b",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ff9f589df37f749516012f453e64ed727470555/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+          "display_title": "coefficient_profile.rs"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "use codex_hepta_types::AuthorityPosture;\nuse codex_hepta_types::Digest32;\n\nuse super::NduCoefficientProfileError;\nuse super::NduCoefficientProfileV1;\nuse super::admit_ndu_coefficient_profile;\nuse super::project_z_estimate_to_coefficient_q24;\nuse crate::CovarianceConventionV1;\nuse crate::NduCovarianceProfileV1;\nuse crate::NduZConversionProfileV1;\nuse crate::ZCoordinateConventionV1;\nuse crate::ZEstimateV1;\nuse crate::admit_covariance_profile;\nuse crate::admit_z_conversion_profile;\n\nfn digest(value: &str) -> Digest32 {\n    Digest32::of_bytes(value.as_bytes())\n}\n\nfn covariance() -> crate::AdmittedCovarianceProfileV1 {\n    admit_covariance_profile(NduCovarianceProfileV1 {\n        units_digest: digest(\"driver-units\"),\n        driver_dimension: 2,\n        utility_dimension: 1,\n        convention: CovarianceConventionV1::Increment,\n        minimum_increment_eigenvalue: 1e-8,\n        maximum_condition: 1e6,\n        maximum_absolute_sample: 1e6,\n        maximum_absolute_z: 100.0,\n        maximum_relative_residual: 1e-10,\n    })\n    .expect(\"covariance\")\n}\n\nfn conversion() -> crate::AdmittedZConversionProfileV1 {\n    admit_z_conversion_profile(NduZConversionProfileV1 {\n        units_digest: digest(\"driver-units\"),\n        driver_dimension: 2,\n        utility_dimension: 1,\n        source_coordinates: ZCoordinateConventionV1::OriginalIncrement,\n        whitening_lower: Vec::new(),\n        maximum_absolute_z: 100.0,\n    })\n    .expect(\"conversion\")\n}\n\nfn specification(\n    covariance: &crate::AdmittedCovarianceProfileV1,\n    conversion: &crate::AdmittedZConversionProfileV1,\n) -> NduCoefficientProfileV1 {\n    NduCoefficientProfileV1 {\n        artifact_manifest_digest: digest(\"artifact-manifest\"),\n        normalization_digest: digest(\"normalization\"),\n        runtime_tuple_digest: digest(\"runtime\"),\n        covariance_profile_digest: covariance.digest(),\n        z_conversion_profile_digest: conversion.digest(),\n        units_digest: digest(\"driver-units\"),\n        driver_dimension: 2,\n        utility_dimension: 1,\n        expires_unix_ms: 10_000,\n    }\n}\n\n#[test]\nfn coefficient_profile_binds_covariance_conversion_units_and_dimensions() {\n    let covariance = covariance();\n    let conversion = conversion();\n    let admitted = admit_ndu_coefficient_profile(\n        specification(&covariance, &conversion),\n        &covariance,\n        &conversion,\n    )\n    .expect(\"profile\");\n\n    assert_eq!(admitted.covariance_profile_digest(), covariance.digest());\n    assert_eq!(admitted.z_conversion_profile_digest(), conversion.digest());\n    assert_eq!(admitted.units_digest(), digest(\"driver-units\"));\n\n    let mut wrong = specification(&covariance, &conversion);\n    wrong.z_conversion_profile_digest = digest(\"wrong-conversion\");\n    assert_eq!(\n        admit_ndu_coefficient_profile(wrong, &covariance, &conversion).expect_err(\"profile drift\"),\n        NduCoefficientProfileError::ProfileMismatch\n    );\n}\n\n#[test]\nfn q24_projection_requires_exact_covariance_provenance() {\n    let covariance = covariance();\n    let conversion = conversion();\n    let admitted = admit_ndu_coefficient_profile(\n        specification(&covariance, &conversion),\n        &covariance,\n        &conversion,\n    )\n    .expect(\"profile\");\n    let estimate = ZEstimateV1 {\n        z: vec![vec![3.0, -1.0]],\n        covariance_profile_digest: covariance.digest(),\n        condition_estimate: 1.0,\n        increment_eigenvalue_lower_estimate: 1.0,\n        maximum_relative_residual: 0.0,\n        evidence_digest: digest(\"z-estimate\"),\n        authority: AuthorityPosture::DENY_ALL,\n    };\n    let projected = project_z_estimate_to_coefficient_q24(&estimate, &admitted, &conversion, 5_000)\n        .expect(\"projection\");\n\n    assert_eq!(projected.q24_raw, vec![vec![3 * (1 << 24), -(1 << 24)]]);\n    assert_eq!(projected.coefficient_profile_digest, admitted.digest());\n    assert!(!projected.output_digest.is_zero());\n    assert!(!projected.authority.grants_any());\n\n    let wrong = ZEstimateV1 {\n        covariance_profile_digest: digest(\"other-covariance\"),\n        ..estimate\n    };\n    assert_eq!(\n        project_z_estimate_to_coefficient_q24(&wrong, &admitted, &conversion, 5_000)\n            .expect_err(\"wrong covariance\"),\n        NduCoefficientProfileError::ProfileMismatch\n    );\n}\n\n#[test]\nfn expired_coefficient_profile_rejects_projection() {\n    let covariance = covariance();\n    let conversion = conversion();\n    let mut spec = specification(&covariance, &conversion);\n    spec.expires_unix_ms = 5_000;\n    let admitted = admit_ndu_coefficient_profile(spec, &covariance, &conversion).expect(\"profile\");\n    let estimate = ZEstimateV1 {\n        z: vec![vec![0.0, 0.0]],\n        covariance_profile_digest: covariance.digest(),\n        condition_estimate: 1.0,\n        increment_eigenvalue_lower_estimate: 1.0,\n        maximum_relative_residual: 0.0,\n        evidence_digest: digest(\"z-estimate\"),\n        authority: AuthorityPosture::DENY_ALL,\n    };\n    assert_eq!(\n        project_z_estimate_to_coefficient_q24(&estimate, &admitted, &conversion, 5_000)\n            .expect_err(\"expiry\"),\n        NduCoefficientProfileError::Expiry\n    );\n}\n",
+          "encoding": "utf-8",
+          "sha": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ff9f589df37f749516012f453e64ed727470555/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+          "display_title": "coefficient_profile_tests.rs"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "use codex_hepta_types::AuthorityPosture;\nuse codex_hepta_types::Digest32;\n\nuse crate::AdmittedCovarianceProfileV1;\nuse crate::ConditionalMomentsV1;\nuse crate::CovarianceConventionV1;\nuse crate::CovarianceError;\nuse crate::conditional_moments::duration_seconds;\n\n#[derive(Clone, Debug, PartialEq)]\npub struct ZEstimateV1 {\n    /// Utility x driver sensitivity in the original increment coordinates.\n    pub z: Vec<Vec<f64>>,\n    /// Exact admitted covariance profile used to derive this estimate.\n    pub covariance_profile_digest: Digest32,\n    /// Conservative matrix 1-norm diagnostic, not a statistical certificate.\n    pub condition_estimate: f64,\n    pub increment_eigenvalue_lower_estimate: f64,\n    pub maximum_relative_residual: f64,\n    pub evidence_digest: Digest32,\n    pub authority: AuthorityPosture,\n}\n\n/// Solves centered Z Sigma = B with a scaled Cholesky factorization.\n/// Rate profiles solve Z Q = B / dt. No inverse matrix, regularization,\n/// clipping, pseudoinverse, artifact selection or production activation occurs.\npub fn solve_backward_regression(\n    moments: &ConditionalMomentsV1,\n    profile: &AdmittedCovarianceProfileV1,\n) -> Result<ZEstimateV1, CovarianceError> {\n    let spec = &profile.specification;\n    let d = spec.driver_dimension;\n    let u = spec.utility_dimension;\n    if moments.profile_digest != profile.digest {\n        return Err(CovarianceError::ProfileMismatch);\n    }\n    if moments.conditioning_digest.is_zero() || moments.source_digest.is_zero() {\n        return Err(CovarianceError::MissingDigest);\n    }\n    let dt = duration_seconds(moments.duration_micros)?;\n    let covariance_time = match spec.convention {\n        CovarianceConventionV1::Increment => 1.0,\n        CovarianceConventionV1::RatePerSecond => dt,\n    };\n    if !(2..=512).contains(&moments.sample_count) {\n        return Err(CovarianceError::SampleCount);\n    }\n    if moments.mean_increment.len() != d\n        || moments.mean_utility.len() != u\n        || moments.covariance.len() != d\n        || moments.cross_moment.len() != u\n        || moments\n            .covariance\n            .iter()\n            .chain(&moments.cross_moment)\n            .any(|row| row.len() != d)\n    {\n        return Err(CovarianceError::Dimension);\n    }\n    let moment_bound = 4.0 * spec.maximum_absolute_sample.powi(2);\n    for (values, bound) in [\n        (&moments.mean_increment, spec.maximum_absolute_sample),\n        (&moments.mean_utility, spec.maximum_absolute_sample),\n    ] {\n        for value in values {\n            validate_value(*value, bound)?;\n        }\n    }\n    for row in &moments.covariance {\n        for value in row {\n            validate_value(*value, moment_bound / covariance_time)?;\n        }\n    }\n    for row in &moments.cross_moment {\n        for value in row {\n            validate_value(*value, moment_bound)?;\n        }\n    }\n    let scale = (0..d).map(|i| moments.covariance[i][i]).fold(0.0, f64::max);\n    if scale <= 0.0 {\n        return Err(CovarianceError::NotPositiveDefinite);\n    }\n    let mut matrix = vec![vec![0.0; d]; d];\n    for (i, row) in matrix.iter_mut().enumerate() {\n        for (j, value) in row.iter_mut().enumerate() {\n            let left = moments.covariance[i][j] / scale;\n            let right = moments.covariance[j][i] / scale;\n            if (left - right).abs() > 1e-12 {\n                return Err(CovarianceError::AsymmetricCovariance);\n            }\n            *value = (left + right) / 2.0;\n        }\n    }\n    let mut factor = vec![vec![0.0; d]; d];\n    for i in 0..d {\n        for j in 0..=i {\n            let inner: f64 = (0..j).map(|k| factor[i][k] * factor[j][k]).sum();\n            let remainder = matrix[i][j] - inner;\n            if !remainder.is_finite() {\n                return Err(CovarianceError::Arithmetic);\n            }\n            factor[i][j] = if i == j {\n                if remainder <= 0.0 {\n                    return Err(CovarianceError::NotPositiveDefinite);\n                }\n                remainder.sqrt()\n            } else {\n                remainder / factor[j][j]\n            };\n        }\n    }\n    let matrix_norm = matrix\n        .iter()\n        .map(|row| row.iter().map(|v| v.abs()).sum())\n        .fold(0.0, f64::max);\n    let mut inverse_norm: f64 = 0.0;\n    // Column solves estimate the inverse 1-norm without forming an inverse.\n    for column in 0..d {\n        let mut unit = vec![0.0; d];\n        unit[column] = 1.0;\n        let solution = factor_solve(&factor, unit)?;\n        inverse_norm = inverse_norm.max(solution.iter().map(|v| v.abs()).sum());\n    }\n    let condition_estimate = matrix_norm * inverse_norm;\n    let eigenvalue_floor = scale * covariance_time / inverse_norm;\n    if !condition_estimate.is_finite() || !eigenvalue_floor.is_finite() {\n        return Err(CovarianceError::Arithmetic);\n    }\n    if condition_estimate > spec.maximum_condition {\n        return Err(CovarianceError::IllConditioned);\n    }\n    if eigenvalue_floor < spec.minimum_increment_eigenvalue {\n        return Err(CovarianceError::EigenvalueFloor);\n    }\n    let mut z = Vec::with_capacity(u);\n    let mut maximum_relative_residual: f64 = 0.0;\n    for cross in &moments.cross_moment {\n        let rhs: Vec<f64> = cross\n            .iter()\n            .map(|value| value / covariance_time / scale)\n            .collect();\n        let solution = factor_solve(&factor, rhs.clone())?;\n        if solution\n            .iter()\n            .any(|value| value.abs() > spec.maximum_absolute_z)\n        {\n            return Err(CovarianceError::CoefficientBound);\n        }\n        let mut residual: f64 = 0.0;\n        for (j, expected) in rhs.iter().enumerate() {\n            let prediction: f64 = solution\n                .iter()\n                .enumerate()\n                .map(|(i, value)| value * (moments.covariance[i][j] / scale))\n                .sum();\n            residual = residual.max((prediction - expected).abs());\n        }\n        let z_norm = solution.iter().map(|value| value.abs()).fold(0.0, f64::max);\n        let b_norm = rhs.iter().map(|value| value.abs()).fold(0.0, f64::max);\n        let denominator = z_norm * matrix_norm + b_norm;\n        let relative = if denominator == 0.0 {\n            0.0\n        } else {\n            residual / denominator\n        };\n        if !relative.is_finite() {\n            return Err(CovarianceError::Arithmetic);\n        }\n        maximum_relative_residual = maximum_relative_residual.max(relative);\n        z.push(solution);\n    }\n    if maximum_relative_residual > spec.maximum_relative_residual {\n        return Err(CovarianceError::Residual);\n    }\n    let mut bytes = b\"hepta.ndu.backward-regression.native-f64.shadow.v1\".to_vec();\n    for digest in [\n        profile.digest,\n        moments.conditioning_digest,\n        moments.source_digest,\n    ] {\n        bytes.extend_from_slice(digest.as_array());\n    }\n    bytes.extend_from_slice(&moments.duration_micros.to_be_bytes());\n    bytes.extend_from_slice(&(moments.sample_count as u64).to_be_bytes());\n    for value in moments\n        .mean_increment\n        .iter()\n        .chain(&moments.mean_utility)\n        .chain(moments.covariance.iter().flatten())\n        .chain(moments.cross_moment.iter().flatten())\n        .chain(z.iter().flatten())\n        .chain(\n            [\n                condition_estimate,\n                eigenvalue_floor,\n                maximum_relative_residual,\n            ]\n            .iter(),\n        )\n    {\n        bytes.extend_from_slice(&value.to_bits().to_be_bytes());\n    }\n    Ok(ZEstimateV1 {\n        z,\n        covariance_profile_digest: profile.digest,\n        condition_estimate,\n        increment_eigenvalue_lower_estimate: eigenvalue_floor,\n        maximum_relative_residual,\n        evidence_digest: Digest32::of_bytes(&bytes),\n        authority: AuthorityPosture::DENY_ALL,\n    })\n}\n\nfn validate_value(value: f64, bound: f64) -> Result<(), CovarianceError> {\n    if !value.is_finite() {\n        return Err(CovarianceError::NonFinite);\n    }\n    if value.abs() > bound {\n        return Err(CovarianceError::SampleBound);\n    }\n    Ok(())\n}\n\nfn factor_solve(factor: &[Vec<f64>], mut rhs: Vec<f64>) -> Result<Vec<f64>, CovarianceError> {\n    for i in 0..rhs.len() {\n        let inner: f64 = (0..i).map(|j| factor[i][j] * rhs[j]).sum();\n        rhs[i] = (rhs[i] - inner) / factor[i][i];\n    }\n    for i in (0..rhs.len()).rev() {\n        let inner: f64 = (i + 1..rhs.len()).map(|j| factor[j][i] * rhs[j]).sum();\n        rhs[i] = (rhs[i] - inner) / factor[i][i];\n    }\n    if rhs.iter().any(|value| !value.is_finite()) {\n        return Err(CovarianceError::Arithmetic);\n    }\n    Ok(rhs)\n}\n\n#[cfg(test)]\n#[path = \"covariance_tests.rs\"]\nmod tests;\n",
+          "encoding": "utf-8",
+          "sha": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ff9f589df37f749516012f453e64ed727470555/codex-rs/hepta-ndu/src/covariance.rs",
+          "display_title": "covariance.rs"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "# Rust/codex-rs\n\nIn the codex-rs folder where the rust code lives:\n\n- Crate names are prefixed with `codex-`. For example, the `core` folder's crate is named `codex-core`\n- When using format! and you can inline variables into {}, always do that.\n- Install any commands the repo relies on (for example `just`, `rg`, or `cargo-insta`) if they aren't already available before running instructions here.\n- Never add or modify any code related to `CODEX_SANDBOX_NETWORK_DISABLED_ENV_VAR` or `CODEX_SANDBOX_ENV_VAR`.\n  - You operate in a sandbox where `CODEX_SANDBOX_NETWORK_DISABLED=1` will be set whenever you use the `shell` tool. Any existing code that uses `CODEX_SANDBOX_NETWORK_DISABLED_ENV_VAR` was authored with this fact in mind. It is often used to early exit out of tests that the author knew you would not be able to run given your sandbox limitations.\n  - Similarly, when you spawn a process using Seatbelt (`/usr/bin/sandbox-exec`), `CODEX_SANDBOX=seatbelt` will be set on the child process. Integration tests that want to run Seatbelt themselves cannot be run under Seatbelt, so checks for `CODEX_SANDBOX=seatbelt` are also often used to early exit out of tests, as appropriate.\n- Always collapse if statements per https://rust-lang.github.io/rust-clippy/master/index.html#collapsible_if\n- Always inline format! args when possible per https://rust-lang.github.io/rust-clippy/master/index.html#uninlined_format_args\n- Use method references over closures when possible per https://rust-lang.github.io/rust-clippy/master/index.html#redundant_closure_for_method_calls\n- Avoid bool or ambiguous `Option` parameters that force callers to write hard-to-read code such as `foo(false)` or `bar(None)`. Prefer enums, named methods, newtypes, or other idiomatic Rust API shapes when they keep the callsite self-documenting.\n- When you cannot make that API change and still need a small positional-literal callsite in Rust, follow the `argument_comment_lint` convention:\n  - Use an exact `/*param_name*/` comment before opaque literal arguments such as `None`, booleans, and numeric literals when passing them by position.\n  - A method's sole non-self argument is exempt when the method and parameter names match, such as `.enabled(false)` for `fn enabled(&self, enabled: bool)`.\n  - Do not add these comments for string or char literals unless the comment adds real clarity; those literals are intentionally exempt from the lint.\n  - The parameter name in the comment must exactly match the callee signature.\n  - You can run `just argument-comment-lint` to run the lint check locally. This is powered by Bazel, so running it the first time can be slow if Bazel is not warmed up, though incremental invocations should take <15s. Most of the time, it is best to update the PR and let CI take responsibility for checking this (or run it asynchronously in the background after submitting the PR). Note CI checks all three platforms, which the local run does not.\n- When possible, make `match` statements exhaustive and avoid wildcard arms.\n- Newly added traits should include doc comments that explain their role and how implementations are expected to use them.\n- Discourage both `#[async_trait]` and `#[allow(async_fn_in_trait)]` in Rust traits.\n  - Prefer native RPITIT trait methods with explicit `Send` bounds on the returned future, as in `3c7f013f9735` / `#16630`.\n  - Preferred trait shape:\n    `fn foo(&self, ...) -> impl std::future::Future<Output = T> + Send;`\n  - Implementations may still use `async fn foo(&self, ...) -> T` when they satisfy that contract.\n  - Do not use `#[allow(async_fn_in_trait)]` as a shortcut around spelling the future contract explicitly.\n- When writing tests, prefer comparing the equality of entire objects over fields one by one.\n- Do not add tests for values that are statically defined.\n- Do not add negative tests for logic that was removed.\n- Do not add general product or user-facing documentation to the `docs/` folder. The official Codex documentation lives elsewhere. The exception is app-server API documentation, which is covered by the app-server guidance below.\n- Prefer private modules and explicitly exported public crate API.\n- If you change `ConfigToml` or nested config types, run `just write-config-schema` to update `codex-rs/core/config.schema.json`.\n- When working with MCP tool calls, prefer using `codex-rs/codex-mcp/src/mcp_connection_manager.rs` to handle mutation of tools and tool calls. Aim to minimize the footprint of changes and leverage existing abstractions rather than plumbing code through multiple levels of function calls.\n- Do not call `reset_client_session` unnecessarily; let the incremental check logic decide whether to reuse the previous request.\n- If you change Rust dependencies (`Cargo.toml` or `Cargo.lock`), run `just bazel-lock-update` from the\n  repo root to refresh `MODULE.bazel.lock`, and include that lockfile update in the same change. CI\n  verifies lockfile drift.\n- Bazel does not automatically make source-tree files available to compile-time Rust file access. If\n  you add `include_str!`, `include_bytes!`, `sqlx::migrate!`, or similar build-time file or\n  directory reads, update the crate's `BUILD.bazel` (`compile_data`, `build_script_data`, or test\n  data) or Bazel may fail even when Cargo passes.\n- Do not create small helper methods that are referenced only once.\n- For tracing async work, instrument the function or method definition with\n  `#[tracing::instrument(...)]` instead of attaching spans to futures with\n  `.instrument(...)` at call sites. Before adding instrumentation, check whether the callee—or\n  the implementation method it immediately delegates to—is already instrumented.\n- Avoid large modules:\n  - Prefer adding new modules instead of growing existing ones.\n  - Target Rust modules under 500 LoC, excluding tests.\n  - If a file exceeds roughly 800 LoC, add new functionality in a new module instead of extending\n    the existing file unless there is a strong documented reason not to.\n  - This rule applies especially to high-touch files that already attract unrelated changes, such\n    as `codex-rs/tui/src/app.rs`, `codex-rs/tui/src/bottom_pane/chat_composer.rs`,\n    `codex-rs/tui/src/bottom_pane/footer.rs`, `codex-rs/tui/src/chatwidget.rs`,\n    `codex-rs/tui/src/bottom_pane/mod.rs`, and similarly central orchestration modules.\n  - When extracting code from a large module, move the related tests and module/type docs toward\n    the new implementation so the invariants stay close to the code that owns them.\n  - Avoid adding new standalone methods to `codex-rs/tui/src/chatwidget.rs` unless the change is\n    trivial; prefer new modules/files and keep `chatwidget.rs` focused on orchestration.\n- When running Rust commands (e.g. `just fix` or `just test`) be patient with the command and never try to kill them using the PID. Rust lock can make the execution slow, this is expected.\n\nRun `just fmt` (in the `codex-rs` directory) automatically after you have finished making code changes anywhere in this repository; do not ask for approval to run it. Additionally, run the tests:\n\n1. Do not run `cargo test` directly. Use `just test` so test execution follows the repo defaults.\n2. Run the test for the specific project that was changed. For example, if changes were made in `codex-rs/tui`, run `just test -p codex-tui`.\n3. Once those pass, if any changes were made in common, core, or protocol, run the complete test suite with `just test`. Avoid `--all-features` for routine local runs because it expands the build matrix and can significantly increase `target/` disk usage; use it only when you specifically need full feature coverage. project-specific or individual tests can be run without asking the user, but do ask the user before running the complete test suite.\n\nBefore finalizing a large change to `codex-rs`, run `just fix -p <project>` (in `codex-rs` directory) to fix any linter issues in the code. Prefer scoping with `-p` to avoid slow workspace‑wide Clippy builds; only run `just fix` without `-p` if you changed shared crates. Do not re-run tests after running `fix` or `fmt`.\n\n## The `codex-core` crate\n\nOver time, the `codex-core` crate (defined in `codex-rs/core/`) has become bloated because it is the largest crate, so it is often easier to add something new to `codex-core` rather than refactor out the library code you need so your new code neither takes a dependency on, nor contributes to the size of, `codex-core`.\n\nTo that end: **resist adding code to codex-core**!\n\nParticularly when introducing a new concept/feature/API, before adding to `codex-core`, consider whether:\n\n- There is an existing crate other than `codex-core` that is an appropriate place for your new code to live.\n- It is time to introduce a new crate to the Cargo workspace for your new functionality. Refactor existing code as necessary to make this happen.\n\nLikewise, when reviewing code, do not hesitate to push back on PRs that would unnecessarily add code to `codex-core`.\n\n## Code Review Rules\n\n### Crate API surface\n\nKeep crate API surfaces as small as possible. Avoid proliferating test-only helpers.\n\n### Model visible context\n\nCodex maintains a context (history of messages) that is sent to the model in inference requests.\n\n1. No history rewrite - the context must be built up incrementally.\n2. Avoid frequent changes to context that cause cache misses.\n3. No unbounded items - everything injected in the model context must have a bounded size and a hard cap.\n4. No items larger than 10K tokens.\n5. Highlight new individual items that can cross >1k tokens as P0. These need an additional manual review.\n6. All injected fragments must be defined as structs in `core/context` and implement ContextualUserFragment trait\n\n### Breaking changes\n\nSearch for breaking changes in external integration surfaces:\n\n- app-server APIs\n- raw response item events (`rawResponseItem/*`), even while experimental\n- CLI parameters\n- configuration loading\n- resuming sessions from existing rollouts\n\n### Test authoring guidance\n\nFor agent changes prefer integration tests over unit tests. Integration tests are under `core/suite` and use `test_codex` to set up a test instance of codex.\n\nFeatures that change the agent logic MUST add an integration test:\n\n- Provide a list of major logic changes and user-facing behaviors that need to be tested.\n\nIf unit tests are needed, put them in a dedicated test file (\\*\\_tests.rs).\nAvoid test-only functions in the main implementation.\n\nCheck whether there are existing helpers to make tests more streamlined and readable.\n\n### Change size guidance (800 lines)\n\nUnless the change is mechanical the total number of changed lines should not exceed 800 lines.\nFor complex logic changes the size should be under 500 lines.\n\nIf the change is larger, explore whether it can be split into reviewable stages and identify the smallest coherent stage to land first.\nBase the staging suggestion on the actual diff, dependencies, and affected call sites.\n\n## TUI style conventions\n\nSee `codex-rs/tui/styles.md`.\n\n## TUI code conventions\n\n- Use concise styling helpers from ratatui’s Stylize trait.\n  - Basic spans: use \"text\".into()\n  - Styled spans: use \"text\".red(), \"text\".green(), \"text\".magenta(), \"text\".dim(), etc.\n  - Prefer these over constructing styles with `Span::styled` and `Style` directly.\n  - Example: patch summary file lines\n    - Desired: vec![\"  └ \".into(), \"M\".red(), \" \".dim(), \"tui/src/app.rs\".dim()]\n\n### TUI Styling (ratatui)\n\n- Prefer Stylize helpers: use \"text\".dim(), .bold(), .cyan(), .italic(), .underlined() instead of manual Style where possible.\n- Prefer simple conversions: use \"text\".into() for spans and vec![…].into() for lines; when inference is ambiguous (e.g., Paragraph::new/Cell::from), use Line::from(spans) or Span::from(text).\n- Computed styles: if the Style is computed at runtime, using `Span::styled` is OK (`Span::from(text).set_style(style)` is also acceptable).\n- Avoid hardcoded white: do not use `.white()`; prefer the default foreground (no color).\n- Chaining: combine helpers by chaining for readability (e.g., url.cyan().underlined()).\n- Single items: prefer \"text\".into(); use Line::from(text) or Span::from(text) only when the target type isn’t obvious from context, or when using .into() would require extra type annotations.\n- Building lines: use vec![…].into() to construct a Line when the target type is obvious and no extra type annotations are needed; otherwise use Line::from(vec![…]).\n- Avoid churn: don’t refactor between equivalent forms (Span::styled ↔ set_style, Line::from ↔ .into()) without a clear readability or functional gain; follow file‑local conventions and do not introduce type annotations solely to satisfy .into().\n- Compactness: prefer the form that stays on one line after rustfmt; if only one of Line::from(vec![…]) or vec![…].into() avoids wrapping, choose that. If both wrap, pick the one with fewer wrapped lines.\n\n### Text wrapping\n\n- Always use textwrap::wrap to wrap plain strings.\n- If you have a ratatui Line and you want to wrap it, use the helpers in tui/src/wrapping.rs, e.g. word_wrap_lines / word_wrap_line.\n- If you need to indent wrapped lines, use the initial_indent / subsequent_indent options from RtOptions if you can, rather than writing custom logic.\n- If you have a list of lines and you need to prefix them all with some prefix (optionally different on the first vs subsequent lines), use the `prefix_lines` helper from line_utils.\n\n## Tests\n\n### Test module organization\n\n- When adding a new test module, define its contents in a separate sibling file rather than inline in the implementation file.\n- Use an explicit `#[path = \"..._tests.rs\"]` attribute so the test filename is descriptive and easy to locate:\n\n  ```rust\n  #[cfg(test)]\n  #[path = \"parser_tests.rs\"]\n  mod tests;\n  ```\n\n- This applies only when introducing a new test module. Do not move or rewrite existing inline `#[cfg(test)] mod tests { ... }` modules solely to follow this convention.\n\n### Snapshot tests\n\nThis repo uses snapshot tests (via `insta`), especially in `codex-rs/tui`, to validate rendered output.\n\n**Requirement:** any change that affects user-visible UI (including adding new UI) must include\ncorresponding `insta` snapshot coverage (add a new snapshot test if one doesn't exist yet, or\nupdate the existing snapshot). Review and accept snapshot updates as part of the PR so UI impact\nis easy to review and future diffs stay visual.\n\nWhen UI or text output changes intentionally, update the snapshots as follows:\n\n- Run tests to generate any updated snapshots:\n  - `just test -p codex-tui`\n- Check what’s pending:\n  - `cargo insta pending-snapshots -p codex-tui`\n- Review changes by reading the generated `*.snap.new` files directly in the repo, or preview a specific file:\n  - `cargo insta show -p codex-tui path/to/file.snap.new`\n- Only if you intend to accept all new snapshots in this crate, run:\n  - `cargo insta accept -p codex-tui`\n\nIf you don’t have the tool:\n\n- `cargo install --locked cargo-insta`\n\n### Benchmarks\n\ncargo benchmarks can be run with `just bench`, use the divan crate to write new ones.\n\nUse `just bench-smoke` to dry-run the benchmark for a single iteration to ensure it works.\n\n### Test assertions\n\n- Tests should use pretty_assertions::assert_eq for clearer diffs. Import this at the top of the test module if it isn't already.\n- Prefer deep equals comparisons whenever possible. Perform `assert_eq!()` on entire objects, rather than individual fields.\n- Avoid mutating process environment in tests; prefer passing environment-derived flags or dependencies from above.\n\n### Spawning workspace binaries in tests (Cargo vs Bazel)\n\n- Prefer `codex_utils_cargo_bin::cargo_bin(\"...\")` over `assert_cmd::Command::cargo_bin(...)` or `escargot` when tests need to spawn first-party binaries.\n  - Under Bazel, binaries and resources may live under runfiles; use `codex_utils_cargo_bin::cargo_bin` to resolve absolute paths that remain stable after `chdir`.\n- When locating fixture files or test resources under Bazel, avoid `env!(\"CARGO_MANIFEST_DIR\")`. Prefer `codex_utils_cargo_bin::find_resource!` so paths resolve correctly under both Cargo and Bazel runfiles.\n\n### Integration tests\n\n#### codex_core integration testing\n\n- Prefer the utilities in `core_test_support::responses` when writing end-to-end Codex tests.\n- Use `TestCodexBuilder::build_with_auto_env()` by default to ensure that new tests work with\n  foreign app/exec OSes. See $remote-tests for details.\n- All `mount_sse*` helpers return a `ResponseMock`; hold onto it so you can assert against outbound `/responses` POST bodies.\n- Use `ResponseMock::single_request()` when a test should only issue one POST, or `ResponseMock::requests()` to inspect every captured `ResponsesRequest`.\n- `ResponsesRequest` exposes helpers (`body_json`, `input`, `function_call_output`, `custom_tool_call_output`, `call_output`, `header`, `path`, `query_param`) so assertions can target structured payloads instead of manual JSON digging.\n- Build SSE payloads with the provided `ev_*` constructors and the `sse(...)`.\n- Prefer `wait_for_event` over `wait_for_event_with_timeout`.\n- Prefer `mount_sse_once` over `mount_sse_once_match` or `mount_sse_sequence`\n\n- Typical pattern:\n\n  ```rust\n  let mock = responses::mount_sse_once(&server, responses::sse(vec![\n      responses::ev_response_created(\"resp-1\"),\n      responses::ev_function_call(call_id, \"shell\", &serde_json::to_string(&args)?),\n      responses::ev_completed(\"resp-1\"),\n  ])).await;\n\n  codex.submit(Op::UserTurn { ... }).await?;\n\n  // Assert request body if needed.\n  let request = mock.single_request();\n  // assert using request.function_call_output(call_id) or request.json_body() or other helpers.\n  ```\n\n#### app-server integration testing\n\n- Tests should exercise app-server's public JSON-RPC API.\n- Use similar server mocking as for core integration tests.\n- Use `TestAppServer::builder().build()` and `TestAppServer::send_thread_start_request_with_auto_env()`\n  by default to ensure that new tests work with foreign app/exec OSes. See `$remote-tests` for\n  details.\n\n## App-server API Development Best Practices\n\nThese guidelines apply to app-server protocol work in `codex-rs`, especially:\n\n- `app-server-protocol/src/protocol/common.rs`\n- `app-server-protocol/src/protocol/v2.rs`\n- `app-server/README.md`\n\n### Core Rules\n\n- All active API development should happen in app-server v2. Do not add new API surface area to v1.\n- Follow payload naming consistently:\n  `*Params` for request payloads, `*Response` for responses, and `*Notification` for notifications.\n- Expose RPC methods as `<resource>/<method>` and keep `<resource>` singular (for example, `thread/read`, `app/list`).\n- Always expose fields as camelCase on the wire with `#[serde(rename_all = \"camelCase\")]` unless a tagged union or explicit compatibility requirement needs a targeted rename.\n- Always expose string enum values as camelCase on the wire with matching serde and TS `rename_all = \"camelCase\"` annotations unless an explicit compatibility requirement needs targeted renames.\n- Exception: config RPC payloads are expected to use snake_case to mirror config.toml keys (see the config read/write/list APIs in `app-server-protocol/src/protocol/v2.rs`).\n- Always set `#[ts(export_to = \"v2/\")]` on v2 request/response/notification types so generated TypeScript lands in the correct namespace.\n- Never use `#[serde(skip_serializing_if = \"Option::is_none\")]` for v2 API payload fields.\n  Exception: client->server requests that intentionally have no params may use:\n  `params: #[ts(type = \"undefined\")] #[serde(skip_serializing_if = \"Option::is_none\")] Option<()>`.\n- Keep Rust and TS wire renames aligned. If a field or variant uses `#[serde(rename = \"...\")]`, add matching `#[ts(rename = \"...\")]`.\n- For discriminated unions, use explicit tagging in both serializers:\n  `#[serde(tag = \"type\", ...)]` and `#[ts(tag = \"type\", ...)]`.\n- Prefer plain `String` IDs at the API boundary (do UUID parsing/conversion internally if needed).\n- Timestamps should be integer Unix seconds (`i64`) and named `*_at` (for example, `created_at`, `updated_at`, `resets_at`).\n- For experimental API surface area:\n  use `#[experimental(\"method/or/field\")]`, derive `ExperimentalApi` when field-level gating is needed, and use `inspect_params: true` in `common.rs` when only some fields of a method are experimental.\n\n### Client->server request payloads (`*Params`)\n\n- Every optional field must be annotated with `#[ts(optional = nullable)]`. Do not use `#[ts(optional = nullable)]` outside client->server request payloads (`*Params`).\n- Optional collection fields (for example `Vec`, `HashMap`) must use `Option<...>` + `#[ts(optional = nullable)]`. Do not use `#[serde(default)]` to model optional collections, and do not use `skip_serializing_if` on v2 payload fields.\n- When you want omission to mean `false` for boolean fields, use `#[serde(default, skip_serializing_if = \"std::ops::Not::not\")] pub field: bool` over `Option<bool>`.\n- For new list methods, implement cursor pagination by default:\n  request fields `pub cursor: Option<String>` and `pub limit: Option<u32>`,\n  response fields `pub data: Vec<...>` and `pub next_cursor: Option<String>`.\n\n### Development Workflow\n\n- Update app-server docs/examples when API behavior changes (at minimum `app-server/README.md`).\n- Regenerate schema fixtures when API shapes change:\n  `just write-app-server-schema`\n  (and `just write-app-server-schema --experimental` when experimental API fixtures are affected).\n- Validate with `just test -p codex-app-server-protocol`.\n- Avoid boilerplate tests that only assert experimental field markers for individual\n  request fields in `common.rs`; rely on schema generation/tests and behavioral coverage instead.\n\n## Python Development Best Practices\n\n### Ignore Python 2 compatibility\n\nThis project uses Python 3+. You should not use the `__future__` module.\n\nIf you need to worry about feature compatibility between different 3.xx point releases, check the\nclosest `pyproject.toml`'s `requires-python` field to see what minimum runtime version is supported.\n\n## Platform Support\n\nTests and features must support Linux, macOS and Windows unless feature is explicitly OS-specific.\n\nCodex supports running connected app-server and exec-server on different operating systems. See the\n`$remote-tests` skill for details about integration testing these configurations.\n",
+          "encoding": "utf-8",
+          "sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ff9f589df37f749516012f453e64ed727470555/AGENTS.md",
+          "display_title": "AGENTS.md"
+        },
+        "isError": false
+      }
+    }
+  ],
+  "earlier_fixed_source_and_main_responses": [
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "use std::error::Error as StdError;\nuse std::fmt;\n\nuse codex_hepta_types::AuthorityPosture;\nuse codex_hepta_types::Digest32;\n\nuse crate::AdmittedCovarianceProfileV1;\nuse crate::AdmittedZConversionProfileV1;\nuse crate::ZEstimateV1;\nuse crate::convert_z_to_original_q24;\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct NduCoefficientProfileV1 {\n    pub artifact_manifest_digest: Digest32,\n    pub normalization_digest: Digest32,\n    pub runtime_tuple_digest: Digest32,\n    pub covariance_profile_digest: Digest32,\n    pub z_conversion_profile_digest: Digest32,\n    pub units_digest: Digest32,\n    pub driver_dimension: usize,\n    pub utility_dimension: usize,\n    pub expires_unix_ms: u64,\n}\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct AdmittedNduCoefficientProfileV1 {\n    specification: NduCoefficientProfileV1,\n    digest: Digest32,\n}\n\nimpl AdmittedNduCoefficientProfileV1 {\n    #[must_use]\n    pub const fn digest(&self) -> Digest32 {\n        self.digest\n    }\n\n    #[must_use]\n    pub const fn artifact_manifest_digest(&self) -> Digest32 {\n        self.specification.artifact_manifest_digest\n    }\n\n    #[must_use]\n    pub const fn normalization_digest(&self) -> Digest32 {\n        self.specification.normalization_digest\n    }\n\n    #[must_use]\n    pub const fn runtime_tuple_digest(&self) -> Digest32 {\n        self.specification.runtime_tuple_digest\n    }\n\n    #[must_use]\n    pub const fn covariance_profile_digest(&self) -> Digest32 {\n        self.specification.covariance_profile_digest\n    }\n\n    #[must_use]\n    pub const fn z_conversion_profile_digest(&self) -> Digest32 {\n        self.specification.z_conversion_profile_digest\n    }\n\n    #[must_use]\n    pub const fn units_digest(&self) -> Digest32 {\n        self.specification.units_digest\n    }\n\n    #[must_use]\n    pub const fn driver_dimension(&self) -> usize {\n        self.specification.driver_dimension\n    }\n\n    #[must_use]\n    pub const fn utility_dimension(&self) -> usize {\n        self.specification.utility_dimension\n    }\n\n    #[must_use]\n    pub const fn expires_unix_ms(&self) -> u64 {\n        self.specification.expires_unix_ms\n    }\n}\n\n#[derive(Clone, Debug, PartialEq)]\npub struct NduCoefficientProjectionV1 {\n    pub q24_raw: Vec<Vec<i64>>,\n    pub source_evidence_digest: Digest32,\n    pub coefficient_profile_digest: Digest32,\n    pub conversion_receipt_digest: Digest32,\n    pub output_digest: Digest32,\n    pub authority: AuthorityPosture,\n}\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum NduCoefficientProfileError {\n    MissingDigest,\n    ProfileMismatch,\n    Dimension,\n    Expiry,\n    Authority,\n}\n\nimpl fmt::Display for NduCoefficientProfileError {\n    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {\n        write!(formatter, \"{self:?}\")\n    }\n}\n\nimpl StdError for NduCoefficientProfileError {}\n\n/// Admits the semantic/numeric coefficient profile only. The artifact manifest\n/// digest is verified against learning.artifacts by the product consumer; this\n/// crate cannot self-authenticate artifact provenance or select an artifact.\npub fn admit_ndu_coefficient_profile(\n    specification: NduCoefficientProfileV1,\n    covariance: &AdmittedCovarianceProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,\n) -> Result<AdmittedNduCoefficientProfileV1, NduCoefficientProfileError> {\n    let digests = [\n        specification.artifact_manifest_digest,\n        specification.normalization_digest,\n        specification.runtime_tuple_digest,\n        specification.covariance_profile_digest,\n        specification.z_conversion_profile_digest,\n        specification.units_digest,\n    ];\n    if digests.iter().any(|digest| digest.is_zero()) {\n        return Err(NduCoefficientProfileError::MissingDigest);\n    }\n    if specification.covariance_profile_digest != covariance.digest\n        || specification.z_conversion_profile_digest != z_conversion.digest\n        || specification.units_digest != covariance.specification.units_digest\n        || specification.units_digest != z_conversion.specification.units_digest\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if specification.driver_dimension != covariance.specification.driver_dimension\n        || specification.utility_dimension != covariance.specification.utility_dimension\n        || specification.driver_dimension != z_conversion.specification.driver_dimension\n        || specification.utility_dimension != z_conversion.specification.utility_dimension\n    {\n        return Err(NduCoefficientProfileError::Dimension);\n    }\n    if specification.expires_unix_ms == 0 {\n        return Err(NduCoefficientProfileError::Expiry);\n    }\n\n    let mut bytes = b\"hepta.ndu.coefficient-profile.v2\\0\".to_vec();\n    for digest in digests {\n        bytes.extend_from_slice(digest.as_array());\n    }\n    bytes.extend_from_slice(&(specification.driver_dimension as u64).to_be_bytes());\n    bytes.extend_from_slice(&(specification.utility_dimension as u64).to_be_bytes());\n    bytes.extend_from_slice(&specification.expires_unix_ms.to_be_bytes());\n    Ok(AdmittedNduCoefficientProfileV1 {\n        specification,\n        digest: Digest32::of_bytes(&bytes),\n    })\n}\n\n/// Converts only a Z estimate from the exact covariance profile bound into the\n/// admitted coefficient profile. Coordinate conversion and Q24 rounding are\n/// delegated to the separately admitted Z conversion profile.\npub fn project_z_estimate_to_coefficient_q24(\n    estimate: &ZEstimateV1,\n    profile: &AdmittedNduCoefficientProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,\n    now_unix_ms: u64,\n) -> Result<NduCoefficientProjectionV1, NduCoefficientProfileError> {\n    if now_unix_ms >= profile.specification.expires_unix_ms {\n        return Err(NduCoefficientProfileError::Expiry);\n    }\n    if estimate.authority.grants_any() {\n        return Err(NduCoefficientProfileError::Authority);\n    }\n    if estimate.evidence_digest.is_zero() {\n        return Err(NduCoefficientProfileError::MissingDigest);\n    }\n    if estimate.covariance_profile_digest != profile.specification.covariance_profile_digest\n        || z_conversion.digest != profile.specification.z_conversion_profile_digest\n        || z_conversion.specification.units_digest != profile.specification.units_digest\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if estimate.z.len() != profile.specification.utility_dimension\n        || estimate\n            .z\n            .iter()\n            .any(|row| row.len() != profile.specification.driver_dimension)\n    {\n        return Err(NduCoefficientProfileError::Dimension);\n    }\n\n    let conversion = convert_z_to_original_q24(&estimate.z, estimate.evidence_digest, z_conversion)\n        .map_err(|_| NduCoefficientProfileError::ProfileMismatch)?;\n    if conversion.authority.grants_any()\n        || conversion.profile_digest != profile.specification.z_conversion_profile_digest\n    {\n        return Err(NduCoefficientProfileError::Authority);\n    }\n\n    let mut bytes = b\"hepta.ndu.coefficient-q24-projection.v1\\0\".to_vec();\n    bytes.extend_from_slice(profile.digest.as_array());\n    bytes.extend_from_slice(estimate.covariance_profile_digest.as_array());\n    bytes.extend_from_slice(estimate.evidence_digest.as_array());\n    bytes.extend_from_slice(conversion.receipt_digest.as_array());\n    for raw in conversion.q24_raw.iter().flatten() {\n        bytes.extend_from_slice(&raw.to_be_bytes());\n    }\n    let output_digest = Digest32::of_bytes(&bytes);\n\n    Ok(NduCoefficientProjectionV1 {\n        q24_raw: conversion.q24_raw,\n        source_evidence_digest: estimate.evidence_digest,\n        coefficient_profile_digest: profile.digest,\n        conversion_receipt_digest: conversion.receipt_digest,\n        output_digest,\n        authority: AuthorityPosture::DENY_ALL,\n    })\n}\n\n#[cfg(test)]\n#[path = \"coefficient_profile_tests.rs\"]\nmod tests;\n",
+          "encoding": "utf-8",
+          "sha": "6643f52aee0c689142323d967f976b76395c7c8b",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/7ff9f589df37f749516012f453e64ed727470555/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+          "display_title": "coefficient_profile.rs"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "use std::error::Error as StdError;\nuse std::fmt;\n\nuse codex_hepta_types::AuthorityPosture;\nuse codex_hepta_types::Digest32;\n\nconst Q24_SCALE: f64 = 16_777_216.0;\nconst Q24_HALF_ULP: f64 = 0.5 / Q24_SCALE;\n/// Keep `value * 2^24` within the exact-integer range of binary64 so midpoint\n/// parity for nearest/ties-to-even is reproducible rather than inferred after\n/// integer spacing has already exceeded one raw Q24 unit.\nconst MAX_EXACT_Q24_Z: f64 = 536_870_912.0; // 2^29; scaled magnitude is 2^53.\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum ZCoordinateConventionV1 {\n    OriginalIncrement,\n    WhitenedIncrement,\n}\n\n#[derive(Clone, Debug, PartialEq)]\npub struct NduZConversionProfileV1 {\n    pub units_digest: Digest32,\n    pub driver_dimension: usize,\n    pub utility_dimension: usize,\n    pub source_coordinates: ZCoordinateConventionV1,\n    /// Lower-triangular L in m = L xi. Empty for original-increment inputs.\n    pub whitening_lower: Vec<Vec<f64>>,\n    pub maximum_absolute_z: f64,\n}\n\n#[derive(Clone, Debug, PartialEq)]\npub struct AdmittedZConversionProfileV1 {\n    pub(crate) specification: NduZConversionProfileV1,\n    pub(crate) digest: Digest32,\n}\n\nimpl AdmittedZConversionProfileV1 {\n    #[must_use]\n    pub const fn digest(&self) -> Digest32 {\n        self.digest\n    }\n}\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum ZConversionError {\n    InvalidProfile,\n    MissingDigest,\n    Dimension,\n    NonFinite,\n    CoefficientBound,\n    SingularTransform,\n    Q24Overflow,\n    QuantizationError,\n    InvalidReceipt,\n}\n\nimpl fmt::Display for ZConversionError {\n    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {\n        write!(formatter, \"{self:?}\")\n    }\n}\n\nimpl StdError for ZConversionError {}\n\n/// Validated Z conversion evidence. Fields are crate-private so external\n/// callers cannot fabricate a receipt with a struct literal; consumers use the\n/// read-only accessors and `validate` before final use.\n#[derive(Clone, Debug, PartialEq)]\npub struct ZQ24ConversionReceiptV1 {\n    /// Utility x driver sensitivity in canonical original-increment coordinates.\n    pub(crate) original_z: Vec<Vec<f64>>,\n    /// Same coefficients encoded as signed Q24 nearest/ties-to-even raw integers.\n    pub(crate) q24_raw: Vec<Vec<i64>>,\n    pub(crate) maximum_absolute_quantization_error: f64,\n    pub(crate) profile_digest: Digest32,\n    pub(crate) source_digest: Digest32,\n    pub(crate) receipt_digest: Digest32,\n    pub(crate) authority: AuthorityPosture,\n}\n\nimpl ZQ24ConversionReceiptV1 {\n    #[must_use]\n    pub fn original_z(&self) -> &[Vec<f64>] {\n        &self.original_z\n    }\n\n    #[must_use]\n    pub fn q24_raw(&self) -> &[Vec<i64>] {\n        &self.q24_raw\n    }\n\n    #[must_use]\n    pub fn maximum_absolute_quantization_error(&self) -> f64 {\n        self.maximum_absolute_quantization_error\n    }\n\n    #[must_use]\n    pub const fn profile_digest(&self) -> Digest32 {\n        self.profile_digest\n    }\n\n    #[must_use]\n    pub const fn source_digest(&self) -> Digest32 {\n        self.source_digest\n    }\n\n    #[must_use]\n    pub const fn receipt_digest(&self) -> Digest32 {\n        self.receipt_digest\n    }\n\n    #[must_use]\n    pub const fn authority(&self) -> AuthorityPosture {\n        self.authority\n    }\n\n    pub fn validate(&self, profile: &AdmittedZConversionProfileV1) -> Result<(), ZConversionError> {\n        if self.profile_digest != profile.digest\n            || self.profile_digest.is_zero()\n            || self.source_digest.is_zero()\n            || self.receipt_digest.is_zero()\n            || self.authority != AuthorityPosture::DENY_ALL\n            || self.original_z.len() != profile.specification.utility_dimension\n            || self.q24_raw.len() != self.original_z.len()\n            || !self.maximum_absolute_quantization_error.is_finite()\n            || self.maximum_absolute_quantization_error < 0.0\n            || self.maximum_absolute_quantization_error > Q24_HALF_ULP + f64::EPSILON\n        {\n            return Err(ZConversionError::InvalidReceipt);\n        }\n        for (original, encoded) in self.original_z.iter().zip(&self.q24_raw) {\n            if original.len() != profile.specification.driver_dimension\n                || encoded.len() != original.len()\n            {\n                return Err(ZConversionError::InvalidReceipt);\n            }\n            for (value, raw) in original.iter().zip(encoded) {\n                validate_coefficient(*value, profile.specification.maximum_absolute_z)?;\n                let recovered = *raw as f64 / Q24_SCALE;\n                let error = (*value - recovered).abs();\n                if !error.is_finite()\n                    || error > Q24_HALF_ULP + f64::EPSILON * value.abs().max(1.0)\n                    || error > self.maximum_absolute_quantization_error + f64::EPSILON\n                {\n                    return Err(ZConversionError::InvalidReceipt);\n                }\n            }\n        }\n        Ok(())\n    }\n}\n\n/// Admits the coordinate/quantization convention only. Artifact provenance,\n/// runtime selection, conditional identification and efficacy remain separate.\npub fn admit_z_conversion_profile(\n    specification: NduZConversionProfileV1,\n) -> Result<AdmittedZConversionProfileV1, ZConversionError> {\n    if specification.units_digest.is_zero()\n        || !(1..=32).contains(&specification.driver_dimension)\n        || !(1..=8).contains(&specification.utility_dimension)\n        || !specification.maximum_absolute_z.is_finite()\n        || specification.maximum_absolute_z <= 0.0\n        || specification.maximum_absolute_z > MAX_EXACT_Q24_Z\n    {\n        return Err(ZConversionError::InvalidProfile);\n    }\n\n    let dimension = specification.driver_dimension;\n    match specification.source_coordinates {\n        ZCoordinateConventionV1::OriginalIncrement => {\n            if !specification.whitening_lower.is_empty() {\n                return Err(ZConversionError::InvalidProfile);\n            }\n        }\n        ZCoordinateConventionV1::WhitenedIncrement => {\n            if specification.whitening_lower.len() != dimension\n                || specification\n                    .whitening_lower\n                    .iter()\n                    .any(|row| row.len() != dimension)\n            {\n                return Err(ZConversionError::InvalidProfile);\n            }\n            for (i, row) in specification.whitening_lower.iter().enumerate() {\n                for (j, value) in row.iter().enumerate() {\n                    if !value.is_finite() || value.abs() > 1e12 || (j > i && *value != 0.0) {\n                        return Err(ZConversionError::InvalidProfile);\n                    }\n                }\n                if row[i] <= 0.0 {\n                    return Err(ZConversionError::SingularTransform);\n                }\n            }\n        }\n    }\n\n    let mut bytes = b\"hepta.ndu.z-coordinate-q24-profile.v1\".to_vec();\n    bytes.extend_from_slice(specification.units_digest.as_array());\n    bytes.extend_from_slice(&(specification.driver_dimension as u64).to_be_bytes());\n    bytes.extend_from_slice(&(specification.utility_dimension as u64).to_be_bytes());\n    bytes.push(match specification.source_coordinates {\n        ZCoordinateConventionV1::OriginalIncrement => 0,\n        ZCoordinateConventionV1::WhitenedIncrement => 1,\n    });\n    bytes.extend_from_slice(&canonical_f64_bits(specification.maximum_absolute_z).to_be_bytes());\n    for value in specification.whitening_lower.iter().flatten() {\n        bytes.extend_from_slice(&canonical_f64_bits(*value).to_be_bytes());\n    }\n\n    Ok(AdmittedZConversionProfileV1 {\n        specification,\n        digest: Digest32::of_bytes(&bytes),\n    })\n}\n\n/// Converts a learned/shadow Z head into canonical original increment\n/// coordinates and then signed Q24. With m = L xi and Z_xi = Z_m L, whitened\n/// inputs are solved as Z_m L = Z_xi using the admitted lower-triangular L.\npub fn convert_z_to_original_q24(\n    source_z: &[Vec<f64>],\n    source_digest: Digest32,\n    profile: &AdmittedZConversionProfileV1,\n) -> Result<ZQ24ConversionReceiptV1, ZConversionError> {\n    if source_digest.is_zero() {\n        return Err(ZConversionError::MissingDigest);\n    }\n    let spec = &profile.specification;\n    if source_z.len() != spec.utility_dimension\n        || source_z\n            .iter()\n            .any(|row| row.len() != spec.driver_dimension)\n    {\n        return Err(ZConversionError::Dimension);\n    }\n    for value in source_z.iter().flatten() {\n        validate_coefficient(*value, spec.maximum_absolute_z)?;\n    }\n\n    let original_z = match spec.source_coordinates {\n        ZCoordinateConventionV1::OriginalIncrement => source_z.to_vec(),\n        ZCoordinateConventionV1::WhitenedIncrement => source_z\n            .iter()\n            .map(|row| solve_row_against_lower(row, &spec.whitening_lower))\n            .collect::<Result<Vec<_>, _>>()?,\n    };\n    for value in original_z.iter().flatten() {\n        validate_coefficient(*value, spec.maximum_absolute_z)?;\n    }\n\n    let mut q24_raw = Vec::with_capacity(original_z.len());\n    let mut maximum_absolute_quantization_error = 0.0_f64;\n    for row in &original_z {\n        let mut encoded = Vec::with_capacity(row.len());\n        for value in row {\n            let scaled = *value * Q24_SCALE;\n            if !scaled.is_finite()\n                || scaled < -((1_u64 << 53) as f64)\n                || scaled > (1_u64 << 53) as f64\n            {\n                return Err(ZConversionError::Q24Overflow);\n            }\n            let rounded = round_ties_even(scaled);\n            let raw = rounded as i64;\n            let recovered = raw as f64 / Q24_SCALE;\n            let error = (*value - recovered).abs();\n            if !error.is_finite() || error > Q24_HALF_ULP + f64::EPSILON * value.abs().max(1.0) {\n                return Err(ZConversionError::QuantizationError);\n            }\n            maximum_absolute_quantization_error = maximum_absolute_quantization_error.max(error);\n            encoded.push(raw);\n        }\n        q24_raw.push(encoded);\n    }\n\n    let mut bytes = b\"hepta.ndu.z-coordinate-q24-receipt.v1\".to_vec();\n    bytes.extend_from_slice(profile.digest.as_array());\n    bytes.extend_from_slice(source_digest.as_array());\n    for value in source_z.iter().flatten() {\n        bytes.extend_from_slice(&canonical_f64_bits(*value).to_be_bytes());\n    }\n    for value in original_z.iter().flatten() {\n        bytes.extend_from_slice(&canonical_f64_bits(*value).to_be_bytes());\n    }\n    for raw in q24_raw.iter().flatten() {\n        bytes.extend_from_slice(&raw.to_be_bytes());\n    }\n    bytes.extend_from_slice(&canonical_f64_bits(maximum_absolute_quantization_error).to_be_bytes());\n\n    let receipt = ZQ24ConversionReceiptV1 {\n        original_z,\n        q24_raw,\n        maximum_absolute_quantization_error,\n        profile_digest: profile.digest,\n        source_digest,\n        receipt_digest: Digest32::of_bytes(&bytes),\n        authority: AuthorityPosture::DENY_ALL,\n    };\n    receipt.validate(profile)?;\n    Ok(receipt)\n}\n\nfn solve_row_against_lower(row: &[f64], lower: &[Vec<f64>]) -> Result<Vec<f64>, ZConversionError> {\n    let dimension = row.len();\n    let mut original = vec![0.0; dimension];\n    for j in (0..dimension).rev() {\n        let tail: f64 = (j + 1..dimension).map(|i| original[i] * lower[i][j]).sum();\n        let diagonal = lower[j][j];\n        if !diagonal.is_finite() || diagonal <= 0.0 {\n            return Err(ZConversionError::SingularTransform);\n        }\n        original[j] = (row[j] - tail) / diagonal;\n        if !original[j].is_finite() {\n            return Err(ZConversionError::NonFinite);\n        }\n    }\n    Ok(original)\n}\n\nfn validate_coefficient(value: f64, maximum_absolute_z: f64) -> Result<(), ZConversionError> {\n    if !value.is_finite() {\n        return Err(ZConversionError::NonFinite);\n    }\n    if value.abs() > maximum_absolute_z {\n        return Err(ZConversionError::CoefficientBound);\n    }\n    Ok(())\n}\n\nfn canonical_f64_bits(value: f64) -> u64 {\n    if value == 0.0 {\n        0.0_f64.to_bits()\n    } else {\n        value.to_bits()\n    }\n}\n\nfn round_ties_even(value: f64) -> f64 {\n    let floor = value.floor();\n    let fraction = value - floor;\n    if fraction < 0.5 {\n        floor\n    } else if fraction > 0.5 {\n        floor + 1.0\n    } else if floor % 2.0 == 0.0 {\n        floor\n    } else {\n        floor + 1.0\n    }\n}\n\n#[cfg(test)]\n#[path = \"z_conversion_tests.rs\"]\nmod tests;\n",
+          "encoding": "utf-8",
+          "sha": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/z_conversion.rs",
+          "display_title": "z_conversion.rs"
+        },
+        "isError": false
+      }
+    },
+    {
+      "status": "fulfilled",
+      "value": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "content": "use std::error::Error as StdError;\nuse std::fmt;\n\nuse codex_hepta_types::AuthorityPosture;\nuse codex_hepta_types::Digest32;\n\nuse crate::AdmittedCovarianceProfileV1;\nuse crate::AdmittedZConversionProfileV1;\nuse crate::ZEstimateV1;\nuse crate::convert_z_to_original_q24;\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct NduCoefficientProfileV1 {\n    pub artifact_manifest_digest: Digest32,\n    pub normalization_digest: Digest32,\n    pub runtime_tuple_digest: Digest32,\n    pub covariance_profile_digest: Digest32,\n    pub z_conversion_profile_digest: Digest32,\n    pub units_digest: Digest32,\n    pub driver_dimension: usize,\n    pub utility_dimension: usize,\n    pub expires_unix_ms: u64,\n}\n\n#[derive(Clone, Debug, Eq, PartialEq)]\npub struct AdmittedNduCoefficientProfileV1 {\n    specification: NduCoefficientProfileV1,\n    digest: Digest32,\n}\n\nimpl AdmittedNduCoefficientProfileV1 {\n    #[must_use]\n    pub const fn digest(&self) -> Digest32 {\n        self.digest\n    }\n\n    #[must_use]\n    pub const fn artifact_manifest_digest(&self) -> Digest32 {\n        self.specification.artifact_manifest_digest\n    }\n\n    #[must_use]\n    pub const fn normalization_digest(&self) -> Digest32 {\n        self.specification.normalization_digest\n    }\n\n    #[must_use]\n    pub const fn runtime_tuple_digest(&self) -> Digest32 {\n        self.specification.runtime_tuple_digest\n    }\n\n    #[must_use]\n    pub const fn covariance_profile_digest(&self) -> Digest32 {\n        self.specification.covariance_profile_digest\n    }\n\n    #[must_use]\n    pub const fn z_conversion_profile_digest(&self) -> Digest32 {\n        self.specification.z_conversion_profile_digest\n    }\n\n    #[must_use]\n    pub const fn units_digest(&self) -> Digest32 {\n        self.specification.units_digest\n    }\n\n    #[must_use]\n    pub const fn driver_dimension(&self) -> usize {\n        self.specification.driver_dimension\n    }\n\n    #[must_use]\n    pub const fn utility_dimension(&self) -> usize {\n        self.specification.utility_dimension\n    }\n\n    #[must_use]\n    pub const fn expires_unix_ms(&self) -> u64 {\n        self.specification.expires_unix_ms\n    }\n}\n\n#[derive(Clone, Debug, PartialEq)]\npub struct NduCoefficientProjectionV1 {\n    pub q24_raw: Vec<Vec<i64>>,\n    pub source_evidence_digest: Digest32,\n    pub coefficient_profile_digest: Digest32,\n    pub conversion_receipt_digest: Digest32,\n    pub output_digest: Digest32,\n    pub authority: AuthorityPosture,\n}\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum NduCoefficientProfileError {\n    MissingDigest,\n    ProfileMismatch,\n    Dimension,\n    Expiry,\n    Authority,\n}\n\nimpl fmt::Display for NduCoefficientProfileError {\n    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {\n        write!(formatter, \"{self:?}\")\n    }\n}\n\nimpl StdError for NduCoefficientProfileError {}\n\n/// Admits the semantic/numeric coefficient profile only. The artifact manifest\n/// digest is verified against learning.artifacts by the product consumer; this\n/// crate cannot self-authenticate artifact provenance or select an artifact.\npub fn admit_ndu_coefficient_profile(\n    specification: NduCoefficientProfileV1,\n    covariance: &AdmittedCovarianceProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,\n) -> Result<AdmittedNduCoefficientProfileV1, NduCoefficientProfileError> {\n    let digests = [\n        specification.artifact_manifest_digest,\n        specification.normalization_digest,\n        specification.runtime_tuple_digest,\n        specification.covariance_profile_digest,\n        specification.z_conversion_profile_digest,\n        specification.units_digest,\n    ];\n    if digests.iter().any(|digest| digest.is_zero()) {\n        return Err(NduCoefficientProfileError::MissingDigest);\n    }\n    if specification.covariance_profile_digest != covariance.digest\n        || specification.z_conversion_profile_digest != z_conversion.digest\n        || specification.units_digest != covariance.specification.units_digest\n        || specification.units_digest != z_conversion.specification.units_digest\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if specification.driver_dimension != covariance.specification.driver_dimension\n        || specification.utility_dimension != covariance.specification.utility_dimension\n        || specification.driver_dimension != z_conversion.specification.driver_dimension\n        || specification.utility_dimension != z_conversion.specification.utility_dimension\n    {\n        return Err(NduCoefficientProfileError::Dimension);\n    }\n    if specification.expires_unix_ms == 0 {\n        return Err(NduCoefficientProfileError::Expiry);\n    }\n\n    let mut bytes = b\"hepta.ndu.coefficient-profile.v2\\0\".to_vec();\n    for digest in digests {\n        bytes.extend_from_slice(digest.as_array());\n    }\n    bytes.extend_from_slice(&(specification.driver_dimension as u64).to_be_bytes());\n    bytes.extend_from_slice(&(specification.utility_dimension as u64).to_be_bytes());\n    bytes.extend_from_slice(&specification.expires_unix_ms.to_be_bytes());\n    Ok(AdmittedNduCoefficientProfileV1 {\n        specification,\n        digest: Digest32::of_bytes(&bytes),\n    })\n}\n\n/// Converts only a Z estimate from the exact covariance profile bound into the\n/// admitted coefficient profile. Coordinate conversion and Q24 rounding are\n/// delegated to the separately admitted Z conversion profile.\npub fn project_z_estimate_to_coefficient_q24(\n    estimate: &ZEstimateV1,\n    profile: &AdmittedNduCoefficientProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,\n    now_unix_ms: u64,\n) -> Result<NduCoefficientProjectionV1, NduCoefficientProfileError> {\n    if now_unix_ms >= profile.specification.expires_unix_ms {\n        return Err(NduCoefficientProfileError::Expiry);\n    }\n    if estimate.authority.grants_any() {\n        return Err(NduCoefficientProfileError::Authority);\n    }\n    if estimate.evidence_digest.is_zero() {\n        return Err(NduCoefficientProfileError::MissingDigest);\n    }\n    if estimate.covariance_profile_digest != profile.specification.covariance_profile_digest\n        || z_conversion.digest != profile.specification.z_conversion_profile_digest\n        || z_conversion.specification.units_digest != profile.specification.units_digest\n    {\n        return Err(NduCoefficientProfileError::ProfileMismatch);\n    }\n    if estimate.z.len() != profile.specification.utility_dimension\n        || estimate\n            .z\n            .iter()\n            .any(|row| row.len() != profile.specification.driver_dimension)\n    {\n        return Err(NduCoefficientProfileError::Dimension);\n    }\n\n    let conversion = convert_z_to_original_q24(&estimate.z, estimate.evidence_digest, z_conversion)\n        .map_err(|_| NduCoefficientProfileError::ProfileMismatch)?;\n    if conversion.authority.grants_any()\n        || conversion.profile_digest != profile.specification.z_conversion_profile_digest\n    {\n        return Err(NduCoefficientProfileError::Authority);\n    }\n\n    let mut bytes = b\"hepta.ndu.coefficient-q24-projection.v1\\0\".to_vec();\n    bytes.extend_from_slice(profile.digest.as_array());\n    bytes.extend_from_slice(estimate.covariance_profile_digest.as_array());\n    bytes.extend_from_slice(estimate.evidence_digest.as_array());\n    bytes.extend_from_slice(conversion.receipt_digest.as_array());\n    for raw in conversion.q24_raw.iter().flatten() {\n        bytes.extend_from_slice(&raw.to_be_bytes());\n    }\n    let output_digest = Digest32::of_bytes(&bytes);\n\n    Ok(NduCoefficientProjectionV1 {\n        q24_raw: conversion.q24_raw,\n        source_evidence_digest: estimate.evidence_digest,\n        coefficient_profile_digest: profile.digest,\n        conversion_receipt_digest: conversion.receipt_digest,\n        output_digest,\n        authority: AuthorityPosture::DENY_ALL,\n    })\n}\n\n#[cfg(test)]\n#[path = \"coefficient_profile_tests.rs\"]\nmod tests;\n",
+          "encoding": "utf-8",
+          "sha": "6643f52aee0c689142323d967f976b76395c7c8b",
+          "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+          "display_title": "coefficient_profile.rs"
+        },
+        "isError": false
+      }
+    }
+  ],
+  "locating_searches": [
+    {
+      "symbol": "project_z_estimate_to_coefficient_q24",
+      "normal_response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "display_title": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "/// Converts only a Z estimate from the exact covariance profile bound into the\n/// admitted coefficient profile. Coordinate conversion and Q24 rounding are\n/// delegated to the separately admitted Z conversion profile.\npub fn project_z_estimate_to_coefficient_q24(\n    estimate: &ZEstimateV1,\n    profile: &AdmittedNduCoefficientProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,",
+                    "matches": [
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          227,
+                          264
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/lib.rs",
+                "path": "codex-rs/hepta-ndu/src/lib.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/lib.rs",
+                "display_title": "codex-rs/hepta-ndu/src/lib.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "pub use coefficient_profile::NduCoefficientProfileV1;\npub use coefficient_profile::NduCoefficientProjectionV1;\npub use coefficient_profile::admit_ndu_coefficient_profile;\npub use coefficient_profile::project_z_estimate_to_coefficient_q24;\npub use conditional_moments::ConditionalMomentSampleV1;\npub use conditional_moments::ConditionalMomentsV1;\npub use conditional_moments::estimate_conditional_moments;",
+                    "matches": [
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          200,
+                          237
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "display_title": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "      \"sourceBlob\": \"6643f52aee0c689142323d967f976b76395c7c8b\"\n    },\n    {\n      \"operation\": \"project_z_estimate_to_coefficient_q24\",\n      \"nativeSymbol\": \"codex_hepta_ndu::project_z_estimate_to_coefficient_q24\",\n      \"sourcePath\": \"codex-rs/hepta-ndu/src/coefficient_profile.rs\",\n      \"inputs\": [",
+                    "matches": [
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          96,
+                          133
+                        ]
+                      },
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          176,
+                          213
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "display_title": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "use super::admit_ndu_coefficient_profile;\nuse super::project_z_estimate_to_coefficient_q24;\nuse crate::CovarianceConventionV1;",
+                    "matches": [
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          53,
+                          90
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": "    };\n    let projected = project_z_estimate_to_coefficient_q24(&estimate, &admitted, &conversion, 5_000)\n        .expect(\"projection\");",
+                    "matches": [
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          27,
+                          64
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "display_title": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "use codex_hepta_ndu::admit_z_conversion_profile;\nuse codex_hepta_ndu::project_z_estimate_to_coefficient_q24;\nuse codex_hepta_types::AuthorityPosture;",
+                    "matches": [
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          70,
+                          107
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": "    let projection =\n        project_z_estimate_to_coefficient_q24(&estimate, &coefficient_profile, &z_conversion, 50)\n            .expect(\"q24 projection\");",
+                    "matches": [
+                      {
+                        "text": "project_z_estimate_to_coefficient_q24",
+                        "indices": [
+                          29,
+                          66
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "symbol": "admit_ndu_coefficient_profile",
+      "normal_response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "display_title": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "/// Admits the semantic/numeric coefficient profile only. The artifact manifest\n/// digest is verified against learning.artifacts by the product consumer; this\n/// crate cannot self-authenticate artifact provenance or select an artifact.\npub fn admit_ndu_coefficient_profile(\n    specification: NduCoefficientProfileV1,\n    covariance: &AdmittedCovarianceProfileV1,\n    z_conversion: &AdmittedZConversionProfileV1,",
+                    "matches": [
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          245,
+                          274
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/lib.rs",
+                "path": "codex-rs/hepta-ndu/src/lib.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/lib.rs",
+                "display_title": "codex-rs/hepta-ndu/src/lib.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "pub use coefficient_profile::NduCoefficientProfileError;\npub use coefficient_profile::NduCoefficientProfileV1;\npub use coefficient_profile::NduCoefficientProjectionV1;\npub use coefficient_profile::admit_ndu_coefficient_profile;\npub use coefficient_profile::project_z_estimate_to_coefficient_q24;\npub use conditional_moments::ConditionalMomentSampleV1;\npub use conditional_moments::ConditionalMomentsV1;",
+                    "matches": [
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          197,
+                          226
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "path": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "display_title": "docs/modules/utility.ndu/IMPLEMENTATION_MAP.json",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "      \"sourceBlob\": \"7ffa8e5f0e4dff4ae6031e3c3d3bf9b1d391ad7e\"\n    },\n    {\n      \"operation\": \"admit_ndu_coefficient_profile\",\n      \"nativeSymbol\": \"codex_hepta_ndu::admit_ndu_coefficient_profile\",\n      \"sourcePath\": \"codex-rs/hepta-ndu/src/coefficient_profile.rs\",\n      \"inputs\": [",
+                    "matches": [
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          96,
+                          125
+                        ]
+                      },
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          168,
+                          197
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "display_title": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "use super::NduCoefficientProfileV1;\nuse super::admit_ndu_coefficient_profile;\nuse super::project_z_estimate_to_coefficient_q24;",
+                    "matches": [
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          47,
+                          76
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": "    let conversion = conversion();\n    let admitted = admit_ndu_coefficient_profile(\n        specification(&covariance, &conversion),",
+                    "matches": [
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          54,
+                          83
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "display_title": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "use codex_hepta_ndu::admit_covariance_profile;\nuse codex_hepta_ndu::admit_ndu_coefficient_profile;\nuse codex_hepta_ndu::admit_z_conversion_profile;",
+                    "matches": [
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          68,
+                          97
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": "    .expect(\"z conversion\");\n    let coefficient_profile = admit_ndu_coefficient_profile(\n        NduCoefficientProfileV1 {",
+                    "matches": [
+                      {
+                        "text": "admit_ndu_coefficient_profile",
+                        "indices": [
+                          59,
+                          88
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    },
+    {
+      "symbol": "estimate_conditional_moments",
+      "normal_response": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "Action completed."
+            }
+          ],
+          "structuredContent": {
+            "results": [
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/conditional_moments.rs",
+                "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/conditional_moments.rs",
+                "display_title": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "/// Estimates one declared stratum with bounded, centered online moments.\n/// Upstream must verify source provenance and that conditioning uses no future\n/// features. Matching digests do not establish conditional identification.\npub fn estimate_conditional_moments(\n    samples: &[ConditionalMomentSampleV1],\n    source_digest: Digest32,\n    profile: &AdmittedCovarianceProfileV1,",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          237,
+                          265
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+                "path": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+                "display_title": "codex-rs/hepta-ndu/COVARIANCE_REGRESSION.md",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "digest namespace; they are not a reinterpretation of `NduCoefficientManifestV1`\nbytes.\n\n`estimate_conditional_moments` processes 2–512 samples from one externally defined\npre-boundary conditioning stratum and one duration. It centers both increments\nand utility using online updates, with population divisor n. Matching conditioning\ndigests enforce grouping; source authentication, feature timing, fold isolation",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          89,
+                          117
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/lib.rs",
+                "path": "codex-rs/hepta-ndu/src/lib.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/lib.rs",
+                "display_title": "codex-rs/hepta-ndu/src/lib.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "pub use coefficient_profile::project_z_estimate_to_coefficient_q24;\npub use conditional_moments::ConditionalMomentSampleV1;\npub use conditional_moments::ConditionalMomentsV1;\npub use conditional_moments::estimate_conditional_moments;\npub use covariance::ZEstimateV1;\npub use covariance::solve_backward_regression;\npub use covariance_profile::AdmittedCovarianceProfileV1;",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          204,
+                          232
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/qualification/module-execution-dossiers/detail/utility.ndu.md",
+                "path": "qualification/module-execution-dossiers/detail/utility.ndu.md",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/qualification/module-execution-dossiers/detail/utility.ndu.md",
+                "display_title": "qualification/module-execution-dossiers/detail/utility.ndu.md",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "\n## 8. Current native implementation\n\n- **Implemented entrypoints:** `evaluate_candidates_with_policy` in [codex-rs/hepta-ndu/src/evaluator.rs](../../../codex-rs/hepta-ndu/src/evaluator.rs); `solve_preference_target` and hierarchy-scoped `validate_staged_updates` in [codex-rs/hepta-ndu/src/preference.rs](../../../codex-rs/hepta-ndu/src/preference.rs); `bind_solver_iteration_receipt_v1` in [codex-rs/hepta-ndu/src/protocol.rs](../../../codex-rs/hepta-ndu/src/protocol.rs); `estimate_conditional_moments` in [codex-rs/hepta-ndu/src/conditional_moments.rs](../../../codex-rs/hepta-ndu/src/conditional_moments.rs); `solve_backward_regression` in [codex-rs/hepta-ndu/src/covariance.rs](../../../codex-rs/hepta-ndu/src/covariance.rs); `convert_z_to_original_q24` in [codex-rs/hepta-ndu/src/z_conversion.rs](../../../codex-rs/hepta-ndu/src/z_conversion.rs); `NduProjectionStoreV1` in [codex-rs/hepta-ndu/src/projection_store.rs](../../../codex-rs/hepta-ndu/src/projection_store.rs).\n- **State and recovery:** The deterministic Q32 evaluator and native f64 shadow regression are distinct profiles. Regression solves centered `Z Sigma = B` (rate convention `Z Q = B/dt`) using scaled Cholesky and bounded diagnostics. Projection journal recovery validates both hash-chain and transition semantics with scoped revocation. The durable store adds single-writer ownership, synchronized copy-on-mutate persistence, crash-temp cleanup, poison-on-indeterminate behavior, reopen and monotonic backup restore.\n- **Stochastic numerical compatibility:** [codex-rs/hepta-ndu/src/z_conversion.rs](../../../codex-rs/hepta-ndu/src/z_conversion.rs) admits original/whitened coordinate conventions, converts `Z_xi` back to `Z_m` through the declared `L`, and emits digest-bound signed-Q24 conversion evidence. It does not authenticate or select a learned coefficient artifact.\n- **Current composition:** the request-local chain `runtime.agentd cognitive_context -> control plan_observed_context -> evaluate_prepared_plan_with_ndu -> NDU V2 evaluator` is established in source and has focused Control regressions; `codex-rs/hepta-intelligence/src/vertical.rs` is an additional read-only composition surface. `authenticatedProductionOwner` remains not established.",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          476,
+                          504
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+                "path": "qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+                "display_title": "qualification/module-execution-dossiers/NATIVE_BINDINGS.json",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "        \"evaluate_recursive_utility\",\n        \"mul_q32_ties_even\",\n        \"admit_covariance_profile\",\n        \"estimate_conditional_moments\",\n        \"solve_backward_regression\"\n      ]\n    },",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          112,
+                          140
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+                "path": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+                "display_title": "qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "      \"implementationState\": \"specified_not_product_evidence\",\n      \"apiContract\": \"Implemented native evaluate_candidates/evaluate_candidates_with_policy, solve_preference_target, validate_staged_updates, evaluate_recursive_utility, mul_q32_ties_even, admit_covariance_profile, estimate_conditional_moments and solve_backward_regression. The centered Z*Sigma=B shadow solver exists; production profile/consumer admission and independent convergence evidence remain separate.\",\n      \"stateAndEncoding\": \"Append preference/utility projections by scope+subject+objective+predecessor+event+coefficient. Temporal state may advance; selected parameter bytes and objective do not change within run.\",",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          280,
+                          308
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": "            \"path\": \"codex-rs/hepta-ndu/src/conditional_moments.rs\",\n            \"symbol\": \"estimate_conditional_moments\"\n          },",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          92,
+                          120
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/covariance_tests.rs",
+                "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/covariance_tests.rs",
+                "display_title": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "use crate::admit_covariance_profile;\nuse crate::estimate_conditional_moments;\nuse pretty_assertions::assert_eq;",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          48,
+                          76
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": ") -> ConditionalMomentsV1 {\n    checked(estimate_conditional_moments(\n        samples,",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          40,
+                          68
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              },
+              {
+                "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+                "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+                "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+                "display_title": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+                "text_matches": [
+                  {
+                    "property": "content",
+                    "fragment": "    use crate::admit_covariance_profile;\n    use crate::estimate_conditional_moments;\n    use crate::solve_backward_regression;",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          56,
+                          84
+                        ]
+                      }
+                    ]
+                  },
+                  {
+                    "property": "content",
+                    "fragment": "    }\n    let moments = estimate_conditional_moments(\n        &samples,",
+                    "matches": [
+                      {
+                        "text": "estimate_conditional_moments",
+                        "indices": [
+                          24,
+                          52
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          },
+          "isError": false
+        }
+      }
+    }
+  ],
+  "search_scope_note": "GitHub search returned default-main URLs at 45f4d808...; it is a locator, not a complete fixed-ref research call graph.",
+  "fullread_ledger": [
+    {
+      "key": "conditional_moments",
+      "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "bytes": 4962,
+      "sha256": "ce48afe1ce6bfc0e5cea2f0fe7c93c1a8bba55c2918a5ff6c75bc05638fa734a",
+      "git_blob": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+      "lines": 133,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "covariance",
+      "path": "codex-rs/hepta-ndu/src/covariance.rs",
+      "bytes": 8695,
+      "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150",
+      "git_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+      "lines": 241,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "covariance_profile",
+      "path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "bytes": 3483,
+      "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe",
+      "git_blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a",
+      "lines": 108,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "coefficient_profile",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "bytes": 7871,
+      "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a",
+      "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+      "lines": 223,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "z_conversion",
+      "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+      "bytes": 12441,
+      "sha256": "634634d71ec56da240fb89449705d6334cb3b78fa62a694969f6cc6872a450b1",
+      "git_blob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+      "lines": 353,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "coefficient_profile_tests",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "bytes": 5149,
+      "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475",
+      "git_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+      "lines": 146,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "z_conversion_tests",
+      "path": "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "bytes": 5835,
+      "sha256": "e7b016e37ffa4fcf9e7760f21eb5e680a48457b286c1b82ba3e1b248076dbc65",
+      "git_blob": "69664c267c19eb7c0204367a949e45e66b033f1b",
+      "lines": 159,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "covariance_tests",
+      "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "bytes": 10932,
+      "sha256": "b4eb83f3a3acd7e9de165fc864355e6f1a2cde3abeaee0a8618fe6833249386a",
+      "git_blob": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+      "lines": 323,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "ndu_lib",
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "bytes": 8748,
+      "sha256": "0a23ba6e3b611e39db9ad2366879ef2de6bfe832681369ccfaedb930f8bbdc7f",
+      "git_blob": "d92e9dceb3aa0d92880aedec4530bdbd8f6a0009",
+      "lines": 204,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "ndu_cargo",
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "lines": 23,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "stochastic_admission",
+      "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission.rs",
+      "bytes": 12277,
+      "sha256": "25dae8d7a9df819a9bb1ffb5516339c5554c01e514f4e18cde9beb8abdf3b25a",
+      "git_blob": "64ce0c612f4212fa0465177a74036b1cf3667e22",
+      "lines": 316,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    },
+    {
+      "key": "stochastic_admission_tests",
+      "path": "codex-rs/hepta-intelligence/src/ndu_stochastic_admission_tests.rs",
+      "bytes": 21822,
+      "sha256": "9fe8bb834876ccff47b98299cbbfccb15ac16610f5a3245c1c2cd93e024ce275",
+      "git_blob": "b59bde57c494c2f4990e82d1250f0b28a8f8eec4",
+      "lines": 549,
+      "fixed_ref": "f335b68b3397897336f259b0512a033628fc6702",
+      "read_scope": "full",
+      "byte_identity_verified": true
+    }
+  ]
+}

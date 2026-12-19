@@ -6,6 +6,7 @@ use codex_hepta_types::Digest32;
 
 use crate::AdmittedCovarianceProfileV1;
 use crate::AdmittedZConversionProfileV1;
+use crate::ZCoordinateConventionV1;
 use crate::ZEstimateV1;
 use crate::convert_z_to_original_q24;
 
@@ -157,9 +158,10 @@ pub fn admit_ndu_coefficient_profile(
     })
 }
 
-/// Converts only a Z estimate from the exact covariance profile bound into the
-/// admitted coefficient profile. Coordinate conversion and Q24 rounding are
-/// delegated to the separately admitted Z conversion profile.
+/// Projects an original-increment Z estimate from the exact covariance profile
+/// bound into the admitted coefficient profile. The conversion profile must also
+/// declare original-increment inputs; regression has already solved in those
+/// coordinates. Q24 rounding remains delegated to that conversion profile.
 pub fn project_z_estimate_to_coefficient_q24(
     estimate: &ZEstimateV1,
     profile: &AdmittedNduCoefficientProfileV1,
@@ -178,6 +180,8 @@ pub fn project_z_estimate_to_coefficient_q24(
     if estimate.covariance_profile_digest != profile.specification.covariance_profile_digest
         || z_conversion.digest != profile.specification.z_conversion_profile_digest
         || z_conversion.specification.units_digest != profile.specification.units_digest
+        || z_conversion.specification.source_coordinates
+            != ZCoordinateConventionV1::OriginalIncrement
     {
         return Err(NduCoefficientProfileError::ProfileMismatch);
     }
