@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.public-floor-lp.additional-analytic-case.v1",
+  "name": "strict_integrality_gap_51_100",
+  "input": {
+    "schema": "hepta.public-history-floor-input.v1",
+    "binding": {
+      "kind": "analytic_fixture",
+      "query_sha256": "34d81859c5855e540b3bb839f80d0cfcd4de186b66f090f8ef03fda934851d33",
+      "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+      "objective_sha256": "7a30791ae01e1d6a17a475efe255e0e305928840b5f79c157ba4668823f2c92b",
+      "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+    },
+    "eta": [
+      "1",
+      "1"
+    ],
+    "horizon": 1,
+    "floor_scope": "fixed_initial",
+    "floor": [
+      [
+        "51",
+        "100"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ],
+    "roots": [
+      {
+        "node": 0,
+        "public_initial_hex": "61",
+        "weight": [
+          "1",
+          "1"
+        ]
+      }
+    ],
+    "nodes": [
+      {
+        "kind": "decision",
+        "requested": [
+          true,
+          false,
+          false,
+          false
+        ],
+        "complete": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "branches": [
+          {
+            "action": 0,
+            "outcomes": [
+              {
+                "probability": [
+                  "1",
+                  "1"
+                ],
+                "observation_hex": "78",
+                "next": 1
+              }
+            ]
+          },
+          {
+            "action": 4,
+            "outcomes": [
+              {
+                "probability": [
+                  "1",
+                  "1"
+                ],
+                "observation_hex": "78",
+                "next": 2
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "kind": "terminal",
+        "status": "complete",
+        "reward_q32_raw": 4294967296,
+        "qualities": [
+          [
+            "0",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      },
+      {
+        "kind": "terminal",
+        "status": "complete",
+        "reward_q32_raw": 0,
+        "qualities": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "continuous_text_probability": [
+      "49",
+      "100"
+    ],
+    "discrete_text_probability": [
+      "7",
+      "16"
+    ],
+    "hamilton_counts": [
+      [
+        8,
+        0,
+        0,
+        0,
+        8
+      ]
+    ],
+    "hamilton_floor_feasible": false,
+    "predeclared_seed": [
+      [
+        7,
+        0,
+        0,
+        0,
+        9
+      ]
+    ],
+    "selected_seed_quality0": [
+      "9",
+      "16"
+    ],
+    "partition_gap_factor": [
+      "21",
+      "400"
+    ],
+    "partition_gap_basis": "exp(-1)-exp(-2)",
+    "actual": null
+  }
+}

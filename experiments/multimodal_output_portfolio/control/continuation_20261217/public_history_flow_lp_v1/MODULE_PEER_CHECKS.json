@@ -1,0 +1,383 @@
+{
+  "schema": "hepta.public-floor-lp.independent-static-checks.v1",
+  "reviewer": "runtime_compute_v2",
+  "inputs": [
+    {
+      "role": "package",
+      "bytes": 2227,
+      "sha256": "144513fbe6d430a88e8719a561966076e14f2598e37f5315a4720c983fa8be1c",
+      "git_blob": "876b11c4ba835e1880afa2ee390ca009bf259cc3",
+      "lines": 70,
+      "expected_git": "876b11c4ba835e1880afa2ee390ca009bf259cc3"
+    },
+    {
+      "role": "lp",
+      "bytes": 12156,
+      "sha256": "c54970087ec9612c0707694743a94b979f7e5b4b004f41beef428ed4bfdbbe64",
+      "git_blob": "ac3f666439e9a0b5ea370d04257dbe7828750cdf",
+      "lines": 291,
+      "expected_git": "ac3f666439e9a0b5ea370d04257dbe7828750cdf"
+    },
+    {
+      "role": "flow",
+      "bytes": 13108,
+      "sha256": "fe762bcf46ee658677142b5793cd8b991090b06db8726c880a942c1df562f517",
+      "git_blob": "54473a519f35d7b29ead5baf358cbe7ab083e8e1",
+      "lines": 251,
+      "expected_git": "54473a519f35d7b29ead5baf358cbe7ab083e8e1"
+    },
+    {
+      "role": "driver",
+      "bytes": 7345,
+      "sha256": "c5ed6e2041ed5a336af5863b0f55db474c8ccfa72ccbb3780747a55a505c65ef",
+      "git_blob": "d964785b686c42ca8393c2cf91fbe7491ad162a5",
+      "lines": 126,
+      "expected_git": "d964785b686c42ca8393c2cf91fbe7491ad162a5"
+    },
+    {
+      "role": "contract",
+      "bytes": 6808,
+      "sha256": "7c664be2cdeae21f351b893de4d85700caf87b81386222631e7333f4ad5e2efe",
+      "git_blob": "6d19e722c3663880b1591f26beae67fcf6bf9f11",
+      "lines": 57,
+      "expected_git": "6d19e722c3663880b1591f26beae67fcf6bf9f11"
+    },
+    {
+      "role": "fixture51",
+      "bytes": 3249,
+      "sha256": "0f3869b9c4f23e0fabd2c290a3a38f886cdb43ffc0f998191d0f0ad1bc0ad0a3",
+      "git_blob": "e0d3d0a2e376f53fa4d3fc4f6b1ea6be559fc575",
+      "lines": 178,
+      "expected_git": "e0d3d0a2e376f53fa4d3fc4f6b1ea6be559fc575"
+    },
+    {
+      "role": "original_core",
+      "bytes": 17285,
+      "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+      "git_blob": "35475f747f53b325c85425244e430ba74952095a",
+      "lines": 370,
+      "expected_git": "35475f747f53b325c85425244e430ba74952095a"
+    },
+    {
+      "role": "proof",
+      "bytes": 10390,
+      "sha256": "3d71229e36fd99fcb516676caf98919e74823c4acf13b211b140dced676487fa",
+      "git_blob": "4ef0d8b8fd43e93c0803b8e4fe1d1bb6729f2717",
+      "lines": 151,
+      "expected_git": "4ef0d8b8fd43e93c0803b8e4fe1d1bb6729f2717"
+    },
+    {
+      "role": "interval",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "lines": 242,
+      "expected_git": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    }
+  ],
+  "check_count": 39,
+  "checks": [
+    {
+      "id": "identity_package",
+      "passed": true,
+      "evidence": {
+        "bytes": 2227,
+        "sha256": "144513fbe6d430a88e8719a561966076e14f2598e37f5315a4720c983fa8be1c",
+        "git_blob": "876b11c4ba835e1880afa2ee390ca009bf259cc3",
+        "lines": 70
+      }
+    },
+    {
+      "id": "identity_lp",
+      "passed": true,
+      "evidence": {
+        "bytes": 12156,
+        "sha256": "c54970087ec9612c0707694743a94b979f7e5b4b004f41beef428ed4bfdbbe64",
+        "git_blob": "ac3f666439e9a0b5ea370d04257dbe7828750cdf",
+        "lines": 291
+      }
+    },
+    {
+      "id": "identity_flow",
+      "passed": true,
+      "evidence": {
+        "bytes": 13108,
+        "sha256": "fe762bcf46ee658677142b5793cd8b991090b06db8726c880a942c1df562f517",
+        "git_blob": "54473a519f35d7b29ead5baf358cbe7ab083e8e1",
+        "lines": 251
+      }
+    },
+    {
+      "id": "identity_driver",
+      "passed": true,
+      "evidence": {
+        "bytes": 7345,
+        "sha256": "c5ed6e2041ed5a336af5863b0f55db474c8ccfa72ccbb3780747a55a505c65ef",
+        "git_blob": "d964785b686c42ca8393c2cf91fbe7491ad162a5",
+        "lines": 126
+      }
+    },
+    {
+      "id": "identity_contract",
+      "passed": true,
+      "evidence": {
+        "bytes": 6808,
+        "sha256": "7c664be2cdeae21f351b893de4d85700caf87b81386222631e7333f4ad5e2efe",
+        "git_blob": "6d19e722c3663880b1591f26beae67fcf6bf9f11",
+        "lines": 57
+      }
+    },
+    {
+      "id": "identity_fixture51",
+      "passed": true,
+      "evidence": {
+        "bytes": 3249,
+        "sha256": "0f3869b9c4f23e0fabd2c290a3a38f886cdb43ffc0f998191d0f0ad1bc0ad0a3",
+        "git_blob": "e0d3d0a2e376f53fa4d3fc4f6b1ea6be559fc575",
+        "lines": 178
+      }
+    },
+    {
+      "id": "identity_original_core",
+      "passed": true,
+      "evidence": {
+        "bytes": 17285,
+        "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+        "git_blob": "35475f747f53b325c85425244e430ba74952095a",
+        "lines": 370
+      }
+    },
+    {
+      "id": "identity_proof",
+      "passed": true,
+      "evidence": {
+        "bytes": 10390,
+        "sha256": "3d71229e36fd99fcb516676caf98919e74823c4acf13b211b140dced676487fa",
+        "git_blob": "4ef0d8b8fd43e93c0803b8e4fe1d1bb6729f2717",
+        "lines": 151
+      }
+    },
+    {
+      "id": "identity_interval",
+      "passed": true,
+      "evidence": {
+        "bytes": 8862,
+        "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+        "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+        "lines": 242
+      }
+    },
+    {
+      "id": "matrix_caps",
+      "passed": true,
+      "evidence": "MAX_VARIABLES, MAX_ROWS, MAX_NONZERO = 96, 160, 2048"
+    },
+    {
+      "id": "arithmetic_caps",
+      "passed": true,
+      "evidence": "MAX_BITS, MAX_TABLEAU_CELLS, MAX_PIVOTS = 2048, 32768, 256"
+    },
+    {
+      "id": "farkas_original_columns",
+      "passed": true,
+      "evidence": "original.need(lhs <= (F(0) if farkas else cost), \"dual column inequality\")"
+    },
+    {
+      "id": "farkas_positive",
+      "passed": true,
+      "evidence": "original.need(value > 0, \"positive exact Farkas contradiction\")"
+    },
+    {
+      "id": "negative_rhs_surplus",
+      "passed": true,
+      "evidence": "row[matrix.n + i - eq] = F(-sign)"
+    },
+    {
+      "id": "independent_phase_one_primal",
+      "passed": true,
+      "evidence": "bounds = verify_primal(matrix, vector, ops)\n        report[\"primal\"] = {\"vector\": vector, \"objective\": bounds}"
+    },
+    {
+      "id": "cleanup_zero_rhs",
+      "passed": true,
+      "evidence": "original.need(state[\"rhs\"][i] == 0, \"artificial basic is zero\")"
+    },
+    {
+      "id": "retained_transform_on_row_drop",
+      "passed": true,
+      "evidence": "for key in (\"rows\", \"rhs\", \"transform\", \"basis\"):\n                    state[key].pop(i)"
+    },
+    {
+      "id": "phase_two_equalities",
+      "passed": true,
+      "evidence": "original.need(value == bounds[0] == bound, \"exact primal-dual equality\")"
+    },
+    {
+      "id": "pivot_commit_after_budget",
+      "passed": true,
+      "evidence": "ops.tick(0)\n    state.update(rows=new_rows, transform=new_transform, rhs=new_rhs, basis=basis)"
+    },
+    {
+      "id": "raw_history_key",
+      "passed": true,
+      "evidence": "history + ((action, observed[\"observation_hex\"]),)"
+    },
+    {
+      "id": "chance_normalized_per_action",
+      "passed": true,
+      "evidence": "ops.total(prob for _, prob in transition[h, action]) == 1"
+    },
+    {
+      "id": "latent_public_objective_check",
+      "passed": true,
+      "evidence": "terminal_mass == 1 and latent == public and latent[4:6] == objective"
+    },
+    {
+      "id": "same_floor_check",
+      "passed": true,
+      "evidence": "all(latent[k] >= prepared[\"floor\"][k] for k in range(4))"
+    },
+    {
+      "id": "old_count_evaluator_reuse",
+      "passed": true,
+      "evidence": "values = original.evaluate(tuple(clean), prepared[\"roots\"], prepared[\"nodes\"],"
+    },
+    {
+      "id": "rounded_tv_formula",
+      "passed": true,
+      "evidence": "original.need(tv == formula and 0 <= tv <= universal, \"exact Hamilton TV bound\")"
+    },
+    {
+      "id": "phase_budget_same_object",
+      "passed": true,
+      "evidence": "ops = lp.Ops(budget)"
+    },
+    {
+      "id": "farkas_no_witness_conflict",
+      "passed": true,
+      "evidence": "original.need(best is None, \"feasible integer witness contradicts Farkas\")"
+    },
+    {
+      "id": "strict_lu_domain",
+      "passed": true,
+      "evidence": "original.need(lower is not None and 0 < lower <= upper <= 1, \"same-query L/U order\")"
+    },
+    {
+      "id": "directed_ce_lower",
+      "passed": true,
+      "evidence": "max(F(-1), -1 - F(log_u[1], interval.GRID))"
+    },
+    {
+      "id": "directed_ce_upper",
+      "passed": true,
+      "evidence": "min(F(1), -1 - F(log_l[0], interval.GRID))"
+    },
+    {
+      "id": "resource_unknown",
+      "passed": true,
+      "evidence": "report.update(status=\"unknown_resource\", resource_stop=str(exc))"
+    },
+    {
+      "id": "per_result_output_cap",
+      "passed": true,
+      "evidence": "len(original.canonical(public)) <= original.MAX_OUTPUT"
+    },
+    {
+      "id": "original_resource_cap",
+      "passed": true,
+      "evidence": "MAX_WORK = 2_000_000"
+    },
+    {
+      "id": "original_parser_domain",
+      "passed": true,
+      "evidence": "max(abs(n).bit_length(), d.bit_length()) > 128"
+    },
+    {
+      "id": "fixture_floor",
+      "passed": true,
+      "evidence": [
+        "51",
+        "100"
+      ]
+    },
+    {
+      "id": "fixture_continuous",
+      "passed": true,
+      "evidence": [
+        "49",
+        "100"
+      ]
+    },
+    {
+      "id": "fixture_discrete",
+      "passed": true,
+      "evidence": [
+        "7",
+        "16"
+      ]
+    },
+    {
+      "id": "fixture_hamilton",
+      "passed": true,
+      "evidence": [
+        [
+          8,
+          0,
+          0,
+          0,
+          8
+        ]
+      ]
+    },
+    {
+      "id": "fixture_gap",
+      "passed": true,
+      "evidence": [
+        "21",
+        "400"
+      ]
+    }
+  ],
+  "manual_derivations": {
+    "execution": false,
+    "phase_one": [
+      "min x subject x>=2: primal x=2, dual lambda=1, value2",
+      "-x=-1: primal x=1, equality dual v=-1, value1",
+      "x=0 and x>=1: v=-1, lambda=1, original coefficient0 and RHS1",
+      "0*x=0 redundancy; zero artificial row -x-y+a=0 permits negative-coefficient cleanup pivot at RHS0"
+    ],
+    "strict_gap": "p_continuous=49/100; p_Hamilton=8/16 violates51/100; p_integer=7/16 gives9/16 quality; partition gap=(21/400)*(exp(-1)-exp(-2))>0",
+    "hamilton": "TV=(r-sum_selected f)/16<=floor(K^2/4)/(16K); K1:0 K2:1/32 K5:3/40; two-step coupling231/1600",
+    "ce": "L<=Z*<=U implies -1-log(U)<=CE*<=-1-log(L), regret<=log(U/L)",
+    "note": "Manual reasoning only. No candidate/oracle/simplex evaluation."
+  },
+  "reading_scope": {
+    "new_modules": "291+251+126 complete lines",
+    "contract": "57 complete lines",
+    "proof": "151 complete lines",
+    "additional_fixture": "complete raw JSON",
+    "original_core": "370 complete lines",
+    "interval": "Full raw identity plus read lines1-149 for exp/log; no new full module proof",
+    "nine_fixture_bodies_re_fetched": false,
+    "runner_or_process_reviewed": false
+  },
+  "limits": {
+    "variables": 96,
+    "rows": 160,
+    "nonzero": 2048,
+    "tableau_cells": 32768,
+    "retained_LP_fraction_bits": 2048,
+    "pivots_total": 256,
+    "shared_seconds": 45,
+    "shared_accounted_work": 2000000,
+    "per_result_bytes": 1048576,
+    "temporary_intermediate_bits_may_be_larger": true,
+    "actual_CPU": null,
+    "actual_RSS": null
+  },
+  "result": "PASS_STATIC_MODULE_SCOPE_ONLY",
+  "candidate_execution": false,
+  "AST": false,
+  "H_calls": 0,
+  "ref_changes": false
+}

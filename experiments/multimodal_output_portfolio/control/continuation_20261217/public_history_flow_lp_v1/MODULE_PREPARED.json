@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.public-floor-flow-lp.modules-prepared.v1",
+  "prepared_only": true,
+  "stage": "Three readable modules plus independent fixed test design; no runnable PROCESS yet",
+  "sources": [
+    {
+      "name": "bounded_rational_lp.py",
+      "git_blob": "ac3f666439e9a0b5ea370d04257dbe7828750cdf",
+      "bytes": 12156,
+      "sha256": "c54970087ec9612c0707694743a94b979f7e5b4b004f41beef428ed4bfdbbe64",
+      "lines": 291
+    },
+    {
+      "name": "public_history_flow.py",
+      "git_blob": "54473a519f35d7b29ead5baf358cbe7ab083e8e1",
+      "bytes": 13108,
+      "sha256": "fe762bcf46ee658677142b5793cd8b991090b06db8726c880a942c1df562f517",
+      "lines": 251
+    },
+    {
+      "name": "public_floor_lp.py",
+      "git_blob": "d964785b686c42ca8393c2cf91fbe7491ad162a5",
+      "bytes": 7345,
+      "sha256": "c5ed6e2041ed5a336af5863b0f55db474c8ccfa72ccbb3780747a55a505c65ef",
+      "lines": 126
+    }
+  ],
+  "contract": {
+    "git_blob": "6d19e722c3663880b1591f26beae67fcf6bf9f11",
+    "bytes": 6808,
+    "sha256": "7c664be2cdeae21f351b893de4d85700caf87b81386222631e7333f4ad5e2efe"
+  },
+  "unchanged": {
+    "core": "35475f747f53b325c85425244e430ba74952095a",
+    "interval": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+    "nine_fixtures": "7f1a6cbba6fbff7af42633de11736c3156da924e",
+    "nine_expectations": "cbf2fc69dec02e4e041419304c9225a3e5072931",
+    "proof": "4ef0d8b8fd43e93c0803b8e4fe1d1bb6729f2717"
+  },
+  "additional_case": {
+    "git_blob": "e0d3d0a2e376f53fa4d3fc4f6b1ea6be559fc575",
+    "bytes": 3249,
+    "sha256": "0f3869b9c4f23e0fabd2c290a3a38f886cdb43ffc0f998191d0f0ad1bc0ad0a3"
+  },
+  "limits": {
+    "variables": 96,
+    "rows": 160,
+    "nonzero": 2048,
+    "tableau_cells": 32768,
+    "LP_rational_bits": 2048,
+    "pivots": 256,
+    "shared_seconds": 45,
+    "shared_work": 2000000,
+    "per_result_bytes": 1048576
+  },
+  "execution": false,
+  "AST": false,
+  "H_calls": 0,
+  "ref_changes": false,
+  "actual": {
+    "feasibility": null,
+    "primal": null,
+    "dual": null,
+    "counts": null,
+    "wall": null,
+    "CPU": null,
+    "RSS": null
+  },
+  "pending": "Independent source peer and a bounded test/runner stage; no claimed support for 1664 variables or all production traces."
+}
