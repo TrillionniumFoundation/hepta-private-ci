@@ -495,7 +495,7 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 self.poisoned = true;
                 return Err(Error::PayloadMismatch);
             }
-            let features = batch_result.feature;
+            let mut features = batch_result.feature;
             if features.encoder_digest != request.snapshot.identity.encoder_digest.to_string()
                 || features.head_digest != request.head_digest
             {
@@ -535,6 +535,8 @@ impl<D: ModelDriver> InferenceWorker<D> {
                 .identity
                 .digest()
                 .map_err(|_| Error::FeatureContract)?;
+            features.observed_memory_bytes =
+                loaded_selected_bytes.max(features.observed_memory_bytes);
             let observation_digest =
                 observation_digest_v3(request, &features, status, self.generation, identity_digest);
             outputs.push(SharedNeuronFeatureResultV3 {
@@ -1021,7 +1023,7 @@ mod tests {
                         head_digest: request.head_digest.clone(),
                         drive_q24: vec![0; request.expected_output_width],
                         prediction_q24: vec![0; request.expected_output_width],
-                        observed_memory_bytes: 1024,
+                        observed_memory_bytes: 512,
                         transient_allocation_bytes: self.transient,
                         queue_age_micros: 0,
                         latency_micros: 0,
@@ -1089,7 +1091,13 @@ mod tests {
             assert!(worker.active_requests.is_empty());
             assert_eq!(worker.models["model.shared"].active_requests, 0);
             if permitted {
-                assert_eq!(result.expect("one physical Arc under grant").len(), 2);
+                let rows = result.expect("one physical Arc under grant");
+                assert_eq!(
+                    rows.iter()
+                        .map(|row| row.observed_memory_bytes)
+                        .collect::<Vec<_>>(),
+                    [1024, 1024]
+                );
                 assert!(!worker.poisoned);
             } else {
                 assert_eq!(result, Err(Error::ModelCapacity));
