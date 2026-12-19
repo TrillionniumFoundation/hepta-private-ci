@@ -1,3 +1,5 @@
+use codex_hepta_automation::bounded_circuit::CircuitEdgeV2;
+use codex_hepta_automation::bounded_circuit::CircuitNodeV2;
 use std::sync::atomic::Ordering;
 
 use codex_hepta_automation::*;

@@ -57,7 +57,8 @@ impl RootObservationStream {
         Self::from_stream_until(stream, peer, root_pidfd, timeout, Instant::now() + lifetime)
     }
 
-    #[cfg(test)]
+    /// Bind the launcher's selected owner UID through the original transport.
+    /// Root callers retain UID 0 through from_stream and from_stream_until.
     pub(super) fn from_stream_for_uid(
         stream: UnixStream,
         peer: AgentdRootAuthorityPeer,

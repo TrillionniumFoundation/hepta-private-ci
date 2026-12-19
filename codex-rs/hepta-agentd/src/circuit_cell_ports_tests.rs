@@ -2,6 +2,8 @@ use super::*;
 use crate::CircuitCellRepresentationEncoderV1;
 use crate::circuit_cell_output_schema_v2;
 use crate::decode_circuit_cell_ports_v2;
+use codex_hepta_automation::bounded_circuit::CircuitEdgeV2;
+use codex_hepta_automation::bounded_circuit::CircuitNodeV2;
 use pretty_assertions::assert_eq;
 use std::sync::Arc;
 

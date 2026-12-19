@@ -22,6 +22,20 @@ mod action_skill_tests;
 
 mod authorized_effect;
 mod automation_taskflow;
+mod circuit_admission;
+mod circuit_budget;
+mod circuit_compute;
+mod circuit_drain;
+mod circuit_history;
+mod circuit_join;
+mod circuit_journal;
+mod circuit_learning_outbox;
+mod circuit_profile;
+mod circuit_progress;
+mod circuit_runtime;
+mod circuit_state;
+mod circuit_store;
+mod circuit_task_readback;
 mod circuit_v2;
 mod dispatch_recovery;
 mod effect_dispatch_ledger;
@@ -233,4 +247,52 @@ pub use taskflow_step::TaskFlowStepState;
 pub use timer_lifecycle::TimerDrainStatus;
 pub use timer_lifecycle::TimerPhase;
 
-pub const AUTOMATION_SCHEMA_VERSION: u32 = 23;
+pub const AUTOMATION_SCHEMA_VERSION: u32 = 26;
+pub use circuit_admission::CircuitComputationAdmissionV2;
+pub use circuit_admission::CircuitComputationClaimV2;
+pub use circuit_budget::CircuitBudgetV2;
+pub use circuit_history::CircuitLeaseClaimV2;
+pub use circuit_history::CircuitRecoverySettlementV2;
+pub use circuit_join::CircuitJoinEnvelopeV2;
+pub use circuit_join::circuit_join_output_schema_v2;
+pub use circuit_learning_outbox::CircuitLearningDeliveryV1;
+pub use circuit_learning_outbox::CircuitLearningIntentV1;
+pub use circuit_learning_outbox::CircuitLearningOutboxErrorV1;
+pub use circuit_profile::BoundedCircuitDefinitionV2;
+pub use circuit_profile::CircuitExitV2;
+pub use circuit_profile::CircuitJoinV2;
+pub use circuit_profile::CircuitLimitsV2;
+pub use circuit_profile::CircuitNodeKindV2;
+pub use circuit_profile::CircuitProfileV2;
+pub use circuit_profile::CircuitProgramV2;
+pub use circuit_state::CircuitActivationStatusV2;
+pub use circuit_state::CircuitCommandReceiptV2;
+pub use circuit_state::CircuitCommandStatusV2;
+pub use circuit_state::CircuitCommandV2;
+pub use circuit_state::CircuitCommittedTraceV2;
+pub use circuit_state::CircuitCompletionV2;
+pub use circuit_state::CircuitComputationTimesV2;
+pub use circuit_state::CircuitDispatchV2;
+pub use circuit_state::CircuitEventV2;
+pub use circuit_state::CircuitStartV2;
+pub use circuit_state::CircuitStopReasonV2;
+
+/// Types for the bounded-circuit reducer, distinct from the existing Circuit V2 API.
+pub mod bounded_circuit {
+    pub use crate::circuit_profile::CircuitEdgeV2;
+    pub use crate::circuit_profile::CircuitNodeV2;
+    pub use crate::circuit_state::CircuitActivationV2;
+    pub use crate::circuit_state::CircuitRunV2;
+}
+
+#[cfg(test)]
+#[path = "circuit_runtime_tests.rs"]
+mod circuit_runtime_tests;
+
+#[cfg(test)]
+#[path = "circuit_store_tests.rs"]
+mod circuit_store_tests;
+
+#[cfg(test)]
+#[path = "bounded_circuit_schema_tests.rs"]
+mod bounded_circuit_schema_tests;

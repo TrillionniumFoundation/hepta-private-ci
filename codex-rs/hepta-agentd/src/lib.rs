@@ -1617,6 +1617,9 @@ mod circuit_model_selection_receipt_owner;
 mod circuit_next_use_receipt_owner;
 
 #[cfg(target_os = "linux")]
+mod artifact_original_head;
+
+#[cfg(target_os = "linux")]
 mod learning_owner_command_channel;
 
 mod learning_owner_journal;
@@ -1786,6 +1789,24 @@ pub use circuit_next_use_receipt_owner::OriginalCircuitNextUseReceiptSourcesV1;
 
 #[cfg(target_os = "linux")]
 pub use circuit_next_use_receipt_owner::OriginalCircuitNextUseRemoteSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::ArtifactHeadSigningConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactHeadConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactHeadErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactHeadOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactRegistrySourceClientV1;
+
+#[cfg(target_os = "linux")]
+pub use artifact_original_head::OriginalArtifactRegistrySourceOwnerV1;
 
 pub use learning_owner_journal::LearningOriginalOwnerErrorV1;
 

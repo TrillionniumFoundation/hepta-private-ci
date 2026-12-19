@@ -48,6 +48,14 @@ use crate::MemoryFederationScopeKind;
 use crate::ObjectiveStartOutcome;
 use crate::SessionIngress;
 
+// The typed single-attempt API is consumed by the Linux Circuit owner. Its
+// protocol framing regressions remain available on every test platform.
+#[cfg(any(target_os = "linux", test))]
+#[path = "client_control.rs"]
+mod control;
+#[cfg(target_os = "linux")]
+pub(crate) use control::ObjectiveStartReplyV1;
+
 pub struct AgentdClient {
     socket_path: PathBuf,
     expected_agent_id: AgentId,

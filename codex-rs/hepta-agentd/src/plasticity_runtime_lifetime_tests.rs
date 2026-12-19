@@ -1134,3 +1134,6 @@ mod replay_host_tests;
 
 #[path = "plasticity_qualification_budget_tests.rs"]
 mod qualification_budget_tests;
+
+#[path = "terminal_learning_tests.rs"]
+mod terminal_learning_tests;

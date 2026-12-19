@@ -31,11 +31,11 @@ pub(super) fn checkpoint_path(
     ))
 }
 
-pub(super) fn recover_publication(
+pub(super) fn read_publication_checkpoints(
     root: &Path,
     operation_id: &StableId,
-) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
-    let mut latest = None;
+) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
+    let mut checkpoints = Vec::new();
     let mut missing_seen = false;
     let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
     for phase in ordered_phases() {
@@ -62,8 +62,16 @@ pub(super) fn recover_publication(
             return Err(ArtifactOwnerHostError::CheckpointMismatch);
         }
         invariant = Some(key);
-        latest = Some(checkpoint);
+        checkpoints.push(checkpoint);
     }
+    Ok(checkpoints)
+}
+
+pub(super) fn recover_publication(
+    root: &Path,
+    operation_id: &StableId,
+) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
+    let latest = read_publication_checkpoints(root, operation_id)?.pop();
     Ok(latest.map(|checkpoint| ArtifactOwnerRecoveryV1 {
         requires_exact_snapshot: checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged,
         checkpoint,

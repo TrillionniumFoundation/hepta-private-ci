@@ -149,6 +149,10 @@ impl LearningArtifactOwnerService {
             && !self.controls.drain_uncertain
             && self.withdrawals_settled()
             && self.recovery_required.is_none()
+            && !self.original_preparation_active
+            && !self
+                .original_preparation_fenced
+                .load(std::sync::atomic::Ordering::Acquire)
     }
 
     /// True only when this owner actually uses and has synchronized the local

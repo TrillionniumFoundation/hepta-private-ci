@@ -7,6 +7,9 @@
 use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
+use std::sync::atomic::Ordering;
 
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
@@ -62,6 +65,11 @@ pub use request_store::OwnerJournalError;
 
 #[path = "owner_service_original_inputs.rs"]
 mod original_inputs;
+#[path = "owner_service_preparation.rs"]
+mod preparation;
+pub use preparation::OriginalArtifactPreparationErrorV1;
+pub use preparation::OriginalArtifactPreparedPublicationV1;
+pub use preparation::OriginalArtifactPublicationContextV1;
 #[path = "owner_service_readback.rs"]
 mod readback;
 
@@ -120,6 +128,9 @@ pub struct LearningArtifactOwnerService {
     successful_requests: u64,
     rejected_requests: u64,
     terminal_replays: u64,
+    original_preparation_instance: Arc<()>,
+    original_preparation_fenced: AtomicBool,
+    original_preparation_active: bool,
 }
 
 impl fmt::Debug for LearningArtifactOwnerService {
@@ -216,6 +227,9 @@ impl LearningArtifactOwnerService {
             successful_requests: 0,
             rejected_requests: 0,
             terminal_replays: 0,
+            original_preparation_instance: Arc::new(()),
+            original_preparation_fenced: AtomicBool::new(false),
+            original_preparation_active: false,
         };
         // A recovered complete frontier must also extend the modern local
         // floor before this owner is exposed to any caller.
@@ -307,6 +321,7 @@ impl LearningArtifactOwnerService {
             ready: !self.draining
                 && self.withdrawals_settled()
                 && self.recovery_required.is_none()
+                && !self.original_preparation_fenced.load(Ordering::Acquire)
                 && now >= self.last_now
                 && now >= self.lease.issued_at
                 && now <= self.lease.expires_at
@@ -391,6 +406,16 @@ impl LearningArtifactOwnerService {
         self.require_settled_withdrawals()?;
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown);
+        }
+        if self.original_preparation_fenced.load(Ordering::Acquire) {
+            return Err(ArtifactOwnerHostError::Indeterminate.into());
+        }
+        if self.original_preparation_active {
+            return Err(LearningArtifactOwnerServiceError::RecoveryRequired(
+                self.recovery_required
+                    .clone()
+                    .unwrap_or_else(|| request.operation_id.clone()),
+            ));
         }
         if request.now < self.last_now {
             return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);

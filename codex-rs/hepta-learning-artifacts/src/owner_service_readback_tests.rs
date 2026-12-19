@@ -293,3 +293,6 @@ fn legacy_writer_fences_after_uncertain_checkpoint_read() {
     assert!(fixture.service.publish(fixture.baseline.clone()).is_ok());
     assert!(fixture.service.recovery_required().is_none());
 }
+
+#[path = "owner_service_readback_compatibility_tests.rs"]
+mod compatibility;

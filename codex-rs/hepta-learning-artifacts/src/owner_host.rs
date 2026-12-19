@@ -56,11 +56,22 @@ use crate::write_candidate_payload_beneath;
 use crate::write_registry_head_witness_beneath;
 use crate::write_registry_snapshot_beneath;
 
+#[path = "owner_head_source.rs"]
+mod head_source;
 #[cfg(target_os = "linux")]
 #[path = "owner_original_reader.rs"]
 mod original_reader;
+#[path = "owner_host_preparation.rs"]
+mod preparation;
 #[path = "owner_host_readback.rs"]
 mod readback;
+#[path = "owner_host_registry_durable.rs"]
+mod registry_durable;
+pub use head_source::ArtifactHeadSigningConfigV1;
+pub use head_source::UntrustedArtifactRegistryDurableV1;
+pub use head_source::decode_artifact_head_bytes_v1;
+pub use head_source::encode_artifact_head_bytes_v1;
+pub use registry_durable::OriginalArtifactRegistryDurableV1;
 #[path = "owner_recovery_view.rs"]
 mod recovery_view;
 #[path = "owner_withdrawal_frontier.rs"]
@@ -601,6 +612,10 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<PathBuf, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::Prepared,
+        )?;
         let manifest = &transaction.intent().admission.validated_manifest.manifest;
         let relative = PathBuf::from("payloads").join(format!(
             "{}-{}.bin",
@@ -653,6 +668,10 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::PayloadDurable,
+        )?;
         let encoded = encode_snapshot(registry, binding)?;
         let expected = RegistrySnapshotReceipt {
             binding,
@@ -707,6 +726,10 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<RegistryHeadWitnessReceipt, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::RegistryDurable,
+        )?;
         let current = self.discover_current_head(now)?;
         let expected_predecessor = transaction.intent().expected_registry_predecessor_head;
         let requirement = match current.as_ref() {
@@ -813,6 +836,10 @@ impl LearningArtifactOwnerHost {
         now: u64,
     ) -> Result<crate::ArtifactPublicationReceiptV1, ArtifactOwnerHostError> {
         self.require_current_writer(now)?;
+        self.require_original_publication_checkpoint(
+            transaction,
+            ArtifactPublicationPhaseV1::WitnessDurable,
+        )?;
         let current = self
             .discover_current_head(now)?
             .ok_or(ArtifactOwnerHostError::CurrentHeadConflict)?;

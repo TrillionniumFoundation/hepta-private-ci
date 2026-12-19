@@ -1,10 +1,56 @@
 //! Original-owner recovery, with an explicit trusted destination boundary.
 use super::*;
 
+#[derive(Clone, Copy)]
+enum DestinationScope<'a> {
+    All,
+    Fixed(&'a str),
+}
+
+impl DestinationScope<'_> {
+    fn includes(self, destination: &str) -> bool {
+        match self {
+            Self::All => true,
+            Self::Fixed(expected) => expected == destination,
+        }
+    }
+}
+
 impl AgentdProductionWriterHost {
+    fn require_reconciliation_scope(&self, scope: DestinationScope<'_>) -> Result<(), AgentdError> {
+        if let DestinationScope::Fixed(destination) = scope
+            && !self.dispatchers.contains_key(destination)
+        {
+            return Err(AgentdError::Protocol(
+                "fixed recovery destination is not attached".into(),
+            ));
+        }
+        Ok(())
+    }
+
     /// Bounded observer-only reconciliation. This never invokes target
     /// dispatch, so an acknowledgement-loss/restart cannot become a resend.
     pub async fn reconcile(&self, limit: usize) -> Result<usize, AgentdError> {
+        self.reconcile_scope(DestinationScope::All, limit).await
+    }
+
+    /// Reconcile only this deployment-fixed destination and its explicitly
+    /// attached old application receipt, without entering an effect channel.
+    pub(crate) async fn reconcile_for_destination(
+        &self,
+        destination: &str,
+        limit: usize,
+    ) -> Result<usize, AgentdError> {
+        self.reconcile_scope(DestinationScope::Fixed(destination), limit)
+            .await
+    }
+
+    async fn reconcile_scope(
+        &self,
+        scope: DestinationScope<'_>,
+        limit: usize,
+    ) -> Result<usize, AgentdError> {
+        self.require_reconciliation_scope(scope)?;
         if !(1..=256).contains(&limit) {
             return Err(AgentdError::Protocol(
                 "production operation reconcile limit must be 1..=256".to_string(),
@@ -16,13 +62,16 @@ impl AgentdProductionWriterHost {
             ));
         }
         let mut total = 0_usize;
-        if let Some((_, previous)) = &self.previous_notes {
+        if let Some((current_destination, previous)) = &self.previous_notes
+            && scope.includes(current_destination)
+        {
             total += self
                 .writer
                 .reconcile_target_batch(previous.as_ref(), limit)
                 .await?;
         }
-        if let Some((_, previous)) = &self.previous_calculator
+        if let Some((current_destination, previous)) = &self.previous_calculator
+            && scope.includes(current_destination)
             && total < limit
         {
             total += self
@@ -30,7 +79,11 @@ impl AgentdProductionWriterHost {
                 .reconcile_target_batch(previous.as_ref(), limit - total)
                 .await?;
         }
-        for dispatcher in self.dispatchers.values() {
+        for dispatcher in self
+            .dispatchers
+            .values()
+            .filter(|dispatcher| scope.includes(dispatcher.destination_id()))
+        {
             if total >= limit {
                 break;
             }
@@ -45,6 +98,26 @@ impl AgentdProductionWriterHost {
     /// grant from the already attached external issuer. Source-unknown rows
     /// are absent from this discovery path and can only use `reconcile`.
     pub async fn reauthorize_pending(&self, limit: usize) -> Result<usize, AgentdError> {
+        self.reauthorize_scope(DestinationScope::All, limit).await
+    }
+
+    /// Renew only internally proved pre-boundary work for a fixed destination.
+    /// This selector comes from trusted composition, never an IPC request.
+    pub(crate) async fn reauthorize_pending_for_destination(
+        &self,
+        destination: &str,
+        limit: usize,
+    ) -> Result<usize, AgentdError> {
+        self.reauthorize_scope(DestinationScope::Fixed(destination), limit)
+            .await
+    }
+
+    async fn reauthorize_scope(
+        &self,
+        scope: DestinationScope<'_>,
+        limit: usize,
+    ) -> Result<usize, AgentdError> {
+        self.require_reconciliation_scope(scope)?;
         if !(1..=256).contains(&limit) {
             return Err(AgentdError::Protocol(
                 "reauthorization limit must be 1..=256".to_string(),
@@ -54,7 +127,11 @@ impl AgentdProductionWriterHost {
             AgentdError::Protocol("production grant provider is not attached".to_string())
         })?;
         let mut attempted = 0;
-        for dispatcher in self.dispatchers.values() {
+        for dispatcher in self
+            .dispatchers
+            .values()
+            .filter(|dispatcher| scope.includes(dispatcher.destination_id()))
+        {
             if attempted >= limit {
                 break;
             }
