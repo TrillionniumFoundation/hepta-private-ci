@@ -1,0 +1,233 @@
+{
+  "schema": "hepta.encoder-production.common-profile.source-scope-and-static-checks.v1",
+  "document": {
+    "git_blob": "0d4f2045212a49917e93d2b99a413f212f383826",
+    "bytes": 29850,
+    "sha256": "80c6da77ab209a29dd332e9985bdac3363c4d2f9c204d63efe2971e7bc6bbc32",
+    "lines": 296
+  },
+  "design_template": {
+    "git_blob": "eb528f91aeb7329c9f1f4b854df3e90ba6bb4cf9",
+    "bytes": 6645,
+    "sha256": "f41bc315b59e3a8c60cb78c329f92822048e7cec421e29b8c5717fb24ba674eb",
+    "ready": false
+  },
+  "exact_text_delta": "d15c83afa151096e0b8e67a7528e9660c359ee37",
+  "source_identities_and_read_scope": [
+    {
+      "key": "audit",
+      "git_blob": "70da67569e17bac9c3069997389063e49533009a",
+      "bytes": 13398,
+      "sha256": "aa6bde7b59f8a3a30f2f1fa62350d237a35715e83bdb307799792920ccd44f18",
+      "lines": 104,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "plan",
+      "git_blob": "4373a2d545d9e1c358e224119e70cc64808db2b6",
+      "bytes": 6900,
+      "sha256": "138cfcf31f30f972759c2f398301701ccc0acf11de7c45e46d4ec313e4c20374",
+      "lines": 61,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "research_model",
+      "git_blob": "91620b4daa31f7d36a7846b03a01f93424516f66",
+      "bytes": 9560,
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c",
+      "lines": 209,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "production_stem",
+      "git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "bytes": 21603,
+      "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176",
+      "lines": 638,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "production_f32",
+      "git_blob": "d17d1b8b9fd56cafa92a47bb0c7244530103f4ed",
+      "bytes": 9617,
+      "sha256": "06ef889418e3b3302424b6fcd379e90b6af3c8a309c747ed5d5dfff2e02a1501",
+      "lines": 264,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "production_cell",
+      "git_blob": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+      "bytes": 12143,
+      "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8",
+      "lines": 302,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "tree",
+      "git_blob": "15d0c6b38aeb922751cbaf5d9e2ab8a167adfa16",
+      "bytes": 11638,
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+      "lines": 259,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "codecs",
+      "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb",
+      "bytes": 7793,
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+      "lines": 194,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "worker",
+      "git_blob": "f6e0d6c34c785af1c5bcb9ad8aa2d7ff1f9f60cb",
+      "bytes": 23109,
+      "sha256": "f599aed6e3ebc1e331f2180c7048fcbe8b158128d8a650548b641b8187349a1f",
+      "lines": 453,
+      "read_scope": "selected lines 138–216 and 245–343 plus keyword references, not full semantic reread",
+      "raw_identity_checked": true
+    },
+    {
+      "key": "global_residual",
+      "git_blob": "ede6eb63fba6fe03c3bdd53f271d8b64962bb329",
+      "bytes": 17513,
+      "sha256": "0cfcb3772d2d35c7caed46aff0edc93e82a5909e5e1b20fc11dcac54fb022beb",
+      "lines": 209,
+      "read_scope": "full",
+      "raw_identity_checked": true
+    }
+  ],
+  "static_integer_layout_accounting": {
+    "adapter": 12304,
+    "flow": 1968,
+    "policy": 115,
+    "head_output_total": 47808,
+    "head_parameters": 812736,
+    "all_parameters": 827123,
+    "full_checkpoint_f32_bytes": 3308492,
+    "projector_i64_bytes": 98432,
+    "non_projector_parameters": 814819,
+    "five_action_state_fixed_width": 40,
+    "wav_bytes": 32044,
+    "accumulator_abs_upper_decimal": "13837309855095848960",
+    "two_pow64_decimal": "18446744073709551616",
+    "accumulator_upper_lt_two_pow64": true
+  },
+  "unknown_actual_fields_confirmed_null": [
+    "frozen_research.actual_checkpoint_sha256",
+    "real_producer.natural_bank_64_forward_identity",
+    "real_producer.authenticated_owner_result_or_readback",
+    "projector_export.actual_parameters",
+    "projector_export.row_range_bounds",
+    "training_and_heads.policy_head",
+    "training_and_heads.value_head",
+    "training_and_heads.uncertainty_head",
+    "training_and_heads.decoder_heads",
+    "comparison_bounds.global_regret_upper",
+    "admission_and_experiments.resource_budget_and_output_capture",
+    "admission_and_experiments.new_runtime_and_owner_composition"
+  ],
+  "mathematical_review": {
+    "method": "manual source reasoning and algebra; not numerical execution or testing",
+    "items": [
+      {
+        "claim": "Q24 input quantization",
+        "condition": "finite IEEE binary32 value in [-8,8]; exact ties-even and no clamp",
+        "result": "absolute value error <= 2^-25; source words remain separate facts"
+      },
+      {
+        "claim": "projector row error",
+        "condition": "parameter/input domain accepted; complete i128 dot followed by one truncation toward zero",
+        "result": "q + (q/2)*row_l1(rounded_weights) + sum(weight_error*abs(input)) + bias_error"
+      },
+      {
+        "claim": "range",
+        "condition": "predeclared domain |x_i|<=B_i",
+        "result": "|bias|+sum(|weight_i|B_i)+row_error<=8 is sufficient, not necessary"
+      },
+      {
+        "claim": "activation",
+        "condition": "tanh retained with certified uniform approximation bound",
+        "result": "tanh is 1-Lipschitz; removing it has a nonvanishing model error"
+      },
+      {
+        "claim": "counts and codec",
+        "condition": "actual F32 source words and positive verified rounding/comparison margins",
+        "result": "continuous-extension discontinuity is not an arbitrarily-small F32 perturbation observation"
+      },
+      {
+        "claim": "finite-path entropic comparison",
+        "condition": "matched legal path indexing; finite eps_t in [0,1], paired reward bound, same innovation and finite span",
+        "result": "reward bound plus log(1+path_TV*(exp(eta*span)-1))/eta"
+      },
+      {
+        "claim": "packed state",
+        "condition": "same fixed profile/candidate order, no truncation, declared optional capacities",
+        "result": "u64/optional-byte/allowed subfields are injective; projected source words need not be"
+      },
+      {
+        "claim": "clock",
+        "condition": "observed remaining equals deadline minus monotonic at prepare",
+        "result": "later feasibility still needs actual admission; no timeless feasibility inference"
+      },
+      {
+        "claim": "actual objective",
+        "condition": "fixed inputs/tree and unchanged exported parameter words/menu/fees/termination",
+        "result": "exact deployed finite-tree objective locally constant in the continuous-shadow export cell"
+      },
+      {
+        "claim": "surrogate training",
+        "condition": "a separately specified fixed domain and differentiable relaxed objective",
+        "result": "its direction theorem does not transfer automatically to bytes, argmax, counts or Q24 deployment"
+      },
+      {
+        "claim": "global residual interface",
+        "condition": "common semantic lift, same innovation coordinates, derivative and coefficient error bounds",
+        "result": "use existing Hamiltonian/boundary/operator composition; missing bounds remain unknown"
+      },
+      {
+        "claim": "class-transfer regret",
+        "condition": "uniform simultaneous value difference epsilon and an actual delta-optimal source policy in a mapped feasible class",
+        "result": "delta + 2*epsilon only in that mapped class; add independent class gap for all production policies"
+      },
+      {
+        "claim": "current four arms",
+        "condition": "actual source uses proposal acceptance",
+        "result": "no source-class global delta is established; first useful transfer test is candidate lower minus transfer bound greater than baseline upper plus transfer bound"
+      }
+    ]
+  },
+  "retained_history": {
+    "old_document": "9e3c04deb90fa472a2603af80aaf647602e89ac5",
+    "old_template": "36a75f3c020ac2a70723c3181d93be7831a690b3",
+    "old_candidate_sources_modified": false
+  },
+  "performed": {
+    "git_read": true,
+    "git_create_blob": true,
+    "pure_text_and_hash": true,
+    "static_layout_integer_arithmetic": true,
+    "candidate_AST": false,
+    "candidate_import": false,
+    "candidate_run": false,
+    "model": false,
+    "RNG": false,
+    "H": false,
+    "Git_ref": false
+  },
+  "scope_limits": [
+    "No new source implementation or runtime admission is supplied.",
+    "No natural 64-forward result, trained common head, or export checkpoint is supplied.",
+    "No source-wide semantic review beyond the explicit full/partial scope is claimed.",
+    "Source identity or public/private data containers are not owner authorization.",
+    "Neither 600s/96MiB nor other old experiment resource limits are inherited by the proposed new architecture."
+  ]
+}

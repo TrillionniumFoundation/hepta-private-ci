@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.encoder-production.common-profile.design.v1",
+  "status": "DESIGN_ONLY_NOT_EXECUTABLE",
+  "ready": false,
+  "theorem_blob": "0d4f2045212a49917e93d2b99a413f212f383826",
+  "frozen_research": {
+    "model_source": "91620b4daa31f7d36a7846b03a01f93424516f66",
+    "worker_source": "f6e0d6c34c785af1c5bcb9ad8aa2d7ff1f9f60cb",
+    "tree_source": "15d0c6b38aeb922751cbaf5d9e2ab8a167adfa16",
+    "codec_source": "7f2c83f45169bc53bdc63029402d00bc070f9ceb",
+    "actual_checkpoint_sha256": null,
+    "checkpoint_declared_parameters": 827123,
+    "checkpoint_declared_f32_bytes": 3308492,
+    "modified": false,
+    "arm": null,
+    "static_output_feedback": null
+  },
+  "production_numeric_sources": {
+    "stem": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+    "f32": "d17d1b8b9fd56cafa92a47bb0c7244530103f4ed",
+    "cell": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+    "source_reference_scope": "exact immutable blobs; no claim that these alone are the latest full product"
+  },
+  "preferred_next_route": "A_train_new_common_production_profile",
+  "route_selected_for_actual_execution": null,
+  "real_producer": {
+    "modality_role_order": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "immutable_modality_id_mapping": null,
+    "words_per_present_slot": 768,
+    "representation_kind": null,
+    "preprocessing_source": null,
+    "model_artifact_identity": null,
+    "runtime_identity": null,
+    "authenticated_owner_result_or_readback": null,
+    "natural_bank_64_forward_identity": null,
+    "unknown_forward_is_missing": false,
+    "declarations_are_authority": false
+  },
+  "projector_export": {
+    "generation": null,
+    "profile_digest": null,
+    "source_domain": null,
+    "input_rounding": "exact IEEE binary32 word -> signed Q24 nearest ties-even; reject nonfinite or abs(x)>8; no clamp",
+    "q24_denominator": "16777216",
+    "shapes": {
+      "weights": [
+        4,
+        4,
+        768
+      ],
+      "bias": [
+        4,
+        4
+      ]
+    },
+    "stored_integer_type": "i64",
+    "canonical_digest_serialization": "existing canonical_modality_projector_digest_v1 and manifest; big endian signed integer vectors with original length framing",
+    "actual_parameters": null,
+    "declared_parameter_count": 12304,
+    "declared_parameter_raw_bytes": 98432,
+    "existing_stem_accumulation": "checked i128 full dot+bias*Q; one final truncation toward zero",
+    "weight_bias_limit_real": "8",
+    "output_limit_real": "8",
+    "valid_input_domain": null,
+    "row_range_bounds": null,
+    "declared_unknown_fields_are_zero": false
+  },
+  "cell_feature_layout": {
+    "stem_projected_width": 16,
+    "missing_mask_width": 4,
+    "u64_fields": [
+      "monotonic_micros",
+      "deadline_micros",
+      "remaining_micros"
+    ],
+    "u64_shift_order": [
+      48,
+      24,
+      0
+    ],
+    "u64_effective_bits": [
+      16,
+      24,
+      24
+    ],
+    "candidate_id_order": null,
+    "candidate_count": null,
+    "complete_allowed_mask_required": true,
+    "optional_bytes_order": [
+      "decoder",
+      "context",
+      "generated_prefix"
+    ],
+    "optional_byte_limits": null,
+    "optional_header": "presence=0 or Q; byte length is raw integer; three-byte big-endian zero-padded limbs",
+    "feature_width_formula": "20+9+K+sum(2+ceil(C_j/3))",
+    "actual_feature_width": null,
+    "hard_feature_width_cap": 512,
+    "individual_optional_byte_limit_cap": 1536,
+    "head_must_consume_exact_same_input": true,
+    "prepared_remaining_is_permanently_feasible": false,
+    "observed_remaining_equals_deadline_minus_monotonic": true,
+    "stem_missing_mask_one_means_missing": true,
+    "stem_missing_mask_zero_means_present": true
+  },
+  "training_and_heads": {
+    "new_architecture_source": null,
+    "actual_head_parameter_layout": null,
+    "policy_head": null,
+    "value_head": null,
+    "uncertainty_head": null,
+    "decoder_heads": null,
+    "shared_parameter_groups": null,
+    "actual_arithmetic_profile": null,
+    "surrogate_or_proposal_method": null,
+    "deployed_discrete_gradient_is_claimed": false,
+    "same_common_initialization_across_new_arms_required": true,
+    "current_old_four_arm_source_is_unchanged": true,
+    "exported_weights_or_default_projectors_present": false,
+    "continuous_surrogate_and_actual_byte_objective_are_separately_bound": true
+  },
+  "route_B_lowering": {
+    "enabled": false,
+    "actual_transform_source": null,
+    "retained_tanh_required": true,
+    "optional_pow2_scale_per_row": null,
+    "original_full_checkpoint_layout_and_static_flag_required": true,
+    "source_F32_error_bound": null,
+    "projector_rounding_error_bounds": null,
+    "activation_error_bounds": null,
+    "downstream_layer_error_bounds": null,
+    "integer_count_stability_margins": null,
+    "actual_codec_stability_margins": null,
+    "same_word_claimed": false,
+    "same_model_by_removing_tanh": false
+  },
+  "semantic_state_and_objective": {
+    "logical_refine_budget": null,
+    "actual_time_unit": "microseconds",
+    "logical_refine_equals_microsecond_budget": false,
+    "decoder_state_interpretation": null,
+    "context_interpretation": null,
+    "prefix_interpretation": null,
+    "required_completion": null,
+    "pending_attempt_and_unknown_cost_state": null,
+    "action_and_noise_joint_law": null,
+    "noise_coordinate_binding": null,
+    "legal_stop_deadline_and_failure_payoffs": null,
+    "objective_driver_and_eta": null,
+    "actual_cost_scope": null,
+    "old_declared_fees_are_measured_production_cost": false
+  },
+  "comparison_bounds": {
+    "source_domain_coverage": null,
+    "uniform_profile_model_errors": null,
+    "derivative_and_critic_bounds": null,
+    "local_lowering_or_operator_error": null,
+    "terminal_boundary_and_reset_bounds": null,
+    "total_coupled_path_TV": null,
+    "paired_reward_error": null,
+    "policy_class_gap": null,
+    "global_regret_upper": null,
+    "candidate_lower": null,
+    "baseline_upper": null,
+    "missing_bound_semantics": "unknown, never inferred zero",
+    "profile_alone_proves_state_sufficiency": false
+  },
+  "admission_and_experiments": {
+    "new_runtime_and_owner_composition": null,
+    "actual_current_use_and_frontier_evidence": null,
+    "E1_numeric_implementation_plan": null,
+    "E2_natural_paired_words_plan": null,
+    "E3_new_training_and_byte_acceptance_plan": null,
+    "E4_actual_owner_decoder_feedback_plan": null,
+    "resource_budget_and_output_capture": null,
+    "old_600s_96MiB_contract_automatically_inherited": false,
+    "model_or_H_execution_performed": false,
+    "authority_granted": false,
+    "actual_end_to_end_complete": false
+  }
+}

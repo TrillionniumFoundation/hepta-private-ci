@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.continuous-inner-value-gradient.final-independent-review-record.v1",
+  "source": {
+    "git_blob": "dc5f40b949b9dab113126e9dda733b520e8999b2",
+    "bytes": 11956,
+    "sha256": "b38b0e0c03d0de87051a04f2fef42c955b91a872a5dade0730960c89849504bd",
+    "lines": 171
+  },
+  "predecessor_source": {
+    "git_blob": "bbe524894964d34b5dcbbcefa492381b086734c4",
+    "bytes": 11929,
+    "sha256": "6f8543d17d88536a2931757880ac46bd92dba062598efb64658678936db29276",
+    "lines": 171
+  },
+  "original_source": {
+    "git_blob": "b4380da9200999efe553eda11f92bd558ac71c7a",
+    "bytes": 11288,
+    "sha256": "a6aa35a92e5b7ad0344fdb32007bf5043297d8c7a9b868b27aaa47c318c39c62",
+    "lines": 170
+  },
+  "full_texts_read": true,
+  "exact_replacements": [
+    {
+      "name": "actual_delta",
+      "old": "B(s)>0 是该连续 F 的严格改进充分条件；真实实现需向下界，不使用一个正的 F32 点估计充当证明。",
+      "new": "B(s)>0 是该连续 F 的严格改进充分条件；真实实现需向下界，不使用一个正的 F32 点估计充当证明。若实际更新/量化使Δ≠s gbar，应记录实际Δ并回到(2)，不能继承未舍入的(3)。"
+    },
+    {
+      "name": "gradient_assembly",
+      "old": "若每个系数梯度的完整参数二范数误差≤ρ0、ρhi、ρdi，同样有\n\\[\n\\rho\\le\\rho_0+C\\max_i(\\rho_{hi}/c_i)+\\sqrt C\\left(\\sum_i\\rho_{di}^2/c_i\\right)^{1/2}. \\tag{9}\n\\]\n",
+      "new": "令近似系数梯度在实际 qhat 上先按实数精确组合，再设实际 gbar 与此组合的二范数差≤εacc。εacc须覆盖实际sqrt(qhat)、标量乘法、向量累加及cast；精确实数装配时可为0。若每个系数梯度的完整参数二范数误差≤ρ0、ρhi、ρdi，则\n\\[\n\\rho\\le\\rho_0+C\\max_i(\\rho_{hi}/c_i)+\\sqrt C\\left(\\sum_i\\rho_{di}^2/c_i\\right)^{1/2}+\\epsilon_{\\rm acc}. \\tag{9}\n\\]\n各系数梯度精确不保证组合精确：在θ=0、qhat=1，f(θ,q)=2^25θ+θq−2^25θsqrt(q)的真参数导数为1，而左结合F32 (2^25+1)−2^25为0；此处不能取εacc=0。该例为手工浮点格式推导，未运行。\n"
+    },
+    {
+      "name": "lambda_sign",
+      "old": "若为得到强凹性而改用fλ=f−λR，Rmax−Rmin≤ΔR，则该新目标η近优点对原目标只保证η+λΔR值间隙；正则化必须显式计入目标和误差。",
+      "new": "若为得到强凹性而改用fλ=f−λR，明确要求λ≥0且Rmax−Rmin≤ΔR，则该新目标η近优点对原目标只保证η+λΔR值间隙。允许任意符号λ时统一使用η+|λ|ΔR；正则化必须显式计入目标和误差。"
+    },
+    {
+      "name": "rho_is_selectable_bound",
+      "old": "若每个系数梯度的完整参数二范数误差≤ρ0、ρhi、ρdi，则\n\\[\n\\rho\\le",
+      "new": "若每个系数梯度的完整参数二范数误差≤ρ0、ρhi、ρdi，则可取下式为有效的ρ：\n\\[\n\\rho="
+    }
+  ],
+  "text_checks": [
+    {
+      "name": "actual_delta unique forward source string",
+      "passed": true
+    },
+    {
+      "name": "gradient_assembly unique forward source string",
+      "passed": true
+    },
+    {
+      "name": "lambda_sign unique forward source string",
+      "passed": true
+    },
+    {
+      "name": "rho_is_selectable_bound unique forward source string",
+      "passed": true
+    },
+    {
+      "name": "rho_is_selectable_bound unique inverse source string",
+      "passed": true
+    },
+    {
+      "name": "lambda_sign unique inverse source string",
+      "passed": true
+    },
+    {
+      "name": "gradient_assembly unique inverse source string",
+      "passed": true
+    },
+    {
+      "name": "actual_delta unique inverse source string",
+      "passed": true
+    },
+    {
+      "name": "four exact replacements reproduce final complete source",
+      "passed": true
+    },
+    {
+      "name": "inverse restores original complete source",
+      "passed": true
+    }
+  ],
+  "previous_three_delta": {
+    "git_blob": "938a49a96dd8c4c75b7813824f24759db2cace20",
+    "bytes": 2416,
+    "sha256": "f0edacc1bbc671609dbb37cc29335b89a7fee5013f153d5b95bd128c2da42032",
+    "lines": 31
+  },
+  "permanent_manual_derivations": {
+    "git_blob": "c3366638f77f62b4c8ba907070e91e74ce9cb52d",
+    "bytes": 8835,
+    "sha256": "687f7486a72738fa1ad9cb3019271d6175a30f160787a19e3c9fc8def2c51133",
+    "lines": 158
+  },
+  "mathematical_judgment": {
+    "method": "Human algebra/proofs only; the tool does not evaluate any formula or rational table.",
+    "decision": "PASS_CONDITIONAL_MATHEMATICAL_DERIVATION_ONLY",
+    "all_four_rational_rows_hand_verified": true,
+    "maximum_45_over_256_hand_verified": true,
+    "finite_step_projection_and_value_model_bound_hand_verified": true,
+    "weighted_parameter_Hessian_and_gradient_bounds_hand_verified": true,
+    "strong_concavity_and_r_square_scope_hand_verified": true,
+    "global_NDU_and_actual_byte_acceptance_separated": true,
+    "actual_curvature_or_error_constants_observed": false,
+    "actual_training_executed": false
+  },
+  "original_findings_closed": {
+    "coefficient_gradient_assembly_error": "Final explicitly binds the exact real coefficient combination at qhat and adds epsilon_acc for actual sqrt/products/accumulation/cast.",
+    "regularization_sign": "Final requires nonnegative lambda or uses absolute lambda.",
+    "rho_quantifier": "Final defines the right side as a selectable validrho rather than restricting every conservative existingrho.",
+    "quantized_update": "ActualDelta unequal to s*gbar must return to(2)."
+  },
+  "no_runtime_authentication_or_permission_conferred": true,
+  "no_frozen_four_arm_changes": true,
+  "tool_scope": {
+    "text_reads_and_exact_replay": true,
+    "UTF8_byte_hashes": true,
+    "mathematical_numeric_or_symbolic_execution": false,
+    "candidate_or_solver_execution": false,
+    "H_calls": 0,
+    "AST_or_model_import": false,
+    "Git_tree_commit_ref_operations": false
+  }
+}

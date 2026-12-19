@@ -1,0 +1,158 @@
+{
+  "schema": "hepta.continuous-inner-value-gradient.human-review-notes.v1",
+  "original_source": {
+    "git_blob": "b4380da9200999efe553eda11f92bd558ac71c7a",
+    "bytes": 11288,
+    "sha256": "a6aa35a92e5b7ad0344fdb32007bf5043297d8c7a9b868b27aaa47c318c39c62",
+    "lines": 170
+  },
+  "method": "All mathematics below was derived manually in reasoning. Tools only read/serialize/hash text; no numerical experiments, solver, AST, model, H or candidate execution.",
+  "source_review": "Full original170 lines read, all displayed equations and four rational rows independently audited.",
+  "required_clarifications": [
+    {
+      "id": "RHO_ASSEMBLY",
+      "status": "ROOT acknowledged and is revising",
+      "issue": "Coefficient-gradient errors bound the exact real weighted combination. A numeric gbar needs an additional bound for assembly arithmetic (including sqrt/product/sum/rounding) or an explicit exact-arithmetic premise.",
+      "manual_counterexample": "Q=[0,1], f(theta,q)=N*theta+theta*q-N*theta*sqrt(q),N=2^25,theta=0,qhat=1. Every coefficient derivative is exact; true partial_theta f=N+1-N=1. Binary32 spacing atN is4, so left-associated fl(fl(N+1)-N)=0. Coefficient rho_i=0 does not bound actual gradient error1.",
+      "required_form": "g_tilde = g0_tilde + sum(qhat_i*ghi_tilde)+sum(sqrt(qhat_i)*gdi_tilde); ||gbar-g_tilde||<=epsilon_acc. Then a sufficient rho is epsilon_acc+rho0+C*max(rhohi/ci)+sqrt(C)*sqrt(sum(rhodi^2/ci))."
+    },
+    {
+      "id": "REGULARIZATION_SIGN",
+      "status": "ROOT acknowledged and is revising",
+      "issue": "eta+lambda*DeltaR requires lambda>=0. Without that sign assumption use eta+abs(lambda)*DeltaR.",
+      "manual_counterexample": "Q=[0,1],f(q)=q,R(q)=-q^2,lambda=-1. f_lambda=q-q^2 has strong-concavity parameter2 and exact maximizer1/2. Original gap1/2; DeltaR=1 but eta+lambda*DeltaR=-1.",
+      "required_form": "Explicit lambda>=0; strong concavity still separately required, not inferred merely from adding a regularizer."
+    }
+  ],
+  "manual_checks": [
+    {
+      "id": "FINITE_MAX",
+      "conclusion": "valid",
+      "derivation": "Compact nonempty fixedQ plus continuity gives an attained finite maximum. Using the same feasible qhat at both parameter points is essential."
+    },
+    {
+      "id": "FINITE_STEP",
+      "conclusion": "valid",
+      "derivation": "F_new>=f_new(qhat)>=f_old(qhat)+g_true.dot(Delta)-L||Delta||^2/2>=F_old-eta+gbar.dot(Delta)-rho||Delta||-L||Delta||^2/2. Only one selection gap eta is charged."
+    },
+    {
+      "id": "NO_F_SMOOTHNESS_NEEDED",
+      "conclusion": "valid",
+      "derivation": "The lower minorant follows one fixed branch; maxF itself need not be differentiable or L-smooth."
+    },
+    {
+      "id": "DIRECTION",
+      "conclusion": "valid",
+      "derivation": "For Delta=s*gbar,s>0,a=||gbar||: gbar.dot(Delta)=s*a^2 and||Delta||=s*a, giving(3). Rounded or projected implemented updates must use their actualDelta."
+    },
+    {
+      "id": "BEST_BOUND_STEP",
+      "conclusion": "valid",
+      "derivation": "B'(s)=a(a-rho)-L*a^2*s. UnderL>0,a>rho, strictly concave quadratic maximum at(a-rho)/(La), with value(a-rho)^2/(2L)-eta. This optimizes the lower certificate, notF itself; all tested steps still need the same legal domain/L."
+    },
+    {
+      "id": "PROJECTION",
+      "conclusion": "valid",
+      "derivation": "Closed convex projection gives(theta+s*gbar-z).dot(theta-z)<=0. WithDelta=z-theta this is s*gbar.dot(Delta)>=||Delta||^2. Substitute into(2); no unprojected/clamped substitution."
+    },
+    {
+      "id": "VALUE_INTERVAL",
+      "conclusion": "valid",
+      "derivation": "A true globalU and lowerLsel for the actual qhat implyF-f(qhat)<=U-Lsel. A different point's lower cannot replaceLsel."
+    },
+    {
+      "id": "MODEL_DOUBLE_EPSILON",
+      "conclusion": "valid",
+      "derivation": "F<=Fhat+epsilon_model; f(qhat)>=fhat(qhat)-epsilon_model; Fhat-fhat(qhat)<=eta_hat+epsilon_round. Add these to obtaineta_hat+epsilon_round+2epsilon_model. Derivative error remains independent."
+    },
+    {
+      "id": "WEIGHTED_HESSIAN",
+      "conclusion": "valid",
+      "derivation": "||Hessian_theta f||<=L0+sum(Lhi*qi)+sum(Ldi*sqrt(qi)); the firstsum<=C*max(Lhi/ci), the secondsum<=sqrt(C)*sqrt(sum(Ldi^2/ci)) by weighted Cauchy-Schwarz. Constants are uniform over the actual parameter segment; signs ofdi do not enter this norm bound."
+    },
+    {
+      "id": "COEFFICIENT_VALUE_ERROR",
+      "conclusion": "valid",
+      "derivation": "sum|delta_hi|qi<=R*eh and |delta_d.dot(sqrt(q))|<=ed*sqrt(sumqi)<=ed*sqrt(R). Ifed is per-coordinate infinityerror, its vector2norm<=sqrt(m)*ed, producing sqrt(mR)*ed."
+    },
+    {
+      "id": "MOVING_COST_DOMAIN",
+      "conclusion": "valid conditional reparameterization",
+      "derivation": "Fixedw withq_i=w_i/c_i(theta) transforms coefficients tohi/ci anddi/sqrt(ci). Fixedp withsum p<=1 handles changingC viaq_i=C(theta)p_i/ci(theta). All parameter derivatives must includec,C; C=0 anddiscrete mask/permission changes need separate treatment."
+    },
+    {
+      "id": "VALUE_NOT_GRADIENT",
+      "conclusion": "valid",
+      "derivation": "ForF(theta)=|theta|,theta=eta/2>0 andqhat=(0,1),gap=theta-(-theta)=eta; partial_theta f=-1 versusF'=1, difference2. This is a varying-theta family, not a claim that a fixed unique compact optimum lacks qualitative consistency aseta tends to0."
+    },
+    {
+      "id": "STRONG_CONCAVITY",
+      "conclusion": "valid under extra assumptions",
+      "derivation": "Forq_t=(1-t)q*+t*qhat, strongconcavity andmaximality givegap>=mu*(1-t)||qhat-q*||^2/2. Let tdown0. This provesdistance<=sqrt(2eta/mu) without needing q-differentiability at the boundary. K-Lipschitz partial_theta f plus compact/continuous envelopeconditions and uniqueness yields(10)."
+    },
+    {
+      "id": "REGULARIZATION_WITH_NONNEGATIVE_LAMBDA",
+      "conclusion": "valid after sign condition",
+      "derivation": "f(q*)-f(qhat)=[f_lambda(q*)-f_lambda(qhat)]+lambda[R(q*)-R(qhat)]<=eta+lambda*DeltaR forlambda>=0."
+    },
+    {
+      "id": "MULTIPLE_OPTIMA",
+      "conclusion": "valid under same envelope conditions",
+      "derivation": "The one-sided directional derivative ismax overactive maximizers ofpartial_theta f.dot(v). An arbitrary average is not necessarily one actualbranch. Mainfinite-step certificate does not invoke this formula."
+    },
+    {
+      "id": "R_SQUARE",
+      "conclusion": "valid",
+      "derivation": "r>=0 gives the bijectionq=r^2, objectivec0+sumhi*r_i^2+sumdi*r_i andellipsoidalbudget. f=q becomesr^2, withzero derivative at r=0 despite nonmaximality. No automaticconcavity or finite partial_q derivative follows."
+    },
+    {
+      "id": "GLOBAL_J",
+      "conclusion": "valid conditional interval subtraction",
+      "derivation": "Jcand>=ucand-Ecand_minus andJbase<=ubase+Ebase_plus implydeltaJ>=ucand-ubase-Ecand_minus-Ebase_plus. LocalHamiltonian gains do not supply these globalintervals; same target, legal information, budgets, model/critic/terminal errors remain necessary."
+    },
+    {
+      "id": "BYTE_ACCEPTANCE",
+      "conclusion": "scope correctly limited",
+      "derivation": "Argmax/EOS,media quantization,integer counts andactualdecodedfeedback can be discontinuous. A smooth surrogate certificate is proposal-only; actual full-byte jointNDU intervalacceptance andallhold/failure/cost records remain separate."
+    }
+  ],
+  "rational_rows_hand_calculated": [
+    {
+      "inputs": "a=1,L=2,rho=1/8,eta=1/64,s=1/4",
+      "calculation": "B=1/4-1/16-1/32-1/64=(16-4-2-1)/64=9/64",
+      "matches_original": true
+    },
+    {
+      "inputs": "a=1,L=2,rho=0,eta=1/64,s=1/64",
+      "calculation": "B=1/64-1/4096-1/64=-1/4096",
+      "matches_original": true
+    },
+    {
+      "inputs": "a=1,L=2,rho=0,eta=0,s=3/2",
+      "calculation": "B=3/2-9/4=(6-9)/4=-3/4",
+      "matches_original": true
+    },
+    {
+      "inputs": "a=1,L=2,rho=0,eta=0,s=1/2",
+      "calculation": "B=1/2-1/4=1/4",
+      "matches_original": true
+    }
+  ],
+  "maximum_hand_calculated": {
+    "step": "s*=(1-1/8)/2=7/16",
+    "value": "(7/8)^2/4-1/64=49/256-4/256=45/256",
+    "direct_check": "7/16-49/256-7/128-1/64=(112-49-14-4)/256=45/256",
+    "limited_step": "smax=1/4<7/16; quadratic increases until7/16, hence constrainedmax=9/64 at1/4"
+  },
+  "gradient_counterexample_exact_step": {
+    "inputs": "eta=1/64,theta=1/128,qhat=(0,1),Delta=-1/128,gbar=-1,rho=0,L=0",
+    "actual_change": "|0|-|1/128|=-1/128",
+    "certificate": "(-1)*(-1/128)-1/64=1/128-2/128=-1/128"
+  },
+  "scope_exclusions": [
+    "No independent reproduction of solver cases or actual four-arm results",
+    "No re-proving referenced global residual theorem or auditing external bibliography",
+    "No claim that L,rho,eta,mu,K or a globalNDU error were measured",
+    "No numeric/AST/model/scientific execution"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.encoder-production.common-profile.delivery.v1",
+  "intended_archive_directory": "publication_queue/control_theory/encoder_production_common_profile_v1",
+  "status": "CONDITIONAL_MATHEMATICAL_DESIGN_REVIEWED_NOT_IMPLEMENTED",
+  "all_delivered_files_git_readback_exact": true,
+  "files": [
+    {
+      "role": "proof",
+      "name": "COMMON_PROFILE_AND_BOUNDED_LOWERING_ZH.md",
+      "git_blob": "0d4f2045212a49917e93d2b99a413f212f383826",
+      "bytes": 29850,
+      "sha256": "80c6da77ab209a29dd332e9985bdac3363c4d2f9c204d63efe2971e7bc6bbc32",
+      "lines": 296
+    },
+    {
+      "role": "template",
+      "name": "EXPORT_PROFILE_DESIGN_TEMPLATE.json",
+      "git_blob": "eb528f91aeb7329c9f1f4b854df3e90ba6bb4cf9",
+      "bytes": 6645,
+      "sha256": "f41bc315b59e3a8c60cb78c329f92822048e7cec421e29b8c5717fb24ba674eb",
+      "lines": 186
+    },
+    {
+      "role": "exact_delta",
+      "name": "EXACT_TEXT_DELTA.json",
+      "git_blob": "d15c83afa151096e0b8e67a7528e9660c359ee37",
+      "bytes": 2693,
+      "sha256": "d4b97a471edcae2e307fb14e093fb8b54bf2f921b76de4adba76399f360882d9",
+      "lines": 30
+    },
+    {
+      "role": "source_scope_and_checks",
+      "name": "SOURCE_SCOPE_AND_STATIC_CHECKS.json",
+      "git_blob": "6807592dad209d93ff42fecbd4552af06084ade0",
+      "bytes": 9259,
+      "sha256": "b5d6c6da129d2bd98b7e30ed994d7404266c8f6700c09aa943b2a616f731d7e1",
+      "lines": 233
+    },
+    {
+      "role": "independent_peer",
+      "name": "COMMON_PROFILE_MATH_INTERFACE_PEER_ZH.md",
+      "git_blob": "95327b8e6e5130addd988f75e0690797baa020d8",
+      "bytes": 3658,
+      "sha256": "562247e9fc7f2f3b70c8b004e7bb9212ff0c71d9a8f704c583b967dc6487394c",
+      "lines": 26
+    },
+    {
+      "role": "independent_peer_checks",
+      "name": "COMMON_PROFILE_INDEPENDENT_CHECKS.json",
+      "git_blob": "799f5cfd70d406727775fba420499edc8b5368bd",
+      "bytes": 4011,
+      "sha256": "b8b4ae54c1133758cc39ab41ebb9c9f6a61c39a6f107d5d91d741f00d40c590f",
+      "lines": 161
+    },
+    {
+      "role": "independent_peer_delivery",
+      "name": "COMMON_PROFILE_PEER_DELIVERY.json",
+      "git_blob": "34b781b3f0ddbfd28f52447adbef24cca261a01c",
+      "bytes": 1000,
+      "sha256": "765d0ef066d83acf04639b9e80fce2e75b4ab8feb7c4c899146809e637864e07",
+      "lines": 27
+    }
+  ],
+  "file_count": 7,
+  "total_file_bytes": 57116,
+  "source_scope": "Ten exact immutable blobs; nine full source/document reads, frozen worker selected sections only; no whole-repository call graph claim",
+  "conclusions": [
+    "Prefer route A: train a new common production representation using exact Q24 projection, missing masks and the actual Cell state, then bind new actual policy/value/decoder consumers.",
+    "Route B must retain tanh, complete checkpoint semantics and the actual finite-law/byte objective; existing affine projection is not an implementation of the frozen typed16 model.",
+    "Quantization, activation, layer propagation, state packing and pairwise/class-transfer error bounds are conditional on the recorded common domains and real execution semantics.",
+    "Actual continuous-shadow training directions and the discrete serialized objective remain separate; exact export cells can have a locally constant deployed objective.",
+    "Independent reviewer found no mathematical/interface blocker within these stated conditions; this is not runtime acceptance."
+  ],
+  "actual_unavailable": {
+    "natural_64_forward_result": null,
+    "actual_export_checkpoint": null,
+    "common_profile_parameters": null,
+    "production_policy_value_decoder_heads": null,
+    "uniform_error_bounds": null,
+    "source_to_production_global_regret": null,
+    "new_runtime_resource_plan": null
+  },
+  "retained_history": {
+    "initial_document": "9e3c04deb90fa472a2603af80aaf647602e89ac5",
+    "initial_template": "36a75f3c020ac2a70723c3181d93be7831a690b3",
+    "original_frozen_four_arm_sources_unchanged": true
+  },
+  "scope": {
+    "candidate_AST": false,
+    "candidate_import": false,
+    "candidate_execution": false,
+    "model_or_RNG": false,
+    "H_calls": 0,
+    "Git_ref_changes": false,
+    "implemented": false,
+    "ready_for_execution": false,
+    "authority_granted": false,
+    "new_600s_96MiB_resource_acceptance": false
+  },
+  "independent_review": {
+    "peer": "95327b8e6e5130addd988f75e0690797baa020d8",
+    "checks": "799f5cfd70d406727775fba420499edc8b5368bd",
+    "count": 32,
+    "review_delivery": "34b781b3f0ddbfd28f52447adbef24cca261a01c"
+  }
+}

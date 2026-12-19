@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.continuous-inner-value-gradient.exact-text-delta.v1",
+  "old_source": "b4380da9200999efe553eda11f92bd558ac71c7a",
+  "new_source": {
+    "git_blob": "bbe524894964d34b5dcbbcefa492381b086734c4",
+    "bytes": 11929,
+    "sha256": "6f8543d17d88536a2931757880ac46bd92dba062598efb64658678936db29276",
+    "lines": 171
+  },
+  "replacements": [
+    {
+      "name": "actual_delta",
+      "old": "B(s)>0 是该连续 F 的严格改进充分条件；真实实现需向下界，不使用一个正的 F32 点估计充当证明。",
+      "new": "B(s)>0 是该连续 F 的严格改进充分条件；真实实现需向下界，不使用一个正的 F32 点估计充当证明。若实际更新/量化使Δ≠s gbar，应记录实际Δ并回到(2)，不能继承未舍入的(3)。"
+    },
+    {
+      "name": "gradient_assembly",
+      "old": "若每个系数梯度的完整参数二范数误差≤ρ0、ρhi、ρdi，同样有\n\\[\n\\rho\\le\\rho_0+C\\max_i(\\rho_{hi}/c_i)+\\sqrt C\\left(\\sum_i\\rho_{di}^2/c_i\\right)^{1/2}. \\tag{9}\n\\]\n",
+      "new": "令近似系数梯度在实际 qhat 上先按实数精确组合，再设实际 gbar 与此组合的二范数差≤εacc。εacc须覆盖实际sqrt(qhat)、标量乘法、向量累加及cast；精确实数装配时可为0。若每个系数梯度的完整参数二范数误差≤ρ0、ρhi、ρdi，则\n\\[\n\\rho\\le\\rho_0+C\\max_i(\\rho_{hi}/c_i)+\\sqrt C\\left(\\sum_i\\rho_{di}^2/c_i\\right)^{1/2}+\\epsilon_{\\rm acc}. \\tag{9}\n\\]\n各系数梯度精确不保证组合精确：在θ=0、qhat=1，f(θ,q)=2^25θ+θq−2^25θsqrt(q)的真参数导数为1，而左结合F32 (2^25+1)−2^25为0；此处不能取εacc=0。该例为手工浮点格式推导，未运行。\n"
+    },
+    {
+      "name": "lambda_sign",
+      "old": "若为得到强凹性而改用fλ=f−λR，Rmax−Rmin≤ΔR，则该新目标η近优点对原目标只保证η+λΔR值间隙；正则化必须显式计入目标和误差。",
+      "new": "若为得到强凹性而改用fλ=f−λR，明确要求λ≥0且Rmax−Rmin≤ΔR，则该新目标η近优点对原目标只保证η+λΔR值间隙。允许任意符号λ时统一使用η+|λ|ΔR；正则化必须显式计入目标和误差。"
+    }
+  ],
+  "forward_exact": true,
+  "inverse_exact": true,
+  "scope": "Text equality only, not symbolic or numeric execution.",
+  "math_numbers_not_evaluated_by_tools": true
+}

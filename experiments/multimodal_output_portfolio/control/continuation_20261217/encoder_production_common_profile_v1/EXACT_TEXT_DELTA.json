@@ -1,0 +1,30 @@
+{
+  "schema": "hepta.common-profile.exact-text-delta.v1",
+  "scope": "three text clarifications; all formulas and source identities unchanged",
+  "before": {
+    "git_blob": "9e3c04deb90fa472a2603af80aaf647602e89ac5",
+    "bytes": 29083,
+    "sha256": "e9615aa9d0f7a29fd1048341ad49445ba2fff1a88440b511ec9f23bce198767f"
+  },
+  "after": {
+    "git_blob": "0d4f2045212a49917e93d2b99a413f212f383826",
+    "bytes": 29850,
+    "sha256": "80c6da77ab209a29dd332e9985bdac3363c4d2f9c204d63efe2971e7bc6bbc32"
+  },
+  "replacements": [
+    {
+      "before": "例如完全均匀概率给counts=(4,3,3,3,3)；任意小的相应扰动可给(3,4,3,3,3)，两law的TV已经为1/16。",
+      "after": "例如完全均匀概率给counts=(4,3,3,3,3)；其连续实数延拓中的任意小相应扰动可给(3,4,3,3,3)，两law的TV已经为1/16。\n有限F32词域没有非零扰动趋0的序列；实际F32输入仍须按原words计算counts/margin，不能把连续延拓的任意小扰动写成实际观测。"
+    },
+    {
+      "before": "在同一有限 action/sign 路径索引上，若能逐匹配历史证明动作law TV≤εt、共同innovation law不变、任一路径的终值评分差≤δR，",
+      "after": "在同一有限 action/sign 路径索引上，取有限0≤εt≤1、δR≥0；若能逐匹配历史证明动作law TV≤εt、共同innovation law不变、任一路径的终值评分差≤δR，"
+    },
+    {
+      "before": "Q24权重/输出量化使实际部署目标通常分段常数或不光滑，普通反传不能被称为其真梯度。\n可用连续shadow模型、STE或其他proposal机制，但必须标为提案；每个候选在**实际共同forward与真实byte评分**上独立验收，所有hold/失败原件保留。",
+      "after": "Q24权重/输出量化使实际部署目标通常分段常数或不光滑，普通反传不能被称为其真梯度。\n对固定原输入与有限action/sign树，若连续shadow参数在某邻域导出为同一Q24/F32原字，且合法菜单、费用及终结条件不变，则每支forward/counts/bytes相同，实际J在该邻域恒定。\n若参数原字未固定，要逐节点用第5节margin证明离散像不变才有同一结论；导出、argmax、counts或byte边界可能跳变。\n连续shadow的非零方向不因此成为实际离散目标的非零梯度；固定域连续可微surrogate的近最优方向定理与真实byte接受门应分别绑定。\n可用连续shadow模型、STE或其他proposal机制，但必须标为提案；每个候选在**实际共同forward与真实byte评分**上独立验收，所有hold/失败原件保留。"
+    }
+  ],
+  "forward_reverse_exact": true,
+  "candidate_execution": false
+}
