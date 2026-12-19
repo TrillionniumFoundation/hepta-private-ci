@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.shared-feature-watermark.exact-application.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/ndu-controlled-generation-20261213",
+  "observed_research_source": "c18cb2b1140ee13fb15e2c64334f5c8bbba2df9d",
+  "observed_research_tree": "01c034cdd326e52fccf7842b766b24dbad976cd7",
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 23802,
+        "sha256": "51aceadba5a145f353d359e9cd6995e0ea2bf9d31bcc34a05cf12ae408b67fa6",
+        "git_blob": "82617b24b7e136e11ec88c6a68a9efd7f91f475b"
+      },
+      "after": {
+        "bytes": 30093,
+        "sha256": "2fcf3fd29e62d105222df0d2711a4f9750a813bf1572b4dd7ff2e05beacf7cc6",
+        "git_blob": "962147b3d3e517d7ce1fcc8364e313135a03a624"
+      },
+      "source_origin": {
+        "ref": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+        "normal_file_response": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/45f4d808197b04a6a68ba4b2ac3d6f0c80944573/codex-rs/hepta-infer-core/src/shared_feature_v2.rs"
+      },
+      "patch": {
+        "bytes": 9735,
+        "sha256": "704f24842445327ce16ac05637fd33c8ebf4edcc258efceaea025e329ac49046",
+        "git_blob": "70f7dc51154bf8e5d50fe8c00ade2a9ba0788bf0"
+      },
+      "additions": 160,
+      "deletions": 4,
+      "existing_inline_tests_unchanged": 10,
+      "new_required_tests": [
+        "shared_feature_v2::tests::late_producer_cannot_reinsert_a_revoked_epoch",
+        "shared_feature_v2::tests::late_producer_cannot_rollback_a_generation_fence",
+        "shared_feature_v2::tests::exhausted_fence_capacity_seals_future_cache_access"
+      ]
+    }
+  ],
+  "expected_parent_policy": "ROOT must fresh-check expected head and exact preimage before a normal non-force apply. No ref mutation performed here.",
+  "candidate_is_exact_existing_main_blob": true,
+  "changes_other_source_files": false,
+  "dependencies_changed": false,
+  "features_changed": false,
+  "new_unknown_public_enum_match_risk": "Fenced requires handling in any unreviewed exhaustive downstream match.",
+  "minimum_normal_validation": {
+    "full_crates": [
+      "codex-hepta-infer-core",
+      "codex-hepta-infer-worker-host"
+    ],
+    "preserve_existing_cli_prebuild_and_short_tmpdir": true,
+    "scoped_fix_crates": [
+      "codex-hepta-infer-core"
+    ],
+    "fmt_scope": "exact one Rust file delta to fresh parent",
+    "new_execution_or_budget_requested_here": false,
+    "old_or_running_CI_covers_candidate": false
+  },
+  "rules": {
+    "root": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "nested_ancestor_rules_found": [],
+    "evidence_tree": "3cfb3ea79961f6438db5b042f214e40e1a682cf8"
+  },
+  "alternate_comment_candidate": {
+    "core": "6007e988437c0e82bd8dcbccffd1d33167f26201",
+    "status": "historical alternative only; do not apply with this main watermark source"
+  },
+  "no_candidate_execution": true,
+  "no_AST": true,
+  "no_H": true,
+  "no_refs": true
+}

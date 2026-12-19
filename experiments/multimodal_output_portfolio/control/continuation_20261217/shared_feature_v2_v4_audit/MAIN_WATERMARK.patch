@@ -1,0 +1,249 @@
+diff --git a/codex-rs/hepta-infer-core/src/shared_feature_v2.rs b/codex-rs/hepta-infer-core/src/shared_feature_v2.rs
+--- a/codex-rs/hepta-infer-core/src/shared_feature_v2.rs
++++ b/codex-rs/hepta-infer-core/src/shared_feature_v2.rs
+@@ -93,6 +93,7 @@
+     InvalidIdentity,
+     InvalidFeature,
+     Expired,
++    Fenced,
+     CapacityExceeded,
+     ConflictingSnapshot,
+     Overflow,
+@@ -113,6 +114,12 @@
+     bytes: usize,
+ }
+ 
++#[derive(Debug, Default)]
++struct ScopeFence {
++    minimum_epoch: u64,
++    generation: Option<Generation>,
++}
++
+ /// The identity + full bytes are checked even when a digest key matches.
+ #[derive(Debug)]
+ pub struct SharedFeatureCacheV2 {
+@@ -121,6 +128,8 @@
+     resident_bytes: usize,
+     snapshots: BTreeMap<String, Arc<ImmutableFeatureSnapshotV2>>,
+     retired: Vec<RetiredFeatureSnapshot>,
++    scope_fences: BTreeMap<(StableId, StableId), ScopeFence>,
++    fence_capacity_exhausted: bool,
+ }
+ 
+ impl SharedFeatureCacheV2 {
+@@ -134,6 +143,8 @@
+             resident_bytes: 0,
+             snapshots: BTreeMap::new(),
+             retired: Vec::new(),
++            scope_fences: BTreeMap::new(),
++            fence_capacity_exhausted: false,
+         })
+     }
+ 
+@@ -170,6 +181,12 @@
+         {
+             return Err(SharedFeatureErrorV2::InvalidFeature);
+         }
++        if self.fence_capacity_exhausted {
++            return Err(SharedFeatureErrorV2::CapacityExceeded);
++        }
++        if self.identity_is_fenced(&identity) {
++            return Err(SharedFeatureErrorV2::Fenced);
++        }
+         let content_digest = feature_content_digest_v2(&features_q24);
+         self.reclaim_retired();
+         // An expired key may be re-admitted, but a live immutable identity
+@@ -235,6 +252,9 @@
+         identity: &SharedFeatureIdentityV2,
+     ) -> Result<Option<Arc<ImmutableFeatureSnapshotV2>>, SharedFeatureErrorV2> {
+         let key = identity.digest()?.to_string();
++        if self.fence_capacity_exhausted || self.identity_is_fenced(identity) {
++            return Ok(None);
++        }
+         let Some(existing) = self.snapshots.get(&key) else {
+             return Ok(None);
+         };
+@@ -245,18 +265,26 @@
+     }
+ 
+     /// Called only by the cache owner after an independently verified scope fence.
++    /// The watermark survives entry retirement and expiry. Existing Arc readers
++    /// remain immutable and still need independent final-use admission.
+-    /// Old entries are removed; existing Arc readers remain immutable and still
+-    /// need their own final-use admission before any subsequent physical action.
+     pub fn revoke_before_epoch(
+         &mut self,
+         principal_id: &StableId,
+         purpose_id: &StableId,
+         minimum_epoch: u64,
+     ) -> usize {
++        if minimum_epoch == 0 {
++            self.reclaim_retired();
++            return 0;
++        }
++        let effective_epoch = self.scope_fence_mut(principal_id, purpose_id).map(|fence| {
++            fence.minimum_epoch = fence.minimum_epoch.max(minimum_epoch);
++            fence.minimum_epoch
++        });
+         self.retain(|snapshot| {
+             snapshot.identity.principal_id != *principal_id
+                 || snapshot.identity.purpose_id != *purpose_id
++                || effective_epoch.is_some_and(|epoch| snapshot.identity.authority_epoch >= epoch)
+-                || snapshot.identity.authority_epoch >= minimum_epoch
+         })
+     }
+ 
+@@ -266,10 +294,18 @@
+         purpose_id: &StableId,
+         current_generation: Generation,
+     ) -> usize {
++        let effective_generation = self.scope_fence_mut(principal_id, purpose_id).map(|fence| {
++            let generation = fence
++                .generation
++                .unwrap_or(current_generation)
++                .max(current_generation);
++            fence.generation = Some(generation);
++            generation
++        });
+         self.retain(|snapshot| {
+             snapshot.identity.principal_id != *principal_id
+                 || snapshot.identity.purpose_id != *purpose_id
++                || effective_generation == Some(snapshot.identity.generation)
+-                || snapshot.identity.generation == current_generation
+         })
+     }
+ 
+@@ -277,6 +313,36 @@
+         self.retain(|snapshot| now_ms < snapshot.expires_at_ms)
+     }
+ 
++    fn identity_is_fenced(&self, identity: &SharedFeatureIdentityV2) -> bool {
++        self.scope_fences
++            .get(&(identity.principal_id.clone(), identity.purpose_id.clone()))
++            .is_some_and(|fence| {
++                identity.authority_epoch < fence.minimum_epoch
++                    || fence
++                        .generation
++                        .is_some_and(|generation| generation != identity.generation)
++            })
++    }
++
++    fn scope_fence_mut(
++        &mut self,
++        principal_id: &StableId,
++        purpose_id: &StableId,
++    ) -> Option<&mut ScopeFence> {
++        if self.fence_capacity_exhausted {
++            return None;
++        }
++        let key = (principal_id.clone(), purpose_id.clone());
++        if self.scope_fences.len() >= self.maximum_entries && !self.scope_fences.contains_key(&key)
++        {
++            // An owner fence cannot be forgotten just to make room for another.
++            // Disable cache reuse and admission; lookups can still fall back.
++            self.fence_capacity_exhausted = true;
++            return None;
++        }
++        Some(self.scope_fences.entry(key).or_default())
++    }
++
+     fn retain(&mut self, keep: impl Fn(&ImmutableFeatureSnapshotV2) -> bool) -> usize {
+         let old_count = self.snapshots.len();
+         let retired = &mut self.retired;
+@@ -558,6 +624,96 @@
+     }
+ 
+     #[test]
++    fn late_producer_cannot_reinsert_a_revoked_epoch() {
++        let mut cache = SharedFeatureCacheV2::new(3, 128).expect("cache");
++        let stale = identity("p", "purpose", 2);
++        let current = identity("p", "purpose", 3);
++        let unrelated = identity("other", "purpose", 2);
++        let frame = cache
++            .insert(1, stale.clone(), 100, Arc::from([1_i64]))
++            .expect("stale initial");
++        let principal = StableId::new("p".to_string()).expect("principal");
++        let purpose = StableId::new("purpose".to_string()).expect("purpose");
++        assert_eq!(cache.revoke_before_epoch(&principal, &purpose, 3), 1);
++        assert_eq!(
++            cache.insert(2, stale.clone(), 100, Arc::from([1_i64])),
++            Err(SharedFeatureErrorV2::Fenced)
++        );
++        assert!(cache.get(2, &stale).expect("stale lookup").is_none());
++        assert_eq!(cache.revoke_before_epoch(&principal, &purpose, 2), 0);
++        assert_eq!(
++            cache.insert(2, stale, 100, Arc::from([1_i64])),
++            Err(SharedFeatureErrorV2::Fenced)
++        );
++        cache
++            .insert(2, current.clone(), 100, Arc::from([2_i64]))
++            .expect("new epoch");
++        cache
++            .insert(2, unrelated, 100, Arc::from([3_i64]))
++            .expect("unrelated scope");
++        assert!(cache.get(3, &current).expect("new lookup").is_some());
++        assert_eq!(frame.features_q24.as_ref(), &[1]);
++    }
++
++    #[test]
++    fn late_producer_cannot_rollback_a_generation_fence() {
++        let mut cache = SharedFeatureCacheV2::new(3, 128).expect("cache");
++        let old = identity("p", "purpose", 2);
++        let mut current = old.clone();
++        current.generation = Generation::new(8).expect("new generation");
++        cache
++            .insert(1, old.clone(), 100, Arc::from([1_i64]))
++            .expect("old frame");
++        let principal = StableId::new("p".to_string()).expect("principal");
++        let purpose = StableId::new("purpose".to_string()).expect("purpose");
++        assert_eq!(
++            cache.invalidate_other_generations(&principal, &purpose, current.generation),
++            1
++        );
++        assert_eq!(
++            cache.insert(2, old.clone(), 100, Arc::from([1_i64])),
++            Err(SharedFeatureErrorV2::Fenced)
++        );
++        cache
++            .insert(2, current.clone(), 100, Arc::from([2_i64]))
++            .expect("new generation");
++        assert_eq!(
++            cache.invalidate_other_generations(
++                &principal,
++                &purpose,
++                Generation::new(5).expect("old generation")
++            ),
++            0
++        );
++        assert!(cache.get(3, &old).expect("old lookup").is_none());
++        assert!(cache.get(3, &current).expect("current lookup").is_some());
++    }
++
++    #[test]
++    fn exhausted_fence_capacity_seals_future_cache_access() {
++        let mut cache = SharedFeatureCacheV2::new(1, 64).expect("cache");
++        let principal_a = StableId::new("a".to_string()).expect("a");
++        let principal_b = StableId::new("b".to_string()).expect("b");
++        let purpose = StableId::new("purpose".to_string()).expect("purpose");
++        let identity_a = identity("a", "purpose", 3);
++        cache
++            .insert(1, identity_a.clone(), 100, Arc::from([2_i64]))
++            .expect("initial frame");
++        assert_eq!(cache.revoke_before_epoch(&principal_a, &purpose, 3), 0);
++        assert_eq!(cache.revoke_before_epoch(&principal_b, &purpose, 4), 0);
++        assert_eq!(
++            cache.insert(2, identity("b", "purpose", 4), 100, Arc::from([3_i64])),
++            Err(SharedFeatureErrorV2::CapacityExceeded)
++        );
++        assert!(
++            cache
++                .get(2, &identity_a)
++                .expect("fallback lookup")
++                .is_none()
++        );
++    }
++
++    #[test]
+     fn feature_digest_binds_shape_order_and_q24_values() {
+         assert_ne!(
+             feature_content_digest_v2(&[1, 2]),

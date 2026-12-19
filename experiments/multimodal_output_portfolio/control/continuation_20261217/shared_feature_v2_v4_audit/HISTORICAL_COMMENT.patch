@@ -1,0 +1,43 @@
+diff --git a/codex-rs/hepta-infer-core/src/shared_feature_v2.rs b/codex-rs/hepta-infer-core/src/shared_feature_v2.rs
+--- a/codex-rs/hepta-infer-core/src/shared_feature_v2.rs
++++ b/codex-rs/hepta-infer-core/src/shared_feature_v2.rs
+@@ -1,8 +1,10 @@
+-//! Bounded, scope-fenced, immutable feature snapshots for many logical Neuron Cells.
++//! Bounded, scope-keyed, immutable feature snapshots for many logical Neuron Cells.
+ //!
+ //! This is a local, non-authorizing cache and a typed identity contract. The caller
+ //! must first verify source freshness, privacy/reuse eligibility, reservation and
+-//! the final-use grant. No cache hit carries or creates execution authority.
++//! the final-use grant. No cache hit carries or creates execution authority.
++//! Epoch/generation invalidation removes current entries; it does not retain
++//! a fence against later insertion. The owner must recheck admission and final use.
+ //! A feature computed from question+options+state is NOT interchangeable with a
+ //! state-only embedding; the exact admitted input digest belongs in the key.
+ 
+diff --git a/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs b/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs
+@@ -1,9 +1,10 @@
+ //! Non-authorizing zero-copy feature-reference batch contract for Neuron Cells.
+ //!
+-//! This keeps the V1 byte-carrying ABI unchanged. All features are shared as
+-//! immutable Arc snapshots within the worker, and the physical driver operates
+-//! on their borrowed Q24 slices. Only owner-verified, source-approved data may
+-//! enter this seam; this API does not verify grants/signatures or issue authority.
++//! This keeps the V1 byte-carrying ABI unchanged. Public request/result types
++//! and canonical payload digests remain available. The driver trait and batch
++//! dispatcher in this revision are compiled only for tests, which borrow
++//! immutable Arc snapshots as Q24 slices. Only owner-verified, source-approved
++//! data may enter this seam; this API does not verify grants/signatures or issue authority.
+ 
+ #[cfg(test)]
+ use std::collections::BTreeSet;
+@@ -160,7 +161,7 @@
+     Ok(Digest32::of_bytes(&bytes).to_string())
+ }
+ 
+-/// Standalone validator for tests. The production batch deduplicates the
++/// Standalone validator for tests. The test-only reference batch deduplicates the
+ /// immutable Arc content check, but never skips any per-request identity,
+ /// source, lease, expiry or model validation.
+ #[cfg(test)]

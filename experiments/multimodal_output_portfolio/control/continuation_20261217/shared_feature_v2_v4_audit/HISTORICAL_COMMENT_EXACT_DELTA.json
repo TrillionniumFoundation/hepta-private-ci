@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.shared-feature-comments.exact-text-delta.v1",
+  "base_source": "e096905059ce961ff6c96b56d84f7b17aefd5a56",
+  "scope": "Only clarify actual cfg(test) execution boundary and absence of retained epoch/generation fences in this fixed V2 revision. No runtime behavior or tests changed; no branch regression claim.",
+  "files": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+      "old": {
+        "bytes": 23802,
+        "sha256": "51aceadba5a145f353d359e9cd6995e0ea2bf9d31bcc34a05cf12ae408b67fa6",
+        "git_blob": "82617b24b7e136e11ec88c6a68a9efd7f91f475b"
+      },
+      "new": {
+        "bytes": 23964,
+        "sha256": "5d4f492d0dd33c643691fdf18ffb41e186e8f7de757e7f837e45d1e34f09e86f",
+        "git_blob": "6007e988437c0e82bd8dcbccffd1d33167f26201"
+      },
+      "replacements": [
+        [
+          "//! Bounded, scope-fenced, immutable feature snapshots for many logical Neuron Cells.\n",
+          "//! Bounded, scope-keyed, immutable feature snapshots for many logical Neuron Cells.\n"
+        ],
+        [
+          "//! the final-use grant. No cache hit carries or creates execution authority.\n",
+          "//! the final-use grant. No cache hit carries or creates execution authority.\n//! Epoch/generation invalidation removes current entries; it does not retain\n//! a fence against later insertion. The owner must recheck admission and final use.\n"
+        ]
+      ],
+      "reverse_equal": true,
+      "noncomment_lines_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+      "old": {
+        "bytes": 47471,
+        "sha256": "98f04422db3138b7e5e191bc15ac45b8d101a784cda656407d558d1f4b3a1066",
+        "git_blob": "df3adf7c49f57e40fcf39c4ed2ab995054b5d400"
+      },
+      "new": {
+        "bytes": 47563,
+        "sha256": "7ee756fd86e4b47ab1cb7970c5bcb3fc86655f51c37a66d848c75652d02c1b3b",
+        "git_blob": "caedd62a09c3e0150c68edd67306a03c7ec94030"
+      },
+      "replacements": [
+        [
+          "//! This keeps the V1 byte-carrying ABI unchanged. All features are shared as\n//! immutable Arc snapshots within the worker, and the physical driver operates\n//! on their borrowed Q24 slices. Only owner-verified, source-approved data may\n//! enter this seam; this API does not verify grants/signatures or issue authority.\n",
+          "//! This keeps the V1 byte-carrying ABI unchanged. Public request/result types\n//! and canonical payload digests remain available. The driver trait and batch\n//! dispatcher in this revision are compiled only for tests, which borrow\n//! immutable Arc snapshots as Q24 slices. Only owner-verified, source-approved\n//! data may enter this seam; this API does not verify grants/signatures or issue authority.\n"
+        ],
+        [
+          "/// Standalone validator for tests. The production batch deduplicates the\n",
+          "/// Standalone validator for tests. The test-only reference batch deduplicates the\n"
+        ]
+      ],
+      "reverse_equal": true,
+      "noncomment_lines_equal": true
+    }
+  ]
+}

@@ -1,0 +1,990 @@
+{
+  "schema": "hepta.shared-feature-v2-v4.semantic-read-ledger.v1",
+  "source_commit": "e096905059ce961ff6c96b56d84f7b17aefd5a56",
+  "source_tree": "cb899b00fa2cd0150ac91fb9597b598b93a0f8de",
+  "catalog": {
+    "bytes": 151275,
+    "sha256": "086ac6314ad6191e56bb807bb16b3aec3031fec9c204b0b1b68b7fd8e038e21c",
+    "git_blob": "cb3afa91e12b19838d9791be78784c11385de8cb"
+  },
+  "inventory_scope": "401 Rust files / 5637445 bytes in six fixed crate subtrees; all bytes hashed and literal searched, not full semantic audit",
+  "counts": {
+    "full_this_round_files": 12,
+    "full_this_round_lines": 3974,
+    "full_this_round_bytes": 145876,
+    "prior_same_full_repeats": 7,
+    "not_found_as_full_in_four_named_ledgers_files": 5,
+    "not_found_as_full_in_four_named_ledgers_lines": 1561,
+    "not_found_as_full_in_four_named_ledgers_bytes": 59590,
+    "selected_files": 3,
+    "prior_only_files": 2
+  },
+  "dedup_note": "Five rows have no full same-blob entry in the four actually reread named ledgers; this does not claim no agent has ever read them. They are two production boundary files and three dedicated test files. The remaining seven full reads repeat previously covered same blobs.",
+  "prior_ledgers": [
+    "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+    "464df2a599a8f1d545f6080281908ca682990cc7",
+    "32928490190fc3e4050378734517d29719e66c10",
+    "21515e30739bf39cbcc2142b0db9c3cb80c36c47"
+  ],
+  "rows": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/shared_feature_v2.rs",
+      "git_blob": "82617b24b7e136e11ec88c6a68a9efd7f91f475b",
+      "bytes": 23802,
+      "mode": "100644",
+      "sha256": "51aceadba5a145f353d359e9cd6995e0ea2bf9d31bcc34a05cf12ae408b67fa6",
+      "lines": 637,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          637
+        ]
+      ],
+      "previous_same_blob": [
+        {
+          "ledger": "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              637
+            ]
+          ],
+          "previous_same_blob": []
+        }
+      ],
+      "not_found_as_full_in_four_named_ledgers": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs",
+      "git_blob": "cb4338a7112950054bee14671dbcfcf65f7878a8",
+      "bytes": 9358,
+      "mode": "100644",
+      "sha256": "a7949f7493f9996a5352f4b50117b776ac24137884a7f7008462c1c6c3a50ab9",
+      "lines": 289,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          289
+        ]
+      ],
+      "previous_same_blob": [
+        {
+          "ledger": "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              289
+            ]
+          ],
+          "previous_same_blob": []
+        }
+      ],
+      "not_found_as_full_in_four_named_ledgers": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs",
+      "git_blob": "75a282420a8fc9307df651a7fb29a828d7641d88",
+      "bytes": 7352,
+      "mode": "100644",
+      "sha256": "54b9d17a10a1f795e1f68f7721b5f30607d0b317cbee5930c42895cf4422dd56",
+      "lines": 214,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          214
+        ]
+      ],
+      "previous_same_blob": [
+        {
+          "ledger": "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              214
+            ]
+          ],
+          "previous_same_blob": []
+        }
+      ],
+      "not_found_as_full_in_four_named_ledgers": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+      "git_blob": "591df9049a51f1ea54a2acbff58fa6e3d5064d2f",
+      "bytes": 17383,
+      "mode": "100644",
+      "sha256": "cc7e9b0e878441d9214c044603015279ca7e457a0c8a62b3d017cd2d7c5cca56",
+      "lines": 445,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          445
+        ]
+      ],
+      "previous_same_blob": [
+        {
+          "ledger": "464df2a599a8f1d545f6080281908ca682990cc7",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              445
+            ]
+          ],
+          "previous_same_blob": []
+        },
+        {
+          "ledger": "32928490190fc3e4050378734517d29719e66c10",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              445
+            ]
+          ],
+          "previous_same_blob": []
+        }
+      ],
+      "not_found_as_full_in_four_named_ledgers": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4_tests.rs",
+      "git_blob": "475848c3d045dd7513901098a1d8aed20a80409c",
+      "bytes": 13919,
+      "mode": "100644",
+      "sha256": "b4cc6050bbac864d032c618e079e4a754217c2b330f5086704cc3f9b6a9920b6",
+      "lines": 338,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          338
+        ]
+      ],
+      "previous_same_blob": [],
+      "not_found_as_full_in_four_named_ledgers": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "git_blob": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "bytes": 16517,
+      "mode": "100644",
+      "sha256": "1774b2d36348ef9d53b9009e36dafce2171625428ec7e1fec04f406b0ddf714b",
+      "lines": 450,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          450
+        ]
+      ],
+      "previous_same_blob": [
+        {
+          "ledger": "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+          "level": "selected",
+          "ranges": [
+            [
+              241,
+              335
+            ]
+          ],
+          "previous_same_blob": [
+            {
+              "ledger_blob": "32928490190fc3e4050378734517d29719e66c10",
+              "level": "full",
+              "ranges": [
+                [
+                  1,
+                  450
+                ]
+              ],
+              "scope": "full"
+            },
+            {
+              "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f",
+              "level": "lexical",
+              "ranges": null,
+              "scope": null
+            }
+          ]
+        },
+        {
+          "ledger": "32928490190fc3e4050378734517d29719e66c10",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              450
+            ]
+          ],
+          "previous_same_blob": []
+        }
+      ],
+      "not_found_as_full_in_four_named_ledgers": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs",
+      "git_blob": "22a99b8095aa763ede9b35f251e3c2a0d0678c66",
+      "bytes": 1598,
+      "mode": "100644",
+      "sha256": "3c28150b4309cc1ac7c630b51db846ccc3858a02ffd3b501a2d5c226aa5b4c1e",
+      "lines": 35,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          35
+        ]
+      ],
+      "previous_same_blob": [
+        {
+          "ledger": "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              35
+            ]
+          ],
+          "previous_same_blob": [
+            {
+              "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f",
+              "level": "lexical",
+              "ranges": null,
+              "scope": null
+            }
+          ]
+        }
+      ],
+      "not_found_as_full_in_four_named_ledgers": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "git_blob": "fcc7792a30203bf81758667513f74167345631d9",
+      "bytes": 8272,
+      "mode": "100644",
+      "sha256": "538780b3fd3d9a686d09b093d4f94e6f87fd09ee7e042d4f12c9ce2bba108b93",
+      "lines": 276,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          276
+        ]
+      ],
+      "previous_same_blob": [],
+      "not_found_as_full_in_four_named_ledgers": true
+    },
+    {
+      "path": "codex-rs/hepta-inferd/src/lib.rs",
+      "git_blob": "a149b745e7eb2d40c93fe312ea95070c119ddb7b",
+      "bytes": 3555,
+      "mode": "100644",
+      "sha256": "2de24fc1d66f6d9e510557a8a23b1bec8e2fcd8ebba0fc3c819d36ac88615eab",
+      "lines": 119,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          119
+        ]
+      ],
+      "previous_same_blob": [],
+      "not_found_as_full_in_four_named_ledgers": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_public_q24_tests.rs",
+      "git_blob": "4398a145cda18266840a4045c3f70f7292217db5",
+      "bytes": 18533,
+      "mode": "100644",
+      "sha256": "d7f9bcafb80b65326c688aa498e5370c67d5d4d84c6aa956ab91e81c81911a5d",
+      "lines": 394,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          394
+        ]
+      ],
+      "previous_same_blob": [],
+      "not_found_as_full_in_four_named_ledgers": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "git_blob": "29d818857df1f4f72353a828664d04797efdc62c",
+      "bytes": 10276,
+      "mode": "100644",
+      "sha256": "7b83939d1df31021d0a5fc040a0f44d807cc860afc644bbd2300de363b8d4624",
+      "lines": 343,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          343
+        ]
+      ],
+      "previous_same_blob": [
+        {
+          "ledger": "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              343
+            ]
+          ],
+          "previous_same_blob": [
+            {
+              "ledger_blob": "464df2a599a8f1d545f6080281908ca682990cc7",
+              "level": "full",
+              "ranges": [
+                [
+                  1,
+                  343
+                ]
+              ],
+              "scope": "full"
+            },
+            {
+              "ledger_blob": "a1c72aba469a920fe78c7af49cdd9a1b7e80207b",
+              "level": "full",
+              "ranges": [],
+              "scope": "full_text_read"
+            },
+            {
+              "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f",
+              "level": "lexical",
+              "ranges": null,
+              "scope": null
+            },
+            {
+              "ledger_blob": "571ad2fc5d578b71eafc5bc3e4c17b5088d4c0f2",
+              "level": "full",
+              "ranges": null,
+              "scope": "full text read in this Route A review"
+            }
+          ]
+        },
+        {
+          "ledger": "464df2a599a8f1d545f6080281908ca682990cc7",
+          "level": "full",
+          "ranges": [
+            [
+              1,
+              343
+            ]
+          ],
+          "previous_same_blob": []
+        }
+      ],
+      "not_found_as_full_in_four_named_ledgers": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+      "git_blob": "cc2ceb442eb417869b3eab352dc34a7879d78c2d",
+      "bytes": 15311,
+      "mode": "100644",
+      "sha256": "a137d9485afb63966e77d57ea48af77b2d0e71280a26a3c25d04066c466a7657",
+      "lines": 434,
+      "round_read": "full",
+      "round_ranges": [
+        [
+          1,
+          434
+        ]
+      ],
+      "previous_same_blob": [],
+      "not_found_as_full_in_four_named_ledgers": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+      "git_blob": "df3adf7c49f57e40fcf39c4ed2ab995054b5d400",
+      "bytes": 47471,
+      "mode": "100644",
+      "sha256": "98f04422db3138b7e5e191bc15ac45b8d101a784cda656407d558d1f4b3a1066",
+      "lines": 1174,
+      "round_ranges": [
+        [
+          1,
+          615
+        ]
+      ],
+      "previous_full": "464df2a599a8f1d545f6080281908ca682990cc7",
+      "note": "Full execution body and canonical digest inspected this round; tests tail not newly read; prior full same blob.",
+      "round_read": "selected"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "git_blob": "ddbf4323e9854f54b23316ea242599d04d35ca79",
+      "bytes": 37606,
+      "mode": "100644",
+      "sha256": "7ac74f62a7a8d99de66ec5840a2dfcdc6730677f70a1fbf400a9937eacde273a",
+      "lines": 1024,
+      "round_ranges": [
+        [
+          940,
+          1024
+        ]
+      ],
+      "previous_full": "464df2a599a8f1d545f6080281908ca682990cc7",
+      "note": "Exact module cfg/export boundary and resident memory helper; prior full same blob.",
+      "round_read": "selected"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "git_blob": "29b52848170191c3b4d1442471366a0e16eed085",
+      "bytes": 56927,
+      "mode": "100644",
+      "sha256": "2efd63d32e9c416f6a6ac9c0ebd8da3e8c8a49e7a2df513a14f26e8139cb7830",
+      "lines": 1344,
+      "round_ranges": [
+        [
+          1,
+          45
+        ],
+        [
+          285,
+          430
+        ]
+      ],
+      "previous_full": null,
+      "note": "Selected reference driver ranges only; containing module cfg(test). Different older main blob full review is not this blob full.",
+      "round_read": "selected"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+      "git_blob": "55bf53df54f361d91877c7ebfe34b2fc3a21019d",
+      "bytes": 22114,
+      "mode": "100644",
+      "sha256": "f6994c4d1d0f6033662235833c9d507309848983fd1c3c133a88c7b0ac9fee22",
+      "lines": 629,
+      "round_read": "prior_full_plus_previously_verified_export_delta",
+      "round_ranges": [],
+      "reference_ledger": "4ad261ef025c480838bffae8413f1c8e5267cc1e",
+      "original_full_ledger": "32928490190fc3e4050378734517d29719e66c10"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/shared_feature_snapshot.rs",
+      "git_blob": "7edb517c0f5f1d54ddb6bd0014c8f501f36df32b",
+      "bytes": 15811,
+      "mode": "100644",
+      "sha256": "29c43a46df43df43ba5e520314262a870955d50a797403b947a4bb44aab036a1",
+      "lines": 417,
+      "round_read": "prior_full_same_blob_no_new_body_read",
+      "round_ranges": [],
+      "reference_ledger": "464df2a599a8f1d545f6080281908ca682990cc7"
+    }
+  ],
+  "additional_callsite_literal_symbols": [
+    "SharedEncoderDriver",
+    "SharedEncoderOwnerV1",
+    "SharedFeatureBatchV1",
+    "encode_for_cells",
+    "evaluate_cached_sequence_heads_v4",
+    "evaluate_sequence_heads_v3",
+    "StemPhysicalBatchReceiptV4"
+  ],
+  "additional_callsite_literal_hits": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "git_blob": "ddbf4323e9854f54b23316ea242599d04d35ca79",
+      "hits": [
+        {
+          "line": 1007,
+          "text": "pub use sequence_cpu_v3::evaluate_sequence_heads_v3;"
+        },
+        {
+          "line": 1011,
+          "text": "pub use sequence_cache_v4::evaluate_cached_sequence_heads_v4;"
+        },
+        {
+          "line": 1017,
+          "text": "pub use frozen_stem_v4::StemPhysicalBatchReceiptV4;"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs",
+      "git_blob": "22a99b8095aa763ede9b35f251e3c2a0d0678c66",
+      "hits": [
+        {
+          "line": 8,
+          "text": "use super::evaluate_sequence_heads_v3;"
+        },
+        {
+          "line": 14,
+          "text": "pub fn evaluate_cached_sequence_heads_v4("
+        },
+        {
+          "line": 34,
+          "text": "    evaluate_sequence_heads_v3(fence, &snapshot, heads)"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3.rs",
+      "git_blob": "898bca71741669dd388f1b8bf5bd68297c3509e9",
+      "hits": [
+        {
+          "line": 247,
+          "text": "pub fn evaluate_sequence_heads_v3("
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+      "git_blob": "cc2ceb442eb417869b3eab352dc34a7879d78c2d",
+      "hits": [
+        {
+          "line": 119,
+          "text": "    let one = evaluate_sequence_heads_v3(&fence(&sequence), &sequence, &heads).expect(\"batch\");"
+        },
+        {
+          "line": 120,
+          "text": "    let two = evaluate_sequence_heads_v3(&fence(&sequence), &sequence, &heads).expect(\"replay\");"
+        },
+        {
+          "line": 147,
+          "text": "    let first = evaluate_sequence_heads_v3(&fence(&a), &a, &[Arc::clone(&cell)]).expect(\"a\");"
+        },
+        {
+          "line": 148,
+          "text": "    let reversed = evaluate_sequence_heads_v3(&fence(&b), &b, &[cell]).expect(\"b\");"
+        },
+        {
+          "line": 170,
+          "text": "    let before = evaluate_sequence_heads_v3(&fence(&original), &original, &[Arc::clone(&cell)])"
+        },
+        {
+          "line": 172,
+          "text": "    let after = evaluate_sequence_heads_v3(&fence(&padded), &padded, &[cell]).expect(\"padded\");"
+        },
+        {
+          "line": 201,
+          "text": "        evaluate_sequence_heads_v3(&fence(&same_place), &same_place, &[Arc::clone(&image_head)])"
+        },
+        {
+          "line": 203,
+          "text": "    let result_b = evaluate_sequence_heads_v3(&fence(&moved_patch), &moved_patch, &[image_head])"
+        },
+        {
+          "line": 228,
+          "text": "    let first = evaluate_sequence_heads_v3(&fence(&close), &close, &[Arc::clone(&audio_head)])"
+        },
+        {
+          "line": 230,
+          "text": "    let last = evaluate_sequence_heads_v3(&fence(&late), &late, &[audio_head]).expect(\"late\");"
+        },
+        {
+          "line": 248,
+          "text": "        evaluate_sequence_heads_v3(&request, &sequence, &[Arc::clone(&cell)]),"
+        },
+        {
+          "line": 255,
+          "text": "        evaluate_sequence_heads_v3(&request, &sequence, &[Arc::clone(&cell)]),"
+        },
+        {
+          "line": 261,
+          "text": "        evaluate_sequence_heads_v3(&request, &sequence, &[Arc::clone(&cell)]),"
+        },
+        {
+          "line": 267,
+          "text": "        evaluate_sequence_heads_v3(&request, &sequence, &[cell]),"
+        },
+        {
+          "line": 284,
+          "text": "        evaluate_sequence_heads_v3(&fence(&seq), &seq, &duplicate),"
+        },
+        {
+          "line": 291,
+          "text": "        evaluate_sequence_heads_v3(&request, &seq, &[Arc::clone(&cell)]),"
+        },
+        {
+          "line": 296,
+          "text": "        evaluate_sequence_heads_v3(&request, &seq, &[Arc::clone(&cell)]),"
+        },
+        {
+          "line": 332,
+          "text": "        evaluate_sequence_heads_v3(&fence(&seq), &seq, &[wrong_head]),"
+        },
+        {
+          "line": 344,
+          "text": "        evaluate_sequence_heads_v3(&fence(&seq), &seq, &[mismatched]),"
+        },
+        {
+          "line": 348,
+          "text": "        evaluate_sequence_heads_v3(&fence(&seq), &seq, &[]),"
+        },
+        {
+          "line": 368,
+          "text": "    let report = evaluate_sequence_heads_v3(&fence(&seq), &seq, &[cell]).expect(\"bounded\");"
+        },
+        {
+          "line": 397,
+          "text": "    let a = evaluate_sequence_heads_v3(&fence(&first), &first, &[Arc::clone(&cell)])"
+        },
+        {
+          "line": 399,
+          "text": "    let b = evaluate_sequence_heads_v3(&fence(&extended), &extended, &[cell]).expect(\"extended\");"
+        },
+        {
+          "line": 406,
+          "text": "    use super::super::evaluate_cached_sequence_heads_v4;"
+        },
+        {
+          "line": 421,
+          "text": "    let direct = evaluate_sequence_heads_v3(&request, &sequence, &heads).expect(\"direct reader\");"
+        },
+        {
+          "line": 423,
+          "text": "        evaluate_cached_sequence_heads_v4(&cache, &request, &heads).expect(\"cached reader\");"
+        },
+        {
+          "line": 429,
+          "text": "        evaluate_cached_sequence_heads_v4(&cache, &request, &heads),"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_stem_v4.rs",
+      "git_blob": "591df9049a51f1ea54a2acbff58fa6e3d5064d2f",
+      "hits": [
+        {
+          "line": 24,
+          "text": "use super::evaluate_sequence_heads_v3;"
+        },
+        {
+          "line": 66,
+          "text": "pub struct StemPhysicalBatchReceiptV4 {"
+        },
+        {
+          "line": 324,
+          "text": "    ) -> Result<StemPhysicalBatchReceiptV4, StemPhysicalErrorV4> {"
+        },
+        {
+          "line": 359,
+          "text": "        let reader = evaluate_sequence_heads_v3(&fence, &snapshot, heads)"
+        },
+        {
+          "line": 374,
+          "text": "        Ok(StemPhysicalBatchReceiptV4 {"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+      "git_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "hits": [
+        {
+          "line": 14,
+          "text": "use codex_hepta_neuron::SharedFeatureBatchV1;"
+        },
+        {
+          "line": 190,
+          "text": "        batch: &SharedFeatureBatchV1,"
+        },
+        {
+          "line": 239,
+          "text": "        batch: &SharedFeatureBatchV1,"
+        },
+        {
+          "line": 291,
+          "text": "fn batch_roster_digest(batch: &SharedFeatureBatchV1) -> Digest32 {"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/tests/cell_circuit_route.rs",
+      "git_blob": "168102c901d183f2485810f7f2c22bf02a38d55d",
+      "hits": [
+        {
+          "line": 11,
+          "text": "use codex_hepta_neuron::SharedEncoderDriver;"
+        },
+        {
+          "line": 12,
+          "text": "use codex_hepta_neuron::SharedEncoderDriverError;"
+        },
+        {
+          "line": 14,
+          "text": "use codex_hepta_neuron::SharedEncoderOwnerV1;"
+        },
+        {
+          "line": 16,
+          "text": "use codex_hepta_neuron::SharedFeatureBatchV1;"
+        },
+        {
+          "line": 41,
+          "text": "impl SharedEncoderDriver for TypedPort {"
+        },
+        {
+          "line": 45,
+          "text": "    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {"
+        },
+        {
+          "line": 57,
+          "text": "fn batch(request: &str, values: Vec<i64>) -> SharedFeatureBatchV1 {"
+        },
+        {
+          "line": 65,
+          "text": "fn batch_for_cells(request: &str, values: Vec<i64>, cells: &[StableId]) -> SharedFeatureBatchV1 {"
+        },
+        {
+          "line": 66,
+          "text": "    let mut owner = SharedEncoderOwnerV1::new(encoder(), generation(), TypedPort).expect(\"encoder\");"
+        },
+        {
+          "line": 68,
+          "text": "        .encode_for_cells("
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "git_blob": "eeb622b5f6292981d8306f62586ed673c0b30cc7",
+      "hits": [
+        {
+          "line": 9,
+          "text": "use crate::SharedFeatureBatchV1;"
+        },
+        {
+          "line": 181,
+          "text": "        batch: &SharedFeatureBatchV1,"
+        },
+        {
+          "line": 287,
+          "text": "    batch: &SharedFeatureBatchV1,"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "git_blob": "a2b43bd976247aed846924d00aab0d5090d033d1",
+      "hits": [
+        {
+          "line": 5,
+          "text": "use crate::SharedEncoderDriver;"
+        },
+        {
+          "line": 6,
+          "text": "use crate::SharedEncoderDriverError;"
+        },
+        {
+          "line": 8,
+          "text": "use crate::SharedEncoderOwnerV1;"
+        },
+        {
+          "line": 10,
+          "text": "use crate::SharedFeatureBatchV1;"
+        },
+        {
+          "line": 18,
+          "text": "impl SharedEncoderDriver for FakeDriver {"
+        },
+        {
+          "line": 22,
+          "text": "    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {"
+        },
+        {
+          "line": 59,
+          "text": "fn feature_batch() -> SharedFeatureBatchV1 {"
+        },
+        {
+          "line": 68,
+          "text": "    let mut owner = must(SharedEncoderOwnerV1::new("
+        },
+        {
+          "line": 75,
+          "text": "    must(owner.encode_for_cells(&request, &[id(\"cell:0\"), id(\"cell:1\")]))"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "git_blob": "6b6902411dd92f707027400c1625b92fdb492111",
+      "hits": [
+        {
+          "line": 265,
+          "text": "pub use shared_encoder::SharedEncoderDriver;"
+        },
+        {
+          "line": 266,
+          "text": "pub use shared_encoder::SharedEncoderDriverError;"
+        },
+        {
+          "line": 269,
+          "text": "pub use shared_encoder::SharedEncoderOwnerV1;"
+        },
+        {
+          "line": 271,
+          "text": "pub use shared_encoder::SharedFeatureBatchV1;"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "git_blob": "29d818857df1f4f72353a828664d04797efdc62c",
+      "hits": [
+        {
+          "line": 37,
+          "text": "pub struct SharedFeatureBatchV1 {"
+        },
+        {
+          "line": 47,
+          "text": "impl SharedFeatureBatchV1 {"
+        },
+        {
+          "line": 95,
+          "text": "pub enum SharedEncoderDriverError {"
+        },
+        {
+          "line": 101,
+          "text": "impl fmt::Display for SharedEncoderDriverError {"
+        },
+        {
+          "line": 107,
+          "text": "impl StdError for SharedEncoderDriverError {}"
+        },
+        {
+          "line": 126,
+          "text": "    Driver(SharedEncoderDriverError),"
+        },
+        {
+          "line": 137,
+          "text": "impl From<SharedEncoderDriverError> for SharedEncoderError {"
+        },
+        {
+          "line": 138,
+          "text": "    fn from(error: SharedEncoderDriverError) -> Self {"
+        },
+        {
+          "line": 145,
+          "text": "pub trait SharedEncoderDriver {"
+        },
+        {
+          "line": 149,
+          "text": "    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError>;"
+        },
+        {
+          "line": 153,
+          "text": "pub struct SharedEncoderOwnerV1<D> {"
+        },
+        {
+          "line": 159,
+          "text": "impl<D> SharedEncoderOwnerV1<D>"
+        },
+        {
+          "line": 161,
+          "text": "    D: SharedEncoderDriver,"
+        },
+        {
+          "line": 201,
+          "text": "    pub fn encode_for_cells("
+        },
+        {
+          "line": 205,
+          "text": "    ) -> Result<SharedFeatureBatchV1, SharedEncoderError> {"
+        },
+        {
+          "line": 214,
+          "text": "        Ok(SharedFeatureBatchV1 {"
+        },
+        {
+          "line": 231,
+          "text": "    owner: &SharedEncoderOwnerV1<D>,"
+        },
+        {
+          "line": 284,
+          "text": "    owner: &SharedEncoderOwnerV1<D>,"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "git_blob": "b84df62dcb9a48187df28245873ec66572ac301f",
+      "hits": [
+        {
+          "line": 10,
+          "text": "impl SharedEncoderDriver for FakeDriver {"
+        },
+        {
+          "line": 14,
+          "text": "    ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {"
+        },
+        {
+          "line": 52,
+          "text": "fn owner() -> SharedEncoderOwnerV1<FakeDriver> {"
+        },
+        {
+          "line": 53,
+          "text": "    must(SharedEncoderOwnerV1::new("
+        },
+        {
+          "line": 68,
+          "text": "    let batch = must(owner.encode_for_cells(&request, &cells));"
+        },
+        {
+          "line": 87,
+          "text": "        owner.encode_for_cells(&request, &[id(\"cell:0\")]),"
+        },
+        {
+          "line": 95,
+          "text": "        owner.encode_for_cells(&request, &[id(\"cell:0\")]),"
+        },
+        {
+          "line": 106,
+          "text": "        owner.encode_for_cells(&request, &[cell.clone(), cell]),"
+        },
+        {
+          "line": 111,
+          "text": "    impl SharedEncoderDriver for BadDriver {"
+        },
+        {
+          "line": 115,
+          "text": "        ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {"
+        },
+        {
+          "line": 126,
+          "text": "    let mut bad_owner = must(SharedEncoderOwnerV1::new("
+        },
+        {
+          "line": 132,
+          "text": "        bad_owner.encode_for_cells(&request, &[id(\"cell:0\")]),"
+        },
+        {
+          "line": 144,
+          "text": "    impl SharedEncoderDriver for MisboundDriver {"
+        },
+        {
+          "line": 148,
+          "text": "        ) -> Result<SharedEncoderOutputV1, SharedEncoderDriverError> {"
+        },
+        {
+          "line": 181,
+          "text": "        let mut owner = must(SharedEncoderOwnerV1::new("
+        },
+        {
+          "line": 187,
+          "text": "            owner.encode_for_cells(&request, &[id(\"cell:0\"), id(\"cell:1\")]),"
+        }
+      ]
+    }
+  ],
+  "executed": false,
+  "no_ast_import_model_compilation_or_tests": true,
+  "no_h_or_refs": true,
+  "not_claimed": [
+    "401-file semantic full review",
+    "global absence of aliases or callers outside six crates",
+    "main/research difference is a new regression",
+    "new test execution or aggregate actual test pass",
+    "four-modality producer owner authentication or default daemon integration"
+  ]
+}
