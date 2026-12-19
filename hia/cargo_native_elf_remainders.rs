@@ -16,14 +16,14 @@ fn hia_admit_elf_remainders(
     );
     let cli = link.mode == HIA_PRODUCER_MODE;
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainders-backend.v2\""),
+        ("schema", "\"codex.hia.native-elf-remainders-backend.v3\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("phase", "\"ordinary-native-auxiliary-bootstrap\""),
         ("compile_mode", "\"native-selfhost\""),
-        ("kernel_count", "2"),
+        ("kernel_count", "3"),
         ("source_cli_selected", if cli { "true" } else { "false" }),
-        ("operation_count", if cli { "2" } else { "1" }),
+        ("operation_count", if cli { "3" } else { "1" }),
         ("inputs_unchanged", "true"),
         ("runtime_python", "true"),
         ("runtime_objcopy", "false"),
@@ -53,10 +53,10 @@ fn hia_admit_elf_remainders(
     );
     assert_eq!(
         hia_naming_names(&backend, "kernels"),
-        ["fd_rename", "launcher_text"]
+        ["fd_rename", "launcher_text", "producer_entry_packing"]
     );
     let operations = if cli {
-        vec!["launcher_text", "fd_adapter"]
+        vec!["launcher_text", "producer_entry_packing", "fd_adapter"]
     } else {
         vec!["fd_adapter"]
     };
@@ -73,7 +73,7 @@ fn hia_admit_elf_remainders(
             .lines()
             .filter(|line| line.starts_with("  \"kernel_") && line.contains("_sha256\""))
             .count(),
-        2
+        3
     );
     for (key, path) in [
         (
@@ -104,6 +104,22 @@ fn hia_admit_elf_remainders(
             "launcher_text_contract_sha256",
             "experimental/native_elf_remainders/launcher_text.contract.json",
         ),
+        (
+            "producer_entry_packing_source_sha256",
+            "experimental/native_producer_entry_packing/pack_entry_window.hepta",
+        ),
+        (
+            "producer_entry_packing_contract_sha256",
+            "experimental/native_producer_entry_packing/contract.json",
+        ),
+        (
+            "packing_observer_sha256",
+            "experimental/native_producer_entry_packing/child.py",
+        ),
+        (
+            "packing_observer_driver_sha256",
+            "experimental/native_producer_entry_packing/execute.py",
+        ),
     ] {
         hia_checked(&root.join(path), &hia_json_hash(&backend, key));
     }
@@ -124,9 +140,17 @@ fn hia_admit_elf_remainders(
     hia_archive_expect(
         selection,
         "schema",
-        "\"codex.hia.native-elf-remainders-selection.v2\"",
+        "\"codex.hia.native-elf-remainders-selection.v3\"",
+    );
+    assert_eq!(
+        hia_shared_fields(selection),
+        21,
+        "ELF remainder selection fields"
     );
     hia_archive_expect(selection, "backend", "\"native-hia-elf-remainders-v1\"");
+    for key in ["packing_observer_sha256", "packing_observer_driver_sha256"] {
+        assert_eq!(hia_json_hash(selection, key), hia_json_hash(&backend, key));
+    }
     hia_archive_expect(selection, "image_format", "\"flat-x86-64\"");
     hia_archive_expect(
         selection,
@@ -151,11 +175,19 @@ fn hia_admit_elf_remainders(
     for (name, module) in [
         ("fd_rename", "codex_native_fd_elf_naming"),
         ("launcher_text", "codex_native_launcher_text"),
+        (
+            "producer_entry_packing",
+            "codex_native_producer_entry_packing",
+        ),
     ] {
         hia_remainder_kernel(root, dir, link, &backend, selection, name, module);
     }
     for operation in operations {
-        hia_remainder_operation(dir, report, link, &backend, selection, operation);
+        if operation == "producer_entry_packing" {
+            hia_remainder_entry_packing(root, dir, report, &backend, selection);
+        } else {
+            hia_remainder_operation(dir, report, link, &backend, selection, operation);
+        }
     }
 }
 
@@ -175,7 +207,7 @@ fn hia_remainder_kernel(
         &hia_json_hash(backend, &format!("kernel_{name}_sha256")),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-kernel.v2\""),
+        ("schema", "\"codex.hia.native-elf-remainder-kernel.v3\""),
         ("image_format", "\"flat-x86-64\""),
         ("ld_invoked", "false"),
         ("status", "\"built\""),
@@ -211,10 +243,12 @@ fn hia_remainder_kernel(
     }
     let source_hash = hia_json_hash(selection, &format!("{name}_source_sha256"));
     assert_eq!(hia_json_hash(&kernel, "source_sha256"), source_hash);
-    let source = hia_checked(
-        &root.join(format!("experimental/native_elf_remainders/{name}.hepta")),
-        &source_hash,
-    );
+    let source_path = if name == "producer_entry_packing" {
+        root.join("experimental/native_producer_entry_packing/pack_entry_window.hepta")
+    } else {
+        root.join(format!("experimental/native_elf_remainders/{name}.hepta"))
+    };
+    let source = hia_checked(&source_path, &source_hash);
     let prefix = format!("hia-asm.v1 hepta.hia.program.v9 {module}\n");
     let body = source
         .strip_prefix(prefix.as_bytes())
@@ -341,7 +375,7 @@ fn hia_remainder_operation(
     let digest = hia_json_hash(backend, &format!("recipe_{operation}_sha256"));
     let recipe = hia_archive_json(&parent.join(format!("{operation}.json")), &digest);
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v2\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v3\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("workspace_bytes", "0"),
@@ -482,7 +516,7 @@ fn hia_remainder_operation(
         hia_archive_expect(
             &producer,
             "schema",
-            "\"codex.hia.native-source-producer.v3\"",
+            "\"codex.hia.native-source-producer.v4\"",
         );
         hia_archive_expect(
             &producer,
@@ -582,6 +616,496 @@ fn hia_remainder_wrapper(image: &[u8], stub: &[u8], execution: &[u8]) {
         0x4000b0,
         "original native CLI entry"
     );
+}
+
+fn hia_remainder_entry_packing(
+    root: &std::path::Path,
+    dir: &std::path::Path,
+    report: &str,
+    backend: &str,
+    selection: &str,
+) {
+    let name = "producer_entry_packing";
+    let parent = dir.join("native-elf-remainders");
+    let calls = parent.join(name).join("calls").join(name);
+    let digest = hia_json_hash(backend, "recipe_producer_entry_packing_sha256");
+    let recipe = hia_archive_json(&parent.join("producer_entry_packing.json"), &digest);
+    assert_eq!(
+        hia_shared_fields(&recipe),
+        36,
+        "entry packing recipe inventory"
+    );
+    let image = hia_checked(
+        &dir.join("native-producer/producer.elf"),
+        &hia_json_hash(&recipe, "input_image_sha256"),
+    );
+    let stub = hia_checked(
+        &dir.join("native-producer/budget.bin"),
+        &hia_json_hash(&recipe, "stub_sha256"),
+    );
+    let product = hia_checked(
+        &dir.join("native-producer/execution.elf"),
+        &hia_json_hash(&recipe, "product_sha256"),
+    );
+    hia_remainder_wrapper(&image, &stub, &product);
+    let total = product.len();
+    let count = total.div_ceil(HIA_ENTRY_PACKING_WINDOW);
+    let image_hash = hia_json_hash(selection, "producer_entry_packing_image_sha256");
+    let source_hash = hia_sha256(&image);
+    let stub_hash = hia_sha256(&stub);
+    let output_hash = hia_sha256(&product);
+    let observer_hash = hia_json_hash(selection, "packing_observer_sha256");
+    for (key, value) in [
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v3\""),
+        ("status", "\"built\""),
+        ("backend", "\"native-hia-elf-remainders-v1\""),
+        ("operation", "\"producer_entry_packing\""),
+        ("kernel", "\"producer_entry_packing\""),
+        ("relative_input", "\"native-producer/producer.elf\""),
+        ("relative_stub", "\"native-producer/budget.bin\""),
+        ("relative_output", "\"native-producer/execution.elf\""),
+        ("per_buffer_capacity", "1048576"),
+        ("maximum_window_bytes", "1047312"),
+        ("workspace_bytes", "0"),
+        ("abi_status", "0"),
+        ("source_unchanged", "true"),
+        ("ordered_coverage", "true"),
+        ("one_process_for_complete_operation", "true"),
+        ("per_segment_limit_reset", "false"),
+        ("budget_wall_seconds", "20"),
+        ("budget_cpu_seconds", "10"),
+    ] {
+        hia_archive_expect(&recipe, key, value);
+    }
+    for (key, value) in [
+        ("input_image_bytes", image.len()),
+        ("stub_bytes", stub.len()),
+        ("output_bytes", total),
+        ("window_count", count),
+        ("final_offset", total),
+    ] {
+        hia_archive_expect(&recipe, key, &value.to_string());
+    }
+    assert_eq!(
+        hia_json_hash(&recipe, "kernel_receipt_sha256"),
+        hia_json_hash(backend, "kernel_producer_entry_packing_sha256")
+    );
+    for key in ["packing_observer_sha256", "packing_observer_driver_sha256"] {
+        assert_eq!(hia_json_hash(&recipe, key), hia_json_hash(selection, key));
+    }
+    assert_eq!(hia_json_hash(&recipe, "image_sha256"), image_hash);
+    let _ = hia_shared_seconds(&recipe, "elapsed_seconds", 20.0);
+    assert_eq!(hia_checked(&calls.join("source.elf"), &source_hash), image);
+    assert_eq!(hia_checked(&calls.join("stub.bin"), &stub_hash), stub);
+    assert_eq!(
+        hia_checked(&calls.join("output.partial.bin"), &output_hash),
+        product
+    );
+    assert_eq!(
+        hia_checked(&calls.join("observer.py"), &observer_hash),
+        hia_checked(
+            &root.join("experimental/native_producer_entry_packing/child.py"),
+            &observer_hash
+        )
+    );
+    assert!(hia_checked(&calls.join("stderr"), &hia_sha256(b"")).is_empty());
+    let request_hash = hia_json_hash(&recipe, "request_sha256");
+    let request = hia_archive_json(&calls.join("request.json"), &request_hash);
+    assert_eq!(
+        hia_shared_fields(&request),
+        11,
+        "entry packing request inventory"
+    );
+    hia_archive_expect(
+        &request,
+        "schema",
+        "\"codex.hia.producer-entry-packing-request.v1\"",
+    );
+    for (key, value) in [
+        ("image_sha256", &image_hash),
+        ("source_sha256", &source_hash),
+        ("stub_sha256", &stub_hash),
+    ] {
+        assert_eq!(hia_json_hash(&request, key), *value);
+    }
+    hia_archive_expect(&request, "source_bytes", &image.len().to_string());
+    assert!(
+        hia_shared_uint(&request, "source_fd") >= 3,
+        "entry packing inherited descriptor"
+    );
+    let suffix = "/native-elf-remainders/producer_entry_packing/calls/producer_entry_packing/";
+    for (key, tail) in [
+        (
+            "image",
+            "/native-elf-remainders/producer_entry_packing/kernel.image.bin".to_owned(),
+        ),
+        ("source_capture", format!("{suffix}source.elf")),
+        ("stub", format!("{suffix}stub.bin")),
+        ("invocation", format!("{suffix}invocation.json")),
+    ] {
+        hia_shared_path(&request, key, &tail);
+    }
+    let identity = hia_shared_nested(&request, "source_identity", "{", "}");
+    assert_eq!(
+        hia_shared_fields(&identity),
+        5,
+        "entry packing sealed source inventory"
+    );
+    hia_archive_expect(&identity, "bytes", &image.len().to_string());
+    hia_archive_expect(&identity, "seals", "15");
+    assert_eq!(hia_json_hash(&identity, "sha256"), source_hash);
+    let _device = hia_shared_uint(&identity, "device");
+    assert!(
+        hia_shared_uint(&identity, "inode") > 0,
+        "entry packing source inode"
+    );
+    let invocation_hash = hia_json_hash(&recipe, "invocation_sha256");
+    let invocation = hia_archive_json(&calls.join("invocation.json"), &invocation_hash);
+    assert_eq!(
+        hia_shared_fields(&invocation),
+        33,
+        "entry packing invocation inventory"
+    );
+    for (key, value) in [
+        (
+            "schema",
+            "\"codex.hia.producer-entry-packing-invocation.v1\"",
+        ),
+        ("status", "\"returned\""),
+        ("input_unchanged", "true"),
+        ("ordered_coverage", "true"),
+        ("dumpable", "0"),
+        ("per_buffer_capacity", "1048576"),
+        ("maximum_window_bytes", "1047312"),
+        ("workspace_bytes", "0"),
+        ("one_process_for_complete_operation", "true"),
+        ("per_segment_limit_reset", "false"),
+        ("runtime_python", "true"),
+        ("runtime_linker", "false"),
+        ("producer_executed", "false"),
+        ("forbidden_compiler_modules_loaded", "[]"),
+    ] {
+        hia_archive_expect(&invocation, key, value);
+    }
+    for (key, value) in [
+        ("request_sha256", &request_hash),
+        ("image_sha256", &image_hash),
+        ("source_sha256", &source_hash),
+        ("stub_sha256", &stub_hash),
+        ("output_sha256", &output_hash),
+    ] {
+        assert_eq!(hia_json_hash(&invocation, key), *value);
+    }
+    for (key, value) in [
+        ("source_bytes", image.len()),
+        ("stub_bytes", stub.len()),
+        ("output_bytes", total),
+        ("final_offset", total),
+    ] {
+        hia_archive_expect(&invocation, key, &value.to_string());
+    }
+    assert_eq!(
+        hia_json_field(&invocation, "source_capture"),
+        hia_json_field(&request, "source_capture")
+    );
+    assert_eq!(
+        hia_shared_compact(&hia_shared_nested(&invocation, "source_identity", "{", "}")),
+        hia_shared_compact(&identity)
+    );
+    assert_eq!(
+        hia_shared_compact(&hia_shared_nested(&invocation, "limits", "{", "}")),
+        "{\"0\":[10,10],\"1\":[16777216,16777216],\"3\":[8388608,8388608],\"4\":[0,0],\"7\":[32,32],\"9\":[268435456,268435456]}",
+        "entry packing original process limits"
+    );
+    assert!(
+        hia_json_field(&invocation, "proc_limits").contains("Max cpu time"),
+        "entry packing process limits capture"
+    );
+    let pid = hia_shared_uint(&invocation, "pid");
+    let ticks = hia_shared_uint(&invocation, "process_start_ticks");
+    assert!(pid > 0 && ticks > 0, "entry packing process identity");
+    hia_archive_expect(&recipe, "pid", &pid.to_string());
+    hia_archive_expect(&recipe, "process_start_ticks", &ticks.to_string());
+    let elapsed = hia_shared_uint(&invocation, "elapsed_ns");
+    assert!(
+        elapsed <= 20_000_000_000usize,
+        "entry packing child cumulative deadline"
+    );
+    let user = hia_shared_seconds(&invocation, "cpu_user_seconds", 10.0);
+    let system = hia_shared_seconds(&invocation, "cpu_system_seconds", 10.0);
+    assert!(user + system <= 10.0, "entry packing complete CPU budget");
+    let windows = hia_entry_packing_windows(&invocation, count, 17);
+    let (mut offset, mut native_elapsed) = (0usize, 0usize);
+    for window in windows {
+        let written = HIA_ENTRY_PACKING_WINDOW.min(total - offset);
+        let frame = hia_entry_packing_frame(&image, &stub, offset, written);
+        for (key, value) in [
+            ("offset", offset),
+            ("written", written),
+            ("total", total),
+            ("pid", pid),
+            ("process_start_ticks", ticks),
+            ("input_bytes", frame.len()),
+            ("output_capacity", 1 << 20),
+            ("abi_status", 0),
+            ("workspace_bytes", 0),
+        ] {
+            hia_archive_expect(&window, key, &value.to_string());
+        }
+        for key in [
+            "input_unchanged",
+            "request_tail_guards_unchanged",
+            "output_guards_unchanged",
+            "workspace_guards_unchanged",
+        ] {
+            hia_archive_expect(&window, key, "true");
+        }
+        assert_eq!(hia_json_hash(&window, "input_sha256"), hia_sha256(&frame));
+        let actual = &product[offset..offset + written];
+        assert_eq!(hia_json_hash(&window, "sha256"), hia_sha256(actual));
+        let mut buffer = vec![0xa5; 1 << 20];
+        buffer[..written].copy_from_slice(actual);
+        assert_eq!(
+            hia_json_hash(&window, "output_buffer_sha256"),
+            hia_sha256(&buffer)
+        );
+        native_elapsed = native_elapsed
+            .checked_add(hia_shared_uint(&window, "native_elapsed_ns"))
+            .unwrap();
+        offset = offset.checked_add(written).unwrap();
+    }
+    assert_eq!(offset, total, "entry packing complete coverage");
+    assert!(
+        native_elapsed <= elapsed,
+        "entry packing cumulative window duration"
+    );
+    let driver = hia_archive_json(
+        &calls.join("driver.json"),
+        &hia_json_hash(&recipe, "driver_sha256"),
+    );
+    assert_eq!(
+        hia_shared_fields(&driver),
+        39,
+        "entry packing driver inventory"
+    );
+    for (key, value) in [
+        ("schema", "\"codex.hia.producer-entry-packing-driver.v1\""),
+        ("status", "\"returned\""),
+        ("returncode", "0"),
+        ("budget_wall_seconds", "20"),
+        ("budget_cpu_seconds", "10"),
+        ("segments_share_one_process", "true"),
+        ("per_segment_limit_reset", "false"),
+        ("runtime_python", "true"),
+        ("runtime_linker", "false"),
+        ("producer_executed", "false"),
+        (
+            "budget_scope",
+            "\"one child CPU limit; one cumulative packing deadline including host custody\"",
+        ),
+        ("stdout_file", "\"output.partial.bin\""),
+        ("source_file", "\"source.elf\""),
+        ("stub_file", "\"stub.bin\""),
+        ("ordered_coverage", "true"),
+        ("input_unchanged", "true"),
+        ("stderr_bytes", "0"),
+    ] {
+        hia_archive_expect(&driver, key, value);
+    }
+    for (key, value) in [
+        ("source_bytes", image.len()),
+        ("stub_bytes", stub.len()),
+        ("output_bytes", total),
+        ("stdout_bytes", total),
+        ("chunks", count),
+        ("pid", pid),
+        ("process_start_ticks", ticks),
+        ("final_offset", total),
+    ] {
+        hia_archive_expect(&driver, key, &value.to_string());
+    }
+    for (key, value) in [
+        ("observer_sha256", &observer_hash),
+        ("image_sha256", &image_hash),
+        ("source_sha256", &source_hash),
+        ("stub_sha256", &stub_hash),
+        ("request_sha256", &request_hash),
+        ("invocation_sha256", &invocation_hash),
+        ("output_sha256", &output_hash),
+        ("stdout_sha256", &output_hash),
+    ] {
+        assert_eq!(hia_json_hash(&driver, key), *value);
+    }
+    assert_eq!(hia_json_hash(&driver, "stderr_sha256"), hia_sha256(b""));
+    assert_eq!(
+        hia_shared_compact(&hia_shared_nested(&driver, "source_identity", "{", "}")),
+        hia_shared_compact(&identity)
+    );
+    let _ = hia_shared_seconds(&driver, "elapsed_seconds", 20.0);
+    let command = hia_shared_nested(&driver, "command", "[", "]");
+    let arguments: Vec<_> = command.lines().collect();
+    assert_eq!(arguments.len(), 8, "entry packing launch argument count");
+    assert_eq!(arguments[0], "[");
+    assert!(
+        arguments[1].starts_with("  \"/") && arguments[1].ends_with("\","),
+        "entry packing absolute interpreter"
+    );
+    let interpreter = arguments[1]
+        .rsplit('/')
+        .next()
+        .unwrap()
+        .strip_suffix("\",")
+        .unwrap();
+    assert!(
+        interpreter.starts_with("python3")
+            && interpreter[7..]
+                .bytes()
+                .all(|b| b.is_ascii_digit() || b == b'.'),
+        "entry packing Python launcher"
+    );
+    for (index, flag) in [(2, "-I"), (3, "-S"), (4, "-B")] {
+        assert_eq!(
+            arguments[index],
+            format!("  \"{flag}\","),
+            "entry packing isolated observer argument"
+        );
+    }
+    assert!(
+        arguments[5].starts_with("  \"/")
+            && arguments[5].ends_with(&format!("{suffix}observer.py\",")),
+        "entry packing observer path"
+    );
+    assert!(
+        arguments[6].starts_with("  \"/")
+            && arguments[6].ends_with(&format!("{suffix}request.json\"")),
+        "entry packing request path"
+    );
+    assert_eq!(arguments[7], "]");
+    let removed = hia_json_field(&driver, "removed_selector_keys");
+    if removed != "[]" {
+        let names = hia_shared_nested(&driver, "removed_selector_keys", "[", "]");
+        let mut last = "";
+        for line in names.lines().skip(1).take_while(|line| *line != "]") {
+            let name = line
+                .strip_prefix("  \"")
+                .and_then(|v| v.strip_suffix("\",").or_else(|| v.strip_suffix('"')))
+                .unwrap();
+            assert!(
+                name.starts_with("HEPTA_") && name != "HEPTA_RUNTIME_JOB_ID" && name > last,
+                "entry packing removed selector inventory"
+            );
+            last = name;
+        }
+    }
+    let job = hia_json_field(&driver, "runtime_job_id");
+    assert!(
+        job == "null" || (job.starts_with('"') && job.ends_with('"')),
+        "entry packing runtime job identity"
+    );
+    let producer = hia_archive_json(
+        &dir.join("native-producer/producer-receipt.json"),
+        &hia_json_hash(report, "native_producer_receipt_sha256"),
+    );
+    hia_archive_expect(
+        &producer,
+        "schema",
+        "\"codex.hia.native-source-producer.v4\"",
+    );
+    hia_archive_expect(
+        &producer,
+        "entry_packing_backend",
+        "\"native-hia-producer-entry-window-v1\"",
+    );
+    assert_eq!(
+        hia_json_hash(&producer, "entry_packing_recipe_sha256"),
+        digest
+    );
+    assert_eq!(hia_json_hash(&producer, "producer_sha256"), source_hash);
+    assert_eq!(
+        hia_json_hash(&producer, "execution_image_sha256"),
+        output_hash
+    );
+}
+
+const HIA_ENTRY_PACKING_WINDOW: usize = (1 << 20) - 64 - 176 - 1024;
+
+fn hia_entry_packing_frame(image: &[u8], stub: &[u8], offset: usize, count: usize) -> Vec<u8> {
+    assert!(image.len() >= 176, "entry packing source header");
+    assert!(
+        (8..=1024).contains(&stub.len()),
+        "entry packing stub extent"
+    );
+    assert!(
+        stub[stub.len() - 8..].iter().all(|byte| *byte == 0),
+        "entry packing placeholder"
+    );
+    let aligned = image.len().checked_add(15).unwrap() & !15;
+    let total = aligned.checked_add(stub.len()).unwrap();
+    let _entry = aligned.checked_add(0x400000).unwrap();
+    assert!(
+        offset < total && (1..=HIA_ENTRY_PACKING_WINDOW).contains(&count),
+        "entry packing window"
+    );
+    assert!(count <= total - offset, "entry packing window extent");
+    let payload_start = image.len().min(offset.max(176));
+    let payload_end = payload_start.max(image.len().min(offset.checked_add(count).unwrap()));
+    let mut frame = Vec::with_capacity(240 + stub.len() + payload_end - payload_start);
+    for word in [1usize, image.len(), stub.len(), offset, count, 0, 0, 0] {
+        frame.extend_from_slice(&u64::try_from(word).unwrap().to_le_bytes());
+    }
+    frame.extend_from_slice(&image[..176]);
+    frame.extend_from_slice(stub);
+    frame.extend_from_slice(&image[payload_start..payload_end]);
+    assert!(
+        frame.len() <= 1 << 20,
+        "entry packing per-buffer input limit"
+    );
+    frame
+}
+
+fn hia_entry_packing_windows(text: &str, count: usize, fields: usize) -> Vec<String> {
+    let nested = hia_shared_nested(text, "chunks", "[", "]");
+    let lines: Vec<_> = nested.lines().collect();
+    let mut cursor = 1;
+    let mut windows = Vec::new();
+    while cursor + 1 < lines.len() {
+        assert_eq!(lines[cursor], "  {", "entry packing window object");
+        cursor += 1;
+        let start = cursor;
+        while cursor < lines.len() && !matches!(lines[cursor], "  }" | "  },") {
+            cursor += 1;
+        }
+        assert!(cursor < lines.len(), "entry packing window close");
+        let body = lines[start..cursor]
+            .iter()
+            .map(|line| {
+                line.strip_prefix("  ")
+                    .unwrap_or_else(|| panic!("entry packing window indentation"))
+            })
+            .collect::<Vec<_>>()
+            .join("\n");
+        windows.push(format!("{{\n{body}\n}}\n"));
+        assert_eq!(
+            hia_shared_fields(windows.last().unwrap()),
+            fields,
+            "entry packing window fields"
+        );
+        let last = lines[cursor] == "  }";
+        cursor += 1;
+        assert_eq!(
+            last,
+            cursor + 1 == lines.len(),
+            "entry packing window delimiter"
+        );
+    }
+    assert_eq!(
+        cursor + 1,
+        lines.len(),
+        "entry packing window trailing content"
+    );
+    assert!(count > 0, "entry packing nonempty coverage");
+    assert_eq!(windows.len(), count, "entry packing complete window count");
+    windows
 }
 
 fn hia_remainder_compiler_request(

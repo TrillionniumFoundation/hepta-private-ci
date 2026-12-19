@@ -12,6 +12,7 @@ REPO = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPO / "hia"))
 import native_source_preparation as preparation
 import validate
+from native_producer_entry_packing import PreparationReceiptSchema
 
 
 class PreparationTests(unittest.TestCase):
