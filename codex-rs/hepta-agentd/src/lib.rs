@@ -11,6 +11,12 @@ mod calculator_bootstrap;
 #[cfg(target_os = "linux")]
 mod calculator_recovery_process;
 #[cfg(target_os = "linux")]
+mod calculator_recovery_selection;
+#[cfg(target_os = "linux")]
+mod desktop_launch;
+#[cfg(target_os = "linux")]
+pub(crate) mod desktop_previous_recovery;
+#[cfg(target_os = "linux")]
 mod desktop_root_composition;
 #[cfg(target_os = "linux")]
 mod desktop_startup;
@@ -19,11 +25,17 @@ mod notes_document_observer;
 #[cfg(target_os = "linux")]
 mod notes_recovery_process;
 #[cfg(target_os = "linux")]
+mod notes_recovery_selection;
+#[cfg(target_os = "linux")]
 mod production_root_composition;
 #[cfg(target_os = "linux")]
 mod recovery_process_custody;
 #[cfg(target_os = "linux")]
 pub use calculator_recovery_process::AgentdCalculatorPreviousRecoveryLaunch;
+#[cfg(target_os = "linux")]
+pub use calculator_recovery_selection::AgentdCalculatorPreviousRecoveryRequest;
+#[cfg(target_os = "linux")]
+pub use calculator_recovery_selection::AgentdCalculatorRecoverySelector;
 #[cfg(target_os = "linux")]
 pub use desktop_root_composition::AgentdDesktopProductionAttachment;
 #[cfg(target_os = "linux")]
@@ -36,6 +48,10 @@ pub use notes_bootstrap::AgentdNotesStartupRelease;
 pub use notes_document_observer::AgentdNotesDocumentObserver;
 #[cfg(target_os = "linux")]
 pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_selection::AgentdNotesPreviousRecoveryRequest;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_selection::AgentdNotesRecoverySelector;
 #[cfg(target_os = "linux")]
 pub use production_root_composition::AgentdRootProductionAttachment;
 #[cfg(target_os = "linux")]
@@ -1249,7 +1265,13 @@ mod root_production_learning_inputs;
 #[cfg(target_os = "linux")]
 mod root_production_q24_model_inputs;
 #[cfg(target_os = "linux")]
+mod root_q24_model_b_protocol;
+#[cfg(target_os = "linux")]
+mod root_q24_model_factory;
+#[cfg(target_os = "linux")]
 pub use root_production_learning_inputs::AgentdRootLearningInputsV1;
+#[cfg(target_os = "linux")]
+pub use root_q24_model_factory::AgentdRootQ24ModelFactoryV1;
 #[cfg(target_os = "linux")]
 mod root_generation_initial_client;
 #[cfg(target_os = "linux")]
@@ -1258,6 +1280,16 @@ mod root_generation_initial_inputs;
 mod root_generation_initial_prepare;
 #[cfg(target_os = "linux")]
 pub use root_generation_initial_inputs::OriginalRootGenerationInitialV1;
+#[cfg(target_os = "linux")]
+mod root_initial_launch_data;
+#[cfg(target_os = "linux")]
+pub(crate) use root_initial_launch_data::OriginalRootInitialLaunchDataV1;
+#[cfg(target_os = "linux")]
+mod circuit_feature_initial_root;
+#[cfg(target_os = "linux")]
+pub use circuit_feature_initial_root::OriginalRootInitialFeatureTargetV1;
+#[cfg(target_os = "linux")]
+pub use circuit_feature_initial_root::PreparedRootInitialFeatureV1;
 #[cfg(target_os = "linux")]
 mod root_generation_current_client;
 #[cfg(target_os = "linux")]
@@ -1883,6 +1915,17 @@ mod circuit_credit;
 
 #[cfg(target_os = "linux")]
 mod circuit_feature_current;
+
+#[cfg(target_os = "linux")]
+mod circuit_feature_learning_handoff;
+#[cfg(target_os = "linux")]
+pub use circuit_feature_learning_handoff::OriginalCircuitFeatureLearningHandoffV1;
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_feature_learning_handoff::OriginalHistoricalCircuitFeatureLearningHandoffV1;
+#[cfg(target_os = "linux")]
+mod circuit_q24_source_configuration;
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_q24_source_configuration::OriginalSingleQ24SourceConfigurationV1;
 
 #[cfg(target_os = "linux")]
 mod circuit_on_policy_evaluation;

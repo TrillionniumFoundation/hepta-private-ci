@@ -25,6 +25,7 @@ use codex_hepta_learning_ledger::RunStartAuthenticationV1;
 use codex_hepta_learning_ledger::RunStartObjectiveDispositionV1;
 use codex_hepta_learning_ledger::RunStartRecordV1;
 use codex_hepta_learning_ledger::RunStartRecovery;
+use codex_hepta_learning_ledger::RunStartSnapshotV1;
 use codex_hepta_objective::ObjectiveAdmissionContextV1;
 use codex_hepta_objective::ObjectiveAdmissionProfileV1;
 use codex_hepta_objective::ObjectiveSourceAuthenticationV1;
@@ -55,6 +56,14 @@ const RUN_START_FILE: &str = "journal.bin";
 
 #[path = "objective_history.rs"]
 mod history;
+#[path = "objective_learning_outbox.rs"]
+mod learning_outbox;
+#[path = "objective_learning_source.rs"]
+mod learning_source;
+
+#[cfg(target_os = "linux")]
+#[path = "objective_run_start_retention.rs"]
+mod run_start_retention;
 
 #[cfg(unix)]
 #[path = "objective_run_start_files.rs"]
@@ -78,6 +87,9 @@ pub(crate) struct ObjectiveRuntimeHost {
     profile: ObjectiveAdmissionProfileV1,
     profile_digest: Digest32,
     state: Mutex<ObjectiveHostState>,
+    #[cfg(target_os = "linux")]
+    original_run_start_retention:
+        Option<crate::production_launcher::run_start_retention::OriginalInitialRunStartRetainerV1>,
 }
 
 struct ObjectiveHostState {
@@ -113,6 +125,8 @@ impl ObjectiveRuntimeHost {
                 highest_sequences,
                 notes_cursor: 0,
             }),
+            #[cfg(target_os = "linux")]
+            original_run_start_retention: None,
         })
     }
 
@@ -164,6 +178,11 @@ impl ObjectiveRuntimeHost {
             if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
                 if agentd.finite_application_enabled() {
                     agentd.start_finite_application_run_start(record)?;
+                    continue;
+                }
+                // Circuit admission awaits its own authenticated handoff and
+                // terminal receipt; startup must not project it as an AppServer run.
+                if agentd.circuit_task_enabled() {
                     continue;
                 }
                 // A missing composition must not bypass Production through
@@ -409,6 +428,10 @@ impl ObjectiveRuntimeHost {
             ));
         }
 
+        #[cfg(target_os = "linux")]
+        self.retain_original_run_start_before_execution(agentd, &record, &published)
+            .await?;
+
         // This is the only constructor boundary for typed objective observations.
         // The exact record was published/read back and its real AuthBus identity
         // was revalidated above. Capture does not claim later turn execution.
@@ -438,29 +461,44 @@ impl ObjectiveRuntimeHost {
                 "compiled"
             }
             RunStartObjectiveDispositionV1::Compiled => {
-                match agentd.start_canonical_intelligence(&record).await? {
-                    Some(admission) => {
-                        // This terminal event is observational, not a durable
-                        // audit or transport acknowledgement. The in-process
-                        // result retains the full authenticated policy receipt.
-                        if let Some(policy) = admission.policy_receipt() {
-                            tracing::info!(
-                                policy_receipt_digest = %policy.service_receipt_digest,
-                                admission_binding_digest = ?admission.binding_digest(),
-                                "canonical intuition admission bound"
-                            );
+                if let Some(receipt) = agentd.execute_circuit_task_record(&record).await? {
+                    match receipt.trace().run().outcome() {
+                        Some(codex_hepta_automation::CircuitExitV2::Succeeded { .. }) => {
+                            "circuit_succeeded"
                         }
-                        match agentd
-                            .complete_physical_intelligence(&record, &admission)
-                            .await?
-                        {
-                            Some(receipt) => receipt.disposition(),
-                            None => admission.disposition(),
+                        Some(codex_hepta_automation::CircuitExitV2::Failed { .. }) => {
+                            "circuit_failed"
                         }
+                        Some(codex_hepta_automation::CircuitExitV2::Abstained { .. }) => {
+                            "circuit_abstained"
+                        }
+                        None => return Err(invalid("Circuit task returned no terminal outcome")),
                     }
-                    None => {
-                        agentd.start_current_run_start_record(&record)?;
-                        "compiled"
+                } else {
+                    match agentd.start_canonical_intelligence(&record).await? {
+                        Some(admission) => {
+                            // This terminal event is observational, not a durable
+                            // audit or transport acknowledgement. The in-process
+                            // result retains the full authenticated policy receipt.
+                            if let Some(policy) = admission.policy_receipt() {
+                                tracing::info!(
+                                    policy_receipt_digest = %policy.service_receipt_digest,
+                                    admission_binding_digest = ?admission.binding_digest(),
+                                    "canonical intuition admission bound"
+                                );
+                            }
+                            match agentd
+                                .complete_physical_intelligence(&record, &admission)
+                                .await?
+                            {
+                                Some(receipt) => receipt.disposition(),
+                                None => admission.disposition(),
+                            }
+                        }
+                        None => {
+                            agentd.start_current_run_start_record(&record)?;
+                            "compiled"
+                        }
                     }
                 }
             }
@@ -564,6 +602,23 @@ fn objective_fence(identity: &AgentdIdentity, current_generation: u64) -> Digest
     bytes.extend_from_slice(&identity.spawn_generation.to_be_bytes());
     bytes.extend_from_slice(&current_generation.to_be_bytes());
     Digest32::of_bytes(&bytes)
+}
+
+/// Check the original publisher's Running generation, independently of the
+/// Cell/model generation. This data binding does not authenticate the record;
+/// callers must retain their original session, physical and trust checks.
+pub(crate) fn run_start_matches_original_publisher(
+    identity: &AgentdIdentity,
+    snapshot: &RunStartSnapshotV1,
+) -> bool {
+    identity.spawn_generation != 0
+        && identity
+            .spawn_generation
+            .checked_add(1)
+            .is_some_and(|running_generation| {
+                snapshot.generation == running_generation
+                    && snapshot.fence_digest == objective_fence(identity, running_generation)
+            })
 }
 
 fn parse_digest(value: &str, field: &'static str) -> Result<Digest32, AgentdError> {
