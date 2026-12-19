@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.inverse103.github-carrier-exact-delta.v1",
+  "base_H_delivery": "1ac95722c333dc133fba359bddb189a307b93e2d",
+  "source": {
+    "before": {
+      "bytes": 45942,
+      "sha256": "d3f1823584707e7229ef7ddc526c57b893eec6580ac284b0f4c75136f991602d",
+      "git_blob": "ee433423a372a97a5f0bb486168ce5a50cc4364f"
+    },
+    "after": {
+      "bytes": 45860,
+      "sha256": "f1a5cb3aae729afba4c7b53e6431f607f49c7523aafcaf1eb5b9c6c2b65fc069",
+      "git_blob": "c31154e5954f2d537280e45f974da5d0c8175f3d"
+    },
+    "ordered_unique_literal_replacements": [
+      {
+        "before": "CONFIG_SHA = \"414ccf3ca33d4bd66d65765494965659e19dd792901bb4a753bfb19622f1c41b\"",
+        "after": "CONFIG_SHA = \"3a5a81ed9b141241c23374a6310d78d3d44feb6f7be03617d640d107ff28c239\""
+      },
+      {
+        "before": "OUTPUT = \"/home/qian-qi/HeptaRuntimeTasks/ndu-inverse59-recovery44-data-audit-20261218-v1/output_01\"",
+        "after": "OUTPUT = \"audit-output/output_01\""
+      },
+      {
+        "before": "hepta.inverse59-recovery44.independent-saved-data-input.v1",
+        "after": "hepta.inverse59-recovery44.github-saved-data-input.v1"
+      },
+      {
+        "before": "hepta.inverse59-recovery44.independent-saved-data-audit.v1",
+        "after": "hepta.inverse59-recovery44.github-saved-data-audit.v1"
+      },
+      {
+        "before": "hepta.inverse59-recovery44.independent-saved-data-final.v1",
+        "after": "hepta.inverse59-recovery44.github-saved-data-final.v1"
+      }
+    ],
+    "forward_exact": true,
+    "reverse_exact": true,
+    "lines_unchanged": 674
+  },
+  "INPUT": {
+    "before": {
+      "bytes": 128248,
+      "sha256": "414ccf3ca33d4bd66d65765494965659e19dd792901bb4a753bfb19622f1c41b",
+      "git_blob": "1c89be42aa06f666988c3ba530e6220d0bddbdb7"
+    },
+    "after": {
+      "bytes": 128212,
+      "sha256": "3a5a81ed9b141241c23374a6310d78d3d44feb6f7be03617d640d107ff28c239",
+      "git_blob": "1107c7a04b55ba274161c2fc6e7a5d3b8b653f65"
+    },
+    "ordered_unique_forward_literal_replacements": [
+      {
+        "before": "\"hepta.inverse59-recovery44.independent-saved-data-input.v1\"",
+        "after": "\"hepta.inverse59-recovery44.github-saved-data-input.v1\""
+      },
+      {
+        "before": "\"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-failed59-xz-20261218-v1/originals_59_failed_prefix.zip.xz\"",
+        "after": "\"path\": \"data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz\""
+      },
+      {
+        "before": "\"version\": \"2050:57347844:3961184:1797715717584858165:1797715717584858165\"",
+        "after": "\"version\": null"
+      },
+      {
+        "before": "\"path\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-recovery44-xz-20261218-v1/originals_44_recovery.zip.xz\"",
+        "after": "\"path\": \"data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_recovery_v1/full_reception/originals_44_recovery.zip.xz\""
+      },
+      {
+        "before": "\"version\": \"2050:57728021:3934436:1797716583697236416:1797716583697236416\"",
+        "after": "\"version\": null"
+      }
+    ],
+    "reverse_json_pointer_replacements": [
+      {
+        "pointer": "/schema",
+        "before": "hepta.inverse59-recovery44.github-saved-data-input.v1",
+        "after": "hepta.inverse59-recovery44.independent-saved-data-input.v1"
+      },
+      {
+        "pointer": "/groups/0/xz/path",
+        "before": "data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz",
+        "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-failed59-xz-20261218-v1/originals_59_failed_prefix.zip.xz"
+      },
+      {
+        "pointer": "/groups/0/xz/version",
+        "before": null,
+        "after": "2050:57347844:3961184:1797715717584858165:1797715717584858165"
+      },
+      {
+        "pointer": "/groups/1/xz/path",
+        "before": "data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_recovery_v1/full_reception/originals_44_recovery.zip.xz",
+        "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-recovery44-xz-20261218-v1/originals_44_recovery.zip.xz"
+      },
+      {
+        "pointer": "/groups/1/xz/version",
+        "before": null,
+        "after": "2050:57728021:3934436:1797716583697236416:1797716583697236416"
+      }
+    ],
+    "serialization": "JSON.stringify(value,null,2) + LF; all embedded original UTF8 strings remain exact",
+    "forward_exact": true,
+    "reverse_exact": true
+  },
+  "workflow": {
+    "new_path": ".github/workflows/ndu-audio-inverse103-saved-data-audit-v1.yml",
+    "identity": {
+      "bytes": 14506,
+      "sha256": "49fa372c86c0d52814d30a2c7aa285b5336a2889324d6bdade4c3b2909c03896",
+      "git_blob": "c82a4864a52dd412e199e2ae1c682b6d4e0ce07f"
+    },
+    "new_code": true,
+    "algorithmic_scope": "checkout, carrier preflight, run once, bounded raw log encoder, artifact publication; archived scientific sources never executed"
+  },
+  "RUN": {
+    "new_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1/RUN_ACTIONS.json",
+    "identity": {
+      "bytes": 3550,
+      "sha256": "e7b45c244c18df826290742923a2ff64bf6da85e301baadb782bc654907f690c",
+      "git_blob": "0706966c6b7ddfcd2f6bdba967faa281f0268b50"
+    },
+    "pins_exact_source_INPUT_workflow": true
+  },
+  "old_H_operatives_unchanged": true,
+  "H_refusal_record": "08fbf0699cfdbfaad18366e9288be7c6c699a005"
+}

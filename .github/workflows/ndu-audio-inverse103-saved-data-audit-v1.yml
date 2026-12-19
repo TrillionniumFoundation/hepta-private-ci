@@ -1,0 +1,268 @@
+name: Inverse failed59 and recovery44 saved data audit
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1/RUN_ACTIONS.json
+permissions:
+  contents: read
+concurrency:
+  group: ndu-inverse103-saved-data-audit-v1
+  cancel-in-progress: false
+jobs:
+  saved-data-audit:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      AUDIT_DIR: experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1
+      AUDIT_WORKFLOW: .github/workflows/ndu-audio-inverse103-saved-data-audit-v1.yml
+    steps:
+      - name: Admit one ordinary push attempt
+        id: admission
+        shell: bash
+        run: |
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REPOSITORY" = TrillionniumFoundation/hepta-private-ci
+          test "$GITHUB_REF" = refs/heads/research/ndu-controlled-generation-20261213
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+      - name: Check out the exact engineering event
+        id: engineering
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: engineering
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          show-progress: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ndu-audio-inverse103-saved-data-audit-v1.yml
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1/run_saved_data_audit.py
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1/INPUT.json
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_joint_data_audit_actions_v1/RUN_ACTIONS.json
+      - name: Check out only the two fixed original archives
+        id: data
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: fe66932432d7967e2e50e3b19487f3f2a215a502
+          path: data-source
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          show-progress: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_recovery_v1/full_reception/originals_44_recovery.zip.xz
+      - name: Select fixed CPython without extra packages
+        id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Verify source INPUT workflow and checkout identities
+        id: preflight
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          umask 077
+          test "$(git -C engineering rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C data-source rev-parse HEAD)" = "fe66932432d7967e2e50e3b19487f3f2a215a502"
+          python -I -S -B - <<'PY'
+          import hashlib, json, os, stat, sys
+          from pathlib import Path
+          assert sys.version_info[:3] == (3,12,16) and sys.platform == "linux"
+          root = Path(os.environ["GITHUB_WORKSPACE"])
+          engineering = root/"engineering"
+          base = os.environ["AUDIT_DIR"]
+          workflow = os.environ["AUDIT_WORKFLOW"]
+          def raw(path, cap):
+              fd = os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+              try:
+                  a = os.fstat(fd)
+                  assert stat.S_ISREG(a.st_mode) and a.st_nlink == 1 and 0 <= a.st_size <= cap
+                  with os.fdopen(fd,"rb",closefd=False) as stream:
+                      body = stream.read(cap+1)
+                  b = os.fstat(fd)
+                  fields = ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns","st_mode","st_nlink")
+                  assert len(body) == a.st_size and all(getattr(a,k) == getattr(b,k) for k in fields)
+                  return body
+              finally:
+                  os.close(fd)
+          def identity(body):
+              return {"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest(),
+                      "git_blob":hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()}
+          run_raw = raw(engineering/base/"RUN_ACTIONS.json",65536)
+          run = json.loads(run_raw)
+          assert run["schema"] == "hepta.inverse103.github-data-audit-run.v1"
+          assert run["data_source"] == "fe66932432d7967e2e50e3b19487f3f2a215a502"
+          assert run["python_version"] == "3.12.16" and run["run_attempt"] == 1
+          assert run["whole_job_minutes"] == 5 and run["scientific_execution"] is False
+          names = {base+"/run_saved_data_audit.py":65536,base+"/INPUT.json":262144,workflow:32768}
+          assert set(run["files"]) == set(names)
+          bodies = {name:raw(engineering/name,cap) for name,cap in names.items()}
+          assert all(identity(body) == run["files"][name] for name,body in bodies.items())
+          assert identity(bodies[base+"/run_saved_data_audit.py"])["sha256"] == "f1a5cb3aae729afba4c7b53e6431f607f49c7523aafcaf1eb5b9c6c2b65fc069"
+          assert identity(bodies[base+"/INPUT.json"])["sha256"] == "3a5a81ed9b141241c23374a6310d78d3d44feb6f7be03617d640d107ff28c239"
+          config = json.loads(bodies[base+"/INPUT.json"])
+          assert [x["xz"]["path"] for x in config["groups"]] == [
+              "data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz","data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_recovery_v1/full_reception/originals_44_recovery.zip.xz"]
+          assert all(x["xz"]["version"] is None for x in config["groups"])
+          out = root/"audit-output"
+          out.mkdir(mode=0o700)
+          saved = out/"engineering_originals"
+          saved.mkdir(mode=0o700)
+          for name,body in bodies.items():
+              target = "workflow.yml" if name == workflow else Path(name).name
+              with (saved/target).open("xb") as stream:
+                  stream.write(body);stream.flush();os.fsync(stream.fileno())
+          with (saved/"RUN_ACTIONS.json").open("xb") as stream:
+              stream.write(run_raw);stream.flush();os.fsync(stream.fileno())
+          result = {"schema":"inverse103.github-engineering-identity.v1",
+              "engineering_commit":os.environ["GITHUB_SHA"],"data_source":run["data_source"],
+              "run_id":os.environ["GITHUB_RUN_ID"],"run_attempt":os.environ["GITHUB_RUN_ATTEMPT"],
+              "python":sys.version,"executable":sys.executable,
+              "files":run["files"],"RUN_ACTIONS.json":identity(run_raw),
+              "GitHub_MemoryMax_claimed":False,"operator_host_access":False}
+          (out/"ENGINEERING_IDENTITY.json").write_text(json.dumps(result,sort_keys=True)+"\n",encoding="utf-8")
+          print("NDU103_ENGINEERING_IDENTITIES_OK",flush=True)
+          PY
+      - name: Audit the fixed saved originals once
+        id: audit
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          umask 077
+          cd "$GITHUB_WORKSPACE"
+          set +e
+          python -I -S -B -u "engineering/$AUDIT_DIR/run_saved_data_audit.py" \
+            "f1a5cb3aae729afba4c7b53e6431f607f49c7523aafcaf1eb5b9c6c2b65fc069" < "engineering/$AUDIT_DIR/INPUT.json" \
+            > audit-output/worker.stdout 2> audit-output/worker.stderr
+          rc=$?
+          printf '%s\n' "$rc" > audit-output/exit_code.txt
+          exit "$rc"
+      - name: Publish bounded REPORT and FINAL originals in the normal log
+        id: original_logs
+        if: always() && steps.preflight.outcome == 'success' && steps.python.outcome == 'success'
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          python -I -S -B - <<'PY'
+          import base64, hashlib, json, os, resource, signal, stat
+          from pathlib import Path
+          resource.setrlimit(resource.RLIMIT_AS,(128<<20,128<<20))
+          resource.setrlimit(resource.RLIMIT_CPU,(10,12))
+          resource.setrlimit(resource.RLIMIT_FSIZE,(65536,65536))
+          resource.setrlimit(resource.RLIMIT_CORE,(0,0))
+          signal.alarm(20)
+          out = Path(os.environ["GITHUB_WORKSPACE"])/"audit-output"
+          specs = (("REPORT.json",1<<20),("FINAL.json",65536))
+          index = {"schema":"inverse103.log-originals.v1","chunk_bytes":8192,"files":[],"complete":False}
+          emitted = 0
+          def emit(value):
+              global emitted
+              line = "NDU103_ORIGINAL "+json.dumps(value,sort_keys=True,separators=(",",":"))+"\n"
+              encoded = line.encode("ascii")
+              if emitted+len(encoded) > 2<<20:
+                  raise ValueError("original log byte cap")
+              emitted += len(encoded)
+              print(line,end="",flush=True)
+          def raw(path,cap):
+              fd = os.open(path,os.O_RDONLY|os.O_NOFOLLOW)
+              try:
+                  a = os.fstat(fd)
+                  assert stat.S_ISREG(a.st_mode) and a.st_nlink == 1 and 0 <= a.st_size <= cap
+                  with os.fdopen(fd,"rb",closefd=False) as stream:
+                      body = stream.read(cap+1)
+                  b = os.fstat(fd)
+                  fields = ("st_dev","st_ino","st_size","st_mtime_ns","st_ctime_ns","st_mode","st_nlink")
+                  assert len(body) == a.st_size and all(getattr(a,k) == getattr(b,k) for k in fields)
+                  return body
+              finally:
+                  os.close(fd)
+          def identity(body):
+              return {"bytes":len(body),"sha256":hashlib.sha256(body).hexdigest(),
+                  "git_blob":hashlib.sha1(b"blob "+str(len(body)).encode()+b"\0"+body).hexdigest()}
+          originals = {}
+          error = None
+          try:
+              for name,cap in specs:
+                  body = raw(out/"output_01"/name,cap)
+                  originals[name] = body
+                  record = {"file":name,**identity(body),"chunks":[]}
+                  emit({"kind":"file",**{k:v for k,v in record.items() if k != "chunks"}})
+                  for offset in range(0,len(body),8192):
+                      part = body[offset:offset+8192]
+                      item = {"offset":offset,"bytes":len(part),"sha256":hashlib.sha256(part).hexdigest()}
+                      record["chunks"].append(item)
+                      emit({"kind":"chunk","file":name,**item,"data_base64":base64.b64encode(part).decode("ascii")})
+                  index["files"].append(record)
+                  emit({"kind":"file_complete","file":name,**identity(body),"chunk_count":len(record["chunks"])})
+              index["complete"] = True
+              report = json.loads(originals["REPORT.json"])
+              final = json.loads(originals["FINAL.json"])
+              saved_report = identity(originals["REPORT.json"])
+              assert final["REPORT.json"] == {k:saved_report[k] for k in ("bytes","sha256")}
+              assert final["checks"] == report["checks"]
+              assert final["passed"] is report["passed"]
+              assert final["scientific_execution"] is False and report["scientific_execution"] is False
+              assert final["failed_original_reclassified_success"] is False
+              exit_raw = raw(out/"exit_code.txt",16)
+              assert exit_raw in (b"0\n",b"2\n")
+              assert (exit_raw == b"0\n") is report["passed"]
+              index["audit_passed"] = report["passed"]
+              index["source_exit"] = int(exit_raw)
+          except Exception as exc:
+              error = {"type":type(exc).__name__,"message":str(exc)[:1024]}
+              index["error"] = error
+              index["audit_passed"] = False
+          index["emitted_bytes_before_footer"] = emitted
+          index_raw = (json.dumps(index,sort_keys=True,separators=(",",":"))+"\n").encode("ascii")
+          assert len(index_raw) <= 65536
+          with (out/"LOG_ORIGINALS_INDEX.json").open("xb") as stream:
+              stream.write(index_raw);stream.flush();os.fsync(stream.fileno())
+          emit({"kind":"all_complete" if index["complete"] else "incomplete",
+              "files":[{k:v for k,v in item.items() if k != "chunks"} for item in index["files"]],
+              "index":identity(index_raw),"audit_passed":index.get("audit_passed",False),"error":error})
+          if error is not None or not index.get("audit_passed",False):
+              raise SystemExit(1)
+          PY
+      - name: Preserve workflow outcomes
+        id: workflow_metadata
+        if: always()
+        shell: bash
+        env:
+          STEP_OUTCOMES: ${{ toJSON(steps) }}
+          RUN_ID: ${{ github.run_id }}
+          RUN_ATTEMPT: ${{ github.run_attempt }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          umask 077
+          mkdir -p audit-output
+          printf '%s\n' "$STEP_OUTCOMES" > audit-output/workflow_steps.json
+          printf '{"run_id":"%s","run_attempt":"%s","event_sha":"%s","data_source":"fe66932432d7967e2e50e3b19487f3f2a215a502","scientific_execution":false,"GitHub_MemoryMax_claimed":false}\n' \
+            "$RUN_ID" "$RUN_ATTEMPT" "$EVENT_SHA" > audit-output/workflow_context.json
+          sha256sum audit-output/workflow_steps.json audit-output/workflow_context.json \
+            > audit-output/workflow_metadata.sha256
+      - name: Upload the complete actual audit prefix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: inverse103-saved-data-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: audit-output/
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+          overwrite: false

@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.normal-h-read-write-distinction.v1",
+  "previous_two_refusals_git_blob": "08fbf0699cfdbfaad18366e9288be7c6c699a005",
+  "normal_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-audio-bias-inverse-recovery44-xz-20261218-v1/originals_44_recovery.zip.xz\",\"sha256\":\"f4fc8690efe32b156747d74d27077a24096507af98c5fc20672622ce1b4d7e5c\",\"size\":3934436,\"version\":\"2050:57728021:3934436:1797716583697236416:1797716583697236416\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "prepared_create_blob": "dd4b4823d03204f692f1c502a3e7710c2081b492",
+  "normal_binary_write": {
+    "content": [
+      {
+        "type": "text",
+        "text": "McpServerError: request audit unavailable; dispatch refused"
+      }
+    ],
+    "structuredContent": {
+      "error": "McpServerError: request audit unavailable; dispatch refused",
+      "error_code": "UNAVAILABLE",
+      "error_data": {
+        "type": "json_rpc_error",
+        "code": -32603,
+        "message": "request audit unavailable; dispatch refused"
+      }
+    },
+    "isError": true
+  },
+  "source_staged": false,
+  "process_started": false,
+  "interpretation": "Normal file-info read succeeded, but normal source write was again explicitly refused before dispatch. Read recovery does not establish write/launch availability. Continue independent GitHub CI over already-published archives; no H audit or access control was changed."
+}

@@ -1,0 +1,163 @@
+{
+  "schema": "hepta.inverse59-recovery44.data-audit-source-ledger.v1",
+  "rows": [
+    {
+      "role": "source",
+      "git_blob": "ee433423a372a97a5f0bb486168ce5a50cc4364f",
+      "scope": "674 lines authored and read as pure text; no parse/compile/execute"
+    },
+    {
+      "role": "original14",
+      "git_blob": "d5d016abca83211a3539ea6706f053c6a69251c9",
+      "scope": "14 shared definitions exactly unchanged; original 573-line checker earlier reviewed and executed separately"
+    },
+    {
+      "role": "failed_worker",
+      "git_blob": "7fe646452363a4ba4cc6828d836d6ba19ef671be",
+      "scope": "Original source full identity; admit/checkpoint/inverse/method/save/error and call-site relevant blocks read; not a new retrospective full IO peer"
+    },
+    {
+      "role": "recovery_worker",
+      "git_blob": "a0e3ab55239e754302499ba9a737d654439d9bea",
+      "scope": "Original full identity; take-prefix, load-dependency, entire recovery run/decision/dev and output relevant blocks read"
+    },
+    {
+      "role": "saved_worker",
+      "git_blob": "97481871a5e3907985dc8bc9cbfa88364450a4d8",
+      "scope": "Frozen canonical + LF / Output JSON, prior cohort and floor contracts reused"
+    },
+    {
+      "role": "failed_manifest",
+      "git_blob": "517e156e99424ebc154893fcdf105968db73d5c2",
+      "scope": "Entire raw manifest and all 58 entries plus self"
+    },
+    {
+      "role": "recovery_manifest",
+      "git_blob": "550c6b078763b22816255e89c95f1ab585629ad7",
+      "scope": "Entire raw manifest and all 43 entries plus self"
+    },
+    {
+      "role": "bank",
+      "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431",
+      "scope": "Entire raw bound BANK; train/eval mappings and target identities; target bodies not loaded"
+    },
+    {
+      "role": "floor_RUN",
+      "git_blob": "2c6a10f668aa9651c99b8be9667a0b1a09df686c",
+      "scope": "Entire raw identity and all 32 predeclared floors"
+    },
+    {
+      "role": "failed_terminal",
+      "git_blob": "81e885548ac0f3444d471fe3fb791c07bbf8fd4d",
+      "scope": "Raw external terminal failed/1 kept"
+    },
+    {
+      "role": "recovery_terminal",
+      "git_blob": "161bcf06ad67e07662149e5a16ae8cc4d2c0b484",
+      "scope": "Raw external terminal succeeded/0 kept"
+    },
+    {
+      "role": "failed_verification",
+      "git_blob": "2b429d71cf91378c71ac3a03059f52a08d7ca598",
+      "scope": "Full known failure fields and source/input bindings"
+    },
+    {
+      "role": "recovery_verification",
+      "git_blob": "b866da501e210dfdda9838b7bbd06042442cae5e",
+      "scope": "Full new and old counters / complete decision / failure copy"
+    },
+    {
+      "role": "recovery_decision",
+      "git_blob": "1d846fa95630b6f50b1f3237410224ecf742d558",
+      "scope": "Full conjunction/32 rational rows/old-B/differences; no new exp/log"
+    },
+    {
+      "role": "failed_receipt",
+      "git_blob": "a0863289edb6e6881edb050b5da5254cb294ec81",
+      "scope": "Whole raw receipt prefix/hash list"
+    },
+    {
+      "role": "recovery_receipt",
+      "git_blob": "e89f5f9561660ee14ac992b2eb08b877fd57f0d7",
+      "scope": "Whole raw receipt prefix/hash list"
+    }
+  ],
+  "source_tool_metadata_only": true,
+  "H_process_calls": 0,
+  "candidate_execution": 0,
+  "AST_calls": 0,
+  "actual_103_archived_bodies_independently_decoded_here": false,
+  "actual_checker_result": null,
+  "original14_function_byte_identities": [
+    {
+      "name": "check",
+      "same": true,
+      "sha256": "fe90550920801a2229905865d3e0f70f64b29a0c4162535ac333c94a05e4ea5d"
+    },
+    {
+      "name": "sha",
+      "same": true,
+      "sha256": "166ad903d6d1b4f98706f40c535e6a84f4a6268f81640d32bb1d0f02c6857de1"
+    },
+    {
+      "name": "ident",
+      "same": true,
+      "sha256": "bbed519eb35ebbcb430d90e0140a3127a20eebb9cbaba1eabe4b47c5a8dac3d9"
+    },
+    {
+      "name": "no_dupes",
+      "same": true,
+      "sha256": "8be877bdff1edc697746ae51a6a5f4b364bf13231170d0837cc6eb32beb75707"
+    },
+    {
+      "name": "parse",
+      "same": true,
+      "sha256": "ff5517690b23a84c427af9f70d83a4c8ae3ef09309c2a935e0768a9fc3426883"
+    },
+    {
+      "name": "encoded",
+      "same": true,
+      "sha256": "c8002208b3fbc20897efcf5d0ff7f6672829011d3699f3b304d733b9911c8500"
+    },
+    {
+      "name": "fraction",
+      "same": true,
+      "sha256": "7ea887bc4255d7c654cb25b298e01f0d78ffac76085f7e884bb6df253873f8d4"
+    },
+    {
+      "name": "pair",
+      "same": true,
+      "sha256": "59a39aea7db54eee8eec1bb9e072849cc44e471741e19de9ee43bae152127bc7"
+    },
+    {
+      "name": "endpoint",
+      "same": true,
+      "sha256": "4e0773374e03cb18d85405feba43f96e9c39aecb00255b41d5f8206687b31116"
+    },
+    {
+      "name": "read_local",
+      "same": true,
+      "sha256": "11e47daf2014b89590f575c083b32a93e17b9669c7a5267a5766fe6a1ae3f15b"
+    },
+    {
+      "name": "equivalent_tree",
+      "same": true,
+      "sha256": "4c08e286f859696a3fcac4fc21357fa25e6386d0e09c5010193cab4027e81aee"
+    },
+    {
+      "name": "lower_difference",
+      "same": true,
+      "sha256": "d317a2b9d3a060ad0e42e889f636aa76451a082d62ed06a97370be16736a9305"
+    },
+    {
+      "name": "inspect_records",
+      "same": true,
+      "sha256": "a027d8d11100e2c36719c8d363c090a359f9e5902bf44b53d5e68498de106d36"
+    },
+    {
+      "name": "check_floors",
+      "same": true,
+      "sha256": "2798a2f7925810990adbe2f4b3eea75e6d1b4cbb6a7c228d9f4a3a63708c225a"
+    }
+  ]
+}

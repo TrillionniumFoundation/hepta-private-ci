@@ -1,0 +1,127 @@
+{
+  "schema": "hepta.inverse103.github-source-and-reuse-ledger.v1",
+  "base": {
+    "reviewed_delivery": "1ac95722c333dc133fba359bddb189a307b93e2d",
+    "source": {
+      "bytes": 45942,
+      "sha256": "d3f1823584707e7229ef7ddc526c57b893eec6580ac284b0f4c75136f991602d",
+      "git_blob": "ee433423a372a97a5f0bb486168ce5a50cc4364f"
+    },
+    "INPUT": {
+      "bytes": 128248,
+      "sha256": "414ccf3ca33d4bd66d65765494965659e19dd792901bb4a753bfb19622f1c41b",
+      "git_blob": "1c89be42aa06f666988c3ba530e6220d0bddbdb7"
+    },
+    "contract": "ec1473381468637439cfd00cfd9ae70d3926bf64",
+    "source_scope": "original full data reader previously read and reviewed; no new data algorithm in this carrier"
+  },
+  "new_scope": {
+    "source": {
+      "bytes": 45860,
+      "sha256": "f1a5cb3aae729afba4c7b53e6431f607f49c7523aafcaf1eb5b9c6c2b65fc069",
+      "git_blob": "c31154e5954f2d537280e45f974da5d0c8175f3d"
+    },
+    "INPUT": {
+      "bytes": 128212,
+      "sha256": "3a5a81ed9b141241c23374a6310d78d3d44feb6f7be03617d640d107ff28c239",
+      "git_blob": "1107c7a04b55ba274161c2fc6e7a5d3b8b653f65"
+    },
+    "workflow": {
+      "bytes": 14506,
+      "sha256": "49fa372c86c0d52814d30a2c7aa285b5336a2889324d6bdade4c3b2909c03896",
+      "git_blob": "c82a4864a52dd412e199e2ae1c682b6d4e0ce07f"
+    },
+    "RUN": {
+      "bytes": 3550,
+      "sha256": "e7b45c244c18df826290742923a2ff64bf6da85e301baadb782bc654907f690c",
+      "git_blob": "0706966c6b7ddfcd2f6bdba967faa281f0268b50"
+    },
+    "exact_delta": {
+      "bytes": 5682,
+      "sha256": "1b8482415d2046543f6b47a9b3183b34a27d3e510589facd1812cb75145367ff",
+      "git_blob": "14b00562a0ea876613c8b4ccf20e094898029dc0"
+    },
+    "business_source_changed": "exactly five literal replacements; 674 LF lines unchanged",
+    "INPUT_fields_changed": 5,
+    "new_workflow_lines": 268,
+    "new_inline_steps": "preflight identity; one fixed data reader call; bounded raw REPORT/FINAL encoder; workflow/artifact publication"
+  },
+  "normal_data_source": {
+    "commit": "fe66932432d7967e2e50e3b19487f3f2a215a502",
+    "tree": "268e70aec81e19a91d05f11c958bb97f6d78d366",
+    "normal_original": {
+      "bytes": 335786,
+      "sha256": "341b5a3eb4a180a965eaee409b0ba87a0a4d24966800eec5f76f713e19a49cbd",
+      "git_blob": "29a6844cd217cdbf427befaa135581d37aeaa5c3"
+    },
+    "read_scope": "commit/tree/parent and exact two new archive path/blob fields; unrelated patches are not newly semantically reviewed",
+    "archives": [
+      {
+        "repository_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz",
+        "checkout_path": "data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz",
+        "git_blob": "1191f64743433f3c27a01f26b62807007ca1ab3a",
+        "bytes": 3961184,
+        "sha256": "27a5632dddea320ed38e48bc64d1fa57162f48482e750319930e97e25a82b130",
+        "remote_version": null
+      },
+      {
+        "repository_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_recovery_v1/full_reception/originals_44_recovery.zip.xz",
+        "checkout_path": "data-source/experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_recovery_v1/full_reception/originals_44_recovery.zip.xz",
+        "git_blob": "19f6e24afdc1f70e629eea086345491c4d9fe6f0",
+        "bytes": 3934436,
+        "sha256": "f4fc8690efe32b156747d74d27077a24096507af98c5fc20672622ce1b4d7e5c",
+        "remote_version": null
+      }
+    ]
+  },
+  "primary_actions": {
+    "checkout": {
+      "repository": "actions/checkout",
+      "ref": "de0fac2e4500dabe0009e67214ff5f5447ce83dd",
+      "path": "action.yml",
+      "bytes": 4593,
+      "sha256": "11b63452f6e43ffb5ab8bfdaaafb8a915b354318e3ad9bce4eb0686b9e380f90",
+      "git_blob": "767c416494ebd353bb13c8e2a97af6c539648576",
+      "read_scope": "complete original action.yml supporting selected inputs; bundled implementation not exhaustively audited"
+    },
+    "setup_python": {
+      "repository": "actions/setup-python",
+      "ref": "a309ff8b426b58ec0e2a45f0f869d46889d02405",
+      "path": "action.yml",
+      "bytes": 2655,
+      "sha256": "a95cf5ade72699eb8a044e77a74b1e127a223759f13c42a1068bb9cf918b8830",
+      "git_blob": "7a9a7b634ec348b35b882f1f14fcaa4d41836a8e",
+      "read_scope": "complete original action.yml supporting selected inputs; bundled implementation not exhaustively audited"
+    },
+    "upload": {
+      "repository": "actions/upload-artifact",
+      "ref": "ea165f8d65b6e75b540449e92b4886f43607fa02",
+      "path": "action.yml",
+      "bytes": 3159,
+      "sha256": "29b21270ff44638a165ea12abb4481796770c629e513217af7b4df1aa3821177",
+      "git_blob": "2a0ecf19e8d0087dd2e5d1785dcf764811e79fae",
+      "read_scope": "complete original action.yml supporting selected inputs; bundled implementation not exhaustively audited"
+    }
+  },
+  "history": {
+    "H_refusals": {
+      "bytes": 1772,
+      "sha256": "cdf17d02ee63d451a7aaf6326b8d93e284bae36d6a835bf85c60336c78b509ab",
+      "git_blob": "08fbf0699cfdbfaad18366e9288be7c6c699a005"
+    },
+    "code_runtime_reset": true,
+    "operatives_restored_without_changes": true,
+    "pre_reset_unpublished_contract_and_checks_not_claimed_as_saved": true,
+    "new_complete_checks": {
+      "bytes": 16406,
+      "sha256": "0b64bbaf1e98280a54d4a255f663ebac873f0ab9d0914309c90d560307d2a5c5",
+      "git_blob": "5d0f35352e9e22ef10bd49b4ce98283ac2d21d45"
+    },
+    "old_science_failure_preserved": true,
+    "preliminary_ledger_path_label": {
+      "git_blob": "6afb1ee5815fd6e4fd70557bb5f21cf7360a282a",
+      "correction": "separate repository_path from checkout_path; no operative source/input/workflow/RUN changed"
+    }
+  },
+  "no_execution_or_ref_change": true
+}

@@ -1,0 +1,52 @@
+{
+  "schema": "hepta.data-audit.normal-h-dispatch-refusals.v1",
+  "attempts": [
+    {
+      "tool": "h_binary_write",
+      "prepared_request_git_blob": "dd4b4823d03204f692f1c502a3e7710c2081b492",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "McpServerError: request audit unavailable; dispatch refused"
+          }
+        ],
+        "structuredContent": {
+          "error": "McpServerError: request audit unavailable; dispatch refused",
+          "error_code": "UNAVAILABLE",
+          "error_data": {
+            "type": "json_rpc_error",
+            "code": -32603,
+            "message": "request audit unavailable; dispatch refused"
+          }
+        },
+        "isError": true
+      }
+    },
+    {
+      "tool": "h_file_info",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-inverse59-recovery44-data-audit-20261218-v1.py",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "McpServerError: request audit unavailable; dispatch refused"
+          }
+        ],
+        "structuredContent": {
+          "error": "McpServerError: request audit unavailable; dispatch refused",
+          "error_code": "UNAVAILABLE",
+          "error_data": {
+            "type": "json_rpc_error",
+            "code": -32603,
+            "message": "request audit unavailable; dispatch refused"
+          }
+        },
+        "isError": true
+      }
+    }
+  ],
+  "interpretation": "Both normal calls explicitly refused dispatch; no data-audit source stage or process start was confirmed. Independent GitHub CI can inspect already-published repository archives with its own execution profile.",
+  "original_H_audit_required_for_H_dispatch": true,
+  "H_audit_not_modified": true
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.inverse103.github-budget.v1",
+  "source_and_stdin": {
+    "source_bytes": 45860,
+    "source_cap": 65536,
+    "stdin_bytes": 128212,
+    "stdin_cap": 262144
+  },
+  "archives": {
+    "xz_bytes": [
+      3961184,
+      3934436
+    ],
+    "xz_total": 7895620,
+    "twice_read_bytes": 15791240,
+    "zip_bytes": [
+      23360175,
+      12000600
+    ],
+    "zip_total": 35360775,
+    "raw_members": [
+      59,
+      44
+    ],
+    "raw_bytes": [
+      23352245,
+      11994898
+    ],
+    "raw_total": 35347143,
+    "single_member_cap": 4194304,
+    "LZMA_memlimit": 67108864,
+    "single_stream_no_tail": true
+  },
+  "checker": {
+    "wall_work_seconds": 100,
+    "alarm_seconds": 110,
+    "address_space_limit_bytes": 268435456,
+    "cpu_soft_seconds": 100,
+    "cpu_hard_seconds": 101,
+    "file_size_limit_bytes": 1048576,
+    "open_files_limit": 64,
+    "core_limit": 0,
+    "job_memory_max_bytes": null,
+    "job_cpu_quota": null,
+    "report_cap_bytes": 1048576,
+    "final_cap_bytes": 65536
+  },
+  "github": {
+    "runner": "ubuntu-24.04",
+    "python": "3.12.16",
+    "job_minutes": 5,
+    "preflight_minutes": 1,
+    "audit_step_minutes": 2,
+    "logger_minutes": 1,
+    "checkout_setup_artifact_inside_job_budget": true,
+    "hard_memory_max": null,
+    "hard_CPU_quota": null
+  },
+  "logger": {
+    "chunk_bytes": 8192,
+    "max_payload_chunks": 136,
+    "max_log_bytes": 2097152,
+    "index_cap_bytes": 65536,
+    "address_space_limit_bytes": 134217728,
+    "cpu_soft_seconds": 10,
+    "cpu_hard_seconds": 12,
+    "alarm_seconds": 20,
+    "timeout_minutes": 1,
+    "transport_complete_does_not_mean_audit_passed": true,
+    "derived_log_upper_bound": 1526120
+  },
+  "engineering_original_copies": {
+    "source": 45860,
+    "INPUT": 128212,
+    "workflow": 14506,
+    "RUN": 3550,
+    "total": 192128
+  },
+  "actual": {
+    "execution": null,
+    "wall": null,
+    "RSS": null,
+    "complete_reports": null,
+    "complete_logs": null,
+    "complete_artifact": null
+  },
+  "scope": "process AS/CPU limits are not GitHub job cgroups; data reading and raw encoding only, no science"
+}
