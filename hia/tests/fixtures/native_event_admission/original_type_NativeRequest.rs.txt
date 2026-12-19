@@ -1,0 +1,8 @@
+pub struct NativeRequest {
+    pub request_id: String,
+    pub principal_id: String,
+    pub worker_generation: u64,
+    pub model: String,
+    /// Binds the prompt, optional query, exact socket and execution timeout.
+    pub payload_digest: String,
+}

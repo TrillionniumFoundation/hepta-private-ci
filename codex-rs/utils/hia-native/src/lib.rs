@@ -54,6 +54,8 @@ impl Error for NativeAbiError {}
     feature = "neuron-output-plan",
     feature = "inference-admission",
     feature = "native-reserve-admission",
+    feature = "native-dispatch-admission",
+    feature = "native-event-admission",
     feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
@@ -77,6 +79,7 @@ impl Error for NativeAbiError {}
     feature = "cognitive-context-lease",
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
+    feature = "ndu-recursive",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
     feature = "neuron-plasticity",
@@ -324,3 +327,18 @@ pub use inference_admission::inference_admission;
 mod native_reserve_admission;
 #[cfg(feature = "native-reserve-admission")]
 pub use native_reserve_admission::native_reserve_admission;
+
+#[cfg(feature = "native-dispatch-admission")]
+mod native_dispatch_admission;
+#[cfg(feature = "native-dispatch-admission")]
+pub use native_dispatch_admission::native_dispatch_admission;
+
+#[cfg(feature = "native-event-admission")]
+mod native_event_admission;
+#[cfg(feature = "native-event-admission")]
+pub use native_event_admission::native_event_admission;
+
+#[cfg(feature = "ndu-recursive")]
+mod ndu_recursive;
+#[cfg(feature = "ndu-recursive")]
+pub use ndu_recursive::ndu_recursive;

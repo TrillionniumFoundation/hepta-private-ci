@@ -206,3 +206,30 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
 )
+
+filegroup(
+    name = "native_dispatch_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_dispatch_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "native_event_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_event_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_event_admission/original_validators.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
+
+filegroup(
+    name = "ndu_recursive_original_fixture",
+    srcs = [
+        "tests/fixtures/ndu_recursive/original_evaluate.rs.txt",
+        "tests/fixtures/ndu_recursive/original_mul.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-ndu:__pkg__"],
+)

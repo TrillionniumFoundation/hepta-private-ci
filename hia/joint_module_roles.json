@@ -2279,6 +2279,103 @@
       "source_sha256": "00ab96388027f57096458bfa6f612a80d7941c05da97ae4a7957bc2555503682",
       "authored_from_revision": "900844e7d4873149ca658c6e90bf9ebdf608511e",
       "abi_contract": "hia/native_reserve_admission.buffer_contract.json"
+    },
+    {
+      "abi_contract": "hia/native_dispatch_admission.buffer_contract.json",
+      "authored_from_revision": "a33deef4920516731fd06d3256148daf31046211",
+      "consumer_packages": [
+        {
+          "link_feature": "native-dispatch-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-dispatch-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_dispatch_admission.hepta",
+      "module": "native_dispatch_admission",
+      "production_entry": "Original pure Dispatch input validation prefix in NativeJournal::apply(Event::Dispatch), reached by DurableInferenceControl::dispatch_native, its pre-effect-abort wrapper and existing native journal replay. HIA evaluates actual identity/digest/version bytes, optional-group completeness and unsigned numeric predicates in original error order. Earlier record/state checks and all later record mutation, revision checks, append and existing sole Rust writer remain unchanged. This adds no new writer, grant mechanism, external effect or daemon activation.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_dispatch_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "1f3915b7b96023ee05c52ab8038e98d6bf8b5962",
+      "source_revision": null,
+      "source_sha256": "07ef450d9806189ad685eb73b8c1705d06d0ce15e562dd972cddfc1b01c9ac24"
+    },
+    {
+      "abi_contract": "hia/native_event_admission.buffer_contract.json",
+      "authored_from_revision": "a33deef4920516731fd06d3256148daf31046211",
+      "consumer_packages": [
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_event_admission.hepta",
+      "module": "native_event_admission",
+      "production_entry": "Original read-only admission predicates for NativeJournal::apply Started, RejectBeforeStart, Cancel, Stop and AbortBeforeEffect. HIA receives state and option-presence tags, full UTF-8 byte lengths and the exact bounded identity/digest bytes needed by the original predicates. It preserves state and error priority, reason byte bounds and retry-safe rejection status semantics. Existing record lookup, revision checks, mutation, append, lock ownership and replay remain with the current Rust writer.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_event_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "b8d24e88a4b7408631003efd0d175bdabefab467",
+      "source_revision": null,
+      "source_sha256": "fe95f7c94f785fe86929a2d54ceefe42de124c6ddc756d479dc9cdc784f34597"
+    },
+    {
+      "module": "ndu_recursive",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_recursive.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing evaluate_recursive_utility backward numeric loop after every original validation and event framing step. Complete signed Q32 ties-to-even continuation, i128-equivalent clamp and projection count. The same typed entry builds the original complete receipt digest and deny-all authority. Direct current callers are the bounded research ndu-group-control and offline ndu-group-replay binaries, plus library consumers and tests; this module does not integrate a production Agentd recurrence, create an effect owner, or solve a general FBSDE.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu",
+          "link_feature": "ndu-recursive"
+        }
+      ],
+      "raw_abi_gate": "test_ndu_recursive_abi.py",
+      "source_revision": null,
+      "source_git_blob": "3f197b990c28e45f9477bd5bdccdb4e8a63e0083",
+      "source_sha256": "34b158a890276972a1479af7d060ff2e14705cabcb81a9ddc19bf4d42e1d21b7",
+      "authored_from_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+      "abi_contract": "hia/ndu_recursive.buffer_contract.json"
     }
   ],
   "platform_components": [
