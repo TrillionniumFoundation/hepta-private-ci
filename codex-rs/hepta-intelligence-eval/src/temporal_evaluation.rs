@@ -246,6 +246,38 @@ pub fn evaluate_temporal_holdout(
 }
 
 impl TemporalEvaluationReceipt {
+    /// Read the existing seal for the private original execution encoding.
+    pub(crate) fn original_execution_seal(&self) -> Result<Digest32, TemporalEvaluationError> {
+        self.validate_integrity()?;
+        Ok(self.receipt_seal)
+    }
+
+    /// Restore parts only after the private Product reader authenticates the
+    /// complete execution body. This validates the supplied original seal;
+    /// it neither authenticates evidence nor recomputes or grants authority.
+    pub(crate) fn from_original_execution_parts(
+        evaluation_id: StableId,
+        plan_digest: Digest32,
+        model_digest: Digest32,
+        predictions_digest: Digest32,
+        estimate: ClusterOpeEstimate,
+        evidence_digest: Digest32,
+        receipt_seal: Digest32,
+    ) -> Result<Self, TemporalEvaluationError> {
+        let receipt = Self {
+            evaluation_id,
+            plan_digest,
+            model_digest,
+            predictions_digest,
+            estimate,
+            evidence_digest,
+            authority: AuthorityPosture::DENY_ALL,
+            receipt_seal,
+        };
+        receipt.validate_integrity()?;
+        Ok(receipt)
+    }
+
     pub(crate) fn validate_integrity(&self) -> Result<(), TemporalEvaluationError> {
         self.estimate.validate_integrity()?;
         if self.receipt_seal != temporal_receipt_seal(self)? {

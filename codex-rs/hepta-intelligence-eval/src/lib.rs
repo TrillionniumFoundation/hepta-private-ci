@@ -232,7 +232,21 @@ pub use product_publication::ProductPublicationObservationV1;
 pub use product_publication::ProductPublicationStoreErrorV1;
 pub use product_qualification_use::revalidate_product_qualification_v1;
 pub use product_runner::FinalHoldoutProviderV1;
+pub use product_runner::OnPolicyArmBindingV1;
+pub use product_runner::OnPolicyArmProvenanceV1;
+pub use product_runner::OnPolicyEvaluationArmInputsV1;
+pub use product_runner::OnPolicyPairContractV1;
+pub use product_runner::OnPolicyPairingContractV1;
+pub use product_runner::OnPolicyTemporalComparisonInputsV1;
+pub use product_runner::OriginalFinalHoldoutConsumptionV1;
+pub use product_runner::OriginalProductQualificationCommitmentsV1;
+pub use product_runner::ProductComparisonModeV1;
 pub use product_runner::ProductEvaluationError;
+pub use product_runner::ProductEvaluationPolicyBindingsV2;
+pub use product_runner::ProductEvaluationPolicyCommitmentsV2;
+pub use product_runner::ProductEvaluationPolicyContextV2;
+pub use product_runner::ProductEvaluationPolicyInputV2;
+pub use product_runner::ProductEvaluationPolicyV2;
 pub use product_runner::ProductEvaluationRunnerV1;
 pub use product_runner::ProductEvidenceSinkErrorV1;
 pub use product_runner::ProductFrozenEvaluationPlanV1;
@@ -245,6 +259,13 @@ pub use product_runner::ProductQualificationReceiptV1;
 pub use product_runner::ProductTemporalEvaluationReceiptV1;
 pub use product_runner::ProductTimingEvidenceV1;
 pub use product_runner::TemporalComparisonInputsV1;
+pub use product_runner::execution::OriginalProductEvaluationExecutionEvidenceV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestationRequestV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestorV1;
+pub use product_runner::execution::ProductEvaluationExecutionErrorV1;
+pub use product_runner::execution::ProductEvaluationExecutionRequestV1;
+pub use product_runner::execution::product_evaluation_execution_key_v1;
+pub use product_runner::freeze_paired_on_policy_product_evaluation_plan_v1;
 pub use product_runner::freeze_product_evaluation_plan_v1;
 pub use qualification_evidence_file::FileProductQualificationEvidenceSinkV1;
 pub use qualification_evidence_file::ProductQualificationEvidenceRecordV1;
@@ -401,10 +422,11 @@ fn evaluate(mut request: EvaluationRequest) -> Result<EvaluationReceipt, Error> 
         }
     }
 
-    let disposition = if !failed_metrics.is_empty() {
-        Disposition::Ineligible
-    } else if insufficient {
+    // A partial comparison retains known failures but is not a complete negative.
+    let disposition = if insufficient {
         Disposition::InsufficientEvidence
+    } else if !failed_metrics.is_empty() {
+        Disposition::Ineligible
     } else {
         Disposition::EligibleForFurtherReview
     };
