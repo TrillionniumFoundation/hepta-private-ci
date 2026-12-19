@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "<frozen runpy>", line 198, in _run_module_as_main
+  File "<frozen runpy>", line 88, in _run_code
+  File "/tmp/hepta-exact-latent-socp-20261219-b963-032e6bc9/src/research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/run_qualification.py", line 127, in <module>
+    raise SystemExit(main())
+                     ~~~~^^
+  File "/tmp/hepta-exact-latent-socp-20261219-b963-032e6bc9/src/research/hcsn_continuation_20261218/inverse_target_learning/exact_latent_socp/run_qualification.py", line 86, in main
+    checks_store.write(specification["id"], checked, arrays)
+    ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/tmp/hepta-exact-latent-socp-20261219-b963-032e6bc9/src/research/hcsn_continuation_20261218/inverse_target_learning/physical_target_v3/persistence.py", line 18, in write
+    raise ValueError("invalid or closed immutable record")
+ValueError: invalid or closed immutable record
