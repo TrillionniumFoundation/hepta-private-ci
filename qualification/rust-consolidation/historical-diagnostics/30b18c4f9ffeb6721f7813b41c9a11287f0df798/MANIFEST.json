@@ -1,0 +1,103 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "30b18c4f9ffeb6721f7813b41c9a11287f0df798",
+  "source_tree": "958e8b4fa44dd8d43aafb29a099d56620e9fdafd",
+  "source_refs": [
+    "repair/pon-bazel93-lock-20261009"
+  ],
+  "original_execution_binding": {
+    "sha": "30b18c4f9ffeb6721f7813b41c9a11287f0df798",
+    "kind": "fixed-source Bazel 9.3 lock generation",
+    "pins": {
+      "head": "7c36a1066019a8843178eebe25256b020c0feea1",
+      "main_base": "78fdb0cf8537e3a84fc6e0a849707559c80881e8",
+      "main_merge": "da4ed2f6b90085bb926554fde8ef4731bff2cf5f"
+    },
+    "tool_pin": "Bazel 9.3.0",
+    "write_scope": "GitHub Git blob POST after equality of two old generated locks",
+    "summary": "Generates and strictly checks a lock for two fixed historical snapshots and compares their bytes."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/hepta-bazel93-lock-repair.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/30b18c4f9ffeb6721f7813b41c9a11287f0df798/.github/workflows/hepta-bazel93-lock-repair.yml",
+      "mode": "100644",
+      "blob_oid": "3caf39ccb7d97e83b751628908a0466ab854322e",
+      "bytes": 6487,
+      "sha256": "4958577335ec04ba01b71ef24460d5db6382a5748e9fc5b3e543c96a455b3e9a"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "30b18c4f9ffeb6721f7813b41c9a11287f0df798",
+      "parents": [
+        "7c36a1066019a8843178eebe25256b020c0feea1"
+      ],
+      "raw_bytes": 659,
+      "raw_sha256": "8505ff8e3aef1857cc9b5282563fdc48a79025dd0986b9d6b8f8ce80b207fb90",
+      "raw_utf8": "tree 958e8b4fa44dd8d43aafb29a099d56620e9fdafd\nparent 7c36a1066019a8843178eebe25256b020c0feea1\nauthor Franksudoman <sunfocapital@gmail.com> 1791526481 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791526481 +0800\n\nci: generate Bazel 9.3 lock with exact head/merge and retain immutable candidate blob\n\nIsolated push-only repair branch. Existing PR/full-build runs and all gates remain unchanged. Generate with read-only jobs, recheck in error mode without file mutation, compare head and actual-main-merge bytes, and publish only a Git blob from an isolated no-checkout job. No branch update, PR merge, model authority or deployment from this workflow.",
+      "parent_deltas": [
+        {
+          "parent": "7c36a1066019a8843178eebe25256b020c0feea1",
+          "paths": [
+            ".github/workflows/hepta-bazel93-lock-repair.yml"
+          ],
+          "patch_bytes": 6931,
+          "patch_sha256": "a6994779dd6d4b9919598bcdc6d5b5ab4e53f49aab851b1777c922a3dad30283"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "a9f37eb002ea9c00435f08cd7df5aeb75a0aa955",
+    "tree": "54b137048e89aedcdb857d67b50b10335ad6d85b",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}
