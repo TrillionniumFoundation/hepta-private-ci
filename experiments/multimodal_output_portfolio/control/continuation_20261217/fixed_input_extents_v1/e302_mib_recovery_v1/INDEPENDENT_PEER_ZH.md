@@ -1,0 +1,47 @@
+# EPIC 20/2：e302 独立完整 canonical 恢复静态独审
+
+结论：PASS_STATIC_PREPARATION_ONLY。本次范围未见需要改源码的静态阻断；只核正常新任务的候选，不证明传输已成功或全视频/自然bank准入。
+
+## 1. 本次实际读取与固定身份
+
+完整读取新源码 fca4537ea6214f268c4fdffde77121d6cd301b2c（471行/30750B/SHA256125bb08f44ae74762932bba6e0507b4b0bc2eea59c03ef7cef93f9f455b10eb1）。
+完整读协议932c21b161d5260f6e065d4a0ab255959ed27504、BINDING be85b3b84efe733fc46a2ba3747b2fcaed67e35f、PLAN154dbb96c37d44d4babe676e9dbf2b800f42d52c、PROCESS c4e0c2c31deb0573f47c027adb71233b5a34fd3a。
+CREATE c2fea4d9b09ffed4887fad6a14a605eb13203d63 的base64由独立纯字节逻辑解码，逐字等于新source；path一致、expected_version=absent。
+原3b635188abb806bb553a347c40689cf29eec8c6a全文原字取回用于差分；16块独立正向重建，并按实际替换位置反向恢复，包括删除块，全部逐字相同。
+need/failure/encode/frozen_producer/expected_plan/transfer_part/assemble_extent七个函数正文独立逐字核同，不运行其中任何函数。
+完整父receipt f08cca4de37be21c9d7943efa92b2240b8e263f3 与正常status a25b895cfcc3486c2e920319864c2d6aaebbc279已正常Git读取并全字计算身份。
+
+## 2. 已知失败和更早未知历史分开
+
+父job1a28bdd9009-774e-6b9f为failed/2，stdout126495B完整、stderr0，40parts有39成功；唯一失败e302_q2报告BODY_INCOMPLETE/736987B。
+四个完整canonical为e301/e303/e304/e305；e302没有已组装payload，canonical row的written=0/ordered_parts=[]。
+父报告网络写入40788489B、CPU4.686847s、elapsed113.14605008717626s；这些是父原回执范围，不是本审新测量。
+新代码先核完整固定父receipt/status/source、确切失败集合和e302八个1MiB原part记录，之后才允许新GET。
+更早1a28bcea57c-774e-6ac3的unknown/cost=null/quiescence=false、future fence、非replay及未回滚事实保留；不会把这次父failed/2改称更早任务已知未执行。
+八件原unknown历史按父evidence及独立固定Git/SHA/bytes读回复制；未用摘要重造原文。
+本审没有独立取回远端selected九份record正文，也未重读八件history原文件或任何payload；此范围已在作者协议披露，实际GET前仍由严格读取门核验。
+固定status真实性仍依ROOT的正常H原件来源；hash相等不额外构成权限认证。
+
+## 3. 新工作准确范围
+
+新输出仅recovery_epic20_subphase02_mib_01，只重取e302全8MiB，不读/复用旧七个完整1MiB块或736987B partial，也不触四个完整canonical。
+独立核PLAN八段连续覆盖176160768..184549375；每段1048576B，URL/强ETag/Last-Modified/object/total208872238字段逐项等于固定父canonical_spec。
+PROCESS stdin逐字等于BINDING，source与stdin两SHA参数准确；PLAN与binding.subrange_plan同值，状态内嵌原字符串与实际status全文相同。
+新8GET body8388608B，八parts加canonical新payload16777216B；明确这是额外一次恢复成本，不说旧预算或旧失败成本消失。
+它不是对原40GET业务重放，不自动下一阶段；原unknown请求不会被新源启动或修改。
+
+## 4. HTTP、落盘和失败范围
+
+严格206、Content-Range/Length、identity encoding、无transfer encoding、原强ETag/Last-Modified均沿原函数；不换镜像/代理/凭证，不增加retry。
+逐成功os.write累计prefix；完整流后fsync、rename立即更新retained_path，再chmod及独立全盘SHA/stat；后续磁盘错误不会把prefix冒称完整已验证数据。
+八parts全成功才按连续范围顺序组装；拷贝再次核每part身份及stat，最终canonical再完整读盘SHA。该局部SHA不冒充publisher全视频MD5。
+失败partial、逐part/extent原record保留；最终发布失败仍有stdout错误与可能已写前缀，不能保证硬取消或磁盘故障时一定存在完整最终receipt。
+未重新解析旧其它canonical的大payload；后续assembler仍须独立核所选旧四块与新e302，而且当前旧统一graph/P不自动接受新schema。
+
+## 5. 预算与执行边界
+
+正常请求仍900s/1GiB/CPU100/nice5，shared checkpoint840s、最多2HTTP线程、socket20s；source/stdin65536B和receipt262144B不变。
+840为检查点/请求剩余时间约束，实际900外层与终态须ROOT正常回执证明；本审不提供strict whole wall或宿主全局静默保证。
+新源/输出独占，不setrlimit、不启动模型/encoder/科学；完整视频最终FSIZE/MD5条件仍保留。
+本次仅Git正常读取、纯文本差分/JSON/字节hash与base64核对、create_blob保全；无H、AST、import、候选执行、HTTP传输或ref写。
+纯数据独核记录：548221c31555fc5e6e27a0114ebcef4656ff83f6。ROOT仍唯一派发者。

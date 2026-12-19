@@ -1,0 +1,241 @@
+{
+  "schema": "hepta.static-text-delta.v1",
+  "candidate_executed": false,
+  "before": {
+    "git_blob": "3b635188abb806bb553a347c40689cf29eec8c6a",
+    "bytes": 38638,
+    "sha256": "a8992a5bd85d717ec23ef23c5e4b99cedf3eb4d5cd681935f7f7ce85d3f9e743"
+  },
+  "after": {
+    "bytes": 30750,
+    "sha256": "125bb08f44ae74762932bba6e0507b4b0bc2eea59c03ef7cef93f9f455b10eb1",
+    "git_blob": "fca4537ea6214f268c4fdffde77121d6cd301b2c"
+  },
+  "replacements": [
+    {
+      "label": "description",
+      "before": "\"\"\"Five fixed one-MiB recovery choices; preserve failed and unknown histories.\"\"\"",
+      "after": "\"\"\"Recover only e302 after the known failed phase20/subphase2 successor.\"\"\"",
+      "count": 1
+    },
+    {
+      "label": "flat_source",
+      "before": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-recovery-20261218-v2.py\"",
+      "after": "SOURCE = TASK.parent / \"ndu-fixed-input-epic20-2-mib-recovery-20261218-v1.py\"",
+      "count": 1
+    },
+    {
+      "label": "fixed_known_failed_successor",
+      "before": "PARENTS = {\"phase14\":{\"root\":\"fragmented_phase_14_v1_successor_01\",\"job_id\":\"1a28b7d412d-774e-6815\",\"schema\":\"hepta.fixed-inputs.fragmented-phase-successor.v1\",\"source\":{\"bytes\":26373,\"git_blob\":\"43708f82f2a1efabc8c51e860ad08ed1dea3d0fe\",\"sha256\":\"6395f45ffe59da6d78162d20d04c41f62519e188224f5c7b8e5589790c9f0b44\"},\"receipt\":{\"bytes\":209300,\"sha256\":\"8dea509a73bbc4029696e5f01a6855e0ef55df008d6af298a93505e25c0c7660\",\"git_blob\":\"13e12c27769794be8da3b87a91f30119f0e1af70\"},\"status\":{\"bytes\":732,\"sha256\":\"4297b90e0b4638866a581fa2fcb97174ba95873d7f4c4c7bdd517ead032518fd\",\"git_blob\":\"3da6af34e54648899fbfd12676fd8b6f1b1879f9\"},\"failed_ids\":[\"e200\",\"e201\"],\"failed_part_ids\":[\"e200_p2\",\"e201_p2\"],\"failed_part_bytes\":[1048576,1556191],\"written_body_bytes\":130531039},\"phase15\":{\"root\":\"fragmented_phase_15_v1\",\"job_id\":\"1a28b2b59b1-774e-6687\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":204693,\"sha256\":\"77ea9f9a6d5bddb191558b27c54c39a12d1fb14a8a46c59698123541f438eec6\",\"git_blob\":\"21b0371f7d991d7a0499868dcfc412d3fa37b6d2\"},\"status\":{\"bytes\":732,\"sha256\":\"cc927afeb5237899a87ad987ccc292d61bafae5bf112681e0e745b4c7f66941f\",\"git_blob\":\"6d047a396a0e5917904fbfd1cb50dd877bcf5d25\"},\"failed_ids\":[\"e224\"],\"failed_part_ids\":[\"e224_p1\"],\"failed_part_bytes\":[0],\"written_body_bytes\":127241073},\"recovery15\":{\"root\":\"recovery_epic15_01\",\"job_id\":\"1a28b831068-774e-6844\",\"schema\":\"hepta.fixed-inputs.epic-subrange-recovery.v1\",\"source\":{\"bytes\":25638,\"git_blob\":\"bc8b79af30fd5d7dabfb4dfc3235d10939535b02\",\"sha256\":\"3358c1b6304cafe1005d902bdb8a2fa8685f9740f951b7f06963a51480b22ad1\"},\"receipt\":{\"bytes\":16099,\"sha256\":\"4260478694b4bdd63f35c327a5ba96c5eef1fd5d63b9aa568b8f4282241b336b\",\"git_blob\":\"0de2126077814c2a552f72fd703565c2e50e7aae\"},\"status\":{\"bytes\":730,\"sha256\":\"9ca13311ff851d7800c5fd454da6e23c1a1881bc789f9e321cb14c7b4f18b170\",\"git_blob\":\"2fa6b3e15b2a8f711e6816faf4bce3b05b2329e0\"},\"failed_ids\":[\"e224\"],\"failed_part_ids\":[\"e224_p1\"],\"failed_part_bytes\":[1048576],\"written_body_bytes\":7340032},\"phase11\":{\"root\":\"phase_11_successor_01\",\"job_id\":\"1a28afc1ee8-774e-65b7\",\"schema\":\"hepta.fixed-inputs.extent-phase-successor.v1\",\"source\":{\"bytes\":13702,\"git_blob\":\"9e8f39ef751f610713b86726eb16254982cfcb47\",\"sha256\":\"01494d10cf5fbf853172e788d409b272fb122c62696055879514956d5a8e5ae6\"},\"receipt\":{\"bytes\":38843,\"sha256\":\"d6d91f68c06937a68d6de0a350323e787df26477b86a53a734a3a17ab3089593\",\"git_blob\":\"6db949f3e41393301a8749d7cae2425b139c2f29\"},\"status\":{\"bytes\":730,\"sha256\":\"689daccb1e44dae0c118c59efb2e72328f405806ea593d05fbdf26dde99ca2aa\",\"git_blob\":\"deb105cf73091792d23f392e0b9868203d676d6c\"},\"failed_ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"failed_transfer_bytes\":[7340032,7340032,2097152,6291456,4194304],\"written_body_bytes\":108031390},\"phase17\":{\"root\":\"fragmented_phase_17_v1\",\"job_id\":\"1a28b860446-774e-685e\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":203619,\"sha256\":\"5105b313ce8af43553bd3a004e70d985eb4bdd42e713a441a843a13fccb894cf\",\"git_blob\":\"e372d60345a5b093936f159a109ebe793e7a6bfa\"},\"status\":{\"bytes\":732,\"sha256\":\"c6116a69fe0b9a32ccfcd6e601237f0f75e0e87d762515c8add8f491c2294eef\",\"git_blob\":\"ee4bad1a9a2b3fa7b5383b1ceb88677af402d823\"},\"failed_ids\":[\"e248\",\"e252\",\"e260\"],\"failed_part_ids\":[\"e248_p0\",\"e248_p2\",\"e252_p1\",\"e260_p1\"],\"failed_part_bytes\":[1048576,1965788,1048576,1048576],\"written_body_bytes\":130940636},\"phase18\":{\"root\":\"fragmented_phase_18_v1\",\"job_id\":\"1a28b906e1f-774e-68bf\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":208871,\"sha256\":\"57f14af2fbc66c11ca6fcfb6be536b59ac9a169ece4b434ade3f359988cad900\",\"git_blob\":\"5d9e303876d3f864f27e0175152282d307445f8f\"},\"status\":{\"bytes\":732,\"sha256\":\"f70a164ee4b6e05468216aac9d3e55b5111d4d8f279471bcef3a6420933cbb04\",\"git_blob\":\"b16d4bbaefc3d54f9c171c333cb63a57d7e8f567\"},\"failed_ids\":[\"e266\"],\"failed_part_ids\":[\"e266_p0\",\"e266_p1\",\"e266_p2\",\"e266_p3\"],\"failed_part_bytes\":[0,0,0,0],\"written_body_bytes\":125829120}}",
+      "after": "PARENTS = {\"subphase20_2\":{\"root\":\"fragmented_phase_20_subphase_02_mib_v1_successor_01\",\"job_id\":\"1a28bdd9009-774e-6b9f\",\"schema\":\"hepta.fixed-inputs.mib-subphase-successor.v1\",\"source\":{\"bytes\":28745,\"git_blob\":\"f0798063fa0a6439dbc2180097223ae6e1873f9e\",\"sha256\":\"0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5\"},\"receipt\":{\"bytes\":126495,\"sha256\":\"4476563b30e2db80fcaaddfd4d39395c1f71e50318c485a723042aa86aab63c8\",\"git_blob\":\"f08cca4de37be21c9d7943efa92b2240b8e263f3\"},\"status\":{\"bytes\":732,\"sha256\":\"c78f859ae547ceaefaa6bcbc25b5f247b04d2019905927ff6cddc79cd4edc373\",\"git_blob\":\"a25b895cfcc3486c2e920319864c2d6aaebbc279\"},\"failed_ids\":[\"e302\"],\"failed_part_ids\":[\"e302_q2\"],\"failed_part_bytes\":[736987],\"written_body_bytes\":40788489,\"phase_index\":20,\"subphase_index\":2,\"canonical_ids\":[\"e301\",\"e302\",\"e303\",\"e304\",\"e305\"],\"successful_ids\":[\"e301\",\"e303\",\"e304\",\"e305\"],\"unknown_history\":{\"old_job_directory_observation\":{\"bytes\":267,\"git_blob\":\"d3cfe7dc89331a4f5406c21d2dc75a10e9679b03\",\"sha256\":\"5ed3c386ca54f056d3f8d78121783ac254dae011e3345f31698edef00d9ce403\"},\"old_output_observation\":{\"bytes\":155,\"git_blob\":\"dca77230e75c24e7b411d76b2c4adeb366ab47a6\",\"sha256\":\"d5541ef03f2ee4c74b8a223479f1a10b7be02bd44e13697afb1b31f052495dde\"},\"original_binding\":{\"bytes\":285,\"git_blob\":\"182fd9db4618288915fb82a45ab10b2e8771bc4b\",\"sha256\":\"357eef3ec76b086266769804e87842ab92949bdef9b261e9933c8decb1292ce3\"},\"original_process\":{\"bytes\":1024,\"git_blob\":\"94a91a4a93d7554b0e5c4091b86c4f20c514030f\",\"sha256\":\"3a30b6fc7ce1dfb96b00482bcabdd19b68ddb54911c6c56dd856a1079463265b\"},\"original_reconciliation\":{\"bytes\":1474,\"git_blob\":\"f4de320ab5952f0031c8caeb23370415a59f86e8\",\"sha256\":\"83e44cf9fee6e0aee83aac134c0bf9a8abf527eed9ed7928e0b694f6d098317e\"},\"original_start\":{\"bytes\":1498,\"git_blob\":\"c9137fb684e59899e08375070f6ecbfb52da3093\",\"sha256\":\"051f2cd34fe30c8195c3cbdbc58b5debb665b2b77e96e1c8ccd205c1f14e933b\"},\"retirement\":{\"bytes\":1157,\"git_blob\":\"75c9e9587c042e10e1f3ef7b71723224de428784\",\"sha256\":\"3a2c81add849502f086558a19c049739b4e0149ad537f302fbfe95db7eabe70e\"},\"service_status\":{\"bytes\":1524,\"git_blob\":\"778fb2e94c599176f95b958b4b4428d17966f875\",\"sha256\":\"f35851978c0aaa338a9e699d844c74c3591921dd69e6f66cd8c8737d31d9c43d\"}}}}",
+      "count": 1
+    },
+    {
+      "label": "one_canonical_only",
+      "before": "REPAIRS = {\"epic14_01\":{\"phase_index\":14,\"ids\":[\"e200\",\"e201\"],\"parents\":[\"phase14\"],\"output\":\"recovery_epic14_mib_01\",\"body_bytes\":14558986,\"requests\":14},\"epic15_02\":{\"phase_index\":15,\"ids\":[\"e224\"],\"parents\":[\"phase15\",\"recovery15\"],\"output\":\"recovery_epic15_mib_02\",\"body_bytes\":8388608,\"requests\":8},\"epic11_03\":{\"phase_index\":11,\"ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"parents\":[\"phase11\"],\"output\":\"recovery_epic11_mib_03\",\"body_bytes\":41943040,\"requests\":40},\"epic17_01\":{\"phase_index\":17,\"ids\":[\"e248\",\"e252\",\"e260\"],\"parents\":[\"phase17\"],\"output\":\"recovery_epic17_mib_01\",\"body_bytes\":25165824,\"requests\":24},\"epic18_01\":{\"phase_index\":18,\"ids\":[\"e266\"],\"parents\":[\"phase18\"],\"output\":\"recovery_epic18_mib_01\",\"body_bytes\":8388608,\"requests\":8}}",
+      "after": "REPAIRS = {\"epic20_subphase2_01\":{\"phase_index\":20,\"ids\":[\"e302\"],\"parents\":[\"subphase20_2\"],\"output\":\"recovery_epic20_subphase02_mib_01\",\"body_bytes\":8388608,\"requests\":8}}",
+      "count": 1
+    },
+    {
+      "label": "remove_unrelated_unknown_attempt_constants",
+      "before": "OLD_JOB = \"1a28b3267c8-774e-66af\"\nOLD_DIGEST = \"476203052c2016f8bef5b5037cf0d11a20f188ee7b262b57383893396d5b6b97\"\nHISTORY_PINS = {\"original_start\":{\"bytes\":1520,\"sha256\":\"cf71dab39a5921fa2dea1f5887bb634813a8162476474c9d39f2450722634c79\",\"git_blob\":\"b507eea141299fbfc7553786fc1d485ff49a5495\"},\"original_reconciliation\":{\"bytes\":1496,\"sha256\":\"e602a09f1bda5c26b8780852c4b2a1e9c19c4a4ec1fc685ce3158af45e1ad9db\",\"git_blob\":\"ee12808c7799e5948cd94e5a3b7cf55a51864b0b\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"e2bcd68f475c79949a07db3f3e82fb3ea681e3b6d1ff041404a26e358ea10fc6\",\"git_blob\":\"c08871380ae67bbd08bf8591e4895ef81d7d7294\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"3fdf8bba218abd6f553476cf71f074679065869d316395a602f31f4bffef2971\",\"git_blob\":\"ea59b5eec47509b4aa0d1379322cffdca55cce8d\"},\"old_output_observation\":{\"bytes\":135,\"sha256\":\"19bb0a6eae09701c1731db8b46e2dad2fa080330adcc1b2b9c3ba315c4659742\",\"git_blob\":\"5c5a14f67f4366c177695a9b7c6a86ff273a2a68\"},\"old_job_directory_observation\":{\"bytes\":267,\"sha256\":\"ac2a8d450c303be9e0daeff17effba64ca2ce4e23ad8d70cd41c8bd4e0b4ba01\",\"git_blob\":\"0598902e82f8f883e2691a9dd35d059f70a0bc2c\"},\"original_process\":{\"bytes\":13637,\"sha256\":\"99fba0f918180f71344d011738bc7f1b52d948e2a01cf40897370f344e56e5ee\",\"git_blob\":\"28b1ee8f205bdb53327c6e40e6af1fe42533fc10\"},\"original_binding\":{\"bytes\":11550,\"sha256\":\"b5d5d30ed743315865c034dc1df52481784735eb2e6dc36e05c4171ac52c090a\",\"git_blob\":\"308f1a3d1465ce36a821512029aa2a1c47920335\"}}\n",
+      "after": "",
+      "count": 1
+    },
+    {
+      "label": "distinct_receipt_schema",
+      "before": "R = {\"schema\": \"hepta.fixed-inputs.mib-recovery.v1\"",
+      "after": "R = {\"schema\": \"hepta.fixed-inputs.mib-canonical-recovery.v1\"",
+      "count": 1
+    },
+    {
+      "label": "parent_keeps_fixed_unknown_history_not_new_attempt",
+      "before": "def verify_unknown_recovery(b):\n    need(set(b[\"observations\"]) == set(HISTORY_PINS), \"EXACT_UNKNOWN_RECOVERY_OBSERVATIONS\")\n    bodies = {}\n    for name, pin in HISTORY_PINS.items():\n        body = b[\"observations\"][name]\n        need(type(body) is str and C[\"identity\"](body.encode()) == pin, \"UNKNOWN_RECOVERY_ORIGINAL_IDENTITY\")\n        suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"\n        bodies[name+suffix] = body.encode()\n    original = json.loads(b[\"observations\"][\"original_process\"])\n    original_binding = json.loads(b[\"observations\"][\"original_binding\"])\n    old = json.loads(b[\"observations\"][\"original_start\"])[\"job\"]\n    again = json.loads(b[\"observations\"][\"original_reconciliation\"])\n    fence = json.loads(b[\"observations\"][\"retirement\"])\n    service = json.loads(b[\"observations\"][\"service_status\"])[\"services\"]\n    need(original_binding[\"schema\"] == \"hepta.fixed-inputs.epic11-subrange-binding.v1\"\n         and original_binding[\"failed_status_original\"] == b[\"parent_status_originals\"][\"phase11\"]\n         and original_binding[\"failed_receipt\"] == PARENTS[\"phase11\"][\"receipt\"]\n         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 2097152\n         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 20\n         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 41943040\n         and original[\"stdin\"] == b[\"observations\"][\"original_binding\"]\n         and original[\"host\"] == \"desktop\" and original[\"executable\"] == sys.executable\n         and original[\"cwd\"] == str(TASK.parent) and original[\"timeout_seconds\"] == 900\n         and original[\"memory_max_bytes\"] == 1073741824 and original[\"cpu_quota_percent\"] == 100\n         and original[\"nice\"] == 5\n         and original[\"env\"] == {\"PYTHONUNBUFFERED\": \"1\", \"PYTHONDONTWRITEBYTECODE\": \"1\"}\n         and original[\"args\"] == [\"-I\", \"-S\", \"-B\", \"-u\",\n             str(TASK.parent/\"ndu-fixed-input-epic11-subranges-20261218-v1.py\"),\n             \"640948d8c36217df9c15c4b08d654490b4037374f8c1320aeaae77b6384e479c\",\n             HISTORY_PINS[\"original_binding\"][\"sha256\"]], \"EXACT_UNKNOWN_RECOVERY_PROCESS\")\n    need(old[\"id\"] == OLD_JOB and old[\"request_digest\"] == OLD_DIGEST and old[\"launch_state\"] == \"launch_unknown\"\n         and old[\"args\"] == original[\"args\"] and old[\"executable\"] == original[\"executable\"]\n         and old[\"idempotency_key\"] == original[\"idempotency_key\"], \"EXACT_UNKNOWN_RECOVERY_LAUNCH\")\n    need(again[\"job\"] == old and again[\"reused\"] is True and again[\"retried_launch\"] is False\n         and again[\"status\"][\"job_id\"] == OLD_JOB and again[\"status\"][\"state\"] == \"status_unavailable\"\n         and again[\"status\"][\"outcome\"] == \"unknown\" and again[\"status\"][\"status_authoritative\"] is False\n         and again[\"status\"][\"automatic_retry\"] is False, \"ORIGINAL_RECONCILIATION_NOT_RELAUNCH\")\n    need(fence[\"job_id\"] == OLD_JOB and fence[\"request_digest\"] == OLD_DIGEST\n         and fence[\"state\"] == \"retired_unobserved\" and fence[\"future_original_launch_fenced\"] is True\n         and fence[\"original_request_must_not_be_replayed\"] is True and fence[\"retirement_publication_confirmed\"] is True\n         and fence[\"historical_execution_outcome\"] == \"unknown\"\n         and fence[\"current_process_quiescence_verified\"] is False, \"EXACT_RECOVERY_FUTURE_FENCE\")\n    need(len(service) == 1 and service[0][\"name\"] == \"hepta-runtime-job-\"+OLD_JOB+\".service\"\n         and service[0][\"resolution\"] == \"not_found\" and service[0][\"resolution_complete\"] is True\n         and len(service[0][\"observations\"]) == 2\n         and {v[\"scope\"] for v in service[0][\"observations\"]} == {\"system\", \"user\"}\n         and all(v[\"observation_complete\"] is True and v[\"properties\"][\"LoadState\"] == \"not-found\"\n                 and v[\"properties\"][\"ActiveState\"] == \"inactive\" and v[\"properties\"][\"MainPID\"] == \"0\"\n                 for v in service[0][\"observations\"]), \"LIMITED_RECOVERY_UNIT_OBSERVATION\")\n    need(not os.path.lexists(TASK/\"recovery_epic11_01\"), \"UNKNOWN_RECOVERY_OUTPUT_PRESENT\")\n    R[\"recovery_attempt_supersession\"].update(history_verified=True, future_original_launch_fenced=True,\n        original_output_absent_before_network=True, original_observations=HISTORY_PINS,\n        observations_are_bounded_not_global_quiescence=True)\n    return bodies\n\n",
+      "after": "",
+      "count": 1
+    },
+    {
+      "label": "full_parent_failure_set",
+      "before": "    if legacy:\n        need([v[\"written_bytes\"] for v in old[\"transfers\"] if not v[\"complete\"]] == rule[\"failed_transfer_bytes\"],",
+      "after": "    if key == \"subphase20_2\":\n        need(old[\"phase_index\"] == 20 and old[\"subphase_index\"] == 2\n             and old[\"subphase_count_for_original_phase\"] == 2\n             and old[\"requested_extent_ids\"] == rule[\"canonical_ids\"]\n             and old[\"successful_extent_ids\"] == rule[\"successful_ids\"]\n             and len(old[\"extents\"]) == 5 and len(old[\"parts\"]) == 40\n             and sum(v[\"complete\"] is True for v in old[\"parts\"]) == 39,\n             \"EXACT_FAILED_SUBPHASE_SUCCESSOR\")\n    if legacy:\n        need([v[\"written_bytes\"] for v in old[\"transfers\"] if not v[\"complete\"]] == rule[\"failed_transfer_bytes\"],",
+      "count": 1
+    },
+    {
+      "label": "one_MiB_parent_records",
+      "before": "        need(len(rows) == (spec[\"bytes\"]+2097151)//2097152, \"ALL_OLD_PARENT_PARTS\")\n        for i, row in enumerate(rows):\n            first = spec[\"first\"]+i*2097152\n            size = min(2097152, spec[\"last\"]+1-first)\n            need(row[\"id\"] == spec[\"id\"]+\"_p\"+str(i) and row[\"part_index\"] == i",
+      "after": "        old_part_bytes = 1048576 if key == \"subphase20_2\" else 2097152\n        old_part_label = \"_q\" if key == \"subphase20_2\" else \"_p\"\n        need(len(rows) == (spec[\"bytes\"]+old_part_bytes-1)//old_part_bytes, \"ALL_OLD_PARENT_PARTS\")\n        for i, row in enumerate(rows):\n            first = spec[\"first\"]+i*old_part_bytes\n            size = min(old_part_bytes, spec[\"last\"]+1-first)\n            need(row[\"id\"] == spec[\"id\"]+old_part_label+str(i) and row[\"part_index\"] == i",
+      "count": 1
+    },
+    {
+      "label": "retain_parent_unknown_history",
+      "before": "    if key in (\"phase11\", \"phase14\"):",
+      "after": "    if key in (\"phase11\", \"phase14\", \"subphase20_2\"):",
+      "count": 1
+    },
+    {
+      "label": "copy_eight_original_unknown_history_bodies",
+      "before": "            \"future_original_launch_fenced\", \"original_request_replayed\", \"original_observations\")}\n    if key == \"recovery15\":",
+      "after": "            \"future_original_launch_fenced\", \"original_request_replayed\", \"original_observations\")}\n        if key == \"subphase20_2\":\n            need(old[\"original_job_id\"] == \"1a28bcea57c-774e-6ac3\"\n                 and old[\"original_request_digest\"] == \"151e3f8e180aa6ea366b3bb79ad7df24828843206ea7fc4bb248f50c9ef633a0\"\n                 and old[\"original_business_effects_reverted\"] is False\n                 and old[\"unknown_original_cost_not_counted_as_zero\"] is True\n                 and old[\"original_observations\"] == rule[\"unknown_history\"],\n                 \"EXACT_PARENT_UNKNOWN_HISTORY\")\n            for name, pin in rule[\"unknown_history\"].items():\n                suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"\n                take(name+suffix, pin)\n            unknown.update(original_business_effects_reverted=False,\n                unknown_original_cost_not_counted_as_zero=True,\n                history_originals_copied=True, history_is_bounded_not_global_quiescence=True)\n    if key == \"recovery15\":",
+      "count": 1
+    },
+    {
+      "label": "distinct_binding_schema",
+      "before": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-binding.v1\"",
+      "after": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-canonical-recovery-binding.v1\"",
+      "count": 1
+    },
+    {
+      "label": "no_new_unknown_attempt_case",
+      "before": "        need(type(b[\"observations\"]) is dict and\n             set(b[\"observations\"]) == (set(HISTORY_PINS) if b[\"repair_id\"] == \"epic11_03\" else set()),\n             \"EXACT_HISTORY_CASE\")",
+      "after": "        need(type(b[\"observations\"]) is dict and b[\"observations\"] == {}, \"NO_NEW_UNKNOWN_ATTEMPT_OBSERVATIONS\")",
+      "count": 1
+    },
+    {
+      "label": "known_failed_parent_not_unknown_relaunch",
+      "before": "        if b[\"repair_id\"] == \"epic11_03\":\n            R[\"recovery_attempt_supersession\"] = {\"attempt_id\": cfg[\"output\"], \"original_job_id\": OLD_JOB,\n                \"original_request_digest\": OLD_DIGEST, \"historical_execution_outcome\": \"unknown\", \"original_cost\": None,\n                \"current_process_quiescence_verified\": False, \"original_request_replayed\": False,\n                \"future_original_launch_fenced\": False, \"history_verified\": False,\n                \"original_output_absent_before_network\": None, \"original_output_absent_after_network\": None}\n            history = verify_unknown_recovery(b)\n            originals.extend((\"recovery_attempt_history/\"+k, v) for k, v in history.items())\n",
+      "after": "",
+      "count": 1
+    },
+    {
+      "label": "no_unrelated_output_observation",
+      "before": "        if b[\"repair_id\"] == \"epic11_03\":\n            need(not os.path.lexists(TASK/\"recovery_epic11_01\"), \"UNKNOWN_RECOVERY_OUTPUT_APPEARED\")\n            R[\"recovery_attempt_supersession\"][\"original_output_absent_after_network\"] = True\n",
+      "after": "",
+      "count": 1
+    },
+    {
+      "label": "explicit_subphase_provenance",
+      "before": "R.update(repair_id=b[\"repair_id\"], original_phase_index=cfg[\"phase_index\"], recovery_extent_ids=cfg[\"ids\"],",
+      "after": "R.update(repair_id=b[\"repair_id\"], original_phase_index=cfg[\"phase_index\"], original_subphase_index=2,\n            recovery_extent_ids=cfg[\"ids\"],",
+      "count": 1
+    }
+  ],
+  "ordered_single_operations": [
+    {
+      "label": "description",
+      "before": "\"\"\"Five fixed one-MiB recovery choices; preserve failed and unknown histories.\"\"\"",
+      "after": "\"\"\"Recover only e302 after the known failed phase20/subphase2 successor.\"\"\"",
+      "applied_offset": 0
+    },
+    {
+      "label": "flat_source",
+      "before": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-recovery-20261218-v2.py\"",
+      "after": "SOURCE = TASK.parent / \"ndu-fixed-input-epic20-2-mib-recovery-20261218-v1.py\"",
+      "applied_offset": 332
+    },
+    {
+      "label": "fixed_known_failed_successor",
+      "before": "PARENTS = {\"phase14\":{\"root\":\"fragmented_phase_14_v1_successor_01\",\"job_id\":\"1a28b7d412d-774e-6815\",\"schema\":\"hepta.fixed-inputs.fragmented-phase-successor.v1\",\"source\":{\"bytes\":26373,\"git_blob\":\"43708f82f2a1efabc8c51e860ad08ed1dea3d0fe\",\"sha256\":\"6395f45ffe59da6d78162d20d04c41f62519e188224f5c7b8e5589790c9f0b44\"},\"receipt\":{\"bytes\":209300,\"sha256\":\"8dea509a73bbc4029696e5f01a6855e0ef55df008d6af298a93505e25c0c7660\",\"git_blob\":\"13e12c27769794be8da3b87a91f30119f0e1af70\"},\"status\":{\"bytes\":732,\"sha256\":\"4297b90e0b4638866a581fa2fcb97174ba95873d7f4c4c7bdd517ead032518fd\",\"git_blob\":\"3da6af34e54648899fbfd12676fd8b6f1b1879f9\"},\"failed_ids\":[\"e200\",\"e201\"],\"failed_part_ids\":[\"e200_p2\",\"e201_p2\"],\"failed_part_bytes\":[1048576,1556191],\"written_body_bytes\":130531039},\"phase15\":{\"root\":\"fragmented_phase_15_v1\",\"job_id\":\"1a28b2b59b1-774e-6687\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":204693,\"sha256\":\"77ea9f9a6d5bddb191558b27c54c39a12d1fb14a8a46c59698123541f438eec6\",\"git_blob\":\"21b0371f7d991d7a0499868dcfc412d3fa37b6d2\"},\"status\":{\"bytes\":732,\"sha256\":\"cc927afeb5237899a87ad987ccc292d61bafae5bf112681e0e745b4c7f66941f\",\"git_blob\":\"6d047a396a0e5917904fbfd1cb50dd877bcf5d25\"},\"failed_ids\":[\"e224\"],\"failed_part_ids\":[\"e224_p1\"],\"failed_part_bytes\":[0],\"written_body_bytes\":127241073},\"recovery15\":{\"root\":\"recovery_epic15_01\",\"job_id\":\"1a28b831068-774e-6844\",\"schema\":\"hepta.fixed-inputs.epic-subrange-recovery.v1\",\"source\":{\"bytes\":25638,\"git_blob\":\"bc8b79af30fd5d7dabfb4dfc3235d10939535b02\",\"sha256\":\"3358c1b6304cafe1005d902bdb8a2fa8685f9740f951b7f06963a51480b22ad1\"},\"receipt\":{\"bytes\":16099,\"sha256\":\"4260478694b4bdd63f35c327a5ba96c5eef1fd5d63b9aa568b8f4282241b336b\",\"git_blob\":\"0de2126077814c2a552f72fd703565c2e50e7aae\"},\"status\":{\"bytes\":730,\"sha256\":\"9ca13311ff851d7800c5fd454da6e23c1a1881bc789f9e321cb14c7b4f18b170\",\"git_blob\":\"2fa6b3e15b2a8f711e6816faf4bce3b05b2329e0\"},\"failed_ids\":[\"e224\"],\"failed_part_ids\":[\"e224_p1\"],\"failed_part_bytes\":[1048576],\"written_body_bytes\":7340032},\"phase11\":{\"root\":\"phase_11_successor_01\",\"job_id\":\"1a28afc1ee8-774e-65b7\",\"schema\":\"hepta.fixed-inputs.extent-phase-successor.v1\",\"source\":{\"bytes\":13702,\"git_blob\":\"9e8f39ef751f610713b86726eb16254982cfcb47\",\"sha256\":\"01494d10cf5fbf853172e788d409b272fb122c62696055879514956d5a8e5ae6\"},\"receipt\":{\"bytes\":38843,\"sha256\":\"d6d91f68c06937a68d6de0a350323e787df26477b86a53a734a3a17ab3089593\",\"git_blob\":\"6db949f3e41393301a8749d7cae2425b139c2f29\"},\"status\":{\"bytes\":730,\"sha256\":\"689daccb1e44dae0c118c59efb2e72328f405806ea593d05fbdf26dde99ca2aa\",\"git_blob\":\"deb105cf73091792d23f392e0b9868203d676d6c\"},\"failed_ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"failed_transfer_bytes\":[7340032,7340032,2097152,6291456,4194304],\"written_body_bytes\":108031390},\"phase17\":{\"root\":\"fragmented_phase_17_v1\",\"job_id\":\"1a28b860446-774e-685e\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":203619,\"sha256\":\"5105b313ce8af43553bd3a004e70d985eb4bdd42e713a441a843a13fccb894cf\",\"git_blob\":\"e372d60345a5b093936f159a109ebe793e7a6bfa\"},\"status\":{\"bytes\":732,\"sha256\":\"c6116a69fe0b9a32ccfcd6e601237f0f75e0e87d762515c8add8f491c2294eef\",\"git_blob\":\"ee4bad1a9a2b3fa7b5383b1ceb88677af402d823\"},\"failed_ids\":[\"e248\",\"e252\",\"e260\"],\"failed_part_ids\":[\"e248_p0\",\"e248_p2\",\"e252_p1\",\"e260_p1\"],\"failed_part_bytes\":[1048576,1965788,1048576,1048576],\"written_body_bytes\":130940636},\"phase18\":{\"root\":\"fragmented_phase_18_v1\",\"job_id\":\"1a28b906e1f-774e-68bf\",\"schema\":\"hepta.fixed-inputs.fragmented-phase.v1\",\"source\":{\"bytes\":21004,\"git_blob\":\"630996a99244305fe210ffe8b5208ba0437436b9\",\"sha256\":\"e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1\"},\"receipt\":{\"bytes\":208871,\"sha256\":\"57f14af2fbc66c11ca6fcfb6be536b59ac9a169ece4b434ade3f359988cad900\",\"git_blob\":\"5d9e303876d3f864f27e0175152282d307445f8f\"},\"status\":{\"bytes\":732,\"sha256\":\"f70a164ee4b6e05468216aac9d3e55b5111d4d8f279471bcef3a6420933cbb04\",\"git_blob\":\"b16d4bbaefc3d54f9c171c333cb63a57d7e8f567\"},\"failed_ids\":[\"e266\"],\"failed_part_ids\":[\"e266_p0\",\"e266_p1\",\"e266_p2\",\"e266_p3\"],\"failed_part_bytes\":[0,0,0,0],\"written_body_bytes\":125829120}}",
+      "after": "PARENTS = {\"subphase20_2\":{\"root\":\"fragmented_phase_20_subphase_02_mib_v1_successor_01\",\"job_id\":\"1a28bdd9009-774e-6b9f\",\"schema\":\"hepta.fixed-inputs.mib-subphase-successor.v1\",\"source\":{\"bytes\":28745,\"git_blob\":\"f0798063fa0a6439dbc2180097223ae6e1873f9e\",\"sha256\":\"0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5\"},\"receipt\":{\"bytes\":126495,\"sha256\":\"4476563b30e2db80fcaaddfd4d39395c1f71e50318c485a723042aa86aab63c8\",\"git_blob\":\"f08cca4de37be21c9d7943efa92b2240b8e263f3\"},\"status\":{\"bytes\":732,\"sha256\":\"c78f859ae547ceaefaa6bcbc25b5f247b04d2019905927ff6cddc79cd4edc373\",\"git_blob\":\"a25b895cfcc3486c2e920319864c2d6aaebbc279\"},\"failed_ids\":[\"e302\"],\"failed_part_ids\":[\"e302_q2\"],\"failed_part_bytes\":[736987],\"written_body_bytes\":40788489,\"phase_index\":20,\"subphase_index\":2,\"canonical_ids\":[\"e301\",\"e302\",\"e303\",\"e304\",\"e305\"],\"successful_ids\":[\"e301\",\"e303\",\"e304\",\"e305\"],\"unknown_history\":{\"old_job_directory_observation\":{\"bytes\":267,\"git_blob\":\"d3cfe7dc89331a4f5406c21d2dc75a10e9679b03\",\"sha256\":\"5ed3c386ca54f056d3f8d78121783ac254dae011e3345f31698edef00d9ce403\"},\"old_output_observation\":{\"bytes\":155,\"git_blob\":\"dca77230e75c24e7b411d76b2c4adeb366ab47a6\",\"sha256\":\"d5541ef03f2ee4c74b8a223479f1a10b7be02bd44e13697afb1b31f052495dde\"},\"original_binding\":{\"bytes\":285,\"git_blob\":\"182fd9db4618288915fb82a45ab10b2e8771bc4b\",\"sha256\":\"357eef3ec76b086266769804e87842ab92949bdef9b261e9933c8decb1292ce3\"},\"original_process\":{\"bytes\":1024,\"git_blob\":\"94a91a4a93d7554b0e5c4091b86c4f20c514030f\",\"sha256\":\"3a30b6fc7ce1dfb96b00482bcabdd19b68ddb54911c6c56dd856a1079463265b\"},\"original_reconciliation\":{\"bytes\":1474,\"git_blob\":\"f4de320ab5952f0031c8caeb23370415a59f86e8\",\"sha256\":\"83e44cf9fee6e0aee83aac134c0bf9a8abf527eed9ed7928e0b694f6d098317e\"},\"original_start\":{\"bytes\":1498,\"git_blob\":\"c9137fb684e59899e08375070f6ecbfb52da3093\",\"sha256\":\"051f2cd34fe30c8195c3cbdbc58b5debb665b2b77e96e1c8ccd205c1f14e933b\"},\"retirement\":{\"bytes\":1157,\"git_blob\":\"75c9e9587c042e10e1f3ef7b71723224de428784\",\"sha256\":\"3a2c81add849502f086558a19c049739b4e0149ad537f302fbfe95db7eabe70e\"},\"service_status\":{\"bytes\":1524,\"git_blob\":\"778fb2e94c599176f95b958b4b4428d17966f875\",\"sha256\":\"f35851978c0aaa338a9e699d844c74c3591921dd69e6f66cd8c8737d31d9c43d\"}}}}",
+      "applied_offset": 767
+    },
+    {
+      "label": "one_canonical_only",
+      "before": "REPAIRS = {\"epic14_01\":{\"phase_index\":14,\"ids\":[\"e200\",\"e201\"],\"parents\":[\"phase14\"],\"output\":\"recovery_epic14_mib_01\",\"body_bytes\":14558986,\"requests\":14},\"epic15_02\":{\"phase_index\":15,\"ids\":[\"e224\"],\"parents\":[\"phase15\",\"recovery15\"],\"output\":\"recovery_epic15_mib_02\",\"body_bytes\":8388608,\"requests\":8},\"epic11_03\":{\"phase_index\":11,\"ids\":[\"e150\",\"e151\",\"e155\",\"e160\",\"e164\"],\"parents\":[\"phase11\"],\"output\":\"recovery_epic11_mib_03\",\"body_bytes\":41943040,\"requests\":40},\"epic17_01\":{\"phase_index\":17,\"ids\":[\"e248\",\"e252\",\"e260\"],\"parents\":[\"phase17\"],\"output\":\"recovery_epic17_mib_01\",\"body_bytes\":25165824,\"requests\":24},\"epic18_01\":{\"phase_index\":18,\"ids\":[\"e266\"],\"parents\":[\"phase18\"],\"output\":\"recovery_epic18_mib_01\",\"body_bytes\":8388608,\"requests\":8}}",
+      "after": "REPAIRS = {\"epic20_subphase2_01\":{\"phase_index\":20,\"ids\":[\"e302\"],\"parents\":[\"subphase20_2\"],\"output\":\"recovery_epic20_subphase02_mib_01\",\"body_bytes\":8388608,\"requests\":8}}",
+      "applied_offset": 3003
+    },
+    {
+      "label": "remove_unrelated_unknown_attempt_constants",
+      "before": "OLD_JOB = \"1a28b3267c8-774e-66af\"\nOLD_DIGEST = \"476203052c2016f8bef5b5037cf0d11a20f188ee7b262b57383893396d5b6b97\"\nHISTORY_PINS = {\"original_start\":{\"bytes\":1520,\"sha256\":\"cf71dab39a5921fa2dea1f5887bb634813a8162476474c9d39f2450722634c79\",\"git_blob\":\"b507eea141299fbfc7553786fc1d485ff49a5495\"},\"original_reconciliation\":{\"bytes\":1496,\"sha256\":\"e602a09f1bda5c26b8780852c4b2a1e9c19c4a4ec1fc685ce3158af45e1ad9db\",\"git_blob\":\"ee12808c7799e5948cd94e5a3b7cf55a51864b0b\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"e2bcd68f475c79949a07db3f3e82fb3ea681e3b6d1ff041404a26e358ea10fc6\",\"git_blob\":\"c08871380ae67bbd08bf8591e4895ef81d7d7294\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"3fdf8bba218abd6f553476cf71f074679065869d316395a602f31f4bffef2971\",\"git_blob\":\"ea59b5eec47509b4aa0d1379322cffdca55cce8d\"},\"old_output_observation\":{\"bytes\":135,\"sha256\":\"19bb0a6eae09701c1731db8b46e2dad2fa080330adcc1b2b9c3ba315c4659742\",\"git_blob\":\"5c5a14f67f4366c177695a9b7c6a86ff273a2a68\"},\"old_job_directory_observation\":{\"bytes\":267,\"sha256\":\"ac2a8d450c303be9e0daeff17effba64ca2ce4e23ad8d70cd41c8bd4e0b4ba01\",\"git_blob\":\"0598902e82f8f883e2691a9dd35d059f70a0bc2c\"},\"original_process\":{\"bytes\":13637,\"sha256\":\"99fba0f918180f71344d011738bc7f1b52d948e2a01cf40897370f344e56e5ee\",\"git_blob\":\"28b1ee8f205bdb53327c6e40e6af1fe42533fc10\"},\"original_binding\":{\"bytes\":11550,\"sha256\":\"b5d5d30ed743315865c034dc1df52481784735eb2e6dc36e05c4171ac52c090a\",\"git_blob\":\"308f1a3d1465ce36a821512029aa2a1c47920335\"}}\n",
+      "after": "",
+      "applied_offset": 3177
+    },
+    {
+      "label": "distinct_receipt_schema",
+      "before": "R = {\"schema\": \"hepta.fixed-inputs.mib-recovery.v1\"",
+      "after": "R = {\"schema\": \"hepta.fixed-inputs.mib-canonical-recovery.v1\"",
+      "applied_offset": 3207
+    },
+    {
+      "label": "parent_keeps_fixed_unknown_history_not_new_attempt",
+      "before": "def verify_unknown_recovery(b):\n    need(set(b[\"observations\"]) == set(HISTORY_PINS), \"EXACT_UNKNOWN_RECOVERY_OBSERVATIONS\")\n    bodies = {}\n    for name, pin in HISTORY_PINS.items():\n        body = b[\"observations\"][name]\n        need(type(body) is str and C[\"identity\"](body.encode()) == pin, \"UNKNOWN_RECOVERY_ORIGINAL_IDENTITY\")\n        suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"\n        bodies[name+suffix] = body.encode()\n    original = json.loads(b[\"observations\"][\"original_process\"])\n    original_binding = json.loads(b[\"observations\"][\"original_binding\"])\n    old = json.loads(b[\"observations\"][\"original_start\"])[\"job\"]\n    again = json.loads(b[\"observations\"][\"original_reconciliation\"])\n    fence = json.loads(b[\"observations\"][\"retirement\"])\n    service = json.loads(b[\"observations\"][\"service_status\"])[\"services\"]\n    need(original_binding[\"schema\"] == \"hepta.fixed-inputs.epic11-subrange-binding.v1\"\n         and original_binding[\"failed_status_original\"] == b[\"parent_status_originals\"][\"phase11\"]\n         and original_binding[\"failed_receipt\"] == PARENTS[\"phase11\"][\"receipt\"]\n         and original_binding[\"subrange_plan\"][\"max_subrange_bytes\"] == 2097152\n         and original_binding[\"subrange_plan\"][\"total_get_requests\"] == 20\n         and original_binding[\"subrange_plan\"][\"total_http_body_bytes\"] == 41943040\n         and original[\"stdin\"] == b[\"observations\"][\"original_binding\"]\n         and original[\"host\"] == \"desktop\" and original[\"executable\"] == sys.executable\n         and original[\"cwd\"] == str(TASK.parent) and original[\"timeout_seconds\"] == 900\n         and original[\"memory_max_bytes\"] == 1073741824 and original[\"cpu_quota_percent\"] == 100\n         and original[\"nice\"] == 5\n         and original[\"env\"] == {\"PYTHONUNBUFFERED\": \"1\", \"PYTHONDONTWRITEBYTECODE\": \"1\"}\n         and original[\"args\"] == [\"-I\", \"-S\", \"-B\", \"-u\",\n             str(TASK.parent/\"ndu-fixed-input-epic11-subranges-20261218-v1.py\"),\n             \"640948d8c36217df9c15c4b08d654490b4037374f8c1320aeaae77b6384e479c\",\n             HISTORY_PINS[\"original_binding\"][\"sha256\"]], \"EXACT_UNKNOWN_RECOVERY_PROCESS\")\n    need(old[\"id\"] == OLD_JOB and old[\"request_digest\"] == OLD_DIGEST and old[\"launch_state\"] == \"launch_unknown\"\n         and old[\"args\"] == original[\"args\"] and old[\"executable\"] == original[\"executable\"]\n         and old[\"idempotency_key\"] == original[\"idempotency_key\"], \"EXACT_UNKNOWN_RECOVERY_LAUNCH\")\n    need(again[\"job\"] == old and again[\"reused\"] is True and again[\"retried_launch\"] is False\n         and again[\"status\"][\"job_id\"] == OLD_JOB and again[\"status\"][\"state\"] == \"status_unavailable\"\n         and again[\"status\"][\"outcome\"] == \"unknown\" and again[\"status\"][\"status_authoritative\"] is False\n         and again[\"status\"][\"automatic_retry\"] is False, \"ORIGINAL_RECONCILIATION_NOT_RELAUNCH\")\n    need(fence[\"job_id\"] == OLD_JOB and fence[\"request_digest\"] == OLD_DIGEST\n         and fence[\"state\"] == \"retired_unobserved\" and fence[\"future_original_launch_fenced\"] is True\n         and fence[\"original_request_must_not_be_replayed\"] is True and fence[\"retirement_publication_confirmed\"] is True\n         and fence[\"historical_execution_outcome\"] == \"unknown\"\n         and fence[\"current_process_quiescence_verified\"] is False, \"EXACT_RECOVERY_FUTURE_FENCE\")\n    need(len(service) == 1 and service[0][\"name\"] == \"hepta-runtime-job-\"+OLD_JOB+\".service\"\n         and service[0][\"resolution\"] == \"not_found\" and service[0][\"resolution_complete\"] is True\n         and len(service[0][\"observations\"]) == 2\n         and {v[\"scope\"] for v in service[0][\"observations\"]} == {\"system\", \"user\"}\n         and all(v[\"observation_complete\"] is True and v[\"properties\"][\"LoadState\"] == \"not-found\"\n                 and v[\"properties\"][\"ActiveState\"] == \"inactive\" and v[\"properties\"][\"MainPID\"] == \"0\"\n                 for v in service[0][\"observations\"]), \"LIMITED_RECOVERY_UNIT_OBSERVATION\")\n    need(not os.path.lexists(TASK/\"recovery_epic11_01\"), \"UNKNOWN_RECOVERY_OUTPUT_PRESENT\")\n    R[\"recovery_attempt_supersession\"].update(history_verified=True, future_original_launch_fenced=True,\n        original_output_absent_before_network=True, original_observations=HISTORY_PINS,\n        observations_are_bounded_not_global_quiescence=True)\n    return bodies\n\n",
+      "after": "",
+      "applied_offset": 22254
+    },
+    {
+      "label": "full_parent_failure_set",
+      "before": "    if legacy:\n        need([v[\"written_bytes\"] for v in old[\"transfers\"] if not v[\"complete\"]] == rule[\"failed_transfer_bytes\"],",
+      "after": "    if key == \"subphase20_2\":\n        need(old[\"phase_index\"] == 20 and old[\"subphase_index\"] == 2\n             and old[\"subphase_count_for_original_phase\"] == 2\n             and old[\"requested_extent_ids\"] == rule[\"canonical_ids\"]\n             and old[\"successful_extent_ids\"] == rule[\"successful_ids\"]\n             and len(old[\"extents\"]) == 5 and len(old[\"parts\"]) == 40\n             and sum(v[\"complete\"] is True for v in old[\"parts\"]) == 39,\n             \"EXACT_FAILED_SUBPHASE_SUCCESSOR\")\n    if legacy:\n        need([v[\"written_bytes\"] for v in old[\"transfers\"] if not v[\"complete\"]] == rule[\"failed_transfer_bytes\"],",
+      "applied_offset": 16932
+    },
+    {
+      "label": "one_MiB_parent_records",
+      "before": "        need(len(rows) == (spec[\"bytes\"]+2097151)//2097152, \"ALL_OLD_PARENT_PARTS\")\n        for i, row in enumerate(rows):\n            first = spec[\"first\"]+i*2097152\n            size = min(2097152, spec[\"last\"]+1-first)\n            need(row[\"id\"] == spec[\"id\"]+\"_p\"+str(i) and row[\"part_index\"] == i",
+      "after": "        old_part_bytes = 1048576 if key == \"subphase20_2\" else 2097152\n        old_part_label = \"_q\" if key == \"subphase20_2\" else \"_p\"\n        need(len(rows) == (spec[\"bytes\"]+old_part_bytes-1)//old_part_bytes, \"ALL_OLD_PARENT_PARTS\")\n        for i, row in enumerate(rows):\n            first = spec[\"first\"]+i*old_part_bytes\n            size = min(old_part_bytes, spec[\"last\"]+1-first)\n            need(row[\"id\"] == spec[\"id\"]+old_part_label+str(i) and row[\"part_index\"] == i",
+      "applied_offset": 20197
+    },
+    {
+      "label": "retain_parent_unknown_history",
+      "before": "    if key in (\"phase11\", \"phase14\"):",
+      "after": "    if key in (\"phase11\", \"phase14\", \"subphase20_2\"):",
+      "applied_offset": 21297
+    },
+    {
+      "label": "copy_eight_original_unknown_history_bodies",
+      "before": "            \"future_original_launch_fenced\", \"original_request_replayed\", \"original_observations\")}\n    if key == \"recovery15\":",
+      "after": "            \"future_original_launch_fenced\", \"original_request_replayed\", \"original_observations\")}\n        if key == \"subphase20_2\":\n            need(old[\"original_job_id\"] == \"1a28bcea57c-774e-6ac3\"\n                 and old[\"original_request_digest\"] == \"151e3f8e180aa6ea366b3bb79ad7df24828843206ea7fc4bb248f50c9ef633a0\"\n                 and old[\"original_business_effects_reverted\"] is False\n                 and old[\"unknown_original_cost_not_counted_as_zero\"] is True\n                 and old[\"original_observations\"] == rule[\"unknown_history\"],\n                 \"EXACT_PARENT_UNKNOWN_HISTORY\")\n            for name, pin in rule[\"unknown_history\"].items():\n                suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"\n                take(name+suffix, pin)\n            unknown.update(original_business_effects_reverted=False,\n                unknown_original_cost_not_counted_as_zero=True,\n                history_originals_copied=True, history_is_bounded_not_global_quiescence=True)\n    if key == \"recovery15\":",
+      "applied_offset": 21860
+    },
+    {
+      "label": "distinct_binding_schema",
+      "before": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-recovery-binding.v1\"",
+      "after": "and b[\"schema\"] == \"hepta.fixed-inputs.mib-canonical-recovery-binding.v1\"",
+      "applied_offset": 24920
+    },
+    {
+      "label": "no_new_unknown_attempt_case",
+      "before": "        need(type(b[\"observations\"]) is dict and\n             set(b[\"observations\"]) == (set(HISTORY_PINS) if b[\"repair_id\"] == \"epic11_03\" else set()),\n             \"EXACT_HISTORY_CASE\")",
+      "after": "        need(type(b[\"observations\"]) is dict and b[\"observations\"] == {}, \"NO_NEW_UNKNOWN_ATTEMPT_OBSERVATIONS\")",
+      "applied_offset": 25126
+    },
+    {
+      "label": "known_failed_parent_not_unknown_relaunch",
+      "before": "        if b[\"repair_id\"] == \"epic11_03\":\n            R[\"recovery_attempt_supersession\"] = {\"attempt_id\": cfg[\"output\"], \"original_job_id\": OLD_JOB,\n                \"original_request_digest\": OLD_DIGEST, \"historical_execution_outcome\": \"unknown\", \"original_cost\": None,\n                \"current_process_quiescence_verified\": False, \"original_request_replayed\": False,\n                \"future_original_launch_fenced\": False, \"history_verified\": False,\n                \"original_output_absent_before_network\": None, \"original_output_absent_after_network\": None}\n            history = verify_unknown_recovery(b)\n            originals.extend((\"recovery_attempt_history/\"+k, v) for k, v in history.items())\n",
+      "after": "",
+      "applied_offset": 26755
+    },
+    {
+      "label": "no_unrelated_output_observation",
+      "before": "        if b[\"repair_id\"] == \"epic11_03\":\n            need(not os.path.lexists(TASK/\"recovery_epic11_01\"), \"UNKNOWN_RECOVERY_OUTPUT_APPEARED\")\n            R[\"recovery_attempt_supersession\"][\"original_output_absent_after_network\"] = True\n",
+      "after": "",
+      "applied_offset": 29260
+    },
+    {
+      "label": "explicit_subphase_provenance",
+      "before": "R.update(repair_id=b[\"repair_id\"], original_phase_index=cfg[\"phase_index\"], recovery_extent_ids=cfg[\"ids\"],",
+      "after": "R.update(repair_id=b[\"repair_id\"], original_phase_index=cfg[\"phase_index\"], original_subphase_index=2,\n            recovery_extent_ids=cfg[\"ids\"],",
+      "applied_offset": 26973
+    }
+  ],
+  "forward_reverse_exact": true,
+  "unchanged_functions": [
+    {
+      "name": "need",
+      "same": true
+    },
+    {
+      "name": "failure",
+      "same": true
+    },
+    {
+      "name": "encode",
+      "same": true
+    },
+    {
+      "name": "frozen_producer",
+      "same": true
+    },
+    {
+      "name": "expected_plan",
+      "same": true
+    },
+    {
+      "name": "transfer_part",
+      "same": true
+    },
+    {
+      "name": "assemble_extent",
+      "same": true
+    }
+  ]
+}

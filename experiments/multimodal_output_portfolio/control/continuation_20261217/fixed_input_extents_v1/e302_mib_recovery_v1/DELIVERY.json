@@ -1,0 +1,121 @@
+{
+  "schema": "hepta.fixed-inputs.e302-canonical-recovery-delivery.v1",
+  "prepared_only": true,
+  "source_executed": false,
+  "H_invoked": false,
+  "Git_refs_written": false,
+  "files": [
+    {
+      "path": "recover_e302_mib.py",
+      "git_blob": "fca4537ea6214f268c4fdffde77121d6cd301b2c",
+      "bytes": 30750,
+      "sha256": "125bb08f44ae74762932bba6e0507b4b0bc2eea59c03ef7cef93f9f455b10eb1"
+    },
+    {
+      "path": "SUBRANGE_PLAN.json",
+      "git_blob": "154dbb96c37d44d4babe676e9dbf2b800f42d52c",
+      "bytes": 4287,
+      "sha256": "60ea09e05a91d40c369436b36da353fe6c4bf7e0a385011ba654afae92165d61"
+    },
+    {
+      "path": "BINDING.json",
+      "git_blob": "be85b3b84efe733fc46a2ba3747b2fcaed67e35f",
+      "bytes": 5597,
+      "sha256": "54e58d78addcf56c83508d995283895cb582e81085f74bce2d6ec26d7c4347aa"
+    },
+    {
+      "path": "PROCESS.json",
+      "git_blob": "c4e0c2c31deb0573f47c027adb71233b5a34fd3a",
+      "bytes": 7029,
+      "sha256": "f566f36cde99837a2b99dbe5b3b23e45a087f104b73dc719aad79ae265c63892"
+    },
+    {
+      "path": "CREATE.json",
+      "git_blob": "c2fea4d9b09ffed4887fad6a14a605eb13203d63",
+      "bytes": 41175,
+      "sha256": "f0472f39d7d178b66e0df0e473997dbea34645d467c2f6905eae65d49a534813"
+    },
+    {
+      "path": "EXACT_DELTA.json",
+      "git_blob": "eba8c7ea16c43df21461060903582de84475296f",
+      "bytes": 44286,
+      "sha256": "e6c7f320a6efc2517dd2d4fa9d321bb2df31157ed7ec2f3af36aa970eefd082e"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "git_blob": "932c21b161d5260f6e065d4a0ab255959ed27504",
+      "bytes": 4566,
+      "sha256": "754c51848cb4d3a643c6d96e2709aa63b54c8f439d99bd6aaf78aa7e3f772fc7"
+    },
+    {
+      "path": "STATIC_CHECKS.json",
+      "git_blob": "3441e56cc0155bf920b6f80c1409f10200ca66df",
+      "bytes": 1178,
+      "sha256": "83e25f2619dd4a712ed8b93f2f22ef48cf53d06a468d91fe6f1b675b29d3c8a2"
+    }
+  ],
+  "parent_receipt": {
+    "bytes": 126495,
+    "sha256": "4476563b30e2db80fcaaddfd4d39395c1f71e50318c485a723042aa86aab63c8",
+    "git_blob": "f08cca4de37be21c9d7943efa92b2240b8e263f3"
+  },
+  "parent_status": {
+    "bytes": 732,
+    "sha256": "c78f859ae547ceaefaa6bcbc25b5f247b04d2019905927ff6cddc79cd4edc373",
+    "git_blob": "a25b895cfcc3486c2e920319864c2d6aaebbc279"
+  },
+  "parent_job": "1a28bdd9009-774e-6b9f",
+  "parent_state": "failed",
+  "parent_exit_code": 2,
+  "parent_complete_parts": 39,
+  "parent_total_parts": 40,
+  "parent_complete_canonical_ids": [
+    "e301",
+    "e303",
+    "e304",
+    "e305"
+  ],
+  "failed_part": {
+    "id": "e302_q2",
+    "expected_bytes": 1048576,
+    "reported_written_bytes": 736987,
+    "error": "BODY_INCOMPLETE",
+    "reported_prefix_sha256": "5cd2ff7f03d60c9655b62c25257de7be2ef1e9e62ddb22919fd2ccefd7d0a79a"
+  },
+  "old_unknown_original_cost": null,
+  "parent_reported_body_bytes": 40788489,
+  "new_work": {
+    "canonical": "e302",
+    "first": 176160768,
+    "last": 184549375,
+    "part_bytes": 1048576,
+    "parts": 8,
+    "body_bytes": 8388608,
+    "new_payload_storage_bytes": 16777216,
+    "old_payload_read_or_reused": false,
+    "output": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/recovery_epic20_subphase02_mib_01"
+  },
+  "additional_outer_seconds": 900,
+  "checkpoint_seconds": 840,
+  "memory_bytes": 1073741824,
+  "max_concurrent_http": 2,
+  "socket_seconds": 20,
+  "source_cap": 65536,
+  "stdin_cap": 65536,
+  "receipt_cap": 262144,
+  "selected_parent_record_bodies_independently_received_by_author": false,
+  "full_parent_receipt_and_status_read": true,
+  "source_reads_and_verifies_all_selected_parent_records_before_GET": true,
+  "unknown_history_originals_copied_before_GET": 8,
+  "peer": {
+    "status": "PASS_STATIC_WITH_EXPLICIT_SCOPE",
+    "git_blob": "9b9c23f02875fabd700e4b45db422aa35403fd08",
+    "bytes": 4812,
+    "sha256": "00a4c91d613a05f3bcc01f75d314b13d53213f84e02250cb648d52a78f4ad304",
+    "checks_git": "548221c31555fc5e6e27a0114ebcef4656ff83f6"
+  },
+  "downstream_schema_acceptance": false,
+  "assembly_admitted": false,
+  "P_E_admitted": false,
+  "previous_pending_delivery": "fe321e074644c06a5ea37d6c26f035cfa56b1a65"
+}
