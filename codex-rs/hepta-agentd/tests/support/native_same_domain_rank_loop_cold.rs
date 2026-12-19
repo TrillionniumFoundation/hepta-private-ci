@@ -3,22 +3,30 @@
 //! No signing key or opaque token crosses this boundary. The original normal
 //! Agentd owners reopen only after retirement; Ledger/CAS/Artifacts stay read-only.
 use std::fs::File;
-use std::path::{Path, PathBuf};
+use std::path::Path;
+use std::path::PathBuf;
 use std::process::Command;
 use std::sync::Arc;
 
 use codex_hepta_contracts::AgentId;
 use codex_hepta_intelligence_eval::*;
 use codex_hepta_learning_ledger::*;
-use codex_hepta_types::{AuthorityPosture, Digest32};
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
-use serde_json::{Value, json};
+use serde_json::Value;
+use serde_json::json;
 
+use super::TestResult;
+use super::evaluation;
+use super::evaluation_owners;
+use super::registry;
+use super::reopen;
+use super::wire;
 use super::wire::Wire;
-use super::{TestResult, evaluation, evaluation_owners, registry, reopen, wire};
-use codex_hepta_agentd::{
-    CognitiveContextItem, CognitiveRankEvaluationContextV1, cognitive_rank_context_digest_v1,
-};
+use codex_hepta_agentd::CognitiveContextItem;
+use codex_hepta_agentd::CognitiveRankEvaluationContextV1;
+use codex_hepta_agentd::cognitive_rank_context_digest_v1;
 
 pub(super) const CHILD: &str = "same_domain_candidate_loop::cold_child_reopens_admitted_host_and_revalidates_original_selection";
 

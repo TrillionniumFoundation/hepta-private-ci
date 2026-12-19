@@ -2,23 +2,33 @@
 //! No policy probability is supplied by this module to the evaluator.
 use std::path::Path;
 
-use codex_hepta_bellman_operator::{
-    TabularOperatorArtifactV1, TerminalCellProfileV1, TerminalSupportedCellProfileV1,
-    fit_terminal_cell_from_owner_v1, freeze_supported_terminal_cells_from_owner_v1,
-    freeze_terminal_cell_from_owner_v1,
-};
+use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
+use codex_hepta_bellman_operator::TerminalCellProfileV1;
+use codex_hepta_bellman_operator::TerminalSupportedCellProfileV1;
+use codex_hepta_bellman_operator::fit_terminal_cell_from_owner_v1;
+use codex_hepta_bellman_operator::freeze_supported_terminal_cells_from_owner_v1;
+use codex_hepta_bellman_operator::freeze_terminal_cell_from_owner_v1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_learning_ledger::*;
-use codex_hepta_types::{Digest32, FixedQ32, Generation, StableId};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
 use pretty_assertions::assert_eq;
 use serde_json::json;
 
+use super::TestResult;
+use super::evaluation;
+use super::evaluation_owners;
+use super::host;
+use super::registry;
+use super::wire;
 use super::wire::Wire;
-use super::{TestResult, evaluation, evaluation_owners, host, registry, wire};
-use codex_hepta_agentd::{
-    CognitiveContextItem, CognitiveRankEvaluationContextV1, cognitive_action_id,
-    cognitive_rank_context_digest_v1, cognitive_sensor_id,
-};
+use codex_hepta_agentd::CognitiveContextItem;
+use codex_hepta_agentd::CognitiveRankEvaluationContextV1;
+use codex_hepta_agentd::cognitive_action_id;
+use codex_hepta_agentd::cognitive_rank_context_digest_v1;
+use codex_hepta_agentd::cognitive_sensor_id;
 
 fn append_phase(
     writer: &mut LedgerWriter,

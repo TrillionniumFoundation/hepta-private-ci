@@ -1,22 +1,30 @@
 //! The original qualification registry writer, reused across the two candidates.
 //! New immutable files do not activate the next model in the running Fleet.
 use std::fs::File;
-use std::path::{Path, PathBuf};
+use std::path::Path;
+use std::path::PathBuf;
 use std::sync::Arc;
 
-use codex_hepta_bellman_operator::{
-    TabularOperatorArtifactV1, TabularPayloadPinV1, encode_tabular_payload_v1,
-};
+use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
+use codex_hepta_bellman_operator::TabularPayloadPinV1;
+use codex_hepta_bellman_operator::encode_tabular_payload_v1;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_intelligence_eval::VerifiedSelfEvolutionSelectionV1;
 use codex_hepta_learning_artifacts::*;
-use codex_hepta_types::{Digest32, Generation};
-use ed25519_dalek::{Signer, SigningKey};
-use serde_json::{Value, json};
+use codex_hepta_types::Digest32;
+use codex_hepta_types::Generation;
+use ed25519_dalek::Signer;
+use ed25519_dalek::SigningKey;
+use serde_json::Value;
+use serde_json::json;
 
+use super::TestResult;
+use super::evaluation;
+use super::evaluation_owners;
+use super::wire;
 use super::wire::Wire;
-use super::{TestResult, evaluation, evaluation_owners, wire};
-use codex_hepta_agentd::{CurrentCognitiveRegistry, PinnedCognitiveRanker};
+use codex_hepta_agentd::CurrentCognitiveRegistry;
+use codex_hepta_agentd::PinnedCognitiveRanker;
 
 #[derive(Clone)]
 pub(super) struct Published {

@@ -1,18 +1,26 @@
 //! Test-only, bounded untrusted claims. No opaque verified token is encoded.
 //! Every recovered claim is re-admitted by its original owner in the child.
-use std::fs::{File, OpenOptions};
-use std::io::{Read, Write};
+use std::fs::File;
+use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Write;
 use std::path::Path;
 
 use super::TestResult;
-use codex_hepta_bellman_operator::{
-    TabularOperatorArtifactV1, TabularOperatorCellV1, TabularPayloadPinV1,
-};
+use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
+use codex_hepta_bellman_operator::TabularOperatorCellV1;
+use codex_hepta_bellman_operator::TabularPayloadPinV1;
 use codex_hepta_intelligence_eval::*;
 use codex_hepta_learning_artifacts::*;
 use codex_hepta_learning_ledger::*;
-use codex_hepta_types::{AuthorityPosture, Digest32, FixedQ32, Generation, StableId};
-use serde_json::{Map, Value, json};
+use codex_hepta_types::AuthorityPosture;
+use codex_hepta_types::Digest32;
+use codex_hepta_types::FixedQ32;
+use codex_hepta_types::Generation;
+use codex_hepta_types::StableId;
+use serde_json::Map;
+use serde_json::Value;
+use serde_json::json;
 
 pub(super) const MAX_PACKET: usize = 8 * 1024 * 1024;
 pub(super) trait Wire: Sized {
@@ -509,7 +517,8 @@ record!(LaneCGenerationVectorV1 {
 pub(super) fn retrieval_context(
     value: &codex_hepta_memory::RetrievalExecutionContextV1,
 ) -> TestResult<Value> {
-    use codex_hepta_memory_retrieval::{EngramDynamicsPolicyV1, EngramPopulationV1};
+    use codex_hepta_memory_retrieval::EngramDynamicsPolicyV1;
+    use codex_hepta_memory_retrieval::EngramPopulationV1;
     value.validate()?;
     if value.retrieval_policy != codex_hepta_memory::sqlite_owner_retrieval_policy_v1()?
         || value.dynamics_policy != EngramDynamicsPolicyV1::product_default()?
@@ -546,9 +555,11 @@ pub(super) fn read_retrieval_context(
     value: &Value,
     expected: Digest32,
 ) -> TestResult<codex_hepta_memory::RetrievalExecutionContextV1> {
-    use codex_hepta_memory_retrieval::{
-        EngramDynamicsPolicyV1, EngramNodeV1, EngramPopulationV1, EngramSnapshotV1, EngramSupportV1,
-    };
+    use codex_hepta_memory_retrieval::EngramDynamicsPolicyV1;
+    use codex_hepta_memory_retrieval::EngramNodeV1;
+    use codex_hepta_memory_retrieval::EngramPopulationV1;
+    use codex_hepta_memory_retrieval::EngramSnapshotV1;
+    use codex_hepta_memory_retrieval::EngramSupportV1;
     let f = exact(
         value,
         &[
