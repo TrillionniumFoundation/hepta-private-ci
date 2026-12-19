@@ -1,0 +1,207 @@
+
+use std::collections::BTreeSet;
+use std::io::{self, BufRead, Write};
+#[derive(Debug)]
+#[repr(u64)]
+enum LedgerError {
+    InvalidAuthorityEpoch=1, OutcomeStateMismatch=2,
+    RetrievalCandidateLimitExceeded=3, ZeroSelectedPropensity=4,
+    ZeroDeliveryPropensity=5, RetrievalIndexOutOfRange=6,
+    RetrievalSelectionOutsideLegal=7, RetrievalDeliveryOutsideSelection=8,
+    RetrievalExposureStateMismatch=9, CreditConservation=10, Arithmetic=11,
+}
+#[derive(Clone,Copy)]
+struct FixedQ32(i64);
+impl FixedQ32 { fn raw(&self)->i64 {self.0} }
+struct ProbabilityQ32(u64);
+impl ProbabilityQ32 { fn raw(&self)->u64 {self.0} }
+enum AuthenticatedOutcomeTerminality {Pending,Censored,Terminal}
+struct AuthenticatedOutcomeRecordV2 {
+    observer_authority_epoch:u64, terminality:AuthenticatedOutcomeTerminality,
+    observed_at:Option<u64>,value:Option<FixedQ32>,finalized_at:Option<u64>,
+    censoring_reason:Option<()>,correction_predecessor:Option<()>,latest_observable_at:u64,
+}
+struct RetrievalAssignmentFact {
+    enumerated_candidate_digests:Vec<()>, legal_candidate_indices:Vec<u32>,
+    selected_candidate_indices:Vec<u32>, delivered_candidate_indices:Vec<u32>,
+    assignment_propensity:ProbabilityQ32,delivery_propensity:ProbabilityQ32,
+    context_exposed:bool,published_context_digest:Option<()>,
+}
+struct Allocation {credit:FixedQ32}
+struct CreditAllocationBatchRecordV2 {
+    allocations:Vec<Allocation>,conservation_residual:FixedQ32,terminal_outcome:FixedQ32,
+}
+struct OriginalLedger;
+const MAX_RETRIEVAL_CANDIDATES: usize = 512;
+const MAX_RETRIEVAL_SELECTED: usize = 16;
+impl OriginalLedger {
+fn validate_retrieval_assignment(
+        &self,
+        assignment: &RetrievalAssignmentFact,
+    ) -> Result<(), LedgerError> {
+        if assignment.enumerated_candidate_digests.len() > MAX_RETRIEVAL_CANDIDATES
+            || assignment.selected_candidate_indices.len() > MAX_RETRIEVAL_SELECTED
+            || assignment.delivered_candidate_indices.len() > MAX_RETRIEVAL_SELECTED
+        {
+            return Err(LedgerError::RetrievalCandidateLimitExceeded);
+        }
+        if assignment.assignment_propensity.raw() == 0 {
+            return Err(LedgerError::ZeroSelectedPropensity);
+        }
+        if assignment.delivery_propensity.raw() == 0 {
+            return Err(LedgerError::ZeroDeliveryPropensity);
+        }
+        let candidate_count = assignment.enumerated_candidate_digests.len();
+        for index in assignment
+            .legal_candidate_indices
+            .iter()
+            .chain(assignment.selected_candidate_indices.iter())
+            .chain(assignment.delivered_candidate_indices.iter())
+        {
+            if usize::try_from(*index).unwrap_or(usize::MAX) >= candidate_count {
+                return Err(LedgerError::RetrievalIndexOutOfRange);
+            }
+        }
+        let legal = assignment
+            .legal_candidate_indices
+            .iter()
+            .copied()
+            .collect::<BTreeSet<_>>();
+        if assignment
+            .selected_candidate_indices
+            .iter()
+            .any(|index| !legal.contains(index))
+        {
+            return Err(LedgerError::RetrievalSelectionOutsideLegal);
+        }
+        let selected = assignment
+            .selected_candidate_indices
+            .iter()
+            .copied()
+            .collect::<BTreeSet<_>>();
+        if assignment
+            .delivered_candidate_indices
+            .iter()
+            .any(|index| !selected.contains(index))
+        {
+            return Err(LedgerError::RetrievalDeliveryOutsideSelection);
+        }
+        if assignment.context_exposed == assignment.delivered_candidate_indices.is_empty()
+            || assignment.context_exposed != assignment.published_context_digest.is_some()
+        {
+            return Err(LedgerError::RetrievalExposureStateMismatch);
+        }
+        Ok(())
+    }
+}
+fn validate_authenticated_outcome_state(
+    outcome: &AuthenticatedOutcomeRecordV2,
+) -> Result<(), LedgerError> {
+    if outcome.observer_authority_epoch == 0 {
+        return Err(LedgerError::InvalidAuthorityEpoch);
+    }
+    match outcome.terminality {
+        AuthenticatedOutcomeTerminality::Pending => {
+            if outcome.observed_at.is_some()
+                || outcome.value.is_some()
+                || outcome.finalized_at.is_some()
+                || outcome.censoring_reason.is_some()
+                || outcome.correction_predecessor.is_some()
+            {
+                return Err(LedgerError::OutcomeStateMismatch);
+            }
+        }
+        AuthenticatedOutcomeTerminality::Censored => {
+            let Some(finalized_at) = outcome.finalized_at else {
+                return Err(LedgerError::OutcomeStateMismatch);
+            };
+            if outcome.observed_at.is_some()
+                || outcome.value.is_some()
+                || outcome.censoring_reason.is_none()
+                || finalized_at < outcome.latest_observable_at
+            {
+                return Err(LedgerError::OutcomeStateMismatch);
+            }
+        }
+        AuthenticatedOutcomeTerminality::Terminal => {
+            let (Some(observed_at), Some(_), Some(finalized_at)) =
+                (outcome.observed_at, outcome.value, outcome.finalized_at)
+            else {
+                return Err(LedgerError::OutcomeStateMismatch);
+            };
+            if outcome.censoring_reason.is_some()
+                || observed_at > outcome.latest_observable_at
+                || finalized_at < observed_at
+            {
+                return Err(LedgerError::OutcomeStateMismatch);
+            }
+        }
+    }
+    Ok(())
+}
+fn validate_credit_conservation(batch:&CreditAllocationBatchRecordV2)->Result<(),LedgerError> {
+        let allocated = batch
+            .allocations
+            .iter()
+            .try_fold(0_i128, |sum, allocation| {
+                sum.checked_add(i128::from(allocation.credit.raw()))
+                    .ok_or(LedgerError::Arithmetic)
+            })?;
+        let conserved = allocated
+            .checked_add(i128::from(batch.conservation_residual.raw()))
+            .ok_or(LedgerError::Arithmetic)?;
+        if conserved != i128::from(batch.terminal_outcome.raw()) {
+            return Err(LedgerError::CreditConservation);
+        }
+        Ok(())
+    }
+fn decode(words:&[u64])->Result<(),LedgerError> {
+    assert_eq!(words[0],1);
+    match words[1] {
+        0 => {
+            assert_eq!(words.len(),12);
+            let value=AuthenticatedOutcomeRecordV2 {
+                observer_authority_epoch:words[2],
+                terminality:match words[3] {0=>AuthenticatedOutcomeTerminality::Pending,1=>AuthenticatedOutcomeTerminality::Censored,2=>AuthenticatedOutcomeTerminality::Terminal,_=>panic!("terminality")},
+                observed_at:(words[4]==1).then_some(words[9]),
+                value:(words[5]==1).then_some(FixedQ32(0)),
+                finalized_at:(words[6]==1).then_some(words[10]),
+                censoring_reason:(words[7]==1).then_some(()),
+                correction_predecessor:(words[8]==1).then_some(()),
+                latest_observable_at:words[11],
+            };
+            validate_authenticated_outcome_state(&value)
+        },
+        1 => {
+            let legal=usize::try_from(words[3]).unwrap();
+            let selected=usize::try_from(words[4]).unwrap();
+            let delivered=usize::try_from(words[5]).unwrap();
+            assert_eq!(words.len(),10+legal+selected+delivered);
+            let indices=|start:usize,length:usize| words[start..start+length].iter().map(|v|u32::try_from(*v).unwrap()).collect();
+            OriginalLedger.validate_retrieval_assignment(&RetrievalAssignmentFact {
+                enumerated_candidate_digests:vec![();usize::try_from(words[2]).unwrap()],
+                legal_candidate_indices:indices(10,legal),
+                selected_candidate_indices:indices(10+legal,selected),
+                delivered_candidate_indices:indices(10+legal+selected,delivered),
+                assignment_propensity:ProbabilityQ32(words[6]),delivery_propensity:ProbabilityQ32(words[7]),
+                context_exposed:words[8]==1,published_context_digest:(words[9]==1).then_some(()),
+            })
+        },
+        2 => {
+            assert_eq!(words.len(),6+usize::try_from(words[2]).unwrap());
+            validate_credit_conservation(&CreditAllocationBatchRecordV2 {
+                allocations:words[6..].iter().map(|v|Allocation{credit:FixedQ32(*v as i64)}).collect(),
+                conservation_residual:FixedQ32(words[3] as i64),terminal_outcome:FixedQ32(words[4] as i64),
+            })
+        },
+        _=>panic!("operation"),
+    }
+}
+fn main() {
+    let stdin=io::stdin();let mut stdout=io::BufWriter::new(io::stdout().lock());
+    for row in stdin.lock().lines() {
+        let words:Vec<u64>=row.unwrap().split_whitespace().map(|v|v.parse().unwrap()).collect();
+        let status=match decode(&words) {Ok(())=>0,Err(error)=>error as u64};
+        writeln!(stdout,"{status}").unwrap();
+    }
+}

@@ -103,6 +103,25 @@ def run(args):
         'reference_cases': 0, 'native_calls': 0, 'malformed_cases': 0,
         'concurrent_calls': 0, 'failed': 0, 'skipped': 0}
     try:
+        root = Path(__file__).resolve().parents[2]
+        source = root / "hia/artifact_lifecycle.hepta"
+        if args.library_dir is not None:
+            from test_network_host_abi import native_inputs, recheck_inputs
+            directory = args.library_dir.resolve()
+            native_inputs(directory / "network_host.so", root / "hia/network_host.hepta",
+                          args.build_profile, report)
+            args.library = directory / "libcodex_hia_artifact_lifecycle.so"
+            args.symbol = "codex_hia_artifact_lifecycle"
+            component = json.loads((directory / "build.json").read_bytes())["modules"]["artifact_lifecycle"]
+            require(component["source_sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+                    and component["codex_link_abi"]["library_sha256"]
+                    == hashlib.sha256(args.library.read_bytes()).hexdigest(),
+                    "current Artifact source and linked library differ")
+            report["production_admission"] = True
+        else:
+            report["production_admission"] = False
+        source_before = {str(p): hashlib.sha256(p.read_bytes()).hexdigest()
+                         for p in (source, Path(__file__).resolve())}
         library = args.library.resolve()
         raw_library = library.read_bytes()
         report['library'] = {'path': str(library), 'bytes': len(raw_library), 'sha256': hashlib.sha256(raw_library).hexdigest()}
@@ -144,6 +163,11 @@ def run(args):
         (directory / 'reference-output.bin').write_bytes(oracle)
         (directory / 'native-output.bin').write_bytes(actual)
         (directory / 'case-index.json').write_text(json.dumps(rows, indent=2) + '\n')
+        require(all(hashlib.sha256(Path(p).read_bytes()).hexdigest() == digest
+                    for p, digest in source_before.items()), "Artifact source inputs changed")
+        if args.library_dir is not None:
+            require(recheck_inputs(report), "current native build inputs changed")
+        report["source_and_library"] = source_before
         report.update(passed=True, status_counts=statuses,
             complete_reference_output_sha256=hashlib.sha256(oracle).hexdigest(),
             complete_native_output_sha256=hashlib.sha256(actual).hexdigest(),
@@ -158,7 +182,10 @@ def run(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--library', type=Path, required=True)
+    libraries = parser.add_mutually_exclusive_group(required=True)
+    libraries.add_argument('--library', type=Path)
+    libraries.add_argument('--library-dir', type=Path)
+    parser.add_argument('--build-profile', default='current-locked')
     parser.add_argument('--symbol', default='codex_hia_artifact_lifecycle')
     parser.add_argument('--report', type=Path, required=True)
     raise SystemExit(run(parser.parse_args()))
