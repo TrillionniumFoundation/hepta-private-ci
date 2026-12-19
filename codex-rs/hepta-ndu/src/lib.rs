@@ -9,6 +9,7 @@
 
 #![forbid(unsafe_code)]
 
+mod affine_coefficients;
 mod coefficient_profile;
 mod conditional_moments;
 mod covariance;
@@ -35,6 +36,9 @@ mod sngr_affine_shadow;
 mod sngr_graph_shadow;
 mod z_conversion;
 
+pub use affine_coefficients::AffineCoefficientErrorV1;
+pub use affine_coefficients::ConstantAffineCoefficientsV1;
+pub use affine_coefficients::bound_constant_affine_coefficients_v1;
 pub use coefficient_profile::AdmittedNduCoefficientProfileV1;
 pub use coefficient_profile::NduCoefficientProfileError;
 pub use coefficient_profile::NduCoefficientProfileV1;

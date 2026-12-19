@@ -1,5 +1,6 @@
 //! Real F32/Q24 layout arithmetic with declared fixture labels, no owner claims.
 use std::sync::Arc;
+use pretty_assertions::assert_eq;
 use crate::*;
 use super::*;
 

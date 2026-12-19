@@ -277,3 +277,6 @@ fn binding_generation_cell_and_width_fences_fail_closed() {
         Err(CellHeadError::FeatureWidthMismatch)
     );
 }
+
+#[path = "cell_head_historical_tests.rs"]
+mod historical;
