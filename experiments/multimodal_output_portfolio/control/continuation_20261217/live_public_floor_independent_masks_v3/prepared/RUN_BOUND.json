@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.live-public-floor-plan.v3",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-live-public-floor-independent-masks-20261218-v3",
+  "science_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources",
+  "prior_run_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/run_01",
+  "prior_manifest": {
+    "bytes": 73171,
+    "sha256": "6c97e35aa1a45a60d07989235391c9d995475adb1b3164cbd6812609997c5d22"
+  },
+  "initial_files": {
+    "calculation/checkpoints/initial.f32le": {
+      "bytes": 3308492,
+      "sha256": "d82b85c59d506f2f0005e37623a6cafdbea65ffe3b343338f58f3d9465c9a348"
+    },
+    "calculation/checkpoints/initial.layout.json": {
+      "bytes": 1234,
+      "sha256": "db51311136f4c029c82bb3c166a629df1bd705c5125f97880af72706eaccaf35"
+    }
+  },
+  "python": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "resolved_file": {
+      "bytes": 8014048,
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    }
+  },
+  "runtime_lock": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v3/evidence/runtime_lock.json",
+    "identity": {
+      "bytes": 2971,
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+    }
+  },
+  "bank_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v11/bank_01",
+  "bank_manifest": {
+    "bytes": 61803,
+    "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c"
+  },
+  "sources": {
+    "export_live_public_forest.py": {
+      "bytes": 14531,
+      "sha256": "bad5b18d4afe3c6a63a33dd19f1ab6cfd3830d5d324e2b373c5b555f287367e9",
+      "git_blob": "59cc55aba378042c3fce01d96bf3c405faee2f49"
+    },
+    "export_live_public_forest_tests.py": {
+      "bytes": 6311,
+      "sha256": "39c130a6b739927109a90543f555bde39673882e47818228556ee2b91d1d9ea0",
+      "git_blob": "bee26440de8e700c2bacb6e3923f3974cea115f5"
+    },
+    "public_history_floor.py": {
+      "bytes": 17285,
+      "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+      "git_blob": "35475f747f53b325c85425244e430ba74952095a"
+    },
+    "independent_mask_tree.py": {
+      "bytes": 19951,
+      "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+      "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2"
+    }
+  },
+  "query": {
+    "video_id": "P06_02",
+    "split": "train",
+    "input_available": [
+      true,
+      true,
+      true,
+      true
+    ],
+    "requested": [
+      true,
+      false,
+      false,
+      false
+    ],
+    "horizon": 2,
+    "floor": [
+      [
+        "1",
+        "4"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ],
+      [
+        "0",
+        "1"
+      ]
+    ]
+  },
+  "resources": {
+    "outer_seconds": 60,
+    "cooperative_seconds": 50,
+    "signal_seconds": 55,
+    "cpu_soft_seconds": 50,
+    "cpu_hard_seconds": 51,
+    "memory_bytes": 1073741824,
+    "cpus": 1,
+    "nice": 15,
+    "output_bytes": 4194304,
+    "output_files": 8,
+    "floor_input_bytes": 4194304,
+    "floor_policies": 4096,
+    "floor_work": 2000000,
+    "floor_seconds": 45,
+    "explicit_input_unique_bytes": 16777216
+  },
+  "semantics": "Independent input_available and requested_output: initialize from the actual bank's four available modalities; legal actions/policy/advance use the fixed text-only request. Not the old coupled-mask support or a complete multimodal training result.",
+  "actual": {
+    "executed": false,
+    "job_id": null,
+    "elapsed_seconds": null,
+    "peak_rss_bytes": null,
+    "live_tree_sha256": null,
+    "floor_result": null
+  },
+  "trust_boundary": "Existing bank, checkpoint and runtime provenance are external ROOT facts; these pins only check exact current bytes."
+}

@@ -1,0 +1,534 @@
+{
+  "schema": "hepta.live-public-floor-v3-exact-delta.v1",
+  "source": {
+    "before": {
+      "bytes": 18713,
+      "sha256": "d7e35d632e7aa4c5c29cd09d42203229ca7f76f1663988efe0fd6bf0063aadd9",
+      "git_blob": "e2d61bf994ad3bc1c7f8fe76e1c35b3d3335d675"
+    },
+    "after": {
+      "bytes": 18981,
+      "sha256": "f8c6936c0b32b80eed0697602ee8b7d94d7c5f90f722f1c95579a55cf862f1fa",
+      "git_blob": "fad9010a8f11fae74cd6703eaed5a9e4861cfe3f"
+    },
+    "unique_replacements": [
+      {
+        "reason": "Fresh execution report schema",
+        "before": "\"hepta.live-public-floor-experiment.v2\"",
+        "after": "\"hepta.live-public-floor-experiment.v3\""
+      },
+      {
+        "reason": "Fresh plan schema",
+        "before": "\"hepta.live-public-floor-plan.v2\"",
+        "after": "\"hepta.live-public-floor-plan.v3\""
+      },
+      {
+        "reason": "Remove only trailing comma which made the facts dictionary a singleton tuple",
+        "before": "                        \"oracle_information\": \"complete bytes; NN uses 15 feedback means plus validity\"}},\n",
+        "after": "                        \"oracle_information\": \"complete bytes; NN uses 15 feedback means plus validity\"}}\n"
+      },
+      {
+        "reason": "Explicit non-scientific regression guard before any string-key access",
+        "before": "        binding = {\"kind\": \"fixed_generator_trace\", \"query_sha256\": sha(canonical(plan[\"query\"]))}\n",
+        "after": "        need(type(binding_facts) is dict and set(binding_facts) == {\"generator\", \"objective\", \"history\"}\n             and all(type(value) is dict for value in binding_facts.values()),\n             \"binding facts must be a complete dictionary, never a singleton tuple\")\n        binding = {\"kind\": \"fixed_generator_trace\", \"query_sha256\": sha(canonical(plan[\"query\"]))}\n"
+      },
+      {
+        "reason": "Fresh original manifest schema",
+        "before": "\"hepta.live-public-floor-originals.v2\"",
+        "after": "\"hepta.live-public-floor-originals.v3\""
+      }
+    ],
+    "replay_forward_exact": true,
+    "replay_reverse_exact": true
+  },
+  "unchanged_sources": [
+    {
+      "store_reference_for_review": "floor_export_v2_core",
+      "bytes": 14531,
+      "sha256": "bad5b18d4afe3c6a63a33dd19f1ab6cfd3830d5d324e2b373c5b555f287367e9",
+      "git_blob": "59cc55aba378042c3fce01d96bf3c405faee2f49"
+    },
+    {
+      "store_reference_for_review": "floor_export_v2_tests",
+      "bytes": 6311,
+      "sha256": "39c130a6b739927109a90543f555bde39673882e47818228556ee2b91d1d9ea0",
+      "git_blob": "bee26440de8e700c2bacb6e3923f3974cea115f5"
+    },
+    {
+      "store_reference_for_review": "independent_mask_tree_source",
+      "bytes": 19951,
+      "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+      "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2"
+    },
+    {
+      "store_reference_for_review": "floor_export_floor",
+      "bytes": 17285,
+      "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+      "git_blob": "35475f747f53b325c85425244e430ba74952095a"
+    },
+    {
+      "store_reference_for_review": "floor_export_model",
+      "bytes": 25092,
+      "sha256": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+      "git_blob": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+    },
+    {
+      "store_reference_for_review": "floor_export_codec",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+    },
+    {
+      "store_reference_for_review": "floor_export_tree",
+      "bytes": 18204,
+      "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+      "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793"
+    },
+    {
+      "store_reference_for_review": "floor_export_worker",
+      "bytes": 29541,
+      "sha256": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+      "git_blob": "c6eb7f94f5284e50afbe6b667897b784248da82c"
+    }
+  ],
+  "metadata": {
+    "plan_before": {
+      "bytes": 3918,
+      "sha256": "ae114e8d0acaa99523a2f2bc8af64cc24d5d53949deaf1f18fa7b2d87cf1709b",
+      "git_blob": "ff57e4b12fdde886637ed547753cf6a5a49fcba8"
+    },
+    "plan_after": {
+      "bytes": 3918,
+      "sha256": "6faa51f5605ea2bc35d0919a5cd718414ad3e967b01f6fe4992ab52a17a29ee3",
+      "git_blob": "187c35b39cb715a5b6c77ab6cec400f6062e6b7c"
+    },
+    "plan_exact_updates": [
+      {
+        "pointer": "/schema",
+        "before": "hepta.live-public-floor-plan.v2",
+        "after": "hepta.live-public-floor-plan.v3"
+      },
+      {
+        "pointer": "/task_root",
+        "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-live-public-floor-independent-masks-20261218-v2",
+        "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-live-public-floor-independent-masks-20261218-v3"
+      }
+    ],
+    "process_before": {
+      "bytes": 888,
+      "sha256": "ef4135f1f953401ff66f7eba4ca6155b65877035dae2cab5b061f6822c5648b9",
+      "git_blob": "7e03d2f76908f23185623b7de4a503134c9b715f"
+    },
+    "process_after": {
+      "bytes": 888,
+      "sha256": "c50f32249ec74f68fbad2d11f25ec2fe336602d00433e398b7de3d29028798fb",
+      "git_blob": "319b8977a25a5321d79ee4e82f3442d8dab98f7a"
+    },
+    "process_scope": "2 fixed argv hashes, 2 source/plan paths, cwd and idempotency key only; all resources unchanged",
+    "closure_before": {
+      "bytes": 3567,
+      "sha256": "188c3e441da033c2b9e9cb8e512efaf049afd316dcb152c5b858302066fe59a6",
+      "git_blob": "66350c71d59e62553f4e1dad40bc365bea16bdc4"
+    },
+    "closure_after": {
+      "bytes": 3763,
+      "sha256": "2b8a4dde34f8c5873b554c18a3ebe373ccbe94b0b329932134c39d05deffab46",
+      "git_blob": "5e50de8cc0b5863c0f32bcb670212567f548b18f"
+    },
+    "closure_scope": "version, runner identity/line count and byte sum, previous-failed-runner identity only",
+    "capacity_before": {
+      "bytes": 1237,
+      "sha256": "2d8ea8ad25f87396022bbae6014e4a8508377a43e9decfc63c93f2a340f50b1b",
+      "git_blob": "7e27f38b1e82b445d9d3b90bf2d577b77721e833"
+    },
+    "capacity_after": {
+      "bytes": 1237,
+      "sha256": "8931358ee99d33d8a42fdfd0cd78b8ea841e4376d5cd23c9ea9f8720449f816c",
+      "git_blob": "f46738f54dcfa5faead94c72ca892216e9497e7d"
+    },
+    "capacity_scope": "version and runner-related byte sums +268 only"
+  },
+  "tuple_text_scan": [
+    {
+      "name": "legacy_v1_runner",
+      "identity": {
+        "bytes": 17682,
+        "sha256": "9fe550c3abbf58c304c85ff974cbb9ac0ebf772ce13640f1bfc0c299720b4c2d",
+        "git_blob": "a3780c32402d489ab505a8d38f8395469967c7e8"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "INPUTS",
+          "start_line": 22,
+          "end_line": 22,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "result",
+          "start_line": 48,
+          "end_line": 48,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "row",
+          "start_line": 76,
+          "end_line": 76,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "rows",
+          "start_line": 122,
+          "end_line": 122,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "new",
+          "start_line": 219,
+          "end_line": 219,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "binding_facts",
+          "start_line": 244,
+          "end_line": 252,
+          "tail": ",",
+          "ends_with_comma": true,
+          "classification": "erroneous singleton tuple in preserved old runner"
+        },
+        {
+          "name": "binding",
+          "start_line": 253,
+          "end_line": 253,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "actual_shape",
+          "start_line": 290,
+          "end_line": 292,
+          "tail": ",",
+          "ends_with_comma": true,
+          "classification": "keyword argument inside result.update, intentionally followed by another argument"
+        }
+      ]
+    },
+    {
+      "name": "failed_v2_runner",
+      "identity": {
+        "bytes": 18713,
+        "sha256": "d7e35d632e7aa4c5c29cd09d42203229ca7f76f1663988efe0fd6bf0063aadd9",
+        "git_blob": "e2d61bf994ad3bc1c7f8fe76e1c35b3d3335d675"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "INPUTS",
+          "start_line": 22,
+          "end_line": 22,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "result",
+          "start_line": 49,
+          "end_line": 49,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "row",
+          "start_line": 77,
+          "end_line": 77,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "rows",
+          "start_line": 123,
+          "end_line": 123,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "new",
+          "start_line": 223,
+          "end_line": 223,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "binding_facts",
+          "start_line": 255,
+          "end_line": 264,
+          "tail": ",",
+          "ends_with_comma": true,
+          "classification": "erroneous singleton tuple in preserved old runner"
+        },
+        {
+          "name": "binding",
+          "start_line": 265,
+          "end_line": 265,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "actual_shape",
+          "start_line": 305,
+          "end_line": 307,
+          "tail": ",",
+          "ends_with_comma": true,
+          "classification": "keyword argument inside result.update, intentionally followed by another argument"
+        }
+      ]
+    },
+    {
+      "name": "corrected_v3_runner",
+      "identity": {
+        "bytes": 18981,
+        "sha256": "f8c6936c0b32b80eed0697602ee8b7d94d7c5f90f722f1c95579a55cf862f1fa",
+        "git_blob": "fad9010a8f11fae74cd6703eaed5a9e4861cfe3f"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "INPUTS",
+          "start_line": 22,
+          "end_line": 22,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "result",
+          "start_line": 49,
+          "end_line": 49,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "row",
+          "start_line": 77,
+          "end_line": 77,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "rows",
+          "start_line": 123,
+          "end_line": 123,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "new",
+          "start_line": 223,
+          "end_line": 223,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "binding_facts",
+          "start_line": 255,
+          "end_line": 264,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "binding",
+          "start_line": 268,
+          "end_line": 268,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "actual_shape",
+          "start_line": 308,
+          "end_line": 310,
+          "tail": ",",
+          "ends_with_comma": true,
+          "classification": "keyword argument inside result.update, intentionally followed by another argument"
+        }
+      ]
+    },
+    {
+      "name": "unchanged_exporter",
+      "identity": {
+        "bytes": 14531,
+        "sha256": "bad5b18d4afe3c6a63a33dd19f1ab6cfd3830d5d324e2b373c5b555f287367e9",
+        "git_blob": "59cc55aba378042c3fce01d96bf3c405faee2f49"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "forest",
+          "start_line": 248,
+          "end_line": 251,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "witness",
+          "start_line": 254,
+          "end_line": 267,
+          "tail": "",
+          "ends_with_comma": false
+        }
+      ]
+    },
+    {
+      "name": "unchanged_structural_fixtures",
+      "identity": {
+        "bytes": 6311,
+        "sha256": "39c130a6b739927109a90543f555bde39673882e47818228556ee2b91d1d9ea0",
+        "git_blob": "bee26440de8e700c2bacb6e3923f3974cea115f5"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "binding",
+          "start_line": 73,
+          "end_line": 74,
+          "tail": "",
+          "ends_with_comma": false
+        }
+      ]
+    },
+    {
+      "name": "independent_mask_tree",
+      "identity": {
+        "bytes": 19951,
+        "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+        "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "result",
+          "start_line": 152,
+          "end_line": 154,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "record",
+          "start_line": 201,
+          "end_line": 213,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "work",
+          "start_line": 250,
+          "end_line": 250,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "roots",
+          "start_line": 273,
+          "end_line": 273,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "groups",
+          "start_line": 284,
+          "end_line": 284,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "result",
+          "start_line": 374,
+          "end_line": 384,
+          "tail": "",
+          "ends_with_comma": false
+        }
+      ]
+    },
+    {
+      "name": "independent_mask_fixtures",
+      "identity": {
+        "bytes": 6702,
+        "sha256": "571269603e916433b8bc803dc71bc70109948792cff7c380d0bcb605e8b26bf6",
+        "git_blob": "be27b009e295701a2de08c59b3c66a54096434a8"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "shared",
+          "start_line": 96,
+          "end_line": 96,
+          "tail": "",
+          "ends_with_comma": false
+        }
+      ]
+    },
+    {
+      "name": "independent_mask_runner",
+      "identity": {
+        "bytes": 14178,
+        "sha256": "5b9fefc67aedaacaf7a8c113d78ba8339102c3edd98d53e93ef9ae1d870c215b",
+        "git_blob": "b39263a2f118491ca3432e936eea64d992b4df60"
+      },
+      "method": "literal dictionary-assignment opener and balanced text delimitation; not AST/grammar execution; keyword arguments classified separately",
+      "bindings": [
+        {
+          "name": "INPUTS",
+          "start_line": 19,
+          "end_line": 19,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "value",
+          "start_line": 41,
+          "end_line": 41,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "row",
+          "start_line": 69,
+          "end_line": 69,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "rows",
+          "start_line": 114,
+          "end_line": 114,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "report",
+          "start_line": 159,
+          "end_line": 161,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "definitions",
+          "start_line": 184,
+          "end_line": 184,
+          "tail": "",
+          "ends_with_comma": false
+        },
+        {
+          "name": "loaded",
+          "start_line": 191,
+          "end_line": 191,
+          "tail": "",
+          "ends_with_comma": false
+        }
+      ]
+    }
+  ],
+  "not_ast_or_execution": true
+}
