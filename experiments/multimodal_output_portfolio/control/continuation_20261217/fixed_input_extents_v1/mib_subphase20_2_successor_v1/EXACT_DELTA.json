@@ -1,0 +1,70 @@
+{
+  "schema": "hepta.fixed-inputs.subphase20-2-successor-exact-delta.v1",
+  "before": {
+    "git_blob": "b6a3d12f5ab4b08c7f5980ae82b023eee6f7a8c1",
+    "bytes": 22424,
+    "sha256": "663a81c365ff24c030e9d46a9d026f6d306873af7c632d8278324b7fb43962f8"
+  },
+  "after": {
+    "bytes": 28745,
+    "sha256": "0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5",
+    "lines": 442,
+    "git_blob": "f0798063fa0a6439dbc2180097223ae6e1873f9e"
+  },
+  "replacements": [
+    {
+      "before": "\"\"\"One fixed phase19/20 subphase, <=8 canonical extents and <=1 MiB HTTP bodies.\"\"\"",
+      "after": "\"\"\"One explicit successor of unknown phase20/subphase2; fixed 40 GETs and preserved unknown history.\"\"\""
+    },
+    {
+      "before": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-subphase-20261218-v1.py\"",
+      "after": "SOURCE = TASK.parent / \"ndu-fixed-input-mib-subphase20-2-successor-20261218-v1.py\""
+    },
+    {
+      "before": "CREATED = False\nN, C = {}, {}",
+      "after": "OLD_JOB = \"1a28bcea57c-774e-6ac3\"\nOLD_DIGEST = \"151e3f8e180aa6ea366b3bb79ad7df24828843206ea7fc4bb248f50c9ef633a0\"\nOLD_OUTPUT = TASK/\"fragmented_phase_20_subphase_02_mib_v1\"\nHISTORY_PINS = {\"original_start\":{\"bytes\":1498,\"sha256\":\"051f2cd34fe30c8195c3cbdbc58b5debb665b2b77e96e1c8ccd205c1f14e933b\",\"git_blob\":\"c9137fb684e59899e08375070f6ecbfb52da3093\"},\"original_reconciliation\":{\"bytes\":1474,\"sha256\":\"83e44cf9fee6e0aee83aac134c0bf9a8abf527eed9ed7928e0b694f6d098317e\",\"git_blob\":\"f4de320ab5952f0031c8caeb23370415a59f86e8\"},\"retirement\":{\"bytes\":1157,\"sha256\":\"3a2c81add849502f086558a19c049739b4e0149ad537f302fbfe95db7eabe70e\",\"git_blob\":\"75c9e9587c042e10e1f3ef7b71723224de428784\"},\"service_status\":{\"bytes\":1524,\"sha256\":\"f35851978c0aaa338a9e699d844c74c3591921dd69e6f66cd8c8737d31d9c43d\",\"git_blob\":\"778fb2e94c599176f95b958b4b4428d17966f875\"},\"old_output_observation\":{\"bytes\":155,\"sha256\":\"d5541ef03f2ee4c74b8a223479f1a10b7be02bd44e13697afb1b31f052495dde\",\"git_blob\":\"dca77230e75c24e7b411d76b2c4adeb366ab47a6\"},\"old_job_directory_observation\":{\"bytes\":267,\"sha256\":\"5ed3c386ca54f056d3f8d78121783ac254dae011e3345f31698edef00d9ce403\",\"git_blob\":\"d3cfe7dc89331a4f5406c21d2dc75a10e9679b03\"},\"original_process\":{\"bytes\":1024,\"sha256\":\"3a30b6fc7ce1dfb96b00482bcabdd19b68ddb54911c6c56dd856a1079463265b\",\"git_blob\":\"94a91a4a93d7554b0e5c4091b86c4f20c514030f\"},\"original_binding\":{\"bytes\":285,\"sha256\":\"357eef3ec76b086266769804e87842ab92949bdef9b261e9933c8decb1292ce3\",\"git_blob\":\"182fd9db4618288915fb82a45ab10b2e8771bc4b\"}}\nCREATED = False\nN, C = {}, {}"
+    },
+    {
+      "before": "R = {\"schema\": \"hepta.fixed-inputs.mib-subphase.v1\", \"complete\": False,",
+      "after": "R = {\"schema\": \"hepta.fixed-inputs.mib-subphase-successor.v1\", \"complete\": False,\n     \"superseding_attempt_id\": \"fragmented_phase_20_subphase_02_mib_v1_successor_01\",\n     \"original_job_id\": OLD_JOB, \"original_request_digest\": OLD_DIGEST,\n     \"original_historical_execution_outcome\": \"unknown\", \"original_cost\": None,\n     \"unknown_original_cost_not_counted_as_zero\": True, \"current_process_quiescence_verified\": False,\n     \"original_request_replayed\": False, \"future_original_launch_fenced\": True,\n     \"original_business_effects_reverted\": False,"
+    },
+    {
+      "before": "def main():\n",
+      "after": "def verify_unknown_history(b):\n    need(set(b[\"observations\"]) == set(HISTORY_PINS), \"EXACT_ORIGINAL_OBSERVATION_SET\")\n    bodies = {}\n    for name, pin in HISTORY_PINS.items():\n        body = b[\"observations\"][name]\n        need(type(body) is str and C[\"identity\"](body.encode()) == pin, \"ORIGINAL_OBSERVATION_IDENTITY\")\n        suffix = \".original.txt\" if name in (\"old_output_observation\", \"old_job_directory_observation\") else \".original.json\"\n        bodies[name+suffix] = body.encode()\n    original = json.loads(b[\"observations\"][\"original_process\"])\n    original_binding = json.loads(b[\"observations\"][\"original_binding\"])\n    old = json.loads(b[\"observations\"][\"original_start\"])[\"job\"]\n    reconciled = json.loads(b[\"observations\"][\"original_reconciliation\"])\n    fence = json.loads(b[\"observations\"][\"retirement\"])\n    service = json.loads(b[\"observations\"][\"service_status\"])[\"services\"]\n    need(original_binding == {\"schema\":\"hepta.fixed-inputs.mib-subphase-binding.v1\",\"phase_index\":20,\n         \"subphase_index\":2,\"plan_sha256\":PLAN_SHA,\"prefix_receipt_sha256\":PREFIX_SHA}\n         and original[\"stdin\"] == b[\"observations\"][\"original_binding\"]\n         and original[\"host\"] == \"desktop\" and original[\"executable\"] == sys.executable\n         and original[\"cwd\"] == str(TASK.parent) and original[\"timeout_seconds\"] == 900\n         and original[\"memory_max_bytes\"] == 1073741824 and original[\"cpu_quota_percent\"] == 100\n         and original[\"nice\"] == 5 and original[\"env\"] == {\"PYTHONUNBUFFERED\":\"1\",\"PYTHONDONTWRITEBYTECODE\":\"1\"}\n         and original[\"args\"] == [\"-I\",\"-S\",\"-B\",\"-u\",\n             str(TASK.parent/\"ndu-fixed-input-mib-subphase-20261218-v1.py\"),\n             \"663a81c365ff24c030e9d46a9d026f6d306873af7c632d8278324b7fb43962f8\",\n             HISTORY_PINS[\"original_binding\"][\"sha256\"]], \"EXACT_FROZEN_ORIGINAL_PROCESS\")\n    need(old[\"id\"] == OLD_JOB and old[\"request_digest\"] == OLD_DIGEST and old[\"launch_state\"] == \"launch_unknown\"\n         and old[\"args\"] == original[\"args\"] and old[\"executable\"] == original[\"executable\"]\n         and old[\"idempotency_key\"] == original[\"idempotency_key\"], \"EXACT_UNKNOWN_ORIGINAL_LAUNCH\")\n    need(reconciled[\"audit_recorded\"] is True and reconciled[\"reused\"] is True\n         and reconciled[\"retried_launch\"] is False and reconciled[\"launch\"] is None\n         and reconciled[\"job\"] == old and reconciled[\"status\"][\"job_id\"] == OLD_JOB\n         and reconciled[\"status\"][\"state\"] == \"status_unavailable\"\n         and reconciled[\"status\"][\"status_authoritative\"] is False, \"ORIGINAL_RECONCILIATION_NOT_NEW_LAUNCH\")\n    need(fence[\"job_id\"] == OLD_JOB and fence[\"request_digest\"] == OLD_DIGEST\n         and fence[\"state\"] == \"retired_unobserved\" and fence[\"future_original_launch_fenced\"] is True\n         and fence[\"original_request_must_not_be_replayed\"] is True and fence[\"retirement_publication_confirmed\"] is True\n         and fence[\"historical_execution_outcome\"] == \"unknown\"\n         and fence[\"current_process_quiescence_verified\"] is False\n         and fence[\"business_effects_reverted\"] is False, \"EXACT_FUTURE_LAUNCH_FENCE\")\n    need(len(service) == 1 and service[0][\"name\"] == \"hepta-runtime-job-\"+OLD_JOB+\".service\"\n         and service[0][\"resolution\"] == \"not_found\" and service[0][\"resolution_complete\"] is True\n         and len(service[0][\"observations\"]) == 2\n         and {v[\"scope\"] for v in service[0][\"observations\"]} == {\"system\",\"user\"}\n         and all(v[\"observation_complete\"] is True and v[\"properties\"][\"LoadState\"] == \"not-found\"\n                 and v[\"properties\"][\"ActiveState\"] == \"inactive\" and v[\"properties\"][\"MainPID\"] == \"0\"\n                 for v in service[0][\"observations\"]), \"LIMITED_ORIGINAL_UNIT_OBSERVATION\")\n    need(not os.path.lexists(OLD_OUTPUT), \"UNKNOWN_ORIGINAL_OUTPUT_PRESENT\")\n    return bodies\n\ndef main():\n"
+    },
+    {
+      "before": "need(set(b) == {\"schema\", \"phase_index\", \"subphase_index\", \"plan_sha256\", \"prefix_receipt_sha256\"}\n             and b[\"schema\"] == \"hepta.fixed-inputs.mib-subphase-binding.v1\"\n             and b[\"plan_sha256\"] == PLAN_SHA and b[\"prefix_receipt_sha256\"] == PREFIX_SHA\n             and type(b[\"phase_index\"]) is int and type(b[\"subphase_index\"]) is int\n             and (b[\"phase_index\"], b[\"subphase_index\"]) in SUBPHASES, \"BINDING_SCHEMA\")",
+      "after": "need(set(b) == {\"schema\", \"phase_index\", \"subphase_index\", \"plan_sha256\", \"prefix_receipt_sha256\", \"observations\"}\n             and b[\"schema\"] == \"hepta.fixed-inputs.mib-subphase-successor-binding.v1\"\n             and b[\"plan_sha256\"] == PLAN_SHA and b[\"prefix_receipt_sha256\"] == PREFIX_SHA\n             and type(b[\"phase_index\"]) is int and type(b[\"subphase_index\"]) is int\n             and (b[\"phase_index\"], b[\"subphase_index\"]) == (20,2), \"BINDING_SCHEMA\")\n        history_originals = verify_unknown_history(b)"
+    },
+    {
+      "before": "OUT = TASK/(\"fragmented_phase_%02d_subphase_%02d_mib_v1\" % (phase_index, subphase_index))",
+      "after": "OUT = TASK/\"fragmented_phase_20_subphase_02_mib_v1_successor_01\""
+    },
+    {
+      "before": "only_this_bound_subphase_executed=True)",
+      "after": "only_this_bound_subphase_executed=True, original_observations=HISTORY_PINS,\n            original_subphase_output_absent_before_network=True,\n            original_observations_are_bounded_not_global_quiescence=True)"
+    },
+    {
+      "before": "(\"subrange_plan.json\", encode(selected))]\n        unchanged =",
+      "after": "(\"subrange_plan.json\", encode(selected))]\n        originals.extend(history_originals.items())\n        unchanged ="
+    },
+    {
+      "before": "R[\"resources_after\"] = C[\"resource_state\"](plan)",
+      "after": "R[\"original_subphase_output_absent_after_network\"] = not os.path.lexists(OLD_OUTPUT)\n        need(R[\"original_subphase_output_absent_after_network\"], \"UNKNOWN_ORIGINAL_OUTPUT_APPEARED\")\n        R[\"resources_after\"] = C[\"resource_state\"](plan)"
+    }
+  ],
+  "forward_reverse_text_equal": true,
+  "functions_unchanged": [
+    "need",
+    "failure",
+    "encode",
+    "frozen_producer",
+    "transfer_part",
+    "assemble_extent",
+    "expected_plan"
+  ],
+  "new_function": "verify_unknown_history",
+  "candidate_AST": false,
+  "candidate_execution": false,
+  "H_mutation": false
+}

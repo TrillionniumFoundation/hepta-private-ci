@@ -1,0 +1,30 @@
+# EPIC20/2 显式后继独立窄审
+
+结论：PASS_STATIC_WITH_NORMAL_ROOT_ADMISSION_PENDING。已全文读 source442行、协议、10差分、新 binding/PROCESS/CREATE及8份历史原文；未执行。
+source f0798063fa0a6439dbc2180097223ae6e1873f9e：28,745 B，SHA256 0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5。
+协议762979bd50404856869700b3ce6ea19d7609cd95；差分c82b4e2e9d0307926ee96fcd2dfb8f49f0109808；前像b6a3d12f5ab4b08c7f5980ae82b023eee6f7a8c1。
+binding e41deb5be734f55d3fc339d5aa1c9d84bcbe4c8a；PROCESS9dd10dd485cb7f9196c5ac3fc7f9e654645b5b46；CREATE2743350dcf1842ccb39c5d4bd6786081bdd77a18。
+独立10处各一次正向/逆向替换全部逐字吻合；need/failure/encode/frozen_producer/transfer_part/assemble_extent/expected_plan七函数原字相同。
+
+## 历史与工作量
+
+原job1a28bcea57c-774e-6ac3、digest151e3f8e180aa6ea366b3bb79ad7df24828843206ea7fc4bb248f50c9ef633a0。
+八原start/reconcile/fence/service/两目录观察/原process/binding均正常Git取得并独算bytes/SHA，合7,384 B；逐字等于新binding字符串，未重串其中u64。
+start为launch_unknown；reconcile reused=true/retried_launch=false/launch=null/status_unavailable。fence只封未来原launch，历史unknown、成本null、quiescencefalse、businessrevertedfalse保留。
+实际.service名、两个scope的not-found/inactive/MainPID0及目录缺失与代码谓词一致；这些有限观察不证明历史未执行或全主机静止。
+候选在任何GET前核八原身份和原argv/stdin/资源/key，并要求旧业务目录当前不存在；末尾再核，不读取/清理旧partial。
+独立从原8e79计划得e301..e305、40个连续不重叠<=1MiB part、41,100,078 B，所有part字段逐项等于bbcebb543bc5f45edc590aee8317f0553a58b425。
+part+canonical新存储82,200,156 B；新out固定fragmented_phase_20_subphase_02_mib_v1_successor_01且原子create-only，不共享旧out。
+每范围一次GET、最多2线程/20s socket、严格206/Range/长度/ETag/Last-Modified/identity均保留；默认正常路由无HEAD/回退/重试。
+part/canonical原记录、fsync、全盘hash/stat、失败partial及rename后retained_path保持；extent成功不等于完整视频publisher MD5。
+新successor schema、八原历史和仅本子范围完成声明均明确；旧v6 parser580296目前不接受，须后续独立typed适配。
+
+## 请求、预算和边界
+
+新PROCESS stdin逐字等于8,684 B binding；源码SHA与binding SHA a08cf931f4eeb41386bcc04e86d9cfb1d517f0c2097b86d93e51b632407004a1匹配，key与source路径独立。
+CREATE仅host/path/data_base64/expected_version四支持字段且absent；独立base64解码逐字等于source，未调用。
+单次900s/共享840s/1GiB/CPU100/nice5、source和stdin65536B、receipt262144B、metadata1MiB不变。
+这是额外一次尝试，增加一个900s外层上限和计划body；旧unknown成本不抵销，不能称累计资源不变。
+固定c34e producer与fab5 helper沿原闭包，不调用旧main、不导入模型/encoder/训练。
+OS强杀/最终出版失败可能缺末JSON；业务exit0不证明group_absent；ROOT仍须正常资源与H终态准入。
+本审不证明新下载、五extent/16视频已经完成或下游可运行。0候选AST/import/执行、0H启动/写入/HTTP、0ref。

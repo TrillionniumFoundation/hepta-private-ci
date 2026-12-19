@@ -1,0 +1,9 @@
+# ROOT：第20段第二部分显式后继与第18恢复未知历史
+
+第20/2旧启动unknown，正式future-fence原件75c9e9587c042e10e1f3ef7b71723224de428784。ROOT核新source对已审b6a3十处双向精确差分、八份正常H历史原文逐字全同、原PROCESS/binding及新四字段CREATE。实际H写入与完整读回28745B一致，SHA0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5。
+
+新job1a28bdd9009-774e-6b9f普通启动成功；其40个<=1MiB范围固定于e301–e305，新增41100078B body与82200156B part/canonical存储。此为额外一次900秒外层/840内部、1GiB/CPU100、至多2HTTP的明确尝试。旧unknown成本保持null，不宣称历史未执行或当前quiescence；旧输出若出现则新源拒绝。
+
+第18恢复job1a28bd288f9-774e-6b14同样启动unknown。原同key reconcile未重发；正常输出目录未见。首次retirement结果未知，随后同身份管理reconcile正式future-fence成功8d3dacc713348d0bd63ac2c188af8bb9119111b4；新的system/user service观察均not-found，但历史/成本未知与quiescencefalse保留。原请求禁止重放，后继尚待独立固定。
+
+本提交保原source/请求/回执原文，不重新串写宽整数。新20 schema仍需typed assembler接收，业务阶段成功不自动证明整视频MD5、P/E、64-bank或训练完成。
