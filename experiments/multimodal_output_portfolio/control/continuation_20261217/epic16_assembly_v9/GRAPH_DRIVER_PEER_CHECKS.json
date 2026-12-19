@@ -1,0 +1,341 @@
+{
+  "schema": "hepta.control-theory.v9-static-review.v1",
+  "scope": "Git original-byte / text replay / independent JSON shape arithmetic only; no candidate execution, AST, Python import, H or ref mutation.",
+  "peer": "13da78a9e33043bd990d8a807f4e5612ba85848d",
+  "sources": [
+    {
+      "name": "v9_graph",
+      "git_blob": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+      "bytes": 65535,
+      "sha256": "d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451",
+      "git_recomputed": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+      "equal": true
+    },
+    {
+      "name": "v9_driver",
+      "git_blob": "1d4a75e9943ff675829797b291988b0da5a56e11",
+      "bytes": 19231,
+      "sha256": "4c868e84627d1173cc3648d63e244445517379761a818ef72b6ea24af17c5212",
+      "git_recomputed": "1d4a75e9943ff675829797b291988b0da5a56e11",
+      "equal": true
+    },
+    {
+      "name": "v9_delta",
+      "git_blob": "168f9f2e1dd1a315c957abe99cb835ad08ae24ba",
+      "bytes": 22104,
+      "sha256": "abced6e23d3432c9a4f9331979f07c41a752239cc535b612e69596f0c2cec99f",
+      "git_recomputed": "168f9f2e1dd1a315c957abe99cb835ad08ae24ba",
+      "equal": true
+    },
+    {
+      "name": "v9_binding",
+      "git_blob": "05a7977e5544bf9a2868deab6cf7dbf04cc60bdb",
+      "bytes": 26497,
+      "sha256": "5f386053958cf3dc01c829bfbfb50050659ea27cbad1d9de0b33063611290120",
+      "git_recomputed": "05a7977e5544bf9a2868deab6cf7dbf04cc60bdb",
+      "equal": true
+    },
+    {
+      "name": "v9_process",
+      "git_blob": "56408edf9517d3c062ad3a224a05a4049155a30e",
+      "bytes": 31682,
+      "sha256": "bf05ae0f6b64f91c971e58b880e07a3acb762061136a750ec211c4c6d1c69a01",
+      "git_recomputed": "56408edf9517d3c062ad3a224a05a4049155a30e",
+      "equal": true
+    },
+    {
+      "name": "v9_budget_final",
+      "git_blob": "039a944c8e0c6b1a706b7b7074379d6deb6f3cd9",
+      "bytes": 12552,
+      "sha256": "bd8d673de913625836290ffd1d8ee368f6a0741539d3447a72967762361a4922",
+      "git_recomputed": "039a944c8e0c6b1a706b7b7074379d6deb6f3cd9",
+      "equal": true
+    },
+    {
+      "name": "v9_contract_final",
+      "git_blob": "723ddeaaaa008b42d0c6fa86dcfa3060974fc2e3",
+      "bytes": 5671,
+      "sha256": "393645ec74da92da7731563a83f9dde66f6e42c5d8b5e9b913682d36695c5470",
+      "git_recomputed": "723ddeaaaa008b42d0c6fa86dcfa3060974fc2e3",
+      "equal": true
+    },
+    {
+      "name": "v9_delivery_final",
+      "git_blob": "83ee25db7e5145fd62ebe6053e483f769812e2da",
+      "bytes": 6255,
+      "sha256": "7de70c15086932d336222dc592d22bdb74933a146c0916d95979285ff36f9891",
+      "git_recomputed": "83ee25db7e5145fd62ebe6053e483f769812e2da",
+      "equal": true
+    }
+  ],
+  "exact_delta": [
+    {
+      "component": "graph",
+      "edits": 6,
+      "forward": true,
+      "reverse": true,
+      "git": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+      "sha256": "d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451",
+      "bytes": 65535
+    },
+    {
+      "component": "driver",
+      "edits": 12,
+      "forward": true,
+      "reverse": true,
+      "git": "1d4a75e9943ff675829797b291988b0da5a56e11",
+      "sha256": "4c868e84627d1173cc3648d63e244445517379761a818ef72b6ea24af17c5212",
+      "bytes": 19231
+    }
+  ],
+  "process_create": {
+    "process_changed_fields": [
+      "args",
+      "stdin",
+      "idempotency_key"
+    ],
+    "process_stdin_exact_binding": true,
+    "source_sha": true,
+    "binding_sha": true,
+    "resource_fields_unchanged": true,
+    "binding_changed_only_schema": true,
+    "creates": [
+      {
+        "key": "graph",
+        "fields": [
+          "data_base64",
+          "expected_version",
+          "host",
+          "path"
+        ],
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-source-graph-20261218-v4.py",
+        "expected_version": "absent",
+        "bytes": 65535,
+        "sha256": "d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451",
+        "exact": true
+      },
+      {
+        "key": "driver",
+        "fields": [
+          "data_base64",
+          "expected_version",
+          "host",
+          "path"
+        ],
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-assembly-epic-v9-20261218.py",
+        "expected_version": "absent",
+        "bytes": 19231,
+        "sha256": "4c868e84627d1173cc3648d63e244445517379761a818ef72b6ea24af17c5212",
+        "exact": true
+      }
+    ]
+  },
+  "projection": {
+    "baseline_git": "b4384637285b9a80c0d110421fb00ed245ea742b",
+    "supplement_git": "2ae414f6e57dc03a288e80ec661c95c8ade5c442",
+    "known_inputs_from_budget_git": "039a944c8e0c6b1a706b7b7074379d6deb6f3cd9",
+    "identity_and_stat_placeholders_not_observations": true,
+    "all_raw_numeric_lexemes_preserved": true,
+    "result": {
+      "known": {
+        "files": 68,
+        "known_files": 859553,
+        "receipt": 115585,
+        "history_entries": 5,
+        "history_unique_sources": 4,
+        "cost_records": 22,
+        "parts": 708,
+        "contexts": 18,
+        "known_total": 975138
+      },
+      "stat_current_with_lf": 6500,
+      "stat_occurrences": 64,
+      "stat_cap_with_lf": 160,
+      "stat_growth_required": 3740,
+      "declared_stat_reserve": 3804,
+      "reserved_bytes": 40668,
+      "success_upper": 1015806,
+      "remaining": 32770,
+      "final_upper": 156253,
+      "max_file": 98553
+    },
+    "matches": {
+      "all68FileWidthsEqual": true,
+      "knownShapeEquals": true,
+      "successUpperEquals": true,
+      "finalUpperEquals": true,
+      "marginEquals": true,
+      "historyEntries": 5,
+      "historyUnique": 4,
+      "historyCorrectionBytes": 383
+    },
+    "known_files": {
+      "phase_10.receipt.original.json": 35910,
+      "phase_10.status.original.json": 730,
+      "phase_11.receipt.original.json": 38843,
+      "phase_11.status.original.json": 730,
+      "phase_12.receipt.original.json": 36105,
+      "phase_12.status.original.json": 730,
+      "recovery_epic10_01.receipt.reference.json": 318,
+      "recovery_epic10_01.status.original.json": 733,
+      "recovery_epic12_01.receipt.reference.json": 318,
+      "recovery_epic12_01.status.original.json": 733,
+      "fragmented_phase_13_v1.receipt.reference.json": 323,
+      "fragmented_phase_13_v1.status.original.json": 735,
+      "fragmented_phase_14_v1_successor_01.receipt.reference.json": 336,
+      "fragmented_phase_14_v1_successor_01.status.original.json": 732,
+      "fragmented_phase_15_v1.receipt.reference.json": 323,
+      "fragmented_phase_15_v1.status.original.json": 732,
+      "fragmented_phase_16_v1.receipt.reference.json": 323,
+      "fragmented_phase_16_v1.status.original.json": 735,
+      "fragmented_phase_17_v1.receipt.reference.json": 323,
+      "fragmented_phase_17_v1.status.original.json": 732,
+      "fragmented_phase_18_v1.receipt.reference.json": 323,
+      "fragmented_phase_18_v1.status.original.json": 732,
+      "recovery_epic11_mib_03.receipt.reference.json": 323,
+      "recovery_epic11_mib_03.status.original.json": 735,
+      "recovery_epic14_mib_01.receipt.reference.json": 322,
+      "recovery_epic14_mib_01.status.original.json": 733,
+      "recovery_epic15_mib_02.receipt.reference.json": 322,
+      "recovery_epic15_mib_02.status.original.json": 733,
+      "recovery_epic17_mib_01.receipt.reference.json": 322,
+      "recovery_epic17_mib_01.status.original.json": 733,
+      "recovery_epic18_mib_03.receipt.reference.json": 322,
+      "recovery_epic18_mib_03.status.original.json": 733,
+      "fragmented_phase_19_subphase_01_mib_v1.receipt.reference.json": 339,
+      "fragmented_phase_19_subphase_01_mib_v1.status.original.json": 735,
+      "fragmented_phase_19_subphase_02_mib_v1.receipt.reference.json": 339,
+      "fragmented_phase_19_subphase_02_mib_v1.status.original.json": 735,
+      "fragmented_phase_20_subphase_01_mib_v1.receipt.reference.json": 339,
+      "fragmented_phase_20_subphase_01_mib_v1.status.original.json": 735,
+      "fragmented_phase_20_subphase_02_mib_v1_successor_01.receipt.reference.json": 352,
+      "fragmented_phase_20_subphase_02_mib_v1_successor_01.status.original.json": 732,
+      "recovery_epic20_subphase02_mib_01.receipt.reference.json": 333,
+      "recovery_epic20_subphase02_mib_01.status.original.json": 733,
+      "fragmented_sources.json": 64731,
+      "failed_attempts.json": 23603,
+      "objects/15.json": 2740,
+      "objects/16.json": 2740,
+      "objects/17.json": 21186,
+      "objects/18.json": 47883,
+      "objects/19.json": 11093,
+      "objects/20.json": 2750,
+      "objects/21.json": 12724,
+      "objects/22.json": 18861,
+      "objects/23.json": 13550,
+      "objects/24.json": 13373,
+      "objects/25.json": 21184,
+      "objects/26.json": 34139,
+      "objects/27.json": 56912,
+      "objects/28.json": 56477,
+      "objects/29.json": 98553,
+      "objects/30.json": 87912,
+      "source.original.py": 19231,
+      "source_graph.original.py": 65535,
+      "helper.original.py": 14150,
+      "plan.reference.json": 253,
+      "metadata_definitions.reference.json": 400,
+      "prefix_receipt.original.json": 10194,
+      "binding.original.json": 26497,
+      "prefix.status.original.json": 733
+    },
+    "history_entries": [
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_14_v1_successor_01/source.original.py",
+        "identity": {
+          "bytes": 26373,
+          "sha256": "6395f45ffe59da6d78162d20d04c41f62519e188224f5c7b8e5589790c9f0b44",
+          "git_blob": "43708f82f2a1efabc8c51e860ad08ed1dea3d0fe"
+        },
+        "called_functions": [
+          "verify_unknown_history"
+        ],
+        "network_or_main_called": false,
+        "clock_extended": false
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/recovery_epic18_mib_03/source.original.py",
+        "identity": {
+          "bytes": 44002,
+          "sha256": "de96db37948c0cc5b6c4242d5ab88fd412da6326e4a9d9a967af1f4040dd12c2",
+          "git_blob": "ea17c6ab333ad5bbd54d06cbef69e625c420842a"
+        },
+        "called_functions": [
+          "expected_plan",
+          "parent_originals",
+          "verify_unknown_recovery"
+        ],
+        "network_or_main_called": false,
+        "clock_extended": false
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/fragmented_phase_20_subphase_02_mib_v1_successor_01/source.original.py",
+        "identity": {
+          "bytes": 28745,
+          "sha256": "0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5",
+          "git_blob": "f0798063fa0a6439dbc2180097223ae6e1873f9e"
+        },
+        "called_functions": [
+          "verify_unknown_history"
+        ],
+        "network_or_main_called": false,
+        "clock_extended": false
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/recovery_epic20_subphase02_mib_01/source.original.py",
+        "identity": {
+          "bytes": 30750,
+          "sha256": "125bb08f44ae74762932bba6e0507b4b0bc2eea59c03ef7cef93f9f455b10eb1",
+          "git_blob": "fca4537ea6214f268c4fdffde77121d6cd301b2c"
+        },
+        "called_functions": [
+          "parent_originals"
+        ],
+        "network_or_main_called": false,
+        "clock_extended": false
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/recovery_epic20_subphase02_mib_01/source.original.py",
+        "identity": {
+          "bytes": 30750,
+          "sha256": "125bb08f44ae74762932bba6e0507b4b0bc2eea59c03ef7cef93f9f455b10eb1",
+          "git_blob": "fca4537ea6214f268c4fdffde77121d6cd301b2c"
+        },
+        "called_functions": [
+          "expected_plan",
+          "parent_originals"
+        ],
+        "network_or_main_called": false,
+        "clock_extended": false
+      }
+    ]
+  },
+  "reserve_reasoning": {
+    "stat_occurrences": 64,
+    "current_stat_encoded_bytes_with_lf": 6500,
+    "maximum_encoded_bytes_each_with_lf": 160,
+    "required_growth": 3740,
+    "declared_growth": 3804,
+    "numeric_growth_reserve": 4096,
+    "numeric_scope": "six short final runtime scalars, <=10 prefix-record length widths, <=86 object/evidence/reference length widths; all other successful scalar text is fixed by immutable input identities or resource/stat caps",
+    "shape_reserve": 16384,
+    "resource_reserve": 16384
+  },
+  "bounded_success": true,
+  "all_failure_publication_guaranteed": false,
+  "normal_H_authentication_performed_by_this_review": false,
+  "assembly_executed": false,
+  "media_body_rehashed_by_this_review": false,
+  "P_full_review_claimed": false,
+  "old_v8_blocker_delivery": "d07981472e2c4821c4e139849fc6f90152af2f98",
+  "history_correction": {
+    "unique_sources": 4,
+    "append_entries": 5,
+    "extra_bytes": 383,
+    "source_changed": false,
+    "request_changed": false,
+    "old_budget_preserved": "a25171f87e4564c49f4902bf94228c21deb054bf"
+  }
+}

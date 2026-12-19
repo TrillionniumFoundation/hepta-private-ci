@@ -1,0 +1,410 @@
+{
+  "schema": "hepta.epic-metadata-v9-exact-text-delta.v1",
+  "no_candidate_execution": true,
+  "predecessor": {
+    "graph": "a2f0abb87a2f9fcab706401ac12a34d06f90fd88",
+    "driver": "58520baf88fd8d1a0540bbd8575c1c801c59cf4d",
+    "P": "62ca5d3ae88c21ba993236a71b1044028d2cebc3",
+    "shim": "2a63538ed355d5281561d3528fadef29a40ea160",
+    "closure": "625fa36f880c724e30a55c5aec67ada8fa805a8a"
+  },
+  "edits": {
+    "graph": [
+      {
+        "before": "\"\"\"Fixed EPIC provenance with caller-owned I/O and clock.\"\"\"",
+        "after": "\"\"\"Fixed EPIC provenance.\"\"\""
+      },
+      {
+        "before": "def encode(obj):\n    return (json.dumps(obj, sort_keys=True, ensure_ascii=True, allow_nan=False)+\"\\n\").encode()",
+        "after": "def encode(obj, compact=False):\n    return (json.dumps(obj, sort_keys=True, ensure_ascii=True, allow_nan=False,separators=(\",\",\":\") if compact else None)+\"\\n\").encode()"
+      },
+      {
+        "before": "\"identity\":context[\"receipt_identity\"],\"body_read_and_verified\":True,\"body_copied\":False}))",
+        "after": "\"identity\":context[\"receipt_identity\"],\"body_read_and_verified\":True,\"body_copied\":False},True))"
+      },
+      {
+        "before": "save(\"fragmented_sources.json\",encode(R[\"fragmented_sources\"]))",
+        "after": "save(\"fragmented_sources.json\",encode(R[\"fragmented_sources\"],True))"
+      },
+      {
+        "before": "save(\"failed_attempts.json\",encode(R[\"failed_attempts\"]))",
+        "after": "save(\"failed_attempts.json\",encode(R[\"failed_attempts\"],True))"
+      },
+      {
+        "before": "hepta.fixed-inputs.assembly-binding.v8",
+        "after": "hepta.fixed-inputs.assembly-binding.v9"
+      }
+    ],
+    "driver": [
+      {
+        "before": "\"schema\": \"hepta.fixed-inputs.assembly.v8\"",
+        "after": "\"schema\": \"hepta.fixed-inputs.assembly.v9\""
+      },
+      {
+        "before": "ndu-fixed-input-source-graph-20261218-v3.py",
+        "after": "ndu-fixed-input-source-graph-20261218-v4.py"
+      },
+      {
+        "before": "json.dumps(obj, sort_keys=True, ensure_ascii=True, allow_nan=False)",
+        "after": "json.dumps(obj, sort_keys=True, ensure_ascii=True, allow_nan=False,separators=(\",\",\":\"))"
+      },
+      {
+        "before": "ndu-fixed-input-assembly-epic-v8-20261218.py",
+        "after": "ndu-fixed-input-assembly-epic-v9-20261218.py"
+      },
+      {
+        "before": "assembly_epic16_08",
+        "after": "assembly_epic16_09"
+      },
+      {
+        "before": "{\"bytes\":65495,\"sha256\":\"9c2eb556ef7af8edb0c4117bb5f0c2a89f3db07c9e15a2ca9fcfc09ec4047de8\",\"git_blob\":\"a2f0abb87a2f9fcab706401ac12a34d06f90fd88\"}",
+        "after": "{\"bytes\":65535,\"sha256\":\"d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451\",\"git_blob\":\"324e5c84e8c625bcb626479840427fe7e8b55c26\"}"
+      },
+      {
+        "before": "def frozen_helper():",
+        "after": "def encode_receipt():\n    value = dict(R)\n    for key in (\"fragmented_sources\",\"failed_attempts\"):\n        name = key+\".json\"\n        if key in value and name in META_FILES:\n            value[key] = {\"schema\":\"hepta.assembly-json-reference.v1\",\n                          \"path\":name,\"identity\":META_FILES[name]}\n    return encode(value)\n\ndef frozen_helper():"
+      },
+      {
+        "before": "raw = encode(R)",
+        "after": "raw = encode_receipt()"
+      },
+      {
+        "before": "raw,code = encode(R),1",
+        "after": "raw,code = encode_receipt(),1"
+      },
+      {
+        "before": "        return dict(hash_result(h, count), stat_before=C[\"fingerprint\"](before), stat_after=C[\"fingerprint\"](after))",
+        "after": "        need(all(len(encode(C[\"fingerprint\"](s))) <= 160 for s in (before,after)), \"FINAL_STAT_METADATA_BOUND\")\n        return dict(hash_result(h, count), stat_before=C[\"fingerprint\"](before), stat_after=C[\"fingerprint\"](after))"
+      },
+      {
+        "before": "        os.umask(0o077)",
+        "after": "        need(len(encode(R[\"resources\"])) <= 8192, \"RESOURCE_METADATA_BOUND\")\n        os.umask(0o077)"
+      },
+      {
+        "before": "        R[\"resources_after\"] = C[\"resource_state\"](plan)",
+        "after": "        R[\"resources_after\"] = C[\"resource_state\"](plan)\n        need(len(encode(R[\"resources_after\"])) <= 8192, \"RESOURCE_METADATA_BOUND\")"
+      }
+    ],
+    "P": [
+      {
+        "before": "typed assembly V8",
+        "after": "typed assembly V9"
+      },
+      {
+        "before": "epic16-natural-media-preparation-v8",
+        "after": "epic16-natural-media-preparation-v9"
+      },
+      {
+        "before": "{\"bytes\":18586,\"sha256\":\"9d5867ff0a08f19e116b0b75ee25dcb038791e7e65531736ec36b7c06cc29e8a\",\"git_blob\":\"58520baf88fd8d1a0540bbd8575c1c801c59cf4d\"}",
+        "after": "{\"bytes\":19231,\"sha256\":\"4c868e84627d1173cc3648d63e244445517379761a818ef72b6ea24af17c5212\",\"git_blob\":\"1d4a75e9943ff675829797b291988b0da5a56e11\"}"
+      },
+      {
+        "before": "{\"bytes\":65495,\"sha256\":\"9c2eb556ef7af8edb0c4117bb5f0c2a89f3db07c9e15a2ca9fcfc09ec4047de8\",\"git_blob\":\"a2f0abb87a2f9fcab706401ac12a34d06f90fd88\"}",
+        "after": "{\"bytes\":65535,\"sha256\":\"d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451\",\"git_blob\":\"324e5c84e8c625bcb626479840427fe7e8b55c26\"}"
+      },
+      {
+        "before": "assembly_epic16_08",
+        "after": "assembly_epic16_09"
+      },
+      {
+        "before": "epic16-assembly-v8-input-identities-v1",
+        "after": "epic16-assembly-v9-input-identities-v1"
+      },
+      {
+        "before": "hepta.fixed-inputs.assembly.v8",
+        "after": "hepta.fixed-inputs.assembly.v9",
+        "count": 3
+      },
+      {
+        "before": "    need(receipt[\"schema\"] == \"hepta.fixed-inputs.assembly.v9\" and receipt[\"collection\"] == \"epic16\"\n         and receipt[\"complete\"] is True and receipt[\"exit_code\"] == 0 and receipt[\"all_epic16_verified\"] is True\n         and receipt[\"full_model_verified\"] is False and receipt[\"source_metadata_unchanged\"] is True\n         and receipt[\"network_requests\"] == 0 and receipt[\"automatic_next_stage\"] is False\n         and receipt[\"old_files_modified\"] is False and receipt[\"complete_object_bytes\"] == 1956384776\n         and len(receipt[\"extent_replacements\"]) == 22 and len(receipt[\"fragmented_sources\"]) == 18\n         and receipt[\"selected_part_count\"] == 708 and receipt[\"referenced_receipts_read_but_not_copied\"] == 18\n         and receipt[\"all_selected_part_record_bodies_and_payloads_independently_verified\"] is True\n         and [x[\"logical_phase_index\"] for x in receipt[\"phase_successions\"]] == [11,14]\n         and receipt[\"original_phase_failures_preserved\"] is True and receipt[\"source\"] == source_pin\n         and receipt[\"source_graph\"] == graph_pin and receipt[\"plan\"] == plan_pin, \"complete fixed typed assembly\")\n    evidence = {x[\"path\"]:x for x in receipt[\"evidence\"]}\n    need(len(evidence) == len(receipt[\"evidence\"]), \"unique assembly evidence\")\n    def read(name,pin=None,cap=262144):\n        path = io.child(originals,name)\n        raw = keep(path,io.read(path,cap))\n        seen = identity(raw)\n        need(all(seen[k] == evidence[name][k] for k in seen), \"actual assembly evidence identity\")\n        need(pin is None or seen == pin, \"independent original metadata identity\")\n        return raw\n",
+        "after": "    evidence = {x[\"path\"]:x for x in receipt[\"evidence\"]}\n    need(len(evidence) == len(receipt[\"evidence\"]), \"unique assembly evidence\")\n    def read(name,pin=None,cap=262144):\n        path = io.child(originals,name)\n        raw = keep(path,io.read(path,cap))\n        seen = identity(raw)\n        need(all(seen[k] == evidence[name][k] for k in seen), \"actual assembly evidence identity\")\n        need(pin is None or seen == pin, \"independent original metadata identity\")\n        return raw\n    for key, kind in ((\"fragmented_sources\",list),(\"failed_attempts\",dict)):\n        ref = receipt[key]\n        need(type(ref) is dict and set(ref) == {\"schema\",\"path\",\"identity\"} and\n             ref[\"schema\"] == \"hepta.assembly-json-reference.v1\" and ref[\"path\"] == key+\".json\" and\n             type(ref[\"identity\"]) is dict and type(ref[\"identity\"].get(\"bytes\")) is int,\n             \"exact typed complete metadata reference\")\n        value = io.parse(read(ref[\"path\"],ref[\"identity\"]))\n        need(type(value) is kind, \"complete metadata reference payload type\")\n        receipt[key] = value\n    need(receipt[\"schema\"] == \"hepta.fixed-inputs.assembly.v9\" and receipt[\"collection\"] == \"epic16\"\n         and receipt[\"complete\"] is True and receipt[\"exit_code\"] == 0 and receipt[\"all_epic16_verified\"] is True\n         and receipt[\"full_model_verified\"] is False and receipt[\"source_metadata_unchanged\"] is True\n         and receipt[\"network_requests\"] == 0 and receipt[\"automatic_next_stage\"] is False\n         and receipt[\"old_files_modified\"] is False and receipt[\"complete_object_bytes\"] == 1956384776\n         and len(receipt[\"extent_replacements\"]) == 22 and len(receipt[\"fragmented_sources\"]) == 18\n         and receipt[\"selected_part_count\"] == 708 and receipt[\"referenced_receipts_read_but_not_copied\"] == 18\n         and receipt[\"all_selected_part_record_bodies_and_payloads_independently_verified\"] is True\n         and [x[\"logical_phase_index\"] for x in receipt[\"phase_successions\"]] == [11,14]\n         and receipt[\"original_phase_failures_preserved\"] is True and receipt[\"source\"] == source_pin\n         and receipt[\"source_graph\"] == graph_pin and receipt[\"plan\"] == plan_pin, \"complete fixed typed assembly\")\n"
+      }
+    ],
+    "shim": [
+      {
+        "before": "ndu-epic16-natural-bank-assembly-20261218-v8",
+        "after": "ndu-epic16-natural-bank-assembly-20261218-v9"
+      },
+      {
+        "before": "ndu-epic16-bank-affinity-exec-20261218-v5.py",
+        "after": "ndu-epic16-bank-affinity-exec-20261218-v6.py"
+      },
+      {
+        "before": "03f09f9bbd7bb38a124981172d2bcc57dcf03a9b81d58d2e2164b971cdd63fe7",
+        "after": "b408e0252dbeed4a51ef498285e8a9a709f8956ee0e08327e61c7eb36f210331"
+      },
+      {
+        "before": "c029c5227cf48f62dfb4007260f3091bb18c70b0b0f40fee7e8c84001be46ffb",
+        "after": "c2a3e52991d57acff7eef2dc6bf0931b3c95b8d983a46201c4302438f400a752"
+      },
+      {
+        "before": "assembly_epic16_08",
+        "after": "assembly_epic16_09"
+      }
+    ]
+  },
+  "closure": {
+    "before": {
+      "candidate_execution": false,
+      "claims": {
+        "candidate_execution": false,
+        "all_original_media_admitted": false,
+        "complete_assembly_received": false,
+        "forward_executed_by_this_closure": false,
+        "parent_resource_admitted": false,
+        "normal_H_source_authentication_owned_by_ROOT": true,
+        "prior_model_and_first12_evidence_does_not_admit_this_bank": true,
+        "all_required_typed_transfers_received": false,
+        "current_science_environment_restored": false
+      },
+      "fixed_input_sources": {
+        "candidate_manifest": {
+          "bytes": 37741,
+          "git_blob": "da04c042773e088f0e6a4d17b158d497e5c135c6",
+          "sha256": "0314e1f1ddef85a20be36131f64d56b3260a69198ade64211c5bbb7a0161f4ed"
+        },
+        "model_api": {
+          "bytes": 6684,
+          "git_blob": "666e56891299a6b1e8bda3674c1d46bca97e3237",
+          "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b"
+        },
+        "runtime_lock": {
+          "bytes": 2971,
+          "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc",
+          "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+        }
+      },
+      "schema": "epic16-natural-bank-source-closure-v8",
+      "source_basis": {
+        "first12": "addcc972aa8efa5e0e042fc5db1e13fa235c9ec8",
+        "get_source": "e49ad76fce4e7f76b07b56b96b1f1a4be0fc9422",
+        "neural_consumer": "2e63e87a3420cf9753f15137d477eae175240d0f",
+        "assembly_source": {
+          "bytes": 18586,
+          "sha256": "9d5867ff0a08f19e116b0b75ee25dcb038791e7e65531736ec36b7c06cc29e8a",
+          "git_blob": "58520baf88fd8d1a0540bbd8575c1c801c59cf4d"
+        },
+        "original_GET_source_is_historical_not_success_admission": true
+      },
+      "sources": {
+        "encode_epic64.py": {
+          "bytes": 21015,
+          "lines": 359,
+          "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+          "git_blob": "07ba1c6ca18c173835879fe355edb44ce5f7bd21"
+        },
+        "epic_bank_support.py": {
+          "bytes": 6452,
+          "lines": 172,
+          "sha256": "e6fdf682a5a8cc7a135866a87c5c84e50f9f1516093731e27ca54e926a985dcf",
+          "git_blob": "596b95927f701b6469535990a843d64197625f70"
+        },
+        "epic_media_windows.py": {
+          "bytes": 14644,
+          "lines": 264,
+          "sha256": "91c54659e75a8d8ecc4e5bd2c54dcf44202b2ab4a06ffe34fe6f05b7cafc7c35",
+          "git_blob": "474b546b1be1fb1d3b3b21bed0b961f948c4d9bc"
+        },
+        "neural_media_codecs.py": {
+          "bytes": 7793,
+          "lines": 194,
+          "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+          "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb"
+        },
+        "prepare_epic16.py": {
+          "bytes": 25568,
+          "sha256": "c029c5227cf48f62dfb4007260f3091bb18c70b0b0f40fee7e8c84001be46ffb",
+          "git_blob": "62ca5d3ae88c21ba993236a71b1044028d2cebc3",
+          "lines": 377
+        }
+      },
+      "revision": "typed-complete-restored18-and-e302-canonical-recovery-explicit-input-budget",
+      "predecessor_source_manifest_git": "b9eb37e0fbef01ce053d208466c536fe227077a3",
+      "predecessor_status": "unexecuted prior natural-bank producer closure; exact bytes retained",
+      "normative_target_contract": {
+        "git_blob": "2e045f18b4221908e2aed324526cf4a88316e720",
+        "bytes": 13950,
+        "sha256": "492a6cc7f1965f3c91aacad0c8abe0f79e09dce2a32eff526c3f72b64cd27715",
+        "required_sections": "3 and 4",
+        "runtime_payload": false
+      },
+      "transport_definitions": {
+        "assembly_entry": {
+          "bytes": 18586,
+          "sha256": "9d5867ff0a08f19e116b0b75ee25dcb038791e7e65531736ec36b7c06cc29e8a",
+          "git_blob": "58520baf88fd8d1a0540bbd8575c1c801c59cf4d"
+        },
+        "source_graph": {
+          "bytes": 65495,
+          "sha256": "9c2eb556ef7af8edb0c4117bb5f0c2a89f3db07c9e15a2ca9fcfc09ec4047de8",
+          "git_blob": "a2f0abb87a2f9fcab706401ac12a34d06f90fd88"
+        },
+        "mib_metadata_definitions": {
+          "bytes": 38638,
+          "sha256": "a8992a5bd85d717ec23ef23c5e4b99cedf3eb4d5cd681935f7f7ce85d3f9e743",
+          "git_blob": "3b635188abb806bb553a347c40689cf29eec8c6a"
+        },
+        "phase14_successor_definitions": {
+          "bytes": 26373,
+          "sha256": "6395f45ffe59da6d78162d20d04c41f62519e188224f5c7b8e5589790c9f0b44",
+          "git_blob": "43708f82f2a1efabc8c51e860ad08ed1dea3d0fe"
+        },
+        "subphase20_successor_definitions": {
+          "bytes": 28745,
+          "sha256": "0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5",
+          "git_blob": "f0798063fa0a6439dbc2180097223ae6e1873f9e"
+        },
+        "phase18_restored_recovery_definitions": {
+          "bytes": 44002,
+          "sha256": "de96db37948c0cc5b6c4242d5ab88fd412da6326e4a9d9a967af1f4040dd12c2",
+          "git_blob": "ea17c6ab333ad5bbd54d06cbef69e625c420842a"
+        },
+        "subphase20_canonical_recovery_definitions": {
+          "bytes": 30750,
+          "sha256": "125bb08f44ae74762932bba6e0507b4b0bc2eea59c03ef7cef93f9f455b10eb1",
+          "git_blob": "fca4537ea6214f268c4fdffde77121d6cd301b2c"
+        }
+      },
+      "metadata_input_budget": {
+        "previous_cap_bytes": 4194304,
+        "cap_bytes": 8388608,
+        "pre_execution_distinct_path_lower_bound": 305,
+        "pre_execution_unique_bytes_lower_bound": 4265845,
+        "pre_execution_additional_required_bytes_unknown": true,
+        "output_cap_bytes_unchanged": 4194304,
+        "output_file_count_bound_unchanged": 152
+      }
+    },
+    "after": {
+      "candidate_execution": false,
+      "claims": {
+        "candidate_execution": false,
+        "all_original_media_admitted": false,
+        "complete_assembly_received": false,
+        "forward_executed_by_this_closure": false,
+        "parent_resource_admitted": false,
+        "normal_H_source_authentication_owned_by_ROOT": true,
+        "prior_model_and_first12_evidence_does_not_admit_this_bank": true,
+        "all_required_typed_transfers_received": false,
+        "current_science_environment_restored": false
+      },
+      "fixed_input_sources": {
+        "candidate_manifest": {
+          "bytes": 37741,
+          "git_blob": "da04c042773e088f0e6a4d17b158d497e5c135c6",
+          "sha256": "0314e1f1ddef85a20be36131f64d56b3260a69198ade64211c5bbb7a0161f4ed"
+        },
+        "model_api": {
+          "bytes": 6684,
+          "git_blob": "666e56891299a6b1e8bda3674c1d46bca97e3237",
+          "sha256": "b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b"
+        },
+        "runtime_lock": {
+          "bytes": 2971,
+          "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc",
+          "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+        }
+      },
+      "schema": "epic16-natural-bank-source-closure-v9",
+      "source_basis": {
+        "first12": "addcc972aa8efa5e0e042fc5db1e13fa235c9ec8",
+        "get_source": "e49ad76fce4e7f76b07b56b96b1f1a4be0fc9422",
+        "neural_consumer": "2e63e87a3420cf9753f15137d477eae175240d0f",
+        "assembly_source": {
+          "git_blob": "1d4a75e9943ff675829797b291988b0da5a56e11",
+          "bytes": 19231,
+          "sha256": "4c868e84627d1173cc3648d63e244445517379761a818ef72b6ea24af17c5212"
+        },
+        "original_GET_source_is_historical_not_success_admission": true
+      },
+      "sources": {
+        "encode_epic64.py": {
+          "bytes": 21015,
+          "lines": 359,
+          "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+          "git_blob": "07ba1c6ca18c173835879fe355edb44ce5f7bd21"
+        },
+        "epic_bank_support.py": {
+          "bytes": 6452,
+          "lines": 172,
+          "sha256": "e6fdf682a5a8cc7a135866a87c5c84e50f9f1516093731e27ca54e926a985dcf",
+          "git_blob": "596b95927f701b6469535990a843d64197625f70"
+        },
+        "epic_media_windows.py": {
+          "bytes": 14644,
+          "lines": 264,
+          "sha256": "91c54659e75a8d8ecc4e5bd2c54dcf44202b2ab4a06ffe34fe6f05b7cafc7c35",
+          "git_blob": "474b546b1be1fb1d3b3b21bed0b961f948c4d9bc"
+        },
+        "neural_media_codecs.py": {
+          "bytes": 7793,
+          "lines": 194,
+          "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+          "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb"
+        },
+        "prepare_epic16.py": {
+          "git_blob": "d1104f92eb719f4d402380b320493a6ddcfbfca9",
+          "bytes": 26165,
+          "sha256": "c2a3e52991d57acff7eef2dc6bf0931b3c95b8d983a46201c4302438f400a752",
+          "lines": 386
+        }
+      },
+      "revision": "compact-generated-metadata-and-two-typed-sidecar-references-with-unchanged-science",
+      "predecessor_source_manifest_git": "625fa36f880c724e30a55c5aec67ada8fa805a8a",
+      "predecessor_status": "unexecuted V8; aggregate 1 MiB output metadata bound shown insufficient; exact bytes retained",
+      "normative_target_contract": {
+        "git_blob": "2e045f18b4221908e2aed324526cf4a88316e720",
+        "bytes": 13950,
+        "sha256": "492a6cc7f1965f3c91aacad0c8abe0f79e09dce2a32eff526c3f72b64cd27715",
+        "required_sections": "3 and 4",
+        "runtime_payload": false
+      },
+      "transport_definitions": {
+        "assembly_entry": {
+          "git_blob": "1d4a75e9943ff675829797b291988b0da5a56e11",
+          "bytes": 19231,
+          "sha256": "4c868e84627d1173cc3648d63e244445517379761a818ef72b6ea24af17c5212"
+        },
+        "source_graph": {
+          "git_blob": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+          "bytes": 65535,
+          "sha256": "d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451"
+        },
+        "mib_metadata_definitions": {
+          "bytes": 38638,
+          "sha256": "a8992a5bd85d717ec23ef23c5e4b99cedf3eb4d5cd681935f7f7ce85d3f9e743",
+          "git_blob": "3b635188abb806bb553a347c40689cf29eec8c6a"
+        },
+        "phase14_successor_definitions": {
+          "bytes": 26373,
+          "sha256": "6395f45ffe59da6d78162d20d04c41f62519e188224f5c7b8e5589790c9f0b44",
+          "git_blob": "43708f82f2a1efabc8c51e860ad08ed1dea3d0fe"
+        },
+        "subphase20_successor_definitions": {
+          "bytes": 28745,
+          "sha256": "0693c2623fd5f8e521fa25a37059e0cc2c01d2eba5022822d68cbbc30f2bedd5",
+          "git_blob": "f0798063fa0a6439dbc2180097223ae6e1873f9e"
+        },
+        "phase18_restored_recovery_definitions": {
+          "bytes": 44002,
+          "sha256": "de96db37948c0cc5b6c4242d5ab88fd412da6326e4a9d9a967af1f4040dd12c2",
+          "git_blob": "ea17c6ab333ad5bbd54d06cbef69e625c420842a"
+        },
+        "subphase20_canonical_recovery_definitions": {
+          "bytes": 30750,
+          "sha256": "125bb08f44ae74762932bba6e0507b4b0bc2eea59c03ef7cef93f9f455b10eb1",
+          "git_blob": "fca4537ea6214f268c4fdffde77121d6cd301b2c"
+        }
+      },
+      "metadata_input_budget": {
+        "previous_cap_bytes": 4194304,
+        "cap_bytes": 8388608,
+        "pre_execution_distinct_path_lower_bound": 305,
+        "pre_execution_unique_bytes_lower_bound": 4265845,
+        "pre_execution_additional_required_bytes_unknown": true,
+        "output_cap_bytes_unchanged": 4194304,
+        "output_file_count_bound_unchanged": 152
+      }
+    }
+  }
+}
