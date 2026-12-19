@@ -14,7 +14,7 @@ use crate::OptimizationRequest;
 use crate::PromptCandidate;
 
 fn id(value: &str) -> StableId {
-    StableId::new(value).expect("id")
+    StableId::new(value).unwrap_or_else(|error| panic!("id: {error:?}"))
 }
 
 fn digest(value: &str) -> Digest32 {
@@ -32,18 +32,19 @@ fn register_admitted_factor(registry: &mut PromptRegistry, factor_id: &str) {
             source: FactorSource::GovernedInternal,
             lifecycle: Lifecycle::Draft,
         })
-        .expect("register factor");
+        .unwrap_or_else(|error| panic!("register factor: {error:?}"));
     registry
         .admit_factor(
             &factor_id,
             &id("reviewer:graph-tests"),
             digest(&format!("factor-admission:{factor_id}")),
         )
-        .expect("admit factor");
+        .unwrap_or_else(|error| panic!("admit factor: {error:?}"));
 }
 
 fn graph() -> PromptFactorProjectionV1 {
-    let mut registry = PromptRegistry::new(32).expect("registry");
+    let mut registry =
+        PromptRegistry::new(32).unwrap_or_else(|error| panic!("registry: {error:?}"));
     for factor_id in ["factor:a", "factor:b", "factor:c"] {
         register_admitted_factor(&mut registry, factor_id);
     }
@@ -55,7 +56,7 @@ fn graph() -> PromptFactorProjectionV1 {
             kind: PromptFactorRelationKind::Conflicts,
             evidence_digest: digest("evidence:a-b-conflict"),
         })
-        .expect("register conflict");
+        .unwrap_or_else(|error| panic!("register conflict: {error:?}"));
     registry
         .register_factor_relation(PromptFactorRelation {
             relation_id: id("relation:a-c-complement"),
@@ -64,7 +65,7 @@ fn graph() -> PromptFactorProjectionV1 {
             kind: PromptFactorRelationKind::Complements,
             evidence_digest: digest("evidence:a-c-complement"),
         })
-        .expect("register complement");
+        .unwrap_or_else(|error| panic!("register complement: {error:?}"));
     registry
         .register_factor_relation(PromptFactorRelation {
             relation_id: id("relation:b-c-substitute"),
@@ -73,14 +74,14 @@ fn graph() -> PromptFactorProjectionV1 {
             kind: PromptFactorRelationKind::Substitutes,
             evidence_digest: digest("evidence:b-c-substitute"),
         })
-        .expect("register substitute");
+        .unwrap_or_else(|error| panic!("register substitute: {error:?}"));
     let source = registry.factor_graph_source_v1();
     build_prompt_factor_projection_v1(
-        Generation::new(1).expect("generation"),
+        Generation::new(1).unwrap_or_else(|error| panic!("generation: {error:?}")),
         digest("prompt-generation-vector"),
         &source,
     )
-    .expect("factor graph")
+    .unwrap_or_else(|error| panic!("factor graph: {error:?}"))
 }
 
 fn candidate(name: &str, factor_id: &str, gain: i64, registry_digest: Digest32) -> PromptCandidate {
@@ -113,7 +114,8 @@ fn graph_conflicts_are_hard_constraints_and_receipt_binds_relation_view() {
             candidate("candidate:c", "factor:c", 10, registry_digest),
         ],
     };
-    let receipt = optimize_with_factor_graph(request, &factor_graph).expect("graph optimize");
+    let receipt = optimize_with_factor_graph(request, &factor_graph)
+        .unwrap_or_else(|error| panic!("graph optimize: {error:?}"));
     assert_eq!(
         receipt.portfolio.selected,
         vec![id("candidate:a"), id("candidate:c")]
@@ -135,7 +137,9 @@ fn graph_conflicts_are_hard_constraints_and_receipt_binds_relation_view() {
         decision.candidate_id == id("candidate:b")
             && decision.disposition == CandidateDisposition::GraphConflict
     }));
-    receipt.validate().expect("bound receipt");
+    receipt
+        .validate()
+        .unwrap_or_else(|error| panic!("bound receipt: {error:?}"));
     assert!(!receipt.authority.grants_any());
 }
 
@@ -151,7 +155,10 @@ fn candidate_factor_missing_from_complete_graph_fails_closed() {
         maximum_selected: 1,
         candidates: vec![candidate("candidate:x", "factor:x", 10, registry_digest)],
     };
-    let error = optimize_with_factor_graph(request, &factor_graph).expect_err("missing factor");
+    let error = match optimize_with_factor_graph(request, &factor_graph) {
+        Err(error) => error,
+        Ok(receipt) => panic!("missing factor: {receipt:?}"),
+    };
     assert!(
         matches!(&error, Error::FactorGraph(message) if message.contains("factor:x")),
         "unexpected error: {error:?}"
@@ -174,7 +181,10 @@ fn registry_snapshot_drift_fails_closed_before_selection() {
             factor_graph.registry_snapshot_digest(),
         )],
     };
-    let error = optimize_with_factor_graph(request, &factor_graph).expect_err("stale registry");
+    let error = match optimize_with_factor_graph(request, &factor_graph) {
+        Err(error) => error,
+        Ok(receipt) => panic!("stale registry: {receipt:?}"),
+    };
     assert!(
         matches!(&error, Error::FactorGraph(message) if message.contains("registry snapshot")),
         "unexpected error: {error:?}"
@@ -196,7 +206,8 @@ fn graph_substitutes_are_hard_redundancy_constraints() {
             candidate("candidate:c", "factor:c", 10, registry_digest),
         ],
     };
-    let receipt = optimize_with_factor_graph(request, &factor_graph).expect("graph optimize");
+    let receipt = optimize_with_factor_graph(request, &factor_graph)
+        .unwrap_or_else(|error| panic!("graph optimize: {error:?}"));
     assert_eq!(receipt.portfolio.selected, vec![id("candidate:b")]);
     assert_eq!(receipt.observed_substitute_count, 1);
     assert!(receipt.portfolio.decisions.iter().any(|decision| {
