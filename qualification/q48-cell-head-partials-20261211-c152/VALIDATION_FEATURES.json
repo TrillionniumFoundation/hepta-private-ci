@@ -1,0 +1,99 @@
+{
+  "schema": "hepta-cell-head-owned-feature-slices-native-qualification-v1",
+  "date": "2026-12-11",
+  "original_main_commit": "ec70fb3a26f3639112c0467bbd89fc0006bdef36",
+  "parent_qualified_commit": "f529ee98b78360682ad4466ea9ddd815c65428ad",
+  "scope": "Trusted local weight and feature export, followed by evaluation and merge without either full object in isolated complete three-crate workspace",
+  "toolchain": "rustc 1.96.0",
+  "platform": "Linux",
+  "commands": [
+    "just fmt",
+    "just fix -p codex-hepta-neuron --offline",
+    "just test -p codex-hepta-neuron --locked --offline --config-file ../harness-nextest.toml",
+    "cargo run --locked --offline -p q48-native-driver"
+  ],
+  "crate_tests": {
+    "passed": 307,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "retained_prior_tests": 304,
+    "new_tests": [
+      "cell_head::shards::features::tests::exported_feature_slices_reject_other_columns_and_heads",
+      "cell_head::shards::features::tests::retained_merge_context_rejects_other_requests_inputs_and_features",
+      "shared_encoder::tests::owned_cell_slices_release_the_complete_feature_allocation"
+    ],
+    "enhanced_partition_instances_in_one_test": 210,
+    "complete_feature_arc_released_before_evaluation": true,
+    "full_weight_and_batch_dropped_before_scoped_threads": true
+  },
+  "differential": {
+    "native_full_output_equal": 219,
+    "owned_after_drop_full_output_equal": 219,
+    "feature_slices_after_drop_full_output_equal": 219,
+    "successful_outputs": 217,
+    "action_digest_transcript": "bcd7ccd2ea70ecf8e403bae4e6b99ddc40080eb563573a39da3e679121df3ecf",
+    "new_model_calls": 0
+  },
+  "integer_oracle": {
+    "input_sha256": "f116d1de14a02c9fa746b46f0ffd4349779457142f252170d02677dbc7fcf0e6",
+    "stdout_sha256": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "expected_sha256": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "synthetic_cases": 70,
+    "archived_cases": 147,
+    "negative_output_cases": 2,
+    "archived_hidden_positions": 49,
+    "archived_vocab_rows": 36,
+    "new_independent_cases_since_first_increment": 0
+  },
+  "source_sha256": {
+    "cell_head.rs": "f22db5acc5977b958d5824ca0ac171bc940c9910f5f20cd678a219530706768f",
+    "lib.rs": "f71702204d6a0cd4a00da536ef44833be1d66f2e47d65963977dc4e28b9f4977",
+    "cell_head_shards.rs": "9ea733eec1fd0cbe9daac2876ccc6dfde0c3e6c346db304e81b780b86e521123",
+    "cell_head_shards_tests.rs": "c7bc6b5fda2a7b1660fa8ca4c4a3ca47a466d0a0144a1fe891c536a6a025979f",
+    "shared_encoder_tests.rs": "fb6f74022df699cf5e198f911d36b263e5f0adfb0094daab64d6084d8bc17bdf",
+    "cell_head_feature_shards.rs": "fbdf8d47a75a5f7617caea9249c2b292c4de0e41220393d582d8633da6dcb3fa",
+    "cell_head_feature_shards_tests.rs": "5b63351b4b036047ca25cc1ba8fb709d1541797575ed3bce9dbc835ed0fa1868"
+  },
+  "head_digest_function_unchanged": true,
+  "monolithic_numeric_loop_unchanged": true,
+  "action_digest_encoded_fields_and_order_unchanged": true,
+  "source_hashes_equal_after_fmt_fix_and_tests": false,
+  "source_patch_sha256": "1b22d7871a71796f4038a72b8f37a795503983e3463cb9bc7c1d86ed1d752f2c",
+  "retained_evidence_sha256": {
+    "junit.xml": "cbbbebc6c2ed79f85af800babee4fd1e8342da43ae96be2184e2c596cf162b3a",
+    "test.stderr": "30cb49144b9f2529d3e6b2d34ecefc26599c402628fd98705db0018b4df0ef21",
+    "fix.stderr": "770f7b015a9dd8b3be4b0d10ba4d530bc002df2cc5de530afe7f4efb7674e00d",
+    "final.lock": "13d4106640c2ff3ad359203dc1b10ef33cd0dedc9c0fbca6f8ee64b1a6e51778",
+    "driver.stdout": "bbe8aeb15d7fc359b878380449e95f3c29d4c52edb5aadd60f0a66336ddba7f4",
+    "driver.stderr": "f7f72c669599ec45dd28a34a42be30f9a05eafe20acd8699c2647568904eab0c",
+    "steps.json": "4d1f14e3c7f6356859e269a7d8e7a99cb18b6a441419f24a3c493bf12dddd821",
+    "result.json": "991664d48b4e8877b7ac484571055ab5e40a7e1b41df3fe09e44c840c79429bb",
+    "native_evidence_zip": "2b801343fc179f35b7f9926ef03a3752118576c9d0385e5bc46683aeda0b8234"
+  },
+  "harness_lock": {
+    "unchanged_from_second_native_final_lock": true,
+    "unchanged_during_third_increment": true,
+    "sha256": "13d4106640c2ff3ad359203dc1b10ef33cd0dedc9c0fbca6f8ee64b1a6e51778"
+  },
+  "direct_versions": {
+    "serde": "1.0.229",
+    "serde_json": "1.0.157",
+    "sha2": "0.10.9",
+    "pretty_assertions": "1.4.1"
+  },
+  "clippy_fix_scope": "removed a single redundant columns.clone() in shared_encoder_tests.rs; pre-existing unwrap/expect warnings in seven unchanged test files; no remaining warnings in changed files",
+  "limitations": [
+    "Trusted deployment export still accesses the validated full head and batch before worker evaluation.",
+    "Metadata does not prove an arbitrary external feature slice came from the full digest.",
+    "no network decoder, remote authentication, or malicious-computation verification",
+    "not a new physical multi-host deployment receipt",
+    "matching generation is not proof of current authorization",
+    "no new model training or universal FP32 equivalence claim",
+    "no full-workspace, Bazel, or multi-platform qualification",
+    "no production activation, final-resource atomicity, or cross-host revocation qualification"
+  ],
+  "source_hashes_equal_after_fix_test_and_retrieval": true,
+  "action_digest_uses_original_checked_input_and_feature_digests": true,
+  "frozen_bundle_sha256": "48a88729a346fb8ec17a83ab69e74d6d9cc866933a9373200984b946c7acdb17"
+}
