@@ -1,0 +1,366 @@
+{
+  "schema": "hepta.research.runtime-observation.v1",
+  "observation_date": "2026-12-19",
+  "timezone": "UTC",
+  "purpose": "Read-only recovery and resource discovery for NDU output portfolio continuation",
+  "scope": {
+    "new_scientific_runs": 0,
+    "cloud_allocations": 0,
+    "cloud_runtime_bindings": 0,
+    "credential_files_read": 0,
+    "other_task_mutations": 0
+  },
+  "covariance_original": {
+    "host": "desktop",
+    "job_id": "1a2783fbe0c-10ced-1c97b",
+    "result": {
+      "at_unix_ms": 1797314974948,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 124,
+      "job_id": "1a2783fbe0c-10ced-1c97b",
+      "launch_nonce": "60dd9b35477526338bd6d3fe528ee694",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 0,
+          "stored": 0
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "timed_out",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": true
+    },
+    "interpretation": "Original job timed out. Later covariance qualification belongs to newer source/run evidence and is not inferred here."
+  },
+  "successful_training_original": {
+    "host": "desktop",
+    "job_id": "1a28ff2e54b-774e-9a10",
+    "result": {
+      "at_unix_ms": 1797711446764,
+      "audit_recorded": true,
+      "automatic_retry": false,
+      "cancelled": false,
+      "exit_code": 0,
+      "job_id": "1a28ff2e54b-774e-9a10",
+      "launch_nonce": "6e28a140d5c8dc7edcf3faa40d70798a",
+      "log_bytes": {
+        "stderr": {
+          "seen": 0,
+          "stored": 0
+        },
+        "stdout": {
+          "seen": 377,
+          "stored": 377
+        }
+      },
+      "log_errors": {
+        "stderr": null,
+        "stdout": null
+      },
+      "log_synced": {
+        "stderr": true,
+        "stdout": true
+      },
+      "log_truncated": {
+        "stderr": false,
+        "stdout": false
+      },
+      "output_complete": true,
+      "output_durable": true,
+      "state": "succeeded",
+      "terminal_publication_confirmed": true,
+      "terminal_publication_protocol": 1,
+      "timed_out": false
+    },
+    "interpreter": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "identity_basis": "Original durable request.json was read; original command used -I -B -u and 1 GiB / CPU 100 resource limits."
+  },
+  "preferred_cloud": {
+    "launcher": {
+      "host": "rog",
+      "path": "/home/qian-qi/.local/bin/hepta-compute",
+      "sha256": "9657640df4b870bbecf9973f9d1c314ae1fe61b131ac0f718e8fbb61d2d1c26a",
+      "bytes": 468,
+      "version": "66306:27741440:468:1797491272618452530:1797491272619452530",
+      "normal_release": "v13-colab-collection-decoupled-7201"
+    },
+    "colab": {
+      "host": "rog",
+      "job_id": "1a290a96309-774e-a03b",
+      "terminal": {
+        "at_unix_ms": 1797723365075,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a290a96309-774e-a03b",
+        "launch_nonce": "06b52255a745be21dabe252df5b2d9e1",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 737,
+            "stored": 737
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"ok\":true,\"result\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"account_identity_sha256\":\"ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01\",\"active_runtime_count\":1,\"allocation_blockers\":[],\"authenticated\":true,\"blockers\":[\"EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING\"],\"completed_at\":\"2026-12-19T23:36:05.037288+00:00\",\"observed_at\":\"2026-12-19T23:35:50.559828+00:00\",\"profile_binding_ready\":true,\"provider\":\"colab\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\",\"eligibility_evidence\":\"public_runtime_specs_eligible_true\",\"eligible\":true}}],\"elapsed_seconds\":14.478,\"observed_at\":\"2026-12-19T23:36:05.037482+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}\n",
+      "stdout_bytes": 737,
+      "stderr": "",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+              "active_runtime_count": 1,
+              "allocation_blockers": [],
+              "authenticated": true,
+              "blockers": [
+                "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+              ],
+              "completed_at": "2026-12-19T23:36:05.037288+00:00",
+              "observed_at": "2026-12-19T23:35:50.559828+00:00",
+              "profile_binding_ready": true,
+              "provider": "colab",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu",
+                "eligibility_evidence": "public_runtime_specs_eligible_true",
+                "eligible": true
+              }
+            }
+          ],
+          "elapsed_seconds": 14.478,
+          "observed_at": "2026-12-19T23:36:05.037482+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "stdout_sha256": "5e5510fb124abdab46b0623986c26591a376c0f380b007df25d7488a2ed69edc"
+    },
+    "kaggle": {
+      "host": "rog",
+      "job_id": "1a290a96a3b-774e-a03e",
+      "terminal": {
+        "at_unix_ms": 1797723354170,
+        "audit_recorded": true,
+        "automatic_retry": false,
+        "cancelled": false,
+        "exit_code": 0,
+        "job_id": "1a290a96a3b-774e-a03e",
+        "launch_nonce": "338537dedfb9edad8d015d072808dbe9",
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 926,
+            "stored": 926
+          }
+        },
+        "log_errors": {
+          "stderr": null,
+          "stdout": null
+        },
+        "log_synced": {
+          "stderr": true,
+          "stdout": true
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        },
+        "output_complete": true,
+        "output_durable": true,
+        "state": "succeeded",
+        "terminal_publication_confirmed": true,
+        "terminal_publication_protocol": 1,
+        "timed_out": false
+      },
+      "stdout": "{\"ok\":true,\"result\":{\"automatic_account_rotation\":false,\"candidates\":[{\"account\":\"qiqian\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-19T23:35:53.899245+00:00\",\"observed_at\":\"2026-12-19T23:35:52.403982+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"sunfo\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-19T23:35:53.896508+00:00\",\"observed_at\":\"2026-12-19T23:35:52.404235+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}},{\"account\":\"tomas\",\"authenticated\":false,\"blockers\":[\"HTTP_ERROR\"],\"completed_at\":\"2026-12-19T23:35:54.122408+00:00\",\"observed_at\":\"2026-12-19T23:35:52.404397+00:00\",\"provider\":\"kaggle\",\"ready\":false,\"resource\":{\"accelerator\":\"cpu\"}}],\"elapsed_seconds\":1.719,\"observed_at\":\"2026-12-19T23:35:54.122630+00:00\",\"quota_is_allocation_guarantee\":false,\"schema\":\"hepta-compute-evaluation-v1\"}}\n",
+      "stdout_bytes": 926,
+      "stderr": "",
+      "result": {
+        "ok": true,
+        "result": {
+          "automatic_account_rotation": false,
+          "candidates": [
+            {
+              "account": "qiqian",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-19T23:35:53.899245+00:00",
+              "observed_at": "2026-12-19T23:35:52.403982+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "sunfo",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-19T23:35:53.896508+00:00",
+              "observed_at": "2026-12-19T23:35:52.404235+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            },
+            {
+              "account": "tomas",
+              "authenticated": false,
+              "blockers": [
+                "HTTP_ERROR"
+              ],
+              "completed_at": "2026-12-19T23:35:54.122408+00:00",
+              "observed_at": "2026-12-19T23:35:52.404397+00:00",
+              "provider": "kaggle",
+              "ready": false,
+              "resource": {
+                "accelerator": "cpu"
+              }
+            }
+          ],
+          "elapsed_seconds": 1.719,
+          "observed_at": "2026-12-19T23:35:54.122630+00:00",
+          "quota_is_allocation_guarantee": false,
+          "schema": "hepta-compute-evaluation-v1"
+        }
+      },
+      "stdout_sha256": "8574d07e166856b2b8d9046d73daf1630455240f1a00b270bd7814617ef26a8f"
+    },
+    "semantics": "Readiness is an observation, not an allocation guarantee. Existing runtime ownership was not changed. HTTP_ERROR does not identify a credential or quota root cause."
+  },
+  "environment_probes": {
+    "desktop": {
+      "job_id": "1a290a4035b-774e-9f95",
+      "stdout": "{\"python\": \"3.12.3\", \"executable\": \"/usr/bin/python3\", \"cwd\": \"/home/qian-qi\", \"tools\": {\"python3\": \"/usr/bin/python3\", \"cargo\": \"/home/qian-qi/.cargo/bin/cargo\", \"rustc\": \"/home/qian-qi/.cargo/bin/rustc\", \"just\": \"/home/qian-qi/.cargo/bin/just\", \"uv\": \"/home/qian-qi/.local/bin/uv\", \"kaggle\": null, \"colab\": null, \"hepta-runtime\": null, \"hepta_runtime\": null}, \"packages\": {\"torch\": false, \"numpy\": true, \"scipy\": false, \"kaggle\": false}, \"possible_project_dirs\": {\"hepta-runtime\": [], \"Hepta\": [], \"hepta-private-ci\": []}, \"gpu\": {\"exit\": 0, \"stdout\": \"NVIDIA GeForce RTX 4060, 8188 MiB, 1247 MiB, 27 %\\n\"}}\n",
+      "result": {
+        "python": "3.12.3",
+        "executable": "/usr/bin/python3",
+        "cwd": "/home/qian-qi",
+        "tools": {
+          "python3": "/usr/bin/python3",
+          "cargo": "/home/qian-qi/.cargo/bin/cargo",
+          "rustc": "/home/qian-qi/.cargo/bin/rustc",
+          "just": "/home/qian-qi/.cargo/bin/just",
+          "uv": "/home/qian-qi/.local/bin/uv",
+          "kaggle": null,
+          "colab": null,
+          "hepta-runtime": null,
+          "hepta_runtime": null
+        },
+        "packages": {
+          "torch": false,
+          "numpy": true,
+          "scipy": false,
+          "kaggle": false
+        },
+        "possible_project_dirs": {
+          "hepta-runtime": [],
+          "Hepta": [],
+          "hepta-private-ci": []
+        },
+        "gpu": {
+          "exit": 0,
+          "stdout": "NVIDIA GeForce RTX 4060, 8188 MiB, 1247 MiB, 27 %\n"
+        }
+      },
+      "scope": "Default system interpreter only; this does not deny availability of task-specific virtual environments."
+    },
+    "mac": {
+      "job_id": "1a290a43a7a-774e-9f9b",
+      "stdout": "{\"python\": \"3.9.6\", \"executable\": \"/Applications/Xcode.app/Contents/Developer/usr/bin/python3\", \"cwd\": \"/Users/qianqi\", \"tools\": {\"python3\": \"/usr/bin/python3\", \"cargo\": \"/opt/homebrew/opt/rustup/bin/cargo\", \"rustc\": \"/opt/homebrew/opt/rustup/bin/rustc\", \"just\": null, \"uv\": null, \"kaggle\": null, \"colab\": null, \"hepta-runtime\": null, \"hepta_runtime\": null}, \"packages\": {\"torch\": false, \"numpy\": true, \"scipy\": true, \"kaggle\": false}, \"possible_project_dirs\": {\"hepta-runtime\": [], \"Hepta\": [], \"hepta-private-ci\": []}}\n",
+      "result": {
+        "python": "3.9.6",
+        "executable": "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+        "cwd": "/Users/qianqi",
+        "tools": {
+          "python3": "/usr/bin/python3",
+          "cargo": "/opt/homebrew/opt/rustup/bin/cargo",
+          "rustc": "/opt/homebrew/opt/rustup/bin/rustc",
+          "just": null,
+          "uv": null,
+          "kaggle": null,
+          "colab": null,
+          "hepta-runtime": null,
+          "hepta_runtime": null
+        },
+        "packages": {
+          "torch": false,
+          "numpy": true,
+          "scipy": true,
+          "kaggle": false
+        },
+        "possible_project_dirs": {
+          "hepta-runtime": [],
+          "Hepta": [],
+          "hepta-private-ci": []
+        }
+      },
+      "scope": "Default system interpreter only."
+    }
+  },
+  "source_contracts": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "38a12d6bd2631c18ff9316236b129301fe766b10",
+    "runner_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/public_history_terminal_elimination_v2/runner",
+    "current_interface_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_colab_portability_v1/current_interface/CURRENT_COLAB_INTERFACE_AUDIT_ZH.md",
+    "normal_public_source": true,
+    "source_byte_limit": 262144,
+    "colab_router_wall_seconds_max": 600,
+    "current_interface_private_inputs_supported": false,
+    "current_interface_desktop_equivalent_cpu_memory_cgroup_proven": false
+  }
+}
