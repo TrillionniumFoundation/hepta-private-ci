@@ -1,0 +1,357 @@
+{
+  "schema": "hepta.agentd-context-lease.actual-saved-data-delivery.v1",
+  "state": "complete_original_archive_and_independent_local_saved_data_acceptance",
+  "fixed": {
+    "ZIP": {
+      "bytes": 6760198,
+      "git_blob": "a6961b11a779c5151a342caf3bd05df032871d49",
+      "sha256": "b425292106224859858c9a805522b38c429d4feacfb27ffea623cae7bf252f88"
+    },
+    "archive_path": "/workspace/scratch/722d298732ac/.audit_tmp/Hepta_Agentd_Context_Lease_50544147317_Originals.zip",
+    "artifact_id": 17333249650,
+    "event": "732bccb3dcc3454a19b1910c0f706e9094021339",
+    "format_base": "529bfacebcf1f6e5f4027675cf5a700294184c20",
+    "job_id": 155958411826,
+    "run_id": 50544147317,
+    "source": "3605d2eb725526f64bc37e239706df2ba449bcfa",
+    "tree": "e0aa9073aac4ec02148263eb6816891c100863c5"
+  },
+  "actual": {
+    "saved_data_passed": true,
+    "members": 1658,
+    "directories": 0,
+    "expanded_bytes": 27863915,
+    "manifest_entries": 1652,
+    "all_CRC_SHA_Git_verified": true,
+    "source_pins": 210,
+    "source_pin_bytes": 3425691,
+    "receipt_pins_including_engineering": 212,
+    "commands": 53,
+    "snapshots": 6,
+    "JUnit_cases": 349,
+    "JUnit_passed": 349,
+    "JUnit_failures": 0,
+    "JUnit_errors": 0,
+    "JUnit_skipped": 0,
+    "nextest_additional_skipped": 6,
+    "nextest_skipped_names": null,
+    "binaries": 23,
+    "required_passed": 30,
+    "new_required_passed": 2,
+    "original_gate_passed": true,
+    "original_tests_passed": true,
+    "fix_exit_zero": true,
+    "fmt_exit_zero": true,
+    "after_fix_changed_paths": [],
+    "after_fmt_changed_paths": [
+      "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs"
+    ],
+    "after_fmt_equals_final": true,
+    "postprocessed_content_tested": false,
+    "CLI_two_paths_same_recorded_identity": true,
+    "CLI_executable_rehashed": false
+  },
+  "reader": {
+    "source": {
+      "bytes": 29909,
+      "sha256": "78fa8fe75ea3e266b3a009948483d3cbb1dd27091eadc52ec444b49addaf72c8",
+      "git_blob": "ca51f4b478393ccfd81edbe76e3534131fe8ddd3"
+    },
+    "input": {
+      "bytes": 951,
+      "sha256": "c2969090c785a301cab2e2f7d39a1f7a02bb2dc1f2485c7e1b206663dd215935",
+      "git_blob": "b131c97b0827ece2517cd7fc112df87af374af63"
+    },
+    "directory": "/workspace/scratch/722d298732ac/.audit_tmp/agentd_saved_data_audit_50544147317_independent_v1",
+    "execution_count": 1,
+    "exit_code": 0,
+    "counters": {
+      "report_before_save": 158316,
+      "checks_file_before_save": 158341,
+      "observed_terminal_after_final_saves": 158366,
+      "predicate_classes": 82
+    },
+    "count_scope": "Data/stat/CRC/SHA/JSON/XML/text-patch predicates, not additional testcases.",
+    "execution_record": "a228573a84b01b85c99f544ba162d367578b183a",
+    "complete_210_after_fmt_source_directory": "/workspace/scratch/722d298732ac/.audit_tmp/agentd_saved_data_audit_50544147317_independent_v1/verification/after_fmt_full"
+  },
+  "review_evidence": {
+    "report_zh": "b293c4c4e4a1d5d13c9843ce439630da5d481e81",
+    "actual_report": "53a789a204971faa1720d6fa429ebb405fa5b07f",
+    "checks": "8116a67d3ed070461f914b9b49974e9ba7cb770c",
+    "all_member_index": "f3724b23e68200f26e1b71d86470184fc78dd8b3",
+    "after_fmt_210_identities": "c5e458314b612170126e666f4fa0ad7cdb42d891",
+    "execution_receipt": "8e683fd2d18d411bf81e5c0bb62a12fda0f96a11",
+    "manifest": "6b5a1a01466f0e25ea3fc6997011ae937f1462d0",
+    "junit": "7509532414ef66da308b55a38582caea24715905",
+    "nextest_stderr": "578930753713b343765ad87c0b6d275fab2ef196"
+  },
+  "formatter_candidate": {
+    "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+    "before": "a4be9ba63351396590a31532ad67edad029da762",
+    "after": "0eb2a724ce9cfd433d2aae192e1e9320f1f207d5",
+    "patch": "5aa34c58c183a26722e855db2b8628ca1f031609",
+    "delta": "50cb99072cd919afd417925099c3f2ad04c30e7d",
+    "independent_semantic_peer": "74a7ff2bb45ab79ceb28107e49b150704c796891",
+    "forward_reverse_entire_file": true,
+    "hunks": 1,
+    "lines_before": 557,
+    "lines_after": 557,
+    "classification": "Formatter wrapping of unchanged Store(Conflict(message)) nested pattern.",
+    "postprocessed_content_tested": false,
+    "current_head_fresh_preimage_needed_before_application": true,
+    "applied": false
+  },
+  "storage": {
+    "ZIP_normal_create_returned_independent_whole_Git": "a6961b11a779c5151a342caf3bd05df032871d49",
+    "ZIP_full_local_SHA_and_functions_reassembly": true,
+    "ZIP_binary_Git_readback": false,
+    "ZIP_transport": "a7a60e4159569b6d238e8e49cb8589e066510231",
+    "text_unique_blobs_created_and_full_readback": 25,
+    "all_payload_paths": 28,
+    "total_payload_bytes": 9717016,
+    "distinct_payload_blobs": 26,
+    "publication_root": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317",
+    "delivery_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/DELIVERY.json",
+    "root_sole_publisher": true
+  },
+  "publication_entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/Hepta_Agentd_Context_Lease_50544147317_Originals.zip",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a6961b11a779c5151a342caf3bd05df032871d49",
+      "bytes": 6760198,
+      "sha256": "b425292106224859858c9a805522b38c429d4feacfb27ffea623cae7bf252f88"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/DATA_REPORT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "53a789a204971faa1720d6fa429ebb405fa5b07f",
+      "bytes": 19003,
+      "sha256": "654d2b2cbdd61c71106de5ee2235f95ef5fd1f72c81332bf010388a54609e048"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/DATA_CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8116a67d3ed070461f914b9b49974e9ba7cb770c",
+      "bytes": 2606,
+      "sha256": "d1258b5545057da7d573651c7999cffab7b4230ccfaee3257ec6b02ed352b6ef"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/ORIGINAL_INDEX.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "f3724b23e68200f26e1b71d86470184fc78dd8b3",
+      "bytes": 1032237,
+      "sha256": "c03a50e8de367cc1a75961cc8c1b712db1f64c2fec7e688c5d24872414a46e5b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/AFTER_FMT_FULL_IDENTITIES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c5e458314b612170126e666f4fa0ad7cdb42d891",
+      "bytes": 41841,
+      "sha256": "592fd63dff62e906bc9fcbe97c18f6e9bd19521fb84eb345e0f6c10b86164ae6"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/reader/audit_saved_data.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "ca51f4b478393ccfd81edbe76e3534131fe8ddd3",
+      "bytes": 29909,
+      "sha256": "78fa8fe75ea3e266b3a009948483d3cbb1dd27091eadc52ec444b49addaf72c8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/reader/LOCAL_BINDINGS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b131c97b0827ece2517cd7fc112df87af374af63",
+      "bytes": 951,
+      "sha256": "c2969090c785a301cab2e2f7d39a1f7a02bb2dc1f2485c7e1b206663dd215935"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/REPORT_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b293c4c4e4a1d5d13c9843ce439630da5d481e81",
+      "bytes": 8134,
+      "sha256": "fce49f9c59c911c0f86cafc3d9471731fb213d432f461cc1ab843e9e03d62048"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/EXACT_FMT_DELTA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "50cb99072cd919afd417925099c3f2ad04c30e7d",
+      "bytes": 2000,
+      "sha256": "fd246b42c23397f33ba0a8b1c26f08e9659006808a2ed4032b2f2453f8999625"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/ORIGINAL_ZIP_GIT_UPLOAD.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a7a60e4159569b6d238e8e49cb8589e066510231",
+      "bytes": 10777,
+      "sha256": "257c118f9abcce8c335def260d216ffa0117171e5007d9cad0b9b2e6956fa042"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/LOCAL_READER_EXECUTION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a228573a84b01b85c99f544ba162d367578b183a",
+      "bytes": 2632,
+      "sha256": "6ee1d7fd56baa7c5f6c02ceda1648bb83bea8569759cf33a24b2ca96c989e6a9"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/FINALIZATION_TRANSPORT_NOTES.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "747996d46a41ceab9e930f7e71117bc684a18d62",
+      "bytes": 661,
+      "sha256": "5e54c1094e10049e513286c1b6c23b373f6e87562a92d955586c5fa54bdd29e0"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/preimages/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a4be9ba63351396590a31532ad67edad029da762",
+      "bytes": 19746,
+      "sha256": "d06af76cb8b6b4442489aad1b19afbe3168257c52b680dfd4cd62e7a42ffb00b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/postimages/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0eb2a724ce9cfd433d2aae192e1e9320f1f207d5",
+      "bytes": 19746,
+      "sha256": "aa7b082323f446bfa6117638f807570381c2a0ac58d0cc6c3e5524469b0702c1"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/after_fmt.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aa34c58c183a26722e855db2b8628ca1f031609",
+      "bytes": 977,
+      "sha256": "55df8bf9ea9ad1523575b42410cbeae85a8a8460f030b89fc9401a8eff20a7e3"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/execution_receipt.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8e683fd2d18d411bf81e5c0bb62a12fda0f96a11",
+      "bytes": 797354,
+      "sha256": "69c163179cfaf97e870aaa161fa2a4d88e6ea9b9179e07a75b8e2157d5d68101"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/artifact_manifest.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6b5a1a01466f0e25ea3fc6997011ae937f1462d0",
+      "bytes": 413660,
+      "sha256": "e3ab62b924b932296547ab2cee2fdf5ca02738a124f4d0b63878fd75a9b3f563"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/junit.xml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7509532414ef66da308b55a38582caea24715905",
+      "bytes": 75780,
+      "sha256": "48eda5b0f7ff777260c8c6002fdaec0585d4a91d8f673fd8502e0125e15a52ba"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/logs/30_just_test.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "578930753713b343765ad87c0b6d275fab2ef196",
+      "bytes": 267710,
+      "sha256": "de7b213e57f09f8da837237ce2ab11e1ec26bcb3341fef7e01b8bb6b525f524f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/logs/36_just_fix.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2ed72e4f217f83e039f8d5ccb1f31eb8ea92366",
+      "bytes": 96459,
+      "sha256": "cb8ab657d55c4bc82b8f6c750365e6fb240548f71be751ecaddff302ea8b169c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/logs/23_build_codex.stderr",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e2509af8e39bb329fd46266d7cd981a001c65816",
+      "bytes": 110009,
+      "sha256": "da1277001ae258a192a7f87307112c98a070616de4341b843e1da930c1cc3ca8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/workflow_context.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9add3ad31dcab464a532c1e3bad1715d04e409b3",
+      "bytes": 208,
+      "sha256": "7bed3de23a2c692e1f9ca72ca6a19bacb3c8cbf706f14cee0c9630932723b7b5"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/workflow_steps.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1a6f88114b23b3ea612c0e461adbcd27573453b5",
+      "bytes": 831,
+      "sha256": "f59db5ebb17397ec3c219f7cd80649269e68252e303341f17a98407bb57a4eca"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/workflow_metadata.sha256",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "0b1510fca91a8d208bb80f0625ef5de72b45512f",
+      "bytes": 278,
+      "sha256": "d5c78038f5259882c82e5aa1fb394d4cb0c94eb511e72a98559d93b2aaec3b30"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/review/FORMAT_PEER.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "74a7ff2bb45ab79ceb28107e49b150704c796891",
+      "bytes": 1355,
+      "sha256": "8422757e7f3d7b24bd256ed35037158ef78677c0415404bbb5ef528930d1d403"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/stages/after_fix/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/stages/after_fmt/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aa34c58c183a26722e855db2b8628ca1f031609",
+      "bytes": 977,
+      "sha256": "55df8bf9ea9ad1523575b42410cbeae85a8a8460f030b89fc9401a8eff20a7e3"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/agentd_context_lease_actions_v1/actual_50544147317/originals/gate/stages/final/source.patch",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5aa34c58c183a26722e855db2b8628ca1f031609",
+      "bytes": 977,
+      "sha256": "55df8bf9ea9ad1523575b42410cbeae85a8a8460f030b89fc9401a8eff20a7e3"
+    }
+  ],
+  "boundaries": {
+    "no_test_fix_fmt_rerun": true,
+    "no_payload_import_or_execution": true,
+    "no_AST_compiler_model": true,
+    "no_H": true,
+    "no_ref_changes": true,
+    "not_full_repository_semantic_review": true,
+    "old_unexecuted_866_network_receiver_preserved": true,
+    "pre_reader_corrections_retained_in_execution_record": true,
+    "index_transfer_boundary_error_retained": "747996d46a41ceab9e930f7e71117bc684a18d62",
+    "no_changed_originals": true,
+    "no_Git_binary_fetch_attempt": true
+  }
+}

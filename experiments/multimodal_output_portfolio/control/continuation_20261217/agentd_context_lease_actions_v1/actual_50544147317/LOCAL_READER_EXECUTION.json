@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.agentd-context-lease.local-data-reader-execution.v1",
+  "source": {
+    "bytes": 29909,
+    "sha256": "78fa8fe75ea3e266b3a009948483d3cbb1dd27091eadc52ec444b49addaf72c8",
+    "git_blob": "ca51f4b478393ccfd81edbe76e3534131fe8ddd3"
+  },
+  "input": {
+    "bytes": 951,
+    "sha256": "c2969090c785a301cab2e2f7d39a1f7a02bb2dc1f2485c7e1b206663dd215935",
+    "git_blob": "b131c97b0827ece2517cd7fc112df87af374af63"
+  },
+  "command": [
+    "python3",
+    "-I",
+    "-B",
+    "/workspace/scratch/722d298732ac/.audit_tmp/agentd_saved_data_audit_50544147317_independent_v1/audit_saved_data.py"
+  ],
+  "workdir": "/",
+  "shell": "bash",
+  "login": false,
+  "observed_exit_code": 0,
+  "execution_count": 1,
+  "tool_output_chunk_id": "d32da5",
+  "scope": "Only the newly authored local saved-data reader ran. No archive source/payload import or execution, compiler, AST, model, test/fix/fmt, H, CI trigger or ref action.",
+  "report": {
+    "bytes": 19003,
+    "sha256": "654d2b2cbdd61c71106de5ee2235f95ef5fd1f72c81332bf010388a54609e048",
+    "git_blob": "53a789a204971faa1720d6fa429ebb405fa5b07f"
+  },
+  "checks": {
+    "bytes": 2606,
+    "sha256": "d1258b5545057da7d573651c7999cffab7b4230ccfaee3257ec6b02ed352b6ef",
+    "git_blob": "8116a67d3ed070461f914b9b49974e9ba7cb770c"
+  },
+  "counter_boundaries": {
+    "report_before_its_save": 158316,
+    "checks_file_before_its_save": 158341,
+    "observed_terminal_after_all_saves": 158366,
+    "predicate_classes": 82,
+    "counts_are_data_predicates_not_testcases": true
+  },
+  "report_elapsed_seconds": 3.922255512999982,
+  "observed_summary": {
+    "passed": true,
+    "checks": 158366,
+    "files": 1658,
+    "manifest": 1652,
+    "JUnit": 349,
+    "failures": 0,
+    "errors": 0,
+    "XML_skipped": 0,
+    "nextest_additional_skipped": 6,
+    "changed_after_fix": [],
+    "changed_after_fmt": [
+      "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs"
+    ]
+  },
+  "author_pre_execution_notes": [
+    {
+      "stage": "before first local data audit",
+      "issue": "apply_patch Add File retained one extra terminal LF in each authored file; exact input pin check would reject. Removed only that extra LF before execution.",
+      "candidate_or_archive_execution": false
+    },
+    {
+      "stage": "before first local data audit",
+      "issue": "Author's optional nextest SKIP line regex was overescaped in JavaScript-to-Python text; corrected to literal raw word-boundary before execution.",
+      "candidate_or_archive_execution": false
+    }
+  ],
+  "raw_observed_stdout_separately_archived": false,
+  "summary_is_transcription_of_observed_tool_output": true
+}

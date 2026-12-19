@@ -1,0 +1,17 @@
+diff --git a/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs b/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs
+index a4be9ba63351396590a31532ad67edad029da762..0eb2a724ce9cfd433d2aae192e1e9320f1f207d5 100644
+--- a/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs
++++ b/codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs
+@@ -535,9 +535,9 @@ async fn check_final_use_lease_boundary(boundary: FinalUseLeaseBoundary) {
+         ),
+         FinalUseLeaseBoundary::ExpiredDuringCoreRead => {
+             let error = result.unwrap_err();
+-            let CognitiveContextError::Store(
+-                codex_hepta_memory::CognitiveStoreError::Conflict(message),
+-            ) = error
++            let CognitiveContextError::Store(codex_hepta_memory::CognitiveStoreError::Conflict(
++                message,
++            )) = error
+             else {
+                 panic!("expected the original lease conflict, got {error:?}");
+             };

@@ -1,0 +1,11 @@
+# ROOT：Agentd完整工程原件与单处格式后像
+
+正常事件732bccb3、source3605d2eb、run50544147317/job155958411826已有实际完整工程终态成功。独立reader已取回原6,760,198B ZIP并完整核1,658成员/1,652manifest、210源针、53命令及6×210快照；完整原ZIP正常Git保存为a6961b11a779c5151a342caf3bd05df032871d49。
+
+原JUnit为349通过、0failure/error/XML skip；nextest另列6个skip且未保存其名称，不能补造或把XML计数替换。30个必需叶均唯一通过，含两个返回时租约回归。完整core读取后再次核同一个plan_lease_key的当前registry租约，并在锁内取时间；它没有被改称原发布期限跨await原子保持，也不回滚core已经发生的动作。
+
+ROOT完整读实际报告、独立差分peer及完整三行替换，并正常从研究HEAD38a12d6b读取当前557行前像：a4be9ba63351396590a31532ad67edad029da762。它与实际被测前像的bytes/SHA严格一致。唯一三行替换把Store(Conflict(message))单字段嵌套模式重新折行，末尾逗号位置改变而绑定、let-else panic、断言、调用和成功分支不变。逐字正向生成19746B后像0eb2a724ce9cfd433d2aae192e1e9320f1f207d5，反向恢复完整当前文件；后像SHA256 aa7b082323f446bfa6117638f807570381c2a0ac58d0cc6c3e5524469b0702c1与原after_fmt/final相同。本次只应用这一真实后像。
+
+原fix没有改动；postprocessed_content_tested=false保持，没有再执行工程任务。两条CLI环境路径绑定同一个原build输出的记录已复核；1.45GB CLI可执行文件未装入artifact，本次没有重新哈希该二进制，也不把版本字符串当作额外release身份。
+
+报告/检查/终端计数158316、158341、158366对应保存报告前、保存检查前、最终写回后，增加来自审计文件自身读写核对，不是Rust测试数量。完整源、回执、JUnit、快照、reader和formatter双向原件保存在同目录；这闭合固定工程门的原件接收与格式应用，不扩展到全仓语义或生产总体验收。

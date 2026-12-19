@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.agentd-context-lease.actual-fmt-exact-delta.v1",
+  "source_commit": "3605d2eb725526f64bc37e239706df2ba449bcfa",
+  "event_commit": "732bccb3dcc3454a19b1910c0f706e9094021339",
+  "run_id": 50544147317,
+  "artifact_id": 17333249650,
+  "path": "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs",
+  "before": {
+    "bytes": 19746,
+    "sha256": "d06af76cb8b6b4442489aad1b19afbe3168257c52b680dfd4cd62e7a42ffb00b",
+    "git_blob": "a4be9ba63351396590a31532ad67edad029da762"
+  },
+  "after": {
+    "bytes": 19746,
+    "sha256": "aa7b082323f446bfa6117638f807570381c2a0ac58d0cc6c3e5524469b0702c1",
+    "git_blob": "0eb2a724ce9cfd433d2aae192e1e9320f1f207d5"
+  },
+  "actual_patch": {
+    "bytes": 977,
+    "sha256": "55df8bf9ea9ad1523575b42410cbeae85a8a8460f030b89fc9401a8eff20a7e3",
+    "git_blob": "5aa34c58c183a26722e855db2b8628ca1f031609"
+  },
+  "operations": [
+    {
+      "old": "            let CognitiveContextError::Store(\n                codex_hepta_memory::CognitiveStoreError::Conflict(message),\n            ) = error\n",
+      "new": "            let CognitiveContextError::Store(codex_hepta_memory::CognitiveStoreError::Conflict(\n                message,\n            )) = error\n",
+      "exact_occurrences": 1
+    }
+  ],
+  "forward_equals_complete_after": true,
+  "reverse_equals_complete_before": true,
+  "lines_before": 557,
+  "lines_after": 557,
+  "after_fix_changed_paths": [],
+  "after_fmt_changed_paths": [
+    "codex-rs/hepta-agentd/src/cognitive_context_hnmf_tests.rs"
+  ],
+  "after_fmt_equals_final": true,
+  "semantic_classification": "Formatter-only wrapping of the same nested Store(Conflict(message)) match pattern; unchanged identifier, assertion, let-else failure branch, awaiting caller and current-lease success branch.",
+  "independent_semantic_peer": "74a7ff2bb45ab79ceb28107e49b150704c796891",
+  "postprocessed_content_tested": false,
+  "current_branch_preimage_fresh_check_required_before_application": true,
+  "applied_by_this_agent": false
+}

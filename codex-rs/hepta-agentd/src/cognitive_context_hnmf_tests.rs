@@ -535,9 +535,9 @@ async fn check_final_use_lease_boundary(boundary: FinalUseLeaseBoundary) {
         ),
         FinalUseLeaseBoundary::ExpiredDuringCoreRead => {
             let error = result.unwrap_err();
-            let CognitiveContextError::Store(
-                codex_hepta_memory::CognitiveStoreError::Conflict(message),
-            ) = error
+            let CognitiveContextError::Store(codex_hepta_memory::CognitiveStoreError::Conflict(
+                message,
+            )) = error
             else {
                 panic!("expected the original lease conflict, got {error:?}");
             };
