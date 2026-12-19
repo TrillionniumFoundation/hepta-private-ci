@@ -1,0 +1,19 @@
+{
+  "schema": "hepta.exact-core.failure-record-only-delta.v1",
+  "preimage": {
+    "bytes": 11746,
+    "sha256": "5964562eaaf4b21762cdb1a42d5bf5edacc68ba3212d39de9e619fd60061b976",
+    "git_blob": "85d51b1446f9c8223b523c87913b9d8af19c0af8",
+    "lines": 231
+  },
+  "postimage": {
+    "bytes": 11820,
+    "sha256": "807522648f78fbc9a107cb256c11be9396032b88bb2de0c26eb0041558d36339",
+    "git_blob": "24d78de93ed90d6de1df95518d6c5b1cf6493497",
+    "lines": 232
+  },
+  "old": "        progress.update(status=\"UNKNOWN_EXCEPTION\", applied=False,\n                        exception_type=type(exc).__name__, exception_message=str(exc)[:1024])",
+  "new": "        progress.update(status=\"UNKNOWN_EXCEPTION\", applied=False,\n                        failure_stage=progress.get(\"active_stage\"),\n                        exception_type=type(exc).__name__[:128], exception_message=str(exc)[:1024])",
+  "unique_forward_and_reverse": true,
+  "numerical_algorithm_unchanged": true
+}
