@@ -1,0 +1,1440 @@
+{
+  "schema": "hepta.affine-yz-ndu.engineering.independent-checks.v1",
+  "reviewer": "control_theory",
+  "review_package": "4bd4e9b8d29de8f215f9f4a1b10899dfffcd8ca0",
+  "source_commit": "4e336548538f5fce0751622efe953872c9a4bad2",
+  "source_tree": "37daa4a5fb3482e775fcee68203fe7c41572302b",
+  "format_and_history_base": "85399b21ad734277bd969a55d9e6491fc4c35b84",
+  "complete_candidate_artifacts": {
+    "helper": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/run_affine_yz_ndu_ci.py",
+      "bytes": 31058,
+      "sha256": "b93d7e376f4140676c8f1d5bc5c4aec30db4b59a386a7e7bc9bc9289afa596ad",
+      "git_blob": "ed5f09e7ac9a58a82b4eedb9b51ebbd540a6a5d4",
+      "readback_exact": true
+    },
+    "workflow": {
+      "path": ".github/workflows/ndu-affine-yz-engineering-v1.yml",
+      "bytes": 4657,
+      "sha256": "62f8330d17a1f931ee2c9968ea6b087e6e01b61aa580ce24c0df673aa4fa677f",
+      "git_blob": "c26a7a2b08536e6c923b34a522383b1f43180aac",
+      "readback_exact": true
+    },
+    "run": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/RUN_ACTIONS.json",
+      "bytes": 39474,
+      "sha256": "edefaa29ab1987be87b912f3e92275cd8b47aa18f17e676c2e91c00571725be0",
+      "git_blob": "f0070620af9357c96756bc51ede44a0cfe7d6951",
+      "readback_exact": true
+    },
+    "protocol": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/PROTOCOL_ZH.md",
+      "bytes": 8260,
+      "sha256": "af6056f5b613633bc07ea2ab6389f86111f4e61be7855de77619f19340b12f00",
+      "git_blob": "11cc800c059a77ce34e90c45c99cea0619fbf4ea",
+      "readback_exact": true
+    },
+    "delta": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/EXACT_DELTA.json",
+      "bytes": 110767,
+      "sha256": "93ae87d149318611da86e9b2fa89c4a91c739e317940adefa5b729ed28666037",
+      "git_blob": "503f9d0838969c36a349f2df460127ee14d0713a",
+      "readback_exact": true
+    },
+    "binding": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/SOURCE_BINDING.json",
+      "bytes": 313198,
+      "sha256": "6b8f98d09dc8ce30308dc562913e4cf068f157c3db158df32aea92f2c57a7266",
+      "git_blob": "f081107fdf20f24253a02f399afe7e697e183a45",
+      "readback_exact": true
+    },
+    "resources": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/RESOURCE_RECONCILIATION.json",
+      "bytes": 2330,
+      "sha256": "bf5a2fe64817b0ea67cf8d42b4bfa706eb5b8e39fa2cb44cd00caaf5e8b36099",
+      "git_blob": "edf6f5a286451c94faf8179fcec255b4211132e7",
+      "readback_exact": true
+    },
+    "checks": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/STATIC_CHECKS.json",
+      "bytes": 77895,
+      "sha256": "353c179929f0ce8d6216e5368d9ed8d489ee49961385a52084594c609db4d169",
+      "git_blob": "4c5e18004b3486b8054af6fe9a94e7067cc6bc1e",
+      "readback_exact": true
+    },
+    "format_compare_json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/NORMAL_FORMAT_COMPARE.json",
+      "bytes": 5946,
+      "sha256": "eb840416772fb99d78e3ce5b47db7764fa4999d8dd02a35b95b28a42d4d320d9",
+      "git_blob": "a7ecd80feb2c4a9a44e37cc5e2a42ee0c67a34e7",
+      "readback_exact": true
+    },
+    "prior_source_compare_json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_ndu_actions_v1/NORMAL_PREVIOUS_SOURCE_COMPARE.json",
+      "bytes": 89710,
+      "sha256": "b749cd0d51c3630f8b0d4593f6b398eafc9d334f126bb412035718a620952d95",
+      "git_blob": "00a431e2989f9b7e323633bd3300ccfa3f4dd0b0",
+      "readback_exact": true
+    }
+  },
+  "full_semantic_read": [
+    "helper 421 LF lines",
+    "workflow 114 LF lines",
+    "protocol 61 LF lines",
+    "all 22 helper and 8 workflow replacement groups",
+    "RUN operative fields and 37 leaf bindings",
+    "resource contract"
+  ],
+  "independent_fresh_normal_read_files": [
+    "codex-rs/hepta-ndu/Cargo.toml",
+    "codex-rs/hepta-ndu/src/lib.rs",
+    "justfile",
+    "scripts/format.py",
+    "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+    "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+    "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs"
+  ],
+  "fresh_archived_originals": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow.rs",
+      "bytes": 14148,
+      "sha256": "94bf2eaea21be312038531720d9a89b7a07be8fc0579ae2ef9e667e8cfd84fdc",
+      "git_blob": "50f1b908055209ad623d9c8eaef60e2391af949e"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow_tests.rs",
+      "bytes": 14631,
+      "sha256": "e2c634597fd667d71fcf914f45aa8413bc8f2b88bb8eb56755daba84e5c7e0d2",
+      "git_blob": "39c6ac9d77fc065cfefb39e274e54cf051b5d6f7"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/lib.rs",
+      "bytes": 9630,
+      "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+      "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98"
+    }
+  ],
+  "fresh_normal_commit_and_parent": {
+    "sha": "4e336548538f5fce0751622efe953872c9a4bad2",
+    "node_id": "C_kwDOTrgxoNoAKDRlMzM2NTQ4NTM4ZjVmY2UwNzUxNjIyZWZlOTUzODcyYzlhNGJhZDI",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/4e336548538f5fce0751622efe953872c9a4bad2",
+    "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/4e336548538f5fce0751622efe953872c9a4bad2",
+    "author": {
+      "name": "Qian QI",
+      "email": "102159240+ProfHepta@users.noreply.github.com",
+      "date": "2026-12-19T14:31:52Z"
+    },
+    "committer": {
+      "name": "Qian QI",
+      "email": "102159240+ProfHepta@users.noreply.github.com",
+      "date": "2026-12-19T14:31:52Z"
+    },
+    "tree": {
+      "sha": "37daa4a5fb3482e775fcee68203fe7c41572302b",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/37daa4a5fb3482e775fcee68203fe7c41572302b"
+    },
+    "message": "feat(ndu): add exact outward affine-yz conditional step with joint innovation law",
+    "parents": [
+      {
+        "sha": "85399b21ad734277bd969a55d9e6491fc4c35b84",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/85399b21ad734277bd969a55d9e6491fc4c35b84",
+        "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/85399b21ad734277bd969a55d9e6491fc4c35b84"
+      }
+    ],
+    "verification": {
+      "verified": false,
+      "reason": "unsigned",
+      "signature": null,
+      "payload": null,
+      "verified_at": null
+    }
+  },
+  "identity_scope": {
+    "trees": 11,
+    "entries": 456,
+    "pins": 74,
+    "source_bytes": 1100535,
+    "ndu_rust": 58,
+    "unchanged_four_field_tuples": 69,
+    "updated_tuples": 3,
+    "added_tuples": 2,
+    "all_74_fresh_source_bodies_independently_refetched": false,
+    "all_58_semantically_reread": false,
+    "old_junit_165_original_only": true
+  },
+  "reader_negative_records": [
+    {
+      "step": "tuple_69_3_2",
+      "cause": "Self-authored comparison used JSON key-order equality rather than the four-field source identity tuple.",
+      "observed": {
+        "raw_order_comparison": {
+          "unchanged": 0,
+          "updated": 72,
+          "added": 2
+        },
+        "identity_tuple": {
+          "unchanged": 69,
+          "updated": 3,
+          "added": 2
+        }
+      },
+      "resolution": "Use explicit path/bytes/sha256/git_blob equality; no candidate changes."
+    },
+    {
+      "action": "normal fetch_file codex-rs/justfile at source4e336",
+      "result": "Wrong reader path returned error/404; actual root justfile was subsequently fetched, hashed and read.",
+      "candidate_changed": false
+    }
+  ],
+  "method": "Pure JavaScript hashes/JSON/text replacement and Git tree serialization only; no candidate parsing by AST, import, execution, compilation or tests.",
+  "count": 298,
+  "all_passed": true,
+  "checks": [
+    {
+      "name": "helper_before_identity",
+      "passed": true
+    },
+    {
+      "name": "helper_after_identity",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_description",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_source",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_tree",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_base",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_history_base",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_gate",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_workflow",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_RUST_PINS",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_FORMAT_RUST_PINS",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_HISTORY_OTHER_RUST",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_eleven_leaves",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_receipt_schema",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_snapshot_archive_absence",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_snapshot_archive_fact",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_fixed_admission_counts_and_archive",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_self_path",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_full_compare_partition",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_history_distance",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_history_count",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_history_identity",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_fix_message",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_fmt_message",
+      "passed": true
+    },
+    {
+      "name": "helper_forward_exact",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_fmt_message",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_fix_message",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_history_identity",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_history_count",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_history_distance",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_full_compare_partition",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_self_path",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_fixed_admission_counts_and_archive",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_snapshot_archive_fact",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_snapshot_archive_absence",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_receipt_schema",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_eleven_leaves",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_HISTORY_OTHER_RUST",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_FORMAT_RUST_PINS",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_RUST_PINS",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_workflow",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_gate",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_history_base",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_base",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_tree",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_source",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_description",
+      "passed": true
+    },
+    {
+      "name": "helper_reverse_exact",
+      "passed": true
+    },
+    {
+      "name": "workflow_before_identity",
+      "passed": true
+    },
+    {
+      "name": "workflow_after_identity",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_display",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_directory",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_concurrency",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_artifact_name",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_source",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_base",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_history_base",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_helper_filename",
+      "passed": true
+    },
+    {
+      "name": "workflow_forward_exact",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_helper_filename",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_history_base",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_base",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_source",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_artifact_name",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_concurrency",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_directory",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_display",
+      "passed": true
+    },
+    {
+      "name": "workflow_reverse_exact",
+      "passed": true
+    },
+    {
+      "name": "run_before_schema",
+      "passed": true
+    },
+    {
+      "name": "run_before_source_commit",
+      "passed": true
+    },
+    {
+      "name": "run_before_source_tree",
+      "passed": true
+    },
+    {
+      "name": "run_before_base_commit",
+      "passed": true
+    },
+    {
+      "name": "run_before_pins",
+      "passed": true
+    },
+    {
+      "name": "run_before_changed_rust",
+      "passed": true
+    },
+    {
+      "name": "run_before_required_tests",
+      "passed": true
+    },
+    {
+      "name": "run_before_engineering_sources",
+      "passed": true
+    },
+    {
+      "name": "run_before_all_changed_paths",
+      "passed": true
+    },
+    {
+      "name": "run_before_reviewed_contract",
+      "passed": true
+    },
+    {
+      "name": "run_before_required_test_source_bindings",
+      "passed": true
+    },
+    {
+      "name": "run_before_history_base_commit",
+      "passed": true
+    },
+    {
+      "name": "run_before_format_rust_pins",
+      "passed": true
+    },
+    {
+      "name": "run_before_history_other_rust",
+      "passed": true
+    },
+    {
+      "name": "run_before_history_changed_rust",
+      "passed": true
+    },
+    {
+      "name": "run_before_all_history_changed_paths",
+      "passed": true
+    },
+    {
+      "name": "run_before_format_scope",
+      "passed": true
+    },
+    {
+      "name": "run_before_archived_rust",
+      "passed": true
+    },
+    {
+      "name": "run_forward_exact",
+      "passed": true
+    },
+    {
+      "name": "run_after_archived_rust",
+      "passed": true
+    },
+    {
+      "name": "run_after_format_scope",
+      "passed": true
+    },
+    {
+      "name": "run_after_all_history_changed_paths",
+      "passed": true
+    },
+    {
+      "name": "run_after_history_changed_rust",
+      "passed": true
+    },
+    {
+      "name": "run_after_history_other_rust",
+      "passed": true
+    },
+    {
+      "name": "run_after_format_rust_pins",
+      "passed": true
+    },
+    {
+      "name": "run_after_history_base_commit",
+      "passed": true
+    },
+    {
+      "name": "run_after_required_test_source_bindings",
+      "passed": true
+    },
+    {
+      "name": "run_after_reviewed_contract",
+      "passed": true
+    },
+    {
+      "name": "run_after_all_changed_paths",
+      "passed": true
+    },
+    {
+      "name": "run_after_engineering_sources",
+      "passed": true
+    },
+    {
+      "name": "run_after_required_tests",
+      "passed": true
+    },
+    {
+      "name": "run_after_changed_rust",
+      "passed": true
+    },
+    {
+      "name": "run_after_pins",
+      "passed": true
+    },
+    {
+      "name": "run_after_base_commit",
+      "passed": true
+    },
+    {
+      "name": "run_after_source_tree",
+      "passed": true
+    },
+    {
+      "name": "run_after_source_commit",
+      "passed": true
+    },
+    {
+      "name": "run_after_schema",
+      "passed": true
+    },
+    {
+      "name": "run_reverse_exact",
+      "passed": true
+    },
+    {
+      "name": "function_need",
+      "passed": true
+    },
+    {
+      "name": "function_identity",
+      "passed": true
+    },
+    {
+      "name": "function_identity_file",
+      "passed": true
+    },
+    {
+      "name": "function_protected_lines",
+      "passed": true
+    },
+    {
+      "name": "function_owned",
+      "passed": true
+    },
+    {
+      "name": "function_save",
+      "passed": true
+    },
+    {
+      "name": "function_save_json",
+      "passed": true
+    },
+    {
+      "name": "function_absent",
+      "passed": true
+    },
+    {
+      "name": "function_cleanup",
+      "passed": true
+    },
+    {
+      "name": "function_run",
+      "passed": true
+    },
+    {
+      "name": "function_git",
+      "passed": true
+    },
+    {
+      "name": "function_text",
+      "passed": true
+    },
+    {
+      "name": "function_retain_junit_original",
+      "passed": true
+    },
+    {
+      "name": "function_retain_junit",
+      "passed": true
+    },
+    {
+      "name": "function_interrupted",
+      "passed": true
+    },
+    {
+      "name": "74_unique",
+      "passed": true
+    },
+    {
+      "name": "tuple_69_3_2",
+      "passed": true,
+      "unchanged": 69,
+      "updated": 3,
+      "added": 2
+    },
+    {
+      "name": "bytes_total",
+      "passed": true
+    },
+    {
+      "name": "retained26",
+      "passed": true
+    },
+    {
+      "name": "added11",
+      "passed": true
+    },
+    {
+      "name": "unique37_leaves",
+      "passed": true
+    },
+    {
+      "name": "fixed_package",
+      "passed": true
+    },
+    {
+      "name": "actual_compare_complete19",
+      "passed": true
+    },
+    {
+      "name": "actual_paths_equal",
+      "passed": true
+    },
+    {
+      "name": "format_equals_history_paths",
+      "passed": true
+    },
+    {
+      "name": "partition_rust6",
+      "passed": true
+    },
+    {
+      "name": "engineering_pin_helper",
+      "passed": true
+    },
+    {
+      "name": "engineering_pin_workflow",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:root",
+      "passed": true,
+      "details": {
+        "entries": 56,
+        "sha": "37daa4a5fb3482e775fcee68203fe7c41572302b"
+      }
+    },
+    {
+      "name": "git_tree_rehash:.cargo",
+      "passed": true,
+      "details": {
+        "entries": 1,
+        "sha": "2bda429a2fe745dd75b8c2d00789c8b9174ac39b"
+      }
+    },
+    {
+      "name": "tree_parent_link:.cargo",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:scripts",
+      "passed": true,
+      "details": {
+        "entries": 148,
+        "sha": "3006ab1907ba897df39717b306f21e0f3a0deb43"
+      }
+    },
+    {
+      "name": "tree_parent_link:scripts",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs",
+      "passed": true,
+      "details": {
+        "entries": 166,
+        "sha": "8c6e004b838994fea2ebaa6a4847e555a3509899"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs/.cargo",
+      "passed": true,
+      "details": {
+        "entries": 2,
+        "sha": "a3f7c485d1e6fd65ea0faf8bd03ea66a491ca67a"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs/.cargo",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs/.config",
+      "passed": true,
+      "details": {
+        "entries": 1,
+        "sha": "73de22b750c45359648b9340626f119b1c752c4b"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs/.config",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs/hepta-contracts",
+      "passed": true,
+      "details": {
+        "entries": 9,
+        "sha": "90886c74c21e738f6e4173b1507c287922debf48"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs/hepta-contracts",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs/hepta-types",
+      "passed": true,
+      "details": {
+        "entries": 9,
+        "sha": "cd49963da777d8d87848b6a144d412d9dc460010"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs/hepta-types",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs/hepta-ndu",
+      "passed": true,
+      "details": {
+        "entries": 5,
+        "sha": "24eaefb83a8aef74d419958f89ca14ed281beecc"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs/hepta-ndu",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs/hepta-ndu/src",
+      "passed": true,
+      "details": {
+        "entries": 54,
+        "sha": "f57994f13b724b52a6ec75bae57fec64965a86f3"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs/hepta-ndu/src",
+      "passed": true
+    },
+    {
+      "name": "git_tree_rehash:codex-rs/hepta-ndu/src/bin",
+      "passed": true,
+      "details": {
+        "entries": 5,
+        "sha": "11b3cbe624af89ab16f6804f96da8c233d0dd37a"
+      }
+    },
+    {
+      "name": "tree_parent_link:codex-rs/hepta-ndu/src/bin",
+      "passed": true
+    },
+    {
+      "name": "actual_commit_root_and_single_parent",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:AGENTS.md",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-contracts/Cargo.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/covariance.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/error.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/evaluator.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/fixed.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/group_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/group.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/hardening.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/information_action.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/model.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/owner.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/preference_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/preference.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/projection_journal.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/projection_store.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/protocol.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/recursive.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/scoring.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/z_conversion.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:justfile",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:scripts/format.py",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "actual_tree_pin:codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "all_58_ndu_rust_tree_paths_pinned",
+      "passed": true
+    },
+    {
+      "name": "11_trees_456_entries",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:justfile",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:scripts/format.py",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "fresh_file_original_identity:codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_equal_marginals_keep_the_joint_innovation_pairing",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_left_right_and_already_paid_costs_have_distinct_dates",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_exact_mean_and_covariance_are_not_renormalized",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_unsettled_fees_reject_even_zero_probability_rows",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_duration_is_predictable_and_numeric_domains_are_checked",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_rotation_transforms_innovation_driver_and_z_together",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_two_levels_enclose_the_exact_recursive_rational",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_extreme_net_minus_128_fits_without_clamping",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations",
+      "passed": true
+    },
+    {
+      "name": "new_required_actual_definition:affine_yz_bounded_history_identity_and_deny_all_are_preserved",
+      "passed": true
+    },
+    {
+      "name": "old_junit_only_165_unique_required26",
+      "passed": true,
+      "details": {
+        "scope": "Old 165 only; no new or postprocessed pass inference"
+      }
+    },
+    {
+      "name": "old_junit_original_identity",
+      "passed": true
+    },
+    {
+      "name": "fresh_archived_byte_identity:experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "fresh_archived_byte_identity:experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/affine_yz_step_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "fresh_archived_byte_identity:experiments/multimodal_output_portfolio/control/continuation_20261217/affine_yz_step_shadow_v1/candidate/lib.rs",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::maximize_legal_controls_but_integrate_chance",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::mask_and_order_do_not_allow_illegal_policies",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::exact_dag_sharing_memoizes_one_descendant",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::rejects_malformed_chance_even_for_zero_probability_missing_target",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::rejects_cycle_even_through_ignored_branch",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::malformed_illegal_actions_are_rejected_before_scoring",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::reject_missing_root_broken_edges_and_node_limit",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::receipts_are_deterministic_data_only_and_bind_policy_revision",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::cached_unreachable_branches_still_count_towards_the_depth_limit",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::legal_menu_at_declared_limit_keeps_existing_value_and_digest",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::legal_menu_above_declared_limit_is_rejected_before_shape_walk",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:sngr_graph_shadow::tests::bounded_legal_menu_preserves_root_name_and_cost_error_precedence",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:information_action::tests::original_graph_solver_agrees_on_fee_placement",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:three_profiles_have_distinct_analytic_values_and_linear_y_shift",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:right_end_fees_are_inside_discount_and_unknown_never_becomes_zero",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:fixed_profile_two_step_backup_matches_the_same_flat_law",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:request_bytes_and_profile_are_bound_without_promoting_authority",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:entropic_anchor_uses_positive_mass_at_the_full_numeric_boundary",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_equal_marginals_keep_the_joint_innovation_pairing",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_left_right_and_already_paid_costs_have_distinct_dates",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_exact_mean_and_covariance_are_not_renormalized",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_unsettled_fees_reject_even_zero_probability_rows",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_duration_is_predictable_and_numeric_domains_are_checked",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_rotation_transforms_innovation_driver_and_z_together",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_two_levels_enclose_the_exact_recursive_rational",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_extreme_net_minus_128_fits_without_clamping",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations",
+      "passed": true
+    },
+    {
+      "name": "required_leaf_pin:affine_yz_bounded_history_identity_and_deny_all_are_preserved",
+      "passed": true
+    },
+    {
+      "name": "fixed_resources_unchanged",
+      "passed": true
+    },
+    {
+      "name": "source_subset_bytes_not_artifact_bound",
+      "passed": true
+    },
+    {
+      "name": "no_new_actual_case_or_postprocess_pass",
+      "passed": true
+    },
+    {
+      "name": "actual_formatter_existing_file_and_skip_children",
+      "passed": true
+    },
+    {
+      "name": "fresh_normal_compare_parent_exact19",
+      "passed": true
+    }
+  ],
+  "actual_execution": null,
+  "h_mutation": false,
+  "ref_mutation": false
+}
