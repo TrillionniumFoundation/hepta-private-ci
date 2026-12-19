@@ -227,6 +227,14 @@ impl<D: ModelDriver> InferenceWorker<D> {
         &self.worker_id
     }
 
+    pub fn worker_generation(&self) -> u64 {
+        self.generation
+    }
+
+    pub fn authority_epoch(&self) -> u64 {
+        self.grant.authority_epoch
+    }
+
     pub fn load_model(
         &mut self,
         now_ms: u64,

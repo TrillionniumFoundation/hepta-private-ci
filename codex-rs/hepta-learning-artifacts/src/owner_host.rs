@@ -709,7 +709,7 @@ impl LearningArtifactOwnerHost {
                     &manifest.artifact_id,
                 )?;
                 verify_owner_file(&file, &path)?;
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 (Digest32::of_bytes(&loaded), loaded.len() as u64)
             }
             Err(error) => return Err(error.into()),
@@ -775,7 +775,7 @@ impl LearningArtifactOwnerHost {
                     if reopened.snapshot().head_digest != expected.head_digest {
                         return Err(ArtifactOwnerHostError::CheckpointMismatch);
                     }
-                    sync_recovered_owner_file(&file)?;
+                    sync_recovered_owner_file(&file, &path)?;
                     expected
                 }
                 Err(error) => return Err(error.into()),
@@ -887,7 +887,7 @@ impl LearningArtifactOwnerHost {
                 if reopened != signed.witness {
                     return Err(ArtifactOwnerHostError::CurrentHeadConflict);
                 }
-                sync_recovered_owner_file(&file)?;
+                sync_recovered_owner_file(&file, &path)?;
                 expected_receipt
             }
             Err(error) => return Err(error.into()),
@@ -1562,12 +1562,35 @@ fn sync_owner_directory(path: &Path) -> Result<(), ArtifactOwnerHostError> {
     Ok(())
 }
 
-fn sync_recovered_owner_file(file: &File) -> Result<(), ArtifactOwnerHostError> {
+fn sync_recovered_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostError> {
     #[cfg(unix)]
-    file.sync_all()
-        .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
-    #[cfg(not(unix))]
-    let _ = file;
+    {
+        let _ = path;
+        file.sync_all()
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+    }
+    #[cfg(windows)]
+    {
+        // FlushFileBuffers requires write access. Keep ordinary reads read-only,
+        // and reopen only at the recovered-file durability barrier. The real
+        // held file identity must match before the writable handle is flushed.
+        let reopened = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(path)
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+        verify_owner_file(&reopened, path)?;
+        if !codex_utils_path::same_file_handles(file, &reopened)
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?
+        {
+            return Err(ArtifactOwnerHostError::PathBoundary);
+        }
+        reopened
+            .sync_all()
+            .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+    }
+    #[cfg(not(any(unix, windows)))]
+    let _ = (file, path);
     Ok(())
 }
 
@@ -1587,7 +1610,7 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
-            sync_recovered_owner_file(&file)?;
+            sync_recovered_owner_file(&file, path)?;
         }
         Err(error) => return Err(error.into()),
     }
@@ -1629,9 +1652,29 @@ fn verify_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwnerHostEr
     Ok(())
 }
 
+/// Open only the final ordinary file component without following a Unix
+/// symlink. Each caller retains its own single-link or exact terminal-pair
+/// policy; the containing directories remain the fenced owner's boundary.
+fn open_owner_file_read_only(path: &Path) -> std::io::Result<File> {
+    let mut options = OpenOptions::new();
+    options.read(true);
+    #[cfg(unix)]
+    options.custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC);
+    options.open(path)
+}
+
 fn open_owner_file(path: &Path) -> Result<File, ArtifactOwnerHostError> {
-    owner_file_metadata(path)?;
-    let file = File::open(path)?;
+    let admitted = owner_file_metadata(path)?;
+    let file = open_owner_file_read_only(path)?;
+    #[cfg(unix)]
+    {
+        let opened = file.metadata()?;
+        if (opened.dev(), opened.ino()) != (admitted.dev(), admitted.ino()) {
+            return Err(ArtifactOwnerHostError::PathBoundary);
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = admitted;
     verify_owner_file(&file, path)?;
     Ok(file)
 }
@@ -2500,3 +2543,11 @@ mod tests {
 #[cfg(test)]
 #[path = "owner_current_reader_tests.rs"]
 mod current_reader_tests;
+
+#[cfg(all(test, unix))]
+#[path = "owner_nofollow_tests.rs"]
+mod nofollow_tests;
+
+#[cfg(all(test, windows))]
+#[path = "owner_recovered_sync_tests.rs"]
+mod recovered_sync_tests;

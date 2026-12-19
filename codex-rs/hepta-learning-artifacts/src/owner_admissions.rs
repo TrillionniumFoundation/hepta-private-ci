@@ -109,7 +109,7 @@ fn write_admission_record(
             } {
                 return Err(ArtifactOwnerHostError::ProvenanceMismatch);
             }
-            sync_recovered_owner_file(&file)?;
+            sync_recovered_owner_file(&file, path)?;
         }
         Err(error) => return Err(error.into()),
     }

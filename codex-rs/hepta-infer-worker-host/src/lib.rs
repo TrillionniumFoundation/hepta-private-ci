@@ -13,6 +13,9 @@ pub mod composition;
 /// Model-manifest/grant state machine for native driver implementations.
 pub mod model_worker;
 
+/// Scope-fenced admission queue over the existing Worker and FinalUse owner.
+pub mod batched_neuron;
+
 pub mod final_use_authorizer;
 pub mod native_app_server;
 pub mod neuron_feature_intent;

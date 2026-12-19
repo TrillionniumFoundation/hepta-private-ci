@@ -251,7 +251,7 @@ pub(super) fn write_retirement_atomically_or_exact(
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
-            sync_recovered_owner_file(&file)?;
+            sync_recovered_owner_file(&file, path)?;
             remove_retirement_staging(&temporary)?;
             return sync_owner_directory(parent);
         }
@@ -277,7 +277,7 @@ pub(super) fn write_retirement_atomically_or_exact(
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
-            sync_recovered_owner_file(&file)?;
+            sync_recovered_owner_file(&file, path)?;
         }
         Err(error) => return Err(error.into()),
     }

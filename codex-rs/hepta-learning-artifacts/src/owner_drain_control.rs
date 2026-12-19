@@ -16,6 +16,8 @@ use super::LearningArtifactOwnerHost;
 #[cfg(unix)]
 use super::file_boundary::read_locked_small_record;
 #[cfg(unix)]
+use super::open_owner_file_read_only;
+#[cfg(unix)]
 use super::pending_retirement::write_retirement_atomically_or_exact;
 use super::read_small_record;
 #[cfg(unix)]
@@ -121,7 +123,7 @@ impl LearningArtifactOwnerHost {
                 if !complete_installation && !separate_staging {
                     return Err(ArtifactOwnerHostError::PathBoundary);
                 }
-                sync_recovered_owner_file(file)?;
+                sync_recovered_owner_file(file, path)?;
                 if !same_drain_recovery_file(metadata, &fs::symlink_metadata(path)?)
                     || !same_drain_recovery_file(metadata, &file.metadata()?)
                 {
@@ -157,7 +159,8 @@ fn open_drain_recovery_record(
     {
         return Err(ArtifactOwnerHostError::PathBoundary);
     }
-    let (file, bytes) = read_locked_small_record(File::open(path)?, MAX_DRAIN_RECORD_BYTES)?;
+    let (file, bytes) =
+        read_locked_small_record(open_owner_file_read_only(path)?, MAX_DRAIN_RECORD_BYTES)?;
     let held = file.metadata()?;
     let named = fs::symlink_metadata(path)?;
     if held.len() != bytes.len() as u64

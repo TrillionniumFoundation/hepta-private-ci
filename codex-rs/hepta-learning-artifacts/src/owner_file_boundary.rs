@@ -80,7 +80,7 @@ fn open_installed_terminal_pair(
     {
         return Err(ArtifactOwnerHostError::PathBoundary);
     }
-    let file = File::open(path).map_err(|_| ArtifactOwnerHostError::PathBoundary)?;
+    let file = open_owner_file_read_only(path).map_err(|_| ArtifactOwnerHostError::PathBoundary)?;
     if !same_terminal_file(admitted, &file.metadata()?)
         || !same_terminal_file(admitted, &terminal_metadata(path)?)
     {
