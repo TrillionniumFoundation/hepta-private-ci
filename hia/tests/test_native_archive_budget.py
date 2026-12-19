@@ -61,8 +61,8 @@ def main():
         selection = json.loads((directory / "native-archive/selection.json").read_bytes())
         observer = args.hepta_root.resolve(strict=True) / "tools/hia_selfhost_child.py"
         require(sha(observer.read_bytes()) == selection["observer_sha256"], "official observer bytes differ")
-        image = directory / "native-archive/kernel.so"
-        require(sha(image.read_bytes()) == selection["kernel_library_sha256"], "selected kernel differs")
+        image = directory / "native-archive/kernel.image.bin"
+        require(sha(image.read_bytes()) == selection["kernel_image_sha256"], "selected kernel differs")
         original = (directory / "token_budget.namespaced.o").read_bytes()
         obj = original + b"\0" * (CAPACITY - 512 - len(original))
         packet = struct.pack("<QQQQ", 1, 1, len(obj), 0) + obj
@@ -71,7 +71,7 @@ def main():
             source_path, output_path = evidence / (label + ".input.bin"), evidence / (label + ".output.bin")
             request_path = evidence / (label + ".request.json")
             source_path.write_bytes(source)
-            request = {"format": "linked-selfhost", "image": str(image), "image_sha256": sha(image.read_bytes()),
+            request = {"format": "flat-x86-64", "image": str(image), "image_sha256": sha(image.read_bytes()),
                        "source": str(source_path), "source_sha256": sha(source), "capacity": capacity,
                        "workspace_size": workspace, "workspace_fill": 0, "output": str(output_path)}
             request_path.write_text(json.dumps(request, sort_keys=True) + "\n")
@@ -152,7 +152,7 @@ def main():
             require(sha(path.read_bytes()) == digest, "admitted archive custody changed")
         require(sha(observer.read_bytes()) == selection["observer_sha256"], "official observer changed")
         report.update(status="passed", observer_sha256=selection["observer_sha256"],
-                      kernel_library_sha256=selection["kernel_library_sha256"],
+                      kernel_image_sha256=selection["kernel_image_sha256"],
                       build_report_sha256=sha((directory / "build.json").read_bytes()),
                       source_sha256=sha(Path(__file__).read_bytes()))
     except BaseException as error:

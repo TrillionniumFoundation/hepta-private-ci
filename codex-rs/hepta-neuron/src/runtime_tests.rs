@@ -30,6 +30,12 @@ mod export_tests;
 #[path = "runtime_prepared_tests.rs"]
 mod prepared_tests;
 
+#[path = "runtime_calibration_original_tests.rs"]
+mod calibration_original;
+
+#[path = "runtime_config_original_tests.rs"]
+mod config_original;
+
 const Q: i64 = 1 << 24;
 static NEXT: AtomicU64 = AtomicU64::new(0);
 

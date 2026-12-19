@@ -16,7 +16,7 @@ fn hia_admit_elf_remainders(
     );
     let cli = link.mode == HIA_PRODUCER_MODE;
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainders-backend.v1\""),
+        ("schema", "\"codex.hia.native-elf-remainders-backend.v2\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("phase", "\"ordinary-native-auxiliary-bootstrap\""),
@@ -124,9 +124,10 @@ fn hia_admit_elf_remainders(
     hia_archive_expect(
         selection,
         "schema",
-        "\"codex.hia.native-elf-remainders-selection.v1\"",
+        "\"codex.hia.native-elf-remainders-selection.v2\"",
     );
     hia_archive_expect(selection, "backend", "\"native-hia-elf-remainders-v1\"");
+    hia_archive_expect(selection, "image_format", "\"flat-x86-64\"");
     hia_archive_expect(
         selection,
         "revision",
@@ -174,7 +175,9 @@ fn hia_remainder_kernel(
         &hia_json_hash(backend, &format!("kernel_{name}_sha256")),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-kernel.v1\""),
+        ("schema", "\"codex.hia.native-elf-remainder-kernel.v2\""),
+        ("image_format", "\"flat-x86-64\""),
+        ("ld_invoked", "false"),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("phase", "\"ordinary-native-auxiliary-bootstrap\""),
@@ -189,6 +192,11 @@ fn hia_remainder_kernel(
     ] {
         hia_archive_expect(&kernel, key, expected);
     }
+    hia_archive_expect(
+        &kernel,
+        "image_custody",
+        "\"Python copies the admitted pinned object's .text unchanged\"",
+    );
     hia_archive_expect(&kernel, "kernel", &format!("\"{name}\""));
     hia_archive_expect(&kernel, "auxiliary", &format!("\"{label}\""));
     assert_eq!(
@@ -226,14 +234,19 @@ fn hia_remainder_kernel(
         prepared
     );
     let object_hash = hia_json_hash(selection, &format!("{name}_object_sha256"));
-    let library_hash = hia_json_hash(selection, &format!("{name}_library_sha256"));
+    let image_hash = hia_json_hash(selection, &format!("{name}_image_sha256"));
     let object = hia_checked(&directory.join(format!("{label}.o")), &object_hash);
-    let _ = hia_object_text(&object, "f0");
-    let library = hia_checked(&directory.join("kernel.so"), &library_hash);
+    let text = hia_object_text(&object, "f0");
+    let image = hia_checked(&directory.join("kernel.image.bin"), &image_hash);
+    assert_eq!(
+        image.as_slice(),
+        text,
+        "ELF auxiliary image differs from pinned object text"
+    );
     assert_eq!(hia_json_hash(&kernel, "object_sha256"), object_hash);
-    assert_eq!(hia_json_hash(&kernel, "library_sha256"), library_hash);
+    assert_eq!(hia_json_hash(&kernel, "image_sha256"), image_hash);
     hia_archive_expect(&kernel, "object_bytes", &object.len().to_string());
-    hia_archive_expect(&kernel, "library_bytes", &library.len().to_string());
+    hia_archive_expect(&kernel, "image_bytes", &image.len().to_string());
 
     let compilation = hia_archive_json(
         &directory.join("kernel-compilation.json"),
@@ -328,7 +341,7 @@ fn hia_remainder_operation(
     let digest = hia_json_hash(backend, &format!("recipe_{operation}_sha256"));
     let recipe = hia_archive_json(&parent.join(format!("{operation}.json")), &digest);
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-remainder-emission.v1\""),
+        ("schema", "\"codex.hia.native-elf-remainder-emission.v2\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-remainders-v1\""),
         ("workspace_bytes", "0"),
@@ -350,8 +363,8 @@ fn hia_remainder_operation(
         hia_json_hash(&recipe, "kernel_receipt_sha256"),
         hia_json_hash(backend, &format!("kernel_{name}_sha256"))
     );
-    let library_hash = hia_json_hash(selection, &format!("{name}_library_sha256"));
-    assert_eq!(hia_json_hash(&recipe, "library_sha256"), library_hash);
+    let image_hash = hia_json_hash(selection, &format!("{name}_image_sha256"));
+    assert_eq!(hia_json_hash(&recipe, "image_sha256"), image_hash);
     let original = hia_checked(
         &dir.join(input_file),
         &hia_json_hash(&recipe, "input_object_sha256"),
@@ -394,7 +407,7 @@ fn hia_remainder_operation(
         &request,
         &format!("native-elf-remainders/{name}"),
         operation,
-        &library_hash,
+        &image_hash,
         &input_hash,
         capacity,
     );
@@ -408,7 +421,7 @@ fn hia_remainder_operation(
         ("return_encoding", "\"zero-extended-u32\""),
         ("source_unchanged", "true"),
         ("forbidden_compiler_modules_loaded", "[]"),
-        ("format", "\"linked-selfhost\""),
+        ("format", "\"flat-x86-64\""),
     ] {
         hia_archive_expect(&invocation, key, expected);
     }
@@ -420,7 +433,7 @@ fn hia_remainder_operation(
         assert_eq!(hia_json_hash(&invocation, key), input_hash);
     }
     for key in ["artifact_sha256", "image_sha256"] {
-        assert_eq!(hia_json_hash(&invocation, key), library_hash);
+        assert_eq!(hia_json_hash(&invocation, key), image_hash);
     }
     assert_eq!(
         hia_json_hash(&invocation, "runner_sha256"),

@@ -112,10 +112,10 @@ block before_dispatch(bo:mutbuf,br:u64)
   v77:u64 = const() {"value":0}
   _ = call(bo,v74,br,v75,v76,v77) {"function":"advance"}
   ret()
-block after_dispatch(fo:mutbuf,fp:u64,fr:u64,when:u64)
+block after_dispatch(dispatch_output:mutbuf,fp:u64,fr:u64,when:u64)
   v78:u64 = const() {"value":2}
   v79:bool = compare.eq(fp,v78)
-  branch v79 ack_limit(fo,fr,when) unchanged(fo,fp,fr)
+  branch v79 ack_limit(dispatch_output,fr,when) unchanged(dispatch_output,fp,fr)
 block ack_limit(lo:mutbuf,lr:u64,ln:u64)
   v80:u64 = const() {"value":18446744073709548615}
   v81:bool = compare.le(ln,v80)

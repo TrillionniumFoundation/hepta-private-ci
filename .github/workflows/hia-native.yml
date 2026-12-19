@@ -199,6 +199,7 @@ jobs:
           python3 scripts/test_hepta_ci_v8.py
           python3 hia/tests/test_validate.py
           python3 hia/tests/test_validation_matrix.py
+          python3 hia/tests/test_target_provenance.py
           python3 hia/tests/test_native_source_preparation.py
           python3 hia/tests/test_consumer_runtime.py
           python3 hia/tests/test_exec_server_version_support.py
@@ -225,20 +226,28 @@ jobs:
           CARGO_TARGET_DIR: "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
         run: |
           set -o pipefail
-          just test -p codex-linux-sandbox --lib --locked --profile local --ignore-default-filter --no-tests fail --retries 0 --run-ignored all 2>&1 | tee "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log"
+          python3 -B hia/target_provenance.py --repo "$PWD" --target "$CARGO_TARGET_DIR" \
+            --report "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json" \
+            -- just test -p codex-linux-sandbox --lib --locked --profile local --ignore-default-filter --no-tests fail --retries 0 --run-ignored all 2>&1 | tee "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log"
 
       - name: Build B1-B3 and validate current owners
         id: native_owners
         env:
           HIA_SOURCE: "${{ github.workspace }}/compiler"
+          LINUX_SANDBOX_OUTCOME: "${{ steps.linux_sandbox.outcome }}"
         run: |
+          qualifier_default_target="${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
+          if [ "$LINUX_SANDBOX_OUTCOME" != "success" ]; then
+            qualifier_default_target="${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-owners-default-target-${{ github.run_id }}-${{ github.run_attempt }}"
+          fi
           python3 source/hia/validate.py \
             --native-source-producer "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/selection.json" \
             --native-source-preparation "${{ runner.temp }}/hia-source-producer-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}" \
             --native-archive source/hia/native_archive.selection.json \
             --native-elf-naming source/hia/native_elf_naming.selection.json \
+            --native-elf-shared source/hia/native_elf_shared.selection.json \
             --consumer-mode "${{ matrix.consumer_mode }}" \
-            --default-target-dir "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}" \
+            --default-target-dir "$qualifier_default_target" \
             --operations-original-workspace "${{ runner.temp }}/hia-native-original-operations-claim" \
             --ndu-original-workspace "${{ runner.temp }}/hia-native-original-ndu-fixed" \
             --output "${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}"
@@ -265,6 +274,7 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
@@ -290,6 +300,7 @@ jobs:
           path: |
             ${{ runner.temp }}/hia-exec-skew-nextest-control/
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-linux-sandbox-${{ github.run_id }}-${{ github.run_attempt }}.log
+            ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-sandbox-target-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-default-target-${{ github.run_id }}-${{ github.run_attempt }}/nextest/local/junit.xml
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-prerequisites-${{ github.run_id }}-${{ github.run_attempt }}.json
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/summary.json
@@ -304,7 +315,6 @@ jobs:
             ${{ runner.temp }}/hia-native-${{ matrix.consumer_mode }}-${{ github.run_id }}-${{ github.run_attempt }}/*-memory-nextest.toml
           if-no-files-found: warn
           retention-days: 14
-
 
   native:
     name: native
@@ -359,5 +369,6 @@ jobs:
             --hepta-root "${{ github.workspace }}/compiler" \
             --native-archive \
             --native-elf-naming \
+            --native-elf-shared \
             --expected-revision "$EXPECTED_REVISION" \
             --job-result "$MATRIX_RESULT"

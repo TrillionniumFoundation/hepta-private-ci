@@ -1770,8 +1770,8 @@
       "raw_abi_gate": "test_agent_run_deadline_abi.py",
       "source_revision": null,
       "source_origin": "new HIA implementation; original semantic source is frozen in fixtures/agent_run_deadline",
-      "source_git_blob": "38a6976f09a87fcf960e9857016111bd2e73666b",
-      "source_sha256": "dc9df89d6ed06c4361391f1af2740444fba5a4ba6a84362c58e40c9c091ac050"
+      "source_git_blob": "761f790f3fcd7ba7da2c373f6192ed3d35314785",
+      "source_sha256": "d7a4ff61c48ad71155758e03e3de4b81de22c9c4719af395b727a8f92c759fab"
     },
     {
       "module": "prompt_lifecycle_revision",
@@ -1869,8 +1869,8 @@
         }
       ],
       "raw_abi_gate": "test_learning_ledger_retrieval_abi.py",
-      "source_sha256": "f16590c084a56d919ad735c23fb628f23b0b5e01ec3f31fe135f914267cdfdd4",
-      "source_git_blob": "d5e54ce60376682604845c5c941535d9258c601a"
+      "source_sha256": "540c9af28378e30a8647f8cb35e60409eb70eb9793597903ea502a5c59c75771",
+      "source_git_blob": "42bd0e7efbea5113c82ced25afe0620834d8c0db"
     },
     {
       "module": "neuron_plasticity",
@@ -1998,10 +1998,85 @@
       ],
       "raw_abi_gate": "test_neuron_interval_plan_abi.py",
       "source_revision": null,
-      "source_git_blob": "715d3a8f7e41fdd9232b6a63b283b6a3133408d1",
-      "source_sha256": "e217e4ebc8bb3deb038dad73993647d7adbd01735c74a81c56f398386dcc85c9",
+      "source_git_blob": "4067afb8ae4c550cc72d9f5e77e7f2bb5208078e",
+      "source_sha256": "7462f41c3bf39f9e039c0b509b5afdbc66ecd3d78eba0244301f02d28089f04f",
       "authored_from_revision": "9f8d40f3f3ff8ddbf2cb6b804385a2169a6a315c",
       "abi_contract": "hia/neuron_interval_plan.buffer_contract.json"
+    },
+    {
+      "module": "neuron_calibration",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_calibration.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The exact existing runtime_types::calibrate integer decision: sequence-window short circuit, signed prediction-error conversion, saturating-u64 PPM scaling and unsigned denominator division, confidence/OOD clipping and five abstention thresholds. Actual callers are Cell decide_cell and runtime_output::prepare_output through runtime_prepared; Agentd and Intelligence retain their existing runtime adapters. Original identity/configuration validation, model formula parameters, resource envelopes, receipt digests, prepare/commit and persistent owners stay in the host. Zero denominators retain the original private-helper panic, with unchanged sequence/error precedence. No new daemon activation or persistent-owner implementation is claimed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-calibration"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_calibration_abi.py",
+      "source_revision": null,
+      "source_git_blob": "426b77020953745a2745a9ccaa81325a693f30df",
+      "source_sha256": "22a53d4c89cd0b80786ab01f0e07b76dae7f16dfceff4f4d77f02f36ea10524d",
+      "authored_from_revision": "34bf817281ced42092b1fefb937e715dd7d47fba",
+      "abi_contract": "hia/neuron_calibration.buffer_contract.json"
+    },
+    {
+      "module": "cognitive_context_lease",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/cognitive_context_lease.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Existing Agentd CognitiveContext and CognitiveContextRevalidate control routes through cognitive_context::register_plan_lease and validate_plan_lease. HIA plans expired-row removal and earliest-expiry eviction in the original 1024-entry process-local table, including BTreeMap ties and full-table same-key replacement, and chooses the original final-use error order. The host retains its one-second lease, exact Instant sampling and nanoseconds, string identity interning, hashes, all authority and owner-cut reads, original async sequencing, Mutex and every table write. No durable owner or persistence moves in this module. The optional core retrieval learning journal append happens earlier and remains committed if a later lease stage refuses; this kernel guarantees no lease-table cleanup/insertion on ABI refusal, not a cross-owner atomic rollback.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "link_feature": "cognitive-context-lease"
+        }
+      ],
+      "raw_abi_gate": "test_cognitive_context_lease_abi.py",
+      "source_revision": null,
+      "source_git_blob": "e97b6876700e6ce300f04cf0bb10bddbde86b914",
+      "source_sha256": "d4eefc12da4d7dfc87299a88f502e956e80a7f103b8a7ac92931a74d5921b7bb",
+      "authored_from_revision": "cf09b712e1e74e001613b13b876e6a1c0672d9e9",
+      "abi_contract": "hia/cognitive_context_lease.buffer_contract.json"
+    },
+    {
+      "module": "neuron_runtime_config",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_runtime_config.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The complete existing numeric predicate in NeuronRuntimeConfigV1::validate_native, reached by runtime bootstrap/recovery/binding, CellDefinition validation and protocol config construction. It checks state-width equality, input/modulator dimensions, latency ordering, nonzero allocation/checkpoint budgets and the original inclusive write-amplification range. All usize/u64/u32 domains and original error priority are preserved. Earlier identity/digest/native.digest checks and subsequent calibration validation remain in their original caller positions. No storage, persistent owner, model algorithm, resource policy or daemon activation change.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-runtime-config"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_runtime_config_abi.py",
+      "source_revision": null,
+      "source_git_blob": "622ef6d124b2a72c662cf1c31097a79d0c2f2dec",
+      "source_sha256": "90263b86e95344e2bcc2d1097f320082158ed01d7232088f5f2db15de63e2bc2",
+      "authored_from_revision": "71ffe9546a962211e400b0b66f8dffdfada5f4c9",
+      "abi_contract": "hia/neuron_runtime_config.buffer_contract.json"
     }
   ],
   "platform_components": [

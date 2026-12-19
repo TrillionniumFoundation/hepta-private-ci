@@ -11,6 +11,8 @@ from native_archive_admission import selected as archive_selected
 from native_archive_mutations import rejected_cases as rejected_archive_cases
 from native_elf_naming_admission import selected as naming_selected
 from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
+from native_elf_shared_admission import selected as shared_selected
+from native_elf_shared_mutations import rejected_cases as rejected_shared_cases
 from test_network_host_abi import native_inputs
 from unified_diff_abi.admission import admit
 
@@ -118,6 +120,9 @@ def main():
                                        lambda name: check(name, network, False))
             if naming_selected(original):
                 rejected_naming_cases(artifacts, "network_host",
+                                      lambda name: check(name, network, False))
+            if shared_selected(original):
+                rejected_shared_cases(artifacts, "network_host",
                                       lambda name: check(name, network, False))
             report["bootstrap_sha256"] = original["compiler_sha256"]
             report["build_report_sha256"] = hashlib.sha256(

@@ -151,6 +151,7 @@ fn hia_link_fd(root: &std::path::Path, dir: &std::path::Path) {
         &archive,
     );
     hia_admit_elf_naming(root, dir, report, &link, &policy, get("policy_symbol"));
+    hia_admit_elf_shared_fd_boundary(root, dir, report, &link);
     let out = std::path::PathBuf::from(
         std::env::var_os("OUT_DIR").unwrap_or_else(|| panic!("FD Cargo output")),
     );

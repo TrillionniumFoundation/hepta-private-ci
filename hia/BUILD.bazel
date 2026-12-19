@@ -8,6 +8,7 @@ filegroup(
         "cargo_native_archive.rs",
         "cargo_native_elf_naming.rs",
         "cargo_native_elf_remainders.rs",
+        "cargo_native_elf_shared.rs",
         "cargo_native_producer.rs",
         "experimental/native_archive/archive_emit.hepta",
         "experimental/native_archive/contract.json",
@@ -17,6 +18,10 @@ filegroup(
         "experimental/native_elf_remainders/fd_rename.hepta",
         "experimental/native_elf_remainders/launcher_text.contract.json",
         "experimental/native_elf_remainders/launcher_text.hepta",
+        "experimental/native_elf_shared_stream/child.py",
+        "experimental/native_elf_shared_stream/contract.json",
+        "experimental/native_elf_shared_stream/execute.py",
+        "experimental/native_elf_shared_stream/link_shared_stream.hepta",
         "fd_archive.py",
         "fd_build.py",
         "fd_transfer.contract.json",
@@ -28,6 +33,8 @@ filegroup(
         "native_elf_naming_backend.py",
         "native_elf_remainders.selection.json",
         "native_elf_remainders_backend.py",
+        "native_elf_shared.selection.json",
+        "native_elf_shared_backend.py",
         "native_producer_budget.S",
         "native_producer_budget.py",
         "native_source_producer.py",
@@ -43,6 +50,7 @@ filegroup(
         "cargo_native_archive.rs",
         "cargo_native_elf_naming.rs",
         "cargo_native_elf_remainders.rs",
+        "cargo_native_elf_shared.rs",
         "cargo_native_producer.rs",
     ],
     visibility = ["//visibility:public"],
@@ -52,6 +60,7 @@ exports_files([
     "cargo_native_archive.rs",
     "cargo_native_elf_naming.rs",
     "cargo_native_elf_remainders.rs",
+    "cargo_native_elf_shared.rs",
     "cargo_build.rs",
     "cargo_native_producer.rs",
     "cargo_fd_build.rs",
@@ -119,5 +128,24 @@ filegroup(
 filegroup(
     name = "neuron_interval_plan_original_fixture",
     srcs = ["tests/fixtures/neuron_interval_plan/original_functions.rs"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_calibration_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_calibration/original_calibrate.rs.txt",
+        "tests/fixtures/neuron_calibration/original_constants.rs.txt",
+        "tests/fixtures/neuron_calibration/original_prepare_output.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_runtime_config_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_runtime_config/original_constants.rs.txt",
+        "tests/fixtures/neuron_runtime_config/original_impl.rs.txt",
+    ],
     visibility = ["//codex-rs/hepta-neuron:__pkg__"],
 )

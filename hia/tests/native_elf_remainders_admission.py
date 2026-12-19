@@ -93,7 +93,7 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
     parent = directory / "native-elf-remainders"
     backend = decode(bind(parent / "backend.json", naming_backend["remainder_backend_receipt_sha256"]))
     expected = {
-        "schema": "codex.hia.native-elf-remainders-backend.v1", "status": "built", "backend": MODE,
+        "schema": "codex.hia.native-elf-remainders-backend.v2", "status": "built", "backend": MODE,
         "revision": build["toolchain"]["revision"], "compiler_sha256": build["compiler_sha256"],
         "phase": PHASE, "compile_mode": "native-selfhost", "source_cli_selected": cli,
         "kernels": list(KERNELS), "kernel_count": len(KERNELS), "operations": operations,
@@ -108,11 +108,11 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
     require(bind(parent / "selection.json", backend["selection_sha256"]) == canonical,
             "ELF remainder selection is not the checked canonical bytes")
     selection = decode(canonical)
-    fields = {"schema", "backend", "revision", "compiler_sha256", "observer_sha256", "observer_driver_sha256"}
+    fields = {"schema", "backend", "revision", "compiler_sha256", "observer_sha256", "observer_driver_sha256", "image_format"}
     fields.update(name + "_" + kind + "_sha256" for name in KERNELS
-                  for kind in ("source", "contract", "object", "library"))
+                  for kind in ("source", "contract", "object", "image"))
     require(set(selection) == fields, "ELF remainder selection inventory differs")
-    fixed(selection, {"schema": "codex.hia.native-elf-remainders-selection.v1", "backend": MODE,
+    fixed(selection, {"schema": "codex.hia.native-elf-remainders-selection.v2", "backend": MODE, "image_format": "flat-x86-64",
                       "revision": build["toolchain"]["revision"], "compiler_sha256": build["compiler_sha256"]},
           "ELF remainder selected pin differs")
     for key, name in (("observer_sha256", "observer.py"), ("observer_driver_sha256", "observer-driver.py")):
@@ -130,7 +130,8 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
         digest = backend["kernel_" + name + "_sha256"]
         kernel = decode(bind(child / "kernel.json", digest))
         expected = {
-            "schema": "codex.hia.native-elf-remainder-kernel.v1", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainder-kernel.v2", "status": "built", "backend": MODE,
+            "image_format": "flat-x86-64", "ld_invoked": False, "image_custody": "Python copies the admitted pinned object's .text unchanged",
             "kernel": name, "auxiliary": label, "phase": PHASE, "compile_mode": "native-selfhost",
             "compiler_sha256": build["compiler_sha256"], "source_sha256": selection[name + "_source_sha256"],
             "entry_profile": "borrowed-buffers-u32-v1", "source_unchanged": True,
@@ -149,10 +150,12 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
         require(bind(child / (label + ".input.bin"), kernel["prepared_source_sha256"]) == prepared,
                 "ELF remainder actual compiled input differs")
         obj = bind(child / (label + ".o"), selection[name + "_object_sha256"])
-        library = bind(child / "kernel.so", selection[name + "_library_sha256"])
+        image = bind(child / "kernel.image.bin", selection[name + "_image_sha256"])
+        from build import text_section
+        require(image == text_section(obj), "ELF auxiliary image differs from pinned object text")
         fixed(kernel, {"object_sha256": sha(obj), "object_bytes": len(obj),
-                       "library_sha256": sha(library), "library_bytes": len(library)},
-              "ELF remainder selected native object/library differs")
+                       "image_sha256": sha(image), "image_bytes": len(image)},
+              "ELF remainder selected native object/image differs")
         compilation = decode(bind(child / "kernel-compilation.json", kernel["compilation_sha256"]))
         compiled = bind(child / (label + ".output.bin"), kernel["compiler_output_sha256"])
         require(len(compiled) == CAPACITY and compiled == obj + b"\xa5" * (CAPACITY - len(obj)),
@@ -184,9 +187,9 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
         product = bind(directory / output_path, recipe["product_sha256"])
         capacity = output_bytes + 23
         fixed(recipe, {
-            "schema": "codex.hia.native-elf-remainder-emission.v1", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainder-emission.v2", "status": "built", "backend": MODE,
             "operation": operation, "kernel": name, "kernel_receipt_sha256": backend["kernel_" + name + "_sha256"],
-            "library_sha256": selection[name + "_library_sha256"],
+            "image_sha256": selection[name + "_image_sha256"],
             "relative_input": input_path, "relative_output": output_path,
             "input_object_bytes": input_bytes, "output_capacity": capacity, "output_bytes": output_bytes,
             "workspace_bytes": 0, "abi_status": 0, "source_unchanged": True, "objcopy_invoked": False,
@@ -200,18 +203,18 @@ def admit(directory, build, naming_backend, naming_selection, source_root=HIA):
         require(buffer == product + b"\xa5" * (capacity - len(product)),
                 "ELF remainder output/canary differs")
         request(bind(calls / (operation + ".request.json"), recipe["request_sha256"]),
-                selection[name + "_library_sha256"], sha(original), capacity, 0,
-                "/native-elf-remainders/" + name + "/kernel.so",
+                selection[name + "_image_sha256"], sha(original), capacity, 0,
+                "/native-elf-remainders/" + name + "/kernel.image.bin",
                 "/native-elf-remainders/" + name + "/calls/" + operation + ".input.bin",
-                "/native-elf-remainders/" + name + "/calls/" + operation + ".output.bin", "linked-selfhost")
+                "/native-elf-remainders/" + name + "/calls/" + operation + ".output.bin", "flat-x86-64")
         invocation = decode(bind(calls / (operation + ".receipt.json"), recipe["invocation_sha256"]))
         fixed(invocation, {
             "status": "returned", "case": operation, "abi_status": 0, "return_encoding": "zero-extended-u32",
             "result_u64": output_bytes, "core_u32": output_bytes, "source_unchanged": True,
-            "forbidden_compiler_modules_loaded": [], "format": "linked-selfhost",
+            "forbidden_compiler_modules_loaded": [], "format": "flat-x86-64",
             "input_sha256": sha(original), "source_sha256": sha(original), "input_bytes": input_bytes,
-            "artifact_sha256": selection[name + "_library_sha256"],
-            "image_sha256": selection[name + "_library_sha256"], "runner_sha256": selection["observer_sha256"],
+            "artifact_sha256": selection[name + "_image_sha256"],
+            "image_sha256": selection[name + "_image_sha256"], "runner_sha256": selection["observer_sha256"],
             "output_sha256": sha(buffer),
             "limits": {"cpu_seconds": 10, "address_bytes": 256 << 20, "stack_bytes": 8 << 20,
                        "core_dumpable": False, "output_capacity": capacity, "workspace_bytes": 0},
@@ -252,7 +255,7 @@ def fixture_inputs(artifacts, source, native, selected):
         label = auxiliary(name)
         child = parent / name
         relative.extend(child / (label + suffix) for suffix in (".o", ".input.bin", ".output.bin", ".request.json"))
-        relative.extend(child / file for file in ("kernel.json", "kernel.so", "kernel-compilation.json"))
+        relative.extend(child / file for file in ("kernel.json", "kernel.image.bin", "kernel-compilation.json"))
     operations = [("fd_adapter", "fd_rename")]
     if build["build_mode"] == "native-selfhost-source-bundle-v1":
         operations.insert(0, ("launcher_text", "launcher_text"))

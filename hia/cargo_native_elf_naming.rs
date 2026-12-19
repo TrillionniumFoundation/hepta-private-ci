@@ -31,7 +31,7 @@ fn hia_admit_elf_naming(
     }
     let mode = "native-hia-elf-name-v2";
     assert_eq!(link.value("naming_backend"), mode, "archive link backend");
-    hia_archive_expect(report, "schema", "\"codex.hia.native-build.v5\"");
+    hia_archive_expect(report, "schema", &format!("\"{}\"", link.schema));
     hia_archive_expect(report, "object_naming", &format!("\"{mode}\""));
     assert_eq!(
         hia_json_hash(report, "native_elf_naming_receipt_sha256"),
@@ -43,7 +43,7 @@ fn hia_admit_elf_naming(
         link.value("naming_backend_receipt_sha256"),
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-naming-backend.v2\""),
+        ("schema", "\"codex.hia.native-elf-naming-backend.v3\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-name-v2\""),
         ("inputs_unchanged", "true"),
@@ -108,9 +108,10 @@ fn hia_admit_elf_naming(
     hia_archive_expect(
         selection,
         "schema",
-        "\"codex.hia.native-elf-naming-selection.v2\"",
+        "\"codex.hia.native-elf-naming-selection.v3\"",
     );
     hia_archive_expect(selection, "backend", "\"native-hia-elf-name-v2\"");
+    hia_archive_expect(selection, "image_format", "\"flat-x86-64\"");
     hia_archive_expect(
         selection,
         "revision",
@@ -138,7 +139,9 @@ fn hia_admit_elf_naming(
     let kernel_digest = hia_json_hash(&backend, "kernel_receipt_sha256");
     let kernel = hia_archive_json(&directory.join("kernel.json"), &kernel_digest);
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-naming-kernel.v1\""),
+        ("schema", "\"codex.hia.native-elf-naming-kernel.v2\""),
+        ("image_format", "\"flat-x86-64\""),
+        ("ld_invoked", "false"),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-name-v2\""),
         ("entry_profile", "\"borrowed-buffers-u32-v1\""),
@@ -148,6 +151,11 @@ fn hia_admit_elf_naming(
     ] {
         hia_archive_expect(&kernel, key, expected);
     }
+    hia_archive_expect(
+        &kernel,
+        "image_custody",
+        "\"Python copies the admitted pinned object's .text unchanged\"",
+    );
     hia_archive_expect(&kernel, "compile_mode", &format!("\"{}\"", link.mode));
     assert_eq!(
         hia_json_hash(&kernel, "compiler_sha256"),
@@ -158,22 +166,24 @@ fn hia_admit_elf_naming(
         hia_json_hash(selection, "source_sha256")
     );
     let object_digest = hia_json_hash(selection, "kernel_object_sha256");
-    let library_digest = hia_json_hash(selection, "kernel_library_sha256");
+    let image_digest = hia_json_hash(selection, "kernel_image_sha256");
     assert_eq!(
         hia_json_hash(&backend, "kernel_object_sha256"),
         object_digest
     );
-    assert_eq!(
-        hia_json_hash(&backend, "kernel_library_sha256"),
-        library_digest
-    );
+    assert_eq!(hia_json_hash(&backend, "kernel_image_sha256"), image_digest);
     assert_eq!(hia_json_hash(&kernel, "object_sha256"), object_digest);
-    assert_eq!(hia_json_hash(&kernel, "library_sha256"), library_digest);
+    assert_eq!(hia_json_hash(&kernel, "image_sha256"), image_digest);
     let object = hia_checked(&dir.join("native_elf_naming_kernel.o"), &object_digest);
-    let _ = hia_object_text(&object, "f0");
-    let library = hia_checked(&directory.join("kernel.so"), &library_digest);
+    let text = hia_object_text(&object, "f0");
+    let image = hia_checked(&directory.join("kernel.image.bin"), &image_digest);
+    assert_eq!(
+        image.as_slice(),
+        text,
+        "ELF auxiliary image differs from pinned object text"
+    );
     hia_archive_expect(&kernel, "object_bytes", &object.len().to_string());
-    hia_archive_expect(&kernel, "library_bytes", &library.len().to_string());
+    hia_archive_expect(&kernel, "image_bytes", &image.len().to_string());
     let source = hia_checked(
         &root.join("experimental/native_elf_naming/normalize.hepta"),
         &hia_json_hash(selection, "source_sha256"),
@@ -303,7 +313,7 @@ fn hia_admit_elf_naming(
         "naming symbol profile"
     );
     for (key, expected) in [
-        ("schema", "\"codex.hia.native-elf-naming-emission.v1\""),
+        ("schema", "\"codex.hia.native-elf-naming-emission.v2\""),
         ("status", "\"built\""),
         ("backend", "\"native-hia-elf-name-v2\""),
         ("abi_status", "0"),
@@ -321,7 +331,7 @@ fn hia_admit_elf_naming(
         hia_json_hash(&recipe, "kernel_receipt_sha256"),
         kernel_digest
     );
-    assert_eq!(hia_json_hash(&recipe, "library_sha256"), library_digest);
+    assert_eq!(hia_json_hash(&recipe, "image_sha256"), image_digest);
     hia_archive_expect(&recipe, "input_object_bytes", &original.len().to_string());
     let mut packet = Vec::new();
     for word in [
@@ -358,7 +368,7 @@ fn hia_admit_elf_naming(
         &request,
         "native-elf-naming",
         module,
-        &library_digest,
+        &image_digest,
         &packet_digest,
         capacity,
     );
@@ -386,7 +396,7 @@ fn hia_admit_elf_naming(
         ("return_encoding", "\"zero-extended-u32\""),
         ("source_unchanged", "true"),
         ("forbidden_compiler_modules_loaded", "[]"),
-        ("format", "\"linked-selfhost\""),
+        ("format", "\"flat-x86-64\""),
     ] {
         hia_archive_expect(&invocation, key, expected);
     }
@@ -398,7 +408,7 @@ fn hia_admit_elf_naming(
         assert_eq!(hia_json_hash(&invocation, key), packet_digest);
     }
     for key in ["artifact_sha256", "image_sha256"] {
-        assert_eq!(hia_json_hash(&invocation, key), library_digest);
+        assert_eq!(hia_json_hash(&invocation, key), image_digest);
     }
     assert_eq!(
         hia_json_hash(&invocation, "runner_sha256"),

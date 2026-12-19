@@ -144,10 +144,10 @@ block success(xs:readbuf,xo:mutbuf,xelapsed:u64,xstep:u64,xcount:u64)
   success_status:u64 = const() {"value":0}
   success_written:u32 = call(xs,xo,success_status,xelapsed,xstep,xcount) {"function":"reply"}
   ret(success_written)
-block arithmetic_error(arithmetics:readbuf,arithmetico:mutbuf)
+block arithmetic_error(arithmetic_source:readbuf,arithmetico:mutbuf)
   arithmetic_status:u64 = const() {"value":1}
   arithmetic_zero:u64 = const() {"value":0}
-  arithmetic_written:u32 = call(arithmetics,arithmetico,arithmetic_status,arithmetic_zero,arithmetic_zero,arithmetic_zero) {"function":"reply"}
+  arithmetic_written:u32 = call(arithmetic_source,arithmetico,arithmetic_status,arithmetic_zero,arithmetic_zero,arithmetic_zero) {"function":"reply"}
   ret(arithmetic_written)
 block nonincreasing_error(nonincreasings:readbuf,nonincreasingo:mutbuf)
   nonincreasing_status:u64 = const() {"value":2}

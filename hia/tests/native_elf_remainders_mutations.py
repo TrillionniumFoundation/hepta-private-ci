@@ -113,6 +113,10 @@ def rejected_cases(directory, check):
             ("phase", ("phase",), "component-producer"),
             ("compile-mode", ("compile_mode",), "native-selfhost-source-bundle-v1"),
             ("custody-type", ("source_unchanged",), 1),
+            ("format", ("image_format",), "linked-selfhost"),
+            ("ld", ("ld_invoked",), True),
+            ("ld-type", ("ld_invoked",), 0),
+            ("image-custody", ("image_custody",), "GNU ld"),
         ):
             add(name + "-kernel-" + label_suffix, child / "kernel.json", fields, value)
         for label_suffix, fields, value in (
@@ -136,8 +140,8 @@ def rejected_cases(directory, check):
                              ("output_bytes", 0), ("objcopy_invoked", True)):
             add(operation + "-recipe-" + field, root / (operation + ".json"), (field,), value)
         calls = root / name / "calls"
-        for field, value in (("format", "flat-x86-64"), ("capacity", 0), ("workspace_size", 1),
-                             ("source", "/wrong/input.bin"), ("unexpected", True)):
+        for field, value in (("format", "linked-selfhost"), ("capacity", 0), ("workspace_size", 1),
+                             ("source", "/wrong/input.bin"), ("image", "/old/native-elf-remainders/" + name + "/kernel.so"), ("unexpected", True)):
             add(operation + "-request-" + field, calls / (operation + ".request.json"), (field,), value)
         for label, fields, value in (
             ("status", ("status",), "failed"), ("abi", ("abi_status",), 1),

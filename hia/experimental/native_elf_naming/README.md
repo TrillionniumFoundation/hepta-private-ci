@@ -54,8 +54,13 @@ captures live Linux limits. The production builder instead freshly rebuilds
 real B1/B2/B3 and the kernel, and its production budget gate is
 `hia/tests/test_native_elf_naming_budget.py`.
 
-The checked selection pins the HIA source and contract, emitted object, linked
-shared image, compiler, observer and observer-driver bytes. Python and Cargo
+The production selection pins the HIA source and contract, emitted object,
+its unchanged .text flat image, compiler, observer and observer-driver bytes.
+It executes kernel.image.bin through the same official observer's
+flat-x86-64 entry. The inspected object has f0 at the start of .text and
+no external relocations. Both admissions compare image bytes back to that
+object and require ld_invoked=false; the standalone shared-library experiments
+above remain independent reference evidence. Python and Cargo
 admission bind the actual compilation, complete manifest inventory, request,
 returned object, untouched output suffix and exact original resource budgets.
 They reject rehashed false assertions as well as byte changes.
@@ -64,12 +69,12 @@ They reject rehashed false assertions as well as byte changes.
 
 Python owns Core verification, framing, selection, files, process supervision
 and JSON receipts. The pinned Python observer owns loading and the FFI/syscall
-boundary. GNU ld links the kernel and artifacts. Two independent objcopy uses
-remain: source-producer budget-adapter text extraction, and the FD adapter's
-two-symbol transform with a real PC-relative relocation. No Python-free cold
+boundary, including copying auxiliary .text unchanged. GNU ld links product
+images. The production naming selection also uses the two separately admitted
+remainder kernels for source-producer budget-adapter text extraction and the
+FD adapter's two-symbol transform with its real PC-relative relocation. No Python-free cold
 installation or HIA-owned Agentd main loop is established.
 
-The next object-domain boundary is that FD adapter transform. It requires a
-separate exact nine-section profile, preserves the relocation and all machine
-instructions, and must pass the existing archive, static-link, transfer and
-actual EINTR gates against the original GNU oracle.
+That FD adapter transform has a separate exact nine-section profile, preserves
+the relocation and all machine instructions, and retains the existing archive,
+static-link, transfer and actual EINTR gates against the original GNU oracle.

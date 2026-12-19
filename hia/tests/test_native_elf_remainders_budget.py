@@ -58,12 +58,12 @@ def main():
 
         def invoke(kernel, label, source, capacity, workspace=0, witness=False):
             label = kernel + "-" + label
-            image = directory / "native-elf-remainders" / kernel / "kernel.so"
-            require(sha(image.read_bytes()) == selection[kernel + "_library_sha256"], "kernel differs")
+            image = directory / "native-elf-remainders" / kernel / "kernel.image.bin"
+            require(sha(image.read_bytes()) == selection[kernel + "_image_sha256"], "kernel differs")
             source_path, output_path = evidence / (label + ".input.bin"), evidence / (label + ".output.bin")
             request_path = evidence / (label + ".request.json")
             source_path.write_bytes(source)
-            request = {"format": "linked-selfhost", "image": str(image), "image_sha256": sha(image.read_bytes()),
+            request = {"format": "flat-x86-64", "image": str(image), "image_sha256": sha(image.read_bytes()),
                        "source": str(source_path), "source_sha256": sha(source), "capacity": capacity,
                        "workspace_size": workspace, "workspace_fill": 0, "output": str(output_path)}
             request_path.write_text(json.dumps(request, sort_keys=True) + "\n")

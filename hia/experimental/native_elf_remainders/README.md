@@ -74,6 +74,13 @@ ordinary-native B3 before starting the selected component producer. This is
 an explicit auxiliary bootstrap phase, never fallback. Product compilation
 stays on the selected ordinary/source-CLI path.
 
+Production copies each inspected, pinned object's exact .text into a pinned
+kernel.image.bin and invokes the unchanged official observer in
+flat-x86-64 mode. Kernel records require ld_invoked=false; Python and Rust
+admission bind image bytes back to the original object. This preserves the
+six-argument ABI, the original limits and the pre-producer bootstrap order.
+The standalone shared-library experiments above retain their historical scope.
+
 The standalone experimental drivers preserve their original reference scope.
 The production implementation is in native_elf_remainders_backend.py and
 selected through the canonical native_elf_naming.selection.json. Its v5 build
@@ -84,7 +91,7 @@ The common native-elf-remainders-budget stage reruns both transformations
 under the official observer and witnesses the selected launcher's real limits.
 
 Python still owns Core admission, framing, ELF entry wrapping, file I/O,
-custody and receipts. GNU as assembles the syscall/budget adapters; GNU ld
-links. The budget adapter remains transitional Linux assembly, not HIA.
+custody and receipts, including copying the auxiliary text unchanged. GNU as
+assembles the syscall/budget adapters; GNU ld links product images. The budget adapter remains transitional Linux assembly, not HIA.
 Removing objcopy does not mean the default CLI, installer, compiler observer
 or Agentd runtime has left its host implementation.
