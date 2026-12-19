@@ -8,8 +8,12 @@ import json
 from pathlib import Path
 import random
 import struct
+import sys
 import time
 import traceback
+
+sys.dont_write_bytecode = True
+ROOT = Path(__file__).resolve().parents[2]
 
 LOW, HIGH, U64 = -(1 << 63), (1 << 63) - 1, (1 << 64) - 1
 INVALID, SHORT = 0xFFFFFFFF, 0xFFFFFFFE
@@ -20,6 +24,10 @@ GUARD = bytes(range(1, 34))
 def require(value, message):
     if not value:
         raise AssertionError(message)
+
+
+def sha(path):
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
 def frame(slots, updates):
@@ -154,12 +162,40 @@ def run(args):
               'production_admission': False, 'typed_Rust_qualified': False, 'whole_product_qualified': False,
               'reference_cases': 0, 'native_calls': 0, 'malformed_cases': 0,
               'concurrent_calls': 0, 'chunked_sequences': 0, 'failed': 0, 'skipped': 0}
+    bound = {}
+    complete_build_admitted = False
     try:
-        library = args.library.resolve()
+        gate_path = Path(__file__).resolve()
+        bound[str(gate_path)] = sha(gate_path)
+        if args.library_dir is not None:
+            require(args.symbol == 'f0', 'current-locked uses the fixed namespaced aggregation symbol')
+            source = ROOT / 'hia/ndu_aggregation.hepta'
+            paths = [source, ROOT / 'codex-rs/utils/hia-native/src/ndu_aggregation.rs',
+                     ROOT / 'codex-rs/utils/hia-native/src/borrowed.rs',
+                     ROOT / 'hia/tests/test_network_host_abi.py',
+                     ROOT / 'hia/tests/toolchain_identity.py']
+            bound.update({str(path): sha(path) for path in paths})
+            from test_network_host_abi import native_inputs, recheck_inputs
+            directory = args.library_dir.resolve(strict=True)
+            native_inputs(directory / 'network_host.so', ROOT / 'hia/network_host.hepta',
+                          args.build_profile, report)
+            library = directory / 'libcodex_hia_ndu_aggregation.so'
+            build = json.loads((directory / 'build.json').read_bytes())
+            component = build['modules']['ndu_aggregation']
+            require(component['source_sha256'] == sha(source)
+                    and component['codex_link_abi']['library_sha256'] == sha(library),
+                    'aggregation source or namespaced library differs from complete build')
+            symbol = 'codex_hia_ndu_aggregation'
+            complete_build_admitted = True
+        else:
+            library, symbol = args.library.resolve(), args.symbol
+            report['development_scope'] = 'Isolated numerical ABI only; full Rust/product gates remain separate.'
         raw_library = library.read_bytes()
+        bound[str(library)] = hashlib.sha256(raw_library).hexdigest()
+        report['retained_inputs'] = bound
         report['library'] = {'path': str(library), 'bytes': len(raw_library),
                              'sha256': hashlib.sha256(raw_library).hexdigest()}
-        probe = Probe(library, args.symbol)
+        probe = Probe(library, symbol)
         reference_bytes, actual_bytes, index = bytearray(), bytearray(), []
         status_counts = {0: 0, 1: 0, 2: 0}
         data = corpus()
@@ -242,6 +278,24 @@ def run(args):
     except BaseException:
         report['error'] = traceback.format_exc()
         report['failed'] += 1
+    finally:
+        postflight_errors = []
+        for path, expected_sha in bound.items():
+            try:
+                require(sha(path) == expected_sha, 'retained input changed: ' + path)
+            except BaseException:
+                postflight_errors.append(traceback.format_exc())
+        if complete_build_admitted:
+            try:
+                require(recheck_inputs(report), 'complete native build inputs changed')
+            except BaseException:
+                postflight_errors.append(traceback.format_exc())
+        report['postflight_errors'] = postflight_errors
+        report['retained_inputs_unchanged'] = bool(bound) and not postflight_errors
+        if postflight_errors:
+            report['passed'] = False
+            report['failed'] += 1
+        report['production_admission'] = report['passed'] and complete_build_admitted
     report['elapsed_seconds'] = time.monotonic() - started
     report_path.write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps(report), flush=True)
@@ -250,7 +304,10 @@ def run(args):
 
 if __name__ == '__main__':
     parser = argparse.ArgumentParser()
-    parser.add_argument('--library', type=Path, required=True)
+    libraries = parser.add_mutually_exclusive_group(required=True)
+    libraries.add_argument('--library', type=Path)
+    libraries.add_argument('--library-dir', type=Path)
+    parser.add_argument('--build-profile', choices=('current-locked',), default='current-locked')
     parser.add_argument('--symbol', default='f0')
     parser.add_argument('--report', type=Path, required=True)
     raise SystemExit(run(parser.parse_args()))
