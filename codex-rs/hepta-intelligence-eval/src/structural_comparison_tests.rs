@@ -189,3 +189,6 @@ fn independent_signatures_bind_the_same_structural_design_and_later_observation(
         Err(StructuralComparisonErrorV1::Authentication(_))
     ));
 }
+
+#[path = "structural_comparison_commitment_tests.rs"]
+mod commitment_tests;

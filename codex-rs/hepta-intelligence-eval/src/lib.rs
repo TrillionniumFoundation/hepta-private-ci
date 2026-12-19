@@ -11,6 +11,10 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 mod artifact_product_runner;
+mod cell_role_qualification_replay;
+pub use cell_role_qualification_replay::CELL_ROLE_QUALIFICATION_REPLAY_SCHEMA_V1;
+pub use cell_role_qualification_replay::CellRoleQualificationReplayV1;
+pub use cell_role_qualification_replay::MAX_CELL_ROLE_QUALIFICATION_REPLAY_BYTES;
 mod closure;
 mod durable_holdout;
 mod fenced_holdout;
@@ -221,6 +225,7 @@ pub use self_evolution_selection::admit_self_evolution_selection_v1;
 pub use self_evolution_selection::prepare_self_evolution_selection_v1;
 pub use self_evolution_selection::rollback_signing_payload_v1;
 pub use self_evolution_selection::selection_signing_payload_v1;
+pub use self_evolution_selection::selection_signing_payload_v2;
 pub use sequential::DepthSupport;
 pub use sequential::FiniteHorizonEstimand;
 pub use sequential::SequentialError;
@@ -475,6 +480,7 @@ pub use structural_comparison::StructuralComparisonErrorV1;
 pub use structural_comparison::StructuralComparisonObservationV1;
 pub use structural_comparison::StructuralMutationKindV1;
 pub use structural_comparison::assess_signed_structural_comparison_v1;
+pub use structural_comparison::structural_comparison_plan_digest_v1;
 pub use structural_comparison::structural_comparison_plan_signing_payload_v1;
 pub use structural_comparison::structural_comparison_signing_payload_v1;
 

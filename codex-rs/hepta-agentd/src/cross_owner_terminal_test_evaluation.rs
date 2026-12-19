@@ -550,6 +550,7 @@ pub(super) fn qualify(
     let prepared = prepare_self_evolution_selection_v1(
         &policy,
         selected_request,
+        &qualification,
         bundle,
         fixture.roles,
         &evidence,
@@ -564,7 +565,7 @@ pub(super) fn qualify(
     .expect("actual ledger-backed selection preparation");
     let selector = signing.sign(
         LearningEvidenceRoleV1::Selector,
-        &selection_signing_payload_v1(prepared.receipt()).expect("selection payload"),
+        &selection_signing_payload_v2(prepared.receipt()).expect("selection payload"),
     );
     let selected = admit_self_evolution_selection_v1(
         prepared,

@@ -31,11 +31,14 @@ use crate::IndependentEvaluationBundleV1;
 use crate::IndependentEvaluationDispositionV1;
 use crate::LongitudinalTimeEvidenceV1;
 use crate::MetricRoleContractV2;
+use crate::ProductEvaluationError;
+use crate::ProductQualificationReceiptV1;
+use crate::ProductTimingEvidenceV1;
 use crate::SignedEvaluationError;
 use crate::SignedEvaluationEvidenceV1;
-use crate::decide_with_signed_longitudinal_evidence_v3;
 use crate::future_window_signing_payload_v1;
 use crate::longitudinal_evaluation_signing_payload_v3;
+use crate::revalidate_product_qualification_v1;
 
 const MAX_DATASET_RECORDS: u32 = 1_000_000;
 
@@ -75,6 +78,8 @@ pub struct SelfEvolutionSelectionReceiptV1 {
     pub evaluation_evidence_digest: Digest32,
     pub evaluation_authentication_digest: Digest32,
     pub evaluation_trust_digest: Digest32,
+    pub qualification_evidence_digest: Digest32,
+    pub qualification_publication_digest: Digest32,
     pub frozen_plan_digest: Digest32,
     pub minimum_dataset_records: u32,
     pub minimum_future_window_micros: u64,
@@ -225,6 +230,7 @@ impl VerifiedSelfEvolutionRollbackV1 {
 pub fn prepare_self_evolution_selection_v1(
     policy: &SelfEvolutionSelectionPolicyV1,
     request: SelfEvolutionSelectionRequestV1,
+    qualification: &ProductQualificationReceiptV1,
     evaluation_bundle: IndependentEvaluationBundleV1,
     metric_roles: Vec<MetricRoleContractV2>,
     evaluation_evidence: &SignedEvaluationEvidenceV1,
@@ -250,15 +256,28 @@ pub fn prepare_self_evolution_selection_v1(
         return Err(SelfEvolutionSelectionError::BindingMismatch);
     }
 
-    let evaluation = decide_with_signed_longitudinal_evidence_v3(
+    let evaluation = revalidate_product_qualification_v1(
+        qualification,
         evaluation_bundle.clone(),
         metric_roles.clone(),
         evaluation_evidence,
-        longitudinal_time,
-        policy.minimum_future_window_micros,
+        ProductTimingEvidenceV1::SystemLongitudinal {
+            timing: longitudinal_time,
+            minimum_window_micros: policy.minimum_future_window_micros,
+        },
         verifier,
         now,
-    )?;
+    )
+    .map_err(|error| match error {
+        ProductEvaluationError::Signed(error) => SelfEvolutionSelectionError::Evaluation(error),
+        ProductEvaluationError::Binding(_)
+        | ProductEvaluationError::Integrity(_)
+        | ProductEvaluationError::Frozen(_)
+        | ProductEvaluationError::Temporal(_)
+        | ProductEvaluationError::Holdout(_)
+        | ProductEvaluationError::Provider(_)
+        | ProductEvaluationError::Sink(_) => SelfEvolutionSelectionError::QualificationRejected,
+    })?;
     if evaluation.decision.disposition
         != IndependentEvaluationDispositionV1::EligibleForIndependentSelection
     {
@@ -319,6 +338,8 @@ pub fn prepare_self_evolution_selection_v1(
         evaluation_evidence_digest: evaluation.decision.evidence_digest,
         evaluation_authentication_digest: evaluation.authentication_digest,
         evaluation_trust_digest: evaluation.trust_digest,
+        qualification_evidence_digest: qualification.evidence_digest,
+        qualification_publication_digest: qualification.publication_digest,
         frozen_plan_digest: evaluation_bundle.frozen_plan.plan_digest,
         minimum_dataset_records: policy.minimum_dataset_records,
         minimum_future_window_micros: policy.minimum_future_window_micros,
@@ -334,6 +355,7 @@ pub fn prepare_self_evolution_selection_v1(
     })
 }
 
+/// Historical V1 signing bytes. Current admission requires the qualified V2 payload.
 pub fn selection_signing_payload_v1(
     receipt: &SelfEvolutionSelectionReceiptV1,
 ) -> Result<Vec<u8>, SelfEvolutionSelectionError> {
@@ -369,6 +391,44 @@ pub fn selection_signing_payload_v1(
     Ok(bytes)
 }
 
+/// V2 binds the exact published qualification as well as the selected candidate.
+pub fn selection_signing_payload_v2(
+    receipt: &SelfEvolutionSelectionReceiptV1,
+) -> Result<Vec<u8>, SelfEvolutionSelectionError> {
+    validate_receipt(receipt)?;
+    let mut bytes = b"hepta.intelligence-eval.self-evolution-selection.v2\0".to_vec();
+    for id in [
+        &receipt.selection_id,
+        &receipt.predecessor_id,
+        &receipt.candidate_id,
+        &receipt.no_change_baseline_id,
+    ] {
+        push_id(&mut bytes, id)?;
+    }
+    bytes.extend_from_slice(&receipt.predecessor_generation.get().to_be_bytes());
+    bytes.extend_from_slice(&receipt.candidate_generation.get().to_be_bytes());
+    for digest in [
+        receipt.objective_digest,
+        receipt.predecessor_artifact_digest,
+        receipt.candidate_artifact_digest,
+        receipt.no_change_baseline_digest,
+        receipt.dataset_digest,
+        receipt.ledger_head_digest,
+        receipt.evaluation_evidence_digest,
+        receipt.evaluation_authentication_digest,
+        receipt.evaluation_trust_digest,
+        receipt.qualification_evidence_digest,
+        receipt.qualification_publication_digest,
+        receipt.frozen_plan_digest,
+    ] {
+        require_digest(digest)?;
+        bytes.extend_from_slice(digest.as_array());
+    }
+    bytes.extend_from_slice(&receipt.minimum_dataset_records.to_be_bytes());
+    bytes.extend_from_slice(&receipt.minimum_future_window_micros.to_be_bytes());
+    Ok(bytes)
+}
+
 pub fn admit_self_evolution_selection_v1(
     prepared: PreparedSelfEvolutionSelectionV1,
     selector_evidence: &SignedLearningEvidenceV1,
@@ -378,7 +438,7 @@ pub fn admit_self_evolution_selection_v1(
     if verifier.trust_digest() != prepared.receipt.evaluation_trust_digest {
         return Err(SelfEvolutionSelectionError::BindingMismatch);
     }
-    let payload = selection_signing_payload_v1(&prepared.receipt)?;
+    let payload = selection_signing_payload_v2(&prepared.receipt)?;
     let selector = verifier.verify(
         LearningEvidenceRoleV1::Selector,
         selector_evidence,
@@ -390,7 +450,7 @@ pub fn admit_self_evolution_selection_v1(
     }
     let selector_evidence_digest = Digest32::of_bytes(&selector_evidence.signing_bytes());
     let mut digest_bytes =
-        b"hepta.intelligence-eval.self-evolution-selection-receipt.v1\0".to_vec();
+        b"hepta.intelligence-eval.self-evolution-selection-receipt.v2\0".to_vec();
     digest_bytes.extend_from_slice(&payload);
     digest_bytes.extend_from_slice(selector_evidence_digest.as_array());
     digest_bytes.extend_from_slice(&selector_evidence.signature);
@@ -567,6 +627,7 @@ pub enum SelfEvolutionSelectionError {
     BindingMismatch,
     GenerationMismatch,
     EvaluationRejected,
+    QualificationRejected,
     EmptyDigest,
     Arithmetic,
 }
@@ -604,3 +665,7 @@ mod rollback_tests;
 #[cfg(test)]
 #[path = "self_evolution_selection_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "self_evolution_ingress_tests.rs"]
+mod ingress_tests;

@@ -127,7 +127,7 @@ impl Fixture {
                 ),
             },
         };
-        let selector_payload = selection_signing_payload_v1(prepared.receipt())
+        let selector_payload = selection_signing_payload_v2(prepared.receipt())
             .unwrap_or_else(|error| panic!("payload: {error:?}"));
         let selector = signed(
             &verifier,

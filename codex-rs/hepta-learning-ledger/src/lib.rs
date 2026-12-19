@@ -14,6 +14,7 @@ mod ack_only_recovery;
 mod causal_v2;
 mod checkpoint;
 mod dataset_receipt_v3;
+mod dataset_records;
 mod durable;
 mod durable_codec;
 mod durable_lock;
@@ -206,3 +207,25 @@ mod shadow_tests;
 mod recovery_work;
 pub use recovery_work::LedgerRecoveryWorkV1;
 pub use recovery_work::measure_ledger_recovery_work;
+
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyCutV1;
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyObservationV1;
+#[cfg(unix)]
+pub use durable::ReadOnlyLedgerViewV1;
+#[cfg(unix)]
+pub use durable::decode_readonly_ledger_data_v1;
+#[cfg(unix)]
+pub use durable::encode_readonly_ledger_data_v1;
+pub use production::CommittedLearningAppendV1;
+#[cfg(unix)]
+pub use run_start::OriginalRunStartPrefixV1;
+#[cfg(unix)]
+pub use run_start::ReadOnlyRunStartViewV1;
+#[cfg(unix)]
+pub use run_start::RunStartReadOnlyFrameV1;
+#[cfg(unix)]
+pub use run_start::RunStartReadOnlyPublicationV1;
+#[cfg(unix)]
+pub use run_start::observe_original_run_start_prefix_v1;

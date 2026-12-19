@@ -118,6 +118,52 @@ impl std::fmt::Display for StructuralComparisonErrorV1 {
 }
 impl std::error::Error for StructuralComparisonErrorV1 {}
 
+/// Canonical digest of the design fields, excluding `frozen_plan_digest`.
+/// This supports constructing a reproducible design commitment. Admission
+/// still requires the complete plan signing payload and the later signed
+/// observations; signing this digest alone does not authorize a comparison.
+pub fn structural_comparison_plan_digest_v1(
+    plan: &FrozenStructuralComparisonV1,
+) -> Result<Digest32, StructuralComparisonErrorV1> {
+    let mut bytes = b"hepta.eval.structural-comparison-plan.v1\0".to_vec();
+    for id in [&plan.candidate_id, &plan.predecessor_id, &plan.no_change_id] {
+        let data = id.as_str().as_bytes();
+        let len =
+            u32::try_from(data.len()).map_err(|_| StructuralComparisonErrorV1::InvalidDesign)?;
+        bytes.extend_from_slice(&len.to_be_bytes());
+        bytes.extend_from_slice(data);
+    }
+    bytes.push(plan.mutation.tag());
+    for digest in [
+        plan.topology_admission_digest,
+        plan.objective_digest,
+        plan.rollback_plan_digest,
+        plan.dataset_digest,
+        plan.metric_policy_digest,
+    ] {
+        bytes.extend_from_slice(digest.as_array());
+    }
+    for value in [
+        plan.generation,
+        plan.frozen_at_unix_ms,
+        plan.future_start_unix_ms,
+        plan.future_end_unix_ms,
+    ] {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    for value in [
+        plan.maximum_compute_increase_ppm,
+        plan.maximum_latency_increase_ppm,
+        plan.maximum_rss_increase_ppm,
+        plan.maximum_negative_transfer_ppm,
+        plan.maximum_retention_loss_ppm,
+    ] {
+        bytes.extend_from_slice(&value.to_be_bytes());
+    }
+    bytes.extend_from_slice(&plan.minimum_ablation_delta_q24.to_be_bytes());
+    Ok(Digest32::of_bytes(&bytes))
+}
+
 fn validate_design(plan: &FrozenStructuralComparisonV1) -> Result<(), StructuralComparisonErrorV1> {
     if plan.candidate_id == plan.predecessor_id
         || plan.candidate_id == plan.no_change_id
