@@ -40,6 +40,8 @@ pub(crate) enum AppServerSocket {
 #[derive(Clone, Copy)]
 pub(crate) enum AppServerModelToolProfile {
     Standard,
+    ExplicitContextOnly,
+    NotesSeedOnly,
     #[cfg(target_os = "linux")]
     OriginalNotes,
     #[cfg(target_os = "linux")]
@@ -50,6 +52,7 @@ impl AppServerModelToolProfile {
     fn cognitive_tools_enabled(self) -> bool {
         match self {
             Self::Standard => true,
+            Self::ExplicitContextOnly | Self::NotesSeedOnly => false,
             #[cfg(target_os = "linux")]
             Self::OriginalNotes | Self::OriginalDesktop => false,
         }
@@ -79,6 +82,16 @@ pub(crate) async fn run_app_server(
             cognitive_runtime,
             production_mutation,
         ),
+        AppServerModelToolProfile::ExplicitContextOnly
+        | AppServerModelToolProfile::NotesSeedOnly => {
+            app_server_runtime_options_for_agent_with_profile(
+                &identity,
+                state,
+                cognitive_runtime,
+                production_mutation,
+                model_tools,
+            )
+        }
         #[cfg(target_os = "linux")]
         AppServerModelToolProfile::OriginalNotes | AppServerModelToolProfile::OriginalDesktop => {
             app_server_runtime_options_for_agent_with_profile(
@@ -240,8 +253,25 @@ fn app_server_runtime_options_with_writer(
     if !cognitive_tools_enabled {
         // Applied after managed config and per-request feature overrides.
         required_feature_states.insert(Feature::HeptaMemory, false);
-        required_feature_states.insert(Feature::HeptaFiniteApplicationTools, true);
+        #[cfg(target_os = "linux")]
+        if matches!(
+            model_tools,
+            AppServerModelToolProfile::OriginalNotes | AppServerModelToolProfile::OriginalDesktop
+        ) {
+            required_feature_states.insert(Feature::HeptaFiniteApplicationTools, true);
+        }
     }
+    let isolated_model_profile = matches!(
+        model_tools,
+        AppServerModelToolProfile::ExplicitContextOnly | AppServerModelToolProfile::NotesSeedOnly
+    );
+    if isolated_model_profile {
+        required_feature_states
+            .extend([(Feature::MemoryTool, false), (Feature::TokenBudget, false)]);
+    }
+    let qualification_turn_writer_enabled =
+        QUALIFICATION_TURN_WRITER_ENABLED && !isolated_model_profile;
+    let qualification_turn_writer = qualification_turn_writer.filter(|_| !isolated_model_profile);
     let turn_queue_capacity = usize::try_from(identity.resources.turn_queue_capacity)
         .map_err(|_| std::io::Error::other("turn queue capacity does not fit this platform"))?;
     let turn_queue_capacity = NonZeroUsize::new(turn_queue_capacity).ok_or_else(|| {
@@ -262,9 +292,9 @@ fn app_server_runtime_options_with_writer(
         // policy-gated local witness writes must be host-invoked and must not
         // create an unbound lease implicitly during turn startup.
         hepta_local_turn_lifecycle_enabled: false,
-        hepta_local_development_policy: QUALIFICATION_TURN_WRITER_ENABLED
+        hepta_local_development_policy: qualification_turn_writer_enabled
             .then_some(codex_hepta_memory::LocalDevelopmentLifecyclePolicy::qualification_only()),
-        hepta_qualification_turn_writer_enabled: QUALIFICATION_TURN_WRITER_ENABLED,
+        hepta_qualification_turn_writer_enabled: qualification_turn_writer_enabled,
         hepta_qualification_turn_writer: qualification_turn_writer,
         hepta_prompt_runtime_host: prompt_runtime_host,
         // This embedding-owned product capability is applied after managed
@@ -378,3 +408,7 @@ mod tests {
 #[cfg(all(test, target_os = "linux"))]
 #[path = "app_runtime_finite_tests.rs"]
 mod finite_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "app_runtime_isolated_tests.rs"]
+mod isolated_tests;

@@ -1187,6 +1187,7 @@ pub use notes_thread_tool::AgentdNotesThreadToolRuntime;
 #[cfg(target_os = "linux")]
 pub use notes_thread_tool::original_notes_thread_tools;
 pub use objective_runtime::authbus_objective_claims;
+pub use state::AgentdCircuitTaskInvocationProviderV1;
 pub use state::AgentdDesktopObjectiveConfig;
 pub use state::AgentdNotesObjectiveConfig;
 
@@ -2535,3 +2536,17 @@ pub(crate) use final_use_issuer::OriginalRootModelVersionIssuerV1;
 
 #[cfg(target_os = "linux")]
 pub(crate) use final_use_issuer::OriginalRootRetainedVersionIssuerV1;
+
+mod episodic_import;
+mod terminal_learning;
+mod terminal_learning_runtime;
+mod terminal_learning_types;
+pub use terminal_learning::AgentdTerminalLearningOwnerV1;
+pub use terminal_learning_runtime::TerminalLearningHandleV1;
+pub use terminal_learning_runtime::TerminalLearningRuntimeBootstrapV1;
+pub use terminal_learning_runtime::terminal_learning_channel_v1;
+pub use terminal_learning_types::TerminalLearningBudgetV1;
+pub use terminal_learning_types::TerminalLearningErrorV1;
+pub use terminal_learning_types::TerminalLearningReceiptV1;
+pub use terminal_learning_types::TerminalLearningRequestV1;
+pub use terminal_learning_types::TerminalLearningSourceLineageV1;

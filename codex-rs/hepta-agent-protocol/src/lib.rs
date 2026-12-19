@@ -4,12 +4,19 @@
 
 mod authbus;
 mod capabilities;
+mod episodic;
 mod evidence;
+pub use episodic::EPISODIC_SNAPSHOT_IMPORT_CAPABILITY;
+pub use episodic::EpisodicSnapshotImportResult;
+pub use episodic::MAX_EPISODIC_SNAPSHOT_IMPORT_BYTES;
 pub mod frozen_credit;
 mod generation;
 mod memory_cell;
 mod objective_history;
 mod q24_completed_history;
+mod q24_initial_task_progress;
+mod q24_outcome;
+mod q24_task_observation;
 mod q24_terminal_acceptance;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
@@ -59,6 +66,16 @@ pub use objective_history::ObjectiveJournalAnchor;
 pub use objective_history::ObjectivePublicationOutcome;
 pub use q24_completed_history::AGENTD_Q24_COMPLETED_HISTORY_CAPABILITY;
 pub use q24_completed_history::OriginalQ24CompletedHistoryDataV1;
+pub use q24_initial_task_progress::Q24OriginalInitialTaskCompletionV1;
+pub use q24_initial_task_progress::Q24OriginalInitialTaskProgressV1;
+pub use q24_outcome::AGENTD_Q24_ORIGINAL_OUTCOME_CAPABILITY;
+pub use q24_outcome::MAX_Q24_OUTCOME_PREIMAGE_BYTES;
+pub use q24_outcome::Q24OriginalObserverEvidenceV1;
+pub use q24_outcome::Q24OriginalTerminalOutcomeReceiptV1;
+pub use q24_outcome::Q24OriginalTerminalOutcomeRequestV1;
+pub use q24_task_observation::AGENTD_Q24_ORIGINAL_TASK_OBSERVATION_CAPABILITY;
+pub use q24_task_observation::MAX_Q24_DECISION_PREIMAGE_BYTES;
+pub use q24_task_observation::Q24OriginalTaskObservationV1;
 pub use q24_terminal_acceptance::OriginalQ24TerminalAcceptanceDataV1;
 
 use std::path::PathBuf;
@@ -613,6 +630,13 @@ pub enum AgentdMethod {
     Generation {
         request: Box<GenerationControlRequestV1>,
     },
+    Q24OriginalTerminalOutcome {
+        request: Box<Q24OriginalTerminalOutcomeRequestV1>,
+    },
+    Q24OriginalTaskObservation {},
+    Q24OriginalInitialTaskProgress {
+        request: AuthBusObjectiveIngress,
+    },
     OriginalQ24CompletedHistory {},
     OriginalQ24TerminalAcceptance {},
     Health,
@@ -643,6 +667,9 @@ pub enum AgentdMethod {
     },
     KernelEvidenceVerify {
         request: KernelEvidenceVerifyV1,
+    },
+    EpisodicSnapshotImport {
+        snapshot_json: String,
     },
     CognitiveContext {
         query: String,
@@ -831,6 +858,9 @@ pub enum AgentdPayload {
     MemoryCellRead(crate::MemoryCellReadSnapshot),
     Capabilities(AgentdCapabilitySet),
     Generation(GenerationControlResponseV1),
+    Q24OriginalTerminalOutcome(Q24OriginalTerminalOutcomeReceiptV1),
+    Q24OriginalTaskObservation(Q24OriginalTaskObservationV1),
+    Q24OriginalInitialTaskProgress(Q24OriginalInitialTaskProgressV1),
     OriginalQ24CompletedHistory {
         data: Option<OriginalQ24CompletedHistoryDataV1>,
     },
@@ -850,6 +880,7 @@ pub enum AgentdPayload {
         run_id: String,
         conflict_digest: String,
     },
+    EpisodicSnapshotImported(EpisodicSnapshotImportResult),
     CognitiveContext(CognitiveContextSnapshot),
     CognitiveContextRevalidated(CognitiveContextRevalidation),
     AuthBusTextStatus(AuthBusTextStatus),

@@ -29,6 +29,10 @@ use crate::app_runtime::run_app_server;
 use crate::automation::spawn_automation_service;
 use crate::config::AgentdSocketInputs;
 
+#[cfg(target_os = "linux")]
+#[path = "runtime_source_capture.rs"]
+pub(crate) mod source_capture;
+
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
 const APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
@@ -56,6 +60,17 @@ pub async fn run_with_shutdown(
         config.require_finite_application_profile()?;
     }
     #[cfg(target_os = "linux")]
+    config.require_root_learning_assembled()?;
+    let circuit_task = config.take_circuit_task_bootstrap()?;
+    #[cfg(target_os = "linux")]
+    let original_source_capture = config.take_original_source_capture()?;
+    #[cfg(target_os = "linux")]
+    let original_run_start_retention = config.take_original_run_start_retention();
+    #[cfg(target_os = "linux")]
+    let original_q24_outcome = config.take_original_q24_outcome_control();
+    #[cfg(target_os = "linux")]
+    let original_q24_completed_history = config.take_original_q24_completed_history();
+    #[cfg(target_os = "linux")]
     let notes_ui = config.take_original_notes_ui();
     #[cfg(target_os = "linux")]
     let notes_thread_tools = config.take_original_notes_thread_tools();
@@ -79,7 +94,31 @@ pub async fn run_with_shutdown(
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let mut learning_iteration = config.take_learning_iteration_bootstrap();
+    let circuit_learning_delivery = learning_iteration
+        .as_mut()
+        .and_then(crate::LearningIterationRuntimeBootstrapV1::take_circuit_delivery);
+    #[cfg(target_os = "linux")]
+    let resident_learning = config.take_root_resident_learning_delivery();
+    #[cfg(target_os = "linux")]
+    if resident_learning.is_some() && (learning_iteration.is_some() || circuit_task.is_none()) {
+        return Err(AgentdError::Invalid(
+            "resident learning requires exclusive ordinary delivery".into(),
+        ));
+    }
+    let terminal_learning = config.take_terminal_learning_bootstrap()?;
     let neuron_generation = config.take_neuron_generation_bootstrap();
+    if let Some(learning) = &learning_iteration {
+        let learning: &crate::LearningIterationRuntimeBootstrapV1 = learning;
+        learning
+            .require_proposal_owner(plasticity_bootstrap.is_some())
+            .await?;
+    }
+    if circuit_learning_delivery.is_some() && circuit_task.is_none() {
+        return Err(AgentdError::Invalid(
+            "Circuit learning delivery requires the ordinary Circuit task profile".into(),
+        ));
+    }
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -105,6 +144,14 @@ pub async fn run_with_shutdown(
         .map(std::path::Path::to_path_buf);
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
+    let episodic_snapshot_import = config.take_episodic_snapshot_import();
+    let app_server_model_tools = if config.original_notes_seed_only() {
+        crate::app_runtime::AppServerModelToolProfile::NotesSeedOnly
+    } else if episodic_snapshot_import.is_some() {
+        crate::app_runtime::AppServerModelToolProfile::ExplicitContextOnly
+    } else {
+        app_server_model_tools
+    };
     let native_memory_cell = config.native_memory_cell();
     let native_memory_registration = config.native_memory_registration();
     #[cfg(target_os = "linux")]
@@ -135,6 +182,13 @@ pub async fn run_with_shutdown(
     let intelligence_physical = config.intelligence_physical_host();
     let objective_input_owner = config.objective_input_owner();
     let memory_federation_host_profile = config.memory_federation_host_profile();
+    if episodic_snapshot_import.is_some()
+        && (notes_objective.is_some() || desktop_objective.is_some() || neuron_generation.is_some())
+    {
+        return Err(AgentdError::Invalid(
+            "episodic import requires the ordinary Agentd execution profile".into(),
+        ));
+    }
     let (identity, registry, writer_lock) = config.into_parts();
     let federation_owner_layouts = registry
         .load()?
@@ -148,6 +202,31 @@ pub async fn run_with_shutdown(
         registry,
         EVENT_CAPACITY,
     )?);
+    if let Some(delivery) = &circuit_learning_delivery {
+        let delivery: &crate::learning_iteration::CircuitLearningDeliveryRuntimeV1 = delivery;
+        delivery.attach_sources(&state)?;
+    }
+    let circuit_task = if let Some((bootstrap, invocation)) = circuit_task {
+        state
+            .circuit_task
+            .set(bootstrap.handle())
+            .map_err(|_| AgentdError::Invalid("Circuit task owner already attached".into()))?;
+        state
+            .circuit_task_invocation
+            .set(invocation)
+            .map_err(|_| AgentdError::Invalid("Circuit task invocation already attached".into()))?;
+        Some(bootstrap)
+    } else {
+        None
+    };
+    #[cfg(target_os = "linux")]
+    if let Some(producer) = original_q24_outcome {
+        AgentdState::attach_original_q24_outcome_control(&state, producer)?;
+    }
+    #[cfg(target_os = "linux")]
+    if let Some(completed) = original_q24_completed_history {
+        AgentdState::attach_original_q24_completed_history(&state, completed)?;
+    }
     if let Some(bootstrap) = &neuron_generation {
         bootstrap.attach(&state)?;
     }
@@ -211,6 +290,12 @@ pub async fn run_with_shutdown(
             AgentdError::Invalid("objective input owner already attached".to_string())
         })?;
     }
+    if let Some(ingress) = episodic_snapshot_import {
+        state
+            .episodic_snapshot_import
+            .set(ingress)
+            .map_err(|_| AgentdError::Invalid("episodic import owner already attached".into()))?;
+    }
     if let Some(current) = retrieval_context {
         state
             .cognitive_retrieval_context
@@ -259,9 +344,13 @@ pub async fn run_with_shutdown(
     }
     if let Some(path) = objective_profile_file {
         state.refresh_generation()?;
-        let host = Arc::new(crate::objective_runtime::ObjectiveRuntimeHost::open(
-            &identity, &path,
-        )?);
+        let host = crate::objective_runtime::ObjectiveRuntimeHost::open(&identity, &path)?;
+        #[cfg(target_os = "linux")]
+        let host = match original_run_start_retention {
+            Some(retained) => host.with_original_run_start_retention(retained)?,
+            None => host,
+        };
+        let host = Arc::new(host);
         let current_generation = state.current_generation()?;
         host.reconcile(
             &state,
@@ -345,6 +434,12 @@ pub async fn run_with_shutdown(
     .await?;
     if let Some(store) = automation_store.as_ref() {
         state.attach_automation_store(store.clone())?;
+        if let Some(host) = state.objective_runtime.get() {
+            for source in state.circuit_learning_sources() {
+                host.reconcile_learning_outbox(store, Some(source), &state)
+                    .await?;
+            }
+        }
     }
     if let Some(path) = automation_effect_host_file {
         state.refresh_generation()?;
@@ -403,8 +498,21 @@ pub async fn run_with_shutdown(
     };
     // The single task host owns cancellation and joining on every exit path.
     // All fallible owner opens and control binding above precede task startup.
+    #[cfg(target_os = "linux")]
+    let mut control = control;
+    #[cfg(target_os = "linux")]
+    let original_control_join = original_source_capture
+        .as_ref()
+        .map(|_| control.original_source_capture_join())
+        .transpose()?;
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let startup: Result<(), AgentdError> = async {
+        if let Some(owner) = circuit_task {
+            tasks.spawn_required(
+                "circuit-task-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         #[cfg(target_os = "linux")]
         if let Some(control) = native_memory_control {
             tasks.spawn_required("native-memory-current-control", control.run())?;
@@ -509,6 +617,51 @@ pub async fn run_with_shutdown(
                 ),
             )?;
         }
+        if let Some(owner) = learning_iteration {
+            tasks.spawn_required(
+                "learning-iteration-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        if let Some(delivery) = circuit_learning_delivery {
+            let store = automation_store.clone().ok_or_else(|| {
+                AgentdError::Invalid(
+                    "Circuit learning requires its original AutomationStore".into(),
+                )
+            })?;
+            tasks.spawn_required(
+                "circuit-learning-delivery",
+                delivery.run(store, Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(delivery) = resident_learning {
+            if state.objective_runtime.get().is_none() {
+                return Err(AgentdError::Invalid(
+                    "resident learning requires its original Objective owner".into(),
+                ));
+            }
+            let store = automation_store.clone().ok_or_else(|| {
+                AgentdError::Invalid(
+                    "resident learning requires its original AutomationStore".into(),
+                )
+            })?;
+            tasks.spawn_required(
+                "root-resident-learning-delivery",
+                crate::AgentdRootResidentDeliveryV3::run_original_resident_delivery(
+                    delivery,
+                    store,
+                    Arc::clone(&state),
+                    cancellation.clone(),
+                ),
+            )?;
+        }
+        if let Some(owner) = terminal_learning {
+            tasks.spawn_required(
+                "terminal-learning-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         if let Some(owner) = shared_terminal_runtime {
             tasks.spawn_required(
                 "shared-terminal-owner",
@@ -537,6 +690,17 @@ pub async fn run_with_shutdown(
     if let Err(error) = startup {
         tasks.shutdown().await;
         return Err(error);
+    }
+    #[cfg(target_os = "linux")]
+    if let Some((capture, close)) = original_source_capture {
+        let joined = original_control_join.ok_or_else(|| {
+            AgentdError::Protocol("original Source capture lost its control join".into())
+        })?;
+        let drained =
+            source_capture::run_until_original_source_drain(&mut tasks, state, shutdown, joined)
+                .await?;
+        let closed = close.close_after_drain(drained)?;
+        return capture.capture_after_close(closed).await;
     }
     tasks
         .run_until(async move {
@@ -676,7 +840,7 @@ async fn run_production_operation_reconciler(
     }
 }
 
-async fn monitor_runtime(
+pub(crate) async fn monitor_runtime(
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
 ) -> Result<(), AgentdError> {
@@ -768,7 +932,11 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
     let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;
     loop {
         state.expire_run_deadlines()?;
-        if state.active_run_count()? == 0 && state.neuron_generation_drain_blockers()? == 0 {
+        if state.active_run_count()? == 0
+            && state.neuron_generation_drain_blockers()? == 0
+            && state.circuit_task_drain_blockers().await? == 0
+            && state.episodic_import_drain_clear()
+        {
             return Ok(());
         }
         if Instant::now() >= drain_deadline {
@@ -780,7 +948,11 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
     state.mark_unresolved_runs_indeterminate("shutdown_drain_timeout")?;
     let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;
     loop {
-        if state.unresolved_run_count()? == 0 && state.neuron_generation_drain_blockers()? == 0 {
+        if state.unresolved_run_count()? == 0
+            && state.neuron_generation_drain_blockers()? == 0
+            && state.circuit_task_drain_blockers().await? == 0
+            && state.episodic_import_drain_clear()
+        {
             return Ok(());
         }
         if Instant::now() >= reconcile_deadline {
@@ -791,11 +963,14 @@ pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdE
 
     let unresolved = state.unresolved_run_count()?;
     let generation_blockers = state.neuron_generation_drain_blockers()?;
-    if unresolved == 0 && generation_blockers == 0 {
+    let circuit_blockers = state.circuit_task_drain_blockers().await?;
+    let episodic_pending = state.episodic_import_pending_count();
+    let episodic_settled = state.episodic_import_drain_clear();
+    if unresolved == 0 && generation_blockers == 0 && circuit_blockers == 0 && episodic_settled {
         Ok(())
     } else {
         Err(AgentdError::Protocol(format!(
-            "agentd shutdown left {unresolved} indeterminate run(s) and {generation_blockers} generation service blocker(s); owner recovery is required"
+            "agentd shutdown left {unresolved} indeterminate run(s), {generation_blockers} generation service blocker(s), {circuit_blockers} Circuit blocker(s) and {episodic_pending} pending episodic import(s) (episodic settled: {episodic_settled}); owner recovery is required"
         )))
     }
 }

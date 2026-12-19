@@ -17,6 +17,48 @@ use crate::AgentdError;
 #[path = "config_finite_application.rs"]
 mod finite_application;
 
+#[path = "config_episodic.rs"]
+mod episodic;
+
+#[path = "config_circuit_task.rs"]
+mod circuit_task;
+
+#[cfg(target_os = "linux")]
+#[path = "config_run_start_retention.rs"]
+mod run_start_retention;
+
+#[cfg(target_os = "linux")]
+#[path = "config_source_capture.rs"]
+mod source_capture;
+
+#[cfg(target_os = "linux")]
+#[path = "config_q24_successor.rs"]
+mod q24_successor;
+
+#[cfg(target_os = "linux")]
+#[path = "config_initial_q24.rs"]
+mod initial_q24;
+
+#[path = "config_q24_circuit_task.rs"]
+#[cfg(target_os = "linux")]
+mod q24_circuit_task;
+
+#[cfg(target_os = "linux")]
+#[path = "config_q24_completed_history.rs"]
+mod q24_completed_history;
+
+#[cfg(target_os = "linux")]
+#[path = "config_q24_outcome.rs"]
+mod q24_outcome;
+
+#[cfg(target_os = "linux")]
+#[path = "config_resident_learning.rs"]
+mod resident_learning;
+
+#[cfg(target_os = "linux")]
+#[path = "config_root_learning.rs"]
+mod root_learning;
+
 #[path = "config_sockets.rs"]
 mod sockets;
 pub(crate) use sockets::AgentdSocketInputs;
@@ -142,6 +184,7 @@ pub struct AgentdConfig {
     objective_profile_file: Option<PathBuf>,
     notes_objective: Option<crate::AgentdNotesObjectiveConfig>,
     desktop_objective: Option<crate::AgentdDesktopObjectiveConfig>,
+    original_notes_seed_only: bool,
     #[cfg(target_os = "linux")]
     notes_ui: Option<crate::AgentdNotesUiRuntime>,
     #[cfg(target_os = "linux")]
@@ -151,6 +194,7 @@ pub struct AgentdConfig {
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
+    episodic_snapshot_import: Option<std::sync::Arc<crate::episodic_import::EpisodicImportIngress>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
     compaction_recovery_runtime: Option<crate::AgentdCompactionRecoveryRuntimeConfigV1>,
     production_writer_host: Option<std::sync::Arc<crate::AgentdProductionWriterHost>>,
@@ -164,8 +208,32 @@ pub struct AgentdConfig {
     cognitive_retrieval_context: Option<std::sync::Arc<dyn crate::CurrentMemoryRetrievalContext>>,
     cognitive_retrieval_learning: Option<std::sync::Arc<crate::CognitiveRetrievalLearningSink>>,
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
+    learning_iteration_bootstrap: Option<crate::LearningIterationRuntimeBootstrapV1>,
+    #[cfg(target_os = "linux")]
+    root_learning_inputs: Option<crate::AgentdRootLearningInputsV1>,
+    #[cfg(target_os = "linux")]
+    resident_learning_delivery: Option<crate::AgentdRootResidentDeliveryV3>,
+    terminal_learning_bootstrap: Option<crate::TerminalLearningRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     neuron_generation_bootstrap: Option<crate::NeuronGenerationRuntimeBootstrapV2>,
+    circuit_task_bootstrap: Option<crate::CircuitTaskRuntimeBootstrapV1>,
+    #[cfg(target_os = "linux")]
+    original_q24_outcome_control:
+        Option<std::sync::Arc<crate::OriginalCellQ24TaskLedgerProducerV1>>,
+    #[cfg(target_os = "linux")]
+    original_q24_completed_history: Option<
+        std::sync::Arc<crate::root_completed_learning_history::OriginalCompletedLearningHistoryV1>,
+    >,
+    circuit_task_invocation:
+        Option<std::sync::Arc<dyn crate::AgentdCircuitTaskInvocationProviderV1>>,
+    #[cfg(target_os = "linux")]
+    original_source_close: Option<crate::circuit_task::OriginalCircuitSourceCloseV1>,
+    #[cfg(target_os = "linux")]
+    original_source_capture:
+        Option<crate::production_launcher::source_capture::OriginalSourceCaptureRequestV1>,
+    #[cfg(target_os = "linux")]
+    original_run_start_retention:
+        Option<crate::production_launcher::run_start_retention::OriginalInitialRunStartRetainerV1>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -316,6 +384,7 @@ impl AgentdConfig {
             objective_profile_file: None,
             notes_objective: None,
             desktop_objective: None,
+            original_notes_seed_only: false,
             #[cfg(target_os = "linux")]
             notes_ui: None,
             #[cfg(target_os = "linux")]
@@ -325,6 +394,7 @@ impl AgentdConfig {
             objective_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
+            episodic_snapshot_import: None,
             production_operations: None,
             compaction_recovery_runtime: None,
             production_writer_host: None,
@@ -337,13 +407,44 @@ impl AgentdConfig {
             cognitive_retrieval_context: None,
             cognitive_retrieval_learning: None,
             plasticity_bootstrap: None,
+            learning_iteration_bootstrap: None,
+            #[cfg(target_os = "linux")]
+            root_learning_inputs: None,
+            #[cfg(target_os = "linux")]
+            resident_learning_delivery: None,
+            terminal_learning_bootstrap: None,
             shared_terminal_bootstrap: None,
             neuron_generation_bootstrap: None,
+            circuit_task_bootstrap: None,
+            #[cfg(target_os = "linux")]
+            original_q24_outcome_control: None,
+            #[cfg(target_os = "linux")]
+            original_q24_completed_history: None,
+            circuit_task_invocation: None,
+            #[cfg(target_os = "linux")]
+            original_source_close: None,
+            #[cfg(target_os = "linux")]
+            original_source_capture: None,
+            #[cfg(target_os = "linux")]
+            original_run_start_retention: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
             intelligence_physical_host: None,
         })
+    }
+
+    /// Select a deny-only App Server for the unused Notes thread seed.
+    /// The retained production attachment is installed only by the final owner.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_notes_seed_only(mut self) -> Result<Self, AgentdError> {
+        crate::notes_thread_execution::inspect(&self.identity.home_root)?;
+        self.original_notes_seed_only = true;
+        Ok(self)
+    }
+
+    pub(crate) fn original_notes_seed_only(&self) -> bool {
+        self.original_notes_seed_only
     }
 
     /// Explicit owner-managed public-key/route registry. No file is generated
@@ -764,6 +865,64 @@ impl AgentdConfig {
             .map(crate::SharedTerminalRuntimeBootstrapV1::into_owner)
     }
 
+    /// Explicit control-owner opt-in. Work runs separately from foreground turns.
+    /// The governed plasticity owner must also be attached before runtime start.
+    pub fn with_learning_iteration_bootstrap(
+        mut self,
+        bootstrap: crate::LearningIterationRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        #[cfg(target_os = "linux")]
+        self.require_root_learning_assembled()?;
+        bootstrap.require_identity(&self.identity)?;
+        #[cfg(target_os = "linux")]
+        if self.resident_learning_delivery.is_some() {
+            return Err(AgentdError::Invalid(
+                "resident learning already configured".into(),
+            ));
+        }
+        if self.learning_iteration_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "learning iteration owner already configured".into(),
+            ));
+        }
+        self.learning_iteration_bootstrap = Some(bootstrap);
+        Ok(self)
+    }
+
+    pub(crate) fn take_learning_iteration_bootstrap(
+        &mut self,
+    ) -> Option<crate::LearningIterationRuntimeBootstrapV1> {
+        self.learning_iteration_bootstrap.take()
+    }
+
+    /// Attach the narrow native terminal-value learner explicitly. It shares
+    /// the existing ledger/Memory owners and runs outside foreground turns.
+    pub fn with_terminal_learning_bootstrap(
+        mut self,
+        bootstrap: crate::TerminalLearningRuntimeBootstrapV1,
+    ) -> Result<Self, AgentdError> {
+        bootstrap.require_identity(&self.identity)?;
+        if self.terminal_learning_bootstrap.is_some() {
+            return Err(AgentdError::Invalid(
+                "terminal learning owner already configured".into(),
+            ));
+        }
+        self.terminal_learning_bootstrap =
+            Some(bootstrap.with_process_writer(std::sync::Arc::clone(&self._writer_lock))?);
+        Ok(self)
+    }
+
+    pub(crate) fn take_terminal_learning_bootstrap(
+        &mut self,
+    ) -> Result<Option<crate::TerminalLearningRuntimeBootstrapV1>, AgentdError> {
+        self.terminal_learning_bootstrap
+            .take()
+            .map(|bootstrap| {
+                bootstrap.with_process_writer(std::sync::Arc::clone(&self._writer_lock))
+            })
+            .transpose()
+    }
+
     /// Attach an already admitted stateful control adapter and its exclusive
     /// journal. Ordinary process configuration leaves this service absent.
     pub fn with_neuron_generation_bootstrap(
@@ -782,6 +941,7 @@ impl AgentdConfig {
         if self.neuron_generation_bootstrap.is_some()
             || self.notes_objective.is_some()
             || self.desktop_objective.is_some()
+            || self.episodic_snapshot_import.is_some()
         {
             return Err(AgentdError::Invalid(
                 "generation service requires its own explicit non-finite profile".into(),
@@ -826,6 +986,7 @@ impl AgentdConfig {
         mut self,
         runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.intelligence_product_runner.is_some() {
             return Err(AgentdError::Invalid(
                 "intelligence product runner already configured".to_string(),
@@ -848,6 +1009,7 @@ impl AgentdConfig {
         mut self,
         provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.intelligence_invocation_provider.is_some() {
             return Err(AgentdError::Invalid(
                 "intelligence invocation provider already configured".to_string(),
@@ -869,6 +1031,7 @@ impl AgentdConfig {
         mut self,
         host: std::sync::Arc<dyn crate::AgentdIntelligencePhysicalHostV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         let runner = self
             .intelligence_product_runner
             .as_ref()

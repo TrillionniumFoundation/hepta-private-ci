@@ -6,6 +6,7 @@ impl AgentdConfig {
         mut self,
         config: crate::AgentdNotesObjectiveConfig,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         config.validate()?;
         if self.notes_objective.is_some()
             || self.desktop_objective.is_some()
@@ -32,6 +33,7 @@ impl AgentdConfig {
         mut self,
         config: crate::AgentdDesktopObjectiveConfig,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         config.validate()?;
         if self.notes_objective.is_some()
             || self.desktop_objective.is_some()
@@ -204,6 +206,7 @@ impl AgentdConfig {
     /// Current Root composition installs both the same writer and its operation
     /// runtime; validate that binding instead of restoring the old prohibition.
     pub(crate) fn require_finite_application_profile(&self) -> Result<(), AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.notes_objective.is_some() == self.desktop_objective.is_some()
             || self.authbus_trust_file.is_none()
             || self.authbus_checkpoint_file.is_none()
@@ -217,6 +220,9 @@ impl AgentdConfig {
             || self.cognitive_retrieval_context.is_some()
             || self.cognitive_retrieval_learning.is_some()
             || self.plasticity_bootstrap.is_some()
+            || self.learning_iteration_bootstrap.is_some()
+            || self.terminal_learning_bootstrap.is_some()
+            || self.episodic_snapshot_import.is_some()
             || self.neuron_generation_bootstrap.is_some()
             || self.intuition_policy_host.is_some()
             || self.intelligence_product_runner.is_some()
@@ -224,6 +230,12 @@ impl AgentdConfig {
         {
             return Err(AgentdError::Invalid(
                 "finite application requires its original writer, fixed profile and AuthBus owners without a canonical execution plane".into(),
+            ));
+        }
+        #[cfg(target_os = "linux")]
+        if self.root_learning_inputs.is_some() || self.resident_learning_delivery.is_some() {
+            return Err(AgentdError::Invalid(
+                "finite application cannot share an original learning owner".into(),
             ));
         }
         let host = self

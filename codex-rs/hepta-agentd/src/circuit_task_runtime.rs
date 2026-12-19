@@ -1,6 +1,7 @@
 //! One supervised blocking lane for the original Circuit/Cell owners. Caller
 //! cancellation never releases the lane or hides active work from drain.
 
+use std::fs::File;
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
@@ -163,6 +164,8 @@ pub struct CircuitTaskRuntimeBootstrapV1 {
     identity: AgentdIdentity,
     handle: CircuitTaskHandleV1,
     owner: OwnerLoop,
+    // The original File drops after the actual owner and all captured driver state.
+    process_writer_lifetime: Option<Arc<File>>,
 }
 
 /// Uses Agentd's original AutomationStore at startup. The injected clock keeps
@@ -216,6 +219,7 @@ where
     let bootstrap = CircuitTaskRuntimeBootstrapV1 {
         identity: identity.clone(),
         handle: handle.clone(),
+        process_writer_lifetime: None,
         owner: Box::new(move |store, state, cancellation| {
             Box::pin(async move {
                 let mut driver = CircuitTaskDriverV1 {
@@ -275,6 +279,35 @@ where
 }
 
 impl CircuitTaskRuntimeBootstrapV1 {
+    pub(crate) fn with_process_writer(mut self, original: Arc<File>) -> Result<Self, AgentdError> {
+        if self
+            .process_writer_lifetime
+            .as_ref()
+            .is_some_and(|retained| !Arc::ptr_eq(retained, &original))
+        {
+            return Err(AgentdError::GenerationFenced(
+                "Circuit task original process writer differs".into(),
+            ));
+        }
+        self.process_writer_lifetime = Some(original);
+        Ok(self)
+    }
+
+    fn run_blocking_owner(
+        self,
+        runtime: tokio::runtime::Handle,
+        store: AutomationStore,
+        state: Arc<AgentdState>,
+        cancellation: CancellationToken,
+    ) -> Result<(), AgentdError> {
+        // The outer async task can be aborted while this synchronous worker is
+        // still active. This local owns the same File until the owner returns.
+        let process_writer_lifetime = self.process_writer_lifetime;
+        let result = runtime.block_on((self.owner)(store, state, cancellation));
+        drop(process_writer_lifetime);
+        result
+    }
+
     pub(crate) fn handle(&self) -> CircuitTaskHandleV1 {
         self.handle.clone()
     }
@@ -304,9 +337,15 @@ impl CircuitTaskRuntimeBootstrapV1 {
         let worker_cancellation = cancellation.child_token();
         let _cancel_on_drop = worker_cancellation.clone().drop_guard();
         tokio::task::spawn_blocking(move || {
-            runtime.block_on((self.owner)(store, state, worker_cancellation))
+            // Move the whole bootstrap into the actual worker. A queued worker
+            // which is dropped before entry still destroys owner before File.
+            self.run_blocking_owner(runtime, store, state, worker_cancellation)
         })
         .await
         .map_err(|error| AgentdError::Protocol(format!("Circuit task owner stopped: {error}")))?
     }
 }
+
+#[cfg(test)]
+#[path = "circuit_task_process_writer_tests.rs"]
+mod process_writer_tests;

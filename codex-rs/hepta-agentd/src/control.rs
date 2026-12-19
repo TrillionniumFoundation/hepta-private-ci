@@ -21,7 +21,9 @@ use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
 use tokio::io::BufReader;
 use tokio::sync::Semaphore;
+use tokio::time::Instant;
 use tokio::time::timeout;
+use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
 #[cfg(not(windows))]
@@ -37,6 +39,10 @@ use crate::error::io_context;
 
 #[path = "control_diagnostics.rs"]
 mod diagnostics;
+
+#[cfg(target_os = "linux")]
+#[path = "control_source_capture.rs"]
+pub(crate) mod source_capture;
 
 pub(crate) use diagnostics::ControlPhase;
 pub(crate) use diagnostics::record_generation_failure;
@@ -62,6 +68,8 @@ pub(crate) struct AgentdControlServer {
     state: Arc<AgentdState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
+    #[cfg(target_os = "linux")]
+    source_capture_completion: Option<source_capture::OriginalControlCompletionV1>,
 }
 
 impl AgentdControlServer {
@@ -99,6 +107,8 @@ impl AgentdControlServer {
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
+            #[cfg(target_os = "linux")]
+            source_capture_completion: None,
         };
         #[cfg(not(windows))]
         set_owner_only(&server.socket_path).await?;
@@ -138,6 +148,8 @@ impl AgentdControlServer {
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
+            #[cfg(target_os = "linux")]
+            source_capture_completion: None,
         })
     }
 
@@ -150,6 +162,20 @@ impl AgentdControlServer {
                 .map_err(AgentdError::Io);
         }
         ensure_control_peer(stream)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn original_source_capture_join(
+        &mut self,
+    ) -> Result<source_capture::OriginalControlJoinV1, AgentdError> {
+        if self.source_capture_completion.is_some() {
+            return Err(AgentdError::Invalid(
+                "original control join was already selected".into(),
+            ));
+        }
+        let (completion, join) = source_capture::original_control_join_v1();
+        self.source_capture_completion = Some(completion);
+        Ok(join)
     }
 
     pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
@@ -198,34 +224,30 @@ impl AgentdControlServer {
             connections.spawn(async move {
                 let _permit = permit;
                 let observation = Arc::new(diagnostics::ConnectionObservation::default());
-                let result = timeout(
-                    IO_TIMEOUT,
-                    diagnostics::observe(Arc::clone(&observation), async move {
-                        #[cfg(windows)]
-                        let stream = stream.authenticate().await?;
-                        serve_connection(stream, state).await
-                    }),
-                )
+                // Authentication, decoding and ordinary dispatch share one original
+                // absolute budget. Only an installed Circuit ObjectiveStart owner
+                // may outlive that transport budget after authenticated admission.
+                let request_end = Instant::now() + IO_TIMEOUT;
+                let result = diagnostics::observe(Arc::clone(&observation), async move {
+                    #[cfg(windows)]
+                    let stream =
+                        within_connection_deadline(request_end, stream.authenticate()).await??;
+                    serve_connection_until(stream, state, request_end).await
+                })
                 .await;
                 match result {
-                    Ok(Ok(())) => Ok(()),
-                    Ok(Err(error)) => {
-                        eprintln!(
-                            "{}",
-                            observation.failure(diagnostics::handler_error_class(&error))
-                        );
+                    Ok(()) => Ok(()),
+                    Err(error) => {
+                        let class = if matches!(&error, AgentdError::Protocol(message)
+                            if message == CONNECTION_TIMEOUT_MESSAGE)
+                        {
+                            "timeout"
+                        } else {
+                            diagnostics::handler_error_class(&error)
+                        };
+                        eprintln!("{}", observation.failure(class));
                         if observation.retain_join_failure() {
                             Err(error)
-                        } else {
-                            Ok(())
-                        }
-                    }
-                    Err(_elapsed) => {
-                        eprintln!("{}", observation.failure("timeout"));
-                        if observation.retain_join_failure() {
-                            Err(AgentdError::Protocol(
-                                "agentd control connection timed out".to_string(),
-                            ))
                         } else {
                             Ok(())
                         }
@@ -233,16 +255,21 @@ impl AgentdControlServer {
                 }
             });
         }
-        // Stop admission before joining every accepted handler. Each handler
-        // retains its original whole-connection timeout and permit. Dropping
+        // Stop admission before joining every accepted handler. Ordinary requests
+        // keep their original absolute timeout. An admitted Circuit owner keeps
+        // its permit until its supervised work and publication complete. Dropping
         // this supervisor aborts its owned handlers instead of detaching them.
         while let Some(completion) = connections.join_next().await {
             retain_connection_failure(&mut failure, completion);
         }
-        match failure {
-            Some(error) => Err(error),
-            None => Ok(()),
+        if let Some(error) = failure {
+            return Err(error);
         }
+        #[cfg(target_os = "linux")]
+        if let Some(completion) = self.source_capture_completion.take() {
+            completion.acknowledge_original_control_completion()?;
+        }
+        Ok(())
     }
 }
 
@@ -307,14 +334,38 @@ fn control_socket_identity(path: &Path) -> std::io::Result<Option<(u64, u64)>> {
         .then_some((metadata.dev(), metadata.ino())))
 }
 
+const CONNECTION_TIMEOUT_MESSAGE: &str = "agentd control connection timed out";
+
+async fn within_connection_deadline<F: std::future::Future>(
+    end: Instant,
+    future: F,
+) -> Result<F::Output, AgentdError> {
+    if Instant::now() >= end {
+        return Err(AgentdError::Protocol(CONNECTION_TIMEOUT_MESSAGE.into()));
+    }
+    timeout_at(end, future)
+        .await
+        .map_err(|_| AgentdError::Protocol(CONNECTION_TIMEOUT_MESSAGE.into()))
+}
+
+#[cfg(all(test, unix))]
 async fn serve_connection(
     stream: ControlStream,
     state: Arc<AgentdState>,
 ) -> Result<(), AgentdError> {
+    serve_connection_until(stream, state, Instant::now() + IO_TIMEOUT).await
+}
+
+async fn serve_connection_until(
+    stream: ControlStream,
+    state: Arc<AgentdState>,
+    request_end: Instant,
+) -> Result<(), AgentdError> {
     let (reader, mut writer) = tokio::io::split(stream);
     let mut reader = BufReader::new(reader).take(MAX_CONTROL_FRAME_BYTES + 1);
     let mut frame = Vec::new();
-    let count = reader.read_until(b'\n', &mut frame).await?;
+    let count =
+        within_connection_deadline(request_end, reader.read_until(b'\n', &mut frame)).await??;
     if count == 0 || count as u64 > MAX_CONTROL_FRAME_BYTES || !frame.ends_with(b"\n") {
         return Err(AgentdError::Protocol(
             "agentd control request must be one bounded newline JSON frame".to_string(),
@@ -323,6 +374,16 @@ async fn serve_connection(
     record_phase(ControlPhase::DecodeFrame);
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
     diagnostics::record_request(&request.method);
+    #[cfg(target_os = "linux")]
+    let circuit_admission = request.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
+        && state.circuit_task_enabled()
+        && matches!(&request.method, crate::AgentdMethod::ObjectiveStart { .. });
+    #[cfg(not(target_os = "linux"))]
+    let circuit_admission = false;
+    // Decoding must not grant fresh time after the original transport deadline.
+    if Instant::now() >= request_end {
+        return Err(AgentdError::Protocol(CONNECTION_TIMEOUT_MESSAGE.into()));
+    }
     let mut generation_failure = None;
     let response = if request.schema_version != AGENTD_CONTROL_SCHEMA_VERSION {
         error_response(
@@ -333,10 +394,16 @@ async fn serve_connection(
             "unsupported agentd control schema",
         )
     } else {
-        match state
-            .response(request.request_id, request.spawn_generation, request.method)
-            .await
-        {
+        let response = state.response(request.request_id, request.spawn_generation, request.method);
+        // This installed owner still authenticates RunStart and enforces its
+        // actual admission, AuthBus expiry, Circuit budget and lifecycle bounds.
+        // A transport deadline must not cancel its durable computation midway.
+        let outcome = if circuit_admission {
+            response.await
+        } else {
+            within_connection_deadline(request_end, response).await?
+        };
+        match outcome {
             Ok(response) => response,
             Err(error) => {
                 let response = error_response(
@@ -364,13 +431,39 @@ async fn serve_connection(
             "agentd control response exceeded frame bound".to_string(),
         ));
     }
-    record_phase(ControlPhase::WriteResponse);
-    writer.write_all(&bytes).await?;
-    record_phase(ControlPhase::Shutdown);
-    writer.shutdown().await?;
-    match generation_failure {
-        Some(error) => Err(error),
-        None => Ok(()),
+    let completed_circuit = circuit_admission
+        && matches!(&response.payload, AgentdPayload::ObjectiveRun(receipt)
+            if receipt.disposition == "circuit_succeeded");
+    let response_end = if circuit_admission {
+        Instant::now() + IO_TIMEOUT
+    } else {
+        request_end
+    };
+    let write_result = within_connection_deadline(response_end, async {
+        record_phase(ControlPhase::WriteResponse);
+        writer.write_all(&bytes).await?;
+        record_phase(ControlPhase::Shutdown);
+        writer.shutdown().await
+    })
+    .await?;
+    // Keep internal generation failure even after a successful error reply.
+    // Snapshot ACK errors remain owner failures when reconciliation entered an
+    // owner boundary. Only the original completed-Circuit receipt has the
+    // explicit lost-ACK exception; it cannot authorize a replay or new effect.
+    if let Some(error) = generation_failure {
+        return Err(error);
+    }
+    match write_result {
+        Err(error)
+            if completed_circuit
+                && matches!(
+                    error.kind(),
+                    std::io::ErrorKind::BrokenPipe | std::io::ErrorKind::ConnectionReset
+                ) =>
+        {
+            Ok(())
+        }
+        result => result.map_err(AgentdError::Io),
     }
 }
 
@@ -496,6 +589,10 @@ mod peer_auth_tests;
 #[cfg(all(test, unix))]
 #[path = "control_join_tests.rs"]
 mod joined_connections;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "control_source_capture_tests.rs"]
+mod source_capture_tests;
 
 #[cfg(all(test, unix))]
 mod tests {

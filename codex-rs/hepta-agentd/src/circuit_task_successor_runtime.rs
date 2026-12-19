@@ -22,6 +22,7 @@ impl CircuitTaskRuntimeBootstrapV1 {
         Self {
             identity: identity.clone(),
             handle: CircuitTaskHandleV1::original_pending_successor_handle(slot),
+            process_writer_lifetime: None,
             owner: Box::new(move |store, state, cancellation| {
                 Box::pin(pending.run(store, state, cancellation))
             }),
@@ -45,6 +46,9 @@ impl CircuitTaskRuntimeBootstrapV1 {
         }
         // Already inside the same required spawn_blocking worker. This is the
         // actual channel loop, not another detached task or substitute driver.
-        (self.owner)(store, state, cancellation).await
+        let process_writer_lifetime = self.process_writer_lifetime;
+        let result = (self.owner)(store, state, cancellation).await;
+        drop(process_writer_lifetime);
+        result
     }
 }
