@@ -24,6 +24,10 @@ use crate::WorkControlV1;
 #[path = "learned_statistics_native.rs"]
 mod statistics_native;
 
+#[cfg(feature = "hia-native")]
+#[path = "learned_cell_bounds_native.rs"]
+mod cell_bounds_native;
+
 const MAX_ACTIONS: usize = 128;
 const MAX_CELLS: usize = 262_144;
 pub(crate) const MAX_COMPATIBILITY_SAMPLES: usize = 100_000;
@@ -454,15 +458,27 @@ pub(crate) fn validate_tabular_artifact(
         {
             return Err(TabularPayloadError::Grid);
         }
-        let count = i128::from(cell.sample_count);
-        let minimum = i128::from(cell.minimum_target.raw());
-        let maximum = i128::from(cell.maximum_target.raw());
-        let attainable_minimum = round_ratio((count - 1) * minimum + maximum, count)
-            .map_err(|_| TabularPayloadError::Grid)?;
-        let attainable_maximum = round_ratio(minimum + (count - 1) * maximum, count)
-            .map_err(|_| TabularPayloadError::Grid)?;
-        if !(attainable_minimum..=attainable_maximum).contains(&i128::from(cell.mean_target.raw()))
+        #[cfg(not(feature = "hia-native"))]
         {
+            let count = i128::from(cell.sample_count);
+            let minimum = i128::from(cell.minimum_target.raw());
+            let maximum = i128::from(cell.maximum_target.raw());
+            let attainable_minimum = round_ratio((count - 1) * minimum + maximum, count)
+                .map_err(|_| TabularPayloadError::Grid)?;
+            let attainable_maximum = round_ratio(minimum + (count - 1) * maximum, count)
+                .map_err(|_| TabularPayloadError::Grid)?;
+            if !(attainable_minimum..=attainable_maximum).contains(&i128::from(cell.mean_target.raw()))
+            {
+                return Err(TabularPayloadError::Grid);
+            }
+        }
+        #[cfg(feature = "hia-native")]
+        if !cell_bounds_native::feasible(
+            cell.sample_count,
+            cell.minimum_target,
+            cell.maximum_target,
+            cell.mean_target,
+        )? {
             return Err(TabularPayloadError::Grid);
         }
         *sensors.entry(&cell.sensor_id).or_default() += 1;
@@ -523,6 +539,7 @@ fn normalize_ids(values: &mut [StableId]) -> Result<(), LearnedOperatorError> {
     Ok(())
 }
 
+#[cfg(any(not(feature = "hia-native"), test))]
 fn round_ratio(numerator: i128, denominator: i128) -> Result<i128, LearnedOperatorError> {
     if denominator <= 0 {
         return Err(LearnedOperatorError::Arithmetic);

@@ -162,11 +162,34 @@
       "sourcePath": "codex-rs/hepta-bellman-operator/src/learned.rs",
       "state": "source_implemented_not_default_product_loop_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+        "hia/tests/test_tabular_cell_bounds_abi.py",
+        "hia/tests/tabular_cell_bounds_original.py",
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt"
+      ],
       "sourcePathExists": true,
       "designOperation": "predict_tabular_operator",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "symbol": "validate_tabular_artifact"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+          "symbol": "feasible"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+          "symbol": "tabular_cell_bounds"
+        },
+        {
+          "path": "hia/tabular_cell_bounds.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification."
     },
     {
       "operation": "encode_tabular_payload_v1",
@@ -174,11 +197,34 @@
       "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
       "state": "source_implemented_not_default_product_loop_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+        "hia/tests/test_tabular_cell_bounds_abi.py",
+        "hia/tests/tabular_cell_bounds_original.py",
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt"
+      ],
       "sourcePathExists": true,
       "designOperation": "encode_tabular_payload_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "symbol": "validate_tabular_artifact"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+          "symbol": "feasible"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+          "symbol": "tabular_cell_bounds"
+        },
+        {
+          "path": "hia/tabular_cell_bounds.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification."
     },
     {
       "operation": "load_pinned_tabular_operator_v1",
@@ -186,11 +232,34 @@
       "sourcePath": "codex-rs/hepta-bellman-operator/src/loaded.rs",
       "state": "source_implemented_not_default_product_loop_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+        "hia/tests/test_tabular_cell_bounds_abi.py",
+        "hia/tests/tabular_cell_bounds_original.py",
+        "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt"
+      ],
       "sourcePathExists": true,
       "designOperation": "load_pinned_tabular_operator_v1",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+          "symbol": "validate_tabular_artifact"
+        },
+        {
+          "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+          "symbol": "feasible"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+          "symbol": "tabular_cell_bounds"
+        },
+        {
+          "path": "hia/tabular_cell_bounds.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The opt-in hia-native validator delegates per-cell count, signed FixedQ32 extrema and attainable ties-to-even mean bounds to tabular_cell_bounds. The existing validate_tabular_artifact owner retains authority, digest, sorted grid, duplicate evidence, sensor/action cardinality and total-sample checks in their original order. The borrowed numeric frame uses 48 input bytes and 16 output/workspace bytes; its typed decoder requires an exact complete Boolean reply and maps refusal to the existing Grid error. The default validator retains the original Rust ratio. The original ratio also remains available to existing tests under the native feature. The isolated native and original-Rust differential receipts do not establish full-crate, persisted-owner or product qualification."
     },
     {
       "operation": "admit_operator_regularity",
@@ -330,14 +399,22 @@
     "codex-rs/hepta-agentd/Cargo.toml",
     "codex-rs/hepta-bellman-operator",
     "codex-rs/hepta-bellman-operator/Cargo.toml",
+    "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+    "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
     "codex-rs/utils/hia-native/Cargo.toml",
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
     "codex-rs/utils/hia-native/src/tabular_statistics.rs",
     "hia/cargo_build.rs",
     "hia/joint_module_roles.json",
+    "hia/tabular_cell_bounds.buffer_contract.json",
+    "hia/tabular_cell_bounds.hepta",
     "hia/tabular_statistics.buffer_contract.json",
     "hia/tabular_statistics.hepta",
+    "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
+    "hia/tests/tabular_cell_bounds_original.py",
+    "hia/tests/test_tabular_cell_bounds_abi.py",
     "hia/toolchain.json"
   ],
   "productCallers": [

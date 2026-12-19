@@ -50,6 +50,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_TABULAR_STATISTICS").is_some() {
         link_native("tabular_statistics");
     }
+    if std::env::var_os("CARGO_FEATURE_TABULAR_CELL_BOUNDS").is_some() {
+        link_native("tabular_cell_bounds");
+    }
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_REVALIDATION").is_some() {
         link_native("cognitive_revalidation");
     }

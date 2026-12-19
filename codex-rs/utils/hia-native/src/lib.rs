@@ -67,6 +67,7 @@ impl Error for NativeAbiError {}
     feature = "cognitive-retrieval-rank",
     feature = "cognitive-learned-order",
     feature = "tabular-statistics",
+    feature = "tabular-cell-bounds",
     feature = "cognitive-revalidation",
     feature = "context-selection",
     feature = "context-v1-selection",
@@ -158,6 +159,11 @@ pub use learned_order::cognitive_learned_order;
 mod tabular_statistics;
 #[cfg(feature = "tabular-statistics")]
 pub use tabular_statistics::tabular_statistics;
+
+#[cfg(feature = "tabular-cell-bounds")]
+mod tabular_cell_bounds;
+#[cfg(feature = "tabular-cell-bounds")]
+pub use tabular_cell_bounds::tabular_cell_bounds;
 
 #[cfg(feature = "cognitive-revalidation")]
 mod revalidation;
