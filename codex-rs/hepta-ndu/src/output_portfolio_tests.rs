@@ -1719,3 +1719,36 @@ fn subunit_covariance_counts_against_zero_risk_budget() {
 
 #[path = "output_portfolio_original_replay_tests.rs"]
 mod original_replay;
+
+#[test]
+fn portfolio_rejects_cross_objective_proposals_with_matching_snapshot_bytes() {
+    let mut other_goal = candidate("other-goal", 95, 0, false);
+    other_goal.objective_digest = Digest32::of_bytes(b"different-objective");
+    let candidates = [candidate("baseline", 0, 0, true), other_goal];
+    let ctx = context(candidates.len());
+    let expected = NduError::InvalidSolverReceipt("portfolio candidate objective");
+
+    assert_eq!(
+        select_output_portfolio_v1(&ctx, &budget(2), &candidates),
+        Err(expected.clone())
+    );
+    assert_eq!(
+        output_efficient_frontier_v1(&ctx, &candidates),
+        Err(expected)
+    );
+
+    // Replaying with matching output bytes must not launder another
+    // objective's future utility into the current control decision.
+    let original = [
+        candidate("baseline", 0, 0, true),
+        candidate("same-snapshot", 30, 1, false),
+    ];
+    let receipt = select_output_portfolio_v1(&ctx, &budget(2), &original)
+        .expect("original objective-bound advice");
+    assert_eq!(
+        verify_output_portfolio_receipt_v1(&ctx, &budget(2), &candidates, &receipt),
+        Err(NduError::InvalidSolverReceipt(
+            "portfolio candidate objective"
+        ))
+    );
+}

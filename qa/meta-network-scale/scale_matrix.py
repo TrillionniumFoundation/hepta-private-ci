@@ -93,6 +93,8 @@ RESULT_FIELDS = (
 )
 MATRIX_FIELDS = ("schema", "authority", "results")
 MAX_INPUT_BYTES = 2 * 1024 * 1024
+# Preserve the original strict-loader API with the current tighter byte limit.
+MAX_QUALIFICATION_JSON_BYTES = MAX_INPUT_BYTES
 
 
 def _reject_unregistered_keys(
@@ -116,6 +118,28 @@ def _reject_duplicate_json_members(pairs: list[tuple[str, Any]]) -> dict[str, An
 
 def _reject_non_finite_json_constant(value: str) -> None:
     raise ValueError(f"non-finite JSON constant: {value}")
+
+
+def load_strict_json(stream: Any) -> Any:
+    """Bound and parse UTF-8 evidence without ambiguous JSON coercion."""
+    raw = (
+        stream.buffer.read(MAX_INPUT_BYTES + 1)
+        if hasattr(stream, "buffer")
+        else stream.read(MAX_INPUT_BYTES + 1)
+    )
+    if isinstance(raw, str):
+        raw = raw.encode("utf-8")
+    if len(raw) > MAX_INPUT_BYTES:
+        raise ValueError("qualification input exceeds the 2 MiB limit")
+    try:
+        payload = raw.decode("utf-8")
+    except UnicodeDecodeError as error:
+        raise ValueError("qualification JSON must be valid UTF-8") from error
+    return json.loads(
+        payload,
+        object_pairs_hook=_reject_duplicate_json_members,
+        parse_constant=_reject_non_finite_json_constant,
+    )
 
 
 def build_plan() -> dict[str, Any]:
@@ -375,17 +399,8 @@ def main(argv: list[str]) -> int:
         json.dump(build_plan(), sys.stdout, indent=2)
         sys.stdout.write("\n")
         return 0
-    # Bound parsing before json.loads allocates an untrusted nested structure.
-    payload = args.result.read(MAX_INPUT_BYTES + 1)
-    if len(payload) > MAX_INPUT_BYTES:
-        print("qualification input exceeds the 2 MiB limit", file=sys.stderr)
-        return 1
     try:
-        result = json.loads(
-            payload,
-            object_pairs_hook=_reject_duplicate_json_members,
-            parse_constant=_reject_non_finite_json_constant,
-        )
+        result = load_strict_json(args.result)
     except (ValueError, UnicodeError, RecursionError) as exc:
         print(f"invalid qualification JSON: {exc}", file=sys.stderr)
         return 1

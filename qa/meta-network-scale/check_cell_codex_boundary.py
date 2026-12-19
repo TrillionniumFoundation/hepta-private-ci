@@ -106,6 +106,122 @@ def check_manifest(
     return violations
 
 
+CARGO_CONFIG_NAMES = ("config", "config.toml")
+# Existing reviewed Windows target flags in codex-rs/.cargo/config.toml.
+# This is a closed source-profile allowlist: arbitrary flags can alter cfg,
+# linking, and the generated binary even with a correct Cargo.lock.
+APPROVED_WINDOWS_RUSTFLAGS = {
+    'cfg(all(windows, target_env = "msvc"))': [
+        "-C", "link-arg=/STACK:8388608", "-C", "target-feature=+crt-static",
+    ],
+    "aarch64-pc-windows-msvc": [
+        "-C", "link-arg=/STACK:8388608", "-C", "link-arg=/arm64hazardfree",
+    ],
+    'cfg(all(windows, target_env = "gnu"))': [
+        "-C", "link-arg=-Wl,--stack,8388608",
+    ],
+}
+
+
+def check_cargo_configuration_sources(root: Path) -> list[str]:
+    """Deny repo-configured source rebinding, compiler flags and executable hooks.
+
+    Cargo may load .cargo/config.toml from ancestors of its invocation. Check
+    the repo, workspace and protected members. User CARGO_HOME, process env and
+    command-line --config remain outside this *source-only* static check.
+    """
+    violations: list[str] = []
+    workspace_root = root / "codex-rs"
+    # hepta-types has a separate pure-contract check in the current gate.
+    configuration_crates = ("hepta-types", *CELL_CRATES)
+    directories = (root, workspace_root, *(workspace_root / name for name in configuration_crates))
+    for directory in directories:
+        cargo_dir = directory / ".cargo"
+        rel = cargo_dir.relative_to(root).as_posix()
+        if cargo_dir.is_symlink():
+            violations.append(f"workspace: {rel} is a symbolic link")
+            continue
+        if not cargo_dir.exists():
+            continue
+        if not cargo_dir.is_dir():
+            violations.append(f"workspace: {rel} must be a directory")
+            continue
+        for filename in CARGO_CONFIG_NAMES:
+            config_file = cargo_dir / filename
+            place = config_file.relative_to(root).as_posix()
+            if config_file.is_symlink():
+                violations.append(f"workspace: {place} is a symbolic link")
+                continue
+            if not config_file.exists():
+                continue
+            if not config_file.is_file():
+                violations.append(f"workspace: {place} must be a regular config file")
+                continue
+            try:
+                config = tomllib.loads(config_file.read_text(encoding="utf-8"))
+            except (OSError, UnicodeError, tomllib.TOMLDecodeError) as exc:
+                violations.append(f"workspace: unreadable Cargo configuration {place}: {exc}")
+                continue
+            # Unknown tables may add credential providers, shell aliases,
+            # proxies, or unstable build features; deny rather than guessing.
+            known_top_level = {"source", "registry", "registries", "env", "build", "target"}
+            for key in sorted(set(config) - known_top_level):
+                violations.append(
+                    f"workspace: {place} has unreviewed Cargo configuration [{key}]"
+                )
+            for key in ("source", "registry", "registries"):
+                if key in config:
+                    violations.append(f"workspace: {place} has unreviewed [{key}] source override")
+            configured_env = config.get("env", {})
+            if not isinstance(configured_env, dict):
+                violations.append(f"workspace: {place} has malformed [env] configuration")
+            else:
+                # LD_PRELOAD, PATH, CC, RUSTUP_TOOLCHAIN etc can alter build
+                # semantics without a CARGO_ or RUSTC_ prefix.
+                for key in configured_env:
+                    # Preserve only the reviewed root SQLite fdatasync profile.
+                    entry = configured_env[key]
+                    if (
+                        place == ".cargo/config.toml"
+                        and key == "LIBSQLITE3_FLAGS"
+                        and isinstance(entry, dict)
+                        and set(entry) == {"value", "force"}
+                        and entry["value"] == "-DHAVE_FDATASYNC=__linux__"
+                        and entry["force"] is False
+                    ):
+                        continue
+                    violations.append(
+                        f"workspace: {place} configures unreviewed build environment {key!r}"
+                    )
+            build = config.get("build", {})
+            if not isinstance(build, dict):
+                violations.append(f"workspace: {place} has malformed [build] configuration")
+            else:
+                for key in sorted(build):
+                    violations.append(f"workspace: {place} defines unreviewed [build] setting {key}")
+            targets = config.get("target", {})
+            if not isinstance(targets, dict):
+                violations.append(f"workspace: {place} has malformed [target] configuration")
+            else:
+                for triple, definition in targets.items():
+                    if not isinstance(definition, dict):
+                        violations.append(f"workspace: {place} has malformed target {triple!r}")
+                    else:
+                        for key in sorted(set(definition) - {"rustflags"}):
+                            violations.append(
+                                f"workspace: {place} defines unreviewed target {triple!r} {key}"
+                            )
+                        if "rustflags" in definition and (
+                            place != "codex-rs/.cargo/config.toml"
+                            or triple not in APPROVED_WINDOWS_RUSTFLAGS
+                            or definition["rustflags"] != APPROVED_WINDOWS_RUSTFLAGS[triple]
+                        ):
+                            violations.append(
+                                f"workspace: {place} defines unreviewed target {triple!r} rustflags"
+                            )
+    return violations
+
+
 def check_workspace(root: Path) -> list[str]:
     violations: list[str] = []
     workspace_file = root / "codex-rs" / "Cargo.toml"
@@ -116,6 +232,7 @@ def check_workspace(root: Path) -> list[str]:
             raise ValueError("workspace.dependencies must be a table")
     except (OSError, UnicodeError, tomllib.TOMLDecodeError, KeyError, TypeError, ValueError) as exc:
         return [f"workspace: cannot resolve dependency inheritance: {exc}"]
+    violations.extend(check_cargo_configuration_sources(root))
     for name in CELL_CRATES:
         manifest_file = root / "codex-rs" / name / "Cargo.toml"
         try:

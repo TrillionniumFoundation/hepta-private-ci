@@ -413,6 +413,73 @@ class ScaleMatrixTests(unittest.TestCase):
             scale_matrix.validate_matrix(matrix),
         )
 
+    def test_duplicate_authority_and_nested_provenance_keys_fail_closed(self):
+        # A last-wins JSON decoder could hide a production authority claim
+        # or a conflicting provenance digest from another verifier.
+        for payload in (
+            '{"authority":"production","authority":"qualification_only"}',
+            '{"provenance":{"source_commit":"a","source_commit":"b"}}',
+        ):
+            with self.subTest(payload=payload), self.assertRaisesRegex(
+                ValueError, "duplicate JSON member"
+            ):
+                scale_matrix.load_strict_json(io.StringIO(payload))
+
+    def test_json_nonfinite_literals_and_nonobject_result_are_rejected(self):
+        for literal in ("NaN", "Infinity", "-Infinity"):
+            with self.subTest(literal=literal), self.assertRaisesRegex(
+                ValueError, "non-finite JSON constant"
+            ):
+                scale_matrix.load_strict_json(io.StringIO('{"value":' + literal + '}'))
+        self.assertEqual(
+            scale_matrix.validate_result(["not", "a", "result"]),
+            ["result must be an object"],
+        )
+
+    def test_bounded_json_parser_rejects_oversized_and_non_utf8_input(self):
+        oversized = io.StringIO(" " * (scale_matrix.MAX_QUALIFICATION_JSON_BYTES + 1))
+        with self.assertRaisesRegex(ValueError, "exceeds the 2 MiB limit"):
+            scale_matrix.load_strict_json(oversized)
+        with self.assertRaisesRegex(ValueError, "must be valid UTF-8"):
+            scale_matrix.load_strict_json(io.BytesIO(bytes([0xFF])))
+
+    def test_cli_rejects_duplicate_keys_without_traceback(self):
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "ambiguous.json"
+            path.write_text(
+                '{"schema":"hepta.cell-execution-scale-result.v1",'
+                '"authority":"production","authority":"qualification_only"}',
+                encoding="utf-8",
+            )
+            stderr = io.StringIO()
+            with contextlib.redirect_stderr(stderr):
+                exit_code = scale_matrix.main(["validate", str(path)])
+            self.assertEqual(exit_code, 1)
+            self.assertIn("duplicate JSON member: authority", stderr.getvalue())
+
+    def test_cli_rejects_non_utf8_encoded_valid_record(self):
+        record = self.make_record(64, "shared_encoder")
+        with tempfile.TemporaryDirectory() as directory:
+            path = pathlib.Path(directory) / "encoded.json"
+            for encoding in ("utf-16", "utf-32"):
+                with self.subTest(encoding=encoding):
+                    path.write_bytes(json.dumps(record).encode(encoding))
+                    stderr = io.StringIO()
+                    with (
+                        contextlib.redirect_stdout(io.StringIO()),
+                        contextlib.redirect_stderr(stderr),
+                    ):
+                        exit_code = scale_matrix.main(["validate", str(path)])
+                    self.assertEqual(exit_code, 1)
+                    self.assertIn("must be valid UTF-8", stderr.getvalue())
+
+    def test_strict_json_preserves_valid_utf8_binary_and_text(self):
+        record = {"value": "qualification 证据"}
+        text = json.dumps(record, ensure_ascii=False)
+        for stream in (io.BytesIO(text.encode("utf-8")), io.StringIO(text)):
+            with self.subTest(stream=type(stream).__name__):
+                self.assertEqual(scale_matrix.load_strict_json(stream), record)
+
 
 if __name__ == "__main__":
     unittest.main()
