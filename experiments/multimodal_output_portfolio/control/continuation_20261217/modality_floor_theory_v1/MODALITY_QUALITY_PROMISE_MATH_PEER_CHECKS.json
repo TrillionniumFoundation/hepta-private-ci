@@ -1,0 +1,120 @@
+{
+  "schema": "hepta.modality-quality-promise.math-peer-text-checks.v1",
+  "final": {
+    "bytes": 34624,
+    "sha256": "94f3b2085876549142000dca6da56961bed5c04be29effde39ddc78f3c066286",
+    "git_blob": "80209b7ed1a9da1c89a845039c5c71a1625b2ea2"
+  },
+  "previous": {
+    "bytes": 34432,
+    "sha256": "f1ee2818cd7ada093966ed0bda9a35729744fcc5d1dc604faf19fb93ea1285de",
+    "git_blob": "5b344724abdb0ddc9b169d986056081fefb6d904"
+  },
+  "delta": {
+    "bytes": 1230,
+    "sha256": "ad3216251e086d1e0c3216231f0d9656663f880bb0a8c793b10f77b7d0d0512a",
+    "git_blob": "c3065102dd29147e7a77c1027a02b068954e0b38"
+  },
+  "full_read": {
+    "lines": 407,
+    "all_body_and_source_table_read": true,
+    "external_primary_papers_reread": false,
+    "actual_R10_dataset_recomputed": false
+  },
+  "exact_replay": {
+    "identity": [
+      {
+        "name": "old",
+        "bytes": 34432,
+        "sha256": "f1ee2818cd7ada093966ed0bda9a35729744fcc5d1dc604faf19fb93ea1285de",
+        "git_blob": "5b344724abdb0ddc9b169d986056081fefb6d904",
+        "git_match": true,
+        "sha_match": true
+      },
+      {
+        "name": "new",
+        "bytes": 34624,
+        "sha256": "94f3b2085876549142000dca6da56961bed5c04be29effde39ddc78f3c066286",
+        "git_blob": "80209b7ed1a9da1c89a845039c5c71a1625b2ea2",
+        "git_match": true,
+        "sha_match": true
+      },
+      {
+        "name": "delta",
+        "bytes": 1230,
+        "sha256": "ad3216251e086d1e0c3216231f0d9656663f880bb0a8c793b10f77b7d0d0512a",
+        "git_blob": "c3065102dd29147e7a77c1027a02b068954e0b38",
+        "git_match": true,
+        "sha_match": null
+      }
+    ],
+    "counts": [
+      {
+        "i": 0,
+        "before": 1,
+        "after": 1,
+        "before_sample": "- promise：初始 \\(k=\\kappa\\)、按下一公开历史索引的 \\(k'\\)、每个分支概率、全期望比较、终止质量结算。",
+        "source_sample": "- promise：初始 \\(k=\\kappa\\)、按下一公开历史索引的 \\(k'\\)、每个分支概率、全期望比较、终止质量结算。"
+      },
+      {
+        "i": 1,
+        "before": 1,
+        "after": 1,
+        "before_sample": "且真实收紧类 \\(\\Pi_{\\kappa+2e}\\) 非空，则",
+        "source_sample": "且真实收紧类 \\(\\Pi_{\\kappa+2e}\\) 非空，则"
+      }
+    ],
+    "forward": true,
+    "reverse": true
+  },
+  "mathematical_review": [
+    {
+      "item": "finite public history DP",
+      "status": "no blocker under stated finite/pastable/monotone assumptions"
+    },
+    {
+      "item": "randomized action risk location",
+      "status": "joint law inside same recursive operator"
+    },
+    {
+      "item": "bounded quality martingale",
+      "status": "conditional ratio construction; zero denominator handled; stopped PRP/H2 premise retained"
+    },
+    {
+      "item": "HJB covariance",
+      "status": "sigma zeta-transpose cross term and zeta-transpose Dk retained"
+    },
+    {
+      "item": "comparison signs",
+      "status": "D=-residual nonnegative for all admissible controls; v >= policy Y"
+    },
+    {
+      "item": "STOP",
+      "status": "conditional deterministic terminal boundary only; hidden rating uses actual terminal operator"
+    },
+    {
+      "item": "strict duality gap",
+      "status": "manual convexity/endpoints; no numeric evaluation"
+    },
+    {
+      "item": "driver transform",
+      "status": "both Y/Z shifts under same policy M/H"
+    },
+    {
+      "item": "conservative regret",
+      "status": "nested classes and 2eJ; finite premise added"
+    },
+    {
+      "item": "initial population promise",
+      "status": "observable k0 with E k0 >= kappa; hidden grouping disallowed"
+    },
+    {
+      "item": "implementation",
+      "status": "future solver/quality/cost facts remain unavailable, no authorization"
+    }
+  ],
+  "no_source_execution": true,
+  "no_AST": true,
+  "no_H": true,
+  "no_refs": true
+}
