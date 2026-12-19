@@ -36,6 +36,12 @@ use super::observer_wire::NativeObserverPayloadV1;
 use super::observer_wire::NativeObserverResponseStateV1;
 use super::observer_wire::NativeObserverResponseV1;
 
+#[path = "native_terminal_duration_learning.rs"]
+mod timed;
+pub use timed::NativeDurationDurableLearningRunOutputV1;
+pub use timed::NativeTimedTerminalObservationV1;
+pub use timed::NativeTimedTerminalReadV1;
+
 /// Existing trusted runtime/source/Decision plus a concrete protected Observer
 /// endpoint. No configuration field supplies a private key or new trust root.
 pub struct NativeDurableTerminalLearningV1 {
@@ -250,68 +256,8 @@ impl AppServerModelDriver {
                 cancellation,
             )
             .await?;
-        let Some(learning) = learning else {
-            return Ok(NativeDurableLearningRunOutputV1 {
-                output,
-                capture: NativeDurableCaptureV1::ConfigurationMissing,
-            });
-        };
-        // A resumed terminal uses the existing attempt. It never re-prepares,
-        // resubmits to the Observer, or retries the ledger append.
-        match control.native_capture_record(&request_id) {
-            Ok(Some(_)) => {
-                let capture = learning
-                    .reconcile_capture(control, &request_id, cancellation)
-                    .await;
-                return Ok(NativeDurableLearningRunOutputV1 { output, capture });
-            }
-            Ok(None) => {}
-            Err(error) => {
-                return Ok(NativeDurableLearningRunOutputV1 {
-                    output,
-                    capture: journal_unavailable(None, error.to_string()),
-                });
-            }
-        }
-        let capture = match self.capture_observation(control, &request_id, &intelligence, &output) {
-            Err(error) => no_attempt(error.to_string()),
-            Ok(observation) => {
-                let deadline = Instant::now() + learning.timeout;
-                let call =
-                    learning
-                        .runtime
-                        .call(SharedTerminalRuntimeRequestV1::PrepareNativeTerminal {
-                            policy_id: learning.policy_id.clone(),
-                            observation: Box::new(observation),
-                            decision: Box::new(learning.decision.clone()),
-                        });
-                let prepared = tokio::select! {
-                    biased;
-                    _ = cancellation.cancelled() => Err("capture cancelled before request journal".into()),
-                    result = timeout_at(deadline, call) => match result {
-                        Ok(Ok(SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(value))) => Ok(value),
-                        Ok(Ok(_)) => Err("unexpected capture preparation reply".into()),
-                        Ok(Err(error)) => Err(error.to_string()),
-                        Err(_) => Err("capture preparation timed out".into()),
-                    },
-                };
-                match prepared {
-                    Err(reason) => no_attempt(reason),
-                    Ok(prepared) => {
-                        capture_prepared(
-                            control,
-                            &request_id,
-                            &output,
-                            learning,
-                            prepared,
-                            deadline,
-                            cancellation,
-                        )
-                        .await
-                    }
-                }
-            }
-        };
+        let capture = self.capture_after_native_output(control, &request_id, &intelligence,
+            &output, learning, cancellation, /*allow_new_attempt*/ true).await;
         Ok(NativeDurableLearningRunOutputV1 { output, capture })
     }
 }
