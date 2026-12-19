@@ -9,7 +9,9 @@ use serde::Serialize;
 
 use super::DurableInferenceControl;
 use super::Error;
+#[cfg(not(feature = "hia-native"))]
 use super::validate_digest;
+#[cfg(not(feature = "hia-native"))]
 use super::validate_identity;
 
 #[path = "native_dispatch_admission.rs"]
@@ -17,6 +19,9 @@ mod dispatch_admission;
 
 #[path = "native_event_admission.rs"]
 mod event_admission;
+
+#[path = "native_observation_admission.rs"]
+mod observation_admission;
 
 #[path = "native_reserve_admission.rs"]
 mod reserve_admission;
@@ -630,108 +635,9 @@ impl NativeJournal {
     }
 }
 
-fn apply_observation(
-    record: &mut NativeRunRecord,
-    mut output: NativeRunOutput,
-) -> Result<(), Error> {
-    let dispatch = record.dispatch.as_ref().ok_or(Error::AssignmentMismatch)?;
-    if output.thread_id != dispatch.thread_id
-        || output.model_provider != dispatch.model_provider
-        || output.model != record.request.model
-        || record
-            .turn_id
-            .as_ref()
-            .is_some_and(|turn| turn != &output.turn_id)
-    {
-        return Err(Error::AssignmentMismatch);
-    }
-    if output.output.len() > 1024 * 1024
-        || output
-            .stop_reason
-            .as_ref()
-            .is_some_and(|reason| reason.len() > 4096)
-    {
-        return Err(Error::CapacityExceeded);
-    }
-    if let Some(digest) = &output.codex_terminal_correlation_digest {
-        validate_digest(digest, "native codex terminal correlation")?;
-    }
-    let complete_frontier = dispatch.codex_authority_epoch.is_some()
-        && dispatch.codex_revocation_revision.is_some()
-        && dispatch.codex_revocation_head_sha256.is_some();
-    if output.terminal_observed
-        && output.boundary_status == NativeBoundaryStatus::Succeeded
-        && dispatch.codex_request_digest.is_some()
-        && !complete_frontier
-    {
-        output.boundary_status = NativeBoundaryStatus::Quarantined;
-        output.stop_reason = Some(
-            "historical runtime.codex dispatch lacks claim-time authority frontier; terminal truth retained but success qualification denied"
-                .to_string(),
-        );
-    }
-    if record.cancel_requested
-        && output.terminal_observed
-        && output.boundary_status == NativeBoundaryStatus::Succeeded
-    {
-        // The provider still finished and its usage can settle capacity, but
-        // a finish after the durable cancellation cannot qualify as success.
-        output.boundary_status = NativeBoundaryStatus::Cancelled;
-        output.stop_reason.get_or_insert_with(|| {
-            "durable cancellation was requested before terminal observation".to_string()
-        });
-    }
-    if output.terminal_observed
-        && dispatch.codex_request_digest.is_some()
-        && (output.codex_terminal_correlation_digest.is_none()
-            || output.boundary_status == NativeBoundaryStatus::Indeterminate)
-    {
-        return Err(Error::TerminalObservationMissing);
-    }
-    if let NativeOwnerAuthority::Lost { reason } = &output.owner_authority
-        && (reason.is_empty() || reason.len() > 4096)
-    {
-        return Err(Error::InvalidIdentity("owner authority loss reason"));
-    }
-    if output.terminal_observed == (output.status == NativeRunStatus::Indeterminate)
-        || (output.turn_id.is_empty()
-            && (output.terminal_observed
-                || output.observed_output_tokens.is_some()
-                || !output.output.is_empty()))
-    {
-        return Err(Error::TerminalObservationMissing);
-    }
-    if let Some(previous) = &record.observation {
-        // A late provider completion or usage refinement cannot erase a lost
-        // owner, or retroactively authorize an unverified historical terminal.
-        if (matches!(previous.owner_authority, NativeOwnerAuthority::Lost { .. })
-            && previous.owner_authority != output.owner_authority)
-            || (previous.terminal_observed
-                && previous.owner_authority == NativeOwnerAuthority::Unverified
-                && output.owner_authority == NativeOwnerAuthority::ObservedReady)
-        {
-            return Err(Error::Conflict);
-        }
-        if previous.terminal_observed
-            && (previous.status != output.status
-                || previous.boundary_status != output.boundary_status
-                || !output.terminal_observed
-                || previous.output != output.output
-                || previous.codex_terminal_correlation_digest
-                    != output.codex_terminal_correlation_digest)
-        {
-            return Err(Error::Conflict);
-        }
-        if previous.observed_output_tokens.is_some_and(|tokens| {
-            output
-                .observed_output_tokens
-                .is_none_or(|next| next < tokens)
-        }) {
-            return Err(Error::Conflict);
-        }
-    }
+fn apply_observation(record: &mut NativeRunRecord, output: NativeRunOutput) -> Result<(), Error> {
+    let output = observation_admission::normalize(record, output)?;
     if !output.turn_id.is_empty() {
-        validate_identity(&output.turn_id, "native turn")?;
         record.turn_id = Some(output.turn_id.clone());
     }
     record.state = if output.terminal_observed {

@@ -23,6 +23,9 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NATIVE_EVENT_ADMISSION").is_some() {
         link_native("native_event_admission");
     }
+    if std::env::var_os("CARGO_FEATURE_NATIVE_OBSERVATION_ADMISSION").is_some() {
+        link_native("native_observation_admission");
+    }
     if std::env::var_os("CARGO_FEATURE_NEURON_RUNTIME_CONFIG").is_some() {
         link_native("neuron_runtime_config");
     }
