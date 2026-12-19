@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.audit.q3-publication-history.v1",
+  "attempts": [
+    {
+      "operation": "normal_github_create_blob",
+      "artifact": "RECEPTION_ZH.md",
+      "expected_git_blob": "7bd28436c74f13c055c19f3b82ca267c2eb7b5d7",
+      "response": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action failed"
+          }
+        ],
+        "structuredContent": {
+          "error": "Action failed",
+          "error_code": "UNKNOWN"
+        },
+        "isError": true
+      },
+      "request_content_unchanged": true,
+      "tree_commit_ref": false
+    }
+  ],
+  "read_after_failure": {
+    "content": [
+      {
+        "type": "text",
+        "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}"
+      }
+    ],
+    "structuredContent": {
+      "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/git/blobs#get-a-blob\",\"status\":\"404\"}",
+      "error_code": "NOT_FOUND",
+      "error_data": {
+        "message": "Not Found",
+        "documentation_url": "https://docs.github.com/rest/git/blobs#get-a-blob",
+        "status": "404"
+      }
+    },
+    "isError": true
+  },
+  "same_content_retry": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "7bd28436c74f13c055c19f3b82ca267c2eb7b5d7"
+    },
+    "isError": false
+  },
+  "scope": "Normal immutable Git blob API only; no account, credential, transport, H process, tree or ref change."
+}

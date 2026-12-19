@@ -1,0 +1,15 @@
+diff --git a/codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs b/codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs
+index d46dbf15278330df6e77e51725106a6a51cc8109..e245bddc92e7eaf5532705b95228c933dacb581d 100644
+--- a/codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs
++++ b/codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs
+@@ -452,7 +452,9 @@ fn affine_yz_saved_multimodal_tree_step_matches_fraction_reference() {
+             lower: FixedQ32::from_raw(lower),
+             upper: FixedQ32::from_raw(upper),
+         },
+-        right_fee: InformationCostObservationV1::Measured(FixedQ32::from_raw(/*raw*/ 268_435_456)),
++        right_fee: InformationCostObservationV1::Measured(FixedQ32::from_raw(
++            /*raw*/ 268_435_456,
++        )),
+     })
+     .collect();
+     let result = evaluate_affine_yz_step_shadow_v1(&input).unwrap();

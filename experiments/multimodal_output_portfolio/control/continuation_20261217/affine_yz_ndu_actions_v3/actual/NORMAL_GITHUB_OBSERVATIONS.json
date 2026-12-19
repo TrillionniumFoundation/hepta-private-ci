@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.normal-github.actual-affine-v3-observations.v1",
+  "run": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "workflow_runs": [
+        {
+          "id": 50522088206,
+          "name": "NDU affine-yz whole crate test fix and format",
+          "status": "completed",
+          "conclusion": "success",
+          "run_number": 1,
+          "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50522088206/jobs",
+          "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50522088206/logs",
+          "workflow_id": 460635391
+        }
+      ]
+    },
+    "isError": false
+  },
+  "jobs": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "jobs": [
+        {
+          "id": 155889493249,
+          "name": "ndu-crate",
+          "status": "completed",
+          "conclusion": "success",
+          "run_id": 50522088206,
+          "logs_url": null,
+          "steps": [
+            {
+              "name": "Set up job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 1
+            },
+            {
+              "name": "Check out the exact engineering event",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 2
+            },
+            {
+              "name": "Check out the fixed original Rust workspace",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 3
+            },
+            {
+              "name": "Select fixed CPython",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 4
+            },
+            {
+              "name": "Select fixed just and nextest",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 5
+            },
+            {
+              "name": "Install the repository Rust toolchain",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 6
+            },
+            {
+              "name": "Run the full NDU package then scoped fix and format",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 7
+            },
+            {
+              "name": "Retain original platform outcomes",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 8
+            },
+            {
+              "name": "Upload original logs and source identities",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 9
+            },
+            {
+              "name": "Post Select fixed CPython",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 16
+            },
+            {
+              "name": "Post Check out the fixed original Rust workspace",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 17
+            },
+            {
+              "name": "Post Check out the exact engineering event",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 18
+            },
+            {
+              "name": "Complete job",
+              "status": "completed",
+              "conclusion": "success",
+              "number": 19
+            }
+          ]
+        }
+      ]
+    },
+    "isError": false
+  },
+  "artifacts": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "artifacts": [
+        {
+          "id": 17324840042,
+          "name": "ndu-affine-yz-engineering-v3-50522088206-1",
+          "size_in_bytes": 2234098,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17324840042",
+          "archive_download_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/artifacts/17324840042/zip",
+          "expired": false,
+          "created_at": "2026-12-19T18:35:49Z",
+          "expires_at": "2027-01-18T18:35:48Z",
+          "updated_at": "2026-12-19T18:35:49Z",
+          "digest": "sha256:39330b6e3cf45135af8dc925ce54e84a1c094f2659ac73627f6478c029ddb20e",
+          "workflow_run": {
+            "id": 50522088206,
+            "repository_id": 1320694176,
+            "head_repository_id": 1320694176,
+            "head_branch": "research/ndu-controlled-generation-20261213",
+            "head_sha": "47a3bc4692cbfb5b8693bb1f83620d0963d62ba6"
+          }
+        }
+      ]
+    },
+    "isError": false
+  },
+  "download": {
+    "artifact_id": 17324840042,
+    "normal_download_tool_used": true,
+    "download_url_not_published": true,
+    "archive_identity": {
+      "bytes": 2234098,
+      "sha256": "39330b6e3cf45135af8dc925ce54e84a1c094f2659ac73627f6478c029ddb20e",
+      "git_blob": "9b1dbc797f2fead92aab8ef14d7a4754961c2545"
+    },
+    "exact_local_path": "/tmp/hepta_ndu_20261217/affine_yz_ndu_50522088206.zip"
+  },
+  "reader_history": [
+    {
+      "kind": "local_orchestration_ReferenceError",
+      "message": "TextEncoder is unavailable in tool isolate; before any download command dispatch",
+      "corrected_with": "existing pure UTF8 helper U.utf8",
+      "candidate_execution": false
+    }
+  ]
+}

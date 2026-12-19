@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.audit.q3-normal-read-binding.v1",
+  "handoff": {
+    "host": "desktop",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-memory-q3-xz-20261218-v1/originals_124.zip.xz",
+    "version": "2050:56816897:5067224:1797705155949717828:1797705155949717828",
+    "size": 5067224,
+    "sha256": "7bbe3158d7ef2ed9173c2d025a266be1a08fd312c6d6b8de736401661dcd4623",
+    "git_blob": "e8b3b606563e45d1c9df7b1927dc58323a26dc62",
+    "chunk_limit": 65535,
+    "chunk_count": 78,
+    "raw_zip": {
+      "bytes": 28672408,
+      "sha256": "2a06e048ebf102e8e2687eff79dee5c80e7cab041aff2fa475ff2b02b4c9f4ac"
+    }
+  },
+  "normal_file_info": {
+    "content": [
+      {
+        "type": "text",
+        "text": "{\"metadata\":{\"acl_sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",\"gid\":1000,\"link_count\":1,\"metadata_platform\":\"linux\",\"mode\":384,\"uid\":1000,\"xattr_names\":[],\"xattr_sha256\":{}},\"mode\":384,\"path\":\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-memory-q3-xz-20261218-v1/originals_124.zip.xz\",\"sha256\":\"7bbe3158d7ef2ed9173c2d025a266be1a08fd312c6d6b8de736401661dcd4623\",\"size\":5067224,\"version\":\"2050:56816897:5067224:1797705155949717828:1797705155949717828\"}"
+      }
+    ],
+    "structuredContent": null,
+    "isError": false
+  },
+  "native_xz_receipt_git_fetch": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "content": "{\"archive_contents_executed\":false,\"atomic_snapshot_or_directory_durability_claimed\":false,\"check\":\"CRC64\",\"complete\":true,\"cpu_before_receipt_seconds\":9.459419584,\"decoder_memlimit_bytes\":67108864,\"dict_bytes\":16777216,\"filters\":[{\"depth\":0,\"dict_size\":16777216,\"id\":33,\"lc\":3,\"lp\":0,\"mf\":20,\"mode\":2,\"nice_len\":64,\"pb\":2}],\"format\":\"XZ\",\"fsize_after\":[67108864,67108864],\"fsize_before\":[-1,-1],\"model_or_codec_or_science_executed\":false,\"original_zip_written\":false,\"python_version\":\"3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]\",\"raw_archive_compression_declared\":\"ZIP_STORED\",\"raw_zip\":{\"bytes\":28672408,\"sha256\":\"2a06e048ebf102e8e2687eff79dee5c80e7cab041aff2fa475ff2b02b4c9f4ac\"},\"raw_zip_stat\":[2050,56918946,28672408,1797704520758029522,1797704520758029522,33152,1],\"resource_snapshot_before_publication\":true,\"roundtrip_original_bytes\":28672408,\"roundtrip_original_sha256\":\"2a06e048ebf102e8e2687eff79dee5c80e7cab041aff2fa475ff2b02b4c9f4ac\",\"rss_before_receipt_bytes\":210059264,\"schema\":\"hepta.q3.stored-zip.xz-byte-wrapper.v1\",\"single_synchronous_compressor\":true,\"source_sha256\":\"05f9c4614a27a90e5e259973948c0daf323ade56fe5255cd6b3d19187ef7765f\",\"wall_before_receipt_seconds\":9.759497513063252,\"xz\":{\"bytes\":5067224,\"git_blob\":\"e8b3b606563e45d1c9df7b1927dc58323a26dc62\",\"name\":\"originals_124.zip.xz\",\"sha256\":\"7bbe3158d7ef2ed9173c2d025a266be1a08fd312c6d6b8de736401661dcd4623\"}}\n"
+    },
+    "isError": false
+  },
+  "normal_binary_read_count": 78,
+  "native_binary_read_errors": [],
+  "own_reader_history": [
+    {
+      "kind": "local_orchestration_ReferenceError",
+      "message": "undeclared variable in metadata output expression after first chunk validation and store",
+      "candidate_execution": false,
+      "H_request_repeated": false,
+      "corrected": "printed the stored row directly; no source or H change"
+    },
+    {
+      "stage": "whole_xz_base64_decode_before_git_create",
+      "kind": "own_reader_RangeError",
+      "message": "Maximum call stack size exceeded in existing base64 helper RegExp.test on the complete 6.76 MB encoded input",
+      "git_create_dispatched": false,
+      "source_or_science_run": false,
+      "correction": "iterative base64 decoder; original 78 chunks and bytes unchanged"
+    }
+  ],
+  "whole_xz_create_response": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "sha": "e8b3b606563e45d1c9df7b1927dc58323a26dc62"
+    },
+    "isError": false
+  },
+  "full_binary_readback": false,
+  "candidate_execution": false
+}

@@ -1,0 +1,683 @@
+{
+  "schema": "hepta.audit.affine-v3-actual-gate.v1",
+  "complete": true,
+  "run_id": 50522088206,
+  "job_id": 155889493249,
+  "event": "47a3bc4692cbfb5b8693bb1f83620d0963d62ba6",
+  "source_commit": "8dc51c187491cdb2c154389ac04361c04db5a2d4",
+  "source_tree": "ed7ad570ecce057e78f918a2880f5d89c860c831",
+  "format_base": "bc7ebc950fca2f5078a646975758d7dfb5c17eee",
+  "archive": {
+    "bytes": 2234098,
+    "sha256": "39330b6e3cf45135af8dc925ce54e84a1c094f2659ac73627f6478c029ddb20e",
+    "git_blob": "9b1dbc797f2fead92aab8ef14d7a4754961c2545"
+  },
+  "archive_members": 620,
+  "expanded_bytes": 8755465,
+  "manifest_entries": 614,
+  "source_pins": 74,
+  "engineering_pins": 2,
+  "commands": 50,
+  "testcases": 177,
+  "xml_failures": 0,
+  "xml_errors": 0,
+  "xml_skipped": 0,
+  "nextest_summary": "Summary [   0.880s] 177 tests run: 177 passed, 0 skipped",
+  "required_tests": 38,
+  "gate_passed": true,
+  "test_source_unchanged": true,
+  "postprocessed_content_tested": false,
+  "source_tested_postimage_not_tested": true,
+  "final_patch": {
+    "bytes": 858,
+    "sha256": "9fb451f714c1200ddddb4b4632a03d4f87fce274e7ace46d915d4c516234d05c",
+    "git_blob": "e56459246cfd5f90fdb03a8856bd790d13deb0df"
+  },
+  "changed_path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+  "before": {
+    "bytes": 18753,
+    "sha256": "745a47d2234d963a4b9ae9bc49787bf0f39c51a5fa0f15af849d3bcf478914a6",
+    "git_blob": "d46dbf15278330df6e77e51725106a6a51cc8109"
+  },
+  "after": {
+    "bytes": 18776,
+    "sha256": "bc51a3b411ecf342231550539d8ebb476c303396925bc759cd542c98eb9cdce7",
+    "git_blob": "e245bddc92e7eaf5532705b95228c933dacb581d"
+  },
+  "change_classification": "one formatting-only line wrap and optional trailing comma in an existing FixedQ32::from_raw call; numerical literal, Measured constructor, raw comment, assertions and call count unchanged",
+  "snapshots": {
+    "before_test": {
+      "changed": [],
+      "protected": true,
+      "patch": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    "after_test": {
+      "changed": [],
+      "protected": true,
+      "patch": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    "after_fix": {
+      "changed": [],
+      "protected": true,
+      "patch": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    "after_fmt": {
+      "changed": [
+        "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs"
+      ],
+      "protected": true,
+      "patch": {
+        "bytes": 858,
+        "sha256": "9fb451f714c1200ddddb4b4632a03d4f87fce274e7ace46d915d4c516234d05c",
+        "git_blob": "e56459246cfd5f90fdb03a8856bd790d13deb0df"
+      }
+    },
+    "final": {
+      "changed": [
+        "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs"
+      ],
+      "protected": true,
+      "patch": {
+        "bytes": 858,
+        "sha256": "9fb451f714c1200ddddb4b4632a03d4f87fce274e7ace46d915d4c516234d05c",
+        "git_blob": "e56459246cfd5f90fdb03a8856bd790d13deb0df"
+      }
+    }
+  },
+  "required_records": [
+    {
+      "key": "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+      "xml": {
+        "name": "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.596+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+        "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "source_git": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+      "xml": {
+        "name": "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.886+00:00",
+        "time": "0.007"
+      },
+      "source": {
+        "test": "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+        "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+        "source_git": "8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+      "xml": {
+        "name": "coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.495+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "source_git": "6faa47601f833b8a93227847410c22cafb70b776",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion",
+      "xml": {
+        "name": "coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.500+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion",
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "source_git": "6faa47601f833b8a93227847410c22cafb70b776",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::maximize_legal_controls_but_integrate_chance",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::maximize_legal_controls_but_integrate_chance",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.225+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::maximize_legal_controls_but_integrate_chance",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::mask_and_order_do_not_allow_illegal_policies",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::mask_and_order_do_not_allow_illegal_policies",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.220+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::mask_and_order_do_not_allow_illegal_policies",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.247+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::exact_dag_sharing_memoizes_one_descendant",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::exact_dag_sharing_memoizes_one_descendant",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.200+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::exact_dag_sharing_memoizes_one_descendant",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::rejects_malformed_chance_even_for_zero_probability_missing_target",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::rejects_malformed_chance_even_for_zero_probability_missing_target",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.242+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::rejects_malformed_chance_even_for_zero_probability_missing_target",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::rejects_cycle_even_through_ignored_branch",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::rejects_cycle_even_through_ignored_branch",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.238+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::rejects_cycle_even_through_ignored_branch",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::malformed_illegal_actions_are_rejected_before_scoring",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::malformed_illegal_actions_are_rejected_before_scoring",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.216+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::malformed_illegal_actions_are_rejected_before_scoring",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::reject_missing_root_broken_edges_and_node_limit",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::reject_missing_root_broken_edges_and_node_limit",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.233+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::reject_missing_root_broken_edges_and_node_limit",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::receipts_are_deterministic_data_only_and_bind_policy_revision",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::receipts_are_deterministic_data_only_and_bind_policy_revision",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.229+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::receipts_are_deterministic_data_only_and_bind_policy_revision",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.251+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::cached_unreachable_branches_still_count_towards_the_depth_limit",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::cached_unreachable_branches_still_count_towards_the_depth_limit",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.195+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::cached_unreachable_branches_still_count_towards_the_depth_limit",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::legal_menu_at_declared_limit_keeps_existing_value_and_digest",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::legal_menu_at_declared_limit_keeps_existing_value_and_digest",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.210+00:00",
+        "time": "0.006"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::legal_menu_at_declared_limit_keeps_existing_value_and_digest",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::legal_menu_above_declared_limit_is_rejected_before_shape_walk",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::legal_menu_above_declared_limit_is_rejected_before_shape_walk",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.205+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::legal_menu_above_declared_limit_is_rejected_before_shape_walk",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "sngr_graph_shadow::tests::bounded_legal_menu_preserves_root_name_and_cost_error_precedence",
+      "xml": {
+        "name": "sngr_graph_shadow::tests::bounded_legal_menu_preserves_root_name_and_cost_error_precedence",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:25.190+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "sngr_graph_shadow::tests::bounded_legal_menu_preserves_root_name_and_cost_error_precedence",
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "information_action::tests::original_graph_solver_agrees_on_fee_placement",
+      "xml": {
+        "name": "information_action::tests::original_graph_solver_agrees_on_fee_placement",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.799+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "information_action::tests::original_graph_solver_agrees_on_fee_placement",
+        "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+        "source_git": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "three_profiles_have_distinct_analytic_values_and_linear_y_shift",
+      "xml": {
+        "name": "conditional_operator_shadow::tests::three_profiles_have_distinct_analytic_values_and_linear_y_shift",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.534+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "three_profiles_have_distinct_analytic_values_and_linear_y_shift",
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "source_git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "right_end_fees_are_inside_discount_and_unknown_never_becomes_zero",
+      "xml": {
+        "name": "conditional_operator_shadow::tests::right_end_fees_are_inside_discount_and_unknown_never_becomes_zero",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.529+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "right_end_fees_are_inside_discount_and_unknown_never_becomes_zero",
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "source_git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "fixed_profile_two_step_backup_matches_the_same_flat_law",
+      "xml": {
+        "name": "conditional_operator_shadow::tests::fixed_profile_two_step_backup_matches_the_same_flat_law",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.515+00:00",
+        "time": "0.006"
+      },
+      "source": {
+        "test": "fixed_profile_two_step_backup_matches_the_same_flat_law",
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "source_git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk",
+      "xml": {
+        "name": "conditional_operator_shadow::tests::conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.504+00:00",
+        "time": "0.006"
+      },
+      "source": {
+        "test": "conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk",
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "source_git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "request_bytes_and_profile_are_bound_without_promoting_authority",
+      "xml": {
+        "name": "conditional_operator_shadow::tests::request_bytes_and_profile_are_bound_without_promoting_authority",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.525+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "request_bytes_and_profile_are_bound_without_promoting_authority",
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "source_git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected",
+      "xml": {
+        "name": "conditional_operator_shadow::tests::invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.520+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected",
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "source_git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "entropic_anchor_uses_positive_mass_at_the_full_numeric_boundary",
+      "xml": {
+        "name": "conditional_operator_shadow::tests::entropic_anchor_uses_positive_mass_at_the_full_numeric_boundary",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.510+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "entropic_anchor_uses_positive_mass_at_the_full_numeric_boundary",
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "source_git": "ada573094b2977fd7fb220607b83b5b4ba7ff68a",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_equal_marginals_keep_the_joint_innovation_pairing",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_equal_marginals_keep_the_joint_innovation_pairing",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.435+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_equal_marginals_keep_the_joint_innovation_pairing",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_left_right_and_already_paid_costs_have_distinct_dates",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_left_right_and_already_paid_costs_have_distinct_dates",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.449+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_left_right_and_already_paid_costs_have_distinct_dates",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_exact_mean_and_covariance_are_not_renormalized",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_exact_mean_and_covariance_are_not_renormalized",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.440+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_exact_mean_and_covariance_are_not_renormalized",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_unsettled_fees_reject_even_zero_probability_rows",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_unsettled_fees_reject_even_zero_probability_rows",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.473+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_unsettled_fees_reject_even_zero_probability_rows",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_duration_is_predictable_and_numeric_domains_are_checked",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_duration_is_predictable_and_numeric_domains_are_checked",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.430+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_duration_is_predictable_and_numeric_domains_are_checked",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_rotation_transforms_innovation_driver_and_z_together",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_rotation_transforms_innovation_driver_and_z_together",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.454+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_rotation_transforms_innovation_driver_and_z_together",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.463+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "affine_yz_three_atoms_keep_the_nonzero_orthogonal_remainder",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_two_levels_enclose_the_exact_recursive_rational",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_two_levels_enclose_the_exact_recursive_rational",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.468+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_two_levels_enclose_the_exact_recursive_rational",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_extreme_net_minus_128_fits_without_clamping",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_extreme_net_minus_128_fits_without_clamping",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.445+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_extreme_net_minus_128_fits_without_clamping",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.477+00:00",
+        "time": "0.005"
+      },
+      "source": {
+        "test": "affine_yz_zero_tilt_does_not_erase_unsettled_fee_obligations",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_bounded_history_identity_and_deny_all_are_preserved",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_bounded_history_identity_and_deny_all_are_preserved",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.424+00:00",
+        "time": "0.006"
+      },
+      "source": {
+        "test": "affine_yz_bounded_history_identity_and_deny_all_are_preserved",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    },
+    {
+      "key": "affine_yz_saved_multimodal_tree_step_matches_fraction_reference",
+      "xml": {
+        "name": "affine_yz_step_shadow::tests::affine_yz_saved_multimodal_tree_step_matches_fraction_reference",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-19T18:35:24.459+00:00",
+        "time": "0.004"
+      },
+      "source": {
+        "test": "affine_yz_saved_multimodal_tree_step_matches_fraction_reference",
+        "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+        "source_git": "d46dbf15278330df6e77e51725106a6a51cc8109",
+        "definition_occurrences": 1
+      }
+    }
+  ],
+  "limits": {
+    "cleanup": 2,
+    "command_deadline": 2040,
+    "final_capture": 90,
+    "fix": 600,
+    "fmt": 120,
+    "short": 30,
+    "test": 1200
+  },
+  "candidate_execution": false,
+  "checks": 6554,
+  "all_checks_passed": true
+}

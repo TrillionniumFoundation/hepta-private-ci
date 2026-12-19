@@ -452,7 +452,9 @@ fn affine_yz_saved_multimodal_tree_step_matches_fraction_reference() {
             lower: FixedQ32::from_raw(lower),
             upper: FixedQ32::from_raw(upper),
         },
-        right_fee: InformationCostObservationV1::Measured(FixedQ32::from_raw(/*raw*/ 268_435_456)),
+        right_fee: InformationCostObservationV1::Measured(FixedQ32::from_raw(
+            /*raw*/ 268_435_456,
+        )),
     })
     .collect();
     let result = evaluate_affine_yz_step_shadow_v1(&input).unwrap();
