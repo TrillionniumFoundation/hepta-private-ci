@@ -3,6 +3,9 @@ use super::*;
 use std::fs;
 use std::fs::File;
 use std::fs::OpenOptions;
+use std::io::Read;
+use std::io::Seek;
+use std::io::SeekFrom;
 use std::path::PathBuf;
 use std::sync::atomic::AtomicU64;
 use std::sync::atomic::Ordering;
@@ -332,6 +335,18 @@ fn actual_memory_port_commits_and_recovers_with_durable_independent_witness() {
     );
 }
 
+fn snapshot_owned_file(file: &mut File) -> Vec<u8> {
+    // A duplicate shares the owner's cursor; preserve it while the owner is idle.
+    // Neither the production lock nor the bytes being checked are changed.
+    let position = checked(file.stream_position());
+    checked(file.rewind());
+    let mut bytes = Vec::new();
+    checked(file.read_to_end(&mut bytes));
+    checked(file.seek(SeekFrom::Start(position)));
+    assert_eq!(checked(file.stream_position()), position);
+    bytes
+}
+
 fn reference_tick_with_transient_envelope(
     shape: (u16, u16, u16),
     budget: u64,
@@ -353,14 +368,20 @@ fn reference_tick_with_transient_envelope(
         objective_digest: Digest32::of_bytes(b"memory.objective"),
     };
     let files = Files::new();
+    // Snapshot through duplicates of the owner's open file descriptions. Opening
+    // a second handle by path cannot read an exclusively locked range on Windows.
+    let journal_writer = files.open("journal");
+    let mut journal_view = checked(journal_writer.try_clone());
+    let witness_writer = files.open("witness");
+    let mut witness_view = checked(witness_writer.try_clone());
     let witness = checked(FileAnchorWitnessStore::open(
-        files.open("witness"),
+        witness_writer,
         scope,
         native.generation,
         /*max_records*/ 8,
     ));
     let mut owner = checked(NeuronRuntime::bootstrap(
-        files.open("journal"),
+        journal_writer,
         native,
         scope,
         /*max_records*/ 8,
@@ -370,8 +391,8 @@ fn reference_tick_with_transient_envelope(
     let mut port = checked(MemoryCellModelPortV1::from_bytes(
         &bytes, &manifest, &config,
     ));
-    let journal_before = checked(fs::read(files.0.join("journal")));
-    let witness_before = checked(fs::read(files.0.join("witness")));
+    let journal_before = snapshot_owned_file(&mut journal_view);
+    let witness_before = snapshot_owned_file(&mut witness_view);
     let mut request = input(1, Digest32::ZERO, [0, 0]);
     request.feature_vector_q24.resize(usize::from(n), 0);
     request.input_feature_digest = canonical_feature_vector_digest_v1(&request.feature_vector_q24);
@@ -383,8 +404,8 @@ fn reference_tick_with_transient_envelope(
     assert!(!result.signal.authority.grants_any());
     let anchor = checked(checked(owner.current_anchor()).ok_or("reference tick committed"));
     assert_eq!(anchor.sequence, 1);
-    let journal_after = checked(fs::read(files.0.join("journal")));
-    let witness_after = checked(fs::read(files.0.join("witness")));
+    let journal_after = snapshot_owned_file(&mut journal_view);
+    let witness_after = snapshot_owned_file(&mut witness_view);
     // The resource envelope is soft: abstaining output still commits state.
     assert_ne!(journal_after, journal_before);
     assert_ne!(witness_after, witness_before);
@@ -396,8 +417,8 @@ fn reference_tick_with_transient_envelope(
         Err(NeuronRuntimeError::Model(NeuronModelError::Rejected))
     );
     assert_eq!(checked(owner.current_anchor()), Some(anchor));
-    assert_eq!(checked(fs::read(files.0.join("journal"))), journal_after);
-    assert_eq!(checked(fs::read(files.0.join("witness"))), witness_after);
+    assert_eq!(snapshot_owned_file(&mut journal_view), journal_after);
+    assert_eq!(snapshot_owned_file(&mut witness_view), witness_after);
     cost
 }
 

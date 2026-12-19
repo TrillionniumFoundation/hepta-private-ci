@@ -354,6 +354,15 @@ jobs:
             --build-outcome '${{ steps.windows_test_shard.outcome }}' \
             --prior-status '${{ job.status }}'
 
+      - name: Capture existing Bazel test logs and XML
+        if: always() && !cancelled()
+        continue-on-error: true
+        shell: pwsh
+        run: >-
+          python .github/scripts/capture_bazel_test_evidence.py
+          --build-outcome '${{ steps.windows_test_shard.outcome }}'
+          --prior-status '${{ job.status }}'
+
       - name: Upload Bazel execution logs
         if: always() && !cancelled()
         continue-on-error: true

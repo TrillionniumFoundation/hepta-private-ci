@@ -5,9 +5,14 @@ import json
 from pathlib import Path
 import re
 
+import target_provenance
+
+import app_server_test_support as app_support
 import agentd_fixture_policy as agentd
+import agentd_test_support
 import crash_fixture_policy as fixtures
 import exec_server_version_support as exec_support
+import native_elf_shared_backend as shared
 
 MODES = ("default", "native")
 BASE_ABI = ("responses_dispatch", "responses_stream_state", "responses_websocket_state", "request_retry")
@@ -33,14 +38,19 @@ def consumer_modes(mode):
 
 def identity(repo, data, source):
     paths = ("hia/toolchain.json", "hia/joint_module_roles.json", "hia/validate.py",
-             "hia/validation_matrix.py", "hia/consumer_manifest.py",
+             "hia/validation_matrix.py", "hia/consumer_manifest.py", "hia/native_source_preparation.py",
              "codex-rs/Cargo.lock", "codex-rs/rust-toolchain.toml")
     return {"source": source, "files": {path: digest(repo / path) for path in paths},
+            "source_files_sha256": canonical_digest(target_provenance.source_files(repo.resolve(strict=True))),
             "manifest_sha256": canonical_digest(data)}
 
 
-def plan(data, mode, compiler_prepared, native_archive=False):
+def plan(data, mode, compiler_prepared, native_archive=False, native_elf_naming=False,
+         native_source_preparation=False, native_elf_shared=False):
     """Generate every applicable stage from current consumers and their existing policies."""
+    require(type(native_elf_naming) is bool, "ELF naming selection must be explicit")
+    require(type(native_elf_shared) is bool, "ELF shared selection must be explicit")
+    require(type(native_source_preparation) is bool, "source preparation selection must be explicit")
     modes = consumer_modes(mode)
     names = ["temporary-directory", "source", "manifest", "input-identity", "dispatch-original",
              "hepta-source", "rustc", "native-build", "nextest-configuration",
@@ -50,8 +60,15 @@ def plan(data, mode, compiler_prepared, native_archive=False):
     reports = {"build-receipt": "checks", "current-admission": "checks",
                "token-admission": "checks", "prefix-admission": "checks",
                "seek-abi": "boundary_calls", "token-abi": "native_calls"}
+    if native_source_preparation:
+        reports["native-source-preparation"] = "checks"
     if native_archive:
         reports["native-archive-budget"] = "checks"
+    if native_elf_naming:
+        reports["native-elf-naming-budget"] = "checks"
+        reports["native-elf-remainders-budget"] = "checks"
+    if native_elf_shared:
+        reports["native-elf-shared-budget"] = "native_calls"
     if "fd_transfer" in data["platform_components"]:
         reports["fd-build-receipt"] = "checks"
     for module in (*BASE_ABI, *data["domain_abi_modules"]):
@@ -68,6 +85,7 @@ def plan(data, mode, compiler_prepared, native_archive=False):
                   for suffix in ("-download", "-version")]
     cases = {}
     for selected in modes:
+        names += [selected + "-target-origin", selected + "-target-provenance"]
         for package in packages:
             prefix = selected + "-" + package
             if package == agentd.PACKAGE:
@@ -75,7 +93,9 @@ def plan(data, mode, compiler_prepared, native_archive=False):
                           prefix + "-offline-plan", prefix + "-offline-coverage"]
                 for profile in agentd.PROFILES:
                     name = prefix + "-" + profile
-                    names += [name + "-selection", name + "-configuration-admission"]
+                    names += [name + suffix for suffix in
+                              ("-selection", "-configuration-admission", "-support-build",
+                               "-support-freeze", "-runtime-binding", "-support-posthash")]
                     cases[name] = {"package": package, "mode": selected, "profile": profile}
             elif package == exec_support.PACKAGE:
                 names += [prefix + suffix for suffix in
@@ -105,7 +125,9 @@ def plan(data, mode, compiler_prepared, native_archive=False):
     require(len(names) == len(set(names)), "duplicate planned stage")
     return {"schema": "codex.hia.consumer-plan.v1", "consumer_mode": mode,
             "consumer_modes": list(modes), "compiler_prepared": compiler_prepared,
-            "native_archive": native_archive, "owner_packages": packages,
+            "native_archive": native_archive, "native_elf_naming": native_elf_naming,
+            "native_source_preparation": native_source_preparation,
+            "native_elf_shared": native_elf_shared, "owner_packages": packages,
             "stages": sorted(names), "junit": cases, "reports": reports}
 
 
@@ -182,12 +204,30 @@ def check_evidence(repo, root, summary):
                 selected = fixtures.supervisor_fixture_policy.admit_inventory(repo, inventory)
             elif package == fixtures.app_server_fixture_policy.PACKAGE:
                 selected = fixtures.app_server_fixture_policy.admit_inventory(repo, inventory, mode == "native")
+            elif package == fixtures.artifact_fixture_policy.PACKAGE:
+                selected = fixtures.artifact_fixture_policy.replay_inventory(
+                    repo, inventory, stages[prefix + "-selection"]["result"],
+                    root / "reports" / (mode + "-artifact"))
             elif fixtures.has_fixture(package):
                 selected = fixtures.admit_inventory(repo, inventory)
             result = validate.junit_result(xml, log, selected)
             if package == agentd.PACKAGE:
+                agentd_test_support.replay_support(
+                    root, name, selected, stages[name + "-support-freeze"]["result"],
+                    stages[name + "-support-posthash"]["result"],
+                    root / "logs" / (name + "-support-build.stdout"))
                 agentd_results[mode][owner["profile"]] = result
         require(result["tests"] == recorded["tests"], "JUnit count differs from stage receipt: " + name)
+        if package == fixtures.app_server_fixture_policy.PACKAGE:
+            app_support.replay_runtime(root, prefix, selected,
+                                       stages[prefix + "-support-build"]["result"],
+                                       stages[prefix + "-support-posthash"]["result"])
+        if package == fixtures.artifact_fixture_policy.PACKAGE:
+            current = {key: (row["bytes"], row["sha256"])
+                       for key, row in result["fixture_reports"].items()}
+            admitted = {key: (row["bytes"], row["sha256"])
+                        for key, row in recorded["fixture_reports"].items()}
+            require(current == admitted, "artifact child completion bytes changed: " + name)
     for mode, selected in agentd_plans.items():
         agentd.admit_coverage(repo, selected, agentd_results[mode])
     for name, key in expected["reports"].items():
@@ -203,7 +243,8 @@ def check_evidence(repo, root, summary):
         require(result[key] == recorded[key], "ABI report count differs: " + name)
 
 
-def admit_pair(repo, paths, revision, job_result, native_archive=False):
+def admit_pair(repo, paths, revision, job_result, native_archive=False, native_elf_naming=False,
+               native_source_producer=False, hepta_root=None, native_elf_shared=False):
     import validate
     require(job_result == "success", "one or more matrix jobs did not succeed")
     require(len(paths) == 2, "exactly two matrix summaries are required")
@@ -211,7 +252,9 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False):
     require(source["revision"] == revision, "aggregate checkout differs from the run commit")
     data = validate.manifest(repo)
     bound = identity(repo, data, source)
-    seen, compiler, rust = set(), None, None
+    require(type(native_source_producer) is bool and (not native_source_producer or hepta_root is not None),
+            "prepared source producer admission requires the exact compiler checkout")
+    seen, compiler, rust, producer_identity = set(), None, None, None
     for path in paths:
         summary = json.loads(path.read_text())
         mode = summary.get("consumer_mode")
@@ -220,9 +263,67 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False):
         require(summary.get("schema") == "codex.hia.validation.v1" and
                 summary.get("status") == "passed" and summary.get("whole_product_qualified") is False,
                 "unsuccessful or overclaimed validation summary")
-        expected = plan(data, mode, True, native_archive)
+        expected = plan(data, mode, True, native_archive, native_elf_naming,
+                        native_source_preparation=native_source_producer, native_elf_shared=native_elf_shared)
         admitted = coverage(summary, expected)
+        if native_archive:
+            selection = summary.get("native_archive_selection", {})
+            require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+                    Path(selection["path"]).is_absolute() and
+                    selection["sha256"] == digest(repo / "hia/native_archive.selection.json"),
+                    "matrix archive selection differs from checked canonical bytes")
+        else:
+            require("native_archive_selection" not in summary, "unselected matrix claims native archive")
+        if native_elf_naming:
+            selection = summary.get("native_elf_naming_selection", {})
+            require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+                    Path(selection["path"]).is_absolute() and
+                    selection["sha256"] == digest(repo / "hia/native_elf_naming.selection.json"),
+                    "matrix ELF naming selection differs from checked canonical bytes")
+        else:
+            require("native_elf_naming_selection" not in summary,
+                    "unselected matrix claims native ELF naming")
+        if native_elf_shared:
+            selection = summary.get("native_elf_shared_selection", {})
+            require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+                    Path(selection["path"]).is_absolute() and
+                    selection["sha256"] == digest(repo / "hia/native_elf_shared.selection.json"),
+                    "matrix ELF shared selection differs from checked canonical bytes")
+            build_path = path.parent / "native/build.json"
+            build = json.loads(build_path.read_text())
+            require(build.get("schema") == shared.SCHEMA and build.get("shared_linking") == shared.MODE and
+                    build.get("status") == "built", "matrix did not execute the selected shared build")
+            report = json.loads((path.parent / "reports/native-elf-shared-budget.json").read_text())
+            require(report.get("build_report_sha256") == digest(build_path) and
+                    report.get("selection_sha256") == selection["sha256"],
+                    "shared budget evidence belongs to another build or selection")
+        else:
+            require("native_elf_shared_selection" not in summary,
+                    "unselected matrix claims native ELF shared linking")
         stages = {row["name"]: row for row in summary["stages"]}
+        if native_source_producer:
+            import native_source_preparation as prepared
+            selection = summary.get("native_source_selection", {})
+            require(set(selection) == {"path", "sha256"} and isinstance(selection["path"], str) and
+                    Path(selection["path"]).is_absolute(), "matrix source selection is missing or malformed")
+            captured_path = path.parent / "reports/native-source-preparation.json"
+            captured = json.loads(captured_path.read_text())
+            require(digest(captured_path) == stages["native-source-preparation"]["result"]["sha256"],
+                    "prepared source stage report changed")
+            observed = prepared.replay(path.parent / "reports/native-source-preparation", hepta_root, captured)
+            require(selection["sha256"] == observed["selection_sha256"],
+                    "component source selection differs from admitted preparation")
+            original = json.loads((path.parent / "reports/native-source-preparation/preparation.json").read_text())
+            require(selection["path"] == str(Path(original["root"]) / "selection.json"),
+                    "component source selection did not name this prepared input")
+            native_build = path.parent / "native/build.json"
+            require(digest(native_build) == observed["producing_build_sha256"],
+                    "matrix build differs from captured prepared source consumer")
+            require(producer_identity is None or producer_identity == observed["identity"],
+                    "matrix native producer/compiler/full source identities differ")
+            producer_identity = observed["identity"]
+        else:
+            require("native_source_selection" not in summary, "unselected matrix claims native source producer")
         require(summary.get("input_identity") == bound and
                 stages["input-identity"].get("result") == bound and
                 stages["source"].get("result") == source and
@@ -239,14 +340,31 @@ def admit_pair(repo, paths, revision, job_result, native_archive=False):
         require(re.fullmatch(r"[0-9a-f]{64}", rust_identity["sha256"] or "") and
                 isinstance(rust_identity["version"], str) and rust_identity["version"],
                 "missing actual Rust compiler identity")
+        if native_source_producer:
+            require(current_compiler == producer_identity["pin"],
+                    "matrix compiler source differs from the admitted prepared producer")
         require(compiler is None or compiler == current_compiler, "matrix compiler sources differ")
         require(rust is None or rust == rust_identity, "matrix Rust compilers differ")
         compiler, rust = current_compiler, rust_identity
+        for selected in expected["consumer_modes"]:
+            name = selected + "-target-provenance"
+            recorded = stages[name]["result"]
+            target_report = path.parent / "reports" / (selected + "-target-provenance.json")
+            require(digest(target_report) == recorded.get("sha256"), "target provenance report changed")
+            result = target_provenance.replay(
+                repo, target_report, source, selected, summary["cargo_targets"][selected],
+                summary["source_root"], current_rust, path.parent / "native/build.json")
+            require({key: value for key, value in result.items() if key != "report"} ==
+                    {key: value for key, value in recorded.items() if key != "report"} and
+                    stages[selected + "-target-origin"]["result"].get("identity") == result["identity"],
+                    "target origin/completion evidence differs")
         check_evidence(repo, path.parent, summary)
     require(seen == set(MODES), "incomplete consumer mode coverage")
     return {"schema": "codex.hia.consumer-matrix.v1", "status": "passed",
             "input_identity": bound, "consumer_modes": list(MODES),
             "owner_packages": [owner["package"] for owner in data["owners"]],
+            "native_source_identity": producer_identity,
+            "native_elf_shared": native_elf_shared,
             "whole_product_qualified": False}
 
 
@@ -256,11 +374,18 @@ def main():
     parser.add_argument("--reports", type=Path, required=True)
     parser.add_argument("--expected-revision", required=True)
     parser.add_argument("--job-result", required=True)
+    parser.add_argument("--native-source-producer", action="store_true")
+    parser.add_argument("--hepta-root", type=Path)
     parser.add_argument("--native-archive", action="store_true")
+    parser.add_argument("--native-elf-naming", action="store_true")
+    parser.add_argument("--native-elf-shared", action="store_true")
     args = parser.parse_args()
     paths = sorted(args.reports.rglob("summary.json"))
     print(json.dumps(admit_pair(args.repo.resolve(strict=True), paths,
-                               args.expected_revision, args.job_result, args.native_archive), indent=2))
+                               args.expected_revision, args.job_result, args.native_archive,
+                               args.native_elf_naming, args.native_source_producer,
+                               args.hepta_root.resolve(strict=True) if args.hepta_root else None,
+                               native_elf_shared=args.native_elf_shared), indent=2))
 
 
 if __name__ == "__main__":

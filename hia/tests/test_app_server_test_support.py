@@ -3,6 +3,8 @@
 import copy
 import hashlib
 import json
+import os
+import subprocess
 from pathlib import Path
 import sys
 import tempfile
@@ -42,7 +44,11 @@ class AppSupport(unittest.TestCase):
             for _ in Path(row["source"]).parts[1:]:
                 directory = directory.parent
             executable = self.target / name
-            executable.write_bytes(b"synthetic executable control: " + name.encode())
+            header = bytearray(64)
+            header[:7] = b"\x7fELF\x02\x01\x01"
+            header[16:24] = (3).to_bytes(2, "little") + (62).to_bytes(2, "little") + (1).to_bytes(4, "little")
+            header[52:54] = (64).to_bytes(2, "little")
+            executable.write_bytes(header + b"synthetic ELF header control: " + name.encode())
             executable.chmod(0o700)
             features = row["features"]
             if row["package"] == support.fixture.PACKAGE:
@@ -233,6 +239,126 @@ class AppSupport(unittest.TestCase):
                 support.source_record(self.repo, config)
             manifest.write_text(original_manifest.replace('[package]\n', '[package]\nautobins = true\n'))
             support.source_record(self.repo, config)
+
+
+    def test_non_elf_cargo_artifact_is_rejected(self):
+        messages = self.messages(False)
+        (self.target / "codex").write_bytes(b"not a compiled ELF")
+        with self.assertRaisesRegex(ValueError, "Linux x86-64 ELF"):
+            self.admit(messages)
+
+    def test_frozen_helpers_survive_a_later_cargo_profile_rebuild(self):
+        admitted = self.admit(self.messages(False))
+        frozen = support.freeze_artifacts(admitted, self.root / "frozen")
+        zsh = self.root / "zsh"
+        zsh.write_bytes(b"synthetic zsh control")
+        state = {"inputs": {"same": True}, "support": frozen, "zsh": support.file_record(zsh)}
+        env = {key: row["path"] for name, row in frozen["binaries"].items()
+               for key in support.env_keys(name)}
+        for name, original in admitted["binaries"].items():
+            path = Path(original["path"])
+            copied = Path(frozen["binaries"][name]["path"])
+            self.assertNotEqual(path.stat().st_ino, copied.stat().st_ino)
+            path.write_bytes(b"a later Cargo feature graph rebuilt this path")
+            self.assertEqual(support.file_record(copied)["sha256"], original["sha256"])
+        with mock.patch.object(support, "source_record", return_value={"same": True}):
+            self.assertTrue(support.recheck(self.repo, self.path, env, state)["inputs_unchanged"])
+            copied = Path(frozen["binaries"]["test_stdio_server"]["path"])
+            copied.chmod(0o700)
+            copied.write_bytes(b"unadmitted replacement")
+            with self.assertRaisesRegex(ValueError, "binding changed"):
+                support.recheck(self.repo, self.path, env, state)
+
+    def test_actual_runtime_child_gets_frozen_bindings_and_duplicate_runs_are_rejected(self):
+        admitted = self.admit(self.messages(False))
+        frozen = support.freeze_artifacts(admitted, self.root / "frozen")
+        zsh = self.root / "zsh"
+        zsh.write_bytes(b"synthetic zsh control")
+        state = {"inputs": {"same": True}, "support": frozen, "zsh": support.file_record(zsh)}
+        probe = self.target / "runtime-probe"
+        probe.write_text(
+            "#!/usr/bin/python3\nimport json,os,pathlib,stat,subprocess,tempfile\n"
+            "observed={k:v for k,v in os.environ.items() if k.startswith('CARGO_BIN_EXE_')}\n"
+            "with tempfile.TemporaryDirectory() as temp:\n"
+            " p=pathlib.Path(temp);(p/'state').mkdir(mode=0o777);(p/'fact').write_text('value')\n"
+            " child=subprocess.check_output(['/usr/bin/python3','-c',"
+            "'import os;print(os.umask(0o077))'],text=True)\n"
+            " observed['_fixture']={'mask':os.umask(0o077),"
+            "'directory_mode':stat.S_IMODE((p/'state').stat().st_mode),"
+            "'file_mode':stat.S_IMODE((p/'fact').stat().st_mode),'child_mask':int(child)}\n"
+            "print(json.dumps(observed,sort_keys=True))\n")
+        probe.chmod(0o700)
+        binary, case = support.fixture.PACKAGE + "::runtime-control", "binding::echo"
+        inventory = self.root / "selection.json"
+        inventory.write_text(json.dumps({"rust-suites": {binary: {"binary-path": str(probe)}}}))
+        selection = {"inventory": str(inventory),
+                     "inventory_sha256": support.file_record(inventory)["sha256"],
+                     "selected_test_ids": [[binary, case]]}
+        environment = {key: value for key, value in os.environ.items()
+                       if not (key.startswith("CARGO_TARGET_") and key.endswith("_RUNNER"))}
+        environment.pop("CARGO_BUILD_TARGET", None)
+        environment.update({key: row["path"] for name, row in frozen["binaries"].items()
+                            for key in support.env_keys(name)})
+        with mock.patch.object(support.subprocess, "check_output",
+                               return_value="host: x86_64-unknown-linux-gnu\n"):
+            support.bind_runtime(self.repo, environment, state, selection, self.root)
+        runtime = state["runtime"]
+        # Emulate nextest replacing inherited CARGO_BIN_EXE variables immediately
+        # before its target runner. The real subprocess must observe the frozen paths.
+        actual_environment = {**environment, **{
+            key: row["path"] for name, row in admitted["binaries"].items()
+            for key in support.env_keys(name)}}
+        for listing in (["--list", "--format", "terse"], ["--list", "--format=terse"]):
+            subprocess.run([runtime["wrapper"]["path"], str(probe), *listing],
+                           env=actual_environment, capture_output=True, timeout=10, check=True)
+        self.assertFalse(Path(runtime["audit"]).exists())
+        for invalid in (["--list", "--format", "json"], ["--list", "--format"],
+                        ["--list", "--format", "terse", "--format=terse"],
+                        ["--list", "--format", "terse", case]):
+            rejected = subprocess.run([runtime["wrapper"]["path"], str(probe), *invalid],
+                                      env=actual_environment, capture_output=True, timeout=10)
+            self.assertNotEqual(rejected.returncode, 0)
+        self.assertFalse(Path(runtime["audit"]).exists())
+        for invalid in (["--exact"], ["--exact", case, "extra-case"],
+                        ["--exact", case, "--exact"], ["--exact", case, "--list"],
+                        ["--exact", case, "--nocapture", "--nocapture"],
+                        ["--exact", "unadmitted::case"]):
+            rejected = subprocess.run([runtime["wrapper"]["path"], str(probe), *invalid],
+                                      env=actual_environment, capture_output=True, timeout=10)
+            self.assertNotEqual(rejected.returncode, 0)
+        self.assertFalse(Path(runtime["audit"]).exists())
+        command = [runtime["wrapper"]["path"], str(probe), "--exact", case, "--nocapture"]
+        completed = subprocess.run(command, env=actual_environment, capture_output=True,
+                                   text=True, timeout=10, check=True, umask=0o002)
+        observed = json.loads(completed.stdout)
+        self.assertEqual(observed["_fixture"], {"mask": 0o077, "directory_mode": 0o700,
+                                               "file_mode": 0o600, "child_mask": 0o077})
+        for name, row in frozen["binaries"].items():
+            for key in support.env_keys(name):
+                self.assertEqual(observed[key], row["path"])
+        with mock.patch.object(support, "source_record", return_value={"same": True}):
+            result = support.recheck(self.repo, self.path, environment, state, completed=True)
+            self.assertEqual(result["runtime"]["actual_bound_tests"], 1)
+            prefix = "default-" + support.fixture.PACKAGE
+            logs = self.root / "logs"
+            logs.mkdir()
+            (logs / (prefix + "-selection.stdout")).write_bytes(inventory.read_bytes())
+            receipt = support.replay_runtime(self.root, prefix, selection, frozen, result)
+            self.assertEqual(receipt, {"actual_bound_tests": 1, "frozen_helpers": 9})
+            metadata = Path(runtime["metadata"]["path"])
+            original = metadata.read_bytes()
+            metadata.chmod(0o600)
+            metadata.write_bytes(original + b" ")
+            with self.assertRaisesRegex(ValueError, "transported runtime bytes"):
+                support.replay_runtime(self.root, prefix, selection, frozen, result)
+            metadata.write_bytes(original)
+            metadata.chmod(0o400)
+            # Both real libtest argument orders must bind the same admitted case;
+            # the repeated execution still fails the unchanged one-run inventory.
+            subprocess.run([runtime["wrapper"]["path"], str(probe), case, "--exact"],
+                           env=actual_environment, capture_output=True, timeout=10, check=True)
+            with self.assertRaisesRegex(ValueError, "complete compiled selection"):
+                support.recheck(self.repo, self.path, environment, state, completed=True)
 
 
 if __name__ == "__main__":

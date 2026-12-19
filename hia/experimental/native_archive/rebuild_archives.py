@@ -96,7 +96,10 @@ def main():
             if not pure:
                 command.append("-Bsymbolic")
             command += ["-z", "defs", "-z", "noexecstack", "-z", "relro", "-z", "now",
-                        "--build-id=none", "--undefined=" + symbol, str(target), "-o", str(library)]
+                        "--build-id=none"]
+            if pure:
+                command.append("--hash-style=gnu")
+            command += ["--undefined=" + symbol, str(target), "-o", str(library)]
             process = subprocess.run(command, check=True, capture_output=True, timeout=60)
             linked = library.read_bytes()
             if linked != old_library:

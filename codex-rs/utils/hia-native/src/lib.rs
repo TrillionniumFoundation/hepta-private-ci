@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
     feature = "agent-run-transition",
@@ -70,10 +71,16 @@ impl Error for NativeAbiError {}
     feature = "context-selection",
     feature = "context-v1-selection",
     feature = "cognitive-context-delivery",
+    feature = "cognitive-context-lease",
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
+    feature = "neuron-plasticity",
+    feature = "neuron-temporal-credit",
+    feature = "neuron-interval-plan",
+    feature = "neuron-calibration",
+    feature = "neuron-runtime-config",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "app-thread-status",
@@ -166,6 +173,11 @@ mod context_delivery;
 #[cfg(feature = "cognitive-context-delivery")]
 pub use context_delivery::cognitive_context_delivery;
 
+#[cfg(feature = "cognitive-context-lease")]
+mod context_lease;
+#[cfg(feature = "cognitive-context-lease")]
+pub use context_lease::cognitive_context_lease;
+
 #[cfg(feature = "ndu-pareto")]
 mod ndu_pareto;
 #[cfg(feature = "ndu-pareto")]
@@ -252,3 +264,33 @@ pub use agent_run_transition::agent_run_transition;
 mod learning_ledger_retrieval;
 #[cfg(feature = "learning-ledger-retrieval")]
 pub use learning_ledger_retrieval::learning_ledger_retrieval;
+
+#[cfg(feature = "neuron-plasticity")]
+mod neuron_plasticity;
+#[cfg(feature = "neuron-plasticity")]
+pub use neuron_plasticity::neuron_plasticity;
+
+#[cfg(feature = "artifact-registry-decision")]
+mod artifact_registry_decision;
+#[cfg(feature = "artifact-registry-decision")]
+pub use artifact_registry_decision::artifact_registry_decision;
+
+#[cfg(feature = "neuron-temporal-credit")]
+mod neuron_temporal_credit;
+#[cfg(feature = "neuron-temporal-credit")]
+pub use neuron_temporal_credit::neuron_temporal_credit;
+
+#[cfg(feature = "neuron-interval-plan")]
+mod neuron_interval_plan;
+#[cfg(feature = "neuron-interval-plan")]
+pub use neuron_interval_plan::neuron_interval_plan;
+
+#[cfg(feature = "neuron-calibration")]
+mod neuron_calibration;
+#[cfg(feature = "neuron-calibration")]
+pub use neuron_calibration::neuron_calibration;
+
+#[cfg(feature = "neuron-runtime-config")]
+mod neuron_runtime_config;
+#[cfg(feature = "neuron-runtime-config")]
+pub use neuron_runtime_config::neuron_runtime_config;

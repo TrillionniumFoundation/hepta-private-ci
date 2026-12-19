@@ -2,6 +2,24 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_NEURON_RUNTIME_CONFIG").is_some() {
+        link_native("neuron_runtime_config");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_CALIBRATION").is_some() {
+        link_native("neuron_calibration");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_INTERVAL_PLAN").is_some() {
+        link_native("neuron_interval_plan");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_TEMPORAL_CREDIT").is_some() {
+        link_native("neuron_temporal_credit");
+    }
+    if std::env::var_os("CARGO_FEATURE_ARTIFACT_REGISTRY_DECISION").is_some() {
+        link_native("artifact_registry_decision");
+    }
+    if std::env::var_os("CARGO_FEATURE_NEURON_PLASTICITY").is_some() {
+        link_native("neuron_plasticity");
+    }
     if std::env::var_os("CARGO_FEATURE_AGENT_RUN_TRANSITION").is_some() {
         link_native("agent_run_transition");
     }
@@ -55,6 +73,9 @@ fn main() {
     }
     if std::env::var_os("CARGO_FEATURE_COGNITIVE_CONTEXT_DELIVERY").is_some() {
         link_native("cognitive_context_delivery");
+    }
+    if std::env::var_os("CARGO_FEATURE_COGNITIVE_CONTEXT_LEASE").is_some() {
+        link_native("cognitive_context_lease");
     }
     if std::env::var_os("CARGO_FEATURE_NDU_PARETO").is_some() {
         link_native("ndu_pareto");

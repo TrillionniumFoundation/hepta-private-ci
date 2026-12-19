@@ -15,6 +15,8 @@ from test_build_receipt import update_field
 from native_producer_admission import fixture_inputs
 from native_archive_admission import mutation_paths, selected as archive_selected
 from native_archive_mutations import rejected_cases as rejected_archive_cases
+from native_elf_naming_admission import selected as naming_selected
+from native_elf_naming_mutations import rejected_cases as rejected_naming_cases
 
 
 def digest(raw):
@@ -147,6 +149,8 @@ def main():
             run("rehashed-extra-archive-member")
             if archive_selected(json.loads(saved[native / "build.json"])):
                 rejected_archive_cases(native, "fd_transfer", lambda label: run(label))
+            if naming_selected(json.loads(saved[native / "build.json"])):
+                rejected_naming_cases(native, "fd_transfer", lambda label: run(label))
             report["helper_executable_sha256"] = digest(executable.read_bytes())
         unchanged(custody); report["passed"] = True
     finally:

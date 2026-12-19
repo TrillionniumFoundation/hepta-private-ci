@@ -3,6 +3,7 @@ import hashlib
 import json
 
 import app_server_fixture_policy
+import artifact_fixture_policy
 import memory_fixture_policy
 import supervisor_fixture_policy
 
@@ -24,7 +25,7 @@ def require(condition, message):
 
 def has_fixture(package):
     return package in (PACKAGE, memory_fixture_policy.PACKAGE, supervisor_fixture_policy.PACKAGE,
-                       app_server_fixture_policy.PACKAGE)
+                       app_server_fixture_policy.PACKAGE, artifact_fixture_policy.PACKAGE)
 
 
 def native_feature_arguments(package):
@@ -99,6 +100,9 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
     admit = {memory_fixture_policy.PACKAGE: memory_fixture_policy.admit_inventory,
              supervisor_fixture_policy.PACKAGE: supervisor_fixture_policy.admit_inventory,
              PACKAGE: admit_inventory,
+             artifact_fixture_policy.PACKAGE:
+                 lambda current_repo, current_path: artifact_fixture_policy.admit_inventory(
+                     current_repo, current_path, environment[artifact_fixture_policy.PREFIX_ENV]),
              app_server_fixture_policy.PACKAGE:
                  lambda current_repo, current_path: app_server_fixture_policy.admit_inventory(
                      current_repo, current_path, native)}[package]
@@ -109,6 +113,8 @@ def prepare_selection(run, repo, package, native, config, environment, dependenc
 
 
 def admit_result(selection, cases, skipped):
+    if selection.get("schema") == artifact_fixture_policy.SCHEMA:
+        return artifact_fixture_policy.admit_result(selection, cases, skipped)
     if selection.get("schema") == supervisor_fixture_policy.SCHEMA:
         return supervisor_fixture_policy.admit_result(selection, cases, skipped)
     if selection.get("schema") == memory_fixture_policy.SCHEMA:

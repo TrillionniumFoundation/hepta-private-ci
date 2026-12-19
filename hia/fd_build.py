@@ -44,7 +44,7 @@ def capture(root, lock):
 
 
 def build(root, output, compiler, source, checked, compile_stage, inspect_object,
-          inspect_symbols, object_source, text_section, *, archive_builder=None):
+          inspect_symbols, object_source, text_section, *, archive_builder=None, naming_builder=None):
     if compiler is None:
         raise ValueError("FD platform component requires an actual native compiler")
     functions = checked.as_dict()["functions"]
@@ -62,6 +62,7 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
     archive = output / ("lib" + ENTRY + ".a")
     library = output / ("lib" + ENTRY + ".so")
     raw_library = output / "fd_transfer.so"
+    extra = {}
     commands = [
         ["objcopy", "--redefine-sym=f0=" + POLICY, str(obj), str(policy)],
         ["as", "--64", str(root / INPUTS["fd_adapter_source_sha256"]), "-o", str(raw_adapter)],
@@ -75,8 +76,18 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
     ]
     if archive_builder is not None:
         del commands[3]  # Link the named library from the completed HIA archive below.
+    if naming_builder is not None:
+        extra["naming_recipe_sha256"] = naming_builder.emit(
+            "fd_transfer", policy, obj, POLICY, "borrowed-buffers-u32-v1")
+        del commands[0]
+    executed = []
     for command in commands:
-        subprocess.run(command, check=True, capture_output=True, timeout=60)
+        if naming_builder is not None and command[:2] == ["objcopy", "--redefine-sym=hia_fd_transfer_v1=" + ENTRY]:
+            extra["adapter_naming_recipe_sha256"] = naming_builder.remainders.emit_fd_adapter(raw_adapter, adapter)
+        else:
+            subprocess.run(command, check=True, capture_output=True, timeout=60)
+            executed.append(command)
+    commands = executed
     policy_raw, adapter_raw = policy.read_bytes(), adapter.read_bytes()
     if (inspect_symbols(policy_raw, "ELF64", 62) !=
             {"defined": frozenset([POLICY]), "undefined": frozenset()}):
@@ -90,7 +101,6 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
     adapter_code = adapter_text(adapter_raw)
     if adapter_code != text_section(raw_adapter.read_bytes()):
         raise ValueError("FD adapter renaming changed platform instructions")
-    extra = {}
     if archive_builder is None:
         with tempfile.TemporaryDirectory(prefix=".fd-archive-", dir=output) as temp:
             parts = [Path(temp) / "adapter.o", Path(temp) / "policy.o"]
