@@ -1,0 +1,52 @@
+cargo clippy --fix --tests --allow-dirty {args}
+warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+    Checking typenum v1.20.0
+    Checking cfg-if v1.0.4
+    Checking hybrid-array v0.4.15
+    Checking zeroize v1.9.1
+    Checking generic-array v0.14.7
+    Checking const-oid v0.10.2
+    Checking der v0.8.2
+    Checking crypto-common v0.2.2
+    Checking block-buffer v0.12.0
+    Checking digest v0.11.3
+    Checking spki v0.8.1
+    Checking crypto-common v0.1.7
+    Checking block-buffer v0.10.4
+    Checking cpufeatures v0.3.0
+    Checking digest v0.10.7
+    Checking pkcs8 v0.11.0
+    Checking sha2-asm v0.6.4
+    Checking serde_core v1.0.229
+    Checking signature v3.0.0
+    Checking subtle v2.6.1
+    Checking cpufeatures v0.2.17
+    Checking bitflags v2.13.2
+    Checking linux-raw-sys v0.12.1
+    Checking rustix v1.1.6
+    Checking sha2 v0.10.9
+    Checking curve25519-dalek v5.1.0
+    Checking ed25519 v3.0.0
+    Checking zmij v1.0.19
+    Checking sha2 v0.11.0
+    Checking memchr v2.8.1
+    Checking itoa v1.0.17
+    Checking serde_json v1.0.157
+    Checking ed25519-dalek v3.0.0
+    Checking serde v1.0.229
+    Checking libc v0.2.186
+    Checking getrandom v0.4.3
+    Checking codex-hepta-contracts v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-contracts)
+    Checking codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-types)
+    Checking once_cell v1.21.4
+    Checking yansi v1.0.1
+    Checking fastrand v2.5.0
+    Checking diff v0.1.13
+    Checking pretty_assertions v1.4.1
+    Checking tempfile v3.27.0
+    Checking codex-hepta-ndu v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-ndu)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 17.36s

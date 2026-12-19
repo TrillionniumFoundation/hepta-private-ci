@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.z-ci-original-independent-reception.v1",
+  "archive_path": "/workspace/scratch/722d298732ac/ndu_data_checks/ndu_original_coordinate_50455357053.zip",
+  "archive": {
+    "bytes": 2120022,
+    "sha256": "571095e492fb8af7c6cd973b6cbf579fc0b67ac285bf9df4ff2c8b1cb019175f",
+    "git_blob": "f061fb31393db3b62517349e4a421272755d640d"
+  },
+  "run_id": 50455357053,
+  "job_id": 155682577901,
+  "event": "2d32129016f78f1ca5005445d9ae059eca57d381",
+  "source": "428e2a64f20735bbf05ddaa560ee40251677462e",
+  "tree": "03dcc28c9ed65df522990ad613663e0672bbdc25",
+  "base": "7ff9f589df37f749516012f453e64ed727470555",
+  "checks_passed": 3771,
+  "zip_members": 584,
+  "manifest_members": 578,
+  "expanded_bytes": 8324961,
+  "source_pins": 70,
+  "snapshots": 5,
+  "commands": 46,
+  "junit": {
+    "testcases": 155,
+    "passed": 155,
+    "failures": 0,
+    "errors": 0,
+    "xml_skipped": 0,
+    "nextest_skipped": 0,
+    "by_binary": {
+      "codex-hepta-ndu": 149,
+      "codex-hepta-ndu::bin/ndu-modality-portfolio": 6
+    },
+    "required": [
+      "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+      "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+      "coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+      "coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion"
+    ]
+  },
+  "phases": {
+    "just_fix": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "elapsed_seconds": 17.562861919403076,
+      "exit_code": 0,
+      "group_absent": true
+    },
+    "just_fmt": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "7ff9f589df37f749516012f453e64ed727470555"
+      ],
+      "elapsed_seconds": 0.6662065982818604,
+      "exit_code": 0,
+      "group_absent": true
+    },
+    "just_test": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "elapsed_seconds": 46.78939414024353,
+      "exit_code": 0,
+      "group_absent": true
+    }
+  },
+  "source_changes_at_all_stages": [],
+  "all_350_snapshots_equal_pins": true,
+  "final_patch_bytes": 0,
+  "postprocessed_content_tested_flag": false,
+  "source_bytes_equal_tested_input": true,
+  "postprocessing_reexecution_claimed": false,
+  "candidate_or_test_executed_during_review": false,
+  "H_called": false,
+  "ref_modified": false,
+  "aggregate_reaped_cpu_seconds_reported": 63.8891,
+  "usage_reported": {
+    "reaped_children": {
+      "maxrss_bytes": 580792320,
+      "system_cpu_seconds": 11.89578,
+      "user_cpu_seconds": 51.630953
+    },
+    "self": {
+      "maxrss_bytes": 25239552,
+      "system_cpu_seconds": 0.122565,
+      "user_cpu_seconds": 0.239802
+    }
+  },
+  "memory_caveat": "OS-reported own/reaped-child high-water values are not additive or an exclusive allocation bound."
+}
