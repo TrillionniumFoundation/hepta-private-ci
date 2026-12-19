@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.q1.xz.reception.delivery.v1",
+  "status": "local_complete; full_xz_git_create_rejected_by_16MiB_transport_body_limit",
+  "source": {
+    "host": "desktop",
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-generator-q1-xz-20261218-v1/originals_120.zip.xz",
+    "version": "2050:56918614:17715628:1797695252130933556:1797695252130933556"
+  },
+  "totals": {
+    "chunks": 385,
+    "root_handoff_chunks": 95,
+    "new_chunks": 290,
+    "batches": 42,
+    "native_read_errors": 16,
+    "reader_auxiliary_histories": 3,
+    "total_H_calls": null
+  },
+  "archives": {
+    "xz": {
+      "path": "/tmp/hepta_ndu_20261217/q1_generator_originals_120.received.zip.xz",
+      "bytes": 17715628,
+      "sha256": "062af8a139ab7f8f0bb66e90a876c7a5a68bf95cb2d60b2fb1acd590948faf8b",
+      "computed_git_blob": "06a1d0e9994de8005eadc4974ba3ed28f99c2c7e",
+      "git_create_confirmed": false
+    },
+    "raw_zip": {
+      "path": "/tmp/hepta_ndu_20261217/q1_generator_originals_120.received.zip",
+      "bytes": 22907415,
+      "sha256": "d6dc671ca67b6043283f03094c516bbfcbba010c9933e5856b242b2f25b95c87",
+      "computed_git_blob": "47d6d225fe81f02b0c3e82130dfc2354ab6dcfc7"
+    }
+  },
+  "artifacts": {
+    "source": {
+      "bytes": 5844,
+      "sha256": "ab179111c011653f81769053deaa2ba051892ab507aa6a5ce8ea5c21be9f6ccd",
+      "git_blob": "2290020881e75e694f60e868da2c93312e7cdaa3"
+    },
+    "report": {
+      "bytes": 20531,
+      "sha256": "f4abfae1e0675371757f219bf97ce832a323bea7fb0df24bf2ee919fa8c96db3",
+      "git_blob": "e9762c128458be91e24b807b31e8d353cf054087"
+    },
+    "records": {
+      "bytes": 499971,
+      "sha256": "8b78103bbd3c2ed1c8dd1c284d876dbfa6b2039cc77ca5b73e7e4fb76d02e7c1",
+      "git_blob": "4ce8bde55d2d52b1c0d05094fcb7318d5ef85113"
+    },
+    "upload": {
+      "bytes": 1998,
+      "sha256": "bb21274b1754f9b12add0833040cbb2cb3db281c3ab558281853a03ad9601bde",
+      "git_blob": "69d769ad81add344e1c63315053f9f3e176dfe17"
+    },
+    "note": {
+      "bytes": 2526,
+      "sha256": "619642a2689dd786d81894039c669d6eb7e970de1c536052f10e3149f2120ea0",
+      "git_blob": "37ab3f8552c70b5fa21a8cf6a523d3147af0c737"
+    }
+  },
+  "small_artifacts_full_git_readback_equal": true,
+  "assembler_exec_completion": {
+    "chunk_id": "f070e7",
+    "wall_time_seconds": 0.000020912,
+    "exit_code": 0,
+    "original_token_count": 154,
+    "output": "{\"native_read_failures\": 16, \"passed\": true, \"raw_zip\": {\"bytes\": 22907415, \"git_blob\": \"47d6d225fe81f02b0c3e82130dfc2354ab6dcfc7\", \"path\": \"/tmp/hepta_ndu_20261217/q1_generator_originals_120.received.zip\", \"sha256\": \"d6dc671ca67b6043283f03094c516bbfcbba010c9933e5856b242b2f25b95c87\"}, \"received_chunks\": 385, \"report\": \"/tmp/hepta_ndu_20261217/Q1_XZ_RECEPTION_AUDIT.json\", \"xz\": {\"bytes\": 17715628, \"git_blob\": \"06a1d0e9994de8005eadc4974ba3ed28f99c2c7e\", \"path\": \"/tmp/hepta_ndu_20261217/q1_generator_originals_120.received.zip.xz\", \"sha256\": \"062af8a139ab7f8f0bb66e90a876c7a5a68bf95cb2d60b2fb1acd590948faf8b\"}}\n"
+  },
+  "upload": {
+    "attempts": 1,
+    "base64_bytes": 23620840,
+    "returned_sha": null,
+    "raw_error": "69d769ad81add344e1c63315053f9f3e176dfe17",
+    "no_retry_or_channel_change": true
+  },
+  "scope": "Pinned normal binary_read plus local saved-byte reconstruction only; no archive sources, codec, interval, actor, or models executed. No H process/mutation, CI, tree, commit, or ref.",
+  "receiver_handoff": {
+    "owner": "runtime_compute_v2",
+    "source": "bdaeb175ac1c1c6b7558f095330c73e79a65cad5",
+    "input_raw_zip_complete": true,
+    "receiver_result_not_independently_checked_in_this_transmission_report": true
+  },
+  "negative_boundary": "All returned native read errors and three local reader histories retained; unknown interrupted reads are not converted into success."
+}

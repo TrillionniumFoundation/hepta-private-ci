@@ -1,0 +1,87 @@
+{
+  "schema": "hepta.q1.xz.split-normal-git-transport-history.v1",
+  "original_whole_blob_rejection": "69d769ad81add344e1c63315053f9f3e176dfe17",
+  "creates": [
+    {
+      "index": 0,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "133f18f89f3761ab1171535071dfe60084ff6c62"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 1,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "701fd86f7c306d61efa31dd2819736640085d938"
+        },
+        "isError": false
+      }
+    },
+    {
+      "index": 2,
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "sha": "cbad385eaf5f16472d4ea3c0ae7326a2798e99f8"
+        },
+        "isError": false
+      }
+    }
+  ],
+  "part00_readback_attempts": [
+    {
+      "tool": "github.fetch",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)"
+          }
+        ],
+        "structuredContent": {
+          "error": "HTTPError: 400: GitHub Fetch only accepts UTF-8 text. (Response: None)",
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    },
+    {
+      "tool": "github.fetch_blob",
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)"
+          }
+        ],
+        "structuredContent": {
+          "error": "HTTPError: 400: Could not decode this GitHub file as UTF-8 text. If you know its path, use fetch_file with encoding=\"base64\" at the same revision to retrieve the bytes. (Response: None)",
+          "error_code": "INVALID_ARGUMENT"
+        },
+        "isError": true
+      }
+    }
+  ],
+  "other_parts_readback_not_attempted_reason": "Both blob readers explicitly require UTF-8; normal tool guidance requires an actual repository file path/ref with fetch_file encoding=base64. Avoid repeated predictable binary/text failures.",
+  "H_or_model_or_ref_actions": false
+}

@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.q1.xz.single-normal-git-blob-attempt.v1",
+  "attempts": 1,
+  "encoding": "base64",
+  "raw_bytes": 17715628,
+  "base64_bytes": 23620840,
+  "sha256": "062af8a139ab7f8f0bb66e90a876c7a5a68bf95cb2d60b2fb1acd590948faf8b",
+  "computed_git_blob": "06a1d0e9994de8005eadc4974ba3ed28f99c2c7e",
+  "returned_git_blob": null,
+  "confirmed_created": false,
+  "reason": "Normal MCP transport returned HTTP 400 with an explicit 16 MiB request-body limit; no retry, alternate channel, credential access, or chunk upload was performed.",
+  "native_result": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/github.create_blob`\n\nCaused by:\n    0: Transport send error: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::rmcp_client::session_expiry_transport::SessionExpiryTransport<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>>] error: Client error: unexpected server response: HTTP 400: {\"detail\":\"MCP request body is invalid or exceeds the 16 MiB limit\"}\n    1: Transport [codex_rmcp_client::tool_list_changes::ToolListChanges<codex_rmcp_client::rmcp_client::session_expiry_transport::SessionExpiryTransport<codex_rmcp_client::event_notification_transport::EventNotificationTransport<rmcp::transport::worker::WorkerTransport<rmcp::transport::streamable_http_client::StreamableHttpClientWorker<codex_rmcp_client::http_client_adapter::StreamableHttpClientAdapter>>>>>] error: Client error: unexpected server response: HTTP 400: {\"detail\":\"MCP request body is invalid or exceeds the 16 MiB limit\"}\n    2: Client error: unexpected server response: HTTP 400: {\"detail\":\"MCP request body is invalid or exceeds the 16 MiB limit\"}"
+      }
+    ],
+    "isError": true
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.q1.xz.contiguous-binary-parts.v1",
+  "prepared_from_complete_verified_local_xz": true,
+  "created_parts_confirmed": true,
+  "full_binary_part_readback_verified": false,
+  "full_readback_status": "pending ROOT repository paths and revision; use normal fetch_file with encoding=base64",
+  "whole_xz": {
+    "bytes": 17715628,
+    "sha256": "062af8a139ab7f8f0bb66e90a876c7a5a68bf95cb2d60b2fb1acd590948faf8b",
+    "computed_git_blob": "06a1d0e9994de8005eadc4974ba3ed28f99c2c7e",
+    "whole_blob_created": false,
+    "local_path": "/tmp/hepta_ndu_20261217/q1_generator_originals_120.received.zip.xz"
+  },
+  "raw_zip": {
+    "bytes": 22907415,
+    "sha256": "d6dc671ca67b6043283f03094c516bbfcbba010c9933e5856b242b2f25b95c87",
+    "computed_git_blob": "47d6d225fe81f02b0c3e82130dfc2354ab6dcfc7",
+    "local_path": "/tmp/hepta_ndu_20261217/q1_generator_originals_120.received.zip"
+  },
+  "parts": [
+    {
+      "index": 0,
+      "filename": "q1_originals_120.zip.xz.part00",
+      "offset": 0,
+      "length": 8388608,
+      "sha256": "cfe44209b99a40e174a6ff4dc275ecbb3205c16a36abe7627661ab7303bfd93d",
+      "actual_git_blob": "133f18f89f3761ab1171535071dfe60084ff6c62",
+      "local_git_hash_matches_create_response": true,
+      "base64_request_content_bytes": 11184812,
+      "full_binary_readback_verified": false
+    },
+    {
+      "index": 1,
+      "filename": "q1_originals_120.zip.xz.part01",
+      "offset": 8388608,
+      "length": 8388608,
+      "sha256": "eec2b3f96eed104921c1ccf11299e4d7b325f8722f287fb61f337b41d59dcae5",
+      "actual_git_blob": "701fd86f7c306d61efa31dd2819736640085d938",
+      "local_git_hash_matches_create_response": true,
+      "base64_request_content_bytes": 11184812,
+      "full_binary_readback_verified": false
+    },
+    {
+      "index": 2,
+      "filename": "q1_originals_120.zip.xz.part02",
+      "offset": 16777216,
+      "length": 938412,
+      "sha256": "eb65484308e298a2fad819bdd35d82ef3d75d333c4485826e4bd76a3a79ad689",
+      "actual_git_blob": "cbad385eaf5f16472d4ea3c0ae7326a2798e99f8",
+      "local_git_hash_matches_create_response": true,
+      "base64_request_content_bytes": 1251216,
+      "full_binary_readback_verified": false
+    }
+  ],
+  "bounds": {
+    "part_raw_cap_bytes": 8388608,
+    "normal_request_body_limit_bytes": 16777216,
+    "part_count": 3,
+    "total_raw_bytes": 17715628,
+    "no_recompression": true
+  },
+  "reassembly": [
+    "Fetch each actual repository file as base64 after ROOT publishes its path/ref, or obtain each raw Git object with an existing normal client.",
+    "Decode each part independently before concatenation; the first two part base64 strings have their own terminal padding and must not be concatenated as base64 strings.",
+    "Verify each raw part length, SHA256, and Git blob hash, then concatenate raw parts in index order 0,1,2 at the exact offsets.",
+    "Verify the complete 17,715,628-byte XZ SHA256 062af8… and computed Git hash 06a1d0e….",
+    "Use the existing 64 MiB LZMA memory bound to decode exactly 22,907,415 bytes; require raw ZIP SHA256 d6dc… and no extra XZ stream/trailing input."
+  ],
+  "original_reception_delivery": "cf5dfbc9f1b5dcfdb86e28a9556bbe7cc08e3f59",
+  "normal_read_errors_and_metadata": "4ce8bde55d2d52b1c0d05094fcb7318d5ef85113",
+  "whole_blob_rejected_attempt": "69d769ad81add344e1c63315053f9f3e176dfe17",
+  "split_transport_history": "541c32a1ae9741a255c914daebee8fb7fee9a86a",
+  "science_reexecuted": false,
+  "tree_commit_ref_changed": false
+}
