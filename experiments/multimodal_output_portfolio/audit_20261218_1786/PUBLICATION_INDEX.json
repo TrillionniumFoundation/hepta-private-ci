@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.ndu-output-portfolio-publication.v1",
+  "user_date": "2026-12-18",
+  "user_timezone": "America/New_York",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "audit_sources": {
+    "main": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7",
+    "recursive_research": "9a87046655d881b34b52817bd753d9cffdc3b17a",
+    "controlled_generation_experiment_pin": "f430cbd333d46f53f505372a935e78e062937b0c",
+    "controlled_generation_supplemental_source_review": "00da7b1316e0db5ba2db218314d1d927231971ec"
+  },
+  "pull_requests": [
+    {
+      "number": 8627,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8627",
+      "published_source_commit": "8950f70ae581370acfe871c2b9362a26f1146231",
+      "branch": "research/ndu-output-control-20261218-1786",
+      "purpose": "NDU regression coordinate and translated conditional-moment fixes",
+      "base": "main"
+    },
+    {
+      "number": 8628,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8628",
+      "published_source_commit": "450722deee992bad518b357eb00d172372e5f2d7",
+      "branch": "research/ndu-generation-control-20261218-1786",
+      "purpose": "Finite joint-generation solver and actual feedback-owner integration tests",
+      "base": "research/ndu-output-control-20261218-1786"
+    },
+    {
+      "number": 8629,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8629",
+      "published_source_commit": "1daa5ae41ed434d804f451a11fcc9a1042adb849",
+      "branch": "fix/ndu-caller-policy-ci-20261218-1786",
+      "purpose": "Automatic NDU caller-policy check",
+      "base": "main"
+    },
+    {
+      "number": 8630,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8630",
+      "published_source_commit": "6c2bcabb964adb6ebca2d44d41003dd0b80af93d",
+      "branch": "research/ndu-common-clock-20261218-1786",
+      "purpose": "Common-clock law identification, retained Colab results and adapted-control proof",
+      "base": "main"
+    },
+    {
+      "number": 8631,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8631",
+      "published_source_commit": "d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9",
+      "branch": "research/ndu-ce-mean-anchor-20261218-1786",
+      "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
+      "base": "main"
+    }
+  ],
+  "completed_new_native_gate": {
+    "crate": "codex-hepta-ndu",
+    "effective_source": "74145935e6322ef17ca3c82a28fef257a9d787ef plus retained formatter patch; published source 450722deee992bad518b357eb00d172372e5f2d7",
+    "platform": "macOS",
+    "toolchain": "1.96.0",
+    "tests_passed": 173,
+    "test_binaries": 7,
+    "skipped": 0,
+    "test_exit_code": 0,
+    "fix_exit_code": 0,
+    "lock_unchanged": true
+  },
+  "scientific_executions": [
+    {
+      "name": "common_clock_v2",
+      "source_commit": "2433677a75b87d8627fc5666cdbf994b59f556f9",
+      "provider": "colab",
+      "scientific_dispatches": 1,
+      "archive_sha256": "3850277eb4531015230c5a47a5a9c174b24511838f17738488909ba7eadf8eef",
+      "prior_version_serialization_failure_retained": true
+    },
+    {
+      "name": "mean_anchor_v2",
+      "source_commit": "295198863a476b79378098d87fc356d25941c3bd",
+      "provider": "colab",
+      "scientific_dispatches": 1,
+      "archive_sha256": "0335a87764b8bb7805b764220e4f08a1c1c3d4d195e2a3c6aa8157778e419546"
+    },
+    {
+      "name": "moment_anchor_v3",
+      "source_commit": "03c0f01d6ebd195be1efaf845d5ac9868e4b8a35",
+      "provider": "colab",
+      "scientific_dispatches": 1,
+      "archive_sha256": "17d1efd660beda4034340119a92b8b9be13928d1ab1d4616788cc4f93eb1a035"
+    }
+  ],
+  "previous_execution_collected_without_refitting": {
+    "name": "convex_critic_v1",
+    "source_commit": "f24f5f5be086312d4b77fcf35850957786c86838",
+    "archive_sha256": "50fc485811fddbbe378beadd5fe85c7703b21effb4d1d1dac91d5ced03181807"
+  },
+  "scope": {
+    "complete_main_file_and_declared_module_inventory": true,
+    "all_repository_files_proved_or_runtime_tested": false,
+    "new_experiments_train_natural_media_backbone": false,
+    "all_original_project_blockers_closed": false,
+    "github_main_merged": false,
+    "scheduled_research_automation_created": false
+  }
+}

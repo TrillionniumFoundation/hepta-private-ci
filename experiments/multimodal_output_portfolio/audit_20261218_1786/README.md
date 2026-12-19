@@ -1,0 +1,539 @@
+# Hepta 多模态输出组合与全局 NDU：仓库审计、数学模型和执行结果
+
+审计日期：2026-12-18（America/New_York）。本报告区分主线源码、研究分支的既有结果、本轮新增修改和本轮重新执行的验证。所有“最优”结论都指明它优化的模型、策略类、信息集和资源范围。
+
+## 1. 主要判断
+
+**这个方向可行。适合 Hepta 的数学对象是“受资源约束的多模态联合生成过程，以及它的递归效用最优控制”。** Encoder 给生成系统提供初始信息状态；多模态神经算子推进输出；控制器根据实际生成反馈调整计算分配、生成动作和停止时机；全局 NDU 评价完整轨迹，并为共享生成参数、局部 neuron/cell 参数和控制策略提供训练目标。
+
+现有仓库已经有相当多的相关基础：递归效用、条件协方差与 Z 回归、固定点数值、生成反馈状态机、有限联合控制、真实 encoder 的特征实验，以及固定媒体 codec 上的联合训练。现有实现还没有完成可学习 encoder、自然媒体 decoder、全局递归控制和实际生产 CellUpdate 的完整四模态训练闭环。
+
+本轮已修复两项会污染 NDU 估计的主线数值问题，把研究分支的有限联合控制求解器接到主线 API 和真实反馈 owner 测试，并接通原调用策略的自动 CI。173 项 NDU 原生测试全部通过。研究方面完成共同噪声/资源时钟的解析与 Colab 采样对照，接续实际凸 critic 结果做均值、均值加方差两轮冻结对照，并证明连续风险区间的真实策略损失：原值 0.25，均值边界后约 0.22446/0.11172，均值与方差边界后约 0.0036892/0.00515445。结果同时保留所有拟合目标上升与非零策略损失。一般 NDU 参数敏感度和有界联合 law 的误差传递也已完成独立互审。
+
+## 2. 审计对象与覆盖
+
+| 对象 | 固定提交 | 主要用途 |
+|---|---|---|
+| hepta-private-ci main | 14454b96147fb56f24b9ac83fc61c0b08a2cc6d7 | 全仓文件、模块注册表、现行开发文档和 NDU 主线 |
+| research/ndu-recursive-multistep-20261218-81f0 | 9a87046655d881b34b52817bd753d9cffdc3b17a | 多步递归控制、风险时钟、critic、真实特征实验 |
+| research/ndu-controlled-generation-20261213 | f430cbd333d46f53f505372a935e78e062937b0c | 受控生成、联合 law、owner 接线、四媒体有限训练 |
+
+工作期间，main 与递归前沿未变化；受控生成分支先前进到 843c1a7a，再到 00da7b1316e0db5ba2db218314d1d927231971ec。已补审 F32WordCell core（302 行）和 tests（279 行）：它把保留的 F32 原字、状态与 mask 接到现有 Cell 推理 owner；该新布局的本轮原生编译/测试正在执行，生产调用和 CellUpdate learner 仍缺。随后三个提交增加缓存格式后像、Sha256Digest 的公开字符串 API 修复和当前结果对账。已读取这三次源码差分与最新状态文档；下文既有实验继续引用原固定提交，不把其他固定源码的旧测试转算到新布局。
+
+最新[受控生成状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/00da7b1316e0db5ba2db218314d1d927231971ec/experiments/multimodal_output_portfolio/control/CURRENT_STATUS_20261214_ZH.md)记录：真实四模态 first12 前向已有实际结果；完整 64-bank、自然输入组装和四模态训练仍开放。私有 owner 的 391 项测试通过后 fix 超时；另一次持久化工程在 test 编译阶段失败，已提交一行修复而未完成修后门。这些是该分支的固定来源记录，本轮没有重新运行这些整包门或独立收齐其全部大原件。
+
+主线固定树包含 **12,595 个受版本管理文件、176,181,489 字节 Git blob 内容和 239 个 Cargo manifest**。完整盘点覆盖 40 个注册模块及其技术文档和源码根；本轮深入逐段审阅集中在 NDU、条件矩、系数转换、递归效用、生成反馈、控制求解和两条研究前沿。文件枚举与模块覆盖不等于已经逐行证明所有 12,595 个文件正确。
+
+执行主线文档验证得到：
+
+~~~text
+python3 scripts/hepta-docs.py verify --profile development
+PASS_HEPTA_DEVELOPMENT_DOCS_V8
+~~~
+
+验证器列出 40 个模块、205 项契约、58 项协议、67 个数据域、91 个工作包、40 份技术指南。工作包注册状态为：
+
+| 注册状态 | 数量 |
+|---|---:|
+| source_implemented | 25 |
+| source_implemented_execution_pending | 20 |
+| source_implemented_semantic_review_pending | 2 |
+| planned | 43 |
+| blocked_external | 1 |
+
+这些状态适合定位研发工作，不能据此计算一个“全系统完成百分比”。主线模块注册信息仍明确显示：默认 learning loop 未建立，部分 inference 和 Neuron daemon 生命周期尚未产品组合，NDU 的已组合路径主要是显式、只读或受配置控制的消费路径。
+
+主线快照中没有 .hia 源文件；HIA 的相关实现和实验位于其他仓库、分支及资格工作中。这个计数只描述该主线快照。
+
+主要来源：
+
+- [主线开发规范](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/docs/DEVELOPMENT.md)
+- [NDU FBSDE 规范](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/14454b96147fb56f24b9ac83fc61c0b08a2cc6d7/docs/learning/NDU_FBSDE_SPEC.md)
+- [递归研究前沿](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/9a87046655d881b34b52817bd753d9cffdc3b17a/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218)
+- [受控生成研究前沿](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f430cbd333d46f53f505372a935e78e062937b0c/experiments/multimodal_output_portfolio/control/continuation_20261217)
+
+## 3. 从 encoder 初值到全局 NDU
+
+### 3.1 初值应包含什么
+
+令输入为 \(x=(x^{text},x^{audio},x^{image},x^{video})\)，可用性掩码为 \(M\)。一个可实施的初值是
+
+\[
+h_0=E_\phi(x,M),\qquad
+S_0=(h_0,Y_0,P_0,B_0,\mathcal I_0),\qquad
+Y_0=I_\beta(h_0,\xi_0).
+\]
+
+这里 \(Y\) 是当前联合生成状态，\(P\) 是偏好/需求状态，\(B\) 是剩余资源，\(\mathcal I\) 是控制需要的信息。随机初值 \(\xi_0\) 和后续创新使同一输入可以产生多个合法输出。确定性编码可以作为条件，却不会单独产生非退化条件输出分布。
+
+Encoder 的输出维数和 cosine 对齐不能证明控制充分性。一种可核验的充分条件是：相同编码状态保留同一合法动作、停止、预算可行集和终端评价，并对每个合法动作及相关 continuation 函数保留同一条件递归算子。用联合 law 建立条件时，需要下一充分信息状态、完整费用、持续时间与终端完成结果；一般依赖 Z 的 driver 还需要 innovation 的联合配对与坐标解释。压缩丢掉决策信息时，应保留缓存、历史或 belief state。
+
+原始 NDU 的偏好规则控制也应保留。冻结外部评价目标、utility 函数族与比较尺度，并不意味着禁止偏好状态演化或禁止带调整代价的偏好控制。必须区分运行时可控偏好、生成/策略权重，以及外部评价的定义。定义依据包括[原 NDU 仓库固定 TeX](https://github.com/TrillionniumFoundation/NDU/blob/f44cdee08c20f5883f1bd8588245f11301326dd5/papers/Neural_foundations__ECTA_/source/ECTA.tex)。
+
+### 3.2 优化对象
+
+控制可以写成 \(a_t=(u_t,r_t,s_t,\vartheta_t)\)，其中 \(u_t\) 是模态/神经算子的资源分配，\(r_t\) 是生成或 refinement 动作，\(s_t\) 是继续/停止，\(\vartheta_t\) 是准许的偏好调整。权重参数 \(\Theta\) 决定 encoder、状态核、decoder 和 policy；一次推理中的已选权重保持固定，训练生成新的候选权重。
+
+一个 Brownian 特例为
+
+\[
+dS_t=b_\Theta(S_t,a_t)\,dt+\Sigma_\Theta(S_t,a_t)\,dW_t,
+\]
+\[
+dU_t=-g_\psi(t,S_t,a_t,U_t,Z_t)\,dt+Z_t^\top dW_t,
+\qquad U_T=G(Y_T,\text{外部目标}).
+\]
+
+目标是 \(\sup_{\pi,\Theta}U_0^{\pi,\Theta}\)，并同时满足实际资源、合法动作、终端输出和模型接口约束。优化仅限预先声明的共享参数与策略类；若 Θ 已包含 policy 权重，则 π=π_Θ，不能额外采用逐状态自由 Bellman 策略。跨任务训练还应固定任务分布并评价同一 Θ 的聚合初始效用。离散 token、事件和工具反馈需要相应的跳跃/离散转移模型；不能因表达形式方便就把所有输出当作连续扩散。
+
+停止应以停止时刻 \(\tau\le T\) 或等价的吸收状态单独建模。上面的扩散描述继续生成的区域；停止时采用实际完成输出的终端评价，并结算最终费用。必需媒体尚未完成时，STOP 可能不属于合法动作。一个普通漂移参数不能代替这些边界与完成规则。
+
+“全局”意味着多输出联合质量、时间对齐、互补性、错误联动和全部成本进入同一轨迹目标。例如文字正确而配音相反、视频与声音错位，都可能使联合质量显著下降。分别优化四个 head 的边缘分数，通常不足以恢复这个联合目标。
+
+### 3.3 与 Merton 问题的对应
+
+| Merton 对象 | Hepta 中可用的对应 |
+|---|---|
+| 资产持仓 | 对多个实际生成过程的同时分配或可执行计算配置 |
+| 财富状态 | 联合生成状态、已产生质量、剩余资源和信息状态 |
+| 收益与风险 | 条件质量改善、联合错误、生成创新和资源随机性 |
+| 消费/终端财富 | 过程输出、终端完整媒体及用户任务结果 |
+| 动态再平衡 | 根据实际生成反馈调整模态和 neuron/cell 计算 |
+
+这个对应提供控制结构。文本、音频、图像和视频并不天然是可加、可替代、可卖空的金融资产；实际生成动作和可行域必须独立建立。
+
+只随机抽取一个 head 的混合策略与同时生成多路输出也不同。线性期望目标下，单纯随机混合并不会自动获得分散化收益；风险与互补性来自实际联合生成 law 和联合评价。
+
+## 4. 共同噪声、资源时钟与可解控制核
+
+### 4.1 三种操作对应三种模型
+
+若第 m 个私有生成过程按资源时钟 \(\tau_m(t)=\int_0^t u_m(s)ds\) 推进，在合适适应性条件下，私有扩散的物理时间强度是 \(\sqrt{u_m}\sigma_m\)，其协方差贡献为 \(u_m Q_m\)。把它写成 \(u_m\sigma_m\) 会错误地产生 \(u_m^2 Q_m\)。
+
+进一步假设私有 driver 相互独立且与共同 driver 正交，共同因子的暴露增益对份额线性。在同一物理时钟下定义
+
+\[
+C(u)=\sum_m u_m C_m,\qquad
+A_{\mathrm{sim}}(u)=\sum_m u_m Q_m+C(u)C(u)^\top.
+\]
+
+如果执行器是在不同时间段切换到不同模式，则相应理想快速切换/时间平均模型的局部协方差为
+
+\[
+A_{\mathrm{switch}}(u)=\sum_m u_m(Q_m+C_mC_m^\top).
+\]
+
+这是冻结同一状态后的局部 generator。常系数固定份额时，它也给出相应平均模型的有限时间协方差；状态依赖或自适应真实切换还需实际转移或平均化条件。真实二元切换器的瞬时费用若不同，不能直接把分数份额模型的最优点称为可执行解。
+
+当 \(u_m\ge0,\sum_m u_m=1\) 时，两者之差满足
+
+\[
+A_{\mathrm{switch}}-A_{\mathrm{sim}}
+=\sum_m u_m(C_m-\bar C)(C_m-\bar C)^\top\succeq0,\quad
+\bar C=\sum_m u_m C_m.
+\]
+
+因此两个系统可以在所有单一模态端点具有完全相同的协方差，却在混合配置下产生不同风险和不同最优分配。这项模型识别不能只靠每个 head 各跑一次单独实验。
+
+同一个 Brownian 路径的不同时间缩放也不能直接当作共同 filtration 下的两个 Brownian driver。以 \(W_t,W_{2t}\) 为例，联合过去包含整个 \(W\) 到 \(2t\) 的路径；当 \(0<h\le t\) 时，慢分量的 \(W_{t+h}-W_t\) 已经可知，条件均值不是零。重用随机 seed 不能替代正确的联合噪声与信息模型。
+
+这里 A 是 forward 状态的瞬时协方差率。若回归 driver 是原始标准 Brownian 增量，其协方差仍为 \(\Delta t I\)，变化的是状态扩散和 Z；若 driver 是输出残差，在冻结系数与固定份额时其协方差为 \(\Delta t A(u)\)，一般连续模型中仅为局部首阶式。采用它作 BSDE driver 还需核对鞅表示、支持子空间和正交残差。
+
+### 4.2 HJB 和局部组合优化
+
+固定生成参数，在支持动态规划、可按当前信息拼接的 admissible 控制类上，若充分状态为 Markov、标量递归效用具有所需比较性质且值函数足够光滑，一般 NDU 的继续方程为
+\[
+0=V_t+\sup_a\left\{
+b_\Theta^\top\nabla V+\tfrac12\operatorname{tr}(A_\Theta D^2V)
++g_\psi(t,S,a,V,\Sigma_\Theta^\top\nabla V)
+\right\}.
+\]
+这给出 forward 生成器、全局 NDU 和动态 output allocation 的直接关系。固定共享参数的神经策略类通常不具备逐状态拼接闭包，须使用该类的实际优化结果，或明确把上述自由反馈值当作更大策略类的上界。
+
+在同样条件下，固定风险参数 \(\rho>0\) 的标量 entropic 特例 \(g=r-c-\rho\|Z\|^2/2\) 的平滑值函数在继续区域满足
+
+\[
+0=V_t+\sup_a\left\{
+r-c+b^\top\nabla V+
+\frac12\operatorname{tr}\!\left[
+A\left(D^2V-\rho\nabla V\nabla V^\top\right)
+\right]\right\}.
+\]
+
+定义有效曲率 \(K=D^2V-\rho\nabla V\nabla V^\top\)。当漂移与其余净收益对分配仿射、私有协方差与共同因子增益分别对分配线性、剩余费用为正定二次调整项，并且 K 在相关方向负半定时，可以得到小规模的凹二次控制问题：
+
+\[
+\max_{u\in\mathcal U(B)}
+\left\{q^\top u-\frac12u^\top H u\right\}.
+\]
+
+内点无约束解是 \(H^{-1}q\)；在非空闭凸的预算与非负集合上可用 KKT/活跃集求唯一凸二次优化解。二元激活或数量约束还需要固定离散模式后的有限比较或适用的混合整数控制，KKT 本身不足以求整个非凸集合的全局最优。先求无约束解、把负分量裁零再归一化，一般不等于约束最优解。
+
+这是能够落到 HIA 有界数值核中的一个控制子问题。一般 learned NDU driver、非凸 decoder、离散动作或未知联合 law 不自动继承这个闭式解。
+
+在允许合法停止、策略类可按当前信息拼接且满足动态规划与光滑验证条件时，继续区域和停止区域由相应障碍问题衔接：
+\[
+\max\{G_{\rm stop}(t,S)-V,\quad V_t+
+\sup_{a\in\mathcal A_{\rm cont}(t,S)}\mathcal H^a[V]\}=0.
+\]
+其中 \(G_{\rm stop}\) 包含实际媒体完成、序列化和费用。STOP 不合法的状态只使用继续方程；worker 返回或数值迭代结束本身不构成合法终端。
+
+### 4.3 本轮共同噪声诊断
+
+本轮在采样前固定了两通道高斯模型、六个条件、seed 20261218 和每条件 65,536 个样本。原冻结提交为 df14809f；实际成功执行的 v2 源与协议在 [2433677a](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/2433677a75b87d8627fc5666cdbf994b59f556f9/experiments/multimodal_output_portfolio/common_clock_covariance)。首轮在 JSON 写出时遇到 NumPy Boolean 类型错误，原件保留；第二轮只将该值转成 Python bool，模型、seed、样本量和判据保持原定义。
+
+解析结果：
+
+| 真正执行模型 | 最优第 1 通道比例 | 最优 CE | 使用另一模型最优比例造成的 CE 损失 |
+|---|---:|---:|---:|
+| 同时共同因子 | 457/860 ≈ 0.53139535 | 70389/344000 ≈ 0.20461919 | 81/215 ≈ 0.37674419 |
+| 声明的时间平均分数分配 | 19/20 = 0.95 | −2137/8000 = −0.267125 | 243/9245 ≈ 0.02628448 |
+
+这是指定高斯模型下完整常数分配类的解析解。它说明选错资源时钟会改变控制决策和价值；自然媒体生成器是否符合任一 law，需要实际条件轨迹校准。
+
+已由普通 hepta-runtime Colab 完成并收回原件。实际产生 393,216 个固定条件增量；六个 99% 联合方差区间全部覆盖声明模型的真值。中点协方差减去两端平均的 contrast 结果如下：
+
+| 模型 | 观测 contrast | 由六个方差区间推出的联合区间 | 解释 |
+|---|---:|---:|---|
+| 同时共同因子 | −0.999950020990 | [−1.023916702984, −0.976641579681] | 覆盖 −1，排除仿射协方差的 0 |
+| 时间平均切换 | 0.000876145294 | [−0.043989987498, 0.045742854830] | 覆盖 0 |
+
+区间由 Gaussian 假设下的 Laurent–Massart 界和六条件 union bound 构造；它检验本次模拟 law，不证明自然 decoder 满足 Gaussian 假设。独立标准库复核对 58 项数值/有理恒等式/原件绑定检查全部通过，没有重新抽样。
+
+实际 science wall 0.275023 秒、user CPU 0.18747 秒、system CPU 0.04001 秒、峰值 RSS 42,052 KiB；512 MiB 是 address-space 限额，不是实测内存占用。Python 3.13.18、NumPy 2.4.6，无安装。成功交付 ZIP SHA-256 为 3850277eb4531015230c5a47a5a9c174b24511838f17738488909ba7eadf8eef。成功版本仅一次科学派发；此前版本的序列化失败单独保留。
+
+这项实验直接说明：分别校准四个生成 head 仍可能漏掉资源混合后的共同风险。全局 NDU 控制需要真实联合 law，而不能仅拼接单模态均值和方差。
+
+### 4.4 固定模型中，对适应控制也能给出完整解析解
+
+在固定时域、固定风险、常系数技术、紧的逐时可行域且没有额外终端预算或切换摩擦时，令净回报
+\[
+R_T=x+\int_0^T b(u_t)dt+\int_0^T\sigma(u_t)^\top dW_t,\qquad
+h(u)=b(u)-\rho\|\sigma(u)\|^2/2.
+\]
+有界扩散使对应的指数随机积分为真鞅。于是
+\[
+\sup_{u\ {\rm 渐进可测}}\mathrm{CE}_\rho(R_T)
+=x+T\max_u h(u).
+\]
+常值最大化控制达到上界；h 在可行集上有唯一最大点时，所有最优适应控制在 \(dt\times dP\) 意义下几乎处处等于这个常值。上表两份分配的份额集合为凸集，h 严格凹，满足这个唯一性条件。因此它们在各自声明的模型内也解决了适应控制问题。证明没有改变采样范围，完整条件见[适应控制推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6c2bcabb964adb6ebca2d44d41003dd0b80af93d/experiments/multimodal_output_portfolio/common_clock_covariance/COMMON_CLOCK_ADAPTED_CONTROL_ZH.md)。
+
+这个结论要求执行器实现相同的可行域和费用。若实际只能取两个顶点，并按瞬时顶点收取原二次费用，最优值变为 −107/400，策略是持续使用第一通道；不能直接执行平均模型的 95% 瞬时分配。增加免费 STOP 也会改变原负值模型的最优解。
+
+## 5. 训练如何与推理接起来
+
+### 5.1 两层优化及信息边界
+
+令生成权重为 \(\Theta_{\rm gen}\)，策略权重为 \(\omega\)。固定生成器后，内层在声明的策略类 \(\Omega\) 内优化分配、refine 和停止：
+\[
+V^{\Theta_{\rm gen}}=\sup_{\omega\in\Omega}U_0^{\Theta_{\rm gen},\omega}.
+\]
+实际有限求解器或学习 policy 的近似程度另行记录。外层更新 encoder、前向状态核、decoder 和策略参数，提高同一完整目标下的初始递归效用。也可把全部参数合为 \(\Theta=(\Theta_{\rm gen},\omega)\) 联合优化。若外层希望省略最优策略对生成权重的响应导数，需要额外的精确稳定内层最优与 envelope 条件，不能从“交替训练”本身推出。
+
+若终端 entropic 目标写成
+
+\[
+\mathcal Z(\Theta)=\mathbb E_\Theta[e^{-\eta R_\Theta(\tau)}],
+\qquad J(\Theta)=-\eta^{-1}\log\mathcal Z(\Theta),
+\]
+
+这里 \(\eta\) 在此特例中固定，不随生成参数或偏好控制改变。在共同参考测度下，密度导数须具有可积的 \(\nabla_\Theta p_\Theta=p_\Theta s_\Theta\) score 表示，并满足交换求导与积分的支配条件；例如可采用参数邻域内固定、严格正的共同 support。基点新增概率质量不能被该点的普通 score 忽略。在这些条件下，
+
+\[
+\nabla_\Theta\mathcal Z
+=\mathbb E_\Theta\!\left[
+e^{-\eta R_\Theta}
+\left(\nabla_\Theta\log p_\Theta(\tau)
+-\eta\,\partial_\Theta R_\Theta(\tau)\right)
+\right].
+\]
+
+这里的 score 必须包括全部参数相关的生成、动作和反馈条件 law。重参数化部分采用路径导数；未重参数化部分保留 score。不能对同一随机节点重复计算两种完整导数。
+
+物理时间 t、资源时钟 \(\tau_m\) 和风险状态也应分开。对当前已知的 \(D\ge0\)，有 \(\mathrm{CE}_\eta(DX)=D\,\mathrm{CE}_{\eta D}(X)\)；随机 D 必须保留在完整联合转移中。风险状态 \(\eta D\) 不是物理时间，也不等同于原始 NDU 中可控的偏好规则。若风险参数本身受控或随训练参数变化，需要完整计入相应状态和导数。
+
+训练用的终端目标、最终误差或未来噪声不能提前进入推理 actor 的状态。Critic 应交叉拟合或冻结，评价按照原始来源和时间划分，避免同一轨迹的相关片段分别进入训练和测试。
+
+### 5.2 Z 回归不是权重梯度
+
+令 \(\mu_m=E[m\mid\mathcal F]\)、\(\mu_U=E[U\mid\mathcal F]\)。本小节按仓内接口使用行向量 \(Z_{\rm row}\)，它是前述标量 BSDE 中列向量 Z 的转置。主线条件矩契约为
+
+\[
+\Sigma=E[(m-\mu_m)(m-\mu_m)^\top\mid\mathcal F],\quad
+B=E[(U-\mu_U)(m-\mu_m)^\top\mid\mathcal F],\quad
+Z_{\rm row}\Sigma=B.
+\]
+
+若记录 covariance rate \(Q=\Sigma/\Delta t\)，则求解 \(Z_{\rm row}Q=B/\Delta t\)。Z 是 utility 对驱动创新的敏感度，不能直接当作 \(dU_0/d\Theta\)。参数学习还需要正确的前向导数、伴随或 likelihood-ratio 估计。
+
+### 5.3 Entropic critic 不能默认使用普通 MSE
+
+普通平方损失的总体最优预测是条件均值，通常不是 entropic certainty equivalent。现有最新研究已构造以下凸损失：
+
+\[
+\ell_\eta(v,x)=
+\frac{\exp(\eta(v-x))-1-\eta(v-x)}{\eta^2},
+\quad
+\ell_0(v,x)=\tfrac12(v-x)^2.
+\]
+
+当 \(\eta>0\) 时，一阶条件为 \(E[e^{\eta(v-X)}]=1\)，因此唯一标量最优点是 \(-\eta^{-1}\log E[e^{-\eta X}]\)。当 \(\eta=0\) 时，一阶条件为 \(E[v-X]=0\)，最优点是均值。固定线性特征加 ridge 可以得到强凸参数拟合和由梯度残差导出的参数误差界；神经网络的非凸联合参数训练不自动拥有同一全局强凸性质。
+
+本轮发现原固定身份的 Colab 科学任务已执行成功，未重复提交；按原身份收件后，ZIP CRC、55 成员、54 manifest 文件和 19 冻结源均通过核验。实际 329 cases、599 numeric checks、675 Boolean checks、4 fits 完成，0 failed records；wall 11.3589 秒、CPU 8.7455 秒、峰值 RSS 42,868 KiB。两个 neutral 拟合的最大网格 policy regret 为 0；两个 entropic 拟合均仍有 0.25 regret，最大风险分支预测误差分别约 0.522967、0.355552。求解精度通过不等于 critic/actor 已最优；本实验未优化 backbone 或训练自然媒体样本。交付 ZIP SHA-256：50fc485811fddbbe378beadd5fe85c7703b21effb4d1d1dac91d5ced03181807。
+
+本轮进一步对旧 critic 原 IEEE 系数作精确 Fraction/Bernstein 分析：两组多项式在整个风险区间 [0,2] 都选择 safe，最小动作分数差分别大于 0.22635 和 0.08737。真实正切换点约为 0.165529801283347264917599326526；η=0 的均值为 risky 0.75、safe 0.5。因此预算 2 下连续全区间最大 regret 精确为 1/4，预算 1 下为零。问题包含截距缺少 CE_0=E[X] 边界和拟合/正则化偏差，不是 Newton 未收敛；原四个拟合不足以唯一拆分各偏差贡献。
+
+针对缺失边界，本轮固定四组对照，在相同 96 个完整训练 rows 上比较原参数化与均值锚定：
+\[
+q_a(\eta)=\mu_a+\sum_{j=1}^3\beta_{aj}(\eta/2)^j,\qquad
+(\mu_{\rm safe},\mu_{\rm risky})=(1/2,3/4).
+\]
+均值完全来自原训练 law，未使用额外评价标签。固定两种 ridge 与原求解器，Colab 实际结果为：
+
+| 参数化 | Ridge | 原 33 点最大 regret | 固定 4097 点最大 regret | 零风险 regret |
+|---|---:|---:|---:|---:|
+| 原参数化 | 1/64 | 0.250000 | 0.250000 | 0.25 |
+| 均值锚定 | 1/64 | 0.206409 | 0.223833 | 0 |
+| 原参数化 | 1/256 | 0.250000 | 0.250000 | 0.25 |
+| 均值锚定 | 1/256 | 0.032101 | 0.111622 | 0 |
+
+全部四个 fit 完成并通过声明的数值核验；原 baseline 系数逐个浮点值复现。均值锚定修复了零风险边界，正风险下仍会延迟切换动作。原 33 点网格明显低估 1/256 的峰值，4097 点也不自动成为连续区间上界。
+
+随后独立 Fraction/Sturm 审查处理了整个连续区间、全部比较根和舍入不确定带。两个 mean-anchor 实数策略的 sup regret 严格位于 [0.22445829317765261745, 0.22445829317766195067]、[0.11172334708512667977, 0.11172334708513664797]；预测切换点分别约 0.32615923、0.24323634，高于真实切换点约 0.16552980。条件 binary64 评分界与这些值的差约为 \(10^{-11}\)，并提供实际可表示输入的下界见证。完整[全区间分析和逐点读回](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/dd4d24467e829c2a0701c08de59a0d64a0c5d2b0/experiments/multimodal_output_portfolio/ce_mean_anchor_v2/independent/ce_anchor_continuous_review.md)已推 GitHub。
+
+原完整 ridge 目标分别上升 0.023399695315417746 和 0.006817715865487406；固定 anchor 的正则化常数已保留。这说明更准确地优化一个无边界约束的拟合目标，不必给出更好的控制决策。四组共 26 次 Newton 更新；科学 wall 2.530022642 秒、CPU 2.144616 秒、峰值 RSS 43,424 KiB。独立收件复核覆盖 35 个 ZIP 成员、9 个冻结文件、82 条 TRACE 和 98,328 个保存的 GRID 标量，没有重新拟合或抽样。
+
+完整数据已推[均值锚定实际结果](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/5ab53dad1ef1d9b80f0bf8b576545c7df12beec5/experiments/multimodal_output_portfolio/ce_mean_anchor_v2)。该结果仍限固定、风险无关的终端 law。对 \(X_\eta=r+D V_{\rm child}(s',\eta D)\)，必须冻结 policy 与 child-target 版本，并使用实际 \(E[X_0]\)，不能把不同风险的目标混合成零风险均值。
+
+第三轮进一步使用同一完整训练 law 的方差，并在运行前冻结源码、协议、比较组和判据：
+\[
+q_a(\eta)=\mu_a-\tfrac12\eta v_a+
+\beta_{a2}(\eta/2)^2+\beta_{a3}(\eta/2)^3,\qquad
+(v_{\rm safe},v_{\rm risky})=(0,49/16).
+\]
+对有界、风险无关的固定 law，\(\mathrm{CE}_0=E[X]\) 且
+\(\partial_\eta\mathrm{CE}_\eta|_0=-\operatorname{Var}(X)/2\)。
+因此固定的斜率来自目标自身的边界导数。它不使用另一个评价集的动作标签；固定系数的完整 ridge 常数 \(2609\lambda/512\) 保留在原八系数目标中。
+
+普通 Colab 在冻结提交 [03c0f01d](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/03c0f01d6ebd195be1efaf845d5ac9868e4b8a35/experiments/multimodal_output_portfolio/ce_moment_anchor_v3) 上一次派发完成四个 fit。均值对照逐个浮点系数复现第二轮，方差边界得到以下实际结果：
+
+| 参数化 | Ridge | 原 33 点最大 regret | 4097 点最大 regret | 密集网格错选数 |
+|---|---:|---:|---:|---:|
+| 均值锚定 | 1/64 | 0.20640858 | 0.22383339 | 328 |
+| 均值与方差锚定 | 1/64 | 0 | 0.00358144 | 5 |
+| 均值锚定 | 1/256 | 0.03210063 | 0.11162195 | 159 |
+| 均值与方差锚定 | 1/256 | 0 | 0.00501424 | 7 |
+
+原 33 点网格遗漏了两组剩余错误，不能据此宣称零 regret。较弱 ridge 的剩余策略损失反而更大；完整拟合目标相对均值对照分别上升 0.05620400394174141、0.01037262320381327。这些结果都随原件保留。边界结构改善控制决策，并不意味着它降低原无此约束的拟合目标。
+
+独立审阅器随后直接使用保存的 IEEE 系数，对整个 \(\eta\in[0,2]\) 做 Fraction/Sturm 根隔离、真实 CE 的有理区间求值和条件浮点评分包络。结果是：
+
+| Ridge | 实数评分策略连续 sup regret 的严格区间 | 预测切换点 |
+|---|---|---|
+| 1/64 | [0.00368919728364573108, 0.00368919728365615826] | [0.16804218074766197332, 0.16804218074766907876] |
+| 1/256 | [0.00515444979607001664, 0.00515444979608043862] | [0.16904090221017042949, 0.16904090221017753493] |
+
+真实切换点仍约为 0.1655298012833473，预测仍略晚。条件 binary64 的 sup 界分别为 [0.00368919727624239945, 0.00368919729105944917] 和 [0.00515444978849320204, 0.00515444980365721251]；正下界分别有可表示输入见证。两组比较多项式在后半区间各有一个导数根，审阅器处理了全部根，并未假设比较多项式全域单调。已有均值对照的连续界逐项复现。完整[第三轮连续区间证明、GRID 读回和源码核对](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9/experiments/multimodal_output_portfolio/ce_moment_anchor_v3/independent)已推 GitHub，入口源与协议另由 root 按冻结 SHA 直接读取 GitHub 内容核对。
+
+第三轮 science wall 3.337432401 秒、user CPU 2.756327 秒、system CPU 0.053088 秒、峰值 RSS 43,856 KiB。独立收件复核覆盖 36 个 ZIP 成员、10 个冻结文件、78 条 TRACE、98,328 个 GRID 标量；四个 fit 的数值核验全部通过。没有重新拟合、重新抽样或重复科学派发。交付 ZIP SHA-256 为 17d1efd660beda4034340119a92b8b9be13928d1ab1d4616788cc4f93eb1a035。高精度参考梯度仍只是数值残差核验，未给出形式化梯度误差 \(e_g\) 的上界；连续策略分析直接针对已保存系数，逻辑上不需要把它们先认定为精确拟合最优点。
+
+推广到多步回报时，方差边界必须使用完整联合回报。固定 policy、充分信息状态和联合转移 \((r,D,S')\) 后，
+\[
+\mu=E[r+D\mu'],\qquad
+v=\operatorname{Var}(r+D\mu')+E[D^2v'].
+\]
+随机成本、随机折扣及其与下一状态的相关性均在这个联合 law 内。若采用总回报的 entropic 目标，下一步风险为 \(\eta D\)，一阶导数中的 continuation 项随 \(D^2\) 缩放。固定风险的 nested CE 是另一个递归目标，不能沿用该总回报公式。若 policy、law 或目标本身依风险改变，则还要加入它们的导数；一般 NDU 的边界按 §5.6 求解。
+
+### 5.4 映射到 Hepta Neuron 的实际训练/推理循环
+
+建议沿现有模块分工实现，而不再建立平行的控制与存储系统：
+
+| 现有模块 | 在联合生成中的职责 |
+|---|---|
+| neuron.runtime / intuition.policy | 共享状态核、局部 cell 输出与可执行生成动作 |
+| inference.control / inference.worker | 调用实际 encoder/decoder，返回输出和执行账 |
+| utility.ndu | 递归效用、联合条件矩、当前控制目标 |
+| intelligence.control | 合法动作、全局预算与状态反馈组合 |
+| learning.operator / learning.ledger | 同一轨迹的 critic、策略及共享参数更新数据 |
+| learning.artifacts / learning.plasticity | 完整候选 checkpoint、版本采用、回滚与后续评价 |
+
+一次完整循环应当执行：从原媒体和 presence mask 建立状态；调用选定 encoder；根据当前联合状态与剩余预算求可行动作；实际执行对应 cell/decoder；序列化并读取真实输出；结算成本并更新状态；继续或完成全部必要媒体；用外部目标评价整条轨迹；更新候选模型并在独立数据上比较。该表是针对现有模块的实现映射，不表示上述生产调用链已经全部连接。
+
+局部 cell 可以使用全局 continuation 的条件优势或适用的伴随信用，但不能各自定义互不相容的优化目标。分布式训练还须绑定共享基模型版本、数据来源、参数组和训练成本，保持全局目标的可比较性。
+
+### 5.5 把各项误差落实到最终价值
+
+在有界 entropic outcome 范围宽度为 R、共同 outcome 空间的联合 law 总变差不超过 δ 时，本轮独立推导和复核了
+\[
+|\mathrm{CE}_\eta^P(X)-\mathrm{CE}_\eta^Q(X)|
+\le \frac1\eta\log\!\left(1+\delta(e^{\eta R}-1)\right),
+\]
+零风险极限为 δR。它要求有界 outcome，不能直接套到未截断 Gaussian 回报。若折扣逐路径不超过 \(\bar d_h\)，值误差逐层满足 \(E_h\le L_h+\bar d_h E_{h+1}\)。
+
+当 critic 对真实最优 Q 的 uniform 误差为 e_h，动作求解距估计最大值不超过 τ_h，在相同合法动作、终端规则和可逐时拼接的策略类下，每层策略损失至多 \(2e_h+\tau_h\)，再按折扣乘积累积。有限网格误差、训练梯度残差和自然任务总体误差不能互相替代。完整证明与假设见[联合 law 和策略误差预算](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/6c2bcabb964adb6ebca2d44d41003dd0b80af93d/experiments/multimodal_output_portfolio/common_clock_covariance/JOINT_LAW_ERROR_BUDGET_ZH.md)。
+
+### 5.6 一般 NDU 的边界由敏感度方程决定
+
+为使边界校准覆盖一般 driver，本轮补完了标量 NDU 参数敏感度的推导和独立互审。先固定 forward law、policy、过滤和初始输入信息，令参数为 \(\rho\)，沿基点解定义
+\[
+a_t=g_y,\qquad b_t=g_z,\qquad c_t=g_\rho,\qquad
+K_t=\partial_\rho U_t,\quad L_t=\partial_\rho Z_t.
+\]
+在解映射可微、差商可通过积分、\(a,b\) 有界且所列 \(p>2\) 过程可积条件下，
+\[
+dK_t=-(a_tK_t+b_t^\top L_t+c_t)dt+L_t^\top dW_t,\quad
+K_T=\partial_\rho\xi.
+\]
+取 \(dQ/dP=\mathcal E(\int b^\top dW)_T\)、
+\(\Gamma_t=\exp(\int_0^ta_sds)\)，直接计算得到
+\[
+K_t=\Gamma_t^{-1}E^Q\!\left[
+\Gamma_T\partial_\rho\xi+\int_t^T\Gamma_sc_sds
+\;\middle|\;\mathcal F_t\right].
+\]
+符号、真鞅、Q 下可积性和初始条件均已核准。对已有输入，\(\mathcal F_0\) 通常非平凡，不能把条件敏感度随意替换成跨输入的普通均值。
+
+因此一般 driver 可按基点值与基点导数构造
+\[
+q_\psi(\rho,s)=u_0(s)+(\rho-\rho_0)k_0(s)
++(\rho-\rho_0)^2h_\psi(\rho,s),
+\]
+其中 \(h_\psi\) 在基点邻域局部有界。估计边界时需要继续传播估计误差。对 \(g=r-\rho\|Z\|^2/2\)，只有在 \(\rho_0=0\)、r 和终端均不依赖 \(\rho\) 的固定 law 下，\(k_0\) 才等于给定初始信息的总回报负半方差；随机运行效用必须与终端合成总回报后一起求方差。
+
+encoder 或 forward 参数变化时，源项还需 \(g_s\partial_\rho S\) 和终端状态导数。改变路径 law 需要合适的共同支配密度与 score 条件；改变 diffusion 可能使路径测度奇异。最优 policy 的参数导数还需要 envelope 条件。耦合向量效用一般不能用一个标量 Q 变换消掉所有 Z 项。
+
+完整[一般 NDU 参数敏感度推导](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/c30c6a9384cb659ec27d196e991c188ee9a0417a/experiments/multimodal_output_portfolio/ce_moment_anchor_v3/GENERAL_NDU_SENSITIVITY_ZH.md)已发布；其参数可微性的相关原始理论来源是 Ankirchner、Imkeller、dos Reis（2007），而这里的有界系数敏感度表示在文内直接验证。此项为纯推导，没有改变第三轮冻结实验或追加拟合。
+
+## 6. 本轮代码修改与验证
+
+### 6.1 修复原始坐标被重复白化变换
+
+条件矩求解输出的 Z 已在原始 increment 坐标中，旧 coefficient profile 路径却允许按白化 head 再做一次转换。例如真实 \([3,-1]\)、\(L=\operatorname{diag}(2,4)\) 可以被错误变成 \([1.5,-0.25]\)。
+
+提交 [515b0aa1](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/515b0aa11e9fc00855edc0f3fa1549185749d651) 在 admission 和 projection 两处要求这个回归路径使用 OriginalIncrement，保留独立白化 head 的合法转换。测试覆盖错误 profile、已绑定错误 profile、独立白化转换，以及实际条件样本经过回归和 Q24 投影的 increment/rate 两种约定。
+
+### 6.2 修复大公共偏移下的条件矩误差
+
+合法输入
+
+\[
+x=10^{11}+[0,1,2]2^{-16},\qquad U=3(x-10^{11})
+\]
+
+的真实回归斜率为 3。旧在线累计在绝对坐标中更新均值时丢失微小变化，得到 2.5；求解残差仍可以为零，因此只检查线性求解器不足以发现错误。
+
+提交 [17a398b9](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/17a398b95a9275586da36f25ab9a152ee9a36ab1) 改为相对首个样本累计 centered moments，最后恢复报告均值。Population divisor n、duration/rate 约定和输入边界保持原义。新增测试检查大偏移、不同时长、两种 covariance 约定、合法极值与非法输入。
+
+两项修改在 [PR #8627](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8627)。
+
+### 6.3 引入有限联合生成控制
+
+提交 [74145935](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/74145935e6322ef17ca3c82a28fef257a9d787ef) 将既有研究 solver 接入公共 API，支持固定有限模型上的 ExpectedValue 和 nested entropic profile。
+
+它在每条正概率实现路径上保留可负担的即时 emission，求解多步 refinement，并限制状态、动作、预算、horizon 和总计算量。它拥有自身的模型副本，查询不能换掉求解时的 transition law。
+
+新增独立完整策略枚举覆盖 2 种 utility × 3 个 horizon × 4 个 budget，共 24 个配置。集成测试实际调用 FeedbackGenerationSessionV1，验证先扣费、等待反馈、旧 snapshot 失效和完整输出封存。
+
+另一个回归明确保留 solver 严格大于比较与 owner 的 \(10^{-12}\) improvement margin。在收益差 \(5\times10^{-13}\) 时，它们实际选择不同动作；测试记录这个差异而非强行消除。在相同模型、正确状态映射、单一固定费用 refine、同一预算终端语义，并且两个决策过程消费同一冻结模型的最优 continuation 分数 \(Q^*\)、唯一决策差异来自该 margin 时，比较容差导致的 H 步价值差最多为 \(H\times10^{-12}\)，另计浮点误差。该结论利用 ExpectedValue 和固定 entropic CE 的 sup 范数非扩张性；若 continuation 来自近似 critic，需另计其 uniform 误差。
+
+该功能在叠加于数值修复的 [PR #8628](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8628)，没有新增依赖。它优化的是有限模型及即时 emission reserve 的策略子集，尚未派发神经 decoder。
+
+原生 Mac 验证：对 74145935 加实际 rustfmt 输出运行 just test --locked -p codex-hepta-ndu，7 个 binaries、173 tests 全部通过、0 skipped；随后 just fix --locked -p codex-hepta-ndu exit 0。Cargo.lock 前后 SHA 不变。格式化使用 just fmt --base 14454b96147fb56f24b9ac83fc61c0b08a2cc6d7，发布后的相同源码内容为提交 450722deee992bad518b357eb00d172372e5f2d7。数值修复分支同步格式提交为 8950f70ae581370acfe871c2b9362a26f1146231。此前第一项修复另有 163 tests 通过，不能与最终 173 项相加。GitHub required CI 的状态另行记录。
+
+### 6.4 CI 接线
+
+自动聚合 CI 已能通过 Cargo/nextest 与 Bazel 的现有发现规则执行新增 unit/integration tests。历史计划中的两个缺失 workflow 名称不构成当前 required checks，未将其重新启用。
+
+当前新 integration 需要显式 EvaluationPolicy，但现有 hepta-ndu-source-policy.py 之前只在手动深度 workflow 中运行。本轮将它接入 blocking-ci 的现有 Python 检查块，并修正一处过时的触发方式说明，保留 pending 状态。两文件最小修改已推 [PR #8629](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8629)，commit 1daa5ae41ed434d804f451a11fcc9a1042adb849；既有 fan-in 测试 9/9、readiness semantics 11/11、source policy 与 JSON 解析通过。
+
+## 7. 已有研究结果怎样影响当前决策
+
+### 7.1 四媒体有限联合训练有正结果
+
+受控生成最新分支保存了普通 hepta-compute Colab 的实际首跑和独立纯文件复核：4 轮共 262,144 条路径，3 次接受更新、1 次 hold，两个共享随机参数从 \((5/8,1/2)\) 更新到 \((3/4,3/4)\)。完整联合 partition 从 \(33/64\) 降到 \(55/128\)。
+
+相同最终生成器、相同两次生成预算下，最佳 static partition 为 \(29/64\)。该实验固定 \(\eta=\ln2\)，CE 为 \(-\log_2 Z\)。扣除事先固定的反馈逻辑费用 \(1/64\)，净 CE 改善有严格有理下界 \(67/1856>0\)；浮点点值约为 0.06099628。两参数受限类已到其 box 最优点，更大完整反馈菜单仍可达到 \(Z=25/64\)，因此还存在 \(\log_2(11/10)\) 的类间 CE 差，不能把受限共享参数最优称为完整策略类全局最优。
+
+源实际使用八份有限规范媒体：文本、PNG、PCM WAV、RIFF/DIB AVI 的各两种原件。每次 emission 复制真实 payload，接收端核对完整字节并返回已解析 bit，反馈策略读取实际收到的第一输出。前端 XOR、codec、模态 pair 均固定，只训练两个随机参数，尚未学习 encoder、任意媒体 decoder、STOP 或模态分配。逻辑费用也不是 GPU 秒或云账单。
+
+本轮另从四轮归档计数做独立 Fraction 复核，重建全部样本梯度、解析梯度、投影、误差门和 partition，并枚举四种 static command pair；结果一致。原 Hessian 在冻结 box 的无穷范数上界为 7/8，小于协议使用的 L=1。误差事件约束整个梯度向量，因而同批选出的候选方向仍满足确定性下降界。没有重新采样或运行原训练。
+
+这个结果支持“完整联合 law 和实际输出反馈可以带来可核的有限机制收益”。它不支持“已经训练出四模态 foundation model”。
+
+来源：[原实际结果与复核包](https://github.com/TrillionniumFoundation/hepta-private-ci/tree/f430cbd333d46f53f505372a935e78e062937b0c/experiments/multimodal_output_portfolio/control/continuation_20261217/tiny_multimodal_joint_20261218_v1)。
+
+### 7.2 真实特征实验也有需要保留的负结果
+
+递归前沿记录了实际 encoder/feature reconstruction 和 refinement 的实验。在既定费用下，多项学习 critic 的所有决策都选择 FINISH；新增质量比较中有 36/48 项质量改善，却没有一项在原费用合同下改善净回报。相同 16 NFE 的部分方法在 MSE 上改善，同时 cosine 略降。
+
+这些结果提示当前瓶颈可能是可用动作的边际质量、完整费用、decoder 能力或信息状态，而非“控制器没有足够复杂”。继续增加 Bellman 层数不会创造原动作菜单中不存在的正净效用动作。
+
+原始结果应按同预算和同评价目标保留。改变费用、目标或动作菜单可以作为新的实验，但要明确新的假设，不能覆盖原负结果。
+
+来源：[递归前沿实际交付汇总及所链接原件](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/9a87046655d881b34b52817bd753d9cffdc3b17a/experiments/multimodal_output_portfolio/control_20261214/multistep_20261218/CURRENT_DELIVERY_ZH.md)。
+
+## 8. HIA 的用途与实现顺序
+
+HIA 对该方向有实际用途，优先落点是明确、可界定的小型控制核：
+
+1. 资源预算、停止、路径可行性和反馈状态机；
+2. 固定 profile 的递归 utility、联合 law 聚合、定点转换和误差处理；
+3. 小型凸 allocation、活跃集、局部 neuron 算子及可审阅的调用接口；
+4. 条件矩与求解核在明确浮点或定点域中的实现。
+
+学习更新有意改变模型输出；编译优化则要忠实执行所声明的模型语义。策略变好不要求与旧策略行为相同，编译器也不能通过偷偷更换参数来“证明”实现更优。两类接受条件应分别作用于参数更新和实现变换。
+
+全 encoder/decoder 训练还需要张量、精度、设备、自动微分/替代梯度、算子覆盖和实际性能。现有 HIA 标量核或预算验证结果不会自动扩展为这些能力。合理工程路线是保持上层模型和目标清楚，将适合的控制核逐个迁入 HIA，逐步用实际设备数据验证收益。
+
+本任务相关分支的 HIA 边界来源：[HIA 与 NDU 训练合同审阅](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/f430cbd333d46f53f505372a935e78e062937b0c/experiments/multimodal_output_portfolio/control/continuation_20261217/HIA_NDU_TRAINING_BOUNDARY_20261218_ZH.md)。该文所固定的上游提交只代表其审阅时的来源，不代表本轮更新了所有设备安装。
+
+## 9. 距原始目标的剩余工作
+
+| 工作 | 当前可核进度 | 达成原目标还需要什么 |
+|---|---|---|
+| 正确的 NDU 条件矩与坐标 | 本轮两项源码修复、回归用例、独立有理算术 | 见本轮原生执行记录 |
+| 有限联合动态控制 | solver 已移植，路径预算与真实 owner 测试已补 | 接实际生成器、正确状态映射与实测成本 |
+| 资源时钟与共同因子 | 本轮解析模型与固定采样诊断 | 自然模型的条件 joint law 识别和校准 |
+| 递归 critic | 既有凸目标、普通 Colab 实验原件 | 转入真实状态/动作分布，评估表示与总体误差 |
+| 四媒体联合学习机制 | 有限 codec、两个共享参数的实际正结果 | 可学习的多模态神经 decoder 与 encoder |
+| 自然任务 | 真实特征实验存在；自然联合 decoder 训练仍为设计 | 冻结来源分离的配对数据、完整输出、评价与同预算对照 |
+| 端到端收益 | 多项原费用下结果无净收益 | 同样预算下稳定改善自然任务联合质量，完整计费 |
+| 生产更新闭环 | 多个 owner/ledger/adapter 源码存在 | 实际 learner、checkpoint 采用、取消/恢复/回滚和后续独立评价 |
+| HIA 完整承载 | 有界控制核与独立上游工作 | 张量、设备、训练语义和端到端成本验证 |
+
+最有信息量的下一轮自然任务，应从真实输入生成真正由神经 head 计算的媒体，而不是再增加有限模板；同一初始化比较 joint feedback、static、factorized objective 和无控制基线。数据、输出质量目标、信息集、费用单位、训练/评估来源划分和每个 arm 的候选预算要在看结果前固定。
+
+现有研究已经给出冻结大 encoder、共享 adapter/状态核、四个低分辨率媒体 head、实际 bytes 反馈、联合接受规则的具体设计。该设计可以作为实现起点，但配对自然数据、可执行 decoder 源和全部资源账尚未闭合，不能通过把设计文件标记为 completed 来替代。
+
+## 10. 与公开研究的关系
+
+Transfusion（ICLR 2025）已展示一个 transformer 联合处理离散文本与连续图像生成，支持“共用状态与模态专属编码/解码”的可行性。RecA（ICLR 2026）用模型自身理解 embeddings 做图像重建，支持研究 encoder 表示怎样进入生成初值和条件。VGG-Flow（NeurIPS 2025）已将 HJB/value-gradient guidance 用于 flow matching 对齐，因此仅仅把生成写成最优控制不是本项目独有的新贡献。
+
+Hepta 更有价值的研究点是把以下内容组成可执行且有实测收益的整体：跨模态联合 law、递归效用、实际资源时钟、输出反馈、内生偏好控制、神经参数更新和 cell 组织。要用对照实验分别验证每项贡献，避免把一个传统最优控制特例重新命名成全部框架。
+
+公开主要来源：
+
+1. R. C. Merton (1969), *Lifetime Portfolio Selection under Uncertainty: The Continuous-Time Case*, The Review of Economics and Statistics 51(3), 247–257. DOI: [10.2307/1926560](https://doi.org/10.2307/1926560).
+2. D. Duffie and L. G. Epstein (1992), *Stochastic Differential Utility*, Econometrica 60(2), 353–394. [作者公开论文](https://www.darrellduffie.com/uploads/1/4/8/0/148007615/duffieepstein1992.pdf).
+3. C. Zhou et al. (2025), *Transfusion: Predict the Next Token and Diffuse Images with One Multi-Modal Model*. [ICLR 正式论文集](https://proceedings.iclr.cc/paper_files/paper/2025/hash/12678c3948153f4bc391f51e2082bd6e-Abstract-Conference.html).
+4. Z. Liu et al. (2025), *Value Gradient Guidance for Flow Matching Alignment*. [NeurIPS 正式论文集](https://proceedings.neurips.cc/paper_files/paper/2025/hash/10b7e27c8eb9571fbbd2ae6a9f8c3855-Abstract-Conference.html).
+5. J. Xie et al. (2026), *Reconstruction Alignment Improves Unified Multimodal Models*. [ICLR 正式论文集](https://proceedings.iclr.cc/paper_files/paper/2026/hash/c34ddd05eb089991f06f3c5dc36836e0-Abstract-Conference.html).
+6. B. Laurent and P. Massart (2000), *Adaptive estimation of a quadratic functional by model selection*, Annals of Statistics 28(5), 1302–1338. DOI: [10.1214/aos/1015957395](https://doi.org/10.1214/aos/1015957395).
+7. W. Hoeffding (1963), *Probability Inequalities for Sums of Bounded Random Variables*, Journal of the American Statistical Association 58(301), 13–30. DOI: [10.1080/01621459.1963.10500830](https://doi.org/10.1080/01621459.1963.10500830). 用于后续独立有界样本的边界矩误差；本轮完整有限 law 不伪装成独立采样训练。
+8. S. Ankirchner, P. Imkeller and G. dos Reis (2007), *Classical and Variational Differentiability of BSDEs with Quadratic Growth*, Electronic Journal of Probability 12, 1418–1453. DOI: [10.1214/EJP.v12-462](https://doi.org/10.1214/EJP.v12-462).
+
+NDU 本身的具体定义另以仓库论文来源和固定原始 TeX 为准；本报告没有把 abstract 的存在当作全部定理的独立复核，也没有将本轮 Gaussian/entropic 特例扩大为所有 NDU。
+
+## 11. GitHub 交付与当前工程门
+
+| PR | 已发布工作 | 已完成的验证 |
+|---|---|---|
+| [#8627](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8627) | NDU 回归坐标与大偏移条件矩修复 | 包含在最终 173 项原生测试中，just fix 通过 |
+| [#8628](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8628) | 有限联合控制与真实反馈 owner 集成 | 24 个独立完整策略枚举配置，原生测试通过 |
+| [#8629](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8629) | 自动 CI 的 NDU caller policy 接线 | source guard、9 项 fan-in、11 项 readiness 检查通过 |
+| [#8630](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8630) | 共同噪声/时钟、原 Colab 结果与控制证明 | 6 条件采样、58 项独立复核，适应控制与误差推导互审 |
+| [#8631](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8631) | critic 边界两轮实际对照、连续区间证明、一般 NDU 敏感度 | 全部冻结 fit/trace/array 核对；全风险区间有理分析 |
+
+#8628 叠加在 #8627 上；其余以 main 为基线。上述源码、完整科学输出与推导已在远端，不是仅有本地草稿。已读取的前四个 PR 为开放、非 draft、可合并；GitHub 必需 workflow 仍为 queued/pending，没有成功结论，尚未合入受保护 main。
+
+另一项正在推进的实际源码缺口是 F32WordCell 的生产调用：已有真实 worker typed feature 入口，但生产 execute/readback adapter 和 Agentd Cell 启动接线尚未建立，CellUpdate learner 也仍只有测试替身。当前先在固定 00da7b 上补做真实 neuron crate 测试，再按原 control owner 的持久任务与费用语义实现最窄可运行适配器。工程结果只有在实际编译、测试和源码发布后才进入完成项。

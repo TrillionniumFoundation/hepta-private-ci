@@ -1,0 +1,87 @@
+{
+  "all_checks_passed": true,
+  "best_of_four_static_pairs": "29/64",
+  "complete_paths": 262144,
+  "conditional_independence_proven": false,
+  "final_partition": "55/128",
+  "fixed_feedback_fee": "1/64",
+  "initial_partition": "33/64",
+  "inputs": {
+    "rounds.jsonl": {
+      "bytes": 169212,
+      "sha256": "7f96dad2fc64405e888e7d826389d42f48796d32c6a5b99744a4d76465f31c34"
+    },
+    "summary.json": {
+      "bytes": 11372,
+      "sha256": "1a8e43508974495adc6ae0550ee3ac710ea7e5581e2c807e45b0282917f5cf90"
+    },
+    "trained_model.json": {
+      "bytes": 132,
+      "sha256": "632105447980bde962fe5f9ee6ca703799b3eabd5337860b1f0add16558adc53"
+    }
+  },
+  "media_parser_reexecuted": false,
+  "method": "exact Fraction integration of eight outcomes and archived count moments",
+  "net_CE_gain_lower_bound": "67/1856",
+  "partition_decrease": "11/128",
+  "remote_execution_provenance_proven": false,
+  "reviewer": {
+    "bytes": 9608,
+    "sha256": "3e55bcab48150d878743df8768bc1aaab8bcec903dfb75959f27d537e8cc6fd7"
+  },
+  "rng_executed": false,
+  "rounds": [
+    {
+      "accepted": true,
+      "after": [
+        "3/4",
+        "76137/131072"
+      ],
+      "error_event": true,
+      "gain": "249613/4194304",
+      "gain_ge_margin": true,
+      "partition": "1913075/4194304",
+      "round": 0
+    },
+    {
+      "accepted": true,
+      "after": [
+        "3/4",
+        "409628476254983/548219924643840"
+      ],
+      "error_event": true,
+      "gain": "86954993/3346068876",
+      "gain_ge_margin": true,
+      "partition": "1509141259998457/3508607517720576",
+      "round": 1
+    },
+    {
+      "accepted": true,
+      "after": [
+        "3/4",
+        "3/4"
+      ],
+      "error_event": true,
+      "gain": "1536467227897/3508607517720576",
+      "gain_ge_margin": true,
+      "partition": "55/128",
+      "round": 2
+    },
+    {
+      "accepted": false,
+      "after": [
+        "3/4",
+        "3/4"
+      ],
+      "error_event": true,
+      "gain": "0",
+      "gain_ge_margin": true,
+      "partition": "55/128",
+      "round": 3
+    }
+  ],
+  "schema": "hepta.tiny-independent-count-review.v1",
+  "scientific_sampling_repeated": false,
+  "scientific_source_imported": false,
+  "scope": "fixed two-parameter known finite law; no learned encoder, decoder, allocation or STOP; no natural/foundation acceptance"
+}

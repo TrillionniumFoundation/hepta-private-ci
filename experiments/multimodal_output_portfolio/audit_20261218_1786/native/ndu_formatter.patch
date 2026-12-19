@@ -1,0 +1,239 @@
+diff --git a/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs b/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs
+index c90c23c..8cfeca4 100644
+--- a/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs
++++ b/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs
+@@ -7,8 +7,8 @@ use super::NduCoefficientProfileError;
+ use super::NduCoefficientProfileV1;
+ use super::admit_ndu_coefficient_profile;
+ use super::project_z_estimate_to_coefficient_q24;
+-use crate::CovarianceConventionV1;
+ use crate::ConditionalMomentSampleV1;
++use crate::CovarianceConventionV1;
+ use crate::NduCovarianceProfileV1;
+ use crate::NduZConversionProfileV1;
+ use crate::ZCoordinateConventionV1;
+@@ -203,7 +203,7 @@ fn projection_rejects_a_previously_bound_whitened_profile() {
+             &conversion,
+             /*now_unix_ms*/ 5_000,
+         )
+-            .expect_err("do not apply a second inverse coordinate transform"),
++        .expect_err("do not apply a second inverse coordinate transform"),
+         NduCoefficientProfileError::ProfileMismatch
+     );
+ }
+diff --git a/codex-rs/hepta-ndu/src/covariance_tests.rs b/codex-rs/hepta-ndu/src/covariance_tests.rs
+index 1e96d9f..6413fc2 100644
+--- a/codex-rs/hepta-ndu/src/covariance_tests.rs
++++ b/codex-rs/hepta-ndu/src/covariance_tests.rs
+@@ -204,7 +204,8 @@ fn small_fluctuations_keep_their_sensitivity_under_large_location_shifts() {
+ 
+ #[test]
+ fn anchor_offsets_keep_extreme_admitted_samples_bounded() {
+-    let mut specification = profile(/*dimension*/ 1, CovarianceConventionV1::Increment).specification;
++    let mut specification =
++        profile(/*dimension*/ 1, CovarianceConventionV1::Increment).specification;
+     specification.maximum_absolute_sample = 1e12;
+     let p = checked(admit_covariance_profile(specification));
+     let samples = [sample(vec![-1e12], -2.5e11), sample(vec![1e12], 2.5e11)];
+diff --git a/codex-rs/hepta-ndu/src/generation_control_tests.rs b/codex-rs/hepta-ndu/src/generation_control_tests.rs
+index 7f8eddb..cb36754 100644
+--- a/codex-rs/hepta-ndu/src/generation_control_tests.rs
++++ b/codex-rs/hepta-ndu/src/generation_control_tests.rs
+@@ -149,16 +149,18 @@ fn entropic_utility_changes_action_and_has_stable_mean_limit() {
+ 
+ #[test]
+ fn finite_tree_matches_exhaustive_contingent_policies_at_each_budget_and_horizon() {
+-    let refinement = |cost_units, utility_charge, outcomes: Vec<(f64, usize)>| {
+-        GenerationRefinementV1 {
++    let refinement =
++        |cost_units, utility_charge, outcomes: Vec<(f64, usize)>| GenerationRefinementV1 {
+             cost_units,
+             utility_charge,
+             outcomes: outcomes
+                 .into_iter()
+-                .map(|(probability, next_state)| GenerationOutcomeV1 { probability, next_state })
++                .map(|(probability, next_state)| GenerationOutcomeV1 {
++                    probability,
++                    next_state,
++                })
+                 .collect(),
+-        }
+-    };
++        };
+     let mut states: Vec<_> = [0.0, 0.2, 0.1, 0.8, 0.9]
+         .into_iter()
+         .map(|emit_utility| GenerationStateV1 {
+@@ -168,38 +170,77 @@ fn finite_tree_matches_exhaustive_contingent_policies_at_each_budget_and_horizon
+         })
+         .collect();
+     states[0].refinements = vec![
+-        refinement(/*cost_units*/ 1, /*utility_charge*/ 0.02, vec![(0.25, 1), (0.75, 2)]),
+-        refinement(/*cost_units*/ 2, /*utility_charge*/ 0.15, vec![(1.0, 3)]),
++        refinement(
++            /*cost_units*/ 1,
++            /*utility_charge*/ 0.02,
++            vec![(0.25, 1), (0.75, 2)],
++        ),
++        refinement(
++            /*cost_units*/ 2,
++            /*utility_charge*/ 0.15,
++            vec![(1.0, 3)],
++        ),
+     ];
+-    states[1].refinements = vec![refinement(/*cost_units*/ 1, /*utility_charge*/ 0.1, vec![(1.0, 3)])];
+-    states[2].refinements = vec![refinement(/*cost_units*/ 2, /*utility_charge*/ 0.05, vec![(1.0, 4)])];
+-    for utility in [GenerationUtilityV1::ExpectedValue, GenerationUtilityV1::Entropic { risk_aversion: 2.0 }] {
++    states[1].refinements = vec![refinement(
++        /*cost_units*/ 1,
++        /*utility_charge*/ 0.1,
++        vec![(1.0, 3)],
++    )];
++    states[2].refinements = vec![refinement(
++        /*cost_units*/ 2,
++        /*utility_charge*/ 0.05,
++        vec![(1.0, 4)],
++    )];
++    for utility in [
++        GenerationUtilityV1::ExpectedValue,
++        GenerationUtilityV1::Entropic { risk_aversion: 2.0 },
++    ] {
+         let solution = solve_generation_control_v1(GenerationControlModelV1 {
+-            states: states.clone(), budget_units: 5, horizon: 2, utility,
+-        }).unwrap();
++            states: states.clone(),
++            budget_units: 5,
++            horizon: 2,
++            utility,
++        })
++        .unwrap();
+         for steps in 0..=2 {
+             for budget in 2..=5 {
+-                let mut expected = if steps > 0 && budget >= 4 { 0.65_f64 } else { 0.0 };
++                let mut expected = if steps > 0 && budget >= 4 {
++                    0.65_f64
++                } else {
++                    0.0
++                };
+                 if steps > 0 && budget >= 3 {
+                     // Enumerate all four complete contingent policies, including
+                     // suboptimal child actions. No Bellman backup/table is reused.
+                     for policy in 0..4 {
+                         if (policy & 1 != 0 && (steps < 2 || budget < 4))
+-                            || (policy & 2 != 0 && (steps < 2 || budget < 5)) {
++                            || (policy & 2 != 0 && (steps < 2 || budget < 5))
++                        {
+                             continue;
+                         }
+                         let left = if policy & 1 == 0 { 0.2 } else { 0.7 };
+                         let right = if policy & 2 == 0 { 0.1 } else { 0.85 };
+                         let value = match utility {
+                             GenerationUtilityV1::ExpectedValue => 0.25 * left + 0.75 * right,
+-                            GenerationUtilityV1::Entropic { risk_aversion } =>
+-                                -(0.25 * (-risk_aversion * left).exp() + 0.75 * (-risk_aversion * right).exp()).ln() / risk_aversion,
++                            GenerationUtilityV1::Entropic { risk_aversion } => {
++                                -(0.25 * (-risk_aversion * left).exp()
++                                    + 0.75 * (-risk_aversion * right).exp())
++                                .ln()
++                                    / risk_aversion
++                            }
+                         };
+                         expected = expected.max(value - 0.02);
+                     }
+                 }
+-                let actual = solution.decision(steps, budget, /*state*/ 0).unwrap().unwrap().value;
+-                assert!((actual - expected).abs() < 1e-12, "steps={steps}, budget={budget}: {actual} != {expected}");
++                let actual = solution
++                    .decision(steps, budget, /*state*/ 0)
++                    .unwrap()
++                    .unwrap()
++                    .value;
++                assert!(
++                    (actual - expected).abs() < 1e-12,
++                    "steps={steps}, budget={budget}: {actual} != {expected}"
++                );
+             }
+         }
+     }
+diff --git a/codex-rs/hepta-ndu/tests/generation_control_feedback.rs b/codex-rs/hepta-ndu/tests/generation_control_feedback.rs
+index 706a27e..c576a36 100644
+--- a/codex-rs/hepta-ndu/tests/generation_control_feedback.rs
++++ b/codex-rs/hepta-ndu/tests/generation_control_feedback.rs
+@@ -153,38 +153,65 @@ fn solved_complementary_refinements_charge_before_feedback_and_seal_joint_output
+ /// This bridge covers one fixed-cost refinement and a fixed emit cost only.
+ /// The owner retains its improvement margin; the reference keeps strict `>`.
+ #[test]
+-fn near_tie_preserves_owner_margin_with_bounded_one_step_value_loss() -> Result<(), Box<dyn Error>> {
++fn near_tie_preserves_owner_margin_with_bounded_one_step_value_loss() -> Result<(), Box<dyn Error>>
++{
+     let mut states: Vec<_> = [0.0, 0.5e-12]
+         .into_iter()
+-        .map(|emit_utility| GenerationStateV1 { emit_utility, emit_units: 1, refinements: Vec::new() })
++        .map(|emit_utility| GenerationStateV1 {
++            emit_utility,
++            emit_units: 1,
++            refinements: Vec::new(),
++        })
+         .collect();
+     states[0].refinements.push(GenerationRefinementV1 {
+-        cost_units: 1, utility_charge: 0.0,
+-        outcomes: vec![GenerationOutcomeV1 { probability: 1.0, next_state: 1 }],
++        cost_units: 1,
++        utility_charge: 0.0,
++        outcomes: vec![GenerationOutcomeV1 {
++            probability: 1.0,
++            next_state: 1,
++        }],
+     });
+     let solution = solve_generation_control_v1(GenerationControlModelV1 {
+-        states, budget_units: 2, horizon: 1, utility: GenerationUtilityV1::ExpectedValue,
++        states,
++        budget_units: 2,
++        horizon: 1,
++        utility: GenerationUtilityV1::ExpectedValue,
+     })?;
+-    let reference = solution.decision(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?.ok_or("no reference decision")?;
++    let reference = solution
++        .decision(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
++        .ok_or("no reference decision")?;
+     let mut owner = FeedbackGenerationSessionV1::new(FeedbackGenerationConfigV1 {
+-        session_id: 8, budget_macs: 2, emit_macs: 1, refine_macs: 1,
+-        max_refinements: 1, portfolio_index: 0,
++        session_id: 8,
++        budget_macs: 2,
++        emit_macs: 1,
++        refine_macs: 1,
++        max_refinements: 1,
++        portfolio_index: 0,
+         latent_digest: Digest32::of_bytes(b"near-tie test state"),
+     })?;
+-    let actions: Vec<_> = solution.action_values(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
++    let actions: Vec<_> = solution
++        .action_values(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
+         .into_iter()
+         .map(|value| FeedbackActionValueV1 {
+             action: match value.action {
+                 GenerationActionV1::Emit => FeedbackActionV1::Emit,
+-                GenerationActionV1::Refine(index) => { assert_eq!(index, 0); FeedbackActionV1::Refine }
++                GenerationActionV1::Refine(index) => {
++                    assert_eq!(index, 0);
++                    FeedbackActionV1::Refine
++                }
+             },
+-            value: value.value, cost_macs: u64::from(value.cost_units),
+-        }).collect();
++            value: value.value,
++            cost_macs: u64::from(value.cost_units),
++        })
++        .collect();
+     let observed = owner.choose(owner.snapshot(), &actions)?;
+     assert_eq!(reference.action, GenerationActionV1::Refine(0));
+     assert_eq!(observed.action, FeedbackActionV1::Emit);
+     let value_loss = reference.value - observed.value;
+     assert!(value_loss > 0.0 && value_loss <= 1e-12);
+-    assert_eq!((owner.phase(), owner.remaining_macs()), (FeedbackPhaseV1::AwaitOutputs, 1));
++    assert_eq!(
++        (owner.phase(), owner.remaining_macs()),
++        (FeedbackPhaseV1::AwaitOutputs, 1)
++    );
+     Ok(())
+ }

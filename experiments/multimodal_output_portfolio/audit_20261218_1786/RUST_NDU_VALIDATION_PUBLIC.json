@@ -1,0 +1,40 @@
+{
+  "schema": "ndu.scoped-macos-validation.v1",
+  "source_commit": "74145935e6322ef17ca3c82a28fef257a9d787ef",
+  "base_commit": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7",
+  "effective_source": "source_commit plus the recorded rustfmt-only patch",
+  "format_patch_sha256": "bacf76a1a08ec6180b139676a5210e373477aee2fb6b35d62e92920dbc8cce18",
+  "formatter_command": [
+    "just",
+    "fmt",
+    "--base",
+    "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7"
+  ],
+  "formatter_exit_code": 0,
+  "test_command": [
+    "just",
+    "test",
+    "--locked",
+    "-p",
+    "codex-hepta-ndu"
+  ],
+  "test_exit_code": 0,
+  "test_summary": "Summary [   1.203s] 173 tests run: 173 passed, 0 skipped",
+  "fix_command": [
+    "just",
+    "fix",
+    "--locked",
+    "-p",
+    "codex-hepta-ndu"
+  ],
+  "fix_exit_code": 0,
+  "clippy_added_changes": false,
+  "lock_sha256_before": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "lock_sha256_after": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+  "lock_unchanged": true,
+  "rustup_toolchain": "1.96.0",
+  "platform": "macOS",
+  "scope": "codex-hepta-ndu crate; not the full repository or other platforms",
+  "test_stderr_sha256": "9f6ebe5892690bc97a7dc6a06ed350650c3c418c647a46edd05d7b79d5a1b509",
+  "fix_stderr_sha256": "c8fdd81a7cb7654507bf5431a1212baeeabf70188db0f389068b8baaa2b3dc04"
+}
