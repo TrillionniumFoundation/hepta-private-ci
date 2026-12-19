@@ -368,3 +368,6 @@ async fn notes_objective_roundtrip(execution: ExecutionFixture) -> Result<(), Bo
     }
     Ok(())
 }
+
+#[path = "desktop_objective_tests.rs"]
+mod desktop_tests;

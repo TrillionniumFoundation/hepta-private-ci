@@ -10,6 +10,9 @@ use std::os::fd::OwnedFd;
 const SIGN_OBJECTIVE: &str = "runtime.authbus.objective.sign.v1";
 const SIGNED_OBJECTIVE: &str = "runtime.authbus.objective.signed.v1";
 
+#[path = "root_human_text_client.rs"]
+mod human;
+
 #[derive(Clone, Copy, Debug, Deserialize, Serialize, PartialEq, Eq)]
 #[serde(rename_all = "snake_case")]
 pub enum TextIssuerOperation {

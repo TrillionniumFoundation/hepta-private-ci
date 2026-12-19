@@ -75,3 +75,20 @@ impl HostAuthorityRegisteredIdentity {
         })
     }
 }
+
+impl HostAuthorityWriterRegistration {
+    pub(crate) fn validate(&self) -> io::Result<()> {
+        if self.spawn_generation == 0
+            || self.owner_epoch == 0
+            || self.local_lease_generation == 0
+            || self.local_lease_id.is_empty()
+            || self.local_lease_id.len() > 128
+            || self.local_lease_id.as_bytes().contains(&0)
+            || self.authority_lease.binding.principal_id != self.registered_agent_id.as_str()
+            || self.authority_lease.binding.operation_class != "runtime.agentd.production_writer"
+        {
+            return Err(io::Error::other("invalid trusted writer registration"));
+        }
+        Ok(())
+    }
+}

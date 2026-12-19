@@ -688,3 +688,6 @@ async fn start_or_steer_turn_requires_matching_active_output_schema() {
     assert!(!second_request.contains("rejected steer"));
     server.shutdown().await;
 }
+
+#[path = "turn_input_idle_terminalization.rs"]
+mod idle_terminalization;

@@ -13,6 +13,9 @@ use codex_hepta_paths::HeptaFleetRoot;
 
 use crate::AgentdError;
 
+#[path = "config_desktop.rs"]
+mod desktop;
+
 #[cfg(target_os = "linux")]
 #[path = "config_root_late_writer.rs"]
 mod root_late_writer;
@@ -89,8 +92,13 @@ enum WriterSource {
     RootDescriptor(File),
 }
 
+#[path = "config_sockets.rs"]
+mod sockets;
+pub(crate) use sockets::AgentdSocketInputs;
+
 pub struct AgentdConfig {
     identity: AgentdIdentity,
+    sockets: AgentdSocketInputs,
     registry: FleetRegistry,
     authbus_trust_file: Option<PathBuf>,
     dev_memory_owner_file: Option<PathBuf>,
@@ -100,10 +108,17 @@ pub struct AgentdConfig {
     evidence_recovery_frontier_trust_file: Option<PathBuf>,
     objective_profile_file: Option<PathBuf>,
     notes_objective: Option<crate::AgentdNotesObjectiveConfig>,
+    desktop_objective: Option<crate::AgentdDesktopObjectiveConfig>,
     objective_input_owner: Option<std::sync::Arc<crate::AgentdObjectiveInputOwnerV1>>,
     authbus_checkpoint_file: Option<PathBuf>,
     cognitive_ranker: Option<std::sync::Arc<crate::PinnedCognitiveRanker>>,
     production_operations: Option<crate::AgentdProductionOperationRuntimeConfig>,
+    #[cfg(target_os = "linux")]
+    notes_ui: Option<crate::AgentdNotesUiRuntime>,
+    #[cfg(target_os = "linux")]
+    notes_thread_tools: Option<crate::AgentdNotesThreadToolRuntime>,
+    #[cfg(target_os = "linux")]
+    desktop_thread_tools: Option<crate::AgentdDesktopThreadToolRuntime>,
     production_writer_host: Option<std::sync::Arc<crate::AgentdProductionWriterHost>>,
     native_memory_cell: Option<std::sync::Arc<crate::AgentdNativeMemoryCell>>,
     native_memory_registration: Option<std::sync::Arc<crate::AgentdNativeMemoryRegistrationV1>>,
@@ -251,6 +266,7 @@ impl AgentdConfig {
             },
             registry,
             _writer_lock: std::sync::Arc::new(writer_lock),
+            sockets: AgentdSocketInputs::Bind,
             authbus_trust_file: None,
             dev_memory_owner_file: None,
             evidence_trust_file: None,
@@ -259,10 +275,17 @@ impl AgentdConfig {
             evidence_recovery_frontier_trust_file: None,
             objective_profile_file: None,
             notes_objective: None,
+            desktop_objective: None,
             objective_input_owner: None,
             authbus_checkpoint_file: None,
             cognitive_ranker: None,
             production_operations: None,
+            #[cfg(target_os = "linux")]
+            notes_ui: None,
+            #[cfg(target_os = "linux")]
+            notes_thread_tools: None,
+            #[cfg(target_os = "linux")]
+            desktop_thread_tools: None,
             production_writer_host: None,
             native_memory_cell: None,
             native_memory_registration: None,
@@ -397,6 +420,64 @@ impl AgentdConfig {
             ));
         }
         Ok(())
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn install_production_hosts(
+        &mut self,
+        host: std::sync::Arc<crate::AgentdProductionWriterHost>,
+        mut operations: crate::AgentdProductionOperationRuntimeConfig,
+    ) -> Result<(), AgentdError> {
+        self.require_unconfigured_production_hosts()?;
+        operations.validate_for(self)?;
+        let writer = host.writer();
+        if writer.owner_agent_id() != &self.identity.agent_id
+            || host.spawn_generation() != self.identity.spawn_generation
+            || writer.authority() != &operations.authority
+            || writer.lease_id() != operations.lease_id
+            || writer.generation() != operations.lease_generation
+        {
+            return Err(AgentdError::GenerationFenced(
+                "production recovered writer identity differs from Agentd".to_string(),
+            ));
+        }
+        // After every metadata callback and recovery await, recheck the same
+        // live verifier immediately before publishing either handle.
+        operations
+            .verifier
+            .verify(&operations.authority, &self.identity.agent_id)
+            .map_err(AgentdError::GenerationFenced)?;
+        // No fallible operation follows either assignment. The caller has
+        // revalidated this same original owner before this exclusive commit.
+        operations.verifier = self.retain_production_verifier(operations.verifier);
+        self.production_writer_host = Some(host);
+        self.production_operations = Some(operations);
+        Ok(())
+    }
+
+    #[cfg(target_os = "linux")]
+    pub fn with_original_notes_previous_recovery(
+        mut self,
+        launch: crate::AgentdNotesPreviousRecoveryLaunch,
+    ) -> Result<Self, AgentdError> {
+        self.production_operations
+            .as_mut()
+            .ok_or(AgentdError::CognitiveWriteRuntimeUnavailable)?
+            .select_previous_notes_process(launch)?;
+        Ok(self)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub fn with_original_calculator_previous_recovery(
+        mut self,
+        current: &codex_hepta_memory::CalculatorTargetIdentity,
+        launch: crate::AgentdCalculatorPreviousRecoveryLaunch,
+    ) -> Result<Self, AgentdError> {
+        self.production_operations
+            .as_mut()
+            .ok_or(AgentdError::CognitiveWriteRuntimeUnavailable)?
+            .select_previous_calculator_process(current, launch)?;
+        Ok(self)
     }
 
     /// Attach an externally-authorized long-lived production operation host.
@@ -746,7 +827,7 @@ impl AgentdConfig {
         config: crate::AgentdNotesObjectiveConfig,
     ) -> Result<Self, AgentdError> {
         config.validate()?;
-        if self.notes_objective.is_some() {
+        if self.notes_objective.is_some() || self.desktop_objective.is_some() {
             return Err(AgentdError::Invalid(
                 "Notes Objective adapter already configured".into(),
             ));
@@ -759,6 +840,7 @@ impl AgentdConfig {
     pub(crate) fn require_finite_notes_profile(&self) -> Result<(), AgentdError> {
         if self.production_writer_host.is_none()
             || self.notes_objective.is_none()
+            || self.desktop_objective.is_some()
             || self.authbus_trust_file.is_none()
             || self.authbus_checkpoint_file.is_none()
             || self.objective_profile_file.is_none()
@@ -847,3 +929,112 @@ mod tests;
 
 #[path = "owner_writer_custody.rs"]
 mod writer_custody;
+
+impl AgentdConfig {
+    /// Install the actual Session UI beside the same original protected writer.
+    /// `run` supervises it as a required task; a Session exit drains this host.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_notes_ui(
+        mut self,
+        runtime: crate::AgentdNotesUiRuntime,
+    ) -> Result<Self, AgentdError> {
+        if self.notes_ui.is_some()
+            || self.notes_thread_tools.is_some()
+            || self.desktop_thread_tools.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "original Notes UI already configured".into(),
+            ));
+        }
+        runtime.validate_for(&self)?;
+        self.notes_ui = Some(runtime);
+        Ok(self)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn take_original_notes_ui(&mut self) -> Option<crate::AgentdNotesUiRuntime> {
+        self.notes_ui.take()
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn install_original_notes_thread_tools(
+        mut self,
+        runtime: crate::AgentdNotesThreadToolRuntime,
+    ) -> Result<Self, AgentdError> {
+        if self.notes_ui.is_some()
+            || self.notes_thread_tools.is_some()
+            || self.desktop_thread_tools.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "original Notes operation mode already selected".into(),
+            ));
+        }
+        runtime.validate_for(&self)?;
+        self.notes_thread_tools = Some(runtime);
+        Ok(self)
+    }
+
+    /// Hold the actual Session for the required original-thread worker. The
+    /// original inherited pidfd and birth validation must precede installation.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_notes_thread_session(
+        mut self,
+        session: crate::AgentdNotesSessionLifetime,
+    ) -> Result<Self, AgentdError> {
+        let runtime = self.notes_thread_tools.as_mut().ok_or_else(|| {
+            AgentdError::Invalid("original Notes thread mode is not installed".into())
+        })?;
+        runtime.install_session(session)?;
+        Ok(self)
+    }
+
+    /// Retain only the mandatory original Start receipt bound to the installed
+    /// model tool profile. It is reverified on the final actual connection.
+    #[cfg(target_os = "linux")]
+    pub fn with_original_notes_thread_seed(
+        mut self,
+        seed: crate::NotesThreadSeedReceipt,
+    ) -> Result<Self, AgentdError> {
+        self.notes_thread_tools
+            .as_mut()
+            .ok_or_else(|| {
+                AgentdError::Invalid("original Notes tool runtime is not installed".into())
+            })?
+            .install_seed(seed)?;
+        Ok(self)
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) fn take_original_notes_thread_tools(
+        &mut self,
+    ) -> Option<crate::AgentdNotesThreadToolRuntime> {
+        self.notes_thread_tools.take()
+    }
+
+    /// Resolve only on the already recovered original writer. Latest requires
+    /// the installed original-thread seed/session and complete protected cut;
+    /// the existing helper still receives one exact old operation only.
+    #[cfg(target_os = "linux")]
+    pub async fn with_original_notes_previous_recovery_request(
+        self,
+        request: crate::AgentdNotesPreviousRecoveryRequest,
+    ) -> Result<Self, AgentdError> {
+        let operation_id = match &request.selector {
+            crate::AgentdNotesRecoverySelector::ExactOperation { operation_id } => {
+                operation_id.clone()
+            }
+            crate::AgentdNotesRecoverySelector::LatestRecordedOriginalNotes => {
+                self.notes_thread_tools
+                    .as_ref()
+                    .ok_or_else(|| {
+                        AgentdError::Invalid(
+                            "latest recorded recovery requires original thread mode".into(),
+                        )
+                    })?
+                    .latest_recovery_operation(&request.previous_target)
+                    .await?
+            }
+        };
+        self.with_original_notes_previous_recovery(request.resolved(operation_id))
+    }
+}

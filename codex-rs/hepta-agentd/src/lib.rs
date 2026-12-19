@@ -45,6 +45,18 @@ mod automation_effect_host;
 mod automation_effect_payload;
 mod automation_recovery;
 mod browser_servo;
+#[cfg(target_os = "linux")]
+mod calculator_bootstrap;
+#[cfg(target_os = "linux")]
+mod calculator_channel;
+#[cfg(target_os = "linux")]
+mod calculator_deadline;
+#[cfg(target_os = "linux")]
+mod calculator_observer;
+#[cfg(target_os = "linux")]
+mod calculator_recovery_process;
+#[cfg(target_os = "linux")]
+mod calculator_recovery_selection;
 mod cell_evidence_runtime;
 pub mod cell_split_owner;
 mod circuit_cell;
@@ -599,6 +611,7 @@ pub use root_bound_socket::listen_root_bound_socket;
 pub use runtime::run;
 pub use runtime_tasks::RuntimeTaskFailure;
 pub use runtime_tasks::RuntimeTasks;
+pub use state::AgentdDesktopObjectiveConfig;
 pub use state::AgentdNotesObjectiveConfig;
 pub use topology_plasticity_host::AgentdTopologyAdmissionInputV1;
 pub use topology_plasticity_host::AgentdTopologyAnchorStoreV1;
@@ -662,3 +675,148 @@ pub use root_production_inputs::AgentdRootProductionInputs;
 pub use root_production_inputs::RootGenerationPublicationConnectionV1;
 #[cfg(target_os = "linux")]
 pub use root_production_inputs::receive_root_production_inputs;
+
+#[cfg(target_os = "linux")]
+pub use calculator_channel::AgentdCalculatorChannel;
+#[cfg(target_os = "linux")]
+pub use calculator_channel::AgentdCalculatorRecoveryChannel;
+#[cfg(target_os = "linux")]
+pub use calculator_observer::AgentdCalculatorStateObserver;
+#[cfg(target_os = "linux")]
+pub use calculator_recovery_process::AgentdCalculatorPreviousRecoveryLaunch;
+#[cfg(target_os = "linux")]
+pub use calculator_recovery_selection::AgentdCalculatorPreviousRecoveryRequest;
+#[cfg(target_os = "linux")]
+pub use calculator_recovery_selection::AgentdCalculatorRecoverySelector;
+#[cfg(target_os = "linux")]
+pub use notes_bootstrap::AgentdNotesStartupRelease;
+
+#[cfg(target_os = "linux")]
+mod authority_host_config;
+#[cfg(target_os = "linux")]
+mod desktop_root_composition;
+#[cfg(target_os = "linux")]
+mod desktop_thread_catalog;
+#[cfg(target_os = "linux")]
+mod desktop_thread_execution;
+#[cfg(target_os = "linux")]
+mod desktop_thread_seed;
+#[cfg(target_os = "linux")]
+mod desktop_thread_tool;
+#[cfg(target_os = "linux")]
+mod notes_action_observer;
+#[cfg(target_os = "linux")]
+mod notes_literal_adapter;
+#[cfg(target_os = "linux")]
+mod notes_literal_control;
+#[cfg(target_os = "linux")]
+mod notes_literal_observation;
+#[cfg(target_os = "linux")]
+mod notes_literal_prepare;
+#[cfg(target_os = "linux")]
+mod notes_literal_receipts;
+#[cfg(target_os = "linux")]
+mod notes_thread_execution;
+#[cfg(target_os = "linux")]
+mod notes_thread_seed;
+#[cfg(target_os = "linux")]
+mod notes_thread_tool;
+#[cfg(target_os = "linux")]
+mod notes_ui_endpoint;
+#[cfg(target_os = "linux")]
+mod notes_ui_queue;
+#[cfg(target_os = "linux")]
+mod notes_ui_wire;
+#[cfg(target_os = "linux")]
+mod original_objective_sender;
+#[cfg(target_os = "linux")]
+mod production_root_composition;
+pub mod text_session;
+#[cfg(target_os = "linux")]
+mod text_session_host;
+#[cfg(target_os = "linux")]
+pub use desktop_root_composition::AgentdDesktopProductionAttachment;
+#[cfg(target_os = "linux")]
+pub use desktop_root_composition::attach_root_desktop_operation_host_with_startup;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_catalog::original_desktop_thread_tools;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_execution::ORIGINAL_DESKTOP_THREAD_ENVIRONMENTS_CONFIG;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_execution::ORIGINAL_DESKTOP_THREAD_EXECUTION_CONFIG;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::DesktopThreadSeedOptions;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::DesktopThreadSeedReceipt;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::seed_original_desktop_thread;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_seed::verify_original_desktop_thread_seed;
+#[cfg(target_os = "linux")]
+pub use desktop_thread_tool::AgentdDesktopThreadToolRuntime;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesLiteralAdapter;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesLiteralBindings;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesPreparedObjective;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesRetainedIntents;
+#[cfg(target_os = "linux")]
+pub use notes_literal_adapter::AgentdNotesUiRuntime;
+#[cfg(target_os = "linux")]
+pub use notes_literal_observation::AgentdNotesObservationRetention;
+#[cfg(target_os = "linux")]
+pub use notes_literal_observation::AgentdNotesSubmissionObservation;
+#[cfg(target_os = "linux")]
+pub use notes_literal_observation::AgentdNotesSubmissionState;
+#[cfg(target_os = "linux")]
+pub use notes_thread_execution::ORIGINAL_NOTES_THREAD_ENVIRONMENTS_CONFIG;
+#[cfg(target_os = "linux")]
+pub use notes_thread_execution::ORIGINAL_NOTES_THREAD_EXECUTION_CONFIG;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::NotesThreadSeedOptions;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::NotesThreadSeedReceipt;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::seed_original_notes_thread;
+#[cfg(target_os = "linux")]
+pub use notes_thread_seed::verify_original_notes_thread_seed;
+#[cfg(target_os = "linux")]
+pub use notes_thread_tool::AgentdNotesThreadToolRuntime;
+#[cfg(target_os = "linux")]
+pub use notes_thread_tool::original_notes_thread_tools;
+#[cfg(target_os = "linux")]
+pub use notes_ui_endpoint::AgentdNotesSessionLifetime;
+#[cfg(target_os = "linux")]
+pub use notes_ui_endpoint::AgentdNotesUiPeer;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::AgentdRootProductionAttachment;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_notes_operation_host;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_notes_operation_host_with_startup;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_production_operation_host;
+#[cfg(target_os = "linux")]
+pub use production_root_composition::attach_root_production_operation_host_with_startup;
+
+// Original Desktop activation and sealed previous-recovery metadata.
+#[cfg(target_os = "linux")]
+mod desktop_startup;
+#[cfg(target_os = "linux")]
+pub use desktop_startup::AgentdDesktopStartupRelease;
+#[cfg(target_os = "linux")]
+mod notes_recovery_selection;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_selection::AgentdNotesPreviousRecoveryRequest;
+#[cfg(target_os = "linux")]
+pub use notes_recovery_selection::AgentdNotesRecoverySelector;
+
+#[cfg(target_os = "linux")]
+mod notes_launch_mode;
+
+#[cfg(target_os = "linux")]
+mod desktop_launch;
+#[cfg(target_os = "linux")]
+mod desktop_previous_recovery;

@@ -2560,20 +2560,17 @@ async fn rejected_queue_messages_remain_durable_and_block_followups() -> anyhow:
     let following = staging.enqueue(thread_id, user_input("C")).await?;
     let queue = install_registered_queue(&test, installed.as_ref())?;
 
-    tokio::time::timeout(Duration::from_secs(30), async {
-        // A and the queued attempt each run the real prompt hook. Wait for A
-        // to settle first, then give the rejected head its own event budget.
+    tokio::time::timeout(Duration::from_secs(10), async {
         test.submit_text_turn("A").await?;
-        wait_for_event_with_timeout(
-            test.codex.as_ref(),
-            |event| matches!(event, EventMsg::TurnComplete(_)),
-            Duration::from_secs(20),
-        )
-        .await;
+        for _ in 0..2 {
+            wait_for_event_match(test.codex.as_ref(), |event| {
+                matches!(event, EventMsg::TurnComplete(_)).then_some(())
+            })
+            .await;
+        }
         anyhow::Ok(())
     })
-    .await
-    .context("the queued head must complete its rejection after turn A")??;
+    .await??;
 
     let prompts = responses
         .requests()
@@ -2976,16 +2973,16 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
     let queue = install_registered_queue(&test, installed.as_ref())?;
 
     tokio::time::timeout(Duration::from_secs(10), async {
-        let first_turn = test
+        // This fixture intentionally holds the finish owner at its idle gate.
+        // Submit through the same typed entry point, then observe completion
+        // separately; the normal helper also waits for that held owner.
+        let initial_submission = test
             .codex
-            .start_or_steer_turn(TurnInputRequest::new(user_input("A")))
+            .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "A".to_string(),
+                text_elements: Vec::new(),
+            }]))
             .await?;
-        let TurnInputSubmission::Started {
-            turn_id: first_turn_id,
-        } = first_turn
-        else {
-            anyhow::bail!("expected a new first turn, got {first_turn:?}");
-        };
         entered.notified().await;
 
         // Queue's callback must already have returned for the next contributor
@@ -3030,15 +3027,41 @@ async fn registered_queue_waits_for_terminal_cleanup_without_admitting_other_cal
         assert_eq!(vec![queued.clone()], queue.list(thread_id).await?);
         assert_eq!(1, responses.requests().len());
 
+        // Core publishes A's TurnComplete before entering its idle callbacks.
+        // Consume that exact completion while the gate still holds, so the
+        // next observed completion proves that the deferred B actually ran.
+        // The shared event helper also waits for the finish owner. This raw
+        // observation must return while our idle gate still holds that owner.
+        let initial_turn_id = loop {
+            let event = test.codex.next_event().await?;
+            if let EventMsg::TurnComplete(completed) = event.msg {
+                break completed.turn_id;
+            }
+        };
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: initial_turn_id.clone(),
+            }
+        );
+        let initial_finish = test
+            .codex
+            .pending_normal_turn_finish_completion(&initial_turn_id)
+            .context("the held initial idle gate must retain its finish owner")?;
         release.notify_one();
-        let queued_turn = wait_for_event_match(test.codex.as_ref(), |event| match event {
-            EventMsg::TurnComplete(event) if event.turn_id != first_turn_id => Some(event.clone()),
+        initial_finish.await;
+        let queued_turn_id = wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(completed) if completed.turn_id != initial_turn_id => {
+                assert!(completed.error.is_none(), "queued turn did not succeed");
+                Some(completed.turn_id.clone())
+            }
             _ => None,
         })
         .await;
-        assert!(queued_turn.error.is_none(), "queued turn did not succeed");
-        // TurnComplete precedes queue reconciliation during terminal cleanup.
-        if let Some(completion) = test.codex.pending_admission_fence_completion() {
+        if let Some(completion) = test
+            .codex
+            .pending_normal_turn_finish_completion(&queued_turn_id)
+        {
             completion.await;
         }
         anyhow::Ok(())
@@ -3124,13 +3147,37 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
         .await?;
     let queue = install_registered_queue(&test, installed.as_ref())?;
 
-    tokio::time::timeout(Duration::from_secs(/*secs*/ 10), async {
-        let first_turn = test
+    let mut phase = "submitting the initial turn";
+    let outcome = tokio::time::timeout(Duration::from_secs(/*secs*/ 10), async {
+        // Keep submission independent from the owner deliberately held below.
+        let initial_submission = test
             .codex
-            .start_or_steer_turn(TurnInputRequest::new(user_input("initial user A")))
+            .start_or_steer_turn(TurnInputRequest::user_input(vec![UserInput::Text {
+                text: "initial user A".to_string(),
+                text_elements: Vec::new(),
+            }]))
             .await?;
-        assert!(matches!(first_turn, TurnInputSubmission::Started { .. }));
+        phase = "waiting for the initial idle contributor";
         entered.notified().await;
+        phase = "observing the initial completion while its idle gate is held";
+        // The shared event helper also waits for the finish owner. This raw
+        // observation must return while our idle gate still holds that owner.
+        let initial_turn_id = loop {
+            let event = test.codex.next_event().await?;
+            if let EventMsg::TurnComplete(completed) = event.msg {
+                break completed.turn_id;
+            }
+        };
+        assert_eq!(
+            initial_submission,
+            TurnInputSubmission::Started {
+                turn_id: initial_turn_id.clone(),
+            }
+        );
+        let initial_finish = test
+            .codex
+            .pending_normal_turn_finish_completion(&initial_turn_id)
+            .context("the held initial idle gate must retain its finish owner")?;
         let completion = test
             .codex
             .pending_admission_fence_completion()
@@ -3155,6 +3202,9 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
             },
         )?;
         release.notify_one();
+        phase = "waiting for the initial finish owner after releasing its idle gate";
+        initial_finish.await;
+        phase = "waiting for deferred automatic admission after queued input";
 
         assert_eq!(
             automatic_rx.await??,
@@ -3162,15 +3212,33 @@ async fn queued_input_precedes_an_older_automatic_notification_at_the_same_fence
                 reason: NotSubmittedReason::NotIdle,
             }
         );
+        phase = "checking the persisted queue";
         assert!(queue.list(thread_id).await?.is_empty());
+        phase = "waiting for the second actual model request";
         server.wait_for_request_count(/*count*/ 2).await;
+        assert_eq!(server.requests().await.len(), 2);
+        release_response
+            .send(())
+            .expect("queued response remains live");
+        phase = "waiting for the queued turn completion and its finish owner";
+        let queued_turn_id = wait_for_event_match(test.codex.as_ref(), |event| match event {
+            EventMsg::TurnComplete(completed) if completed.turn_id != initial_turn_id => {
+                Some(completed.turn_id.clone())
+            }
+            _ => None,
+        })
+        .await;
+        if let Some(completion) = test
+            .codex
+            .pending_normal_turn_finish_completion(&queued_turn_id)
+        {
+            completion.await;
+        }
         anyhow::Ok(())
     })
-    .await??;
-    assert_eq!(server.requests().await.len(), 2);
-    release_response
-        .send(())
-        .expect("queued response remains live");
+    .await;
+    outcome
+        .with_context(|| format!("original ten-second queue budget expired while {phase}"))??;
     test.codex.shutdown_and_wait().await?;
     server.shutdown().await;
     Ok(())

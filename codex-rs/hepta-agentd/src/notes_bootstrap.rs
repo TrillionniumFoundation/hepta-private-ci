@@ -32,6 +32,16 @@ use crate::AgentdProductionWriterHost;
 
 const MAX_BOOTSTRAP_BYTES: usize = 1024;
 
+#[path = "notes_primary_bootstrap.rs"]
+mod primary;
+pub(crate) use primary::PrimaryNotesAuthority;
+pub(crate) use primary::primary_notes_runtime;
+pub(crate) use primary::primary_notes_runtime_before;
+#[path = "notes_startup.rs"]
+mod startup;
+pub use startup::AgentdNotesStartupRelease;
+pub(crate) use startup::activate_startup;
+
 #[derive(Deserialize)]
 #[serde(deny_unknown_fields)]
 struct NotesOffer {
@@ -123,7 +133,8 @@ impl AgentdProductionWriterHost {
         attachment: Attachment,
     ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError> {
         let deadline = Instant::now() + Duration::from_secs(2);
-        let (offer, endpoint, recovery) = receive_session(&bootstrap, deadline)?;
+        let (offer, endpoint, recovery) =
+            receive_session(&bootstrap, deadline, /*expected*/ None)?;
         let identity = offer.target.clone();
         let attached = tokio::time::timeout(remaining(deadline)?, async {
             let target = self
@@ -188,11 +199,30 @@ impl AgentdProductionOperationRuntimeConfig {
         bootstrap: UnixDatagram,
         final_use: FinalUseAuthority,
     ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError> {
+        self.with_notes_from_session_expected(
+            config,
+            recovered_host,
+            bootstrap,
+            final_use,
+            /*expected*/ None,
+        )
+        .await
+    }
+
+    pub(crate) async fn with_notes_from_session_expected(
+        self,
+        config: &AgentdConfig,
+        recovered_host: &AgentdProductionWriterHost,
+        bootstrap: UnixDatagram,
+        final_use: FinalUseAuthority,
+        expected: Option<&NotesTargetIdentity>,
+    ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError> {
         self.with_notes_from_session_channel(
             config,
             recovered_host,
             bootstrap,
             final_use,
+            expected,
             |effect, recovery| {
                 let channel = AgentdNotesChannel::from_private_channels(effect, recovery)?;
                 Ok(Arc::new(channel) as Arc<dyn NotesPrivateChannel>)
@@ -222,6 +252,7 @@ impl AgentdProductionOperationRuntimeConfig {
                 recovered_host,
                 bootstrap,
                 final_use,
+                /*expected*/ None,
                 channel_factory,
             )
             .await?;
@@ -234,6 +265,7 @@ impl AgentdProductionOperationRuntimeConfig {
         recovered_host: &AgentdProductionWriterHost,
         bootstrap: UnixDatagram,
         final_use: FinalUseAuthority,
+        expected: Option<&NotesTargetIdentity>,
         channel_factory: F,
     ) -> Result<(Self, NotesTargetIdentity, AgentdNotesDocumentObserver), AgentdError>
     where
@@ -252,7 +284,7 @@ impl AgentdProductionOperationRuntimeConfig {
         .map_err(|_| {
             io::Error::new(io::ErrorKind::TimedOut, "Notes owner validation deadline")
         })??;
-        let (offer, endpoint, recovery) = receive_session(&bootstrap, deadline)?;
+        let (offer, endpoint, recovery) = receive_session(&bootstrap, deadline, expected)?;
         let identity = offer.target.clone();
         let target =
             ProductionNotesTarget::new(identity.clone(), channel_factory(endpoint, recovery)?)
@@ -273,6 +305,7 @@ impl AgentdProductionOperationRuntimeConfig {
 fn receive_session(
     bootstrap: &UnixDatagram,
     deadline: Instant,
+    expected: Option<&NotesTargetIdentity>,
 ) -> Result<(NotesOffer, UnixStream, UnixDatagram), AgentdError> {
     require_socket(bootstrap.as_raw_fd(), libc::SOCK_DGRAM)?;
     if !bootstrap.local_addr()?.is_unnamed() || !bootstrap.peer_addr()?.is_unnamed() {
@@ -281,7 +314,19 @@ fn receive_session(
         ));
     }
     bootstrap.set_nonblocking(false)?;
-    receive_offer(bootstrap, deadline)
+    let received = receive_offer(bootstrap, deadline)?;
+    if expected.is_some_and(|expected| expected != &received.0.target) {
+        let _ = acknowledge(
+            bootstrap,
+            &received.0,
+            RegistrationStatus::Rejected,
+            deadline,
+        );
+        return Err(AgentdError::Invalid(
+            "actual Notes offer differs from Root's original reservation".into(),
+        ));
+    }
+    Ok(received)
 }
 
 fn receive_offer(
@@ -303,7 +348,7 @@ fn receive_offer(
     message.msg_iov = &mut vector;
     message.msg_iovlen = 1;
     message.msg_control = control.as_mut_ptr().cast();
-    message.msg_controllen = mem::size_of_val(&control);
+    message.msg_controllen = mem::size_of_val(&control) as _;
     // SAFETY: descriptor is live, and message points only to initialized,
     // writable bounded buffers. CLOEXEC is atomic for received descriptors.
     let length =
@@ -366,6 +411,12 @@ fn receive_offer(
 pub(crate) unsafe fn received_descriptors(message: &libc::msghdr) -> (Vec<OwnedFd>, bool) {
     let mut descriptors = Vec::new();
     let mut valid = true;
+    // libc uses size_t or socklen_t for these lengths. Normalize them before
+    // the existing checked arithmetic over the retained Rust buffer.
+    #[cfg(target_env = "gnu")]
+    let control_len = message.msg_controllen;
+    #[cfg(not(target_env = "gnu"))]
+    let control_len = message.msg_controllen as usize;
     // SAFETY: recvmsg initialized a kernel-bounded ancillary chain in the
     // aligned buffer retained by the caller throughout this traversal.
     let mut header = unsafe { libc::CMSG_FIRSTHDR(message) };
@@ -373,17 +424,18 @@ pub(crate) unsafe fn received_descriptors(message: &libc::msghdr) -> (Vec<OwnedF
         // SAFETY: CMSG iteration provides an in-bounds header, and CMSG_LEN(0)
         // gives its minimum length before payload arithmetic.
         let value = unsafe { &*header };
+        let header_len = value.cmsg_len as usize;
         let minimum = unsafe { libc::CMSG_LEN(0) } as usize;
         let offset = (header as usize).checked_sub(message.msg_control as usize);
-        if value.cmsg_len < minimum
+        if header_len < minimum
             || offset
-                .and_then(|offset| offset.checked_add(value.cmsg_len))
-                .is_none_or(|end| end > message.msg_controllen)
+                .and_then(|offset| offset.checked_add(header_len))
+                .is_none_or(|end| end > control_len)
         {
             valid = false;
             break;
         }
-        let count_bytes = value.cmsg_len - minimum;
+        let count_bytes = header_len - minimum;
         if value.cmsg_level == libc::SOL_SOCKET && value.cmsg_type == libc::SCM_RIGHTS {
             valid &= count_bytes.is_multiple_of(mem::size_of::<RawFd>());
             for index in 0..count_bytes / mem::size_of::<RawFd>() {

@@ -31,6 +31,10 @@ use crate::RuntimeComposition;
 mod notes_objective;
 pub use notes_objective::AgentdNotesObjectiveConfig;
 
+#[path = "desktop_objective_state.rs"]
+mod desktop_objective;
+pub use desktop_objective::AgentdDesktopObjectiveConfig;
+
 #[path = "notes_organ_state.rs"]
 mod notes_organ;
 
@@ -44,6 +48,7 @@ pub(crate) struct AgentdState {
     #[cfg(target_os = "linux")]
     pub(crate) notes_organ_root: std::sync::OnceLock<Arc<crate::AgentdRootAuthoritySession>>,
     pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
+    pub(crate) desktop_objective: std::sync::OnceLock<AgentdDesktopObjectiveConfig>,
     pub(crate) native_memory_factory: std::sync::OnceLock<
         Arc<crate::native_memory_factory_lifecycle::NativeMemoryFactoryLifecycle>,
     >,
@@ -82,6 +87,8 @@ pub(crate) struct AgentdState {
     cognitive: Mutex<Option<Arc<CognitiveStore>>>,
     runs: Mutex<AgentRunCoordinator>,
     app_server_drain: AppServerDrainHandle,
+    #[cfg(target_os = "linux")]
+    app_server_ready_notify: tokio::sync::Notify,
     pub(crate) prompt_pipeline: Arc<crate::AgentdPromptPipelineOwner>,
 }
 
@@ -216,6 +223,7 @@ impl AgentdState {
             #[cfg(target_os = "linux")]
             notes_organ_root: std::sync::OnceLock::new(),
             notes_objective: std::sync::OnceLock::new(),
+            desktop_objective: std::sync::OnceLock::new(),
             native_memory_factory: std::sync::OnceLock::new(),
             native_memory_cell: std::sync::OnceLock::new(),
             #[cfg(unix)]
@@ -254,6 +262,8 @@ impl AgentdState {
             cognitive: Mutex::new(None),
             runs: Mutex::new(run_coordinator),
             app_server_drain: AppServerDrainHandle::new(),
+            #[cfg(target_os = "linux")]
+            app_server_ready_notify: tokio::sync::Notify::new(),
             prompt_pipeline,
         })
     }
@@ -546,6 +556,8 @@ impl AgentdState {
         }
         if !runtime.app_server_ready {
             runtime.app_server_ready = true;
+            #[cfg(target_os = "linux")]
+            self.app_server_ready_notify.notify_waiters();
             runtime.required_ports_ready = true;
             if runtime.lifecycle == AgentLifecycle::Running
                 && runtime.critical_stores_ready
@@ -560,6 +572,27 @@ impl AgentdState {
                 .push(AgentdEventKind::AppServerReady);
         }
         Ok(())
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) async fn wait_original_app_server_ready(&self) -> Result<(), AgentdError> {
+        loop {
+            let notified = self.app_server_ready_notify.notified();
+            tokio::pin!(notified);
+            notified.as_mut().enable();
+            {
+                let runtime = self.runtime.lock().map_err(poisoned_state)?;
+                if runtime.fenced {
+                    return Err(AgentdError::GenerationFenced(
+                        "original App Server was fenced".into(),
+                    ));
+                }
+                if runtime.app_server_ready {
+                    return Ok(());
+                }
+            }
+            notified.await;
+        }
     }
 
     pub(crate) fn mark_draining(&self) -> Result<(), AgentdError> {

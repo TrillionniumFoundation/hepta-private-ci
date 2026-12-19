@@ -17,6 +17,7 @@ trait ObjectiveExecutionProfile {
 }
 
 struct FullObjectiveExecution;
+struct FiniteDesktopExecution;
 #[cfg(target_os = "linux")]
 struct FiniteNotesExecution;
 
@@ -58,6 +59,28 @@ impl ObjectiveExecutionProfile for FullObjectiveExecution {
     }
 }
 
+impl ObjectiveExecutionProfile for FiniteDesktopExecution {
+    fn require_ready(agentd: &AgentdState) -> Result<(), AgentdError> {
+        // Desktop retains its actual Core/App Server lifetime; Notes Organ
+        // readiness alone never admits this two-application profile.
+        authbus_ingress::require_ready(agentd)
+    }
+
+    async fn execute<'a>(
+        agentd: &'a AgentdState,
+        record: &'a RunStartRecordV1,
+    ) -> Result<&'static str, AgentdError> {
+        match record.disposition {
+            RunStartObjectiveDispositionV1::Compiled => {
+                agentd.start_current_run_start_record(record)?;
+                agentd.execute_desktop_objective(record).await?;
+                Ok("compiled")
+            }
+            RunStartObjectiveDispositionV1::ExplicitAbstain => Ok("explicit_abstain"),
+        }
+    }
+}
+
 #[cfg(target_os = "linux")]
 impl ObjectiveExecutionProfile for FiniteNotesExecution {
     fn require_ready(agentd: &AgentdState) -> Result<(), AgentdError> {
@@ -86,6 +109,12 @@ impl ObjectiveRuntimeHost {
         request: AuthBusObjectiveIngress,
         current_generation: u64,
     ) -> Result<ObjectiveStartResult, AgentdError> {
+        if agentd.desktop_objective.get().is_some() {
+            self.require_desktop_owner(agentd)?;
+            return self
+                .submit_for::<FiniteDesktopExecution>(agentd, request, current_generation)
+                .await;
+        }
         self.submit_for::<FullObjectiveExecution>(agentd, request, current_generation)
             .await
     }
@@ -102,6 +131,28 @@ impl ObjectiveRuntimeHost {
             .await
     }
 
+    pub(super) fn require_desktop_owner(&self, agentd: &AgentdState) -> Result<(), AgentdError> {
+        let desktop = agentd
+            .desktop_objective
+            .get()
+            .ok_or_else(|| invalid("finite Desktop execution requires its registered profile"))?;
+        let host = agentd.production_operations.get().ok_or_else(|| {
+            invalid("finite Desktop execution requires its original dedicated owner")
+        })?;
+        desktop.validate_host(host)?;
+        if desktop.profile_digest != self.profile_digest
+            || agentd.notes_objective.get().is_some()
+            || agentd.intuition_policy.get().is_some()
+            || agentd.intelligence_product.get().is_some()
+            || agentd.intelligence_invocation.get().is_some()
+        {
+            return Err(invalid(
+                "finite Desktop execution requires its original dedicated owner",
+            ));
+        }
+        Ok(())
+    }
+
     #[cfg(target_os = "linux")]
     pub(super) fn require_notes_owner(&self, agentd: &AgentdState) -> Result<(), AgentdError> {
         let notes = agentd
@@ -113,6 +164,7 @@ impl ObjectiveRuntimeHost {
         })?;
         notes.validate_host(host)?;
         if notes.profile_digest != self.profile_digest
+            || agentd.desktop_objective.get().is_some()
             || agentd.intuition_policy.get().is_some()
             || agentd.intelligence_product.get().is_some()
             || agentd.intelligence_invocation.get().is_some()
@@ -162,6 +214,14 @@ impl ObjectiveRuntimeHost {
                 self.profile_digest,
                 &request.body.run_id,
                 source.structured_intent.provenance.source_digest,
+            )
+            .await?;
+        agentd
+            .validate_desktop_source(
+                self.profile_digest,
+                &request.body.run_id,
+                source.structured_intent.provenance.source_digest,
+                &request.body.source_envelope_json,
             )
             .await?;
         let now_unix_micros = now_ms

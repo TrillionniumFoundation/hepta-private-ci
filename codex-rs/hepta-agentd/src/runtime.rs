@@ -42,7 +42,24 @@ pub async fn run(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
+    let sockets = config.take_socket_inputs();
     let production_operations = config.take_production_operations();
+    #[cfg(target_os = "linux")]
+    let notes_ui = config.take_original_notes_ui();
+    #[cfg(target_os = "linux")]
+    let notes_thread_tools = config.take_original_notes_thread_tools();
+    #[cfg(target_os = "linux")]
+    let desktop_thread_tools = config.take_original_desktop_thread_tools();
+    #[cfg(target_os = "linux")]
+    let app_server_model_tools = if desktop_thread_tools.is_some() {
+        crate::app_runtime::AppServerModelToolProfile::OriginalDesktop
+    } else if notes_thread_tools.is_some() {
+        crate::app_runtime::AppServerModelToolProfile::OriginalNotes
+    } else {
+        crate::app_runtime::AppServerModelToolProfile::Standard
+    };
+    #[cfg(not(target_os = "linux"))]
+    let app_server_model_tools = crate::app_runtime::AppServerModelToolProfile::Standard;
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
     let cell_evidence_runtime = config.take_cell_evidence_runtime();
@@ -75,6 +92,7 @@ pub async fn run(
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
     let notes_objective = config.notes_objective();
+    let desktop_objective = config.desktop_objective();
     let native_memory_cell = config.native_memory_cell();
     let native_memory_registration = config.native_memory_registration();
     if native_memory_registration.is_some()
@@ -116,7 +134,12 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
-    if notes_objective.is_some()
+    if notes_objective.is_some() && desktop_objective.is_some() {
+        return Err(AgentdError::Invalid(
+            "multiple finite Objective profiles selected".into(),
+        ));
+    }
+    if (notes_objective.is_some() || desktop_objective.is_some())
         && (production_writer_host.is_none()
             || objective_profile_file.is_none()
             || intuition_policy_host.is_some()
@@ -124,7 +147,7 @@ pub async fn run(
             || intelligence_invocation.is_some())
     {
         return Err(AgentdError::Invalid(
-            "Notes Objective requires its original writer/profile without another canonical executor".into(),
+            "finite Objective requires its original writer/profile without another canonical executor".into(),
         ));
     }
     let (identity, registry, writer_lock) = config.into_parts();
@@ -146,6 +169,12 @@ pub async fn run(
             .notes_objective
             .set(notes)
             .map_err(|_| AgentdError::Invalid("Notes Objective already attached".into()))?;
+    }
+    if let Some(desktop) = desktop_objective {
+        state
+            .desktop_objective
+            .set(desktop)
+            .map_err(|_| AgentdError::Invalid("Desktop Objective already attached".into()))?;
     }
     if let Some(cell) = native_memory_cell.as_ref() {
         state
@@ -301,16 +330,26 @@ pub async fn run(
             if let Some(notes) = state.notes_objective.get() {
                 notes.validate_host(&host)?;
             }
+            if let Some(desktop) = state.desktop_objective.get() {
+                desktop.validate_host(&host)?;
+            }
             state.attach_production_operations(Arc::clone(&host))?;
             production_writer_host = Some(Arc::clone(&host));
             Some((host, interval))
         }
-        None if state.notes_objective.get().is_some() => {
+        None if state.notes_objective.get().is_some()
+            || state.desktop_objective.get().is_some() =>
+        {
             let host = production_writer_host.as_ref().ok_or_else(|| {
-                AgentdError::Protocol("Notes requires its precomposed original owner".into())
+                AgentdError::Protocol(
+                    "finite Objective requires its precomposed original owner".into(),
+                )
             })?;
             if let Some(notes) = state.notes_objective.get() {
                 notes.validate_host(host)?;
+            }
+            if let Some(desktop) = state.desktop_objective.get() {
+                desktop.validate_host(host)?;
             }
             state.attach_production_operations(Arc::clone(host))?;
             Some((Arc::clone(host), GENERATION_POLL_INTERVAL))
@@ -367,12 +406,30 @@ pub async fn run(
                 AgentdError::Protocol("native Memory factory already attached".to_string())
             })?;
     }
-    let control = AgentdControlServer::bind(
-        identity.control_socket.clone(),
-        Arc::clone(&state),
-        cancellation.clone(),
-    )
-    .await?;
+    let (control, app_server_socket) = match sockets {
+        crate::config::AgentdSocketInputs::Bind => (
+            AgentdControlServer::bind(
+                identity.control_socket.clone(),
+                Arc::clone(&state),
+                cancellation.clone(),
+            )
+            .await?,
+            crate::app_runtime::AppServerSocket::Bind,
+        ),
+        #[cfg(target_os = "linux")]
+        crate::config::AgentdSocketInputs::RootBound {
+            control,
+            app_server,
+        } => (
+            AgentdControlServer::from_root_bound(
+                control,
+                identity.control_socket.clone(),
+                Arc::clone(&state),
+                cancellation.clone(),
+            )?,
+            crate::app_runtime::AppServerSocket::RootBound(app_server),
+        ),
+    };
     // The single task host owns cancellation and joining on every exit path.
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
@@ -396,6 +453,24 @@ pub async fn run(
             )?;
         }
         tasks.spawn_required("control-server", control.run())?;
+        #[cfg(target_os = "linux")]
+        if let Some(ui) = notes_ui {
+            tasks.spawn_required("notes-literal-ui", ui.run(cancellation.clone()))?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(tools) = notes_thread_tools {
+            tasks.spawn_required(
+                "notes-original-thread-tools",
+                tools.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(tools) = desktop_thread_tools {
+            tasks.spawn_required(
+                "desktop-original-thread-tools",
+                tools.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         let app_identity = identity.clone();
         let app_state = Arc::clone(&state);
         let app_drain = state.app_server_drain_handle();
@@ -407,6 +482,8 @@ pub async fn run(
                 cognitive_runtime,
                 app_state,
                 production_writer_host,
+                app_server_socket,
+                app_server_model_tools,
             )
             .await
             .map_err(AgentdError::from)?;

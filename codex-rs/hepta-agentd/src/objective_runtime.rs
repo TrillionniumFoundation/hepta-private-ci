@@ -151,6 +151,12 @@ impl ObjectiveRuntimeHost {
         if !agentd.automation_admission_ready()? {
             return Ok(());
         }
+        let desktop = agentd.desktop_objective.get().is_some();
+        if desktop {
+            // The finite joint profile is selected by the original host
+            // composition, never by an ObjectiveStart payload.
+            self.require_desktop_owner(agentd)?;
+        }
         let trust = authbus_ingress::attached(agentd)?.trust(agentd)?;
         let state = self.state.lock().map_err(|_| {
             AgentdError::Protocol("objective runtime mutex is poisoned".to_string())
@@ -167,17 +173,19 @@ impl ObjectiveRuntimeHost {
             if authentication_is_current(record, &trust, agentd.identity(), now_ms)? {
                 // A missing composition must not bypass Production through
                 // startup replay. Admission and recovery use the same profile.
-                agentd.require_intuition_host_configuration()?;
-                if agentd.canonical_intelligence_enabled()
-                    || agentd.intuition_policy.get().is_some()
-                    || agentd.intelligence_product.get().is_some()
-                    || agentd.intelligence_invocation.get().is_some()
-                {
-                    // A RunStart publication predates the seven-owner handoff.
-                    // Until that exact handoff is durably recovered, startup
-                    // must wait for the authenticated ObjectiveStart retry
-                    // rather than silently entering the compatibility path.
-                    continue;
+                if !desktop {
+                    agentd.require_intuition_host_configuration()?;
+                    if agentd.canonical_intelligence_enabled()
+                        || agentd.intuition_policy.get().is_some()
+                        || agentd.intelligence_product.get().is_some()
+                        || agentd.intelligence_invocation.get().is_some()
+                    {
+                        // A RunStart publication predates the seven-owner handoff.
+                        // Until that exact handoff is durably recovered, startup
+                        // must wait for the authenticated ObjectiveStart retry
+                        // rather than silently entering the compatibility path.
+                        continue;
+                    }
                 }
                 agentd.start_current_run_start(&state.journal, &record.snapshot.run_id)?;
             }
@@ -223,8 +231,11 @@ impl ObjectiveRuntimeHost {
     }
 
     pub(crate) async fn reconcile_notes(&self, agentd: &AgentdState) -> Result<(), AgentdError> {
-        if agentd.notes_objective.get().is_none() {
+        if agentd.notes_objective.get().is_none() && agentd.desktop_objective.get().is_none() {
             return Ok(());
+        }
+        if agentd.desktop_objective.get().is_some() {
+            self.require_desktop_owner(agentd)?;
         }
         let records = {
             let mut state = self
@@ -242,6 +253,7 @@ impl ObjectiveRuntimeHost {
         };
         for record in records {
             agentd.execute_notes_objective(&record).await?;
+            agentd.execute_desktop_objective(&record).await?;
         }
         Ok(())
     }

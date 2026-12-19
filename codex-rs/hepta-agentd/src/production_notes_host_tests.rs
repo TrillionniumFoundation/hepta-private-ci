@@ -410,3 +410,6 @@ mod gui_tests;
 
 #[path = "notes_objective_tests.rs"]
 mod objective_tests;
+
+#[path = "desktop_prepare_deadline_tests.rs"]
+mod desktop_prepare_deadline_tests;
