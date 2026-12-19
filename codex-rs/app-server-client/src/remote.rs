@@ -734,16 +734,26 @@ impl RemoteAppServerClient {
                                         }
                                     }
                                     Ok(JSONRPCMessage::Notification(notification)) => {
-                                        if let Some(event) =
-                                            app_server_event_from_notification(notification)
-                                            && let Err(err) = deliver_event(
-                                                &event_tx,
-                                                event,
-                                            )
-                                            {
-                                                warn!(%err, "failed to deliver remote app-server event");
+                                        match app_server_event_from_notification(notification) {
+                                            Ok(Some(event)) => {
+                                                if let Err(err) = deliver_event(&event_tx, event) {
+                                                    warn!(%err, "failed to deliver remote app-server event");
+                                                    break;
+                                                }
+                                            }
+                                            Ok(None) => {}
+                                            Err(err) => {
+                                                let message = err.to_string();
+                                                let _ = deliver_event(
+                                                    &event_tx,
+                                                    AppServerEvent::Disconnected {
+                                                        message: message.clone(),
+                                                    },
+                                                );
+                                                worker_exit_error = Some((err.kind(), message));
                                                 break;
                                             }
+                                        }
                                     }
                                     Ok(JSONRPCMessage::Request(request)) => {
                                         let request_id = request.id.clone();
@@ -1329,7 +1339,7 @@ where
                             )));
                         }
                         JSONRPCMessage::Notification(notification) => {
-                            if let Some(event) = app_server_event_from_notification(notification) {
+                            if let Some(event) = app_server_event_from_notification(notification)? {
                                 pending_events.push(event);
                             }
                         }
@@ -1415,10 +1425,28 @@ where
     Ok((pending_events, server_version, codex_home))
 }
 
-fn app_server_event_from_notification(notification: JSONRPCNotification) -> Option<AppServerEvent> {
+fn app_server_event_from_notification(
+    notification: JSONRPCNotification,
+) -> IoResult<Option<AppServerEvent>> {
+    let lifecycle_method = match notification.method.as_str() {
+        "turn/started" => Some("turn/started"),
+        "item/started" => Some("item/started"),
+        "item/completed" => Some("item/completed"),
+        "turn/completed" => Some("turn/completed"),
+        _ => None,
+    };
     match ServerNotification::try_from(notification) {
-        Ok(notification) => Some(AppServerEvent::ServerNotification(Box::new(notification))),
-        Err(_) => None,
+        Ok(notification) => Ok(Some(AppServerEvent::ServerNotification(Box::new(
+            notification,
+        )))),
+        Err(_) => match lifecycle_method {
+            Some(method) => Err(IoError::new(
+                ErrorKind::InvalidData,
+                format!("malformed critical App Server lifecycle notification: {method}"),
+            )),
+            // Other notification types may be introduced by newer servers.
+            None => Ok(None),
+        },
     }
 }
 
@@ -1506,6 +1534,27 @@ fn websocket_close_error_is_already_closed(err: &TungsteniteError) -> bool {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn malformed_lifecycle_notification_reports_only_the_method() {
+        for method in [
+            "turn/started",
+            "item/started",
+            "item/completed",
+            "turn/completed",
+        ] {
+            let error = app_server_event_from_notification(JSONRPCNotification {
+                method: method.to_string(),
+                params: Some(serde_json::json!({"fixture": "not-an-event"})),
+            })
+            .expect_err("lifecycle notification must satisfy its protocol schema");
+            assert_eq!(error.kind(), ErrorKind::InvalidData);
+            assert_eq!(
+                error.to_string(),
+                format!("malformed critical App Server lifecycle notification: {method}")
+            );
+        }
+    }
 
     #[tokio::test]
     async fn shutdown_tolerates_worker_exit_after_command_is_queued() {
