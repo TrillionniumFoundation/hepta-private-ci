@@ -22,6 +22,9 @@ frozen-credit-preview = []
 # product mutation profile. It never substitutes for production authority.
 qualification-cognitive-write = ["production-cognitive-write"]
 qualification-legacy-learning-write = ["codex-hepta-learning-ledger/qualification-legacy-write"]
+# Opt-in source bridge: independent NDU/Selector preflight before the pinned
+# four-owner CellSplit coordinator. No default serving or release authority.
+cell-split-operator-bridge = ["dep:codex-hepta-operator-acceptance"]
 
 [[bin]]
 name = "codex-hepta-agentd"
@@ -121,6 +124,7 @@ tokio-util = { workspace = true }
 tracing = { workspace = true }
 
 [target.'cfg(unix)'.dependencies]
+codex-hepta-operator-acceptance = { path = "../hepta-operator-acceptance", optional = true }
 libc = { workspace = true }
 rustix = { workspace = true, features = ["fs", "process"] }
 

@@ -244,6 +244,16 @@ jobs:
           set -euo pipefail
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/final-use.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-contracts --test final_use_linearization
           python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/browser.json" --minimum-tests 1 -- cargo test --locked --manifest-path codex-rs/Cargo.toml -p codex-hepta-agentd browser_servo
+      - name: Fail-closed CellSplit physical CNS Control transaction regression
+        if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.native == 'true'
+        run: |
+          set -euo pipefail
+          cargo fmt --manifest-path codex-rs/Cargo.toml -p codex-hepta-runtime -- --check
+          # Verify production cfg independently of the test-only CNS library.
+          # Compile-only evidence never authorizes a physical split.
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cns-prod-feature-compile.json" --minimum-tests 0 -- cargo check --locked --all-targets --manifest-path codex-rs/Cargo.toml -p codex-hepta-runtime --features cell-split-cns-port
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cns-runtime-default.json" --minimum-tests 39 -- just test --locked -p codex-hepta-runtime --retries 0 --test-threads 1 --status-level pass --success-output immediate
+          python3 scripts/hepta_ci_exec.py --output "$RUNNER_TEMP/hepta-command-records/cns-atomic-control-gate.json" --minimum-tests 65 -- just test --locked -p codex-hepta-runtime --features cell-split-cns-port --retries 0 --test-threads 1 --status-level pass --success-output immediate
       - name: Selected-artifact adoption and explicit rollback
         if: steps.execution.outputs.run_native == 'true' && steps.scope.outputs.learning == 'true'
         run: |

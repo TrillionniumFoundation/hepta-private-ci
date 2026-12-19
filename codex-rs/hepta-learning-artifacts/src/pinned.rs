@@ -75,6 +75,9 @@ pub enum PinnedCandidateLoadError {
     Ineligible,
     /// An earlier failed refresh requires a newly admitted consumer.
     Unavailable,
+    /// The signed CURRENT or its trusted signer expired, was revoked, or the
+    /// consuming clock moved behind the time at which it was verified.
+    CurrentValidity,
     /// Snapshot, lineage, eligibility, file, or payload validation failed.
     Storage(ArtifactStorageError),
 }
@@ -86,6 +89,7 @@ impl fmt::Display for PinnedCandidateLoadError {
             Self::FrontierMismatch => formatter.write_str("candidate registry frontier mismatch"),
             Self::Ineligible => formatter.write_str("candidate lineage is not eligible"),
             Self::Unavailable => formatter.write_str("candidate refresh failed; reload required"),
+            Self::CurrentValidity => formatter.write_str("authenticated CURRENT validity ended"),
             Self::Storage(error) => write!(formatter, "pinned candidate storage error: {error}"),
         }
     }
@@ -94,9 +98,11 @@ impl fmt::Display for PinnedCandidateLoadError {
 impl Error for PinnedCandidateLoadError {
     fn source(&self) -> Option<&(dyn Error + 'static)> {
         match self {
-            Self::PinMismatch | Self::FrontierMismatch | Self::Ineligible | Self::Unavailable => {
-                None
-            }
+            Self::PinMismatch
+            | Self::FrontierMismatch
+            | Self::Ineligible
+            | Self::Unavailable
+            | Self::CurrentValidity => None,
             Self::Storage(error) => Some(error),
         }
     }
@@ -353,6 +359,26 @@ impl RevalidatingCandidate {
     #[must_use]
     pub const fn spec(&self) -> &PinnedCandidateSpec {
         self.candidate.spec()
+    }
+
+    /// Revalidate the original signed CURRENT window at the host's trusted
+    /// clock before using the existing trust, provenance and lineage checks.
+    /// A failed time check closes this consumer just like any failed refresh.
+    /// This is the strict time-aware entry; the existing ABI remains available.
+    pub fn with_current_at<T>(
+        &mut self,
+        current: VerifiedCurrentRegistryViewV1,
+        now: u64,
+        consume: impl FnOnce(&[u8]) -> T,
+    ) -> Result<T, PinnedCandidateLoadError> {
+        if self.unavailable {
+            return Err(PinnedCandidateLoadError::Unavailable);
+        }
+        if current.revalidate_at(now).is_err() {
+            self.unavailable = true;
+            return Err(PinnedCandidateLoadError::CurrentValidity);
+        }
+        self.with_current(current, consume)
     }
 
     /// Invoke a bounded, read-only consumer only after checking an authenticated

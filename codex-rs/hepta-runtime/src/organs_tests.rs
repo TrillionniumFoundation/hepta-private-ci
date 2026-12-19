@@ -1,4 +1,5 @@
 use super::*;
+use pretty_assertions::assert_eq;
 use std::sync::atomic::AtomicUsize;
 use std::sync::atomic::Ordering;
 
@@ -770,5 +771,379 @@ fn authenticated_canary_forces_live_fault_then_rolls_forward_to_reconciled_prede
     assert!(!authenticated.observer_authentication_digest.is_zero());
     assert_eq!(controller.finish()?.state, StructuralCanaryStateV1::Aborted);
 
+    Ok(())
+}
+
+/// Even a valid first-party governed successor, signed route and Final-use
+/// fixture MUST NOT mutate the real runtime without an original shared
+/// Control/Neuron durable Begin/Commit owner. No imitation route is used.
+#[cfg(all(unix, feature = "cell-split-cns-port"))]
+#[test]
+fn cell_split_cns_runtime_port_denies_real_governed_runtime_without_control() -> Result<()> {
+    use std::fs;
+    use std::io::Write as _;
+    use std::os::unix::fs::OpenOptionsExt as _;
+    use std::os::unix::fs::PermissionsExt as _;
+    use std::path::PathBuf;
+
+    use codex_hepta_contracts::SignedFinalUseGrant;
+    use codex_hepta_operator_acceptance::CellSplitCnsLiveRouteV1;
+    use codex_hepta_operator_acceptance::CellSplitCnsRouteBindingV1;
+    use codex_hepta_operator_acceptance::CellSplitCnsRuntimeAttestationV1;
+    use codex_hepta_operator_acceptance::CellSplitCnsRuntimeCommitV1;
+    use codex_hepta_operator_acceptance::CellSplitCnsRuntimePortV1;
+    use codex_hepta_operator_acceptance::CellSplitExecutionIntentV1;
+    use codex_hepta_operator_acceptance::CellSplitExecutionPlanV1;
+    use codex_hepta_operator_acceptance::CellSplitExecutionStepV1;
+    use ed25519_dalek::Signer as _;
+    use ed25519_dalek::SigningKey;
+    use sha2::Digest as _;
+    use sha2::Sha256;
+
+    use crate::CellSplitCnsKernelRuntimePortV1;
+    use crate::CellSplitCnsKernelWitnessV1;
+    use crate::cell_split_cns_live_route_signing_bytes_v1;
+
+    struct DurableTestCnsWitness {
+        signer: SigningKey,
+        original_path: PathBuf,
+        _authority_dir: tempfile::TempDir,
+        successor: Option<(SignedFinalUseGrant, RuntimeTopologyApplyRequestV1)>,
+        admission_take_calls: Arc<AtomicUsize>,
+    }
+
+    impl CellSplitCnsKernelWitnessV1 for DurableTestCnsWitness {
+        type Error = String;
+
+        fn verify_preconditions(
+            &mut self,
+            plan: &CellSplitExecutionPlanV1,
+            intent: &CellSplitExecutionIntentV1,
+        ) -> std::result::Result<(), String> {
+            if plan.scope_digest != "11".repeat(/*n*/ 32)
+                || intent.previous_receipt_digest != "77".repeat(/*n*/ 32)
+            {
+                return Err("missing signed migration predecessor".into());
+            }
+            Ok(())
+        }
+
+        fn signed_current_route(
+            &mut self,
+            runtime: &RuntimeTopologySnapshotV1,
+            nonce: &str,
+        ) -> std::result::Result<CellSplitCnsLiveRouteV1, String> {
+            let artifact = if runtime.generation().get() == 2 {
+                "33".repeat(/*n*/ 32)
+            } else {
+                "22".repeat(/*n*/ 32)
+            };
+            let mut observed = CellSplitCnsLiveRouteV1 {
+                cns_id: runtime.cns_id().to_string(),
+                scope_digest: "11".repeat(/*n*/ 32),
+                generation: runtime.generation().get(),
+                artifact_digest: artifact,
+                route_digest: runtime.hierarchy_digest().to_string(),
+                route_fence_digest: "55".repeat(/*n*/ 32),
+                authority_epoch: 7,
+                old_writer_fenced: true,
+                unknown_effect_count: 0,
+                challenge_nonce: nonce.to_owned(),
+                live_runtime_proof_bytes: Vec::new(),
+            };
+            observed.live_runtime_proof_bytes = self
+                .signer
+                .sign(&cell_split_cns_live_route_signing_bytes_v1(&observed)?)
+                .to_bytes()
+                .to_vec();
+            Ok(observed)
+        }
+
+        fn take_admitted_successor(
+            &mut self,
+            _plan: &CellSplitExecutionPlanV1,
+            _binding: &CellSplitCnsRouteBindingV1,
+            _intent: &CellSplitExecutionIntentV1,
+        ) -> std::result::Result<(SignedFinalUseGrant, RuntimeTopologyApplyRequestV1), String>
+        {
+            self.admission_take_calls
+                .fetch_add(/*val*/ 1, Ordering::SeqCst);
+            self.successor
+                .take()
+                .ok_or_else(|| "signed successor consumed".into())
+        }
+
+        fn persist_actual_runtime_receipt(
+            &mut self,
+            plan: &CellSplitExecutionPlanV1,
+            binding: &CellSplitCnsRouteBindingV1,
+            intent: &CellSplitExecutionIntentV1,
+            actual: &RuntimeTopologyApplyReceiptV1,
+        ) -> std::result::Result<(), String> {
+            if actual.predecessor_generation.get() != plan.parent_generation
+                || actual.successor_generation.get() != plan.child_generation
+                || actual.predecessor_hierarchy_digest.to_string()
+                    != binding.predecessor_route_digest
+                || actual.successor_hierarchy_digest.to_string() != binding.successor_route_digest
+            {
+                return Err("runtime receipt drift".into());
+            }
+            let mut record = CellSplitCnsRuntimeCommitV1 {
+                idempotency_key: intent.idempotency_key.clone(),
+                cns_id: binding.cns_id.clone(),
+                predecessor_route_digest: binding.predecessor_route_digest.clone(),
+                successor_route_digest: binding.successor_route_digest.clone(),
+                predecessor_generation: plan.parent_generation,
+                successor_generation: plan.child_generation,
+                authority_epoch: binding.authority_epoch,
+                committed_sequence: 9,
+                original_runtime_receipt_bytes: Vec::new(),
+                original_runtime_signature_bytes: Vec::new(),
+            };
+            record.original_runtime_receipt_bytes =
+                CellSplitCnsRuntimeAttestationV1::for_commit(plan, &record)
+                    .canonical_bytes()
+                    .map_err(str::to_string)?;
+            record.original_runtime_signature_bytes = self
+                .signer
+                .sign(&record.original_runtime_receipt_bytes)
+                .to_bytes()
+                .to_vec();
+            let bytes = serde_json::to_vec(&record).map_err(|e| e.to_string())?;
+            let mut file = fs::OpenOptions::new()
+                .write(true)
+                .create_new(true)
+                .mode(0o600)
+                .open(&self.original_path)
+                .map_err(|e| e.to_string())?;
+            file.write_all(&bytes)
+                .and_then(|_| file.sync_all())
+                .map_err(|e| e.to_string())?;
+            fs::File::open(self.original_path.parent().ok_or("parent missing")?)
+                .and_then(|dir| dir.sync_all())
+                .map_err(|e| e.to_string())
+        }
+
+        fn read_original_commit(
+            &mut self,
+            _key: &str,
+        ) -> std::result::Result<Option<CellSplitCnsRuntimeCommitV1>, String> {
+            match fs::read(&self.original_path) {
+                Ok(bytes) => serde_json::from_slice(&bytes)
+                    .map(Some)
+                    .map_err(|e| e.to_string()),
+                Err(e) if e.kind() == std::io::ErrorKind::NotFound => Ok(None),
+                Err(e) => Err(e.to_string()),
+            }
+        }
+
+        fn current_durable_sequence(&mut self, _cns_id: &str) -> std::result::Result<u64, String> {
+            Ok(if self.original_path.exists() { 9 } else { 1 })
+        }
+    }
+
+    let calls = Arc::new(AtomicUsize::new(/*v*/ 0));
+    let root =
+        HeptaStateRoot::parse(std::env::temp_dir().join("hepta-cell-split-real-kernel-e2e"))?;
+    let state: Arc<dyn RuntimeStateAdapter> = Arc::new(ObservedAdapter(Arc::clone(&calls)));
+    let runtime = crate::HeptaRuntime::from_adapter(root.clone(), Arc::clone(&state));
+    let before = runtime.topology_snapshot()?;
+    let successor_host = build_host_generation(
+        root.clone(),
+        Arc::clone(&state),
+        before.generation().next()?,
+    )?;
+    let successor = RuntimeTopologySuccessorV1::new(successor_host.host, successor_host.route)
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    let expected = successor.snapshot();
+    let (governed, candidate_id) =
+        governed_topology_for_runtime("cell-split-port", &before, &expected);
+    let (migration, migration_calls, rollback_calls) =
+        runtime_topology_migration_for(&governed, &candidate_id);
+    let request = RuntimeTopologyApplyRequestV1 {
+        governed,
+        candidate_id,
+        accepted_subject_id: StableId::new("operator:split-cns-port")?,
+        migration,
+        successor,
+    };
+    let runtime_final_use = runtime_topology_final_use_binding_v1(&before, &request)
+        .map_err(|e| anyhow::anyhow!("{e}"))?;
+    let (authority_dir, authority, signed_grant) = final_use_authority_and_grant(
+        runtime_final_use,
+        "grant:runtime-cell-split-port",
+        deterministic_test_nonce(b"cell-split-cns-port-final-use"),
+    );
+    let plan = CellSplitExecutionPlanV1 {
+        split_id: "split.cns.real-runtime".into(),
+        scope_digest: "11".repeat(/*n*/ 32),
+        parent_generation: before.generation().get(),
+        child_generation: expected.generation().get(),
+        parent_artifact_digest: "22".repeat(/*n*/ 32),
+        child_artifact_digest: "33".repeat(/*n*/ 32),
+        ndu_snapshot_digest: "44".repeat(/*n*/ 32),
+        route_fence_digest: "55".repeat(/*n*/ 32),
+        owner_ids: [
+            "cas-owner".into(),
+            "migration-owner".into(),
+            "cns-owner".into(),
+            "supervisor-owner".into(),
+        ],
+    };
+    let binding = CellSplitCnsRouteBindingV1 {
+        cns_id: before.cns_id().to_string(),
+        predecessor_route_digest: before.hierarchy_digest().to_string(),
+        successor_route_digest: expected.hierarchy_digest().to_string(),
+        authority_epoch: 7,
+    };
+    let previous_receipt_digest = "77".repeat(/*n*/ 32);
+    let plan_digest = plan.digest().map_err(|e| anyhow::anyhow!("{e}"))?;
+    let idempotency_key = format!(
+        "{:x}",
+        Sha256::digest(
+            format!(
+                "hepta.learning.cell-split.execution-owner.v1\0{}\0{}\0{}",
+                plan_digest,
+                CellSplitExecutionStepV1::CnsRouteCutover.index(),
+                previous_receipt_digest,
+            )
+            .as_bytes()
+        ),
+    );
+    let intent = CellSplitExecutionIntentV1 {
+        schema: "hepta.learning.cell-split.execution-owner.v1".into(),
+        plan_digest,
+        step: CellSplitExecutionStepV1::CnsRouteCutover,
+        owner_id: "cns-owner".into(),
+        idempotency_key,
+        previous_receipt_digest,
+    };
+    let witness_directory = tempfile::tempdir()?;
+    let admission_take_calls = Arc::new(AtomicUsize::new(/*v*/ 0));
+    let runtime_signer = SigningKey::from_bytes(&[0x6b; 32]);
+    let original_path = witness_directory.path().join("original-cns-runtime.json");
+    let pinned_authority = Arc::new(authority);
+    let witness = DurableTestCnsWitness {
+        signer: runtime_signer.clone(),
+        original_path: original_path.clone(),
+        _authority_dir: authority_dir,
+        successor: Some((signed_grant, request)),
+        admission_take_calls: Arc::clone(&admission_take_calls),
+    };
+    let mut port = CellSplitCnsKernelRuntimePortV1::new(
+        runtime.clone(),
+        Arc::clone(&pinned_authority),
+        plan.clone(),
+        binding.clone(),
+        intent.clone(),
+        runtime_signer.verifying_key(),
+        witness,
+    )
+    .map_err(|e| anyhow::anyhow!("{e}"))?;
+    // This is a REAL serving Runtime host and a valid signed predecessor,
+    // signed one-use grant, and admitted successor candidate, but NONE is a
+    // substitute for original Control's durable same-owner B/C transaction.
+    port.verify_preconditions(&plan, &intent)
+        .map_err(anyhow::Error::msg)?;
+    let live = port
+        .inspect_live(&binding.cns_id, &plan.scope_digest, &"aa".repeat(/*n*/ 32))
+        .map_err(anyhow::Error::msg)?;
+    port.verify_live(&live).map_err(anyhow::Error::msg)?;
+    assert_eq!(live.generation, plan.parent_generation);
+    let denied = port
+        .publish_once(&plan, &binding, &intent)
+        .expect_err("missing durable Control Begin/Commit must deny real CNS mutation");
+    assert_eq!(
+        denied,
+        "CNS mutation denied: no shared durable Control/Neuron cutover transaction"
+    );
+    assert!(
+        denied.contains("no shared durable Control/Neuron cutover transaction"),
+        "denial must be the first original Control safety fence"
+    );
+    assert_eq!(runtime.topology_snapshot()?, before);
+    assert_eq!(migration_calls.load(Ordering::SeqCst), 0);
+    assert_eq!(rollback_calls.load(Ordering::SeqCst), 0);
+    assert!(!original_path.exists(), "no fabricated CNS commit");
+    assert_eq!(
+        admission_take_calls.load(Ordering::SeqCst),
+        0,
+        "missing Control must deny before consuming signed Final-use"
+    );
+    assert!(
+        port.read_original_commit(&intent.idempotency_key)
+            .map_err(anyhow::Error::msg)?
+            .is_none(),
+        "denied cutover cannot mint an original signed runtime receipt"
+    );
+    assert_eq!(
+        port.committed_sequence(&binding.cns_id)
+            .map_err(anyhow::Error::msg)?,
+        1,
+        "no durable successor sequence is permitted"
+    );
+
+    // Signed read-only predecessor observations remain available, but are
+    // never a substitute for an original Control-owned physical handoff.
+    let live = port
+        .inspect_live(&binding.cns_id, &plan.scope_digest, &"aa".repeat(/*n*/ 32))
+        .map_err(|error| anyhow::anyhow!("{error}"))?;
+    port.verify_live(&live)
+        .map_err(|error| anyhow::anyhow!("{error}"))?;
+    assert_eq!(live.generation, plan.parent_generation);
+    assert!(
+        !original_path.exists(),
+        "denied cutover has no durable effect"
+    );
+    assert!(port.publish_once(&plan, &binding, &intent).is_err());
+    assert_eq!(migration_calls.load(Ordering::SeqCst), 0);
+    assert!(!original_path.exists());
+    assert_eq!(admission_take_calls.load(Ordering::SeqCst), 0);
+
+    // Restart must not manufacture a successor or a positive commit from a
+    // signed candidate which never crossed the durable Control transaction.
+    drop(port);
+    let after_restart = crate::HeptaRuntime::from_adapter(root, state);
+    assert_eq!(after_restart.topology_snapshot()?, before);
+    let restarted_witness = DurableTestCnsWitness {
+        signer: runtime_signer.clone(),
+        original_path: original_path.clone(),
+        _authority_dir: tempfile::tempdir()?,
+        successor: None,
+        admission_take_calls: Arc::clone(&admission_take_calls),
+    };
+    let restarted_port = CellSplitCnsKernelRuntimePortV1::new(
+        after_restart,
+        pinned_authority,
+        plan.clone(),
+        binding.clone(),
+        intent.clone(),
+        runtime_signer.verifying_key(),
+        restarted_witness,
+    )
+    .map_err(|e| anyhow::anyhow!("{e}"))?;
+    let owner_root = tempfile::tempdir()?;
+    // Qualify absence of the original effect, never an unsafe-directory error.
+    fs::set_permissions(
+        owner_root.path(),
+        fs::Permissions::from_mode(/*mode*/ 0o700),
+    )?;
+    let mut owner = codex_hepta_operator_acceptance::CellSplitCnsCutoverOwnerV1::open(
+        owner_root.path(),
+        plan,
+        binding,
+        restarted_port,
+    )
+    .map_err(|e| anyhow::anyhow!("{e}"))?;
+    use codex_hepta_operator_acceptance::CellSplitDurableEffectBackendV1 as _;
+    assert!(
+        owner.read_committed(&intent)?.is_none(),
+        "no original Control/CNS commit means no physical successor effect",
+    );
+    assert_eq!(admission_take_calls.load(Ordering::SeqCst), 0);
+    assert!(
+        !original_path.exists(),
+        "restart may not manufacture a CNS commit"
+    );
     Ok(())
 }

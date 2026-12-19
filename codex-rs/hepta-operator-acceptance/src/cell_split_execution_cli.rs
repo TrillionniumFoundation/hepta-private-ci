@@ -10,8 +10,10 @@ use std::fs::OpenOptions;
 use std::io::Read;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
 use std::time::Duration;
 
+use codex_hepta_types::PhaseMetricSinkV1;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
@@ -70,6 +72,11 @@ pub fn run_pinned_cell_split_execution_v1(
             "CellSplit advance requires independently admitted NDU/Selector selection".to_string(),
         );
     }
+    if action == "reconcile" {
+        return Err(
+            "CellSplit recovery requires the explicit pending-only reconciliation API".into(),
+        );
+    }
     run_pinned_cell_split_execution_with_admission_v1(
         action,
         config_path,
@@ -90,7 +97,7 @@ pub fn run_pinned_cell_split_execution_with_admission_v1<F>(
     action: &str,
     config_path: &Path,
     externally_pinned_config_sha256: &str,
-    mut admit_selected_plan: F,
+    admit_selected_plan: F,
 ) -> Result<CellSplitExecutionCliOutcomeV1, String>
 where
     F: FnMut(&CellSplitExecutionPlanV1) -> Result<(), String>,
@@ -105,10 +112,80 @@ where
                 .to_string(),
         );
     }
+    if action == "reconcile" {
+        return Err(
+            "CellSplit recovery requires the explicit pending-only reconciliation API".into(),
+        );
+    }
+    run_pinned_cell_split_execution_inner_v1(
+        action,
+        config_path,
+        externally_pinned_config_sha256,
+        /*metric_sink*/ None,
+        admit_selected_plan,
+    )
+}
+
+/// Reads an existing pending effect from its original pinned owners. This
+/// recovery entry cannot create owner history or dispatch a new effect.
+pub fn run_pinned_cell_split_reconcile_only_v1(
+    config_path: &Path,
+    externally_pinned_config_sha256: &str,
+) -> Result<CellSplitExecutionCliOutcomeV1, String> {
+    run_pinned_cell_split_execution_inner_v1(
+        "reconcile",
+        config_path,
+        externally_pinned_config_sha256,
+        /*metric_sink*/ None,
+        |_| Ok(()),
+    )
+}
+
+/// Binds the coordinator to the Evidence writer supplied by Agentd.
+/// A public sink and arbitrary callback cannot grant production effect
+/// authority. Ordinary builds reject advance before config or owner I/O.
+pub fn run_pinned_cell_split_execution_with_admission_and_metrics_v1<F>(
+    action: &str,
+    config_path: &Path,
+    externally_pinned_config_sha256: &str,
+    metric_sink: Arc<dyn PhaseMetricSinkV1>,
+    admit_selected_plan: F,
+) -> Result<CellSplitExecutionCliOutcomeV1, String>
+where
+    F: FnMut(&CellSplitExecutionPlanV1) -> Result<(), String>,
+{
+    if !cfg!(test) && action == "advance" {
+        return Err("public metrics callback cannot authorize CellSplit advance".to_string());
+    }
+    if action == "reconcile" {
+        return Err(
+            "CellSplit recovery requires the explicit pending-only reconciliation API".into(),
+        );
+    }
+    run_pinned_cell_split_execution_inner_v1(
+        action,
+        config_path,
+        externally_pinned_config_sha256,
+        Some(metric_sink),
+        admit_selected_plan,
+    )
+}
+
+fn run_pinned_cell_split_execution_inner_v1<F>(
+    action: &str,
+    config_path: &Path,
+    externally_pinned_config_sha256: &str,
+    metric_sink: Option<Arc<dyn PhaseMetricSinkV1>>,
+    mut admit_selected_plan: F,
+) -> Result<CellSplitExecutionCliOutcomeV1, String>
+where
+    F: FnMut(&CellSplitExecutionPlanV1) -> Result<(), String>,
+{
     let selected_action = match action {
         "advance" => "advance",
         "transcript" => "transcript",
-        _ => return Err("expected advance or transcript".to_string()),
+        "reconcile" => "reconcile",
+        _ => return Err("expected advance or transcript, or explicit reconcile".to_string()),
     };
 
     let config_bytes = read_private_config(config_path)?;
@@ -122,14 +199,13 @@ where
     if config.schema != CONFIG_SCHEMA {
         return Err("unknown execution configuration schema".to_string());
     }
-    // No filesystem owner initialization and no prepared intent may precede
-    // this independent selection check. The operator pin alone does not
-    // establish the current NDU or Selector authorization.
-    admit_selected_plan(&config.plan)?;
-    // Opening and recovering the coordinator may require disk and original
-    // owner readbacks. Revalidate the independent selection after that work,
-    // immediately before a new durable intent may be prepared.
+    // A new effect requires current admission before any owner initialization.
+    // Historical transcript and existing-only recovery remain read-only when
+    // selection is withdrawn; neither can acquire a new execution grant.
     let recheck_plan = (selected_action == "advance").then(|| config.plan.clone());
+    if let Some(plan) = recheck_plan.as_ref() {
+        admit_selected_plan(plan)?;
+    }
     if !(1..=30_000).contains(&config.timeout_millis) {
         return Err("RPC timeout must be between 1 and 30000 ms".to_string());
     }
@@ -149,12 +225,30 @@ where
         Duration::from_millis(config.timeout_millis),
     )
     .map_err(|error| error.to_string())?;
-    let mut owner = if selected_action == "transcript" {
-        CellSplitExecutionOwnerV1::open_existing(&config.execution_root, config.plan, trust, port)
-    } else {
-        CellSplitExecutionOwnerV1::open(&config.execution_root, config.plan, trust, port)
+    let owner = match selected_action {
+        "transcript" => CellSplitExecutionOwnerV1::open_existing(
+            &config.execution_root,
+            config.plan,
+            trust,
+            port,
+        ),
+        "reconcile" => CellSplitExecutionOwnerV1::open_pending_reconciliation(
+            &config.execution_root,
+            config.plan,
+            trust,
+            port,
+        ),
+        "advance" => {
+            CellSplitExecutionOwnerV1::open(&config.execution_root, config.plan, trust, port)
+        }
+        _ => return Err("unknown CellSplit execution action".to_string()),
     }
     .map_err(|error| error.to_string())?;
+    let mut owner = if let Some(sink) = metric_sink {
+        owner.with_metric_sink(sink)
+    } else {
+        owner
+    };
     if let Some(plan) = recheck_plan.as_ref() {
         // The callback is only an admission check, never a grant: each real
         // effect backend must still revalidate its own final-use frontier.
@@ -176,6 +270,14 @@ where
                 None,
             )
         }
+        "reconcile" => (
+            Some(
+                owner
+                    .reconcile_pending_only()
+                    .map_err(|error| error.to_string())?,
+            ),
+            None,
+        ),
         _ => (
             None,
             owner
@@ -187,7 +289,7 @@ where
     // original effect may have been revoked after the last advance.
     // Transcript mode has already performed its four-owner verification;
     // avoid a second remote pass while keeping the result fail-closed.
-    let verified_complete = if selected_action == "advance" {
+    let verified_complete = if selected_action != "transcript" {
         owner
             .verified_complete()
             .map_err(|error| error.to_string())?
@@ -597,3 +699,7 @@ mod tests {
         assert!(error.contains("advance or transcript"));
     }
 }
+
+#[cfg(test)]
+#[path = "cell_split_execution_cli_metrics_tests.rs"]
+mod metrics_tests;

@@ -128,7 +128,11 @@ pub use cell_split_execution_cli::CellSplitExecutionCliOutcomeV1;
 #[cfg(unix)]
 pub use cell_split_execution_cli::run_pinned_cell_split_execution_v1;
 #[cfg(unix)]
+pub use cell_split_execution_cli::run_pinned_cell_split_execution_with_admission_and_metrics_v1;
+#[cfg(unix)]
 pub use cell_split_execution_cli::run_pinned_cell_split_execution_with_admission_v1;
+#[cfg(unix)]
+pub use cell_split_execution_cli::run_pinned_cell_split_reconcile_only_v1;
 pub use cell_split_execution_owner::CellSplitExecutionErrorV1;
 pub use cell_split_execution_owner::CellSplitExecutionIntentV1;
 pub use cell_split_execution_owner::CellSplitExecutionOwnerV1;
@@ -137,7 +141,9 @@ pub use cell_split_execution_owner::CellSplitExecutionPortV1;
 pub use cell_split_execution_owner::CellSplitExecutionReceiptV1;
 pub use cell_split_execution_owner::CellSplitExecutionStepV1;
 pub use cell_split_execution_owner::CellSplitExecutionTranscriptV1;
+pub use cell_split_execution_owner::CellSplitMetricsAcknowledgedStepV1;
 pub use cell_split_execution_owner::CellSplitOwnerTrustV1;
+pub use cell_split_execution_owner::CellSplitVerifiedMetricsLedgerV1;
 pub use cell_split_execution_owner::cell_split_execution_receipt_digest_v1;
 pub use cell_split_execution_owner::cell_split_execution_signing_payload_v1;
 pub use cell_split_execution_owner::verify_cell_split_cns_step_receipt_v1;
@@ -167,7 +173,16 @@ pub use cell_split_monotonic_rpc::CellSplitMonotonicRpcServiceV1;
 pub use cell_split_monotonic_rpc::CellSplitSupervisorMonotonicUnixPortV1;
 #[cfg(unix)]
 pub use cell_split_monotonic_rpc::cell_split_monotonic_custody_signing_payload_v1;
+pub use cell_split_observer_join::CELL_SPLIT_EVIDENCE_RETENTION_SCHEMA_V1;
 pub use cell_split_observer_join::CELL_SPLIT_OBSERVER_JOIN_SCHEMA_V1;
+#[cfg(unix)]
+pub use cell_split_observer_join::CellSplitEvidenceMetricBindingV1;
+#[cfg(unix)]
+pub use cell_split_observer_join::CellSplitEvidenceObserverReceiptV1;
+#[cfg(unix)]
+pub use cell_split_observer_join::CellSplitEvidenceRetentionReadPortV1;
+#[cfg(unix)]
+pub use cell_split_observer_join::CellSplitEvidenceRetentionReadbackV1;
 #[cfg(unix)]
 pub use cell_split_observer_join::CellSplitObserverDeepReceiptV1;
 pub use cell_split_observer_join::CellSplitObserverJoinErrorV1;
@@ -176,10 +191,14 @@ pub use cell_split_observer_join::CellSplitObserverJoinReceiptV1;
 #[cfg(unix)]
 pub use cell_split_observer_join::CellSplitObserverOriginalRuntimeTrustV1;
 pub use cell_split_observer_join::CellSplitSignedObserverJoinV1;
+#[cfg(unix)]
+pub use cell_split_observer_join::cell_split_evidence_retention_signing_payload_v1;
 pub use cell_split_observer_join::cell_split_observer_join_payload_v1;
 pub use cell_split_observer_join::cell_split_observer_join_signing_payload_v1;
 #[cfg(unix)]
 pub use cell_split_observer_join::cell_split_supervisor_minimum_signing_payload_v1;
+#[cfg(unix)]
+pub use cell_split_observer_join::verify_cell_split_evidence_retention_join_v1;
 #[cfg(unix)]
 pub use cell_split_observer_join::verify_cell_split_observer_join_deep_v1;
 #[cfg(unix)]

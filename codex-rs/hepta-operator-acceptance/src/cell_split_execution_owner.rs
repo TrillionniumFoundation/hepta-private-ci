@@ -11,6 +11,11 @@ use std::fs;
 use std::io::ErrorKind;
 use std::path::Path;
 use std::path::PathBuf;
+use std::sync::Arc;
+use std::time::Instant;
+
+use codex_hepta_types::PhaseMetricKindV1;
+use codex_hepta_types::PhaseMetricSinkV1;
 
 use ed25519_dalek::Signature;
 use ed25519_dalek::VerifyingKey;
@@ -29,6 +34,13 @@ use crate::durable::secure_root;
 use crate::durable::sha256;
 use crate::durable::write_private_new;
 use crate::durable::write_private_new_with_snapshot;
+
+#[path = "cell_split_execution_owner_metrics.rs"]
+mod metrics;
+pub use metrics::CellSplitMetricsAcknowledgedStepV1;
+pub use metrics::CellSplitVerifiedMetricsLedgerV1;
+#[cfg(test)]
+use metrics::metrics_ack_bytes;
 
 const SCHEMA: &str = "hepta.learning.cell-split.execution-owner.v1";
 const MAX_RECORD_BYTES: usize = 64 * 1024;
@@ -409,6 +421,13 @@ pub enum CellSplitExecutionErrorV1 {
     Codec(#[from] serde_json::Error),
 }
 
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+enum CellSplitOwnerOpenModeV1 {
+    NewOrResume,
+    ReadOnly,
+    PendingReconciliation,
+}
+
 /// Owns exactly one frozen split in an exclusively locked private directory.
 /// All transitions are write-once, fsync'd frames. A step is *never* invoked
 /// again after an intent frame exists: recovery instead queries the original
@@ -422,6 +441,10 @@ pub struct CellSplitExecutionOwnerV1<P: CellSplitExecutionPortV1> {
     cursor: usize,
     pending: bool,
     read_only: bool,
+    reconcile_only: bool,
+    metric_sink: Option<Arc<dyn PhaseMetricSinkV1>>,
+    metrics_poisoned: bool,
+    metrics_ack_frames: Vec<Option<(Vec<u8>, fs::Metadata)>>,
     previous_receipt_digest: String,
     frozen_plan_instance: fs::Metadata,
     frozen_pins_instance: fs::Metadata,
@@ -436,7 +459,13 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         trust: CellSplitOwnerTrustV1,
         port: P,
     ) -> Result<Self, CellSplitExecutionErrorV1> {
-        Self::open_inner(root, plan, trust, port, false)
+        Self::open_inner(
+            root,
+            plan,
+            trust,
+            port,
+            CellSplitOwnerOpenModeV1::NewOrResume,
+        )
     }
 
     /// Read-only re-open for transcript inspection. Never creates a lock or
@@ -447,7 +476,24 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         trust: CellSplitOwnerTrustV1,
         port: P,
     ) -> Result<Self, CellSplitExecutionErrorV1> {
-        Self::open_inner(root, plan, trust, port, true)
+        Self::open_inner(root, plan, trust, port, CellSplitOwnerOpenModeV1::ReadOnly)
+    }
+
+    /// Read back only an existing prepared original effect. This cannot
+    /// initialize a ledger or dispatch a fresh CAS/CNS/Supervisor operation.
+    pub fn open_pending_reconciliation(
+        root: &Path,
+        plan: CellSplitExecutionPlanV1,
+        trust: CellSplitOwnerTrustV1,
+        port: P,
+    ) -> Result<Self, CellSplitExecutionErrorV1> {
+        Self::open_inner(
+            root,
+            plan,
+            trust,
+            port,
+            CellSplitOwnerOpenModeV1::PendingReconciliation,
+        )
     }
 
     fn open_inner(
@@ -455,8 +501,9 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         plan: CellSplitExecutionPlanV1,
         trust: CellSplitOwnerTrustV1,
         mut port: P,
-        existing_only: bool,
+        mode: CellSplitOwnerOpenModeV1,
     ) -> Result<Self, CellSplitExecutionErrorV1> {
+        let existing_only = mode != CellSplitOwnerOpenModeV1::NewOrResume;
         plan.validate()?;
         let root = secure_root(root, "cell split owner root")?;
         verify_split_frame_namespace(&root)?;
@@ -578,6 +625,7 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
                 "frozen identity changed before owner recovery",
             ));
         }
+        let metrics_ack_frames = metrics::capture_original_metrics_ack_frames(&root)?;
         let mut frame_snapshots = Vec::with_capacity(STEP_COUNT);
         let mut frame_instances = Vec::with_capacity(STEP_COUNT);
         for index in 0..STEP_COUNT {
@@ -670,7 +718,13 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
                 verify_frame_instance(&frame_path(&root, index, "committed"), original)?;
             }
         }
+        metrics::verify_original_metrics_ack_frames(&root, &metrics_ack_frames)?;
         lock.verify_current(&root)?;
+        if mode == CellSplitOwnerOpenModeV1::PendingReconciliation && !pending {
+            return Err(CellSplitExecutionErrorV1::Invalid(
+                "reconciliation requires an existing uncommitted prepared intent",
+            ));
+        }
         Ok(Self {
             root,
             plan,
@@ -679,7 +733,11 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
             trust,
             cursor,
             pending,
-            read_only: existing_only,
+            read_only: mode == CellSplitOwnerOpenModeV1::ReadOnly,
+            reconcile_only: mode == CellSplitOwnerOpenModeV1::PendingReconciliation,
+            metric_sink: None,
+            metrics_poisoned: false,
+            metrics_ack_frames,
             previous_receipt_digest,
             frozen_plan_instance,
             frozen_pins_instance,
@@ -726,6 +784,9 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
             // Reject any local ledger/pin mutation caused by that callback
             // without repeating all live predecessor-owner RPCs.
             self.verify_local_prefix_after_callback()?;
+        }
+        if self.is_complete() && !self.read_only && !self.reconcile_only {
+            self.verify_metrics_committed_prefix()?;
         }
         Ok(self.is_complete())
     }
@@ -807,6 +868,7 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
                 verify_frame_instance(&frame_path(&self.root, index, "committed"), original)?;
             }
         }
+        metrics::verify_original_metrics_ack_frames(&self.root, &self.metrics_ack_frames)?;
         Ok(())
     }
 
@@ -993,6 +1055,24 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         self.advance_with_admission(|| Ok(()))
     }
 
+    /// Reconcile only the signed result of an already prepared original effect.
+    /// The dedicated mode and rejecting admission callback forbid new dispatch.
+    pub fn reconcile_pending_only(
+        &mut self,
+    ) -> Result<CellSplitExecutionReceiptV1, CellSplitExecutionErrorV1> {
+        if !self.reconcile_only || !self.pending {
+            return Err(CellSplitExecutionErrorV1::Invalid(
+                "reconciliation requires existing-only pending owner mode",
+            ));
+        }
+        self.advance_with_admission(|| {
+            Err("reconciliation cannot admit a new external effect".to_string())
+        })?
+        .ok_or(CellSplitExecutionErrorV1::Invalid(
+            "missing original effect receipt during reconciliation",
+        ))
+    }
+
     /// Product admission seam: independently reread current NDU/Selector state
     /// after the original owner's potentially slow preflight, before writing
     /// the first prepared intent. This callback is advisory, not final-use;
@@ -1008,7 +1088,18 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
                 "read-only CellSplit owner cannot advance",
             ));
         }
+        if self.reconcile_only && !self.pending {
+            return Err(CellSplitExecutionErrorV1::Invalid(
+                "reconcile-only owner cannot dispatch new effects",
+            ));
+        }
+        if !self.pending {
+            self.ensure_metrics_ready_for_new_effect()?;
+        }
         self.verify_committed_prefix()?;
+        if !self.pending {
+            self.verify_metrics_committed_prefix()?;
+        }
         let Some(step) = CellSplitExecutionStepV1::at(self.cursor) else {
             return Ok(None);
         };
@@ -1019,6 +1110,10 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
             &self.previous_receipt_digest,
         );
         let pending = self.pending;
+        if pending && self.metric_sink.is_some() {
+            // A later readback cannot reconstruct the original dispatch latency.
+            self.metrics_poisoned = true;
+        }
         if pending {
             // A lost acknowledgement cannot permit replacing or deleting the
             // prepared intent while this owner remains alive.
@@ -1027,6 +1122,14 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
             )?;
             if prepared != canonical_json(&intent)? {
                 return Err(CellSplitExecutionErrorV1::Invalid("pending intent drift"));
+            }
+            if !self.reconcile_only {
+                // An ordinary pending owner still needs current independent
+                // admission before acknowledging an earlier physical effect.
+                // Existing-only historical reconciliation has no new admission.
+                revalidate().map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
+                self.verify_committed_prefix()
+                    .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
             }
         } else {
             // A missing/retired original effect owner must not strand a newly
@@ -1062,6 +1165,11 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
             // The final independent Selector/NDU callback can race with
             // durable ledger or trust-pin mutations. Do not prepare after it.
             self.verify_local_prefix_after_callback()?;
+            // Telemetry callbacks are advisory and may be slow. Preserve the
+            // original final local fence after their health/ACK observations.
+            self.ensure_metrics_ready_for_new_effect()?;
+            self.verify_metrics_committed_prefix()?;
+            self.verify_local_prefix_after_callback()?;
             let prepared_path = frame_path(&self.root, self.cursor, "prepared");
             let prepared_instance =
                 write_private_new_with_snapshot(&prepared_path, &canonical_json(&intent)?)?;
@@ -1073,23 +1181,43 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         // The prepared intent is already fsynced. From this point onward,
         // any RPC/transport failure may hide a committed original effect.
         // Recovery must preserve the same intent and use read-only readback.
-        let receipt = if pending {
+        let rpc_started = self.metric_sink.as_ref().map(|_| Instant::now());
+        let receipt_result = if pending {
             self.port
                 .reconcile(&intent)
-                .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?
-                .ok_or(CellSplitExecutionErrorV1::Ambiguous)?
+                .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)
+                .and_then(|receipt| receipt.ok_or(CellSplitExecutionErrorV1::Ambiguous))
         } else {
             self.port
                 .execute(&intent)
-                .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?
+                .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)
         };
+        if let Some(started) = rpc_started {
+            let phase = match (pending, step) {
+                (false, CellSplitExecutionStepV1::ArtifactCas) => Some(PhaseMetricKindV1::Cas),
+                (false, CellSplitExecutionStepV1::CnsRouteCutover) => Some(PhaseMetricKindV1::Cns),
+                _ => None,
+            };
+            if let Some(phase) = phase {
+                self.record_phase_metric(&intent, phase, started.elapsed(), receipt_result.is_ok());
+            }
+        }
+        let receipt = receipt_result?;
         // The prepared intent is durable and the original owner may already
         // have committed. A malformed/forged ACK cannot prove non-execution:
         // retain this key for read-only original-owner reconciliation.
         validate_receipt(&intent, &receipt).map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
-        self.trust
-            .verify(&intent, &receipt)
-            .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
+        let verification_started = self.metric_sink.as_ref().map(|_| Instant::now());
+        let signature = self.trust.verify(&intent, &receipt);
+        if let Some(started) = verification_started {
+            self.record_phase_metric(
+                &intent,
+                PhaseMetricKindV1::Signature,
+                started.elapsed(),
+                signature.is_ok(),
+            );
+        }
+        signature.map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
         // This is AFTER a durable prepared intent and an original effect
         // response. A live confirmation RPC failure (including a bad/absent
         // owner readback) cannot establish that the effect did not commit.
@@ -1106,7 +1234,26 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         // dispatched a second time.
         // A completed original effect must not be dispatched again if the
         // local final readback, receipt serialization or fsynced Commit fails.
+        if !self.reconcile_only {
+            // The effect can finish after independent selection is withdrawn.
+            // Keep the same prepared intent; a denial cannot prove nonexecution.
+            revalidate().map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
+        }
         self.verify_committed_prefix()
+            .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
+        // The third admission callback can change the current physical owner,
+        // not just a predecessor. Reread that exact signed original receipt.
+        self.port
+            .verify_committed(&intent, &receipt)
+            .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
+        if !self.reconcile_only {
+            // This last original readback may itself revoke selection. Do not
+            // publish a local commit after it without a fresh independent read.
+            revalidate().map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
+        }
+        // Admission is external code. Preserve every original local instance,
+        // pinned byte and still-pending frame after its final callback.
+        self.verify_local_prefix_after_callback()
             .map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
         let committed_bytes =
             canonical_json(&receipt).map_err(|_| CellSplitExecutionErrorV1::Ambiguous)?;
@@ -1117,6 +1264,7 @@ impl<P: CellSplitExecutionPortV1> CellSplitExecutionOwnerV1<P> {
         self.previous_receipt_digest = receipt.receipt_digest.clone();
         self.cursor += 1;
         self.pending = false;
+        self.acknowledge_committed_metrics(self.cursor - 1, &receipt);
         Ok(Some(receipt))
     }
 }
@@ -1230,6 +1378,7 @@ fn verify_split_frame_namespace(root: &Path) -> Result<(), CellSplitExecutionErr
         let known = (0..STEP_COUNT).any(|index| {
             name == format!("cell-split-{index:02}-prepared.json")
                 || name == format!("cell-split-{index:02}-committed.json")
+                || name == format!("cell-split-{index:02}-metrics-acked.json")
         });
         if !known {
             return Err(CellSplitExecutionErrorV1::Invalid(
@@ -1244,6 +1393,7 @@ fn has_successor_frame(root: &Path, from_index: usize) -> Result<bool, CellSplit
     for index in from_index..STEP_COUNT {
         if read_frame(&frame_path(root, index, "prepared"))?.is_some()
             || read_frame(&frame_path(root, index, "committed"))?.is_some()
+            || read_frame(&frame_path(root, index, "metrics-acked"))?.is_some()
         {
             return Ok(true);
         }

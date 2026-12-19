@@ -205,6 +205,7 @@ fn parent_checkpoint() -> codex_hepta_neuron::SparseCheckpoint {
         drive_q24: vec![Q, Q / 2, Q / 4, 0, Q / 8, Q / 8, Q / 16, 0, 0, 0],
         prediction_q24: vec![0; 10],
     };
+    configuration.digest().expect("admitted parent mechanism");
     sparse_tick(&configuration, &input, None)
         .expect("parent state")
         .0

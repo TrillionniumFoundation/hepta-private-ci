@@ -3,10 +3,15 @@
 use super::*;
 use pretty_assertions::assert_eq;
 
-fn physical_bytes(fixture: &Fixture) -> [Vec<u8>; 2] {
+fn physical_bytes(writer: &mut LedgerWriter) -> [Vec<u8>; 2] {
+    let LedgerBackend::Durable(ledger) = &mut writer.backend else {
+        panic!("original durable fixture backend");
+    };
+    // Read the two original locked handles and restore each cursor. A second
+    // path-opened handle cannot read through the Windows owner's file lock.
     [
-        must(fs::read(fixture.root.join("ledger"))),
-        must(fs::read(fixture.root.join("witness"))),
+        must(ledger.bytes_for_test()),
+        must(writer.witness.bytes_for_test()),
     ]
 }
 
@@ -40,11 +45,11 @@ fn original_observer_preflight_preserves_physical_ledger_and_independent_witness
     );
     let snapshot = must(writer.snapshot());
     let witness = must(writer.witness_frontier());
-    let physical = physical_bytes(&fixture);
+    let physical = physical_bytes(&mut writer);
     must(writer.validate_observed_outcome(&observed, &signed, /*now*/ 50));
     assert_eq!(must(writer.snapshot()), snapshot);
     assert_eq!(must(writer.witness_frontier()), witness);
-    assert_eq!(physical_bytes(&fixture), physical);
+    assert_eq!(physical_bytes(&mut writer), physical);
     let appended = must(writer.append_outcome(
         decision.chain_digest,
         observed.clone(),
@@ -56,9 +61,9 @@ fn original_observer_preflight_preserves_physical_ledger_and_independent_witness
         must(writer.witness_frontier()).anchor.chain_digest,
         appended.chain_digest
     );
-    let completed = physical_bytes(&fixture);
+    let completed = physical_bytes(&mut writer);
     must(writer.validate_observed_outcome(&observed, &signed, /*now*/ 50));
-    assert_eq!(physical_bytes(&fixture), completed);
+    assert_eq!(physical_bytes(&mut writer), completed);
 }
 
 #[test]
@@ -77,12 +82,12 @@ fn original_observer_preflight_rejects_missing_decision_and_unowned_correction()
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&observed),
     );
-    let empty = physical_bytes(&fixture);
+    let empty = physical_bytes(&mut writer);
     assert!(matches!(
         writer.validate_observed_outcome(&observed, &signed, /*now*/ 50),
         Err(ProductionLedgerError::AuthenticatedDecisionRequired)
     ));
-    assert_eq!(physical_bytes(&fixture), empty);
+    assert_eq!(physical_bytes(&mut writer), empty);
     let decision = append_original_decision(&mut writer);
     let malformed = outcome(
         "unowned-correction-record",
@@ -102,7 +107,7 @@ fn original_observer_preflight_rejects_missing_decision_and_unowned_correction()
         &outcome_signing_payload_v2(&malformed),
         /*now*/ 50,
     ));
-    let physical = physical_bytes(&fixture);
+    let physical = physical_bytes(&mut writer);
     let snapshot = must(writer.snapshot());
     assert!(
         writer
@@ -120,7 +125,7 @@ fn original_observer_preflight_rejects_missing_decision_and_unowned_correction()
             .is_err()
     );
     assert_eq!(must(writer.snapshot()), snapshot);
-    assert_eq!(physical_bytes(&fixture), physical);
+    assert_eq!(physical_bytes(&mut writer), physical);
 }
 
 #[test]
@@ -144,7 +149,7 @@ fn original_observer_preflight_cannot_grant_append_after_root_distribution_expir
         &payload,
     );
     must(writer.validate_observed_outcome(&observed, &signed, /*now*/ 50));
-    let physical = physical_bytes(&fixture);
+    let physical = physical_bytes(&mut writer);
     let snapshot = must(writer.snapshot());
     must(writer.verifier().verify(
         LearningEvidenceRoleV1::Observer,
@@ -165,7 +170,7 @@ fn original_observer_preflight_cannot_grant_append_after_root_distribution_expir
         ))
     ));
     assert_eq!(must(writer.snapshot()), snapshot);
-    assert_eq!(physical_bytes(&fixture), physical);
+    assert_eq!(physical_bytes(&mut writer), physical);
 }
 
 #[test]
@@ -250,9 +255,9 @@ fn original_observer_preflight_keeps_accepted_generator_history_without_renewal(
         LearningEvidenceRoleV1::Observer,
         &outcome_signing_payload_v2(&observed),
     );
-    let original_bytes = physical_bytes(&fixture);
+    let original_bytes = physical_bytes(&mut writer);
     must(writer.validate_observed_outcome(&observed, &signed, /*now*/ 60));
-    assert_eq!(physical_bytes(&fixture), original_bytes);
+    assert_eq!(physical_bytes(&mut writer), original_bytes);
     must(writer.append_outcome(accepted.chain_digest, observed, &signed, /*now*/ 60));
     let snapshot = must(writer.snapshot());
     assert_eq!(snapshot.records().len(), 2);

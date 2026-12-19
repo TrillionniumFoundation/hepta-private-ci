@@ -61,6 +61,8 @@ mod cell_composed_q24;
 mod cell_evidence_runtime;
 mod cell_q24_backend;
 mod cell_q24_dataset;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+mod cell_split_execution;
 pub mod cell_split_owner;
 mod cell_temporal_q24;
 mod circuit_cell;
@@ -153,6 +155,7 @@ mod neuron_cell_evaluation_execution_store;
 mod neuron_cell_evaluation_owner;
 mod neuron_cell_learning_evaluation;
 mod neuron_generation;
+mod neuron_ndu_read;
 mod neuron_runtime;
 mod neuron_selected_artifact;
 #[cfg(target_os = "linux")]
@@ -359,6 +362,18 @@ pub use browser_servo::ChildBrowserTransport;
 pub use cell_evidence_runtime::AgentdCellEvidenceBootstrapV1;
 pub use cell_evidence_runtime::AgentdCellEvidenceErrorV1;
 pub use cell_evidence_runtime::AgentdCellEvidenceHandleV1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::CellSplitCurrentControlSnapshotV1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::CellSplitScopeSelectionAdmissionV1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::advance_scope_bound_selected_cell_split_v1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::advance_scope_bound_selected_cell_split_with_metrics_v1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::advance_selected_cell_split_v1;
+#[cfg(all(unix, feature = "cell-split-operator-bridge"))]
+pub use cell_split_execution::read_original_cell_split_metric_candidate_v1;
 pub use client::AgentdClient;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2;
 pub use codex_hepta_agent_protocol::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT;

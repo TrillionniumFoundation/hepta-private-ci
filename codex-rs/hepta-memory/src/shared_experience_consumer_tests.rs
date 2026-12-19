@@ -105,7 +105,13 @@ impl Fixture {
                 .unwrap();
             connections.push(connection);
         }
-        drop(connections);
+        // Dropping a connection only queues its return on this runtime. Finish
+        // each real return before a synchronous consumer can block this thread
+        // while the independent contender waits for an available connection.
+        for mut connection in connections {
+            connection.return_to_pool().await;
+        }
+        assert_eq!(store.pool.num_idle(), 5);
         store
     }
 }
