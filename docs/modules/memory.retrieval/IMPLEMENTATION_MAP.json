@@ -86,12 +86,36 @@
       "authority": "none",
       "tests": [
         "codex-rs/hepta-memory-retrieval/src/generator_tests.rs",
-        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs"
+        "codex-rs/hepta-memory-retrieval/src/engram_tests.rs",
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+        "hia/tests/test_memory_candidate_admission_abi.py"
       ],
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/engram.rs",
+          "symbol": "recall_with_engram"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "admit_entries"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+          "symbol": "admit"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+          "symbol": "memory_candidate_admission"
+        },
+        {
+          "path": "hia/memory_candidate_admission.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "The existing generated-input checks and generator receipts remain in place. recall_with_engram uses the two admitted populations before the original Rust engram settling and competition; the generated adapter preserves NativeBoundary as the typed Recall error. After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation."
     },
     {
       "operation": "observe_retrieval_assignment",
@@ -125,11 +149,32 @@
       "sourcePath": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
       "state": "source_implemented_not_product_composed",
       "authority": "none",
-      "tests": [],
+      "tests": [
+        "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+        "hia/tests/test_memory_candidate_admission_abi.py"
+      ],
       "sourcePathExists": true,
       "designOperation": "recall",
       "mappingClass": "owner_native",
-      "delegatedCallees": []
+      "delegatedCallees": [
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+          "symbol": "admit_entries"
+        },
+        {
+          "path": "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+          "symbol": "admit"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
+          "symbol": "memory_candidate_admission"
+        },
+        {
+          "path": "hia/memory_candidate_admission.hepta",
+          "symbol": "f0"
+        }
+      ],
+      "sourceSemantics": "After the original candidate-union validation, the opt-in hia-native-admission path delegates only the inclusive signed-Q32 score floor and inclusive unsigned-Q32 OOD limit to memory_candidate_admission. Both score-admitted and fully admitted populations retain original candidate order and the 512-candidate bound, preserving the distinction between ScoreBelowFloor and OutOfDistribution. The Rust owner retains candidate identities, generation and completeness checks, channel and contradiction gates, selection, abstention priority, receipt construction and digests. Native transport or malformed replies propagate NativeBoundary without recomputing the predicates in Rust. The default feature retains the original Rust predicates. CognitiveStore, authorization, learning and every authoritative writer remain with their existing owners; this source mapping does not establish product execution or activation."
     },
     {
       "operation": "adapt_generation_bound_recall_to_canonical_shadow_v1",
@@ -179,7 +224,8 @@
     "Compose and independently qualify an authenticated CurrentMemoryRetrievalContext provider for the real Agentd hnmf-required process profile; the binary now selects the profile explicitly and fails startup when the provider is absent.",
     "Retain a green exact-head qualification-host receipt and repeat the same checked-in SQLite/revalidation plus 512-candidate/4096-node/32768-synapse/four-step probes on an approved named target host before target-host performance claims.",
     "Bind and qualify a real current encoder/vector-index owner before enabling the Vector policy channel; no lexical, generic-graph or learned-ranker score may be relabelled as vector evidence.",
-    "Qualify the exact-candidate owner-observation adapter with upstream HIA RRF and normalized fixed-point arithmetic enabled and disabled, retaining scope, exact-snapshot, completeness and boundary-error behavior. These opt-in computations do not establish HIA ownership of cue compilation, engram execution, learning, product-host composition or any authoritative store."
+    "Qualify the exact-candidate owner-observation adapter with upstream HIA RRF and normalized fixed-point arithmetic enabled and disabled, retaining scope, exact-snapshot, completeness and boundary-error behavior. These opt-in computations do not establish HIA ownership of cue compilation, engram execution, learning, product-host composition or any authoritative store.",
+    "Qualify the actual integrated candidate-admission feature with the complete current module/FD build, the public current-locked raw gate with original Rust O0/O3 references, full default/native retrieval and Memory packages with their original parent/child protocols, and real Agentd consumers. Preserve both admitted populations, order, exact candidate limits, abstention and NativeBoundary behavior; isolated numerical or prior owner receipts do not establish whole-product execution or HIA state ownership."
   ],
   "externalEvidenceGates": [
     "independent semantic review and acceptance",
@@ -249,6 +295,12 @@
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment.rs",
     "codex-rs/hepta-learning-ledger/src/retrieval_assignment_tests.rs",
     "codex-rs/hepta-memory-retrieval",
+    "codex-rs/hepta-memory-retrieval/Cargo.toml",
+    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native.rs",
+    "codex-rs/hepta-memory-retrieval/src/candidate_admission_native_tests.rs",
+    "codex-rs/hepta-memory-retrieval/src/engram.rs",
+    "codex-rs/hepta-memory-retrieval/src/generation_bound.rs",
+    "codex-rs/hepta-memory-retrieval/src/generator.rs",
     "codex-rs/hepta-memory/Cargo.toml",
     "codex-rs/hepta-memory/src/cognitive_intelligence_writer.rs",
     "codex-rs/hepta-memory/src/cognitive_kg_store.rs",
@@ -262,12 +314,17 @@
     "codex-rs/utils/hia-native/build.rs",
     "codex-rs/utils/hia-native/src/context_delivery.rs",
     "codex-rs/utils/hia-native/src/lib.rs",
+    "codex-rs/utils/hia-native/src/memory_candidate_admission.rs",
     "hia/agentd_fixture_policy.py",
     "hia/cognitive_context_delivery.hepta",
     "hia/joint_module_roles.json",
+    "hia/memory_candidate_admission.hepta",
     "hia/tests/cognitive_context_delivery_original.py",
     "hia/tests/fixtures/cognitive_context_delivery",
+    "hia/tests/fixtures/memory_candidate_admission_original.json",
+    "hia/tests/fixtures/memory_candidate_admission_original.rs",
     "hia/tests/test_cognitive_context_delivery_abi.py",
+    "hia/tests/test_memory_candidate_admission_abi.py",
     "hia/toolchain.json",
     "hia/validate.py",
     "qualification/memory-retrieval/TARGET_HOST.md"

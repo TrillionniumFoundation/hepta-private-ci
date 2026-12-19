@@ -665,6 +665,27 @@ or authorize HIA default activation. Navigation is maintained in the existing
 [Artifact guide](modules/learning.artifacts/TECHNICAL.md), operation maps and both
 source registries.
 
+The Memory retrieval increment delegates only score-floor and OOD-limit
+inclusion over the validated, ordered candidate union. Signed Q32 scores retain
+their inclusive floor and unsigned Q32 OOD values retain their inclusive limit.
+The native result preserves separate score-admitted and fully admitted
+populations, candidate order and the original 512-candidate bound. The existing
+Rust owner keeps candidate generation, completeness and identity validation,
+engram settling and selection, abstention priority, receipt digests and error
+propagation. CognitiveStore and its authorized adapters retain all storage and
+write authority.
+
+The `codex-hepta-memory/hia-native` route enables the retrieval crate's canonical
+`hia-native` feature, which selects its `hia-native-admission` implementation.
+The default feature retains the original Rust predicates. A native transport or
+malformed-result failure is `NativeBoundary` and does not invoke those predicates
+as a fallback. The public current-bundle raw gate builds both pinned original
+Rust references and checks complete native build inputs before and after use.
+Complete retrieval and Memory owner packages, including their existing child
+fixture protocols, and the real Agentd consumers still require qualification on
+the actual integrated source. This pure computation does not transfer state
+ownership or establish a complete product pass.
+
 Required evidence includes the complete current module/FD build and original
 admission checks, public current-bundle raw gates, complete default/native owner
 packages with zero retries and exact compiled-to-JUnit identity equality, and

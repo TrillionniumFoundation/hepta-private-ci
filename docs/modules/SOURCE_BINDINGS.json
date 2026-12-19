@@ -557,12 +557,14 @@
       "sourceEvidenceRoots": [
         "codex-rs/hepta-memory-retrieval",
         "codex-rs/hepta-memory/src/cognitive_retrieval_observation.rs",
-        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs"
+        "codex-rs/hepta-memory/src/cognitive_retrieval_adapter.rs",
+        "hia/memory_candidate_admission.hepta",
+        "codex-rs/utils/hia-native/src/memory_candidate_admission.rs"
       ],
       "missingDeclaredRoots": [],
       "bootstrapWorkPackage": "MEM-2-RETRIEVAL",
       "technicalDocument": "docs/modules/memory.retrieval/TECHNICAL.md",
-      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner"
+      "interpretation": "declared_root_is_materialized_but_activation_acceptance_promotion_and_release_remain_separate;_execute_owner_observation_consumes_cognitive.store_owned_candidate_ranks_through_the_existing_Rust_adapter;_upstream_HIA_RRF_and_fixed_point_arithmetic_are_opt_in_partial_computation_not_a_migration_of_the_retrieval_engine_or_any_state_owner;_opt_in_HIA_candidate_admission_delegates_only_inclusive_score_floor_and_OOD_limit_predicates_over_the_validated_ordered_union;_both_populations_and_original_512_candidate_bound_are_retained;_Rust_keeps_generation_completeness_identity_checks_engram_selection_abstention_receipts_and_error_propagation;_CognitiveStore_retains_storage_and_writes;_native_boundary_errors_do_not_select_a_Rust_fallback;_complete_current_owner_and_product_qualification_remain_separate"
     },
     {
       "module": "memory.federation",
