@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.encoder.fixed39-restoration-source-closure.v1",
+  "candidate_sources": {
+    "restore_environment_py": {
+      "git_blob": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+      "bytes": 29914,
+      "sha256": "54990b9c3d6c8ac0549b979719c1b82b2c8946e1371dae5c8df401173b0f1f28",
+      "lines": 499
+    },
+    "download_wheels_py": {
+      "git_blob": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5",
+      "bytes": 9667,
+      "sha256": "26f14fdce7997488fca22257273a647e7b4168bb5a2c59566dd5b6fd7f8117de",
+      "lines": 197
+    }
+  },
+  "frozen_plan": {
+    "git_blob": "358477faba9bb725d0b38d639e3ab2ef65e094e2",
+    "bytes": 117709,
+    "sha256": "24c83f92428be7766742f509e88a4274cadc1398ec36c87558de2221b26a7136",
+    "lines": 4033
+  },
+  "frozen_input": {
+    "git_blob": "a879fed7f98100f310358ecdc72548ca240af4d5",
+    "bytes": 306604,
+    "sha256": "d66a5fc4dfd3dbdabcdb91a33f7edc1ed4cc33f97814dc7594baa3075ac75627",
+    "lines": 10
+  },
+  "actual_originals": {
+    "observed_restoration_metadata": {
+      "git_blob": "c92f90d37e8da62eefb8a2e5243da5ed525aa958",
+      "bytes": 42212,
+      "sha256": "1902c9462976ee8494a0b1e115eca4c61030ae1f51c3d5327a8e47e7c6e40f20"
+    },
+    "original_dependency_closure": {
+      "git_blob": "604b926f698ea01cf91c3df9a8b420cf1a2a66ed",
+      "bytes": 112477,
+      "sha256": "3433c17dcd3227874871c29297f5e015c2eaccb33bf62028024d5b9f84b2653c"
+    },
+    "original_runtime_lock": {
+      "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc",
+      "bytes": 2971,
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+    },
+    "actual_cpu_heads_original": {
+      "git_blob": "1ccba6a95b66b6ebff6147e7a4bfb92e46a56735",
+      "bytes": 3160,
+      "sha256": "8bc2ab5ac2001c04987bab02ae84b1eb33d984c0786d5a12f7e0fdf908605cc0"
+    }
+  },
+  "primary_reference_files": {
+    "pip_24_main.original.py": {
+      "git_blob": "5991326115fe5026470165b387ba2bc78bceb006",
+      "repository": "pypa/pip",
+      "bytes": 854,
+      "sha256": "5b36e11d74db484ea0058d7d98d37d9b8b39a3fdfae4b3af4d84a0aa06dd0611",
+      "lines": 24,
+      "official_ref": "24.0",
+      "official_path": "src/pip/__main__.py",
+      "official_url": "https://github.com/pypa/pip/blob/24.0/src/pip/__main__.py",
+      "private_repository_exact_copy": true
+    },
+    "pip_24_pyproject.original.toml": {
+      "git_blob": "7496a08ee2cb42f4df71cc07975a9a8154f6ed2b",
+      "repository": "pypa/pip",
+      "ref": "24.0",
+      "path": "pyproject.toml",
+      "bytes": 5552,
+      "sha256": "5110461e97b0d85f814a3d6677a4a3005bfe1b5e6ab582b887b5f4da5e2ff0fe",
+      "official_url": "https://github.com/pypa/pip/blob/24.0/pyproject.toml",
+      "private_repository_exact_copy": true
+    }
+  },
+  "primary_reference_scope": "Complete official sources are static API/dependency references; they are not executed or installed separately. Runtime executes the fully verified pip24 wheel CLI; PLAN already pins the same official entry blob.",
+  "bootstrap_declaration": {
+    "name": "pip",
+    "version": "24.0",
+    "requires_python": ">=3.7",
+    "requires_dist": [],
+    "full_wheel_sha_and_internal_metadata_verification_before_install": true
+  },
+  "unchanged_lifecycle_baseline": {
+    "git_blob": "5f00bbb0fcc7a9ba9638b98dbac1acef79c2eb4a",
+    "functions": {
+      "absent": true,
+      "cleanup": true,
+      "run": true,
+      "stop": true,
+      "resource_state": true
+    }
+  },
+  "current_status": {
+    "source_authored": true,
+    "static_only": true,
+    "source_staged_by_author": false,
+    "environment_restored": false,
+    "model_imported": false,
+    "encoder_accepted": false
+  },
+  "requested_resources": {
+    "outer_seconds": 900,
+    "parent_checkpoint_seconds": 840,
+    "memory_max_bytes": 4294967296,
+    "cpu_quota_percent": 100,
+    "network_window_seconds": 360,
+    "shared_install_window_seconds": 360,
+    "network_threads": 4
+  },
+  "raw_original_numbers_preserved": true,
+  "source_changes_after_ROOT_review": {
+    "logical_fixes": 2,
+    "child_record_publication_failure_sets_abort": true,
+    "remaining_install_window_must_be_positive_before_second_launch": true,
+    "plan_and_raw_input_unchanged": true,
+    "original_sources_retained": {
+      "parent": {
+        "git_blob": "826c3600b92a96c68b7d4aa6c55bd86af3b915c5",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "bytes": 29847,
+        "sha256": "e70b119554fd457bcc304b5960bae0e94cdeb33e413ced0ea7132891a9026e82",
+        "lines": 498
+      },
+      "child": {
+        "git_blob": "273e3c95b7a5f43ce5f5f0014309e43c6d60782e",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "bytes": 9578,
+        "sha256": "e710c18ba6c719bdab75ca0bd7fbd7049391a75b95ba00c7ff65517215533939",
+        "lines": 193
+      }
+    }
+  },
+  "no_candidate_execution_or_AST": true,
+  "no_H_mutation": true,
+  "no_Git_ref_mutation": true
+}

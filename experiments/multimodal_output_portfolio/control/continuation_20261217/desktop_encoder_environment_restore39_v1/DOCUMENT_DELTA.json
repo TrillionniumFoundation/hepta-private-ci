@@ -1,0 +1,40 @@
+{
+  "schema": "fixed39-document-clarification.v1",
+  "baseline": {
+    "git_blob": "4fd0b824248bb029c8a4b6e6746e27a169cbe54a",
+    "bytes": 11390,
+    "sha256": "7c418ebb44eff347750dd2aa98f5b4f28ffdc009cf2537c9e86cb2e890c1320b"
+  },
+  "source_changes": 2,
+  "edits": [
+    {
+      "from": "There is no retry, resume or automatic next request.",
+      "to": "There is no retry, resume or automatic next phase; only the 287 predeclared logical GETs are eligible."
+    },
+    {
+      "from": "Logs, exact commands, returncodes, cleanup evidence, errors and source identities remain available.",
+      "to": "These usage snapshots precede final evidence hashing/publication; normal H final accounting remains separate. Logs, exact commands, returncodes, cleanup evidence, errors and source identities remain available."
+    },
+    {
+      "from": "The new parent uses -I -S -B; the pinned stdlib source and actual binary remain observable identities, not an immutable execution lease.",
+      "to": "The new parent uses -I -S -B and checks the system binary. This observed identity is not an immutable execution lease or a complete standard-library binary closure."
+    },
+    {
+      "from": "The old V6 parent, evidence, wheelhouse and complete model stay read-only.",
+      "to": "Existing V6 evidence, wheelhouse and complete model are only read. The sole newly created V6 descendant is the absent venv, which necessarily changes its parent directory-entry metadata."
+    },
+    {
+      "from": "Any failure raises the cooperative abort flag; already in-flight operations may reach their next checkpoint.",
+      "to": "A per-part transfer or mandatory record-publication failure raises the cooperative abort flag; already in-flight operations may reach their next checkpoint."
+    },
+    {
+      "from": "Both install commands share a <=360s installation window. Reports/stdout/stderr remain original files.",
+      "to": "Both install commands share a <=360s installation window. The remaining time must be positive before the second command is launched; neither this window nor the parent840s deadline is reset. Reports/stdout/stderr remain original files."
+    }
+  ],
+  "forward_exact": true,
+  "candidate_execution": false,
+  "runtime_changes_described_separately": true,
+  "plan_or_raw_input_changes": 0,
+  "PROCESS_and_CREATE_changes": "source hash/body identity only, detailed in SOURCE_DELTA"
+}

@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.fixed39-restoration-two-guard-fixes.v1",
+  "baseline": {
+    "parent": {
+      "git_blob": "826c3600b92a96c68b7d4aa6c55bd86af3b915c5",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "bytes": 29847,
+      "sha256": "e70b119554fd457bcc304b5960bae0e94cdeb33e413ced0ea7132891a9026e82",
+      "lines": 498
+    },
+    "child": {
+      "git_blob": "273e3c95b7a5f43ce5f5f0014309e43c6d60782e",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "bytes": 9578,
+      "sha256": "e710c18ba6c719bdab75ca0bd7fbd7049391a75b95ba00c7ff65517215533939",
+      "lines": 193
+    }
+  },
+  "final": {
+    "parent": {
+      "git_blob": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+      "bytes": 29914,
+      "sha256": "54990b9c3d6c8ac0549b979719c1b82b2c8946e1371dae5c8df401173b0f1f28",
+      "lines": 499
+    },
+    "child": {
+      "git_blob": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5",
+      "bytes": 9667,
+      "sha256": "26f14fdce7997488fca22257273a647e7b4168bb5a2c59566dd5b6fd7f8117de",
+      "lines": 197
+    }
+  },
+  "child_edits": [
+    {
+      "from": "        record = save(spec[\"id\"]+\".json\",row)\n",
+      "to": "        try:\n            record = save(spec[\"id\"]+\".json\",row)\n        except BaseException:\n            ABORT.set()\n            raise\n",
+      "reason": "Abort all later queued GET eligibility if mandatory per-part record publication fails."
+    }
+  ],
+  "parent_edits": [
+    {
+      "from": "e710c18ba6c719bdab75ca0bd7fbd7049391a75b95ba00c7ff65517215533939",
+      "to": "26f14fdce7997488fca22257273a647e7b4168bb5a2c59566dd5b6fd7f8117de",
+      "reason": "Bind revised child exact bytes."
+    },
+    {
+      "from": "    run(\"04_install\",[py,\"-I\",\"-B\",\"-m\",\"pip\"]+pip_flags+install_flags+\n        [\"--report\",str(EVIDENCE/\"install.original.json\"),\"-r\",str(EVIDENCE/\"remaining.lock\")],\n        max(.01,end-time.monotonic()),env)\n",
+      "to": "    remaining = end-time.monotonic()\n    need(remaining > 0, \"SHARED_INSTALL_WINDOW_REMAINING\")\n    run(\"04_install\",[py,\"-I\",\"-B\",\"-m\",\"pip\"]+pip_flags+install_flags+\n        [\"--report\",str(EVIDENCE/\"install.original.json\"),\"-r\",str(EVIDENCE/\"remaining.lock\")],remaining,env)\n",
+      "reason": "Reject an exhausted shared install window before launching the second installer."
+    }
+  ],
+  "checks": [
+    {
+      "name": "child",
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "name": "parent",
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "source_logic_changes": 2,
+  "identity_replacement": 1,
+  "plan_input_originals_ranges_and_versions_unchanged": true,
+  "resources_unchanged": true,
+  "candidate_execution": false,
+  "AST": false,
+  "H_mutation": false,
+  "Git_refs": false
+}

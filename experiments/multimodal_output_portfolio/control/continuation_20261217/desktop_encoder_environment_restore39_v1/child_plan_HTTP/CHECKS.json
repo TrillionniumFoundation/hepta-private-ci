@@ -1,0 +1,3914 @@
+{
+  "schema": "hepta.repo-audit.fixed39-child-plan-static-checks.v1",
+  "scope": "Normal Git raw bytes, JSON fields, integer ranges and exact text replacement only; not candidate execution or runtime success.",
+  "candidate_package": {
+    "git_blob": "24421e8e52819e759521bf6402659e5255cd4275",
+    "bytes": 7275,
+    "sha256": "ddd9cff7f8d2db5cf868f2088d0c853eb8f9d170c1b7211f641c3fa4600c8520"
+  },
+  "final_sources": {
+    "parent": {
+      "git_blob": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+      "bytes": 29914,
+      "sha256": "54990b9c3d6c8ac0549b979719c1b82b2c8946e1371dae5c8df401173b0f1f28"
+    },
+    "child": {
+      "git_blob": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5",
+      "bytes": 9667,
+      "sha256": "26f14fdce7997488fca22257273a647e7b4168bb5a2c59566dd5b6fd7f8117de"
+    }
+  },
+  "plan": {
+    "git_blob": "358477faba9bb725d0b38d639e3ab2ef65e094e2",
+    "bytes": 117709,
+    "sha256": "24c83f92428be7766742f509e88a4274cadc1398ec36c87558de2221b26a7136"
+  },
+  "input": {
+    "git_blob": "a879fed7f98100f310358ecdc72548ca240af4d5",
+    "bytes": 306604,
+    "sha256": "d66a5fc4dfd3dbdabcdb91a33f7edc1ed4cc33f97814dc7594baa3075ac75627"
+  },
+  "protocol": {
+    "git_blob": "4e2ac353299bad6585c8badc2594d8c9803c44e9",
+    "bytes": 11871,
+    "sha256": "cf5e2978bf3d4a5a0f63e9c7730b978820601984490d83637bf3257735dc5b26"
+  },
+  "process": {
+    "git_blob": "3ab77321fae52cceaa0b8b5ba503dc9f575f53fe",
+    "bytes": 358944,
+    "sha256": "50c9bd05c46f740a41dfafe30a0fcc90ddbb0400ab8916e377fe95a569960bf1"
+  },
+  "source_closure": {
+    "git_blob": "169279eb44b0f81bebbbf1cb2925bcb97e7b859a",
+    "bytes": 4901,
+    "sha256": "4763513fbdbca317c3710e09ea09f871f8c5fd34a9ec2f68119a4f07ea1b710b"
+  },
+  "source_delta": {
+    "git_blob": "c6374200aacdd56d4323b98d5af8b54d60cf8232",
+    "bytes": 2809,
+    "sha256": "9fbfd29286cb64bda523f6109288a120f444445cd6bab7baf9cd89d499a3887f"
+  },
+  "document_delta": {
+    "git_blob": "b01d07a3ce9df842d7663347787450e3974b5f44",
+    "bytes": 2404,
+    "sha256": "340d9265b8da67cc902a3ae0da4c70d4780f8e85fbd880448c50da551356bf4b"
+  },
+  "checks_count": 756,
+  "all_passed": true,
+  "note": "The 682 baseline byte/field/range/text checks are retained as baseline observations; they are not a claim that the old two failure paths were acceptable. Final source fixes, mechanical cascade and protocol corrections are separately checked below.",
+  "original_numbers": "Raw input strings were compared exactly with four separately fetched immutable Git blobs. Large stat numbers were additionally represented as original decimal tokens only for inspection; no scientific JSON was regenerated.",
+  "source_execution": false,
+  "AST": false,
+  "H": false,
+  "network_download": false,
+  "model_import": false,
+  "git_refs": false,
+  "counts": {
+    "copy_count": 19,
+    "copy_bytes": 4124324,
+    "network_count": 20,
+    "network_bytes": 285651470,
+    "old_missing_count": 5,
+    "old_missing_bytes": 51226441,
+    "fresh_distribution_and_pip_count": 15,
+    "fresh_distribution_and_pip_bytes": 234425029,
+    "all_wheel_bytes": 289775794,
+    "range_count": 280,
+    "full_get_count": 7,
+    "part_bytes": 285651470
+  },
+  "package_table": [
+    {
+      "index": 0,
+      "name": "anyio",
+      "version": "4.10.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 107213,
+      "sha256": "60e474ac86736bbfd6f210f7a61218939c318f43f9972497381f1c5e930ed3d1",
+      "range_count": 0
+    },
+    {
+      "index": 1,
+      "name": "av",
+      "version": "19.1.0",
+      "origin": "official_fixed_url",
+      "bytes": 29627860,
+      "sha256": "11b038fd6a842030fb7d2bc9bb43c1fe3fe57009f98fe7c9ac9a5c26e1c4c190",
+      "range_count": 29
+    },
+    {
+      "index": 2,
+      "name": "certifi",
+      "version": "2025.11.12",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 159438,
+      "sha256": "97de8790030bbd5c2d96b7ec782fc2f7820ef8dba6db909ccf95449f2d062d4b",
+      "range_count": 0
+    },
+    {
+      "index": 3,
+      "name": "click",
+      "version": "8.4.2",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 119243,
+      "sha256": "e6f9f66136c816745b9d65817da91d61d957fb16e02e4dcd0552553c5a197b76",
+      "range_count": 0
+    },
+    {
+      "index": 4,
+      "name": "einops",
+      "version": "0.8.2",
+      "origin": "official_fixed_url",
+      "bytes": 65638,
+      "sha256": "54058201ac7087911181bfec4af6091bb59380360f069276601256a76af08193",
+      "range_count": 1
+    },
+    {
+      "index": 5,
+      "name": "filelock",
+      "version": "3.20.3",
+      "origin": "official_fixed_url",
+      "bytes": 16701,
+      "sha256": "4b0dda527ee31078689fc205ec4f1c1bf7d56cf88b6dc9426c4f230e46c2dce1",
+      "range_count": 1
+    },
+    {
+      "index": 6,
+      "name": "fsspec",
+      "version": "2025.9.0",
+      "origin": "official_fixed_url",
+      "bytes": 199289,
+      "sha256": "530dc2a2af60a414a832059574df4a6e10cce927f6f4a78209390fe38955cfb7",
+      "range_count": 1
+    },
+    {
+      "index": 7,
+      "name": "h11",
+      "version": "0.16.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 37515,
+      "sha256": "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86",
+      "range_count": 0
+    },
+    {
+      "index": 8,
+      "name": "hf-xet",
+      "version": "1.5.2",
+      "origin": "official_fixed_url",
+      "bytes": 4428006,
+      "sha256": "db78c39c83d6279daddc98e2238f373ab8980685556d42472b4ec51abcf03e8c",
+      "range_count": 5
+    },
+    {
+      "index": 9,
+      "name": "httpcore",
+      "version": "1.0.9",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 78784,
+      "sha256": "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55",
+      "range_count": 0
+    },
+    {
+      "index": 10,
+      "name": "httpx",
+      "version": "0.28.1",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 73517,
+      "sha256": "d909fcccc110f8c7faf814ca82a9a4d816bc5a6dbfea25d6591d6985b8ba59ad",
+      "range_count": 0
+    },
+    {
+      "index": 11,
+      "name": "huggingface-hub",
+      "version": "1.31.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 798313,
+      "sha256": "9dbb6a503cbe2494ea666695207e7262d410659e09134059deb83e5480864667",
+      "range_count": 0
+    },
+    {
+      "index": 12,
+      "name": "idna",
+      "version": "3.11",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 71008,
+      "sha256": "771a87f49d9defaf64091e6e6fe9c18d4833f140bd19464795bc32d966ca37ea",
+      "range_count": 0
+    },
+    {
+      "index": 13,
+      "name": "jinja2",
+      "version": "3.1.6",
+      "origin": "official_fixed_url",
+      "bytes": 134899,
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67",
+      "range_count": 1
+    },
+    {
+      "index": 14,
+      "name": "markdown-it-py",
+      "version": "4.0.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 87321,
+      "sha256": "87327c59b172c5011896038353a81343b6754500a08cd7a4973bb48c6d578147",
+      "range_count": 0
+    },
+    {
+      "index": 15,
+      "name": "markupsafe",
+      "version": "3.0.3",
+      "origin": "official_fixed_url",
+      "bytes": 22947,
+      "sha256": "d6dd0be5b5b189d31db7cda48b91d7e0a9795f31430b7f271219ab30f1d3ac9d",
+      "range_count": 1
+    },
+    {
+      "index": 16,
+      "name": "mdurl",
+      "version": "0.1.2",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 9979,
+      "sha256": "84008a41e51615a49fc9966191ff91509e3c40b939176e643fd50a5c2196b8f8",
+      "range_count": 0
+    },
+    {
+      "index": 17,
+      "name": "mpmath",
+      "version": "1.3.0",
+      "origin": "official_fixed_url",
+      "bytes": 536198,
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c",
+      "range_count": 1
+    },
+    {
+      "index": 18,
+      "name": "networkx",
+      "version": "3.5",
+      "origin": "official_fixed_url",
+      "bytes": 2034406,
+      "sha256": "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec",
+      "range_count": 2
+    },
+    {
+      "index": 19,
+      "name": "numpy",
+      "version": "2.4.6",
+      "origin": "official_fixed_url",
+      "bytes": 16645538,
+      "sha256": "90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853",
+      "range_count": 16
+    },
+    {
+      "index": 20,
+      "name": "packaging",
+      "version": "25.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 66469,
+      "sha256": "29572ef2b1f17581046b3a2227d5c611fb25ec70ca1ba8554b24b0e69331a484",
+      "range_count": 0
+    },
+    {
+      "index": 21,
+      "name": "pillow",
+      "version": "13.0.0",
+      "origin": "official_fixed_url",
+      "bytes": 7144542,
+      "sha256": "42d63be3af4f9b951b199b0a9d23365d37ab14687e6d77b74940432c8515c4ca",
+      "range_count": 7
+    },
+    {
+      "index": 22,
+      "name": "pip",
+      "version": "24.0",
+      "origin": "official_fixed_url",
+      "bytes": 2110226,
+      "sha256": "ba0d021a166865d2265246961bec0152ff124de910c5cc39f1156ce3fa7c69dc",
+      "range_count": 3
+    },
+    {
+      "index": 23,
+      "name": "pygments",
+      "version": "2.19.2",
+      "origin": "official_fixed_url",
+      "bytes": 1225217,
+      "sha256": "86540386c03d588bb81d44bc3928634ff26449851e99741617ecb9037ee5ec0b",
+      "range_count": 2
+    },
+    {
+      "index": 24,
+      "name": "pyyaml",
+      "version": "6.0.3",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 807870,
+      "sha256": "ba1cc08a7ccde2d2ec775841541641e4548226580ab850948cbfda66a1befcdc",
+      "range_count": 0
+    },
+    {
+      "index": 25,
+      "name": "regex",
+      "version": "2025.10.23",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 803374,
+      "sha256": "d97d73818c642c938db14c0668167f8d39520ca9d983604575ade3fda193afcc",
+      "range_count": 0
+    },
+    {
+      "index": 26,
+      "name": "rich",
+      "version": "14.2.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 243393,
+      "sha256": "76bc51fe2e57d2b1be1f96c524b890b816e334ab4c1e45888799bfaab0021edd",
+      "range_count": 0
+    },
+    {
+      "index": 27,
+      "name": "safetensors",
+      "version": "0.8.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 516040,
+      "sha256": "fd6f3f93c9a0a7cc2788ee63fb763353d4bd2e89b0751bc78fcf7dda00bea774",
+      "range_count": 0
+    },
+    {
+      "index": 28,
+      "name": "setuptools",
+      "version": "80.9.0",
+      "origin": "official_fixed_url",
+      "bytes": 1201486,
+      "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922",
+      "range_count": 2
+    },
+    {
+      "index": 29,
+      "name": "shellingham",
+      "version": "1.5.4",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 9755,
+      "sha256": "7ecfff8f2fd72616f7481040475a65b2bf8af90a56c89140852d1120324e8686",
+      "range_count": 0
+    },
+    {
+      "index": 30,
+      "name": "sniffio",
+      "version": "1.3.1",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 10235,
+      "sha256": "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2",
+      "range_count": 0
+    },
+    {
+      "index": 31,
+      "name": "sympy",
+      "version": "1.14.0",
+      "origin": "official_fixed_url",
+      "bytes": 6299353,
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5",
+      "range_count": 7
+    },
+    {
+      "index": 32,
+      "name": "tokenizers",
+      "version": "0.23.1",
+      "origin": "official_fixed_url",
+      "bytes": 3346235,
+      "sha256": "5075b405006415ea148a992d093699c66eb01952bf59f4d5727089a98bda45a4",
+      "range_count": 4
+    },
+    {
+      "index": 33,
+      "name": "torch",
+      "version": "2.14.1+cpu",
+      "origin": "official_fixed_url",
+      "bytes": 196253677,
+      "sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f",
+      "range_count": 188
+    },
+    {
+      "index": 34,
+      "name": "torchvision",
+      "version": "0.29.2+cpu",
+      "origin": "official_fixed_url",
+      "bytes": 1715515,
+      "sha256": "87631236a47be98ab21301e8cb4fc1cbb9325fe0aa7a022e18d2f894087b68c3",
+      "range_count": 2
+    },
+    {
+      "index": 35,
+      "name": "tqdm",
+      "version": "4.67.1",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 78540,
+      "sha256": "26445eca388f82e72884e0d580d5464cd801a3ea01e63e5601bdff9ba6a48de2",
+      "range_count": 0
+    },
+    {
+      "index": 36,
+      "name": "transformers",
+      "version": "5.19.0",
+      "origin": "official_fixed_url",
+      "bytes": 12599123,
+      "sha256": "afcd2dd5f603ed28c1e1fcb00a338ccbb4ef5f878ed289635df8b58187afb518",
+      "range_count": 13
+    },
+    {
+      "index": 37,
+      "name": "typer",
+      "version": "0.16.0",
+      "origin": "verified_v6_wheel_copy",
+      "bytes": 46317,
+      "sha256": "1f79bed11d4d02d4310e3c1b7ba594183bcedb0ac73b27a9e5f28f6fb5b98855",
+      "range_count": 0
+    },
+    {
+      "index": 38,
+      "name": "typing-extensions",
+      "version": "4.15.0",
+      "origin": "official_fixed_url",
+      "bytes": 44614,
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548",
+      "range_count": 1
+    }
+  ],
+  "original_record_decimal_tokens": [
+    {
+      "name": "einops",
+      "bytes": "2773",
+      "sha256": "c021afe383c6c2f9b476be36a7a822553dd8cb423611144e22f53b395ac7d958",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712405",
+        "2773",
+        "1797614616162358163",
+        "1797614616162358163"
+      ]
+    },
+    {
+      "name": "filelock",
+      "bytes": "1350",
+      "sha256": "0a1aac6de404548aa5f1ce3e4b89c8f0c82a101f258dd5c1b6c88b54f0ccf41e",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712406",
+        "1350",
+        "1797614616245436631",
+        "1797614616245436631"
+      ]
+    },
+    {
+      "name": "fsspec",
+      "bytes": "5301",
+      "sha256": "60defca92df7b06928a6e8110fa113ff13b9abaa1e0a7a9990f539ae752089ca",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712407",
+        "5301",
+        "1797614616280620264",
+        "1797614616280620264"
+      ]
+    },
+    {
+      "name": "jinja2",
+      "bytes": "2640",
+      "sha256": "7ce958e1e7917c486d18dec0dc62cc51c8a04029f05031eaeb3f94779404e285",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712408",
+        "2640",
+        "1797614616376617846",
+        "1797614616376617846"
+      ]
+    },
+    {
+      "name": "markupsafe",
+      "bytes": "1205",
+      "sha256": "c952adabb382d21e24078b4046b952e941ce749b97ad72d51d90668be136a582",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712409",
+        "1205",
+        "1797614616488280506",
+        "1797614616488280506"
+      ]
+    },
+    {
+      "name": "mpmath",
+      "bytes": "8038",
+      "sha256": "03142396ff0d96ccad8d4c327dea0415529817143d6f33ae35eb2e801c0adc70",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712410",
+        "8038",
+        "1797614616544746260",
+        "1797614616544746260"
+      ]
+    },
+    {
+      "name": "networkx",
+      "bytes": "60342",
+      "sha256": "c43bc241d0ecb514a353e616edfe7f5a66d666b2619f91dffcf33989b2b7a907",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712411",
+        "60342",
+        "1797614616732430969",
+        "1797614616732430969"
+      ]
+    },
+    {
+      "name": "numpy",
+      "bytes": "86080",
+      "sha256": "10ab5a6ed2c3067b6cbc9ce1a7ca67503f3f5356cdd950b3678d9e9ad50a6a39",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712412",
+        "86080",
+        "1797614617460100521",
+        "1797614617460100521"
+      ]
+    },
+    {
+      "name": "pillow",
+      "bytes": "11678",
+      "sha256": "3332250033bbc88165397381a9f59610497841d826d50b167e04d05a995c0ac7",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712413",
+        "11678",
+        "1797614621533011999",
+        "1797614621533011999"
+      ]
+    },
+    {
+      "name": "setuptools",
+      "bytes": "51591",
+      "sha256": "ab80c2e7da7c8ba79136108796df7a3eaa0b55ca87f70f897b1db3d6d2427ea2",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712414",
+        "51591",
+        "1797614622071282431",
+        "1797614622071282431"
+      ]
+    },
+    {
+      "name": "sympy",
+      "bytes": "147280",
+      "sha256": "dc0779f405eb1455805b10be02dd4c870fa8ce3339aaee2b34deacb65ae96244",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712415",
+        "147280",
+        "1797614623043480618",
+        "1797614623043480618"
+      ]
+    },
+    {
+      "name": "torch",
+      "bytes": "1321858",
+      "sha256": "9f4790961248c7264f3d18ee85ce11c213ced01b11af5bb77baca7aec3130971",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712416",
+        "1321858",
+        "1797614631680019848",
+        "1797614631680019848"
+      ]
+    },
+    {
+      "name": "torchvision",
+      "bytes": "18660",
+      "sha256": "ae9ead7c92122214477344a1a06944ccb015e3529e6cd018149276c1198846a2",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712417",
+        "18660",
+        "1797614687016993727",
+        "1797614687016993727"
+      ]
+    },
+    {
+      "name": "typing-extensions",
+      "bytes": "737",
+      "sha256": "50b16aaaba4d9bf3dc327d69d1d8a7a361d5778a637b41fd7ca69cb26b7d15d1",
+      "stat_decimal_tokens": [
+        "2050",
+        "57712418",
+        "737",
+        "1797614687903468278",
+        "1797614687903468278"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "id": "identity.child",
+      "passed": true,
+      "detail": {
+        "bytes": 9578,
+        "sha256": "e710c18ba6c719bdab75ca0bd7fbd7049391a75b95ba00c7ff65517215533939",
+        "git_blob": "273e3c95b7a5f43ce5f5f0014309e43c6d60782e"
+      }
+    },
+    {
+      "id": "identity.parent",
+      "passed": true,
+      "detail": {
+        "bytes": 29847,
+        "sha256": "e70b119554fd457bcc304b5960bae0e94cdeb33e413ced0ea7132891a9026e82",
+        "git_blob": "826c3600b92a96c68b7d4aa6c55bd86af3b915c5"
+      }
+    },
+    {
+      "id": "identity.plan",
+      "passed": true,
+      "detail": {
+        "bytes": 117709,
+        "sha256": "24c83f92428be7766742f509e88a4274cadc1398ec36c87558de2221b26a7136",
+        "git_blob": "358477faba9bb725d0b38d639e3ab2ef65e094e2"
+      }
+    },
+    {
+      "id": "identity.input",
+      "passed": true,
+      "detail": {
+        "bytes": 306604,
+        "sha256": "d66a5fc4dfd3dbdabcdb91a33f7edc1ed4cc33f97814dc7594baa3075ac75627",
+        "git_blob": "a879fed7f98100f310358ecdc72548ca240af4d5"
+      }
+    },
+    {
+      "id": "identity.process",
+      "passed": true,
+      "detail": {
+        "bytes": 358944,
+        "sha256": "202c05c30f58ce1b563a348d8ef3ee9b002c00a6e3e819cbb96c7d6bd62740a4",
+        "git_blob": "ff68a08c102adb31e6c0ada1d4a1cfdbc5b90138"
+      }
+    },
+    {
+      "id": "identity.source_closure",
+      "passed": true,
+      "detail": {
+        "bytes": 4216,
+        "sha256": "58600f2e6fb17b83eb9810f8c21442d5ddff771b1d02a73fc6f065c9d0108673",
+        "git_blob": "b3623b93616d7ae226f0f0e750f365dbafc04ab8"
+      }
+    },
+    {
+      "id": "original.observed_restoration_metadata",
+      "passed": true,
+      "detail": {
+        "git_blob": "c92f90d37e8da62eefb8a2e5243da5ed525aa958",
+        "bytes": 42212,
+        "sha256": "1902c9462976ee8494a0b1e115eca4c61030ae1f51c3d5327a8e47e7c6e40f20"
+      }
+    },
+    {
+      "id": "original.original_dependency_closure",
+      "passed": true,
+      "detail": {
+        "git_blob": "604b926f698ea01cf91c3df9a8b420cf1a2a66ed",
+        "bytes": 112477,
+        "sha256": "3433c17dcd3227874871c29297f5e015c2eaccb33bf62028024d5b9f84b2653c"
+      }
+    },
+    {
+      "id": "original.original_runtime_lock",
+      "passed": true,
+      "detail": {
+        "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc",
+        "bytes": 2971,
+        "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+      }
+    },
+    {
+      "id": "original.actual_cpu_heads_original",
+      "passed": true,
+      "detail": {
+        "git_blob": "1ccba6a95b66b6ebff6147e7a4bfb92e46a56735",
+        "bytes": 3160,
+        "sha256": "8bc2ab5ac2001c04987bab02ae84b1eb33d984c0786d5a12f7e0fdf908605cc0"
+      }
+    },
+    {
+      "id": "input.exact_plan_raw",
+      "passed": true
+    },
+    {
+      "id": "plan.unique39",
+      "passed": true
+    },
+    {
+      "id": "plan.lock39",
+      "passed": true
+    },
+    {
+      "id": "original.observed_complete",
+      "passed": true
+    },
+    {
+      "id": "original.old_dependency_closure",
+      "passed": true
+    },
+    {
+      "id": "original.observed_package_partition",
+      "passed": true
+    },
+    {
+      "id": "original.reuse_observation_partition",
+      "passed": true
+    },
+    {
+      "id": "head.raw.torch.wheel_head.empty.http.json",
+      "passed": true
+    },
+    {
+      "id": "head.raw.torchvision.wheel_head.empty.http.json",
+      "passed": true
+    },
+    {
+      "id": "package.anyio.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.anyio.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.anyio.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.anyio.origin",
+      "passed": true
+    },
+    {
+      "id": "package.anyio.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.anyio.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.anyio.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57712423",
+          "107213",
+          "1797614691229857139",
+          "1797614691230707695"
+        ]
+      }
+    },
+    {
+      "id": "package.anyio.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.av.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.av.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.av.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.av.origin",
+      "passed": true
+    },
+    {
+      "id": "package.av.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.av.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.av.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.certifi.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.certifi.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.certifi.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.certifi.origin",
+      "passed": true
+    },
+    {
+      "id": "package.certifi.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.certifi.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.certifi.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57712426",
+          "159438",
+          "1797614693249791650",
+          "1797614693250791617"
+        ]
+      }
+    },
+    {
+      "id": "package.certifi.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.click.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.click.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.click.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.click.origin",
+      "passed": true
+    },
+    {
+      "id": "package.click.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.click.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.click.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57712425",
+          "119243",
+          "1797614691681842485",
+          "1797614691682842452"
+        ]
+      }
+    },
+    {
+      "id": "package.click.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.einops.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.einops.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.einops.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.einops.origin",
+      "passed": true
+    },
+    {
+      "id": "package.einops.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.einops.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.einops.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.einops.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.origin",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.filelock.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.origin",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.fsspec.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.h11.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.h11.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.h11.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.h11.origin",
+      "passed": true
+    },
+    {
+      "id": "package.h11.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.h11.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.h11.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57712427",
+          "37515",
+          "1797614693163794438",
+          "1797614693165126495"
+        ]
+      }
+    },
+    {
+      "id": "package.h11.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.hf-xet.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.hf-xet.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.hf-xet.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.hf-xet.origin",
+      "passed": true
+    },
+    {
+      "id": "package.hf-xet.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.hf-xet.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.hf-xet.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.httpcore.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.httpcore.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.httpcore.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.httpcore.origin",
+      "passed": true
+    },
+    {
+      "id": "package.httpcore.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.httpcore.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.httpcore.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57736996",
+          "78784",
+          "1797614695145730181",
+          "1797614695146607777"
+        ]
+      }
+    },
+    {
+      "id": "package.httpcore.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.httpx.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.httpx.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.httpx.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.httpx.origin",
+      "passed": true
+    },
+    {
+      "id": "package.httpx.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.httpx.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.httpx.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57736997",
+          "73517",
+          "1797614695278725869",
+          "1797614695279635710"
+        ]
+      }
+    },
+    {
+      "id": "package.httpx.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.huggingface-hub.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.huggingface-hub.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.huggingface-hub.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.huggingface-hub.origin",
+      "passed": true
+    },
+    {
+      "id": "package.huggingface-hub.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.huggingface-hub.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.huggingface-hub.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57736998",
+          "798313",
+          "1797614698631617163",
+          "1797614698632576397"
+        ]
+      }
+    },
+    {
+      "id": "package.huggingface-hub.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.idna.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.idna.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.idna.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.idna.origin",
+      "passed": true
+    },
+    {
+      "id": "package.idna.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.idna.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.idna.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57736999",
+          "71008",
+          "1797614697396657203",
+          "1797614697397972249"
+        ]
+      }
+    },
+    {
+      "id": "package.idna.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.origin",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.jinja2.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.markdown-it-py.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.markdown-it-py.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.markdown-it-py.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.markdown-it-py.origin",
+      "passed": true
+    },
+    {
+      "id": "package.markdown-it-py.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.markdown-it-py.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.markdown-it-py.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737001",
+          "87321",
+          "1797614700758548206",
+          "1797614700763548044"
+        ]
+      }
+    },
+    {
+      "id": "package.markdown-it-py.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.origin",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.markupsafe.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.mdurl.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.mdurl.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.mdurl.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.mdurl.origin",
+      "passed": true
+    },
+    {
+      "id": "package.mdurl.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.mdurl.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.mdurl.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737000",
+          "9979",
+          "1797614699321594793",
+          "1797614699323119859"
+        ]
+      }
+    },
+    {
+      "id": "package.mdurl.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.origin",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.mpmath.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.origin",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.networkx.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.origin",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.numpy.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.packaging.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.packaging.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.packaging.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.packaging.origin",
+      "passed": true
+    },
+    {
+      "id": "package.packaging.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.packaging.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.packaging.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737002",
+          "66469",
+          "1797614700838545612",
+          "1797614700839575285"
+        ]
+      }
+    },
+    {
+      "id": "package.packaging.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.origin",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.pillow.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.pip.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.pip.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.pip.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.pip.origin",
+      "passed": true
+    },
+    {
+      "id": "package.pip.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.pip.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.pip.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.pygments.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.pygments.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.pygments.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.pygments.origin",
+      "passed": true
+    },
+    {
+      "id": "package.pygments.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.pygments.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.pygments.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.pyyaml.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.pyyaml.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.pyyaml.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.pyyaml.origin",
+      "passed": true
+    },
+    {
+      "id": "package.pyyaml.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.pyyaml.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.pyyaml.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737004",
+          "807870",
+          "1797614704260434671",
+          "1797614704261434638"
+        ]
+      }
+    },
+    {
+      "id": "package.pyyaml.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.regex.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.regex.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.regex.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.regex.origin",
+      "passed": true
+    },
+    {
+      "id": "package.regex.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.regex.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.regex.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737005",
+          "803374",
+          "1797614705041409351",
+          "1797614705042704188"
+        ]
+      }
+    },
+    {
+      "id": "package.regex.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.rich.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.rich.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.rich.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.rich.origin",
+      "passed": true
+    },
+    {
+      "id": "package.rich.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.rich.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.rich.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737006",
+          "243393",
+          "1797614706415364806",
+          "1797614706416364774"
+        ]
+      }
+    },
+    {
+      "id": "package.rich.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.safetensors.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.safetensors.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.safetensors.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.safetensors.origin",
+      "passed": true
+    },
+    {
+      "id": "package.safetensors.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.safetensors.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.safetensors.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737007",
+          "516040",
+          "1797614707587326810",
+          "1797614707588882704"
+        ]
+      }
+    },
+    {
+      "id": "package.safetensors.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.origin",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.setuptools.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.shellingham.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.shellingham.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.shellingham.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.shellingham.origin",
+      "passed": true
+    },
+    {
+      "id": "package.shellingham.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.shellingham.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.shellingham.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737008",
+          "9755",
+          "1797614706197371873",
+          "1797614706198371841"
+        ]
+      }
+    },
+    {
+      "id": "package.shellingham.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.sniffio.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.sniffio.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.sniffio.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.sniffio.origin",
+      "passed": true
+    },
+    {
+      "id": "package.sniffio.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.sniffio.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.sniffio.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737009",
+          "10235",
+          "1797614707631325383",
+          "1797614707632857111"
+        ]
+      }
+    },
+    {
+      "id": "package.sniffio.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.origin",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.sympy.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.tokenizers.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.tokenizers.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.tokenizers.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.tokenizers.origin",
+      "passed": true
+    },
+    {
+      "id": "package.tokenizers.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.tokenizers.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.tokenizers.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.torch.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.torch.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.torch.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.torch.origin",
+      "passed": true
+    },
+    {
+      "id": "package.torch.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.torch.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.torch.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.torch.conditional_head",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.origin",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.torchvision.conditional_head",
+      "passed": true
+    },
+    {
+      "id": "package.tqdm.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.tqdm.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.tqdm.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.tqdm.origin",
+      "passed": true
+    },
+    {
+      "id": "package.tqdm.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.tqdm.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.tqdm.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737011",
+          "78540",
+          "1797614709763256264",
+          "1797614709764256232"
+        ]
+      }
+    },
+    {
+      "id": "package.tqdm.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.transformers.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.transformers.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.transformers.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.transformers.origin",
+      "passed": true
+    },
+    {
+      "id": "package.transformers.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.transformers.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.transformers.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.typer.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.typer.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.typer.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.typer.origin",
+      "passed": true
+    },
+    {
+      "id": "package.typer.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.typer.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.typer.verified_copy_identity",
+      "passed": true,
+      "detail": {
+        "stat_decimal_tokens": [
+          "2050",
+          "57737013",
+          "46317",
+          "1797614711896187113",
+          "1797614711897728010"
+        ]
+      }
+    },
+    {
+      "id": "package.typer.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.wheel_fields",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.metadata",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.version_and_dependencies",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.origin",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.fixed_public_url",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.whole_bytes_and_hash",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.old_metadata_identical",
+      "passed": true
+    },
+    {
+      "id": "package.typing-extensions.no_invented_validator",
+      "passed": true
+    },
+    {
+      "id": "ranges.complete_ordered_plan",
+      "passed": true
+    },
+    {
+      "id": "ranges.unique287",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p004",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p005",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p006",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p007",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p008",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p009",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p010",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p011",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p012",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p013",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p014",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p015",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p016",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p017",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p018",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p019",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p020",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p021",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p022",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p023",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p024",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p025",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p026",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p027",
+      "passed": true
+    },
+    {
+      "id": "range.w01_p028",
+      "passed": true
+    },
+    {
+      "id": "range.w04_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w05_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w06_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w08_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w08_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w08_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w08_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w08_p004",
+      "passed": true
+    },
+    {
+      "id": "range.w13_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w15_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w17_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w18_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w18_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p004",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p005",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p006",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p007",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p008",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p009",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p010",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p011",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p012",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p013",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p014",
+      "passed": true
+    },
+    {
+      "id": "range.w19_p015",
+      "passed": true
+    },
+    {
+      "id": "range.w21_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w21_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w21_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w21_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w21_p004",
+      "passed": true
+    },
+    {
+      "id": "range.w21_p005",
+      "passed": true
+    },
+    {
+      "id": "range.w21_p006",
+      "passed": true
+    },
+    {
+      "id": "range.w22_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w22_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w22_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w23_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w23_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w28_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w28_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w31_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w31_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w31_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w31_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w31_p004",
+      "passed": true
+    },
+    {
+      "id": "range.w31_p005",
+      "passed": true
+    },
+    {
+      "id": "range.w31_p006",
+      "passed": true
+    },
+    {
+      "id": "range.w32_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w32_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w32_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w32_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p004",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p005",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p006",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p007",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p008",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p009",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p010",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p011",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p012",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p013",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p014",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p015",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p016",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p017",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p018",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p019",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p020",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p021",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p022",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p023",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p024",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p025",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p026",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p027",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p028",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p029",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p030",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p031",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p032",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p033",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p034",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p035",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p036",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p037",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p038",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p039",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p040",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p041",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p042",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p043",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p044",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p045",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p046",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p047",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p048",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p049",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p050",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p051",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p052",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p053",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p054",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p055",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p056",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p057",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p058",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p059",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p060",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p061",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p062",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p063",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p064",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p065",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p066",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p067",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p068",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p069",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p070",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p071",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p072",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p073",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p074",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p075",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p076",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p077",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p078",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p079",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p080",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p081",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p082",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p083",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p084",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p085",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p086",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p087",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p088",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p089",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p090",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p091",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p092",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p093",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p094",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p095",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p096",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p097",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p098",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p099",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p100",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p101",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p102",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p103",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p104",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p105",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p106",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p107",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p108",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p109",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p110",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p111",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p112",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p113",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p114",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p115",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p116",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p117",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p118",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p119",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p120",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p121",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p122",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p123",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p124",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p125",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p126",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p127",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p128",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p129",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p130",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p131",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p132",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p133",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p134",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p135",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p136",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p137",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p138",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p139",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p140",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p141",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p142",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p143",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p144",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p145",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p146",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p147",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p148",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p149",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p150",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p151",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p152",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p153",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p154",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p155",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p156",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p157",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p158",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p159",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p160",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p161",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p162",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p163",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p164",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p165",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p166",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p167",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p168",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p169",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p170",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p171",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p172",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p173",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p174",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p175",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p176",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p177",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p178",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p179",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p180",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p181",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p182",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p183",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p184",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p185",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p186",
+      "passed": true
+    },
+    {
+      "id": "range.w33_p187",
+      "passed": true
+    },
+    {
+      "id": "range.w34_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w34_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p000",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p001",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p002",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p003",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p004",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p005",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p006",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p007",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p008",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p009",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p010",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p011",
+      "passed": true
+    },
+    {
+      "id": "range.w36_p012",
+      "passed": true
+    },
+    {
+      "id": "range.w38_p000",
+      "passed": true
+    },
+    {
+      "id": "coverage.av",
+      "passed": true
+    },
+    {
+      "id": "coverage.einops",
+      "passed": true
+    },
+    {
+      "id": "coverage.filelock",
+      "passed": true
+    },
+    {
+      "id": "coverage.fsspec",
+      "passed": true
+    },
+    {
+      "id": "coverage.hf-xet",
+      "passed": true
+    },
+    {
+      "id": "coverage.jinja2",
+      "passed": true
+    },
+    {
+      "id": "coverage.markupsafe",
+      "passed": true
+    },
+    {
+      "id": "coverage.mpmath",
+      "passed": true
+    },
+    {
+      "id": "coverage.networkx",
+      "passed": true
+    },
+    {
+      "id": "coverage.numpy",
+      "passed": true
+    },
+    {
+      "id": "coverage.pillow",
+      "passed": true
+    },
+    {
+      "id": "coverage.pip",
+      "passed": true
+    },
+    {
+      "id": "coverage.pygments",
+      "passed": true
+    },
+    {
+      "id": "coverage.setuptools",
+      "passed": true
+    },
+    {
+      "id": "coverage.sympy",
+      "passed": true
+    },
+    {
+      "id": "coverage.tokenizers",
+      "passed": true
+    },
+    {
+      "id": "coverage.torch",
+      "passed": true
+    },
+    {
+      "id": "coverage.torchvision",
+      "passed": true
+    },
+    {
+      "id": "coverage.transformers",
+      "passed": true
+    },
+    {
+      "id": "coverage.typing-extensions",
+      "passed": true
+    },
+    {
+      "id": "totals.exact",
+      "passed": true,
+      "detail": {
+        "range_gets": 280,
+        "full_gets": 7
+      }
+    },
+    {
+      "id": "limits.plan_process",
+      "passed": true
+    },
+    {
+      "id": "process.scope",
+      "passed": true
+    },
+    {
+      "id": "process.exact_source_input",
+      "passed": true
+    },
+    {
+      "id": "lifecycle.baseline.absent",
+      "passed": true,
+      "detail": {
+        "before": {
+          "bytes": 124,
+          "sha256": "35869f64f98f9a6c4c270abc88c94fd38ce55823ab2978de3a08aea2cd684d58",
+          "git_blob": "3e6930b13ded86bffcf3f4caf738c9a1e0bc1ece"
+        },
+        "after": {
+          "bytes": 124,
+          "sha256": "35869f64f98f9a6c4c270abc88c94fd38ce55823ab2978de3a08aea2cd684d58",
+          "git_blob": "3e6930b13ded86bffcf3f4caf738c9a1e0bc1ece"
+        }
+      }
+    },
+    {
+      "id": "lifecycle.baseline.cleanup",
+      "passed": true,
+      "detail": {
+        "before": {
+          "bytes": 696,
+          "sha256": "f99fffb5bdc4eab70f7c81cc99258f554dcc8192f40058d9391e20232859314c",
+          "git_blob": "8d6f2944a0f14ba712fbf83f923b2897895d2c33"
+        },
+        "after": {
+          "bytes": 696,
+          "sha256": "f99fffb5bdc4eab70f7c81cc99258f554dcc8192f40058d9391e20232859314c",
+          "git_blob": "8d6f2944a0f14ba712fbf83f923b2897895d2c33"
+        }
+      }
+    },
+    {
+      "id": "lifecycle.baseline.run",
+      "passed": true,
+      "detail": {
+        "before": {
+          "bytes": 1257,
+          "sha256": "65fc57335b160b45c622f45a26b192cf0926a08807d35aec0fa3a4666d1d97cc",
+          "git_blob": "e3714b0941e73d75d7c37641a6a96a32d151e3f8"
+        },
+        "after": {
+          "bytes": 1257,
+          "sha256": "65fc57335b160b45c622f45a26b192cf0926a08807d35aec0fa3a4666d1d97cc",
+          "git_blob": "e3714b0941e73d75d7c37641a6a96a32d151e3f8"
+        }
+      }
+    },
+    {
+      "id": "lifecycle.baseline.stop",
+      "passed": true,
+      "detail": {
+        "before": {
+          "bytes": 78,
+          "sha256": "ed0446afdd3eb079c7fe5d7a01e71fcea9baa1dc6f0404ca050cb476a822a89c",
+          "git_blob": "b035b6594a926899cdf4afa6850b5101a16b9af1"
+        },
+        "after": {
+          "bytes": 78,
+          "sha256": "ed0446afdd3eb079c7fe5d7a01e71fcea9baa1dc6f0404ca050cb476a822a89c",
+          "git_blob": "b035b6594a926899cdf4afa6850b5101a16b9af1"
+        }
+      }
+    },
+    {
+      "id": "lifecycle.baseline.resource_state",
+      "passed": true,
+      "detail": {
+        "before": {
+          "bytes": 1827,
+          "sha256": "6461aae19967d34b0937bc94813c0f7096e47288e5ae348bf63fd21374174f44",
+          "git_blob": "c3ffab0f9266ddfaef6ff5a74fdd48a6b9dae726"
+        },
+        "after": {
+          "bytes": 1827,
+          "sha256": "6461aae19967d34b0937bc94813c0f7096e47288e5ae348bf63fd21374174f44",
+          "git_blob": "c3ffab0f9266ddfaef6ff5a74fdd48a6b9dae726"
+        }
+      }
+    },
+    {
+      "id": "text.child.no_redirect",
+      "passed": true
+    },
+    {
+      "id": "text.child.conditional_etag",
+      "passed": true
+    },
+    {
+      "id": "text.child.conditional_time",
+      "passed": true
+    },
+    {
+      "id": "text.child.exact_length",
+      "passed": true
+    },
+    {
+      "id": "text.child.identity_encoding",
+      "passed": true
+    },
+    {
+      "id": "text.child.no_transfer_encoding",
+      "passed": true
+    },
+    {
+      "id": "text.child.exact_range",
+      "passed": true
+    },
+    {
+      "id": "text.child.single_opener",
+      "passed": true
+    },
+    {
+      "id": "text.child.abort",
+      "passed": true
+    },
+    {
+      "id": "text.child.threaded",
+      "passed": true
+    },
+    {
+      "id": "text.child.rename_path",
+      "passed": true
+    },
+    {
+      "id": "text.child.disk_before_complete",
+      "passed": true
+    },
+    {
+      "id": "text.child.incomplete_identity",
+      "passed": true
+    },
+    {
+      "id": "text.parent.whole_fsize",
+      "passed": true
+    },
+    {
+      "id": "text.parent.inherited_member_fsize",
+      "passed": true
+    },
+    {
+      "id": "text.parent.all_parts_before_install",
+      "passed": true
+    },
+    {
+      "id": "text.parent.observed_reuse_stamp",
+      "passed": true
+    },
+    {
+      "id": "text.parent.full_reuse_readback",
+      "passed": true
+    },
+    {
+      "id": "text.parent.full_assembly",
+      "passed": true
+    },
+    {
+      "id": "text.parent.shared_parent_wait",
+      "passed": true
+    },
+    {
+      "id": "text.parent.fixed360",
+      "passed": true
+    },
+    {
+      "id": "text.parent.exactcopiedinterpreter",
+      "passed": true
+    },
+    {
+      "id": "text.parent.install_offline",
+      "passed": true
+    },
+    {
+      "id": "text.parent.shared_install360",
+      "passed": true
+    },
+    {
+      "id": "text.parent.absent_paths",
+      "passed": true
+    },
+    {
+      "id": "text.parent.postobserved_evidence",
+      "passed": true
+    },
+    {
+      "id": "text.parent.final_receipt_cap",
+      "passed": true
+    },
+    {
+      "id": "text.parent.failed_observation",
+      "passed": true
+    },
+    {
+      "id": "text.parent.old_record_exact",
+      "passed": true
+    },
+    {
+      "id": "text.parent.record_max",
+      "passed": true
+    },
+    {
+      "id": "text.parent.real_lock",
+      "passed": true
+    },
+    {
+      "id": "text.parent.no_model_layout",
+      "passed": true
+    },
+    {
+      "id": "text.no_limit_raise",
+      "passed": true
+    },
+    {
+      "id": "text.no_old_removal",
+      "passed": true
+    },
+    {
+      "id": "text.whole_fsize_before_download",
+      "passed": true
+    },
+    {
+      "id": "text.all_wheels_before_venv",
+      "passed": true
+    },
+    {
+      "id": "text.resource_usage_before_publication",
+      "passed": true
+    },
+    {
+      "id": "original.fourteen_record_bounds",
+      "passed": true
+    },
+    {
+      "id": "original.actual_system_python_and_lock",
+      "passed": true
+    },
+    {
+      "id": "final_delta.0.before_once",
+      "passed": true
+    },
+    {
+      "id": "final_delta.1.before_once",
+      "passed": true
+    },
+    {
+      "id": "final_delta.2.before_once",
+      "passed": true
+    },
+    {
+      "id": "final_delta.child_exact",
+      "passed": true
+    },
+    {
+      "id": "final_delta.parent_exact",
+      "passed": true
+    },
+    {
+      "id": "final_delta.2.after_once",
+      "passed": true
+    },
+    {
+      "id": "final_delta.1.after_once",
+      "passed": true
+    },
+    {
+      "id": "final_delta.0.after_once",
+      "passed": true
+    },
+    {
+      "id": "final_delta.child_inverse",
+      "passed": true
+    },
+    {
+      "id": "final_delta.parent_inverse",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.child.0.once",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.child.forward",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.child.0.inverse_once",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.child.inverse",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.child.baseline",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.child.final",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.0.once",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.1.once",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.forward",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.1.inverse_once",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.0.inverse_once",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.inverse",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.baseline",
+      "passed": true
+    },
+    {
+      "id": "source_delta.document.parent.final",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.0.unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.1.unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.2.unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.3.unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.4.unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.5.unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.final_exact",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.5.inverse_unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.4.inverse_unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.3.inverse_unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.2.inverse_unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.1.inverse_unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.0.inverse_unique",
+      "passed": true
+    },
+    {
+      "id": "protocol_delta.inverse_exact",
+      "passed": true
+    },
+    {
+      "id": "process_delta.parent_sha_only",
+      "passed": true
+    },
+    {
+      "id": "process_delta.inverse",
+      "passed": true
+    },
+    {
+      "id": "process_final.raw_input_exact",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.frozen_plan",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.frozen_input",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.actual_originals",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.primary_reference_files",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.bootstrap_declaration",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.unchanged_lifecycle_baseline",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.requested_resources",
+      "passed": true
+    },
+    {
+      "id": "closure_unchanged.raw_original_numbers_preserved",
+      "passed": true
+    },
+    {
+      "id": "closure.final_source.parent",
+      "passed": true
+    },
+    {
+      "id": "closure.final_source.child",
+      "passed": true
+    },
+    {
+      "id": "create.parent.four_fields",
+      "passed": true
+    },
+    {
+      "id": "create.parent.absent_only",
+      "passed": true
+    },
+    {
+      "id": "create.parent.exact_bytes",
+      "passed": true
+    },
+    {
+      "id": "create.parent.fixed_path",
+      "passed": true
+    },
+    {
+      "id": "create.child.four_fields",
+      "passed": true
+    },
+    {
+      "id": "create.child.absent_only",
+      "passed": true
+    },
+    {
+      "id": "create.child.exact_bytes",
+      "passed": true
+    },
+    {
+      "id": "create.child.fixed_path",
+      "passed": true
+    },
+    {
+      "id": "delivery.PARENT.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.DOWNLOADER.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.PLAN.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.INPUT.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.PROCESS.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.CREATE_PARENT.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.CREATE_DOWNLOADER.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.PROTOCOL_FINAL.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.SOURCE_CLOSURE.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.STATIC_CHECKS_FINAL.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.DOCUMENT_DELTA.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.PIP_PRIMARY.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.PIP_PYPROJECT.exact",
+      "passed": true
+    },
+    {
+      "id": "delivery.SOURCE_DELTA.exact",
+      "passed": true
+    },
+    {
+      "id": "final.deadline_and_abort_guard",
+      "passed": true
+    }
+  ]
+}

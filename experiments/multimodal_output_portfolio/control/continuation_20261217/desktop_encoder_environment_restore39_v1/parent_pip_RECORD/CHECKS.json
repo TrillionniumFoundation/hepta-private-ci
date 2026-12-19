@@ -1,0 +1,2148 @@
+{
+  "schema": "hepta.fixed39-restoration-independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "PASS_STATIC_WITH_EXPLICIT_RUNTIME_BOUNDARIES",
+  "author_delivery": "24421e8e52819e759521bf6402659e5255cd4275",
+  "parent": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+  "child": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5",
+  "peer": {
+    "git_blob": "6643f319581c5dfcf6cd77671a3bd5da3dd64e13",
+    "bytes": 7627,
+    "sha256": "0171d6ff6b5fe57973ea84aa3b1296d49ecefbfed016e3b41b7b4b0ce6c5fed6"
+  },
+  "scope": {
+    "read_full": [
+      "old parent498LF and final3replacement",
+      "old child193LF and final4line addition",
+      "old protocol44clauses",
+      "official pip main24lines and pyproject192lines",
+      "old source closure116lines",
+      "final protocol44clauses and six exact document replacements",
+      "final author DELIVERY/source closure and three exact source edits",
+      "final PROCESS complete and two CREATE payloads"
+    ],
+    "data_only": [
+      "complete input306604B and embedded plan117709B",
+      "4 embedded original exact raw identities",
+      "all39 frozen package metadata",
+      "all287 range definitions",
+      "33 original stat tuple checks with raw numeric lexemes",
+      "original lock2971B exact text reconstruction"
+    ],
+    "baseline_partial": [
+      "5f00bbb0fcc7a9ba9638b98dbac1acef79c2eb4a: absent/cleanup/run/stop/resource_state exact textual equality"
+    ],
+    "not_done": [
+      "candidate AST or import or execution",
+      "package body download or installation",
+      "H tool calls",
+      "Git tree/commit/ref change",
+      "ABI/model/encoder/natural-bank execution"
+    ]
+  },
+  "source_delta": {
+    "schema": "hepta.w39.independent-static-source-delta.v1",
+    "source_execution": false,
+    "delta": [
+      {
+        "file": "parent",
+        "occurrences": 1,
+        "before": "e710c18ba6c719bdab75ca0bd7fbd7049391a75b95ba00c7ff65517215533939",
+        "after": "26f14fdce7997488fca22257273a647e7b4168bb5a2c59566dd5b6fd7f8117de"
+      },
+      {
+        "file": "parent",
+        "occurrences": 1,
+        "before": "    run(\"04_install\",[py,\"-I\",\"-B\",\"-m\",\"pip\"]+pip_flags+install_flags+\n        [\"--report\",str(EVIDENCE/\"install.original.json\"),\"-r\",str(EVIDENCE/\"remaining.lock\")],\n        max(.01,end-time.monotonic()),env)\n",
+        "after": "    remaining = end-time.monotonic()\n    need(remaining > 0, \"SHARED_INSTALL_WINDOW_REMAINING\")\n    run(\"04_install\",[py,\"-I\",\"-B\",\"-m\",\"pip\"]+pip_flags+install_flags+\n        [\"--report\",str(EVIDENCE/\"install.original.json\"),\"-r\",str(EVIDENCE/\"remaining.lock\")],remaining,env)\n"
+      },
+      {
+        "file": "child",
+        "occurrences": 1,
+        "before": "        record = save(spec[\"id\"]+\".json\",row)\n",
+        "after": "        try:\n            record = save(spec[\"id\"]+\".json\",row)\n        except BaseException:\n            ABORT.set()\n            raise\n"
+      }
+    ],
+    "forward_parent_equal": true,
+    "forward_child_equal": true,
+    "inverse_parent_equal": true,
+    "inverse_child_equal": true,
+    "old_parent": "826c3600b92a96c68b7d4aa6c55bd86af3b915c5",
+    "new_parent": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+    "old_child": "273e3c95b7a5f43ce5f5f0014309e43c6d60782e",
+    "new_child": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5"
+  },
+  "final_packet": {
+    "source_artifacts": [
+      {
+        "role": "PARENT",
+        "blob": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+        "bytes": 29914,
+        "sha256": "54990b9c3d6c8ac0549b979719c1b82b2c8946e1371dae5c8df401173b0f1f28",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "DOWNLOADER",
+        "blob": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5",
+        "bytes": 9667,
+        "sha256": "26f14fdce7997488fca22257273a647e7b4168bb5a2c59566dd5b6fd7f8117de",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "INPUT",
+        "blob": "a879fed7f98100f310358ecdc72548ca240af4d5",
+        "bytes": 306604,
+        "sha256": "d66a5fc4dfd3dbdabcdb91a33f7edc1ed4cc33f97814dc7594baa3075ac75627",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "PROCESS",
+        "blob": "3ab77321fae52cceaa0b8b5ba503dc9f575f53fe",
+        "bytes": 358944,
+        "sha256": "50c9bd05c46f740a41dfafe30a0fcc90ddbb0400ab8916e377fe95a569960bf1",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "CREATE_PARENT",
+        "blob": "569dd743cb445e50a54266e509d647e5b3086e27",
+        "bytes": 40060,
+        "sha256": "761dcc20e2ac9f7f9fd8e6061e069e18a7444a2263bc0c5058b1a72c2ddae203",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "CREATE_DOWNLOADER",
+        "blob": "183a866704d64c705221fa1d2a17932e59d15efb",
+        "bytes": 13056,
+        "sha256": "0405c5105c597a9f6c0ddadc3be5ee1ce781fd85b4ba13b9f26c05f2125ba5f6",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "PROTOCOL_FINAL",
+        "blob": "4e2ac353299bad6585c8badc2594d8c9803c44e9",
+        "bytes": 11871,
+        "sha256": "cf5e2978bf3d4a5a0f63e9c7730b978820601984490d83637bf3257735dc5b26",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "SOURCE_CLOSURE",
+        "blob": "169279eb44b0f81bebbbf1cb2925bcb97e7b859a",
+        "bytes": 4901,
+        "sha256": "4763513fbdbca317c3710e09ea09f871f8c5fd34a9ec2f68119a4f07ea1b710b",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "DOCUMENT_DELTA",
+        "blob": "b01d07a3ce9df842d7663347787450e3974b5f44",
+        "bytes": 2404,
+        "sha256": "340d9265b8da67cc902a3ae0da4c70d4780f8e85fbd880448c50da551356bf4b",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "PIP_PRIMARY",
+        "blob": "5991326115fe5026470165b387ba2bc78bceb006",
+        "bytes": 854,
+        "sha256": "5b36e11d74db484ea0058d7d98d37d9b8b39a3fdfae4b3af4d84a0aa06dd0611",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "PIP_PYPROJECT",
+        "blob": "7496a08ee2cb42f4df71cc07975a9a8154f6ed2b",
+        "bytes": 5552,
+        "sha256": "5110461e97b0d85f814a3d6677a4a3005bfe1b5e6ab582b887b5f4da5e2ff0fe",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "role": "SOURCE_DELTA",
+        "blob": "c6374200aacdd56d4323b98d5af8b54d60cf8232",
+        "bytes": 2809,
+        "sha256": "9fbfd29286cb64bda523f6109288a120f444445cd6bab7baf9cd89d499a3887f",
+        "git_equal": true,
+        "bytes_equal": true,
+        "sha_equal": true
+      }
+    ],
+    "doc_forward_exact": true,
+    "doc_inverse_exact": true,
+    "doc_edits": [
+      {
+        "from": "There is no retry, resume or automatic next request.",
+        "to": "There is no retry, resume or automatic next phase; only the 287 predeclared logical GETs are eligible.",
+        "matches": 1
+      },
+      {
+        "from": "Logs, exact commands, returncodes, cleanup evidence, errors and source identities remain available.",
+        "to": "These usage snapshots precede final evidence hashing/publication; normal H final accounting remains separate. Logs, exact commands, returncodes, cleanup evidence, errors and source identities remain available.",
+        "matches": 1
+      },
+      {
+        "from": "The new parent uses -I -S -B; the pinned stdlib source and actual binary remain observable identities, not an immutable execution lease.",
+        "to": "The new parent uses -I -S -B and checks the system binary. This observed identity is not an immutable execution lease or a complete standard-library binary closure.",
+        "matches": 1
+      },
+      {
+        "from": "The old V6 parent, evidence, wheelhouse and complete model stay read-only.",
+        "to": "Existing V6 evidence, wheelhouse and complete model are only read. The sole newly created V6 descendant is the absent venv, which necessarily changes its parent directory-entry metadata.",
+        "matches": 1
+      },
+      {
+        "from": "Any failure raises the cooperative abort flag; already in-flight operations may reach their next checkpoint.",
+        "to": "A per-part transfer or mandatory record-publication failure raises the cooperative abort flag; already in-flight operations may reach their next checkpoint.",
+        "matches": 1
+      },
+      {
+        "from": "Both install commands share a <=360s installation window. Reports/stdout/stderr remain original files.",
+        "to": "Both install commands share a <=360s installation window. The remaining time must be positive before the second command is launched; neither this window nor the parent840s deadline is reset. Reports/stdout/stderr remain original files.",
+        "matches": 1
+      }
+    ],
+    "process_only_parent_hash": true,
+    "process_stdin_exact": true,
+    "process_bound_hashes": true,
+    "process_budget": {
+      "timeout_seconds": 900,
+      "memory_max_bytes": 4294967296,
+      "cpu_quota_percent": 100,
+      "nice": 5
+    },
+    "create": [
+      {
+        "role": "parent",
+        "fields_exact": true,
+        "host": "desktop",
+        "absent": true,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-restore-scientific-environment-20261218-v1.py",
+        "bytes_exact": true,
+        "source_within_65536": true
+      },
+      {
+        "role": "child",
+        "fields_exact": true,
+        "host": "desktop",
+        "absent": true,
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed39-wheel-download-20261218-v1.py",
+        "bytes_exact": true,
+        "source_within_65536": true
+      }
+    ],
+    "no_candidate_execution": true,
+    "all_data_passed": true
+  },
+  "original_identities": [
+    {
+      "key": "observed_restoration_metadata",
+      "bytes": 42212,
+      "sha256": "1902c9462976ee8494a0b1e115eca4c61030ae1f51c3d5327a8e47e7c6e40f20",
+      "git_blob": "c92f90d37e8da62eefb8a2e5243da5ed525aa958"
+    },
+    {
+      "key": "original_dependency_closure",
+      "bytes": 112477,
+      "sha256": "3433c17dcd3227874871c29297f5e015c2eaccb33bf62028024d5b9f84b2653c",
+      "git_blob": "604b926f698ea01cf91c3df9a8b420cf1a2a66ed"
+    },
+    {
+      "key": "original_runtime_lock",
+      "bytes": 2971,
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+      "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc"
+    },
+    {
+      "key": "actual_cpu_heads_original",
+      "bytes": 3160,
+      "sha256": "8bc2ab5ac2001c04987bab02ae84b1eb33d984c0786d5a12f7e0fdf908605cc0",
+      "git_blob": "1ccba6a95b66b6ebff6147e7a4bfb92e46a56735"
+    }
+  ],
+  "package_checks": {
+    "checks": [
+      {
+        "label": "FROZEN_OBSERVER_AND_OLD_CLOSURE",
+        "passed": true
+      },
+      {
+        "label": "EXACT_39_UNIQUE",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_anyio",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_anyio",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_anyio",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_anyio",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_anyio",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_anyio",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_anyio",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_anyio",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_av",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_av",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_av",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_av",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_av",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_av",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_av",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_av",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_certifi",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_certifi",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_certifi",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_certifi",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_certifi",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_certifi",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_certifi",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_certifi",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_click",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_click",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_click",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_click",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_click",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_click",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_click",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_click",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_einops",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_einops",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_einops",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_einops",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_einops",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_einops",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_einops",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_einops",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_filelock",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_filelock",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_filelock",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_filelock",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_filelock",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_filelock",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_filelock",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_filelock",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_fsspec",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_fsspec",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_fsspec",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_fsspec",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_fsspec",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_fsspec",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_fsspec",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_fsspec",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_h11",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_h11",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_h11",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_h11",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_h11",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_h11",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_h11",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_h11",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_hf-xet",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_httpcore",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_httpcore",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_httpcore",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_httpcore",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_httpcore",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_httpcore",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_httpcore",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_httpcore",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_httpx",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_httpx",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_httpx",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_httpx",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_httpx",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_httpx",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_httpx",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_httpx",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_huggingface-hub",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_idna",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_idna",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_idna",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_idna",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_idna",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_idna",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_idna",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_idna",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_jinja2",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_jinja2",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_jinja2",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_jinja2",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_jinja2",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_jinja2",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_jinja2",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_jinja2",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_markdown-it-py",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_markupsafe",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_mdurl",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_mdurl",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_mdurl",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_mdurl",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_mdurl",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_mdurl",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_mdurl",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_mdurl",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_mpmath",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_mpmath",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_mpmath",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_mpmath",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_mpmath",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_mpmath",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_mpmath",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_mpmath",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_networkx",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_networkx",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_networkx",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_networkx",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_networkx",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_networkx",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_networkx",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_networkx",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_numpy",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_numpy",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_numpy",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_numpy",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_numpy",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_numpy",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_numpy",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_numpy",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_packaging",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_packaging",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_packaging",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_packaging",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_packaging",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_packaging",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_packaging",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_packaging",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_pillow",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_pillow",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_pillow",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_pillow",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_pillow",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_pillow",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_pillow",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_pillow",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_pip",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_pip",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_pip",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_pip",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_pip",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_pip",
+        "passed": true
+      },
+      {
+        "label": "PIP_REQUIREMENTS",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_pip",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_pygments",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_pygments",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_pygments",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_pygments",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_pygments",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_pygments",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_pygments",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_pygments",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_pyyaml",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_regex",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_regex",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_regex",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_regex",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_regex",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_regex",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_regex",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_regex",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_rich",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_rich",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_rich",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_rich",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_rich",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_rich",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_rich",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_rich",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_safetensors",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_safetensors",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_safetensors",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_safetensors",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_safetensors",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_safetensors",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_safetensors",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_safetensors",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_setuptools",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_setuptools",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_setuptools",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_setuptools",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_setuptools",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_setuptools",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_setuptools",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_setuptools",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_shellingham",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_shellingham",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_shellingham",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_shellingham",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_shellingham",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_shellingham",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_shellingham",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_shellingham",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_sniffio",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_sniffio",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_sniffio",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_sniffio",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_sniffio",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_sniffio",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_sniffio",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_sniffio",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_sympy",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_sympy",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_sympy",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_sympy",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_sympy",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_sympy",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_sympy",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_sympy",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_tokenizers",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_torch",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_torch",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_torch",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_torch",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_torch",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_torch",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_torch",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_torch",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_torchvision",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_torchvision",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_torchvision",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_torchvision",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_torchvision",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_torchvision",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_torchvision",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_torchvision",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_tqdm",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_tqdm",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_tqdm",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_tqdm",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_tqdm",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_tqdm",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_tqdm",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_tqdm",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_transformers",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_transformers",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_transformers",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_transformers",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_transformers",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_transformers",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_transformers",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_transformers",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_typer",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_typer",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_typer",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_typer",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_typer",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_typer",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_typer",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_typer",
+        "passed": true
+      },
+      {
+        "label": "REFERENCE_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "WHEEL_PIN_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "LOCK_VERSION_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "METADATA_PIN_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "DOMAIN_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "ORIGIN_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "DEPENDENCIES_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "PUBLIC_URL_typing-extensions",
+        "passed": true
+      },
+      {
+        "label": "COPY_19_TOTAL",
+        "passed": true
+      },
+      {
+        "label": "REMOTE_20_TOTAL",
+        "passed": true
+      },
+      {
+        "label": "ALL39_TOTAL",
+        "passed": true
+      },
+      {
+        "label": "FIVE_MISSING_OLD",
+        "passed": true
+      },
+      {
+        "label": "FOURTEEN_FORMER_REUSE_PLUS_PIP",
+        "passed": true
+      }
+    ],
+    "total": 319,
+    "all_passed": true,
+    "copy_names": [
+      "anyio",
+      "certifi",
+      "click",
+      "h11",
+      "httpcore",
+      "httpx",
+      "huggingface-hub",
+      "idna",
+      "markdown-it-py",
+      "mdurl",
+      "packaging",
+      "pyyaml",
+      "regex",
+      "rich",
+      "safetensors",
+      "shellingham",
+      "sniffio",
+      "tqdm",
+      "typer"
+    ],
+    "remote_names": [
+      "av",
+      "einops",
+      "filelock",
+      "fsspec",
+      "hf-xet",
+      "jinja2",
+      "markupsafe",
+      "mpmath",
+      "networkx",
+      "numpy",
+      "pillow",
+      "pip",
+      "pygments",
+      "setuptools",
+      "sympy",
+      "tokenizers",
+      "torch",
+      "torchvision",
+      "transformers",
+      "typing-extensions"
+    ],
+    "five_missing": [
+      "av",
+      "hf-xet",
+      "pygments",
+      "tokenizers",
+      "transformers"
+    ],
+    "fifteen_observed": [
+      "einops",
+      "filelock",
+      "fsspec",
+      "jinja2",
+      "markupsafe",
+      "mpmath",
+      "networkx",
+      "numpy",
+      "pillow",
+      "pip",
+      "setuptools",
+      "sympy",
+      "torch",
+      "torchvision",
+      "typing-extensions"
+    ],
+    "scope": "Pure frozen metadata comparison, not actual package install/pip-check"
+  },
+  "range_coverage": {
+    "rows": [
+      {
+        "name": "av",
+        "requests": 29,
+        "bytes": 29627860
+      },
+      {
+        "name": "einops",
+        "requests": 1,
+        "bytes": 65638
+      },
+      {
+        "name": "filelock",
+        "requests": 1,
+        "bytes": 16701
+      },
+      {
+        "name": "fsspec",
+        "requests": 1,
+        "bytes": 199289
+      },
+      {
+        "name": "hf-xet",
+        "requests": 5,
+        "bytes": 4428006
+      },
+      {
+        "name": "jinja2",
+        "requests": 1,
+        "bytes": 134899
+      },
+      {
+        "name": "markupsafe",
+        "requests": 1,
+        "bytes": 22947
+      },
+      {
+        "name": "mpmath",
+        "requests": 1,
+        "bytes": 536198
+      },
+      {
+        "name": "networkx",
+        "requests": 2,
+        "bytes": 2034406
+      },
+      {
+        "name": "numpy",
+        "requests": 16,
+        "bytes": 16645538
+      },
+      {
+        "name": "pillow",
+        "requests": 7,
+        "bytes": 7144542
+      },
+      {
+        "name": "pip",
+        "requests": 3,
+        "bytes": 2110226
+      },
+      {
+        "name": "pygments",
+        "requests": 2,
+        "bytes": 1225217
+      },
+      {
+        "name": "setuptools",
+        "requests": 2,
+        "bytes": 1201486
+      },
+      {
+        "name": "sympy",
+        "requests": 7,
+        "bytes": 6299353
+      },
+      {
+        "name": "tokenizers",
+        "requests": 4,
+        "bytes": 3346235
+      },
+      {
+        "name": "torch",
+        "requests": 188,
+        "bytes": 196253677
+      },
+      {
+        "name": "torchvision",
+        "requests": 2,
+        "bytes": 1715515
+      },
+      {
+        "name": "transformers",
+        "requests": 13,
+        "bytes": 12599123
+      },
+      {
+        "name": "typing-extensions",
+        "requests": 1,
+        "bytes": 44614
+      }
+    ],
+    "requests": 287,
+    "total_bytes": 285651470,
+    "max_part_bytes": 1048576,
+    "no_gaps_or_overlap": true,
+    "failures": [],
+    "candidate_execution": false
+  },
+  "cpu_HEAD_check": {
+    "checks": [
+      {
+        "name": "torch",
+        "header_fields_exact": true,
+        "url": "https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+        "etag": "\"bdd6f76380be8f7d86fdd482e1e68605-3\"",
+        "last_modified": "Wed, 30 Sep 2026 15:28:18 GMT"
+      },
+      {
+        "name": "torchvision",
+        "header_fields_exact": true,
+        "url": "https://download-r2.pytorch.org/whl/cpu/torchvision-0.29.2%2Bcpu-py3-none-manylinux_2_28_x86_64.whl",
+        "etag": "\"6abfd1e3c5c915579b975ffde811dc77\"",
+        "last_modified": "Wed, 28 Oct 2026 14:19:46 GMT"
+      }
+    ],
+    "no_cookie_replay_in_candidate": true
+  },
+  "wide_integer_stat_check": {
+    "rows": [
+      {
+        "kind": "old_record",
+        "name": "einops",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "filelock",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "fsspec",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "jinja2",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "markupsafe",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "mpmath",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "networkx",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "numpy",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "pillow",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "setuptools",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "sympy",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "torch",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "torchvision",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "old_record",
+        "name": "typing-extensions",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "body_sha64": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "anyio",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "certifi",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "click",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "h11",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "httpcore",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "httpx",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "huggingface-hub",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "idna",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "markdown-it-py",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "mdurl",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "packaging",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "pyyaml",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "regex",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "rich",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "safetensors",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "shellingham",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "sniffio",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "tqdm",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      },
+      {
+        "kind": "copied_wheel",
+        "name": "typer",
+        "stat_arity": 5,
+        "all_integer": true,
+        "size_equal": true,
+        "wide_timestamps_preserved": true,
+        "expected_match": true
+      }
+    ],
+    "all_passed": true,
+    "old_RECORD_count": 14,
+    "copied_wheel_count": 19,
+    "no_numeric_lexeme_reencoding": true
+  },
+  "lock_text_reconstruction": {
+    "equality": true,
+    "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+    "bytes": 2971,
+    "git": "2e57ba51cea8f9188b8099881d92517a9f99a4bc",
+    "ten_source_tuples": 10,
+    "scope": "Original lock exact textual reconstruction from frozen plan and original source tuples only; no installed files read"
+  },
+  "lifecycle_text_equality": {
+    "baseline": "5f00bbb0fcc7a9ba9638b98dbac1acef79c2eb4a",
+    "actual_git": "5f00bbb0fcc7a9ba9638b98dbac1acef79c2eb4a",
+    "rows": [
+      {
+        "name": "absent",
+        "equal": true,
+        "sha256": "196248e38fb06a14ee5eb83f42a54e3ab73841b20a43efbc88c7c10dc1bb68e9"
+      },
+      {
+        "name": "cleanup",
+        "equal": true,
+        "sha256": "738be07c626f3edada250f28d46c0b2ab732ed1567f46bb8e329f43aa3fcecf2"
+      },
+      {
+        "name": "run",
+        "equal": true,
+        "sha256": "fe82d29357288b2382b4ac39cff56e5b712076451f285dd38df4bc9c58839b2b"
+      },
+      {
+        "name": "stop",
+        "equal": true,
+        "sha256": "df4baca6939693b8aad40161cc44ee20bf772dc9a0532a3adadff3f98c909bfa"
+      },
+      {
+        "name": "resource_state",
+        "equal": true,
+        "sha256": "0cfac1b864f41458d46de9f03783b8d8c4f97037ec00c7951ce37c4244edc9aa"
+      }
+    ],
+    "all_equal": true,
+    "scope": "Five named bodies textual equality only; baseline other body not semantically reviewed in this turn"
+  },
+  "official_primary_reads": [
+    {
+      "repository": "pypa/pip",
+      "ref": "24.0",
+      "path": "src/pip/__main__.py",
+      "api_sha": "5991326115fe5026470165b387ba2bc78bceb006",
+      "actual_git": "5991326115fe5026470165b387ba2bc78bceb006",
+      "sha256": "5b36e11d74db484ea0058d7d98d37d9b8b39a3fdfae4b3af4d84a0aa06dd0611",
+      "bytes": 854,
+      "equals_private": true,
+      "url": "https://github.com/pypa/pip/blob/24.0/src/pip/__main__.py"
+    },
+    {
+      "repository": "pypa/pip",
+      "ref": "24.0",
+      "path": "pyproject.toml",
+      "api_sha": "7496a08ee2cb42f4df71cc07975a9a8154f6ed2b",
+      "actual_git": "7496a08ee2cb42f4df71cc07975a9a8154f6ed2b",
+      "sha256": "5110461e97b0d85f814a3d6677a4a3005bfe1b5e6ab582b887b5f4da5e2ff0fe",
+      "bytes": 5552,
+      "equals_private": true,
+      "url": "https://github.com/pypa/pip/blob/24.0/pyproject.toml"
+    }
+  ],
+  "outstanding_actual_gates": [
+    "ordinary ROOT-only staging and resource admission",
+    "actual 19 complete source wheels and 14 old RECORD hash/stat",
+    "actual 287 HTTP requests and all20 assembled complete wheel hashes",
+    "ordinary venv and both official pip CLI installations",
+    "pip check and target metadata query",
+    "actual installed39 RECORD closure and ten Transformers hashes",
+    "same2971B original runtime_lock equality from actual installed files",
+    "actual deadlines/process-group absence/output metadata sizes and H terminal accounting"
+  ],
+  "not_performed": {
+    "candidate_AST": true,
+    "candidate_import": true,
+    "candidate_execution": true,
+    "package_download": true,
+    "package_install": true,
+    "H_call": true,
+    "Git_tree_commit_or_ref_mutation": true,
+    "model_or_encoder_forward": true
+  },
+  "all_pure_data_groups_passed": true
+}

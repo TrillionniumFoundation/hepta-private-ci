@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.fixed39-restoration-independent-peer-delivery.v1",
+  "reviewer": "control_theory",
+  "status": "PASS_STATIC_WITH_EXPLICIT_RUNTIME_BOUNDARIES",
+  "files": [
+    {
+      "path": "FIXED39_RESTORATION_PARENT_PIP_RECORD_PEER_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6643f319581c5dfcf6cd77671a3bd5da3dd64e13",
+      "git_blob": "6643f319581c5dfcf6cd77671a3bd5da3dd64e13",
+      "bytes": 7627,
+      "sha256": "0171d6ff6b5fe57973ea84aa3b1296d49ecefbfed016e3b41b7b4b0ce6c5fed6",
+      "readback_exact": true
+    },
+    {
+      "path": "INDEPENDENT_STATIC_CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f680596df790ebdfa5be07363bcfd354e9b5c92",
+      "git_blob": "3f680596df790ebdfa5be07363bcfd354e9b5c92",
+      "bytes": 51252,
+      "sha256": "bcf95ae755faac0e0fd1f8ee386560d507b629bdaeadfebfc10c8cd13a9aa9f6",
+      "readback_exact": true
+    }
+  ],
+  "reviewed_final": {
+    "author_delivery": "24421e8e52819e759521bf6402659e5255cd4275",
+    "parent": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+    "child": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5",
+    "protocol": "4e2ac353299bad6585c8badc2594d8c9803c44e9",
+    "process": "3ab77321fae52cceaa0b8b5ba503dc9f575f53fe",
+    "create_parent": "569dd743cb445e50a54266e509d647e5b3086e27",
+    "create_child": "183a866704d64c705221fa1d2a17932e59d15efb",
+    "source_closure": "169279eb44b0f81bebbbf1cb2925bcb97e7b859a",
+    "source_delta": "c6374200aacdd56d4323b98d5af8b54d60cf8232",
+    "document_delta": "b01d07a3ce9df842d7663347787450e3974b5f44",
+    "input": "a879fed7f98100f310358ecdc72548ca240af4d5",
+    "plan": "358477faba9bb725d0b38d639e3ab2ef65e094e2"
+  },
+  "independent_results": {
+    "source_delta_forward_and_inverse": true,
+    "document_delta_forward_and_inverse": true,
+    "logical_fixes": 2,
+    "total_source_edits": 3,
+    "fixed_package_predicates": 319,
+    "all_predicates_passed": true,
+    "fixed_packages": 39,
+    "copied_wheels": 19,
+    "new_wheels": 20,
+    "new_body_bytes": 285651470,
+    "whole_wheel_bytes": 289775794,
+    "exact_GET_ranges": 287,
+    "wide_integer_stat_tuples": 33,
+    "unchanged_lifecycle_bodies": 5,
+    "actual_execution": false
+  },
+  "closure_limits": {
+    "metadata_and_installer_success_not_ABI_or_model_test": true,
+    "official_pip_primary_ref": "pypa/pip@24.0",
+    "record_vs_wheel_vs_generated_metadata_separate": true,
+    "source_hashes_not_immutable_lease": true,
+    "usage_snapshot_before_final_publication": true,
+    "output_bounds_post_observed": true,
+    "predecessor_sources_preserved": true
+  },
+  "actions_performed": [
+    "Normal Git read",
+    "Independent raw UTF8 Git/SHA/size computation",
+    "Textual full-source review and exact forward/reverse delta",
+    "JSON/integer metadata checks",
+    "Git create_blob and exact full readback"
+  ],
+  "not_performed": [
+    "Candidate AST/import/run",
+    "Wheel body download/install",
+    "H call/start/mutation",
+    "Git tree/commit/ref",
+    "Model/encoder/natural-bank/scientific run"
+  ],
+  "local_files_claimed": false,
+  "suggested_repository_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/desktop_encoder_environment_restore39_v1/control_theory_peer"
+}
