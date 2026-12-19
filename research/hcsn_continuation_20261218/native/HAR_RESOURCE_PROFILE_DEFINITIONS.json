@@ -1,0 +1,30 @@
+{
+  "schema": "hcsn.official-colab.resource-definitions.v1",
+  "source_file": "resource_profiles.py",
+  "source_sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1",
+  "profiles": [
+    {
+      "schema": "hepta-colab-resource-v1",
+      "name": "legacy-600s-32m-v1",
+      "limits": {
+        "max_wall_seconds": 600,
+        "max_artifact_bytes": 33554432,
+        "max_output_bytes": 8388608
+      },
+      "sha256": "64ff814dbb4f18dcb34d4e695f48bb12812110f62f8b9f683d1bd4451a1ae6ae"
+    },
+    {
+      "schema": "hepta-colab-resource-v1",
+      "name": "research-3600s-128m-v1",
+      "limits": {
+        "max_wall_seconds": 3600,
+        "max_artifact_bytes": 134217728,
+        "max_output_bytes": 8388608
+      },
+      "sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3"
+    }
+  ],
+  "source_definition": "Closed profiles; not caller-controlled limit overrides",
+  "existing_runtime_modified": false,
+  "resource_profile_selected": false
+}
