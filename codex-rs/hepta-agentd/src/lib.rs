@@ -273,6 +273,9 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+mod memory_process_custody;
+mod memory_serving_process;
+mod memory_trainer_process;
 mod native_memory;
 mod native_memory_context_binding;
 #[cfg(test)]
@@ -355,6 +358,21 @@ mod runtime;
 mod runtime_tasks;
 mod self_iteration;
 mod shared_terminal_cell;
+pub use memory_serving_process::MemoryServingProcessConfigV1;
+pub use memory_serving_process::MemoryServingProcessV1;
+pub use memory_serving_process::MemoryServingQueryV1;
+pub use memory_serving_process::MemoryServingResultV1;
+pub use memory_trainer_process::MemoryTrainerProcessConfigV1;
+pub use memory_trainer_process::MemoryTrainerProcessV1;
+pub use shared_terminal_cell::MemoryServingHandleV1;
+pub use shared_terminal_cell::MemoryServingOwnerHandlesV1;
+pub use shared_terminal_cell::MemoryServingQualificationV1;
+pub use shared_terminal_cell::SelectedMemoryServiceV1;
+pub use shared_terminal_cell::SelectedMemoryTensorModelV1;
+pub use shared_terminal_cell::SharedMemoryTensorCandidateV1;
+pub use shared_terminal_cell::SharedMemoryTensorModelV1;
+pub use shared_terminal_cell::SharedMemoryTrainingError;
+pub use shared_terminal_cell::SharedMemoryTrainingV1;
 mod shared_terminal_clock;
 mod shared_terminal_publication;
 mod shared_terminal_runtime;
@@ -938,6 +956,8 @@ pub use authority_host_native_launch::diagnose_native_launch;
 #[cfg(target_os = "linux")]
 pub use authority_host_native_launch::launch_host_authority_native_session;
 #[cfg(target_os = "linux")]
+pub use authority_host_native_launch::launch_host_authority_native_session_with_deployment_lock;
+#[cfg(target_os = "linux")]
 mod authority_host_admin;
 #[cfg(target_os = "linux")]
 mod authority_host_service;
@@ -1098,6 +1118,8 @@ pub use authority_host_service::resident::AgentdRootResidentLearningClientV3;
 pub use authority_host_service::resident::ROOT_RESIDENT_LEARNING_EXECUTE_V3;
 #[cfg(target_os = "linux")]
 pub use authority_host_service::resident::ROOT_RESIDENT_LEARNING_READBACK_V3;
+#[cfg(target_os = "linux")]
+pub use authority_host_service::resident::RootResidentLearningConnectionV3;
 #[cfg(target_os = "linux")]
 pub(crate) use authority_host_service::resident::RootResidentLearningEffectGateV3;
 #[cfg(target_os = "linux")]

@@ -33,6 +33,9 @@ use crate::config::AgentdSocketInputs;
 #[path = "runtime_source_capture.rs"]
 pub(crate) mod source_capture;
 
+#[path = "memory_runtime_bootstrap.rs"]
+mod memory_bootstrap;
+
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
 const APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
@@ -50,9 +53,26 @@ pub async fn run(config: AgentdConfig, arg0_paths: Arg0DispatchPaths) -> Result<
 /// Startup, readiness, generation fences and the existing drain sequence remain
 /// unchanged. Completing the future requests shutdown; it grants no authority.
 pub async fn run_with_shutdown(
+    config: AgentdConfig,
+    arg0_paths: Arg0DispatchPaths,
+    shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
+) -> Result<(), AgentdError> {
+    run_composed_with_shutdown(config, arg0_paths, shutdown, /*memory_bootstrap*/ None).await
+}
+
+async fn run_composed(
+    config: AgentdConfig,
+    arg0_paths: Arg0DispatchPaths,
+    memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
+) -> Result<(), AgentdError> {
+    run_composed_with_shutdown(config, arg0_paths, shutdown_signal(), memory_bootstrap).await
+}
+
+async fn run_composed_with_shutdown(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
     shutdown: impl Future<Output = Result<(), AgentdError>> + Send,
+    mut memory_bootstrap: Option<memory_bootstrap::MemoryRuntimeBootstrapV1>,
 ) -> Result<(), AgentdError> {
     let notes_objective = config.notes_objective();
     let desktop_objective = config.desktop_objective();
@@ -190,6 +210,9 @@ pub async fn run_with_shutdown(
         ));
     }
     let (identity, registry, writer_lock) = config.into_parts();
+    if let Some(bootstrap) = memory_bootstrap.as_mut() {
+        bootstrap.retain_process_writer(Arc::clone(&writer_lock))?;
+    }
     let federation_owner_layouts = registry
         .load()?
         .agents
@@ -451,7 +474,12 @@ pub async fn run_with_shutdown(
     if let Some(owner) = &compaction_recovery {
         owner.reconcile_once(state.as_ref()).await?;
     }
+    if let Some(bootstrap) = memory_bootstrap.as_mut() {
+        bootstrap.preflight(state.as_ref()).await?;
+    }
     state.mark_runtime_prerequisites_ready()?;
+    let memory_attached = memory_bootstrap.is_some();
+    let memory_ready = memory_bootstrap::startup_readiness_gate_v1();
     let cancellation = CancellationToken::new();
     let _native_memory_registration_lifetime = native_memory_registration
         .map(|registration| {
@@ -507,6 +535,10 @@ pub async fn run_with_shutdown(
         .transpose()?;
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let startup: Result<(), AgentdError> = async {
+        if let Some(mut bootstrap) = memory_bootstrap {
+            bootstrap.preflight(state.as_ref()).await?;
+            bootstrap.attach(&mut tasks, memory_ready.clone())?;
+        }
         if let Some(owner) = circuit_task {
             tasks.spawn_required(
                 "circuit-task-owner",
@@ -690,6 +722,14 @@ pub async fn run_with_shutdown(
     if let Err(error) = startup {
         tasks.shutdown().await;
         return Err(error);
+    }
+    if memory_attached {
+        if let Err(error) = state.refresh_generation() {
+            tasks.shutdown().await;
+            return Err(error);
+        }
+        // Only the fully registered, still-current host releases this gate.
+        memory_ready.cancel();
     }
     #[cfg(target_os = "linux")]
     if let Some((capture, close)) = original_source_capture {

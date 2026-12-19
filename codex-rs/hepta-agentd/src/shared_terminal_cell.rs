@@ -40,11 +40,22 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_bound_training.rs"]
 mod bound_training;
+#[path = "shared_memory_training.rs"]
+mod memory_training;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
 use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
 use bound_training::SharedTerminalSourceRelationV1;
+pub use memory_training::MemoryServingHandleV1;
+pub use memory_training::MemoryServingOwnerHandlesV1;
+pub use memory_training::MemoryServingQualificationV1;
+pub use memory_training::SelectedMemoryServiceV1;
+pub use memory_training::SelectedMemoryTensorModelV1;
+pub use memory_training::SharedMemoryTensorCandidateV1;
+pub use memory_training::SharedMemoryTensorModelV1;
+pub use memory_training::SharedMemoryTrainingError;
+pub use memory_training::SharedMemoryTrainingV1;
 
 #[derive(Debug, thiserror::Error)]
 pub enum SharedTerminalCellError {

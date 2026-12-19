@@ -463,13 +463,11 @@ impl ObjectiveRuntimeHost {
             RunStartObjectiveDispositionV1::Compiled => {
                 if let Some(receipt) = agentd.execute_circuit_task_record(&record).await? {
                     match receipt.trace().run().outcome() {
-                        Some(codex_hepta_automation::CircuitExitV2::Succeeded { .. }) => {
+                        Some(codex_hepta_automation::CircuitExitV2::Succeeded) => {
                             "circuit_succeeded"
                         }
-                        Some(codex_hepta_automation::CircuitExitV2::Failed { .. }) => {
-                            "circuit_failed"
-                        }
-                        Some(codex_hepta_automation::CircuitExitV2::Abstained { .. }) => {
+                        Some(codex_hepta_automation::CircuitExitV2::Failed) => "circuit_failed",
+                        Some(codex_hepta_automation::CircuitExitV2::Abstained) => {
                             "circuit_abstained"
                         }
                         None => return Err(invalid("Circuit task returned no terminal outcome")),

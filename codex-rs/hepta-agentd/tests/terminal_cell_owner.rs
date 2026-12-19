@@ -13,6 +13,8 @@ use codex_hepta_learning_ledger::*;
 use codex_hepta_types::FixedQ32;
 use std::fs::File;
 
+#[path = "support/memory_training_cases.rs"]
+mod memory_training_cases;
 #[path = "support/terminal_publication_owner.rs"]
 mod publication_support;
 #[path = "support/terminal_cell_owner.rs"]
@@ -619,7 +621,7 @@ async fn clean_agent_recall_replay_training_load_and_source_withdrawal() {
         let binding = codex_hepta_agentd::DecisionReplayBindingV1::for_decision(
             &replay,
             data.snapshot.dataset_digest,
-            &record,
+            record,
         )
         .unwrap();
         let evidence = sign(
