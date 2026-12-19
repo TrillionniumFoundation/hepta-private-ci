@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.ndu.report-general-affine-synthesis.peer.v1",
+  "intended_path": "ndu-audit-evidence/general_affine_ndu_synthesis_peer_review_20261219.json",
+  "reviewer": "ndu_theory",
+  "scope": [
+    "New report section 5.13",
+    "New report section 5.14"
+  ],
+  "reviewed_git_blob": "5ad37208b25390407fb63f906e6a8c0dae285275",
+  "reviewed_sha256": "82df9e5662fc2fb2a208a26827fc2d6b96f2484bfc4ab695a78ba41054d04082",
+  "status": "mathematical_peer_passed",
+  "source_bytes_verified": true,
+  "review_method": "Read the final complete text once after reviewing its earlier actual 04e26699 source; no reconstruction of offline Markdown originals.",
+  "checks": [
+    "Frozen forward law/policy/terminal/driver make the true utility independent of a critic used only as an estimator.",
+    "Linearized BSDE explicitly defines Z^V and predictable coefficients. The integrating-factor product cancels the b dot Z^V terms with the correct sign.",
+    "Conditional target representation and terminal/driver residual identity hold under the stated integrability and true-martingale conditions.",
+    "L_g/2 quadratic Taylor remainder is the correct Euclidean joint (y,z) gradient-Lipschitz bound.",
+    "Limited feature/head representation, projection and regularization errors are distinct from the linearized target value.",
+    "The fixed g=kappa*z and +/-sin(W_T) example has identical terminal marginals but opposite U_0 when 0<kappa*T<pi; it is a general-driver counterexample, not a statement about every entropic driver.",
+    "The b=0 deterministic path bound is explicitly a sufficient example, not a necessary condition. Entropic remaining-return convention excludes repeatedly charging already paid costs.",
+    "Finite ordered bounded stopping times with tau_N=T, next-time measurability of B_i/D_i and tower property yield the affine-y recursion.",
+    "The constant-coefficient B/D formulas and delta=0 limit are correct. a<=0 ensures D<=1; clipping positive-a discounts would change the problem.",
+    "M+C*H bounds complete true-path targets. Arbitrary bootstrap continuation requires its own remaining-horizon bound and approximation error.",
+    "Producer discussion states the missing actual clock/cost/successor and four-modality selected-path bridge, without claiming new execution."
+  ],
+  "required_corrections": [],
+  "execution": {
+    "fitting": false,
+    "sampling": false,
+    "numerical_solver": false,
+    "source_modified": false
+  },
+  "original_document_boundary": "This review binds only the new synthesis blob. It neither restores nor verifies the byte identity of the unavailable original 40a210... / 544891... Markdown files."
+}

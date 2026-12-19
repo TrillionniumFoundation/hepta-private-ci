@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.ndu.related-research-source-review.v1",
+  "reviewer": "/root",
+  "repository": "TrillionniumFoundation/hepta-runtime",
+  "commit": "8d2cb6168d03ab03a3a0fc525342efef29c478e8",
+  "observed_utc": "2026-12-19 05:51:59 UTC",
+  "files": [
+    {
+      "path": "experiments/weight/toolkit_reproduction_20261217_77ebb/REPORT_ZH.md",
+      "git_blob": "4c9aa61cbf19bd0d300dd4c57ab545694b88ca4a",
+      "read_scope": "complete"
+    },
+    {
+      "path": "experiments/weight/toolkit_reproduction_20261217_77ebb/protocol.json",
+      "git_blob": "278287462ae0cdcb0cba5255f077d75bf6975f7c",
+      "read_scope": "complete"
+    },
+    {
+      "path": "experiments/weight/toolkit_reproduction_20261217_77ebb/run_reproduction.py",
+      "git_blob": "80fc3580aba36a417a77f6efa96822a3bcc964e1",
+      "read_scope": "complete"
+    },
+    {
+      "path": "experiments/weight/toolkit_reproduction_20261217_77ebb/SUMMARY.json",
+      "git_blob": "29413b681fed77f072fb9775c39902358035dce6",
+      "read_scope": "complete"
+    },
+    {
+      "path": "experiments/weight/toolkit_reproduction_20261217_77ebb/source_manifest.json",
+      "git_blob": "8bdd12e0486571762697026d34975a5bf52e4fe5",
+      "read_scope": "complete"
+    }
+  ],
+  "conclusions": [
+    "The frozen-gate SwiGLU finite delta is exactly linear in the writable rank-one vector u when W_gate, W_down and v are fixed.",
+    "The harness compares five methods over 24 seeded synthetic inputs, eight validation candidates per method; it does not train a complete neural model.",
+    "The closed-form arm uses ridge+1e-12 in the actual solve. Adam uses the same cached quadratic but a different declared regularization and learning-rate grid, so equal candidate counts do not mean every candidate is an identical-objective head-to-head comparison.",
+    "The source selects on validation only and evaluates retained u on independent seeded test draws. The published aggregates retain background-limit failures: 2/24 for exact solve, 3/24 for 256-step Adam, 2/24 for 2048-step Adam.",
+    "The OOD positive inputs change the positive shift to 0.5; the OOD background evaluation reuses test background. This is a specified one-sided input shift, not a full joint OOD law.",
+    "Optimizer clocks exclude exact_design, H/b construction, validation selection, data generation and full model/task replay. Upstream and unprotected times are one combined two-call duration split equally, not separately observed arm timings.",
+    "The summary reports exact test J 0.1600438389781886 and 256-step Adam J 0.15899866232980794; it does not establish an editing quality advantage over the matched writable-vector optimizer.",
+    "The complete 3659570-byte raw evidence ZIP is identified by SHA256 4ba78ddfb1e98cd0546a14aaf342f48f0a010f012039533a09c213321aba7e5b but was not read or independently reverified in this supplemental review."
+  ],
+  "new_fit_sampling_or_model_execution": false,
+  "raw_evidence_reverified": false,
+  "public_literature_claims_independently_reverified": false,
+  "result": "source_and_report_scope_review_completed"
+}

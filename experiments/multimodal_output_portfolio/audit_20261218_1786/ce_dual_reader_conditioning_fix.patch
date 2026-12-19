@@ -1,0 +1,36 @@
+--- review_ce_dual_saved_vectors.initial.py
++++ review_ce_dual_saved_vectors.py
+@@ -78,7 +78,22 @@
+             "conditional_distance_from_gradient": gradient_norm / lam,
+             "conditional_distance_from_gap": (2 * gap / lam).sqrt(),
+         }
+-        discrepancies = [close_decimal(v, reference[k]) for k, v in scalars.items()]
++        # An 80-digit gap subtracts two objectives. Taking its square root
++        # amplifies that absolute gap error near a stationary point; preserve
++        # the primary tolerance and propagate this existing discrepancy.
++        discrepancies = [close_decimal(v, reference[k]) for k, v in scalars.items()
++                         if k != "conditional_distance_from_gap"]
++        reference_gap = Decimal(reference["primal_minus_dual_gap"])
++        assert reference_gap >= 0
++        reference_gap_distance = (2 * reference_gap / lam).sqrt()
++        close_decimal(reference_gap_distance, reference["conditional_distance_from_gap"])
++        actual_gap_distance = scalars["conditional_distance_from_gap"]
++        denominator = actual_gap_distance + reference_gap_distance
++        propagated = ((2 * abs(gap - reference_gap) / lam) / denominator
++                      if denominator else Decimal(0))
++        distance_difference = abs(actual_gap_distance - Decimal(reference["conditional_distance_from_gap"]))
++        assert distance_difference <= propagated + Decimal("1e-70")
++        discrepancies.append(distance_difference)
+         assert len(reference["primal_gradient"]) == d
+         discrepancies += [close_decimal(v, s) for v, s in zip(gradient, reference["primal_gradient"])]
+         assert reference["valid"] and reference["finite"] and reference["dual_feasible"]
+@@ -154,7 +169,8 @@
+                        ("RUN_STATUS.json", "science/results_v1/inputs.json", "science/results_v1/results.json")},
+         "fit_identities_verified": 264, "unique_saved_vector_pairs": 24,
+         "decimal_precision": 100, "reference_precision": 80,
+-        "reference_comparison_absolute_or_relative_tolerance": "1e-70 * max(1,abs(reference))",
++        "primary_reference_comparison_tolerance": "1e-70 * max(1,abs(reference))",
++        "sqrt_gap_distance_comparison": "Verify the reference square root at primary tolerance, then propagate the observed gap discrepancy by the difference-of-squares identity.",
+         "evaluations": evaluations,
+         "maximum_saved_gradient_l2": str(max(Decimal(e["gradient_l2"]) for e in evaluations.values())),
+         "minimum_saved_primal_dual_gap": str(min(Decimal(e["primal_minus_dual_gap"]) for e in evaluations.values())),

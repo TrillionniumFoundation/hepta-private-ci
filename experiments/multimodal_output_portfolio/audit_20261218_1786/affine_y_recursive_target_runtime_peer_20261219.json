@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.runtime-static-mathematical-peer.v1",
+  "reviewer": "runtime_resources",
+  "document": "ndu-audit-evidence/affine_y_recursive_target_collection_zh.md",
+  "document_sha256": "54489108445799ad284843846aa0eb6cc70f641b6c582a5b82d4cdb4f3c82ddf",
+  "corresponding_author_source_review_sha256": "4c639fad50475f33ca44879f4862456890f5d629585dc883d117dee371611e95",
+  "observed_lines": 83,
+  "scope": "Full mathematical note and final true-path/bootstrap label-domain readback; no new expansion of its five source pins into a code audit.",
+  "conclusion": "pass_for_stated_conditions",
+  "checked": [
+    "For a<=0, D_i is in (0,1]; B_i+D_i*T_(i+1) is the stated exact true-path segment decomposition.",
+    "Bounded stopping segments and the stated adapted integrable coefficients permit conditional tower recursion; future realized labels are not actor inputs.",
+    "The full true-path target satisfies abs(T_i)<=M+C*H under bounded payoff and horizon hypotheses.",
+    "Q32 encoding/projection error is distinct from continuous target error."
+  ],
+  "correction_read_back": "The final text distinguishes the full true-path bound from bootstrap labels B_i+D_i*barU_(i+1). Bootstrap requires a remaining-horizon continuation bound or an explicit continuation-error budget; barU in [-8,8] alone cannot guarantee the target range after adding B_i.",
+  "validation_kind": "read_only_mathematical_and_interface_peer",
+  "new_fit_sampling_test_or_build": false,
+  "limitation": "Collector and protocol requirements in this note are not asserted to be implemented or exercised."
+}

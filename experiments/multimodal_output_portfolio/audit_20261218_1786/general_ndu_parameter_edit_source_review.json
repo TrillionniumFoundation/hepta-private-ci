@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.ndu.source-and-derivation-scope.v1",
+  "author": "/root/ndu_theory",
+  "date": "2026-12-18",
+  "document": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/general_ndu_parameter_edit_contract_zh.md",
+    "sha256": "40a21025493ec39cf8c959ace54863bc21b4e386d8360f63ffbffb693622331b",
+    "lines": 153,
+    "bytes": 11265
+  },
+  "scope": "New parameter-role and frozen-path-target interface supplement; existing full adjoint, discrete implicit Jacobian and local improvement results are explicitly inherited, not reclassified as new.",
+  "sources": [
+    {
+      "repository_commit": "f430cbd333d46f53f505372a935e78e062937b0c",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/GENERAL_RECURSIVE_NDU_FORWARD_HJB_VARIATION_ZH.md",
+      "blob": "36379dc312b6d3b3e73d632354f23522c8493995",
+      "sha256": "5a9aa90d1b43ba1de188242b0fdabcbb14c381dc7fb942486dec4258544c6dec",
+      "bytes": 21655,
+      "read_scope": "full document; existing derivations distinguished from this interface supplement"
+    },
+    {
+      "repository_commit": "f430cbd333d46f53f505372a935e78e062937b0c",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/BILEVEL_ENCODER_CONTROL_ENVELOPE_ZH.md",
+      "blob": "cd48a8878f3603755e46a5f19b401fa73f62677a",
+      "sha256": "2162e12a2536bd1f3126922a615274dba8c4207d9d10d3e6a915921d52719c5f",
+      "bytes": 9485,
+      "read_scope": "full document; existing derivations distinguished from this interface supplement"
+    },
+    {
+      "repository_commit": "f430cbd333d46f53f505372a935e78e062937b0c",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/MONOTONE_TILTED_NDU_SOLVER_ZH.md",
+      "blob": "3e72041e5071daa29d0b6c345c4cdb805d09255d",
+      "sha256": "df91464393bbbe3b173a7a5a8552f408ea32b26f532b5462e5b81a32aa354081",
+      "bytes": 14626,
+      "read_scope": "full document; existing derivations distinguished from this interface supplement"
+    },
+    {
+      "repository_commit": "f430cbd333d46f53f505372a935e78e062937b0c",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_canonical_source_review/NDU_CANONICAL_BRIDGE_ZH.md",
+      "blob": "1d197431fdf8206e484fd130f4d109c3f46ed6a5",
+      "sha256": "ab1ae0bcf6f038b98055ada49ad95a2b7aeeb9d658e353dfcb54afc5acac862d",
+      "bytes": 26253,
+      "read_scope": "targeted terminal/CE/adjoint statements via git grep; not a new whole-document proof review"
+    },
+    {
+      "repository_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+      "path": "docs/learning/NDU_FBSDE_SPEC.md",
+      "blob": "d7ecc62df03eb1cf9456787b5cc7d916c414b258",
+      "sha256": "199c18d5cbee45434128b0511e4f5a1de103a85e39d1ada44849f920621d9c17",
+      "bytes": 32126,
+      "read_scope": "Utility-to-parameter learning contract section fully read"
+    },
+    {
+      "repository_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+      "path": "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+      "blob": "591b360f9a251b9a7965cecd6afcc26879241e76",
+      "sha256": "2b10e80da3b26b8acf289000f3717c326a3d6e6e3f3673fe857c22399d8eb7c9",
+      "bytes": 8921,
+      "read_scope": "full module: identity fields, Q24/unit-weight domain and numerical/source separation"
+    },
+    {
+      "repository_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+      "path": "codex-rs/hepta-neuron/src/masked_head_ridge.rs",
+      "blob": "71f1726647c11f78c47ae301b19a014ce0f985a3",
+      "sha256": "2a731f304eea47a632f14ccce36b000206508da9b4cfb9cdb006980c8864b1d6",
+      "bytes": 10394,
+      "read_scope": "full module: fixed mean/ridge and actual deployment checks"
+    },
+    {
+      "repository_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "blob": "2667756f1e6e0c603cfc805096dcad0c4600ecbb",
+      "sha256": "bee074933e0611b97d22bbcc1ea1e7f36d1303ab116ea6d3672aedc6c60b952f",
+      "bytes": 18029,
+      "read_scope": "full source from prior E/F peer plus current targeted source/target-unit search"
+    },
+    {
+      "repository_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "blob": "fb6df7d37c6d9b715cc183a1a37052d44be97e46",
+      "sha256": "5b0f3a3c544d6ea13390ac332888b5e5dc86da90244fef1840fb9680a24d41db",
+      "bytes": 14085,
+      "read_scope": "full source from prior K/L peer plus current targeted source/target-unit search"
+    }
+  ],
+  "local_prior_proofs": [
+    {
+      "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/general_ndu_sensitivity_zh.md",
+      "sha256": "410f9ce85d8864831f311b865620b334d1266f382e5c5fb6655f2806042ec417"
+    },
+    {
+      "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/masked_ndu_targets_zh.md",
+      "sha256": "65ef7fc9a44b98fc76911f4df94646478302fa1ccdd60dbbc2fa48e86dddc968"
+    },
+    {
+      "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/nonzero_ce_cohort_contract_zh.md",
+      "sha256": "2dc36ecc253d7309e90ca6dd237e119a0d7456ad6f59a203bbd72f97a66acdd8"
+    },
+    {
+      "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/ce_fixed_feature_dual_edit_zh.md",
+      "sha256": "edd5a7ceb98760d9777f7c23beb9ad98e2d241dcc6f030b7d3706f34af44fea8"
+    }
+  ],
+  "primary_reference": {
+    "url": "https://webhomes.maths.ed.ac.uk/~gdosrei/publications/AnkirchnerImkellerReis2007.diffbsde.pdf",
+    "web_ref": "turn601925694view0",
+    "theorem_find_ref": "turn276527108view0",
+    "scope": "Theorem 2.1 parameter differentiability under its stated conditions; the supplement directly proves its linear product, regression decomposition, residual and bounded-terminal example."
+  },
+  "derived_checks": [
+    "Critic-only parameter does not change the unique frozen true BSDE solution.",
+    "Frozen affine-driver multiplier has the positive g_z stochastic-exponential sign; Ito cross term cancels b dot K.",
+    "Conditional squared-error projection targets the fixed affine BSDE value, with separate continuation and Taylor residual terms.",
+    "The fixed g(z)=kappa*z sine example has equal bounded terminal marginal laws and opposite root utility, without changing the driver or cost.",
+    "No claim extends this example to an entropic or separately symmetry-constrained driver.",
+    "A bounded conditional value does not bound the lognormal path target; b=0 supplies an explicit bounded-label sufficient condition compatible with the declared numerical range only under a new valid target profile."
+  ],
+  "review_corrections": {
+    "reviewed_snapshot_sha256": "450b6bbef56a33e7ae115eb3500a1f80f7bbaa428b7081f87d896e25a2382b31",
+    "applied": [
+      "The affine-driver/identical-terminal condition is sufficient for zero error, not necessary.",
+      "The entropic sufficient example explicitly uses R_t=xi+integral_t^T r_s ds and distinguishes already-paid 0..t costs."
+    ],
+    "formula_changes": false
+  },
+  "verification": {
+    "source_edits": false,
+    "scientific_execution": false,
+    "solver_import_or_fit": false,
+    "sampling": false,
+    "native_execution": false
+  },
+  "independent_peer_status": "Root and runtime read the full preceding snapshot; their two precise wording corrections are applied. Final independent review records remain separate."
+}
