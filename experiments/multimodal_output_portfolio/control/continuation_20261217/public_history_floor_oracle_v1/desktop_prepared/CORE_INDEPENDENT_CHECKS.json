@@ -1,0 +1,313 @@
+{
+  "schema": "hepta.finite-floor-oracle.independent-static-checks.v1",
+  "candidate_executed": false,
+  "AST_parsed": false,
+  "H_called": false,
+  "refs_changed": false,
+  "identities": {
+    "core": {
+      "bytes": 17285,
+      "lines": 370,
+      "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+      "git_blob": "35475f747f53b325c85425244e430ba74952095a"
+    },
+    "wrapper": {
+      "bytes": 91430,
+      "lines": 321,
+      "sha256": "e614e3f73e5cd057c2a6069a6cfafc9cb63385234f61e800fc79fc811115b661",
+      "git_blob": "4458418206594461094eb13905c97971161d3a7d"
+    },
+    "PLAN": {
+      "bytes": 1183,
+      "lines": 53,
+      "sha256": "90802155e5cb67e8a9855c400525295d0f79a5aa925f0dab93353fa1deb144ec",
+      "git_blob": "4fbca11cb7c251a583b2fea0d7238bade8d2bdbc"
+    },
+    "EXECUTE": {
+      "bytes": 368,
+      "lines": 14,
+      "sha256": "fe5a978592aef05ec31dbb987fa34d322956686de16d95800ff1587172fe60a3",
+      "git_blob": "88d27b84d259fca3a5b5374d6b6019558f9bf367"
+    },
+    "INSPECT": {
+      "bytes": 367,
+      "lines": 14,
+      "sha256": "4348bf2be9fd55fda4214644615f7e57b4f4d28882ea10a4f4034b2054cc7e0a",
+      "git_blob": "f3964765594a2fd5463ddc02e60b2884b6263c94"
+    },
+    "COLLECT": {
+      "bytes": 402,
+      "lines": 16,
+      "sha256": "6ff432e5f1969659c498aae4a513b78e785ad26db6ecda0aa95e09107ca67566",
+      "git_blob": "0bd5cb5947ceb5bd40a435d25f2761af54675904"
+    }
+  },
+  "manual_cases": [
+    [
+      "interior_floor",
+      15,
+      8,
+      "n=1..15; q0=(16-n)/16>=1/2 iff n<=8. Z decreases with n; unique n=8 gives (e^-1+e^-2)/2."
+    ],
+    [
+      "positive_counts_make_floor_one_infeasible",
+      15,
+      0,
+      "q0=1 requires n=0, excluded by positive action counts."
+    ],
+    [
+      "hidden_aliases_share_one_policy",
+      15,
+      0,
+      "Two equal hidden roots share n: (n/16+(16-n)/16)/2=1/2<3/4."
+    ],
+    [
+      "observed_separation_allows_distinct_policies",
+      225,
+      28,
+      "q0=1/2+(n-m)/32>=3/4 iff n-m>=8. 1+...+7=28 feasible; n=15,m=1 gives15/16."
+    ],
+    [
+      "population_floor_is_not_every_initial_floor",
+      225,
+      225,
+      "Public roots have fixed q0=0 and1; their equal mixture is1/2 for all15^2 policies."
+    ],
+    [
+      "fixed_low_initial_is_infeasible",
+      15,
+      0,
+      "Only root with every leaf q0=0 cannot reach floor1/2."
+    ],
+    [
+      "observable_quality_promises_do_not_reset_floor",
+      225,
+      225,
+      "Forced initial count16, chance1/2 to L/R, then15 policies each. Global floor1/2 holds; no local-floor reset at L."
+    ],
+    [
+      "failure_probability_and_net_payoff_remain",
+      1,
+      1,
+      "Forced count16, chance1/2 complete(+1,q=1) and failure(-1,q=0); exact failure mass1/2 and partition(1+e^-2)/2."
+    ],
+    [
+      "all_five_legal_count_menus",
+      1365,
+      1365,
+      "C(15,4)=15*14*13*12/24=1365 positive count vectors. All leaf qualities1/reward0 give Z=e^-1."
+    ]
+  ],
+  "checks": [
+    {
+      "name": "Git raw core",
+      "passed": true
+    },
+    {
+      "name": "Git raw wrapper",
+      "passed": true
+    },
+    {
+      "name": "Git raw PLAN",
+      "passed": true
+    },
+    {
+      "name": "Git raw EXECUTE",
+      "passed": true
+    },
+    {
+      "name": "Git raw INSPECT",
+      "passed": true
+    },
+    {
+      "name": "Git raw COLLECT",
+      "passed": true
+    },
+    {
+      "name": "module SHA empirical_entropic_interval",
+      "passed": true
+    },
+    {
+      "name": "module four field empirical_entropic_interval",
+      "passed": true
+    },
+    {
+      "name": "module SHA public_history_floor",
+      "passed": true
+    },
+    {
+      "name": "module four field public_history_floor",
+      "passed": true
+    },
+    {
+      "name": "complete core body equality",
+      "passed": true
+    },
+    {
+      "name": "independent original fixtures",
+      "passed": true
+    },
+    {
+      "name": "SHA fixtures",
+      "passed": true
+    },
+    {
+      "name": "independent original expectations",
+      "passed": true
+    },
+    {
+      "name": "SHA expectations",
+      "passed": true
+    },
+    {
+      "name": "nine fixed laws",
+      "passed": true
+    },
+    {
+      "name": "case name interior_floor",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count interior_floor",
+      "passed": true
+    },
+    {
+      "name": "case name positive_counts_make_floor_one_infeasible",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count positive_counts_make_floor_one_infeasible",
+      "passed": true
+    },
+    {
+      "name": "case name hidden_aliases_share_one_policy",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count hidden_aliases_share_one_policy",
+      "passed": true
+    },
+    {
+      "name": "case name observed_separation_allows_distinct_policies",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count observed_separation_allows_distinct_policies",
+      "passed": true
+    },
+    {
+      "name": "case name population_floor_is_not_every_initial_floor",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count population_floor_is_not_every_initial_floor",
+      "passed": true
+    },
+    {
+      "name": "case name fixed_low_initial_is_infeasible",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count fixed_low_initial_is_infeasible",
+      "passed": true
+    },
+    {
+      "name": "case name observable_quality_promises_do_not_reset_floor",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count observable_quality_promises_do_not_reset_floor",
+      "passed": true
+    },
+    {
+      "name": "case name failure_probability_and_net_payoff_remain",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count failure_probability_and_net_payoff_remain",
+      "passed": true
+    },
+    {
+      "name": "case name all_five_legal_count_menus",
+      "passed": true
+    },
+    {
+      "name": "hand analytic count all_five_legal_count_menus",
+      "passed": true
+    },
+    {
+      "name": "manual total2101",
+      "passed": true
+    },
+    {
+      "name": "normal CLI PLAN",
+      "passed": true
+    },
+    {
+      "name": "fixed request PLAN",
+      "passed": true
+    },
+    {
+      "name": "resource tuple PLAN",
+      "passed": true
+    },
+    {
+      "name": "normal CLI EXECUTE",
+      "passed": true
+    },
+    {
+      "name": "fixed request EXECUTE",
+      "passed": true
+    },
+    {
+      "name": "resource tuple EXECUTE",
+      "passed": true
+    },
+    {
+      "name": "normal CLI INSPECT",
+      "passed": true
+    },
+    {
+      "name": "fixed request INSPECT",
+      "passed": true
+    },
+    {
+      "name": "resource tuple INSPECT",
+      "passed": true
+    },
+    {
+      "name": "normal CLI COLLECT",
+      "passed": true
+    },
+    {
+      "name": "fixed request COLLECT",
+      "passed": true
+    },
+    {
+      "name": "resource tuple COLLECT",
+      "passed": true
+    },
+    {
+      "name": "frozen wrapper pin",
+      "passed": true
+    },
+    {
+      "name": "14 exact output names",
+      "passed": true
+    },
+    {
+      "name": "science60 distinct from management600",
+      "passed": true
+    },
+    {
+      "name": "normal four-field CREATE",
+      "passed": true
+    },
+    {
+      "name": "CREATE exact source bytes",
+      "passed": true
+    }
+  ],
+  "count": 52,
+  "all_passed": true
+}

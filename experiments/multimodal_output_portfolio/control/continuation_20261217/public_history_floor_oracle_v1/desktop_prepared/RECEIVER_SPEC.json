@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.public-history-floor-desktop-reception-spec.v1",
+  "source": {
+    "bytes": 91510,
+    "sha256": "df2f98a7a112636ba442d66a4d6249dc624b06598eeea62633ff3bc74d9c9900",
+    "git_blob": "aba72862cf357d3ee19b02caf359bc866f6376e1",
+    "lines": 321
+  },
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-public-history-floor-oracle-desktop-20261218-v1",
+  "exact_success_names": [
+    "case_00.json",
+    "case_01.json",
+    "case_02.json",
+    "case_03.json",
+    "case_04.json",
+    "case_05.json",
+    "case_06.json",
+    "case_07.json",
+    "case_08.json",
+    "unknown_cases.json",
+    "rejections.json",
+    "report.json",
+    "failure.json",
+    "manifest.json"
+  ],
+  "maximum_file_count": 16,
+  "maximum_total_bytes": 1048576,
+  "checks": [
+    "Keep normal START/terminal/raw stdout/stderr; exit0 plus complete durable logs is required independently of report.passed.",
+    "Fetch all 14 success originals as complete bytes; independently hash and count bytes, including manifest itself in aggregate.",
+    "manifest.files must bind the other 13 names with exact byte counts/SHA; manifest excludes itself explicitly.",
+    "Compare report source identity with frozen wrapper; compare its module identities with the unchanged two module originals.",
+    "Require report passed/status, 9 completed analytic cases, 2101 exhaustive policies, 2 unknown cases, 12 rejected cases, and all actual checks passed.",
+    "Compare each case name/count/group/floor/analytic expectation against frozen source fixtures and expectation originals; do not count self-declared checks as independently rerun mathematics.",
+    "Validate forced unknown remains unknown with its stated incumbent/no-input boundary; reject missing or silently changed cases.",
+    "Preserve failure.json, attempted names, unverified partial names and publication errors, even on nonzero status.",
+    "On partial failure receive only actual bounded originals; do not synthesize absent case results or assert whole-directory extra-file absence from a name list.",
+    "Reported resource/source hashes and written bytes are observations, not an immutable lease or independent disk readback."
+  ],
+  "actual_manifest": null,
+  "actual_report": null
+}

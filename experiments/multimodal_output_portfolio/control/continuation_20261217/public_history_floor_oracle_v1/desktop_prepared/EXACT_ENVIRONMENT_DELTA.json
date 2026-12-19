@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.finite-floor-oracle-desktop-exact-environment-delta.v1",
+  "old": {
+    "bytes": 91430,
+    "sha256": "e614e3f73e5cd057c2a6069a6cfafc9cb63385234f61e800fc79fc811115b661",
+    "git_blob": "4458418206594461094eb13905c97971161d3a7d",
+    "lines": 321
+  },
+  "new": {
+    "bytes": 91510,
+    "sha256": "df2f98a7a112636ba442d66a4d6249dc624b06598eeea62633ff3bc74d9c9900",
+    "git_blob": "aba72862cf357d3ee19b02caf359bc866f6376e1",
+    "lines": 321
+  },
+  "replacements": [
+    {
+      "before": "Requires the ordinary isolated Colab subprocess, never the persistent kernel.",
+      "after": "Requires the ordinary isolated desktop subprocess, never a persistent kernel."
+    },
+    {
+      "before": "OUT = Path(\"out\")",
+      "after": "OUT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-public-history-floor-oracle-desktop-20261218-v1\")"
+    },
+    {
+      "before": "EXPERIMENT = \"public-history-floor-analytic-v1\"",
+      "after": "EXPERIMENT = \"public-history-floor-analytic-desktop-v1\""
+    },
+    {
+      "before": "tuple(sys.version_info[:3]) == (3, 13, 18), \"fixed observed Colab CPython/Linux profile\")",
+      "after": "tuple(sys.version_info[:3]) == (3, 12, 3), \"fixed desktop CPython/Linux profile\")"
+    }
+  ],
+  "replacement_blocks": 4,
+  "forward_full_equal": true,
+  "inverse_full_equal": true,
+  "AST_or_candidate_executed": false,
+  "scope": [
+    "execution profile label",
+    "exclusive absolute output directory",
+    "experiment label",
+    "CPython version guard and diagnostic"
+  ]
+}
