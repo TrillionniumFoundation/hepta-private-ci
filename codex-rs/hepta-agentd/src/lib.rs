@@ -67,6 +67,8 @@ mod circuit_cell_output;
 mod circuit_cell_ports;
 mod circuit_cell_representation_encoder;
 mod circuit_credit;
+mod circuit_task;
+mod circuit_task_invocation;
 mod client;
 #[cfg(target_os = "linux")]
 mod cognitive_checkpoint_unix;
@@ -110,6 +112,14 @@ mod intuition_policy;
 mod intuition_policy_service;
 mod intuition_policy_serving;
 mod lane_b_runtime;
+#[cfg(target_os = "linux")]
+mod learning_iteration;
+#[cfg(target_os = "linux")]
+mod learning_iteration_checkpoint;
+#[cfg(target_os = "linux")]
+mod learning_iteration_evidence_client;
+#[cfg(all(test, target_os = "linux"))]
+mod learning_iteration_original_test_data;
 mod learning_owner_evidence;
 mod learning_owner_journal;
 #[cfg(target_os = "linux")]
@@ -231,6 +241,18 @@ pub use circuit_credit::CircuitCreditErrorV1;
 pub use circuit_credit::CircuitCreditSupportV1;
 pub use circuit_credit::CircuitCreditTargetV1;
 pub use circuit_credit::circuit_learning_run_id_v1;
+pub use circuit_task::CircuitTaskErrorV1;
+pub use circuit_task::CircuitTaskInputModeV1;
+pub use circuit_task::CircuitTaskInputProviderV1;
+pub use circuit_task::CircuitTaskReceiptV1;
+pub use circuit_task::CircuitTaskRequestV1;
+pub use circuit_task::CircuitTaskSourceInputV1;
+pub use circuit_task::CircuitTaskSourcePublicationV1;
+pub use circuit_task::CircuitTaskSourceReadbackV1;
+pub use circuit_task::DurableCircuitTaskSourceV1;
+pub use circuit_task::HistoricalCircuitTaskSourceObservationV1;
+pub use circuit_task::HistoricalCircuitTaskSourceV1;
+pub use circuit_task_invocation::AgentdCircuitTaskInvocationProviderV1;
 pub use cross_owner_terminal::CrossOwnerTerminalPreviewV1;
 pub use cross_owner_terminal::CrossOwnerTerminalRecipientPolicyV1;
 pub use cross_owner_terminal::CrossOwnerTerminalReuseRequestV1;
@@ -518,6 +540,20 @@ pub use lane_b_runtime::RunReceipt;
 pub use lane_b_runtime::RunRecovery;
 pub use lane_b_runtime::RunSnapshot;
 pub use lane_b_runtime::RuntimeComposition;
+#[cfg(target_os = "linux")]
+pub use learning_iteration::LearningIterationRuntimeErrorV1;
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::AgentdLearningCheckpointClientV1;
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::LearningIterationCheckpointErrorV1;
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::LearningIterationCheckpointOwnerV1;
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::LearningIterationCheckpointRecordV1;
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::LearningIterationEvidenceClientV1;
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::LearningIterationEvidencePeerV1;
 pub use learning_owner_journal::LearningOriginalOwnerErrorV1;
 pub use native_memory::AgentdNativeMemoryCell;
 pub use native_memory_context_binding::NativeMemoryContextBindingV1;
