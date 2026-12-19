@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.fixed-reference-gzip.static-checks.v1",
+  "input": {
+    "bytes": 2120332,
+    "sha256": "ae213454191cee12d9c08eca8e479303328e03729c2318a947ac530e8cb2c225"
+  },
+  "source": {
+    "bytes": 6731,
+    "sha256": "485422716b77c359969aeb810eec8ee4218d3967fe1fdbb954738af58044e060",
+    "git_blob": "f8a6c103b14fccac66a15e0a90ca79e642400c46",
+    "lines": 139
+  },
+  "checks": [
+    {
+      "name": "fixedinput below packed and total budget",
+      "passed": true
+    },
+    {
+      "name": "aggregate4MiB reservation exact",
+      "passed": true
+    },
+    {
+      "name": "source below64KiB",
+      "passed": true
+    },
+    {
+      "name": "six normal resource fields frozen",
+      "passed": true
+    },
+    {
+      "name": "fixed sourceSHA argument",
+      "passed": true
+    },
+    {
+      "name": "CREATE fullcanonicalB64 and supported4keys",
+      "passed": true
+    }
+  ],
+  "source_executed": false,
+  "upstream_jsonl_read_here": false,
+  "H_calls": false,
+  "refs": false
+}

@@ -1,0 +1,8 @@
+# Q2 ZIP_STORED v2 独立增量复核
+结论：本范围无静态阻断；未执行候选、H、模型、AST、归档或 ref。
+继承已全文169行V1的peer ae1f21de38b4cb2f25408d2d2d8e5bf68f1ec111。最终源a662c18c555524dd08572b9a6c9c8ff86f99435d（169行8165B/SHA256 bc4b5ad37799fb31b645b252d5bfe6023a938578ce63b13959159fb9de24f4ec），7位置delta0b628046ab6bae164a1a5aa8e91b13fc69a4bc47正逆全字同，11非main函数原字。
+完整新增合同47a7b84f121959f694e913ce9ad30125c8a22e2f、PROCESS04eb0e011ac77ed28a37136a7404b4af811c7f32、CREATE796d1cac145caacd0ad7115cda24bc10775faf9e已读并核正常参数与完整base64源相同。
+三个写入位置一致使用ZIP_STORED且无compresslevel；重开时另核全部成员的compression type，再沿原CRC/集合/全ZIP双SHA及原件前后全读门。新schema/路径/key与receipt压缩字段一致，whole_stream_compression=None没有冒称已XZ。
+同一147原件+manifest=148、48,375,228B。静态classic header算术23,646B，预测ZIP48,398,874B，仅为所列无extra/descriptor条件下的投影；实际size/SHA仍须作业与接收方验证。
+120秒/256MiB/CPU100/nice15、110alarm、60/61CPU、raw/ZIP96MiB分立门与失败prefix原义不动；科学HOLD不改。新XZ要等实际完整ZIP身份另冻，不外推压缩比或重复Q1。
+22条独立纯文本/JSON/身份核全部通过；没有读取全部148正文或运行归档代码。旧V1未执行状态只引用ROOT报告。

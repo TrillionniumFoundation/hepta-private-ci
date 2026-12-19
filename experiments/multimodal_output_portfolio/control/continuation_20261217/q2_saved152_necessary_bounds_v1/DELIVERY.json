@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.q2.saved152.necessary-bounds.delivery.v1",
+  "status": "prepared_for_root_and_independent_peer",
+  "artifacts": {
+    "source": {
+      "path": "q2_saved152_r8_bounds.py",
+      "git_blob_sha": "5db706b5955e7fc3baf5a828eb421877dbd7bc14",
+      "bytes": 29364,
+      "sha256": "9c7ff2c108c1ad4b6b1d1f79aa7b0aab4f828025e46e721fabc1d541f63a699e",
+      "lf_lines": 470,
+      "git_full_readback": true
+    },
+    "contract": {
+      "path": "PROTOCOL.md",
+      "git_blob_sha": "0df86ae26d6b33970eeb1713143bbb818256451a",
+      "bytes": 8819,
+      "sha256": "bf45a5d6b0dc8a848e3e6dcb317d5eb1fc8403a4c48e2dae2439f981c82f2f5f",
+      "lf_lines": 53,
+      "git_full_readback": true
+    },
+    "binding": {
+      "path": "INPUT_BINDING.json",
+      "git_blob_sha": "60a69378a4ef57d0f7a8050e4681787ec702d3ae",
+      "bytes": 9866,
+      "sha256": "fd3624e91fcedc4b608242589843216cdb853045bb81ad3f5df53b267d288007",
+      "lf_lines": 245,
+      "git_full_readback": true
+    },
+    "process": {
+      "path": "PROCESS.json",
+      "git_blob_sha": "abf712dc5bca55232754da5b11a03e9ca56771bf",
+      "bytes": 478,
+      "sha256": "33516daa1f703d15b447a481de86f466d5f1663df885f620d84c2c82d1c673cc",
+      "lf_lines": 18,
+      "git_full_readback": true
+    },
+    "create": {
+      "path": "CREATE_SOURCE.json",
+      "git_blob_sha": "0f05477cc10a209ad281981731667360bf14046f",
+      "bytes": 39318,
+      "sha256": "500841b20004ffabc40d7a2e41d266484070d853f0519a93cefe48e41bf0e566",
+      "lf_lines": 6,
+      "git_full_readback": true
+    },
+    "checks": {
+      "path": "PREPARATION_CHECKS.json",
+      "git_blob_sha": "cc79b7c8a900b25d670ea4390ad4d622a573425b",
+      "bytes": 11293,
+      "sha256": "bf62bdcbe43b4893298f15c673121a80b8da90be4a0c3a874fc513ae01e21328",
+      "lf_lines": 496,
+      "git_full_readback": true
+    }
+  },
+  "source_unchanged_since_first_frozen_blob": true,
+  "new_source_not_a_mutation_of_Q2": true,
+  "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q2-fixed152-r8-bounds-20261218-v1.py",
+  "output_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q2-fixed152-r8-bounds-20261218-v1",
+  "normal_process_only_prepared": true,
+  "outer_limits": {
+    "wall_seconds": 120,
+    "memory_bytes": 268435456,
+    "cpu_percent": 100,
+    "nice": 15
+  },
+  "input": {
+    "fixed_original_files": 39,
+    "bytes": 8041094,
+    "complete_Q2_manifest": "0d3bf1350b5b8287ff17d3aa81ecc66abc1474be",
+    "radius_center_sha256": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+    "accepted_sha256_unchanged": "ef11b38c9b2db74c51930b042ece9f682d333faf52c8dfce958d58ab7334fee2"
+  },
+  "outputs": {
+    "maximum_files": 4,
+    "maximum_total_bytes": 4587520,
+    "actual": null
+  },
+  "preparation_check_count": 87,
+  "unresolved_preparation_failures": 0,
+  "independent_peer": null,
+  "actual_result": null,
+  "scope": "Saved-word necessary bounds only; no candidate, optimizer, model, decoder, native Rust, H or ref execution. Actual F32 infeasibility remains null.",
+  "notes": [
+    "Separate exact-affine margins 1/256 and 1/128; conditional F32 necessary affine margin 15/4096 requires separately established E<=1/8192.",
+    "418171 single constraints, 145939 unordered pair visits including same-label skips, 564110 total visits; 1000000 cap.",
+    "Per-slot max of chosen witnesses; nonnegative pair aggregates, explicit clipped-box dual, Q64 down-rounding and disjoint-slot sum.",
+    "512 observation-column words and saved h/p/history comparisons are actual pending data, not inferred from head equality.",
+    "Resource exhaustion returns unknown/prefix. No exclusion does not prove feasibility."
+  ]
+}

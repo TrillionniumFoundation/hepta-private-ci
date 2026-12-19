@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.exact-positioned-text-delta.v1",
+  "name": "Q2 actual148 ZIP_STORED transport v2",
+  "offset_units": "Unicode code units; these Python sources are ASCII",
+  "apply_order": "descending offsets, with exact removed-string equality",
+  "before": {
+    "bytes": 8057,
+    "sha256": "3d2aefedc693ad429e5dd5438a2356ff9d8d7b276dede0c3e2ab5baef62f1c1f",
+    "git_blob": "56d6ff9fe8ad1e1a617d83f54d7662fa704de895",
+    "lines": 169
+  },
+  "after": {
+    "bytes": 8165,
+    "sha256": "bc4b5ad37799fb31b645b252d5bfe6023a938578ce63b13959159fb9de24f4ec",
+    "git_blob": "a662c18c555524dd08572b9a6c9c8ff86f99435d",
+    "lines": 169
+  },
+  "changes": [
+    {
+      "before_offset": 23,
+      "after_offset": 23,
+      "before": "\"\"\"Preserve exactly 148 completed Q2 original files; no archived code runs.\"\"\"\n",
+      "after": "\"\"\"Preserve 148 completed Q2 originals as ZIP_STORED; no archived code runs.\"\"\"\n"
+    },
+    {
+      "before_offset": 255,
+      "after_offset": 256,
+      "before": "SOURCE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preserve-20261218-v1.py')\n",
+      "after": "SOURCE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preserve-20261218-v2.py')\n"
+    },
+    {
+      "before_offset": 458,
+      "after_offset": 459,
+      "before": "OUT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preservation-20261218-v1')\n",
+      "after": "OUT = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preservation-20261218-v2')\n"
+    },
+    {
+      "before_offset": 5646,
+      "after_offset": 5647,
+      "before": "        with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=False) as z:\n",
+      "after": "        with zipfile.ZipFile(archive, 'x', compression=zipfile.ZIP_STORED, allowZip64=False) as z:\n"
+    },
+    {
+      "before_offset": 5927,
+      "after_offset": 5909,
+      "before": "                zi.compress_type, zi.external_attr = zipfile.ZIP_DEFLATED, 0o100600 << 16\n                z.writestr(zi, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)\n",
+      "after": "                zi.compress_type, zi.external_attr = zipfile.ZIP_STORED, 0o100600 << 16\n                z.writestr(zi, raw, compress_type=zipfile.ZIP_STORED)\n"
+    },
+    {
+      "before_offset": 6539,
+      "after_offset": 6500,
+      "before": "            need(len(z.infolist()) == 148 and {i.filename for i in z.infolist()} == expected and z.testzip() is None, '148 original CRCs')\n",
+      "after": "            need(len(z.infolist()) == 148 and {i.filename for i in z.infolist()} == expected and all(i.compress_type == zipfile.ZIP_STORED for i in z.infolist()) and z.testzip() is None, '148 stored original CRCs')\n"
+    },
+    {
+      "before_offset": 7060,
+      "after_offset": 7097,
+      "before": "        receipt = {'schema': 'hepta.fixed-feedback-head-q2.preservation.v1', 'complete': True, 'source_sha256': sys.argv[1], 'manifest': mp, 'files': rows, 'original_bytes': total, 'archive_bytes': size, 'archive_sha256': h.hexdigest(), 'archive_git_blob': g.hexdigest(), 'limits': limits, 'wall_seconds': time.monotonic()-T0, 'cpu_seconds': time.process_time()-C0, 'peak_rss_bytes': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024, 'science_or_archived_code_executed': False, 'codec_rescoring_performed': False, 'resource_snapshot_before_receipt': True}\n",
+      "after": "        receipt = {'schema': 'hepta.fixed-feedback-head-q2.preservation.v2', 'complete': True, 'archive_compression': 'ZIP_STORED', 'whole_stream_compression': None, 'source_sha256': sys.argv[1], 'manifest': mp, 'files': rows, 'original_bytes': total, 'archive_bytes': size, 'archive_sha256': h.hexdigest(), 'archive_git_blob': g.hexdigest(), 'limits': limits, 'wall_seconds': time.monotonic()-T0, 'cpu_seconds': time.process_time()-C0, 'peak_rss_bytes': resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024, 'science_or_archived_code_executed': False, 'codec_rescoring_performed': False, 'resource_snapshot_before_receipt': True}\n"
+    }
+  ],
+  "forward_and_inverse_equal": true,
+  "execution_performed": false,
+  "literal_replacements": [
+    {
+      "before": "\"\"\"Preserve exactly 148 completed Q2 original files; no archived code runs.\"\"\"",
+      "after": "\"\"\"Preserve 148 completed Q2 originals as ZIP_STORED; no archived code runs.\"\"\""
+    },
+    {
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preserve-20261218-v1.py",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preserve-20261218-v2.py"
+    },
+    {
+      "before": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preservation-20261218-v1",
+      "after": "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preservation-20261218-v2"
+    },
+    {
+      "before": "compression=zipfile.ZIP_DEFLATED, compresslevel=6, allowZip64=False",
+      "after": "compression=zipfile.ZIP_STORED, allowZip64=False"
+    },
+    {
+      "before": "zi.compress_type, zi.external_attr = zipfile.ZIP_DEFLATED, 0o100600 << 16",
+      "after": "zi.compress_type, zi.external_attr = zipfile.ZIP_STORED, 0o100600 << 16"
+    },
+    {
+      "before": "z.writestr(zi, raw, compress_type=zipfile.ZIP_DEFLATED, compresslevel=6)",
+      "after": "z.writestr(zi, raw, compress_type=zipfile.ZIP_STORED)"
+    },
+    {
+      "before": "len(z.infolist()) == 148 and {i.filename for i in z.infolist()} == expected and z.testzip() is None, '148 original CRCs'",
+      "after": "len(z.infolist()) == 148 and {i.filename for i in z.infolist()} == expected and all(i.compress_type == zipfile.ZIP_STORED for i in z.infolist()) and z.testzip() is None, '148 stored original CRCs'"
+    },
+    {
+      "before": "'schema': 'hepta.fixed-feedback-head-q2.preservation.v1', 'complete': True",
+      "after": "'schema': 'hepta.fixed-feedback-head-q2.preservation.v2', 'complete': True, 'archive_compression': 'ZIP_STORED', 'whole_stream_compression': None"
+    }
+  ]
+}

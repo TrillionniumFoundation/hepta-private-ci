@@ -1,0 +1,496 @@
+{
+  "schema": "hepta.q2.saved152.necessary-bounds.preparation-checks.v1",
+  "scope": "Pure text, JSON identity, literal arithmetic and hand proof review; no Python AST/import, model, decoder, optimization or H/ref.",
+  "source": {
+    "git_blob_sha": "5db706b5955e7fc3baf5a828eb421877dbd7bc14",
+    "bytes": 29364,
+    "sha256": "9c7ff2c108c1ad4b6b1d1f79aa7b0aab4f828025e46e721fabc1d541f63a699e",
+    "lf_lines": 470
+  },
+  "checks": [
+    {
+      "name": "source_git_sha",
+      "passed": true
+    },
+    {
+      "name": "source_sha256",
+      "passed": true
+    },
+    {
+      "name": "source_bytes",
+      "passed": true
+    },
+    {
+      "name": "source_lf_lines",
+      "passed": true
+    },
+    {
+      "name": "source_full_git_readback",
+      "passed": true
+    },
+    {
+      "name": "contract_all_identities",
+      "passed": true
+    },
+    {
+      "name": "contract_full_git_readback",
+      "passed": true
+    },
+    {
+      "name": "process_all_identities",
+      "passed": true
+    },
+    {
+      "name": "process_full_git_readback",
+      "passed": true
+    },
+    {
+      "name": "create_all_identities",
+      "passed": true
+    },
+    {
+      "name": "create_full_git_readback",
+      "passed": true
+    },
+    {
+      "name": "pinned_39_inputs",
+      "passed": true
+    },
+    {
+      "name": "pinned_8041094_bytes",
+      "passed": true
+    },
+    {
+      "name": "input_four_mib_each",
+      "passed": true
+    },
+    {
+      "name": "manifest_147_members_plus_self",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/checkpoints/seed.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/checkpoints/proposed.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/checkpoints/seed.layout.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/checkpoints/proposed.layout.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/view_map.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/distances.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/decision.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/parent_receipt.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/seed_invariance.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_00.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_01.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_02.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_03.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_04.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_05.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_06.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/views/packet_07.private.f32le",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/reference/seed_train/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "actual_manifest_pin:run_01/calculation/candidate_train/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "source_pins_literal_complete",
+      "passed": true
+    },
+    {
+      "name": "readset_revalidated",
+      "passed": true
+    },
+    {
+      "name": "source_revalidated",
+      "passed": true
+    },
+    {
+      "name": "absolute_root_reopened",
+      "passed": true
+    },
+    {
+      "name": "normal_process_exact_resource",
+      "passed": true
+    },
+    {
+      "name": "normal_process_flags_source_sha",
+      "passed": true
+    },
+    {
+      "name": "create_four_supported_fields",
+      "passed": true
+    },
+    {
+      "name": "create_exclusive",
+      "passed": true
+    },
+    {
+      "name": "create_base64_decodes_exact_source",
+      "passed": true
+    },
+    {
+      "name": "fixed_domain_group_count",
+      "passed": true,
+      "details": {
+        "groups": 2337
+      }
+    },
+    {
+      "name": "fixed_single_visit_count",
+      "passed": true,
+      "details": {
+        "singles": 418171
+      }
+    },
+    {
+      "name": "fixed_pair_visit_count_including_same_label",
+      "passed": true,
+      "details": {
+        "pairs": 145939
+      }
+    },
+    {
+      "name": "fixed_total_visits_below_cap",
+      "passed": true,
+      "details": {
+        "visits": 564110
+      }
+    },
+    {
+      "name": "epsilon_square_scale",
+      "passed": true
+    },
+    {
+      "name": "three_exact_margin_integer_units",
+      "passed": true
+    },
+    {
+      "name": "conditional_pair_margin_integer_units",
+      "passed": true
+    },
+    {
+      "name": "conditional_margin_bridge",
+      "passed": true,
+      "details": {
+        "identity": "1/256 - 2/8192 = 15/4096"
+      }
+    },
+    {
+      "name": "max_pairs_per_slot",
+      "passed": true
+    },
+    {
+      "name": "visit_total_matches_contract",
+      "passed": true
+    },
+    {
+      "name": "only_25_edit_slots",
+      "passed": true
+    },
+    {
+      "name": "fixed_flow_observation_columns",
+      "passed": true
+    },
+    {
+      "name": "512_observation_words",
+      "passed": true
+    },
+    {
+      "name": "whole_checkpoint_parameter_count",
+      "passed": true
+    },
+    {
+      "name": "active_head_words",
+      "passed": true
+    },
+    {
+      "name": "all_dynamic_F32_exclusion_fields_null",
+      "passed": true
+    },
+    {
+      "name": "strict_radius_exclusion",
+      "passed": true
+    },
+    {
+      "name": "slot_floor_not_ceil",
+      "passed": true
+    },
+    {
+      "name": "slot_aggregate_not_overlapping_pair_square_sum",
+      "passed": true
+    },
+    {
+      "name": "conditional_domain_flag",
+      "passed": true
+    },
+    {
+      "name": "original_scientific_hold_required",
+      "passed": true
+    },
+    {
+      "name": "output_total_cap",
+      "passed": true
+    },
+    {
+      "name": "four_output_files",
+      "passed": true
+    },
+    {
+      "name": "log_tail_reserve",
+      "passed": true
+    },
+    {
+      "name": "integer_cap4096",
+      "passed": true
+    },
+    {
+      "name": "shared_time_guards",
+      "passed": true
+    },
+    {
+      "name": "only_tighten_limits",
+      "passed": true
+    },
+    {
+      "name": "no_process_or_model_imports",
+      "passed": true
+    },
+    {
+      "name": "binding_full_git_readback",
+      "passed": true
+    }
+  ],
+  "passed": 87,
+  "failed": 0,
+  "static_slot_schedule": [
+    {
+      "slot": 0,
+      "views": 152
+    },
+    {
+      "slot": 1,
+      "views": 152
+    },
+    {
+      "slot": 2,
+      "views": 152
+    },
+    {
+      "slot": 3,
+      "views": 152
+    },
+    {
+      "slot": 4,
+      "views": 152
+    },
+    {
+      "slot": 5,
+      "views": 152
+    },
+    {
+      "slot": 6,
+      "views": 152
+    },
+    {
+      "slot": 7,
+      "views": 152
+    },
+    {
+      "slot": 8,
+      "views": 152
+    },
+    {
+      "slot": 9,
+      "views": 152
+    },
+    {
+      "slot": 10,
+      "views": 133
+    },
+    {
+      "slot": 11,
+      "views": 114
+    },
+    {
+      "slot": 12,
+      "views": 95
+    },
+    {
+      "slot": 13,
+      "views": 95
+    },
+    {
+      "slot": 14,
+      "views": 57
+    },
+    {
+      "slot": 15,
+      "views": 38
+    },
+    {
+      "slot": 16,
+      "views": 38
+    },
+    {
+      "slot": 17,
+      "views": 38
+    },
+    {
+      "slot": 18,
+      "views": 38
+    },
+    {
+      "slot": 19,
+      "views": 38
+    },
+    {
+      "slot": 20,
+      "views": 38
+    },
+    {
+      "slot": 21,
+      "views": 38
+    },
+    {
+      "slot": 22,
+      "views": 19
+    },
+    {
+      "slot": 23,
+      "views": 19
+    },
+    {
+      "slot": 24,
+      "views": 19
+    }
+  ],
+  "hand_review": {
+    "single_and_mutual_pair": "Cauchy uses 2||z||^2 or 2||z_i-z_k||^2; reciprocal target labels are required.",
+    "nonnegative_aggregates": "All included rhs-positive pairs have multiplier one. Repeated underlying inequalities simply sum nonnegative multipliers.",
+    "box_dual": "For A=epsilon Y, b=epsilon^2 C and alpha=C/M, 2D equals epsilon^2*(C^2 M + ||clip(CY,Ml,Mu)-CY||^2)/M^2.",
+    "zero_normal": "M=0 and C>0 is infeasible independently of radius; code preserves this through box support zero.",
+    "disjoint_slots": "Take maximum per slot, then sum slotwise; Q64 floors retain lower bounds and lose strictly less than 25/2^64 relative to selected exact bounds.",
+    "F32_boundary": "All actual F32 infeasibility fields stay null. Domain 3 is conditional on separately established uniform error and saved-private identity."
+  },
+  "reader_history": [
+    {
+      "event": "Metadata-only reader attempted unavailable TextEncoder in functions isolate",
+      "outcome": "ReferenceError before any candidate execution or blob mutation; replaced with existing explicit UTF-8 hash helper, all lengths/identities recomputed."
+    }
+  ],
+  "actual_remote_data_read": false,
+  "actual_bounds": null,
+  "actual_runtime": null
+}
