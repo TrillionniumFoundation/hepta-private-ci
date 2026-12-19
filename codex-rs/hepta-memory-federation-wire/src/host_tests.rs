@@ -105,7 +105,7 @@ fn query_message() -> FederationQueryMessageV1 {
     }
 }
 
-fn encode_from_a(message: FederationWireMessageV1, nonce_byte: u8) -> Vec<u8> {
+fn encode_from_a(message: FederationWireMessageV1) -> Vec<u8> {
     let registry = host_a_credentials();
     let credential = registry
         .require_current(
@@ -120,7 +120,7 @@ fn encode_from_a(message: FederationWireMessageV1, nonce_byte: u8) -> Vec<u8> {
         credential,
         NOW,
         NOW + 10_000,
-        FederationNonceV1::from_bytes([nonce_byte; FEDERATION_NONCE_BYTES]),
+        FederationNonceV1::generate().expect("fresh frame nonce"),
         message,
     )
     .expect("seal A frame");
@@ -141,10 +141,7 @@ fn verify_at_a(payload: &[u8], now_unix_ms: u64) -> VerifiedFederationFrameV1 {
 #[test]
 fn authenticated_transport_identity_and_owner_cut_form_a_vertical_read_path() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let encoded = encode_from_a(
-        FederationWireMessageV1::Query(query_message()),
-        /*nonce_byte*/ 51,
-    );
+    let encoded = encode_from_a(FederationWireMessageV1::Query(query_message()));
     let admission = host
         .admit(&id("peer-a"), &encoded, NOW + 1)
         .expect("admit query");
@@ -182,10 +179,7 @@ fn authenticated_transport_identity_and_owner_cut_form_a_vertical_read_path() {
 #[test]
 fn secure_transport_peer_must_match_authenticated_frame_sender() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let encoded = encode_from_a(
-        FederationWireMessageV1::Query(query_message()),
-        /*nonce_byte*/ 52,
-    );
+    let encoded = encode_from_a(FederationWireMessageV1::Query(query_message()));
     assert!(matches!(
         host.admit(&id("peer-c"), &encoded, NOW + 1),
         Err(FederationHostError::TransportPeerMismatch)
@@ -195,10 +189,7 @@ fn secure_transport_peer_must_match_authenticated_frame_sender() {
 #[test]
 fn durable_replay_state_survives_host_restart() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let encoded = encode_from_a(
-        FederationWireMessageV1::Query(query_message()),
-        /*nonce_byte*/ 53,
-    );
+    let encoded = encode_from_a(FederationWireMessageV1::Query(query_message()));
     let _ = host
         .admit(&id("peer-a"), &encoded, NOW + 1)
         .expect("first admission");
@@ -216,10 +207,7 @@ fn durable_replay_state_survives_host_restart() {
 fn cancellation_persisted_before_terminal_fences_late_completion_after_restart() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
     let query = query_message();
-    let query_payload = encode_from_a(
-        FederationWireMessageV1::Query(query.clone()),
-        /*nonce_byte*/ 54,
-    );
+    let query_payload = encode_from_a(FederationWireMessageV1::Query(query.clone()));
     let admission = host
         .admit(&id("peer-a"), &query_payload, NOW + 1)
         .expect("query admission");
@@ -233,10 +221,7 @@ fn cancellation_persisted_before_terminal_fences_late_completion_after_restart()
         cancellation_id: id("cancel-host-1"),
         reason: FederationCancellationReasonV1::CallerCancelled,
     };
-    let cancel_payload = encode_from_a(
-        FederationWireMessageV1::Cancel(cancel),
-        /*nonce_byte*/ 55,
-    );
+    let cancel_payload = encode_from_a(FederationWireMessageV1::Cancel(cancel));
     let cancellation = host
         .admit(&id("peer-a"), &cancel_payload, NOW + 2)
         .expect("cancel admission");
@@ -298,10 +283,7 @@ fn recovery_snapshot_rejects_clock_rollback_on_restart() {
 #[test]
 fn owner_cut_witness_from_another_peer_is_rejected() {
     let mut host = open_host_b(InMemoryFederationRecoveryStoreV1::default(), NOW);
-    let payload = encode_from_a(
-        FederationWireMessageV1::Query(query_message()),
-        /*nonce_byte*/ 56,
-    );
+    let payload = encode_from_a(FederationWireMessageV1::Query(query_message()));
     let FederationHostAdmissionV1::Query(admitted) = host
         .admit(&id("peer-a"), &payload, NOW + 1)
         .expect("query admission")
@@ -337,7 +319,11 @@ fn durable_state_partitions_replay_and_attempt_capacity_by_peer() {
     };
     let mut state =
         DurableFederationStateV1::empty(id("peer-b"), limits, NOW).expect("durable state");
-    for byte in [61_u8, 62_u8] {
+    let peer_a_nonces = [
+        FederationNonceV1::generate().expect("first peer-a nonce"),
+        FederationNonceV1::generate().expect("second peer-a nonce"),
+    ];
+    for nonce in &peer_a_nonces {
         let key = state
             .preflight_frame(
                 FederationReplayKeyV1 {
@@ -345,7 +331,7 @@ fn durable_state_partitions_replay_and_attempt_capacity_by_peer() {
                     receiver_peer_id: &id("peer-b"),
                     key_id: &id("key-a-b"),
                     generation: 1,
-                    nonce: &[byte; FEDERATION_NONCE_BYTES],
+                    nonce: nonce.as_bytes(),
                 },
                 NOW + 100,
                 NOW,
@@ -355,6 +341,7 @@ fn durable_state_partitions_replay_and_attempt_capacity_by_peer() {
             .record_verified_frame(key, &id("peer-a"), NOW + 100)
             .expect("record");
     }
+    let exhausted_nonce = FederationNonceV1::generate().expect("exhausted peer nonce");
     assert!(matches!(
         state.preflight_frame(
             FederationReplayKeyV1 {
@@ -362,13 +349,14 @@ fn durable_state_partitions_replay_and_attempt_capacity_by_peer() {
                 receiver_peer_id: &id("peer-b"),
                 key_id: &id("key-a-b"),
                 generation: 1,
-                nonce: &[63; FEDERATION_NONCE_BYTES]
+                nonce: exhausted_nonce.as_bytes()
             },
             NOW + 100,
             NOW
         ),
         Err(FederationRecoveryError::ReplayPeerCapacityExhausted)
     ));
+    let other_nonce = FederationNonceV1::generate().expect("other peer nonce");
     let other = state
         .preflight_frame(
             FederationReplayKeyV1 {
@@ -376,7 +364,7 @@ fn durable_state_partitions_replay_and_attempt_capacity_by_peer() {
                 receiver_peer_id: &id("peer-b"),
                 key_id: &id("key-c-b"),
                 generation: 1,
-                nonce: &[64; FEDERATION_NONCE_BYTES],
+                nonce: other_nonce.as_bytes(),
             },
             NOW + 100,
             NOW,

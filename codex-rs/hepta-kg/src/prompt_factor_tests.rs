@@ -17,6 +17,7 @@ use codex_hepta_types::Revision;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
 use pretty_assertions::assert_eq;
+use rand::TryRngCore;
 use std::collections::BTreeSet;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
@@ -47,10 +48,11 @@ fn now_unix_ms() -> TestResult<u64> {
 fn signed_grant(
     signing_key: &SigningKey,
     grant_id: &str,
-    nonce: [u8; 32],
     binding: FinalUseBinding,
 ) -> TestResult<SignedFinalUseGrant> {
     let now = now_unix_ms()?;
+    let mut nonce = [0_u8; 32];
+    rand::rngs::OsRng.try_fill_bytes(&mut nonce)?;
     let grant = FinalUseGrant {
         schema_version: 1,
         signer_id: "review-authority:kg-tests".to_owned(),
@@ -95,10 +97,7 @@ fn registry_with_conflict() -> TestResult<(RegistryFixture, PromptRegistry)> {
             revoked_grant_ids: BTreeSet::new(),
         },
     )?;
-    for (factor_id, proposer, nonce) in [
-        ("factor:a", "proposer:a", [1; 32]),
-        ("factor:b", "proposer:b", [2; 32]),
-    ] {
+    for (factor_id, proposer) in [("factor:a", "proposer:a"), ("factor:b", "proposer:b")] {
         let factor = PromptFactor {
             factor_id: id(factor_id),
             proposer_id: id(proposer),
@@ -118,7 +117,6 @@ fn registry_with_conflict() -> TestResult<(RegistryFixture, PromptRegistry)> {
         let signed = signed_grant(
             &signing_key,
             &format!("admission:kg-tests:{factor_id}"),
-            nonce,
             binding,
         )?;
         durable.admit_factor_final_use(&authority, &signed, &factor.factor_id, scope, evidence)?;
@@ -196,7 +194,6 @@ fn registry_revocation_removes_prompt_relation_on_rebuild() -> TestResult<()> {
     let signed = signed_grant(
         &fixture.signing_key,
         "revocation:kg-tests:factor:b",
-        [3; 32],
         binding,
     )?;
     fixture.registry.revoke_factor_final_use(

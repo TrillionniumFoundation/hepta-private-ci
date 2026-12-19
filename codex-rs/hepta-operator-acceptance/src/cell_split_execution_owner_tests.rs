@@ -2894,3 +2894,6 @@ mod metrics_tests;
 #[cfg(unix)]
 #[path = "cell_split_execution_owner_metrics_physical_tests.rs"]
 mod metrics_physical_tests;
+
+#[path = "cell_split_execution_owner_original_observer_tests.rs"]
+mod original_observer_tests;

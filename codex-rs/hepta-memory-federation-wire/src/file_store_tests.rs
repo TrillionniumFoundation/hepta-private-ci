@@ -231,7 +231,7 @@ fn query() -> FederationQueryMessageV1 {
     }
 }
 
-fn frame(message: FederationWireMessageV1, nonce: u8) -> Vec<u8> {
+fn frame(message: FederationWireMessageV1, nonce: FederationNonceV1) -> Vec<u8> {
     let registry = credentials();
     let credential = registry
         .require_current(
@@ -242,14 +242,8 @@ fn frame(message: FederationWireMessageV1, nonce: u8) -> Vec<u8> {
             NOW,
         )
         .expect("current");
-    let frame = AuthenticatedFederationFrameV1::seal(
-        credential,
-        NOW,
-        NOW + 20_000,
-        FederationNonceV1::from_bytes([nonce; FEDERATION_NONCE_BYTES]),
-        message,
-    )
-    .expect("seal");
+    let frame = AuthenticatedFederationFrameV1::seal(credential, NOW, NOW + 20_000, nonce, message)
+        .expect("seal");
     let (schemas, codec) = registered_codec_v1().expect("codec");
     encode_registered_frame_v1(&schemas, &codec, &frame).expect("encode")
 }
@@ -280,6 +274,11 @@ fn recovery_process_worker() {
     let Some(directory) = std::env::var_os("HEPTA_FEDERATION_RECOVERY_TEST_DIRECTORY") else {
         return;
     };
+    let query_nonce: [u8; FEDERATION_NONCE_BYTES] = serde_json::from_str(
+        &std::env::var("HEPTA_FEDERATION_RECOVERY_TEST_QUERY_NONCE")
+            .expect("parent-provided query nonce"),
+    )
+    .expect("parent query nonce bytes");
     let mut host = host(Path::new(&directory), NOW);
     let request = query();
     assert!(matches!(
@@ -287,7 +286,7 @@ fn recovery_process_worker() {
             &id("peer-a"),
             &frame(
                 FederationWireMessageV1::Query(request.clone()),
-                /*nonce*/ 31
+                FederationNonceV1::from_bytes(query_nonce)
             ),
             NOW + 1
         )
@@ -303,7 +302,10 @@ fn recovery_process_worker() {
     assert!(matches!(
         host.admit(
             &id("peer-a"),
-            &frame(FederationWireMessageV1::Cancel(cancel), /*nonce*/ 32),
+            &frame(
+                FederationWireMessageV1::Cancel(cancel),
+                FederationNonceV1::generate().expect("fresh cancellation nonce"),
+            ),
             NOW + 2
         )
         .expect("durable cancellation before ACK"),
@@ -315,6 +317,8 @@ fn recovery_process_worker() {
 #[test]
 fn real_process_restart_preserves_host_replay_and_cancellation_fences() {
     let directory = Directory::new();
+    // The child and the restarted parent must authenticate the very same frame.
+    let query_nonce = FederationNonceV1::generate().expect("fresh query nonce");
     let mut child = Command::new(std::env::current_exe().expect("test executable"))
         .args([
             "--exact",
@@ -322,6 +326,10 @@ fn real_process_restart_preserves_host_replay_and_cancellation_fences() {
             "--nocapture",
         ])
         .env("HEPTA_FEDERATION_RECOVERY_TEST_DIRECTORY", &directory.0)
+        .env(
+            "HEPTA_FEDERATION_RECOVERY_TEST_QUERY_NONCE",
+            serde_json::to_string(query_nonce.as_bytes()).expect("encode query nonce"),
+        )
         .stdout(Stdio::null())
         .stderr(Stdio::inherit())
         .spawn()
@@ -343,7 +351,7 @@ fn real_process_restart_preserves_host_replay_and_cancellation_fences() {
     assert!(matches!(
         host.admit(
             &id("peer-a"),
-            &frame(FederationWireMessageV1::Query(query()), /*nonce*/ 31),
+            &frame(FederationWireMessageV1::Query(query()), query_nonce),
             NOW + 4
         ),
         Err(FederationHostError::Recovery(

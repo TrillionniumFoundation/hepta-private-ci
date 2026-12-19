@@ -88,6 +88,7 @@ use tungstenite::stream::MaybeTlsStream;
 use url::Url;
 use uuid::Uuid;
 
+mod account_terminal;
 mod loopback_responses_server;
 mod plugin_analytics_capture;
 mod plugin_analytics_mutation_smoke;
@@ -1167,6 +1168,13 @@ async fn test_login(
     config_overrides: &[String],
     mode: TestLoginMode,
 ) -> Result<()> {
+    // Establish the private display before an RPC can issue an authorization URL or code.
+    let mut account_terminal = match &mode {
+        TestLoginMode::ChatgptBrowser | TestLoginMode::ChatgptDeviceCode => {
+            Some(account_terminal::AccountTerminal::open()?)
+        }
+        TestLoginMode::AmazonBedrock { .. } => None,
+    };
     with_client("test-login", endpoint, config_overrides, |client| {
         let initialize = client.initialize()?;
         println!("< initialize response: {initialize:?}");
@@ -1191,7 +1199,10 @@ async fn test_login(
 
                 let completion =
                     client.wait_for_account_login_completion(/*expected_login_id*/ None)?;
-                println!("< account/login/completed notification: success={}", completion.success);
+                println!(
+                    "< account/login/completed notification: success={}",
+                    completion.success
+                );
 
                 loop {
                     let notification = client.next_notification()?;
@@ -1208,7 +1219,10 @@ async fn test_login(
         println!("< account/login/start response received");
         let login_id = match login_response {
             LoginAccountResponse::Chatgpt { login_id, auth_url } => {
-                println!("Open the following URL in your browser to continue:\n{auth_url}");
+                account_terminal
+                    .as_mut()
+                    .context("chatgpt login requires an account terminal")?
+                    .display(account_terminal::AccountMessage::BrowserLogin(&auth_url))?;
                 login_id
             }
             LoginAccountResponse::ChatgptDeviceCode {
@@ -1216,16 +1230,23 @@ async fn test_login(
                 verification_url,
                 user_code,
             } => {
-                println!(
-                    "Open the following URL and enter the code to continue:\n{verification_url}\n\nCode: {user_code}"
-                );
+                account_terminal
+                    .as_mut()
+                    .context("chatgpt login requires an account terminal")?
+                    .display(account_terminal::AccountMessage::DeviceCode {
+                        verification_url: &verification_url,
+                        user_code: &user_code,
+                    })?;
                 login_id
             }
             _ => bail!("expected chatgpt login response"),
         };
 
         let completion = client.wait_for_account_login_completion(Some(&login_id))?;
-        println!("< account/login/completed notification: success={}", completion.success);
+        println!(
+            "< account/login/completed notification: success={}",
+            completion.success
+        );
 
         if completion.success {
             println!("Login succeeded.");
@@ -1238,6 +1259,7 @@ async fn test_login(
 }
 
 async fn get_account_rate_limits(endpoint: &Endpoint, config_overrides: &[String]) -> Result<()> {
+    let mut account_terminal = account_terminal::AccountTerminal::open()?;
     with_client(
         "get-account-rate-limits",
         endpoint,
@@ -1247,7 +1269,8 @@ async fn get_account_rate_limits(endpoint: &Endpoint, config_overrides: &[String
             println!("< initialize response: {initialize:?}");
 
             let response = client.get_account_rate_limits()?;
-            println!("< account/rateLimits/read response: {response:?}");
+            account_terminal.display(account_terminal::AccountMessage::RateLimits(&response))?;
+            println!("< account/rateLimits/read response received");
 
             Ok(())
         },

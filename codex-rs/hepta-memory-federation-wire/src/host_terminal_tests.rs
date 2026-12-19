@@ -76,13 +76,13 @@ fn host(receiver: &str) -> Host {
     )
 }
 
-fn query_bytes(receiver: &str, query_id: &str, generation: u64, nonce: u8) -> Vec<u8> {
+fn query_bytes(receiver: &str, query_id: &str, generation: u64) -> Vec<u8> {
     let key = credential("requester", receiver, generation);
     let frame = AuthenticatedFederationFrameV1::seal(
         &key,
         NOW,
         NOW + 10_000,
-        FederationNonceV1::from_bytes([nonce; FEDERATION_NONCE_BYTES]),
+        FederationNonceV1::generate().expect("fresh query nonce"),
         FederationWireMessageV1::Query(FederationQueryMessageV1 {
             query_id: id(query_id),
             query_binding_digest: Digest32::of_bytes(b"same-query-binding"),
@@ -97,9 +97,9 @@ fn query_bytes(receiver: &str, query_id: &str, generation: u64, nonce: u8) -> Ve
     encode_registered_frame_v1(&schemas, &codec, &frame).expect("encode")
 }
 
-fn admit(host: &mut Host, query_id: &str, generation: u64, nonce: u8) -> AdmittedFederationQueryV1 {
+fn admit(host: &mut Host, query_id: &str, generation: u64) -> AdmittedFederationQueryV1 {
     let receiver = host.local_peer_id().as_str().to_string();
-    let bytes = query_bytes(&receiver, query_id, generation, nonce);
+    let bytes = query_bytes(&receiver, query_id, generation);
     let FederationHostAdmissionV1::Query(token) = host
         .admit(&id("requester"), &bytes, NOW + 1)
         .expect("admission")
@@ -128,12 +128,7 @@ fn result(receiver: &str, now: u64) -> FederationHostQueryResultV1 {
 #[test]
 fn revoked_request_key_cannot_complete_under_still_current_response_key() {
     let mut server = host("owner");
-    let token = admit(
-        &mut server,
-        "query",
-        /*generation*/ 1,
-        /*nonce*/ 1,
-    );
+    let token = admit(&mut server, "query", /*generation*/ 1);
     let before = server.recovery_snapshot().expect("before");
     server
         .revoke_credential(
@@ -153,12 +148,7 @@ fn revoked_request_key_cannot_complete_under_still_current_response_key() {
 #[test]
 fn request_key_rotation_fences_old_admission_but_allows_fresh_generation() {
     let mut server = host("owner");
-    let old = admit(
-        &mut server,
-        "old-query",
-        /*generation*/ 1,
-        /*nonce*/ 2,
-    );
+    let old = admit(&mut server, "old-query", /*generation*/ 1);
     server
         .rotate_credential(credential("requester", "owner", /*generation*/ 2))
         .expect("rotate inbound");
@@ -168,12 +158,7 @@ fn request_key_rotation_fences_old_admission_but_allows_fresh_generation() {
         Err(FederationHostError::Credential(CredentialError::Revoked))
     ));
     assert_eq!(server.recovery_snapshot().expect("after"), before);
-    let fresh = admit(
-        &mut server,
-        "fresh-query",
-        /*generation*/ 2,
-        /*nonce*/ 3,
-    );
+    let fresh = admit(&mut server, "fresh-query", /*generation*/ 2);
     assert!(
         server
             .complete_query(fresh, result("owner", NOW + 3), NOW + 3)
@@ -184,12 +169,7 @@ fn request_key_rotation_fences_old_admission_but_allows_fresh_generation() {
 #[test]
 fn response_key_rotation_does_not_revoke_current_request_authority() {
     let mut server = host("owner");
-    let token = admit(
-        &mut server,
-        "query",
-        /*generation*/ 1,
-        /*nonce*/ 4,
-    );
+    let token = admit(&mut server, "query", /*generation*/ 1);
     server
         .rotate_credential(credential("owner", "requester", /*generation*/ 2))
         .expect("rotate outbound");
@@ -211,18 +191,8 @@ fn response_key_rotation_does_not_revoke_current_request_authority() {
 fn token_from_another_host_is_rejected_even_with_matching_pending_query() {
     let mut first = host("owner-b");
     let mut second = host("owner-c");
-    let wrong_host = admit(
-        &mut first,
-        "same-query",
-        /*generation*/ 1,
-        /*nonce*/ 5,
-    );
-    let own = admit(
-        &mut second,
-        "same-query",
-        /*generation*/ 1,
-        /*nonce*/ 6,
-    );
+    let wrong_host = admit(&mut first, "same-query", /*generation*/ 1);
+    let own = admit(&mut second, "same-query", /*generation*/ 1);
     let before = second.recovery_snapshot().expect("before");
     assert!(matches!(
         second.complete_query(wrong_host, result("owner-c", NOW + 2), NOW + 2),
@@ -239,12 +209,7 @@ fn token_from_another_host_is_rejected_even_with_matching_pending_query() {
 #[test]
 fn expired_request_credential_is_rejected_without_recording_terminal() {
     let mut server = host("owner");
-    let token = admit(
-        &mut server,
-        "query",
-        /*generation*/ 1,
-        /*nonce*/ 7,
-    );
+    let token = admit(&mut server, "query", /*generation*/ 1);
     let before = server.recovery_snapshot().expect("before");
     assert!(matches!(
         server.complete_query(token, result("owner", NOW + 100_000), NOW + 100_000),
@@ -256,12 +221,7 @@ fn expired_request_credential_is_rejected_without_recording_terminal() {
 #[test]
 fn reloaded_current_credentials_fence_late_callback_after_host_recovery() {
     let mut server = host("owner");
-    let token = admit(
-        &mut server,
-        "query",
-        /*generation*/ 1,
-        /*nonce*/ 8,
-    );
+    let token = admit(&mut server, "query", /*generation*/ 1);
     let store = server.into_recovery_store();
     let mut current = credentials("owner");
     current

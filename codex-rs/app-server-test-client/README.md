@@ -47,12 +47,14 @@ The test client omits account request, response, and notification bodies from it
 JSON-RPC diagnostics. Account RPC failures keep their numeric code without the server-provided
 message or data; login completion failures use a fixed diagnostic.
 
-Explicit command results retain their existing standard output: `test-login` prints the browser
-authorization URL or device verification URL and code needed to sign in, and
-`get-account-rate-limits` prints the requested account snapshot. These outputs still work when
-redirected or piped and can contain account or login information. Automatic diagnostic redaction
-does not redact those deliberately requested results. After login, start a fresh Codex process
-with the same `CODEX_HOME` to verify that it uses the persisted managed credential.
+The ChatGPT browser and device-code forms of `test-login` display their authorization URL or
+verification URL and one-time code only on the interactive controlling terminal.
+`get-account-rate-limits` displays the requested account snapshot on that same terminal.
+These commands require a terminal before sending the corresponding RPC. They do not send account
+results to redirected standard output or standard error, and fail if no terminal is available.
+Ordinary diagnostics contain only non-sensitive status messages. The Amazon Bedrock login flow
+does not require a terminal for account results. After login, start a fresh Codex process with
+the same `CODEX_HOME` to verify that it uses the persisted managed credential.
 
 ## Testing logout
 

@@ -19,7 +19,9 @@ fn state() -> DurableFederationStateV1 {
     DurableFederationStateV1::empty(id("local"), limits(), NOW).expect("empty")
 }
 fn add_replay(state: &mut DurableFederationStateV1, slot: u64, expiry: u64) {
-    let mut nonce = [1; 32];
+    let mut nonce = *crate::FederationNonceV1::generate()
+        .expect("fresh replay nonce")
+        .as_bytes();
     nonce[..8].copy_from_slice(&slot.to_be_bytes());
     let peer = id("peer");
     let key = state
