@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.cell-post-control.root-application.v1",
+  "parent": "00da7b1316e0db5ba2db218314d1d927231971ec",
+  "exact_preimages": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "preimage": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "postimage": "0debddfe0de6c80a7112ef95c605fca9be869d5d",
+      "replacements": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "preimage": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "postimage": "a4dc3d0947cd6ea1101ce6cf2d37df3d28d64f8a",
+      "replacements": 2,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "preimage": "ed84aa1f01093b3236f4a9ca6037b233765c63d6",
+      "postimage": "d47cc06e2e35ae1ebdc63c82674b6fc70e07c004",
+      "replacements": 6,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+      "preimage": "06574acb8f2b6a4bbfb410e669210f32e9ea93a4",
+      "postimage": "d9b117d6af3a9ad95856fddd50b6533d78e218df",
+      "replacements": 4,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+      "preimage": "0a8b4dd6a2015905376a17096361016b72e2be4b",
+      "postimage": "daf4a051561bba21b1c1c8abd5192af9f59ea479",
+      "replacements": 4,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "preimage": "1569fcf1b369f4f3ca1b5811927d6d0551c4a9c1",
+      "postimage": "2a0d5c4d02e91c45d42bf1dbf98ac295d3b5c51d",
+      "replacements": 1,
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ],
+  "new_path_normal_404": true,
+  "new_226_line_test_patch_exact": true,
+  "additions": 366,
+  "deletions": 34,
+  "replacement_count": 19,
+  "unchanged_functions": [
+    "infer_cell",
+    "recover_cell_inference"
+  ],
+  "root_semantic_read": {
+    "inference_full_lines": 291,
+    "batch_full_lines": 258,
+    "new_fixture_full_lines": 226,
+    "clock_existing_fixture": "complete changed test function plus exact change and control variants",
+    "batch_existing_fixture": "complete changed test function plus exact change and control variants",
+    "types": "imports, enum and existing related type block",
+    "contract_lines": 33,
+    "peer_lines": 52
+  },
+  "independent_peer": "4e2eff7c42ddcaa7c977eda77a0f49e69220ada5",
+  "compile": false,
+  "tests_run": false,
+  "public_enum_external_exhaustive_match_not_yet_compiled": true,
+  "new_payload_is_durable_cost_or_authority": false
+}

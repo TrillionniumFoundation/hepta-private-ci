@@ -89,6 +89,7 @@ enum Returned {
     WrongRequest,
     CorruptReceipt,
     LostCostAck,
+    LostCostAckAndNativeError,
 }
 
 struct Control {
@@ -111,6 +112,10 @@ impl NeuronInferenceControlPort for Control {
             Returned::WrongRequest => receipt.request_digest = d("another-request"),
             Returned::CorruptReceipt => receipt.receipt_digest = d("corrupt-receipt"),
             Returned::LostCostAck => self.lose_cost_ack.store(true, Ordering::SeqCst),
+            Returned::LostCostAckAndNativeError => {
+                self.lose_cost_ack.store(true, Ordering::SeqCst);
+                return Err(NeuronModelError::Indeterminate);
+            }
         }
         Ok(receipt)
     }
@@ -137,6 +142,7 @@ fn single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack() {
         Returned::WrongRequest,
         Returned::CorruptReceipt,
         Returned::LostCostAck,
+        Returned::LostCostAckAndNativeError,
     ] {
         let fixture = Fixture::new();
         let clock = Arc::new(AtomicU64::new(90));
@@ -191,8 +197,25 @@ fn single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack() {
                 assert!(!proposed.receipt().deadline_exceeded);
                 expected = Some((proposed.receipt().clone(), proposed.checkpoint().clone()));
             }
-            Returned::LostCostAck => {
-                assert!(matches!(result, Err(CellExecutionError::CommitUncertain)));
+            Returned::LostCostAck | Returned::LostCostAckAndNativeError => {
+                match result {
+                    Err(CellExecutionError::OwnerAfterControl {
+                        owner_error, returned: original, control_batch_size,
+                        admitted_at_micros, dispatch_at_micros,
+                        observed_host_queue_age_micros, ..
+                    }) => {
+                        assert_eq!(*owner_error, CellExecutionError::CommitUncertain);
+                        assert_eq!(control_batch_size, None);
+                        assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (90, 110, 20));
+                        let expected = if matches!(returned, Returned::LostCostAckAndNativeError) {
+                            Err(NeuronModelError::Indeterminate)
+                        } else {
+                            Ok(vec![checked(control.recorded.receipt.clone().ok_or("original control result"))])
+                        };
+                        assert_eq!(original.as_ref(), &expected);
+                    }
+                    other => panic!("original control result and owner error required: {other:?}"),
+                }
                 assert_eq!(
                     journal.pending_inference(&request.scope),
                     Err(CellExecutionError::CommitUncertain)

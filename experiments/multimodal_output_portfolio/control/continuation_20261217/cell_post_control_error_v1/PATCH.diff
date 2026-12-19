@@ -1,0 +1,551 @@
+diff --git a/codex-rs/hepta-neuron/src/cell_types.rs b/codex-rs/hepta-neuron/src/cell_types.rs
+--- a/codex-rs/hepta-neuron/src/cell_types.rs
++++ b/codex-rs/hepta-neuron/src/cell_types.rs
+@@ -4,6 +4,7 @@
+ use std::fmt;
+ use std::sync::Arc;
+ 
++use codex_hepta_infer_core::NeuronFeatureReceiptV1;
+ use codex_hepta_types::AuthorityPosture;
+ use codex_hepta_types::Digest32;
+ use codex_hepta_types::StableId;
+@@ -353,6 +354,21 @@
+     CapacityExceeded,
+     EncodingMismatch,
+     Backend(NeuronModelError),
++    /// The control call returned before an owner write or pending-read error.
++    /// Raw receipts remain unvalidated facts, not settled costs or permission
++    /// to commit or redispatch. None means one call with Ok stored as one item;
++    /// Some(n) records a batch's original result shared across affected members.
++    OwnerAfterControl {
++        owner_error: Box<CellExecutionError>,
++        scope: Box<CellScopeV1>,
++        operation_id: StableId,
++        model_request: Box<NeuronModelRequestV1>,
++        returned: Arc<Result<Vec<NeuronFeatureReceiptV1>, NeuronModelError>>,
++        control_batch_size: Option<usize>,
++        admitted_at_micros: u64,
++        dispatch_at_micros: u64,
++        observed_host_queue_age_micros: u64,
++    },
+     ModelBindingMismatch,
+     StateTransitionRejected,
+     CommitConflict,
+diff --git a/codex-rs/hepta-neuron/src/cell_inference.rs b/codex-rs/hepta-neuron/src/cell_inference.rs
+--- a/codex-rs/hepta-neuron/src/cell_inference.rs
++++ b/codex-rs/hepta-neuron/src/cell_inference.rs
+@@ -121,20 +121,15 @@
+         return Err(CellExecutionError::DeadlineExceeded);
+     }
+     let result = control.execute_feature_view(&request);
++    if let Err(error) = record_returned_queue(
++        &prepared, owner, request_digest, host_queue_age_micros,
++    ) {
++        return Err(error.with_control_observation(
++            &prepared,
++            std::sync::Arc::new(result.map(|receipt| vec![receipt])),
++            None,
++            [admitted_at_micros, dispatch_at_micros, host_queue_age_micros],
++        ));
+-    owner.record_host_queue_age(
+-        &prepared.input.scope,
+-        &prepared.input.operation_id,
+-        request_digest,
+-        host_queue_age_micros,
+-    )?;
+-    let pending = owner
+-        .pending_inference(&prepared.input.scope)?
+-        .ok_or(CellExecutionError::InferenceNotAdmitted)?;
+-    if pending.operation_id != prepared.input.operation_id
+-        || pending.model_request != prepared.model_request
+-        || pending.host_queue_age_micros != Some(host_queue_age_micros)
+-    {
+-        return Err(CellExecutionError::OperationConflict);
+     }
+     let mut receipt_port = ReceiptPort(result.map_err(CellExecutionError::Backend)?);
+     let mut output = InferenceControlModelPort::new(&mut receipt_port)
+@@ -218,6 +213,54 @@
+     })
+ }
+ 
++/// Preserve the existing write/read order. A failed owner step never adopts
++/// the returned control result or changes the recovery/redispatch rules.
++pub(crate) fn record_returned_queue(
++    prepared: &PreparedCellStepV1,
++    owner: &mut impl CellStateOwnerV1,
++    request_digest: codex_hepta_types::Digest32,
++    host_queue_age_micros: u64,
++) -> Result<(), CellExecutionError> {
++    owner.record_host_queue_age(
++        &prepared.input.scope,
++        &prepared.input.operation_id,
++        request_digest,
++        host_queue_age_micros,
++    )?;
++    let pending = owner
++        .pending_inference(&prepared.input.scope)?
++        .ok_or(CellExecutionError::InferenceNotAdmitted)?;
++    if pending.operation_id != prepared.input.operation_id
++        || pending.model_request != prepared.model_request
++        || pending.host_queue_age_micros != Some(host_queue_age_micros)
++    {
++        return Err(CellExecutionError::OperationConflict);
++    }
++    Ok(())
++}
++
++impl CellExecutionError {
++    pub(crate) fn with_control_observation(
++        self,
++        prepared: &PreparedCellStepV1,
++        returned: std::sync::Arc<Result<Vec<NeuronFeatureReceiptV1>, NeuronModelError>>,
++        control_batch_size: Option<usize>,
++        times: [u64; 3],
++    ) -> Self {
++        Self::OwnerAfterControl {
++            owner_error: Box::new(self),
++            scope: Box::new(prepared.input.scope.clone()),
++            operation_id: prepared.input.operation_id.clone(),
++            model_request: Box::new(prepared.model_request.clone()),
++            returned,
++            control_batch_size,
++            admitted_at_micros: times[0],
++            dispatch_at_micros: times[1],
++            observed_host_queue_age_micros: times[2],
++        }
++    }
++}
++
+ pub(crate) struct ReceiptPort(pub(crate) NeuronFeatureReceiptV1);
+ 
+ impl NeuronInferenceControlPort for ReceiptPort {
+diff --git a/codex-rs/hepta-neuron/src/cell_batch.rs b/codex-rs/hepta-neuron/src/cell_batch.rs
+--- a/codex-rs/hepta-neuron/src/cell_batch.rs
++++ b/codex-rs/hepta-neuron/src/cell_batch.rs
+@@ -1,6 +1,7 @@
+ //! Shared compute batching. State and commits remain independently owned.
+ 
+ use std::collections::VecDeque;
++use std::sync::Arc;
+ 
+ use codex_hepta_infer_core::NeuronFeatureReceiptV1;
+ use codex_hepta_infer_core::NeuronFeatureRequestV1;
+@@ -13,6 +14,7 @@
+ use crate::cell_inference::ReceiptPort;
+ use crate::cell_inference::admission_for_step;
+ use crate::cell_inference::feature_request;
++use crate::cell_inference::record_returned_queue;
+ use crate::cell_types::*;
+ use crate::runtime_types::validate_model_output;
+ 
+@@ -168,8 +170,8 @@
+             .iter()
+             .map(|(p, _)| feature_request(&p.model_request))
+             .collect();
++        let results = Arc::new(model.execute_feature_batch(&requests));
++        let valid_membership = results.as_ref().as_ref().is_ok_and(|results| {
+-        let mut results = model.execute_feature_batch(&requests);
+-        let valid_membership = results.as_ref().is_ok_and(|results| {
+             results.len() == requests.len()
+                 && requests.iter().all(|request| {
+                     results
+@@ -192,21 +194,18 @@
+                 // Record it even on native errors or malformed receipts: later
+                 // readback may resolve that exact request. A crash before this
+                 // record leaves None/HOLD, never a guessed zero or a refund.
++                if let Err(error) = record_returned_queue(&prepared, owner, expected, queue_age) {
++                    return Err(error.with_control_observation(
++                        &prepared,
++                        Arc::clone(&results),
++                        Some(requests.len()),
++                        [admitted_at_micros, dispatch_at_micros, queue_age],
++                    ));
+-                owner.record_host_queue_age(&scope, &operation_id, expected, queue_age)?;
+-                let pending = owner
+-                    .pending_inference(&scope)?
+-                    .ok_or(CellExecutionError::InferenceNotAdmitted)?;
+-                if pending.operation_id != operation_id
+-                    || pending.model_request != prepared.model_request
+-                    || pending.host_queue_age_micros != Some(queue_age)
+-                {
+-                    return Err(CellExecutionError::OperationConflict);
+                 }
++                let host_queue_age_micros = queue_age;
+-                let host_queue_age_micros = pending
+-                    .host_queue_age_micros
+-                    .ok_or(CellExecutionError::UnmeasuredQueueCost)?;
+                 let receipts = results
++                    .as_ref()
++                    .as_ref()
+-                    .as_mut()
+                     .map_err(|error| CellExecutionError::Backend(*error))?;
+                 if !valid_membership {
+                     return Err(CellExecutionError::ModelBindingMismatch);
+@@ -215,7 +214,7 @@
+                     .iter()
+                     .position(|r| r.request_digest == expected)
+                     .ok_or(CellExecutionError::ModelBindingMismatch)?;
++                let mut port = ReceiptPort(receipts[index].clone());
+-                let mut port = ReceiptPort(receipts.remove(index));
+                 let mut output = InferenceControlModelPort::new(&mut port)
+                     .execute(&prepared.model_request)
+                     .map_err(CellExecutionError::Backend)?;
+diff --git a/codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs b/codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs
+@@ -89,6 +89,7 @@
+     WrongRequest,
+     CorruptReceipt,
+     LostCostAck,
++    LostCostAckAndNativeError,
+ }
+ 
+ struct Control {
+@@ -111,6 +112,10 @@
+             Returned::WrongRequest => receipt.request_digest = d("another-request"),
+             Returned::CorruptReceipt => receipt.receipt_digest = d("corrupt-receipt"),
+             Returned::LostCostAck => self.lose_cost_ack.store(true, Ordering::SeqCst),
++            Returned::LostCostAckAndNativeError => {
++                self.lose_cost_ack.store(true, Ordering::SeqCst);
++                return Err(NeuronModelError::Indeterminate);
++            }
+         }
+         Ok(receipt)
+     }
+@@ -137,6 +142,7 @@
+         Returned::WrongRequest,
+         Returned::CorruptReceipt,
+         Returned::LostCostAck,
++        Returned::LostCostAckAndNativeError,
+     ] {
+         let fixture = Fixture::new();
+         let clock = Arc::new(AtomicU64::new(90));
+@@ -191,8 +197,25 @@
+                 assert!(!proposed.receipt().deadline_exceeded);
+                 expected = Some((proposed.receipt().clone(), proposed.checkpoint().clone()));
+             }
++            Returned::LostCostAck | Returned::LostCostAckAndNativeError => {
++                match result {
++                    Err(CellExecutionError::OwnerAfterControl {
++                        owner_error, returned: original, control_batch_size,
++                        admitted_at_micros, dispatch_at_micros,
++                        observed_host_queue_age_micros, ..
++                    }) => {
++                        assert_eq!(*owner_error, CellExecutionError::CommitUncertain);
++                        assert_eq!(control_batch_size, None);
++                        assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (90, 110, 20));
++                        let expected = if matches!(returned, Returned::LostCostAckAndNativeError) {
++                            Err(NeuronModelError::Indeterminate)
++                        } else {
++                            Ok(vec![checked(control.recorded.receipt.clone().ok_or("original control result"))])
++                        };
++                        assert_eq!(original.as_ref(), &expected);
++                    }
++                    other => panic!("original control result and owner error required: {other:?}"),
++                }
+-            Returned::LostCostAck => {
+-                assert!(matches!(result, Err(CellExecutionError::CommitUncertain)));
+                 assert_eq!(
+                     journal.pending_inference(&request.scope),
+                     Err(CellExecutionError::CommitUncertain)
+diff --git a/codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs b/codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs
+@@ -12,6 +12,7 @@
+     WrongMembership,
+     CorruptReceipt,
+     LostCostAck,
++    LostCostAckAndNativeError,
+ }
+ 
+ struct Batch {
+@@ -45,6 +46,10 @@
+                 self.lose_cost_ack.store(true, Ordering::SeqCst);
+                 Ok(self.receipts.clone())
+             }
++            Returned::LostCostAckAndNativeError => {
++                self.lose_cost_ack.store(true, Ordering::SeqCst);
++                Err(NeuronModelError::Indeterminate)
++            }
+         }
+     }
+ }
+@@ -96,6 +101,7 @@
+         Returned::WrongMembership,
+         Returned::CorruptReceipt,
+         Returned::LostCostAck,
++        Returned::LostCostAckAndNativeError,
+     ] {
+         let fixture = Fixture::new();
+         let clock = Arc::new(AtomicU64::new(90));
+@@ -156,8 +162,25 @@
+                 assert!(!proposed.receipt().deadline_exceeded);
+                 expected = Some((proposed.receipt().clone(), proposed.checkpoint().clone()));
+             }
++            Returned::LostCostAck | Returned::LostCostAckAndNativeError => {
++                match result {
++                    Err(CellExecutionError::OwnerAfterControl {
++                        owner_error, returned: original, control_batch_size,
++                        admitted_at_micros, dispatch_at_micros,
++                        observed_host_queue_age_micros, ..
++                    }) => {
++                        assert_eq!(*owner_error, CellExecutionError::CommitUncertain);
++                        assert_eq!(control_batch_size, Some(1));
++                        assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (90, 110, 99));
++                        let expected = if matches!(returned, Returned::LostCostAckAndNativeError) {
++                            Err(NeuronModelError::Indeterminate)
++                        } else {
++                            Ok(batch.receipts.clone())
++                        };
++                        assert_eq!(original.as_ref(), &expected);
++                    }
++                    other => panic!("original control result and owner error required: {other:?}"),
++                }
+-            Returned::LostCostAck => {
+-                assert!(matches!(result, Err(CellExecutionError::CommitUncertain)));
+                 assert_eq!(
+                     journal.pending_inference(&request.scope),
+                     Err(CellExecutionError::CommitUncertain)
+diff --git a/codex-rs/hepta-neuron/src/cell_journal_tests.rs b/codex-rs/hepta-neuron/src/cell_journal_tests.rs
+--- a/codex-rs/hepta-neuron/src/cell_journal_tests.rs
++++ b/codex-rs/hepta-neuron/src/cell_journal_tests.rs
+@@ -22,6 +22,8 @@
+ mod inference_clock;
+ #[path = "cell_queue_cost_journal_tests.rs"]
+ mod queue_cost;
++#[path = "cell_post_control_error_tests.rs"]
++mod post_control_error;
+ #[path = "cell_representation_journal_tests.rs"]
+ mod representation;
+ 
+diff --git a/codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs b/codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs
+@@ -0,0 +1,226 @@
++use super::*;
++use crate::cell_inference::infer_cell_with_clock;
++use codex_hepta_infer_core::NeuronFeatureReceiptV1;
++use codex_hepta_infer_core::NeuronFeatureRequestV1;
++use codex_hepta_infer_core::neuron_feature_request_digest_v1;
++use pretty_assertions::assert_eq;
++
++struct QueueFaultOwner {
++    inner: CellOwnerJournalV1<FileAnchorWitnessStore>,
++    reject_write: bool,
++    fail_pending: bool,
++}
++
++impl CellStateOwnerV1 for QueueFaultOwner {
++    fn admit_inference(&mut self, admission: CellInferenceAdmissionV1) -> Result<(), CellExecutionError> {
++        self.inner.admit_inference(admission)
++    }
++
++    fn pending_inference(&self, scope: &CellScopeV1) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
++        if self.fail_pending {
++            Err(CellExecutionError::OwnerUnavailable)
++        } else {
++            self.inner.pending_inference(scope)
++        }
++    }
++
++    fn record_host_queue_age(
++        &mut self, scope: &CellScopeV1, operation: &StableId, digest: Digest32, age: u64,
++    ) -> Result<(), CellExecutionError> {
++        if self.reject_write {
++            return Err(CellExecutionError::OwnerUnavailable);
++        }
++        self.inner.record_host_queue_age(scope, operation, digest, age)?;
++        self.fail_pending = true;
++        Ok(())
++    }
++
++    fn lookup(&self, scope: &CellScopeV1, operation: &StableId, digest: Digest32) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
++        self.inner.lookup(scope, operation, digest)
++    }
++
++    fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
++        self.inner.snapshot(scope)
++    }
++
++    fn commit(&mut self, proposal: CellStateProposalV1, now: u64) -> Result<CellDecisionReceiptV1, CellExecutionError> {
++        self.inner.commit(proposal, now)
++    }
++
++    fn reconcile(&self, scope: &CellScopeV1, operation: &StableId, digest: Digest32) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
++        self.inner.reconcile(scope, operation, digest)
++    }
++}
++
++#[test]
++fn post_control_owner_failures_preserve_both_results_without_resolving_missing_cost() {
++    for reject_write in [true, false] {
++        for native_error in [None, Some(NeuronModelError::Indeterminate)] {
++            let fixture = Fixture::new();
++            let mut owner = QueueFaultOwner { inner: fixture.open(), reject_write, fail_pending: false };
++            let request = input("run1");
++            let prepared = checked(prepare_cell_step(&definition(), &owner, &Encoder, request.clone(), 10));
++            let duplicate = checked(prepare_cell_step(&definition(), &owner, &Encoder, request.clone(), 10));
++            let original = prepared.model_request.clone();
++            let mut control = RecordedControl::new();
++            control.failure = native_error;
++            let mut samples = [11, 18].into_iter();
++            let result = infer_cell_with_clock(prepared, &mut owner, &mut control, || {
++                checked(samples.next().ok_or("unexpected clock sample"))
++            });
++            let retained = match result {
++                Err(CellExecutionError::OwnerAfterControl {
++                    owner_error, scope: actual_scope, operation_id, model_request, returned,
++                    control_batch_size, admitted_at_micros, dispatch_at_micros,
++                    observed_host_queue_age_micros,
++                }) => {
++                    assert_eq!(*owner_error, CellExecutionError::OwnerUnavailable);
++                    assert_eq!(*actual_scope, request.scope);
++                    assert_eq!(operation_id, request.operation_id);
++                    assert_eq!(*model_request, original);
++                    assert_eq!(control_batch_size, None);
++                    assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (11, 18, 7));
++                    let expected = match native_error {
++                        Some(error) => Err(error),
++                        None => Ok(vec![checked(control.receipt.clone().ok_or("actual returned receipt"))]),
++                    };
++                    assert_eq!(returned.as_ref(), &expected);
++                    returned
++                }
++                other => panic!("control and owner results must both survive: {other:?}"),
++            };
++            let pending = checked(checked(owner.inner.pending_inference(&request.scope)).ok_or("original admission"));
++            assert_eq!(pending.model_request, original);
++            assert_eq!(pending.host_queue_age_micros, if reject_write { None } else { Some(7) });
++            assert!(infer_cell_with_clock(duplicate, &mut owner, &mut control, || 19).is_err());
++            assert_eq!((control.executions, control.reads), (1, 0));
++            drop(owner);
++
++            let mut journal = fixture.open();
++            let before = journal_bytes(&mut journal);
++            let recovered = recover_cell_inference(&definition(), &journal, &Encoder, request.clone(), &mut control, 20);
++            if reject_write {
++                assert!(matches!(recovered, Err(CellExecutionError::UnmeasuredQueueCost)));
++                assert_eq!(control.reads, 0);
++                assert_eq!(journal_bytes(&mut journal), before);
++                assert!(matches!(
++                    enter_cell_step(&definition(), &journal, &Encoder, request, 21),
++                    Err(CellExecutionError::InferencePending)
++                ));
++            } else {
++                let proposal = checked(decide_cell(checked(recovered), 21));
++                let receipt = checked(commit_cell_step(&mut journal, proposal, 22));
++                assert_eq!((receipt.cost.queue_age_micros, receipt.cost.model_latency_micros), (10, 20));
++                assert_eq!(control.reads, 1);
++                assert_eq!(checked(journal.pending_inference(&receipt.scope)), None);
++            }
++            assert_eq!(control.executions, 1);
++            assert_eq!(retained.as_ref().as_ref().err().copied(), native_error);
++        }
++    }
++}
++
++struct FailFourthWitness {
++    inner: FileAnchorWitnessStore,
++    calls: usize,
++}
++
++impl AnchorWitnessStore for FailFourthWitness {
++    fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++        self.inner.current()
++    }
++
++    fn compare_and_swap(&mut self, expected: Option<JournalAnchor>, next: JournalAnchor) -> Result<(), WitnessStoreError> {
++        self.calls += 1;
++        if self.calls == 4 {
++            return Err(WitnessStoreError::Unavailable);
++        }
++        self.inner.compare_and_swap(expected, next)
++    }
++}
++
++struct TwoRequestControl {
++    receipts: Vec<NeuronFeatureReceiptV1>,
++    calls: usize,
++    reads: usize,
++}
++
++impl CellMicrobatchInferenceControlPortV1 for TwoRequestControl {
++    fn execute_feature_batch(&mut self, requests: &[NeuronFeatureRequestV1]) -> Result<Vec<NeuronFeatureReceiptV1>, NeuronModelError> {
++        self.calls += 1;
++        self.receipts = requests.iter().map(|request| feature_receipt(request, 20)).collect();
++        Ok(self.receipts.clone())
++    }
++}
++
++impl CellInferenceReadbackPortV1 for TwoRequestControl {
++    fn read_feature(&mut self, request: &NeuronFeatureRequestV1) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError> {
++        self.reads += 1;
++        let digest = checked(neuron_feature_request_digest_v1(request));
++        Ok(self.receipts.iter().find(|receipt| receipt.request_digest == digest).cloned())
++    }
++}
++
++#[test]
++fn later_batch_owner_failure_keeps_the_complete_original_return_without_redispatch() {
++    let fixture = Fixture::new();
++    let mut journal = checked(CellOwnerJournalV1::open(
++        fixture.file("journal"),
++        FailFourthWitness { inner: fixture.witness(), calls: 0 },
++        specs(),
++        64,
++    ));
++    let mut queue = checked(CellBatchQueueV1::new(2, 2));
++    let mut originals = Vec::new();
++    for run in ["run1", "run2"] {
++        let prepared = checked(prepare_cell_step(&definition(), &journal, &Encoder, input(run), 10));
++        originals.push(prepared.model_request.clone());
++        checked(queue.enqueue(prepared, 10));
++    }
++    let mut control = TwoRequestControl { receipts: Vec::new(), calls: 0, reads: 0 };
++    let mut samples = [11, 18].into_iter();
++    let mut results = queue.dispatch_next(&mut journal, &mut control, || {
++        checked(samples.next().ok_or("unexpected clock sample"))
++    });
++    assert_eq!(results.len(), 2);
++    let first = results.remove(0);
++    assert_eq!(first.scope, scope("run1"));
++    assert!(first.result.is_ok());
++    let retained = match results.remove(0).result {
++        Err(CellExecutionError::OwnerAfterControl {
++            owner_error, scope: actual_scope, model_request, returned,
++            control_batch_size, admitted_at_micros, dispatch_at_micros,
++            observed_host_queue_age_micros, ..
++        }) => {
++            assert_eq!(*owner_error, CellExecutionError::CommitUncertain);
++            assert_eq!(*actual_scope, scope("run2"));
++            assert_eq!(*model_request, originals[1]);
++            assert_eq!(control_batch_size, Some(2));
++            assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (11, 18, 8));
++            assert_eq!(returned.as_ref(), &Ok(control.receipts.clone()));
++            returned
++        }
++        other => panic!("later owner error must retain the whole original batch: {other:?}"),
++    };
++    assert_eq!(journal.witness.calls, 4);
++    assert_eq!((control.calls, control.reads), (1, 0));
++    assert_eq!(journal.pending_inference(&scope("run1")), Err(CellExecutionError::CommitUncertain));
++    drop(journal);
++
++    let mut journal = fixture.open();
++    for (index, run) in ["run1", "run2"].into_iter().enumerate() {
++        let request = input(run);
++        let pending = checked(checked(journal.pending_inference(&request.scope)).ok_or("original pending"));
++        assert_eq!(pending.model_request, originals[index]);
++        assert_eq!(pending.host_queue_age_micros, Some(8));
++        assert!(matches!(
++            enter_cell_step(&definition(), &journal, &Encoder, request.clone(), 19),
++            Err(CellExecutionError::InferencePending)
++        ));
++        let recovered = checked(recover_cell_inference(&definition(), &journal, &Encoder, request, &mut control, 20));
++        let receipt = checked(commit_cell_step(&mut journal, checked(decide_cell(recovered, 21)), 22));
++        assert_eq!((receipt.cost.queue_age_micros, receipt.cost.model_latency_micros), (11, 20));
++    }
++    assert_eq!((control.calls, control.reads), (1, 2));
++    assert_eq!(retained.as_ref(), &Ok(control.receipts.clone()));
++}

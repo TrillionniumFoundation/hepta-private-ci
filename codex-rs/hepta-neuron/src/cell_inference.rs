@@ -121,20 +121,15 @@ pub fn infer_cell_with_clock(
         return Err(CellExecutionError::DeadlineExceeded);
     }
     let result = control.execute_feature_view(&request);
-    owner.record_host_queue_age(
-        &prepared.input.scope,
-        &prepared.input.operation_id,
-        request_digest,
-        host_queue_age_micros,
-    )?;
-    let pending = owner
-        .pending_inference(&prepared.input.scope)?
-        .ok_or(CellExecutionError::InferenceNotAdmitted)?;
-    if pending.operation_id != prepared.input.operation_id
-        || pending.model_request != prepared.model_request
-        || pending.host_queue_age_micros != Some(host_queue_age_micros)
-    {
-        return Err(CellExecutionError::OperationConflict);
+    if let Err(error) = record_returned_queue(
+        &prepared, owner, request_digest, host_queue_age_micros,
+    ) {
+        return Err(error.with_control_observation(
+            &prepared,
+            std::sync::Arc::new(result.map(|receipt| vec![receipt])),
+            None,
+            [admitted_at_micros, dispatch_at_micros, host_queue_age_micros],
+        ));
     }
     let mut receipt_port = ReceiptPort(result.map_err(CellExecutionError::Backend)?);
     let mut output = InferenceControlModelPort::new(&mut receipt_port)
@@ -216,6 +211,54 @@ pub fn recover_cell_inference(
         output,
         not_before_micros: now_micros,
     })
+}
+
+/// Preserve the existing write/read order. A failed owner step never adopts
+/// the returned control result or changes the recovery/redispatch rules.
+pub(crate) fn record_returned_queue(
+    prepared: &PreparedCellStepV1,
+    owner: &mut impl CellStateOwnerV1,
+    request_digest: codex_hepta_types::Digest32,
+    host_queue_age_micros: u64,
+) -> Result<(), CellExecutionError> {
+    owner.record_host_queue_age(
+        &prepared.input.scope,
+        &prepared.input.operation_id,
+        request_digest,
+        host_queue_age_micros,
+    )?;
+    let pending = owner
+        .pending_inference(&prepared.input.scope)?
+        .ok_or(CellExecutionError::InferenceNotAdmitted)?;
+    if pending.operation_id != prepared.input.operation_id
+        || pending.model_request != prepared.model_request
+        || pending.host_queue_age_micros != Some(host_queue_age_micros)
+    {
+        return Err(CellExecutionError::OperationConflict);
+    }
+    Ok(())
+}
+
+impl CellExecutionError {
+    pub(crate) fn with_control_observation(
+        self,
+        prepared: &PreparedCellStepV1,
+        returned: std::sync::Arc<Result<Vec<NeuronFeatureReceiptV1>, NeuronModelError>>,
+        control_batch_size: Option<usize>,
+        times: [u64; 3],
+    ) -> Self {
+        Self::OwnerAfterControl {
+            owner_error: Box::new(self),
+            scope: Box::new(prepared.input.scope.clone()),
+            operation_id: prepared.input.operation_id.clone(),
+            model_request: Box::new(prepared.model_request.clone()),
+            returned,
+            control_batch_size,
+            admitted_at_micros: times[0],
+            dispatch_at_micros: times[1],
+            observed_host_queue_age_micros: times[2],
+        }
+    }
 }
 
 pub(crate) struct ReceiptPort(pub(crate) NeuronFeatureReceiptV1);

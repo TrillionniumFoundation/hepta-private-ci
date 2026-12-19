@@ -4,6 +4,7 @@ use std::error::Error;
 use std::fmt;
 use std::sync::Arc;
 
+use codex_hepta_infer_core::NeuronFeatureReceiptV1;
 use codex_hepta_types::AuthorityPosture;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
@@ -353,6 +354,21 @@ pub enum CellExecutionError {
     CapacityExceeded,
     EncodingMismatch,
     Backend(NeuronModelError),
+    /// The control call returned before an owner write or pending-read error.
+    /// Raw receipts remain unvalidated facts, not settled costs or permission
+    /// to commit or redispatch. None means one call with Ok stored as one item;
+    /// Some(n) records a batch's original result shared across affected members.
+    OwnerAfterControl {
+        owner_error: Box<CellExecutionError>,
+        scope: Box<CellScopeV1>,
+        operation_id: StableId,
+        model_request: Box<NeuronModelRequestV1>,
+        returned: Arc<Result<Vec<NeuronFeatureReceiptV1>, NeuronModelError>>,
+        control_batch_size: Option<usize>,
+        admitted_at_micros: u64,
+        dispatch_at_micros: u64,
+        observed_host_queue_age_micros: u64,
+    },
     ModelBindingMismatch,
     StateTransitionRejected,
     CommitConflict,

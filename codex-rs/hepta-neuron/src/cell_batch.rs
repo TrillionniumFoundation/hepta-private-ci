@@ -1,6 +1,7 @@
 //! Shared compute batching. State and commits remain independently owned.
 
 use std::collections::VecDeque;
+use std::sync::Arc;
 
 use codex_hepta_infer_core::NeuronFeatureReceiptV1;
 use codex_hepta_infer_core::NeuronFeatureRequestV1;
@@ -13,6 +14,7 @@ use crate::NeuronModelPort;
 use crate::cell_inference::ReceiptPort;
 use crate::cell_inference::admission_for_step;
 use crate::cell_inference::feature_request;
+use crate::cell_inference::record_returned_queue;
 use crate::cell_types::*;
 use crate::runtime_types::validate_model_output;
 
@@ -168,8 +170,8 @@ impl CellBatchQueueV1 {
             .iter()
             .map(|(p, _)| feature_request(&p.model_request))
             .collect();
-        let mut results = model.execute_feature_batch(&requests);
-        let valid_membership = results.as_ref().is_ok_and(|results| {
+        let results = Arc::new(model.execute_feature_batch(&requests));
+        let valid_membership = results.as_ref().as_ref().is_ok_and(|results| {
             results.len() == requests.len()
                 && requests.iter().all(|request| {
                     results
@@ -192,21 +194,18 @@ impl CellBatchQueueV1 {
                 // Record it even on native errors or malformed receipts: later
                 // readback may resolve that exact request. A crash before this
                 // record leaves None/HOLD, never a guessed zero or a refund.
-                owner.record_host_queue_age(&scope, &operation_id, expected, queue_age)?;
-                let pending = owner
-                    .pending_inference(&scope)?
-                    .ok_or(CellExecutionError::InferenceNotAdmitted)?;
-                if pending.operation_id != operation_id
-                    || pending.model_request != prepared.model_request
-                    || pending.host_queue_age_micros != Some(queue_age)
-                {
-                    return Err(CellExecutionError::OperationConflict);
+                if let Err(error) = record_returned_queue(&prepared, owner, expected, queue_age) {
+                    return Err(error.with_control_observation(
+                        &prepared,
+                        Arc::clone(&results),
+                        Some(requests.len()),
+                        [admitted_at_micros, dispatch_at_micros, queue_age],
+                    ));
                 }
-                let host_queue_age_micros = pending
-                    .host_queue_age_micros
-                    .ok_or(CellExecutionError::UnmeasuredQueueCost)?;
+                let host_queue_age_micros = queue_age;
                 let receipts = results
-                    .as_mut()
+                    .as_ref()
+                    .as_ref()
                     .map_err(|error| CellExecutionError::Backend(*error))?;
                 if !valid_membership {
                     return Err(CellExecutionError::ModelBindingMismatch);
@@ -215,7 +214,7 @@ impl CellBatchQueueV1 {
                     .iter()
                     .position(|r| r.request_digest == expected)
                     .ok_or(CellExecutionError::ModelBindingMismatch)?;
-                let mut port = ReceiptPort(receipts.remove(index));
+                let mut port = ReceiptPort(receipts[index].clone());
                 let mut output = InferenceControlModelPort::new(&mut port)
                     .execute(&prepared.model_request)
                     .map_err(CellExecutionError::Backend)?;

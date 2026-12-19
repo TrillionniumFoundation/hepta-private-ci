@@ -1,0 +1,164 @@
+{
+  "schema": "hepta.cell-post-control-error.exact-delta.v1",
+  "operations": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "replacements": [
+        {
+          "before": "use codex_hepta_types::AuthorityPosture;\n",
+          "after": "use codex_hepta_infer_core::NeuronFeatureReceiptV1;\nuse codex_hepta_types::AuthorityPosture;\n"
+        },
+        {
+          "before": "    Backend(NeuronModelError),\n",
+          "after": "    Backend(NeuronModelError),\n    /// The control call returned before an owner write or pending-read error.\n    /// Raw receipts remain unvalidated facts, not settled costs or permission\n    /// to commit or redispatch. None means one call with Ok stored as one item;\n    /// Some(n) records a batch's original result shared across affected members.\n    OwnerAfterControl {\n        owner_error: Box<CellExecutionError>,\n        scope: Box<CellScopeV1>,\n        operation_id: StableId,\n        model_request: Box<NeuronModelRequestV1>,\n        returned: Arc<Result<Vec<NeuronFeatureReceiptV1>, NeuronModelError>>,\n        control_batch_size: Option<usize>,\n        admitted_at_micros: u64,\n        dispatch_at_micros: u64,\n        observed_host_queue_age_micros: u64,\n    },\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "replacements": [
+        {
+          "before": "    owner.record_host_queue_age(\n        &prepared.input.scope,\n        &prepared.input.operation_id,\n        request_digest,\n        host_queue_age_micros,\n    )?;\n    let pending = owner\n        .pending_inference(&prepared.input.scope)?\n        .ok_or(CellExecutionError::InferenceNotAdmitted)?;\n    if pending.operation_id != prepared.input.operation_id\n        || pending.model_request != prepared.model_request\n        || pending.host_queue_age_micros != Some(host_queue_age_micros)\n    {\n        return Err(CellExecutionError::OperationConflict);\n    }\n",
+          "after": "    if let Err(error) = record_returned_queue(\n        &prepared, owner, request_digest, host_queue_age_micros,\n    ) {\n        return Err(error.with_control_observation(\n            &prepared,\n            std::sync::Arc::new(result.map(|receipt| vec![receipt])),\n            None,\n            [admitted_at_micros, dispatch_at_micros, host_queue_age_micros],\n        ));\n    }\n"
+        },
+        {
+          "before": "pub(crate) struct ReceiptPort(pub(crate) NeuronFeatureReceiptV1);\n",
+          "after": "/// Preserve the existing write/read order. A failed owner step never adopts\n/// the returned control result or changes the recovery/redispatch rules.\npub(crate) fn record_returned_queue(\n    prepared: &PreparedCellStepV1,\n    owner: &mut impl CellStateOwnerV1,\n    request_digest: codex_hepta_types::Digest32,\n    host_queue_age_micros: u64,\n) -> Result<(), CellExecutionError> {\n    owner.record_host_queue_age(\n        &prepared.input.scope,\n        &prepared.input.operation_id,\n        request_digest,\n        host_queue_age_micros,\n    )?;\n    let pending = owner\n        .pending_inference(&prepared.input.scope)?\n        .ok_or(CellExecutionError::InferenceNotAdmitted)?;\n    if pending.operation_id != prepared.input.operation_id\n        || pending.model_request != prepared.model_request\n        || pending.host_queue_age_micros != Some(host_queue_age_micros)\n    {\n        return Err(CellExecutionError::OperationConflict);\n    }\n    Ok(())\n}\n\nimpl CellExecutionError {\n    pub(crate) fn with_control_observation(\n        self,\n        prepared: &PreparedCellStepV1,\n        returned: std::sync::Arc<Result<Vec<NeuronFeatureReceiptV1>, NeuronModelError>>,\n        control_batch_size: Option<usize>,\n        times: [u64; 3],\n    ) -> Self {\n        Self::OwnerAfterControl {\n            owner_error: Box::new(self),\n            scope: Box::new(prepared.input.scope.clone()),\n            operation_id: prepared.input.operation_id.clone(),\n            model_request: Box::new(prepared.model_request.clone()),\n            returned,\n            control_batch_size,\n            admitted_at_micros: times[0],\n            dispatch_at_micros: times[1],\n            observed_host_queue_age_micros: times[2],\n        }\n    }\n}\n\npub(crate) struct ReceiptPort(pub(crate) NeuronFeatureReceiptV1);\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "replacements": [
+        {
+          "before": "use std::collections::VecDeque;\n",
+          "after": "use std::collections::VecDeque;\nuse std::sync::Arc;\n"
+        },
+        {
+          "before": "use crate::cell_inference::feature_request;\n",
+          "after": "use crate::cell_inference::feature_request;\nuse crate::cell_inference::record_returned_queue;\n"
+        },
+        {
+          "before": "        let mut results = model.execute_feature_batch(&requests);\n        let valid_membership = results.as_ref().is_ok_and(|results| {\n",
+          "after": "        let results = Arc::new(model.execute_feature_batch(&requests));\n        let valid_membership = results.as_ref().as_ref().is_ok_and(|results| {\n"
+        },
+        {
+          "before": "                owner.record_host_queue_age(&scope, &operation_id, expected, queue_age)?;\n                let pending = owner\n                    .pending_inference(&scope)?\n                    .ok_or(CellExecutionError::InferenceNotAdmitted)?;\n                if pending.operation_id != operation_id\n                    || pending.model_request != prepared.model_request\n                    || pending.host_queue_age_micros != Some(queue_age)\n                {\n                    return Err(CellExecutionError::OperationConflict);\n                }\n                let host_queue_age_micros = pending\n                    .host_queue_age_micros\n                    .ok_or(CellExecutionError::UnmeasuredQueueCost)?;\n",
+          "after": "                if let Err(error) = record_returned_queue(&prepared, owner, expected, queue_age) {\n                    return Err(error.with_control_observation(\n                        &prepared,\n                        Arc::clone(&results),\n                        Some(requests.len()),\n                        [admitted_at_micros, dispatch_at_micros, queue_age],\n                    ));\n                }\n                let host_queue_age_micros = queue_age;\n"
+        },
+        {
+          "before": "                let receipts = results\n                    .as_mut()\n                    .map_err(|error| CellExecutionError::Backend(*error))?;\n",
+          "after": "                let receipts = results\n                    .as_ref()\n                    .as_ref()\n                    .map_err(|error| CellExecutionError::Backend(*error))?;\n"
+        },
+        {
+          "before": "                let mut port = ReceiptPort(receipts.remove(index));\n",
+          "after": "                let mut port = ReceiptPort(receipts[index].clone());\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+      "replacements": [
+        {
+          "before": "    LostCostAck,\n",
+          "after": "    LostCostAck,\n    LostCostAckAndNativeError,\n"
+        },
+        {
+          "before": "            Returned::LostCostAck => self.lose_cost_ack.store(true, Ordering::SeqCst),\n",
+          "after": "            Returned::LostCostAck => self.lose_cost_ack.store(true, Ordering::SeqCst),\n            Returned::LostCostAckAndNativeError => {\n                self.lose_cost_ack.store(true, Ordering::SeqCst);\n                return Err(NeuronModelError::Indeterminate);\n            }\n"
+        },
+        {
+          "before": "        Returned::LostCostAck,\n",
+          "after": "        Returned::LostCostAck,\n        Returned::LostCostAckAndNativeError,\n"
+        },
+        {
+          "before": "            Returned::LostCostAck => {\n                assert!(matches!(result, Err(CellExecutionError::CommitUncertain)));\n",
+          "after": "            Returned::LostCostAck | Returned::LostCostAckAndNativeError => {\n                match result {\n                    Err(CellExecutionError::OwnerAfterControl {\n                        owner_error, returned: original, control_batch_size,\n                        admitted_at_micros, dispatch_at_micros,\n                        observed_host_queue_age_micros, ..\n                    }) => {\n                        assert_eq!(*owner_error, CellExecutionError::CommitUncertain);\n                        assert_eq!(control_batch_size, None);\n                        assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (90, 110, 20));\n                        let expected = if matches!(returned, Returned::LostCostAckAndNativeError) {\n                            Err(NeuronModelError::Indeterminate)\n                        } else {\n                            Ok(vec![checked(control.recorded.receipt.clone().ok_or(\"original control result\"))])\n                        };\n                        assert_eq!(original.as_ref(), &expected);\n                    }\n                    other => panic!(\"original control result and owner error required: {other:?}\"),\n                }\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+      "replacements": [
+        {
+          "before": "    LostCostAck,\n",
+          "after": "    LostCostAck,\n    LostCostAckAndNativeError,\n"
+        },
+        {
+          "before": "            Returned::LostCostAck => {\n                self.lose_cost_ack.store(true, Ordering::SeqCst);\n                Ok(self.receipts.clone())\n            }\n",
+          "after": "            Returned::LostCostAck => {\n                self.lose_cost_ack.store(true, Ordering::SeqCst);\n                Ok(self.receipts.clone())\n            }\n            Returned::LostCostAckAndNativeError => {\n                self.lose_cost_ack.store(true, Ordering::SeqCst);\n                Err(NeuronModelError::Indeterminate)\n            }\n"
+        },
+        {
+          "before": "        Returned::LostCostAck,\n",
+          "after": "        Returned::LostCostAck,\n        Returned::LostCostAckAndNativeError,\n"
+        },
+        {
+          "before": "            Returned::LostCostAck => {\n                assert!(matches!(result, Err(CellExecutionError::CommitUncertain)));\n",
+          "after": "            Returned::LostCostAck | Returned::LostCostAckAndNativeError => {\n                match result {\n                    Err(CellExecutionError::OwnerAfterControl {\n                        owner_error, returned: original, control_batch_size,\n                        admitted_at_micros, dispatch_at_micros,\n                        observed_host_queue_age_micros, ..\n                    }) => {\n                        assert_eq!(*owner_error, CellExecutionError::CommitUncertain);\n                        assert_eq!(control_batch_size, Some(1));\n                        assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (90, 110, 99));\n                        let expected = if matches!(returned, Returned::LostCostAckAndNativeError) {\n                            Err(NeuronModelError::Indeterminate)\n                        } else {\n                            Ok(batch.receipts.clone())\n                        };\n                        assert_eq!(original.as_ref(), &expected);\n                    }\n                    other => panic!(\"original control result and owner error required: {other:?}\"),\n                }\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "replacements": [
+        {
+          "before": "#[path = \"cell_queue_cost_journal_tests.rs\"]\nmod queue_cost;\n",
+          "after": "#[path = \"cell_queue_cost_journal_tests.rs\"]\nmod queue_cost;\n#[path = \"cell_post_control_error_tests.rs\"]\nmod post_control_error;\n"
+        }
+      ]
+    }
+  ],
+  "added_file": {
+    "path": "codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs",
+    "postimage": {
+      "bytes": 10537,
+      "sha256": "bf05c2a6aa6731feab13dae034202f9e7a9c0e309b64c78e9d025ba7508e97f5",
+      "git_blob": "97acf098ebd5398a859dbfd5dd49846e0813c34f",
+      "lines": 226
+    }
+  },
+  "checks": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    }
+  ]
+}

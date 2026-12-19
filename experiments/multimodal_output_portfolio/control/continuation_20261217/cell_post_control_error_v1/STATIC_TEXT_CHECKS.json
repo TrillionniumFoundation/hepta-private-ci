@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.cell-post-control-error.static-text-checks.v1",
+  "checks": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "git_readback_equal": true
+    }
+  ],
+  "production_change_count": 118,
+  "source_change_count": 400,
+  "nonmechanical_with_contract": 433,
+  "unchanged_functions": {
+    "infer_cell": true,
+    "recover_cell_inference": true
+  },
+  "candidate_execution": false,
+  "AST": false,
+  "compile": false,
+  "test": false,
+  "H": false,
+  "ref": false
+}

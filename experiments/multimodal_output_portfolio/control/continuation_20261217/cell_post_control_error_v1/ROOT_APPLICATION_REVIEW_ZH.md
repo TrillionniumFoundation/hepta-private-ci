@@ -1,0 +1,11 @@
+# ROOT：保留控制返回值与随后 owner 错误
+
+父提交：00da7b1316e0db5ba2db218314d1d927231971ec。
+
+ROOT全文审阅 inference291行、batch258行、新fixture226行、合同33行与peer52行；读两个既有完整改动测试函数及相关control分支、types新增枚举上下文。正常Git核六原像和一新路径404，19替换双向逐字重放；完整patch重建新增226行一致，七Rust +366/−34。infer_cell与recover_cell_inference函数正文逐字不变。
+
+修复只覆盖原control调用返回后，queue写入、pending读取或一致性检查发生错误的路径。原Ok/Err与原owner错误、同一请求和原时钟样本同时保留；batch保完整Arc结果，成功前成员不再remove原receipt。原admission、范围/期限、pending、恢复只读和缺费用HOLD规则继续执行。
+
+原Ok receipt可能尚未验证；此同步错误对象不是独立耐久成本账、已提交决策或执行许可。崩溃/caller丢弃仍可丢观察，未知费用不补零；Arc和clone新增host开销未冒称已实测。旧843c接线与固定e23数学中描述的旧错误遮蔽问题，在本次明确范围内修复，更广失败结算仍开放。
+
+新增两项真实journal/witness fixture、扩展两项lost-ACK组合均未运行。公开enum新项与外部完整编译需固定新source的普通Neuron/NDU/Agentd工程门；旧CI不覆盖本提交。

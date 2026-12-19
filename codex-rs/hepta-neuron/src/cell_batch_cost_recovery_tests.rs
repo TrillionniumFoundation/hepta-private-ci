@@ -12,6 +12,7 @@ enum Returned {
     WrongMembership,
     CorruptReceipt,
     LostCostAck,
+    LostCostAckAndNativeError,
 }
 
 struct Batch {
@@ -44,6 +45,10 @@ impl CellMicrobatchInferenceControlPortV1 for Batch {
             Returned::LostCostAck => {
                 self.lose_cost_ack.store(true, Ordering::SeqCst);
                 Ok(self.receipts.clone())
+            }
+            Returned::LostCostAckAndNativeError => {
+                self.lose_cost_ack.store(true, Ordering::SeqCst);
+                Err(NeuronModelError::Indeterminate)
             }
         }
     }
@@ -96,6 +101,7 @@ fn batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack() 
         Returned::WrongMembership,
         Returned::CorruptReceipt,
         Returned::LostCostAck,
+        Returned::LostCostAckAndNativeError,
     ] {
         let fixture = Fixture::new();
         let clock = Arc::new(AtomicU64::new(90));
@@ -156,8 +162,25 @@ fn batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack() 
                 assert!(!proposed.receipt().deadline_exceeded);
                 expected = Some((proposed.receipt().clone(), proposed.checkpoint().clone()));
             }
-            Returned::LostCostAck => {
-                assert!(matches!(result, Err(CellExecutionError::CommitUncertain)));
+            Returned::LostCostAck | Returned::LostCostAckAndNativeError => {
+                match result {
+                    Err(CellExecutionError::OwnerAfterControl {
+                        owner_error, returned: original, control_batch_size,
+                        admitted_at_micros, dispatch_at_micros,
+                        observed_host_queue_age_micros, ..
+                    }) => {
+                        assert_eq!(*owner_error, CellExecutionError::CommitUncertain);
+                        assert_eq!(control_batch_size, Some(1));
+                        assert_eq!((admitted_at_micros, dispatch_at_micros, observed_host_queue_age_micros), (90, 110, 99));
+                        let expected = if matches!(returned, Returned::LostCostAckAndNativeError) {
+                            Err(NeuronModelError::Indeterminate)
+                        } else {
+                            Ok(batch.receipts.clone())
+                        };
+                        assert_eq!(original.as_ref(), &expected);
+                    }
+                    other => panic!("original control result and owner error required: {other:?}"),
+                }
                 assert_eq!(
                     journal.pending_inference(&request.scope),
                     Err(CellExecutionError::CommitUncertain)
