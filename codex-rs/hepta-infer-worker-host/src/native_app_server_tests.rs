@@ -6,7 +6,7 @@ use codex_app_server_protocol::TurnCompletedNotification;
 use codex_app_server_protocol::TurnItemsView;
 use codex_app_server_protocol::TurnStartedNotification;
 
-fn binding() -> CodexTurnBinding {
+pub(super) fn binding() -> CodexTurnBinding {
     let payload_digest = Digest32::of_bytes(b"test-turn-payload");
     CodexTurnBinding {
         intent: CodexOperationIntent {
@@ -32,7 +32,7 @@ fn binding() -> CodexTurnBinding {
     }
 }
 
-fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
+pub(super) fn observed(notification: ServerNotification) -> RemoteAppServerObservedEvent {
     RemoteAppServerObservedEvent::from_test_event(
         AppServerEvent::ServerNotification(Box::new(notification)),
         7,
@@ -49,7 +49,7 @@ fn observe_for_test(
     observe_event(output, &observed(notification), &binding)
 }
 
-fn output() -> NativeRunOutput {
+pub(super) fn output() -> NativeRunOutput {
     NativeRunOutput {
         thread_id: "thread-a".to_string(),
         turn_id: "turn-a".to_string(),
@@ -100,7 +100,7 @@ fn appended_reconciliation_reason_stays_within_durable_utf8_byte_limit() {
     assert!(reason.ends_with(truncate_utf8(&note, MAX_STOP_REASON_BYTES - 2)));
 }
 
-fn terminal(thread: &str, turn: &str, status: TurnStatus) -> ServerNotification {
+pub(super) fn terminal(thread: &str, turn: &str, status: TurnStatus) -> ServerNotification {
     ServerNotification::TurnCompleted(TurnCompletedNotification {
         thread_id: thread.to_string(),
         turn: Turn {
@@ -598,8 +598,9 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     let mut durable = DurableInferenceControl::open(&journal, 8)
         .map_err(|error| format!("open physical worker journal: {error}"))?;
 
-    let accepted = driver
-        .run(
+    let outer_started = std::time::Instant::now();
+    let observed_run = driver
+        .run_with_duration(
             &mut durable,
             NativeAdmission {
                 request_id: ACCEPT_REQUEST_ID.to_string(),
@@ -610,6 +611,21 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
             &CancellationToken::new(),
         )
         .await?;
+    let outer_elapsed = outer_started.elapsed();
+    let (accepted, duration) = observed_run.into_parts();
+    let NativeDurationObservationV1::Observed(duration) = duration else {
+        return Err("fresh correlated physical call omitted its host duration".into());
+    };
+    assert!(u128::from(duration.elapsed_nanos()) <= outer_elapsed.as_nanos());
+    assert_eq!(duration.request_id(), ACCEPT_REQUEST_ID);
+    assert_eq!(
+        duration.authority(),
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    assert_eq!(
+        Some(duration.correlation_digest().to_string()),
+        accepted.codex_terminal_correlation_digest
+    );
     assert!(
         accepted.succeeded(),
         "fresh context must reach a successful real TurnStart"
@@ -624,6 +640,22 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert!(accepted_record.turn_id.is_some());
     assert_eq!(accepted_record.observation.as_ref(), Some(&accepted));
     assert_eq!(accepted_record.pre_dispatch_stop, None);
+    assert_eq!(
+        Some(duration.request_digest().to_string()),
+        accepted_record
+            .dispatch
+            .as_ref()
+            .unwrap()
+            .codex_request_digest
+    );
+    assert_eq!(
+        Some(duration.connection_id()),
+        accepted_record
+            .dispatch
+            .as_ref()
+            .unwrap()
+            .codex_connection_id
+    );
 
     let captured = capture
         .get(ACCEPT_REQUEST_ID)?
@@ -681,6 +713,37 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
         }),
         "physical model request must contain the exact verified cognitive context"
     );
+
+    // Timing is deliberately not persisted. A cold duplicate returns the exact
+    // original terminal output without making another provider request.
+    drop(durable);
+    let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
+    let replayed = driver
+        .run_with_duration(
+            &mut durable,
+            NativeAdmission {
+                request_id: ACCEPT_REQUEST_ID.to_string(),
+                maximum_in_flight: 1,
+            },
+            "answer from the verified memory".to_string(),
+            Some("lemon".to_string()),
+            &CancellationToken::new(),
+        )
+        .await?;
+    assert_eq!(
+        replayed.into_parts(),
+        (
+            accepted,
+            NativeDurationObservationV1::Unknown(
+                NativeDurationUnknownReasonV1::NotProspectivelyCaptured
+            )
+        )
+    );
+    assert_eq!(
+        durable.native_record(ACCEPT_REQUEST_ID),
+        Some(&accepted_record)
+    );
+    assert_eq!(response_mock.requests().len(), 1);
 
     let race_memory = host
         .seed_verified_memory("worker-final-use-race", RACE_MEMORY)

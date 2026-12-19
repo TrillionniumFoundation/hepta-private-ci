@@ -11,7 +11,9 @@ use super::AppServerModelDriver;
 use super::NativeOwnerAuthority;
 use super::NativeRunOutput;
 use super::NativeRunStatus;
+use super::NativeRunWithDurationV1;
 use super::Result;
+use super::duration::NativeDurationCapture;
 
 /// Explicit local capacity policy; the first request pins the journal's limit.
 /// This limits admitted runs, not provider tokens, billing or device memory.
@@ -42,6 +44,7 @@ impl AppServerModelDriver {
         context_query: Option<String>,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let mut duration = NativeDurationCapture::disabled();
         self.run_bound(
             control,
             admission,
@@ -49,6 +52,7 @@ impl AppServerModelDriver {
             context_query,
             /*intelligence*/ None,
             cancellation,
+            &mut duration,
         )
         .await
     }
@@ -64,6 +68,7 @@ impl AppServerModelDriver {
         intelligence: NativeIntelligenceRunBinding,
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
+        let mut duration = NativeDurationCapture::disabled();
         self.run_bound(
             control,
             admission,
@@ -71,8 +76,60 @@ impl AppServerModelDriver {
             context_query,
             Some(&intelligence),
             cancellation,
+            &mut duration,
         )
         .await
+    }
+
+    /// The original durable run plus a separate prospective host observation.
+    /// Reopen/reconciliation stays Unknown; no timing is added to the journal.
+    pub async fn run_with_duration(
+        &self,
+        control: &mut DurableInferenceControl,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunWithDurationV1> {
+        let mut duration = NativeDurationCapture::enabled();
+        let output = self
+            .run_bound(
+                control,
+                admission,
+                prompt,
+                context_query,
+                /*intelligence*/ None,
+                cancellation,
+                &mut duration,
+            )
+            .await?;
+        Ok(duration.finish(output))
+    }
+
+    /// Uses the same original handoff, FinalUse and settlement gates. A measured
+    /// duration is not an Observer label or authorization to train or dispatch.
+    pub async fn run_intelligence_with_duration(
+        &self,
+        control: &mut DurableInferenceControl,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: Option<String>,
+        intelligence: NativeIntelligenceRunBinding,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunWithDurationV1> {
+        let mut duration = NativeDurationCapture::enabled();
+        let output = self
+            .run_bound(
+                control,
+                admission,
+                prompt,
+                context_query,
+                Some(&intelligence),
+                cancellation,
+                &mut duration,
+            )
+            .await?;
+        Ok(duration.finish(output))
     }
 
     async fn run_bound(
@@ -83,6 +140,7 @@ impl AppServerModelDriver {
         context_query: Option<String>,
         intelligence: Option<&NativeIntelligenceRunBinding>,
         cancellation: &CancellationToken,
+        duration: &mut NativeDurationCapture,
     ) -> Result<NativeRunOutput> {
         if prompt.is_empty() || prompt.len() > super::MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
@@ -169,6 +227,7 @@ impl AppServerModelDriver {
                 intelligence,
                 cancellation,
                 &mut pending_capture,
+                duration,
             )
             .await
         {

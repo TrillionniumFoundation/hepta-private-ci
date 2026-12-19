@@ -1,4 +1,6 @@
 use super::*;
+use crate::native_app_server::NativeDurationObservationV1;
+use crate::native_app_server::NativeDurationUnknownReasonV1;
 use crate::native_app_server::NativeWorkerConfig;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_infer_core::durable_control::native::NativeDispatch;
@@ -83,8 +85,8 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
     let mut control = DurableInferenceControl::open(&path, 8).unwrap();
     let cancellation = CancellationToken::new();
     // The nonexistent socket makes any accidental second dispatch fail.
-    let unknown = driver
-        .run(
+    let observed = driver
+        .run_with_duration(
             &mut control,
             admission(),
             "prompt".to_string(),
@@ -93,6 +95,13 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
         )
         .await
         .unwrap();
+    let (unknown, duration) = observed.into_parts();
+    assert_eq!(
+        duration,
+        NativeDurationObservationV1::Unknown(
+            NativeDurationUnknownReasonV1::NotProspectivelyCaptured
+        )
+    );
     assert_eq!(unknown.status, NativeRunStatus::Indeterminate);
     assert_eq!(unknown.observed_output_tokens, None);
     assert!(!unknown.terminal_observed);
@@ -167,7 +176,7 @@ async fn pre_dispatch_cancellation_and_connection_failure_release_without_usage_
         }
         assert!(
             driver
-                .run(
+                .run_with_duration(
                     &mut control,
                     admission(),
                     "prompt".to_string(),

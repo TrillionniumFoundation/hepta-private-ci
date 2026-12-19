@@ -75,12 +75,19 @@ use codex_utils_absolute_path::AbsolutePathBuf;
 mod capture;
 #[path = "native_run_control.rs"]
 mod control;
+#[path = "native_turn_duration.rs"]
+mod duration;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+use duration::NativeDurationCapture;
+pub use duration::NativeDurationObservationV1;
+pub use duration::NativeDurationUnknownReasonV1;
+pub use duration::NativeObservedDurationV1;
+pub use duration::NativeRunWithDurationV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;
@@ -491,6 +498,7 @@ impl AppServerModelDriver {
         intelligence: Option<&NativeIntelligenceRunBinding>,
         cancellation: &CancellationToken,
         pending_capture: &mut Option<PendingNativeTurn>,
+        duration: &mut NativeDurationCapture,
     ) -> Result<NativeRunOutput> {
         if prompt.is_empty() || prompt.len() > MAX_PROMPT_BYTES {
             return Err("prompt must contain 1..32768 bytes".into());
@@ -853,6 +861,7 @@ impl AppServerModelDriver {
         // From here on, a missing acknowledgement is reconcile-only. Recovery
         // cannot recreate the local pre-effect proof that is deliberately lost.
         drop(pre_effect_abort);
+        duration.submitted(request_id, &adapter_intent, client.connection_id());
         let response = timeout(
             send_budget,
             send_authorized_turn_start(&mut client, entered_use, turn_params),
@@ -979,6 +988,7 @@ impl AppServerModelDriver {
                 cancellation,
                 Some(&owner),
                 &binding,
+                duration,
             )
             .await;
         if let Err(reason) = &result {
@@ -1018,6 +1028,7 @@ impl AppServerModelDriver {
                     &grace,
                     /*owner*/ None,
                     &binding,
+                    duration,
                 )
                 .await;
             loss_recorded?;
@@ -1087,6 +1098,7 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
         owner: Option<&AgentdClient>,
         binding: &CodexTurnBinding,
+        duration: &mut NativeDurationCapture,
     ) -> std::result::Result<Option<RemoteAppServerObservedEvent>, String> {
         let mut health_tick = tokio::time::interval(Duration::from_millis(500));
         loop {
@@ -1105,6 +1117,7 @@ impl AppServerModelDriver {
             match event.event() {
                 AppServerEvent::ServerNotification(_) => {
                     if observe_event(output, &event, binding)? {
+                        duration.correlated_terminal(binding, &event, output);
                         return Ok(self.observation_owner.as_ref().map(|_| event));
                     }
                 }
