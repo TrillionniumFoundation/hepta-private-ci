@@ -90,6 +90,33 @@ rigorous optimizer-distance bound would need the missing error allowance.
 Separately, policy regret of the saved coefficients can be analyzed directly
 over the entire risk interval without assuming that the fit is exactly optimal.
 
+## Continuous risk review
+
+An independent reviewer uses the retained IEEE coefficients as exact rational
+numbers, isolates all polynomial comparison and derivative roots with Sturm
+sequences, and evaluates the fixed true CE with outward rational bounds.
+The existing 186-line v2 reviewer is unchanged.
+
+| Moment fit | Exact real-score policy supremum regret interval |
+|---|---|
+| Ridge 1/64 | [0.00368919728364573108, 0.00368919728365615826] |
+| Ridge 1/256 | [0.00515444979607001664, 0.00515444979608043862] |
+
+The predicted switch intervals are [0.16804218074766197332,
+0.16804218074766907876] and [0.16904090221017042949,
+0.16904090221017753493]. The true positive switch remains approximately
+0.1655298012833473. Both predictors therefore switch late.
+
+Conditional binary64 supremum bounds are
+[0.00368919727624239945, 0.00368919729105944917] and
+[0.00515444978849320204, 0.00515444980365721251], with representable-input
+lower-bound witnesses. Each moment comparison polynomial has an interior
+derivative root; the analysis does not assume global monotonicity.
+
+These continuous bounds establish positive policy loss, even though the
+original 33 evaluation points all show zero. Their floating-point assumptions
+and complete coefficient/root records are in independent/.
+
 ## Scope
 
 This is a four-fit comparison on known complete terminal laws. It studies critic

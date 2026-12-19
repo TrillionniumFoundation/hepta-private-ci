@@ -1,0 +1,409 @@
+{
+  "schema": "hepta.ce-moment-grid-readback.v1",
+  "declared_source_commit": "03c0f01d6ebd195be1efaf845d5ac9868e4b8a35",
+  "source_binding": "Both original runtime receipts name this commit; collected bytes equal frozen local staging and all protocol hashes. This reader does not perform a fresh Git tree lookup.",
+  "source_hashes": {
+    "run_v3.py": "043c5a631dc9b8560e681cbff322524aa9993bb4d50bb80ee1779aeea816f256",
+    "proper_loss.py": "395813c343681c2775219cfdf8a1c439ddbea5c618a30287d081b46c5388f7ef",
+    "problem.py": "200e46b2e88d5bd53e922af2995feefb0474723617df93eab353fb287f5bec2c",
+    "fit_model.py": "120096b48c38fee409d00975baa654a13739d603487b313614bc90c04ea98d04",
+    "curve_bounds.py": "74deceadbb01d096608a1c39e633e64e713aa7b7992a2b8bf678a3b92958132d",
+    "BASELINE_PROTOCOL_V2.json": "3b13b03a1664963bab220eb29be2efaba8b38537f948e939124a8c1b3cbec6d2",
+    "BASELINE_RESULT_V2.json": "41cbce3f9c98267b560d66c562caffdae919e8da8f531951ad636f21a1d7afd1",
+    "BASELINE_FITS_V2.json": "82417e34852b54030ccdf167fb8d848b6dd46613e19b39fb81f6754ab5273071",
+    "DERIVATION_ZH.md": "4acfa478a21b8e8763d1d38454ea9dcd7df8b5b9ee951682a43d25fd5a637d4b",
+    "PROTOCOL.json": "56479ef9049f54df64e61c8b7321113b59284fec291b47d2df9a957132bbb693"
+  },
+  "receipt_hashes": {
+    "CLAIM.json": "dcc78c24da493f7a1badeb8f637188782ef2b7d6908190d1d797480857238843",
+    "DELIVERY.json": "13e48acdfd6795db815929dd92d5d64c00c840f778718cd2cdfe6597431daafd"
+  },
+  "result_sha256": "f1ce760fc10769958413b293644f61108c37e6045afd966f5733662796feb1c0",
+  "grid_sha256": "945c13462e3a0e1acb8663f20478c2661106ea7d2a089e7f183bb0dd0153a4ae",
+  "review_sha256": "0a7795e2b3624aa3299dfb8fdc7326530e1d5ae90a0ec3ccfdb82ffa79657303",
+  "reviewer_source_sha256": "81414cc2e0dfcfb6d2efebef10d2cddbe7297f5bfc876513e33f2a60bfe7e431",
+  "readback_source_sha256": "a6b365c2f2226d78e942552aabf1fc9bf0e60f627f648dbb51d601f05717243c",
+  "profiles": [
+    {
+      "key": "mean_r64",
+      "fit_sha256": "86d99d80a9fe015d27239cf88abe4433a74e6787f86513de0b3e6c57e9486f54",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.2064085832896094,
+          "maximizing_eta_hex": [
+            "0x1.4000000000000p-2"
+          ],
+          "maximizing_eta": [
+            0.3125
+          ],
+          "wrong_choice_count": 3
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.22383339395918594,
+          "maximizing_eta_hex": [
+            "0x1.4d80000000000p-2"
+          ],
+          "maximizing_eta": [
+            0.32568359375
+          ],
+          "wrong_choice_count": 328
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "all_4097_regrets_and_8194_errors_match_Decimal90_readback": true,
+      "mean_control_coefficients_float_hex_equal_to_v2": true,
+      "roots_eta_outward_decimal": [
+        [
+          "0.32615923291899662217",
+          "0.32615923291900372761",
+          1
+        ]
+      ],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.22445829317765261745",
+          "0.22445829317766195067"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.22445829316981264786",
+          "0.22445829318550184736"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "5875562399242239/18014398509481984",
+        "eta_hex": "0x1.4dfcaf9a997ffp-2",
+        "action": "risky",
+        "regret_lower": "13374410609709750427798431516806695673953474523/59585281616622719228231917903673281158328614912"
+      },
+      "best_witness_actual_binary64_scores": [
+        0.5,
+        0.500000000004718
+      ],
+      "best_witness_regret_lower_outward_decimal": "0.22445829316981264786",
+      "gradient_norm_recorded_by_original_fit": 2.4548022812551268e-17,
+      "solver_updates_recorded_by_original_fit": 7
+    },
+    {
+      "key": "moment_r64",
+      "fit_sha256": "b17fa351e2f639721ca5e04aa7e7e8ef7bd643aadbb5f1667bb977026735ed15",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.0,
+          "maximizing_eta_hex": [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4",
+            "0x1.0000000000000p-3",
+            "0x1.8000000000000p-3",
+            "0x1.0000000000000p-2",
+            "0x1.4000000000000p-2",
+            "0x1.8000000000000p-2",
+            "0x1.c000000000000p-2",
+            "0x1.0000000000000p-1",
+            "0x1.2000000000000p-1",
+            "0x1.4000000000000p-1",
+            "0x1.6000000000000p-1",
+            "0x1.8000000000000p-1",
+            "0x1.a000000000000p-1",
+            "0x1.c000000000000p-1",
+            "0x1.e000000000000p-1",
+            "0x1.0000000000000p+0",
+            "0x1.1000000000000p+0",
+            "0x1.2000000000000p+0",
+            "0x1.3000000000000p+0",
+            "0x1.4000000000000p+0",
+            "0x1.5000000000000p+0",
+            "0x1.6000000000000p+0",
+            "0x1.7000000000000p+0",
+            "0x1.8000000000000p+0",
+            "0x1.9000000000000p+0",
+            "0x1.a000000000000p+0",
+            "0x1.b000000000000p+0",
+            "0x1.c000000000000p+0",
+            "0x1.d000000000000p+0",
+            "0x1.e000000000000p+0",
+            "0x1.f000000000000p+0",
+            "0x1.0000000000000p+1"
+          ],
+          "maximizing_eta": [
+            0.0,
+            0.0625,
+            0.125,
+            0.1875,
+            0.25,
+            0.3125,
+            0.375,
+            0.4375,
+            0.5,
+            0.5625,
+            0.625,
+            0.6875,
+            0.75,
+            0.8125,
+            0.875,
+            0.9375,
+            1.0,
+            1.0625,
+            1.125,
+            1.1875,
+            1.25,
+            1.3125,
+            1.375,
+            1.4375,
+            1.5,
+            1.5625,
+            1.625,
+            1.6875,
+            1.75,
+            1.8125,
+            1.875,
+            1.9375,
+            2.0
+          ],
+          "wrong_choice_count": 0
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.0035814361503293942,
+          "maximizing_eta_hex": [
+            "0x1.5800000000000p-3"
+          ],
+          "maximizing_eta": [
+            0.16796875
+          ],
+          "wrong_choice_count": 5
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "all_4097_regrets_and_8194_errors_match_Decimal90_readback": true,
+      "mean_control_coefficients_float_hex_equal_to_v2": null,
+      "roots_eta_outward_decimal": [
+        [
+          "0.16804218074766197332",
+          "0.16804218074766907876",
+          1
+        ]
+      ],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.00368919728364573108",
+          "0.00368919728365615826"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.00368919727624239945",
+          "0.00368919729105944917"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "6054357620599807/36028797018963968",
+        "eta_hex": "0x1.58267fb51abffp-3",
+        "action": "risky",
+        "regret_lower": "453022214598027648154576282340765195385939529/122796961147995201914091168783522297994031398912"
+      },
+      "best_witness_actual_binary64_scores": [
+        0.5,
+        0.5000000000072747
+      ],
+      "best_witness_regret_lower_outward_decimal": "0.00368919727624239945",
+      "gradient_norm_recorded_by_original_fit": 6.2546344413855015e-18,
+      "solver_updates_recorded_by_original_fit": 4
+    },
+    {
+      "key": "mean_r256",
+      "fit_sha256": "8fa5cef41b4a089931b8616d73c3667dcea69fb5e35cddb551e8d16a0a9dcff4",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.03210063452056034,
+          "maximizing_eta_hex": [
+            "0x1.8000000000000p-3"
+          ],
+          "maximizing_eta": [
+            0.1875
+          ],
+          "wrong_choice_count": 1
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.11162194766419609,
+          "maximizing_eta_hex": [
+            "0x1.f200000000000p-3"
+          ],
+          "maximizing_eta": [
+            0.2431640625
+          ],
+          "wrong_choice_count": 159
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "all_4097_regrets_and_8194_errors_match_Decimal90_readback": true,
+      "mean_control_coefficients_float_hex_equal_to_v2": true,
+      "roots_eta_outward_decimal": [
+        [
+          "0.24323633921415677150",
+          "0.24323633921416387694",
+          1
+        ]
+      ],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.11172334708512667977",
+          "0.11172334708513664797"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.11172334707766046565",
+          "0.11172334709261279134"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "8763512692990975/36028797018963968",
+        "eta_hex": "0x1.f225e4d0ce3ffp-3",
+        "action": "risky",
+        "regret_lower": "39716567064778810944478841777434464310669230811/355490308012086928328482942963771330916463411200"
+      },
+      "best_witness_actual_binary64_scores": [
+        0.5,
+        0.5000000000054431
+      ],
+      "best_witness_regret_lower_outward_decimal": "0.11172334707766046565",
+      "gradient_norm_recorded_by_original_fit": 2.963863908329618e-16,
+      "solver_updates_recorded_by_original_fit": 7
+    },
+    {
+      "key": "moment_r256",
+      "fit_sha256": "244e84eb92d8b857360c8b8743e236478e10440171b302f3e32d811a397cd045",
+      "grid_readback": {
+        "original_grid": {
+          "point_count": 33,
+          "maximum_regret": 0.0,
+          "maximizing_eta_hex": [
+            "0x0.0p+0",
+            "0x1.0000000000000p-4",
+            "0x1.0000000000000p-3",
+            "0x1.8000000000000p-3",
+            "0x1.0000000000000p-2",
+            "0x1.4000000000000p-2",
+            "0x1.8000000000000p-2",
+            "0x1.c000000000000p-2",
+            "0x1.0000000000000p-1",
+            "0x1.2000000000000p-1",
+            "0x1.4000000000000p-1",
+            "0x1.6000000000000p-1",
+            "0x1.8000000000000p-1",
+            "0x1.a000000000000p-1",
+            "0x1.c000000000000p-1",
+            "0x1.e000000000000p-1",
+            "0x1.0000000000000p+0",
+            "0x1.1000000000000p+0",
+            "0x1.2000000000000p+0",
+            "0x1.3000000000000p+0",
+            "0x1.4000000000000p+0",
+            "0x1.5000000000000p+0",
+            "0x1.6000000000000p+0",
+            "0x1.7000000000000p+0",
+            "0x1.8000000000000p+0",
+            "0x1.9000000000000p+0",
+            "0x1.a000000000000p+0",
+            "0x1.b000000000000p+0",
+            "0x1.c000000000000p+0",
+            "0x1.d000000000000p+0",
+            "0x1.e000000000000p+0",
+            "0x1.f000000000000p+0",
+            "0x1.0000000000000p+1"
+          ],
+          "maximizing_eta": [
+            0.0,
+            0.0625,
+            0.125,
+            0.1875,
+            0.25,
+            0.3125,
+            0.375,
+            0.4375,
+            0.5,
+            0.5625,
+            0.625,
+            0.6875,
+            0.75,
+            0.8125,
+            0.875,
+            0.9375,
+            1.0,
+            1.0625,
+            1.125,
+            1.1875,
+            1.25,
+            1.3125,
+            1.375,
+            1.4375,
+            1.5,
+            1.5625,
+            1.625,
+            1.6875,
+            1.75,
+            1.8125,
+            1.875,
+            1.9375,
+            2.0
+          ],
+          "wrong_choice_count": 0
+        },
+        "fixed_dense_grid": {
+          "point_count": 4097,
+          "maximum_regret": 0.005014239067063127,
+          "maximizing_eta_hex": [
+            "0x1.5a00000000000p-3"
+          ],
+          "maximizing_eta": [
+            0.1689453125
+          ],
+          "wrong_choice_count": 7
+        }
+      },
+      "all_4097_scores_and_choices_reproduced_from_archived_coefficients": true,
+      "all_4097_regrets_and_8194_errors_match_Decimal90_readback": true,
+      "mean_control_coefficients_float_hex_equal_to_v2": null,
+      "roots_eta_outward_decimal": [
+        [
+          "0.16904090221017042949",
+          "0.16904090221017753493",
+          1
+        ]
+      ],
+      "sup_regret_outward_decimal": {
+        "exact_policy_sup_regret_bounds_budget_2": [
+          "0.00515444979607001664",
+          "0.00515444979608043862"
+        ],
+        "conditional_float_sup_regret_bounds_budget_2": [
+          "0.00515444978849320204",
+          "0.00515444980365721251"
+        ]
+      },
+      "best_represented_input_witness": {
+        "eta": "6090340353446655/36028797018963968",
+        "eta_hex": "0x1.5a321dd5412ffp-3",
+        "action": "risky",
+        "regret_lower": "1273425146112608007423016519978898780567552389/247053555348507488400683197807725097853606952960"
+      },
+      "best_witness_actual_binary64_scores": [
+        0.5,
+        0.5000000000073656
+      ],
+      "best_witness_regret_lower_outward_decimal": "0.00515444978849320204",
+      "gradient_norm_recorded_by_original_fit": 3.658501711120371e-15,
+      "solver_updates_recorded_by_original_fit": 6
+    }
+  ],
+  "all_checks_passed": true,
+  "training_or_sampling_performed": false,
+  "all_archive_members_read": true,
+  "common_grid_scalar_count": 12291,
+  "profile_grid_scalar_count": 98328,
+  "total_grid_scalar_count": 110619,
+  "truth_readback": "Decimal 90-digit fixed-law evaluation at saved eta inputs; numerical consistency check, separate from Fraction interval proof",
+  "reviewer_adaptation": "None; exact same 186-line Fraction reviewer and source hash as v2",
+  "original_zero_regret_gate": false
+}
