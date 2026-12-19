@@ -446,3 +446,123 @@ impl Drop for RefreshCompletion<'_> {
         }
     }
 }
+
+/// Acquire the completed refresh/consumer barrier and Drop under that permit.
+/// The caller first finishes any retained task read under its original product
+/// deadlines. This unchanged retirement budget covers the barrier, actual Drop
+/// and worker completion; no synchronous task I/O runs inside its first poll.
+/// This helper never refreshes or pre-aborts the worker.
+pub(crate) async fn drop_original_production_after_idle(
+    inputs: crate::AgentdRootProductionInputs,
+    timeout: Duration,
+) -> std::io::Result<()> {
+    let live = Arc::clone(&inputs.session.live);
+    let worker = inputs.session.worker.abort_handle();
+    let phase = std::cell::Cell::new("original refresh barrier");
+    let retirement_started = std::time::Instant::now();
+    tokio::time::timeout(timeout, async {
+        let _serial = live.serial.acquire().await.map_err(std::io::Error::other)?;
+        let barrier_wait = retirement_started.elapsed();
+        phase.set("original current observation");
+        if live.refresh_failed.load(Ordering::Acquire) || worker.is_finished() {
+            return Err(std::io::Error::other(
+                "original Root observation worker failed or finished before deliberate Drop",
+            ));
+        }
+        live.current().map_err(std::io::Error::other)?;
+        // No task I/O remains under this permit. The same original worker and
+        // current observation must still be valid immediately before Drop.
+        if live.refresh_failed.load(Ordering::Acquire) || worker.is_finished() {
+            return Err(std::io::Error::other(
+                "original Root observation worker failed or finished before deliberate Drop",
+            ));
+        }
+        phase.set("original session Drop");
+        let drop_started = std::time::Instant::now();
+        drop(inputs);
+        phase.set("original worker completion");
+        while !worker.is_finished() {
+            tokio::task::yield_now().await;
+        }
+        eprintln!(
+            "ROOT_SESSION_DIAGNOSTIC phase=retired barrier_wait_ms={} drop_join_ms={} total_ms={}",
+            barrier_wait.as_millis(),
+            drop_started.elapsed().as_millis(),
+            retirement_started.elapsed().as_millis(),
+        );
+        Ok(())
+    })
+    .await
+    .map_err(|_| {
+        std::io::Error::new(
+            std::io::ErrorKind::TimedOut,
+            format!(
+                "original Root deliberate Drop budget elapsed during {} after {}ms",
+                phase.get(),
+                retirement_started.elapsed().as_millis(),
+            ),
+        )
+    })?
+}
+
+#[cfg(test)]
+impl AgentdRootAuthoritySession {
+    /// Wait only for the original feed and consumer barrier to observe one
+    /// same-epoch revocation. This never refreshes, updates or grants authority.
+    pub(crate) async fn component_wait_for_original_revocations(
+        &self,
+        consumers: [&FinalUseAuthority; 2],
+        expected: &FinalUseRevocations,
+        timeout: Duration,
+    ) -> std::io::Result<()> {
+        tokio::time::timeout(timeout, async {
+            loop {
+                let serial = self
+                    .live
+                    .serial
+                    .acquire()
+                    .await
+                    .map_err(std::io::Error::other)?;
+                if self.live.refresh_failed.load(Ordering::Acquire) || self.worker.is_finished() {
+                    return Err(std::io::Error::other(
+                        "original Root observation worker failed or finished",
+                    ));
+                }
+                let device = consumers[0]
+                    .revocation_head()
+                    .map_err(std::io::Error::other)?;
+                let notes = consumers[1]
+                    .revocation_head()
+                    .map_err(std::io::Error::other)?;
+                let actual = self.revocations().map_err(std::io::Error::other)?;
+                if device != actual || notes != actual {
+                    return Err(std::io::Error::other(
+                        "original Root consumer barrier did not complete one exact head",
+                    ));
+                }
+                if &actual == expected {
+                    return Ok(());
+                }
+                if actual.authority_epoch != expected.authority_epoch
+                    || actual.revision >= expected.revision
+                    || !expected
+                        .revoked_grant_ids
+                        .is_superset(&actual.revoked_grant_ids)
+                {
+                    return Err(std::io::Error::other(
+                        "original Root revocation head cannot advance to the expected head",
+                    ));
+                }
+                drop(serial);
+                tokio::time::sleep(Duration::from_millis(10)).await;
+            }
+        })
+        .await
+        .map_err(|_| {
+            std::io::Error::new(
+                std::io::ErrorKind::TimedOut,
+                "original Root revocation feed did not reach the expected head",
+            )
+        })?
+    }
+}

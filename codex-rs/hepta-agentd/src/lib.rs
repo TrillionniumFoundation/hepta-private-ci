@@ -512,6 +512,7 @@ pub use codex_hepta_agent_protocol::CognitiveContextItem;
 pub use codex_hepta_agent_protocol::CognitiveContextPlan;
 pub use codex_hepta_agent_protocol::CognitiveContextRevalidation;
 pub use codex_hepta_agent_protocol::CognitiveContextSnapshot;
+pub use codex_hepta_agent_protocol::EpisodicSnapshotImportResult;
 pub use codex_hepta_agent_protocol::EventBatch;
 pub use codex_hepta_agent_protocol::HealthSnapshot;
 pub use codex_hepta_agent_protocol::KernelEvidenceAppendIngress;
@@ -2774,3 +2775,7 @@ pub use terminal_learning_types::TerminalLearningErrorV1;
 pub use terminal_learning_types::TerminalLearningReceiptV1;
 pub use terminal_learning_types::TerminalLearningRequestV1;
 pub use terminal_learning_types::TerminalLearningSourceLineageV1;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "authority_host_learning_service_root_tests.rs"]
+mod authority_host_learning_service_root_tests;

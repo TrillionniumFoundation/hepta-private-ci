@@ -426,6 +426,7 @@ fn deployment_notes_preserves_original_objective_route_across_exact_policy_repla
         prompt_registry_digest: "44".repeat(32),
         artifact_set_digest: "55".repeat(32),
         authority_epoch: 1,
+        frozen_credit_v1: None,
     };
     let objective_policy = DeploymentGrantPolicy {
         subject_id: identity.agent_id.as_str().into(),

@@ -540,6 +540,7 @@ async fn root_current_adoption_without_any_retained_old_pidfd_preserves_exact_cu
         clock,
         old,
         new,
+        writer_custody: _writer_custody,
     } = f;
     drop(old); // Drop the original captured pidfd, not merely its process.
     drop(backend); // No original service object survives this stage.

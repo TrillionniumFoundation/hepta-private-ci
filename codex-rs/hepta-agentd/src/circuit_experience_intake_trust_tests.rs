@@ -14,6 +14,7 @@ use codex_hepta_learning_ledger::SignedLearningTrustDistributionV1;
 use codex_hepta_learning_ledger::activate_learning_trust;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 struct TrustFixture {
     writer: LedgerWriter,

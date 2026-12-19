@@ -46,8 +46,7 @@ impl V13RuntimeCustody {
     }
 
     pub(crate) fn retained_resource(&self) -> Arc<dyn Send + Sync> {
-        let binding = Arc::clone(&self.binding);
-        binding
+        (Arc::clone(&self.binding)) as _
     }
 
     pub(crate) fn bind(

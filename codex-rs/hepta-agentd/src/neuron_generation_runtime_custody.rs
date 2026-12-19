@@ -47,8 +47,7 @@ impl GenerationOwnerLifetime {
 
     #[cfg(target_os = "linux")]
     pub(super) fn writer_resource(&self) -> Arc<dyn Send + Sync> {
-        let writer = Arc::clone(&self.writer);
-        writer
+        (Arc::clone(&self.writer)) as _
     }
 }
 

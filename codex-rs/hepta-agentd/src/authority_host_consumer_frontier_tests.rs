@@ -67,7 +67,7 @@ impl Fixture {
         )
     }
     fn initial(&self) -> Result<FinalUseFrontier, AuthorityTrustError> {
-        FinalUseFrontier::for_initial_head(&self.head)
+        FinalUseFrontier::for_initial_head(&self.head).map_err(|_| AuthorityTrustError::Invalid)
     }
     fn response(
         &self,

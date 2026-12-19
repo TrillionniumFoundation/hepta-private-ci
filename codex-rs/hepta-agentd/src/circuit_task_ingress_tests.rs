@@ -408,6 +408,7 @@ async fn signed_ingress_for_run(
             prompt_registry_digest: digest.clone(),
             artifact_set_digest: digest,
             authority_epoch: 13,
+            frozen_credit_v1: None,
         },
     };
     let claims = crate::authbus_objective_claims(identity, &request)?;

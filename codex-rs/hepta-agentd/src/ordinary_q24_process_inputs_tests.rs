@@ -139,6 +139,7 @@ impl ObjectiveInputs {
                 .to_string(),
                 artifact_set_digest: bundle.digest()?.to_string(),
                 authority_epoch: 1,
+                frozen_credit_v1: None,
             },
         };
         request.signature_hex = hex(&key

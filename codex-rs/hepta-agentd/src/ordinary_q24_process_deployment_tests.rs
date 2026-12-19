@@ -370,8 +370,8 @@ fn original_source_lease_reducer_data(
 fn ordinary_q24_circuit_dispatches_after_boot_delay_with_original_source_lease()
 -> anyhow::Result<()> {
     use codex_hepta_automation::CircuitEventV2;
-    use codex_hepta_automation::CircuitRunV2;
     use codex_hepta_automation::CircuitStopReasonV2;
+    use codex_hepta_automation::bounded_circuit::CircuitRunV2;
 
     for lease in [60_000, 120_000] {
         let (data, start) = original_source_lease_reducer_data(lease)?;
@@ -419,8 +419,8 @@ fn ordinary_q24_circuit_dispatches_after_boot_delay_with_original_source_lease()
 #[test]
 fn ordinary_q24_circuit_keeps_the_original_source_lease_deadline() -> anyhow::Result<()> {
     use codex_hepta_automation::CircuitEventV2;
-    use codex_hepta_automation::CircuitRunV2;
     use codex_hepta_automation::CircuitStopReasonV2;
+    use codex_hepta_automation::bounded_circuit::CircuitRunV2;
 
     for lease in [60_000, 120_000] {
         let (data, start) = original_source_lease_reducer_data(lease)?;

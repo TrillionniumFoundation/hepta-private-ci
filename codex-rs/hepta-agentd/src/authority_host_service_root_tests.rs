@@ -84,6 +84,7 @@ fn body() -> AuthBusObjectiveBody {
         prompt_registry_digest: "44".repeat(32),
         artifact_set_digest: "55".repeat(32),
         authority_epoch: 1,
+        frozen_credit_v1: None,
     }
 }
 fn binding(subject: &str) -> FinalUseBinding {
