@@ -1,4 +1,5 @@
-//! Independent Observer fixture; physical completion remains censored usefulness.
+//! Independent Observer fixture; scenarios explicitly choose the usefulness state.
+//! SyntheticTerminal is a qualification label, not a score inferred from completion.
 use std::future::Future;
 use std::pin::Pin;
 use std::sync::Arc;
@@ -21,6 +22,7 @@ use crate::owners::{self};
 
 pub(super) enum ObserverMode {
     Censored,
+    SyntheticTerminal,
     NeverReturns,
 }
 
@@ -83,6 +85,7 @@ impl NativeTerminalObserverV1 for Observer {
                 std::future::pending::<()>().await;
             }
             let now = owners::now_ms().map_err(|error| error.to_string())?;
+            let terminal = matches!(self.mode, ObserverMode::SyntheticTerminal);
             let outcome = AuthenticatedOutcomeV1 {
                 record_id: id(&format!("{}.outcome-record", binding.observation.run_id))
                     .map_err(|error| error.to_string())?,
@@ -90,8 +93,8 @@ impl NativeTerminalObserverV1 for Observer {
                     .map_err(|error| error.to_string())?,
                 episode_id: binding.observation.run_id.clone(),
                 observer: self.signing.principals[1].clone(),
-                observed_at: None,
-                value: None,
+                observed_at: terminal.then_some(now),
+                value: terminal.then_some(codex_hepta_types::FixedQ32::ONE),
                 unit_profile_digest: digest("capture.units"),
                 support_digest: binding
                     .outcome_support_digest()
@@ -99,11 +102,19 @@ impl NativeTerminalObserverV1 for Observer {
                 watermark: OutcomeWatermarkV1 {
                     latest_observable_at: now,
                     expected_delay_profile_digest: digest("capture.delay"),
-                    terminality: OutcomeTerminalityV1::Censored,
-                    censoring_reason: Some(
-                        id("usefulness-not-independently-observed")
-                            .map_err(|error| error.to_string())?,
-                    ),
+                    terminality: if terminal {
+                        OutcomeTerminalityV1::Terminal
+                    } else {
+                        OutcomeTerminalityV1::Censored
+                    },
+                    censoring_reason: if terminal {
+                        None
+                    } else {
+                        Some(
+                            id("usefulness-not-independently-observed")
+                                .map_err(|error| error.to_string())?,
+                        )
+                    },
                     correction_predecessor: None,
                     finalized_at: Some(now),
                 },
