@@ -110,3 +110,40 @@ fn insufficient_token_limits_reject_before_starting_a_process() {
         }
     }
 }
+
+#[test]
+fn namespace_initializer_substitution_rejects_before_execution() {
+    for directory in [
+        "experiments",
+        "experiments/multimodal_output_portfolio",
+        SOURCE_DIR,
+    ] {
+        let (root, registration, request) = fixture();
+        let mut driver = GenerationDriver::new(registration, vec![request]).expect("registration");
+        let manifest = driver.manifest().expect("manifest");
+        assert!(driver.load(&manifest).is_ok());
+        let initializer = root.path().join(directory).join("__init__.py");
+        std::fs::write(&initializer, b"unregistered namespace code").expect("initializer");
+        assert!(driver.load(&manifest).is_err());
+        std::fs::remove_file(initializer).expect("remove initializer");
+        assert!(driver.load(&manifest).is_ok());
+    }
+}
+
+#[cfg(unix)]
+#[test]
+fn dangling_namespace_initializer_links_reject_before_execution() {
+    for directory in [
+        "experiments",
+        "experiments/multimodal_output_portfolio",
+        SOURCE_DIR,
+    ] {
+        let (root, registration, request) = fixture();
+        let mut driver = GenerationDriver::new(registration, vec![request]).expect("registration");
+        let manifest = driver.manifest().expect("manifest");
+        let initializer = root.path().join(directory).join("__init__.py");
+        std::os::unix::fs::symlink("absent-initializer-target", &initializer)
+            .expect("dangling initializer link");
+        assert!(driver.load(&manifest).is_err());
+    }
+}

@@ -43,6 +43,10 @@ use crate::AgentdPayload;
 use crate::LifecycleSnapshot;
 use crate::RunPhase;
 
+#[cfg(target_os = "linux")]
+#[path = "state_q24_completed_history_tests.rs"]
+mod completed_history;
+
 fn starting_fixture() -> anyhow::Result<(tempfile::TempDir, FleetRegistry, AgentdState)> {
     let temp = tempfile::tempdir()?;
     let root = temp.path().canonicalize()?;

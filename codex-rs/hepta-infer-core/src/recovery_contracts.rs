@@ -711,11 +711,14 @@ fn validate_trust_set(trust_keys: &[TrustKey]) -> Result<(), RecoveryContractErr
     }
     let mut ids = BTreeSet::new();
     let mut bindings = BTreeSet::new();
+    let mut retirement_keys = BTreeSet::new();
     for key in trust_keys {
         validate_id(&key.key_id, "trust key")?;
         validate_id(&key.signer_id, "trust signer")?;
         if !ids.insert(key.key_id.clone())
             || !bindings.insert((key.verifying_key, key.signer_id.clone(), key.role))
+            || (key.role == TrustRole::RetirementOperator
+                && !retirement_keys.insert(key.verifying_key))
             || key.not_before_authority_epoch == 0
             || key.not_after_authority_epoch < key.not_before_authority_epoch
             || key
@@ -861,4 +864,77 @@ fn digest_domain(domain: &[u8], payload: &[u8]) -> Result<String, RecoveryContra
     hash.update((payload.len() as u64).to_be_bytes());
     hash.update(payload);
     Ok(format!("{:x}", hash.finalize()))
+}
+
+#[cfg(test)]
+mod retirement_key_identity_tests {
+    use super::*;
+    use ed25519_dalek::SigningKey;
+
+    fn key(id: &str, signer: &str, role: TrustRole, material: [u8; 32]) -> TrustKey {
+        TrustKey {
+            key_id: id.into(),
+            signer_id: signer.into(),
+            role,
+            verifying_key: material,
+            not_before_authority_epoch: 1,
+            not_after_authority_epoch: 9,
+            revoked_at_authority_epoch: None,
+        }
+    }
+
+    #[test]
+    fn retirement_operator_key_material_cannot_be_aliased() {
+        let first = SigningKey::from_bytes(&[31; 32]).verifying_key().to_bytes();
+        let second = SigningKey::from_bytes(&[32; 32]).verifying_key().to_bytes();
+        let aliased = vec![
+            key(
+                "operator-key-a",
+                "operator-a",
+                TrustRole::RetirementOperator,
+                first,
+            ),
+            key(
+                "operator-key-b",
+                "operator-b",
+                TrustRole::RetirementOperator,
+                first,
+            ),
+        ];
+        assert!(matches!(
+            validate_trust_set(&aliased),
+            Err(RecoveryContractError::InvalidTrust)
+        ));
+        let distinct = vec![
+            key(
+                "operator-key-a",
+                "operator-a",
+                TrustRole::RetirementOperator,
+                first,
+            ),
+            key(
+                "operator-key-b",
+                "operator-b",
+                TrustRole::RetirementOperator,
+                second,
+            ),
+        ];
+        assert!(validate_trust_set(&distinct).is_ok());
+        // Preserve the existing role-separated binding policy outside retirement.
+        let separate_roles = vec![
+            key(
+                "manifest-key",
+                "manifest-authority",
+                TrustRole::ManifestAuthority,
+                first,
+            ),
+            key(
+                "quota-key",
+                "quota-authority",
+                TrustRole::QuotaAuthority,
+                first,
+            ),
+        ];
+        assert!(validate_trust_set(&separate_roles).is_ok());
+    }
 }

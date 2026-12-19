@@ -97,6 +97,20 @@ fn failure(message: impl std::fmt::Display) -> Error {
 }
 
 pub fn generation_source_digest(repository: &Path) -> Result<String, Error> {
+    // These namespace parents must not execute unregistered package code.
+    // symlink_metadata also detects dangling links and fails on unreadable paths.
+    for directory in [
+        "experiments",
+        "experiments/multimodal_output_portfolio",
+        SOURCE_DIR,
+    ] {
+        let initializer = repository.join(directory).join("__init__.py");
+        match std::fs::symlink_metadata(initializer) {
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
+            Ok(_) => return Err(failure("unregistered namespace initializer")),
+            Err(error) => return Err(failure(error)),
+        }
+    }
     let mut bytes = Vec::new();
     for name in SOURCES {
         let path = repository.join(SOURCE_DIR).join(name);
@@ -259,7 +273,9 @@ impl GenerationDriver {
         });
         let (status, timed_out) = loop {
             match child.try_wait().map_err(failure)? {
-                Some(status) => break (status, false),
+                // A completion first observed after the deadline cannot be
+                // admitted, even when the process has already exited.
+                Some(status) => break (status, started.elapsed() >= self.registration.timeout),
                 None if started.elapsed() >= self.registration.timeout => {
                     child.kill().map_err(failure)?;
                     break (child.wait().map_err(failure)?, true);
@@ -277,13 +293,12 @@ impl GenerationDriver {
             .map_err(|_| failure("stderr thread"))?
             .map_err(failure)?;
         evidence.exit_code = status.code();
-        evidence.timed_out = timed_out;
+        evidence.timed_out = timed_out || started.elapsed() >= self.registration.timeout;
         evidence.stderr = String::from_utf8_lossy(&stderr[..stderr.len().min(16_384)]).into_owned();
         evidence.stderr_truncated = stderr.len() > 16_384;
         evidence.stdout = bytes[..bytes.len().min(GENERATION_MAX_BYTES)].to_vec();
         evidence.stdout_truncated = bytes.len() > GENERATION_MAX_BYTES;
-        evidence.host_wall_ns = u64::try_from(started.elapsed().as_nanos()).unwrap_or(u64::MAX);
-        if status.success() && !timed_out {
+        if status.success() && !evidence.timed_out {
             let verified = (|| {
                 if bytes.len() > GENERATION_MAX_BYTES {
                     return Err(failure("output bound"));
@@ -295,10 +310,14 @@ impl GenerationDriver {
                 Ok(output)
             })();
             match verified {
-                Ok(output) => evidence.execution = Some(output),
+                Ok(output) if started.elapsed() < self.registration.timeout => {
+                    evidence.execution = Some(output);
+                }
+                Ok(_) => evidence.timed_out = true,
                 Err(error) => evidence.diagnostic = Some(error.to_string()),
             }
         }
+        evidence.host_wall_ns = u64::try_from(started.elapsed().as_nanos()).unwrap_or(u64::MAX);
         Ok(evidence)
     }
 }

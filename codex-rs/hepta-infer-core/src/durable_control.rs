@@ -589,19 +589,22 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
-        // Reject invalid transitions before durable append; a rejected command
-        // must not poison the next reopen with an invalid journal event.
-        let mut next = self.records.clone();
-        apply_event(&mut next, &event, /*replay*/ false)?;
-        let encoded = format!("{}\n", encode_event(&event));
-        self.append(&encoded)?;
+        // Stage only the affected predecessor. Every legacy event changes one
+        // request; submit still performs global capacity/namespace admission.
+        // Invalid transitions and uncertain append leave all live records intact.
         let request_id = event.request_id().to_string();
-        self.records = next;
-        let record = self
-            .records
-            .get(&request_id)
-            .ok_or(Error::RequestNotFound)?;
-        Ok(receipt(record, /*idempotent*/ false))
+        let mut staged = BTreeMap::new();
+        if let Some(previous) = self.records.get(&request_id) {
+            staged.insert(request_id.clone(), previous.clone());
+        }
+        apply_event(&mut staged, &event, /*replay*/ false)?;
+        let prepared = staged.remove(&request_id).ok_or(Error::RequestNotFound)?;
+        let result = receipt(&prepared, /*idempotent*/ false);
+        let encoded = format!("{}\n", encode_event(&event));
+        // Preserve the current native/capture/material/generation liability path.
+        self.append(&encoded)?;
+        self.records.insert(request_id, prepared);
+        Ok(result)
     }
 
     fn append(&mut self, encoded: &str) -> Result<(), Error> {

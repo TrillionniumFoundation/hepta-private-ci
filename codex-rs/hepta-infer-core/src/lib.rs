@@ -10,10 +10,13 @@ pub mod cell_worker;
 pub mod control_contracts;
 pub mod durable_control;
 mod generation_step;
+pub mod microbatch;
 mod neuron_feature;
 pub mod pinned_projection_v1;
 pub mod recovery_contracts;
+pub mod scoped_cache;
 pub mod sequence_feature_v3;
+pub mod shared_feature;
 mod shared_feature_snapshot;
 pub mod shared_feature_v2;
 mod stem_feature_binding;
@@ -41,6 +44,8 @@ pub use neuron_feature::neuron_feature_request_digest_v1;
 pub use neuron_feature::neuron_feature_request_view_digest_v1;
 pub use neuron_feature::verify_neuron_feature_receipt_v1;
 pub use neuron_feature::verify_neuron_feature_receipt_view_v1;
+
+pub use shared_feature::SharedFeatureBufferV1;
 
 pub use shared_feature_snapshot::FeatureSnapshotBindingV1;
 pub use shared_feature_snapshot::FeatureSnapshotError;
@@ -288,6 +293,10 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
     bytes.extend_from_slice(&u32::try_from(raw.len()).unwrap_or(u32::MAX).to_be_bytes());
     bytes.extend_from_slice(raw);
 }
+
+#[cfg(test)]
+#[path = "scaling_tests.rs"]
+mod scaling_tests;
 
 #[cfg(test)]
 #[path = "lib_tests.rs"]

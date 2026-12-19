@@ -1663,6 +1663,13 @@ pub use circuit_learning_delivery::AgentdRootResidentEnrollmentV3;
 
 mod cell_composed_q24;
 
+mod cell_q24_backend;
+
+mod cell_temporal_q24;
+
+#[cfg(target_os = "linux")]
+mod production_q24_retained_learning;
+
 mod cell_q24_dataset;
 
 #[cfg(target_os = "linux")]
@@ -1806,6 +1813,13 @@ pub use cell_composed_q24::cell_q24_dataset_run_snapshot_digest_v1;
 pub use cell_composed_q24::cell_q24_single_head_update_rule_v1;
 
 pub(crate) use cell_composed_q24::project_original_q24_dataset_v1;
+
+pub use cell_q24_backend::CellQ24BackendFilesV1;
+pub use cell_q24_backend::load_cell_q24_backend_v1;
+
+pub use cell_temporal_q24::CellTemporalQ24GenerationWorkerV1;
+pub use cell_temporal_q24::CellTemporalQ24ModelFilesV1;
+pub use cell_temporal_q24::LoadedCellTemporalQ24ModelV1;
 
 pub use cell_q24_dataset::CellQ24DatasetErrorV1 as OriginalCellQ24DatasetErrorV1;
 
@@ -1977,6 +1991,9 @@ mod circuit_cell_ports;
 mod circuit_cell_representation_encoder;
 
 mod circuit_credit;
+
+#[cfg(target_os = "linux")]
+mod circuit_experience_intake;
 
 #[cfg(target_os = "linux")]
 mod circuit_feature_current;
@@ -2330,6 +2347,18 @@ pub use circuit_credit::CircuitCreditSupportV1;
 pub use circuit_credit::CircuitCreditTargetV1;
 
 pub use circuit_credit::circuit_learning_run_id_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_experience_intake::OriginalCircuitExperienceErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_experience_intake::OriginalCircuitExperienceReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_experience_intake::OriginalCircuitExperienceRequestV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_experience_intake::append_original_circuit_experience_v1;
 
 #[cfg(target_os = "linux")]
 pub use circuit_feature_current::CircuitFeaturePredecessorFilesV1;
