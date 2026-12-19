@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "automation-interval-math",
     feature = "supervisor-restart",
     feature = "memory-candidate-admission",
     feature = "artifact-lifecycle",
@@ -248,3 +249,8 @@ pub use ledger_validation::ledger_validation;
 mod memory_candidate_admission;
 #[cfg(feature = "memory-candidate-admission")]
 pub use memory_candidate_admission::memory_candidate_admission;
+
+#[cfg(feature = "automation-interval-math")]
+mod automation_interval_math;
+#[cfg(feature = "automation-interval-math")]
+pub use automation_interval_math::automation_interval_math;
