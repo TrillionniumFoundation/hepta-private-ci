@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.head0-uniform-f32-error-delivery.v1",
+  "purpose": "Conditional, uniform binary32 logit error for the fixed 16-input affine head and its margin/R8 necessary-bound interface.",
+  "files": [
+    {
+      "path": "HEAD0_UNIFORM_F32_ERROR.md",
+      "git_blob_sha": "1a2181a74baf747a098c07471e5abf185e119e66",
+      "bytes": 8299,
+      "sha256": "5b98cc1c3f396b4c730fc06b84f0bad16f28bdcfaf04f9cbbe35a96bf5c74e4b",
+      "lf_lines": 104
+    },
+    {
+      "path": "SOURCE_AND_CONSTANT_CHECKS.json",
+      "git_blob_sha": "86b99aae1a15a56b58c47f151058254e3d6548cd",
+      "bytes": 4152,
+      "sha256": "1dbc1311da61d32130d084b9963fac4b425af3fbd3be1d54d899fa2ea958ad29",
+      "lf_lines": 134
+    },
+    {
+      "path": "INDEPENDENT_PEER.md",
+      "git_blob_sha": "b4630bb2416155062a4ee799db3cc3f02c18ca89",
+      "bytes": 2830,
+      "sha256": "492bc25b93337f9a9479666a7a04accaad5cac154575933bfe0fbee4b9c89234",
+      "lf_lines": 23
+    },
+    {
+      "path": "INDEPENDENT_CHECKS.json",
+      "git_blob_sha": "9d98bed43677da457418667d88cfa9083421d76e",
+      "bytes": 5084,
+      "sha256": "51f26906f7c58178e9032e5745749156a4c623b3c337292caeb140a0fa04bcf0",
+      "lf_lines": 224
+    }
+  ],
+  "prior_bounds": {
+    "r8_necessary": "5706ecbb81a5efed9fa5b144214befdde1b51cdc",
+    "fixed_feedback_152": "afadb78fc899abce3fd1867c0f4f06d506db6adc"
+  },
+  "conditional_results": {
+    "n": 17,
+    "M": 33,
+    "maximum_absolute_monomial_sum": 68,
+    "uniform_envelope": "1/8192",
+    "weak_actual_gamma": "1/256",
+    "strong_actual_margin": "1/128",
+    "weak_pair_necessary_rhs": "15/2048",
+    "strong_pair_necessary_rhs": "31/2048"
+  },
+  "author_constant_checks": 17,
+  "actual_backend_conformance": null,
+  "actual_uniform_E": null,
+  "actual_R8_exclusion": null,
+  "executions": {
+    "H": 0,
+    "model": 0,
+    "candidate": 0,
+    "AST": 0,
+    "ref_writes": 0
+  },
+  "readback": {
+    "document": true,
+    "author_checks": true,
+    "independent_peer": true,
+    "independent_checks": true
+  },
+  "independent_peer": {
+    "agent": "repo_audit_v2",
+    "git_blob_sha": "b4630bb2416155062a4ee799db3cc3f02c18ca89",
+    "checks": 24,
+    "scope": "Full 104-line bound and 88-line R8 note, manual proof and exact rational constants; no primary re-fetch or actual-backend validation.",
+    "conditional_mathematical_blockers": []
+  }
+}

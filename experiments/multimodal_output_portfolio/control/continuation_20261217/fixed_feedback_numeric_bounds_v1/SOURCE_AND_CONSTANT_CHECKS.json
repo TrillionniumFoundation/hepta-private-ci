@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.head0-uniform-f32-bound-text-review.v1",
+  "document": {
+    "git_blob_sha": "1a2181a74baf747a098c07471e5abf185e119e66",
+    "bytes": 8299,
+    "sha256": "5b98cc1c3f396b4c730fc06b84f0bad16f28bdcfaf04f9cbbe35a96bf5c74e4b",
+    "lf_lines": 104
+  },
+  "scope": "Fixed rational constants, self-authored proof text, and primary-source attribution only; no model, input-feature evaluation, candidate arithmetic or backend probe.",
+  "prior_R8_note": "5706ecbb81a5efed9fa5b144214befdde1b51cdc",
+  "fixed_features_note": "afadb78fc899abce3fd1867c0f4f06d506db6adc",
+  "checked_constants": [
+    {
+      "name": "17u_less_than_one",
+      "passed": true
+    },
+    {
+      "name": "gamma17_main_numerator",
+      "passed": true
+    },
+    {
+      "name": "denominator",
+      "passed": true
+    },
+    {
+      "name": "FTZ_DAZ_local_7plus7u_lt8",
+      "passed": true
+    },
+    {
+      "name": "gradual_error_smaller_than_FTZ_bound",
+      "passed": true
+    },
+    {
+      "name": "flush_E_less_than_1_over_8192",
+      "passed": true
+    },
+    {
+      "name": "crossmultiply_main",
+      "passed": true
+    },
+    {
+      "name": "crossmultiply_margin",
+      "passed": true
+    },
+    {
+      "name": "crossmultiply_absolute_remainder_lt1",
+      "passed": true
+    },
+    {
+      "name": "two_Ebar_equals_1_over4096",
+      "passed": true
+    },
+    {
+      "name": "margin_1over128_minus_two_Ebar",
+      "passed": true
+    },
+    {
+      "name": "margin_1over256_minus_two_Ebar",
+      "passed": true
+    },
+    {
+      "name": "margin_1over128_plus_two_Ebar",
+      "passed": true
+    },
+    {
+      "name": "pair_gamma_minus_four_Ebar",
+      "passed": true
+    },
+    {
+      "name": "pair_2gamma_minus_four_Ebar",
+      "passed": true
+    },
+    {
+      "name": "pair_dyadic_exponent",
+      "passed": true
+    },
+    {
+      "name": "R8_squared",
+      "passed": true
+    }
+  ],
+  "proof_obligations_not_runtime_observations": [
+    "17 direct monomials used once, binary addition tree, permitted correctly rounded FMA; n<=17 and M<=33.",
+    "All original coefficient and input words finite; |w| and |b|<=4, |z|<=1; no unanalysed upstream feature error.",
+    "RNE binary32 with gradual underflow or only input/output subnormal flushing within local bound 8*2^-126.",
+    "Actual output gaps interpreted as exact differences of saved binary32 words.",
+    "Uniform candidate box and unchanged feature set needed to promote R8 necessary bound to actual-kernel exclusion."
+  ],
+  "primary_sources": [
+    {
+      "id": "S1",
+      "url": "https://docs.nvidia.com/cuda/archive/12.2.2/floating-point/index.html",
+      "supports": "binary32, RNE and fused multiply-add semantics",
+      "runtime_kernel_evidence": false
+    },
+    {
+      "id": "S2",
+      "url": "https://docs.nvidia.com/cuda/archive/12.2.2/parallel-thread-execution/index.html#floating-point-instructions-fma",
+      "supports": "fma.rn and optional subnormal input/result flushing",
+      "runtime_kernel_evidence": false
+    },
+    {
+      "id": "S3",
+      "url": "https://nhigham.com/wp-content/uploads/2023/10/high99n.pdf",
+      "supports": "1998 report333 Lemma2.1 gamma_n product perturbation bound",
+      "runtime_kernel_evidence": false
+    },
+    {
+      "id": "S4",
+      "url": "https://docs.pytorch.org/docs/2.14/notes/numerical_accuracy.html",
+      "supports": "no general bitwise guarantee across platforms or batched/sliced operations",
+      "runtime_kernel_evidence": false
+    },
+    {
+      "id": "S5",
+      "url": "https://docs.pytorch.org/docs/2.14/notes/mkldnn.html",
+      "supports": "float32 Linear can be subject to configurable internal precision",
+      "runtime_kernel_evidence": false
+    },
+    {
+      "id": "S6",
+      "url": "https://docs.pytorch.org/docs/2.14/generated/torch.set_flush_denormal.html",
+      "supports": "CPU denormal mode control and documented support",
+      "runtime_kernel_evidence": false
+    }
+  ],
+  "current_backend_conformance": null,
+  "current_uniform_E": null,
+  "current_R8_exclusion": null,
+  "H_operations": 0,
+  "candidate_or_model_execution": 0,
+  "AST_or_import": 0,
+  "ref_writes": 0
+}

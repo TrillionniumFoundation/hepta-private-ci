@@ -1,0 +1,224 @@
+{
+  "schema": "hepta.q2.f32-conditional-bound.independent-data-checks.v1",
+  "scope": "Text identities and exact integer/rational arithmetic only; no primary-source re-retrieval or backend validation.",
+  "sources": {
+    "bound": {
+      "git_blob": "1a2181a74baf747a098c07471e5abf185e119e66",
+      "bytes": 8299,
+      "sha256": "5b98cc1c3f396b4c730fc06b84f0bad16f28bdcfaf04f9cbbe35a96bf5c74e4b"
+    },
+    "radius": {
+      "git_blob": "5706ecbb81a5efed9fa5b144214befdde1b51cdc",
+      "bytes": 6419,
+      "sha256": "b9b6b2c58a19361988a2fc9ffd9f8670cac6cd73a56cb30884fb59ec65483631"
+    }
+  },
+  "records": [
+    {
+      "name": "bound_source_identity",
+      "passed": true,
+      "detail": {
+        "bytes": 8299,
+        "sha256": "5b98cc1c3f396b4c730fc06b84f0bad16f28bdcfaf04f9cbbe35a96bf5c74e4b",
+        "git_blob": "1a2181a74baf747a098c07471e5abf185e119e66"
+      }
+    },
+    {
+      "name": "radius_source_identity",
+      "passed": true,
+      "detail": {
+        "bytes": 6419,
+        "sha256": "b9b6b2c58a19361988a2fc9ffd9f8670cac6cd73a56cb30884fb59ec65483631",
+        "git_blob": "5706ecbb81a5efed9fa5b144214befdde1b51cdc"
+      }
+    },
+    {
+      "name": "n_and_M_for_direct_tree",
+      "passed": true,
+      "detail": {
+        "terms": 17,
+        "multiplications_max": 17,
+        "binary_additions": 16,
+        "path_roundings_max": 17
+      }
+    },
+    {
+      "name": "absolute_term_sum",
+      "passed": true,
+      "detail": {
+        "weights": 4,
+        "features": 1,
+        "bias": 4,
+        "sum": 68
+      }
+    },
+    {
+      "name": "eta_equals_u_nu",
+      "passed": true,
+      "detail": [
+        "1",
+        "1427247692705959881058285969449495136382746624"
+      ]
+    },
+    {
+      "name": "flush_local_identity",
+      "passed": true,
+      "detail": [
+        "117440519",
+        "1427247692705959881058285969449495136382746624"
+      ]
+    },
+    {
+      "name": "flush_local_less_than_8nu",
+      "passed": true,
+      "detail": {
+        "local": [
+          "117440519",
+          "1427247692705959881058285969449495136382746624"
+        ],
+        "bound": [
+          "1",
+          "10633823966279326983230456482242756608"
+        ]
+      }
+    },
+    {
+      "name": "gradual_formula_exact",
+      "passed": true,
+      "detail": [
+        "98341604040151215940915261547781013110817",
+        "1427246246505900467069816250107413551367847936"
+      ]
+    },
+    {
+      "name": "flush_formula_exact",
+      "passed": true,
+      "detail": [
+        "732702046931916594065094452707361",
+        "10633813191249225043280543760265510912"
+      ]
+    },
+    {
+      "name": "gradual_less_than_flush",
+      "passed": true,
+      "detail": {
+        "gradual": [
+          "98341604040151215940915261547781013110817",
+          "1427246246505900467069816250107413551367847936"
+        ],
+        "flush": [
+          "732702046931916594065094452707361",
+          "10633813191249225043280543760265510912"
+        ]
+      }
+    },
+    {
+      "name": "flush_less_than_1over8192",
+      "passed": true,
+      "detail": {
+        "flush": [
+          "732702046931916594065094452707361",
+          "10633813191249225043280543760265510912"
+        ],
+        "outer": [
+          "1",
+          "8192"
+        ]
+      }
+    },
+    {
+      "name": "cross_multiplication_integer",
+      "passed": true,
+      "detail": {
+        "main": "9469952",
+        "slack": "7307247",
+        "tiny_term": "33*2^-86 < 1"
+      }
+    },
+    {
+      "name": "logit_to_margin_error",
+      "passed": true,
+      "detail": [
+        "1",
+        "4096"
+      ]
+    },
+    {
+      "name": "strong_real_to_actual",
+      "passed": true,
+      "detail": [
+        "31",
+        "4096"
+      ]
+    },
+    {
+      "name": "weak_actual_to_real",
+      "passed": true,
+      "detail": [
+        "15",
+        "4096"
+      ]
+    },
+    {
+      "name": "strong_actual_sufficient",
+      "passed": true,
+      "detail": [
+        "33",
+        "4096"
+      ]
+    },
+    {
+      "name": "weak_pair_rhs",
+      "passed": true,
+      "detail": [
+        "15",
+        "2048"
+      ]
+    },
+    {
+      "name": "strong_pair_rhs",
+      "passed": true,
+      "detail": [
+        "31",
+        "2048"
+      ]
+    },
+    {
+      "name": "weak_pair_integer_scale",
+      "passed": true,
+      "detail": "15*2^287"
+    },
+    {
+      "name": "strong_pair_integer_scale",
+      "passed": true,
+      "detail": "31*2^287"
+    },
+    {
+      "name": "old_pair_integer_scale",
+      "passed": true,
+      "detail": "2^291"
+    },
+    {
+      "name": "pair_integer_bounds",
+      "passed": true,
+      "detail": {
+        "M": "2^304",
+        "abs_center_dot": "2^306"
+      }
+    },
+    {
+      "name": "backend_actuals_remain_null",
+      "passed": true,
+      "detail": "Not a backend measurement or runtime proof"
+    },
+    {
+      "name": "actual_gate_not_removed",
+      "passed": true,
+      "detail": "Final saved-word and fresh-tree checks retained"
+    }
+  ],
+  "checks": 24,
+  "passed": true,
+  "candidate_executed": false,
+  "backend_validated": false
+}

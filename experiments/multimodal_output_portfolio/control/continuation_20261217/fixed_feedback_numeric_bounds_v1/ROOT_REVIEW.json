@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.fixed-feedback.numeric.root-review.v1",
+  "review": "Full 88-line R8 and 104-line binary32 manuscripts; independent derivation and exact constant checks. No source execution or actual backend inference.",
+  "checks": [
+    {
+      "label": "R8 full text identity",
+      "ok": true
+    },
+    {
+      "label": "F32 full text identity",
+      "ok": true
+    },
+    {
+      "label": "gradual absolute term below flush",
+      "ok": true
+    },
+    {
+      "label": "uniform bound exact",
+      "ok": true
+    },
+    {
+      "label": "weak and strong gaps",
+      "ok": true
+    },
+    {
+      "label": "pair weak RHS",
+      "ok": true
+    },
+    {
+      "label": "pair strong RHS",
+      "ok": true
+    },
+    {
+      "label": "gamma dyadic pair shift",
+      "ok": true
+    },
+    {
+      "label": "bridged pair shift",
+      "ok": true
+    },
+    {
+      "label": "single slot analytic 32",
+      "ok": true
+    },
+    {
+      "label": "three independent slot lower96 excludes64",
+      "ok": true
+    },
+    {
+      "label": "box counterexample lower512over9 below64",
+      "ok": true
+    },
+    {
+      "label": "box counterexample upper3gammaover2 below2gamma",
+      "ok": true
+    }
+  ],
+  "peer": "b4630bb2416155062a4ee799db3cc3f02c18ca89",
+  "actual_152_features_received": false,
+  "actual_radius_lower_bound": null,
+  "actual_backend_conformance": null,
+  "actual_uniform_E": null,
+  "primary_sources_root_opened": [
+    "https://docs.pytorch.org/docs/2.14/notes/numerical_accuracy.html",
+    "https://docs.pytorch.org/docs/2.14/notes/mkldnn.html",
+    "https://nhigham.com/wp-content/uploads/2023/10/high99n.pdf"
+  ]
+}
