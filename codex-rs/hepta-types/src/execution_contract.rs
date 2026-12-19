@@ -223,7 +223,27 @@ impl RuntimeToolIntentV1 {
         if self.arguments_digest.is_zero() {
             return Err(ExecutionContractError::ZeroDigest("tool arguments"));
         }
+        // The submitted arguments must be the exact final-use payload. A
+        // separately bound digest is insufficient: the two cannot drift.
+        if self.arguments_digest != self.cell.final_payload.digest {
+            return Err(ExecutionContractError::ToolPayloadMismatch);
+        }
         Ok(())
+    }
+
+    /// Binds the entire native tool operation, not only its Cell envelope.
+    /// A receipt for the same Cell with a different tool, arguments, host or
+    /// idempotency key cannot be reused as the proof of this operation.
+    #[must_use]
+    pub fn intent_digest(&self) -> Digest32 {
+        let mut bytes = Vec::new();
+        bytes.extend_from_slice(b"hepta.runtime.tool.intent.v1");
+        bytes.extend_from_slice(self.cell.intent_digest().as_array());
+        push_id(&mut bytes, &self.tool_id);
+        bytes.extend_from_slice(self.arguments_digest.as_array());
+        push_id(&mut bytes, &self.idempotency_key);
+        push_id(&mut bytes, &self.host_scope);
+        Digest32::of_bytes(&bytes)
     }
 }
 
@@ -246,6 +266,12 @@ impl ToolOutcomeV1 {
             || self.stderr_digest.is_some_and(Digest32::is_zero)
         {
             return Err(ExecutionContractError::ZeroDigest("tool output"));
+        }
+        // An exit code is only observable when the tool reached terminality.
+        // Otherwise a forged "rejected before admission" receipt could
+        // conceal a completed process and authorize a second execution.
+        if !self.terminal_observed && self.exit_code.is_some() {
+            return Err(ExecutionContractError::StatusOutcomeMismatch);
         }
         Ok(())
     }
@@ -298,6 +324,54 @@ impl ExecutionReceiptV1 {
         if self.final_payload_digest.validate().is_err() {
             return Err(ExecutionContractError::ReceiptBindingMismatch);
         }
+        if self.outcome_digest.is_some_and(Digest32::is_zero) {
+            return Err(ExecutionContractError::ZeroDigest("execution outcome"));
+        }
+        if matches!(
+            self.status,
+            ExecutionStatusV1::Completed | ExecutionStatusV1::Failed
+        ) && self.outcome_digest.is_none()
+        {
+            return Err(ExecutionContractError::MissingTerminalOutcome);
+        }
+        // Completed or failed effects cannot be re-admitted. A terminally
+        // failed operation may still need reconciliation under the same ID.
+        // Unknown effects are reconcile-only, never pre-admission retries.
+        // Rollback after a known failure is a separate governed operation.
+        let recovery_allowed = matches!(
+            (self.status, self.recovery),
+            (ExecutionStatusV1::Completed, RecoveryDispositionV1::None)
+                | (ExecutionStatusV1::Failed, RecoveryDispositionV1::None)
+                | (
+                    ExecutionStatusV1::Failed,
+                    RecoveryDispositionV1::ReconcileSameOperation
+                )
+                | (ExecutionStatusV1::Failed, RecoveryDispositionV1::Quarantine)
+                | (
+                    ExecutionStatusV1::Failed,
+                    RecoveryDispositionV1::RollbackToPredecessor
+                )
+                | (
+                    ExecutionStatusV1::Indeterminate,
+                    RecoveryDispositionV1::ReconcileSameOperation
+                )
+                | (
+                    ExecutionStatusV1::Indeterminate,
+                    RecoveryDispositionV1::Quarantine
+                )
+                | (ExecutionStatusV1::Rejected, RecoveryDispositionV1::None)
+                | (
+                    ExecutionStatusV1::Rejected,
+                    RecoveryDispositionV1::RetryBeforeAdmission
+                )
+                | (
+                    ExecutionStatusV1::Rejected,
+                    RecoveryDispositionV1::Quarantine
+                )
+        );
+        if !recovery_allowed {
+            return Err(ExecutionContractError::StatusRecoveryMismatch);
+        }
         Ok(())
     }
 }
@@ -306,6 +380,8 @@ impl ExecutionReceiptV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct RuntimeReceiptV1 {
     pub execution: ExecutionReceiptV1,
+    /// Exact binding to tool identity, arguments, idempotency key and host.
+    pub runtime_intent_digest: Digest32,
     pub tool_outcome: ToolOutcomeV1,
 }
 
@@ -317,11 +393,17 @@ impl RuntimeReceiptV1 {
         intent.validate()?;
         self.tool_outcome.validate()?;
         self.execution.validate_against(&intent.cell)?;
+        if self.runtime_intent_digest != intent.intent_digest() {
+            return Err(ExecutionContractError::ReceiptBindingMismatch);
+        }
         if self.execution.outcome_digest != Some(self.tool_outcome.outcome_digest()) {
             return Err(ExecutionContractError::OutcomeDigestMismatch);
         }
         let status = self.execution.status;
         let outcome = &self.tool_outcome;
+        if status == ExecutionStatusV1::Failed && !outcome.terminal_observed {
+            return Err(ExecutionContractError::StatusOutcomeMismatch);
+        }
         if status == ExecutionStatusV1::Completed
             && (!outcome.terminal_observed || outcome.exit_code.is_some_and(|code| code != 0))
         {
@@ -385,6 +467,7 @@ pub enum ExecutionContractError {
     ZeroDigest(&'static str),
     ZeroConnection,
     PayloadScopeMismatch,
+    ToolPayloadMismatch,
     WrongIntentKind,
     MissingTerminalOutcome,
     MissingCodexBinding,
@@ -392,6 +475,7 @@ pub enum ExecutionContractError {
     ReceiptBindingMismatch,
     OutcomeDigestMismatch,
     StatusOutcomeMismatch,
+    StatusRecoveryMismatch,
     WriterIdentityCollision,
     GenerationSelfPredecessor,
     FenceNotComplete,
@@ -425,3 +509,7 @@ fn push_optional_digest(bytes: &mut Vec<u8>, value: Option<Digest32>) {
         None => bytes.push(0),
     }
 }
+
+#[cfg(test)]
+#[path = "execution_contract_tests.rs"]
+mod tests;

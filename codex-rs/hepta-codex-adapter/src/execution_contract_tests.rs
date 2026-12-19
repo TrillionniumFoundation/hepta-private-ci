@@ -35,7 +35,7 @@ fn intent() -> RuntimeToolIntentV1 {
                 scope_id: organ,
                 generation,
                 payload_kind: id("tool.arguments"),
-                digest: digest("payload"),
+                digest: digest("arguments"),
             },
             deadline_ms: 100,
         },
@@ -153,6 +153,7 @@ fn runtime_receipt_rechecks_tool_outcome_digest() {
             recovery: RecoveryDispositionV1::None,
             authority: AuthorityPosture::DENY_ALL,
         },
+        runtime_intent_digest: value.intent_digest(),
         tool_outcome: outcome,
     };
     assert_eq!(receipt.validate_against(&value), Ok(()));
@@ -206,6 +207,7 @@ fn runtime_receipt_accepts_pre_admission_retry_and_same_operation_reconciliation
                 recovery,
                 authority: AuthorityPosture::DENY_ALL,
             },
+            runtime_intent_digest: value.intent_digest(),
             tool_outcome: outcome,
         };
         assert_eq!(receipt.validate_against(&value), Ok(()));
