@@ -29,6 +29,10 @@ conflict_manager=""
 conflict_path=""
 lock_kind=""
 tmp_dir=""
+activation_pending="false"
+activation_current_changed="false"
+activation_codex_changed="false"
+activation_code_mode_host_changed="false"
 
 step() {
   printf '==> %s\n' "$1"
@@ -754,16 +758,58 @@ replace_path_with_symlink() {
   rm -f "$tmp_link"
   ln -s "$link_target" "$tmp_link"
 
-  if mv -Tf "$tmp_link" "$link_path" 2>/dev/null; then
+  replace_prepared_path "$link_path" "$tmp_link"
+}
+
+replace_prepared_path() {
+  prepared_path="$1"
+  prepared_tmp="$2"
+
+  if mv -Tf "$prepared_tmp" "$prepared_path" 2>/dev/null; then
     return
   fi
 
-  if mv -hf "$tmp_link" "$link_path" 2>/dev/null; then
+  if mv -hf "$prepared_tmp" "$prepared_path" 2>/dev/null; then
     return
   fi
 
-  rm -f "$link_path"
-  mv -f "$tmp_link" "$link_path"
+  rm -f "$prepared_path"
+  mv -f "$prepared_tmp" "$prepared_path"
+}
+
+snapshot_activation_path() {
+  # Preserve the path itself, including a dangling symlink, before activation.
+  if [ -L "$1" ] || [ -f "$1" ]; then
+    cp -Pp "$1" "$2"
+  elif [ -e "$1" ]; then
+    echo "Refusing to replace non-file installation path: $1" >&2
+    return 1
+  fi
+}
+
+restore_activation_path() {
+  if [ -L "$2" ] || [ -f "$2" ]; then
+    rm -f "$3" || return 1
+    cp -Pp "$2" "$3" || return 1
+    replace_prepared_path "$1" "$3"
+  else
+    rm -f "$1"
+  fi
+}
+
+rollback_activation() {
+  # The install lock remains held until every changed activation path is restored.
+  rollback_failed="false"
+  if [ "$activation_code_mode_host_changed" = "true" ]; then
+    restore_activation_path "$CODE_MODE_HOST_BIN_PATH" "$tmp_dir/activation-code-mode-host" "$BIN_DIR/.codex.rollback-host.$$" || rollback_failed="true"
+  fi
+  if [ "$activation_codex_changed" = "true" ]; then
+    restore_activation_path "$BIN_PATH" "$tmp_dir/activation-codex" "$BIN_DIR/.codex.rollback.$$" || rollback_failed="true"
+  fi
+  if [ "$activation_current_changed" = "true" ]; then
+    restore_activation_path "$CURRENT_LINK" "$tmp_dir/activation-current" "$STANDALONE_ROOT/.current.rollback.$$" || rollback_failed="true"
+  fi
+  [ "$rollback_failed" = "false" ]
 }
 
 version_from_binary() {
@@ -1026,6 +1072,9 @@ update_current_link() {
   release_dir="$1"
   tmp_link="$STANDALONE_ROOT/.current.$$"
 
+  snapshot_activation_path "$CURRENT_LINK" "$tmp_dir/activation-current"
+  activation_pending="true"
+  activation_current_changed="true"
   replace_path_with_symlink "$CURRENT_LINK" "$release_dir" "$tmp_link"
 }
 
@@ -1045,15 +1094,21 @@ update_visible_command() {
   tmp_link="$BIN_DIR/.codex.$$"
   codex_relative_path="$(release_codex_relative_path "$release_dir")"
 
+  snapshot_activation_path "$BIN_PATH" "$tmp_dir/activation-codex"
+  activation_codex_changed="true"
   replace_path_with_symlink "$BIN_PATH" "$CURRENT_LINK/$codex_relative_path" "$tmp_link"
 
   if [ "$os" = "darwin" ] && [ -x "$release_dir/bin/codex-code-mode-host" ]; then
+    snapshot_activation_path "$CODE_MODE_HOST_BIN_PATH" "$tmp_dir/activation-code-mode-host"
+    activation_code_mode_host_changed="true"
     replace_path_with_symlink \
       "$CODE_MODE_HOST_BIN_PATH" \
       "$CURRENT_LINK/bin/codex-code-mode-host" \
       "$tmp_link"
   elif [ "$(readlink "$CODE_MODE_HOST_BIN_PATH" 2>/dev/null || true)" = \
     "$CURRENT_LINK/bin/codex-code-mode-host" ]; then
+    snapshot_activation_path "$CODE_MODE_HOST_BIN_PATH" "$tmp_dir/activation-code-mode-host"
+    activation_code_mode_host_changed="true"
     rm -f "$CODE_MODE_HOST_BIN_PATH"
   fi
 }
@@ -1143,12 +1198,23 @@ detect_conflicting_install
 
 tmp_dir="$(mktemp -d)"
 cleanup() {
+  cleanup_status=$?
+  trap - EXIT INT TERM
+  cleanup_rollback_failed="false"
+  if [ "$activation_pending" = "true" ] && ! rollback_activation; then
+    warn "Could not restore the previous installation. Retained activation snapshot at $tmp_dir"
+    cleanup_rollback_failed="true"
+    cleanup_status=1
+  fi
   release_install_lock
-  if [ -n "$tmp_dir" ]; then
+  if [ -n "$tmp_dir" ] && [ "$cleanup_rollback_failed" = "false" ]; then
     rm -rf "$tmp_dir"
   fi
+  exit "$cleanup_status"
 }
-trap cleanup EXIT INT TERM
+trap cleanup EXIT
+trap 'exit 130' INT
+trap 'exit 143' TERM
 
 acquire_install_lock
 cleanup_stale_install_artifacts
@@ -1186,6 +1252,7 @@ update_current_link "$release_dir"
 update_visible_command "$release_dir"
 add_to_path
 verify_visible_command
+activation_pending="false"
 release_install_lock
 handle_conflicting_install
 

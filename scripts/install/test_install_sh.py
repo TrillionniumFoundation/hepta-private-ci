@@ -131,6 +131,96 @@ class InstallShTest(unittest.TestCase):
             )
             self.assertTrue(os.access(host_path, os.X_OK))
 
+    def test_activation_restores_prior_links_on_failure_and_commits_on_success(
+        self,
+    ) -> None:
+        for prior_layout, next_layout in (
+            (None, "package"),
+            ("package", "package"),
+            ("legacy", "package"),
+            ("package", "legacy"),
+        ):
+            for fail_visible_command in (True, False):
+                with self.subTest(
+                    prior=prior_layout,
+                    next=next_layout,
+                    fail_visible_command=fail_visible_command,
+                ):
+                    with tempfile.TemporaryDirectory() as temp_dir:
+                        root = Path(temp_dir)
+                        current = (
+                            root / "codex-home" / "packages" / "standalone" / "current"
+                        )
+                        visible_codex = root / "install-bin" / "codex"
+                        visible_host = root / "install-bin" / "codex-code-mode-host"
+                        paths = (current, visible_codex, visible_host)
+                        if prior_layout is not None:
+                            create_installed_release(root, prior_layout)
+                        prior_links = tuple(read_link_or_absent(path) for path in paths)
+
+                        if next_layout == "package":
+                            archive, checksum, metadata = create_package_release(
+                                root, fail_visible_command=fail_visible_command
+                            )
+                            installer_args = {
+                                "archive_path": archive,
+                                "checksum_path": checksum,
+                            }
+                        else:
+                            archive, metadata = create_legacy_release(
+                                root, fail_visible_command=fail_visible_command
+                            )
+                            installer_args = {"legacy_archive_path": archive}
+                        result, _requests = run_installer_in(
+                            root,
+                            VERSION,
+                            metadata_json=metadata,
+                            force_macos=True,
+                            **installer_args,
+                        )
+
+                        if fail_visible_command:
+                            self.assertNotEqual(result.returncode, 0)
+                            self.assertIn("fixture: visible command failed", result.stderr)
+                            self.assertEqual(
+                                tuple(read_link_or_absent(path) for path in paths),
+                                prior_links,
+                            )
+                            self.assertNotIn("installed successfully", result.stdout)
+                        else:
+                            self.assertEqual(result.returncode, 0, result.stderr)
+                            release_dir = (
+                                current.parent
+                                / "releases"
+                                / f"{VERSION}-aarch64-apple-darwin"
+                            )
+                            codex_relative = (
+                                "bin/codex" if next_layout == "package" else "codex"
+                            )
+                            self.assertEqual(os.readlink(current), str(release_dir))
+                            self.assertEqual(
+                                os.readlink(visible_codex), str(current / codex_relative)
+                            )
+                            self.assertEqual(
+                                read_link_or_absent(visible_host),
+                                str(current / "bin/codex-code-mode-host")
+                                if next_layout == "package"
+                                else None,
+                            )
+                        if prior_layout is not None:
+                            prior_release = (
+                                current.parent
+                                / "releases"
+                                / "0.100.0-aarch64-apple-darwin"
+                            )
+                            prior_binary = prior_release / (
+                                "bin/codex" if prior_layout == "package" else "codex"
+                            )
+                            self.assertEqual(
+                                prior_binary.read_text(encoding="utf-8"),
+                                "#!/bin/sh\nprintf 'codex-cli 0.100.0\\n'\n",
+                            )
+
     def test_releases_latest_installs_verified_package_by_default(self) -> None:
         with tempfile.TemporaryDirectory() as temp_dir:
             root = Path(temp_dir)
@@ -706,6 +796,7 @@ def create_package_release(
     root: Path,
     *,
     metadata_version: str = VERSION,
+    fail_visible_command: bool = False,
 ) -> tuple[Path, Path, str]:
     package_dir = root / "package"
     (package_dir / "bin").mkdir(parents=True)
@@ -713,7 +804,7 @@ def create_package_release(
     (package_dir / "codex-package.json").write_text("{}\n", encoding="utf-8")
     write_executable(
         package_dir / "bin" / "codex",
-        f"#!/bin/sh\nprintf 'codex-cli {VERSION}\\n'\n",
+        codex_fixture_script(fail_visible_command=fail_visible_command),
     )
     write_executable(
         package_dir / "bin" / "codex-code-mode-host",
@@ -747,14 +838,16 @@ def create_package_release(
     return archive_path, checksum_path, metadata_json
 
 
-def create_legacy_release(root: Path) -> tuple[Path, str]:
+def create_legacy_release(
+    root: Path, *, fail_visible_command: bool = False
+) -> tuple[Path, str]:
     package_dir = root / "legacy-package"
     vendor_dir = package_dir / "package" / "vendor" / "aarch64-apple-darwin"
     (vendor_dir / "codex").mkdir(parents=True)
     (vendor_dir / "path").mkdir()
     write_executable(
         vendor_dir / "codex" / "codex",
-        f"#!/bin/sh\nprintf 'codex-cli {VERSION}\\n'\n",
+        codex_fixture_script(fail_visible_command=fail_visible_command),
     )
     write_executable(vendor_dir / "path" / "rg", "#!/bin/sh\nexit 0\n")
 
@@ -772,6 +865,47 @@ def create_legacy_release(root: Path) -> tuple[Path, str]:
         indent=2,
     )
     return archive_path, metadata_json
+
+
+def codex_fixture_script(*, fail_visible_command: bool) -> str:
+    script = "#!/bin/sh\n"
+    if fail_visible_command:
+        script += (
+            'if [ "$0" = "$CODEX_INSTALL_DIR/codex" ]; then\n'
+            "  echo 'fixture: visible command failed' >&2\n"
+            "  exit 23\n"
+            "fi\n"
+        )
+    return script + f"printf 'codex-cli {VERSION}\\n'\n"
+
+
+def create_installed_release(root: Path, layout: str) -> None:
+    standalone = root / "codex-home" / "packages" / "standalone"
+    release = standalone / "releases" / "0.100.0-aarch64-apple-darwin"
+    visible = root / "install-bin"
+    visible.mkdir()
+    codex_relative = "bin/codex" if layout == "package" else "codex"
+    binary = release / codex_relative
+    binary.parent.mkdir(parents=True)
+    write_executable(binary, "#!/bin/sh\nprintf 'codex-cli 0.100.0\\n'\n")
+    current = standalone / "current"
+    current.symlink_to("releases/" + release.name)
+    (visible / "codex").symlink_to(current / codex_relative)
+    if layout == "package":
+        host = release / "bin" / "codex-code-mode-host"
+        write_executable(host, "#!/bin/sh\nexit 0\n")
+        (release / "codex").symlink_to("bin/codex")
+        (visible / "codex-code-mode-host").symlink_to(
+            current / "bin/codex-code-mode-host"
+        )
+
+
+def read_link_or_absent(path: Path) -> str | None:
+    if path.is_symlink():
+        return os.readlink(path)
+    if path.exists():
+        raise AssertionError(f"Expected a symlink or absent path: {path}")
+    return None
 
 
 def write_executable(path: Path, contents: str) -> None:
