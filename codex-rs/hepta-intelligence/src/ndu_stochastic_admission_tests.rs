@@ -67,6 +67,7 @@ use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 use ed25519_dalek::Signer;
 use ed25519_dalek::SigningKey;
+use pretty_assertions::assert_eq;
 
 use super::*;
 
@@ -551,4 +552,41 @@ fn withdrawal_frontier_change_invalidates_previously_admitted_artifact() {
             codex_hepta_learning_artifacts::ArtifactAdmissionError::WithdrawalHeadChanged
         ))
     ));
+}
+
+#[test]
+fn mutated_numeric_projection_is_rejected_by_solver_binding_and_public_admission() {
+    for column in 0..2 {
+        let mut fixture = fixture();
+        fixture.projection.q24_raw[0][column] ^= 1;
+        assert_eq!(
+            canonical_ndu_stochastic_solver_digest_v1(
+                &fixture.coefficient_profile,
+                &fixture.projection,
+            ),
+            Err(NduStochasticAdmissionError::ProjectionMismatch)
+        );
+
+        let current_view = verified_current_view(&fixture, /*now*/ 50);
+        let request = NduStochasticAdmissionRequestV1 {
+            artifact_admission: &fixture.artifact_admission,
+            current_withdrawal_head: fixture.withdrawal_registry.snapshot().head_digest,
+            coefficient_profile: &fixture.coefficient_profile,
+            projection: &fixture.projection,
+            convergence: &fixture.convergence,
+            well_posedness: &fixture.well_posedness,
+            objective_class_digest: digest("objective-class"),
+            operating_domain_digest: digest("operating-domain"),
+            expected_compatibility_digest: digest("ndu-runtime-compatibility"),
+        };
+        assert_eq!(
+            admit_ndu_stochastic_candidate_v1(
+                &mut fixture.candidate,
+                current_view,
+                request,
+                /*now*/ 50,
+            ),
+            Err(NduStochasticAdmissionError::ProjectionMismatch)
+        );
+    }
 }
