@@ -5,6 +5,8 @@ B3 before the component source producer starts. They are not fallback paths.
 Python retains framing, custody, receipts and the pinned disposable observer.
 """
 import hashlib
+import importlib.util
+import time
 import json
 from pathlib import Path
 
@@ -16,6 +18,7 @@ CAPACITY = 1 << 20
 KERNELS = {
     "fd_rename": ("codex_native_fd_elf_naming", 1168, 1176),
     "launcher_text": ("codex_native_launcher_text", 960, 244),
+    "producer_entry_packing": ("codex_native_producer_entry_packing", None, None),
 }
 INPUTS = {
     "remainder_driver_sha256": "native_elf_remainders_backend.py",
@@ -25,6 +28,10 @@ INPUTS = {
 for _name in KERNELS:
     INPUTS[_name + "_source_sha256"] = "experimental/native_elf_remainders/" + _name + ".hepta"
     INPUTS[_name + "_contract_sha256"] = "experimental/native_elf_remainders/" + _name + ".contract.json"
+INPUTS["producer_entry_packing_source_sha256"] = "experimental/native_producer_entry_packing/pack_entry_window.hepta"
+INPUTS["producer_entry_packing_contract_sha256"] = "experimental/native_producer_entry_packing/contract.json"
+INPUTS["packing_observer_sha256"] = "experimental/native_producer_entry_packing/child.py"
+INPUTS["packing_observer_driver_sha256"] = "experimental/native_producer_entry_packing/execute.py"
 LIMITS = {
     "cpu_seconds": 10, "address_bytes": 256 << 20, "stack_bytes": 8 << 20,
     "file_bytes": 16 << 20, "descriptors": 32, "core_bytes": 0,
@@ -54,10 +61,11 @@ class NativeElfRemainders:
         self.inputs = {self.root / p: (self.root / p).read_bytes() for p in INPUTS.values()}
         canonical = self.inputs[self.root / INPUTS["remainder_selection_sha256"]]
         self.selection = json.loads(canonical)
-        fields = {"schema", "backend", "revision", "compiler_sha256", "observer_sha256", "observer_driver_sha256", "image_format"}
+        fields = {"schema", "backend", "revision", "compiler_sha256", "observer_sha256", "observer_driver_sha256", "image_format",
+                  "packing_observer_sha256", "packing_observer_driver_sha256"}
         fields.update(name + "_" + kind + "_sha256" for name in KERNELS
                       for kind in ("source", "contract", "object", "image"))
-        if (set(self.selection) != fields or self.selection["schema"] != "codex.hia.native-elf-remainders-selection.v2"
+        if (set(self.selection) != fields or self.selection["schema"] != "codex.hia.native-elf-remainders-selection.v3"
                 or self.selection["image_format"] != IMAGE_FORMAT
                 or self.selection["backend"] != MODE or self.selection["revision"] != lock["revision"]
                 or self.selection["compiler_sha256"] != lock["bootstrap_sha256"]
@@ -72,6 +80,14 @@ class NativeElfRemainders:
             if sha(raw) != self.selection[key]:
                 raise ValueError("native ELF remainder observer differs from selected pin")
             self.inputs[path] = raw
+        for key in ("packing_observer_sha256", "packing_observer_driver_sha256"):
+            if sha(self.inputs[self.root / INPUTS[key]]) != self.selection[key]:
+                raise ValueError("packing observer differs from selection")
+        spec = importlib.util.spec_from_file_location(
+            "codex_native_producer_entry_packing_driver",
+            self.root / INPUTS["packing_observer_driver_sha256"])
+        self.packing_driver = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(self.packing_driver)
         self.prepared, self.core_hashes = {}, {}
         for name, (module, _, _) in KERNELS.items():
             source = self.inputs[self.root / INPUTS[name + "_source_sha256"]]
@@ -86,7 +102,7 @@ class NativeElfRemainders:
             self.core_hashes[name] = checked.sha256
         self.directory = None
         self.source_cli_selected = None
-        self.kernels, self.rows = {}, {}
+        self.kernels, self.rows, self.pending_products = {}, {}, {}
 
     def bootstrap(self, output, compiler, compile_stage, inspect_object, *, source_cli_selected):
         if type(source_cli_selected) is not bool or self.directory is not None:
@@ -131,7 +147,7 @@ class NativeElfRemainders:
             if len(buffer) != CAPACITY or buffer[:len(raw)] != raw or buffer[len(raw):] != b"\xa5" * (CAPACITY - len(raw)):
                 raise ValueError("actual auxiliary compiler output or tail differs")
             kernel = {
-                "schema": "codex.hia.native-elf-remainder-kernel.v2", "status": "built", "backend": MODE,
+                "schema": "codex.hia.native-elf-remainder-kernel.v3", "status": "built", "backend": MODE,
                 "kernel": name, "auxiliary": label, "phase": PHASE, "compile_mode": "native-selfhost",
                 "compiler_sha256": sha(compiler_bytes), "source_sha256": self.selection[name + "_source_sha256"],
                 "prepared_source_sha256": sha(self.prepared[name]), "core_sha256": self.core_hashes[name],
@@ -155,7 +171,7 @@ class NativeElfRemainders:
             raise ValueError("ELF remainder inputs changed during auxiliary bootstrap")
 
     def _emit(self, operation, kernel_name, original_path, output_path, relative_input, relative_output):
-        expected = ["launcher_text", "fd_adapter"] if self.source_cli_selected else ["fd_adapter"]
+        expected = ["launcher_text", "producer_entry_packing", "fd_adapter"] if self.source_cli_selected else ["fd_adapter"]
         if (self.directory is None or len(self.rows) >= len(expected)
                 or operation != expected[len(self.rows)] or set(self.kernels) != set(KERNELS)):
             raise ValueError("ELF remainder invocation phase/inventory differs")
@@ -195,7 +211,7 @@ class NativeElfRemainders:
         self.inputs[original_path], self.inputs[output_path] = original, product
         calls = directory / "calls"
         recipe = {
-            "schema": "codex.hia.native-elf-remainder-emission.v2", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainder-emission.v3", "status": "built", "backend": MODE,
             "operation": operation, "kernel": kernel_name, "kernel_receipt_sha256": self.kernels[kernel_name],
             "image_sha256": image_sha, "relative_input": relative_input, "relative_output": relative_output,
             "input_object_sha256": sha(original), "input_object_bytes": len(original),
@@ -218,14 +234,96 @@ class NativeElfRemainders:
         return self._emit("launcher_text", "launcher_text", original_path, output_path,
                           "native-producer/budget.o", "native-producer/budget.bin")
 
+    def pack(self, image, stub, output):
+        """Emit all producer entry windows under one child and one deadline."""
+        started = time.monotonic()
+        deadline = started + 20
+        operation = kernel_name = "producer_entry_packing"
+        if (self.directory is None or not self.source_cli_selected
+                or list(self.rows) != ["launcher_text"] or list(self.kernels) != list(KERNELS)):
+            raise ValueError("packing operation phase/inventory differs")
+        if type(image) is not bytes or type(stub) is not bytes or len(stub) != 244:
+            raise ValueError("packing requires immutable selected producer and fixed launcher bytes")
+        output = Path(output).resolve(strict=True)
+        if output != self.output / "native-producer":
+            raise ValueError("packing caller output role differs")
+        original_path, stub_path = output / "producer.elf", output / "budget.bin"
+        if original_path.read_bytes() != image or stub_path.read_bytes() != stub:
+            raise ValueError("packing original capture differs")
+        directory = self.directory / kernel_name
+        call = directory / "calls" / operation
+        image_sha = self.selection[kernel_name + "_image_sha256"]
+        driver, product = self.packing_driver.invoke(
+            directory / "kernel.image.bin", image_sha, image, stub, call, deadline=deadline)
+        invocation_raw = self.packing_driver.bounded(call / "invocation.json", CAPACITY)
+        invocation = json.loads(invocation_raw)
+        driver_raw = self.packing_driver.bounded(call / "driver.json", CAPACITY)
+        request_raw = self.packing_driver.bounded(call / "request.json", 65536)
+        if (driver.get("status") != "returned" or driver.get("budget_wall_seconds") != 20
+                or driver.get("budget_cpu_seconds") != 10 or type(product) is not bytes
+                or driver.get("output_sha256") != sha(product)
+                or driver.get("output_bytes") != len(product)
+                or driver.get("ordered_coverage") is not True
+                or driver.get("final_offset") != len(product)):
+            raise ValueError("packing driver refused input or returned incomplete custody")
+        if (original_path.read_bytes() != image or stub_path.read_bytes() != stub
+                or any(path.read_bytes() != raw for path, raw in self.inputs.items())):
+            raise ValueError("packing captured inputs changed")
+        if time.monotonic() >= deadline:
+            raise TimeoutError("complete producer entry packing exceeded 20 seconds")
+        recipe = {
+            "schema": "codex.hia.native-elf-remainder-emission.v3", "status": "built", "backend": MODE,
+            "operation": operation, "kernel": kernel_name,
+            "kernel_receipt_sha256": self.kernels[kernel_name], "image_sha256": image_sha,
+            "relative_input": "native-producer/producer.elf", "relative_stub": "native-producer/budget.bin",
+            "relative_output": "native-producer/execution.elf",
+            "input_image_sha256": sha(image), "input_image_bytes": len(image),
+            "stub_sha256": sha(stub), "stub_bytes": len(stub),
+            "product_sha256": sha(product), "output_bytes": len(product),
+            "per_buffer_capacity": CAPACITY, "maximum_window_bytes": CAPACITY - 240 - 1024,
+            "workspace_bytes": 0, "abi_status": 0,
+            "request_sha256": sha(request_raw), "invocation_sha256": sha(invocation_raw),
+            "driver_sha256": sha(driver_raw),
+            "packing_observer_sha256": self.selection["packing_observer_sha256"],
+            "packing_observer_driver_sha256": self.selection["packing_observer_driver_sha256"],
+            "source_unchanged": True, "ordered_coverage": True,
+            "one_process_for_complete_operation": True, "per_segment_limit_reset": False,
+            "window_count": len(invocation["chunks"]), "final_offset": len(product),
+            "pid": invocation["pid"], "process_start_ticks": invocation["process_start_ticks"],
+            "budget_wall_seconds": 20, "budget_cpu_seconds": 10,
+            "elapsed_seconds": time.monotonic() - started,
+        }
+        raw = render(recipe)
+        path = self.directory / (operation + ".json")
+        with path.open("xb") as stream:
+            stream.write(raw)
+        captures = {"source.elf": image, "stub.bin": stub, "output.partial.bin": product,
+                    "invocation.json": invocation_raw, "driver.json": driver_raw,
+                    "request.json": request_raw,
+                    "observer.py": self.inputs[self.root / INPUTS["packing_observer_sha256"]]}
+        for name, expected in captures.items():
+            if (call / name).read_bytes() != expected:
+                raise ValueError("packing operation evidence changed")
+        if time.monotonic() >= deadline:
+            raise TimeoutError("complete producer entry packing exceeded 20 seconds")
+        self.inputs.update({call / name: raw for name, raw in captures.items()})
+        self.inputs.update({original_path: image, stub_path: stub, path: raw})
+        self.pending_products[output / "execution.elf"] = product
+        self.rows[operation] = sha(raw)
+        return product
+
     def finish(self):
-        operations = ["launcher_text", "fd_adapter"] if self.source_cli_selected else ["fd_adapter"]
+        operations = ["launcher_text", "producer_entry_packing", "fd_adapter"] if self.source_cli_selected else ["fd_adapter"]
+        for path, product in self.pending_products.items():
+            if path.read_bytes() != product:
+                raise ValueError("published packing product differs")
+            self.inputs[path] = product
         if list(self.rows) != operations or list(self.kernels) != list(KERNELS):
             raise ValueError("ELF remainder completed kernel/operation inventory differs")
         if any(path.read_bytes() != raw for path, raw in self.inputs.items()):
             raise ValueError("ELF remainder captured input changed before admission")
         record = {
-            "schema": "codex.hia.native-elf-remainders-backend.v2", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-remainders-backend.v3", "status": "built", "backend": MODE,
             "revision": self.lock["revision"], "compiler_sha256": self.selection["compiler_sha256"],
             "phase": PHASE, "compile_mode": "native-selfhost",
             "source_cli_selected": self.source_cli_selected, "kernels": list(self.kernels),
@@ -236,7 +334,7 @@ class NativeElfRemainders:
             "inputs_unchanged": True, "runtime_python": True, "runtime_objcopy": False,
             "whole_native_delivery_qualified": False,
             "host_owner": "Python Core admission/framing/custody/receipts, unchanged disposable observer and assembly adapters remain transitional",
-            "native_owner": "HIA fixed FD dual-symbol naming and launcher .text extraction",
+            "native_owner": "HIA fixed FD dual-symbol naming, launcher .text extraction and producer entry packing",
         }
         record.update({key: sha(self.inputs[self.root / path]) for key, path in INPUTS.items()})
         record.update({"budget_" + key: value for key, value in LIMITS.items()})

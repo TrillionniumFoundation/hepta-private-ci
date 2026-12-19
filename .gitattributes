@@ -13,3 +13,19 @@ codex-rs/hepta-supervisor/fixtures/robrix-control-v2/** text eol=lf
 # Keep the frozen Memory oracle source and selected blocks exact on Windows.
 hia/tests/fixtures/memory_outcome_transition/local_lease_outbox.rs.txt text eol=lf
 hia/tests/fixtures/memory_outcome_transition/original_step.rs text eol=lf
+
+# Byte-exact original Rust source used by the output-plan oracle.
+hia/tests/fixtures/neuron_output_plan/original_runtime_output.rs.txt text eol=lf
+hia/tests/fixtures/neuron_output_plan/original_plan.rs.txt text eol=lf
+
+# Preserve the original calibration predicate and type fixture bytes on Windows.
+hia/tests/fixtures/neuron_calibration_profile/*.rs.txt text eol=lf
+
+# Preserve the original tick-input predicate and type fixture bytes on Windows.
+hia/tests/fixtures/neuron_tick_input/*.rs.txt text eol=lf
+
+# Preserve the exact legacy inference admission fixtures on Windows.
+hia/tests/fixtures/inference_admission/*.rs.txt text eol=lf
+
+# Preserve the exact native Reserve predicate and helper fixtures on Windows.
+hia/tests/fixtures/native_reserve_admission/*.rs.txt text eol=lf

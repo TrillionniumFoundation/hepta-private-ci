@@ -1,0 +1,282 @@
+hia-asm.v1 hepta.hia.program.v9 codex_neuron_output_plan
+fn f0(source:readbuf,output:mutbuf,workspace:mutbuf) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,workspace:mutbuf)
+  workspace_len:usize = buffer.len(workspace)
+  empty:usize = const() {"value":0}
+  no_workspace:bool = compare.eq(workspace_len,empty)
+  branch no_workspace validate(source,output) invalid()
+block validate(vs:readbuf,vo:mutbuf)
+  frame_ok:bool = call(vs) {"function":"valid_frame"}
+  branch frame_ok numeric(vs,vo) invalid()
+block numeric(ns:readbuf,no:mutbuf)
+  width_at:usize = const() {"value":8}
+  width:u64 = buffer.load.u64.le(ns,width_at)
+  sixteen:u64 = const() {"value":16}
+  fixed:u64 = const() {"value":304}
+  payload:u64 = int.mul.checked(width,sixteen)
+  journal:u64 = int.add.checked(fixed,payload)
+  million:u64 = const() {"value":1000000}
+  numerator:u64 = int.mul.checked(journal,million)
+  checkpoint_at:usize = const() {"value":16}
+  denominator:u64 = buffer.load.u64.le(ns,checkpoint_at)
+  zero:u64 = const() {"value":0}
+  nonzero:bool = compare.gt(denominator,zero)
+  branch nonzero denominator_range(ns,no,journal,numerator,denominator) division_error(ns,no)
+block denominator_range(ds:readbuf,do:mutbuf,djournal:u64,dnumerator:u64,ddenominator:u64)
+  larger:bool = compare.gt(ddenominator,dnumerator)
+  branch larger one(ds,do,djournal) round(ds,do,djournal,dnumerator,ddenominator)
+block one(os:readbuf,oo:mutbuf,ojournal:u64)
+  one_result:u64 = const() {"value":1}
+  jump narrow(os,oo,ojournal,one_result)
+block round(rs:readbuf,ro:mutbuf,rjournal:u64,rnumerator:u64,rdenominator:u64)
+  round_one:u64 = const() {"value":1}
+  subtract_one:u64 = int.sub.checked(rdenominator,round_one)
+  rounded_numerator:u64 = int.add.checked(rnumerator,subtract_one)
+  rounded:u64 = int.div.checked(rounded_numerator,rdenominator)
+  jump narrow(rs,ro,rjournal,rounded)
+block narrow(xs:readbuf,xo:mutbuf,xjournal:u64,xrounded:u64)
+  maximum:u64 = const() {"value":4294967295}
+  fits:bool = compare.le(xrounded,maximum)
+  branch fits budget(xs,xo,xjournal,xrounded) arithmetic_error(xs,xo)
+block budget(bs:readbuf,bo:mutbuf,bjournal:u64,brounded:u64)
+  excessive:bool = call(bs,brounded) {"function":"over_budget"}
+  abstain_at:usize = const() {"value":72}
+  prior_abstain:u64 = buffer.load.u64.le(bs,abstain_at)
+  result_one:u64 = const() {"value":1}
+  abstain:u64 = select(excessive,result_one,prior_abstain)
+  active:u64 = call(bs) {"function":"active_count"}
+  success:u64 = const() {"value":0}
+  success_written:u32 = call(bs,bo,success,bjournal,brounded,abstain,active) {"function":"finish"}
+  ret(success_written)
+block arithmetic_error(aes:readbuf,aeo:mutbuf)
+  arithmetic_status:u64 = const() {"value":1}
+  arithmetic_zero:u64 = const() {"value":0}
+  arithmetic_written:u32 = call(aes,aeo,arithmetic_status,arithmetic_zero,arithmetic_zero,arithmetic_zero,arithmetic_zero) {"function":"finish"}
+  ret(arithmetic_written)
+block division_error(des:readbuf,deo:mutbuf)
+  division_status:u64 = const() {"value":2}
+  division_zero:u64 = const() {"value":0}
+  division_written:u32 = call(des,deo,division_status,division_zero,division_zero,division_zero,division_zero) {"function":"finish"}
+  ret(division_written)
+block invalid()
+  invalid_code:u32 = const() {"value":4294967295}
+  ret(invalid_code)
+end
+fn valid_frame(source:readbuf) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  size:usize = buffer.len(source)
+  header:usize = const() {"value":128}
+  enough:bool = compare.ge(size,header)
+  branch enough fields(source,size) invalid()
+block fields(fs:readbuf,fsize:usize)
+  zero:u64 = const() {"value":0}
+  one:u64 = const() {"value":1}
+  minimum_width:u64 = const() {"value":5}
+  maximum_width:u64 = const() {"value":256}
+  max_u32:u64 = const() {"value":4294967295}
+  schema_at:usize = const() {"value":0}
+  schema:u64 = buffer.load.u64.le(fs,schema_at)
+  width_at:usize = const() {"value":8}
+  width:u64 = buffer.load.u64.le(fs,width_at)
+  amp_at:usize = const() {"value":64}
+  amp:u64 = buffer.load.u64.le(fs,amp_at)
+  abstain_at:usize = const() {"value":72}
+  abstain:u64 = buffer.load.u64.le(fs,abstain_at)
+  reserved_0_at:usize = const() {"value":80}
+  reserved_0:u64 = buffer.load.u64.le(fs,reserved_0_at)
+  reserved_1_at:usize = const() {"value":88}
+  reserved_1:u64 = buffer.load.u64.le(fs,reserved_1_at)
+  reserved_2_at:usize = const() {"value":96}
+  reserved_2:u64 = buffer.load.u64.le(fs,reserved_2_at)
+  reserved_3_at:usize = const() {"value":104}
+  reserved_3:u64 = buffer.load.u64.le(fs,reserved_3_at)
+  reserved_4_at:usize = const() {"value":112}
+  reserved_4:u64 = buffer.load.u64.le(fs,reserved_4_at)
+  reserved_5_at:usize = const() {"value":120}
+  reserved_5:u64 = buffer.load.u64.le(fs,reserved_5_at)
+  schema_ok:bool = compare.eq(schema,one)
+  width_low:bool = compare.ge(width,minimum_width)
+  width_high:bool = compare.le(width,maximum_width)
+  amp_ok:bool = compare.le(amp,max_u32)
+  abstain_ok:bool = compare.le(abstain,one)
+  valid_0:bool = bool.and(schema_ok,width_low)
+  valid_1:bool = bool.and(valid_0,width_high)
+  valid_2:bool = bool.and(valid_1,amp_ok)
+  valid_3:bool = bool.and(valid_2,abstain_ok)
+  reserved_0_ok:bool = compare.eq(reserved_0,zero)
+  valid_4:bool = bool.and(valid_3,reserved_0_ok)
+  reserved_1_ok:bool = compare.eq(reserved_1,zero)
+  valid_5:bool = bool.and(valid_4,reserved_1_ok)
+  reserved_2_ok:bool = compare.eq(reserved_2,zero)
+  valid_6:bool = bool.and(valid_5,reserved_2_ok)
+  reserved_3_ok:bool = compare.eq(reserved_3,zero)
+  valid_7:bool = bool.and(valid_6,reserved_3_ok)
+  reserved_4_ok:bool = compare.eq(reserved_4,zero)
+  valid_8:bool = bool.and(valid_7,reserved_4_ok)
+  reserved_5_ok:bool = compare.eq(reserved_5,zero)
+  valid_9:bool = bool.and(valid_8,reserved_5_ok)
+  branch valid_9 shape(fs,fsize,width) invalid()
+block shape(ss:readbuf,ssize:usize,swidth:u64)
+  eight:usize = const() {"value":8}
+  shape_header:usize = const() {"value":128}
+  width_size:usize = int.cast(swidth) {"mode":"checked"}
+  tail:usize = int.mul.checked(width_size,eight)
+  exact_size:usize = int.add.checked(shape_header,tail)
+  exact:bool = compare.eq(ssize,exact_size)
+  ret(exact)
+block invalid()
+  invalid_value:bool = const() {"value":false}
+  ret(invalid_value)
+end
+fn over_budget(source:readbuf,amplification:u64) -> (bool) effects(read,trap) entry(entry)
+block entry(source:readbuf,amplification:u64)
+  execution_at:usize = const() {"value":24}
+  execution:u64 = buffer.load.u64.le(source,execution_at)
+  latency_at:usize = const() {"value":40}
+  latency:u64 = buffer.load.u64.le(source,latency_at)
+  latency_bad:bool = compare.gt(execution,latency)
+  branch latency_bad yes() allocation(source,amplification)
+block allocation(als:readbuf,alamp:u64)
+  allocation_at:usize = const() {"value":32}
+  allocation:u64 = buffer.load.u64.le(als,allocation_at)
+  allocation_limit_at:usize = const() {"value":48}
+  allocation_limit:u64 = buffer.load.u64.le(als,allocation_limit_at)
+  allocation_bad:bool = compare.gt(allocation,allocation_limit)
+  branch allocation_bad yes() checkpoint(als,alamp)
+block checkpoint(cs:readbuf,camp:u64)
+  checkpoint_at:usize = const() {"value":16}
+  checkpoint:u64 = buffer.load.u64.le(cs,checkpoint_at)
+  checkpoint_limit_at:usize = const() {"value":56}
+  checkpoint_limit:u64 = buffer.load.u64.le(cs,checkpoint_limit_at)
+  checkpoint_bad:bool = compare.gt(checkpoint,checkpoint_limit)
+  branch checkpoint_bad yes() amplification(cs,camp)
+block amplification(ams:readbuf,amamp:u64)
+  amplification_at:usize = const() {"value":64}
+  amplification_limit:u64 = buffer.load.u64.le(ams,amplification_at)
+  amplification_bad:bool = compare.gt(amamp,amplification_limit)
+  ret(amplification_bad)
+block yes()
+  yes_value:bool = const() {"value":true}
+  ret(yes_value)
+end
+fn active_count(source:readbuf) -> (u64) effects(read,trap) entry(entry)
+block entry(source:readbuf)
+  source_size:usize = buffer.len(source)
+  header:usize = const() {"value":128}
+  count_zero:u64 = const() {"value":0}
+  jump check(source,source_size,header,count_zero)
+block check(cs:readbuf,csize:usize,cat:usize,ccount:u64)
+  more:bool = compare.lt(cat,csize)
+  branch more item(cs,csize,cat,ccount) done(ccount)
+block item(is:readbuf,isize:usize,iat:usize,icount:u64)
+  raw:u64 = buffer.load.u64.le(is,iat)
+  zero:u64 = const() {"value":0}
+  sign:u64 = const() {"value":9223372036854775808}
+  one:u64 = const() {"value":1}
+  step:usize = const() {"value":8}
+  nonzero:bool = compare.gt(raw,zero)
+  nonnegative:bool = compare.lt(raw,sign)
+  positive:bool = bool.and(nonzero,nonnegative)
+  increment:u64 = select(positive,one,zero)
+  next_count:u64 = int.add.checked(icount,increment)
+  next_at:usize = int.add.checked(iat,step)
+  jump check(is,isize,next_at,next_count)
+block done(result:u64)
+  ret(result)
+end
+fn finish(source:readbuf,output:mutbuf,status:u64,journal:u64,amplification:u64,abstain:u64,count:u64) -> (u32) effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,status:u64,journal:u64,amplification:u64,abstain:u64,count:u64)
+  source_size:usize = buffer.len(source)
+  header:usize = const() {"value":64}
+  step:usize = const() {"value":8}
+  count_size:usize = int.cast(count) {"mode":"checked"}
+  index_bytes:usize = int.mul.checked(count_size,step)
+  echo_end:usize = int.add.checked(header,source_size)
+  total:usize = int.add.checked(echo_end,index_bytes)
+  output_size:usize = buffer.len(output)
+  enough:bool = compare.ge(output_size,total)
+  branch enough write(source,output,status,journal,amplification,abstain,count,source_size,total) short()
+block write(ws:readbuf,wo:mutbuf,wstatus:u64,wjournal:u64,wamp:u64,wabstain:u64,wcount:u64,wsize:usize,wtotal:usize)
+  schema:u64 = const() {"value":1}
+  reserved:u64 = const() {"value":0}
+  echo_size:u64 = int.cast(wsize) {"mode":"checked"}
+  header_0:usize = const() {"value":0}
+  _ = buffer.store.u64.le(wo,header_0,schema)
+  header_1:usize = const() {"value":8}
+  _ = buffer.store.u64.le(wo,header_1,wstatus)
+  header_2:usize = const() {"value":16}
+  _ = buffer.store.u64.le(wo,header_2,wjournal)
+  header_3:usize = const() {"value":24}
+  _ = buffer.store.u64.le(wo,header_3,wamp)
+  header_4:usize = const() {"value":32}
+  _ = buffer.store.u64.le(wo,header_4,wabstain)
+  header_5:usize = const() {"value":40}
+  _ = buffer.store.u64.le(wo,header_5,wcount)
+  header_6:usize = const() {"value":48}
+  _ = buffer.store.u64.le(wo,header_6,echo_size)
+  header_7:usize = const() {"value":56}
+  _ = buffer.store.u64.le(wo,header_7,reserved)
+  _ = call(ws,wo,wsize) {"function":"echo"}
+  success_zero:u64 = const() {"value":0}
+  is_success:bool = compare.eq(wstatus,success_zero)
+  branch is_success indices(ws,wo,wsize,wtotal) done(wtotal)
+block indices(ins:readbuf,ino:mutbuf,insize:usize,intotal:usize)
+  _ = call(ins,ino,insize) {"function":"write_indices"}
+  jump done(intotal)
+block done(dtotal:usize)
+  written:u32 = int.cast(dtotal) {"mode":"checked"}
+  ret(written)
+block short()
+  short_code:u32 = const() {"value":4294967294}
+  ret(short_code)
+end
+fn echo(source:readbuf,output:mutbuf,size:usize) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,size:usize)
+  start:usize = const() {"value":0}
+  jump check(source,output,size,start)
+block check(cs:readbuf,co:mutbuf,csize:usize,cat:usize)
+  more:bool = compare.lt(cat,csize)
+  branch more item(cs,co,csize,cat) done()
+block item(is:readbuf,io:mutbuf,isize:usize,iat:usize)
+  header:usize = const() {"value":64}
+  step:usize = const() {"value":8}
+  word:u64 = buffer.load.u64.le(is,iat)
+  offset:usize = int.add.checked(header,iat)
+  _ = buffer.store.u64.le(io,offset,word)
+  next:usize = int.add.checked(iat,step)
+  jump check(is,io,isize,next)
+block done()
+  ret()
+end
+fn write_indices(source:readbuf,output:mutbuf,size:usize) -> () effects(read,write,trap) entry(entry)
+block entry(source:readbuf,output:mutbuf,size:usize)
+  input_header:usize = const() {"value":128}
+  output_header:usize = const() {"value":64}
+  start_output:usize = int.add.checked(output_header,size)
+  start_index:u64 = const() {"value":0}
+  jump check(source,output,size,input_header,start_output,start_index)
+block check(cs:readbuf,co:mutbuf,csize:usize,cat:usize,cout:usize,cindex:u64)
+  more:bool = compare.lt(cat,csize)
+  branch more item(cs,co,csize,cat,cout,cindex) done()
+block item(is:readbuf,io:mutbuf,isize:usize,iat:usize,iout:usize,iindex:u64)
+  raw:u64 = buffer.load.u64.le(is,iat)
+  zero:u64 = const() {"value":0}
+  sign:u64 = const() {"value":9223372036854775808}
+  nonzero:bool = compare.gt(raw,zero)
+  nonnegative:bool = compare.lt(raw,sign)
+  positive:bool = bool.and(nonzero,nonnegative)
+  branch positive store(is,io,isize,iat,iout,iindex) next(is,io,isize,iat,iout,iindex)
+block store(ss:readbuf,so:mutbuf,ssize:usize,sat:usize,sout:usize,sindex:u64)
+  _ = buffer.store.u64.le(so,sout,sindex)
+  output_step:usize = const() {"value":8}
+  next_output:usize = int.add.checked(sout,output_step)
+  jump next(ss,so,ssize,sat,next_output,sindex)
+block next(ns:readbuf,no:mutbuf,nsize:usize,nat:usize,nout:usize,nindex:u64)
+  input_step:usize = const() {"value":8}
+  index_step:u64 = const() {"value":1}
+  next_at:usize = int.add.checked(nat,input_step)
+  next_index:u64 = int.add.checked(nindex,index_step)
+  jump check(ns,no,nsize,next_at,nout,next_index)
+block done()
+  ret()
+end

@@ -1,0 +1,72 @@
+{
+  "schema": "codex.hia.neuron-output-plan-buffer-contract.v1",
+  "module": "neuron_output_plan",
+  "semantic_reference": "00f93527219d52e2454b4d477b09a8e72c233ad9:codex-rs/hepta-neuron/src/runtime_output.rs::prepare_output, post-calibration statements",
+  "source_bytes": 13355,
+  "source_sha256": "6a049161c9ede66e4e85881a3cfb1a655106e00dcdac630b3fde249d3fe0f72f",
+  "request": {
+    "header_bytes": 128,
+    "maximum_bytes": 2176,
+    "endian": "little",
+    "words": [
+      "schema=1",
+      "state_width:u64,5..256",
+      "checkpoint_bytes:u64",
+      "execution_micros:u64",
+      "transient_allocation_bytes:u64",
+      "p99_latency_limit:u64",
+      "allocation_limit:u64",
+      "checkpoint_limit:u64",
+      "write_amplification_limit:u32",
+      "calibrated_abstain:0|1",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ],
+    "tail": "Exactly state_width little-endian i64 activation values; all i64 bit patterns accepted."
+  },
+  "reply": {
+    "header_bytes": 64,
+    "maximum_bytes": 4288,
+    "words": [
+      "schema=1",
+      "status",
+      "journal_bytes_written:u64",
+      "write_amplification_ppm:u32",
+      "abstain:0|1",
+      "active_count:u64",
+      "source_bytes:u64",
+      "reserved=0"
+    ],
+    "tail": "Exact complete request echo followed by active_count u64 indices in ascending original position order. Success written=64+source_bytes+8*active_count. Semantic errors carry zero result fields and only the exact echo."
+  },
+  "statuses": {
+    "0": "original successful plan",
+    "1": "original u32::try_from rounded amplification returns Arithmetic",
+    "2": "original division-by-zero panic represented by the raw ABI; the typed adapter retains it only for an actual zero denominator and rejects a contradictory status for a positive checkpoint size"
+  },
+  "numeric_proof": "The admitted public runtime path already enforces SparseConfig width 5..256 and a same-width private checkpoint. Journal bytes are 304+16*width (384..4400), so the original u128 numerator is 384000000..4400000000. With a nonzero u64 denominator greater than the numerator the exact ceiling is 1; otherwise (numerator+denominator-1) is at most 8799999999, so checked u64 computes the original u128 result exactly. The u32 conversion follows before any envelope comparison. Real checkpoint bytes are 248+40*width (448..10488); raw qualification additionally retains the full u64 denominator and its original zero panic. Envelope comparisons remain unsigned u64/u32. Positive activation is raw!=0 and raw<2^63, exactly i64>0. No floating point, NaN, approximate division or changed rounding.",
+  "error_order": [
+    "Existing model/preflight/sparse preview checks",
+    "Existing calibrate error or panic",
+    "Original journal-byte and upward-rounded amplification conversion",
+    "Latency then transient allocation then checkpoint size then write amplification comparison",
+    "Original signed-positive active-index scan",
+    "Existing receipt/digest construction",
+    "Existing owner-incarnation/frontier recheck, journal commit, elapsed latency accounting and witness CAS"
+  ],
+  "abi_rejection": {
+    "4294967295": "invalid shape/version/width/reserved/u32/bool/workspace, before output capacity",
+    "4294967294": "valid frame with insufficient output capacity",
+    "output_unchanged": true,
+    "workspace_unchanged": true
+  },
+  "host_boundary": "Rust measures the already-owned checkpoint, encodes data, verifies framing/echo/bounds/order and constructs identities/digests. HIA produces the numeric decision and indices. An ABI or corrupt-response refusal maps to the existing Journal(Mechanism(NativeBoundary)) before journal publication; already-completed model execution is not rolled back. Calibration stays first; post-commit timing and sole journal/witness owners are unchanged.",
+  "workspace_bytes": 0,
+  "borrowed_buffer_limit": 1048576,
+  "daemon_activation_qualified": false,
+  "persistent_owner_migrated": false
+}

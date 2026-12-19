@@ -251,7 +251,7 @@ def producing_build(directory, prepared):
             build["compiler_sha256"] == prepared["identity"]["compiler_sha256"] and
             build["native_producer_receipt_sha256"] == sha(producer_raw),
             "component build does not bind this actual prepared producer")
-    expected_schema = ("codex.hia.native-source-producer.v3"
+    expected_schema = ("codex.hia.native-source-producer.v4"
                        if build["object_naming"] == naming.MODE else "codex.hia.native-source-producer.v2")
     require(receipt["schema"] == expected_schema and receipt["status"] == "built" and
             receipt["build_mode"] == MODE and receipt["inputs_unchanged"] is True and

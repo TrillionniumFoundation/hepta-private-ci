@@ -56,7 +56,7 @@ def admit(directory, build, source_root=HIA):
     selected = directory / "native-producer"
     receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
     native_launcher = build["object_naming"] == NAMING_MODE
-    fixed = {"schema": "codex.hia.native-source-producer.v3" if native_launcher else "codex.hia.native-source-producer.v2", "status": "built",
+    fixed = {"schema": "codex.hia.native-source-producer.v4" if native_launcher else "codex.hia.native-source-producer.v2", "status": "built",
              "build_mode": MODE, "compiler_sha256": build["compiler_sha256"],
              "budget_profile": PROFILE, "limits": LIMITS, "returncode": 0,
              "stderr_bytes": 0, "seals": 15, "inputs_unchanged": True,
@@ -124,12 +124,18 @@ def admit(directory, build, source_root=HIA):
                 raw == results[name + ".hepta.bin"] and len(raw) == receipt["objects"][name]["bytes"],
                 "actual native batch source/object differs: " + name)
     if native_launcher:
+        require(receipt.get("entry_packing_backend") == "native-hia-producer-entry-window-v1" and
+                type(receipt.get("entry_packing_recipe_sha256")) is str and
+                len(receipt["entry_packing_recipe_sha256"]) == 64 and
+                all(c in "0123456789abcdef" for c in receipt["entry_packing_recipe_sha256"]),
+                "native producer entry packing identity differs")
         from native_elf_remainders_admission import admit as admit_remainders, decode
         parent = decode(bind(directory / "native-elf-naming/backend.json", build["native_elf_naming_receipt_sha256"]))
         primary = decode(bind(source_root / "native_elf_naming.selection.json", parent["naming_selection_sha256"]))
         inputs.update(admit_remainders(directory, build, parent, primary, source_root))
     else:
-        require("startup_text_backend" not in receipt and "launcher_text_recipe_sha256" not in receipt,
+        require(all(key not in receipt for key in ("startup_text_backend", "launcher_text_recipe_sha256",
+                                                   "entry_packing_backend", "entry_packing_recipe_sha256")),
                 "legacy producer claims native launcher evidence")
     return inputs
 

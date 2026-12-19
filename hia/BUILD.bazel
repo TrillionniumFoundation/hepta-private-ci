@@ -22,6 +22,10 @@ filegroup(
         "experimental/native_elf_shared_stream/contract.json",
         "experimental/native_elf_shared_stream/execute.py",
         "experimental/native_elf_shared_stream/link_shared_stream.hepta",
+        "experimental/native_producer_entry_packing/child.py",
+        "experimental/native_producer_entry_packing/contract.json",
+        "experimental/native_producer_entry_packing/execute.py",
+        "experimental/native_producer_entry_packing/pack_entry_window.hepta",
         "fd_archive.py",
         "fd_build.py",
         "fd_transfer.contract.json",
@@ -148,4 +152,57 @@ filegroup(
         "tests/fixtures/neuron_runtime_config/original_impl.rs.txt",
     ],
     visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_output_plan_original_fixture",
+    srcs = ["tests/fixtures/neuron_output_plan/original_runtime_output.rs.txt"],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_calibration_profile_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_calibration_profile/original_impl.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_maximum_error.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_ppm.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_profile.rs.txt",
+        "tests/fixtures/neuron_calibration_profile/original_q24.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "neuron_tick_input_original_fixture",
+    srcs = [
+        "tests/fixtures/neuron_tick_input/original_bound.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_input.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_maximum_features.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_q24.rs.txt",
+        "tests/fixtures/neuron_tick_input/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-neuron:__pkg__"],
+)
+
+filegroup(
+    name = "inference_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/inference_admission/original_error.rs.txt",
+        "tests/fixtures/inference_admission/original_execute.rs.txt",
+        "tests/fixtures/inference_admission/original_lease.rs.txt",
+        "tests/fixtures/inference_admission/original_maximum_tokens.rs.txt",
+        "tests/fixtures/inference_admission/original_request.rs.txt",
+        "tests/fixtures/inference_admission/original_reservation.rs.txt",
+        "tests/fixtures/inference_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-worker-host:__pkg__"],
+)
+
+filegroup(
+    name = "native_reserve_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_reserve_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_reserve_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
 )

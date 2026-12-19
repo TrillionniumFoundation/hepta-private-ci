@@ -289,6 +289,153 @@ class TargetProvenanceTests(unittest.TestCase):
             lease.finish(True)
         self.assertTrue((self.target / provenance.ACTIVE).is_file())
 
+    def clippy_source(self):
+        bridge = self.repo / "codex-rs/utils/hia-native/build.rs"
+        bridge.parent.mkdir(parents=True)
+        shutil.copyfile(REPO / "codex-rs/utils/hia-native/build.rs", bridge)
+        for name in ("cargo_fd_build.rs", "cargo_fd_elf.rs"):
+            shutil.copyfile(REPO / "hia" / name, self.repo / "hia" / name)
+        (self.repo / "codex-rs/Cargo.toml").write_text("[workspace]\nmembers = []\n")
+        shutil.copyfile(REPO / "codex-rs/clippy.toml", self.repo / "codex-rs/clippy.toml")
+        self.commit()
+        # As in this suite's rustc fixture, these are explicit tool identity
+        # fixtures. The captured production dep-info is tested without relabeling
+        # the failed real target or claiming a new compiler execution here.
+        for name in ("cargo-clippy", "clippy-driver"):
+            path = str(Path(self.tools["rustc"]).with_name(name))
+            self.tools["tools"][name] = path
+            self.tools["files"][path] = {"bytes": 1, "sha256": "b" * 64}
+
+    def clippy_products(self):
+        # Dependency order and env-dep records are from the actual Rust 1.96
+        # Clippy build_script_build-96e76ebd26c197f4.d that caused the refusal:
+        # SHA-256 0b99f86a072a8ab2d1634762e9c9ca157b287996e93d5c9ee33024989d56e77f.
+        # This synthetic fixture substitutes source/target root prefixes and
+        # the artifact directory/name; its binary bytes are an explicit fixture.
+        # Dependency ordering and the two Clippy env-dep records are preserved.
+        binary = self.target / "debug/build/codex-utils-hia-native-fixture/build_script_build-current"
+        binary.parent.mkdir(parents=True, exist_ok=True)
+        binary.write_bytes(b"explicit build-script artifact fixture")
+        dependencies = [str(self.repo / "codex-rs/clippy.toml"), "utils/hia-native/build.rs",
+                        "utils/hia-native/../../../hia/cargo_build.rs",
+                        "utils/hia-native/../../../hia/cargo_native_producer.rs",
+                        "utils/hia-native/../../../hia/cargo_native_archive.rs",
+                        "utils/hia-native/../../../hia/cargo_native_elf_naming.rs",
+                        "utils/hia-native/../../../hia/cargo_native_elf_remainders.rs",
+                        "utils/hia-native/../../../hia/cargo_native_elf_shared.rs",
+                        "utils/hia-native/../../../hia/cargo_fd_build.rs",
+                        "utils/hia-native/../../../hia/cargo_fd_elf.rs", "Cargo.toml"]
+        text = str(binary.with_suffix(".d")) + ": " + " ".join(dependencies) + "\n\n"
+        text += str(binary) + ": " + " ".join(dependencies) + "\n\n"
+        text += "".join(name + ":\n" for name in dependencies)
+        text += "\n# env-dep:CLIPPY_ARGS=--no-deps__CLIPPY_HACKERY__\n# env-dep:CLIPPY_CONF_DIR\n"
+        path = binary.with_suffix(".d")
+        path.write_text(text)
+        return path
+
+    def test_captured_clippy_pair_keeps_all_nine_rust_inputs_and_replays(self):
+        self.clippy_source()
+        lease = self.lease()
+        lease.acquire()
+        self.clippy_products()
+        lease.finish(True)
+        entry = next(iter(lease.record["products"]["hia_build_scripts"].values()))
+        self.assertEqual(len(entry["inputs"]), 11)
+        self.assertIn("hia/cargo_native_elf_remainders.rs", entry["inputs"])
+        self.assertIn("hia/cargo_native_elf_shared.rs", entry["inputs"])
+        self.assertEqual(set(entry["clippy"]["configuration"]),
+                         {"codex-rs/Cargo.toml", "codex-rs/clippy.toml"})
+        self.assertEqual(entry["clippy"]["configuration"]["codex-rs/clippy.toml"]["git_blob"],
+                         self.git("rev-parse", "HEAD:codex-rs/clippy.toml"))
+        provenance.replay(self.repo, lease.report, lease.before["source"]["git"], "default",
+                          str(self.target), str(self.repo), {"version": "fixture rustc", "sha256": "a" * 64})
+
+    def test_clippy_pair_requires_actual_dep_environment_and_bound_compiler(self):
+        self.clippy_source()
+        path = self.clippy_products()
+        original = path.read_text()
+        for label, changed in (
+            ("missing marker", original.replace("# env-dep:CLIPPY_ARGS=--no-deps__CLIPPY_HACKERY__\n", "")),
+            ("different arguments", original.replace("--no-deps__CLIPPY_HACKERY__", "--other__CLIPPY_HACKERY__")),
+            ("configured external directory", original.replace("# env-dep:CLIPPY_CONF_DIR\n",
+                                                               "# env-dep:CLIPPY_CONF_DIR=/external\n")),
+            ("duplicate marker", original + "# env-dep:CLIPPY_CONF_DIR\n"),
+        ):
+            with self.subTest(label=label):
+                path.write_text(changed)
+                with self.assertRaisesRegex(ValueError, "dep-info provenance"):
+                    provenance.products(self.repo, self.target, self.tools)
+        path.write_text(original)
+        with self.assertRaisesRegex(ValueError, "Clippy compiler identity"):
+            provenance.products(self.repo, self.target)
+        for name in ("cargo-clippy", "clippy-driver"):
+            with self.subTest(missing_compiler=name):
+                changed = copy.deepcopy(self.tools)
+                del changed["files"][changed["tools"][name]]
+                with self.assertRaisesRegex(ValueError, "Clippy compiler identity"):
+                    provenance.products(self.repo, self.target, changed)
+
+    def test_clippy_never_admits_missing_helper_unknown_or_external_extra(self):
+        self.clippy_source()
+        path = self.clippy_products()
+        original = path.read_text()
+        for label, changed in (
+            ("missing real remainder helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_remainders.rs", "")),
+            ("missing real shared helper", original.replace(" utils/hia-native/../../../hia/cargo_native_elf_shared.rs", "")),
+            ("unknown additional dependency", original.replace(" Cargo.toml\n", " Cargo.toml Cargo.lock\n")),
+            ("incomplete configuration pair", original.replace(" Cargo.toml\n", "\n")),
+            ("external same-name configuration", original.replace(str(self.repo / "codex-rs/clippy.toml"),
+                                                                  str(self.root / "outside/clippy.toml"))),
+        ):
+            with self.subTest(label=label):
+                path.write_text(changed)
+                with self.assertRaisesRegex(ValueError, "dependency closure differs"):
+                    provenance.products(self.repo, self.target, self.tools)
+
+    def test_clippy_configuration_requires_frozen_git_bytes_and_mode(self):
+        self.clippy_source()
+        self.clippy_products()
+        path = self.repo / "codex-rs/clippy.toml"
+        original = path.read_bytes()
+        self.git("update-index", "--assume-unchanged", "codex-rs/clippy.toml")
+        path.write_bytes(original + b"\n# changed configuration\n")
+        self.assertEqual(self.git("status", "--porcelain"), "")
+        with self.assertRaisesRegex(ValueError, "frozen Clippy configuration bytes or mode"):
+            provenance.products(self.repo, self.target, self.tools)
+        path.write_bytes(original)
+        path.chmod(0o755)
+        with self.assertRaisesRegex(ValueError, "frozen Clippy configuration bytes or mode"):
+            provenance.products(self.repo, self.target, self.tools)
+        path.chmod(0o644)
+        self.git("update-index", "--no-assume-unchanged", "codex-rs/clippy.toml")
+        self.git("rm", "--cached", "codex-rs/clippy.toml")
+        self.git("-c", "user.name=HIA fixture", "-c", "user.email=fixture@example.invalid",
+                 "-c", "commit.gpgsign=false", "commit", "-qm", "configuration is no longer tracked")
+        with self.assertRaisesRegex(ValueError, "frozen source pair"):
+            provenance.products(self.repo, self.target, self.tools)
+
+    def test_replay_derives_clippy_inputs_instead_of_trusting_receipt_extras(self):
+        self.clippy_source()
+        lease = self.lease()
+        lease.acquire()
+        self.clippy_products()
+        lease.finish(True)
+        original = json.loads(lease.report.read_text())
+        for change in ("drop provenance", "changed config identity"):
+            value = copy.deepcopy(original)
+            entry = next(iter(value["products"]["hia_build_scripts"].values()))
+            if change == "drop provenance":
+                del entry["clippy"]
+            else:
+                entry["clippy"]["configuration"]["codex-rs/clippy.toml"]["sha256"] = "f" * 64
+            report = self.root / (change.replace(" ", "-") + ".json")
+            report.write_text(json.dumps(value))
+            with self.subTest(change=change):
+                with self.assertRaisesRegex(ValueError, "compiled HIA helper source closure differs"):
+                    provenance.replay(self.repo, report, lease.before["source"]["git"], "default",
+                                      str(self.target), str(self.repo),
+                                      {"version": "fixture rustc", "sha256": "a" * 64})
+
     def test_native_new_receipt_same_archives_reuses_only_native_target(self):
         selected = {"root": "first", "identity": {"archives": {"fixture.a": "a" * 64}}, "files": {}}
         with patch.object(provenance, "native_snapshot", side_effect=lambda *args: copy.deepcopy(selected)):
