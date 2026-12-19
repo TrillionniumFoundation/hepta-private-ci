@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.microbatch-observation-worker.resource-reconciliation.v1",
+  "source": "c911cf56783ae461e2ec4093f47adedd97829958",
+  "previous_helper": {
+    "bytes": 32662,
+    "sha256": "088942b4147b7142462e541fb0ec301c6dbddad4e000140e78e1694738769215",
+    "git_blob": "beba26dc41672bd220a040e0f8a0dc13fd28248d"
+  },
+  "previous_run": {
+    "bytes": 145420,
+    "sha256": "f132b54527de93b6d8bb247416f3af76230926a545ca4d6611144acc5815e548",
+    "git_blob": "3dcaa4cc2b1abe2164907006bbed801602178455"
+  },
+  "limits_before": {
+    "job_minutes": 90,
+    "gate_step_minutes": 79,
+    "command_window_seconds": 4500,
+    "build_codex_seconds": 1800,
+    "test_seconds": 1800,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "CARGO_BUILD_JOBS": 1,
+    "NEXTEST_TEST_THREADS": 1,
+    "RUST_TEST_THREADS": 1,
+    "physical_memory_or_aggregate_CPU_limit_claimed": false
+  },
+  "limits_after": {
+    "job_minutes": 90,
+    "gate_step_minutes": 79,
+    "command_window_seconds": 4500,
+    "build_codex_seconds": 1800,
+    "test_seconds": 1800,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "CARGO_BUILD_JOBS": 1,
+    "NEXTEST_TEST_THREADS": 1,
+    "RUST_TEST_THREADS": 1,
+    "physical_memory_or_aggregate_CPU_limit_claimed": false
+  },
+  "limits_identical": true,
+  "selected_tests_before": [
+    "codex-hepta-infer-core",
+    "codex-hepta-infer-worker-host",
+    "codex-hepta-agentd",
+    "codex-hepta-intelligence"
+  ],
+  "selected_tests_after": [
+    "codex-hepta-infer-worker-host"
+  ],
+  "required_before": 39,
+  "previous_worker_required_retained": 1,
+  "existing_microbatch_leaves_promoted": 9,
+  "new_microbatch_regression_leaves": 3,
+  "required_after": 13,
+  "other_crate_required_outside_this_independent_gate": 38,
+  "whole_testcases": null,
+  "source_pins_before": 327,
+  "source_pins_after": 328,
+  "identical_old_pins": 325,
+  "updated": 2,
+  "added": 1,
+  "pin_bytes_before": 5090994,
+  "pin_bytes_after": 5106012,
+  "delta_bytes": 15018,
+  "capture_limits_before": {
+    "snapshot_paths": 384,
+    "previous_gate_snapshot_paths": 384,
+    "path_increase_authorized_by_root": true,
+    "path_increase_reason": "No increase in this revision: retain the ROOT-approved v1 limit384, with 327 pinned paths and 57 slots for bounded dirty/untracked observations; unexpected changes still reject.",
+    "source_file_bytes": 8388608,
+    "snapshot_source_bytes": 67108864,
+    "junit_bytes": 8388608,
+    "junit_limit_is_acceptance_not_failure_retention": true,
+    "aggregate_artifact_bytes_limit": null,
+    "source_initial_plus_six_unchanged_snapshots_bytes": 35636958,
+    "old_16MiB_receiver_reusable": false,
+    "receiver_must_bind_actual_archive_size_members_and_total_uncompressed": true
+  },
+  "capture_limits_after": {
+    "snapshot_paths": 384,
+    "previous_gate_snapshot_paths": 384,
+    "path_increase_authorized_by_root": false,
+    "path_increase_reason": "No increase: preserve384 from the reviewed predecessor;328 fixed pins leave56 observation slots. Additional dirty/untracked names still count and violations reject.",
+    "source_file_bytes": 8388608,
+    "snapshot_source_bytes": 67108864,
+    "junit_bytes": 8388608,
+    "junit_limit_is_acceptance_not_failure_retention": true,
+    "aggregate_artifact_bytes_limit": null,
+    "source_initial_plus_six_unchanged_snapshots_bytes": 35742084,
+    "old_16MiB_receiver_reusable": false,
+    "receiver_must_bind_actual_archive_size_members_and_total_uncompressed": true
+  },
+  "remaining_named_observation_slots": 56,
+  "plain_source_and_six_unchanged_snapshot_bytes": 35742084,
+  "aggregate_artifact_cap": null,
+  "runtime_claims": {
+    "cli_build": null,
+    "tests": null,
+    "fix": null,
+    "fmt": null,
+    "wall": null,
+    "CPU": null,
+    "RSS": null,
+    "archive": null
+  },
+  "actual_CLI_dependency": {
+    "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "git_blob": "fdfed42f1a5f418e4a0a9dd8e6e4ce754b820715",
+    "read_scope": "514-616: actual physical app-server fixture, explicit executable override then cargo_bin(codex), same host",
+    "separate_integration_binary": {
+      "path": "codex-rs/hepta-infer-worker-host/tests/final_use_process.rs",
+      "git_blob": "8170b9ef6ad04c8107c483ea45a686a7f6447287",
+      "binary": "test_final_use_issuer",
+      "built_by_whole_crate_cargo_graph": true
+    }
+  },
+  "failure_reception_note": "The predecessor's failure remains original. Success JUnit8MiB is not a cap on finally-retained failing XML. Complete artifacts require an independently fixed receiver after actual central-directory inspection.",
+  "source_and_test_scope_do_not_increase_compute_limits": true
+}

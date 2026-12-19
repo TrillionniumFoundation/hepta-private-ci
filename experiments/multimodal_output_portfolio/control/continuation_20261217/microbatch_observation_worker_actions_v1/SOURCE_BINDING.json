@@ -1,0 +1,339 @@
+{
+  "schema": "hepta.microbatch-observation-worker.source-binding.v1",
+  "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+  "source_tree": "586e42cf07337bc51c2e6673ab13a70e61a28ea2",
+  "base_commit": "9d0250c8af9915117496c477f81f51f38988fd38",
+  "normal_raw": {
+    "commit": {
+      "bytes": 106160,
+      "sha256": "57e2363f40dfe78a60ad0f7d38cd82e088c88adea577e4290e3c5757bf0dc929",
+      "git_blob": "15dfea36f3a501a956c85009c0ec145d8357b3ae"
+    },
+    "root_tree": {
+      "bytes": 13461,
+      "sha256": "412dbbdc8635e0a02f2c83e75a67a612ea293c972a99aae821610097abe19e86",
+      "git_blob": "6e4de1f374767d46b581e6b7c6cbd7f4c5419a05"
+    },
+    "codex_tree": {
+      "bytes": 3232987,
+      "sha256": "6be9eaec59c87e079d19daf0e6626f157ca3c276244fc8dada1f6fd7349ec4af",
+      "git_blob": "7dc5a341aee16db90b8363794422984095c004d5"
+    },
+    "parent_compare": {
+      "bytes": 114071,
+      "sha256": "57522fa6c8fe38820a4c692e9c6fb95c885068ab201a8e1158a20a4b24afab34",
+      "git_blob": "b8916d4bfe68e6ec323ccb33cd1c6ebf9efaba3c"
+    },
+    "previous_source_compare": {
+      "bytes": 1365952,
+      "sha256": "72e8e7cd0d55cc44a31d1b6d1e110cc21d5c11da0c63c7b1ce839c2dc6c41ea2",
+      "git_blob": "bf75613b94093e82be65be112dfc285ea8a295f5"
+    },
+    "new_run_path_lookup": {
+      "bytes": 668,
+      "sha256": "541962a04b1743a860cec249747b9ed93465c096bb802b5305968775ae7577df",
+      "git_blob": "938ecab54978bb07a24477ef7fdec1ba86621690"
+    },
+    "new_workflow_path_lookup": {
+      "bytes": 668,
+      "sha256": "541962a04b1743a860cec249747b9ed93465c096bb802b5305968775ae7577df",
+      "git_blob": "938ecab54978bb07a24477ef7fdec1ba86621690"
+    }
+  },
+  "parent_compare": {
+    "ahead": 1,
+    "behind": 0,
+    "files": 13,
+    "Rust": 3,
+    "controlled_nonrust": 0,
+    "archivedRust": 0
+  },
+  "previous_source_compare": {
+    "source": "8bb7cbbd3a7f6febd787b23226546614663a245c",
+    "ahead": 11,
+    "behind": 0,
+    "files": 274,
+    "complete_under300": true,
+    "product_changes": [
+      "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+      "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs"
+    ]
+  },
+  "normal_tree": {
+    "codex": "f80b6f7f36effc689d53d54fce35648529cb561a",
+    "recursive_entries": 11585,
+    "truncated": false,
+    "git_tree_objects_reconstructed": 1206,
+    "all_matched": true
+  },
+  "conservative_pin_scope": "Conservatively retain all327 old pins, replace the2 changed microbatch files and add1 observation module:328 total. This contains all310 current files of Agentd/infer-core/worker-host/intelligence plus18 infrastructure/CLI files, while only the whole worker-host crate is selected for tests. Its43 files are fully pinned. Entire original workspace/docs/scripts are checked out; selected pins are not a complete transitive build or toolchain closure.",
+  "pin_table": {
+    "bytes": 98392,
+    "sha256": "c8b0260eeb9ebb978766206929aaf2cc09538582c482074c9aa97be9ca840715",
+    "git_blob": "08e9abb9a1e9695fb3d1ccc6ad256b3e46e949bd",
+    "lines": 2326
+  },
+  "required_source_bindings": [
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+          "line": 514,
+          "git_blob": "fdfed42f1a5f418e4a0a9dd8e6e4ce754b820715"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::reference_worker_executes_exactly_one_batch_and_commits_metrics",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 121,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::rejects_generation_deadline_and_duplicate_reservations_before_backend",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 164,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::adversarial_backend_reordering_fails_closed_and_never_commits_metric",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 230,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::native_batch_authority_claims_exact_ndu_and_prevents_unauthorized_backend_use",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 272,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::signed_backend_failure_fences_the_owner_and_freezes_the_plan_on_reopen",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 381,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::signed_batch_expiry_must_not_outlive_plan_deadline",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 472,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::snapshot_freeze_rejects_non_q24_features_and_accepts_exact_boundaries",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 529,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::backend_output_extremes_fail_closed_without_metrics_ack",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 581,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::full_metrics_wal_rejects_batch_before_backend",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 621,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::backend_error_observation_survives_owner_error_without_authorizing_replay",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 775,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::rejected_backend_values_remain_unvalidated_and_bound_to_the_original_plan",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 824,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    },
+    {
+      "binary": "codex-hepta-infer-worker-host",
+      "name": "neuron_microbatch::tests::metrics_failure_preserves_return_and_unacknowledged_proposal_across_read_only_inspection",
+      "matches": [
+        {
+          "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+          "line": 901,
+          "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+        }
+      ]
+    }
+  ],
+  "fresh_source_files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_observation.rs",
+      "bytes": 3787,
+      "sha256": "548bbdd9711f550e220582b7454d45587a9ec5229c1c739f76de39ef712c0e82",
+      "git_blob": "a029928cc1c50f86adbce6c5928bb2c0364a670b"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch_tests.rs",
+      "bytes": 32359,
+      "sha256": "2f5b05d418703f65a777eca36ffd809deae31f4813f06701af38ad2390ccfe9a",
+      "git_blob": "11244345f3b9ecab592ec14d3283c3080a945e49"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+      "bytes": 22048,
+      "sha256": "97b78eee8d2986cd2addad2367865bc499c9fadd82ec2ffe76cace08962a9426",
+      "git_blob": "8732ee3eb951ed760876c1227c5eb9f0fcaf7925"
+    }
+  ],
+  "fresh_external_files": [
+    {
+      "path": ".cargo/config.toml",
+      "bytes": 347,
+      "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+      "git_blob": "997a73ad9294548674ff7c9dd8f2b0fb8e38c00f"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "docs/modules/MODULES.json",
+      "bytes": 60117,
+      "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5",
+      "git_blob": "e4a5965a06b0af917130bd929158e714684a91bc"
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "scripts/format.py",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    {
+      "path": "scripts/pyproject.toml",
+      "bytes": 177,
+      "sha256": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+      "git_blob": "4340b6b78e83971e0032a7c90852f02791d3acbf"
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "bytes": 10206,
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+    }
+  ],
+  "preexisting_engineering": {
+    "helper": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/native_history_group_four_crate_actions_v2/run_history_group_four_crate_ci.py",
+      "bytes": 32662,
+      "sha256": "088942b4147b7142462e541fb0ec301c6dbddad4e000140e78e1694738769215",
+      "git_blob": "beba26dc41672bd220a040e0f8a0dc13fd28248d"
+    },
+    "workflow": {
+      "path": ".github/workflows/ndu-native-history-group-four-crate-v2.yml",
+      "bytes": 4821,
+      "sha256": "46cc2c0cbcd8acf7094db7dc56ff36d63512ba50e608f212d7c016b0be32e84b",
+      "git_blob": "307761ae7ff4776b429587f37868295ef0cba7ea"
+    },
+    "run": {
+      "bytes": 145420,
+      "sha256": "f132b54527de93b6d8bb247416f3af76230926a545ca4d6611144acc5815e548",
+      "git_blob": "3dcaa4cc2b1abe2164907006bbed801602178455"
+    },
+    "protocol": {
+      "bytes": 7044,
+      "sha256": "706a439ec7ee3bf0f889744a1bc2ee09afb22c69d8b1f95ba32b88e75dc77cb5",
+      "git_blob": "edf8425e836732382af98cea0566bab0c71c550b"
+    }
+  },
+  "new_paths": {
+    "ref": "c911cf56783ae461e2ec4093f47adedd97829958",
+    "engineering_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/microbatch_observation_worker_actions_v1",
+    "directory_result": "normal contents404",
+    "workflow": ".github/workflows/ndu-microbatch-observation-worker-v1.yml",
+    "workflow_result": "normal file404",
+    "raw_identity": {
+      "bytes": 668,
+      "sha256": "541962a04b1743a860cec249747b9ed93465c096bb802b5305968775ae7577df",
+      "git_blob": "938ecab54978bb07a24477ef7fdec1ba86621690"
+    }
+  },
+  "rules": {
+    "root": {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    "nested_ancestor_files_absent_in_complete_tree": true
+  },
+  "execution": false,
+  "semantic_full_repository_audit": false
+}
