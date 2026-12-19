@@ -1,0 +1,31 @@
+{
+  "schema": "hcsn.qvi-log-chart.static-preparation.v1",
+  "checks": [
+    {
+      "file": "log_chart.py",
+      "AST_and_compile_passed": true,
+      "bytes": 6857,
+      "sha256": "fe063d7de888080de211a63a7e31e001482233b89c6ff52294ce0975450d081a"
+    },
+    {
+      "file": "qualify_log_chart.py",
+      "AST_and_compile_passed": true,
+      "bytes": 25313,
+      "sha256": "4ffd220fc8e0a497be50653bb366f6b007f677e7efa09b11eb3dfe5b664a603d"
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "mpmath": "1.3.0"
+  },
+  "declared_points": 49,
+  "forward_fd_comparisons": 196,
+  "inverse_fd_comparisons": 196,
+  "pairs": 1176,
+  "domain_controls": 7,
+  "scientific_calls_performed": 0,
+  "mpmath_reference_calls": 0,
+  "library_function_calls": 0,
+  "new_driver_executed": false
+}
