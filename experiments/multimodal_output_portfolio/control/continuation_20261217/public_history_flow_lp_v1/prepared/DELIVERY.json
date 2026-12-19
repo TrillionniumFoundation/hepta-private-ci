@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.public-history-flow-lp.prepared-delivery.v1",
+  "prepared_only": true,
+  "source_manifest": "050c14921c4ac84cb1ae4a8ae91261eed88d2ab1",
+  "primary_source": {
+    "git_blob": "37b026201ae143ab4ef6f651daa9f5f8d2a43b90",
+    "bytes": 145766,
+    "sha256": "cebee547f0e28e9e68609787b5e95a2cdd422a5918b0666f40022640617b2d70"
+  },
+  "protocol": "649648af13deae16ceedbf67b89264ceed8b9bd6",
+  "static_checks": "95312d9225474441c311e571db494bc3fc002459",
+  "normal_requests": {
+    "create": "5854f097cb0f084e72a999fdcafdf4e9cbae3b2a",
+    "plan": "33927551c9251bba9092cb84b70393e9b5dfa678",
+    "execute": "79101fc3d4473204cfb827dc707be780bb382634",
+    "inspect": "fecdd95e51894fcc45f0222161e91bfccf966217",
+    "collect": "fee152fd033af6f14802159ee52817afcbef2c33"
+  },
+  "request_id": "ndu-public-history-flow-lp-colab-20261218-v1",
+  "source_path": "/home/qian-qi/ndu-public-history-flow-lp-colab-20261218-v1.py",
+  "artifacts": [
+    "out/case_00.json",
+    "out/case_01.json",
+    "out/case_02.json",
+    "out/case_03.json",
+    "out/case_04.json",
+    "out/case_05.json",
+    "out/case_06.json",
+    "out/case_07.json",
+    "out/case_08.json",
+    "out/case_09.json",
+    "out/generic.json",
+    "out/unknown_cases.json",
+    "out/rejections.json",
+    "out/report.json",
+    "out/failure.json",
+    "out/manifest.json"
+  ],
+  "algorithm_modules": [
+    {
+      "name": "bounded_rational_lp.py",
+      "git_blob": "ac3f666439e9a0b5ea370d04257dbe7828750cdf",
+      "bytes": 12156,
+      "sha256": "c54970087ec9612c0707694743a94b979f7e5b4b004f41beef428ed4bfdbbe64",
+      "lines": 291
+    },
+    {
+      "name": "public_history_flow.py",
+      "git_blob": "54473a519f35d7b29ead5baf358cbe7ab083e8e1",
+      "bytes": 13108,
+      "sha256": "fe762bcf46ee658677142b5793cd8b991090b06db8726c880a942c1df562f517",
+      "lines": 251
+    },
+    {
+      "name": "public_floor_lp.py",
+      "git_blob": "d964785b686c42ca8393c2cf91fbe7491ad162a5",
+      "bytes": 7345,
+      "sha256": "c5ed6e2041ed5a336af5863b0f55db474c8ccfa72ccbb3780747a55a505c65ef",
+      "lines": 126
+    }
+  ],
+  "test_module": {
+    "git_blob": "15f1b4f50ca009011a61a92df6a048d1ac3bfd59",
+    "bytes": 18914,
+    "sha256": "bee76d60e3fb509036912554fbdc4da4cc944ff6ec262e083f60a8aa64863632"
+  },
+  "module_peer_delivery": "1ed85b72f227272568a59c1ceaf7e5738e78d10d",
+  "historical_module_prepared_package": "876b11c4ba835e1880afa2ee390ca009bf259cc3",
+  "acceptance_specification": {
+    "old_cases": 9,
+    "new_cases": 1,
+    "expected_old_count_tables": 2101,
+    "expected_new_count_tables": 15,
+    "total_expected_count_tables": 2116,
+    "not_an_actual_observation": true,
+    "does_not_require_nonunique_count_table_equality": true
+  },
+  "limits": {
+    "science_seconds": 60,
+    "shared_seconds": 45,
+    "memory_bytes": 268435456,
+    "output_bytes": 1048576,
+    "artifacts": 16
+  },
+  "resource_or_runtime_blocker_requires_normal_ROOT_handling": true,
+  "actual": {
+    "stage": null,
+    "plan": null,
+    "allocation": null,
+    "terminal": null,
+    "files": null,
+    "passed": null,
+    "CPU": null,
+    "wall": null,
+    "RSS": null
+  },
+  "no_candidate_execution": true,
+  "no_AST": true,
+  "no_H_call": true,
+  "no_ref_change": true,
+  "runner_peer": "pending; three algorithm modules peer passed independently"
+}

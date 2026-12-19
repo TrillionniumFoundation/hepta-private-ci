@@ -1,0 +1,739 @@
+{
+  "schema": "hepta.public-history-flow-lp.runner-static-review-checks.v1",
+  "scope": "Only byte/text/JSON checks; no downloaded source execution/import/AST/model/H/ref. Mathematical checks manually reviewed separately.",
+  "inputs": [
+    {
+      "role": "wrapper",
+      "bytes": 145766,
+      "sha256": "cebee547f0e28e9e68609787b5e95a2cdd422a5918b0666f40022640617b2d70",
+      "git_blob": "37b026201ae143ab4ef6f651daa9f5f8d2a43b90",
+      "lines": 231
+    },
+    {
+      "role": "tests",
+      "bytes": 18914,
+      "sha256": "bee76d60e3fb509036912554fbdc4da4cc944ff6ec262e083f60a8aa64863632",
+      "git_blob": "15f1b4f50ca009011a61a92df6a048d1ac3bfd59",
+      "lines": 371
+    },
+    {
+      "role": "manifest",
+      "bytes": 6384,
+      "sha256": "5fd87adc48dc5332bc5f62c47adb49957390c19b70bc8d30355a2f99693555a9",
+      "git_blob": "050c14921c4ac84cb1ae4a8ae91261eed88d2ab1",
+      "lines": 201
+    },
+    {
+      "role": "contract",
+      "bytes": 3924,
+      "sha256": "6577dbd8eb6dda40992da6d97cd3cb16a49efe6def1304910f2a4e064abd68ab",
+      "git_blob": "649648af13deae16ceedbf67b89264ceed8b9bd6",
+      "lines": 27
+    },
+    {
+      "role": "template",
+      "bytes": 10393,
+      "sha256": "d54f9e9c74e6e104a2b5601debd0febdecd2e6bdbd374431c9957ba85939d604",
+      "git_blob": "ccdc7ebefb943521e878920b4092084f43088ef1",
+      "lines": 224
+    },
+    {
+      "role": "original_fixtures",
+      "bytes": 39957,
+      "sha256": "019cd45a82ac5812a09f605f898a4c5058eed3e911aa7896376fb433877e7126",
+      "git_blob": "7f1a6cbba6fbff7af42633de11736c3156da924e",
+      "lines": 1768
+    },
+    {
+      "role": "original_expectations",
+      "bytes": 3823,
+      "sha256": "d0e22e9a561f358dee6fcfb19f2778339a8e47a9927809f54b2d170367418255",
+      "git_blob": "cbf2fc69dec02e4e041419304c9225a3e5072931",
+      "lines": 311
+    },
+    {
+      "role": "create",
+      "bytes": 194504,
+      "sha256": "e509ebfdf1fa04e3a5ae43ada2a7cac217b026ea8726a8a2cd745c5f9afa3437",
+      "git_blob": "5854f097cb0f084e72a999fdcafdf4e9cbae3b2a",
+      "lines": 6
+    },
+    {
+      "role": "plan",
+      "bytes": 1252,
+      "sha256": "edcd8d6b54d6410bbc25290bac37a2197d091c3f9741ae72158aa48aca890f39",
+      "git_blob": "33927551c9251bba9092cb84b70393e9b5dfa678",
+      "lines": 57
+    },
+    {
+      "role": "execute",
+      "bytes": 358,
+      "sha256": "15c4a65506e50ef5ff56b1367dd9b00d28adc8d0f0341362f1d9c2db04c10e38",
+      "git_blob": "79101fc3d4473204cfb827dc707be780bb382634",
+      "lines": 14
+    },
+    {
+      "role": "inspect",
+      "bytes": 357,
+      "sha256": "b70cc5a7e46bbffee7393db4a6a3a90b5e95f810076e0d32e055a67e7ddcb509",
+      "git_blob": "fecdd95e51894fcc45f0222161e91bfccf966217",
+      "lines": 14
+    },
+    {
+      "role": "collect",
+      "bytes": 392,
+      "sha256": "07dee1d92be038889950c206e8628d30999fd3a7b6b9711a86ecba10b685f6b9",
+      "git_blob": "fee152fd033af6f14802159ee52817afcbef2c33",
+      "lines": 16
+    },
+    {
+      "role": "desktop",
+      "bytes": 145852,
+      "sha256": "5bd40b0bc75e5e825d092a95fa1bf2f399220d77557e619c19de8977486a4935",
+      "git_blob": "2b96a1b017297b3f1119a6ed86efb2d304b24a86",
+      "lines": 231
+    },
+    {
+      "role": "desktop_delta",
+      "bytes": 1106,
+      "sha256": "9ff93ea9b0ad21069f9ecad8f832f040659b2b38792eede4e526915a1cf2b7ba",
+      "git_blob": "5ce39089d6c01d75956c3df091cf730b2cf1cffa",
+      "lines": 31
+    },
+    {
+      "role": "desktop_process",
+      "bytes": 414,
+      "sha256": "dd51f8817def2423b50a0bcff11392d51353319b4d28d79b426acab6403ee1b2",
+      "git_blob": "19fdb2568f9faf5c198a2e094ac43fc55566c75e",
+      "lines": 16
+    }
+  ],
+  "module_identities": [
+    {
+      "name": "empirical_entropic_interval",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "lines": 242
+    },
+    {
+      "name": "public_history_floor",
+      "git_blob": "35475f747f53b325c85425244e430ba74952095a",
+      "bytes": 17285,
+      "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+      "lines": 370
+    },
+    {
+      "name": "bounded_rational_lp",
+      "git_blob": "ac3f666439e9a0b5ea370d04257dbe7828750cdf",
+      "bytes": 12156,
+      "sha256": "c54970087ec9612c0707694743a94b979f7e5b4b004f41beef428ed4bfdbbe64",
+      "lines": 291
+    },
+    {
+      "name": "public_history_flow",
+      "git_blob": "54473a519f35d7b29ead5baf358cbe7ab083e8e1",
+      "bytes": 13108,
+      "sha256": "fe762bcf46ee658677142b5793cd8b991090b06db8726c880a942c1df562f517",
+      "lines": 251
+    },
+    {
+      "name": "public_floor_lp",
+      "git_blob": "d964785b686c42ca8393c2cf91fbe7491ad162a5",
+      "bytes": 7345,
+      "sha256": "c5ed6e2041ed5a336af5863b0f55db474c8ccfa72ccbb3780747a55a505c65ef",
+      "lines": 126
+    },
+    {
+      "name": "public_flow_lp_checks",
+      "git_blob": "15f1b4f50ca009011a61a92df6a048d1ac3bfd59",
+      "bytes": 18914,
+      "sha256": "bee76d60e3fb509036912554fbdc4da4cc944ff6ec262e083f60a8aa64863632",
+      "lines": 371
+    }
+  ],
+  "checks": [
+    {
+      "name": "six embedded modules",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empirical_entropic_interval: declared name",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empirical_entropic_interval: bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empirical_entropic_interval: sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empirical_entropic_interval: git_blob",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empirical_entropic_interval: lines",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empirical_entropic_interval: constant sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "empirical_entropic_interval: independently fetched exact bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_floor: declared name",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_floor: bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_floor: sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_floor: git_blob",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_floor: lines",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_floor: constant sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_floor: independently fetched exact bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded_rational_lp: declared name",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded_rational_lp: bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded_rational_lp: sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded_rational_lp: git_blob",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded_rational_lp: lines",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded_rational_lp: constant sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "bounded_rational_lp: independently fetched exact bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_flow: declared name",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_flow: bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_flow: sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_flow: git_blob",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_flow: lines",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_flow: constant sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_history_flow: independently fetched exact bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_floor_lp: declared name",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_floor_lp: bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_floor_lp: sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_floor_lp: git_blob",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_floor_lp: lines",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_floor_lp: constant sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_floor_lp: independently fetched exact bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_flow_lp_checks: declared name",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_flow_lp_checks: bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_flow_lp_checks: sha256",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_flow_lp_checks: git_blob",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_flow_lp_checks: lines",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_flow_lp_checks: constant sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "public_flow_lp_checks: independently fetched exact bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FIXTURES_RAW = raw exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "FIXTURES_RAW = sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "EXPECTATIONS_RAW = raw exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "EXPECTATIONS_RAW = sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "EXTRA_RAW = raw exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "EXTRA_RAW = sha",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "template unique marker",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "template forward exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "template inverse exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "exactly four environment changes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment old occurrence 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment old occurrence 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment old occurrence 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment old occurrence 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop forward exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment new occurrence 3",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment new occurrence 2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment new occurrence 1",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "environment new occurrence 0",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop reverse exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 16",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 17",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 18",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 19",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 20",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 21",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop embedded original line 22",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "create exactly four supported fields",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "create absent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "create ordinary rog host",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "create exact source base64",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "create path",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan ordinary router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan same request id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan management bounds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "execute ordinary router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "execute same request id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "execute management bounds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "inspect ordinary router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "inspect same request id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "inspect management bounds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "collect ordinary router",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "collect same request id",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "collect management bounds",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan sixteen exact artifacts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan source matches create",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan scientific timeout60",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan cpu colab qiqian",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "plan management timeout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "execute management timeout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "inspect management timeout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "collect management timeout",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "collect aggregate/log bound",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop normal process",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop exact args",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop outer budgets",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "desktop cwd/key",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old nine expectation count",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old table count2101",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old six feasible three infeasible",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "unique optimizer comparisons only0,3,7",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "ten analytic cases total2116",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "full output static capacity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "source bounded self read",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared source guard: budget.deadline = min(budget.deadline, START + 45)",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared source guard: MAX_TOTAL_OUTPUT = 1024**2",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared source guard: FINAL_RESERVE = 32768",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared source guard: resource.setrlimit(resource.RLIMIT_CPU, (55, 56))",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared source guard: signal.alarm(max(1, int(55 - (time.monotonic() - START))))",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "shared source guard: need(time.monotonic() < START + 58, \"publication/read deadline\")",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "total": 114,
+  "all_passed": true,
+  "manual_math": {
+    "old_policies": 2101,
+    "new_policies": 15,
+    "strict_gap_coefficient": "21/400",
+    "hamilton_TV_K2": "1/32",
+    "hamilton_TV_K5": "3/40",
+    "check_calls_expected_complete_path": 211,
+    "finite_completed_run_guaranteed": false
+  },
+  "actual": null
+}
