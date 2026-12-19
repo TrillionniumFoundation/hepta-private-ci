@@ -1,0 +1,471 @@
+{
+  "schema": "hepta.worker-producer-boundary.full-read-ledger.v1",
+  "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+  "source_tree": "586e42cf07337bc51c2e6673ab13a70e61a28ea2",
+  "codex_tree": "f80b6f7f36effc689d53d54fce35648529cb561a",
+  "normal_tree_original": {
+    "bytes": 3232987,
+    "sha256": "6be9eaec59c87e079d19daf0e6626f157ca3c276244fc8dada1f6fd7349ec4af",
+    "git_blob": "7dc5a341aee16db90b8363794422984095c004d5"
+  },
+  "prior_catalogue_blob": "15e1086d926cf0dd3dff239d85c64ea5f09ea69f",
+  "prior_product_report_blob": "eb097f3ae88bea98ab3576d918400b1de319955e",
+  "prior_product_ledger_blob": "d69c844c1afa7299096798bd09a46b289d806ece",
+  "new_full_read_totals": {
+    "files": 5,
+    "LF_lines": 3231,
+    "bytes": 129682,
+    "existing_test_definitions": 28,
+    "tests_executed": 0
+  },
+  "new_full_reads": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "bytes": 30755,
+      "sha256": "01bacf46b369b62e7467eec12a1dcf737588e91fd9db6b2c420fccbd7d4ec934",
+      "git_blob": "a090a3ad6d0de49d66cdf42e5cb633f798e485d8",
+      "lines": 762,
+      "mode": "100644",
+      "full_read_ranges": [
+        [
+          1,
+          762
+        ]
+      ],
+      "tests_in_source": [
+        {
+          "line": 464,
+          "name": "dispatches_exactly_one_backend_batch_and_returns_ordered_outputs"
+        },
+        {
+          "line": 488,
+          "name": "batch_v1_receipts_are_individually_verified_without_single_backend_calls"
+        },
+        {
+          "line": 506,
+          "name": "duplicate_and_payload_drift_fail_before_dispatch"
+        },
+        {
+          "line": 536,
+          "name": "whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch"
+        },
+        {
+          "line": 565,
+          "name": "rejects_token_budget_above_loaded_model_and_reservation"
+        },
+        {
+          "line": 584,
+          "name": "incompatible_encoder_and_cancelled_request_fail_before_dispatch"
+        },
+        {
+          "line": 609,
+          "name": "reordered_identical_head_outputs_are_rejected_as_payload_mismatch"
+        },
+        {
+          "line": 630,
+          "name": "malformed_driver_results_are_not_published_and_slots_are_released"
+        },
+        {
+          "line": 659,
+          "name": "driver_error_after_batch_dispatch_fences_worker_and_releases_slots"
+        },
+        {
+          "line": 682,
+          "name": "reported_multi_cell_cohort_memory_fences_before_publishing_any_row"
+        },
+        {
+          "line": 722,
+          "name": "reported_batch_transient_overgrant_fences_every_cell_after_dispatch"
+        }
+      ],
+      "scope": "full fixed-blob static semantic read including existing tests; no execution",
+      "candidate_execution": false,
+      "actual_test_results": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "bytes": 56927,
+      "sha256": "2efd63d32e9c416f6a6ac9c0ebd8da3e8c8a49e7a2df513a14f26e8139cb7830",
+      "git_blob": "29b52848170191c3b4d1442471366a0e16eed085",
+      "lines": 1344,
+      "mode": "100644",
+      "full_read_ranges": [
+        [
+          1,
+          1344
+        ]
+      ],
+      "tests_in_source": [
+        {
+          "line": 598,
+          "name": "q24_rounding_is_ties_to_even_in_both_directions"
+        },
+        {
+          "line": 612,
+          "name": "actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits"
+        },
+        {
+          "line": 655,
+          "name": "failed_or_empty_legacy_batch_never_counts_as_completed_physical_work"
+        },
+        {
+          "line": 690,
+          "name": "failed_shared_arc_batch_does_not_increment_successful_physical_count"
+        },
+        {
+          "line": 771,
+          "name": "rejects_excess_capacity_and_stale_head_before_returning_output"
+        },
+        {
+          "line": 793,
+          "name": "gated_driver_rejects_insufficient_resident_budget_before_sealing"
+        },
+        {
+          "line": 813,
+          "name": "a_manifest_without_the_actual_head_catalog_is_not_loadable"
+        },
+        {
+          "line": 821,
+          "name": "shared_feature_arc_executes_two_distinct_cells_without_vec_materialization"
+        },
+        {
+          "line": 1132,
+          "name": "wrong_cell_head_pair_never_falls_through_to_another_cells_tensor"
+        },
+        {
+          "line": 1152,
+          "name": "native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation"
+        },
+        {
+          "line": 1321,
+          "name": "forbids_two_selected_head_revisions_for_one_cell"
+        },
+        {
+          "line": 1336,
+          "name": "immutable_digest_changes_with_cell_identity_or_learning_proposal"
+        }
+      ],
+      "scope": "full fixed-blob static semantic read including existing tests; no execution",
+      "candidate_execution": false,
+      "actual_test_results": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "bytes": 5489,
+      "sha256": "432c8dc612ffc0f93ad46d7e1ac1c37bec184ab60472f7e683d108804d00acb2",
+      "git_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "lines": 127,
+      "mode": "100644",
+      "full_read_ranges": [
+        [
+          1,
+          127
+        ]
+      ],
+      "tests_in_source": [],
+      "scope": "full fixed-blob static semantic read including existing tests; no execution",
+      "candidate_execution": false,
+      "actual_test_results": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "bytes": 8608,
+      "sha256": "7369f9e9145f12cee81f586c798731138cb0bb1f6f7846f3f0dd60487d84fb36",
+      "git_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "lines": 227,
+      "mode": "100644",
+      "full_read_ranges": [
+        [
+          1,
+          227
+        ]
+      ],
+      "tests_in_source": [],
+      "scope": "full fixed-blob static semantic read including existing tests; no execution",
+      "candidate_execution": false,
+      "actual_test_results": null
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "bytes": 27903,
+      "sha256": "08d7bd8cb5c24cec4519eef107f0962fea1ffb70170c02f0e3622cc47c974f6a",
+      "git_blob": "24574fff9759680c3ea3a548c2a134131f3a3110",
+      "lines": 771,
+      "mode": "100644",
+      "full_read_ranges": [
+        [
+          1,
+          771
+        ]
+      ],
+      "tests_in_source": [
+        {
+          "line": 659,
+          "name": "terminal_resolution_is_exactly_bound_and_single_use"
+        },
+        {
+          "line": 683,
+          "name": "forged_binding_revision_and_signature_fail_closed"
+        },
+        {
+          "line": 712,
+          "name": "nonce_reuse_is_rejected_at_a_later_sequence"
+        },
+        {
+          "line": 738,
+          "name": "new_operation_must_be_distinct_and_one_shot"
+        },
+        {
+          "line": 760,
+          "name": "unknown_fields_and_empty_evidence_are_rejected"
+        }
+      ],
+      "scope": "full fixed-blob static semantic read including existing tests; no execution",
+      "candidate_execution": false,
+      "actual_test_results": null
+    }
+  ],
+  "deduplication": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "current_blob": "a090a3ad6d0de49d66cdf42e5cb633f798e485d8",
+      "prior": [
+        {
+          "blob": "a090a3ad6d0de49d66cdf42e5cb633f798e485d8",
+          "level": "lexical",
+          "scope": null,
+          "ranges": null,
+          "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f"
+        }
+      ],
+      "new_claim": "full exact current blob read; prior lexical index is not semantic coverage"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "current_blob": "29b52848170191c3b4d1442471366a0e16eed085",
+      "prior": [
+        {
+          "blob": "96d1f3fab8c900ec0f84efca03338ab0e62eb303",
+          "level": "full",
+          "scope": "full",
+          "ranges": [
+            [
+              1,
+              1363
+            ]
+          ],
+          "ledger_blob": "32928490190fc3e4050378734517d29719e66c10"
+        },
+        {
+          "blob": "29b52848170191c3b4d1442471366a0e16eed085",
+          "level": "lexical",
+          "scope": null,
+          "ranges": null,
+          "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f"
+        }
+      ],
+      "new_claim": "full exact current blob read; prior lexical index is not semantic coverage"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "current_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "prior": [
+        {
+          "blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+          "level": "lexical",
+          "scope": null,
+          "ranges": null,
+          "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f"
+        }
+      ],
+      "new_claim": "full exact current blob read; prior lexical index is not semantic coverage"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "current_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "prior": [
+        {
+          "blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+          "level": "lexical",
+          "scope": null,
+          "ranges": null,
+          "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f"
+        }
+      ],
+      "new_claim": "full exact current blob read; prior lexical index is not semantic coverage"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "current_blob": "24574fff9759680c3ea3a548c2a134131f3a3110",
+      "prior": [
+        {
+          "blob": "24574fff9759680c3ea3a548c2a134131f3a3110",
+          "level": "lexical",
+          "scope": null,
+          "ranges": null,
+          "ledger_blob": "0dae48492df9f49a3f3212599e1335bb5b240f2f"
+        }
+      ],
+      "new_claim": "full exact current blob read; prior lexical index is not semantic coverage"
+    }
+  ],
+  "selected_context": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "ranges": [
+        [
+          1,
+          95
+        ],
+        [
+          953,
+          995
+        ]
+      ],
+      "blob": "ddbf4323e9854f54b23316ea242599d04d35ca79",
+      "claim": "selected current context; previously full same blob",
+      "identity": {
+        "bytes": 37606,
+        "sha256": "7ac74f62a7a8d99de66ec5840a2dfcdc6730677f70a1fbf400a9937eacde273a",
+        "git_blob": "ddbf4323e9854f54b23316ea242599d04d35ca79"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "ranges": [
+        [
+          79,
+          119
+        ]
+      ],
+      "blob": "9879a974af05c094450fe4fe3c02335035fd23b1",
+      "claim": "selected exports/caller context; previously full same blob",
+      "identity": {
+        "bytes": 67440,
+        "sha256": "219cf3c44c0787383509233057f479be66bc848bdb6ecaf1a68c7ac74319b795",
+        "git_blob": "9879a974af05c094450fe4fe3c02335035fd23b1"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "ranges": [
+        [
+          73,
+          145
+        ],
+        [
+          331,
+          412
+        ],
+        [
+          441,
+          520
+        ]
+      ],
+      "blob": "2521fdb50903c012e2f81e8ea109ec03644fb184",
+      "claim": "selected actual recovery/persist/owner context; earlier full applied version",
+      "identity": {
+        "bytes": 21815,
+        "sha256": "ea8fe9184b2ea1b36c443193b425a8852e4e3e4b1cfa69b8ca68f4c22f7fc491",
+        "git_blob": "2521fdb50903c012e2f81e8ea109ec03644fb184"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "ranges": [
+        [
+          1,
+          33
+        ]
+      ],
+      "blob": "fcc7792a30203bf81758667513f74167345631d9",
+      "claim": "selected public module context; not an additional full source read",
+      "identity": {
+        "bytes": 8272,
+        "sha256": "538780b3fd3d9a686d09b093d4f94e6f87fd09ee7e042d4f12c9ce2bba108b93",
+        "git_blob": "fcc7792a30203bf81758667513f74167345631d9"
+      }
+    }
+  ],
+  "current_microbatch_context": {
+    "path": "codex-rs/hepta-infer-worker-host/src/neuron_microbatch.rs",
+    "bytes": 22048,
+    "sha256": "97b78eee8d2986cd2addad2367865bc499c9fadd82ec2ffe76cace08962a9426",
+    "git_blob": "8732ee3eb951ed760876c1227c5eb9f0fcaf7925",
+    "read_ranges_this_increment": [
+      [
+        1,
+        200
+      ],
+      [
+        240,
+        585
+      ]
+    ],
+    "previous_full_product_review": true,
+    "counted_new_full": false,
+    "applied_commit": "c911cf56783ae461e2ec4093f47adedd97829958"
+  },
+  "concrete_relationships": [
+    {
+      "from": "model_worker.rs:963-973",
+      "to": [
+        "model_worker_batch.rs",
+        "model_worker_gated.rs"
+      ],
+      "relationship": "both cfg(test) modules, not usual production build"
+    },
+    {
+      "from": "neuron_microbatch.rs:384-428",
+      "to": "NeuronMicrobatchBackendV1::execute_batch",
+      "relationship": "public signed FinalUse/WAL path; independent trusted owner required"
+    },
+    {
+      "from": "native_app_server.rs:92-110",
+      "to": [
+        "observer_wire",
+        "observer_transport",
+        "durable_learning"
+      ],
+      "relationship": "actual module inclusion and public export"
+    },
+    {
+      "from": "native_terminal_durable_learning.rs:359-405",
+      "to": [
+        "begin_native_capture",
+        "observer.submit",
+        "record_native_capture_response",
+        "CommitNativeTerminal"
+      ],
+      "relationship": "journal then submit; exact response durable then owner commit"
+    },
+    {
+      "from": "native_terminal_durable_learning.rs:73-145",
+      "to": [
+        "observer.query",
+        "HistoricalOutcome"
+      ],
+      "relationship": "same durable attempt, no task resubmission"
+    },
+    {
+      "from": "runtime_codex_quarantine.rs:361-434",
+      "to": [
+        "used_nonces",
+        "resolution_sequence",
+        "frontier"
+      ],
+      "relationship": "in-memory verifier/frontier; external host persistence and checkpoint explicitly required"
+    }
+  ],
+  "bounds_not_closed_by_this_read": [
+    "learned four-modality producer into signed numerical backend",
+    "training-to-deployment numerical profile/weights equivalence",
+    "complete failed/unknown cost settlement across restart",
+    "all image/audio/video decoder and provider callsites",
+    "external Observer service and host anti-rollback frontier store",
+    "HIA execution or native lowering for these numerical paths"
+  ],
+  "search_role": "Discovery only. Default-branch-index negative hits are not fixed-ref or whole-repository absence proofs.",
+  "full_repository_semantic_completion": false,
+  "source_or_ref_mutated": false
+}

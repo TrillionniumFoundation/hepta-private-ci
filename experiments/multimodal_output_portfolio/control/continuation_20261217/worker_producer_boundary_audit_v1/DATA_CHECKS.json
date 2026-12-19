@@ -1,0 +1,357 @@
+{
+  "schema": "hepta.worker-producer-boundary.data-checks.v1",
+  "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+  "check_count": 83,
+  "checks": [
+    {
+      "name": "full-byte identity codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "passed": true
+    },
+    {
+      "name": "fixed c911 path/blob/mode/length codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "passed": true
+    },
+    {
+      "name": "full static-read range codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "passed": true
+    },
+    {
+      "name": "LF total codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "passed": true
+    },
+    {
+      "name": "same-version prior full read not claimed codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf dispatches_exactly_one_backend_batch_and_returns_ordered_outputs",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf batch_v1_receipts_are_individually_verified_without_single_backend_calls",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf duplicate_and_payload_drift_fail_before_dispatch",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf whole_batch_output_floor_rejects_before_mutating_slots_or_dispatch",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf rejects_token_budget_above_loaded_model_and_reservation",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf incompatible_encoder_and_cancelled_request_fail_before_dispatch",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf reordered_identical_head_outputs_are_rejected_as_payload_mismatch",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf malformed_driver_results_are_not_published_and_slots_are_released",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf driver_error_after_batch_dispatch_fences_worker_and_releases_slots",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf reported_multi_cell_cohort_memory_fences_before_publishing_any_row",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf reported_batch_transient_overgrant_fences_every_cell_after_dispatch",
+      "passed": true
+    },
+    {
+      "name": "full-byte identity codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "passed": true
+    },
+    {
+      "name": "fixed c911 path/blob/mode/length codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "passed": true
+    },
+    {
+      "name": "full static-read range codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "passed": true
+    },
+    {
+      "name": "LF total codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "passed": true
+    },
+    {
+      "name": "same-version prior full read not claimed codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf q24_rounding_is_ties_to_even_in_both_directions",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf actual_gated_cpu_batch_runs_independent_heads_and_does_not_fabricate_logits",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf failed_or_empty_legacy_batch_never_counts_as_completed_physical_work",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf failed_shared_arc_batch_does_not_increment_successful_physical_count",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf rejects_excess_capacity_and_stale_head_before_returning_output",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf gated_driver_rejects_insufficient_resident_budget_before_sealing",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf a_manifest_without_the_actual_head_catalog_is_not_loadable",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf shared_feature_arc_executes_two_distinct_cells_without_vec_materialization",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf wrong_cell_head_pair_never_falls_through_to_another_cells_tensor",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf native_64_256_1024_4096_cell_gated_cpu_batches_preserve_isolation",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf forbids_two_selected_head_revisions_for_one_cell",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf immutable_digest_changes_with_cell_identity_or_learning_proposal",
+      "passed": true
+    },
+    {
+      "name": "full-byte identity codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "passed": true
+    },
+    {
+      "name": "fixed c911 path/blob/mode/length codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "passed": true
+    },
+    {
+      "name": "full static-read range codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "passed": true
+    },
+    {
+      "name": "LF total codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "passed": true
+    },
+    {
+      "name": "same-version prior full read not claimed codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "passed": true
+    },
+    {
+      "name": "full-byte identity codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "passed": true
+    },
+    {
+      "name": "fixed c911 path/blob/mode/length codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "passed": true
+    },
+    {
+      "name": "full static-read range codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "passed": true
+    },
+    {
+      "name": "LF total codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "passed": true
+    },
+    {
+      "name": "same-version prior full read not claimed codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "passed": true
+    },
+    {
+      "name": "full-byte identity codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "passed": true
+    },
+    {
+      "name": "fixed c911 path/blob/mode/length codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "passed": true
+    },
+    {
+      "name": "full static-read range codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "passed": true
+    },
+    {
+      "name": "LF total codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "passed": true
+    },
+    {
+      "name": "same-version prior full read not claimed codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf terminal_resolution_is_exactly_bound_and_single_use",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf forged_binding_revision_and_signature_fail_closed",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf nonce_reuse_is_rejected_at_a_later_sequence",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf new_operation_must_be_distinct_and_one_shot",
+      "passed": true
+    },
+    {
+      "name": "existing test leaf unknown_fields_and_empty_evidence_are_rejected",
+      "passed": true
+    },
+    {
+      "name": "exact total 5 files",
+      "passed": true
+    },
+    {
+      "name": "exact total LF 3231",
+      "passed": true
+    },
+    {
+      "name": "exact total bytes 129682",
+      "passed": true
+    },
+    {
+      "name": "existing source test leaves 28",
+      "passed": true
+    },
+    {
+      "name": "context full-byte identity codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "passed": true
+    },
+    {
+      "name": "context fixed-tree match codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "passed": true
+    },
+    {
+      "name": "context full-byte identity codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "passed": true
+    },
+    {
+      "name": "context fixed-tree match codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "passed": true
+    },
+    {
+      "name": "context full-byte identity codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "name": "context fixed-tree match codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "name": "context full-byte identity codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "passed": true
+    },
+    {
+      "name": "context fixed-tree match codex-rs/hepta-infer-worker-host/src/lib.rs",
+      "passed": true
+    },
+    {
+      "name": "batch actual cfg(test) module",
+      "passed": true
+    },
+    {
+      "name": "gated actual cfg(test) module",
+      "passed": true
+    },
+    {
+      "name": "actual current microbatch c911 identity",
+      "passed": true
+    },
+    {
+      "name": "public real microbatch module",
+      "passed": true
+    },
+    {
+      "name": "public independent signed dispatch seam",
+      "passed": true
+    },
+    {
+      "name": "intent before backend path",
+      "passed": true
+    },
+    {
+      "name": "current raw failure observation field",
+      "passed": true
+    },
+    {
+      "name": "gated batches completed-only updates",
+      "passed": true
+    },
+    {
+      "name": "gated actual whole batch shared latency",
+      "passed": true
+    },
+    {
+      "name": "gated no microbatch public backend impl in this file",
+      "passed": true
+    },
+    {
+      "name": "query has no new request body",
+      "passed": true
+    },
+    {
+      "name": "wire rejects nonterminal output",
+      "passed": true
+    },
+    {
+      "name": "wire exact text output digest",
+      "passed": true
+    },
+    {
+      "name": "actual initial journal then observer submit",
+      "passed": true
+    },
+    {
+      "name": "actual response then owner commit",
+      "passed": true
+    },
+    {
+      "name": "reconcile exact history",
+      "passed": true
+    },
+    {
+      "name": "quarantine external durable frontier obligation",
+      "passed": true
+    },
+    {
+      "name": "quarantine in-memory nonce/sequence update",
+      "passed": true
+    }
+  ],
+  "failed_final_checks": 0,
+  "reader_errors": [
+    {
+      "phase": "function-heading text index",
+      "error": "SyntaxError: unterminated group in reader regular expression",
+      "candidate_execution": false,
+      "dispatched_tools": false,
+      "resolution": "Use simple string token selection; full source reading does not depend on the index."
+    }
+  ],
+  "read_scope": "Five exact source bodies, including existing tests, fully read. Selected previously read current context explicitly separate in ledger.",
+  "data_checks_are_not_program_tests": true,
+  "AST": false,
+  "candidate_import": false,
+  "compiler": false,
+  "tests": false,
+  "H": false,
+  "ref": false
+}

@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.worker-producer-boundary.audit-delivery.v1",
+  "source_commit": "c911cf56783ae461e2ec4093f47adedd97829958",
+  "source_tree": "586e42cf07337bc51c2e6673ab13a70e61a28ea2",
+  "directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/worker_producer_boundary_audit_v1",
+  "artifacts": {
+    "AUDIT_ZH.md": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/worker_producer_boundary_audit_v1/AUDIT_ZH.md",
+      "bytes": 13184,
+      "sha256": "7c415270d705bda17da08b6cae4bbcf4d99998502285a89e190d139349e00e55",
+      "git_blob": "de9e65f9a0093d521d8cc34019090f4a1e237d73",
+      "LF_lines": 73,
+      "whole_git_readback_equal": true
+    },
+    "FULL_READ_LEDGER.json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/worker_producer_boundary_audit_v1/FULL_READ_LEDGER.json",
+      "bytes": 15060,
+      "sha256": "b710352dfc6c5b048eaac64b65a0c5dd0073b8d39500180136ac800808e227b7",
+      "git_blob": "0b45ec7a6eb76311b170a20a7967620222e20f1b",
+      "LF_lines": 471,
+      "whole_git_readback_equal": true
+    },
+    "DATA_CHECKS.json": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/worker_producer_boundary_audit_v1/DATA_CHECKS.json",
+      "bytes": 11001,
+      "sha256": "ae908518be7ed44e73318be42340b16dbbd289c253b19a81582b989ae8aa43be",
+      "git_blob": "7828cfdc1d9ad39b81510efd2e59983092d015f6",
+      "LF_lines": 357,
+      "whole_git_readback_equal": true
+    }
+  },
+  "raw_sources": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "git_blob": "a090a3ad6d0de49d66cdf42e5cb633f798e485d8",
+      "bytes": 30755,
+      "sha256": "01bacf46b369b62e7467eec12a1dcf737588e91fd9db6b2c420fccbd7d4ec934",
+      "LF_lines": 762,
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_gated.rs",
+      "git_blob": "29b52848170191c3b4d1442471366a0e16eed085",
+      "bytes": 56927,
+      "sha256": "2efd63d32e9c416f6a6ac9c0ebd8da3e8c8a49e7a2df513a14f26e8139cb7830",
+      "LF_lines": 1344,
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_wire.rs",
+      "git_blob": "fca0482148b41d9d6ed9d580578c7b12312b55d3",
+      "bytes": 5489,
+      "sha256": "432c8dc612ffc0f93ad46d7e1ac1c37bec184ab60472f7e683d108804d00acb2",
+      "LF_lines": 127,
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_terminal_observer_transport.rs",
+      "git_blob": "df8ca60a751af7112044f2049ff8a23a9eb11884",
+      "bytes": 8608,
+      "sha256": "7369f9e9145f12cee81f586c798731138cb0bb1f6f7846f3f0dd60487d84fb36",
+      "LF_lines": 227,
+      "mode": "100644"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/runtime_codex_quarantine.rs",
+      "git_blob": "24574fff9759680c3ea3a548c2a134131f3a3110",
+      "bytes": 27903,
+      "sha256": "08d7bd8cb5c24cec4519eef107f0962fea1ffb70170c02f0e3622cc47c974f6a",
+      "LF_lines": 771,
+      "mode": "100644"
+    }
+  ],
+  "new_full_read": {
+    "files": 5,
+    "LF_lines": 3231,
+    "bytes": 129682,
+    "existing_test_definitions": 28,
+    "executed_tests": 0
+  },
+  "pure_data_checks": 83,
+  "conclusions": [
+    "The current model_worker batch and gated modules are explicitly cfg(test), although their checked Q24 numerical operations and tests are real.",
+    "The actual public signed microbatch owner/WAL seam is present and distinct; c911 preserves unvalidated backend return/elapsed observations but does not claim durable complete cost.",
+    "The actual Observer path journals before Submit and persists the exact response before owner commit, while recovery uses Query/History for the same attempt.",
+    "The quarantine verifier updates in-memory nonce/sequence state; its file expressly requires external host durable checkpointing.",
+    "No newly established production correctness defect in these five bodies justifies weakening guards or making the test-only kernel public. Concrete next implementation requirements and source entry points are in the report."
+  ],
+  "minimal_new_product_patch": null,
+  "claim_of_all_repository_semantic_coverage": false,
+  "default_branch_search_proves_absence": false,
+  "previous_audit_preserved": true,
+  "canonical_status_files_changed": false,
+  "gate_delivery_related": "d1668bc637c0741956684d6a331b5a066343ddd2",
+  "no_execution": {
+    "AST": true,
+    "candidate_import": true,
+    "compiler": true,
+    "tests": true,
+    "H": true,
+    "model": true,
+    "ref": true
+  },
+  "publication": "Only immutable blobs were created; ROOT may independently review and publish this audit. This audit does not change products or dispatch a gate.",
+  "delivery_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/worker_producer_boundary_audit_v1/DELIVERY.json"
+}

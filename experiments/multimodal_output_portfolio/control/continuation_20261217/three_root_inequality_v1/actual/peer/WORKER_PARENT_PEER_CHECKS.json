@@ -1,0 +1,6560 @@
+{
+  "schema": "hepta.neural-media.three-root-worker-parent-independent-checks.v1",
+  "reviewer": "repo_audit_v2",
+  "prepared_delivery": "97f035d069b357ce2d106a8a46630d618df3d2e3",
+  "scope": "Pure immutable source bytes, exact string replacement, base64 payloads, JSON identity/shape and finite capacity arithmetic. No candidate/AST/import/model/scoring/CI/H/ref execution.",
+  "candidate_executed": false,
+  "AST_parsed": false,
+  "H_called": false,
+  "refs_changed": false,
+  "full_read": {
+    "worker": 534,
+    "parent": 490,
+    "materializer": 108,
+    "frozen_phase": 111,
+    "contract": 31,
+    "budget": 198,
+    "run_bound": 158
+  },
+  "selected_read": {
+    "model": "constants, exact F32/probe/generator/repair/propose lines 177–497; imports/shape 1–32; no claim to a new full mathematical proof"
+  },
+  "count": 1367,
+  "all_passed": true,
+  "reader_correction": {
+    "initial_checks": 937,
+    "initial_failed": [
+      {
+        "name": "payload/control/run_training_parent.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/control/admit_training_inputs.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/control/frozen_phase.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/sources/neural_media_codecs.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/sources/neural_media_model.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/sources/neural_media_tree.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/sources/neural_media_worker.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/sources/empirical_entropic_interval.py/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/sources/SOURCE_MANIFEST.json/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "payload/RUN_BOUND.json/exact-source-bytes",
+        "passed": false
+      },
+      {
+        "name": "materializer/CREATE-exact-source",
+        "passed": false
+      }
+    ],
+    "cause": "Review-only serializer treated UTF8 Uint8Array as an object, while base64 decoder returned Array. Identity/length/base64 checks had passed. Corrected comparison checks equal length and each byte using Array.from; source and inputs unchanged.",
+    "corrected_count": 11,
+    "corrected_all_passed": true,
+    "candidate_executed": false
+  },
+  "data_summary": {
+    "constraint_groups": 369,
+    "per_sweep_competitors": 66027,
+    "proposal_bytes_with_LF": 27627,
+    "proposal_headroom": 5141,
+    "maximum_squared_edit_decimal_digits": 97,
+    "maximum_margin_decimal_chars": 85
+  },
+  "materialized_payload_identities": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/control/run_training_parent.py",
+      "bytes": 31018,
+      "sha256": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896",
+      "git_blob": "59c5d8c12381cae74bdb23868ac022ea3174d96b",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/control/admit_training_inputs.py",
+      "bytes": 25392,
+      "sha256": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d",
+      "git_blob": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/control/frozen_phase.py",
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_codecs.py",
+      "bytes": 11489,
+      "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+      "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_model.py",
+      "bytes": 25092,
+      "sha256": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+      "git_blob": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_tree.py",
+      "bytes": 18204,
+      "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+      "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_worker.py",
+      "bytes": 29541,
+      "sha256": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+      "git_blob": "c6eb7f94f5284e50afbe6b667897b784248da82c",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/empirical_entropic_interval.py",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/SOURCE_MANIFEST.json",
+      "bytes": 1223,
+      "sha256": "710c7c40444861a9cb2e1c161cc87a9bd4fce0abc9c08187ef7e39a5eaf5c5e8",
+      "git_blob": "7ff600ef266f5ebd058b4a33c075d464d487d67e",
+      "new_task": true
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json",
+      "bytes": 731,
+      "sha256": "31d3a678766e747d80d6e86cc5a7944a1cdd321d2c755352462d06336c980cb1",
+      "git_blob": "f60944aa8d75a08f1de273195e17d58738f03d12",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json",
+      "bytes": 735,
+      "sha256": "1cf0ea30cbcea28e52864f999bd769261f106adae1dd7f874c51dde4d94042e3",
+      "git_blob": "997545705003724106ac2e5ab490a66115ec0121",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json",
+      "bytes": 1383,
+      "sha256": "8296e54b5e4c95ab15f56b4e3b6d63b1056358ffff3a5507e66a3ca6fcd6c73e",
+      "git_blob": "ade81954c6448dd685699f63448d5e10606f5990",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json",
+      "bytes": 1383,
+      "sha256": "9eeb4ba55376e94c5a1d3c9790df17555a0b11851b1edafd9b8ba6a5839d4a4e",
+      "git_blob": "46aef70609049841ebf9bc7f4b7d2bbd99185641",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json",
+      "bytes": 18866,
+      "sha256": "1d3881510a5f3113eaed3280119a72d89d095781d4c1aee8e45d3c9d0e87dc26",
+      "git_blob": "ece6ed3fd16fa2c7aaf8b631677576e4640b4d84",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json",
+      "bytes": 1365,
+      "sha256": "75361f18705f45aab81784456a03a99b757561488b5e0d042508786b9b401f02",
+      "git_blob": "b67ad7d586a78a28877645c55c41030b231b1cbb",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json",
+      "bytes": 733,
+      "sha256": "a7c3fb0d46997a8714aebf7725ae66b35eec918ebeb600b3e4b8023651ae748d",
+      "git_blob": "ac69f0d6a2663d01be6fbb2192a3686da6b83d4b",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json",
+      "bytes": 122567,
+      "sha256": "ce198bd820a1ba684f4e0f625fa66eaaa14f3e243c0c459403490e6bab32209a",
+      "git_blob": "cc4c7386439c66fe6a9d4a58f4ed9336e9907e18",
+      "new_task": false
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/RUN_BOUND.json",
+      "bytes": 5965,
+      "sha256": "0666641f57b33dedd3368e3a21510f6f37e9dacda47225517de533c753b61b45",
+      "git_blob": "7c3e585730a8bbeffd5f1e0ce4bb0b3873482b7b",
+      "new_task": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "delivery/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 11162,
+        "expected": 11162
+      }
+    },
+    {
+      "name": "delivery/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "7f85edd40746bab858391ea1d23310e6a1ba60ddb1e55dad27105e0240d73c8f",
+        "expected": "7f85edd40746bab858391ea1d23310e6a1ba60ddb1e55dad27105e0240d73c8f"
+      }
+    },
+    {
+      "name": "delivery/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "97f035d069b357ce2d106a8a46630d618df3d2e3",
+        "expected": "97f035d069b357ce2d106a8a46630d618df3d2e3"
+      }
+    },
+    {
+      "name": "artifact/BUDGET.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 6948,
+        "expected": 6948
+      }
+    },
+    {
+      "name": "artifact/BUDGET.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "948487940083f7145cebec064727977085f87de933fe276a55747250187ee1eb",
+        "expected": "948487940083f7145cebec064727977085f87de933fe276a55747250187ee1eb"
+      }
+    },
+    {
+      "name": "artifact/BUDGET.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "2353c825e9a1d7a4987fb639c2575a8f038f673a",
+        "expected": "2353c825e9a1d7a4987fb639c2575a8f038f673a"
+      }
+    },
+    {
+      "name": "artifact/BUDGET.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/COLAB_STATIC_COMPATIBILITY_ZH.md/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 2633,
+        "expected": 2633
+      }
+    },
+    {
+      "name": "artifact/COLAB_STATIC_COMPATIBILITY_ZH.md/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "565392f0efb8201b657f88b832420df2ee8711f27dd2534f86b4f7c79d53ab80",
+        "expected": "565392f0efb8201b657f88b832420df2ee8711f27dd2534f86b4f7c79d53ab80"
+      }
+    },
+    {
+      "name": "artifact/COLAB_STATIC_COMPATIBILITY_ZH.md/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "9d0eabbd987f6dd2004ae818e13b88cf57a07c42",
+        "expected": "9d0eabbd987f6dd2004ae818e13b88cf57a07c42"
+      }
+    },
+    {
+      "name": "artifact/COLAB_STATIC_COMPATIBILITY_ZH.md/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/MATERIALIZER_CONTRACT_ZH.md/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 941,
+        "expected": 941
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_CONTRACT_ZH.md/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "b3237c693bae8d77547d0a28759247107580d56232ad6a2ab27e22a4b0177c11",
+        "expected": "b3237c693bae8d77547d0a28759247107580d56232ad6a2ab27e22a4b0177c11"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_CONTRACT_ZH.md/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "9281d17b8ddc85d91e6b3db04af8c95c76cf8d62",
+        "expected": "9281d17b8ddc85d91e6b3db04af8c95c76cf8d62"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_CONTRACT_ZH.md/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/MATERIALIZER_CREATE.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 9150,
+        "expected": 9150
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_CREATE.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "4cefdf380da797974e0471e57465ef9686a7d89c6b75f81654f1010488241fff",
+        "expected": "4cefdf380da797974e0471e57465ef9686a7d89c6b75f81654f1010488241fff"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_CREATE.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "aab4ea32b66c5abb7c8395b99c208a7f31166d8c",
+        "expected": "aab4ea32b66c5abb7c8395b99c208a7f31166d8c"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_CREATE.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/MATERIALIZER_EXACT_DELTA.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 723,
+        "expected": 723
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_EXACT_DELTA.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "34ca0147641467b89b262b0ce14b5f73f1ab5cae1c174f61e84758f50bde5fa8",
+        "expected": "34ca0147641467b89b262b0ce14b5f73f1ab5cae1c174f61e84758f50bde5fa8"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_EXACT_DELTA.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "1eb2bf08db1cee661e6597f3a3d5b7e5f4e304d7",
+        "expected": "1eb2bf08db1cee661e6597f3a3d5b7e5f4e304d7"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_EXACT_DELTA.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/MATERIALIZER_INPUT.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 418489,
+        "expected": 418489
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_INPUT.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "8806b1900c026e3f4a51ed597cb2c28c9e84adad9b16fe2b2617efb0a8b9e8be",
+        "expected": "8806b1900c026e3f4a51ed597cb2c28c9e84adad9b16fe2b2617efb0a8b9e8be"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_INPUT.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "be0fc9475b79a16de5617a6cfe6aaa28e0378697",
+        "expected": "be0fc9475b79a16de5617a6cfe6aaa28e0378697"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_INPUT.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/MATERIALIZER_PROCESS.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 426406,
+        "expected": 426406
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_PROCESS.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "f53b34d48b1fb94e27e47ecd1c8c70e4ce04b6cced8d5df1339a25c0a96ae947",
+        "expected": "f53b34d48b1fb94e27e47ecd1c8c70e4ce04b6cced8d5df1339a25c0a96ae947"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_PROCESS.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "5a7b659ed998edf476bfccf3e844b85faa318f4b",
+        "expected": "5a7b659ed998edf476bfccf3e844b85faa318f4b"
+      }
+    },
+    {
+      "name": "artifact/MATERIALIZER_PROCESS.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/MKDIR_PROCESS.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 510,
+        "expected": 510
+      }
+    },
+    {
+      "name": "artifact/MKDIR_PROCESS.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "64d0fca4c2dbadc81754c8181b5e8415a85a50f3401db17499545a2f6dfb17c2",
+        "expected": "64d0fca4c2dbadc81754c8181b5e8415a85a50f3401db17499545a2f6dfb17c2"
+      }
+    },
+    {
+      "name": "artifact/MKDIR_PROCESS.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "2a741dbcb00c830b418690771b14f4797c81c8fe",
+        "expected": "2a741dbcb00c830b418690771b14f4797c81c8fe"
+      }
+    },
+    {
+      "name": "artifact/MKDIR_PROCESS.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/MODEL_EXACT_DELTA.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 27343,
+        "expected": 27343
+      }
+    },
+    {
+      "name": "artifact/MODEL_EXACT_DELTA.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "b3cf0b2bca2a2b4e3d2cd9df1cc406753d2206c2affabef8c56ba29f9cf8c565",
+        "expected": "b3cf0b2bca2a2b4e3d2cd9df1cc406753d2206c2affabef8c56ba29f9cf8c565"
+      }
+    },
+    {
+      "name": "artifact/MODEL_EXACT_DELTA.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "c749814d5ada2b952d4f18bf0e476122e87677ba",
+        "expected": "c749814d5ada2b952d4f18bf0e476122e87677ba"
+      }
+    },
+    {
+      "name": "artifact/MODEL_EXACT_DELTA.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/OUTPUT_CAPS.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 28644,
+        "expected": 28644
+      }
+    },
+    {
+      "name": "artifact/OUTPUT_CAPS.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "267732fc65eec628719cfc280db889627314b26687211ff7eb6b68067a9d9a7b",
+        "expected": "267732fc65eec628719cfc280db889627314b26687211ff7eb6b68067a9d9a7b"
+      }
+    },
+    {
+      "name": "artifact/OUTPUT_CAPS.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "9f2d4eb44c05905f97a94a03fb2070bc02840815",
+        "expected": "9f2d4eb44c05905f97a94a03fb2070bc02840815"
+      }
+    },
+    {
+      "name": "artifact/OUTPUT_CAPS.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/PARENT_EXACT_DELTA.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 19769,
+        "expected": 19769
+      }
+    },
+    {
+      "name": "artifact/PARENT_EXACT_DELTA.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "a09ad074d0bd1570dced5c496abf8f5a1a0c68b016ca231f1a68a44eaa022c71",
+        "expected": "a09ad074d0bd1570dced5c496abf8f5a1a0c68b016ca231f1a68a44eaa022c71"
+      }
+    },
+    {
+      "name": "artifact/PARENT_EXACT_DELTA.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "6ae87fad850fd33346fd4f08067a3ab1c179a3bb",
+        "expected": "6ae87fad850fd33346fd4f08067a3ab1c179a3bb"
+      }
+    },
+    {
+      "name": "artifact/PARENT_EXACT_DELTA.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/PROCESS.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 887,
+        "expected": 887
+      }
+    },
+    {
+      "name": "artifact/PROCESS.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "4d58ba389ffd13df611283f344882e304b3aa44352ea8f0a75b0f2809b45364e",
+        "expected": "4d58ba389ffd13df611283f344882e304b3aa44352ea8f0a75b0f2809b45364e"
+      }
+    },
+    {
+      "name": "artifact/PROCESS.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "8e05437d26aa0e04d2d3f53ae3b7f4d7ce6e2302",
+        "expected": "8e05437d26aa0e04d2d3f53ae3b7f4d7ce6e2302"
+      }
+    },
+    {
+      "name": "artifact/PROCESS.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/PROPOSAL_JSON_CAP_PROJECTION.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 38149,
+        "expected": 38149
+      }
+    },
+    {
+      "name": "artifact/PROPOSAL_JSON_CAP_PROJECTION.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "bb228f73da84bcda266c7aad509cf5a6938329a7f27f86fefe009037ef406169",
+        "expected": "bb228f73da84bcda266c7aad509cf5a6938329a7f27f86fefe009037ef406169"
+      }
+    },
+    {
+      "name": "artifact/PROPOSAL_JSON_CAP_PROJECTION.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "5f0ff5b3ad7db222821b2077344b2d4494e2ce8b",
+        "expected": "5f0ff5b3ad7db222821b2077344b2d4494e2ce8b"
+      }
+    },
+    {
+      "name": "artifact/PROPOSAL_JSON_CAP_PROJECTION.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/RUN_BOUND.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 5965,
+        "expected": 5965
+      }
+    },
+    {
+      "name": "artifact/RUN_BOUND.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "0666641f57b33dedd3368e3a21510f6f37e9dacda47225517de533c753b61b45",
+        "expected": "0666641f57b33dedd3368e3a21510f6f37e9dacda47225517de533c753b61b45"
+      }
+    },
+    {
+      "name": "artifact/RUN_BOUND.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "7c3e585730a8bbeffd5f1e0ce4bb0b3873482b7b",
+        "expected": "7c3e585730a8bbeffd5f1e0ce4bb0b3873482b7b"
+      }
+    },
+    {
+      "name": "artifact/RUN_BOUND.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/RUN_EXACT_DELTA.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 854,
+        "expected": 854
+      }
+    },
+    {
+      "name": "artifact/RUN_EXACT_DELTA.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "75b8571738472da90af3628e3142d88697124edb9a2063b657325938bb08150e",
+        "expected": "75b8571738472da90af3628e3142d88697124edb9a2063b657325938bb08150e"
+      }
+    },
+    {
+      "name": "artifact/RUN_EXACT_DELTA.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "cea098032635d4bc1bac2e114e91d8f628b69e2d",
+        "expected": "cea098032635d4bc1bac2e114e91d8f628b69e2d"
+      }
+    },
+    {
+      "name": "artifact/RUN_EXACT_DELTA.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/SOURCE_CLOSURE.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 3141,
+        "expected": 3141
+      }
+    },
+    {
+      "name": "artifact/SOURCE_CLOSURE.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "a0bcd67cdc8de1457890bc601e033f43076890141f2b7081ddb66b92a18060ab",
+        "expected": "a0bcd67cdc8de1457890bc601e033f43076890141f2b7081ddb66b92a18060ab"
+      }
+    },
+    {
+      "name": "artifact/SOURCE_CLOSURE.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "fe20c75cda381a37cf50a21a0e173c99191e64ff",
+        "expected": "fe20c75cda381a37cf50a21a0e173c99191e64ff"
+      }
+    },
+    {
+      "name": "artifact/SOURCE_CLOSURE.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/STAGING_FILES.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 5914,
+        "expected": 5914
+      }
+    },
+    {
+      "name": "artifact/STAGING_FILES.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "02bbc2725c2bed0cc99ac0a4072fe5a5487abc265945efa3e2d430e47beaeb07",
+        "expected": "02bbc2725c2bed0cc99ac0a4072fe5a5487abc265945efa3e2d430e47beaeb07"
+      }
+    },
+    {
+      "name": "artifact/STAGING_FILES.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "8945bf9bd8087b9a4c173d1287331ba9755bd527",
+        "expected": "8945bf9bd8087b9a4c173d1287331ba9755bd527"
+      }
+    },
+    {
+      "name": "artifact/STAGING_FILES.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/STATIC_DATA_CHECKS.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 55715,
+        "expected": 55715
+      }
+    },
+    {
+      "name": "artifact/STATIC_DATA_CHECKS.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "3136844e6c1b8928c066f360a1279637beed9fa97af4720d36d096ce2fc11f6f",
+        "expected": "3136844e6c1b8928c066f360a1279637beed9fa97af4720d36d096ce2fc11f6f"
+      }
+    },
+    {
+      "name": "artifact/STATIC_DATA_CHECKS.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "69697d6534dda51dc18d90bcedcb70c50546302d",
+        "expected": "69697d6534dda51dc18d90bcedcb70c50546302d"
+      }
+    },
+    {
+      "name": "artifact/STATIC_DATA_CHECKS.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/THREE_ROOT_INEQUALITY_CONTRACT_ZH.md/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 7913,
+        "expected": 7913
+      }
+    },
+    {
+      "name": "artifact/THREE_ROOT_INEQUALITY_CONTRACT_ZH.md/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "5611a39059330bf90dd72da35c4f92d5f3e604db7621400323b76679d9a203bc",
+        "expected": "5611a39059330bf90dd72da35c4f92d5f3e604db7621400323b76679d9a203bc"
+      }
+    },
+    {
+      "name": "artifact/THREE_ROOT_INEQUALITY_CONTRACT_ZH.md/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "bbbf41d8dbaf7f50758e173a89d620d9e2b9f695",
+        "expected": "bbbf41d8dbaf7f50758e173a89d620d9e2b9f695"
+      }
+    },
+    {
+      "name": "artifact/THREE_ROOT_INEQUALITY_CONTRACT_ZH.md/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/WORKER_EXACT_DELTA.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 6399,
+        "expected": 6399
+      }
+    },
+    {
+      "name": "artifact/WORKER_EXACT_DELTA.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "e891602da57395217b44855fc74fece26299980659ae07a307ba8a487704f157",
+        "expected": "e891602da57395217b44855fc74fece26299980659ae07a307ba8a487704f157"
+      }
+    },
+    {
+      "name": "artifact/WORKER_EXACT_DELTA.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "5e768f3948d9a871767e8ceaed8ff1b6433a713f",
+        "expected": "5e768f3948d9a871767e8ceaed8ff1b6433a713f"
+      }
+    },
+    {
+      "name": "artifact/WORKER_EXACT_DELTA.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/control/admit_training_inputs.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 25392,
+        "expected": 25392
+      }
+    },
+    {
+      "name": "artifact/control/admit_training_inputs.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d",
+        "expected": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d"
+      }
+    },
+    {
+      "name": "artifact/control/admit_training_inputs.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb",
+        "expected": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb"
+      }
+    },
+    {
+      "name": "artifact/control/admit_training_inputs.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/control/frozen_phase.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 5614,
+        "expected": 5614
+      }
+    },
+    {
+      "name": "artifact/control/frozen_phase.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+        "expected": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+      }
+    },
+    {
+      "name": "artifact/control/frozen_phase.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+        "expected": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+      }
+    },
+    {
+      "name": "artifact/control/frozen_phase.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/control/run_training_parent.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 31018,
+        "expected": 31018
+      }
+    },
+    {
+      "name": "artifact/control/run_training_parent.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896",
+        "expected": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896"
+      }
+    },
+    {
+      "name": "artifact/control/run_training_parent.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "59c5d8c12381cae74bdb23868ac022ea3174d96b",
+        "expected": "59c5d8c12381cae74bdb23868ac022ea3174d96b"
+      }
+    },
+    {
+      "name": "artifact/control/run_training_parent.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/materialize_eighteen_inputs.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 6726,
+        "expected": 6726
+      }
+    },
+    {
+      "name": "artifact/materialize_eighteen_inputs.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "00017d7dd7b120f16250f4203c70e6a15a0b5190b275bd87ed93aefb977fbc94",
+        "expected": "00017d7dd7b120f16250f4203c70e6a15a0b5190b275bd87ed93aefb977fbc94"
+      }
+    },
+    {
+      "name": "artifact/materialize_eighteen_inputs.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "c77d84d56bd8d8614f5d73bae23e18443b5c2228",
+        "expected": "c77d84d56bd8d8614f5d73bae23e18443b5c2228"
+      }
+    },
+    {
+      "name": "artifact/materialize_eighteen_inputs.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/sources/SOURCE_MANIFEST.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 1223,
+        "expected": 1223
+      }
+    },
+    {
+      "name": "artifact/sources/SOURCE_MANIFEST.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "710c7c40444861a9cb2e1c161cc87a9bd4fce0abc9c08187ef7e39a5eaf5c5e8",
+        "expected": "710c7c40444861a9cb2e1c161cc87a9bd4fce0abc9c08187ef7e39a5eaf5c5e8"
+      }
+    },
+    {
+      "name": "artifact/sources/SOURCE_MANIFEST.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "7ff600ef266f5ebd058b4a33c075d464d487d67e",
+        "expected": "7ff600ef266f5ebd058b4a33c075d464d487d67e"
+      }
+    },
+    {
+      "name": "artifact/sources/SOURCE_MANIFEST.json/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/sources/empirical_entropic_interval.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 8862,
+        "expected": 8862
+      }
+    },
+    {
+      "name": "artifact/sources/empirical_entropic_interval.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+        "expected": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"
+      }
+    },
+    {
+      "name": "artifact/sources/empirical_entropic_interval.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+        "expected": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+      }
+    },
+    {
+      "name": "artifact/sources/empirical_entropic_interval.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/sources/neural_media_codecs.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 11489,
+        "expected": 11489
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_codecs.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "expected": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_codecs.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+        "expected": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_codecs.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/sources/neural_media_model.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 25092,
+        "expected": 25092
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_model.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+        "expected": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_model.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7",
+        "expected": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_model.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/sources/neural_media_tree.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 18204,
+        "expected": 18204
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_tree.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+        "expected": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_tree.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "a7a224d1490d709f61f760cd1213bbcb05403793",
+        "expected": "a7a224d1490d709f61f760cd1213bbcb05403793"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_tree.py/LF",
+      "passed": true
+    },
+    {
+      "name": "artifact/sources/neural_media_worker.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 29541,
+        "expected": 29541
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_worker.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+        "expected": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_worker.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "c6eb7f94f5284e50afbe6b667897b784248da82c",
+        "expected": "c6eb7f94f5284e50afbe6b667897b784248da82c"
+      }
+    },
+    {
+      "name": "artifact/sources/neural_media_worker.py/LF",
+      "passed": true
+    },
+    {
+      "name": "WORKER/before/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 27500,
+        "expected": 27500
+      }
+    },
+    {
+      "name": "WORKER/before/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf",
+        "expected": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf"
+      }
+    },
+    {
+      "name": "WORKER/before/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "f68d986eab4690f0190275914694321b2f8c6361",
+        "expected": "f68d986eab4690f0190275914694321b2f8c6361"
+      }
+    },
+    {
+      "name": "WORKER/before/LF",
+      "passed": true
+    },
+    {
+      "name": "WORKER/after/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 29541,
+        "expected": 29541
+      }
+    },
+    {
+      "name": "WORKER/after/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+        "expected": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446"
+      }
+    },
+    {
+      "name": "WORKER/after/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "c6eb7f94f5284e50afbe6b667897b784248da82c",
+        "expected": "c6eb7f94f5284e50afbe6b667897b784248da82c"
+      }
+    },
+    {
+      "name": "WORKER/after/LF",
+      "passed": true
+    },
+    {
+      "name": "WORKER/forward-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-occurrences/2",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-occurrences/3",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-occurrences/4",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-occurrences/5",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-occurrences/6",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-occurrences/7",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/forward-exact",
+      "passed": true
+    },
+    {
+      "name": "WORKER/reverse-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-occurrences/2",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-occurrences/3",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-occurrences/4",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-occurrences/5",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-occurrences/6",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-occurrences/7",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "WORKER/reverse-exact",
+      "passed": true
+    },
+    {
+      "name": "PARENT/before/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 26209,
+        "expected": 26209
+      }
+    },
+    {
+      "name": "PARENT/before/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "9aac1495e2e6dd934e3d8d357bf9477a766cdc54a879fe5a09e3e0b952e2a18c",
+        "expected": "9aac1495e2e6dd934e3d8d357bf9477a766cdc54a879fe5a09e3e0b952e2a18c"
+      }
+    },
+    {
+      "name": "PARENT/before/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "6cd6bc9f7e6f4a642e574d546a038e7166fd5f8e",
+        "expected": "6cd6bc9f7e6f4a642e574d546a038e7166fd5f8e"
+      }
+    },
+    {
+      "name": "PARENT/before/LF",
+      "passed": true
+    },
+    {
+      "name": "PARENT/after/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 31018,
+        "expected": 31018
+      }
+    },
+    {
+      "name": "PARENT/after/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896",
+        "expected": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896"
+      }
+    },
+    {
+      "name": "PARENT/after/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "59c5d8c12381cae74bdb23868ac022ea3174d96b",
+        "expected": "59c5d8c12381cae74bdb23868ac022ea3174d96b"
+      }
+    },
+    {
+      "name": "PARENT/after/LF",
+      "passed": true
+    },
+    {
+      "name": "PARENT/forward-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/2",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/3",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/4",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/5",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/6",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/7",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/8",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-occurrences/9",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/forward-exact",
+      "passed": true
+    },
+    {
+      "name": "PARENT/reverse-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/2",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/3",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/4",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/5",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/6",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/7",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/8",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-occurrences/9",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "PARENT/reverse-exact",
+      "passed": true
+    },
+    {
+      "name": "MODEL/before/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 20923,
+        "expected": 20923
+      }
+    },
+    {
+      "name": "MODEL/before/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "450af08b37d17e549eb8bdf9c40dda55bf58ad1727e1f519eb873aa461823147",
+        "expected": "450af08b37d17e549eb8bdf9c40dda55bf58ad1727e1f519eb873aa461823147"
+      }
+    },
+    {
+      "name": "MODEL/before/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+        "expected": "d04a0e3519fa555361b0de2bdd6708120834cbaa"
+      }
+    },
+    {
+      "name": "MODEL/before/LF",
+      "passed": true
+    },
+    {
+      "name": "MODEL/after/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 25092,
+        "expected": 25092
+      }
+    },
+    {
+      "name": "MODEL/after/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+        "expected": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288"
+      }
+    },
+    {
+      "name": "MODEL/after/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7",
+        "expected": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+      }
+    },
+    {
+      "name": "MODEL/after/LF",
+      "passed": true
+    },
+    {
+      "name": "MODEL/forward-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "MODEL/forward-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "MODEL/forward-occurrences/2",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "MODEL/forward-exact",
+      "passed": true
+    },
+    {
+      "name": "MODEL/reverse-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "MODEL/reverse-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "MODEL/reverse-occurrences/2",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "MODEL/reverse-exact",
+      "passed": true
+    },
+    {
+      "name": "MATERIALIZER/before/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 6626,
+        "expected": 6626
+      }
+    },
+    {
+      "name": "MATERIALIZER/before/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "24ed6bd01085cd19e39e751fca5344dfe3ddfa703622314d24dd19d2c626f1c9",
+        "expected": "24ed6bd01085cd19e39e751fca5344dfe3ddfa703622314d24dd19d2c626f1c9"
+      }
+    },
+    {
+      "name": "MATERIALIZER/before/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "299a4c4cafb47b59b37749e4fe308d88e32e00cf",
+        "expected": "299a4c4cafb47b59b37749e4fe308d88e32e00cf"
+      }
+    },
+    {
+      "name": "MATERIALIZER/before/LF",
+      "passed": true
+    },
+    {
+      "name": "MATERIALIZER/after/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 6726,
+        "expected": 6726
+      }
+    },
+    {
+      "name": "MATERIALIZER/after/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "00017d7dd7b120f16250f4203c70e6a15a0b5190b275bd87ed93aefb977fbc94",
+        "expected": "00017d7dd7b120f16250f4203c70e6a15a0b5190b275bd87ed93aefb977fbc94"
+      }
+    },
+    {
+      "name": "MATERIALIZER/after/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "c77d84d56bd8d8614f5d73bae23e18443b5c2228",
+        "expected": "c77d84d56bd8d8614f5d73bae23e18443b5c2228"
+      }
+    },
+    {
+      "name": "MATERIALIZER/after/LF",
+      "passed": true
+    },
+    {
+      "name": "MATERIALIZER/forward-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 10,
+        "actual": 10
+      }
+    },
+    {
+      "name": "MATERIALIZER/forward-exact",
+      "passed": true
+    },
+    {
+      "name": "MATERIALIZER/reverse-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 10,
+        "actual": 10
+      }
+    },
+    {
+      "name": "MATERIALIZER/reverse-exact",
+      "passed": true
+    },
+    {
+      "name": "RUN/before/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 5945,
+        "expected": 5945
+      }
+    },
+    {
+      "name": "RUN/before/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "c53205acf9fdc512ae218cd31fba01b0adb734ff52556569a489515ace71fbc6",
+        "expected": "c53205acf9fdc512ae218cd31fba01b0adb734ff52556569a489515ace71fbc6"
+      }
+    },
+    {
+      "name": "RUN/before/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "d9826b2aace49a7eb6e48611dcf28ad9b3a30d91",
+        "expected": "d9826b2aace49a7eb6e48611dcf28ad9b3a30d91"
+      }
+    },
+    {
+      "name": "RUN/before/LF",
+      "passed": true
+    },
+    {
+      "name": "RUN/after/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 5965,
+        "expected": 5965
+      }
+    },
+    {
+      "name": "RUN/after/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "0666641f57b33dedd3368e3a21510f6f37e9dacda47225517de533c753b61b45",
+        "expected": "0666641f57b33dedd3368e3a21510f6f37e9dacda47225517de533c753b61b45"
+      }
+    },
+    {
+      "name": "RUN/after/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "7c3e585730a8bbeffd5f1e0ce4bb0b3873482b7b",
+        "expected": "7c3e585730a8bbeffd5f1e0ce4bb0b3873482b7b"
+      }
+    },
+    {
+      "name": "RUN/after/LF",
+      "passed": true
+    },
+    {
+      "name": "RUN/forward-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "RUN/forward-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "RUN/forward-exact",
+      "passed": true
+    },
+    {
+      "name": "RUN/reverse-occurrences/0",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "RUN/reverse-occurrences/1",
+      "passed": true,
+      "detail": {
+        "expected": 1,
+        "actual": 1
+      }
+    },
+    {
+      "name": "RUN/reverse-exact",
+      "passed": true
+    },
+    {
+      "name": "closure/nine",
+      "passed": true
+    },
+    {
+      "name": "closure/total",
+      "passed": true
+    },
+    {
+      "name": "closure/control/run_training_parent.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 31018,
+        "expected": 31018
+      }
+    },
+    {
+      "name": "closure/control/run_training_parent.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896",
+        "expected": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896"
+      }
+    },
+    {
+      "name": "closure/control/run_training_parent.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "59c5d8c12381cae74bdb23868ac022ea3174d96b",
+        "expected": "59c5d8c12381cae74bdb23868ac022ea3174d96b"
+      }
+    },
+    {
+      "name": "closure/control/run_training_parent.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/control/admit_training_inputs.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 25392,
+        "expected": 25392
+      }
+    },
+    {
+      "name": "closure/control/admit_training_inputs.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d",
+        "expected": "8601146ee176d9e10f1d0ea5ab32ba539a1c34241ca2c68382a66b37efa73b1d"
+      }
+    },
+    {
+      "name": "closure/control/admit_training_inputs.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb",
+        "expected": "51318c39e852753ffb2c5ed098b25cd6d85b5bfb"
+      }
+    },
+    {
+      "name": "closure/control/admit_training_inputs.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/control/frozen_phase.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 5614,
+        "expected": 5614
+      }
+    },
+    {
+      "name": "closure/control/frozen_phase.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+        "expected": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+      }
+    },
+    {
+      "name": "closure/control/frozen_phase.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+        "expected": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+      }
+    },
+    {
+      "name": "closure/control/frozen_phase.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/sources/neural_media_codecs.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 11489,
+        "expected": 11489
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_codecs.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "expected": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_codecs.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+        "expected": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_codecs.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/sources/neural_media_model.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 25092,
+        "expected": 25092
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_model.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+        "expected": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_model.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7",
+        "expected": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_model.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/sources/neural_media_tree.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 18204,
+        "expected": 18204
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_tree.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+        "expected": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_tree.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "a7a224d1490d709f61f760cd1213bbcb05403793",
+        "expected": "a7a224d1490d709f61f760cd1213bbcb05403793"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_tree.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/sources/neural_media_worker.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 29541,
+        "expected": 29541
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_worker.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+        "expected": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_worker.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "c6eb7f94f5284e50afbe6b667897b784248da82c",
+        "expected": "c6eb7f94f5284e50afbe6b667897b784248da82c"
+      }
+    },
+    {
+      "name": "closure/sources/neural_media_worker.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/sources/empirical_entropic_interval.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 8862,
+        "expected": 8862
+      }
+    },
+    {
+      "name": "closure/sources/empirical_entropic_interval.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+        "expected": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"
+      }
+    },
+    {
+      "name": "closure/sources/empirical_entropic_interval.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+        "expected": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+      }
+    },
+    {
+      "name": "closure/sources/empirical_entropic_interval.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/sources/SOURCE_MANIFEST.json/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 1223,
+        "expected": 1223
+      }
+    },
+    {
+      "name": "closure/sources/SOURCE_MANIFEST.json/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "710c7c40444861a9cb2e1c161cc87a9bd4fce0abc9c08187ef7e39a5eaf5c5e8",
+        "expected": "710c7c40444861a9cb2e1c161cc87a9bd4fce0abc9c08187ef7e39a5eaf5c5e8"
+      }
+    },
+    {
+      "name": "closure/sources/SOURCE_MANIFEST.json/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "7ff600ef266f5ebd058b4a33c075d464d487d67e",
+        "expected": "7ff600ef266f5ebd058b4a33c075d464d487d67e"
+      }
+    },
+    {
+      "name": "closure/sources/SOURCE_MANIFEST.json/LF",
+      "passed": true
+    },
+    {
+      "name": "science/exact-five",
+      "passed": true
+    },
+    {
+      "name": "science/neural_media_codecs.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 11489,
+        "expected": 11489
+      }
+    },
+    {
+      "name": "science/neural_media_codecs.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "expected": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36"
+      }
+    },
+    {
+      "name": "science/neural_media_codecs.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "1e6ede5207f0a41ab642e5d551460e025e1b5f97",
+        "expected": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      }
+    },
+    {
+      "name": "science/neural_media_codecs.py/LF",
+      "passed": true
+    },
+    {
+      "name": "science/neural_media_model.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 25092,
+        "expected": 25092
+      }
+    },
+    {
+      "name": "science/neural_media_model.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+        "expected": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288"
+      }
+    },
+    {
+      "name": "science/neural_media_model.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7",
+        "expected": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+      }
+    },
+    {
+      "name": "science/neural_media_model.py/LF",
+      "passed": true
+    },
+    {
+      "name": "science/neural_media_tree.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 18204,
+        "expected": 18204
+      }
+    },
+    {
+      "name": "science/neural_media_tree.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+        "expected": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9"
+      }
+    },
+    {
+      "name": "science/neural_media_tree.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "a7a224d1490d709f61f760cd1213bbcb05403793",
+        "expected": "a7a224d1490d709f61f760cd1213bbcb05403793"
+      }
+    },
+    {
+      "name": "science/neural_media_tree.py/LF",
+      "passed": true
+    },
+    {
+      "name": "science/neural_media_worker.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 29541,
+        "expected": 29541
+      }
+    },
+    {
+      "name": "science/neural_media_worker.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+        "expected": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446"
+      }
+    },
+    {
+      "name": "science/neural_media_worker.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "c6eb7f94f5284e50afbe6b667897b784248da82c",
+        "expected": "c6eb7f94f5284e50afbe6b667897b784248da82c"
+      }
+    },
+    {
+      "name": "science/neural_media_worker.py/LF",
+      "passed": true
+    },
+    {
+      "name": "science/empirical_entropic_interval.py/bytes",
+      "passed": true,
+      "detail": {
+        "actual": 8862,
+        "expected": 8862
+      }
+    },
+    {
+      "name": "science/empirical_entropic_interval.py/sha256",
+      "passed": true,
+      "detail": {
+        "actual": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+        "expected": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a"
+      }
+    },
+    {
+      "name": "science/empirical_entropic_interval.py/git_blob",
+      "passed": true,
+      "detail": {
+        "actual": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+        "expected": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+      }
+    },
+    {
+      "name": "science/empirical_entropic_interval.py/LF",
+      "passed": true
+    },
+    {
+      "name": "closure/only-four-identities-change",
+      "passed": true,
+      "detail": [
+        "control/run_training_parent.py",
+        "sources/SOURCE_MANIFEST.json",
+        "sources/neural_media_model.py",
+        "sources/neural_media_worker.py"
+      ]
+    },
+    {
+      "name": "limits/unchanged-old-budget",
+      "passed": true
+    },
+    {
+      "name": "limits/run-budget-same",
+      "passed": true
+    },
+    {
+      "name": "process/timeout_seconds",
+      "passed": true
+    },
+    {
+      "name": "process/memory_max_bytes",
+      "passed": true
+    },
+    {
+      "name": "process/cpu_quota_percent",
+      "passed": true
+    },
+    {
+      "name": "process/nice",
+      "passed": true
+    },
+    {
+      "name": "process/exact-host-python",
+      "passed": true
+    },
+    {
+      "name": "process/task-cwd",
+      "passed": true
+    },
+    {
+      "name": "process/argv",
+      "passed": true
+    },
+    {
+      "name": "parent/fixed-ADMISSION",
+      "passed": true
+    },
+    {
+      "name": "parent/fixed-PHASE",
+      "passed": true
+    },
+    {
+      "name": "parent/fixed-MANIFEST",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/need",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/sha",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/canonical",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/no_duplicates",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/parse",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/read_relative",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/load_sources",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/load_bank",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/unchanged",
+      "passed": true
+    },
+    {
+      "name": "worker/unchanged-top-function/record_cost",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/need",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/ident",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/read",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/encoded",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/put",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/alarm",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/resource_state",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/load_module",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/output_schedule",
+      "passed": true
+    },
+    {
+      "name": "parent/unchanged-top-function/inventory_output",
+      "passed": true
+    },
+    {
+      "name": "outputs/exact-path-set",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/initialization.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/initial.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/initial.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/verification.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/ARTIFACT_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_gated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_gated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/joint_ungated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/joint_ungated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/static_gated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/static_gated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_01.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_01.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_02.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_02.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_03.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_03.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/proposal.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/decision.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_04.f32le",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/checkpoints/factorized_gated_proposal_04.layout.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/train_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_initial/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/eval_final/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_01/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_02/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_03/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_00.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_01.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_02.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_03.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_04.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_05.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_06.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/tree_07.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/interval_input.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/round_04/actual/interval.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/fixed_generator_oracle.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives.json",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_00/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_00/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_00/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_00/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_01/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_01/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_01/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_01/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_02/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_02/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_02/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_02/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_03/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_03/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_03/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_03/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_04/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_04/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_04/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_04/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_05/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_05/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_05/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_05/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_06/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_06/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_06/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_06/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_07/text.txt",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_07/image.png",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_07/audio.wav",
+      "passed": true
+    },
+    {
+      "name": "outputs/cap/factorized_gated/representatives/packet_07/video.avi",
+      "passed": true
+    },
+    {
+      "name": "outputs/count-485",
+      "passed": true
+    },
+    {
+      "name": "outputs/caps-total",
+      "passed": true
+    },
+    {
+      "name": "outputs/whole-with-reserve",
+      "passed": true
+    },
+    {
+      "name": "outputs/complete490",
+      "passed": true
+    },
+    {
+      "name": "outputs/all-cap-data-unchanged",
+      "passed": true
+    },
+    {
+      "name": "materializer/source-allowlist-present",
+      "passed": true
+    },
+    {
+      "name": "materializer/exact18-unique",
+      "passed": true
+    },
+    {
+      "name": "materializer/path-set",
+      "passed": true
+    },
+    {
+      "name": "payload/control/run_training_parent.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/control/run_training_parent.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/control/run_training_parent.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/control/run_training_parent.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/control/run_training_parent.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/control/run_training_parent.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/control/admit_training_inputs.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/control/admit_training_inputs.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/control/admit_training_inputs.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/control/admit_training_inputs.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/control/admit_training_inputs.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/control/admit_training_inputs.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/control/frozen_phase.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/control/frozen_phase.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/control/frozen_phase.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/control/frozen_phase.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/control/frozen_phase.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/control/frozen_phase.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/sources/neural_media_codecs.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_codecs.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_codecs.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_codecs.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_codecs.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_codecs.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/sources/neural_media_model.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_model.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_model.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_model.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_model.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_model.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/sources/neural_media_tree.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_tree.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_tree.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_tree.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_tree.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_tree.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/sources/neural_media_worker.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_worker.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_worker.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_worker.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_worker.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/neural_media_worker.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/sources/empirical_entropic_interval.py/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/empirical_entropic_interval.py/length",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/empirical_entropic_interval.py/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/empirical_entropic_interval.py/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/empirical_entropic_interval.py/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/empirical_entropic_interval.py/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload/sources/SOURCE_MANIFEST.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/SOURCE_MANIFEST.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/SOURCE_MANIFEST.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/SOURCE_MANIFEST.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/SOURCE_MANIFEST.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/sources/SOURCE_MANIFEST.json/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json/old-external-verbatim",
+      "passed": true
+    },
+    {
+      "name": "payload//home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json/RUN-role",
+      "passed": true
+    },
+    {
+      "name": "payload/RUN_BOUND.json/base64-roundtrip",
+      "passed": true
+    },
+    {
+      "name": "payload/RUN_BOUND.json/length",
+      "passed": true
+    },
+    {
+      "name": "payload/RUN_BOUND.json/sha256",
+      "passed": true
+    },
+    {
+      "name": "payload/RUN_BOUND.json/cap",
+      "passed": true
+    },
+    {
+      "name": "payload/RUN_BOUND.json/staging-identity",
+      "passed": true
+    },
+    {
+      "name": "payload/RUN_BOUND.json/exact-source-bytes",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "materializer/total310163",
+      "passed": true
+    },
+    {
+      "name": "materializer/new10",
+      "passed": true
+    },
+    {
+      "name": "materializer/external8",
+      "passed": true
+    },
+    {
+      "name": "materializer/stdin-exact",
+      "passed": true
+    },
+    {
+      "name": "materializer/stdin-bound",
+      "passed": true
+    },
+    {
+      "name": "materializer/argv-fixed",
+      "passed": true
+    },
+    {
+      "name": "materializer/request-limits",
+      "passed": true
+    },
+    {
+      "name": "materializer/CREATE-four-fields",
+      "passed": true
+    },
+    {
+      "name": "materializer/CREATE-exact-source",
+      "passed": true,
+      "comparison": "equal length and each byte; typed-array normalized"
+    },
+    {
+      "name": "materializer/CREATE-no-overwrite",
+      "passed": true
+    },
+    {
+      "name": "materializer/ninth-origin-not-created",
+      "passed": true
+    },
+    {
+      "name": "output-caps/actual-old-identity/bytes",
+      "passed": true
+    },
+    {
+      "name": "output-caps/actual-old-identity/sha256",
+      "passed": true
+    },
+    {
+      "name": "output-caps/actual-old-identity/git_blob",
+      "passed": true
+    },
+    {
+      "name": "work/target-plus-EOS",
+      "passed": true
+    },
+    {
+      "name": "work/view-groups",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/0",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/1",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/2",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/3",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/4",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/5",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/6",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/7",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/8",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/9",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/10",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/11",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/12",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/13",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/14",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/15",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/16",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/17",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/18",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/19",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/20",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/21",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/22",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/23",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/24",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/25",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/26",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/27",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/28",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/29",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/30",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/31",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/32",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/33",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/34",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/35",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/36",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/37",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/38",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/39",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/40",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/41",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/42",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/43",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/44",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/45",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/46",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/47",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/48",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/49",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/50",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/51",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/52",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/53",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/54",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/55",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/56",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/57",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/58",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/59",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/60",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/61",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/62",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/63",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/64",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/65",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/66",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/67",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/68",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/69",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/70",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/71",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/72",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/73",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/74",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/75",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/76",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/77",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/78",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/79",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/80",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/81",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/82",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/83",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/84",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/85",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/86",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/87",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/88",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/89",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/90",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/91",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/92",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/93",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/94",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/95",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/96",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/97",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/98",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/99",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/100",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/101",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/102",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/103",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/104",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/105",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/106",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/107",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/108",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/109",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/110",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/111",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/112",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/113",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/114",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/115",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/116",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/117",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/118",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/119",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/120",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/121",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/122",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/123",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/124",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/125",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/126",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/127",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/128",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/129",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/130",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/131",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/132",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/133",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/134",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/135",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/136",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/137",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/138",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/139",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/140",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/141",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/142",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/143",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/144",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/145",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/146",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/147",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/148",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/149",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/150",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/151",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/152",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/153",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/154",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/155",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/156",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/157",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/158",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/159",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/160",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/161",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/162",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/163",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/164",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/165",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/166",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/167",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/168",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/169",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/170",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/171",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/172",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/173",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/174",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/175",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/176",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/177",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/178",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/179",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/180",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/181",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/182",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/183",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/184",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/185",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/186",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/187",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/188",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/189",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/190",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/191",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/192",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/193",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/194",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/195",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/196",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/197",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/198",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/199",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/200",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/201",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/202",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/203",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/204",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/205",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/206",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/207",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/208",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/209",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/210",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/211",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/212",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/213",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/214",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/215",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/216",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/217",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/218",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/219",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/220",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/221",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/222",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/223",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/224",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/225",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/226",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/227",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/228",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/229",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/230",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/231",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/232",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/233",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/234",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/235",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/236",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/237",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/238",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/239",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/240",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/241",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/242",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/243",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/244",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/245",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/246",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/247",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/248",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/249",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/250",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/251",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/252",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/253",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/254",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/255",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/256",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/257",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/258",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/259",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/260",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/261",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/262",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/263",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/264",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/265",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/266",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/267",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/268",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/269",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/270",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/271",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/272",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/273",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/274",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/275",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/276",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/277",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/278",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/279",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/280",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/281",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/282",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/283",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/284",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/285",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/286",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/287",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/288",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/289",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/290",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/291",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/292",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/293",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/294",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/295",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/296",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/297",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/298",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/299",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/300",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/301",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/302",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/303",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/304",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/305",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/306",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/307",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/308",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/309",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/310",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/311",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/312",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/313",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/314",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/315",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/316",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/317",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/318",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/319",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/320",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/321",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/322",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/323",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/324",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/325",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/326",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/327",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/328",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/329",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/330",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/331",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/332",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/333",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/334",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/335",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/336",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/337",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/338",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/339",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/340",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/341",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/342",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/343",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/344",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/345",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/346",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/347",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/348",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/349",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/350",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/351",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/352",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/353",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/354",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/355",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/356",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/357",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/358",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/359",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/360",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/361",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/362",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/363",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/364",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/365",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/366",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/367",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/368",
+      "passed": true
+    },
+    {
+      "name": "work/ordered-prefix-scan-formula/369",
+      "passed": true
+    },
+    {
+      "name": "work/all-sweeps-groups",
+      "passed": true
+    },
+    {
+      "name": "work/all-sweeps-scans",
+      "passed": true
+    },
+    {
+      "name": "work/all-box-calls",
+      "passed": true
+    },
+    {
+      "name": "work/model-parameters",
+      "passed": true
+    },
+    {
+      "name": "work/full-checkpoints",
+      "passed": true
+    },
+    {
+      "name": "work/probe-min-max",
+      "passed": true
+    },
+    {
+      "name": "work/initial-min-max",
+      "passed": true
+    },
+    {
+      "name": "work/exact-edit-words",
+      "passed": true
+    },
+    {
+      "name": "work/generation-matrix",
+      "passed": true
+    },
+    {
+      "name": "work/probe-F32",
+      "passed": true
+    },
+    {
+      "name": "work/extra-probe-comparators",
+      "passed": true
+    },
+    {
+      "name": "work/solver-window-nested",
+      "passed": true
+    },
+    {
+      "name": "budget/unchanged-field/fixed_tree_work",
+      "passed": true
+    },
+    {
+      "name": "budget/unchanged-field/retained_completion_work",
+      "passed": true
+    },
+    {
+      "name": "budget/unchanged-field/outputs",
+      "passed": true
+    },
+    {
+      "name": "budget/unchanged-field/limits",
+      "passed": true
+    },
+    {
+      "name": "budget/unchanged-field/outer_request",
+      "passed": true
+    },
+    {
+      "name": "proposal/ASCII",
+      "passed": true
+    },
+    {
+      "name": "proposal/exact-union-size",
+      "passed": true
+    },
+    {
+      "name": "proposal/all-original-gradient-blocks",
+      "passed": true
+    },
+    {
+      "name": "proposal/two-checkpoint-pins",
+      "passed": true
+    },
+    {
+      "name": "proposal/24+24-probes",
+      "passed": true
+    },
+    {
+      "name": "proposal/root-view-slot-counts",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/0",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/1",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/2",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/3",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/4",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/5",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/6",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/7",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/8",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/9",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/10",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/11",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/12",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/13",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/14",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/15",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/16",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/17",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/18",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/19",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/20",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/21",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/22",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/23",
+      "passed": true
+    },
+    {
+      "name": "proposal/slot-numeric-width/24",
+      "passed": true
+    },
+    {
+      "name": "proposal/radius-fixed-int",
+      "passed": true
+    },
+    {
+      "name": "proposal/squared-int-length",
+      "passed": true,
+      "detail": {
+        "max_bound_digits": 97,
+        "reserved_digits": 100
+      }
+    },
+    {
+      "name": "proposal/signed-margin-int-length",
+      "passed": true,
+      "detail": {
+        "max_signed_digits": 85,
+        "reserved_digits": 90
+      }
+    },
+    {
+      "name": "proposal/widest-rejection",
+      "passed": true
+    },
+    {
+      "name": "proposal/widest-solver-stop",
+      "passed": true
+    },
+    {
+      "name": "proposal/conservative-optional-union",
+      "passed": true
+    },
+    {
+      "name": "resources/no-claim-actual",
+      "passed": true
+    },
+    {
+      "name": "resources/source-raw-separate",
+      "passed": true
+    },
+    {
+      "name": "resources/process-bound",
+      "passed": true
+    },
+    {
+      "name": "resources/outputs-not-RSS",
+      "passed": true
+    }
+  ]
+}
