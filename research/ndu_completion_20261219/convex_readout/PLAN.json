@@ -1,0 +1,70 @@
+{
+  "bank_manifest_sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+  "baselines": [
+    "original_input_bytes",
+    "within_split_wrong_input_cycle",
+    "constant_p_gray127_silence"
+  ],
+  "evaluation_boundary": "All readouts/checkpoints/reload checks/payloads fixed before this run opens eval target bytes. Existing historical knowledge is not hidden.",
+  "evaluation_indices": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "feature_details": "Raw: concatenate four unit768 vectors /2. Centered: train-only mean and train RMS centered norm. Append regularized bias and /sqrt2. Constant: scalar1.",
+  "features": [
+    "constant",
+    "raw",
+    "centered"
+  ],
+  "followup": "Any post-outcome algorithm revision needs a new frozen protocol and separate directory; retain original outcomes.",
+  "forms": [
+    "direct",
+    "residual"
+  ],
+  "gap_tolerance": 1e-07,
+  "global_loss": "L_i=sum(ell_im)/8+max(ell_im)/2; logmeanexp(rho*L)/rho plus ridge. MSE comparator is mean modality loss plus same ridge.",
+  "input_skip": "Residual arms add actual damaged input arrays. Constant-feature residual still conditions through input skip. Direct arms have zero skip.",
+  "lambda": 0.1,
+  "max_iterations": 2048,
+  "measurement": [
+    "four exact byte/MSE qualities",
+    "joint utility and strict reward CE",
+    "one-emission logical fee",
+    "fractional8-target retrieval",
+    "exact text and payload diversity",
+    "all fit gaps",
+    "wall CPU RSS matrix solves"
+  ],
+  "numeric_loss": "Normalized squared error /(4*output dimension), audio PCM/32768, pixels byte/127.5-1. Ridge uses identical block normalization.",
+  "objectives": [
+    "mse",
+    "ndu"
+  ],
+  "proof_scope": "Only fixed-feature quadratic surrogate. No discrete text/semantic/dynamic-control or feature-training optimum claimed.",
+  "rho": 1.0,
+  "runtime": "Existing HeptaRuntime CPU, NumPy only, one BLAS thread. Cloud readiness original job unresolved; no duplicate launch or new model download.",
+  "schema": "ndu-convex-readout-plan-v1",
+  "scope": "Post hoc repair study on the already inspected EPIC bank; no fresh population or foundation-model claim.",
+  "selection": "All12 arms and3 controls retained; no eval selection or threshold tuning. Iteration limits and failures reported.",
+  "serialization": "Float64 score converted to Float32 after fitting; unchanged codec UTF8 argmax or clipping/quantization. No training softmax/tanh/clip.",
+  "solver": "Float64 weighted ridge through n-by-n systems; projected dual ascent and line search. Residual-corrected floating primal/dual gap; not an outward interval.",
+  "source_base": "754c3edfcd626c310a6b69884bc0892cf32ac039",
+  "text_loss": "Unconstrained one-hot squared score error through EOS /[2*(reference byte length+1)]. No post-EOS terms. Quadratic classification surrogate, not probability Brier. Ridge scale128 for each position.",
+  "theta_component_floor": "1e-12/(4*n_train)",
+  "training_indices": [
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15
+  ]
+}
