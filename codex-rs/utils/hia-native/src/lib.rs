@@ -52,6 +52,7 @@ impl Error for NativeAbiError {}
 
 #[cfg(any(
     feature = "artifact-lifecycle",
+    feature = "ledger-validation",
     feature = "wire-negotiation",
     feature = "wire-frame",
     feature = "types-fixed",
@@ -218,3 +219,8 @@ pub use memory_cell_q12::memory_cell_q12;
 mod artifact_lifecycle;
 #[cfg(feature = "artifact-lifecycle")]
 pub use artifact_lifecycle::artifact_lifecycle;
+
+#[cfg(feature = "ledger-validation")]
+mod ledger_validation;
+#[cfg(feature = "ledger-validation")]
+pub use ledger_validation::ledger_validation;

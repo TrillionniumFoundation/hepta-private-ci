@@ -31,6 +31,13 @@ mod shadow;
 mod signed_evidence;
 mod trust_distribution;
 mod witness;
+#[cfg(feature = "hia-native")]
+mod validation_native;
+#[cfg(all(test, feature = "hia-native"))]
+mod validation_native_test_support;
+#[cfg(all(test, feature = "hia-native"))]
+#[path = "validation_native_recovery_tests.rs"]
+mod validation_native_recovery_tests;
 
 #[cfg(feature = "qualification-ack-only-recovery")]
 pub use ack_only_nonce::AckOnlyGrantNonceJournalV1;

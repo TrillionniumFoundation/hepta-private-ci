@@ -159,14 +159,14 @@ pub(crate) fn replay(
         let event = decode_event(&frame[48..48 + size as usize])?;
         let prepared = core
             .prepare(event)
-            .map_err(|_| DurableLedgerError::Corrupt)?;
+            .map_err(DurableLedgerError::replayed_semantic)?;
         if prepared.disposition != AppendDisposition::Appended
             || encode_frame(&prepared.record)? != frame
         {
             return Err(DurableLedgerError::Corrupt);
         }
         core.apply(prepared)
-            .map_err(|_| DurableLedgerError::Corrupt)?;
+            .map_err(DurableLedgerError::replayed_semantic)?;
         cursor += total as u64;
     }
     Ok(Parsed {
