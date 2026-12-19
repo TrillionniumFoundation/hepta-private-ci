@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.hcsn.renewal-cusp.frozen-ready.v1",
+  "utc": "2026-12-18T09:19:53.005282+00:00",
+  "formal_run_executed": false,
+  "development_status": {
+    "passed": 6,
+    "total": 7,
+    "failed_hypothesis": "N64 no-reset hump correction halves absolute CDF error",
+    "failed_case_preserved": true,
+    "tolerance_changed": false,
+    "receipt": "unit_tests_dev_v1.json",
+    "refinement": "development_refinement_v1/summary.json"
+  },
+  "after_interruption": "recovery_check.json confirms original files and four diagnostic grids; no development rerun",
+  "format_ast_preservation": "format_source_identity.json",
+  "files": {
+    "README.md": {
+      "bytes": 3377,
+      "sha256": "9ffb4b6666fd9bc17ba7fb17962c712ba407dcac3e7fa08787cc734dec417bdf"
+    },
+    "THEORY_ZH.md": {
+      "bytes": 5614,
+      "sha256": "806058a2290d3f92c4518919a1a92479623b5c70d0f0981596ace8b33b78f96e"
+    },
+    "cusp.py": {
+      "bytes": 7105,
+      "sha256": "4b6977d7871fe971131c3e5e8497e6c195f4d797f2c1e19b0b0409385beb2c15"
+    },
+    "development_refinement_v1/grid_128_256.json": {
+      "bytes": 770,
+      "sha256": "d22e93350727f2e12371ec5cdbb278ecc0185ec6db24a911f557efaffc1cf017"
+    },
+    "development_refinement_v1/grid_256_256.json": {
+      "bytes": 771,
+      "sha256": "a4b293744b0d3fe14e1b7954cc10a8a1c38e856ea80d6ba15a5bc78edebf5c9a"
+    },
+    "development_refinement_v1/grid_256_384.json": {
+      "bytes": 765,
+      "sha256": "d202a2e679f83c2cb76301821413330f8ec17f9580152fc028088a63a75b71df"
+    },
+    "development_refinement_v1/grid_64_256.json": {
+      "bytes": 767,
+      "sha256": "d7c48aaa011884cd79a5a2a4c7d36db73e20facd1f050f442de23610e26bd473"
+    },
+    "development_refinement_v1/summary.json": {
+      "bytes": 3957,
+      "sha256": "f4c4cccb798f36e9280ea0f45c95325bfc694388343d2d2dfcbe911f9f854efe"
+    },
+    "format_source_identity.json": {
+      "bytes": 1358,
+      "sha256": "da2029e51027f97db1b87c980a83d58af357a5fddd45a74f8d16cbc75cc0094a"
+    },
+    "protocol.json": {
+      "bytes": 3261,
+      "sha256": "d6b85d220a090f373106c4244074bbcfb5970c6b659dcb898543a2474479c163"
+    },
+    "qualify.py": {
+      "bytes": 16056,
+      "sha256": "4969842f22df1f53f8354dcde4d7f2d2d51d0f6902d3fc32f2da173d235d5431"
+    },
+    "recovery_check.json": {
+      "bytes": 2307,
+      "sha256": "9c6a9868422995b3a4f8bdb38b0c6293cf3180b2799483556024373990d3728e"
+    },
+    "test_cusp.py": {
+      "bytes": 5587,
+      "sha256": "f0835e95e6b93260fa20504f1b951d04633e47809172882d9c89fd13256bf1e6"
+    },
+    "unit_tests_dev_v1.json": {
+      "bytes": 2370,
+      "sha256": "6a89a77bd00f5651aab88bbd3f7e201cbce75856d7b35d404a56d2fb627f4920"
+    }
+  },
+  "parent_source_hashes": {
+    "../renewal_transport.py": "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484",
+    "../moving_boundary.py": "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f"
+  },
+  "formal_scope": "Three macro paths and predeclared accuracy/refinement/domain checks. All baseline/corrected values retained. Improvement ratios are descriptive; no global order, new mass certificate, VJP or speed claim."
+}

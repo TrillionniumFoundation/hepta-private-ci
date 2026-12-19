@@ -1,0 +1,227 @@
+{
+  "schema": "hepta.hcsn.aggregate-renewal-forward.v1",
+  "scope": "CPU FP64, fixed complete uniform window and fixed integer-grid refractory delay. Algebraic parity only for the old uncorrected event intensity and trapezoid count on the common accepted domain. New terminal density and local guards have separate semantics.",
+  "parameters": {
+    "initial_margin": 0.18,
+    "reset_margin": 0.12,
+    "drift": 0.02,
+    "sigma": 0.3,
+    "nodes": 128,
+    "cutoff": 4,
+    "mass_tolerance": 1e-8,
+    "array_budget_bytes": 67108864
+  },
+  "cases": [
+    {
+      "name": "one_interval_no_reset",
+      "times": [
+        0,
+        0.1
+      ],
+      "boundary": [
+        0.11,
+        0.12
+      ],
+      "refractory": 0.2,
+      "reinjection_expected": false
+    },
+    {
+      "name": "flat_no_reset",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "boundary": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "refractory": 1,
+      "reinjection_expected": false
+    },
+    {
+      "name": "hump_with_reset",
+      "times": [
+        0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8
+      ],
+      "boundary": [
+        0.12,
+        0.135,
+        0.15,
+        0.145,
+        0.135,
+        0.12,
+        0.1,
+        0.11,
+        0.12
+      ],
+      "refractory": 0.2,
+      "reinjection_expected": true
+    },
+    {
+      "name": "alternating_delay_one",
+      "times": [
+        0,
+        0.05,
+        0.1,
+        0.15,
+        0.2,
+        0.25,
+        0.3,
+        0.35,
+        0.4,
+        0.45,
+        0.5,
+        0.55,
+        0.6,
+        0.65,
+        0.7,
+        0.75,
+        0.8
+      ],
+      "boundary": [
+        0.2,
+        0.195,
+        0.19,
+        0.2025,
+        0.215,
+        0.21,
+        0.205,
+        0.2125,
+        0.22,
+        0.205,
+        0.19,
+        0.2,
+        0.21,
+        0.205,
+        0.2,
+        0.1975,
+        0.195
+      ],
+      "refractory": 0.05,
+      "reinjection_expected": true
+    }
+  ],
+  "acceptance": {
+    "absolute_tolerance": 2e-12,
+    "relative_tolerance": 2e-12,
+    "first_reinjection_minimum": 1e-8
+  },
+  "invariances": {
+    "boundary_shift": 0.7,
+    "drift_and_boundary_velocity_shift": 0.04
+  },
+  "density_reference": "Enumerate and propagate initial/reset cohorts separately with the unchanged killed_kernel, then sum them using old J and release weights dt*J[j]. Include p_N; compare all rows. This shares segment kernels and is a finite-quadrature identity check, not independent continuum truth.",
+  "physical_cases_checks": [
+    "Both implementations accept the frozen case without relaxing their different guards",
+    "Full event-intensity and trapezoid-count parity",
+    "Every saved aggregate density row matches separate cohort superposition",
+    "First reset contribution begins at J[delay_steps+2]; preceding intensities match the initial cohort",
+    "Constant boundary translation and compensated drift/boundary velocity preserve J/count/density",
+    "All exposed NumPy arrays are read-only; saved density byte count is exactly 8*(N+1)*M",
+    "Record terminal_grid_mass and old active_mass separately, with no equality gate"
+  ],
+  "domain_checks": [
+    {
+      "name": "nonuniform_times",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "misaligned_delay",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "nonpositive_reset",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "nonfinite_boundary",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "nonpositive_sigma",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "wrong_boundary_shape",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "unsupported_tiny_sigma",
+      "sigma": 1e-300,
+      "expected_exception": "ArithmeticError"
+    },
+    {
+      "name": "unresolved_spatial_grid",
+      "nodes": 16,
+      "expected_exception": "ArithmeticError"
+    },
+    {
+      "name": "trainable_times_configuration",
+      "expected_exception": "ValueError"
+    },
+    {
+      "name": "trainable_refractory_configuration",
+      "expected_exception": "ValueError"
+    }
+  ],
+  "budget": {
+    "intervals": 128,
+    "horizon": 0.8,
+    "refractory": 0.1,
+    "nodes": 128,
+    "shared_budget_bytes": 3145728,
+    "new_estimate_bytes": 2278528,
+    "old_profile_estimate_bytes": 12423344,
+    "checks": [
+      "The unchanged old RenewalProfile rejects the shared 3 MiB budget",
+      "The new AggregateProfile accepts that budget using its own stated estimate",
+      "Estimate-minus-one rejects before quadrature_grid is called",
+      "Exactly the stated new estimate accepts profile construction",
+      "Fixed time inputs are copied and made read-only"
+    ],
+    "interpretation": "Named-array analytical accounting and allocation guards only, not measured RSS, end-to-end speed or proof that all physical inputs are numerically resolved."
+  },
+  "execution": {
+    "threads": 1,
+    "bytecode_disabled": true,
+    "publish_source_before_run": true,
+    "fresh_output_directory_required": true,
+    "retain_every_case_and_failure": true,
+    "no_monte_carlo": true,
+    "performance_claim": false,
+    "scientific_runs_before_publication": 0
+  },
+  "excluded": [
+    "cusp-corrected Volterra weights or cusp parameter gradients",
+    "inherited old per-cohort rejection semantics",
+    "identification of terminal grid mass with old active_mass",
+    "global probability-conservation certificate",
+    "derivatives of guards or grid selection",
+    "trainable time nodes or refractory delay",
+    "cross-window streaming/checkpointing",
+    "O(M+delay) streaming-state claim",
+    "approximate compression of sqrt correction weights"
+  ]
+}

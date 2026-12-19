@@ -1,0 +1,380 @@
+{
+  "schema": "hepta.hcsn.sparse-cusp-forward.result-summary.v1",
+  "source_commit": "1130d276cc1ef48f0f2415dda4fb3464b9fd43cc",
+  "raw_summary_sha256": "46b617aecc17835135d798071f0e3ce252def3bc507c580f09bae1f27a3af02d",
+  "formal_runs": 1,
+  "passed": true,
+  "stages_passed": 20,
+  "stages_total": 20,
+  "source_unchanged": true,
+  "manifest_unchanged": true,
+  "raw_stage_records_checked": 20,
+  "current_frozen_sources_checked": 7,
+  "cases": [
+    {
+      "name": "case_flat_zero_beta",
+      "new_count": 0.6486444815551684,
+      "old_cusp_count": 0.6486444815551684,
+      "maximum_intensity_difference": 1.1102230246251565e-16,
+      "count_difference": 0.0,
+      "maximum_rate_graph_difference": 0.0,
+      "estimated_array_bytes": 2225472,
+      "maximum_unit_density_difference": 1.1102230246251565e-15,
+      "maximum_unit_old_flux_difference": 2.220446049250313e-16,
+      "diagnostics": {
+        "normalized_cohorts": 2,
+        "saved_density_bytes": 27648,
+        "retained_array_bytes": 30288,
+        "estimated_array_bytes": 2225472,
+        "minimum_count_weight": 0.05,
+        "minimum_reinjection_weight": 0.1,
+        "maximum_absolute_signed_flux_correction": 0.0,
+        "maximum_local_partition_error": 2.220446049250313e-16,
+        "minimum_local_quadrature_defect": 0.0,
+        "maximum_local_quadrature_defect": 4.218847493575595e-15,
+        "maximum_local_free_endpoint_tail_bound": 6.388263615080028e-46,
+        "terminal_base_grid_mass": 0.7837202815105831,
+        "terminal_mass_interpretation": "Base and unit-cohort masses are diagnostics, not the old active_mass or a global probability identity.",
+        "rejection_scope": "Strict weight positivity and local normalized-cohort checks; not the old cumulative per-cohort guards.",
+        "budget_scope": "Named arrays and conservative workspaces; not process RSS or library caches.",
+        "floating_point_scope": "Direct macro slopes versus old interpolated fine differences can differ by rounding."
+      }
+    },
+    {
+      "name": "case_hump_signed_beta",
+      "new_count": 0.6853839508394015,
+      "old_cusp_count": 0.6853839508394015,
+      "maximum_intensity_difference": 4.440892098500626e-16,
+      "count_difference": 0.0,
+      "maximum_rate_graph_difference": 1.3877787807814457e-16,
+      "estimated_array_bytes": 2225472,
+      "maximum_unit_density_difference": 1.3322676295501878e-15,
+      "maximum_unit_old_flux_difference": 1.1102230246251565e-16,
+      "diagnostics": {
+        "normalized_cohorts": 2,
+        "saved_density_bytes": 27648,
+        "retained_array_bytes": 30288,
+        "estimated_array_bytes": 2225472,
+        "minimum_count_weight": 0.05,
+        "minimum_reinjection_weight": 0.09292000321909988,
+        "maximum_absolute_signed_flux_correction": 0.014953273424679498,
+        "maximum_local_partition_error": 1.1102230246251565e-16,
+        "minimum_local_quadrature_defect": -8.881784197001252e-16,
+        "maximum_local_quadrature_defect": 4.551914400963142e-15,
+        "maximum_local_free_endpoint_tail_bound": 6.388262357638262e-46,
+        "terminal_base_grid_mass": 0.7948233787726848,
+        "terminal_mass_interpretation": "Base and unit-cohort masses are diagnostics, not the old active_mass or a global probability identity.",
+        "rejection_scope": "Strict weight positivity and local normalized-cohort checks; not the old cumulative per-cohort guards.",
+        "budget_scope": "Named arrays and conservative workspaces; not process RSS or library caches.",
+        "floating_point_scope": "Direct macro slopes versus old interpolated fine differences can differ by rounding."
+      }
+    },
+    {
+      "name": "case_alternating_delay_one",
+      "new_count": 0.7325922724402012,
+      "old_cusp_count": 0.7325922724402011,
+      "maximum_intensity_difference": 2.220446049250313e-16,
+      "count_difference": 1.1102230246251565e-16,
+      "maximum_rate_graph_difference": 4.163336342344337e-17,
+      "estimated_array_bytes": 2267456,
+      "maximum_unit_density_difference": 1.3322676295501878e-15,
+      "maximum_unit_old_flux_difference": 1.1102230246251565e-16,
+      "diagnostics": {
+        "normalized_cohorts": 3,
+        "saved_density_bytes": 36864,
+        "retained_array_bytes": 39512,
+        "estimated_array_bytes": 2267456,
+        "minimum_count_weight": 0.05,
+        "minimum_reinjection_weight": 0.09204113311468741,
+        "maximum_absolute_signed_flux_correction": 0.015805534984218675,
+        "maximum_local_partition_error": 1.1102230246251565e-16,
+        "minimum_local_quadrature_defect": -8.881784197001252e-16,
+        "maximum_local_quadrature_defect": 4.440892098500626e-15,
+        "maximum_local_free_endpoint_tail_bound": 6.388264028020782e-46,
+        "terminal_base_grid_mass": 0.8490807109335516,
+        "terminal_mass_interpretation": "Base and unit-cohort masses are diagnostics, not the old active_mass or a global probability identity.",
+        "rejection_scope": "Strict weight positivity and local normalized-cohort checks; not the old cumulative per-cohort guards.",
+        "budget_scope": "Named arrays and conservative workspaces; not process RSS or library caches.",
+        "floating_point_scope": "Direct macro slopes versus old interpolated fine differences can differ by rounding."
+      }
+    }
+  ],
+  "remaining_stages": [
+    {
+      "name": "invariances",
+      "result": {
+        "records": {
+          "boundary_translation": {
+            "base": [
+              0.0,
+              1.6075714011124524,
+              1.3848819950822318,
+              0.7284646192339227,
+              0.8204205025677952,
+              0.6811571754650665,
+              0.5550740306196799,
+              0.7744153170217067,
+              0.7637665628983663,
+              0.6853839508394015
+            ],
+            "transformed": [
+              0.0,
+              1.6075714011124524,
+              1.384881995082232,
+              0.7284646192339226,
+              0.8204205025677951,
+              0.6811571754650664,
+              0.5550740306196797,
+              0.7744153170217066,
+              0.7637665628983662,
+              0.6853839508394015
+            ],
+            "maximum_difference": 2.220446049250313e-16,
+            "passed": true
+          },
+          "velocity_compensation": {
+            "base": [
+              0.0,
+              1.6075714011124524,
+              1.3848819950822318,
+              0.7284646192339227,
+              0.8204205025677952,
+              0.6811571754650665,
+              0.5550740306196799,
+              0.7744153170217067,
+              0.7637665628983663,
+              0.6853839508394015
+            ],
+            "transformed": [
+              0.0,
+              1.6075714011124524,
+              1.3848819950822318,
+              0.728464619233923,
+              0.8204205025677955,
+              0.6811571754650666,
+              0.5550740306196799,
+              0.7744153170217067,
+              0.7637665628983662,
+              0.6853839508394015
+            ],
+            "maximum_difference": 3.3306690738754696e-16,
+            "passed": true
+          }
+        },
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_start",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_end",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_duplicate",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_macro_fractional",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "strictly increasing integer macro indices from 0 to N required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_trainable_macro",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "times and macro indices are fixed configuration",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_trainable_times",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "times and macro indices are fixed configuration",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_nonuniform_times",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "a uniform time grid is required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_unaligned_refractory",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "positive integer-grid delay within int64 required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_theta_shape",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "one finite theta per fixed macro index is required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_theta_nonfinite",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "one finite theta per fixed macro index is required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_initial_nonpositive",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "finite parameters and positive margins and diffusion required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_reset_nonpositive",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "finite parameters and positive margins and diffusion required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_sigma_nonpositive",
+      "result": {
+        "expected_exception": "ValueError",
+        "actual_exception": "ValueError",
+        "message": "finite parameters and positive margins and diffusion required",
+        "passed": true
+      }
+    },
+    {
+      "name": "domain_negative_early_weight",
+      "result": {
+        "expected_exception": "ArithmeticError",
+        "actual_exception": "ArithmeticError",
+        "message": "sparse cusp count weights must be strictly positive",
+        "passed": true,
+        "theta": [
+          0.05,
+          0.6855935093275404,
+          0.05,
+          0.05,
+          0.05
+        ],
+        "computed_beta": [
+          0.0,
+          0.0,
+          -33.8086832025971,
+          0.0,
+          16.90434160129855,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "target_beta": -33.808683202597095,
+        "minimum_reinjection_weight": -0.10000000000000003,
+        "minimum_count_weight": -0.10407634579128311,
+        "constructed_domain_violation": true
+      }
+    },
+    {
+      "name": "domain_negative_late_count",
+      "result": {
+        "expected_exception": "ArithmeticError",
+        "actual_exception": "ArithmeticError",
+        "message": "sparse cusp count weights must be strictly positive",
+        "passed": true,
+        "theta": [
+          0.05,
+          0.05,
+          0.05,
+          0.05,
+          -1.2821265108818036
+        ],
+        "computed_beta": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          -35.42943920229271,
+          0.0,
+          0.0
+        ],
+        "target_beta": -35.42943920229271,
+        "minimum_reinjection_weight": 0.1,
+        "minimum_count_weight": -0.1,
+        "constructed_domain_violation": true
+      }
+    },
+    {
+      "name": "budget_and_copy",
+      "result": {
+        "declared_estimate_bytes": 2225472,
+        "below_budget_rejection": {
+          "expected_exception": "MemoryError",
+          "actual_exception": "MemoryError",
+          "message": "sparse cusp array estimate 2225472 exceeds budget 2225471",
+          "passed": true
+        },
+        "grid_calls_on_rejection": 0,
+        "checks": {
+          "estimate_matches_published_formula": true,
+          "below_budget_rejected": true,
+          "below_budget_grid_calls_zero": true,
+          "exact_declared_budget_accepts": true,
+          "fixed_times_copied": true,
+          "macro_indices_copied": true,
+          "theta_copied": true
+        },
+        "passed": true
+      }
+    }
+  ],
+  "process_seconds": 0.7031108820010559,
+  "body_seconds": 0.2180490880000434,
+  "performance_claim": false,
+  "limitations": [
+    "Fixed macro family, uniform clock and refractory; common accepted numerical domain.",
+    "Strictly positive count and reinjection weights; zero-weight endpoints are rejected.",
+    "Scalar unit replay checks independent indexing using shared kernels, not an independent continuum reference.",
+    "Local mass/positive-weight gates are not a global mass or relative-error certificate.",
+    "No speed, continuum order, streaming, GPU or complete-network training claim."
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "schema": "hcsn.factorized.controller-evidence.v1",
+  "request_id": "hcsn-causal-factorized-t4-20261218-v1",
+  "source_commit": "547c56d2c7dc2d6c64e9a1d0eb575b2e23eda048",
+  "controllers": {
+    "source_stage": {
+      "host": "rog",
+      "job_id": "1a28c0fda01-774e-6ee7",
+      "idempotency_key": "hcsn-r18-factorized-source-stage-20261218-v1",
+      "request_digest": "6e1b842115ab07db09ec36ccbddc3b4c18057e1b1215d6f557aa647b7a46f691",
+      "launch_state": "launched",
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797646179971,
+        "timed_out": false,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 317,
+            "stored": 317
+          }
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    "plan": {
+      "host": "rog",
+      "job_id": "1a28c102578-774e-6ef0",
+      "idempotency_key": "hcsn-r18-factorized-plan-20261218-v1",
+      "request_digest": "897cde2240551cd0472aa025e8f6603621f66bfcee2628a8d81787d0bbe43904",
+      "launch_state": "launched",
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797646213044,
+        "timed_out": false,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 2928,
+            "stored": 2928
+          }
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    "execute": {
+      "host": "rog",
+      "job_id": "1a28c10d913-774e-6eff",
+      "idempotency_key": "hcsn-r18-factorized-execute-20261218-v1",
+      "request_digest": "caa3ce4e31e4f0f0f9891298df2ec05f3b65d7c1fc9e1cf01dd6491d7997c29c",
+      "launch_state": "launched",
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797646345875,
+        "timed_out": false,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 7247,
+            "stored": 7247
+          }
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    },
+    "collect": {
+      "host": "rog",
+      "job_id": "1a28c12a25f-774e-6f22",
+      "idempotency_key": "hcsn-r18-factorized-collect-20261218-v1",
+      "request_digest": "245d50c1090524081c6c3cc8ec8c06f3caca294122e73a19e270f4544c849bcc",
+      "launch_state": "launched",
+      "terminal": {
+        "state": "succeeded",
+        "exit_code": 0,
+        "at_unix_ms": 1797646375478,
+        "timed_out": false,
+        "output_complete": true,
+        "output_durable": true,
+        "log_bytes": {
+          "stderr": {
+            "seen": 0,
+            "stored": 0
+          },
+          "stdout": {
+            "seen": 9539,
+            "stored": 9539
+          }
+        },
+        "log_truncated": {
+          "stderr": false,
+          "stdout": false
+        }
+      }
+    }
+  },
+  "concurrent_inspection": {
+    "job_id": "1a28c123ef2-774e-6f18",
+    "response": {
+      "error": {
+        "code": "ACCOUNT_OR_REQUEST_BUSY",
+        "details": {}
+      },
+      "ok": false
+    },
+    "classification": "Read-only inspection returned the official busy response while execute held the request; no source or scientific intent was changed."
+  },
+  "transport_observation": "Some read/status connections closed transiently. Reads were retried under the original job IDs; no plan, execution, or collection controller was replayed.",
+  "scientific_submission_count": 1,
+  "release_submit_attempts": 1,
+  "all_expected_artifacts_downloaded": true,
+  "scientific_submission_replayed": false
+}

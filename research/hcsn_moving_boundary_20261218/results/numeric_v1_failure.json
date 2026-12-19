@@ -1,0 +1,14 @@
+{
+  "schema": "hepta.hcsn.moving-boundary.execution-failure.v1",
+  "source_commit": "0550aaa7cb03277a5122d3aa4f9333ed97d2df45",
+  "command": "python qualify.py --output results/numeric_v1.json",
+  "exit_code": 1,
+  "phase": "final JSON serialization",
+  "exception": "TypeError: Object of type bool is not JSON serializable",
+  "cause": "A NumPy boolean from a bridge comparison was left in the checks dictionary.",
+  "observed_progress": "All 69 cases printed passed=true before final serialization failed.",
+  "raw_numeric_result_saved": false,
+  "scientific_acceptance": "No complete numerical result was retained by this attempt; a corrected fresh run is required.",
+  "elapsed_seconds": null,
+  "cost_note": "The runner did not persist its duration before failing. It is not counted as zero, and the repeat is not a new independent statistical sample."
+}

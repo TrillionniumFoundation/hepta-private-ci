@@ -1,0 +1,147 @@
+{
+  "schema": "hepta.hcsn.aggregate-renewal-vjp.v1",
+  "scope": "First-order CPU FP64 derivatives of the original uncorrected finite-quadrature renewal intensity and fixed trapezoid count. Fixed clock, delay and spatial grid. No terminal-density upstream and no cusp correction.",
+  "times": [
+    0,
+    0.1,
+    0.2,
+    0.3,
+    0.4,
+    0.5,
+    0.6,
+    0.7,
+    0.8
+  ],
+  "nodes": 128,
+  "cutoff": 4,
+  "mass_tolerance": 1e-8,
+  "array_budget_bytes": 67108864,
+  "initial_margin": 0.18,
+  "reset_margin": 0.12,
+  "drift": 0.02,
+  "sigma": 0.3,
+  "cases": [
+    {
+      "name": "hump_with_reset",
+      "boundary": [
+        0.12,
+        0.135,
+        0.15,
+        0.145,
+        0.135,
+        0.12,
+        0.1,
+        0.11,
+        0.12
+      ],
+      "refractory": 0.2,
+      "reset_gradient_expected": true
+    },
+    {
+      "name": "flat_no_reset",
+      "boundary": [
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05,
+        0.05
+      ],
+      "refractory": 1,
+      "reset_gradient_expected": false
+    }
+  ],
+  "upstream": [
+    0,
+    0.2,
+    -0.3,
+    0.1,
+    0.4,
+    -0.15,
+    0.25,
+    -0.1,
+    0.3
+  ],
+  "objectives": [
+    "signed intensity functional",
+    "fixed trapezoid count"
+  ],
+  "coordinates": [
+    "all 9 boundary knots",
+    "initial relative margin",
+    "reset relative margin",
+    "drift",
+    "sigma"
+  ],
+  "central_difference_steps": [
+    0.000001,
+    5e-7
+  ],
+  "finite_difference_absolute_tolerance": 5e-7,
+  "finite_difference_relative_tolerance": 0.000002,
+  "old_forward_absolute_tolerance": 2e-12,
+  "old_forward_relative_tolerance": 2e-12,
+  "old_gradient_absolute_tolerance": 1e-10,
+  "old_gradient_relative_tolerance": 1e-10,
+  "bridge_absolute_tolerance": 2e-12,
+  "bridge_relative_tolerance": 2e-12,
+  "mixed_count_upstream": 0.37,
+  "direction": "linspace(-0.7, 0.8, 13), normalized to Euclidean norm 1; first frozen case",
+  "invariances": {
+    "boundary_shift": 0.7,
+    "drift_and_boundary_velocity_shift": 0.04,
+    "value_absolute_tolerance": 2e-12,
+    "gradient_identity_absolute_tolerance": 2e-10
+  },
+  "checks": [
+    "Both old and aggregate forward accept each frozen point without relaxing guards",
+    "Full J and trapezoid count agree on the common accepted domain",
+    "Two objectives, 13 coordinates, two central-difference spacings: 104 comparisons",
+    "Both complete gradients match the unchanged old cohort VJP at the same point",
+    "Both complete gradients match the new Torch bridge",
+    "Mixed intensity/count upstream is linear and matches a directional finite difference",
+    "Constant boundary translation and compensated drift/boundary velocity preserve values and satisfy both gradient identities",
+    "No-reset path has exactly zero reset-margin derivatives; reset path has a nonzero count reset-margin derivative",
+    "Reset-margin derivative first appears at J[delay_steps+2], with the preceding index exactly zero",
+    "A pure J[0] upstream produces exactly zero physical derivatives",
+    "Saved density bytes match 8*(N+1)*M; old saved-mass bytes are recorded separately",
+    "Source hashes match the frozen manifest before and after"
+  ],
+  "contract_rejections": [
+    "wrong upstream shape",
+    "nonfinite count upstream",
+    "bridge non-FP64 boundary",
+    "physical input mutation between forward and backward",
+    "second-order derivative request"
+  ],
+  "one_step_torch": {
+    "case": "hump_with_reset",
+    "trainable_parameter": "reset_margin",
+    "target_reset_margin": 0.15,
+    "learning_rate": 0.001,
+    "loss": "0.5*(fixed trapezoid count - frozen same-map target)^2",
+    "acceptance": "finite positive updated reset margin and strict loss decrease after exactly one SGD step"
+  },
+  "execution": {
+    "threads": 1,
+    "bytecode_disabled": true,
+    "publish_source_before_run": true,
+    "fresh_output_directory_required": true,
+    "retain_every_case_and_failure": true,
+    "performance_claim": false,
+    "no_monte_carlo": true,
+    "scientific_runs_before_publication": 0
+  },
+  "limitations": [
+    "The old and new implementations share analytic segment partials; finite differences provide a separate differentiation check of the aggregate map, not independent continuum truth",
+    "The local aggregate guards differ from old per-cohort guards; equivalence applies only where both accept",
+    "The fixed-grid derivative is evaluated in an accepted interior and does not differentiate guard decisions",
+    "Initial and reset margins are relative coordinates independent of the boundary vector",
+    "The named-array memory budget is not a process-RSS bound or an end-to-end speed measurement",
+    "The new saved history is O(NM); the old VJP saved masses were O(N^2 M), while the old forward live densities were O(NM), not O(N^2 M)",
+    "No transfer of cusp-corrected qualifications, no terminal-density/state-output gradient, no streaming, GPU or higher-order claim"
+  ]
+}

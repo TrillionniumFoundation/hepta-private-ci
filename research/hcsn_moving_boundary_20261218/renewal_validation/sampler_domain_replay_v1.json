@@ -1,0 +1,181 @@
+{
+  "source_commit": "b7ca79fda8582610aaa9221f8ee511c1e0f0a4c3",
+  "started_utc": "2026-12-18T08:36:50.180464+00:00",
+  "protocol": {
+    "profile": "renewal-sampler-domain-replay-v1",
+    "previous_result": "renewal_validation/run_v1.json",
+    "previous_result_sha256": "7014bf1cfc8ae06b0f4348918bc4465e95bc6f8565f1671286cafc70e14f945f",
+    "previous_published_commit": "9fe6d9180c1e2d517ad4ea99815137d9f47c8586",
+    "retained_case_count": 5,
+    "retained_paths_per_case": 65536,
+    "acceptance": "All scalar moments, histogram bins, seeds, count bounds, proposal counts and calendar diagnostics exactly equal the original five records.",
+    "scope": "Replay of existing seeds after explicit arithmetic-domain rejection checks; zero new independent paths and no timing claim.",
+    "development_unit_tests": {
+      "tests_passed": 5,
+      "reported_seconds": 0.033,
+      "covered": [
+        "variance underflow/overflow",
+        "boundary rate overflow",
+        "event histogram budget",
+        "conditional mean overflow",
+        "legal infinite escape time"
+      ]
+    }
+  },
+  "source_sha256": {
+    "renewal_event_sampler.py": "d1a939555c5014cb8822185b5e188bb256cded9d84d6a30bcb620025044819ea",
+    "renewal_validation/replay_sampler_domain.py": "5ee83d60ec4b6b7ef04a67b8c6c81f9f31d2747874e0dc764bc84125f993ffa8",
+    "renewal_validation/sampler_domain_protocol.json": "1c48bf0f8eb850dbfdfa8f8c6b006c1a51ea849b6c0a06a7adffcce9df8a4228"
+  },
+  "cases": [
+    {
+      "name": "affine_neutral",
+      "sample": {
+        "paths": 65536,
+        "seed": 912181,
+        "mean_count": 1.3738555908203125,
+        "second_moment": 3.5788726806640625,
+        "sample_variance": 1.6914193052462276,
+        "count_histogram": [
+          21979,
+          16286,
+          13675,
+          8889,
+          3847,
+          814,
+          46,
+          0,
+          0,
+          0
+        ],
+        "pathwise_event_bound": 9,
+        "calendar_passes": 9,
+        "endpoint_rejection_proposals": 303972,
+        "maximum_endpoint_rejection_rounds": 129,
+        "no_paths_discarded": true
+      },
+      "all_retained_fields_equal": true
+    },
+    {
+      "name": "affine_toward",
+      "sample": {
+        "paths": 65536,
+        "seed": 912182,
+        "mean_count": 1.7267608642578125,
+        "second_moment": 4.8378143310546875,
+        "sample_variance": 1.8561395711644868,
+        "count_histogram": [
+          15415,
+          15306,
+          15589,
+          11804,
+          5926,
+          1412,
+          83,
+          1,
+          0,
+          0
+        ],
+        "pathwise_event_bound": 9,
+        "calendar_passes": 10,
+        "endpoint_rejection_proposals": 316165,
+        "maximum_endpoint_rejection_rounds": 154,
+        "no_paths_discarded": true
+      },
+      "all_retained_fields_equal": true
+    },
+    {
+      "name": "affine_escape",
+      "sample": {
+        "paths": 65536,
+        "seed": 912183,
+        "mean_count": 0.9720001220703125,
+        "second_moment": 2.2660369873046875,
+        "sample_variance": 1.3212729110246284,
+        "count_histogram": [
+          30719,
+          16439,
+          10518,
+          5572,
+          1939,
+          340,
+          9,
+          0,
+          0,
+          0
+        ],
+        "pathwise_event_bound": 9,
+        "calendar_passes": 9,
+        "endpoint_rejection_proposals": 291480,
+        "maximum_endpoint_rejection_rounds": 112,
+        "no_paths_discarded": true
+      },
+      "all_retained_fields_equal": true
+    },
+    {
+      "name": "hump",
+      "sample": {
+        "paths": 65536,
+        "seed": 912184,
+        "mean_count": 1.3724517822265625,
+        "second_moment": 3.3741912841796875,
+        "sample_variance": 1.4905901342432568,
+        "count_histogram": [
+          19406,
+          18942,
+          15041,
+          8314,
+          3210,
+          599,
+          24,
+          0,
+          0,
+          0
+        ],
+        "pathwise_event_bound": 9,
+        "calendar_passes": 9,
+        "endpoint_rejection_proposals": 300648,
+        "maximum_endpoint_rejection_rounds": 60,
+        "no_paths_discarded": true
+      },
+      "all_retained_fields_equal": true
+    },
+    {
+      "name": "alternating",
+      "sample": {
+        "paths": 65536,
+        "seed": 912185,
+        "mean_count": 1.2539520263671875,
+        "second_moment": 3.1298980712890625,
+        "sample_variance": 1.5575261528217121,
+        "count_histogram": [
+          23893,
+          16895,
+          13386,
+          7616,
+          3107,
+          598,
+          41,
+          0,
+          0,
+          0
+        ],
+        "pathwise_event_bound": 9,
+        "calendar_passes": 9,
+        "endpoint_rejection_proposals": 300354,
+        "maximum_endpoint_rejection_rounds": 213,
+        "no_paths_discarded": true
+      },
+      "all_retained_fields_equal": true
+    }
+  ],
+  "new_independent_paths": 0,
+  "passed": true,
+  "source_sha256_end": {
+    "renewal_event_sampler.py": "d1a939555c5014cb8822185b5e188bb256cded9d84d6a30bcb620025044819ea",
+    "renewal_validation/replay_sampler_domain.py": "5ee83d60ec4b6b7ef04a67b8c6c81f9f31d2747874e0dc764bc84125f993ffa8",
+    "renewal_validation/sampler_domain_protocol.json": "1c48bf0f8eb850dbfdfa8f8c6b006c1a51ea849b6c0a06a7adffcce9df8a4228"
+  },
+  "source_unchanged": true,
+  "finished_utc": "2026-12-18T08:36:51.357557+00:00"
+}

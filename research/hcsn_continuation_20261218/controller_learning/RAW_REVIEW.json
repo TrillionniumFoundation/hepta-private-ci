@@ -1,0 +1,421 @@
+{
+  "schema": "controller-learning-independent-raw-review-v1",
+  "scope": "Stored-array arithmetic, SVD rank and counter review only; no trajectory, replay, gradient or fit rerun.",
+  "checks": {
+    "raw_compressed_digest": true,
+    "raw_content_digest": true,
+    "sources": true,
+    "protocol": true,
+    "frozen_manifest": true,
+    "generation_counts": true,
+    "qualification_counts": true,
+    "gradient_stencils": true,
+    "detached_control": true,
+    "duplicate_column": true,
+    "self_recovery": true,
+    "single_thread_receipt": true,
+    "no_run_failure": true
+  },
+  "source_mismatches": [],
+  "methods": [
+    {
+      "method": "direct",
+      "noise_std": 0,
+      "seed": null,
+      "parameter_max_error": 7.735478924075778e-14,
+      "parameter_rmse": 2.2710149443733524e-14,
+      "training_loss": 2.7459548035208636e-31,
+      "training_boundary_rmse": 7.410741937918042e-18,
+      "heldout": [
+        {
+          "boundary_rmse": 1.0002903535573715e-17,
+          "intensity_rmse": 2.5962963631595152e-17,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 1.6616260503529032e-17,
+          "intensity_rmse": 1.2118257228641695e-16,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 0.29066195799987327,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "saved_features_and_targets": true,
+        "rank_and_singular_values": true,
+        "inverse_residual": true,
+        "replay_metric": true,
+        "least_squares_stationarity": true
+      },
+      "normal_equation_residual": 1.8619165020057005e-15
+    },
+    {
+      "method": "direct",
+      "noise_std": 1e-08,
+      "seed": null,
+      "parameter_max_error": 6.787844131586618e-05,
+      "parameter_rmse": 2.3901372983809837e-05,
+      "training_loss": 6.779209541205772e-13,
+      "training_boundary_rmse": 1.164406247080955e-08,
+      "heldout": [
+        {
+          "boundary_rmse": 1.663666298814764e-08,
+          "intensity_rmse": 4.522873086680047e-08,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 1.606113925344607e-08,
+          "intensity_rmse": 4.705648890622413e-08,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 0.21795663600005355,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "saved_features_and_targets": true,
+        "rank_and_singular_values": true,
+        "inverse_residual": true,
+        "replay_metric": true,
+        "least_squares_stationarity": true
+      },
+      "normal_equation_residual": 7.713994968841844e-16
+    },
+    {
+      "method": "direct",
+      "noise_std": 1e-06,
+      "seed": null,
+      "parameter_max_error": 0.006865079167306554,
+      "parameter_rmse": 0.002425367040174187,
+      "training_loss": 6.793541913446398e-09,
+      "training_boundary_rmse": 1.1656364710703247e-06,
+      "heldout": [
+        {
+          "boundary_rmse": 1.671361125323592e-06,
+          "intensity_rmse": 4.538931806717124e-06,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 1.6178884196307264e-06,
+          "intensity_rmse": 4.728623722539294e-06,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 0.23522791799996412,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "saved_features_and_targets": true,
+        "rank_and_singular_values": true,
+        "inverse_residual": true,
+        "replay_metric": true,
+        "least_squares_stationarity": true
+      },
+      "normal_equation_residual": 9.428429502323633e-16
+    },
+    {
+      "method": "adam",
+      "noise_std": 0,
+      "seed": 20261220,
+      "parameter_max_error": 0.46105818509905594,
+      "parameter_rmse": 0.20128900628264174,
+      "training_loss": 0.016495376822827014,
+      "training_boundary_rmse": 0.001816335697101558,
+      "heldout": [
+        {
+          "boundary_rmse": 0.0049383160649717865,
+          "intensity_rmse": 0.010692282643675076,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.0036329917985149208,
+          "intensity_rmse": 0.009482672654129781,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 21.25325736600007,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 0,
+      "seed": 20261221,
+      "parameter_max_error": 0.4092881282830604,
+      "parameter_rmse": 0.17720071393576736,
+      "training_loss": 0.005501826961348985,
+      "training_boundary_rmse": 0.001048983027636671,
+      "heldout": [
+        {
+          "boundary_rmse": 0.0030605965158746772,
+          "intensity_rmse": 0.006350856217830277,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.0034717177023417594,
+          "intensity_rmse": 0.007440485708574204,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 23.02439291399969,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 0,
+      "seed": 20261222,
+      "parameter_max_error": 0.5019713880708588,
+      "parameter_rmse": 0.20838165868738126,
+      "training_loss": 0.012333926858264612,
+      "training_boundary_rmse": 0.0015706003220593461,
+      "heldout": [
+        {
+          "boundary_rmse": 0.002076788277762655,
+          "intensity_rmse": 0.006753520264945855,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.004372851553867143,
+          "intensity_rmse": 0.010526906728820517,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 25.106631576999916,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 1e-08,
+      "seed": 20261220,
+      "parameter_max_error": 0.4610581450733019,
+      "parameter_rmse": 0.20128901150456405,
+      "training_loss": 0.016495378023951617,
+      "training_boundary_rmse": 0.001816335763230555,
+      "heldout": [
+        {
+          "boundary_rmse": 0.004938314244878043,
+          "intensity_rmse": 0.010692282578402079,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.003632986481824581,
+          "intensity_rmse": 0.009482667842924479,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 24.81439414000033,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 1e-08,
+      "seed": 20261221,
+      "parameter_max_error": 0.40928812938669124,
+      "parameter_rmse": 0.17720071095732426,
+      "training_loss": 0.005501840813506166,
+      "training_boundary_rmse": 0.0010489843481678997,
+      "heldout": [
+        {
+          "boundary_rmse": 0.003060599135795922,
+          "intensity_rmse": 0.006350859329512156,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.0034717167447833115,
+          "intensity_rmse": 0.007440483428911569,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 34.641503801999534,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 1e-08,
+      "seed": 20261222,
+      "parameter_max_error": 0.5019713812276784,
+      "parameter_rmse": 0.20838166472014677,
+      "training_loss": 0.01233394306142902,
+      "training_boundary_rmse": 0.0015706013537132215,
+      "heldout": [
+        {
+          "boundary_rmse": 0.002076792735421459,
+          "intensity_rmse": 0.0067535264736046895,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.004372850013810149,
+          "intensity_rmse": 0.010526906117964165,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 21.536883005000163,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 1e-06,
+      "seed": 20261220,
+      "parameter_max_error": 0.46105418214111926,
+      "parameter_rmse": 0.2012895287942765,
+      "training_loss": 0.01649550259447138,
+      "training_boundary_rmse": 0.001816342621559676,
+      "heldout": [
+        {
+          "boundary_rmse": 0.004938134111971064,
+          "intensity_rmse": 0.010692276217054278,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.0036324601695915055,
+          "intensity_rmse": 0.009482191620077613,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 26.34343587499916,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 1e-06,
+      "seed": 20261221,
+      "parameter_max_error": 0.40928823852925306,
+      "parameter_rmse": 0.17720041638449102,
+      "training_loss": 0.00550321801846365,
+      "training_boundary_rmse": 0.001049115629324399,
+      "heldout": [
+        {
+          "boundary_rmse": 0.003060858551494555,
+          "intensity_rmse": 0.006351167493787496,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.0034716219467098206,
+          "intensity_rmse": 0.007440257772214436,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 20.02063662099954,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    },
+    {
+      "method": "adam",
+      "noise_std": 1e-06,
+      "seed": 20261222,
+      "parameter_max_error": 0.5019707036211215,
+      "parameter_rmse": 0.20838226217569109,
+      "training_loss": 0.012335552862409971,
+      "training_boundary_rmse": 0.0015707038462046225,
+      "heldout": [
+        {
+          "boundary_rmse": 0.002077234087991661,
+          "intensity_rmse": 0.006754141216043162,
+          "reported_match": true
+        },
+        {
+          "boundary_rmse": 0.00437269754939816,
+          "intensity_rmse": 0.010526845659357747,
+          "reported_match": true
+        }
+      ],
+      "fit_seconds_recorded": 24.22514014999979,
+      "checks": {
+        "parameter_metrics": true,
+        "training_metrics": true,
+        "heldout_metrics": true,
+        "fit_counters": true,
+        "evaluation_counters": true,
+        "update_trace": true
+      }
+    }
+  ],
+  "finite_difference": [
+    {
+      "step": 1e-05,
+      "components": 14,
+      "maximum_error": 2.1228840907383528e-10,
+      "passed": true
+    },
+    {
+      "step": 5e-06,
+      "components": 14,
+      "maximum_error": 1.8932668627291704e-10,
+      "passed": true
+    }
+  ],
+  "detached_maximum_difference": 0.03285739117261155,
+  "duplicate_rank": 6,
+  "duplicate_null_residual": 0.0,
+  "self_recovery": {
+    "maximum_error": 4.4603210014315664e-14,
+    "teacher_distance_before": 0.850255447530423,
+    "teacher_distance_after": 0.8502554475304074
+  },
+  "timing_scope": "Single-thread NumPy CPU. Data generation separate. Direct fit includes replay and solve; Adam fit includes 32 gradient/update batches and final loss evaluation. Post-fit evaluation separate. Timings include dense parent implementations, Python identity/wrapper overhead and unused physical gradients computed by parent backward; not optimal-BP, GPU or algorithmic speed lower bounds.",
+  "passed": true
+}

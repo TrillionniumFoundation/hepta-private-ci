@@ -1,0 +1,50 @@
+{
+  "schema": "hcsn.uci-har.runtime-receipt.v1",
+  "purpose": "Public official dataset acquisition and deterministic NumPy packaging; no model computation",
+  "host": "rog",
+  "job_id": "1a28c0593a2-774e-6e24",
+  "request_digest": "78b9ceff4227f37405be4810bf57491efe3f5aa5965a669dc7c6931c281ff22f",
+  "idempotency_key": "hcsn-r18-uci-har-rog-prepare-20261218-v1",
+  "source_sha256": "ecd0a765bcae86676c366998a34677a274293be0b892604edf2ea0607610d2ce",
+  "executable": "/usr/bin/python3",
+  "source_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-uci-har-20261218-v1/prepare_uci_har.py",
+  "package_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-uci-har-20261218-v1/dataset/uci_har_official_v1.npz",
+  "cache_path": "/home/qian-qi/HeptaRuntimeTasks/hcsn-uci-har-20261218-v1/cache/uci_har_official_outer.zip",
+  "result": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "timed_out": false,
+    "at_unix_ms": 1797645556846
+  },
+  "stdout": "{\"stage\": \"source_staged\", \"sha256\": \"ecd0a765bcae86676c366998a34677a274293be0b892604edf2ea0607610d2ce\", \"path\": \"/home/qian-qi/HeptaRuntimeTasks/hcsn-uci-har-20261218-v1/prepare_uci_har.py\"}\n{\"stage\": \"official_split_verified\", \"outer_sha256\": \"c00b803081a5c797cd5e4b83700a9810b38d53d9d84e01917e090e1fdbc81031\", \"splits\": {\"train\": {\"rows\": 7352, \"subject_ids\": [1, 3, 5, 6, 7, 8, 11, 14, 15, 16, 17, 19, 21, 22, 23, 25, 26, 27, 28, 29, 30], \"subject_counts\": {\"1\": 347, \"3\": 341, \"5\": 302, \"6\": 325, \"7\": 308, \"8\": 281, \"11\": 316, \"14\": 323, \"15\": 328, \"16\": 366, \"17\": 368, \"19\": 360, \"21\": 408, \"22\": 321, \"23\": 372, \"25\": 409, \"26\": 392, \"27\": 376, \"28\": 382, \"29\": 344, \"30\": 383}, \"class_counts_original_labels\": {\"1\": 1226, \"2\": 1073, \"3\": 986, \"4\": 1286, \"5\": 1374, \"6\": 1407}}, \"test\": {\"rows\": 2947, \"subject_ids\": [2, 4, 9, 10, 12, 13, 18, 20, 24], \"subject_counts\": {\"2\": 302, \"4\": 317, \"9\": 288, \"10\": 294, \"12\": 320, \"13\": 327, \"18\": 364, \"20\": 354, \"24\": 381}, \"class_counts_original_labels\": {\"1\": 496, \"2\": 471, \"3\": 420, \"4\": 491, \"5\": 532, \"6\": 537}}}}\n{\"stage\": \"complete\", \"package\": {\"file\": \"uci_har_official_v1.npz\", \"bytes\": 43466769, \"sha256\": \"9603bf9a53b8b5f4073d669b0d7737309cb75841a4a61ef21ca8c92a3d21aa34\"}, \"inner_archive\": {\"path\": \"UCI HAR Dataset.zip\", \"bytes\": 60999314, \"sha256\": \"2045e435c955214b38145fb5fa00776c72814f01b203fec405152dac7d5bfeb0\"}, \"source_members_hashed\": 28}\n",
+  "stderr": "",
+  "remote_manifest": {
+    "file": "runtime_manifest_rog.json",
+    "bytes": 14150,
+    "sha256": "78b50685cf38dc26c7dbde167d25f33658969fa9a3b4ffff05ec1b22a0349ed1"
+  },
+  "independent_local_preparation": {
+    "source_url": "https://archive.ics.uci.edu/static/public/240/human%2Bactivity%2Brecognition%2Busing%2Bsmartphones.zip",
+    "manifest": "dataset_manifest.json",
+    "hashes_compared_in": "dataset_integrity.json"
+  },
+  "resources": {
+    "gpu_allocated": false,
+    "large_dependencies_installed": false,
+    "training_performed": false
+  },
+  "earlier_read_only_preflight": {
+    "host": "desktop",
+    "job_id": "1a28bfffe0a-774e-6dbe",
+    "request_digest": "12b32ca18162b44899653c7b0e55f97275f651a810239345a964d92a44405e2b",
+    "state": "retired_unobserved",
+    "historical_execution_outcome": "unknown",
+    "future_original_launch_fenced": true,
+    "original_request_must_not_be_replayed": true,
+    "fence_sha256": "b2a2d605ca5232951bad0c53501be2f5140641784d259d1c19dd1bc7c75e49ec",
+    "business_effects_reverted": false,
+    "current_process_quiescence_verified": false
+  }
+}

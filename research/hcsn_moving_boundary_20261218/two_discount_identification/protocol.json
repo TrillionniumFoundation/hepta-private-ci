@@ -1,0 +1,44 @@
+{
+  "schema": "hepta.hcsn.two-positive-discount-identification.protocol.v1",
+  "scope": "Known x>0, 0<q1<q2, positive constant diffusion and arbitrary real constant relative drift; perpetual horizon. Separate from the frozen F/G module.",
+  "reference": "Independent integration of exp(-q*t) times the defective first-hit time density; 100 and 130 decimal working precision. Physical inputs are exact supplied binary64 values. No inverse-generated model reference.",
+  "working_decimal_precisions": [100, 130],
+  "precision_agreement_relative_tolerance": "1e-70",
+  "drift_absolute_tolerance": 3e-12,
+  "sigma_relative_tolerance": 3e-12,
+  "mean_relative_tolerance": 3e-12,
+  "covariance_absolute_tolerance": 3e-13,
+  "covariance_relative_tolerance": 3e-11,
+  "density_cases": [
+    {"name": "positive", "distance": 0.2, "drift": 0.2, "sigma": 0.3, "discount1": 0.25, "discount2": 1.0},
+    {"name": "zero", "distance": 0.2, "drift": 0.0, "sigma": 0.3, "discount1": 0.25, "discount2": 1.0},
+    {"name": "negative", "distance": 0.2, "drift": -0.2, "sigma": 0.3, "discount1": 0.25, "discount2": 1.0},
+    {"name": "fast_positive", "distance": 0.06, "drift": 0.8, "sigma": 0.5, "discount1": 0.7, "discount2": 1.3},
+    {"name": "fast_negative", "distance": 0.06, "drift": -0.8, "sigma": 0.5, "discount1": 0.7, "discount2": 1.3},
+    {"name": "zero_small_probability", "distance": 0.8, "drift": 0.0, "sigma": 0.2, "discount1": 0.02, "discount2": 0.5}
+  ],
+  "covariance_reference": "Integrate all five moments G(q1),G(q2),G(2q1),G(q1+q2),G(2q2). Subtract products in high precision. Record full same-path covariance and the asymptotic delta-method coefficient J*Cov*J.T, plus the incorrect diagonal-only comparison; no finite-sample performance claim.",
+  "jacobian_case_names": ["positive", "zero", "negative"],
+  "jacobian_stencil": "five-point central",
+  "jacobian_step_fraction": 0.0001,
+  "jacobian_step_domain": "Column G1: min(G1-G2,1-G1,G2^(q1/q2)-G1). Column G2: min(G2,G1-G2,G2-G1^(q2/q1)). Multiply by step_fraction; verify positive steps and retain them.",
+  "jacobian_scaled_absolute_tolerance": 2e-8,
+  "near_discount_cases": [
+    {"name": "gap_1e2", "distance": 0.2, "drift": 0.1, "sigma": 0.3, "discount1": 0.7, "discount2": 0.707},
+    {"name": "gap_1e4", "distance": 0.2, "drift": 0.1, "sigma": 0.3, "discount1": 0.7, "discount2": 0.70007},
+    {"name": "gap_1e6", "distance": 0.2, "drift": 0.1, "sigma": 0.3, "discount1": 0.7, "discount2": 0.7000007}
+  ],
+  "near_discount_physical_parameter_relative_tolerance": 1e-7,
+  "near_discount_exact_input_scaled_absolute_tolerance": 3e-12,
+  "near_discount_reference_note": "Also evaluate the inverse algebra at 100 digits using the exact rounded probability inputs. This isolates numerical inverse error from unavoidable input quantization; it is not an independent model reference.",
+  "near_discount_sensitivity": "Absolute row sums of d(a,sigma)/d(logG1,logG2), reported separately in parameter units. Require each to increase over the ordered cases; final/first >= 1000. Zero drift never uses a relative drift error.",
+  "minimum_sensitivity_growth": 1000,
+  "expected_rejections": [
+    "probability_zero", "probability_one", "probability_order", "zero_diffusion_boundary",
+    "infeasible_diffusion", "unresolved_diffusion_boundary", "unresolved_probability_gap",
+    "unresolved_discount_gap", "nonpositive_distance", "discount_order", "unrepresentable_parameters"
+  ],
+  "tail_bias_statement": "For each positive q: 0 <= G_infinity(q)-G_T(q) <= exp(-q*T). Recorded as a theorem only; finite-T outputs are not substituted for infinite-horizon inputs and no censored-data identification experiment is claimed.",
+  "retention": "Publish source and protocol first. Refuse existing output directory. Preserve every case, every rejection receipt, failures, before/after source hashes and environment. No target clipping, tolerance retuning or performance claim.",
+  "interpretation": "A two-parameter local identification module, including zero/negative drift; no full-network BP replacement, financial equity/put operator, statistical sample-complexity comparison or training-speed evidence."
+}

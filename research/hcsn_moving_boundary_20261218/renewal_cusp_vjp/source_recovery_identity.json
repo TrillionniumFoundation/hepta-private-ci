@@ -1,0 +1,35 @@
+{
+  "remote_source_only_commit": "6c857206c3a5b08b9be8607f6676d424008d4283",
+  "initial_recovery_basis": "Four successful apply_patch payloads and one controlled generator body; offline store copies were committed without a ref update by this agent.",
+  "original_five_files_read_back_from_github": true,
+  "recovered_local_files": {
+    "manual.py": {
+      "sha256": "859c84a2b40285ebad908cc544fab6d2ba457b2e9b2d4a43d2e000427da2c6db",
+      "bytes": 5769,
+      "same_as_remote_readback": true
+    },
+    "cohort.py": {
+      "sha256": "2f7aff34f186e005ee268bcd059dc2930c2c79fbd13c822cca18be3f3e13abe9",
+      "bytes": 5538,
+      "same_as_remote_readback": true
+    },
+    "torch_bridge.py": {
+      "sha256": "d63ef2e2bd2a031bb6b4b81c894d98a6a2b37d46e7a1895a3e94fd0e4f5513c7",
+      "bytes": 3131,
+      "same_as_remote_readback": true
+    },
+    "verify_extraction.py": {
+      "sha256": "cb3d927046fbd5300ee6d2e8838be870050f0df157b680895e1cf888f35d6acf",
+      "bytes": 2367,
+      "same_as_remote_readback": true
+    },
+    "__init__.py": {
+      "sha256": "89a5272538a157ed646139b6f9526ea3c343be96e29a991e11e4567592a4b58b",
+      "bytes": 187,
+      "same_as_remote_readback": true
+    }
+  },
+  "all_recovered_local_files_equal_remote": true,
+  "source_only_commit_numerical_qualification": false,
+  "later_changes": "Import sorting, UTC alias, explicit failure-retention lint annotations, package docstring clarification and runner runtime metadata; formatting separately AST-checked."
+}

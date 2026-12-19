@@ -1,0 +1,55 @@
+{
+  "commands": [
+    {
+      "command": [
+        "/workspace/scratch/db834df99332/.venv-hcsn/bin/ruff",
+        "format",
+        "research/hcsn_moving_boundary_20261218/two_discount_identification/inverse.py",
+        "research/hcsn_moving_boundary_20261218/two_discount_identification/test_inverse.py",
+        "research/hcsn_moving_boundary_20261218/two_discount_identification/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "3 files reformatted\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/db834df99332/.venv-hcsn/bin/just",
+        "fmt"
+      ],
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/workspace/scratch/db834df99332/.venv-hcsn/bin/ruff",
+        "check",
+        "research/hcsn_moving_boundary_20261218/two_discount_identification/inverse.py",
+        "research/hcsn_moving_boundary_20261218/two_discount_identification/test_inverse.py",
+        "research/hcsn_moving_boundary_20261218/two_discount_identification/verify.py"
+      ],
+      "exit_code": 0,
+      "stdout": "All checks passed!\n",
+      "stderr": ""
+    }
+  ],
+  "source_identity": {
+    "inverse.py": {
+      "before_sha256": "4ef872ade5bf8aa400574adb96495cc7391b442a7e8838b9cf9fd40a1fe5affc",
+      "after_sha256": "dc5ba38692cf4877477b288bca12c10a8658a4eacfde17de0e3ca70b577af1af",
+      "ast_unchanged": true
+    },
+    "test_inverse.py": {
+      "before_sha256": "1c06a59b16c9280b4d07ffedbae8cb04ddce91b32b882c148e724fdb07ea0b6e",
+      "after_sha256": "35123579f0d823efce5dab6bd8c646d01a0311786d6df8d0dfb485d53196b6cc",
+      "ast_unchanged": true
+    },
+    "verify.py": {
+      "before_sha256": "9c4fffdfd1b8befa4633677d990c2bf9d0874b6baab0246093d2cd15180aa2da",
+      "after_sha256": "e90e6d93e748f4a450a450b8c26deb9e7877f32e497317adc150b8c41c506b49",
+      "ast_unchanged": true
+    }
+  },
+  "formal_validation_executed": false
+}

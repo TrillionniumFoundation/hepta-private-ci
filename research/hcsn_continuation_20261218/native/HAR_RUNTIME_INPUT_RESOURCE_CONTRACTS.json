@@ -1,0 +1,126 @@
+{
+  "schema": "hcsn.official-runtime.input-resource-contracts.v1",
+  "observation_date": "2026-12-18",
+  "user_timezone": "America/New_York",
+  "method": "Read exact installed official executable/source and resource registry; no source, configuration, resource limit, or account credentials changed",
+  "sources": [
+    {
+      "file": "hepta-compute",
+      "sha256": "9657640df4b870bbecf9973f9d1c314ae1fe61b131ac0f718e8fbb61d2d1c26a"
+    },
+    {
+      "file": "hepta_compute_base.py",
+      "sha256": "bd9096289d9e1a8612488f96fb0c91c984e504fef07c0a77d5e7c3050c5ee5e9"
+    },
+    {
+      "file": "hepta_compute_adoption.py",
+      "sha256": "b4251002dccb3721c02baed34bf8308fe78b8bb88e8fb594ca2ea0ca619d86e3"
+    },
+    {
+      "file": "hepta-colab-account",
+      "sha256": "86ed8ff29df8c3362ec6fd9f014032675d672e7259a9ce9987a55bcd0c8b61c8"
+    },
+    {
+      "file": "release_dispatcher.py",
+      "sha256": "6c94197c4da9211201fbbac3a748804eb37619f7ddf24c475230bc1d95cc4800"
+    },
+    {
+      "file": "release-map.json",
+      "sha256": "06355595dff88ab93378bdbd224bcd99494ac5a5bfa7a931c575f5ae10172f96",
+      "contents_omitted": true
+    },
+    {
+      "file": "current manage_colab.py",
+      "sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6"
+    },
+    {
+      "file": "account_launcher.py",
+      "sha256": "55a3cc7a5dced8da73b6047b360d0aafe45b3eb4add5784b2191eb54fc6478ce"
+    },
+    {
+      "file": "hepta_colab.py",
+      "sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e"
+    },
+    {
+      "file": "resource_profiles.py",
+      "sha256": "f037d5b1b2bc9faeead014a19fd00d3c69d1183ebf270b6f9677331e4e7512f1"
+    },
+    {
+      "file": "remote_runner.py",
+      "sha256": "e5c1ab1259a466772f91254f4ca2d87323083fab54ade944a795fe4eba73d9a7"
+    }
+  ],
+  "private_input": {
+    "supported_provider": "kaggle",
+    "colab_router_refusal": "COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED",
+    "max_total_bytes": 67108864,
+    "max_file_bytes": 67108864,
+    "max_files": 32,
+    "max_manifest_bytes": 131072,
+    "manifest_schema": "hepta-private-input-manifest-v1",
+    "required_top_level_fields": [
+      "schema",
+      "owning_task",
+      "is_private",
+      "license_name",
+      "total_bytes",
+      "files"
+    ],
+    "numpy_package_bytes": 43466769,
+    "package_fits": true,
+    "numpy_package_sha256": "9603bf9a53b8b5f4073d669b0d7737309cb75841a4a61ef21ca8c92a3d21aa34",
+    "source_functions": [
+      "read_private_manifest",
+      "validate_provider_intent",
+      "private_input_guard"
+    ],
+    "mount_not_attempted": true
+  },
+  "colab": {
+    "legacy_resource_profile": "legacy-600s-32m-v1",
+    "legacy_file_limit_bytes": 33554432,
+    "research_resource_profile": "research-3600s-128m-v1",
+    "research_file_limit_bytes": 134217728,
+    "research_profile_max_wall_seconds": 3600,
+    "research_profile_max_output_bytes": 8388608,
+    "actual_task_wall_seconds": 600,
+    "task_science_seconds": 480,
+    "official_selector": [
+      "manage",
+      "create",
+      "--resource-profile",
+      "research-3600s-128m-v1"
+    ],
+    "selected_profile_bound_by": "--provision-key KEY manage bind --key KEY",
+    "current_manager_support_verified": true,
+    "resource_contract_sha256": "9f75cbf3fc26a1b8f99e79fd89c6446f5d021cd4e94cfc6bcab66dcbc9143eb3",
+    "router_exposes_resource_selector": false,
+    "official_account_manager_exposes_selector": true,
+    "source_limit_bytes": 262144,
+    "max_declared_artifacts": 32,
+    "old_runtime_profile_modified": false,
+    "new_resource_allocation_performed": false,
+    "source_functions": [
+      "Manager.create",
+      "Manager.bind",
+      "scoped_profile",
+      "verify_profile",
+      "_hepta_main"
+    ]
+  },
+  "failure_diagnosis": {
+    "request_id": "hcsn-har-seed-20261218-t4-v1",
+    "wrapper_receipt_sha256": "37aef0be86f2f5819ef0b0d6e39183f311f9c4b246a5b6af959df77bd2a19432",
+    "observed": "OSError [Errno 27] File too large while writing the official outer ZIP; scientific entry not started",
+    "source_based_explanation": "The router passes no profile selector; the manager defaults to the closed 32-MiB legacy contract; the official runner binds RLIMIT_FSIZE to max_artifact_bytes. The 61,005,872-byte input exceeds that bound.",
+    "outer_archive_bytes": 61005872,
+    "input_and_source_bytes_changed": false
+  },
+  "scope": {
+    "no_credential_files_read": true,
+    "no_authentication_or_profile_configuration_modified": true,
+    "no_limit_override": true,
+    "no_dataset_file_splitting": true,
+    "memory_capacity_not_claimed": true
+  }
+}

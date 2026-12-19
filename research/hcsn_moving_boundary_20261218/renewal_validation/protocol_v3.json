@@ -1,0 +1,142 @@
+{
+  "profile": "calendar-renewal-v3-hump-refinement",
+  "development_disclosure": "v1/v2 raw attempts are retained. Four cases passed at v2. Hump had time-refinement change 0.00020229606414901014 against the unchanged 0.0002 threshold. Only that remaining case is refined; the other four passes are carried with source references. The transport formula is unchanged; only the input interval cap is increased from 512 to 1024.",
+  "times": [
+    0,
+    0.25,
+    0.6,
+    1.1,
+    1.6
+  ],
+  "initial_margin": 0.17,
+  "reset_margin": 0.13,
+  "drift": 0.03,
+  "sigma": 0.31,
+  "refractory": 0.2,
+  "cutoff": 4.0,
+  "space_nodes": [
+    512,
+    768
+  ],
+  "time_intervals": [
+    512,
+    1024
+  ],
+  "monte_carlo_paths_per_case": 65536,
+  "family_alpha_mean": 0.0005,
+  "family_alpha_affine_histogram": 0.0005,
+  "high_precision_digits": 100,
+  "acceptance": {
+    "finest_time_refinement_absolute": 0.0002,
+    "finest_space_mean_absolute": 2e-07,
+    "finest_space_flux_absolute": 2e-06,
+    "mass_and_count_residual_absolute": 0.0002,
+    "affine_mean_reference_absolute": 0.0002,
+    "affine_first_hit_flux_absolute": 2e-07
+  },
+  "cases": [
+    {
+      "name": "affine_neutral",
+      "boundary": [
+        0,
+        0.0075,
+        0.018,
+        0.033,
+        0.048
+      ],
+      "affine_relative_drift": 0,
+      "seed": 912181
+    },
+    {
+      "name": "affine_toward",
+      "boundary": [
+        0,
+        0.03,
+        0.072,
+        0.132,
+        0.192
+      ],
+      "affine_relative_drift": -0.09,
+      "seed": 912182
+    },
+    {
+      "name": "affine_escape",
+      "boundary": [
+        0,
+        -0.02,
+        -0.048,
+        -0.088,
+        -0.128
+      ],
+      "affine_relative_drift": 0.11,
+      "seed": 912183
+    },
+    {
+      "name": "hump",
+      "boundary": [
+        0,
+        0.045,
+        0.085,
+        0.02,
+        -0.025
+      ],
+      "seed": 912184
+    },
+    {
+      "name": "alternating",
+      "boundary": [
+        0,
+        -0.03,
+        0.05,
+        -0.04,
+        0.035
+      ],
+      "seed": 912185
+    }
+  ],
+  "execution": {
+    "blas_threads": 1,
+    "performance_claim": false,
+    "all_failed_grids_retained": true,
+    "source_and_protocol_published_before_formal_run": true,
+    "stored": "Every attempted grid: event intensity, initial first-hit laws and mass diagnostics. MC: all-count histogram and RNG seed, no discarded paths. Internal cohort matrices are reproducible workspaces, not separately serialized."
+  },
+  "scope": "Deterministic piecewise-affine boundary, positive fixed reset margin and refractory period, uniform aligned time grid. No trainable-reset VJP, nonlinear stochastic feedback, multimodal training or speed claim.",
+  "additional_grids": [
+    [
+      1024,
+      512
+    ],
+    [
+      1024,
+      768
+    ]
+  ],
+  "prior_evidence": {
+    "path": "renewal_validation/run_v2.json",
+    "sha256": "6a10dbba85d623af3dfd98688a6151a52bf4361c6ca66a07d3cfb22e9b2b1d5b",
+    "published_commit": "6fd338f7c3532d77fd36dc0f8e54cd597e2c5e89",
+    "reuse": "Four completed v2 qualifications; hump 512/512 grid and its original MC histogram. No new sampling is claimed.",
+    "operator_sha256_pairs": {
+      "renewal_transport.py": [
+        "62e5592a414c9d7b3a02054767e81de35d5695ad4ad066f5b135bf85f0ad0f2f",
+        "18129521aafd041b8988bbc0cc84861dd0ae88ab61f0e880f57d5ab3645e2484"
+      ],
+      "moving_boundary.py": [
+        "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f",
+        "59581a0dde71039ef11cc944bc8cbd36c9051f6e53c6ceccd2aa351906c4f25f"
+      ],
+      "renewal_event_sampler.py": [
+        "b502d19154c4007777953852fa0352ad6abc18be58d21deb1edef80bec371606",
+        "b502d19154c4007777953852fa0352ad6abc18be58d21deb1edef80bec371606"
+      ]
+    }
+  },
+  "reuse_grid": [
+    512,
+    512
+  ],
+  "case_selection": [
+    "hump"
+  ]
+}

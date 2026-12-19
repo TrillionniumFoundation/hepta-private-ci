@@ -1,0 +1,1297 @@
+{
+  "schema": "hcsn-factorized-saved-array-review-v1",
+  "scope": "Retained-array arithmetic and source/native receipt binding only; no Torch import, solver, backward, timing or GPU rerun.",
+  "checks": {
+    "complete": true,
+    "count": true,
+    "protocol": true,
+    "payload": true,
+    "sources": true,
+    "job_source": true,
+    "native_outcome": true,
+    "single_submission": true,
+    "device": true,
+    "artifacts": true,
+    "stdout_record_inventory": true,
+    "comparison_inventory": true,
+    "unique_records": true,
+    "oracle_binding": true,
+    "warm_seam_visible_history": true
+  },
+  "numeric": [
+    {
+      "name": "dense_cpu_8_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 3.552713678800501e-15,
+      "maximum_allowed_fraction": 5.423240045423049e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_intensity",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.4086385670187668e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_boundary",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 3.3306690738754696e-15,
+      "maximum_allowed_fraction": 1.9340261824025354e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_terminal_queue",
+      "components": 6,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.4086385670187668e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 5.551115123125783e-16,
+      "maximum_allowed_fraction": 8.905124248911556e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_split_outputs",
+      "components": 298,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_split_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 3.3306690738754696e-15,
+      "maximum_allowed_fraction": 5.423240045423049e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_batch_intensity",
+      "components": 48,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.4214102252578885e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 8.881784197001252e-15,
+      "maximum_allowed_fraction": 5.861029353492738e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_8_batch_input_gradient",
+      "components": 48,
+      "gradient": true,
+      "maximum_error": 1.3010426069826053e-17,
+      "maximum_allowed_fraction": 6.49019518511974e-09,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 3.1086244689504383e-15,
+      "maximum_allowed_fraction": 6.101145051100931e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_intensity",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.4086385670187668e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_boundary",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 3.3306690738754696e-15,
+      "maximum_allowed_fraction": 1.9622772314096293e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_terminal_queue",
+      "components": 6,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.4086385670187668e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 5.551115123125783e-16,
+      "maximum_allowed_fraction": 8.905124248911556e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_split_outputs",
+      "components": 298,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_split_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 2.886579864025407e-15,
+      "maximum_allowed_fraction": 6.101145051100931e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_batch_intensity",
+      "components": 48,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.4214102252578885e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 7.993605777301127e-15,
+      "maximum_allowed_fraction": 4.2980881925613404e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_8_batch_input_gradient",
+      "components": 48,
+      "gradient": true,
+      "maximum_error": 1.3010426069826053e-17,
+      "maximum_allowed_fraction": 6.457627598199789e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_8_outputs",
+      "components": 282,
+      "gradient": false,
+      "maximum_error": 1.3322676295501878e-15,
+      "maximum_allowed_fraction": 9.811386157048134e-07,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_8_vector_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 4.311389627628238e-08,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_8_density_gradient",
+      "components": 256,
+      "gradient": true,
+      "maximum_error": 1.0408340855860843e-17,
+      "maximum_allowed_fraction": 4.641245687378519e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_8_queue_gradient",
+      "components": 6,
+      "gradient": true,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_8_count_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_8_boundary_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 4.440892098500626e-16,
+      "maximum_allowed_fraction": 5.167794835111377e-08,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 3.1086244689504383e-15,
+      "maximum_allowed_fraction": 5.423240045423049e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_intensity",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 9.992007221626409e-16,
+      "maximum_allowed_fraction": 1.5847183878961125e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_boundary",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 3.552713678800501e-15,
+      "maximum_allowed_fraction": 1.9501003941889994e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_terminal_queue",
+      "components": 6,
+      "gradient": false,
+      "maximum_error": 9.992007221626409e-16,
+      "maximum_allowed_fraction": 1.5847183878961125e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 5.551115123125783e-16,
+      "maximum_allowed_fraction": 8.905124248911556e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_split_outputs",
+      "components": 298,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_split_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 3.1086244689504383e-15,
+      "maximum_allowed_fraction": 5.423240045423049e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_batch_intensity",
+      "components": 48,
+      "gradient": false,
+      "maximum_error": 9.992007221626409e-16,
+      "maximum_allowed_fraction": 1.5847183878961125e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 9.769962616701378e-15,
+      "maximum_allowed_fraction": 2.6164060203510244e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_8_batch_input_gradient",
+      "components": 48,
+      "gradient": true,
+      "maximum_error": 1.3010426069826053e-17,
+      "maximum_allowed_fraction": 6.457627598199789e-09,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 3.3306690738754696e-15,
+      "maximum_allowed_fraction": 5.423240045423049e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_intensity",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 1.1102230246251565e-15,
+      "maximum_allowed_fraction": 1.7607982087734584e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_boundary",
+      "components": 16,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 3.552713678800501e-15,
+      "maximum_allowed_fraction": 2.2286861647874282e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_terminal_queue",
+      "components": 6,
+      "gradient": false,
+      "maximum_error": 1.1102230246251565e-15,
+      "maximum_allowed_fraction": 1.7607982087734584e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 5.551115123125783e-16,
+      "maximum_allowed_fraction": 8.905124248911556e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_split_outputs",
+      "components": 298,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_split_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 3.3306690738754696e-15,
+      "maximum_allowed_fraction": 5.423240045423049e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_batch_intensity",
+      "components": 48,
+      "gradient": false,
+      "maximum_error": 9.992007221626409e-16,
+      "maximum_allowed_fraction": 1.5847183878961125e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 9.325873406851315e-15,
+      "maximum_allowed_fraction": 2.497478473971432e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_8_batch_input_gradient",
+      "components": 48,
+      "gradient": true,
+      "maximum_error": 1.5612511283791264e-17,
+      "maximum_allowed_fraction": 7.779779757672564e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_8_outputs",
+      "components": 282,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 5.095094580833989e-07,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_8_vector_gradient",
+      "components": 40,
+      "gradient": true,
+      "maximum_error": 1.3322676295501878e-15,
+      "maximum_allowed_fraction": 6.297357778443911e-08,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_8_density_gradient",
+      "components": 256,
+      "gradient": true,
+      "maximum_error": 1.0408340855860843e-17,
+      "maximum_allowed_fraction": 4.6483877507094935e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_8_queue_gradient",
+      "components": 6,
+      "gradient": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "maximum_allowed_fraction": 4.908939349886701e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_8_count_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_8_boundary_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "maximum_allowed_fraction": 1.7776180207102352e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_intensity",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 1.2212453270876722e-15,
+      "maximum_allowed_fraction": 1.94428730292984e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_boundary",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 6.938893903907228e-18,
+      "maximum_allowed_fraction": 4.786820525646014e-08,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 3.774758283725532e-15,
+      "maximum_allowed_fraction": 2.125863975600905e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_terminal_queue",
+      "components": 10,
+      "gradient": false,
+      "maximum_error": 1.2212453270876722e-15,
+      "maximum_allowed_fraction": 1.94428730292984e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 5.551115123125783e-16,
+      "maximum_allowed_fraction": 8.998057148221664e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 6.938893903907228e-18,
+      "maximum_allowed_fraction": 4.786820525646014e-08,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_split_outputs",
+      "components": 334,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_split_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "maximum_allowed_fraction": 1.7776180207102352e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_batch_intensity",
+      "components": 96,
+      "gradient": false,
+      "maximum_error": 1.2212453270876722e-15,
+      "maximum_allowed_fraction": 1.94428730292984e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 1.0658141036401503e-14,
+      "maximum_allowed_fraction": 1.402161876479678e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cpu_16_batch_input_gradient",
+      "components": 96,
+      "gradient": true,
+      "maximum_error": 1.431146867680866e-17,
+      "maximum_allowed_fraction": 7.039056784009122e-09,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 5.10702591327572e-15,
+      "maximum_allowed_fraction": 1.3628404825445136e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_intensity",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 7.771561172376096e-16,
+      "maximum_allowed_fraction": 1.23727373822808e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_boundary",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 2.4424906541753444e-15,
+      "maximum_allowed_fraction": 1.5462928079997786e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_terminal_queue",
+      "components": 10,
+      "gradient": false,
+      "maximum_error": 7.771561172376096e-16,
+      "maximum_allowed_fraction": 1.23727373822808e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 5.551115123125783e-16,
+      "maximum_allowed_fraction": 8.998057148221664e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_split_outputs",
+      "components": 334,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_split_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 3.1086244689504383e-15,
+      "maximum_allowed_fraction": 3.5552360414204705e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_batch_intensity",
+      "components": 96,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.4227104647089583e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 9.325873406851315e-15,
+      "maximum_allowed_fraction": 8.693403634174002e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cpu_16_batch_input_gradient",
+      "components": 96,
+      "gradient": true,
+      "maximum_error": 8.239936510889834e-18,
+      "maximum_allowed_fraction": 4.093847230480529e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_16_outputs",
+      "components": 302,
+      "gradient": false,
+      "maximum_error": 1.5543122344752192e-15,
+      "maximum_allowed_fraction": 9.789460408474048e-07,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_16_vector_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 2.831068712794149e-15,
+      "maximum_allowed_fraction": 3.356584849317896e-07,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_16_density_gradient",
+      "components": 256,
+      "gradient": true,
+      "maximum_error": 1.734723475976807e-17,
+      "maximum_allowed_fraction": 7.699891521063175e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_16_queue_gradient",
+      "components": 10,
+      "gradient": true,
+      "maximum_error": 2.7755575615628914e-17,
+      "maximum_allowed_fraction": 7.65897930603255e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_16_count_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "warm_cpu_16_boundary_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 2.220446049250313e-16,
+      "maximum_allowed_fraction": 2.6144072460098178e-08,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 4.440892098500626e-15,
+      "maximum_allowed_fraction": 1.2736138661726104e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_intensity",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 1.2212453270876722e-15,
+      "maximum_allowed_fraction": 1.94428730292984e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_boundary",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 6.938893903907228e-18,
+      "maximum_allowed_fraction": 4.786820525646014e-08,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 3.9968028886505635e-15,
+      "maximum_allowed_fraction": 2.090528651193325e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_terminal_queue",
+      "components": 10,
+      "gradient": false,
+      "maximum_error": 1.2212453270876722e-15,
+      "maximum_allowed_fraction": 1.94428730292984e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 6.661338147750939e-16,
+      "maximum_allowed_fraction": 1.0797668577865997e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 6.938893903907228e-18,
+      "maximum_allowed_fraction": 4.786820525646014e-08,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_split_outputs",
+      "components": 334,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_split_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "maximum_allowed_fraction": 1.2099331728639797e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_batch_intensity",
+      "components": 96,
+      "gradient": false,
+      "maximum_error": 1.2212453270876722e-15,
+      "maximum_allowed_fraction": 1.94428730292984e-06,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 1.0658141036401503e-14,
+      "maximum_allowed_fraction": 4.7673503800309047e-07,
+      "passed": true
+    },
+    {
+      "name": "dense_cuda_16_batch_input_gradient",
+      "components": 96,
+      "gradient": true,
+      "maximum_error": 1.5178830414797062e-17,
+      "maximum_allowed_fraction": 7.465666286070282e-09,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "maximum_allowed_fraction": 9.480629443787921e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_intensity",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 9.992007221626409e-16,
+      "maximum_allowed_fraction": 1.5907805205789599e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_boundary",
+      "components": 32,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_terminal_density",
+      "components": 256,
+      "gradient": false,
+      "maximum_error": 3.552713678800501e-15,
+      "maximum_allowed_fraction": 2.090528651193325e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_terminal_queue",
+      "components": 10,
+      "gradient": false,
+      "maximum_error": 9.992007221626409e-16,
+      "maximum_allowed_fraction": 1.5907805205789599e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_terminal_count",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 6.661338147750939e-16,
+      "maximum_allowed_fraction": 1.0797668577865997e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_terminal_boundary",
+      "components": 2,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_split_outputs",
+      "components": 334,
+      "gradient": false,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_split_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 3.9968028886505635e-15,
+      "maximum_allowed_fraction": 5.332854062130705e-07,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_batch_intensity",
+      "components": 96,
+      "gradient": false,
+      "maximum_error": 1.1102230246251565e-15,
+      "maximum_allowed_fraction": 1.778388080886198e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_batch_parameter_gradient",
+      "components": 24,
+      "gradient": true,
+      "maximum_error": 1.0880185641326534e-14,
+      "maximum_allowed_fraction": 1.3741186389500842e-06,
+      "passed": true
+    },
+    {
+      "name": "factorized_cuda_16_batch_input_gradient",
+      "components": 96,
+      "gradient": true,
+      "maximum_error": 1.1709383462843448e-17,
+      "maximum_allowed_fraction": 5.756367693881866e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_16_outputs",
+      "components": 302,
+      "gradient": false,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 5.581283238012281e-07,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_16_vector_gradient",
+      "components": 56,
+      "gradient": true,
+      "maximum_error": 8.881784197001252e-16,
+      "maximum_allowed_fraction": 1.3705101915476712e-07,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_16_density_gradient",
+      "components": 256,
+      "gradient": true,
+      "maximum_error": 1.5612511283791264e-17,
+      "maximum_allowed_fraction": 6.961898191541209e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_16_queue_gradient",
+      "components": 10,
+      "gradient": true,
+      "maximum_error": 1.3877787807814457e-17,
+      "maximum_allowed_fraction": 5.278936042373535e-09,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_16_count_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 0.0,
+      "maximum_allowed_fraction": 0.0,
+      "passed": true
+    },
+    {
+      "name": "warm_cuda_16_boundary_gradient",
+      "components": 2,
+      "gradient": true,
+      "maximum_error": 2.220446049250313e-16,
+      "maximum_allowed_fraction": 2.6144072460098178e-08,
+      "passed": true
+    }
+  ],
+  "timing": [
+    {
+      "name": "timing_8_1",
+      "checks": {
+        "dense_retained_record": true,
+        "factorized_retained_record": true,
+        "paired_value_gradient_gate": true,
+        "paired_time_arithmetic": true,
+        "scope": true
+      },
+      "passed": true,
+      "maximum_gradient_error": 8.881784197001252e-16,
+      "maximum_loss_error": 1.1102230246251565e-16,
+      "median_paired_time_ratio": 0.9662947827785175,
+      "minimum_paired_time_ratio": 0.532329296485906,
+      "maximum_paired_time_ratio": 1.0461277121216566,
+      "median_seconds": {
+        "dense": 0.05488813600004505,
+        "factorized": 0.06444587399994361
+      },
+      "median_memory": {
+        "dense": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 82248192.0,
+          "incremental_peak_bytes": 15134720.0,
+          "reserved_bytes": 83886080.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 70217216.0,
+          "incremental_peak_bytes": 3103744.0,
+          "reserved_bytes": 83886080.0
+        }
+      },
+      "median_incremental_peak_ratio": 4.876278455955131,
+      "median_absolute_peak_ratio": 1.1713394048547867
+    },
+    {
+      "name": "timing_8_8",
+      "checks": {
+        "dense_retained_record": true,
+        "factorized_retained_record": true,
+        "paired_value_gradient_gate": true,
+        "paired_time_arithmetic": true,
+        "scope": true
+      },
+      "passed": true,
+      "maximum_gradient_error": 4.440892098500626e-16,
+      "maximum_loss_error": 0.0,
+      "median_paired_time_ratio": 0.9801104072299947,
+      "minimum_paired_time_ratio": 0.7588964048471197,
+      "maximum_paired_time_ratio": 1.0360946722093576,
+      "median_seconds": {
+        "dense": 0.05558921600004396,
+        "factorized": 0.0565439829999832
+      },
+      "median_memory": {
+        "dense": {
+          "baseline_allocated_bytes": 67113984.0,
+          "peak_allocated_bytes": 154933760.0,
+          "incremental_peak_bytes": 87819776.0,
+          "reserved_bytes": 167772160.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67113984.0,
+          "peak_allocated_bytes": 71477248.0,
+          "incremental_peak_bytes": 4363264.0,
+          "reserved_bytes": 167772160.0
+        }
+      },
+      "median_incremental_peak_ratio": 20.12708284440272,
+      "median_absolute_peak_ratio": 2.1675954843700755
+    },
+    {
+      "name": "timing_8_32",
+      "checks": {
+        "dense_retained_record": true,
+        "factorized_retained_record": true,
+        "paired_value_gradient_gate": true,
+        "paired_time_arithmetic": true,
+        "scope": true
+      },
+      "passed": true,
+      "maximum_gradient_error": 4.440892098500626e-16,
+      "maximum_loss_error": 1.1102230246251565e-16,
+      "median_paired_time_ratio": 1.0205239790385066,
+      "minimum_paired_time_ratio": 0.8278344263584001,
+      "maximum_paired_time_ratio": 1.211698215362322,
+      "median_seconds": {
+        "dense": 0.06069989999991776,
+        "factorized": 0.058012920000010126
+      },
+      "median_memory": {
+        "dense": {
+          "baseline_allocated_bytes": 67117056.0,
+          "peak_allocated_bytes": 404154880.0,
+          "incremental_peak_bytes": 337037824.0,
+          "reserved_bytes": 503316480.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67117056.0,
+          "peak_allocated_bytes": 77863424.0,
+          "incremental_peak_bytes": 10746368.0,
+          "reserved_bytes": 503316480.0
+        }
+      },
+      "median_incremental_peak_ratio": 31.36295202248797,
+      "median_absolute_peak_ratio": 5.1905613603635
+    },
+    {
+      "name": "timing_16_1",
+      "checks": {
+        "dense_retained_record": true,
+        "factorized_retained_record": true,
+        "paired_value_gradient_gate": true,
+        "paired_time_arithmetic": true,
+        "scope": true
+      },
+      "passed": true,
+      "maximum_gradient_error": 1.7763568394002505e-15,
+      "maximum_loss_error": 1.1102230246251565e-16,
+      "median_paired_time_ratio": 0.9957113387806505,
+      "minimum_paired_time_ratio": 0.8319674052478125,
+      "maximum_paired_time_ratio": 1.0317407144642,
+      "median_seconds": {
+        "dense": 0.10673056799998903,
+        "factorized": 0.10833214500007671
+      },
+      "median_memory": {
+        "dense": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 98291712.0,
+          "incremental_peak_bytes": 31178240.0,
+          "reserved_bytes": 517996544.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67113472.0,
+          "peak_allocated_bytes": 70384640.0,
+          "incremental_peak_bytes": 3271168.0,
+          "reserved_bytes": 517996544.0
+        }
+      },
+      "median_incremental_peak_ratio": 9.531225543903584,
+      "median_absolute_peak_ratio": 1.3964937804611914
+    },
+    {
+      "name": "timing_16_8",
+      "checks": {
+        "dense_retained_record": true,
+        "factorized_retained_record": true,
+        "paired_value_gradient_gate": true,
+        "paired_time_arithmetic": true,
+        "scope": true
+      },
+      "passed": true,
+      "maximum_gradient_error": 1.3322676295501878e-15,
+      "maximum_loss_error": 1.1102230246251565e-16,
+      "median_paired_time_ratio": 1.055831515423968,
+      "minimum_paired_time_ratio": 0.9585607308795875,
+      "maximum_paired_time_ratio": 1.902453318473956,
+      "median_seconds": {
+        "dense": 0.12677887600000304,
+        "factorized": 0.10592648399995142
+      },
+      "median_memory": {
+        "dense": {
+          "baseline_allocated_bytes": 67115008.0,
+          "peak_allocated_bytes": 245508096.0,
+          "incremental_peak_bytes": 178393088.0,
+          "reserved_bytes": 517996544.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67115008.0,
+          "peak_allocated_bytes": 73713152.0,
+          "incremental_peak_bytes": 6598144.0,
+          "reserved_bytes": 517996544.0
+        }
+      },
+      "median_incremental_peak_ratio": 27.03685885000388,
+      "median_absolute_peak_ratio": 3.3305874099645068
+    },
+    {
+      "name": "timing_16_32",
+      "checks": {
+        "dense_retained_record": true,
+        "factorized_retained_record": true,
+        "paired_value_gradient_gate": true,
+        "paired_time_arithmetic": true,
+        "scope": true
+      },
+      "passed": true,
+      "maximum_gradient_error": 1.1102230246251565e-15,
+      "maximum_loss_error": 0.0,
+      "median_paired_time_ratio": 1.0239109460370794,
+      "minimum_paired_time_ratio": 0.9890472192749383,
+      "maximum_paired_time_ratio": 1.0680604262339597,
+      "median_seconds": {
+        "dense": 0.10768467900004453,
+        "factorized": 0.10524230299995452
+      },
+      "median_memory": {
+        "dense": {
+          "baseline_allocated_bytes": 67121152.0,
+          "peak_allocated_bytes": 750249984.0,
+          "incremental_peak_bytes": 683128832.0,
+          "reserved_bytes": 937426944.0
+        },
+        "factorized": {
+          "baseline_allocated_bytes": 67121152.0,
+          "peak_allocated_bytes": 86319616.0,
+          "incremental_peak_bytes": 19198464.0,
+          "reserved_bytes": 937426944.0
+        }
+      },
+      "median_incremental_peak_ratio": 35.58247326452783,
+      "median_absolute_peak_ratio": 8.691535235745256
+    }
+  ],
+  "guards": [
+    {
+      "name": "guard_factor_exponent",
+      "passed": true,
+      "message": "parameters outside the bounded factor-exponent domain"
+    },
+    {
+      "name": "guard_noninteger_delay",
+      "passed": true,
+      "message": "positive integer refractory delay required"
+    },
+    {
+      "name": "guard_warm_shape",
+      "passed": true,
+      "message": "synchronized warm state shape/step mismatch"
+    },
+    {
+      "name": "guard_warm_dtype",
+      "passed": true,
+      "message": "warm tensors must share input dtype and device"
+    },
+    {
+      "name": "guard_warm_nonfinite",
+      "passed": true,
+      "message": "finite nonnegative warm state with fixed zero padding required"
+    },
+    {
+      "name": "guard_warm_negative",
+      "passed": true,
+      "message": "finite nonnegative warm state with fixed zero padding required"
+    },
+    {
+      "name": "guard_warm_fixed_padding",
+      "passed": true,
+      "message": "finite nonnegative warm state with fixed zero padding required"
+    }
+  ],
+  "oracle_checks": {
+    "dense_cpu_8": true,
+    "dense_cpu_8_split": true,
+    "dense_cpu_8_diagnostics": true,
+    "factorized_cpu_8": true,
+    "factorized_cpu_8_split": true,
+    "factorized_cpu_8_diagnostics": true,
+    "dense_cuda_8": true,
+    "dense_cuda_8_split": true,
+    "dense_cuda_8_diagnostics": true,
+    "factorized_cuda_8": true,
+    "factorized_cuda_8_split": true,
+    "factorized_cuda_8_diagnostics": true,
+    "dense_cpu_16": true,
+    "dense_cpu_16_split": true,
+    "dense_cpu_16_diagnostics": true,
+    "factorized_cpu_16": true,
+    "factorized_cpu_16_split": true,
+    "factorized_cpu_16_diagnostics": true,
+    "dense_cuda_16": true,
+    "dense_cuda_16_split": true,
+    "dense_cuda_16_diagnostics": true,
+    "factorized_cuda_16": true,
+    "factorized_cuda_16_split": true,
+    "factorized_cuda_16_diagnostics": true
+  },
+  "warm_seam_checks": {
+    "warm_cpu_8": true,
+    "warm_cuda_8": true,
+    "warm_cpu_16": true,
+    "warm_cuda_16": true
+  },
+  "maximum_value_error": 3.9968028886505635e-15,
+  "maximum_gradient_error": 1.0880185641326534e-14,
+  "numeric_components": 9600,
+  "array_count": 312,
+  "artifact_hashes": {
+    "factorized_arrays.npz": "1d27708018fa150d3112e87b6f4f71f46abb5cc388c051c4e9621a1d04d56efd",
+    "factorized_results.json": "73039cd0d2852900f8484e8ddaed2cd992d2e95b6e41fac8d2908e69ff0a5057",
+    "stdout.log": "d9266122f3ff858faa65a88672fd02296b9460d2a65381deddd31fe5e2ceb6e6",
+    "stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "environment_recorded": {
+    "python": "3.13.18",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cu130",
+    "torch_cuda": "13.0",
+    "device": "Tesla T4",
+    "device_bytes": 15637086208,
+    "cpu_threads": 1
+  },
+  "elapsed_seconds_recorded": 39.39847819799991,
+  "passed": true,
+  "limits": [
+    "Timing and memory are original native measurements, not independently remeasured.",
+    "Warm seam density has no separately saved full-history oracle; its domain and paired downstream gradients are checked.",
+    "Guard rejection receipts are source-reviewed, not re-executed.",
+    "One T4 session with seven paired repeats does not establish a general speed advantage."
+  ]
+}
