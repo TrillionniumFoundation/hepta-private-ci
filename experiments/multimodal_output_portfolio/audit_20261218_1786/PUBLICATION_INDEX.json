@@ -69,6 +69,26 @@
       "base": "research/ndu-feature-owner-journal-20261218-1786",
       "native_gate": "pending",
       "draft_at_publication": true
+    },
+    {
+      "number": 8634,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8634",
+      "published_source_commit": "24cac9c2131a8455b5b7b19b6069c836dc847f0d",
+      "branch": "research/ndu-cell-history-admission-20261218-1786",
+      "purpose": "Read exact original Cell admission and features from witnessed committed history",
+      "base": "research/ndu-f32-control-owner-20261218-1786",
+      "native_gate": "pending",
+      "draft_at_publication": true
+    },
+    {
+      "number": 8635,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8635",
+      "published_source_commit": "f9f91976e15bb6af025e7192cab313d1747ae842",
+      "branch": "research/ndu-masked-head-learner-20261218-1786",
+      "purpose": "Masked action mean/ridge solver with checked deployment-word residual bounds",
+      "base": "research/ndu-cell-history-admission-20261218-1786",
+      "native_gate": "pending",
+      "draft_at_publication": true
     }
   ],
   "completed_new_native_gate": {
@@ -128,6 +148,30 @@
       "codex-hepta-infer-worker-host",
       "codex-hepta-neuron"
     ],
-    "state": "isolated offline cache preparation; original 00da baseline waiting for package cache lock; no native result yet"
+    "state": "isolated COW cache prepared, formatter exit 0; first offline gate missing locked assert-json-diff v2.0.2 before source compilation; locked Cargo download in private cache resolved dependency and candidate is compiling"
+  },
+  "completed_neuron_baseline_gate": {
+    "source_commit": "00da7b1316e0db5ba2db218314d1d927231971ec",
+    "package": "codex-hepta-neuron",
+    "platform": "macOS",
+    "tests_passed": 314,
+    "skipped": 0,
+    "f32_word_cell_tests": 5,
+    "test_exit_code": 0,
+    "lock_unchanged": true,
+    "working_tree_unchanged": true,
+    "stderr_sha256": "af6a083cb2be4acf71a54ee3770d345d1c4bd57bb8cde67d3b9e7d941a67f823"
+  },
+  "integrated_candidate_next": {
+    "source_commit": "f9f91976e15bb6af025e7192cab313d1747ae842",
+    "tree": "c9977258538d63e88da5650bdeda719d3a95aff5",
+    "packages": [
+      "codex-hepta-infer-core",
+      "codex-hepta-infer-worker-host",
+      "codex-hepta-neuron"
+    ],
+    "status": "awaiting previous candidate native gate before incremental exact-source validation",
+    "lib_three_way_merge_exit": 0,
+    "merged_lib_sha256": "a7a3c9c8d65c9e3055f93bfc0dc3dfe009e2efa9b9fff558e1e967a31bc2d33b"
   }
 }

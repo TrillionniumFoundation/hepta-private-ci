@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.source-review.cell-admission-history.v1",
+  "base_commit": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+  "base_tree": "189de9a87ff0bc978220626d25322cb2ec7f5c06",
+  "branch": "research/ndu-cell-history-admission-20261218-1786",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-history-admission",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "sha256": "29e5d700f07eaa09287830e3658015a4cbf03d136506d1bbe1cfab14f411fe91",
+      "bytes": 16825,
+      "lines": 480
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+      "sha256": "db750cbe0479acd4451d65c574bd3de780dfbe009d653e65c69c77c8be962e1d",
+      "bytes": 17727,
+      "lines": 398
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_admission_history_tests.rs",
+      "sha256": "f1bb1513d514a6a54cca6d86e74ca035fee1acfb34d196d9858d51ef120271d6",
+      "bytes": 6511,
+      "lines": 183
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs",
+      "sha256": "d07462ae85074a13a233e0552a2c86e2b65fe638697e140dc680ed2c5b46611a",
+      "bytes": 6434,
+      "lines": 187
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs",
+      "sha256": "987433a438094bb9a97aa7d6de61229a5cc5988b0e5dc996ded3c1230200e99e",
+      "bytes": 12730,
+      "lines": 352
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+      "sha256": "54b291bc1303818b623001f736b6f6e53ac0862537c7c64f25ca4223d3a7d03e",
+      "bytes": 10829,
+      "lines": 304
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "602b84c6ffad19ac2b49b25f69fcd3863d860fa31f747cf314679ca8d1c62d03",
+      "bytes": 17490,
+      "lines": 465
+    }
+  ],
+  "api": "CellOwnerJournalV1::witnessed_admission_history(&[CellHistoricalCheckpointQueryV1]) -> Result<CellWitnessedAdmissionHistoryV1, CellExecutionError>",
+  "limits": {
+    "queries_min": 1,
+    "queries_max": 64,
+    "journal_bytes_max": 67108864,
+    "returned_source_material_bytes_max": 1048576,
+    "material_basis": "commit payload + after checkpoint + canonical full admission + before checkpoint; not heap/RSS or arbitrary wire encoding"
+  },
+  "static_validation": {
+    "git_diff_check_exit": 0,
+    "all_seven_files_trailing_whitespace_clean": true,
+    "independent_peer": "ndu_theory: no required correction; reviewed full replay/witness/cursor/error layers, exact admission binding, material budget and Rust partial moves"
+  },
+  "actual_tests_run": [],
+  "native_validation": "pending root Mac exact-source execution; no Rust pass claimed",
+  "science_runs": 0,
+  "test_changes": {
+    "new_tests": 3,
+    "existing_tests_extended": 2,
+    "behaviors": [
+      "exact feature/admission/receipt after commit, reset, later pending and cold reopen",
+      "mismatched exact commit queries and query-count bounds",
+      "later suffix corruption rejects without repair",
+      "legacy tag2 unknown host queue retained as None",
+      "full 512-feature plus before-checkpoint material causes bound refusal even when old checkpoint-only subset fits"
+    ]
+  },
+  "durable_writes_added": false,
+  "wire_format_changed": false,
+  "training_permission_added": false,
+  "cell_update_completed": false,
+  "sparse_checkout": {
+    "paths": [
+      "codex-rs",
+      "docs",
+      "scripts"
+    ],
+    "command_exit": 0,
+    "all_seven_source_sha256_equal_before_after": true,
+    "git_objects_and_science_evidence_retained": true
+  },
+  "join_plan": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/cell_history_admission_join_plan_09c83d74.md",
+    "sha256": "00191db9a3a992c7986ea77e3f7208c190b62b2b9cae31a7803b8f88f853d0c0"
+  },
+  "remaining_source_join": "original Generator attested Cell commit ↔ Decision ↔ current Memory Replay source; never infer episode or action/target from caller-held digests",
+  "masked_learner_peer": "reviewed separately: no required numerical/source correction; conditional mean ridge only, no owner-data/authentication/global NDU/adoption claim"
+}
