@@ -1506,3 +1506,16 @@ mod open;
 #[cfg(test)]
 #[path = "owner_preflight_tests.rs"]
 mod owner_preflight_tests;
+
+#[cfg(all(test, windows))]
+mod canonical_windows_tests {
+    use super::*;
+
+    #[test]
+    fn native_drive_path_creates_private_owner_directory() {
+        let temp = tempfile::tempdir().expect("private owner parent");
+        let owner = temp.path().join("owner");
+        create_private_directory(&owner).expect("normal Windows path");
+        assert!(owner.is_dir());
+    }
+}
