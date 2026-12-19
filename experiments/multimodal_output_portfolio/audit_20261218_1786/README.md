@@ -18,7 +18,7 @@
 | research/ndu-recursive-multistep-20261218-81f0 | 9a87046655d881b34b52817bd753d9cffdc3b17a | 多步递归控制、风险时钟、critic、真实特征实验 |
 | research/ndu-controlled-generation-20261213 | f430cbd333d46f53f505372a935e78e062937b0c | 受控生成、联合 law、owner 接线、四媒体有限训练 |
 
-工作期间，main 与递归前沿未变化；受控生成分支先前进到 843c1a7a，再到 00da7b1316e0db5ba2db218314d1d927231971ec。已补审 F32WordCell core（302 行）和 tests（279 行）：它把保留的 F32 原字、状态与 mask 接到现有 Cell 推理 owner；该新布局的本轮原生编译/测试正在执行，生产调用和 CellUpdate learner 仍缺。随后三个提交增加缓存格式后像、Sha256Digest 的公开字符串 API 修复和当前结果对账。已读取这三次源码差分与最新状态文档；下文既有实验继续引用原固定提交，不把其他固定源码的旧测试转算到新布局。
+工作期间，main 与递归前沿未变化；受控生成分支先前进到 843c1a7a、00da7b1316e0db5ba2db218314d1d927231971ec，再到 09c83d7406bae8e0b063f4b094f0c233a5d60326。已补审 F32WordCell core（302 行）和 tests（279 行）：它把保留的 F32 原字、状态与 mask 接到现有 Cell 推理 owner。00da 到 09c 的 11 个提交涉及 341 个文件，其中 333 个是实验/原件归档，源码涉及 7 个 neuron 文件，另有一份 CI workflow。实质新增行为是在 control 返回后、Cell owner 写入或读取 pending 失败时保留原始 control 结果和冻结请求的 OwnerAfterControl 错误。它与本轮完整 control 结果持久化互补；getter 和新错误字段已通过实际三方合并核对。下文既有实验继续引用原固定提交，不把其他固定源码的旧测试转算到新布局。
 
 最新[受控生成状态](https://github.com/TrillionniumFoundation/hepta-private-ci/blob/00da7b1316e0db5ba2db218314d1d927231971ec/experiments/multimodal_output_portfolio/control/CURRENT_STATUS_20261214_ZH.md)记录：真实四模态 first12 前向已有实际结果；完整 64-bank、自然输入组装和四模态训练仍开放。私有 owner 的 391 项测试通过后 fix 超时；另一次持久化工程在 test 编译阶段失败，已提交一行修复而未完成修后门。这些是该分支的固定来源记录，本轮没有重新运行这些整包门或独立收齐其全部大原件。
 
@@ -261,7 +261,7 @@ e^{-\eta R_\Theta}
 
 这里的 score 必须包括全部参数相关的生成、动作和反馈条件 law。重参数化部分采用路径导数；未重参数化部分保留 score。不能对同一随机节点重复计算两种完整导数。
 
-物理时间 t、资源时钟 \(\tau_m\) 和风险状态也应分开。对当前已知的 \(D\ge0\)，有 \(\mathrm{CE}_\eta(DX)=D\,\mathrm{CE}_{\eta D}(X)\)；随机 D 必须保留在完整联合转移中。风险状态 \(\eta D\) 不是物理时间，也不等同于原始 NDU 中可控的偏好规则。若风险参数本身受控或随训练参数变化，需要完整计入相应状态和导数。
+物理时间 t、资源时钟 \(\tau_m\) 和风险状态也应分开。对当前已知的 \(D\ge0\)，有 \(\mathrm{CE}_\eta(DX)=D\,\mathrm{CE}_{\eta D}(X)\)；随机 D 必须保留在完整联合转移中。若将 \(\eta D\) 送入下一步 actor，D 必须在下一次决策前已经观测，下一状态也须充分描述该观察历史下的未来 law。隐藏 D 只能按适用的 belief/历史模型处理，不能让策略读取它。风险状态 \(\eta D\) 不是物理时间，也不等同于原始 NDU 中可控的偏好规则。若风险参数本身受控或随训练参数变化，需要完整计入相应状态和导数。
 
 训练用的终端目标、最终误差或未来噪声不能提前进入推理 actor 的状态。Critic 应交叉拟合或冻结，评价按照原始来源和时间划分，避免同一轨迹的相关片段分别进入训练和测试。
 
@@ -457,6 +457,24 @@ x=10^{11}+[0,1,2]2^{-16},\qquad U=3(x-10^{11})
 
 当前新 integration 需要显式 EvaluationPolicy，但现有 hepta-ndu-source-policy.py 之前只在手动深度 workflow 中运行。本轮将它接入 blocking-ci 的现有 Python 检查块，并修正一处过时的触发方式说明，保留 pending 状态。两文件最小修改已推 [PR #8629](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8629)，commit 1daa5ae41ed434d804f451a11fcc9a1042adb849；既有 fan-in 测试 9/9、readiness semantics 11/11、source policy 与 JSON 解析通过。
 
+### 6.5 把真实 feature worker 接到可恢复的 control owner
+
+源码审计发现，已有通用 control journal 仅保存输出摘要，而 Cell 恢复需要原始完整 feature receipt。于是推理成功后、Cell 尚未完成 commit 就崩溃的情况，不能靠摘要恢复 drive/prediction 或原资源费用。本轮直接扩展现有 owner 的日志与同一 writer/fsync 机制，冻结完整 typed request、runtime tuple、reservation/assignment 绑定，并在派发前预留响应日志容量。只有原 owner session 产生的不可复制 permit 能保存实际观测；重启读回不能重新产生派发许可。取消意图在后续物理成功或通用 Completed settlement 后仍保留。
+
+host adapter 连接实际 DurableInferenceControl 和已加载 InferenceWorker，分别校验 typed request digest、worker payload digest、独立 lease、worker generation、完整模型/设备 runtime tuple，以及 Unix 毫秒和 Cell 单调微秒两个时钟域。持久化 Begin 后重新取时钟并检查全部 deadline，防止 fsync 等待耗尽期限。实际 worker 输出、失败状态、内存、瞬时分配、延迟和已观测 queue age 在返回 Cell 前写入日志；恢复只读原结果，不增加一次新计算或重新计时。原 reservation 的 token 使用仍需原 owner 的真实独立观测，本适配器没有伪造零 token settlement。
+
+核心日志为 [9f4ad6bc](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/9f4ad6bcaab8490e34bab366e4d8c4778d0a5595)，host/Cell 接线为 [ad3fbbbf](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ad3fbbbf8233abb0c7ccb3d937155619ede50adc)，均基于固定 09c 前沿。源级互审和 diff 检查已通过，新增 9 个核心用例和 6 个 host 集成用例。原生三 crate 编译/测试仍待实际结果：此前 00da baseline 在共享 Cargo cache 锁上等待，现正准备独立离线缓存的候选门，未把等待状态算作通过。
+
+该实现针对现有 legacy control/worker profile。真实计算测试使用的 gated CPU driver 保持私有 qualification 后端；FinalUse 生产授权、实际 artifact loader、Agentd 启动路由及完整 CellUpdate 仍是各自的后续实现。未知 pending 保持不重新派发，完整 liveness/reconciliation 不由一次成功读回测试代替。
+
+### 6.6 已选 action 的数据不能冒充全部 action 监督
+
+在固定 09c 源码上继续追踪，owner terminal 数据能从真实 Decision/Outcome 配对取得已选 action 的 terminal scalar。当前 terminal operator 按固定 sensor/action 计算均值；joint 版本可计算逐 action 经验 entropic CE，却把 continuation 固定为零。它们都没有从输入 feature 回归一般全局 NDU。
+
+现有 HeadStatisticsV1 每行需要完整 A 维 action target，且只有 Gram/RHS，没有参数求解器。真实被选 action 的 scalar 不能复制到全部 action，也不能把未观察 action 的 target 填零。下一数值块需显式 action mask、每个 action 的统计与覆盖情况，再进行有界参数求解和实际 Q24 部署检查。数据接线还需把原 frozen features、Cell operation/receipt 与同一 episode 的 Decision/Outcome 通过已有 source relation 联结；单纯 evidence digest 成员关系并不能证明标签语义。
+
+维度也必须明确：当前统计 feature 上限 64、action 上限 16；CellHead 有 A 个 action 行外加 value/uncertainty 两行；gated worker 则需要各 state_width 行的 drive/prediction。F32WordCell 输入最高 512 维，不能不经声明就套入 64 维统计。实际训练 elapsed/steps/memory 的缺项也不能填零。这些具体缺口决定了真实 learner 的接口和实现顺序。
+
 ## 7. 已有研究结果怎样影响当前决策
 
 ### 7.1 四媒体有限联合训练有正结果
@@ -544,7 +562,9 @@ NDU 本身的具体定义另以仓库论文来源和固定原始 TeX 为准；�
 | [#8629](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8629) | 自动 CI 的 NDU caller policy 接线 | source guard、9 项 fan-in、11 项 readiness 检查通过 |
 | [#8630](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8630) | 共同噪声/时钟、原 Colab 结果与控制证明 | 6 条件采样、58 项独立复核，适应控制与误差推导互审 |
 | [#8631](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8631) | critic 边界两轮实际对照、连续区间证明、一般 NDU 敏感度 | 全部冻结 fit/trace/array 核对；全风险区间有理分析 |
+| [#8632](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8632) | 原 control owner 的完整 feature 观测持久化 | 源码互审与 diff 检查通过，原生验证待完成，draft |
+| [#8633](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8633) | 真实 worker/Cell adapter 和只读恢复 | 源码互审与实际三方合并通过，原生验证待完成，draft |
 
-#8628 叠加在 #8627 上；其余以 main 为基线。上述源码、完整科学输出与推导已在远端，不是仅有本地草稿。已读取的前四个 PR 为开放、非 draft、可合并；GitHub 必需 workflow 仍为 queued/pending，没有成功结论，尚未合入受保护 main。
+#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633 叠加在 #8632 上。上述源码、完整科学输出与推导已在远端。已读取的前四个 PR 为开放、非 draft、可合并；GitHub 必需 workflow 仍为 queued/pending，没有成功结论，尚未合入受保护 main。
 
-另一项正在推进的实际源码缺口是 F32WordCell 的生产调用：已有真实 worker typed feature 入口，但生产 execute/readback adapter 和 Agentd Cell 启动接线尚未建立，CellUpdate learner 也仍只有测试替身。当前先在固定 00da7b 上补做真实 neuron crate 测试，再按原 control owner 的持久任务与费用语义实现最窄可运行适配器。工程结果只有在实际编译、测试和源码发布后才进入完成项。
+F32WordCell 的 concrete execute/readback adapter 已进入可审阅源码，原生候选固定为 ad3fbbbf。其验证与实际 owner 数据监督、masked 参数求解继续推进；Agentd 启动、生产模型加载和完整 CellUpdate 尚未闭合。工程结果按源级完成、原生门和真实任务收益分别记录。

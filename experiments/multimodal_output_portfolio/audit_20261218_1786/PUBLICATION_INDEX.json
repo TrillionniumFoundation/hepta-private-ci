@@ -7,7 +7,7 @@
     "main": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7",
     "recursive_research": "9a87046655d881b34b52817bd753d9cffdc3b17a",
     "controlled_generation_experiment_pin": "f430cbd333d46f53f505372a935e78e062937b0c",
-    "controlled_generation_supplemental_source_review": "00da7b1316e0db5ba2db218314d1d927231971ec"
+    "controlled_generation_supplemental_source_review": "09c83d7406bae8e0b063f4b094f0c233a5d60326"
   },
   "pull_requests": [
     {
@@ -49,6 +49,26 @@
       "branch": "research/ndu-ce-mean-anchor-20261218-1786",
       "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
       "base": "main"
+    },
+    {
+      "number": 8632,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8632",
+      "published_source_commit": "9f4ad6bcaab8490e34bab366e4d8c4778d0a5595",
+      "branch": "research/ndu-feature-owner-journal-20261218-1786",
+      "purpose": "Bounded full feature observations in the existing durable control owner",
+      "base": "research/ndu-controlled-generation-20261213",
+      "native_gate": "pending",
+      "draft_at_publication": true
+    },
+    {
+      "number": 8633,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8633",
+      "published_source_commit": "ad3fbbbf8233abb0c7ccb3d937155619ede50adc",
+      "branch": "research/ndu-f32-control-owner-20261218-1786",
+      "purpose": "Concrete worker/Cell feature adapter and read-only original-result recovery",
+      "base": "research/ndu-feature-owner-journal-20261218-1786",
+      "native_gate": "pending",
+      "draft_at_publication": true
     }
   ],
   "completed_new_native_gate": {
@@ -99,5 +119,15 @@
     "all_original_project_blockers_closed": false,
     "github_main_merged": false,
     "scheduled_research_automation_created": false
+  },
+  "pending_native_gate": {
+    "source": "ad3fbbbf8233abb0c7ccb3d937155619ede50adc",
+    "baseline": "09c83d7406bae8e0b063f4b094f0c233a5d60326",
+    "packages": [
+      "codex-hepta-infer-core",
+      "codex-hepta-infer-worker-host",
+      "codex-hepta-neuron"
+    ],
+    "state": "isolated offline cache preparation; original 00da baseline waiting for package cache lock; no native result yet"
   }
 }
