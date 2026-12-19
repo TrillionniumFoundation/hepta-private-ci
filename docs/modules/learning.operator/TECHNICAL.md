@@ -615,3 +615,39 @@ The bootstrap source-location obligation for `learning.operator` is implemented 
 - `codex-rs/hepta-bellman-operator`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Opt-in loaded-grid lookup
+
+The existing `LoadedTabularOperatorV1::from_pinned_payload` still verifies the
+payload pin, generation, training identities and full original rectangular-grid
+validator. Under `hia-native`, it then serializes only the admitted sensor row
+heads and first action row into an immutable shared index. The original cells
+remain the authority for values, evidence digests and prediction metadata.
+The 64 MiB payload, 262,144 cells, 4,096 sensors, 128 actions and 128-byte
+StableId limits remain unchanged.
+
+`predict` and the bounded `predict_batch` lend that index to
+`hia/tabular_grid_lookup.hepta`. HIA performs the complete sensor/action search
+and row-major index calculation. The typed bridge in
+`src/loaded_grid_lookup_native.rs` validates the reply extent, ordinals, outcome
+fields and matching original cell identities. Missing keys remain
+`UnsupportedCell`; malformed native results and transport errors remain
+`NativeBoundary`. The native path does not invoke Rust search as a fallback.
+The default feature retains the original Rust comparator and search.
+
+A transport window contains at most 512 actions. The actual Agentd rank owner
+retains its separate 1,024-candidate limit, CURRENT fencing, original error order
+and stable signed-Q32 ordering. Later encoding or record errors cannot replace
+an earlier unsupported cell. Successful predictions retain complete original
+metadata and denied authority. No storage or single-writer boundary changes.
+
+`hia/tests/test_tabular_grid_lookup_abi.py` is the public current-locked gate.
+It validates the full current native build before and after use and executes
+both original Rust reference optimizations with full buffer/error checks.
+`loaded_grid_lookup_native_tests.rs` covers the typed malformed-result and
+transport boundary. `cognitive_rank_grid_owner_tests.rs` exercises the actual
+CURRENT-fenced owner, two transport windows, stable ties, unsupported-cell
+abstention and over-budget rejection. The original complete Bellman and Agentd
+default/native packages and physical Objective-to-learning consumers remain
+required. Isolated arithmetic or projection receipts do not qualify this tree,
+and the retained complete-owner slowdown remains an open performance issue.
