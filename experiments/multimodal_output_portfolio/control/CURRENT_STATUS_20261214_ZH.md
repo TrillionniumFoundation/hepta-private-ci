@@ -1,49 +1,51 @@
 # NDU 多模态输出组合：当前状态
 
-本文沿用既有文件名，记录已发生的研究、源码、实验与工程结果。此次核定的研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新结果提交为 [b6dee01](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b6dee01ba9c837feaafe34188bbdbe123df1806c)。[上一版完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_MARGIN_STRATIFICATION_ZH.md)保留原时点的排队、失败、未知与收件进度，不能替代下面的新结果。日期出自原件时保留原时钟元数据。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [457e5fb](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/457e5fb502e5986ac32d3f219ea12863ba8fed63)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
-## 研究判断与目标
+## 研究结论与可实现模型
 
-encoder 形成共同信息状态，再以递归 NDU 动态控制多个实际生成过程，是可实现的训练和推理研究方向。Merton 类比能帮助定义共同计算预算、联合风险与跨输出资源分配。生成动作的随机选择、各模态内部生成参数、多个生成器同时获得多少资源，是不同控制量，必须在状态转移和费用中明确。
+encoder 将文本、声音、图片和视频映射到初始共同信息状态，再由全局递归 NDU 控制各生成过程和资源分配，是可实现的研究方向。Merton 的作用在于启发动态资源配置与联合风险控制；现有生成器没有金融财富的自融资与齐次性，不能直接继承其闭式最优持仓。
 
-目标应写成给定任务与公共信息下，最大化全局递归效用，同时满足固定的各模态质量底线、计算预算和合法输出约束。每个时刻的最优动作取决于剩余预算、已经生成的内容、观测反馈与条件风险。仅一个 encoder 向量、一个加权 reward 或一个数值最优子问题，不能自行证明这些信息充分。
+状态至少应包括编码特征、公共输出历史、已经生成的各模态内容、剩余预算、时间、解码状态和必要的记忆或信念。输入可用模态与请求输出模态必须独立。控制同时区分选择哪个生成动作、各过程分配多少资源、怎样修改生成参数以及何时停止。运行中的已提交权重保持固定；新的参数候选另行训练、验证和提交。
 
-[质量底线理论](continuation_20261217/modality_floor_theory_v1/)已给出有限公共历史的动态规划、质量承诺状态、条件 Brownian HJB/FBSDE、标量拉格朗日化可能有严格对偶间隙的反例，以及误差/可行域收紧的影响。共享神经权重产生的策略类不一定对条件拼接封闭；公共历史策略最优不能直接称为共享参数全局最优。当前工程原 CE∧B 要求四个固定 μ 质量均严格提高；新质量底线问题独立实现，保留旧实验定义。
+有限时间的目标可写为 U_N=G(S_N,Y_N)，U_k=R(S_k,a_k,Law(U_{k+1}|F_k))，在预算、输出合法性和固定质量底线下最大化 U_0。Brownian 特化对应 dX=b dt+σ dW，dY=−g(t,X,Y,Z,a)dt+ZᵀdW；Z 是效用的创新暴露。文本 token、reset 与停止通常还需要跳跃或离散控制。固定 η 的 entropic CE 只是 g=r−η|Z|²/2 的特例；g 对 Y 的依赖不能由 CE 改名代替。
 
-## 最新实际结果
+[一般 NDU／状态／费用审计](continuation_20261217/general_ndu_state_cost_audit_v1/)已明确现有 ordered Q32 递推、additive graph shadow、固定一阶 system2 和零噪声 affine shooting 的实际范围。当前尚无接入默认生产链的一般递归 g 求解器。费用事件只记一次，未知成本保持未知；预算预留与实际支出分开。
 
-| 工作 | 实际证据 | 仍未建立的结论 |
+## 实际进展与剩余边界
+
+| 工作 | 已取得结果 | 仍需闭合 |
 | --- | --- | --- |
-| 全仓覆盖 | 固定 main45f4 的12,595个blob路径、research3f02的20,368个blob路径已完整盘点，4,353个目录SHA匹配；逐件全文/局部阅读账明确分开 | 完整索引不等于每一份源码都已语义审计。后续主干和研究增量按精确文件另审 |
-| 真正的四模态编码 | E v11 正常完成64 forwards、16 packets。冻结EmbeddingGemma2实际native图像/音频路径、视频四有序帧及文本路径均有调用证据；4×768 typed向量经独立小头形成16维状态 | 视频没有独立时间戳/3D时序塔；冻结encoder没有端到端训练。实际参数744,371,488与API744,371,512差24未解释 |
-| 输出与数据 | 实际UTF8、PNG、WAV、AVI容器；16个一秒场景、8 train/8 eval。小模型827,123参数，用损坏输入进行条件修复 | 没有预训练语言decoder、vocoder或长视频生成器；编辑距离/像素和采样MSE不等于自然语义质量；八个eval已参与研发观察 |
-| 原完成约束 A+B | 正常 succeeded/0；224树、16提案，12个gated提案全部HOLD、16次文字μ增益0；ungated四次COMMIT且末轮音频下降 | 完成合法性不保证内容改善，原结果和门槛保留 |
-| 根文字margin真实训练 | [实际结果](continuation_20261217/root_text_margin_v1/actual/ROOT_RECEPTION_ZH.md)：job1a28d962c9f-774e-7fed正常succeeded/0，16次头修正applied、400次小等式求解、224树。三个gated臂各首轮COMMIT、后三轮HOLD；ungated四轮COMMIT | 根目标正确不保证反馈状态正确；仍使用BP soft step加直接头修正，不是全量替代BP |
-| 根修正收益与费用 | 首轮训练文字μ由0升至4356731/6263400。worker wall472.791543秒、CPU242.243631秒、RSS528,105,472B。16次repair计时子段合wall10.012302秒/CPU4.880036秒，已经包含在总量内 | 无逐臂完整物理费用和可比较吞吐优势；墙钟差不能都归因于lstsq |
-| 精确反馈退化 | [完整分层](continuation_20261217/root_text_margin_v1/stratified_actual/STRATIFIED_ANALYSIS_ZH.md)：joint/static仅P16_02两条audio±1→text+1路径，index39/48，文字5/21→4/21，各贡献−1/12264、合−1/6132。factorized152个文字输出槽SHA/size均不变 | 已存feedback/state/head共同变化不是干预式因果证明；static忽略feedback。未保存的全部payload/logits不能从hash还原 |
-| 评估的已知重复与七样本层 | P07_18与train P14_03的文字输入/目标/文字embedding完整重复。分离后其余七个context的文字均值为1857511427/7930466544≈0.2342247353，七项均正增；重复项为98523/332150≈0.2966220081；四臂逐context文字均值相同 | 仅排除了这一项完整重复；不证明其他项IID、无部分重合或预训练污染。个别image/audio/video仍下降，factorized原八项audio平均也微降 |
-| 三根视图后继 | [反馈覆盖推导](continuation_20261217/feedback_text_margin_theory_v1/FEEDBACK_STATE_TEXT_MARGIN_FOLLOWUP_ZH.md)证明：实际三个根视图均输出目标时，73条路径至少57条文字正确；完整条件一致反馈最多19视图/context可覆盖全部路径。新24视图不等式候选在本次eval分层前已独立冻结 | 新算法尚无科学执行结果；三根视图不直接覆盖上面的两条second-refinement状态。rank≤17只否定旧满行秩等式方案，不证明不等式不可行 |
-| 固定质量底线有限求解器 | 已完成公共历史共享策略、同一law下质量/partition、有界完整枚举及资源不足返回unknown的独立实现准备；优先准备Colab小任务 | 尚未派发。多公共组策略数乘法增长；没有声称能在当前容量完整求解真实8-context树或共享神经网络 |
-| 工程修复 | SharedFeature V2防止晚到producer重插撤销epoch/回退generation，04fd2c6已应用。vertical有效单轴fixture权重改ONE并加ZERO/half精确拒绝回归，8bb7cbb已应用；生产完整标量化门不变 | SharedFeature新增public Fenced对仓外穷尽匹配有兼容风险。新源通过须看本次实际回归 |
-| 旧四crate完整实际失败 | [原件](continuation_20261217/native_history_group_four_crate_actions_v1/actual/ACTUAL_FAILURE_REVIEW_ZH.md)：run50466428852，CLI成功，JUnit687=685成功+2失败、XML skip0；nextest另7skip、确切名字未知。两失败均旧vertical夹具权重不完整；fix/fmt未启，最终patch为空 | 旧失败保留。不能借其他源的成功改写该事件 |
-| 新四crate回归 | [正常新事件](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50474887641)，event b16de362、job155743962938，固定产品source8bb7/treeababcc；whole四crate、327针、39必需叶、原CLI→test→fix→fmt，最近正常观察queued、尚无runner/steps | 不把排队写成功；原预算和测试范围不变；fix/fmt后内容仍需单独审阅，postprocessed_content_tested=false |
-| Route A与共同profile | fb486b6真实checkpoint→Prepared→同请求scalar/native→owner共同帧已由run50461949445实际320/320通过，0skip，完整归档和8,357数据核验收 | 测试绑定原fb486；后处理5文件补丁未复测。typed16→共同profile、真实critic、完整费用及默认Agentd生产调用仍开放 |
-| 全部科学原件保全 | [980原件](continuation_20261217/originals_980_preservation_v1/)已Git+Library保存；新margin的[490原件](continuation_20261217/root_text_margin_v1/originals_preservation/)12,110,766B ZIP完整保存，268成员/265对象/8 XOR、490路径76,191,937B全部核同；分层器332,447检查、ROOT算术34检查 | 保存字段分析未重运行模型、decoder、quality或区间。归档不代表远端目录全集原子快照 |
-| HIA | 已验证有限整数/Q24控制核、所有权与预算合同的作用；当前已审安装profile仍为标量整数/布尔/借用/缓冲/调用等能力 | 尚无合格的全模态浮点张量、梯度和GPU后端证据；语言优势需对具体热路径的语义、真实成本和基准分别验证 |
+| 全仓覆盖 | 固定 main45f4 的12,595个blob路径、research3f02的20,368个blob路径完成盘点，4,353个目录SHA匹配；后续增量按固定文件审阅。全文、局部和词法覆盖账分别保留 | 索引覆盖不等于每个源码文件的完整语义审计；本页不把实验数或静态检查数称作全仓通过 |
+| 四模态初值 | E v11 实际64 forwards、16 packets；冻结EmbeddingGemma2的native图像/音频、文本和视频四有序帧均有原件。4×768 typed向量经四个小头形成16维状态 | encoder未端到端训练；四帧不等于完整时序视频塔。实际参数744,371,488与API744,371,512的24个差异仍未解释 |
+| 实际输出 | UTF8、PNG、WAV、AVI真实字节；小模型827,123参数，16个一秒场景、8train/8eval、损坏输入条件修复 | 无预训练语言decoder/vocoder/长视频生成器；八个eval已成为研发数据。P07_18与train P14_03文字输入/目标/embedding完整重复，旧分层结果保留 |
+| 输入／输出mask分离 | [独立mask回归](continuation_20261217/independent_mask_tree_v2/regression_actual/)实际7树、532次head/emit/decode、63policy、56advance、228quality/219joint；RNG前后5056B原字同。可用视频、请求文字与旧coupled路径得到不同结果 | 旧四臂训练和当前冻结Hildreth包仍沿用原coupled树，不能把新API的回归当训练已经切换 |
+| 原A+B与根margin | 原A+B 12个gated全部HOLD；后续根margin16次applied，三个gated首轮COMMIT、后续HOLD；首轮train文字μ由0升至4356731/6263400。全部490原件已保存 | 根视图正确不覆盖所有反馈状态；仍有BP soft step，未证明完全替代BP。旧评估个别图像/音频/视频下降保留 |
+| 三根视图不等式V1 | [完整490原件](continuation_20261217/three_root_inequality_v1/)与后继诊断保留：16次repair全部拒绝，16次CE通过但B不通过，三gated维持初始，ungated四次soft提交 | 运行成功不等于生成改善。该失败没有通过放宽γ、R8、质量门或删去坏结果消除 |
+| 几何定位 | [实际诊断与保存数据分析](continuation_20261217/three_root_linear_diagnostic_v1/)：270/369负裕量在cast前已存在；24×17增广特征精确rank17。γ与2γ必要编辑范数下界分别约1.7403、2.6795，均小于R8 | 既不能据rank或下界判不可行，也不能据此判存在可行候选；完整统一F32误差界仍缺。旧方案97.48%编辑能量集中在bias，是具体方法改进线索 |
+| 持久成对Hildreth V1 | [冻结源码与双独审](continuation_20261217/three_root_hildreth_v1/)已推218d0d5：共享λ、box残差、反向近邻2×2更新、active λ下降、原空间重构。9解析微例/11helper调用正常succeeded/0；18输入准备完成。单次四臂job `1a28e610c93-774e-8a3b` 已正常启动，最近观察running | 实际repair应用数、CE∧B接受数及完整490原件尚待本次完成；4CPU/8wall是协作子窗，不预承诺64扫或成功。原实际F32 R8/盒/目标字节与四模态门不变 |
+| 有限公共历史底线求解器 | V1实际211/211核、2116独立计数表；完整原件保留。公开历史混同、不可观测别名、初值总体质量和严格整数间隙均有固定例 | 公开历史策略比当前共享NN策略类更宽；LP松弛或完整枚举的最优不能直接宣称神经权重全局最优 |
+| 终端流消元V2 | [Colab实际原件](continuation_20261217/public_history_terminal_elimination_v2/actual_colab/)已推30bdd336：237/237、2116表、10新增结构例、12域拒绝；127原始变量→54求解变量且完整恢复全部原列检验。16原件156951B，runtime已释放 | 这是固定解析转移律测试，没有执行模型。不同环境的wall不作速度提升证据；真实训练forest接入与更大问题规模仍未完成 |
+| 真实生成树公开底线 | [V3完整原件](continuation_20261217/live_public_floor_independent_masks_v3/)实际P06_02输入四可用/输出仅文字，76head/emit/decode、73路径。3375个计数策略全部枚举，文字质量均0，floor1/4下精确不可行 | 该固定生成器和有限支持上的调度无法创造文字能力。需先改生成器支持；不是所有Hepta或所有参数的不可行证明 |
+| SharedFeature与worker修复 | 晚到producer防重插／防generation回退已应用；失败microbatch observation保留修复c911已应用。后者[实际whole worker CI](continuation_20261217/microbatch_observation_worker_actions_v1/actual/)150项全部通过，13required唯一通过 | 同一c911冷clippy600秒超时，fmt未启，最后源码无变化；完整lint/fmt仍需新正常工程门，不能写成已通过 |
+| 四crate CI与实际后处理 | [完整原件和审阅](continuation_20261217/four_crate_actions_50474887641/)：source8bb7正常CLI→test→fix→fmt全部exit0；691项成功、nextest另7skip。5份实际后像经全文peer和ROOT当前前像/25hunk正反核后随457e5fb并入 | 原测试绑定8bb7前像，postprocessed_content_tested=false保留；不借691覆盖后来的worker3新叶或NDU菜单3新叶 |
+| NDU菜单容量 | 两源码与3边界回归经双审，在e28122应用。完整legal_actions超过1024先返回GraphSize；限内原费用/评分/digest/错误顺序保留 | whole codex-hepta-ndu新source实际门待执行。大于1024的旧未用菜单明确不再准入，不能称全部旧输入兼容 |
+| Route A／共同profile | 既有fb486实际320/320及完整原件保留；共同query、scalar/native和owner共同帧均有正常链路材料 | typed16→共同profile、真实critic/条件风险、完整物理费用和默认Agentd多模态生产调用仍开放 |
+| HIA | 当前再读安装catalog61325aad…、backend8014880e…保持既有合格profile；有限整数/Q24控制核、所有权、预算与2304项VM/native对照有证据 | 仍缺合格的全模态F32张量、梯度和GPU后端；新增工具名字不等于这些能力已实现 |
 
-## 下一步闭合顺序
+## 下一步执行顺序
 
-1. 完成三根视图候选的worker/parent闭包、调用与工作预算、独立复核，再经正常受限执行取得真实结果。该提案不因当前eval分层改变γ、半径、锚、迭代或接受门。
-2. 在Colab运行已审的标准库质量底线求解器，验证公共历史混同、固定初值/混合初值、质量与风险共用同一law、STOP、资源未知等解析例。其作用是为新目标提供可信有限基准。
-3. 将真实encoder/生成器、continuation、NDU效用、费用和返回原件接到同一生产调用链；禁止把Reference后端或caller提供的tick误称真实多模态producer。当前继续以具体文件和调用者核对。
-4. 收取source8bb7完整四crate CI、检查新两处修复及全部原件；只应用经审的实际后处理差分。不同源码的旧成功分开。
-5. 固定新的独立评估设计后，再讨论语义质量和自然泛化；当前八个eval是开发资料。联合生成、多模态一致性、时序质量与真实算力费用都须有相应指标和基线。
-6. HIA先落实可证明的状态、所有权、缓存、计算预算与固定数值核；扩展浮点/张量/GPU能力时逐项核实际安装后端与程序，不把控制语法当成已实现全模态训练。
+1. 完成正在运行的Hildreth四臂任务，保留全部proposal、decision、真实checkpoint及失败前缀；依实际CPU窗、重构误差或F32裕量定位下一算法增量。
+2. 完成新菜单的whole NDU工程门和固定c911的lint/fmt门；已有150/691成功保留其准确source，不重复旧任务来制造通过数。
+3. 将条件递归算子明确分为additive、固定η entropic及具有Y依赖的profile，再接统一状态、时间、费用和当前权重边界；先实现可核的小版本，再接默认生产调用。
+4. 利用已实现的独立mask/live forest，把能生成合格内容的候选与公共历史底线求解器连接，分别报告连续松弛、整数实现和共享NN可表示性差距。
+5. 新建未用于研发选参的评估设计，覆盖语义、跨模态一致性、视频时序、停止质量、实际延迟/内存/能耗和逐臂成本，才讨论全模态基础模型优势。
+6. HIA先承接状态、缓存、所有权、预算和已合格数值核；浮点/张量/GPU按真实后端逐项实现与验证。
 
-## 云资源与未覆盖范围
+## 云资源与执行事实
 
-新的正常 `hepta-compute evaluate --provider colab --account qiqian --accelerator cpu --timeout 60`，job1a28dce2b42-774e-82ef实际成功；692B完整stdout报告authorized/ready/eligible、active_runtime_count0、profile_binding_ready，blockers为空。首次status读SSH deadline错误保留，随后同job正常status确认succeeded/0、完整持久日志。它是资源观察，尚不是任务分配或科学成功。
+本次终端消元V2已通过HeptaRuntime实际分配并运行Colab标准CPU：request `ndu-public-history-flow-lp-colab-20261218-v2`，adapter `511718f4-6b56-4ee3-a195-95c2fd890c1f`，COLLECTED且release confirmed。旧Colab/Kaggle失败各保留当时原件，不能用旧状态代替新的可用性事实。
 
-旧Colab环境的32MiB是单文件增长硬限制；完整1.49GB encoder权重因此未能准入，小型标准库oracle不能沿用该失败理由。新小模型候选能否满足同义1GiB/600秒预算仍按完整资源闭包判断。旧Kaggleqiqian HTTP401尚无新成功证据，没有轮换账号或修改凭据。
+冻结Hildreth包绑定desktop Python3.12.3/Torch2.14.1+cpu、producer原件及可验证1GiB/单CPU组限制。当前Colab3.13.18不是这个执行环境；云版本须显式分开历史encoder来源锁与当前训练环境锁，并取得正常输入/输出通道和远端资源限制。LP的256MiB RLIMIT_AS与ROG管理命令的MemoryMax不证明远端训练具备同义1GiB进程组上限。本轮desktop实验与云可移植合同分别推进。
 
-原HIA请求未知、旧云任务数据未收回、旧runtime消失与不完整成本的事实继续保留在上一版和原件中，后续成功不改写。全模态基础模型训练、自然总体质量优势、共享参数全局最优、完全替代BP，以及全部全仓语义审计仍没有完成证据。持续推进以具体证明、源码、真实执行和可复核原件为单位，没有创建周期续研任务，也没有把计算等待或工作时长当作完成标准。
+未创建周期续研任务，未用工作时长替代科学结果；全部blocker、全仓语义审计、全模态基础模型训练、自然总体优势、共享权重全局最优及完全替代BP尚无完成证据。
