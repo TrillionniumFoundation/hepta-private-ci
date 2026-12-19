@@ -1,0 +1,15 @@
+# ROOT：19/20 子阶段与第18段恢复的实际审阅
+
+ROOT 已全文读新的377行子阶段源码及协议，逐块核19处双向变化，并核四个基础函数与旧630996相同、传输/拼接两函数与已执行fc27相同。第18段v2为四个常量/路径变化，从def need起所有函数逐字相同；旧五父和四案例配置保留。共同独立peer cc91d49dac51e137f8ba70ae94cddc68fee00aeb和其原始检查表随附。
+
+347项ROOT数据检查包括19+4块正反重放、29个canonical无漏无重覆盖原19/20并集、全部230个范围逐字段重建、四个PROCESS/绑定、e266原failed/2完整208871字节回执及正常H状态、四次头前RemoteDisconnected/0字节、第18段八个精确范围及完整绑定。五个第18段独立原record的逐字核由上述peer完成；ROOT未声称读过这些媒体本体。
+
+ROOT在已授权的持续任务范围内选择四个新900秒子阶段：累计outer3600秒（旧两阶段合计1800），累计checkpoint3360秒；每任务2HTTP/20秒socket/1GiB/CPU100/nice5，元数据1MiB/receipt256KiB/源码与stdin65536B保持。新请求230次、body240100544字节、part+canonical480201088字节；原样本和总body不变。第18段另8次GET/8388608字节、单900秒；较小请求不保证修复它的头前断连。
+
+两个新source已经正常H create-only写入，完整单页binary_read核actual版本、长度、SHA256、base64与CREATE逐字相同：19/20为22424B/663a81c3…，v2为38638B/a8992a5b…。新路径不覆盖已运行v1。原写入与完整回读响应保存于各actual/目录，没有执行候选模型或更改科学输入。
+
+此前四个1MiB恢复：R15、R14、R17、R11均已正常权威成功0；R11是含五个extent的一组（不是第五组恢复）。R17多次状态运输错误后，同一key正常reconcile明确reused=true/retried_launch=false、完整终态和85970B stdout，未重启动。R11完整stdout135588B，独立metadata接收在进行。
+
+本次已启动19/1 job 1a28bb55787-774e-69ad，request digest 40ba7ba0be4094af97b0c887d76a4768d5531cb26097fdfe7e85e3c42d6cd927；其余三个子阶段及第18段新恢复在本检查点未启动。只按正常终态串行调度；脚本自身不启动下一段。prepared DELIVERY是历史准备态，actual/记录其后的动作。
+
+当前assembler/P需显式适配真实新schema与全部失败/unknown来源；其余科学闭包、16整视频publisher MD5、64-bank与自然训练仍未完成。旧失败、null成本与未知历史继续保留。
