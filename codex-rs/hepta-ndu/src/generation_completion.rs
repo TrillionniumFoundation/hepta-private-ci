@@ -106,8 +106,8 @@ impl GenerationCompletionSolutionV1 {
             let Some(successors) = successors else {
                 continue;
             };
-            let value = continuation_value_v1(self.model.utility, &successors)
-                - refinement.utility_charge;
+            let value =
+                continuation_value_v1(self.model.utility, &successors) - refinement.utility_charge;
             if !value.is_finite() {
                 return Err(GenerationControlError::NonFiniteValue);
             }

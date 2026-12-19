@@ -220,7 +220,10 @@ impl FeedbackGenerationSessionV1 {
             }
         }
         let can_refine = snapshot.depth < self.config.max_refinements
-            && self.config.refine_macs.checked_add(self.config.emit_macs)
+            && self
+                .config
+                .refine_macs
+                .checked_add(self.config.emit_macs)
                 .is_some_and(|cost| cost <= self.remaining_macs);
         let selected = match completion {
             FeedbackCompletionV1::Emittable => {
@@ -232,7 +235,7 @@ impl FeedbackGenerationSessionV1 {
                     selected = candidate;
                 }
                 selected
-            },
+            }
             FeedbackCompletionV1::Incomplete => {
                 if emit.is_some() {
                     return Err(FeedbackGenerationError::InvalidTable.into());
@@ -242,7 +245,7 @@ impl FeedbackGenerationSessionV1 {
                     return Err(FeedbackCompletionError::NoFeasibleRefinement);
                 }
                 selected
-            },
+            }
         };
         self.remaining_macs -= selected.cost_macs;
         self.snapshot.version += 1;
