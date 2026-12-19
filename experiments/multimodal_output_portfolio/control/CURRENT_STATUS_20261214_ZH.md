@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [b889f76b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b889f76b87b32d1c1eb54622ad3952f77552381b)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [73a03292](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/73a03292a2b487f9411a38e47db902256330f43f)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 研究结论与可实现模型
 
@@ -27,11 +27,13 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | 批槽Hildreth V2 | [实际结果与全部490原件](continuation_20261217/three_root_hildreth_slot_batch_v2/actual/)已完成：16/16修复完成64扫、重构、24视图F32检查；三个gated组各首轮CE∧B提交。joint训练CE+0.528598、评估+0.215387；wall268.333s、aggregateCPU258.581s。全部76134957B原件已独立复原 | joint仍未严格胜static；factorized略胜joint且音频微降。实际128树节点counts由统一[4,3,3,3,3]变成统一[3,3,3,3,4]；后续检验冻结生成器上的115词策略编辑与状态依赖分配 |
 | 固定生成器策略内层 | [实际920候选与60原件](continuation_20261217/policy_coordinate_inner_v1/actual/ACTUAL_RESULT_ZH.md)已完成：66,600 actor/6原reference，wall32.117s/CPU28.123s；train CE约+0.0311384，eval约+0.0203871；全部原件CRC/SHA恢复通过 | 所选为本cohort恒定文字mask的STOP偏置，实数等同bias对照；eval文字期望质量微降，原strict B=false。640个h16候选无严格收益；后继固定已选115词的Q1生成器更新已实际执行，结果HOLD，见下一行 |
 | 固定策略生成器Q1 | [全部120原件](continuation_20261217/policy_fixed_generator_q1_v1/full_reception/)38,832,479B已收；105,781核通过；24根text正确、32树/2432媒体。原ZIP/XZ三分卷已推65af9 | HOLD。完整CE差区间约[-0.000226533616703,-0.000226533151041]严格负，textμ−1/1533。前两分卷Git全回读受传输限制；实际create SHA与本地全字身份相等，回读未知保留 |
-| 联合候选与152视图 | [已审充分条件](continuation_20261217/joint_lookahead_and_fixed_feedback_v1/)及Q2实际完整64扫/149568组/26762944扫描均保全 | Q2 HOLD；norm155.987>8，根text仅3/24，完整CE差区间约[-0.375223370507,-0.375223370041]负。148原件48,375,228B已STORED/XZ归档，远端完整往返通过，本地全收进行中 |
-| 固定152特征的盒矛盾 | [实际4件和独立两视图证明](continuation_20261217/q2_saved152_necessary_bounds_v1/actual/REPORT_ZH.md)376797B全收；564110事件。view4/80有8‖d‖₁=4099917/2³⁰<1/128，整个|B|≤4精确仿射盒无解。512观察词均非零，max约2.9244e−7 | actual F32全域误差未核，infeasibility=null。Q3正准备持续保留encoder c的路由；没有实际候选结果 |
-| 实际树的Y/Z递归 | [H2完整原件和独立核](continuation_20261217/saved_h2_affine_reference_v1/)32树/128profile/4608步、4790行全SHA；134915项逐步Fraction/Q32核和408项身份/聚合核，四训练差均负 | 有限affine参考已运行，真实树Rust单步fixture在接入；一般非线性g、连续误差和默认生产链仍待完成 |
+| 联合候选与152视图 | [已审充分条件](continuation_20261217/joint_lookahead_and_fixed_feedback_v1/)及Q2实际完整64扫/149568组/26762944扫描均保全 | Q2 HOLD；norm155.987>8，根text仅3/24，完整CE差区间约[-0.375223370507,-0.375223370041]负。[完整148原件](continuation_20261217/fixed_feedback_head_q2_v1/full_reception/)48,375,228B已正常收齐，163块、15原错误、双manifest和1216媒体段全CRC/SHA通过；XZ已随f9cc2a0推送，Git整份二进制回读未执行 |
+| 固定152特征的盒矛盾 | [实际4件和独立两视图证明](continuation_20261217/q2_saved152_necessary_bounds_v1/actual/REPORT_ZH.md)376797B全收；564110事件。view4/80有8‖d‖₁=4099917/2³⁰<1/128，整个|B|≤4精确仿射盒无解。512观察词均非零，max约2.9244e−7 | actual F32全域误差未核，infeasibility=null。Q3已通过改变特征路由跨过本表示域限制，见下行；不推翻原固定盒精确无解 |
+| 初值文字路由Q3 | [实际16树/124原件](continuation_20261217/encoder_memory_q3_v1/actual/)：1216真实head/codec、零新增参数编辑/BP/encoder forward；72节点、584counts、456非文字字节不变；原CE∧strict-all-B通过，train CE0.656412→0.720295、文字μ到1；wall54.345s/aggregateCPU32.777s | development-eval CE0.327509887→0.326953132严格下降；当前ef11旧路由与95899新路由混合两因素，同seed旧路由8dev对照准备中。124原件已STORED归档，完整传输待完成；deployment_accepted=false |
+| 实际树的Y/Z递归 | [H2完整原件和独立核](continuation_20261217/saved_h2_affine_reference_v1/)32树/128profile/4608步、4790行全SHA；134915项逐步Fraction/Q32核和408项身份/聚合核，四训练差均负 | 有限affine参考已运行；真实树单步fixture已随8dc51c1接入，V3原整crate门正在排队。Q3四profile保存树参考已完成，另列如下；一般非线性g、连续误差和默认生产链仍待完成 |
+| Q3实际树的Y/Z递归 | [完整4795行实际结果](continuation_20261217/q3_saved_h2_affine_reference_v1/actual/REPORT_ZH.md)：32树/4profile/4608步，train四差约+0.048422、+0.048412、+0.046944、+0.046934；2,151,122B经33块同version完整收齐 | dev四差约−0.000803、−0.000858、−0.000783、−0.000837，原负结果保留。保存树参考不再次执行模型或选择profile；一般g/critic/实际成本仍未闭合 |
 | 策略输入与可辨识性 | 原72×23输入纯Fraction rank18/h16rank16/核5；五动作仿射映射核25；完整子式、核、原词保存。两候选实际增量同为1+61/2^31 | 当前cohort的实数关系不证明通用mask无用或F32可合并；训练子组仅事后普查，不据eval改选，不推共享NN全局最优 |
-| 仿射yz条件步 | [V2实际完整原件](continuation_20261217/affine_yz_ndu_actions_v2/actual/)run50508622291成功，source0a263，176/176、37required、0skip；620ZIP/614manifest、74源针及3688独核全过；5快照相同、patch0、15保护比较全真 | 旧V1失败保留，无门放宽。postprocessed_content_tested=false原字段保留，后处理未改字节。新真实树fixture另行验证，不借176覆盖 |
+| 仿射yz条件步 | [V2实际完整原件](continuation_20261217/affine_yz_ndu_actions_v2/actual/)run50508622291成功，source0a263，176/176、37required、0skip；620ZIP/614manifest、74源针及3688独核全过；5快照相同、patch0、15保护比较全真 | 旧V1失败保留，无门放宽。postprocessed_content_tested=false原字段保留，后处理未改字节。新真实树fixture已接入8dc51c1，V3事件47a3bc4触发run50522088206/job155889493249；当前观察queued、无终态，不借176覆盖 |
 | 有限公共历史底线求解器 | V1实际211/211核、2116独立计数表；完整原件保留。公开历史混同、不可观测别名、初值总体质量和严格整数间隙均有固定例 | 公开历史策略比当前共享NN策略类更宽；LP松弛或完整枚举的最优不能直接宣称神经权重全局最优 |
 | 终端流消元V2 | [Colab实际原件](continuation_20261217/public_history_terminal_elimination_v2/actual_colab/)已推30bdd336：237/237、2116表、10新增结构例、12域拒绝；127原始变量→54求解变量且完整恢复全部原列检验。16原件156951B，runtime已释放 | 这是固定解析转移律测试，没有执行模型。不同环境的wall不作速度提升证据；真实训练forest接入与更大问题规模仍未完成 |
 | 真实生成树公开底线 | [V3完整原件](continuation_20261217/live_public_floor_independent_masks_v3/)实际P06_02输入四可用/输出仅文字，76head/emit/decode、73路径。3375个计数策略全部枚举，文字质量均0，floor1/4下精确不可行 | 该固定生成器和有限支持上的调度无法创造文字能力。需先改生成器支持；不是所有Hepta或所有参数的不可行证明 |
@@ -42,14 +44,16 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 | Route A／共同profile | 既有fb486实际320/320及完整原件保留；共同query、scalar/native和owner共同帧均有正常链路材料 | typed16→共同profile、真实critic/条件风险、完整物理费用和默认Agentd多模态生产调用仍开放 |
 | HIA | 当前再读安装catalog61325aad…、backend8014880e…保持既有合格profile；有限整数/Q24控制核、所有权、预算与2304项VM/native对照有证据 | 仍缺合格的全模态F32张量、梯度和GPU后端；新增工具名字不等于这些能力已实现 |
 
-## 当前推进的后继
+## 本轮推导与当前后继
 
-1. Q3持续保留真实encoder初值c；text各深度从c真实head/decode，其他模态从当前h读取。根24已正确，必须fresh验证根/h1/p/counts/nontext不变、152text正确，原CE∧B仍过。功能身份绑定route源+weights，target/答案ID不输入forward，旧ef11保留至实际决定。
-2. H2实际树一步及独立Fraction预期接入Rust。新source须whole-crate原门，不借176覆盖。
-3. 收回Q2完整148原件。XZ normal job1a28f5ccdf3-774e-93e3成功：10,622,648B，SHA ca0dfe55ee35bcc0c4be4c3c8b9df870830f5e991536ddb40710aba8164a6bb9，64MiB单流有界反解为48,398,874B ZIP及原SHA；本地收取进行中。
-4. 将独立mask与合格生成器接入公开历史底线求解器，区分连续松弛、整数策略及共享NN表示差距。长期目标是全局NDU加预定底线；永久逐模态严格改善门在质量封顶会停滞，证明已保存，当前门不改。
-5. 新评估覆盖语义、一致性、长时序、停止、真实延迟/内存/能耗和逐臂费用，不用研发eval宣称自然总体优势。
-6. HIA先承接状态、缓存、所有权、预算和合格整数核，继续实现F32张量/梯度/GPU及一般递归NDU生产链。
+[完整结构与两项推导](continuation_20261217/ndu_portfolio_architecture_v1/ARCHITECTURE_ZH.md)已随73a03292发表。持久初值c与动态h共同构成状态；资源内部时钟dτ_j=u_jdt下，独立噪声按√u_j缩放。在线性资源域和指定二次Z driver下，Hamiltonian对u线性，存在顶点最优；Merton类比不会自动给严格内点分散。affine正核和固定η CE的Lipschitz界给有限Bellman误差递推；共享NN可实现性、一般非线性g和真实误差仍须另证。
+
+1. 完成同seed95899旧路由的8个development-eval观测，与已存ef11旧路由和95899初值路由对照。零训练、搜索和接受；同权重路由归因须真实状态/概率/非文字字节对照通过。这是研发域解释，不是新final test。
+2. Q3实际32树四种β/κ profile已完成，完整输出已收齐；继续独立核每步算术和聚合。旧16树来源与新增16树记忆字段分别核，八个train/dev差全保留。
+3. 完成新增真实H2轨迹Rust fixture的原whole-crate门，保留当前queued状态，接收实际原件后再作结论。
+4. 正常接收Q3完整124原件。其XZ已实际完成并往返核同：5,067,224B/SHA7bbe3158…，本地全收进行中。Q2完整148原件已闭合并推f9cc2a0。
+5. 将独立mask与合格生成器接入公开历史底线求解器，区分路径、条件context与总体质量底线，以及有限控制解与共享NN表示差距。Q3 train文字μ到1后永久strict-all-B已无后继可行解；新floor协议须在新候选前明确冻结，旧失败和原Q3接受门保持。
+6. 扩大真实输入语义、跨模态一致性、长于两步反馈、停止和实测物理成本；新的独立final test不得使用已反复观察的8dev。HIA继续承接状态/所有权/预算和合格控制核，并补F32 tensor/梯度/GPU与一般NDU生产链。
 
 ## 云资源与执行事实
 

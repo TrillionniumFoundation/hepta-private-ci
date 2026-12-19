@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.quality-floor.initial-commitment-scope.exact-delta.v1",
+  "before": {
+    "bytes": 10422,
+    "sha256": "95fc598e43dbcc71acadb52f47d6a47e1a7a99a302de684cbcdd539c51cc6373",
+    "git_blob": "9bd7700208d52df1451c074ad860c77624ac4bb3",
+    "lines": 55
+  },
+  "after": {
+    "bytes": 11075,
+    "sha256": "8320222f59ffe6b741f24c422222da12fe4d003eb8ca4e6491b4602327714e31",
+    "git_blob": "8a6e93b62f6b91a51388abed02311d962a3b331a",
+    "lines": 56
+  },
+  "old": "在公开历史h、承诺k下，选择合法count向量和对每个可观察后继h'的承诺k'(h')，要求 Σ_h' P(h'\\|h,action-kernel) k'_m(h')≥k_m，且每个正概率后继的continuation对其承诺可行。实际到达h'后携带对应k'，不重置成根κ。\n",
+  "new": "初始承诺按scope绑定：固定可观察初态的条件均值任务取k0=κ；总体混合只要求k0是实际可观察初始信息的可测函数且E[k0]≥κ，不把总体条件加强成每个根同κ。相同可观察信息不得按隐藏context ID分配不同承诺。涉及不可观察ID的逐context下限仍须各行分别成立；单一公开四维k的后验均值递推不自动证明这些隐藏条件行，应保留离线全树逐行核，或另证明同一公开信息下可执行的多约束承诺/联合belief递推，不能把实际隐藏ID送给actor。此处承诺递推针对均值下限；路径下限仍按声明逐叶守卫。\n在公开历史h、承诺k下，选择合法count向量和对每个可观察后继h'的承诺k'(h')，要求 Σ_h' P(h'\\|h,action-kernel) k'_m(h')≥k_m，且每个正概率后继的continuation对其承诺可行。实际到达h'后携带对应k'，不重置成根κ。\n",
+  "count": 1,
+  "reason": "Independent review requested explicit initial commitment binding; distinguish observable-root, population and hidden-context constraints, preserving pathwise guards.",
+  "q3_source_changed": false,
+  "quality_thresholds_frozen": false,
+  "new_scientific_execution": false
+}

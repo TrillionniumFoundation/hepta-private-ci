@@ -1,0 +1,196 @@
+{
+  "schema": "hepta.q3.primary-pure-data-interval-review.v1",
+  "inputs": {
+    "parent": {
+      "bytes": 41457,
+      "sha256": "41c4ccbd82c96103773b26975caa86f0657415dbdc2a4bd7b4bcaa671733ad07",
+      "git_blob": "8490d780a53fac62baf55a071e8068b75a0c94a0",
+      "lines": 1
+    },
+    "outer": {
+      "bytes": 17128,
+      "sha256": "5154238070f4d852691fb9976aed8045073f94b9ba2ea6314a66c92d8dd0bdca",
+      "git_blob": "62b4b1713c48fec333d6b2676cfb58632d576945",
+      "lines": 1
+    },
+    "decision": {
+      "bytes": 3845,
+      "sha256": "e855c2a3534a97182e26f3d78e9f5cd9ba8686b9943296c9b3ab3569a77fa021",
+      "git_blob": "0e169eb56c4a7911248b21441f02778d4d2e29f8",
+      "lines": 1
+    },
+    "verification": {
+      "bytes": 83203,
+      "sha256": "a36f3e2fb9e0c89ba2ce0ec5ec4e300c80942702b723a04c96c4ef968887f82e",
+      "git_blob": "d4f5fb853aff40d50902035df723f8e4a88bd54d",
+      "lines": 1
+    },
+    "invariants": {
+      "bytes": 10679,
+      "sha256": "254aa44330f662e1f9b81723e7c23970886ea51b1d32089237c61549b5192e67",
+      "git_blob": "e3eebee848dce946b1b63a3bcd11f8965e8fe3a9",
+      "lines": 1
+    },
+    "terminal": {
+      "bytes": 729,
+      "sha256": "4a35086ee903a6f83bdaa2e79515a9b10e4b01fc1229c13aaa81386c0097537a",
+      "git_blob": "258d72dd51eca86226b9a58a96758240fbd6fa4c",
+      "lines": 37
+    }
+  },
+  "intervals": [
+    {
+      "cohort": "train",
+      "old": {
+        "bytes": 1399,
+        "sha256": "ce3545b7d11ea1d03d1c0dfdf2183640fd1c42d1efa2a43b9a272a8232de435a",
+        "git_blob": "3bf344c0db0aa3744f113374ea4269906a673860",
+        "lines": 1
+      },
+      "new": {
+        "bytes": 1398,
+        "sha256": "4779e00502b0d9f7d5f4c87397b925640b7e1ff97977d190fb6ff8ce65202ccc",
+        "git_blob": "8fcc8747fb770b9c3d81c0d84b9bff93a71ce841",
+        "lines": 1
+      },
+      "quantized_difference": {
+        "lower": [
+          "50124936627734873955537213162233157605976024631625741949",
+          "784637716923335095479473677900958302012794430558004314112"
+        ],
+        "upper": [
+          "3132808539233429622221075822639572350373501539476608879",
+          "49039857307708443467467104868809893875799651909875269632"
+        ]
+      },
+      "unquantized_difference": {
+        "lower": [
+          "50124936445047169289174348386772553516440647174634174077",
+          "784637716923335095479473677900958302012794430558004314112"
+        ],
+        "upper": [
+          "3132808550651411163868754871105860105969462630538581871",
+          "49039857307708443467467104868809893875799651909875269632"
+        ]
+      },
+      "q32_allowance": [
+        "1",
+        "4294967296"
+      ],
+      "strictly_positive": true,
+      "strictly_negative": false,
+      "approximate": [
+        0.06388290463730632,
+        0.06388290510296761
+      ],
+      "exact_gate_fields_match": true
+    },
+    {
+      "cohort": "dev",
+      "old": {
+        "bytes": 1397,
+        "sha256": "5896c6b7c85529a7c684eb7814911ace070e18e528ff5c8b55833c630549ed45",
+        "git_blob": "f3b200af0f659495284754c16492633b1ee2481e",
+        "lines": 1
+      },
+      "new": {
+        "bytes": 1399,
+        "sha256": "9799afd5833edeb8a807b9594b9c199394bad028eb278e665fd8531c671a58b0",
+        "git_blob": "c458aa932596de662a146acc0a2205b3bbe15f6a",
+        "lines": 1
+      },
+      "quantized_difference": {
+        "lower": [
+          "-873702814311013833997790944487261312111334600849988031",
+          "1569275433846670190958947355801916604025588861116008628224"
+        ],
+        "upper": [
+          "-1747405628622027667995581888974522624222669201699975627",
+          "3138550867693340381917894711603833208051177722232017256448"
+        ]
+      },
+      "unquantized_difference": {
+        "lower": [
+          "-873703179686423166723520495408469491182089514833123775",
+          "1569275433846670190958947355801916604025588861116008628224"
+        ],
+        "upper": [
+          "-1747404897871209002544122787132106266081159373733704139",
+          "3138550867693340381917894711603833208051177722232017256448"
+        ]
+      },
+      "q32_allowance": [
+        "1",
+        "4294967296"
+      ],
+      "strictly_positive": false,
+      "strictly_negative": true,
+      "approximate": [
+        -0.0005567557873156577,
+        -0.0005567553216543704
+      ],
+      "exact_gate_fields_match": true
+    }
+  ],
+  "fixed_mu_gain": {
+    "train": [
+      [
+        "3827",
+        "24528"
+      ],
+      [
+        "10883",
+        "116657971200"
+      ],
+      [
+        "15213893",
+        "40130949686400000"
+      ],
+      [
+        "24919",
+        "466631884800"
+      ]
+    ],
+    "dev": [
+      [
+        "-175583",
+        "99597696"
+      ],
+      [
+        "203",
+        "1822780800"
+      ],
+      [
+        "1556813",
+        "2675396645760000"
+      ],
+      [
+        "2749",
+        "233315942400"
+      ]
+    ]
+  },
+  "reported_training_commit": true,
+  "current_functional_model": {
+    "checkpoint_sha256": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+    "codec_source_sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+    "identity_sha256": "6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664",
+    "model_source_sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+    "route": "text-initial-memory-v1",
+    "schema": "neural-media-functional-model.v1",
+    "tree_entrypoint": "build_tree_text_memory",
+    "tree_route_source_sha256": "d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d"
+  },
+  "production_accepted": false,
+  "complete124_payload_reception_here": false,
+  "causal_route_only_attribution": false,
+  "pending_observation": "Frozen same-seed old-route dev ablation; no new selection or acceptance.",
+  "actions": {
+    "model": false,
+    "codec": false,
+    "enclose": false,
+    "AST": false,
+    "H": false,
+    "ref_write": false
+  }
+}

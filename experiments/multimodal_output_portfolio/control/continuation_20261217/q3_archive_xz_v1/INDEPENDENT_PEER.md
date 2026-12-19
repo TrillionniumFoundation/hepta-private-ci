@@ -1,0 +1,16 @@
+# Q3 STORED ZIP → XZ: independent static peer
+
+Scope: final prepared DELIVERY bb653dc5fc5e5b15a7af9d21f6034a8fc5254476; source 338329cd9e3603b51eb0047467aa123e33d81f2b, 177 lines / 8,636 B / SHA256 05f9c4614a27a90e5e259973948c0daf323ade56fe5255cd6b3d19187ef7765f. Full source, seven payloads, baseline ad488d and actual archive receipt were read as immutable Git bytes.
+
+1. Eight replacement groups / eleven literal occurrences reconstruct the complete target and recover the complete baseline exactly. All five non-main helpers are byte-identical. Changes affect Q3 paths, actual raw ZIP size/SHA, output name and descriptive/schema labels only.
+2. Actual receipt 2652baafb8410107bbf666b88344c7b00a7078dd is 28,270 B / SHA256 22fcba7b144ffe25f4837e291c88e29335b91ae26e905596dc180a9c7e7f5b66. Its 124 entries / 28,652,308 original bytes, ZIP_STORED declaration, 28,672,408 ZIP bytes and SHA256 2a06e048ebf102e8e2687eff79dee5c80e7cab041aff2fa475ff2b02b4c9f4ac match this source and INPUT. This peer has not independently received the whole ZIP or its 124 payloads.
+3. SOURCE, input ZIP and fresh output directory are distinct. The raw ZIP is opened read-only through nofollow directory descriptors, required regular/single-link, fully hashed before compression and rehashed while streaming; descriptor/current-path versions must remain equal. Output uses a new directory and exclusive file creation.
+4. The inherited single synchronous LZMA2 encoder uses a 16 MiB dictionary and CRC64; no archived code, model, codec or scientific routine is executed. The compressor is released before a full bounded decompression pass. Exact output length/SHA, EOF, CRC64 and absent trailing/concatenated streams are required; compressed bytes also receive SHA256 and Git-blob SHA1.
+5. Normal PROCESS49f769 uses /usr/bin/python3.12 -I -S -B -u, the exact source SHA, host desktop, 120 seconds / 256 MiB / CPU100 / nice15. The 110-second alarm and inherited FSIZE reduction to at most64MiB are unchanged. Native compressor calls may delay signal delivery; no completion-time or RSS guarantee is inferred.
+6. CREATE0230a962 uses the currently exposed data_base64 key, host/path/expected_version=absent and canonical full source base64. It is not an H call by this reviewer. Earlier content_base64 mistakes are not inherited into this request.
+7. File payload limits remain XZ64MiB plus receipt128KiB =67,239,936B, separate from science's96MiB budget. These are checked output sizes, not a directory quota. Compression ratio, actual job and output identities remain unknown.
+8. Failures may leave a partial directory/XZ and no receipt; there is no automatic overwrite/retry. Receipt statistics precede its own publication; flush/fsync is not directory durability or an atomic set snapshot. A receiver still needs the normal terminal, actual XZ identity, bounded original-ZIP restoration and full original-file validation.
+
+Conclusion: no static blocker in this narrow source/request/data-identity delta. Source or limits need no change for this peer. The Q3 train COMMIT and unfavorable dev result are untouched.
+
+Evidence: 42 independent pure text/JSON/base64/identity checks, all true, in 9fce4eea1432838b131bd065459330d090fe1ef1. No H, compression, candidate, model, codec, AST or ref operation was performed.

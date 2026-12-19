@@ -1,0 +1,169 @@
+{
+  "schema": "hepta.q3.saved-h2.affine-reference.exact-source-delta.v1",
+  "base": {
+    "git_blob": "2f1d5c7bd1ab5ad7ade12bc63d456abfb09eacc5",
+    "bytes": 27815,
+    "sha256": "9fae9667c689a32b95f4e214a6d852480cdb736c6f7624de9579c5ba32ca5e55"
+  },
+  "target": {
+    "git_blob": "be7d0f7dd451d4f37dfe63275e0b4a6bcf5e7294",
+    "bytes": 29968,
+    "sha256": "cf27116e2a4283dc5f4fb60aa8886d52b4168b9dc9469cb67598a571d76e9555",
+    "lines": 533
+  },
+  "replacement_count": 21,
+  "position_semantics": "Each offset is in the intermediate source immediately before that replacement; reverse in descending index. Source is ASCII.",
+  "replacements": [
+    {
+      "index": 0,
+      "label": "description",
+      "offset_before_chars": 23,
+      "old": "\"\"\"Pinned Q1 saved-tree affine reference; no archived source or model execution.\"\"\"",
+      "new": "\"\"\"Pinned Q3 saved-tree affine reference; no archived source or model execution.\"\"\""
+    },
+    {
+      "index": 1,
+      "label": "actual Q3 STORED ZIP identity",
+      "offset_before_chars": 186,
+      "old": "ZIP_BYTES = 22907415\nZIP_SHA = \"d6dc671ca67b6043283f03094c516bbfcbba010c9933e5856b242b2f25b95c87\"",
+      "new": "ZIP_BYTES = 28672408\nZIP_SHA = \"2a06e048ebf102e8e2687eff79dee5c80e7cab041aff2fa475ff2b02b4c9f4ac\""
+    },
+    {
+      "index": 2,
+      "label": "Q3 outer identity",
+      "offset_before_chars": 317,
+      "old": "OUTER_BYTES = 18826\nOUTER_SHA = \"c94587908cbfb8714233b185589e0bb9df6120c1d9247196cbbc7ef9e5fdf4e3\"",
+      "new": "OUTER_BYTES = 17128\nOUTER_SHA = \"5154238070f4d852691fb9976aed8045073f94b9ba2ea6314a66c92d8dd0bdca\""
+    },
+    {
+      "index": 3,
+      "label": "cohort roles",
+      "offset_before_chars": 572,
+      "old": "ARM = \"generator_joint_gated\"\nPREFIX = \"calculation/\" + ARM + \"/\"\nCOHORTS = (\"train_initial\", \"round_01/actual\", \"eval_initial\", \"eval_final\")",
+      "new": "PREFIX = \"calculation/\"\nCOHORTS = (\"reference/baseline_train\", \"candidate_train\", \"reference/baseline_eval\", \"retained_eval\")"
+    },
+    {
+      "index": 4,
+      "label": "32 Q3 actual tree pins",
+      "offset_before_chars": 1174,
+      "old": "TREE_PINS = {\n    \"calculation/generator_joint_gated/eval_final/tree_00.json\": (71377, \"8153f4b4f9cb3592dab6c0313986ccf28ffd566c9375ecf2f9fb9f3e441a72c7\"),\n    \"calculation/generator_joint_gated/eval_final/tree_01.json\": (71557, \"54ec4c76c306b7b146e91798e3982281d30fb748a93bea4784f93bd23b0c0481\"),\n    \"calculation/generator_joint_gated/eval_final/tree_02.json\": (71272, \"b4cbeb858bb624658bde2af9072cf737f263316fc04e1bb320e452e7d0455ffe\"),\n    \"calculation/generator_joint_gated/eval_final/tree_03.json\": (71582, \"5c4e1b02c749677bde09c6638731080b2f204cb857430de564a250ed2450ee1f\"),\n    \"calculation/generator_joint_gated/eval_final/tree_04.json\": (71319, \"df6a3cc9d4df17e12a87fedfea2de35134ef682385ac9cbaaa35d0d9a34ca38d\"),\n    \"calculation/generator_joint_gated/eval_final/tree_05.json\": (71526, \"754607f7bd726ea659c008eab5be5dd38ee2bb3108190eedbe9eb94d1eaa0456\"),\n    \"calculation/generator_joint_gated/eval_final/tree_06.json\": (71523, \"35a9c31929cf9cb93e84a5abdff4d60c395904f507b9cf2e4b54437ad8a0cfe0\"),\n    \"calculation/generator_joint_gated/eval_final/tree_07.json\": (71407, \"7c3a36a184e6f39b28547a7e99e1b036d3ea65c7168478b0a658c37cedf3d8f6\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_00.json\": (71379, \"ab6da861b3b37722613facb916d131026419ac5c91405cf0e83ada3fbb116b10\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_01.json\": (71559, \"3a0ac16729bbce03b4d3ff49fd0ed6371c5dd7362266a5552d1f6a808ad33487\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_02.json\": (71274, \"e70969df8f7305fab4e9eb04a463378ce429384a3399977d4d70537a454b1d9e\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_03.json\": (71584, \"32dd63654eeb95c0efd29a4e892737ae4f997a6cc15b08c0c1d022df0309b01e\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_04.json\": (71321, \"376ceadb6b40e9e9c297e8b4857cc22d4cdc9a85bf1bd3c418ab6f86776cf3a2\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_05.json\": (71528, \"e8f9dedf899693182673a2df17964fcafcc83afa424571fb32a9ef7fb71cfa31\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_06.json\": (71525, \"38368e868db93e48fe3722fa6221c8f782a730c8d5a6fde0cd994573186424b7\"),\n    \"calculation/generator_joint_gated/eval_initial/tree_07.json\": (71409, \"077a041953dada8a2306c4286e52edd924033a0793fd5cdcd8fac2ac44468080\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_00.json\": (71289, \"25257bd3d5df48185662d710f357a0246a75e2a8dcccb25d4e13e9a60b4fa0a1\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_01.json\": (71407, \"497219f7b4d658ed28abc65971010c6465f87674d6f111570381fba6bfecbb74\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_02.json\": (71455, \"33c86230c74fb3d8fa42a8d22680ef86450c57283b66cb35cc0ec9a3727da93a\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_03.json\": (71420, \"e85592a237b1c1a71e67054ff0607624c1a24d43485deb5789e653739d00a87a\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_04.json\": (71463, \"2cbc78bce6c06041fe3eb563e54274c9252d053bf612a5c8ee04147bfe0670bc\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_05.json\": (71521, \"3e07c94277d5b596c245a6f0883b83fcf3b9384c001817f580b9ffaa84df15c2\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_06.json\": (71561, \"c0bf5f479148edec56aaecff0c7cc723593f7feee0cf4d7b4e5be28dfd3fa1a6\"),\n    \"calculation/generator_joint_gated/round_01/actual/tree_07.json\": (71297, \"34c879704cd62825fe2f30db672f1444ffe7b40e564b9a6fe20df9e0347e1c07\"),\n    \"calculation/generator_joint_gated/train_initial/tree_00.json\": (71420, \"a14e05473e0608bef2d0a8962622ddb8980962d571aac5845e8b9d2f104a9033\"),\n    \"calculation/generator_joint_gated/train_initial/tree_01.json\": (71388, \"e2da1c5eba11dbfc9326954b316c71ebc6d6cd0a0e9e3d575fc71e918450fb84\"),\n    \"calculation/generator_joint_gated/train_initial/tree_02.json\": (71376, \"59a61092f6ef8f73665d12f4f9856bd06b3279c0085b1d4c9c441076cb50eb4a\"),\n    \"calculation/generator_joint_gated/train_initial/tree_03.json\": (71592, \"d32f761a8f213f88411bd3f37e0eebeeb100e4b315dd95e3e05acf1bcf7926f3\"),\n    \"calculation/generator_joint_gated/train_initial/tree_04.json\": (71387, \"8acf76363ca6ff8c1b0e770c5ae7324293ac63020183290460cb946f5c2c111b\"),\n    \"calculation/generator_joint_gated/train_initial/tree_05.json\": (71493, \"436ff635475c072956cf4ec79ff908b4e5d40434de55e16f291101a005835f61\"),\n    \"calculation/generator_joint_gated/train_initial/tree_06.json\": (71398, \"5dfdb51def4a904f6df0d6e5ca63743252d8799f3ed225c14a9332189beec386\"),\n    \"calculation/generator_joint_gated/train_initial/tree_07.json\": (71506, \"b357e69f3f416c6f184f9901408c9e9db3bd5afc1e7a1256253787cf5f959aaf\"),\n}",
+      "new": "TREE_PINS = {\n    \"calculation/candidate_train/tree_00.json\": (100251, \"89e2e143181080de10668ccbe45e0a60df271aceea6cac4da1b74c18d1fa8a9b\"),\n    \"calculation/candidate_train/tree_01.json\": (100313, \"c6fd898fbafc75cd8366e26e94a629df3187f0ec59df1378407844bc82031281\"),\n    \"calculation/candidate_train/tree_02.json\": (100339, \"090358efcf791b763929c7bdf09c42b4d0c2c5ea7d15dbd153171d1843ffa2f8\"),\n    \"calculation/candidate_train/tree_03.json\": (100318, \"638fc2bf9bfa83c107222f4650340c42cd947a82a3570f4aa0510712a1b11635\"),\n    \"calculation/candidate_train/tree_04.json\": (100449, \"07ebc5576279100793bd3eb40af5a8ef758220349426bca0f88b22b2fb922604\"),\n    \"calculation/candidate_train/tree_05.json\": (100451, \"e657fc7e8436a0162cfb1b2259d2616bbf6a4a4d623f8e07d1dc90abbb7ebda8\"),\n    \"calculation/candidate_train/tree_06.json\": (100491, \"79e66788f5549442ea6036a0c1fd0989956a34eb35094d5953dfeb274e34e560\"),\n    \"calculation/candidate_train/tree_07.json\": (100211, \"d1b38450a14cab60452f8dab9b4473ae9c32ce631bcbba4e35123d2a6680eaa8\"),\n    \"calculation/reference/baseline_eval/tree_00.json\": (71379, \"ab6da861b3b37722613facb916d131026419ac5c91405cf0e83ada3fbb116b10\"),\n    \"calculation/reference/baseline_eval/tree_01.json\": (71559, \"3a0ac16729bbce03b4d3ff49fd0ed6371c5dd7362266a5552d1f6a808ad33487\"),\n    \"calculation/reference/baseline_eval/tree_02.json\": (71274, \"e70969df8f7305fab4e9eb04a463378ce429384a3399977d4d70537a454b1d9e\"),\n    \"calculation/reference/baseline_eval/tree_03.json\": (71584, \"32dd63654eeb95c0efd29a4e892737ae4f997a6cc15b08c0c1d022df0309b01e\"),\n    \"calculation/reference/baseline_eval/tree_04.json\": (71321, \"376ceadb6b40e9e9c297e8b4857cc22d4cdc9a85bf1bd3c418ab6f86776cf3a2\"),\n    \"calculation/reference/baseline_eval/tree_05.json\": (71528, \"e8f9dedf899693182673a2df17964fcafcc83afa424571fb32a9ef7fb71cfa31\"),\n    \"calculation/reference/baseline_eval/tree_06.json\": (71525, \"38368e868db93e48fe3722fa6221c8f782a730c8d5a6fde0cd994573186424b7\"),\n    \"calculation/reference/baseline_eval/tree_07.json\": (71409, \"077a041953dada8a2306c4286e52edd924033a0793fd5cdcd8fac2ac44468080\"),\n    \"calculation/reference/baseline_train/tree_00.json\": (71420, \"a14e05473e0608bef2d0a8962622ddb8980962d571aac5845e8b9d2f104a9033\"),\n    \"calculation/reference/baseline_train/tree_01.json\": (71388, \"e2da1c5eba11dbfc9326954b316c71ebc6d6cd0a0e9e3d575fc71e918450fb84\"),\n    \"calculation/reference/baseline_train/tree_02.json\": (71376, \"59a61092f6ef8f73665d12f4f9856bd06b3279c0085b1d4c9c441076cb50eb4a\"),\n    \"calculation/reference/baseline_train/tree_03.json\": (71592, \"d32f761a8f213f88411bd3f37e0eebeeb100e4b315dd95e3e05acf1bcf7926f3\"),\n    \"calculation/reference/baseline_train/tree_04.json\": (71387, \"8acf76363ca6ff8c1b0e770c5ae7324293ac63020183290460cb946f5c2c111b\"),\n    \"calculation/reference/baseline_train/tree_05.json\": (71493, \"436ff635475c072956cf4ec79ff908b4e5d40434de55e16f291101a005835f61\"),\n    \"calculation/reference/baseline_train/tree_06.json\": (71398, \"5dfdb51def4a904f6df0d6e5ca63743252d8799f3ed225c14a9332189beec386\"),\n    \"calculation/reference/baseline_train/tree_07.json\": (71506, \"b357e69f3f416c6f184f9901408c9e9db3bd5afc1e7a1256253787cf5f959aaf\"),\n    \"calculation/retained_eval/tree_00.json\": (100790, \"595698b894756a6937ea6519ae1e24cb424f9c22b5f5bc13b0be70a7681bdddb\"),\n    \"calculation/retained_eval/tree_01.json\": (100341, \"5a7452e61825b8d89a9346de3c5b02bcafa68d9f3ecbcbac224e9afea38072b7\"),\n    \"calculation/retained_eval/tree_02.json\": (100347, \"e586a4d1d305fb80bd3dd9edec2a6b511413052dad4da500a16aa37719853dba\"),\n    \"calculation/retained_eval/tree_03.json\": (100319, \"fa9f1f2442a9172a4193ba8e923f41085ec2998d033d299d01ecc2a54424b2a6\"),\n    \"calculation/retained_eval/tree_04.json\": (100265, \"bf20b8dd70d787a4c3c55bd29dc2fe9c2c02c4a38e1866dcc01d77b4048da5f0\"),\n    \"calculation/retained_eval/tree_05.json\": (100269, \"723048028079f92734585c5870d81af9e1eca02087257f22af4a1238361cc801\"),\n    \"calculation/retained_eval/tree_06.json\": (100453, \"f2a698dd1ce2c80d2fc62d12b96cc95e92367945fee7096d741370c70c96df27\"),\n    \"calculation/retained_eval/tree_07.json\": (100483, \"6baf93641e31534e73c851782fe80a6f228d937e46fceac147b7479be0a5b9d9\"),\n}"
+    },
+    {
+      "index": 5,
+      "label": "schema and train/eval roles",
+      "offset_before_chars": 8176,
+      "old": "    expected_id = (TRAIN if cohort.startswith(\"train\") or cohort.startswith(\"round\") else EVAL)[index]\n    need(type(t) is dict and t[\"schema\"] == \"neural-media-complete-tree-payload-v1\"\n         and t[\"source_record_schema\"] == \"neural-media-actual-tree-completion-v1\"\n         and t[\"video_id\"] == expected_id, \"actual W record schema and context\")",
+      "new": "    expected_id = (TRAIN if cohort in COHORTS[:2] else EVAL)[index]\n    memory = cohort in (\"candidate_train\", \"retained_eval\")\n    schema = \"neural-media-actual-tree-text-initial-memory-v1\" if memory else \"neural-media-actual-tree-completion-v1\"\n    need(type(t) is dict and t[\"schema\"] == \"neural-media-complete-tree-payload-v1\"\n         and t[\"source_record_schema\"] == schema and t[\"video_id\"] == expected_id,\n         \"actual Q3 W record schema, route and context\")"
+    },
+    {
+      "index": 6,
+      "label": "explicit all modalities",
+      "offset_before_chars": 9438,
+      "old": "    need(type(requested) is list and len(requested) == 4\n         and all(type(x) is bool for x in requested) and any(requested), \"request mask\")",
+      "new": "    need(exact_shape(requested, [True] * 4), \"fixed Q3 all-modalities request mask\")"
+    },
+    {
+      "index": 7,
+      "label": "memory record identity",
+      "offset_before_chars": 9666,
+      "old": "    qualities, offsets, cursor = [], [], 0\n    for i, p in enumerate(ps):",
+      "new": "    if memory:\n        c = t[\"encoder_memory\"]\n        need(t[\"decoder_route\"] == \"text-initial-memory-v1\" and hex_string(c[\"f32_hex\"], 128)\n             and c[\"f32_hex\"] == ns[0][\"state_f32_hex\"]\n             and hashlib.sha256(bytes.fromhex(c[\"f32_hex\"])).hexdigest() == c[\"sha256\"]\n             and c[\"policy_reads_memory_as_extra_feature\"] is False\n             and t[\"memory_is_not_a_cached_head_or_payload\"] is True\n             and t[\"head_argument_is_before_innovation\"] is True, \"saved persistent c identity\")\n    qualities, offsets, cursor = [], [], 0\n    for i, p in enumerate(ps):"
+    },
+    {
+      "index": 8,
+      "label": "memory payload saved routing",
+      "offset_before_chars": 10599,
+      "old": "             \"saved complete payload metadata\")\n        quality = rational(p[\"quality\"])",
+      "new": "             \"saved complete payload metadata\")\n        if memory:\n            node = 0 if i < 4 or (i - 4) % 9 == 0 else 1 + (i - 4) // 9\n            public_h = ns[node][\"state_f32_hex\"]\n            need(p[\"emission_public_state_f32_hex\"] == public_h\n                 and p[\"model_head_argument_state_f32_hex\"] == (c[\"f32_hex\"] if mode == 0 else public_h)\n                 and p[\"text_uses_encoder_memory\"] is (mode == 0), \"saved pre-innovation head route\")\n        quality = rational(p[\"quality\"])"
+    },
+    {
+      "index": 9,
+      "label": "stored bundles versus inherited reference metadata",
+      "offset_before_chars": 11280,
+      "old": "    storage, bundle_name = t[\"payload_storage\"], ARM + \"/\" + cohort + f\"/tree_{index:02d}.payloads.bin\"\n    bundle = storage[\"bundle\"]\n    need(storage[\"schema\"] == \"concatenated-codec-bytes.v1\" and storage[\"count\"] == 76\n         and storage[\"deduplicated\"] is False and exact_shape(storage[\"offsets\"], offsets),\n         \"complete original bundle offsets\")\n    need(bundle[\"name\"] == bundle_name and bundle[\"bytes\"] == cursor\n         and files[\"calculation/\" + bundle_name] == {\"bytes\": cursor, \"sha256\": bundle[\"sha256\"]},\n         \"saved bundle pin only; payload bodies not decoded\")",
+      "new": "    legacy = \"train_initial\" if cohort == COHORTS[0] else \"eval_initial\"\n    bundle_cohort = cohort if memory else \"generator_joint_gated/\" + legacy\n    storage, bundle_name = t[\"payload_storage\"], bundle_cohort + f\"/tree_{index:02d}.payloads.bin\"\n    bundle = storage[\"bundle\"]\n    need(storage[\"schema\"] == \"concatenated-codec-bytes.v1\" and storage[\"count\"] == 76\n         and storage[\"deduplicated\"] is False and exact_shape(storage[\"offsets\"], offsets)\n         and bundle[\"name\"] == bundle_name and bundle[\"bytes\"] == cursor\n         and hex_string(bundle[\"sha256\"]), \"pinned original bundle metadata; no codec replay\")\n    if memory:\n        need(files[PREFIX + bundle_name] == {\"bytes\": cursor, \"sha256\": bundle[\"sha256\"]},\n             \"new Q3 bundle is in this archive\")\n    else:\n        need(PREFIX + bundle_name not in files, \"old Q1 bundle is external; metadata fixed by original tree SHA\")"
+    },
+    {
+      "index": 10,
+      "label": "memory node identity",
+      "offset_before_chars": 12200,
+      "old": "    for i, node in enumerate(ns):\n        c = node[\"integer_counts\"]",
+      "new": "    for i, node in enumerate(ns):\n        if memory:\n            need(node[\"encoder_memory_f32_sha256\"] == t[\"encoder_memory\"][\"sha256\"], \"node memory identity\")\n        c = node[\"integer_counts\"]"
+    },
+    {
+      "index": 11,
+      "label": "inventory count",
+      "offset_before_chars": 21263,
+      "old": "need(len(names) == len(set(names)) == 120, \"exact ZIP inventory without duplicate names\")",
+      "new": "need(len(names) == len(set(names)) == 124, \"exact ZIP inventory without duplicate names\")"
+    },
+    {
+      "index": 12,
+      "label": "outer schema",
+      "offset_before_chars": 21550,
+      "old": "manifest[\"schema\"] == \"hepta.neural-media.policy-fixed-generator.parent-artifacts.v1\"",
+      "new": "manifest[\"schema\"] == \"hepta.neural-media.encoder-memory-q3.parent-artifacts.v1\""
+    },
+    {
+      "index": 13,
+      "label": "inventory entries",
+      "offset_before_chars": 21856,
+      "old": "len(files) == 119 and set(names)",
+      "new": "len(files) == 123 and set(names)"
+    },
+    {
+      "index": 14,
+      "label": "inventory total bytes",
+      "offset_before_chars": 22512,
+      "old": "+ OUTER_BYTES == 38832479",
+      "new": "+ OUTER_BYTES == 28652308"
+    },
+    {
+      "index": 15,
+      "label": "Q3 decision, route and source binding",
+      "offset_before_chars": 22722,
+      "old": "def run(zf, files, sink):\n    v = read_member(zf, \"calculation/verification.json\", 53289,\n                    \"6b191ed266ca30122fd0f39423337e4480d173f3f954a17111e4f8cf8b5594ed\")\n    d = read_member(zf, PREFIX + \"round_01/decision.json\", 1954,\n                    \"bc32dbccc4ba79aa717d6f31243658b814daf9e7e7881d2efc63a85eb2e10e80\")\n    need(v[\"completed\"] is True and v[\"actual_tree_count\"] == 32 and v[\"rounds\"] == [d]\n         and d[\"committed\"] is False and d[\"old_checkpoint_sha256\"] == d[\"retained_checkpoint_sha256\"] == ACCEPTED\n         and d[\"proposed_checkpoint_sha256\"] == PROPOSAL, \"original HOLD and checkpoint roles\")\n    need(v[\"initial_checkpoint\"][\"sha256\"] == v[\"final_checkpoints\"][ARM][\"sha256\"] == ACCEPTED\n         and v[\"comparisons\"][0][\"same_checkpoint_initial\"] == v[\"comparisons\"][0][\"final_checkpoint\"] == ACCEPTED,\n         \"evaluation endpoints retain same checkpoint\")\n    need(v[\"source_sha256\"][\"neural_media_tree.py\"] == \"8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9\"\n         and v[\"source_sha256\"][\"neural_media_codecs.py\"] == \"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\",\n         \"saved source definition binding; no source import\")\n",
+      "new": "def run(zf, files, sink):\n    v = read_member(zf, PREFIX + \"verification.json\", 83203,\n                    \"a36f3e2fb9e0c89ba2ce0ec5ec4e300c80942702b723a04c96c4ef968887f82e\")\n    d = read_member(zf, PREFIX + \"decision.json\", 3845,\n                    \"e855c2a3534a97182e26f3d78e9f5cd9ba8686b9943296c9b3ab3569a77fa021\")\n    f = read_member(zf, PREFIX + \"functional_models.json\", 2565,\n                    \"88f477ffd3157709d4c550ef8792f09ce23a88bfe1063a4431e274023db0dd03\")\n    need(v[\"completed\"] is True and v[\"actual_tree_count\"] == 16 and v[\"cached_tree_records_reused\"] == 24\n         and v[\"decision\"] == d and d[\"schema\"] == \"encoder-memory-q3-decision.v1\"\n         and d[\"committed\"] is True and d[\"old_checkpoint_sha256\"] == ACCEPTED\n         and d[\"seed_checkpoint_sha256\"] == d[\"proposed_checkpoint_sha256\"]\n         == d[\"retained_checkpoint_sha256\"] == PROPOSAL, \"original Q3 COMMIT; no new acceptance\")\n    need(f[\"accepted\"] == d[\"old_functional_model\"] == v[\"functional_models\"][\"accepted\"]\n         and f[\"candidate\"] == f[\"retained\"] == d[\"retained_functional_model\"]\n         == d[\"proposed_functional_model\"] == v[\"functional_models\"][\"candidate\"]\n         and f[\"accepted\"][\"identity_sha256\"] == \"11326eb1873725c2bdff2df6990e4b23c34a7492c22e497c8d0cf354b673a086\"\n         and f[\"candidate\"][\"identity_sha256\"] == \"6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664\",\n         \"pinned route-model identities; full environment remains outside this identifier\")\n    need(v[\"source_sha256\"] == {\n        \"empirical_entropic_interval.py\": \"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a\",\n        \"neural_media_codecs.py\": \"628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36\",\n        \"neural_media_model.py\": \"4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8\",\n        \"neural_media_tree.py\": \"d16dfa15cbf24f548c3d83e1c9339c80585230cd53c4a472a749c68138e5f97d\",\n        \"neural_media_worker.py\": \"b4d6d2da046dd36c3c6870b910f07d6b01f9d7f4734ed5b797fc4fd4343037d2\"},\n        \"saved five-source binding; no source import\")\n    need(v[\"final_checkpoint\"][\"sha256\"] == PROPOSAL and d[\"retained_text_memory_route\"] is True\n         and v[\"evaluation\"][\"used_for_selection\"] is False, \"retained memory route; retrospective dev evaluation\")\n    sink.emit({\"kind\": \"saved_decision_metadata\", \"committed\": True, \"train_gate\": d[\"gate\"],\n               \"train_content_gate\": d[\"content_gate\"], \"dev_evaluation_original\": v[\"evaluation\"],\n               \"native_rust_replayed\": False, \"acceptance_recomputed\": False})\n"
+    },
+    {
+      "index": 16,
+      "label": "cohort result storage",
+      "offset_before_chars": 25440,
+      "old": "    totals, eval_before = {}, {}",
+      "new": "    totals = {}"
+    },
+    {
+      "index": 17,
+      "label": "remove obsolete HOLD equality",
+      "offset_before_chars": 26091,
+      "old": "                if cohort == \"eval_initial\":\n                    eval_before[i, profile] = result\n                if cohort == \"eval_final\":\n                    need(result == eval_before[i, profile], \"HOLD same-checkpoint evaluation values and bounds\")\n",
+      "new": ""
+    },
+    {
+      "index": 18,
+      "label": "preserve train and dev differences",
+      "offset_before_chars": 26414,
+      "old": "    for profile in range(4):\n        old, new = totals[\"train_initial\", profile], totals[\"round_01/actual\", profile]\n        delta, iv = sub(new[0], old[0]), (new[1][0] - old[1][1], new[1][1] - old[1][0])\n        contained(delta, iv)\n        sink.emit({\"kind\": \"train_difference_only\", \"profile\": profile, \"value\": packed(delta),\n                   \"value_q32\": encoded_interval(iv), \"changes_old_acceptance\": False})",
+      "new": "    for split, before, after in ((\"train\", COHORTS[0], COHORTS[1]), (\"dev_eval\", COHORTS[2], COHORTS[3])):\n        for profile in range(4):\n            old, new = totals[before, profile], totals[after, profile]\n            delta, iv = sub(new[0], old[0]), (new[1][0] - old[1][1], new[1][1] - old[1][0])\n            contained(delta, iv)\n            sink.emit({\"kind\": \"cohort_difference\", \"split\": split, \"profile\": profile, \"value\": packed(delta),\n                       \"value_q32\": encoded_interval(iv), \"changes_old_acceptance\": False})"
+    },
+    {
+      "index": 19,
+      "label": "Q3 report schema",
+      "offset_before_chars": 27772,
+      "old": "\"schema\": \"q1.saved-h2.affine-yz.reference.v1\"",
+      "new": "\"schema\": \"q3.saved-h2.affine-yz.reference.v1\""
+    },
+    {
+      "index": 20,
+      "label": "Q3 final scope",
+      "offset_before_chars": 29029,
+      "old": "\"same_checkpoint_eval_equal\": True, \"new_acceptance_decision\": None",
+      "new": "\"train_and_dev_differences_preserved\": True, \"new_acceptance_decision\": None"
+    }
+  ],
+  "forward_whole_equal": true,
+  "reverse_whole_equal": true,
+  "unchanged_original_definitions": 24,
+  "execution": false
+}
