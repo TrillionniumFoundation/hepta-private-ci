@@ -1,6 +1,6 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [b3efb84f](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b3efb84fe14f70a5b1689261acb14887c8fff00a)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [15ba8ff9](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/15ba8ff9545a9134b98d62edf2ce223ce2cd422c)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 最新实际更新
 
@@ -76,7 +76,7 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 12. [共享音频全局CE与8球约束](continuation_20261217/shared_audio_global_ce_v1/SHARED_AUDIO_CE_ZH.md)已形成完整推导：相对新677d/c836起点保留原95899来源κ，固定law连续松弛是强凹目标/凸可行域；64不相交pair子域给全盒分支检验、精确Hessian和对偶上界。当前没有新solver运行、分支检验结果或全局最优声明；整数PCM、原bias可实现性与原CE∧32floor继续单独验收。[decoder规模说明](continuation_20261217/decoder_capacity_scope_v1/DECODER_SCOPE_ZH.md)保留单仿射头、16维状态与真实格式/指标边界。
 
-13. [非线性Y隐式NDU提案](continuation_20261217/monotone_yz_step_v1/DESIGN_ZH.md)已给固定g=r−βY−γY|Y|+κ·Z的唯一根、单调比较、i128<2^116、每端至多41轮Q32二分，以及有限动作Bellman误差递推。它不改当前CE实验。231行新算子、333行九项解析/边界测试及三个导出已随f7d7d231实际推送；完整源码与预期根/邻格已独立审阅，whole NDU实际门尚待执行，旧177项不覆盖新字节；当前整个continuation域也不自动对递推闭合。[新增闭合子域与独审](continuation_20261217/monotone_yz_step_v1/INVARIANT_AND_NUMERICAL_PEER_ZH.md)给出非空[-1,1]不变域：固定可测条件模型、非空有限动作及独立STOP下，精确Bellman q≤8/9，唯一固定点与可测贪心最优成立；有限Q32端点误差递推另计，四项连续/模型未知仍为None。已有逐点audio改善向固定非线性profile传播的充分条件明确保留正kernel/同law/同费用/非负增益条件。
+13. [非线性Y隐式NDU提案](continuation_20261217/monotone_yz_step_v1/DESIGN_ZH.md)已给固定g=r−βY−γY|Y|+κ·Z的唯一根、单调比较、i128<2^116、每端至多41轮Q32二分，以及有限动作Bellman误差递推。它不改当前CE实验。231行新算子、333行九项解析/边界测试及三个导出已随f7d7d231实际推送；完整源码与预期根/邻格已独立审阅，[whole NDU固定源码工程门](continuation_20261217/monotone_yz_ndu_actions_v1/EXECUTION_PROTOCOL_ZH.md)已完成429行helper、202行workflow及76源针的双审，本次正常push触发f7d7固定源的完整crate test→scoped fix→fmt；47必需叶=旧38+新9，实际全包数量与终态仍待接收，旧177项不覆盖新字节；当前整个continuation域也不自动对递推闭合。[新增闭合子域与独审](continuation_20261217/monotone_yz_step_v1/INVARIANT_AND_NUMERICAL_PEER_ZH.md)给出非空[-1,1]不变域：固定可测条件模型、非空有限动作及独立STOP下，精确Bellman q≤8/9，唯一固定点与可测贪心最优成立；有限Q32端点误差递推另计，四项连续/模型未知仍为None。已有逐点audio改善向固定非线性profile传播的充分条件明确保留正kernel/同law/同费用/非负增益条件。
 
 ## 云资源与执行事实
 

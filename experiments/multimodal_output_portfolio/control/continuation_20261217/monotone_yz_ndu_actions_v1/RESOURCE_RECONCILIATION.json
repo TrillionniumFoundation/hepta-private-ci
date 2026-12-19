@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.monotone-yz-ndu.resources.v1",
+  "source_commit": "f7d7d2317c8745c24d57e3c294e0e71ae20f0935",
+  "resource_changes_to_original_engineering_gate": false,
+  "job_timeout_minutes": 45,
+  "gate_step_timeout_minutes": 36,
+  "command_deadline_seconds": 2040,
+  "command_stage_seconds": {
+    "test": 1200,
+    "fix": 600,
+    "fmt": 120,
+    "short": 30,
+    "cleanup": 2,
+    "final_capture": 90
+  },
+  "ordinary_action_toolchain": {
+    "python": "3.12.16",
+    "rust": "1.96.0",
+    "just": "1.51.0",
+    "nextest": "0.9.143",
+    "build_jobs": 1,
+    "test_threads": 1
+  },
+  "snapshot": {
+    "max_paths": 160,
+    "max_file_bytes": 8388608,
+    "max_total_bytes": 67108864,
+    "current_pins": 76,
+    "current_bytes": 1127821,
+    "ndu_rust_files": 60,
+    "initial_plus_five_unchanged_snapshots_bytes": 6766926,
+    "meaning": "lower projection when all six preserved source copies remain unchanged; not complete artifact size cap"
+  },
+  "gate_junit_max_bytes": 8388608,
+  "observed_free_disk_required_bytes": 8589934592,
+  "free_disk_is_reservation": false,
+  "physical_memory_or_aggregate_cpu_limit_claimed": false,
+  "new_raw_log_carrier": {
+    "specs": [
+      {
+        "path": "gate/execution_receipt.json",
+        "max_bytes": 2097152
+      },
+      {
+        "path": "gate/artifact_manifest.json",
+        "max_bytes": 1048576
+      },
+      {
+        "path": "gate/stages/final/source.patch",
+        "max_bytes": 1048576
+      },
+      {
+        "path": "gate/junit.xml",
+        "max_bytes": 1048576
+      },
+      {
+        "path": "gate/stages/after_fmt/source.patch",
+        "max_bytes": 1048576
+      }
+    ],
+    "raw_total_bytes": 6291456,
+    "max_chunks": 768,
+    "conservative_encoded_log_bytes": 8554354,
+    "encoded_log_hard_cap": 12582912,
+    "conservative_index_bytes": 96025,
+    "index_hard_cap": 262144,
+    "construction": "JSON metadata maxima, full 8192-byte chunks, 12 ASCII bytes per possible error codepoint and 256-byte exception class name; not an actual CI run",
+    "workflow_timeout_minutes": 1,
+    "RLIMIT_AS_bytes": 134217728,
+    "RLIMIT_CPU_seconds": [
+      20,
+      25
+    ],
+    "alarm_seconds": 45,
+    "RLIMIT_FSIZE_bytes": 262144,
+    "RLIMIT_CORE_bytes": 0,
+    "index_outside_original_gate_manifest": true,
+    "normal_artifact_upload_preserved": true,
+    "oversize_behavior": "retain existing original artifact and emitted prefix; fail the log-carrier step; never truncate an original or relax gate"
+  },
+  "normal_event": {
+    "push_only": true,
+    "run_attempt": 1,
+    "permissions": {
+      "contents": "read"
+    },
+    "cancel_in_progress": false,
+    "actual_new_test_run_started": false
+  },
+  "actual_execution": {
+    "event_sha": null,
+    "run_id": null,
+    "test_cases": null,
+    "required_passed": null,
+    "gate_passed": null,
+    "postprocessed_content_tested": false
+  },
+  "archive_reception": {
+    "complete_artifact_limit_not_assumed_16MiB": true,
+    "full_artifact_expansion_must_be_observed_or_bounded_before_later_read": true,
+    "raw_key_files_log_cap_is_not_the_full_artifact_limit": true
+  }
+}
