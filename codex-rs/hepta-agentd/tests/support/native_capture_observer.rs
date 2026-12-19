@@ -102,11 +102,18 @@ impl NativeTerminalObserverV1 for Observer {
                 watermark: OutcomeWatermarkV1 {
                     latest_observable_at: now,
                     expected_delay_profile_digest: digest("capture.delay"),
-                    terminality: if terminal { OutcomeTerminalityV1::Terminal }
-                        else { OutcomeTerminalityV1::Censored },
-                    censoring_reason: if terminal { None } else {
-                        Some(id("usefulness-not-independently-observed")
-                            .map_err(|error| error.to_string())?)
+                    terminality: if terminal {
+                        OutcomeTerminalityV1::Terminal
+                    } else {
+                        OutcomeTerminalityV1::Censored
+                    },
+                    censoring_reason: if terminal {
+                        None
+                    } else {
+                        Some(
+                            id("usefulness-not-independently-observed")
+                                .map_err(|error| error.to_string())?,
+                        )
                     },
                     correction_predecessor: None,
                     finalized_at: Some(now),

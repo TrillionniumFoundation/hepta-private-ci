@@ -17,6 +17,9 @@ use tokio::time::Instant;
 use tokio::time::timeout_at;
 use tokio_util::sync::CancellationToken;
 
+use super::super::NativeDurationObservationV1;
+use super::super::NativeIntelligenceRunBinding;
+use super::super::NativeObservedDurationV1;
 use super::AppServerModelDriver;
 use super::NativeDurableCaptureV1;
 use super::NativeDurableTerminalLearningV1;
@@ -29,9 +32,6 @@ use super::capture_prepared;
 use super::journal_unavailable;
 use super::no_attempt;
 use super::signed_response;
-use super::super::NativeDurationObservationV1;
-use super::super::NativeIntelligenceRunBinding;
-use super::super::NativeObservedDurationV1;
 
 /// Preserve the physical result, missing/observed clock and original capture
 /// receipt independently. A failed current read never erases an ACK or intent.
@@ -59,9 +59,15 @@ pub struct NativeTimedTerminalObservationV1 {
 }
 
 impl NativeTimedTerminalObservationV1 {
-    pub fn duration(&self) -> &NativeObservedDurationV1 { &self.duration }
-    pub fn terminal(&self) -> &NativeCurrentTerminalObservationV1 { &self.terminal }
-    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
+    pub fn duration(&self) -> &NativeObservedDurationV1 {
+        &self.duration
+    }
+    pub fn terminal(&self) -> &NativeCurrentTerminalObservationV1 {
+        &self.terminal
+    }
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
 }
 
 impl AppServerModelDriver {
@@ -75,23 +81,57 @@ impl AppServerModelDriver {
         let request_id = request.admission.request_id.clone();
         let intelligence = request.intelligence;
         // Exactly one original run. There is no fallback run to fill timing.
-        let measured = self.run_intelligence_with_duration(control, request.admission,
-            request.prompt, request.context_query, intelligence.clone(), cancellation).await?;
+        let measured = self
+            .run_intelligence_with_duration(
+                control,
+                request.admission,
+                request.prompt,
+                request.context_query,
+                intelligence.clone(),
+                cancellation,
+            )
+            .await?;
         let (output, duration) = measured.into_parts();
-        let capture = self.capture_after_native_output(control, &request_id, &intelligence,
-            &output, learning, cancellation, matches!(&duration, NativeDurationObservationV1::Observed(_))).await;
+        let capture = self
+            .capture_after_native_output(
+                control,
+                &request_id,
+                &intelligence,
+                &output,
+                learning,
+                cancellation,
+                matches!(&duration, NativeDurationObservationV1::Observed(_)),
+            )
+            .await;
         let terminal = match (&duration, learning) {
             (NativeDurationObservationV1::Observed(measured), Some(learning)) => {
-                match self.read_timed_terminal(control, &request_id, &intelligence, &output,
-                    measured, learning, cancellation).await {
+                match self
+                    .read_timed_terminal(
+                        control,
+                        &request_id,
+                        &intelligence,
+                        &output,
+                        measured,
+                        learning,
+                        cancellation,
+                    )
+                    .await
+                {
                     Ok(value) => NativeTimedTerminalReadV1::Observed(value),
                     Err(error) => unavailable(error.to_string()),
                 }
             }
-            (NativeDurationObservationV1::Unknown(_), _) => unavailable("duration is unknown for this invocation"),
+            (NativeDurationObservationV1::Unknown(_), _) => {
+                unavailable("duration is unknown for this invocation")
+            }
             (_, None) => unavailable("no durable learning configuration"),
         };
-        Ok(NativeDurationDurableLearningRunOutputV1 { output, duration, capture, terminal })
+        Ok(NativeDurationDurableLearningRunOutputV1 {
+            output,
+            duration,
+            capture,
+            terminal,
+        })
     }
 
     /// The legacy entry point passes true and retains its previous behavior.
@@ -178,15 +218,25 @@ impl AppServerModelDriver {
         learning: &NativeDurableTerminalLearningV1,
         cancellation: &CancellationToken,
     ) -> Result<NativeTimedTerminalObservationV1> {
-        let record = control.native_capture_record(request_id)?
-            .ok_or("no retained durable capture attempt")?.clone();
+        let record = control
+            .native_capture_record(request_id)?
+            .ok_or("no retained durable capture attempt")?
+            .clone();
         let signed = signed_response(&record, &learning.observer)?;
         let payload: NativeObserverPayloadV1 = serde_json::from_str(&record.request.request_json)?;
         if &payload.output != output {
             return Err("timed capture original physical output differs".into());
         }
         let binding = payload.binding()?;
-        self.require_timed_physical(control, request_id, intelligence, output, measured, &record, &binding)?;
+        self.require_timed_physical(
+            control,
+            request_id,
+            intelligence,
+            output,
+            measured,
+            &record,
+            &binding,
+        )?;
         let expected_ledger_binding = record.request.ledger_binding_digest.parse()?;
         let request = NativeCurrentTerminalRequestV1 {
             policy_id: learning.policy_id.clone(),
@@ -203,7 +253,9 @@ impl AppServerModelDriver {
             },
         };
         let deadline = Instant::now() + learning.timeout;
-        let call = learning.runtime.call(SharedTerminalRuntimeRequestV1::ObserveCurrentNativeTerminal(Box::new(request)));
+        let call = learning
+            .runtime
+            .call(SharedTerminalRuntimeRequestV1::ObserveCurrentNativeTerminal(Box::new(request)));
         let reply = tokio::select! {
             biased;
             _ = cancellation.cancelled() => return Err("current terminal observation cancelled".into()),
@@ -215,11 +267,24 @@ impl AppServerModelDriver {
         if cancellation.is_cancelled() {
             return Err("current terminal observation cancelled after reply".into());
         }
-        self.require_timed_physical(control, request_id, intelligence, output, measured, &record, &binding)?;
-        if terminal.binding() != &binding || terminal.ledger_binding_digest() != expected_ledger_binding {
+        self.require_timed_physical(
+            control,
+            request_id,
+            intelligence,
+            output,
+            measured,
+            &record,
+            &binding,
+        )?;
+        if terminal.binding() != &binding
+            || terminal.ledger_binding_digest() != expected_ledger_binding
+        {
             return Err("current terminal owner returned different capture identity".into());
         }
-        Ok(NativeTimedTerminalObservationV1 { duration: measured.clone(), terminal: *terminal })
+        Ok(NativeTimedTerminalObservationV1 {
+            duration: measured.clone(),
+            terminal: *terminal,
+        })
     }
 
     fn require_timed_physical(
@@ -235,8 +300,12 @@ impl AppServerModelDriver {
         if control.native_capture_record(request_id)? != Some(record) {
             return Err("timed capture journal changed or unavailable".into());
         }
-        let native = control.native_record(request_id).ok_or("missing physical record")?;
-        if native_capture_record_digest_v1(native)?.to_string() != record.request.native_record_digest {
+        let native = control
+            .native_record(request_id)
+            .ok_or("missing physical record")?;
+        if native_capture_record_digest_v1(native)?.to_string()
+            != record.request.native_record_digest
+        {
             return Err("timed capture physical journal snapshot changed".into());
         }
         let observed = self.capture_observation(control, request_id, intelligence, output)?;
@@ -254,5 +323,7 @@ impl AppServerModelDriver {
 }
 
 fn unavailable(reason: impl Into<String>) -> NativeTimedTerminalReadV1 {
-    NativeTimedTerminalReadV1::Unavailable { reason: bounded(reason.into()) }
+    NativeTimedTerminalReadV1::Unavailable {
+        reason: bounded(reason.into()),
+    }
 }

@@ -256,8 +256,17 @@ impl AppServerModelDriver {
                 cancellation,
             )
             .await?;
-        let capture = self.capture_after_native_output(control, &request_id, &intelligence,
-            &output, learning, cancellation, /*allow_new_attempt*/ true).await;
+        let capture = self
+            .capture_after_native_output(
+                control,
+                &request_id,
+                &intelligence,
+                &output,
+                learning,
+                cancellation,
+                /*allow_new_attempt*/ true,
+            )
+            .await;
         Ok(NativeDurableLearningRunOutputV1 { output, capture })
     }
 }
