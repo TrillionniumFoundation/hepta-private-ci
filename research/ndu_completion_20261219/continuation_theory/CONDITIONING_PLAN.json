@@ -1,0 +1,35 @@
+{
+  "schema": "old-media-conditioning-diagnostic-v1",
+  "scope": "Post hoc diagnosis of 192 retained representative media; not a general semantic validator, new training, or a fresh population test",
+  "batch": "eval_final_original_M16_representatives",
+  "cohorts": {
+    "s32": ["joint_gated", "joint_ungated", "static_gated", "factorized_gated"],
+    "pure": ["supervised_gated", "supervised_ungated"]
+  },
+  "contexts": [0, 1, 2, 3, 4, 5, 6, 7],
+  "matrices": ["text_byte_edit", "image_MSE", "audio_MSE", "video_MSE", "original_joint_quality", "caption_action_object_phrase_presence"],
+  "metrics": ["raw_tie_fractional_top1", "column_centered_tie_fractional_top1", "balanced_diagonal_minus_offdiagonal", "pairwise_rank_credit_ties_half", "mean_diagonal_quality", "mean_offdiagonal_quality", "exact_8_factorial_diagonal_permutation_tail_for_original_matrices"],
+  "tie_rule": "If the correct target is among K maxima, credit is 1/K; otherwise zero. No index tie-break or optimal-assignment score is treated as successful retrieval.",
+  "duplicates": "All eight target identities remain in the denominator. Identical or equally scored targets share fractional credit; correct target controls are not assumed to have perfect identity retrieval when targets are indistinguishable.",
+  "center_rule": "Subtract each target column mean over the fixed eight outputs; this is a cohort diagnostic, not an online predictor. Both raw and centered results are retained.",
+  "permutation_scope": "All 40320 column assignments, right tail including equality, descriptive finite pairing calculation only; no population significance, winner, or deployment selection.",
+  "lexical_scope": "Casefold ASCII word tokens and exact contiguous action/object phrases. Full normalized caption equality is separately reported. Phrase presence can miss synonyms or overlook negation, so it is not semantic truth.",
+  "task_facts": [
+    {"packet_index": 0, "caption": "put plates on the side", "action": "put", "object": "plates"},
+    {"packet_index": 1, "caption": "pick up small pot", "action": "pick up", "object": "small pot"},
+    {"packet_index": 2, "caption": "take dish with wraps", "action": "take", "object": "dish with wraps"},
+    {"packet_index": 3, "caption": "open sandwich bread", "action": "open", "object": "sandwich bread"},
+    {"packet_index": 4, "caption": "pick up tray", "action": "pick up", "object": "tray"},
+    {"packet_index": 5, "caption": "pouring kale", "action": "pouring", "object": "kale"},
+    {"packet_index": 6, "caption": "pick up chillies", "action": "pick up", "object": "chillies"},
+    {"packet_index": 7, "caption": "pick up plate", "action": "pick up", "object": "plate"}
+  ],
+  "controls": ["correct_targets", "fixed_wrong_target_cycle_plus_one", "constant_p_gray127_silence", "text_word_reversal_image_horizontal_mirror_audio_reversal_video_frame_reversal", "audio_shift_2000_samples_video_shift_one_frame", "negated_reference_caption", "joint_audio_source_mismatch", "joint_video_source_mismatch"],
+  "control_scope": "Known array/phrase transformations test metric sensitivity. No event-time annotations are available, so timing/source perturbations do not create independent natural semantic labels.",
+  "required_invariants": ["all original representative files match frozen bytes and payload hashes", "old own-target scores reproduced", "target captions equal frozen task phrases", "all constant controls give exactly 1/8 fractional top1 and zero balanced contrast", "all archive bytes unchanged", "all six arms and all control outcomes retained"],
+  "archive_sha256": {
+    "ndu_persistent_s32_17c28d0_noncheckpoint_originals.tar.gz": "0b0e4f1e8fc980c2e13f4e3c512cda7a4b48a62d5d05e19fa377aadee55ef994",
+    "ndu_pure_supervised_6c429d1_noncheckpoint_originals.tar.gz": "30993b5503b178c45819703abccf6cf925ddc695f72c7ea832928aa79c598a36",
+    "ndu_paired_audit_targets_20261219.tar.gz": "8e4ffedac4f5363e96063dacbc4403d90dec787b3ab78739fc08e6ad091164b1"
+  }
+}
