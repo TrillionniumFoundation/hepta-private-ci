@@ -9,6 +9,8 @@ publish = false
 # Normal workers retain the Agentd product profile. Agentd's own development
 # dependency disables this forwarding to preserve its explicit read-only build.
 default = ["codex-hepta-agentd/default"]
+# Only the legacy public-library validator; native daemon routing is unchanged.
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/inference-admission"]
 
 [lib]
 name = "codex_hepta_infer_worker_host"
@@ -31,6 +33,7 @@ codex-hepta-codex-adapter = { path = "../hepta-codex-adapter" }
 codex-hepta-contracts = { workspace = true }
 codex-hepta-neuron = { path = "../hepta-neuron" }
 codex-utils-absolute-path = { workspace = true }
+codex-utils-hia-native = { workspace = true, optional = true }
 ed25519-dalek = { workspace = true }
 libc = { workspace = true }
 rustix = { workspace = true, features = ["process"] }
@@ -43,6 +46,7 @@ codex-hepta-infer-core = { path = "../hepta-infer-core" }
 sha2 = { workspace = true }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-utils-cargo-bin = { workspace = true }
 core_test_support = { workspace = true }
 tokio = { workspace = true, features = ["process"] }

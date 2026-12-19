@@ -491,6 +491,7 @@ pub fn canonical_model_output_digest_v1(
     Ok(Digest32::of_bytes(&bytes))
 }
 
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn validate_tick_input(input: &NeuronTickInputV1) -> Result<(), NeuronRuntimeError> {
     if input.logical_sequence == 0
         || input.monotonic_time_micros == 0
@@ -511,6 +512,17 @@ pub(crate) fn validate_tick_input(input: &NeuronTickInputV1) -> Result<(), Neuro
             return Err(NeuronRuntimeError::InvalidInput);
         }
     } else if input.checkpoint_digest.is_zero() {
+        return Err(NeuronRuntimeError::InvalidInput);
+    }
+    if canonical_feature_vector_digest_v1(&input.feature_vector_q24) != input.input_feature_digest {
+        return Err(NeuronRuntimeError::FeatureDigestMismatch);
+    }
+    Ok(())
+}
+
+#[cfg(feature = "hia-native")]
+pub(crate) fn validate_tick_input(input: &NeuronTickInputV1) -> Result<(), NeuronRuntimeError> {
+    if tick_input_native::invalid(input) {
         return Err(NeuronRuntimeError::InvalidInput);
     }
     if canonical_feature_vector_digest_v1(&input.feature_vector_q24) != input.input_feature_digest {
@@ -653,3 +665,11 @@ mod calibration_profile_native;
 #[cfg(test)]
 #[path = "runtime_calibration_profile_original.rs"]
 pub(crate) mod calibration_profile_original;
+
+#[cfg(feature = "hia-native")]
+#[path = "runtime_tick_input_native.rs"]
+mod tick_input_native;
+
+#[cfg(test)]
+#[path = "runtime_tick_input_original.rs"]
+pub(crate) mod tick_input_original;

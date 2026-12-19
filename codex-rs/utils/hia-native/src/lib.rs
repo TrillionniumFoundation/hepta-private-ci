@@ -52,6 +52,7 @@ impl Error for NativeAbiError {}
 
 #[cfg(any(
     feature = "neuron-output-plan",
+    feature = "inference-admission",
     feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
@@ -83,6 +84,7 @@ impl Error for NativeAbiError {}
     feature = "neuron-calibration",
     feature = "neuron-runtime-config",
     feature = "neuron-calibration-profile",
+    feature = "neuron-tick-input",
     feature = "memory-cell-q12",
     feature = "supervisor-restart",
     feature = "app-thread-status",
@@ -306,3 +308,13 @@ pub use neuron_output_plan::neuron_output_plan;
 mod neuron_calibration_profile;
 #[cfg(feature = "neuron-calibration-profile")]
 pub use neuron_calibration_profile::neuron_calibration_profile;
+
+#[cfg(feature = "neuron-tick-input")]
+mod neuron_tick_input;
+#[cfg(feature = "neuron-tick-input")]
+pub use neuron_tick_input::neuron_tick_input;
+
+#[cfg(feature = "inference-admission")]
+mod inference_admission;
+#[cfg(feature = "inference-admission")]
+pub use inference_admission::inference_admission;

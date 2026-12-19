@@ -939,3 +939,6 @@ fn witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick() 
 
 #[path = "runtime_calibration_profile_original_tests.rs"]
 mod calibration_profile_original_tests;
+
+#[path = "runtime_tick_input_original_tests.rs"]
+mod tick_input_original_tests;

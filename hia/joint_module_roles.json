@@ -2171,6 +2171,78 @@
       "source_sha256": "8dfcda34885a5187d8fa56044b201093c161079c10b54429dc9bfb19a0b8408e",
       "authored_from_revision": "818aee4efeea5acbdf187454897d24e2577e218b",
       "abi_contract": "hia/neuron_calibration_profile.buffer_contract.json"
+    },
+    {
+      "module": "neuron_tick_input",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/neuron_tick_input.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Original tick-input InvalidInput predicate reached by semantic_digest and NeuronRuntime ticks. Sequence, clock, vector count, inclusive signed Q24 bounds, existing digest zero constraints and first/successor checkpoint rules are unchanged. Canonical feature hashing remains after the predicate, preserving FeatureDigestMismatch precedence. No persistent writer or daemon activation changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-neuron",
+          "path": "codex-rs/hepta-neuron",
+          "link_feature": "neuron-tick-input"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-tick-input"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-neuron",
+              "path": "codex-rs/hepta-neuron"
+            }
+          ],
+          "link_feature": "neuron-tick-input"
+        }
+      ],
+      "raw_abi_gate": "test_neuron_tick_input_abi.py",
+      "source_revision": null,
+      "source_git_blob": "568e4a1706bd0e6af6b3c7857c030969d1596b55",
+      "source_sha256": "7803039a5ccf1d38994e3b1414860dbd2b5d465fc70e1d1f28d3bd0e7fea07c0",
+      "authored_from_revision": "818aee4efeea5acbdf187454897d24e2577e218b",
+      "abi_contract": "hia/neuron_tick_input.buffer_contract.json"
+    },
+    {
+      "module": "inference_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/inference_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "LEGACY PUBLIC LIBRARY CONTRACT ONLY: hepta-infer-worker-host::execute calls its original validate(now_ms,request,lease,reservation). The 15 admission predicates retain exact order, unsigned domains and equality expiry. Canonical payload/receipt hashing and terminal observation remain in Rust after validation. The current hepta-infer-worker daemon uses native_app_server and does not call this legacy execute entry. This row does not claim a current daemon caller or activation migration, and adds no grants, dispatch or persistent writer.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "link_feature": "inference-admission"
+        }
+      ],
+      "raw_abi_gate": "test_inference_admission_abi.py",
+      "source_revision": null,
+      "source_git_blob": "642c3363f748f9b977e85a52241f683efe3b64d5",
+      "source_sha256": "f8422ecc8d955b251c31c2b7dda3c252972e3f7c981e230649453b32918cca43",
+      "authored_from_revision": "818aee4efeea5acbdf187454897d24e2577e218b",
+      "abi_contract": "hia/inference_admission.buffer_contract.json"
     }
   ],
   "platform_components": [

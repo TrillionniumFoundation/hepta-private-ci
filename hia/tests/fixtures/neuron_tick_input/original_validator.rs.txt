@@ -1,0 +1,27 @@
+pub(crate) fn validate_tick_input(input: &NeuronTickInputV1) -> Result<(), NeuronRuntimeError> {
+    if input.logical_sequence == 0
+        || input.monotonic_time_micros == 0
+        || input.feature_vector_q24.is_empty()
+        || input.feature_vector_q24.len() > MAX_INPUT_FEATURES
+        || input
+            .feature_vector_q24
+            .iter()
+            .any(|value| !(-H_Q24..=H_Q24).contains(value))
+        || input.objective_digest.is_zero()
+        || input.ndu_snapshot_digest.is_zero()
+        || input.modulator_digest.is_some_and(Digest32::is_zero)
+    {
+        return Err(NeuronRuntimeError::InvalidInput);
+    }
+    if input.logical_sequence == 1 {
+        if !input.checkpoint_digest.is_zero() {
+            return Err(NeuronRuntimeError::InvalidInput);
+        }
+    } else if input.checkpoint_digest.is_zero() {
+        return Err(NeuronRuntimeError::InvalidInput);
+    }
+    if canonical_feature_vector_digest_v1(&input.feature_vector_q24) != input.input_feature_digest {
+        return Err(NeuronRuntimeError::FeatureDigestMismatch);
+    }
+    Ok(())
+}

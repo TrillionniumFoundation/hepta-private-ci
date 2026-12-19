@@ -8,6 +8,12 @@ fn main() {
     if std::env::var_os("CARGO_FEATURE_NEURON_CALIBRATION_PROFILE").is_some() {
         link_native("neuron_calibration_profile");
     }
+    if std::env::var_os("CARGO_FEATURE_NEURON_TICK_INPUT").is_some() {
+        link_native("neuron_tick_input");
+    }
+    if std::env::var_os("CARGO_FEATURE_INFERENCE_ADMISSION").is_some() {
+        link_native("inference_admission");
+    }
     if std::env::var_os("CARGO_FEATURE_NEURON_RUNTIME_CONFIG").is_some() {
         link_native("neuron_runtime_config");
     }

@@ -7,6 +7,7 @@ load("//bazel/rules/testing:rust_test_dependencies.bzl", "rust_test_dependencies
 
 codex_rust_crate(
     name = "hepta-infer-worker-host",
+    compile_data = ["//hia:inference_admission_original_fixture"],
     crate_name = "codex_hepta_infer_worker_host",
     integration_compile_data_extra = ["src/final_use_issuer_test_support.rs"],
     test_data_extra = ["//codex-rs/cli:codex"],
