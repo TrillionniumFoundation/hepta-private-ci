@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.exact-text-replacement.v1",
+  "before": {
+    "bytes": 27500,
+    "lines": 510,
+    "sha256": "2889dc819b72d1aaf78a3ae03e6796d5d507bd93de391140b7e0dad4aa8bc2bf",
+    "git_blob": "f68d986eab4690f0190275914694321b2f8c6361"
+  },
+  "after": {
+    "bytes": 29541,
+    "lines": 534,
+    "sha256": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+    "git_blob": "c6eb7f94f5284e50afbe6b667897b784248da82c"
+  },
+  "replacements": [
+    {
+      "old": "\"\"\"Root-margin V1 candidate: fixed soft step plus bounded text-root correction and unchanged gates.",
+      "new": "\"\"\"Three-root inequality V1: fixed soft step plus bounded sparse repair and unchanged gates."
+    },
+    {
+      "old": "\"natural-neural-media-finite-ndu-root-margin-v1\"",
+      "new": "\"natural-neural-media-finite-ndu-three-root-inequality-v1\""
+    },
+    {
+      "old": "                   \"proposal_text_byte_decodes\": 0, \"proposal_lstsq_calls\": 0,\n",
+      "new": "                   \"proposal_text_byte_decodes\": 0, \"proposal_lstsq_calls\": 0,\n                   \"proposal_private_feature_views\": 0, \"proposal_solver_sweeps\": 0,\n                   \"proposal_solver_groups\": 0, \"proposal_solver_constraint_scans\": 0,\n                   \"proposal_solver_halfspace_updates\": 0,\n                   \"proposal_solver_stops\": {\"completed_fixed_sweeps\": 0, \"solver_cpu_budget\": 0,\n                                             \"solver_wall_budget\": 0, \"nonfinite_generation\": 0},\n"
+    },
+    {
+      "old": "            need(repair[\"schema\"] == \"post-soft-frozen-root-text-margin-v1\"\n                 and repair[\"anchors\"] == 123 and repair[\"legal_competitors_per_probe\"] == 22009\n                 and repair[\"root_initial_calls\"] in (8, 16)\n                 and repair[\"root_head_calls\"] == repair[\"root_byte_decodes\"]\n                 and repair[\"root_head_calls\"] in (8, 16) and repair[\"lstsq_calls\"] == 25\n                 and repair[\"actual_tree_evaluations_added\"] == 0\n                 and repair[\"evaluation_targets_used\"] is False, \"fixed root-repair work\")\n            for source, destination in ((\"root_initial_calls\", \"proposal_root_initial_calls\"),\n                                        (\"root_head_calls\", \"proposal_text_head_calls\"),\n                                        (\"root_byte_decodes\", \"proposal_text_byte_decodes\"),\n                                        (\"lstsq_calls\", \"proposal_lstsq_calls\")):\n                REPORT[destination] += repair[source]\n",
+      "new": "            need(repair[\"schema\"] == \"post-soft-three-root-margin-inequality-v1\"\n                 and repair[\"anchors\"] == 369 and repair[\"legal_competitors_per_probe\"] == 66027\n                 and repair[\"root_initial_calls\"] in (8, 16)\n                 and repair[\"root_head_calls\"] == repair[\"root_byte_decodes\"]\n                 and repair[\"root_head_calls\"] in (24, 48) and repair[\"lstsq_calls\"] == 0\n                 and repair[\"private_feature_views_constructed\"] == 24\n                 and 0 <= repair[\"sweeps_completed\"] <= 64\n                 and 0 <= repair[\"groups_visited\"] <= 23616\n                 and 0 <= repair[\"constraints_scanned\"] <= 4225728\n                 and 0 <= repair[\"halfspace_updates\"] <= repair[\"groups_visited\"]\n                 and repair[\"solver_stop\"] in REPORT[\"proposal_solver_stops\"]\n                 and repair[\"actual_tree_evaluations_added\"] == 0\n                 and repair[\"evaluation_targets_used\"] is False, \"fixed sparse-repair work\")\n            for source, destination in ((\"root_initial_calls\", \"proposal_root_initial_calls\"),\n                                        (\"root_head_calls\", \"proposal_text_head_calls\"),\n                                        (\"root_byte_decodes\", \"proposal_text_byte_decodes\"),\n                                        (\"lstsq_calls\", \"proposal_lstsq_calls\"),\n                                        (\"private_feature_views_constructed\", \"proposal_private_feature_views\"),\n                                        (\"sweeps_completed\", \"proposal_solver_sweeps\"),\n                                        (\"groups_visited\", \"proposal_solver_groups\"),\n                                        (\"constraints_scanned\", \"proposal_solver_constraint_scans\"),\n                                        (\"halfspace_updates\", \"proposal_solver_halfspace_updates\")):\n                REPORT[destination] += repair[source]\n            REPORT[\"proposal_solver_stops\"][repair[\"solver_stop\"]] += 1\n"
+    },
+    {
+      "old": "\"proposal_contract\": \"one original soft step then one bounded frozen-root text repair\"",
+      "new": "\"proposal_contract\": \"one original soft step then one bounded three-root sparse inequality candidate\""
+    },
+    {
+      "old": "\"repair_solver\": {\"driver\": \"gelsd\", \"dtype\": \"float64\", \"rcond\": \"1/1099511627776\"},",
+      "new": "\"repair_solver\": {\"method\": \"cyclic-most-violated-halfspace-box-ball-v1\",\n                                      \"dtype\": \"float64\", \"view_order\": [0, -1, 1], \"sweeps\": 64,\n                                      \"generation_margin\": \"1/128\", \"generation_radius\": \"8191/1024\",\n                                      \"cpu_seconds\": 4, \"wall_seconds\": 8, \"cooperative_caps\": True},"
+    },
+    {
+      "old": "          and REPORT[\"proposal_lstsq_calls\"] == 400\n          and 128 <= REPORT[\"proposal_root_initial_calls\"] <= 256\n          and 128 <= REPORT[\"proposal_text_head_calls\"] <= 256\n",
+      "new": "          and REPORT[\"proposal_lstsq_calls\"] == 0 and REPORT[\"proposal_private_feature_views\"] == 384\n          and 128 <= REPORT[\"proposal_root_initial_calls\"] <= 256\n          and 384 <= REPORT[\"proposal_text_head_calls\"] <= 768\n          and 0 <= REPORT[\"proposal_solver_sweeps\"] <= 1024\n          and 0 <= REPORT[\"proposal_solver_groups\"] <= 377856\n          and 0 <= REPORT[\"proposal_solver_constraint_scans\"] <= 67611648\n          and sum(REPORT[\"proposal_solver_stops\"].values()) == 16\n"
+    },
+    {
+      "old": "\"neural-media-artifact-manifest-root-margin-v1\"",
+      "new": "\"neural-media-artifact-manifest-three-root-inequality-v1\""
+    }
+  ],
+  "forward_and_inverse_exact": true
+}
