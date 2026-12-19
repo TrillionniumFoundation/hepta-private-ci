@@ -1,0 +1,140 @@
+{
+  "schema": "hepta-runtime-colab-binding-observation.v1",
+  "written_at_utc": "2026-12-19T23:47:32Z",
+  "provider_observed_at": "2026-12-19T23:40:44.272262+00:00",
+  "account_alias": "qiqian",
+  "account_identity_sha256": "ad812df8ce0e1564a43d5ce91cb722553bf080b4934e844cecbb7d5a0adfef01",
+  "account_authenticated": true,
+  "observation_is_live_provider_inventory": true,
+  "inventory_command": [
+    "/home/qian-qi/.local/bin/hepta-colab-account",
+    "qiqian",
+    "manage",
+    "inventory"
+  ],
+  "inventory_process": {
+    "job_id": "1a290adbd60-774e-a0bc",
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 1838,
+        "stored": 1838
+      }
+    }
+  },
+  "inventory_stdout": {
+    "bytes": 1838,
+    "sha256": "fefd8d92005cb65d6061af630f384cf38cc163d4bccb2559b2894882e1f42a82",
+    "publication": "allowlist_projection_only; account email/scopes omitted"
+  },
+  "runtime_assignments": {
+    "runtimes": [
+      {
+        "accelerator": "NONE",
+        "endpoint": "m-s-use1b12-3m14bhdzub77z",
+        "shape": "STANDARD",
+        "variant": "DEFAULT"
+      }
+    ],
+    "status": "available"
+  },
+  "runtime_count": 1,
+  "eligibility": [
+    {
+      "accelerator": "NONE",
+      "eligible": true,
+      "shape": "STANDARD",
+      "variant": "DEFAULT"
+    },
+    {
+      "accelerator": "T4",
+      "eligible": true,
+      "shape": "STANDARD",
+      "variant": "GPU"
+    }
+  ],
+  "readiness_command": [
+    "/home/qian-qi/.local/bin/hepta-colab-account",
+    "qiqian",
+    "manage",
+    "readiness"
+  ],
+  "readiness_process": {
+    "job_id": "1a290adcf03-774e-a0c0",
+    "state": "succeeded",
+    "exit_code": 0,
+    "timed_out": false,
+    "cancelled": false,
+    "automatic_retry": false,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 177,
+        "stored": 177
+      }
+    }
+  },
+  "readiness_stdout": {
+    "bytes": 177,
+    "sha256": "3c0b608aaf792592cabc026f1118daa8c5d331800efea1f42670dad3a086d5ce"
+  },
+  "readiness_receipt": {
+    "allocation_blockers": [],
+    "authorized": true,
+    "can_create": true,
+    "job_profile_supported": true,
+    "resource_profiles": [
+      "legacy-600s-32m-v1",
+      "research-3600s-128m-v1"
+    ],
+    "status": "ready"
+  },
+  "source_findings": {
+    "readiness_implementation": "static capability response; does not inspect kernel activity",
+    "account_assignment_verified": true,
+    "task_ownership": "not_observed",
+    "existing_kernel_activity": "not_exposed_by_installed_read_only_inventory",
+    "safe_idle_runtime_reuse": "not_established",
+    "manage_create_existing_assignment": "records owned_runtime=false without allocating; not invoked",
+    "manage_bind": "creates a dedicated kernel/session; reads existing kernel IDs but does not enforce all existing kernels idle; not invoked",
+    "compute_router": "normal plan requires ready account; existing assignment adds EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING; execute also requires task-owned allocation",
+    "compute_adoption_extension": "inherits Colab probe unchanged; adoption override is only kaggle/tomas/cpu"
+  },
+  "retained_blockers": [
+    "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING",
+    "EXISTING_KERNEL_ACTIVITY_UNOBSERVED"
+  ],
+  "current_compute_base": {
+    "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v13-colab-collection-decoupled-7201/hepta_compute_base.py",
+    "size": 115383,
+    "sha256": "bd9096289d9e1a8612488f96fb0c91c984e504fef07c0a77d5e7c3050c5ee5e9",
+    "reviewed_repository_blob": "7b440647992d6a19747b72552a3be602a9542584"
+  },
+  "reviewed_manage_source": "/home/qian-qi/.hepta-colab-releases/wsp-owned-bound-absence-v5-typed-20261216-5177-v2/manage_colab.py",
+  "mutations": {
+    "runtime_allocations": 0,
+    "kernel_bindings": 0,
+    "kernel_cancellations": 0,
+    "runtime_releases": 0,
+    "execution_configuration_changes": 0,
+    "scientific_jobs_started": 0
+  },
+  "decision": "Keep existing assignment intact. Cloud execution is not yet demonstrated ready through the inspected normal routes; no successful cloud execution is claimed."
+}
