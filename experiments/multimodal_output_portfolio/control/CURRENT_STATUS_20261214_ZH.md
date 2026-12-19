@@ -2,26 +2,30 @@
 
 本轮状态以以下固定提交和正常工具原件为准；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
-## 本轮固定快照：实际 Cell 接线、编译修复与输入恢复
+## 本轮固定快照：有限资源参考、Cell 错后保全与组装修复
 
-截至研究提交 [b891865](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b891865ccb3005f16d483654e3257d95e993d10f) 的已接收事实；CI取最近正常API观察。后文旧记录保留原时点和固定源码，不外推为当前状态。原记录UTC日期不改写为本轮当地时间。
+本快照按固定产品源码、独立工程事件和正常工具原件分别记账。当前统一工程门固定产品源为 [3a8ad6d](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183)；后续证据提交不改变该测试身份。最近正常 Git 观察见[原始查询](https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/29514c405eacd561b46d1f788347ae1cd46ab47d)。下表纳入随后真实发生的 V9 失败和 signed 参考完整归档；后文旧记录保留原时点，准备合同中的“未运行”不覆盖其后来独立的实际回执。
 
 | 范围 | 实际完成或观察 | 剩余验收 |
 | --- | --- | --- |
-| 一般NDU | 051a882一般driver/HJB推导、3715dd2模型误差界保留；b397c1c新增321行编码充分性、7b34b68新增205行实际数值/时钟/费用推导 | 实际统一误差常数、一般g求解、STOP/reset与共享参数优化残差 |
-| F32与Cell | 925d28b原词→Q24→20维stem；843c1a7实接Cell owner，新增302行生产、279行五项fixture、4行导出 | 新源未编译测试；真实producer、新profile head训练/校准、decoder/effect、充分状态 |
-| NDU工程 | 3c0a989的153项实际JUnit及完整584成员原件保留；50417917466固定925源最近queued | 新门不覆盖843c Cell；实际自然收益独立验收 |
-| 缓存 | 50395766805实际fix/fmt均0；数据校验6815项、316文件、34针、40命令；888d8aa应用四份实际fmt后像 | 此事件未运行test；旧236通过及fix600秒失败保留；完整ZIP/大报告ROOT分页接收尚未齐 |
-| 账本 | 50387340004实际136项通过、46命令均0；efab7d7完整2,280,878B ZIP/548成员；b35a6a1应用两fmt后像 | 一个显式ignored增长测试未跑，后处理源未重测 |
-| 私有owner | 50386516568实际391项通过，随后fix600.054742秒超时、fmt未开始；491成员CRC完整；V3数据reader实际9613检查/68针/42命令通过 | 原CI仍failure；旧V2验收器分类比较错误保留；完整大报告ROOT收件尚未齐 |
-| 持久化编译 | 50398509641 CLI build0，test编译101；原stderr为Sha256Digest无Display；b891865仅加公开.as_str()并保存失败原件 | 未运行测试、fix/fmt未开始；修复后whole工程门待跑；旧Prompt50406283311和V3 50410430082最近均failure |
-| 生命周期 | Stage1、五入口迁移、ca42f67显式V3持久轮换均已发布；旧历史只读、pending恢复不重训 | 修后工程/故障与长期增长、生产部署、所有外部caller |
-| 模型与前向 | 15资产1,525,810,627B核验；first12真实四模态前向成功，wall117.249504秒/CPU111.485997秒/RSS5,148,684,288B；完整30件已收 | 完整64-bank、实际四模态训练、生成策略收益 |
-| 输入与恢复 | 13段85小件已归档；16段16canonical成功；12恢复4canonical成功；R15/R14/R17/R11四项1MiB恢复均权威成功，分别1/2/3/5canonical | 16段其余小件、全部整视频publisher MD5及真实组装；四项恢复不称五项 |
-| 19/20与18 | 19/1、19/2、20/1权威success；20/2 launch_unknown后正式future-fence；18 v2 job1a28bd288f9-774e-6b14启动unknown且状态SSHdeadline | 20/2新输出后继待跑；18终态未知；future-fence不证明历史未执行或当前quiescence，未知成本null |
-| 组装与训练 | 统一v6准备源核173canonical/21替换/17context/708part；shim旧05目录与P要求06的冲突已发现并修候选 | 新20/2后继typed接线；完整依赖/真实4MiB-152文件及1MiB元数据范围；P/E、64-bank、训练和在线比较 |
-| HIA | f130cc8归档固定a4a871的14件全文255,182B/4,812行及原CI日志；整数/CFG/调用/native存在 | 浮点/张量/GPU全模态仍开放；native两worker timeout、formal缺jsonschema保留；修复候选未改Hepta ref |
-| 资源与覆盖 | desktop已真实完成多项恢复，最近health约2.04秒但SSH仍间歇deadline；Mac只读字节/ZIP/XML；旧Colab缺runtime、Kaggle401保留；另审固定main14454b9增量 | 本地executor unavailable；正常运行与完整原件接收；未声称全仓逐行覆盖、全部blocker闭合或已持续20小时 |
+| 一般 NDU 与资源分配 | 一般 driver/HJB、编码充分性、数值误差及未知费用推导保留；新增计算率平方根扩散、条件 KKT、格点误差和真实价值残差界 | 系数来源、统一误差常数、一般 g 求解、STOP/reset、共享参数优化和自然收益；有限子问题不代替这些条件 |
+| F32、Cell 与错后保全 | 925d28 的原词→Q24→20 维 stem、843c1a7 的真实 Cell owner 接线均已应用；3a8ad6d 再保留 control 原返回 Result、后续 owner 错误、同一输入/请求及只读恢复事实 | 新源码须由固定 3a8 门验收；真实 producer、新 profile head 训练/校准、decoder/effect 与状态充分性仍未闭合；返回 Err 不证明 native 已执行或未执行 |
+| 当前统一工程门 | 新事件 3ab02f1 固定 3a8 源，whole Neuron/NDU/Agentd；run 50426317393 最近正常 API 为 queued | 实际 build/test/fix/fmt、全部 JUnit/源针/后像原件；总用例数未知，不借任何旧成功覆盖新源 |
+| 旧 Neuron/NDU 门 | run 50417917466 固定 925d 源，平台 completed/success，完整两 crate 步骤及 artifact 上传成功 | 大 ZIP、全部 JUnit/197 针/后处理差分仍须独立完整验收；平台成功不先写具体用例数，也不覆盖 843c Cell 或 3a8 双错误修复 |
+| NDU、缓存与账本旧结果 | 原 NDU 153 项/584 成员保留；缓存 50395766805 的 fix/fmt 均 0、没有 test，四份真实后像已应用；账本 50387340004 为 136 个 JUnit 成功、46 命令均 0、548 成员完整原件 | 缓存旧 236 通过与 fix600 秒失败分开保留；后像未重测；账本另一个显式 ignored 增长测试没有执行，不能写 137 全运行 |
+| 私有 owner 与具体编译错误 | 50386516568 为 391 个最终 JUnit 成功，fix600.054742 秒超时、fmt 未开始；50398509641 的 CLI build0、test no-run 编译101，原 Sha256Digest Display 问题由 b891865 仅改公开 as_str() | 两个原 CI 均保 failure；修后只接受新固定源结果。旧 Prompt50406283311/V3 50410430082 失败原件已正常收取，不重放旧源 |
+| 持久化生命周期 | Stage1、五入口显式 attempt 迁移和 ca42f67 的 V3 轮换均已应用；旧历史只读、pending/未知状态不自动再训练 | 固定新源工程门、故障恢复和长期增长、外部调用者与真实部署；诊断资料或原成功返回不自动获得 commit/权限 |
+| 历史模型与真实前向 | 15 个模型资产共 1,525,810,627 B 曾完整核验；first12 的 12 次真实四模态 forward 成功，wall117.249504 秒/CPU111.485997 秒/RSS5,148,684,288 B，30 件原件完整保留 | 当前 39 包科学环境尚未恢复；stdlib 传输解释器恢复不等于科学环境恢复。完整 64-bank、训练、生成与实际收益仍未完成 |
+| 传输和历史未知 | 已成功的 canonical/分片、失败的 partial、显式新后继及其独立成本逐件保留；未来 fence 不证明过去未执行或当前全机 quiescence | 旧 unknown 成本仍为 null；只有完整来源、全部整视频身份和组装结果通过后才可准入 P/E |
+| V9 组装实际失败 | job1a28c476652-774e-71b3为exit1、0objects、model_loaded=false；完整9件失败原件141,264 B及stdout4271 B已随f5c1b6f2归档 | ROOT定位旧prefix_receipt的原stat字段与exact-three-key门不兼容，非body缺失。V10正常作业已success0，完整回执报告16视频1,956,384,776 B通过；68证据叶逐件收件中，P/E尚未准入 |
+| 非负 d 的有限资源参考 | 固定 m=4、N=64：16 例通过、12 拒绝、766,480 个独立完整格点、原 worker6575 检查；19 叶/21 业务文件 231,174 B 全部接收；独立只读结构检查5538项通过 | 只验证固定可分离子问题；未重跑 oracle，未把 5538 与 6575 混成同一检查数；原格点哈希不等于保存全部逐点流 |
+| signed-d 有限参考 | 独立固定源实际成功：16例/12拒绝/766,480点/worker7380检查；负系数反例中原greedy值−2、新方法值−1。19叶及report/manifest共252,292 B已归档 | 独立原字/结构验收7848项通过，与7380分账；ROOT补齐55 B stdout、0stderr。新方法不沿用旧非负HIA packed-gap接口，不证明连续或神经全局最优 |
+| HIA | 227行候选与16例映射已归档；manifest/validation/workload/compiler/cost/artifact合同及objective原H结果完整读回；首次source_artifact请求accepted后unknown | 原job查询目录FNF不证明未执行；未进入candidate、编译或VM/native。lowering_refinement仍仅unsigned scalar acyclic shared，不外推signed/loop证明 |
+| 资源与覆盖 | 本轮 Python 两参考均为独立 60 秒/256 MiB 正常门；H/SSH 读取失败和恢复原件保留；Git/ZIP/JSON 原件检查与产品运行分开 | P/E 真实准入、MemoryMax 与 bank 原件仍未完成；旧 Colab 缺 runtime、Kaggle401 保留；全文覆盖仅按源账本累计，不称全仓每行语义审计或全部 blocker 已闭合 |
+
+V9的[完整失败归档](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f5c1b6f237c90dced40a1a92a6b2dd2810e1c915)保留source/graph身份、零对象、原stdout与终态；V10实际作业1a28c5f11e5-774e-72da已success0；完整115,200 B回执已按SHA逐字接收，68证据叶及完整stdout仍在收件。该回执与V9旧失败分别保留。P的元数据输入上限为8 MiB，输出仍为4 MiB/152件；E仍为8 MiB/295件、64forward，600秒外层及扣除shim后的原窗口保持。预算数值和完成资格分别验收。
+
+非负原件与HIA准备源已随[ea500b18](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/ea500b18ba48f27f6ed3bc708ae01662731d1b9b)归档；signed的[实际归档](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/182915c2bdf5533fe9a6a1fd954a3313060f95fa)与[独立验收](https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1e5f997cda4c2462af582839861a6eccbc311d17)分别保留原运行和只读数据核对。worker成本均截至最终report写出前，外层成本由各自H回执界定；不作不同输入的速度胜出比较。
 
 ## 研究判断
 

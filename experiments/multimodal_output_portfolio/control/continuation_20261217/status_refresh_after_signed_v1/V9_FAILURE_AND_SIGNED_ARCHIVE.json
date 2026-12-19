@@ -1,0 +1,123 @@
+{
+  "schema": "hepta.status-documents.actual-observation-addendum.v1",
+  "earlier_observations_git_blob": "29514c405eacd561b46d1f788347ae1cd46ab47d",
+  "fixed_document_preimages": [
+    {
+      "name": "CURRENT_STATUS_20261214_ZH.md",
+      "bytes": 15657,
+      "sha256": "9f9760680f266be8e5c605cb8a2188974f25cde3df0455c47f9b1200609e5d28",
+      "git_blob": "6718c70b3013d596ee1a1b0c6d31a489c9902104"
+    },
+    {
+      "name": "BLOCKER_ACCEPTANCE_ZH.md",
+      "bytes": 29161,
+      "sha256": "52007bea49f26740f9e138a66ae98f7dc9a4b492794b52710caaa699fe9f82e3",
+      "git_blob": "05d35548fd7c90805574f19148af56ff391108d6"
+    },
+    {
+      "name": "NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md",
+      "bytes": 89822,
+      "sha256": "64a8aff3787b49670123cc57eb7c0512a4e90d5902131696e4ec01060e80ec9f",
+      "git_blob": "427e52430aa7eb7584ee1b223fbecffe001e3add"
+    }
+  ],
+  "v9_actual": {
+    "raw_stdout": {
+      "bytes": 4271,
+      "sha256": "0ba4017026e26137f0f935a253d439de193f1ed82605ff84cbb2d5ffee7d7f32",
+      "git_blob": "80691ea0f8664bad57d2e5bc1beb7574cb0cf1a5"
+    },
+    "raw_status": {
+      "bytes": 728,
+      "sha256": "849b1fa1c8559b0c7f0b53e9f775453a340fbc862368714cac2d23226954901d",
+      "git_blob": "638fa44df0715585e996a3e273ad1731a776c2c4"
+    },
+    "job_id": "1a28c476652-774e-71b3",
+    "state": "failed",
+    "exit_code": 1,
+    "output_complete": true,
+    "output_durable": true,
+    "terminal_publication_confirmed": true,
+    "stdout_bytes": 4271,
+    "stderr_bytes": 0,
+    "error": {
+      "code": "EXTERNALLY_BOUND_COMPLETE_ORIGINAL_REQUIRED",
+      "errno": null,
+      "type": "RuntimeError"
+    },
+    "objects": [],
+    "model_loaded": false,
+    "science_executed": false,
+    "cpu_seconds": 0.148872,
+    "worker_elapsed_seconds": 0.12951536709442735,
+    "source": {
+      "bytes": 19231,
+      "git_blob": "1d4a75e9943ff675829797b291988b0da5a56e11",
+      "sha256": "4c868e84627d1173cc3648d63e244445517379761a818ef72b6ea24af17c5212"
+    },
+    "source_graph": {
+      "bytes": 65535,
+      "git_blob": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+      "sha256": "d362c72374bab72de3fef2f87a89952bad1c47abb87d6f2134a1b1c1e37e1451"
+    },
+    "copy_original_scope": {
+      "graph_git_blob": "324e5c84e8c625bcb626479840427fe7e8b55c26",
+      "pin_required_original": "def pin_required(pin, bound=262144):\n    need(type(pin) is dict and set(pin) == {\"bytes\",\"sha256\",\"git_blob\"}\n         and type(pin[\"bytes\"]) is int and 0 < pin[\"bytes\"] <= bound\n         and type(pin[\"sha256\"]) is str and re.fullmatch(\"[0-9a-f]{64}\", pin[\"sha256\"])\n         and type(pin[\"git_blob\"]) is str and re.fullmatch(\"[0-9a-f]{40}\", pin[\"git_blob\"]),\n         \"EXTERNALLY_BOUND_COMPLETE_ORIGINAL_REQUIRED\")\n    return pin\n",
+      "copy_original_original": "def copy_original(root, evidence, name, pin, cap=262144):\n    pin_required(pin, cap)\n    need(all(pin[k] == evidence[name][k] for k in (\"bytes\",\"sha256\")), \"DUPLICATE_ORIGINAL_EVIDENCE\")\n    if READ_PART_RECORDS:\n        return exact_original(root, evidence, name, pin, cap)[0]\n    REFERENCED_DUPLICATE_BODIES.append({\"path\":str(root/name),\"identity\":pin,\"body_read_here\":False,\n        \"reason\":\"duplicate nonexecuted producer source or frozen plan; verified by assembler\"})\n    return None\n"
+    },
+    "diagnosis_attribution": "ROOT reports the actual old prefix_receipt includes bytes/sha256/git_blob/stat; exact-three-key pin_required rejects that typed shape. This review directly read the actual stdout/status and frozen two graph functions; it does not newly re-read every historical input body or claim absence of any other defect.",
+    "next_stage": "ROOT reports V10 typed adapter in preparation, fresh output, no cap raise; no V10 execution result included."
+  },
+  "signed_actual": {
+    "published_commit": "182915c2bdf5533fe9a6a1fd954a3313060f95fa",
+    "observed_commit_file_count": 50,
+    "fetched_files": [
+      {
+        "name": "SIGNED_SQRT_GLOBAL_OUTPUT_ALLOCATION_ZH.md",
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/SIGNED_SQRT_GLOBAL_OUTPUT_ALLOCATION_ZH.md",
+        "bytes": 9043,
+        "sha256": "b06eee94ea71f4b012507606ec71b71a5e4737851a81c13c657fe01072786979",
+        "git_blob": "4952261ed464d5120805702179c5f5a4dadb3f87"
+      },
+      {
+        "name": "ROOT_ACTUAL_RESULT_ZH.md",
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/compute_rate_signed_grid64_reference_v1/ROOT_ACTUAL_RESULT_ZH.md",
+        "bytes": 3365,
+        "sha256": "567ed762a64e6b191b8aa0555d31cd5f2137abd546a78a188771fbb4f3520d20",
+        "git_blob": "3392f04e11cbb38b7d4545745934f7a17580efd6"
+      },
+      {
+        "name": "COMPLETE_RECEPTION.json",
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/compute_rate_signed_grid64_reference_v1/COMPLETE_RECEPTION.json",
+        "bytes": 7915,
+        "sha256": "49b24a506165a4fa0837dbc28bcf794caf66bd83a496fd2c4014209920e1a739",
+        "git_blob": "3ea2b6fd79cc3205870acd0dfa85b968f0a46410"
+      },
+      {
+        "name": "DELIVERY.json",
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/compute_rate_signed_grid64_reference_v1/DELIVERY.json",
+        "bytes": 10580,
+        "sha256": "dcdf828db74b6d67dd95e7723de36f48ee3f2117747284c05c771de49da7501f",
+        "git_blob": "b06d80ea0fdbc2e97b605db1375000be44d7dc50"
+      }
+    ],
+    "report": {
+      "bytes": 2899,
+      "sha256": "a465d1fa084ba7af6cbc70e7de89fcef76e6ced74991bf8971b70ffba3d1c454",
+      "git_blob": "c200c4c70e9380e460d8fd8d9e39acf9eb98f048"
+    },
+    "manifest": {
+      "bytes": 3589,
+      "sha256": "5987dc6e09e8e8ac8246a79a936f01e65bcb9aab282e698b5f8a7cd1c9317e4e",
+      "git_blob": "cbfa080f659b055df1c1743ef86859d20b3a775e"
+    },
+    "note": "New-file commit patches were reconstructed as bytes, their full Git IDs derived, and each full blob independently fetched and compared. This identifies proof4952261 as blob4952261ed464d5120805702179c5f5a4dadb3f87, not a commit. ROOT report states complete 19-leaf/21-business-file reception, stdout55B body still not received, independent structural acceptance pending."
+  },
+  "scope": {
+    "repository_mutations": "create_blob only; no tree/commit/ref",
+    "new_remote_job_or_H_call": false,
+    "candidate_execution": false,
+    "AST": false,
+    "scientific_rerun": false
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "schema": "hepta.status-documents.readonly-source-observations.v1",
+  "Git_only": true,
+  "H_calls_in_this_observation": false,
+  "ref_mutations": false,
+  "samples": [
+    {
+      "request": {
+        "tool": "fetch_commit_workflow_runs",
+        "repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "commit_sha": "3ab02f1b009bc71ccb839010b476541123ddcebe",
+        "event": "push"
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "workflow_runs": [
+            {
+              "id": 50426317393,
+              "name": "NDU Cell owner whole Neuron NDU Agentd CLI test fix and format",
+              "status": "queued",
+              "conclusion": null,
+              "run_number": 1,
+              "jobs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50426317393/jobs",
+              "logs_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/actions/runs/50426317393/logs",
+              "workflow_id": 459937538
+            }
+          ]
+        },
+        "isError": false
+      }
+    },
+    {
+      "request": {
+        "tool": "fetch_workflow_run_jobs",
+        "repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+        "run_id": 50417917466
+      },
+      "result": {
+        "content": [
+          {
+            "type": "text",
+            "text": "Action completed."
+          }
+        ],
+        "structuredContent": {
+          "jobs": [
+            {
+              "id": 155560613819,
+              "name": "neuron-ndu-crates",
+              "status": "completed",
+              "conclusion": "success",
+              "run_id": 50417917466,
+              "logs_url": null,
+              "steps": [
+                {
+                  "name": "Set up job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 1
+                },
+                {
+                  "name": "Check out the exact engineering event",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 2
+                },
+                {
+                  "name": "Check out the fixed original Rust workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 3
+                },
+                {
+                  "name": "Select fixed CPython",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 4
+                },
+                {
+                  "name": "Select fixed just and nextest",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 5
+                },
+                {
+                  "name": "Install the repository Rust toolchain",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 6
+                },
+                {
+                  "name": "Run both full Neuron and NDU packages then scoped Neuron fix and format",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 7
+                },
+                {
+                  "name": "Retain original platform outcomes",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 8
+                },
+                {
+                  "name": "Upload original logs and source identities",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 9
+                },
+                {
+                  "name": "Post Select fixed CPython",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 16
+                },
+                {
+                  "name": "Post Check out the fixed original Rust workspace",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 17
+                },
+                {
+                  "name": "Post Check out the exact engineering event",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 18
+                },
+                {
+                  "name": "Complete job",
+                  "status": "completed",
+                  "conclusion": "success",
+                  "number": 19
+                }
+              ]
+            }
+          ]
+        },
+        "isError": false
+      }
+    }
+  ],
+  "signed_report": {
+    "git_blob": "c200c4c70e9380e460d8fd8d9e39acf9eb98f048",
+    "bytes": 2899,
+    "sha256": "a465d1fa084ba7af6cbc70e7de89fcef76e6ced74991bf8971b70ffba3d1c454"
+  },
+  "signed_manifest": {
+    "git_blob": "cbfa080f659b055df1c1743ef86859d20b3a775e",
+    "bytes": 3589,
+    "sha256": "5987dc6e09e8e8ac8246a79a936f01e65bcb9aab282e698b5f8a7cd1c9317e4e"
+  },
+  "signed_remaining_19_leaves": "ROOT reported complete normal reads and is preserving exact bytes; this agent did not reread them",
+  "unresolved_proof_prefix": {
+    "given": "4952261",
+    "attempt": "read-only commit resolution; returned no commit found",
+    "result": {
+      "content": [
+        {
+          "type": "text",
+          "text": "GitHub API error 422: {\"message\":\"No commit found for SHA: 4952261\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}"
+        }
+      ],
+      "structuredContent": {
+        "error": "GitHub API error 422: {\"message\":\"No commit found for SHA: 4952261\",\"documentation_url\":\"https://docs.github.com/rest/commits/commits#get-a-commit\",\"status\":\"422\"}",
+        "error_code": "INVALID_ARGUMENT",
+        "error_data": {
+          "message": "No commit found for SHA: 4952261",
+          "documentation_url": "https://docs.github.com/rest/commits/commits#get-a-commit",
+          "status": "422"
+        }
+      },
+      "isError": true
+    },
+    "claim_full_identifier_resolved": false
+  },
+  "existing_positive_delivery": "badde90c7cf56fd27704e26bf582dc5bb4566f83",
+  "P_v9_final_peer": "d7c2bd45950cdce6a6a41ed38d197f4fa5f90aec",
+  "source_preimages": [
+    {
+      "name": "CURRENT_STATUS_20261214_ZH.md",
+      "bytes": 15657,
+      "sha256": "9f9760680f266be8e5c605cb8a2188974f25cde3df0455c47f9b1200609e5d28",
+      "git_blob": "6718c70b3013d596ee1a1b0c6d31a489c9902104"
+    },
+    {
+      "name": "BLOCKER_ACCEPTANCE_ZH.md",
+      "bytes": 29161,
+      "sha256": "52007bea49f26740f9e138a66ae98f7dc9a4b492794b52710caaa699fe9f82e3",
+      "git_blob": "05d35548fd7c90805574f19148af56ff391108d6"
+    },
+    {
+      "name": "NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md",
+      "bytes": 89822,
+      "sha256": "64a8aff3787b49670123cc57eb7c0512a4e90d5902131696e4ec01060e80ec9f",
+      "git_blob": "427e52430aa7eb7584ee1b223fbecffe001e3add"
+    }
+  ]
+}
