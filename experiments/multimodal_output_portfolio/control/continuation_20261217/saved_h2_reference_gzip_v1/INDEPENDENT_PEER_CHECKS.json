@@ -1,0 +1,301 @@
+{
+  "schema": "hepta.fixed-h2-reference-gzip.independent-static-checks.v1",
+  "source": {
+    "bytes": 6731,
+    "sha256": "485422716b77c359969aeb810eec8ee4218d3967fe1fdbb954738af58044e060",
+    "git_blob": "f8a6c103b14fccac66a15e0a90ca79e642400c46",
+    "lines": 139
+  },
+  "checks": [
+    {
+      "name": "raw identity gzip_fixed_reference.py",
+      "passed": true,
+      "evidence": {
+        "bytes": 6731,
+        "sha256": "485422716b77c359969aeb810eec8ee4218d3967fe1fdbb954738af58044e060",
+        "git_blob": "f8a6c103b14fccac66a15e0a90ca79e642400c46"
+      }
+    },
+    {
+      "name": "LF lines gzip_fixed_reference.py",
+      "passed": true,
+      "evidence": {
+        "observed": 139,
+        "expected": 139
+      }
+    },
+    {
+      "name": "raw identity PROCESS.json",
+      "passed": true,
+      "evidence": {
+        "bytes": 489,
+        "sha256": "3f89afce93d8c5bd0d5bd2da732d5f8ac2d645a6e5301b5a38e2bfac8decd85a",
+        "git_blob": "0af4d672960230abf0d116a541732aed37e0c642"
+      }
+    },
+    {
+      "name": "LF lines PROCESS.json",
+      "passed": true,
+      "evidence": {
+        "observed": 18,
+        "expected": 18
+      }
+    },
+    {
+      "name": "raw identity CREATE.json",
+      "passed": true,
+      "evidence": {
+        "bytes": 9148,
+        "sha256": "4660826d9c5df6cf5d60ace1843df220f0066c1b7db86764a67373f1384269ed",
+        "git_blob": "a8d63eecc35976a4e3829c2fd52429fce2a0e35c"
+      }
+    },
+    {
+      "name": "LF lines CREATE.json",
+      "passed": true,
+      "evidence": {
+        "observed": 6,
+        "expected": 6
+      }
+    },
+    {
+      "name": "raw identity CONTRACT.md",
+      "passed": true,
+      "evidence": {
+        "bytes": 2593,
+        "sha256": "255e841801475969da24e4b71cfe029995477131d62fe92a84aea328635b986f",
+        "git_blob": "3b09109ed1a7c8a8701c2b54162bf2173a6fcea5"
+      }
+    },
+    {
+      "name": "LF lines CONTRACT.md",
+      "passed": true,
+      "evidence": {
+        "observed": 13,
+        "expected": 13
+      }
+    },
+    {
+      "name": "raw identity STATIC_DATA_CHECKS.json",
+      "passed": true,
+      "evidence": {
+        "bytes": 999,
+        "sha256": "d88af94de580bb4d08a042b37d3c97063b5e25b9693db09cfada3ebee247a6eb",
+        "git_blob": "abc5404afb65578e205697287ef969fe8f10598c"
+      }
+    },
+    {
+      "name": "LF lines STATIC_DATA_CHECKS.json",
+      "passed": true,
+      "evidence": {
+        "observed": 43,
+        "expected": 43
+      }
+    },
+    {
+      "name": "CREATE exact four keys",
+      "passed": true,
+      "evidence": [
+        "host",
+        "path",
+        "content_base64",
+        "expected_version"
+      ]
+    },
+    {
+      "name": "CREATE source full bytes and canonical base64",
+      "passed": true,
+      "evidence": {
+        "bytes": 6731
+      }
+    },
+    {
+      "name": "CREATE fresh only and host",
+      "passed": true,
+      "evidence": {
+        "expected_version": "absent",
+        "host": "desktop"
+      }
+    },
+    {
+      "name": "CREATE path matches scientific-free PROCESS",
+      "passed": true,
+      "evidence": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q1-h2-affine-reference-gzip-20261218-v1.py"
+      }
+    },
+    {
+      "name": "PROCESS interpreter and flags",
+      "passed": true,
+      "evidence": [
+        "-I",
+        "-S",
+        "-B",
+        "-u"
+      ]
+    },
+    {
+      "name": "PROCESS source SHA final argument",
+      "passed": true,
+      "evidence": {
+        "args_length": 6,
+        "sha": "485422716b77c359969aeb810eec8ee4218d3967fe1fdbb954738af58044e060"
+      }
+    },
+    {
+      "name": "PROCESS resource fields",
+      "passed": true,
+      "evidence": {
+        "timeout": 60,
+        "memory": 134217728,
+        "cpu": 100,
+        "nice": 15
+      }
+    },
+    {
+      "name": "PROCESS fixed cwd and one independent key",
+      "passed": true,
+      "evidence": {
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+        "key": "ndu-q1-h2-affine-reference-gzip-20261218-v1"
+      }
+    },
+    {
+      "name": "aggregate output algebra",
+      "passed": true,
+      "evidence": {
+        "gzip_cap": 4128768,
+        "receipt_cap": 65536,
+        "total": 4194304
+      }
+    },
+    {
+      "name": "source below source read cap",
+      "passed": true,
+      "evidence": {
+        "bytes": 6731,
+        "cap": 65536
+      }
+    },
+    {
+      "name": "input fixed exact identity",
+      "passed": true,
+      "evidence": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-q1-saved-h2-affine-reference-20261218-v2.jsonl",
+        "bytes": 2120332,
+        "sha256": "ae213454191cee12d9c08eca8e479303328e03729c2318a947ac530e8cb2c225",
+        "ROOT_reported_completed_job": "1a28f43f6de-774e-9313",
+        "raw_jsonl_received_here": false
+      }
+    },
+    {
+      "name": "ten standard library imports only",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "nine plain helper/main definitions",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "full stable 7-stat tuple",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "no-follow component chain",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "regular nlink1 exact bounded reads",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "single shared work clock and publication alarm",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "only lower inherited limits",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "two exclusive output creates",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "gzip9 zero mtime empty filename",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "complete gzip write and fsync",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "exact no-optional-field gzip header",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "single-member bounded roundtrip",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "input full reread and old stat match",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "source reread and old stat match",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "actual aggregate receipt cap",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "receipt readback still work-clock gated",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "receipt explicit no science and no atomic lease",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    },
+    {
+      "name": "contract preserves partial and terminal boundary",
+      "passed": true,
+      "evidence": "manual full-source review plus exact fixed-text predicate; not candidate execution"
+    }
+  ],
+  "all_passed": true,
+  "scope": {
+    "full_source_lines": 139,
+    "full_contract_lines": 13,
+    "all_five_artifacts_full_read": true,
+    "create_base64_decode": true,
+    "source_executed": false,
+    "H_calls": false,
+    "AST_or_import": false,
+    "refs": false,
+    "original_jsonl_content_not_read_here": true,
+    "actual_runtime_compression_rss_and_ratio": null
+  },
+  "semantic_boundaries": [
+    "gzip CRC/ISIZE comes from complete gzip-mode zlib EOF with no unconsumed or unused tail; this is read reasoning, not execution.",
+    "50-second readback can fail after receipt bytes are written; normal terminal and complete collection remain necessary.",
+    "Base path and each sequential read are checked, without atomic snapshot or immutable lease.",
+    "The staged source exists outside the two generated data-file aggregate cap; no network, subprocess, science, or JSONL parsing is in the source."
+  ]
+}
