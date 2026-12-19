@@ -646,9 +646,7 @@ def checkout_identity_diagnostics(context, actual, parent_line):
             oid, details["eventMerge"]
         ):
             details["eventMerge"] = None
-        environment = dict(
-            os.environ, GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0"
-        )
+        environment = dict(os.environ, GIT_NO_LAZY_FETCH="1", GIT_OPTIONAL_LOCKS="0")
         commands = (
             ("rawCommit", ("cat-file", "commit", actual)),
             ("shallow", ("rev-parse", "--is-shallow-repository")),
@@ -680,7 +678,12 @@ def checkout_identity_diagnostics(context, actual, parent_line):
                     details["shallow"] = process.stdout.strip() == b"true"
                 else:
                     details["diagnosticErrors"][label] = {"invalid_output": True}
-            except (OSError, subprocess.TimeoutExpired, UnicodeError, ValueError) as exc:
+            except (
+                OSError,
+                subprocess.TimeoutExpired,
+                UnicodeError,
+                ValueError,
+            ) as exc:
                 details["diagnosticErrors"][label] = {"error": type(exc).__name__}
         print(
             "HEPTA_CHECKOUT_IDENTITY_V1: "

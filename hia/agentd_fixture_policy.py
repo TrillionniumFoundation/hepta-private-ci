@@ -54,7 +54,7 @@ SOURCES = {
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop.rs":
         "9d81c9f8fa10d4c2ddd805ae2f2ba26d3c809048f49cb1ed3e67e6db440ff15a",
     "codex-rs/hepta-agentd/tests/support/native_same_domain_rank_loop_cold.rs":
-        "ddda8629b41ae38ccd0468b324dae59fd60d03456b49a5187a0819bb36e854b6",
+        "e69dee4a8cb014f01540bf17d948156b7d64022337e15733ee5327d922bb4cf2",
     "codex-rs/hepta-agentd/tests/optional_module_restart.rs":
         "e73173a477410aede2ef598272a404302e81106a16b294fd834fe06a2fc141ef",
     "codex-rs/hepta-agentd/tests/cognitive_product_e2e.rs":
