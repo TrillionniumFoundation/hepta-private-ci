@@ -1,0 +1,111 @@
+{
+  "schema": "hepta.ce_mean_anchor_v2.frozen_comparison",
+  "protocol_date": "2026-12-18",
+  "science_executed_at_preparation": false,
+  "source_sha256": {
+    "run_v2.py": "4c2216678ea9a29aa31142ada9af4a1e035d67f5d09df3889109e8b329dd22de",
+    "proper_loss.py": "395813c343681c2775219cfdf8a1c439ddbea5c618a30287d081b46c5388f7ef",
+    "problem.py": "200e46b2e88d5bd53e922af2995feefb0474723617df93eab353fb287f5bec2c",
+    "fit_model.py": "120096b48c38fee409d00975baa654a13739d603487b313614bc90c04ea98d04",
+    "curve_bounds.py": "74deceadbb01d096608a1c39e633e64e713aa7b7992a2b8bf678a3b92958132d",
+    "BASELINE_PROTOCOL_V1.json": "73a547868ab00cb90ae4309c3fedfe05248fc506e9369dc6c90c7dedac6c4881",
+    "BASELINE_RESULT_V1.json": "d494b899945399560e9d2ce85a7377f6c2a2b06f68d13265c82f802b123a66fd",
+    "DERIVATION_ZH.md": "6c5cef9776b36cf1dc3140bcea4ec758b24e6f3665cfc931c9ff9c1d1b2d7b1c"
+  },
+  "execution": {
+    "command": "python run_v2.py --output results_v2",
+    "preferred_runtime": "Normal HeptaRuntime Colab CPU; Kaggle CPU fallback if Colab cannot execute",
+    "dependencies": ["Python", "NumPy", "mpmath"],
+    "expected_environment": "Reuse the verified v1 environment; record actual versions before fitting",
+    "gpu": false,
+    "blas_threads": 1,
+    "cpu_seconds": 60,
+    "wall_seconds": 90,
+    "memory_bytes": 536870912,
+    "limits_owner": "Normal runtime subprocess controls; ceilings are not measurements",
+    "no_automatic_install_or_environment_switch": true,
+    "sampling": false,
+    "seed": null,
+    "model_forward_calls": 0,
+    "network_calls_from_science_source": 0
+  },
+  "fixed_profiles_in_order": [
+    {"key": "baseline_r64", "arm": "baseline", "ridge": "1/64", "free_dimension": 8},
+    {"key": "anchored_r64", "arm": "anchored", "ridge": "1/64", "free_dimension": 6},
+    {"key": "baseline_r256", "arm": "baseline", "ridge": "1/256", "free_dimension": 8},
+    {"key": "anchored_r256", "arm": "anchored", "ridge": "1/256", "free_dimension": 6}
+  ],
+  "unchanged_problem": {
+    "safe": {"law": [["1", "1/2"]], "physical_cost": 1},
+    "risky": {"law": [["1/2", "-1"], ["1/2", "5/2"]], "physical_cost": 2},
+    "training_risks": "(2*j+1)/32, j=0..31",
+    "training_rows": 96,
+    "training_weights": "Uniform over 32 risks and two actions, multiplied by exact conditional law probability; Fraction mass one",
+    "coordinate": "eta/2",
+    "degree": 3,
+    "risk_domain": [0, 2],
+    "budgets": [1, 2],
+    "selection": "Original physical mask first, strict binary64 comparison, safe on exact tie",
+    "physical_cost_subtracted_from_reward": false,
+    "new_data_or_validation_labels_used_for_fitting": false
+  },
+  "single_intervention": {
+    "anchor_source": "Exact per-action conditional weighted means of the same complete training rows",
+    "expected_anchors": ["1/2", "3/4"],
+    "parameterization": "q_a(eta)=anchor_a + beta_a1*x + beta_a2*x^2 + beta_a3*x^3, x=eta/2",
+    "implementation": "Remove original intercept feature coordinates 0 and 4; center each outcome by its action anchor; reuse the original solve function; restore the full eight coefficients for prediction",
+    "free_coordinates_in_full_model": [1, 2, 3, 5, 6, 7],
+    "full_objective": "Centered loss + lambda*||beta||^2/2 + lambda*sum(anchor_a^2)/2",
+    "fixed_anchor_ridge_constant": "13*lambda/32",
+    "objective_comparison": "Always report the original full-ridge objective; the constrained optimum may have worse training objective while improving decisions",
+    "interpretation": "Structural zero-risk identity with complete training-law information, not an independent validation label",
+    "law_scope": "The fixed terminal outcome law is risk-independent; risk-dependent continuation targets require the actual eta=0 target law"
+  },
+  "unchanged_solver": {
+    "module": "fit_model.py, unchanged from v1",
+    "method": "Analytic Hessian damped Newton",
+    "initial_free_coefficients": "all zero",
+    "gradient_stop": 2e-12,
+    "maximum_updates": 40,
+    "backtrack_steps": "2**(-j), j=0..40",
+    "armijo": 0.25,
+    "allowance": "Original 64*eps64*(1+abs(L)+abs(L_trial))",
+    "retained_iterate_domain": "Both centered numerical loss domain and original uncentered predictions are checked; an accepted out-of-domain point fails its profile",
+    "restart_or_retuning": false
+  },
+  "fixed_evaluation": {
+    "original_grid": "eta=j/16, j=0..32",
+    "dense_grid": "eta=j/2048, j=0..4096",
+    "dense_grid_points": 4097,
+    "truth": "safe=1/2; risky=3/4-log(cosh(7*eta/4))/eta, with eta=0 evaluated as 3/4",
+    "truth_arithmetic": "mpmath 70 decimal digits after all production fits are saved",
+    "dense_grid_scope": "Deterministic diagnostics of the same known laws, not independent content generalization",
+    "retained_outputs": ["all coefficients", "full iteration and trial traces", "all grid scores", "all budget-2 decisions and regrets", "budget-1 mask checks", "all grid prediction errors", "zero-risk result", "original objective differences"],
+    "grid_storage": "GRID.npz contains every dense-grid score, selected action, regret and prediction error; risk/truth arrays are shared",
+    "whole_risk_bounds": "Unchanged curve_bounds.py using its original rational 33-point enclosures and Lipschitz/rounding envelope",
+    "zero_regret_gate": false,
+    "improvement_required_to_keep_result": false
+  },
+  "independent_numerical_validation": {
+    "objective": "Direct original uncentered outcome objective, including all eight coefficient ridge terms",
+    "derivatives": "mpmath.diff at production coefficients; no production gradient/Hessian imports in this reference calculation",
+    "digits": 70,
+    "stationarity": "Eight coordinates for baseline; six free coordinates for anchored. Constrained intercept derivatives are retained but not required to vanish",
+    "gradient_gate": "2.1e-12",
+    "objective_agreement": "2e-12*(1+abs(reference_objective))",
+    "reference_gradient_absolute_error_bound": null,
+    "residual_diagnostics": "r_numeric/lambda and r_numeric^2/(2*lambda) are conditional diagnostics; rigorous certificates require a proved e_g and r_numeric+e_g",
+    "v1_reproduction": "Compare the baseline coefficients with the preserved v1 receipt using a conditional residual-distance diagnostic plus 1e-35; this is numerical consistency, not a formal interval proof",
+    "floating_assumptions": ["IEEE binary64 nearest rounding", "gradual underflow, no FTZ", "math.fsum final error at most one ulp", "represented eta in [0,2]", "absolute coefficients at most 1e6"]
+  },
+  "retention": {
+    "namespace": "results_v2, create-only; source and v1 artifacts unchanged",
+    "production_before_reference": true,
+    "trace_persistence": "append, flush and fsync every record",
+    "profile_failure": "Preserve trace and failure, then attempt only the remaining predeclared profiles once",
+    "separate_completion_fields": ["all_predeclared_profiles_attempted", "all_numerical_validation_passed"],
+    "false_checks": "Retain, collect and report every false check and every positive regret",
+    "rerun_for_better_result": false,
+    "infrastructure_failure": "An identical-source retry may use a new attempt namespace only through normal runtime handling; retain the original partial attempt and disclose whether fitting began"
+  }
+}
