@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import json,hashlib,pathlib,zipfile\nfrom urllib.parse import urlsplit,unquote\nroot=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1')\nraw=(root/'dependencies_resolution_v2/frozen_wheels.json').read_bytes()\nassert len(raw)==19606 and hashlib.sha256(raw).hexdigest()=='013c095d57360945af49b453cfe910f97fe887def85d15f6a0c4056dda23f0c8'\nrows=json.loads(raw)['wheels']\nassert len(rows)==14\nout=[]\nfor row in rows:\n name=unquote(urlsplit(row['url']).path.rsplit('/',1)[1]); p=root/'dependencies_install_v2/wheelhouse'/name\n assert p.is_file() and not p.is_symlink() and p.stat().st_size<=512*1024**2\n with zipfile.ZipFile(p) as z:\n  entries=[{'name':v.filename,'size':v.file_size,'flag_bits':v.flag_bits} for v in z.infolist() if v.filename.endswith('.dist-info/METADATA')]\n out.append({'wheel':name,'bytes':p.stat().st_size,'metadata_entries':entries})\nprint(json.dumps({'source_plan_sha256':hashlib.sha256(raw).hexdigest(),'read_only':True,'packages_imported':False,'wheel_count':len(rows),'wheels':out},sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1797556079205,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a286b10a65-774e-3c4e",
+    "idempotency_key": "ndu-natural36-wheel-central-directory-read-20261217-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a286b10a65-774e-3c4e",
+    "request_digest": "ee7c83d5e19cef45d27bc49c50096c2aff649728269340eb98d6b487658644ca",
+    "request_fingerprint": 17184755232775401285,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a286b10a65-774e-3c4e"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a286b10a65-774e-3c4e"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

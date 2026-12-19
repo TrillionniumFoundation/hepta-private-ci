@@ -1,0 +1,69 @@
+{
+  "schema": "hepta-gap-fisher-encoder-bindings-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_repository_prefix": "experiments/multimodal_output_portfolio/control/neural/gap_law_fisher",
+  "files": [
+    {
+      "path": "analyze_gap_fisher.py",
+      "bytes": 8901,
+      "sha256": "2e5c748faaca3e924a0aaa7512b4636c1428358f0b16e6f8a37f3ce88a1c3fd6",
+      "git_blob": "a693d14b69d06509ed037fec8eb9dd4c6dca199e"
+    },
+    {
+      "path": "analysis/gap_fisher_analysis.json",
+      "bytes": 13962,
+      "sha256": "3d6b15bf9bc982ca30ad2c01eae6440c45bd36a851af2d9b5fe977ff24b8df8f",
+      "git_blob": "e33b7558ec569d7ecdd66d553fa38def57f15aac"
+    },
+    {
+      "path": "GAP_FISHER_ENCODER_BOUND_ZH.md",
+      "bytes": 18769,
+      "sha256": "ef0ba9b5aea0e947a27bc8ba4548402d7b2798763d6ccbd46a34fec6aae318c7",
+      "git_blob": "2967fab46ac8d9b1d2f59eb8917ae0ed99caa46d"
+    },
+    {
+      "path": "derive_compact_fisher_bound.py",
+      "bytes": 6659,
+      "sha256": "feaad19d22a4995475c61af97e745dfa4d099038f53090a70129e246699ffe87",
+      "git_blob": "bcf3219acb55fe38ed77e0c6867d1db7d940c66a"
+    },
+    {
+      "path": "analysis/compact_fisher_bound.json",
+      "bytes": 10098,
+      "sha256": "8e31fbabfecd64cad3b81d8e5ee74e6c9738c5fddd221050d74c26da55b47063",
+      "git_blob": "6085c7d7131605ff59223301c9ce510dad49e2da"
+    },
+    {
+      "path": "COMPACT_FISHER_ENVELOPE_ZH.md",
+      "bytes": 9446,
+      "sha256": "0da73fe91a467fe5a47138d3ffe4b86bc7362ae77c081d512c540704ee7a1bd7",
+      "git_blob": "80374c311746618651f51b800f58ff17ec0b8046"
+    }
+  ],
+  "mainline_encoder_ref": "b71d226f55a5ce627ee138d9e7294d5f001570e6",
+  "mainline_code_blobs": {
+    "physical_stem": "591df9049a51f1ea54a2acbff58fa6e3d5064d2f",
+    "multimodal_stem": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+    "z_conversion": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
+  },
+  "upstream_gap_source": "1025ab7e0a86d3debfec16744fbcaca5a9070d0f",
+  "upstream_bindings": "fae2b9115538c845130c28d5d8ae79d74e03d5d3",
+  "previous_independent_replay": {
+    "source": "5de84142001f719c9de67a166588d0bed2c60d4e",
+    "result": "641e9a6fd278bb12b7ffe3e060470bdfa07ac9b6"
+  },
+  "superseded_proof": "2bf9fc50ee468211eb2691a90c08e4afc02d8f84",
+  "superseded_unexecuted_algebra_source": "906c9caf2ad3d7eed9501232aa2b13c42d4ff265",
+  "execution": {
+    "retained_draw_postprocess_runs": 1,
+    "draws_reused": 196608,
+    "exact_rational_arithmetic_runs": 1,
+    "new_random_draws": 0,
+    "new_scientific_verification_runs": 0,
+    "model_forward_calls": 0,
+    "training_updates": 0
+  },
+  "bound_scope": "real-valued fixed-gap law on the stated compact; the empirical matrices are not used as a uniform envelope; no F64 kernel error enclosure",
+  "q24_scope": "the conditional TV certificate assumes five physical-coordinate errors <=2^-25 and the whole path in K; feature quantization alone does not establish this",
+  "source_freeze_scope": "both analysis sources frozen before their respective execution; raw score data already observed before the descriptive analysis was designed"
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "provider-cache-verification-protocol-v1",
+  "purpose": "One independent original-attempt2 CAS integrity and multipart reconstruction check after SDK status returned retained/IntegrityError",
+  "source_files": [
+    {
+      "path": "/home/qian-qi/.local/share/hepta-research/provider-cache-verifier-20261216-attempt2-v2/verify_provider_cache.py",
+      "bytes": 8625,
+      "sha256": "371ba3551ca57e1a3d2e40c4163d281358d30713798a3551b3ab8d9b45abf5fc"
+    },
+    {
+      "path": "/home/qian-qi/.local/share/hepta-research/provider-cache-verifier-20261216-attempt2-v2/multipart_core.py",
+      "bytes": 8958,
+      "sha256": "2a64854683613182a4e5ce23740d6a123dab522ba8e23711327bf7fcf21e8f73"
+    }
+  ],
+  "launch": {
+    "host": "rog",
+    "executable": "/usr/bin/python3",
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib, json, pathlib, resource, runpy, sys\nroot = pathlib.Path(\"/home/qian-qi/.local/share/hepta-research/provider-cache-verifier-20261216-attempt2-v2\")\npins = {\"multipart_core.py\": \"2a64854683613182a4e5ce23740d6a123dab522ba8e23711327bf7fcf21e8f73\", \"verify_provider_cache.py\": \"371ba3551ca57e1a3d2e40c4163d281358d30713798a3551b3ab8d9b45abf5fc\"}\ndef check():\n    for name, expected in pins.items():\n        path = root / name\n        if path.is_symlink() or not path.is_file() or hashlib.sha256(path.read_bytes()).hexdigest() != expected:\n            raise RuntimeError(\"verifier source identity mismatch: \" + name)\ncheck()\nif sys.flags.isolated != 1 or sys.flags.optimize != 0 or sys.flags.dont_write_bytecode != 1:\n    raise RuntimeError(\"Python isolation mismatch\")\nresource.setrlimit(resource.RLIMIT_CPU, (120, 130))\nsys.path.insert(0, str(root))\nprint(json.dumps({\"schema\": \"provider-cache-verifier-launch-v1\", \"isolated\": sys.flags.isolated, \"optimize\": sys.flags.optimize, \"dont_write_bytecode\": sys.flags.dont_write_bytecode, \"source_sha256\": pins, \"cpu_seconds\": list(resource.getrlimit(resource.RLIMIT_CPU))}), flush=True)\nsys.argv[0] = str(root / \"verify_provider_cache.py\")\ntry:\n    runpy.run_path(sys.argv[0], run_name=\"__main__\")\nfinally:\n    check()\n    print(json.dumps({\"source_identity_after\": \"passed\", \"scientific_source_reexecuted\": False}), flush=True)\n",
+      "--cache",
+      "/home/qian-qi/.local/state/hepta-colab/jobs/artifacts/b41fd542-fcf8-4e60-9016-5abd8bfecb11",
+      "--output",
+      "/home/qian-qi/.local/share/hepta-research/provider-cache-check-20261217-1619-v1",
+      "--manifest",
+      "/home/qian-qi/.local/share/hepta-research/provider-cache-verifier-20261216-attempt2-v2/provider_manifest.raw.json",
+      "--manifest-sha256",
+      "556af5468101d280f94654e212f760d6242cc1c71cc71e6e4bf83307589b7013",
+      "--terminal",
+      "/home/qian-qi/.local/share/hepta-research/provider-cache-verifier-20261216-attempt2-v2/cloud_terminal.raw.json",
+      "--terminal-sha256",
+      "0547e5290b9a0072674dffa9e5adc536b5719c9c4a80e4f89449a7b52ab845ab",
+      "--execute",
+      "/home/qian-qi/.local/share/hepta-research/provider-cache-verifier-20261216-attempt2-v2/execute_stdout.raw.json",
+      "--execute-sha256",
+      "4ff04ad0ffa1548019a556f77a0f8580e0ada3616bab4a352d4e81e8e3aa045e",
+      "--transport-request-id",
+      "ndu-generator-step-projection-20261216-attempt2"
+    ],
+    "cwd": "/home/qian-qi/.local/share/hepta-research/provider-cache-verifier-20261216-attempt2-v2",
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "timeout_seconds": 240,
+    "idempotency_key": "ndu-provider-cache-check-20261217-1619-v1"
+  },
+  "output": "/home/qian-qi/.local/share/hepta-research/provider-cache-check-20261217-1619-v1",
+  "source_code_before_after_verified": true,
+  "scientific_execution": false,
+  "download": false,
+  "router_receipt_fabricated": false,
+  "observation_scope": "File availability and exact hashes at this check; missing CAS is not proof the original cloud job did not produce artifacts. A cache pass is not a router collection or cloud release receipt."
+}

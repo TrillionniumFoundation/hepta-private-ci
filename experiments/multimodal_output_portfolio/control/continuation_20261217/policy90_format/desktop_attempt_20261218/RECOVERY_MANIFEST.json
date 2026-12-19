@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.runtime-v2.persistent-recovery.v1",
+  "scope": "Recovery after platform scratch deletion; no H, no Git write, no replay.",
+  "files": {
+    "RUN_BOUND.json": {
+      "bytes": 4722,
+      "sha256": "b2c466c1d757524c1876bc734dce9795a0d58c9853b440e67cf3ee1017ea2d1e",
+      "git_blob": "48f8b06975de400892c74fe06abdb5c268f5c94f"
+    },
+    "FMT_STAGE.json": {
+      "bytes": 81889,
+      "sha256": "28169b04bfd5ab6e0868de8e56461d430ec634b758b74539aff3c53416690ba3",
+      "git_blob": "e796e4eb41a5dcb588340caa5066fde1ddceac46"
+    },
+    "GITHUB_403_ERROR.txt": {
+      "bytes": 560,
+      "sha256": "fc56ad7a94a698b01eb095dcabb5a0b8d8f3247f18f01d2a8340c53d59869f5c",
+      "git_blob": "f5c99bbcb45e5f4fca9e7b59a64eb0e3eba2881e"
+    },
+    "ENDPOINT_NONIDENTIFIABILITY_ZH.md": {
+      "bytes": 7058,
+      "sha256": "fce4230706c0fa94686536fb3688f8a3ef07c2fb89998ad9ec2637a2a6b5b927",
+      "git_blob": "931e0658f56c46715786db54fe5eb5e2fc4dffb1"
+    },
+    "fmt_inputs/run_policy90_fmt.py": {
+      "bytes": 11862,
+      "sha256": "ea42406bcb0ae2802a4503a7aa226fdbcbdbb5b473705c7b73a36904e82ae98d",
+      "git_blob": "3f637ff0e7eedac90154e2c67f286a210abe7e61"
+    },
+    "fmt_inputs/format_source_bundle.json": {
+      "bytes": 53854,
+      "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378",
+      "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b"
+    },
+    "fmt_inputs/RUN_BOUND.json": {
+      "bytes": 4722,
+      "sha256": "b2c466c1d757524c1876bc734dce9795a0d58c9853b440e67cf3ee1017ea2d1e",
+      "git_blob": "48f8b06975de400892c74fe06abdb5c268f5c94f"
+    },
+    "fmt_inputs/frozen_phase.py": {
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    }
+  },
+  "run_stage_error": {
+    "exact_previous_bytes_sha256_and_git_identity_matched": true,
+    "method": "RUN and stage reconstructed from previously retained ordered values and exact published original source bytes; error visible original text transcribed with matching complete old identity.",
+    "git_source_read_only_blobs": [
+      "3f637ff0e7eedac90154e2c67f286a210abe7e61",
+      "61f14bb1ec18d7ff9f31187846eef35440a9098b",
+      "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    ]
+  },
+  "endpoint": {
+    "status": "reformatted_derivation_same_argument",
+    "not_byte_exact_recovery": true,
+    "previous_identity": {
+      "bytes": 5905,
+      "sha256": "8bd5a01f8b426dd41570b5684977847b29d1f4648c6f07fff50ff33431822cab",
+      "git_blob": "4f10b9188ee9a7c98223084941a57fe57eb6150c"
+    },
+    "experiment": false
+  },
+  "historical_fmt": {
+    "job_id": "1a287d2e763-774e-479c",
+    "status": "unknown",
+    "replayed": false,
+    "old_RUN_declaration_not_evidence_of_runtime_outcome": true
+  },
+  "github_403": {
+    "response_body_retained": true,
+    "HTTP_headers_were_exposed": false,
+    "retry_after_or_reset_information_in_available_output": false,
+    "normal_API_was_later_resumed_by_root": true,
+    "no_route_or_credential_change": true
+  },
+  "git_blob_values_are_content_identities_not_new_remote_write_receipts": true
+}

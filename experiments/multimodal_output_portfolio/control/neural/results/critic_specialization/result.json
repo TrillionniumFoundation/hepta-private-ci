@@ -1,0 +1,2947 @@
+{
+  "protocol": "frozen-critic-specialization-v1",
+  "complete": true,
+  "source_sha256": "5c562b2100f29939ef35e23168ab42d68418c9455b19c108d15ad037359b536c",
+  "protocol_sha256": "da11aa91459667d81ba0e1923c9b8ee3169989eb9237f87ddfb9a9d0f626b95c",
+  "config": {
+    "base_source": "/content/hepta_jobs/d7859da9-a35e-48ad-bd5f-6af17b273422/work/hepta_recursive_task/sources/base.py",
+    "residual_source": "/content/hepta_jobs/d7859da9-a35e-48ad-bd5f-6af17b273422/work/hepta_recursive_task/sources/residual.py",
+    "base_results": "/content/hepta_jobs/d7859da9-a35e-48ad-bd5f-6af17b273422/work/hepta_recursive_task/inputs/original",
+    "residual_results": "/content/hepta_jobs/d7859da9-a35e-48ad-bd5f-6af17b273422/work/hepta_recursive_task/inputs/residual",
+    "protocol": "/content/hepta_jobs/d7859da9-a35e-48ad-bd5f-6af17b273422/work/hepta_recursive_task/sources/specialization/PROTOCOL.md",
+    "output": "/content/hepta_jobs/d7859da9-a35e-48ad-bd5f-6af17b273422/work/hepta_recursive_task/outputs/specialization",
+    "request_id": "ndu-recursive-specialization-20261214-v1-specialization",
+    "max_seconds": 90.0
+  },
+  "runs": [
+    {
+      "seed": 11,
+      "mode": "hepta",
+      "arm": "latest",
+      "fixed_path": [
+        0
+      ],
+      "frozen_generator_sha256": "2062bd28ef29a2d4862c36b1b904edd865e887a07cebf898fdbe17a06aff6a93",
+      "old_root_tensor_sha256": "fc4a3fa7a1d41bde0cb91e972373e07d6c1866c65ae08f513094c9fc9092384c",
+      "old_terminal_tensor_sha256": "d3a73654192641900ed040c96ab238f7bfcef7d656c5bde319467562605eaee7",
+      "specialized_tensor_sha256": {
+        "root": "081a7e8301b1314ce3e11e3f1ba7ab8ac9ef9a173945d913b44a9ce4dbf81dc1",
+        "0": "581d77d4747ce91fee1198b2b10d5cc045e3967fce38a4db3debf59afccb29c0",
+        "1": "68e9caefab72ae2eda0b9a8e5f767dbbe10c6663787ce18674e622c5d502da3d",
+        "2": "cc853a37db6523de4c1e2b078afd73feb5c2a7040cf04cd09f27d4601ecd3c69",
+        "3": "95d5ee6621eee6fce4e8a48d811379cd72afb20d3fe87aa291ede4d820b89132"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.09520610499998838,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6215296106529422,
+              "net": 0.6132509511852284,
+              "mean_mac": 15179.75,
+              "mean_query_mac": 2746.25,
+              "execution": {
+                "seconds": 0.5100389350000114,
+                "forward_dense_macs": 7772032,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.6215296106529422,
+              "net": 0.6142443180591376,
+              "mean_mac": 13358.3125,
+              "mean_query_mac": 924.8125,
+              "execution": {
+                "seconds": 0.06450515999998174,
+                "forward_dense_macs": 6839456,
+                "training_dense_macs": 0,
+                "linear_calls": 80
+              }
+            },
+            "fixed": {
+              "utility": 0.6225469223572873,
+              "net": 0.6149814773311093,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.010077265000006719,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0009933668739092079,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1821.4375,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": -0.0007371592719717102
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.341104507446289e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 164,
+              "max_score_difference": 8.940696716308594e-08,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0028161870000076306,
+            "forward_dense_macs": 1406080,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_hepta_latest_iid.npz",
+          "evidence_sha256": "4e2b8bc6594f2b93c171992cd9f6bfad808f519ee6920d52f5136304347ae52c",
+          "evidence_bytes": 277104
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5344162806868553,
+              "net": 0.5274562362387751,
+              "mean_mac": 12761.9375,
+              "mean_query_mac": 2161.25,
+              "execution": {
+                "seconds": 0.02464235100001133,
+                "forward_dense_macs": 6534112,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "specialized": {
+              "utility": 0.5344162806868553,
+              "net": 0.528293762144098,
+              "mean_mac": 11226.25,
+              "mean_query_mac": 625.5625,
+              "execution": {
+                "seconds": 0.024931853999987652,
+                "forward_dense_macs": 5747840,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "fixed": {
+              "utility": 0.5341042506624945,
+              "net": 0.5265388056363164,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.010188685000002806,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0008375259053228237,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1535.6875,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0017549565077815688
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 20,
+              "max_score_difference": 5.960464477539063e-08,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0016720510000141076,
+            "forward_dense_macs": 1106560,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_hepta_latest_ood.npz",
+          "evidence_sha256": "c5a7b4420fe9f28b666ca5e159d219c4f83b528b0e2b05802a589c2c00f074e2",
+          "evidence_bytes": 198260
+        }
+      },
+      "controller_file": "specialized_11_hepta_latest.pt",
+      "meter_final": {
+        "forward_dense_macs": 43611008,
+        "training_dense_macs": 0,
+        "linear_calls": 298
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "hepta",
+      "arm": "initial_only",
+      "fixed_path": [
+        0
+      ],
+      "frozen_generator_sha256": "7a46154b861e02972a464980985a79d20b7689f9dc2f31e49aabf5ba8dc1690c",
+      "old_root_tensor_sha256": "c3001c266aabc041eef0353c073d5ce23db8b0f998fdd0bcf9b6753c6eefc873",
+      "old_terminal_tensor_sha256": "3c009f54cccd95494c1d571069a959b1b8b76c3a3c4e686226006ac2f8817550",
+      "specialized_tensor_sha256": {
+        "root": "867194c11978c8d28ffd0eb0cd0c3046b797c34df5c4c136580382e63aa44b6b",
+        "0": "12266ae9b65bbf135374ecbd2e0e229899929ded2a023c03aa7d96500ba09b12",
+        "1": "5469e7c5127be337a3ac69ec3ee86d1637ac495c8d48c6c0934dfc1eade20f61",
+        "2": "3cefc2596d86f2e8d65448cf5d7989e0a56ae1abaacd50d56171565102ac55ef",
+        "3": "17c45b71d653fae6286bd58578830b254c2110597a4632aa51aa843d3efd2506"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006437089000002061,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6214945816318505,
+              "net": 0.6133280819863445,
+              "mean_mac": 14974.09375,
+              "mean_query_mac": 2701.5625,
+              "execution": {
+                "seconds": 0.05275327199998969,
+                "forward_dense_macs": 7666736,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.6214945816318505,
+              "net": 0.6143095443418198,
+              "mean_mac": 13174.484375,
+              "mean_query_mac": 901.953125,
+              "execution": {
+                "seconds": 0.053198696000009704,
+                "forward_dense_macs": 6745336,
+                "training_dense_macs": 0,
+                "linear_calls": 80
+              }
+            },
+            "fixed": {
+              "utility": 0.6225509024807252,
+              "net": 0.6149854574545472,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.01141984800000273,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0009814623554755238,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1799.609375,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": -0.000675913112727411
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.2665987014770508e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 153,
+              "max_score_difference": 8.940696716308594e-08,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0025892129999931512,
+            "forward_dense_macs": 1383200,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_hepta_initial_only_iid.npz",
+          "evidence_sha256": "63b5d8160f5a58a1995159c6e39b22ecca2a311ee19f2c0299c17f4e85802141",
+          "evidence_bytes": 271251
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5344177661463618,
+              "net": 0.5275046069240669,
+              "mean_mac": 12675.96875,
+              "mean_query_mac": 2136.875,
+              "execution": {
+                "seconds": 0.025139256000016985,
+                "forward_dense_macs": 6490096,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "specialized": {
+              "utility": 0.5344177661463618,
+              "net": 0.5283356394556986,
+              "mean_mac": 11152.1875,
+              "mean_query_mac": 613.09375,
+              "execution": {
+                "seconds": 0.024489391000003025,
+                "forward_dense_macs": 5709920,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "fixed": {
+              "utility": 0.5341011347481981,
+              "net": 0.52653568972202,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.010846880000002557,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0008310325316317236,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1523.78125,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0017999497336785852
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 14,
+              "max_score_difference": 8.940696716308594e-08,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0015474620000190953,
+            "forward_dense_macs": 1094080,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_hepta_initial_only_ood.npz",
+          "evidence_sha256": "9556d71409a68b249294de798a5e769e6d5467865e4937f0a762fbd0a077719a",
+          "evidence_bytes": 195065
+        }
+      },
+      "controller_file": "specialized_11_hepta_initial_only.pt",
+      "meter_final": {
+        "forward_dense_macs": 43294296,
+        "training_dense_macs": 0,
+        "linear_calls": 298
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "ordinary",
+      "arm": "latest",
+      "fixed_path": [
+        0
+      ],
+      "frozen_generator_sha256": "6b250d30e40be8b68f6640e3fa7f50566d67dab84fc1e1815482017d5db3ab1f",
+      "old_root_tensor_sha256": "f8021a43cfd330f676323287b35b024785d86fec6d829a1e0a9fc36176e59ebf",
+      "old_terminal_tensor_sha256": "ecd4204a25b6e759de2b0f0530630e8ff38a0ca1913d7c6751cb80d69d7f00e3",
+      "specialized_tensor_sha256": {
+        "root": "a53848e2004eac0c381422d08cf34239aa008bf5157e85b4ff557560935c52ff",
+        "0": "27e1ea4f4b1d3f3f51fac514aaacb568019786a26bb6ebc4e6658d4ae311dc5b",
+        "1": "e57ca84ac4dc650a04380d218efe8f844766e301f6a76921dbaade61bc8c1f23",
+        "2": "6ba812f12d98b5eb8f303d61f3887b58f24d8dd04251278afedc6cdaebbf5d8c",
+        "3": "4e7d2b4f080d75f556489a10941d55b4633ae447831c47e9c73078d1dfe16b4a"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.00656265700001768,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6196496353950351,
+              "net": 0.610869673843988,
+              "mean_mac": 16098.9375,
+              "mean_query_mac": 2985.9375,
+              "execution": {
+                "seconds": 0.04682466300002375,
+                "forward_dense_macs": 8242656,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.6196496353950351,
+              "net": 0.6119268922258597,
+              "mean_mac": 14160.421875,
+              "mean_query_mac": 1047.421875,
+              "execution": {
+                "seconds": 0.04563883299999816,
+                "forward_dense_macs": 7250136,
+                "training_dense_macs": 0,
+                "linear_calls": 80
+              }
+            },
+            "fixed": {
+              "utility": 0.6200823455583304,
+              "net": 0.6125169005321525,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.008586344999997664,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010572183818716952,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1938.515625,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": -0.0005900083062927441
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 223,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0026539650000074744,
+            "forward_dense_macs": 1528800,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_ordinary_latest_iid.npz",
+          "evidence_sha256": "eff5862d8695a8e843fd8bb6783310f72a128ebe45a317c2d6214b5d4ccdc31a",
+          "evidence_bytes": 306557
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5364534648833796,
+              "net": 0.529043230235692,
+              "mean_mac": 13587.40625,
+              "mean_query_mac": 2405.0,
+              "execution": {
+                "seconds": 0.021288456999997152,
+                "forward_dense_macs": 6956752,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "specialized": {
+              "utility": 0.5364534648833796,
+              "net": 0.529945689877926,
+              "mean_mac": 11932.65625,
+              "mean_query_mac": 750.25,
+              "execution": {
+                "seconds": 0.02298114099997406,
+                "forward_dense_macs": 6109520,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "fixed": {
+              "utility": 0.5357844362733886,
+              "net": 0.5282189912472105,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.010789385999999013,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0009024596422338237,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1654.75,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0017266986307155063
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 80,
+              "max_score_difference": 8.940696716308594e-08,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.002185803999992686,
+            "forward_dense_macs": 1231360,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_ordinary_latest_ood.npz",
+          "evidence_sha256": "06092ade5f871084e9ee7fbcbab87b64eb057fc366a708d192bb7db360c79f63",
+          "evidence_bytes": 230105
+        }
+      },
+      "controller_file": "specialized_11_ordinary_latest.pt",
+      "meter_final": {
+        "forward_dense_macs": 45524152,
+        "training_dense_macs": 0,
+        "linear_calls": 298
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "ordinary",
+      "arm": "initial_only",
+      "fixed_path": [
+        0
+      ],
+      "frozen_generator_sha256": "8a7ead03c766c920cf07dad6a7c75d3484595b68aaf7ffa018871c175b674cd4",
+      "old_root_tensor_sha256": "fe416d6be7cea0512f87c8025b36e516e3347d30b005cc50ae3c0e5cb465c95b",
+      "old_terminal_tensor_sha256": "86a3e036c2fea12922f216946fee6c6d2e2c87017937b98a59a3e20b3ebd0804",
+      "specialized_tensor_sha256": {
+        "root": "c18921d370acca61a201c153851382bcf63cbbd48bf1080b872635f892c8de20",
+        "0": "13e3529a4449325b00003985aa005dfe9d6da0c503a68dd3da1e6c67dd482450",
+        "1": "3a7e157fba95f077790ba8552e373d909a4df12e023685c3cb9170903d3569e8",
+        "2": "69785d1a932d8bddfa4174c659002439f106f43437d012242f564c639bc5d02a",
+        "3": "ed775d9b7e0571a9a487a48e1443dc1b18ff1a99a26af4ceb45f6e4731bb5ce5"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.01090553300002739,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.619733840750996,
+              "net": 0.6107960782891724,
+              "mean_mac": 16388.28125,
+              "mean_query_mac": 3063.125,
+              "execution": {
+                "seconds": 0.04622807999999168,
+                "forward_dense_macs": 8390800,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.619733840750996,
+              "net": 0.6118738590210657,
+              "mean_mac": 14412.0625,
+              "mean_query_mac": 1086.90625,
+              "execution": {
+                "seconds": 0.04615653400000497,
+                "forward_dense_macs": 7378976,
+                "training_dense_macs": 0,
+                "linear_calls": 80
+              }
+            },
+            "fixed": {
+              "utility": 0.620093421137426,
+              "net": 0.6125279761112481,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.009223585000000867,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010777807318935132,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1976.21875,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": -0.0006541170901823712
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 242,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0024071189999972376,
+            "forward_dense_macs": 1568320,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_ordinary_initial_only_iid.npz",
+          "evidence_sha256": "263edd34bd440b0889f6b184eed716adb6fbc011238488d384e6c9e1830bd8f6",
+          "evidence_bytes": 316451
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5363538379315287,
+              "net": 0.528622172764644,
+              "mean_mac": 14176.78125,
+              "mean_query_mac": 2583.75,
+              "execution": {
+                "seconds": 0.021869968999993716,
+                "forward_dense_macs": 7258512,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "specialized": {
+              "utility": 0.5363538379315287,
+              "net": 0.5295722504806125,
+              "mean_mac": 12434.71875,
+              "mean_query_mac": 841.6875,
+              "execution": {
+                "seconds": 0.022995557000001554,
+                "forward_dense_macs": 6366576,
+                "training_dense_macs": 0,
+                "linear_calls": 40
+              }
+            },
+            "fixed": {
+              "utility": 0.5357797371107154,
+              "net": 0.5282142920845373,
+              "mean_mac": 13872.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.008936280999989776,
+                "forward_dense_macs": 7102464,
+                "training_dense_macs": 0,
+                "linear_calls": 27
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0009500777159685576,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1742.0625,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0013579583960752206
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 124,
+              "max_score_difference": 8.940696716308594e-08,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.001555031999998846,
+            "forward_dense_macs": 1322880,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_11_ordinary_initial_only_ood.npz",
+          "evidence_sha256": "e19c98590af7de513017581f65e758101719de0c803b3091ac70131c418d57f8",
+          "evidence_bytes": 253618
+        }
+      },
+      "controller_file": "specialized_11_ordinary_initial_only.pt",
+      "meter_final": {
+        "forward_dense_macs": 46490992,
+        "training_dense_macs": 0,
+        "linear_calls": 298
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "hepta",
+      "arm": "latest",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "b1af0164d5c26c6be54abaa2cd5181746d3958303257fa5111a1c5e24b988cf5",
+      "old_root_tensor_sha256": "11b25c20541900339a51cb0ddf6106bb6f75aae14d1f7536997d7778d6842b37",
+      "old_terminal_tensor_sha256": "810804405ce3c2d9b141fdb6c202f8d4bceca6c71d17ed77abbcdd877adc4f01",
+      "specialized_tensor_sha256": {
+        "root": "147e9a37498d55e8913993c7e1fc01a8eec6d7f17df3ad7eae6f132bc124e441",
+        "0": "4a5446540a1d960667c0d0738ab3da2b0b9aa8172e32030c105a2572838afcae",
+        "1": "6b01a73c9f86573f8342aa669bf4f2cda7a1804ba1edb1d6d5c6ce65936eecc1",
+        "2": "b93e36c3bd4393f633a2b25b68bce21b288f7cc8bb308505786b2b94e45022be",
+        "3": "a1ab834ae038b90394de3cc3e2072dc890cc05ebdafbfcad5dd13f64034bec25"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.0064361360000191326,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6102640922181308,
+              "net": 0.6010333950922584,
+              "mean_mac": 16925.40625,
+              "mean_query_mac": 3201.25,
+              "execution": {
+                "seconds": 0.05494070000000306,
+                "forward_dense_macs": 8665808,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.6102640922181308,
+              "net": 0.6021479716084013,
+              "mean_mac": 14881.71875,
+              "mean_query_mac": 1157.5625,
+              "execution": {
+                "seconds": 0.05682226000001833,
+                "forward_dense_macs": 7619440,
+                "training_dense_macs": 0,
+                "linear_calls": 78
+              }
+            },
+            "fixed": {
+              "utility": 0.610773655527737,
+              "net": 0.601297215737161,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.018201492000002872,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0011145765161430822,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2043.6875,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.000850755871240283
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 2.384185791015625e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 276,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0022144099999934497,
+            "forward_dense_macs": 1639040,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_hepta_latest_iid.npz",
+          "evidence_sha256": "c122b55acba88e8184f4d0b82c5abcded9d6a55956d47421aa4ec72895ddac40",
+          "evidence_bytes": 338678
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5253451170865446,
+              "net": 0.5140104987128536,
+              "mean_mac": 20783.15625,
+              "mean_query_mac": 4034.0625,
+              "execution": {
+                "seconds": 0.051126294999988886,
+                "forward_dense_macs": 10640976,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.5253451170865446,
+              "net": 0.5153469321634426,
+              "mean_mac": 18332.671875,
+              "mean_query_mac": 1583.578125,
+              "execution": {
+                "seconds": 0.04872992599999293,
+                "forward_dense_macs": 9386328,
+                "training_dense_macs": 0,
+                "linear_calls": 78
+              }
+            },
+            "fixed": {
+              "utility": 0.5142775865679141,
+              "net": 0.5048011467773382,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.017753586999987192,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0013364334505890103,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2450.484375,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0105457853861044
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.7881393432617188e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 481,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.002069235000021763,
+            "forward_dense_macs": 2065440,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_hepta_latest_ood.npz",
+          "evidence_sha256": "4637449a7622f68d8f1d8accbc3644d20b869c9dc221714f1a0f6ddbb37dd385",
+          "evidence_bytes": 444070
+        }
+      },
+      "controller_file": "specialized_23_hepta_latest.pt",
+      "meter_final": {
+        "forward_dense_macs": 57810056,
+        "training_dense_macs": 0,
+        "linear_calls": 388
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "hepta",
+      "arm": "initial_only",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "7c99a16a467f45021a916998a716110343592749a21e04e99454bbf4394d6ea8",
+      "old_root_tensor_sha256": "9847f5fda193438431a9d96702c0fb227b50e67d55b49ac36f4c7d74ae61d276",
+      "old_terminal_tensor_sha256": "e0654c80e942f13ef53e1f033077d4d61adcd7d8094fdc37d2289053cc0bb579",
+      "specialized_tensor_sha256": {
+        "root": "450007f863d156f647b207a31d4a9651167910354f8b28326a65cefed59e5807",
+        "0": "8825e3e5fbe730d74ca1180f2aebfc7e199ffda3386a039036a99dd2bde86cf2",
+        "1": "4cd257353b9f2b7c37270f94e4d5081f1a63810cd0e71b0d1114bf0718c14dbf",
+        "2": "1b9b17ab07423fb03c1601dc016013db001739ac6afd9a29a0de8da0e9513328",
+        "3": "5796de5775f2bf30b1a9c74d8953cdd9f13e540064e4da772a8f7e56e855a086"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006248292999998739,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6101989647140726,
+              "net": 0.6009993198896837,
+              "mean_mac": 16868.46875,
+              "mean_query_mac": 3185.0,
+              "execution": {
+                "seconds": 0.050539442999991024,
+                "forward_dense_macs": 8636656,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.6101989647140726,
+              "net": 0.6021095674900325,
+              "mean_mac": 14832.71875,
+              "mean_query_mac": 1149.25,
+              "execution": {
+                "seconds": 0.05045903499998872,
+                "forward_dense_macs": 7594352,
+                "training_dense_macs": 0,
+                "linear_calls": 78
+              }
+            },
+            "fixed": {
+              "utility": 0.6107778444420546,
+              "net": 0.6013014046514786,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.018614356999989923,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0011102476003490153,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2035.75,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0008081628385538941
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 272,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.002296048999994582,
+            "forward_dense_macs": 1630720,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_hepta_initial_only_iid.npz",
+          "evidence_sha256": "ba8c73d007fece9e0a1013bcb50a03f9ebdaebd8ec4dbda0693f98df92718dbe",
+          "evidence_bytes": 336531
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.525461365643423,
+              "net": 0.5141351664996623,
+              "mean_mac": 20767.71875,
+              "mean_query_mac": 4038.125,
+              "execution": {
+                "seconds": 0.052021314000000984,
+                "forward_dense_macs": 10633072,
+                "training_dense_macs": 0,
+                "linear_calls": 76
+              }
+            },
+            "specialized": {
+              "utility": 0.525461365643423,
+              "net": 0.5154726821791997,
+              "mean_mac": 18315.25,
+              "mean_query_mac": 1585.65625,
+              "execution": {
+                "seconds": 0.05144050300000913,
+                "forward_dense_macs": 9377408,
+                "training_dense_macs": 0,
+                "linear_calls": 78
+              }
+            },
+            "fixed": {
+              "utility": 0.514275959081715,
+              "net": 0.5047995192911391,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.016788606000005757,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.001337515679537527,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2452.46875,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.010673162888060639
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.7881393432617188e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 482,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0025097469999764144,
+            "forward_dense_macs": 2067520,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_hepta_initial_only_ood.npz",
+          "evidence_sha256": "fa55267386385294360d32fea4761a58526c39a01bec77f02b69718ec962d6a1",
+          "evidence_bytes": 444504
+        }
+      },
+      "controller_file": "specialized_23_hepta_initial_only.pt",
+      "meter_final": {
+        "forward_dense_macs": 57732752,
+        "training_dense_macs": 0,
+        "linear_calls": 388
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "ordinary",
+      "arm": "latest",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "238995c6d081bfed1a332bbcc6514fac25e18afdf49c03e938420fff92f020af",
+      "old_root_tensor_sha256": "26cffba33c64e6aa6a660349b678d87cc57466e316e977ddb087d2b34af6b798",
+      "old_terminal_tensor_sha256": "20edd8bee71443529916c76d5ba250dec8395f2e8f8232a5fe829812db52cfbc",
+      "specialized_tensor_sha256": {
+        "root": "44a6c412e6ceb3662517b3652b25e349e7c07e27d77bbb8822c83a66bd4d47b1",
+        "0": "5574c0ba26653c426ba02a6f296a15775c61f8522059aaff648b5cb2009cb78c",
+        "1": "dd1d1bc951a3c88d717ce853997c873789b43ad0d21ab91e471e27b0d0239363",
+        "2": "25e852f6d8a9acd6f36d2d17a291e778f47c677ca174ff22c1ef3308a51bc225",
+        "3": "82b6b46797f54995701b205eac424f17aa738d4e124c1d7af2ab6bef749e53e6"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006036044000012453,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6128789422218688,
+              "net": 0.6031213444633611,
+              "mean_mac": 17891.53125,
+              "mean_query_mac": 3388.125,
+              "execution": {
+                "seconds": 0.06455945700000143,
+                "forward_dense_macs": 9160464,
+                "training_dense_macs": 0,
+                "linear_calls": 85
+              }
+            },
+            "specialized": {
+              "utility": 0.6128789422218688,
+              "net": 0.6042857035111358,
+              "mean_mac": 15756.5625,
+              "mean_query_mac": 1253.15625,
+              "execution": {
+                "seconds": 0.05593356700001095,
+                "forward_dense_macs": 8067360,
+                "training_dense_macs": 0,
+                "linear_calls": 89
+              }
+            },
+            "fixed": {
+              "utility": 0.6126411014702171,
+              "net": 0.6031646616796411,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.015137748999990208,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0011643590477748516,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2134.96875,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0011210418314946402
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 2.980232238769531e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 322,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0027070840000078533,
+            "forward_dense_macs": 1734720,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_ordinary_latest_iid.npz",
+          "evidence_sha256": "ef6ed4b8e18f20dd194e3d132ada2e7983627dd988d18f835e556585d302f74f",
+          "evidence_bytes": 360407
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.524573003698606,
+              "net": 0.5126900275860407,
+              "mean_mac": 21788.625,
+              "mean_query_mac": 4131.5625,
+              "execution": {
+                "seconds": 0.04162750800000481,
+                "forward_dense_macs": 11155776,
+                "training_dense_macs": 0,
+                "linear_calls": 67
+              }
+            },
+            "specialized": {
+              "utility": 0.524573003698606,
+              "net": 0.514052434531394,
+              "mean_mac": 19290.515625,
+              "mean_query_mac": 1633.453125,
+              "execution": {
+                "seconds": 0.040708269999981894,
+                "forward_dense_macs": 9876744,
+                "training_dense_macs": 0,
+                "linear_calls": 71
+              }
+            },
+            "fixed": {
+              "utility": 0.5084572282794397,
+              "net": 0.49898078848886385,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.014938773000011452,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0013624069453534102,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2498.109375,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.015071646042530196
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 2.384185791015625e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 505,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0029619920000243383,
+            "forward_dense_macs": 2115360,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_ordinary_latest_ood.npz",
+          "evidence_sha256": "07e7e874cef900105557064785a655ad86548d7ea08d9fecde91897c93c06a0d",
+          "evidence_bytes": 452229
+        }
+      },
+      "controller_file": "specialized_23_ordinary_latest.pt",
+      "meter_final": {
+        "forward_dense_macs": 59903448,
+        "training_dense_macs": 0,
+        "linear_calls": 392
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "ordinary",
+      "arm": "initial_only",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "a6c1a4a64b7cb2233bcd731d92852604d8b1abd72a3896354242e781159f95ba",
+      "old_root_tensor_sha256": "20aea48b312d754f172f29c65fd97c3eaaa5b9bc5cbb8aeeb608eb1f2af37e0c",
+      "old_terminal_tensor_sha256": "44edf2597d7155161f9e7c7029820c19a18e9d7a40aed20a4834bff490208382",
+      "specialized_tensor_sha256": {
+        "root": "8232f826ca31b4a39ab99bb4454ea535d98c49868f757480310555c93b99ef16",
+        "0": "ccee62cbc9c39d3e0936c8b938578376b6cc5b9e8a8e0479b8dbeacbd41ee989",
+        "1": "e3ae2be1c24e4d5992aa5909ff3dee1116e387de6e05f28accf4ce73231e1eb9",
+        "2": "1ad030f6f72a1d7f2aac0a90fe685415d6d6398dccdfaa9507ff1dd873c315bf",
+        "3": "7e20e79edc31681d59dabaac8c9bd6a57d371433629119873122f8fc58f2a8fc"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006234304000003021,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6128865990322083,
+              "net": 0.6031206672586482,
+              "mean_mac": 17906.8125,
+              "mean_query_mac": 3400.3125,
+              "execution": {
+                "seconds": 0.0523705739999798,
+                "forward_dense_macs": 9168288,
+                "training_dense_macs": 0,
+                "linear_calls": 85
+              }
+            },
+            "specialized": {
+              "utility": 0.6128865990322083,
+              "net": 0.6042882729932686,
+              "mean_mac": 15765.890625,
+              "mean_query_mac": 1259.390625,
+              "execution": {
+                "seconds": 0.05249674099999879,
+                "forward_dense_macs": 8072136,
+                "training_dense_macs": 0,
+                "linear_calls": 89
+              }
+            },
+            "fixed": {
+              "utility": 0.6126381565700285,
+              "net": 0.6031617167794525,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.01601026200000888,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0011676057346204018,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2140.921875,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0011265562138160767
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 2.8312206268310547e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 325,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0029152099999976144,
+            "forward_dense_macs": 1740960,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_ordinary_initial_only_iid.npz",
+          "evidence_sha256": "031c12642e469180f56e26c1acb25bfc6b3660c4d3c24fe30a40314ebf29a2ed",
+          "evidence_bytes": 361919
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5245682609383948,
+              "net": 0.5126963116310214,
+              "mean_mac": 21768.40625,
+              "mean_query_mac": 4135.625,
+              "execution": {
+                "seconds": 0.040556436000002805,
+                "forward_dense_macs": 11145424,
+                "training_dense_macs": 0,
+                "linear_calls": 67
+              }
+            },
+            "specialized": {
+              "utility": 0.5245682609383948,
+              "net": 0.5140598008053233,
+              "mean_mac": 19268.3125,
+              "mean_query_mac": 1635.53125,
+              "execution": {
+                "seconds": 0.04133262700000273,
+                "forward_dense_macs": 9865376,
+                "training_dense_macs": 0,
+                "linear_calls": 71
+              }
+            },
+            "fixed": {
+              "utility": 0.5084424160595518,
+              "net": 0.4989659762689759,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.014948572999998078,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0013634891743019271,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 2500.09375,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.015093824536347444
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 2.384185791015625e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 506,
+              "max_score_difference": 1.7881393432617188e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0029349490000072365,
+            "forward_dense_macs": 2117440,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_23_ordinary_initial_only_ood.npz",
+          "evidence_sha256": "9d11c649b2b8c6cfea52de4a51594a852e1a43aade986b18bc0eb0bedba91501",
+          "evidence_bytes": 452595
+        }
+      },
+      "controller_file": "specialized_23_ordinary_initial_only.pt",
+      "meter_final": {
+        "forward_dense_macs": 59902648,
+        "training_dense_macs": 0,
+        "linear_calls": 392
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "hepta",
+      "arm": "latest",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "c02a292af41f4c05a82928b4c199f2c7f5508be7b8a37a32dd216efdf2565ba4",
+      "old_root_tensor_sha256": "ff468fdff9e54265403a9dc129c42ec69a9338bd1d772c24204e7509fcd4ec57",
+      "old_terminal_tensor_sha256": "a70da01fd0cdec3519356c6cbedac4df4096c499a0e45de842cf4de39516867e",
+      "specialized_tensor_sha256": {
+        "root": "ab52b1d4a692ed67a8e91bf38c93f8a56c4d6763f5fd91db81cebd8d12dc62ce",
+        "0": "67b4419c79bd40cb0ea14ecc2cef0b828cc0811cbbc4f30573ec4394915096f1",
+        "1": "c18c6f0aeb6a35f274f0887dd01f3262a6a2b5d772c978e9125e9263e597ad72",
+        "2": "03a89283fc2ed619cbd503fe719bf97019919f777bc3a56da4aa4dd7a6eb100d",
+        "3": "ac674dd4a00308a96987f2609111b87d9b14ccfd5dce48a7f6d6d4b4be8d15a4"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006593309000010095,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6114388282876462,
+              "net": 0.6029604762752118,
+              "mean_mac": 15545.90625,
+              "mean_query_mac": 2803.125,
+              "execution": {
+                "seconds": 0.03164633699998376,
+                "forward_dense_macs": 7959504,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.6114388282876462,
+              "net": 0.6039689943544,
+              "mean_mac": 13696.6875,
+              "mean_query_mac": 953.90625,
+              "execution": {
+                "seconds": 0.03189174700000308,
+                "forward_dense_macs": 7012704,
+                "training_dense_macs": 0,
+                "linear_calls": 51
+              }
+            },
+            "fixed": {
+              "utility": 0.613087787409313,
+              "net": 0.603611347618737,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.01666047899999512,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010085180791884433,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1849.21875,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.00035764673566296423
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.7881393432617188e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 178,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0022847369999965395,
+            "forward_dense_macs": 1435200,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_hepta_latest_iid.npz",
+          "evidence_sha256": "84c407feb0d8cdb0629254cca7cd79b26994f95c3d6d6091ef93dc159b53ecbe",
+          "evidence_bytes": 284431
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5272840499528684,
+              "net": 0.5192710563882961,
+              "mean_mac": 14692.625,
+              "mean_query_mac": 2600.0,
+              "execution": {
+                "seconds": 0.029815444999997,
+                "forward_dense_macs": 7522624,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.5272840499528684,
+              "net": 0.5202254630200587,
+              "mean_mac": 12942.625,
+              "mean_query_mac": 850.0,
+              "execution": {
+                "seconds": 0.031014193000004298,
+                "forward_dense_macs": 6626624,
+                "training_dense_macs": 0,
+                "linear_calls": 51
+              }
+            },
+            "fixed": {
+              "utility": 0.5277702540624887,
+              "net": 0.5182938142719128,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.018034231000001455,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0009544066317626245,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1750.0,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0019316487481458866
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.7881393432617188e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 128,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.001981863999986899,
+            "forward_dense_macs": 1331200,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_hepta_latest_ood.npz",
+          "evidence_sha256": "792105ed2a7f9abe0fcc96ce746d3ce93753b518cdbd16f7e3c1f512b5115366",
+          "evidence_bytes": 257081
+        }
+      },
+      "controller_file": "specialized_37_hepta_latest.pt",
+      "meter_final": {
+        "forward_dense_macs": 49680880,
+        "training_dense_macs": 0,
+        "linear_calls": 280
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "hepta",
+      "arm": "initial_only",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "807d1e5d39be27169baddb6e553aeecc52f5539801ee214627194e1d45a74304",
+      "old_root_tensor_sha256": "896919b64496893b8605f057399e894a9b350af75ec544650839596eecae3723",
+      "old_terminal_tensor_sha256": "aff527d914c62ff3d6d41a1c071afc0fc9825ed10d9705c9ce0a84592a062a3f",
+      "specialized_tensor_sha256": {
+        "root": "050443fedb8bcd19203b8590a623282c7dd09469ea2d3b261d130c6f0ac11cd8",
+        "0": "647e919d7818e39cd1802a08b07b7148016d57d4ec95734cb14bf307cf7b591e",
+        "1": "5e592ba0b3991f921131a70501930e47852599f40b612c7d63971543acb66d36",
+        "2": "ed6a65b9ab5db4df7fea6a13b6eaf97819a5bf43ee3687c7d2356e32dfa5bf1a",
+        "3": "118bc53eb70d21a7f3ee7a861fce3b95aafa811de390df61d26440bf4ecdcbcf"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006188960000002908,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6113624166464433,
+              "net": 0.6029234850364958,
+              "mean_mac": 15473.625,
+              "mean_query_mac": 2778.75,
+              "execution": {
+                "seconds": 0.03289988699998503,
+                "forward_dense_macs": 7922496,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.6113624166464433,
+              "net": 0.6039255097419929,
+              "mean_mac": 13636.3125,
+              "mean_query_mac": 941.4375,
+              "execution": {
+                "seconds": 0.03683970900002009,
+                "forward_dense_macs": 6981792,
+                "training_dense_macs": 0,
+                "linear_calls": 51
+              }
+            },
+            "fixed": {
+              "utility": 0.6130983424372971,
+              "net": 0.6036219026467211,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.016909085000008872,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010020247054973429,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1837.3125,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.000303607095271774
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.7881393432617188e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 172,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.002148266999995485,
+            "forward_dense_macs": 1422720,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_hepta_initial_only_iid.npz",
+          "evidence_sha256": "befb7b3c689c942fe43a044a856b1271eb504cf17a10f6728917868295d656c5",
+          "evidence_bytes": 281387
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5273241329705343,
+              "net": 0.5193461286348013,
+              "mean_mac": 14628.46875,
+              "mean_query_mac": 2583.75,
+              "execution": {
+                "seconds": 0.03275888400000326,
+                "forward_dense_macs": 7489776,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.5273241329705343,
+              "net": 0.5202962063507699,
+              "mean_mac": 12886.40625,
+              "mean_query_mac": 841.6875,
+              "execution": {
+                "seconds": 0.046140215999997736,
+                "forward_dense_macs": 6597840,
+                "training_dense_macs": 0,
+                "linear_calls": 51
+              }
+            },
+            "fixed": {
+              "utility": 0.5278143259347416,
+              "net": 0.5183378861441658,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.018304040999993276,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0009500777159685578,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1742.0625,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.001958320206604136
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.341104507446289e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 124,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0020579010000005837,
+            "forward_dense_macs": 1322880,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_hepta_initial_only_ood.npz",
+          "evidence_sha256": "5372abbbeb0ca0fe864090eb06e41b36b40095c1e270352e4eb2af6cf4748c81",
+          "evidence_bytes": 255046
+        }
+      },
+      "controller_file": "specialized_37_hepta_initial_only.pt",
+      "meter_final": {
+        "forward_dense_macs": 49530528,
+        "training_dense_macs": 0,
+        "linear_calls": 280
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "ordinary",
+      "arm": "latest",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "9c9ea357fcabf37fe5cab9b3cec3c837a89804ff8623a2ab775c3ae6c50d44c7",
+      "old_root_tensor_sha256": "1759f8b068a832325ad2d7b06d5816c90a8918b7bf0fe804214fe45d05657abe",
+      "old_terminal_tensor_sha256": "ef3a775ca3d05e8bf08f290b5882bb3aa6fe72c2ea9e233d8c294ea065847b55",
+      "specialized_tensor_sha256": {
+        "root": "53e84e01bcbc8d705166c448adc3e8dce2f8a372df14b036d8e45ba7336b2ef5",
+        "0": "bbe24ed618b989bece11b75dd9792fa0ea78ee16d3ae5019971cf97ed059a58e",
+        "1": "b76ded2e53deb5a06393a1e7f55e77af6f3984fc19a7f7f17cf36bd2b37afd12",
+        "2": "4631a8c0ed6a873e3a4866b87e175fe7553f96769106cc4e28a105529b43a4f2",
+        "3": "08bdd4aa3fa5d2ede8b93cfe1fcaa93da17e4e16758632a9b8937441c645e20f"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006127460000016072,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.611129344557412,
+              "net": 0.60264971432181,
+              "mean_mac": 15548.25,
+              "mean_query_mac": 2839.6875,
+              "execution": {
+                "seconds": 0.029573681999977453,
+                "forward_dense_macs": 7960704,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.611129344557412,
+              "net": 0.6036679724615349,
+              "mean_mac": 13681.171875,
+              "mean_query_mac": 972.609375,
+              "execution": {
+                "seconds": 0.02762968999999771,
+                "forward_dense_macs": 7004760,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "fixed": {
+              "utility": 0.6124794475035742,
+              "net": 0.6030030077129982,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.01522647999999549,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010182581397250939,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1867.078125,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0006649647485367227
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 2.384185791015625e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 187,
+              "max_score_difference": 2.086162567138672e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0015904949999878681,
+            "forward_dense_macs": 1453920,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_ordinary_latest_iid.npz",
+          "evidence_sha256": "5db617031961f2075879af00be77cc2261a9083ed401d8b687670f078aa0fd06",
+          "evidence_bytes": 287622
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5267092685680836,
+              "net": 0.5185599482419494,
+              "mean_mac": 14942.59375,
+              "mean_query_mac": 2774.6875,
+              "execution": {
+                "seconds": 0.030056868000002623,
+                "forward_dense_macs": 7650608,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.5267092685680836,
+              "net": 0.5195608907184981,
+              "mean_mac": 13107.265625,
+              "mean_query_mac": 939.359375,
+              "execution": {
+                "seconds": 0.02837549699998476,
+                "forward_dense_macs": 6710920,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "fixed": {
+              "utility": 0.5256170325446874,
+              "net": 0.5161405927541115,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.017181245000017498,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010009424765488406,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1835.328125,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.003420297964386587
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 171,
+              "max_score_difference": 1.1920928955078125e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0018159890000220003,
+            "forward_dense_macs": 1420640,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_ordinary_latest_ood.npz",
+          "evidence_sha256": "a19fc6e52424b19d501e1ddd17a45be6a7ce81a153020b885ffe7556bd5b24e3",
+          "evidence_bytes": 278378
+        }
+      },
+      "controller_file": "specialized_37_ordinary_latest.pt",
+      "meter_final": {
+        "forward_dense_macs": 49994576,
+        "training_dense_macs": 0,
+        "linear_calls": 276
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "ordinary",
+      "arm": "initial_only",
+      "fixed_path": [
+        0,
+        0
+      ],
+      "frozen_generator_sha256": "1c6efd3eddaeb4e5266527bebb58ae7c42b7f4993650bac5c05bb71a1d2d0a3f",
+      "old_root_tensor_sha256": "2ffa45564ce2f5eabd8e18a7eb00c84f3361abe2b4f54d14c8985d827d151bd0",
+      "old_terminal_tensor_sha256": "cb8a57a5538322bcc0ec38d55a2b096d11bc8572d21227a9e95d2f35c62e978e",
+      "specialized_tensor_sha256": {
+        "root": "745be9dc3a53e50ee35e96406fb7db2543099061a67a50ba28c03a2f0148bfd2",
+        "0": "764d76b5d3fbeacaa145a4231a0166bc3ca7cd0b4af033cb41608b92b3245951",
+        "1": "63eebfc81e11f826171d2d3d664cee40d63efe3af477eb6e7e63baa1fac579d3",
+        "2": "d6801544052cbab2735337527f2365c49899b8540054069e1c1bd6177517c378",
+        "3": "061f25da3f684fcd9864dd2e138a31df63997cf6e6a899d072ef2eea0f3bea7d"
+      },
+      "registered_old_parameters": 4186,
+      "registered_specialized_parameters": 4905,
+      "transform": {
+        "seconds": 0.006411151000008886,
+        "dtype": "float64_then_float32",
+        "bias_dense_mac": 280,
+        "duplicate_coefficient_additions": 5280,
+        "scope": "Logical arithmetic of coefficient folding, separate from neural forward and not total hardware FLOPs"
+      },
+      "tail_constants": {
+        "root": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.5883100032806396,
+          1.0,
+          0.009999999776482582
+        ],
+        "0": [
+          0.5,
+          0.0,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "1": [
+          0.0,
+          0.5,
+          0.0,
+          0.0,
+          0.3665819466114044,
+          0.5,
+          0.009999999776482582
+        ],
+        "2": [
+          0.0,
+          0.0,
+          0.5,
+          0.0,
+          0.3627699911594391,
+          0.5,
+          0.009999999776482582
+        ],
+        "3": [
+          0.0,
+          0.0,
+          0.0,
+          0.5,
+          0.2941550016403198,
+          0.5,
+          0.009999999776482582
+        ]
+      },
+      "evaluation": {
+        "iid": {
+          "policies": {
+            "legacy": {
+              "utility": 0.6110500236973166,
+              "net": 0.6025934866936082,
+              "mean_mac": 15505.90625,
+              "mean_query_mac": 2831.5625,
+              "execution": {
+                "seconds": 0.027937718000003997,
+                "forward_dense_macs": 7939024,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.6110500236973166,
+              "net": 0.6036095803754362,
+              "mean_mac": 13642.796875,
+              "mean_query_mac": 968.453125,
+              "execution": {
+                "seconds": 0.028413497999991932,
+                "forward_dense_macs": 6985112,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "fixed": {
+              "utility": 0.6124988420051523,
+              "net": 0.6030224022145763,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.014971438000003445,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010160936818280604,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1863.109375,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.000587178160859958
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 185,
+              "max_score_difference": 2.086162567138672e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0016172240000003058,
+            "forward_dense_macs": 1449760,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_ordinary_initial_only_iid.npz",
+          "evidence_sha256": "8c3026ebc8db72341ec3720cf358339eb98ff506d3dc7b0b3b281ed8a675145f",
+          "evidence_bytes": 286564
+        },
+        "ood": {
+          "policies": {
+            "legacy": {
+              "utility": 0.5267027298104949,
+              "net": 0.518542331550242,
+              "mean_mac": 14962.90625,
+              "mean_query_mac": 2795.0,
+              "execution": {
+                "seconds": 0.035271159000018315,
+                "forward_dense_macs": 7661008,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "specialized": {
+              "utility": 0.5267027298104949,
+              "net": 0.5195486851715334,
+              "mean_mac": 13117.65625,
+              "mean_query_mac": 949.75,
+              "execution": {
+                "seconds": 0.028673518999994485,
+                "forward_dense_macs": 6716240,
+                "training_dense_macs": 0,
+                "linear_calls": 49
+              }
+            },
+            "fixed": {
+              "utility": 0.5255714313243516,
+              "net": 0.5160949915337757,
+              "mean_mac": 17376.0,
+              "mean_query_mac": 0.0,
+              "execution": {
+                "seconds": 0.01454233100000124,
+                "forward_dense_macs": 8896512,
+                "training_dense_macs": 0,
+                "linear_calls": 36
+              }
+            }
+          },
+          "comparison": {
+            "matching_trace_requests": 512,
+            "total_requests": 512,
+            "mean_net_specialized_minus_legacy": 0.0010063536212914239,
+            "mean_quality_difference": 0.0,
+            "mean_action_mac_difference": 0.0,
+            "mean_query_mac_saved": 1845.25,
+            "same_trace_utility_max_difference": 0.0,
+            "specialized_minus_frozen_fixed": 0.0034536936377577154
+          },
+          "same_state_scores": [
+            {
+              "depth": 0,
+              "queries": 512,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            },
+            {
+              "depth": 1,
+              "queries": 176,
+              "max_score_difference": 1.4901161193847656e-07,
+              "same_state_argmax_disagreements": 0,
+              "first_disagreement_requests": []
+            }
+          ],
+          "diagnostic_old_critic_replay": {
+            "seconds": 0.0021131609999827106,
+            "forward_dense_macs": 1431040,
+            "training_dense_macs": 0,
+            "linear_calls": 4
+          },
+          "policy_axis": [
+            "legacy",
+            "specialized"
+          ],
+          "evidence_file": "evidence_37_ordinary_initial_only_ood.npz",
+          "evidence_sha256": "364ea62e840a02172e95be8189f9286314dd0c17ebd6729b5adf08f5c7bf19b4",
+          "evidence_bytes": 281028
+        }
+      },
+      "controller_file": "specialized_37_ordinary_initial_only.pt",
+      "meter_final": {
+        "forward_dense_macs": 49975208,
+        "training_dense_macs": 0,
+        "linear_calls": 276
+      }
+    }
+  ],
+  "training_steps": 0,
+  "budget": 25184,
+  "kappa": 5.453752181500872e-07,
+  "initial_mac": 10368,
+  "action_macs": [
+    3504,
+    3504,
+    3600,
+    5328
+  ],
+  "old_query_mac": 2080,
+  "specialized_query_macs": [
+    584,
+    1064
+  ],
+  "splits": {
+    "iid": [
+      512,
+      940101,
+      false
+    ],
+    "ood": [
+      512,
+      940202,
+      true
+    ]
+  },
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "cuda_available": true,
+  "bindings": {
+    "base_source": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+    "residual_source": "ad5069bf236ee16b103a0def0dea2654886e0de7d7d24cfa521fc1cc6d67603e",
+    "base_result": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138",
+    "residual_result": "fe8c5da8b87159b3039b8548dbce55947c6d9113be51036b8c8b15571cd9d850",
+    "base_manifest": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+    "residual_manifest": "9dcc3b00f5b2f62b870779073c4a7a389060e6f57ede680d6d4ed795fc8a8b0a"
+  },
+  "outcome": "completed_all_paired_evaluations",
+  "elapsed_seconds": 5.626801085000011
+}

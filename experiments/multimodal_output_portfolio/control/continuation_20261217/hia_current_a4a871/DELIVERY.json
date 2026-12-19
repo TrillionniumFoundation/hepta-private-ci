@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.research.hia-current-main-review.delivery.v1",
+  "status": "STATIC_SOURCE_REVIEW_AND_ACTUAL_API_LOG_RECEPTION",
+  "target_repository": "TrillionniumFoundation/Hepta",
+  "fixed_commit": "a4a87186313f4fbc180702b8977ea5827d979536",
+  "source_files_fully_read": 14,
+  "source_full_read_bytes": 255182,
+  "source_full_read_lines": 4812,
+  "baseline_a2f95_full_pin": null,
+  "baseline_comparison_verified": false,
+  "output_root": "experiments/multimodal_output_portfolio/control/continuation_20261217/hia_current_main_a4a871_review",
+  "local_directory": "/dev/shm/hepta-ndu-repo-audit-publication/hia_current_main_a4a871_review",
+  "files": [
+    {
+      "path": "HIA_CURRENT_CAPABILITY_REVIEW_ZH.md",
+      "git_blob": "1e31f2e0d95f73cf4302e4dffb0694776fa7c339",
+      "sha256": "b34655b260a5d5b7e2eeb10ebf3b108727450aedae6ccd1ea3b42a7cc77d4298",
+      "bytes": 10731,
+      "readback_exact": true
+    },
+    {
+      "path": "FULL_READ_LEDGER.json",
+      "git_blob": "2a3ea64c7df8506d5be5d20a04db32af4999232b",
+      "sha256": "705f743dce3c5b9df5c8669b628460996917e9df69e3857e3cd78a5fb0badd12",
+      "bytes": 6282,
+      "readback_exact": true
+    },
+    {
+      "path": "NORMAL_GIT_OBSERVATIONS.json",
+      "git_blob": "c779614ad68afc8d127899d43efebf1dedd25972",
+      "sha256": "9ca68774981d0b25b051045d5ad0795cf341cc84849e76e94cb611127eeba6cc",
+      "bytes": 50469,
+      "readback_exact": true
+    },
+    {
+      "path": "FORMAL_PREREQUISITE_EXACT_DELTA.json",
+      "git_blob": "8fe787e8221b3dbd4dac391043bbe7a0bbda2b91",
+      "sha256": "018818d9aa08d0bbb95acdf2fae87190f48f752a8b23c90e8e4848f389243c9e",
+      "bytes": 1317,
+      "readback_exact": true
+    },
+    {
+      "path": "hia-formal.candidate.yml",
+      "git_blob": "00faf4a057ee895949a7517a27c8d70bec8aa306",
+      "sha256": "2921143ce510b8daadfe1ceeb7f7eaaa0edfdb045b11c065666ce3ff31708ed2",
+      "bytes": 11587,
+      "readback_exact": true
+    },
+    {
+      "path": "job_155362134105.native.original.log",
+      "git_blob": "d0ae4a627a7234b7167caea088db1d22c2cd8dd9",
+      "sha256": "c2092a630b0fab9ea5d58880b8e45aff38faebed52ce32ee678e97c0a62ca346",
+      "bytes": 598842,
+      "readback_exact": true,
+      "scope": "complete decoded GitHub job log returned by normal API; no artifact ZIP inspection"
+    },
+    {
+      "path": "job_155362133012.formal.original.log",
+      "git_blob": "266f4aaf856c890e4cbafaa4837a7d0ebdac88b5",
+      "sha256": "3cc484431d885f7b85e338d8cc45b7c631fd5308ada47fce27701edc26b47376",
+      "bytes": 105837,
+      "readback_exact": true,
+      "scope": "complete decoded GitHub job log returned by normal API; no artifact ZIP inspection"
+    },
+    {
+      "path": "FORMAL_PREREQUISITE.patch",
+      "git_blob": "5f096aa71cc7433cd32220609f5fd8e7e5a565b5",
+      "sha256": "be4a139990fc536b0e2888e967fecd2ecf287fc0ff582a086b0d16c99cb33180",
+      "bytes": 949,
+      "readback_exact": true
+    }
+  ],
+  "ci": {
+    "core_run": 50360826305,
+    "core_native_job": 155362134105,
+    "core_native_outcome": "failure_two_worker_60_second_timeouts",
+    "core_source_job": 155362134778,
+    "core_source_outcome": "success",
+    "formal_run": 50360826038,
+    "formal_job": 155362133012,
+    "formal_outcome": "failure_missing_jsonschema_before_first_import",
+    "selected_proof_run": 50360826041,
+    "selected_proof_job": 155362132741,
+    "selected_proof_outcome": "success_with_own_scope"
+  },
+  "patch": {
+    "target_repository": "TrillionniumFoundation/Hepta",
+    "path": ".github/workflows/hia-formal.yml",
+    "before": "40837cb3fd8837285e4ea28b41ffd6511166e4a0",
+    "after": "00faf4a057ee895949a7517a27c8d70bec8aa306",
+    "applied": false,
+    "tested": false,
+    "scope": "move existing pinned jsonschema before its first actual import; no changed test or budget"
+  },
+  "candidate_execution": false,
+  "AST_or_import": false,
+  "H_calls": false,
+  "ref_mutations": false,
+  "artifact_zip_crc_validation": false
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.independent_static_review.v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "subject": "Saved F64 return words: exact rational scalar reference and conditional statistical scope",
+  "final_sources": {
+    "executed_scalar_reference_py": "d797abc1679362e844f1251bda79dde2a30891e3",
+    "proof": "de12bcea8505c1eebb1e1ef75feb9f5110306dde"
+  },
+  "lineage": {
+    "previous_source_fully_read": "c6ccc046696c59038a3f8696ca787949c41af192",
+    "previous_proof_fully_read": "2df92b78cc944dea8b00aeab383ef5f817b8b434",
+    "final_source_fully_read": true,
+    "intermediate_proof_fully_read": "ebd7d0e919ccd5298d76a1031cbb4952d1b6483f",
+    "final_proof_exactly_appends_eta_transfer_section": true,
+    "final_eta_transfer_section_fully_read": true
+  },
+  "scope": [
+    "Exact Fraction Taylor exponential endpoints, logarithm series remainder, integer-isqrt outward endpoints, positive products and paired-mean interval direction",
+    "Fixed 16 by 64 layout, 1024 stochastic pairs and 16 prompt-indexed static values; candidate and baseline use the same admitted reward bounds",
+    "Original lower bound word is -0x1.eb851eb851eb8p-3, not the adjacent eb9 word or the real rational -6/25",
+    "Input values and serialized hexadecimal input words derive from one tuple snapshot; per-pair arithmetic is retained while redundant per-pair serialization is removed",
+    "Abort-on-any-failure proof controls the unconditional false-accept event under a predeclared bounded total payoff map and independent worlds, not error conditional on all-success",
+    "Fixed-policy fixed-return-law transfer from exact eta=7/10 to eta_f64 has paired gain error at most 1/(10*2**52), because both arm shifts lie in the same one-sided interval"
+  ],
+  "mathematical_checks": {
+    "exponential_remainder": "3*abs(x)**33/33! for abs(x)<=1; positivity uses exp(x)>1/3 and 6/33!<1/3",
+    "log40": "5*log(2)+log(5/4); t=1/3 and 1/9; 32 terms with tail 2*t**65/(65*(1-t*t))",
+    "square_root": "isqrt(floor(q*2**160)) encloses the root on the 2**-80 grid; exact-square collapse is checked using integers",
+    "radius": "2*V*sqrt(log(40)/(2*1024)), taking the upper endpoint for the conditional lower bound",
+    "abort_event": "A={all required success artifacts and certified lower>0} is a subset of the complete latent-cohort rejection event; no conditional-on-success guarantee is claimed",
+    "eta_transfer": "-partial_eta u_eta(r)=integral_0^r t*exp(-eta*t)dt lies in [0,1/2] on [-1/4,1], eta in (0,1); each arm shifts in [0,beta], so the paired shift is in [-beta,beta]"
+  },
+  "findings": {
+    "blocking_static_findings": [],
+    "no_remaining_mathematical_or_source_static_blocker_within_scope": true,
+    "accepted_always_false": true,
+    "observed_actual_teacher_bounds_or_returns": false,
+    "original_torch_scalar_words_reconstructed": false,
+    "iid_or_totalization_contract_proved": false,
+    "ideal_continuous_sampler_error_proved": false,
+    "output_size_must_have_separate_admission": true
+  },
+  "activity": {
+    "source_text_read": true,
+    "javascript_exact_append_comparison": true,
+    "python_ast": false,
+    "module_import": false,
+    "scalar_module_execution": false,
+    "original_artifact_read": false,
+    "actor_or_sampler_replay": false,
+    "rng": false,
+    "new_cohort": false,
+    "h_or_ssh": false
+  },
+  "limitations": [
+    "This is an independent static review, not an actual evaluation or acceptance of the teacher result.",
+    "Future execution must verify raw-file identities, the actual task_contract bound words, complete cohort order, candidate freezing, and any required probability and failure-totalization assumptions.",
+    "Fixed PRNG seeds and hashes do not prove independent sampling.",
+    "The eta appendix is not implemented as a change to the frozen module and does not transfer to Torch rounded utility words or directly convert a J-gain magnitude into a CE-gain magnitude.",
+    "Hexadecimal rational serialization avoids the decimal integer conversion limit; it does not establish a storage or runtime bound for arbitrary admitted inputs."
+  ]
+}

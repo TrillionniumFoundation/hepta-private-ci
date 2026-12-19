@@ -1,0 +1,197 @@
+{
+  "schema": "hepta.priority-recovery.original-log-display.v1",
+  "original_run_id": 50141019854,
+  "recovery_run_id": 50151721572,
+  "records": [
+    {
+      "path": "execution_identity.json",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 398,
+        "sha256": "5b752b6bb48d9e7f5522d7ad618d3ac5ae0a09d7ea55fb08332e98a722cc85f1",
+        "git_blob": "52d80ca1db108ecc6bb980b13e8e29ea74808dce"
+      },
+      "text": "{\n  \"commit\": \"e226be5debb3fce0dff3cfe1c3c8c70bae51695f\",\n  \"run_id\": \"50141019854\",\n  \"attempt\": \"1\",\n  \"manifest\": {\n    \"bytes\": 16628,\n    \"sha256\": \"156badabcfbea80e6106d43814c8a86bcc2c63803fd9f8968b4d5ecdd5c4ab5d\",\n    \"git_blob\": \"83012e9931be1957551425aa2f5e04e299a115ad\"\n  },\n  \"source_code_commit\": \"dd7bd13a68f8ad74f08c7cf4afdcd752c699f35d\",\n  \"old_T1_T8_or_science_reexecuted\": false\n}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "integration_launcher_receipt.json",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 2815,
+        "sha256": "fb4b0a6eedb80ffff9c79e4d4fba12c8858abfe483055e435efb3f6fd725da43",
+        "git_blob": "4c11477c48b8502161b7f538a4fb2099004db639"
+      },
+      "text": "{\n  \"phase\": \"integration\",\n  \"passed\": false,\n  \"commands\": [\n    {\n      \"argv\": [\n        \"/opt/hostedtoolcache/Python/3.12.16/x64/bin/python\",\n        \"-I\",\n        \"-B\",\n        \"/home/runner/work/_temp/ndu-priority-interfaces/source/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/run_priority_integration_bounded.py\",\n        \"--source-root\",\n        \"/home/runner/work/_temp/ndu-priority-interfaces/source/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport\",\n        \"--out\",\n        \"/home/runner/work/_temp/ndu-priority-interfaces/integration_gate\"\n      ],\n      \"started_monotonic\": 324.812797612,\n      \"log_cap_per_stream\": 262144,\n      \"timeout\": false,\n      \"log_overflow\": [],\n      \"unexpected_group_after_leader\": false,\n      \"complete\": false,\n      \"automatic_retries\": 0,\n      \"cleanup_budget_seconds\": 2,\n      \"pid\": 2421,\n      \"exit_code\": 1,\n      \"group_absent\": true,\n      \"cleanup_elapsed_seconds\": 0.0,\n      \"cleanup_deadline_exceeded\": false,\n      \"logs\": {\n        \"stdout\": {\n          \"bytes\": 117,\n          \"sha256\": \"823b132a8311684975187143cfea47b5eb0c62778e5cf2ec0d188af24e234203\"\n        },\n        \"stderr\": {\n          \"bytes\": 0,\n          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n        }\n      },\n      \"elapsed_seconds\": 0.3752201749999813,\n      \"finished_monotonic\": 325.188018635\n    }\n  ],\n  \"wall_budget_seconds\": 30.0,\n  \"python\": \"3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]\",\n  \"scientific_executions\": 0,\n  \"automatic_retries\": 0,\n  \"affinity\": [\n    0\n  ],\n  \"error\": \"RuntimeError('integration_launcher failed; original logs retained')\",\n  \"traceback\": \"Traceback (most recent call last):\\n  File \\\"/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_interfaces_ci.py\\\", line 150, in command_phase\\n    run(phase+\\\"_launcher\\\", [executable, \\\"-I\\\", \\\"-B\\\", str(snapshot/PREFIX/runner),\\n  File \\\"/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_interfaces_ci.py\\\", line 114, in run\\n    need(result[\\\"complete\\\"], label+\\\" failed; original logs retained\\\")\\n  File \\\"/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_interfaces_ci.py\\\", line 21, in need\\n    raise RuntimeError(message)\\nRuntimeError: integration_launcher failed; original logs retained\\n\",\n  \"elapsed_wall_seconds\": 0.38511735000003\n}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "integration_launcher.stdout",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 117,
+        "sha256": "823b132a8311684975187143cfea47b5eb0c62778e5cf2ec0d188af24e234203",
+        "git_blob": "44ab353b33b8211f76f5b225a2dfd75ef4a3aa88"
+      },
+      "text": "{\"passed\": false, \"actual_cohort\": null, \"wall_seconds\": 0.3169963290000055, \"model_calls\": 0, \"scientific_runs\": 0}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "integration_launcher.stderr",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "text": "",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "integration_gate/receipt.json",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 5024,
+        "sha256": "f2216e4ae1ef441dbf04f0771a11d95910cefe473fdbcbd05364b97c15c7d4e4",
+        "git_blob": "8bb2375d91e2a7a3ab99e12cdd9a34f2e1c4c59a"
+      },
+      "text": "{\n  \"schema\": \"hepta.priority-integration-bounded-gate.v1\",\n  \"passed\": false,\n  \"source_before\": {\n    \"priority_common.py\": {\n      \"bytes\": 10494,\n      \"sha256\": \"5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e\"\n    },\n    \"priority_writer.py\": {\n      \"bytes\": 13175,\n      \"sha256\": \"d0486a1e847da35e97f0100418b4df15e06ccd8d45a2d6b7c873432c1d08d46a\"\n    },\n    \"provider_export_mirror.py\": {\n      \"bytes\": 9889,\n      \"sha256\": \"222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185\"\n    },\n    \"priority_phase.py\": {\n      \"bytes\": 5614,\n      \"sha256\": \"20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71\"\n    },\n    \"cloud_priority_wrapper_template.py\": {\n      \"bytes\": 11672,\n      \"sha256\": \"dfeb21502554de2239d016250cd079e6c14a54e42e003588877e3d16bcdcbf03\"\n    },\n    \"verify_priority_integration.py\": {\n      \"bytes\": 17600,\n      \"sha256\": \"c38373649a844dc661504fa692b81c63db67aa06cbaf6b96b91bcd2c41c62dc6\"\n    }\n  },\n  \"runner\": {\n    \"bytes\": 13049,\n    \"sha256\": \"83f2df0b42c3f644ce6a3c0cb4c627245e630947784a49a6c287d4f56c2f5ede\"\n  },\n  \"argv\": [\n    \"/opt/hostedtoolcache/Python/3.12.16/x64/bin/python\",\n    \"-I\",\n    \"-B\",\n    \"/home/runner/work/_temp/ndu-priority-interfaces/integration_gate/runner_snapshot.py\",\n    \"_child\",\n    \"0\",\n    \"/home/runner/work/_temp/ndu-priority-interfaces/integration_gate/source_snapshot\",\n    \"/home/runner/work/_temp/ndu-priority-interfaces/integration_gate\"\n  ],\n  \"limits\": {\n    \"child_cpu_affinity\": [\n      0\n    ],\n    \"address_space_bytes\": 268435456,\n    \"cpu_seconds\": [\n      5,\n      6\n    ],\n    \"whole_gate_wall_seconds\": 10,\n    \"child_wall_is_remaining_phase_budget\": true,\n    \"cleanup_only_seconds\": 2\n  },\n  \"model_calls\": 0,\n  \"scientific_runs\": 0,\n  \"short_stdlib_children_expected\": 3,\n  \"training_updates\": 0,\n  \"automatic_retries\": 0,\n  \"runner_snapshot_before\": {\n    \"bytes\": 13049,\n    \"sha256\": \"83f2df0b42c3f644ce6a3c0cb4c627245e630947784a49a6c287d4f56c2f5ede\"\n  },\n  \"exit_code\": 1,\n  \"group_absent\": true,\n  \"unexpected_group_after_leader\": false,\n  \"error\": {\n    \"type\": \"FileNotFoundError\",\n    \"message\": \"[Errno 2] No such file or directory: '/home/runner/work/_temp/ndu-priority-interfaces/integration_gate/verification.json'\"\n  },\n  \"cleanup_elapsed_seconds\": 0,\n  \"cleanup_deadline_exceeded\": false,\n  \"source_after\": {\n    \"priority_common.py\": {\n      \"bytes\": 10494,\n      \"sha256\": \"5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e\"\n    },\n    \"priority_writer.py\": {\n      \"bytes\": 13175,\n      \"sha256\": \"d0486a1e847da35e97f0100418b4df15e06ccd8d45a2d6b7c873432c1d08d46a\"\n    },\n    \"provider_export_mirror.py\": {\n      \"bytes\": 9889,\n      \"sha256\": \"222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185\"\n    },\n    \"priority_phase.py\": {\n      \"bytes\": 5614,\n      \"sha256\": \"20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71\"\n    },\n    \"cloud_priority_wrapper_template.py\": {\n      \"bytes\": 11672,\n      \"sha256\": \"dfeb21502554de2239d016250cd079e6c14a54e42e003588877e3d16bcdcbf03\"\n    },\n    \"verify_priority_integration.py\": {\n      \"bytes\": 17600,\n      \"sha256\": \"c38373649a844dc661504fa692b81c63db67aa06cbaf6b96b91bcd2c41c62dc6\"\n    }\n  },\n  \"staged_after\": {\n    \"priority_common.py\": {\n      \"bytes\": 10494,\n      \"sha256\": \"5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e\"\n    },\n    \"priority_writer.py\": {\n      \"bytes\": 13175,\n      \"sha256\": \"d0486a1e847da35e97f0100418b4df15e06ccd8d45a2d6b7c873432c1d08d46a\"\n    },\n    \"provider_export_mirror.py\": {\n      \"bytes\": 9889,\n      \"sha256\": \"222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185\"\n    },\n    \"priority_phase.py\": {\n      \"bytes\": 5614,\n      \"sha256\": \"20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71\"\n    },\n    \"cloud_priority_wrapper_template.py\": {\n      \"bytes\": 11672,\n      \"sha256\": \"dfeb21502554de2239d016250cd079e6c14a54e42e003588877e3d16bcdcbf03\"\n    },\n    \"verify_priority_integration.py\": {\n      \"bytes\": 17600,\n      \"sha256\": \"c38373649a844dc661504fa692b81c63db67aa06cbaf6b96b91bcd2c41c62dc6\"\n    }\n  },\n  \"runner_snapshot_after\": {\n    \"bytes\": 13049,\n    \"sha256\": \"83f2df0b42c3f644ce6a3c0cb4c627245e630947784a49a6c287d4f56c2f5ede\"\n  },\n  \"artifacts\": {\n    \"stdout.txt\": {\n      \"bytes\": 0,\n      \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n    },\n    \"stderr.txt\": {\n      \"bytes\": 803,\n      \"sha256\": \"25436a63510be7acf8c2abce17addcdcb115738a1ca60af6895b180f9daf0c09\"\n    },\n    \"child_limits.json\": {\n      \"bytes\": 175,\n      \"sha256\": \"5740655191eebfb4235d651cf4dc777abd03dc40cda6e4ca84445d45e638d5af\"\n    }\n  },\n  \"elapsed_wall_seconds\": 0.31681919100003597,\n  \"wall_exceeded_at_final_observation\": false,\n  \"timed_out\": false,\n  \"cpu_user_seconds\": 0.239873,\n  \"cpu_system_seconds\": 0.034408,\n  \"max_child_rss_kib\": 29780,\n  \"elapsed_observation_scope\": \"before initial receipt write; success also requires post-write wall check and process exit zero\"\n}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "integration_gate/stdout.txt",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "text": "",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "integration_gate/stderr.txt",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 803,
+        "sha256": "25436a63510be7acf8c2abce17addcdcb115738a1ca60af6895b180f9daf0c09",
+        "git_blob": "c7fe9bfd6b3429f791846fcb7c6e2d85d28e234f"
+      },
+      "text": "Traceback (most recent call last):\n  File \"/home/runner/work/_temp/ndu-priority-interfaces/integration_gate/source_snapshot/verify_priority_integration.py\", line 367, in <module>\n    main()\n  File \"/home/runner/work/_temp/ndu-priority-interfaces/integration_gate/source_snapshot/verify_priority_integration.py\", line 349, in main\n    real_phase_checks(phase, root)\n  File \"/home/runner/work/_temp/ndu-priority-interfaces/integration_gate/source_snapshot/verify_priority_integration.py\", line 253, in real_phase_checks\n    folder.mkdir()\n  File \"/opt/hostedtoolcache/Python/3.12.16/x64/lib/python3.12/pathlib.py\", line 1311, in mkdir\n    os.mkdir(self, mode)\nFileExistsError: [Errno 17] File exists: '/home/runner/work/_temp/ndu-priority-interfaces/integration_gate/integration-fixture-bhbln9wr/success'\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "integration_gate/verification.json",
+      "available": false,
+      "original_bytes_unchanged": true
+    },
+    {
+      "path": "scope_launcher_receipt.json",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 1977,
+        "sha256": "b91bea80af0f8a94952ef9b1ae2f9e7c8e4e268ec7c1c6958babef63af9eebff",
+        "git_blob": "310ec96582371cb1bb788ae5be4f395f34d1ac17"
+      },
+      "text": "{\n  \"phase\": \"scope\",\n  \"passed\": true,\n  \"commands\": [\n    {\n      \"argv\": [\n        \"/home/runner/work/_temp/ndu-priority-numpy-venv/bin/python\",\n        \"-I\",\n        \"-B\",\n        \"/home/runner/work/_temp/ndu-priority-interfaces/source/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/run_priority_science_interface_bounded.py\",\n        \"--source-root\",\n        \"/home/runner/work/_temp/ndu-priority-interfaces/source/experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport\",\n        \"--out\",\n        \"/home/runner/work/_temp/ndu-priority-interfaces/scope_gate\"\n      ],\n      \"started_monotonic\": 329.709803949,\n      \"log_cap_per_stream\": 262144,\n      \"timeout\": false,\n      \"log_overflow\": [],\n      \"unexpected_group_after_leader\": false,\n      \"complete\": true,\n      \"automatic_retries\": 0,\n      \"cleanup_budget_seconds\": 2,\n      \"pid\": 2472,\n      \"exit_code\": 0,\n      \"group_absent\": true,\n      \"cleanup_elapsed_seconds\": 0.0,\n      \"cleanup_deadline_exceeded\": false,\n      \"logs\": {\n        \"stdout\": {\n          \"bytes\": 250,\n          \"sha256\": \"6afab03f9d3be5bbb16bcc56c698674fb8d0c396bded2181e1d471978f6a4131\"\n        },\n        \"stderr\": {\n          \"bytes\": 0,\n          \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n        }\n      },\n      \"elapsed_seconds\": 0.6175546559999816,\n      \"finished_monotonic\": 330.327359232\n    }\n  ],\n  \"wall_budget_seconds\": 30.0,\n  \"python\": \"3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]\",\n  \"scientific_executions\": 0,\n  \"automatic_retries\": 0,\n  \"affinity\": [\n    0\n  ],\n  \"original_gate_receipt\": {\n    \"bytes\": 14078,\n    \"sha256\": \"4806055f2faeee1e4548e4e3ed33d8127988559923c12b4e03d3f9023c15510c\",\n    \"git_blob\": \"749ea77fbc67c80a810749ddfa09d5ad0efadb1d\"\n  },\n  \"original_gate_budget_changed\": false,\n  \"elapsed_wall_seconds\": 0.6346330350000358\n}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "scope_launcher.stdout",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 250,
+        "sha256": "6afab03f9d3be5bbb16bcc56c698674fb8d0c396bded2181e1d471978f6a4131",
+        "git_blob": "00f3e01e2c65baf602182af45ce6af4a7192e2cf"
+      },
+      "text": "{\"passed\": true, \"actual_cohort\": {\"cases\": 20, \"positive\": 5, \"negative\": 15, \"numpy_version\": \"2.4.6\", \"numerical_science_acceptance\": false, \"original_scientific_source_execution\": false}, \"wall_seconds\": 0.5619608959999596, \"scientific_runs\": 0}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "scope_launcher.stderr",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "text": "",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "scope_gate/receipt.json",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 14078,
+        "sha256": "4806055f2faeee1e4548e4e3ed33d8127988559923c12b4e03d3f9023c15510c",
+        "git_blob": "749ea77fbc67c80a810749ddfa09d5ad0efadb1d"
+      },
+      "text": "{\n  \"schema\": \"hepta.priority-science-interface-bounded.v1\",\n  \"passed\": true,\n  \"limits\": {\n    \"one_cpu\": true,\n    \"nice\": 15,\n    \"address_space_bytes\": 1073741824,\n    \"cpu_seconds\": [\n      8,\n      9\n    ],\n    \"whole_gate_wall_seconds\": 15.0,\n    \"cleanup_only_seconds\": 2.0,\n    \"retained_output_cap_bytes\": 16777216,\n    \"threads\": {\n      \"OMP_NUM_THREADS\": \"1\",\n      \"OPENBLAS_NUM_THREADS\": \"1\",\n      \"MKL_NUM_THREADS\": \"1\",\n      \"NUMEXPR_NUM_THREADS\": \"1\",\n      \"NUMEXPR_MAX_THREADS\": \"1\",\n      \"VECLIB_MAXIMUM_THREADS\": \"1\",\n      \"BLIS_NUM_THREADS\": \"1\"\n    }\n  },\n  \"scientific_runs\": 0,\n  \"model_calls\": 0,\n  \"provider_calls\": 0,\n  \"automatic_retries\": 0,\n  \"source_before\": {\n    \"audit_priority_step_projection.py\": {\n      \"bytes\": 39541,\n      \"sha256\": \"c73df1c2adce01e8d894fe2417c1d1f3e6bd6b82c2aaf9ce88e2b4a5f9c6805d\",\n      \"git_blob\": \"9dfee57483d4b97207d4634ebeb39d74004baf80\"\n    },\n    \"priority_science_evidence.py\": {\n      \"bytes\": 16153,\n      \"sha256\": \"f25e391d67efa627309bdac2535d6493c0eb7a7fc69b82cb6e1781349609c8ac\",\n      \"git_blob\": \"09091b537cf3d7fedcfc9c52787d1404d86789f1\"\n    },\n    \"priority_common.py\": {\n      \"bytes\": 10494,\n      \"sha256\": \"5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e\",\n      \"git_blob\": \"231891c56ecda616bd7601baa145a8c5b1f9e869\"\n    },\n    \"science_metrics.py\": {\n      \"bytes\": 12499,\n      \"sha256\": \"306f8ce973ecc7013d1477b841acbdb7d9d87727f8daade64fee35129607d995\",\n      \"git_blob\": \"0f2b664d79a049f735883f9dcf130db9068b8dd4\"\n    },\n    \"verify_priority_science_interface.py\": {\n      \"bytes\": 21381,\n      \"sha256\": \"97af0e751e3c35536e16cd3fb796b12d7cd881393a7a376beffca460006abef0\",\n      \"git_blob\": \"6bf854bb4f4f7da62b809bc9b5747561b051099b\"\n    },\n    \"references/frozen_inventory.json\": {\n      \"bytes\": 26093,\n      \"sha256\": \"fa3a594f21f21681ca3c93823dafb5a8bb37e1842801619951912f362296ff9c\",\n      \"git_blob\": \"daaae20f9e1340eec60b664b7e5addedf7de6a50\"\n    },\n    \"references/original_base_manifest.json\": {\n      \"bytes\": 2155,\n      \"sha256\": \"520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d\",\n      \"git_blob\": \"fdeee5dca08ed32289772b54c0746501ae096de3\"\n    },\n    \"references/contract_derivation.json\": {\n      \"bytes\": 2518,\n      \"sha256\": \"856492a0197fea1eb97cbcd550e1e9271d9cdcb4751721c7ba8b636644155a1d\",\n      \"git_blob\": \"cc428dd7532f44b7751cdf5ea1e3644eb1a791d8\"\n    },\n    \"references/sources/source_manifest.json\": {\n      \"bytes\": 3561,\n      \"sha256\": \"12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7\",\n      \"git_blob\": \"748f3f661c36263132bfc49b665820759b04ae54\"\n    },\n    \"references/sources/PROTOCOL.md\": {\n      \"bytes\": 15037,\n      \"sha256\": \"32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d\",\n      \"git_blob\": \"a5a71fe604d19680fdabeb1573f50e167a059ec0\"\n    },\n    \"references/sources/run_generator_step_projection.py\": {\n      \"bytes\": 27393,\n      \"sha256\": \"527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e\",\n      \"git_blob\": \"9002f5e822f51b359392649a680084c98b699365\"\n    },\n    \"references/sources/run_neural_portfolio.py\": {\n      \"bytes\": 19981,\n      \"sha256\": \"9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804\",\n      \"git_blob\": \"c40eaff83cd2b9a83f28fa1ddec386145819872c\"\n    },\n    \"references/sources/projection_contract.py\": {\n      \"bytes\": 4718,\n      \"sha256\": \"cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2\",\n      \"git_blob\": \"8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1\n[TRUNCATED]\n81393a7a376beffca460006abef0\",\n      \"git_blob\": \"6bf854bb4f4f7da62b809bc9b5747561b051099b\"\n    },\n    \"references/frozen_inventory.json\": {\n      \"bytes\": 26093,\n      \"sha256\": \"fa3a594f21f21681ca3c93823dafb5a8bb37e1842801619951912f362296ff9c\",\n      \"git_blob\": \"daaae20f9e1340eec60b664b7e5addedf7de6a50\"\n    },\n    \"references/original_base_manifest.json\": {\n      \"bytes\": 2155,\n      \"sha256\": \"520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d\",\n      \"git_blob\": \"fdeee5dca08ed32289772b54c0746501ae096de3\"\n    },\n    \"references/contract_derivation.json\": {\n      \"bytes\": 2518,\n      \"sha256\": \"856492a0197fea1eb97cbcd550e1e9271d9cdcb4751721c7ba8b636644155a1d\",\n      \"git_blob\": \"cc428dd7532f44b7751cdf5ea1e3644eb1a791d8\"\n    },\n    \"references/sources/source_manifest.json\": {\n      \"bytes\": 3561,\n      \"sha256\": \"12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7\",\n      \"git_blob\": \"748f3f661c36263132bfc49b665820759b04ae54\"\n    },\n    \"references/sources/PROTOCOL.md\": {\n      \"bytes\": 15037,\n      \"sha256\": \"32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d\",\n      \"git_blob\": \"a5a71fe604d19680fdabeb1573f50e167a059ec0\"\n    },\n    \"references/sources/run_generator_step_projection.py\": {\n      \"bytes\": 27393,\n      \"sha256\": \"527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e\",\n      \"git_blob\": \"9002f5e822f51b359392649a680084c98b699365\"\n    },\n    \"references/sources/run_neural_portfolio.py\": {\n      \"bytes\": 19981,\n      \"sha256\": \"9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804\",\n      \"git_blob\": \"c40eaff83cd2b9a83f28fa1ddec386145819872c\"\n    },\n    \"references/sources/projection_contract.py\": {\n      \"bytes\": 4718,\n      \"sha256\": \"cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2\",\n      \"git_blob\": \"8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1\"\n    },\n    \"references/sources/legacy_generator_repair.py\": {\n      \"bytes\": 47643,\n      \"sha256\": \"1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563\",\n      \"git_blob\": \"aed1e8c4103917bb2fa70508e1c74ba8096cd305\"\n    },\n    \"references/sources/step_projection.py\": {\n      \"bytes\": 9698,\n      \"sha256\": \"65ca4743a3ec350d7e81b32fee4287a89d0a4a7d8471d7afbf40124c3bc360c1\",\n      \"git_blob\": \"70023b431c4d5c8ccddbb625d43ee47c0a805041\"\n    },\n    \"references/sources/train_projection.py\": {\n      \"bytes\": 10949,\n      \"sha256\": \"0978083012220e1b8ce49a604f721153befa6e1e9d27a9e5f287082c68a2626b\",\n      \"git_blob\": \"9ace4ae38b3af878c8a728b0f091cae82ac38d41\"\n    },\n    \"references/sources/preflight_projection.py\": {\n      \"bytes\": 7796,\n      \"sha256\": \"a35571c22bb05be0fc46b079dff6bc5905e8415216ba569b54a1f1bc8a6e42b9\",\n      \"git_blob\": \"6a6c86da37b3489988a3a447ce2fca14527254ea\"\n    }\n  },\n  \"runner_after\": {\n    \"bytes\": 16544,\n    \"sha256\": \"34246b6a4b2959ad0a5f0d8f4f68d227d0e0e6ba309663b3094560325b86974e\",\n    \"git_blob\": \"0ab2855213bb6aab69ac68291968d9773a071420\"\n  },\n  \"artifact_inventory\": {\n    \"bytes\": 522977,\n    \"sha256\": \"51bc3cf6e6641366a93dc85b17c066268d63e6355f8c3204064a05569086d655\",\n    \"git_blob\": \"013fd0bb844815a55b95d936ded055cb5523ba7b\"\n  },\n  \"artifact_files\": 2359,\n  \"artifact_bytes_before_receipt\": 5320431,\n  \"cpu_user_seconds\": 0.32084999999999997,\n  \"cpu_system_seconds\": 0.085225,\n  \"max_child_rss_kib\": 43360,\n  \"elapsed_wall_seconds\": 0.5616905119999842,\n  \"timed_out\": false,\n  \"elapsed_observation_scope\": \"before receipt publication; success also requires post-write wall check and exit zero\"\n}\n",
+      "truncated": true,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "scope_gate/stdout.txt",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 50,
+        "sha256": "a46a7cd0c081f05103a13aec3565c085843e55dba1ea6fe35a556d778d9dda0c",
+        "git_blob": "3cc2cbf5e6727fbe7b28f4169f6ecf0bf59a6ed8"
+      },
+      "text": "{\"complete\": true, \"cases\": 20, \"science\": false}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "scope_gate/stderr.txt",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "text": "",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "path": "scope_gate/fixtures/verification.json",
+      "available": true,
+      "original_bytes_unchanged": true,
+      "identity": {
+        "bytes": 9643,
+        "sha256": "e8b61ce4d1d89a2c7b0e91da91d92f481d8c29b0bbf803527500b3c447e4cf75",
+        "git_blob": "1901f53b2e207ba4e6c7dc42c4970e062483d0a6"
+      },
+      "text": "{\"cases\":[{\"expected_outcome\":\"success\",\"expected_rejection\":null,\"name\":\"core_four_aliases_no_arrays\",\"passed\":true},{\"expected_outcome\":\"success\",\"expected_rejection\":null,\"name\":\"primary95\",\"passed\":true},{\"expected_outcome\":\"success\",\"expected_rejection\":null,\"name\":\"finite131\",\"passed\":true},{\"expected_outcome\":\"success\",\"expected_rejection\":null,\"name\":\"full167_bytes_only\",\"passed\":true},{\"expected_outcome\":\"success\",\"expected_rejection\":null,\"name\":\"primary_does_not_hash_optional_weights\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"requested tier files absent\",\"type\":\"ValueError\"},\"name\":\"missing_primary_member\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"requested original-manifest-bound tier is incomplete\",\"type\":\"ValueError\"},\"name\":\"no_primary_to_finite_upgrade\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"requested original-manifest-bound tier is incomplete\",\"type\":\"ValueError\"},\"name\":\"no_finite_to_full_upgrade\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"requested original-manifest-bound tier is incomplete\",\"type\":\"ValueError\"},\"name\":\"transport_tier_is_not_scientific_tier\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"original science is incomplete\",\"type\":\"StructuredFailure\"},\"name\":\"incomplete_science_rejected_by_entry\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"external SHA anchor mismatch: priority_report\",\"type\":\"ValueError\"},\"name\":\"wrong_report_anchor\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"external SHA anchor mismatch: manifest\",\"type\":\"ValueError\"},\"name\":\"wrong_manifest_anchor\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"provider identity chain\",\"type\":\"ValueError\"},\"name\":\"provider_job_mismatch\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"direct alias contains a placeholder or nonobject\",\"type\":\"ValueError\"},\"name\":\"core_placeholder_refused\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"audited file changed\",\"type\":\"ValueError\"},\"name\":\"late_science_file_change\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"external anchor changed\",\"type\":\"ValueError\"},\"name\":\"late_report_change\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"result reference differs from original inner manifest\",\"type\":\"ValueError\"},\"name\":\"wrong_optional_metadata_hash\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"new transport cannot reuse original wrapper identity\",\"type\":\"IntegrityError\"},\"name\":\"old_wrapper_refused\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"audit-support source identity: science_metrics.py\",\"type\":\"ValueError\"},\"name\":\"support_source_pin_mismatch\",\"passed\":true},{\"expected_outcome\":\"reject\",\"expected_rejection\":{\"message\":\"duplicate JSON key\",\"type\":\"IntegrityError\"},\"name\":\"duplicate_key_in_actual_execute\",\"passed\":true}],\"cohort\":[\"core_four_aliases_no_arrays\",\"primary95\",\"finite131\",\"full167_bytes_only\",\"primary_does_not_hash_optional_weights\",\"missing_primary_member\",\"no_primary_to_finite_upgrade\",\"no_finite_to_full_upgrade\",\"transport_tier_is_not_scientific_tier\",\"incomplete_science_rejected_by_entry\",\"wrong_report_anchor\",\"wrong_manifest_anchor\",\"provider_job_mismatch\",\"core_placeholder_refused\",\"late_science_file_change\",\"late_report_change\",\"wrong_optional_metadata_hash\",\"old_wrapper_refused\",\"support_source_pin_mismatch\",\"duplicate_key_in_actual_execute\"],\"complete\":true,\"isolated\":1,\"model_calls\":0,\"numpy_version\":\"2.4.6\",\"optimize\":0,\"provider_calls\":0,\"python_version\":\"3.12.16 (main, Oct 26 2026, 02:50:49) [GCC 13.3.0]\",\"real_provider_receipts_used\":false,\"real_science_arrays_examined\":false,\"schema\":\"hepta.priority-science-interface-fixtures.v1\",\"scientific_source_executions\":0,\"scope\":\"Synthetic evidence bytes and metadata interface only; no numerical science acceptance.\",\"source_after\":{\"audit_priority_step_projection.py\":{\"bytes\":39541,\"sha256\":\"c73df1c2adce01e8d894fe2417c1d1f3e6bd6b82c2aaf9ce88e2b4a5f9c6805d\"},\"priority_common.py\":{\"bytes\":10494,\"sha256\":\"5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e\"},\"priority_science_evidence.py\":{\"bytes\":16153,\"sha256\":\"f25e391d67efa627309bdac2535d6493c0eb7a7fc69b82cb6e1781349609c8ac\"},\"references/contract_derivation.json\":{\"bytes\":2518,\"git_blob\":\"cc428dd7532f44b7751cdf5ea1e3644eb1a791d8\",\"sha256\":\"856492a0197fea1eb97cbcd550e1e9271d9cdcb4751721c7ba8b636644155a1d\"},\"references/frozen_inventory.json\":{\"bytes\":26093,\"git_blob\":\"daaae20f9e1340eec60b664b7e5addedf7de6a50\",\"sha256\":\"fa3a594f21f21681ca3c93823dafb5a8bb37e1842801619951912f362296ff9c\"},\"references/original_base_manifest.json\":{\"bytes\":2155,\"git_blob\":\"fdeee5dca08ed32289772b54c0746501ae096de3\",\"sha256\":\"520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d\"},\"references/sources/PROTOCOL.md\":{\"bytes\":15037,\"git_blob\":\"a5a71fe604d19680fdabeb1573f50e167a059ec0\",\"sha256\":\"32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d\"},\"references/sources/legacy_generator_repair.py\":{\"bytes\":47643,\"git_blob\":\"aed1e8c4103917bb2fa70508e1c74ba8096cd305\",\"sha256\":\"1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563\"},\"references/sources/preflight_projection.py\":{\"bytes\":7796,\"git_blob\":\"6a6c86da37b3489988a3a447ce2fca14527254ea\",\"sha256\":\"a35571c22bb05be0fc46b079dff6bc5905e8415216ba569b54a1f1bc8a6e42b9\"},\"references/sources/projection_contract.py\":{\"bytes\":4718,\"git_blob\":\"8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1\",\"sha256\":\"cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2\"},\"references/sources/run_generator_step_projection.py\":{\"bytes\":27393,\"git_blob\":\"9002f5e822f51b359392649a680084c98b699365\",\"sha256\":\"527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e\"},\"references/sources/run_neural_portfolio.py\":{\"bytes\":19981,\"git_blob\":\"c40eaff83cd2b9a83f28fa1ddec386145819872c\",\"sha256\":\"9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804\"},\"references/sources/source_manifest.json\":{\"bytes\":3561,\"git_blob\":\"748f3f661c36263132bfc49b665820759b04ae54\",\"sha256\":\"12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7\"},\"references/sources/step_projection.py\":{\"bytes\":9698,\"git_blob\":\"70023b431c4d5c8ccddbb625d43ee47c0a805041\",\"sha256\":\"65ca4743a3ec350d7e81b32fee4287a89d0a4a7d8471d7afbf40124c3bc360c1\"},\"references/sources/train_projection.py\":{\"bytes\":10949,\"git_blob\":\"9ace4ae38b3af878c8a728b0f091cae82ac38d41\",\"sha256\":\"0978083012220e1b8ce49a604f721153befa6e1e9d27a9e5f287082c68a2626b\"},\"science_metrics.py\":{\"bytes\":12499,\"sha256\":\"306f8ce973ecc7013d1477b841acbdb7d9d87727f8daade64fee35129607d995\"}},\"source_before\":{\"audit_priority_step_projection.py\":{\"bytes\":39541,\"sha256\":\"c73df1c2adce01e8d894fe2417c1d1f3e6bd6b82c2aaf9ce88e2b4a5f9c6805d\"},\"priority_common.py\":{\"bytes\":10494,\"sha256\":\"5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e\"},\"priority_science_evidence.py\":{\"bytes\":16153,\"sha256\":\"f25e391d67efa627309bdac2535d6493c0eb7a7fc69b82cb6e1781349609c8ac\"},\"references/contract_derivation.json\":{\"bytes\":2518,\"git_blob\":\"cc428dd7532f44b7751cdf5ea1e3644eb1a791d8\",\"sha256\":\"856492a0197fea1eb97cbcd550e1e9271d9cdcb4751721c7ba8b636644155a1d\"},\"references/frozen_inventory.json\":{\"bytes\":26093,\"git_blob\":\"daaae20f9e1340eec60b664b7e5addedf7de6a50\",\"sha256\":\"fa3a594f21f21681ca3c93823dafb5a8bb37e1842801619951912f362296ff9c\"},\"references/original_base_manifest.json\":{\"bytes\":2155,\"git_blob\":\"fdeee5dca08ed32289772b54c0746501ae096de3\",\"sha256\":\"520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d\"},\"references/sources/PROTOCOL.md\":{\"bytes\":15037,\"git_blob\":\"a5a71fe604d19680fdabeb1573f50e167a059ec0\",\"sha256\":\"32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d\"},\"references/sources/legacy_generator_repair.py\":{\"bytes\":47643,\"git_blob\":\"aed1e8c4103917bb2fa70508e1c74ba8096cd305\",\"sha256\":\"1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563\"},\"references/sources/preflight_projection.py\":{\"bytes\":7796,\"git_blob\":\"6a6c86da37b3489988a3a447ce2fca14527254ea\",\"sha256\":\"a35571c22bb05be0fc46b079dff6bc5905e8415216ba569b54a1f1bc8a6e42b9\"},\"references/sources/projection_contract.py\":{\"bytes\":4718,\"git_blob\":\"8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1\",\"sha256\":\"cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2\"},\"references/sources/run_generator_step_projection.py\":{\"bytes\":27393,\"git_blob\":\"9002f5e822f51b359392649a680084c98b699365\",\"sha256\":\"527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e\"},\"references/sources/run_neural_portfolio.py\":{\"bytes\":19981,\"git_blob\":\"c40eaff83cd2b9a83f28fa1ddec386145819872c\",\"sha256\":\"9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804\"},\"references/sources/source_manifest.json\":{\"bytes\":3561,\"git_blob\":\"748f3f661c36263132bfc49b665820759b04ae54\",\"sha256\":\"12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7\"},\"references/sources/step_projection.py\":{\"bytes\":9698,\"git_blob\":\"70023b431c4d5c8ccddbb625d43ee47c0a805041\",\"sha256\":\"65ca4743a3ec350d7e81b32fee4287a89d0a4a7d8471d7afbf40124c3bc360c1\"},\"references/sources/train_projection.py\":{\"bytes\":10949,\"git_blob\":\"9ace4ae38b3af878c8a728b0f091cae82ac38d41\",\"sha256\":\"0978083012220e1b8ce49a604f721153befa6e1e9d27a9e5f287082c68a2626b\"},\"science_metrics.py\":{\"bytes\":12499,\"sha256\":\"306f8ce973ecc7013d1477b841acbdb7d9d87727f8daade64fee35129607d995\"}},\"torch_imported\":false}\n",
+      "truncated": false,
+      "text_is_escaped_display": true
+    },
+    {
+      "captured_line": "{\"transport_integrity_complete\": true, \"original_gate_status_is_separate\": true, \"error\": null}"
+    }
+  ]
+}

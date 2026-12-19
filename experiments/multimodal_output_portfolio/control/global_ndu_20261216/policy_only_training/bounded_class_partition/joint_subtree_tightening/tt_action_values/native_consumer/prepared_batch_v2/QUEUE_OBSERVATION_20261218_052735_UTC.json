@@ -1,0 +1,93 @@
+{
+  "schema": "hepta.tt-prepared-native.queue-observation.v1",
+  "observed_batch_time_utc": "2026-12-18 05:27:35 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "run": {
+    "id": 50228551485,
+    "workflow_id": 458816727,
+    "head_sha": "0311ac3c18d59994601a6e3aea71bb448e89c327",
+    "tree": "aaec1160138fe10af71920878e9779e3687cd4a2",
+    "event": "push",
+    "attempt": 1,
+    "status": "queued",
+    "conclusion": null,
+    "created_at": "2026-12-18T04:57:54Z",
+    "updated_at": "2026-12-18T04:57:54Z"
+  },
+  "job": {
+    "id": 154912842019,
+    "name": "tt-prepared-native",
+    "status": "queued",
+    "conclusion": null,
+    "labels": [
+      "ubuntu-24.04"
+    ],
+    "runner_id": 0,
+    "runner_name": "",
+    "runner_group_id": 0,
+    "runner_group_name": "",
+    "steps": [],
+    "created_at": "2026-12-18T04:57:55Z",
+    "reported_started_at": "2026-12-18T04:57:55Z",
+    "completed_at": null
+  },
+  "workflow": {
+    "id": 458816727,
+    "name": "NDU fixed TT prepared-batch native consumer",
+    "path": ".github/workflows/ndu-tt-prepared-q-native.yml",
+    "state": "active"
+  },
+  "pending_deployments": [],
+  "approval_review_history": [],
+  "source_check": {
+    "bytes": 29366,
+    "sha256": "47126a36f605b372b742f58ef2c49176a0ef1fa45519e6009dab85255757716f",
+    "git_blob": "c45bf703e8a2fae7bac7b722569ed867f3e30b09"
+  },
+  "API_response_identity": {
+    "run": {
+      "bytes": 14918,
+      "sha256": "0ea1673b2598d087d3921a868aac9c7a59f562b4824456c70250db2e943cd791",
+      "endpoint": "actions/runs/50228551485"
+    },
+    "jobs": {
+      "bytes": 998,
+      "sha256": "87d6880f5b7e94a0bd41aa215f16aa08260e6be0a7a26b09566a9aa0c481091d",
+      "endpoint": "actions/runs/50228551485/jobs"
+    },
+    "workflow": {
+      "bytes": 644,
+      "sha256": "780ea99edddd19a1ca86bbb5911b2836a6b6ce7fa0fef354ef018983968f5252",
+      "endpoint": "actions/workflows/458816727"
+    },
+    "pending_deployments": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "endpoint": "actions/runs/50228551485/pending_deployments"
+    },
+    "approval_history": {
+      "bytes": 2,
+      "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "endpoint": "actions/runs/50228551485/approvals"
+    }
+  },
+  "check_run_read": {
+    "readable": false,
+    "error": "HTTPError: 400: GitHub Fetch URL is not an allowed public GitHub repository or search endpoint. (Response: None)",
+    "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/check-runs/154912842019"
+  },
+  "interpretation": {
+    "runner_assignment_observed": false,
+    "executed_steps_observed": false,
+    "pending_deployment_approval_observed": false,
+    "approval_review_record_observed": false,
+    "explicit_queue_reason_in_available_run_job_workflow_APIs": null,
+    "resource_or_scientific_failure_inferred": false,
+    "format_or_native_result_available": false,
+    "reported_started_at_does_not_establish_execution": "The job still has queued status, runner_id0 and no steps; its started_at equals its creation timestamp."
+  },
+  "scope": "This is a timestamped read-only observation of the same single original run, not a completion report. The available API records did not expose a queue cause. The connector rejected the separate check-run endpoint as unsupported, so its annotations were not read.",
+  "H_calls": 0,
+  "ref_updates": 0,
+  "reruns": 0
+}

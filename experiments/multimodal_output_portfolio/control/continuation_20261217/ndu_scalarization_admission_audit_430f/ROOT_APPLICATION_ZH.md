@@ -1,0 +1,9 @@
+# ROOT：scalarization 准入修复应用
+
+ROOT在本分支497f712bc1a73819bac4778a173991b1163459ce重新取得五个实际文件；纯文本接收/patch重建实际exit0、126项通过，五个Git前像、完整后像和+116/-10均逐字匹配。
+全文读完整215行patch、170行新scoring、404行新owner、87行审阅报告及49行独立peer；evaluator的新增入口与两测试覆盖经完整patch核对。未把获取全部五源等同于再次全文重审整个评价器。
+
+修复把给定Some(scalarization)的完整轴、范围和精确和一验证提前到评价入口及owner建store前；score_frontier仍调用同一个私有helper。None和有效配置的数值、digest及authority语义保持原式。非法配置的错误优先级允许提前。
+两项新回归分别覆盖8种错误×3种frontier，以及真实owner拒绝配置时不创建projection store。这里没有运行Rust、测试或fmt，状态为已应用、工程验收待完成。
+新独立hepta-ndu完整crate门将固定本次真实source；旧Bellman/Agentd/cache通过记录不被用来替代该门。原源码/失败回执保留在Git历史。
+ROOT_DATA_READER.py仅对固定文本和身份做操作，没有导入、编译或执行被审源码。新增12件全文阅读范围来自逐件账本，不称全仓语义审计已经关闭。

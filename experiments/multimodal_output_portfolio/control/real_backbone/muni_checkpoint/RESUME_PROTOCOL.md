@@ -1,0 +1,9 @@
+# Explicit MUNI checkpoint continuation, frozen before execution
+
+The original inventory job 1a2759d3d82-10ced-1a5f4 stopped at its declared 600-second download limit after 611.9400654439814 seconds. It did not load a checkpoint or run a neural forward. Its receipt, manifest and 1,009,778,688-byte partial remain unchanged.
+
+This separate transport operation first copies that exact prefix into a new file, checks its declared SHA256 54cfa92a4480a5d5fa7e28c4049b06e193a4c21c015c064493a62e0c07b08f26, then makes ONE normal HTTPS Range request for the remainder of the same public, ungated pinned release. Require status 206, exact Content-Range, compatible Content-Length, final length 1,315,848,919 and full SHA256 067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523. Rehash the persisted new file independently before renaming it into the local task cache. No restart loop, access-control workaround, credentials, resource-limit modification or cloud-profile change is permitted.
+
+The original partial is preserved. A partial continuation or any mismatched identity is an explicit failure; it cannot become a model input. This source has a 600-second continuation bound, HTTP timeout 60 seconds, outer durable-job timeout 660 seconds, one CPU and at most 256 MiB. All arrays and terms belong to the original model release; this operation does not alter its license, redistribute its weights to Git, or constitute a scientific trial.
+
+After a successful transport result, the UNCHANGED inventory source/protocol may read the verified complete cache and write a distinct actual_v2 output directory. The original actual_v1 remains a failed receipt. That subsequent execution still uses weights_only=True and mmap=True, performs no model forward, and keeps its own original scientific and resource limits.

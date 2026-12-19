@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.trajectory-root-partition-engineering.v1",
+  "scope": "One fixed root input, three shared-barrier reset intervals, 23 parameters, four heads, first-order root partition utility; deterministic CPU float64 engineering; zero training updates",
+  "source_code_commit": "e72a92ac0d2c313b65170c950de14c9d52b77b15",
+  "format_base": "b99de85284d9418af4c71a46c7bc0e14bdbfc6f1",
+  "files": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/partition_utility.py": "a30362c156377ba8538e813210a15735d5bf9fc8",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/verify_multistep_torch.py": "b9c050ad0dfb519c1fe067dd853c6d86cb2aad35",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/ENGINEERING_PROTOCOL.md": "8a00ae040271b3931fd621e5dea96ab46aa1c8e3",
+    "experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/torch_initial_gap.py": "9934243e291e1d5f78091b75c786f09694052bb7",
+    "experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/TORCH_BRIDGE.md": "eb4711826dabbe1948e71fa2f090aed68e29de9f",
+    "experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/initial_gap_kernel.py": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py": "ec64289e24a55b77cf9fda5291ff1102721af491",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py": "4288aef86f1b57718c6d499f5feaf88127c36c4f",
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": "289f1d16a94510d97255b08926dca12d01303c1f",
+    "justfile": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "scripts/format.py": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+    "scripts/just-shell.py": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+    "codex-rs/rust-toolchain.toml": "917d2492264a35bc9c0feaef41878d8825870866"
+  },
+  "expected_python": "3.12.16",
+  "expected_numpy": "2.4.6",
+  "expected_torch": "2.14.1+cpu",
+  "timeout_seconds": 120,
+  "threads": 1,
+  "expected_groups": 5,
+  "expected_group_names": [
+    "density_and_sampling",
+    "finite_root_partition",
+    "multistep_neural_graph",
+    "reductions_and_analytic_payoff",
+    "rejections"
+  ],
+  "fixed_root_input": [
+    -0.4,
+    0.7
+  ],
+  "neural_parameters": 23,
+  "neural_reset_intervals": 3,
+  "replicas": 4,
+  "modality_heads": 4,
+  "discounts": [
+    0.9,
+    0.9,
+    0.9
+  ],
+  "root_risk_parameters": [
+    0,
+    0.7,
+    3
+  ],
+  "training_updates": 0,
+  "random_draws": 0,
+  "higher_order_supported": false,
+  "scientific_quality_trial": false
+}

@@ -1,0 +1,340 @@
+{
+  "schema": "finite-risk-filter-receiving-check.v1",
+  "original_files_all_match_parent": true,
+  "path_count": 16402,
+  "policy_count": 134,
+  "per_policy_leaf_cardinality_checked": true,
+  "source_reexecuted": false,
+  "filter_oracle_recomputed": false,
+  "completed_groups": [
+    "128_policies_full_paths_and_two_q_DPP",
+    "hidden_past_regime_information_loss",
+    "observable_budget_viability",
+    "risk_mass_cannot_be_dropped",
+    "zero_support_and_homogeneity",
+    "20_domain_rejections_and_frozen_kernel"
+  ],
+  "work_used": 86381,
+  "primary_dpp": [
+    [
+      [
+        "2429",
+        "2048"
+      ],
+      [
+        0,
+        [
+          [
+            0,
+            [
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ],
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ]
+            ]
+          ],
+          [
+            1,
+            [
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ],
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    [
+      [
+        "2429",
+        "2048"
+      ],
+      [
+        0,
+        [
+          [
+            0,
+            [
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ],
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ]
+            ]
+          ],
+          [
+            1,
+            [
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ],
+              [
+                0,
+                [
+                  null,
+                  null
+                ]
+              ]
+            ]
+          ]
+        ]
+      ]
+    ]
+  ],
+  "regime": {
+    "b": [
+      [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ],
+      [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ]
+    ],
+    "beta": [
+      [
+        [
+          "2",
+          "3"
+        ],
+        [
+          "1",
+          "3"
+        ]
+      ],
+      [
+        [
+          "1",
+          "3"
+        ],
+        [
+          "2",
+          "3"
+        ]
+      ]
+    ],
+    "collapsed_mixture_one_third": [
+      "9",
+      "16"
+    ],
+    "dpp": [
+      [
+        [
+          "1",
+          "2"
+        ],
+        [
+          0,
+          [
+            [
+              0,
+              [
+                null,
+                null
+              ]
+            ],
+            [
+              1,
+              [
+                null,
+                null
+              ]
+            ]
+          ]
+        ]
+      ],
+      [
+        [
+          "1",
+          "2"
+        ],
+        [
+          0,
+          [
+            [
+              0,
+              [
+                null,
+                null
+              ]
+            ],
+            [
+              1,
+              [
+                null,
+                null
+              ]
+            ]
+          ]
+        ]
+      ]
+    ],
+    "kernel": "f29d461dbb010ba2b99cebd041c88ba2571a2d4c1e214ca1c5c79f69a569e159",
+    "nu": [
+      [
+        [
+          "1",
+          "2"
+        ],
+        [
+          "1",
+          "4"
+        ]
+      ],
+      [
+        [
+          "1",
+          "4"
+        ],
+        [
+          "1",
+          "2"
+        ]
+      ]
+    ],
+    "policy_values": [
+      [
+        "9",
+        "16"
+      ],
+      [
+        "1",
+        "2"
+      ],
+      [
+        "5",
+        "8"
+      ],
+      [
+        "9",
+        "16"
+      ]
+    ]
+  },
+  "budget": {
+    "initial": 3,
+    "rejections": [
+      {
+        "reason": "infeasible action",
+        "type": "ValueError"
+      },
+      {
+        "reason": "no feasible continuation",
+        "type": "ValueError"
+      }
+    ],
+    "spent": 3,
+    "value": [
+      "399",
+      "256"
+    ]
+  },
+  "action_mass": {
+    "betas": [
+      [
+        [
+          "1",
+          "1"
+        ]
+      ],
+      [
+        [
+          "1",
+          "1"
+        ]
+      ]
+    ],
+    "dpp": [
+      "1",
+      "2"
+    ],
+    "kernel": "0c9ac6a4a2accb565e4ee9480317c9adaf9e63f05b7116270f4e61b976a668b0",
+    "tree": [
+      1,
+      [
+        null
+      ]
+    ],
+    "values": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "2"
+      ]
+    ]
+  },
+  "support": {
+    "double_mass_value": [
+      "2429",
+      "1024"
+    ],
+    "physical_rejection": {
+      "reason": "zero physical observation",
+      "type": "ValueError"
+    },
+    "zero_reference_mass": [
+      "0",
+      "1"
+    ],
+    "zero_value": [
+      "0",
+      "1"
+    ]
+  },
+  "input_rejections": 20,
+  "child_cpu_seconds": 1.998568,
+  "child_wall_seconds": 2.1402166830011993,
+  "child_peak_rss_bytes": 16515072,
+  "parent_receipt_sha256": "7b9ef6c5c1450d55e627a387149cac1dc631061baa09ee5b45e3a0456f36c578",
+  "verification_sha256": "36897efc279bdc028ae4f38d111b9ea3b2ecc61004ce6aa7fa61d8d71471a476"
+}

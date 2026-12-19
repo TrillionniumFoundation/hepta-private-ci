@@ -1,0 +1,9 @@
+# I1–I5 窄修后的实际验证
+
+原失败run50141019854及其13件恢复原件保留。本次只修复两个fixture组重复创建root/success的路径重名：每组改用root/("phase_"+mode)。源c85957819d29c603f648b896ab8315a0bb8a03f1触发唯一run50167243240/job154705604908/attempt1，2026-12-17 22:24 UTC实际success。
+
+五组I1–I5通过，含7个wrapper stub case、3个真实短stdlib子进程及3个模拟phase边缘。原5/6秒CPU、256MiB AS、10秒全gate和2秒cleanup保持；实际gate0.719785839秒、userCPU0.432488/systemCPU0.132182秒、RSS29600KiB；原进程组已消失。科学/模型/训练/云provider调用均0。已通过的旧scope与T1–T8未重跑。
+
+本目录四件文件从原日志完整JSON文本恢复，逐件字节数、SHA256及Git对象均与原identity一致：integration_launcher_receipt.json、integration_gate/receipt.json、integration_gate/verification.json、空stderr.txt。job.log保存完整日志。actual fmt在22:24:25 UTC通过，覆盖c8595781源；不扩展到后续提交。
+
+原上传报告42文件，新ZIP artifact17170936849为100465字节、SHA25679f5c71a45f9e633ddca47e45ff06340f43dab7bb704ffe1872696b257e6fbf3。API记录附于artifact_metadata.json；root独立恢复的是上述四件原文件，没有宣称另行下载并复核全部42件。final_manifest_review.json是执行前冻结15源/149053字节的独立静审补充。该成功只关闭具体接口夹具失败，不构成生成模型收益。

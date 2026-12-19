@@ -1,0 +1,24 @@
+{
+  "schema": "hepta-static-mathematical-review-v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_git_blob": "5e48fb28500b6842f064c5e67ec3403e8056a5c3",
+  "scope": "Read the complete 275-line repository candidate and independently check its mathematical statements. This review did not re-read the full external ZIP-RC paper or run its code; the document's claimed literature-reading scope belongs to its author.",
+  "verified_points": [
+    "For a finite visible pool and a positive common known cost factor, the tower property gives Z_I=E[exp(eta*C)*a_I|H]; a measurable fixed tie-break argmin of conditional exponential quality is exactly optimal within that terminal-selection problem.",
+    "The statement correctly distinguishes selecting from an already observed pool from predicting E[min a] before generating the pool; the latter generally needs the joint law.",
+    "The sufficient product-law bridge requires the complete candidate vector to be jointly independent of latent target given H. The included XOR example correctly disproves a merely pairwise independence replacement.",
+    "The three fixed Bernoulli coupling examples have the stated partitions: max 3/4 vs 1/2, AND 3/4 vs 1, sum 5/8 vs 1/2. An unobservable max is not mislabeled an implementable selector.",
+    "The terminal approximation loss is pointwise at most 2*e+epsilon; the positive cost-weighted integral and log1p conversion hold under the explicit positive finite partition and integrability assumptions.",
+    "The finite coupling LP weak-dual lower and upper directions, shared-target geometric support restriction, and Frechet CDF integral directions are correct. Continuous/bin uncertainty still needs the stated cell-wise envelopes.",
+    "The joint-TV partition/CE bounds and the conditional-product mixture bound min(1,delta_b+sum delta_i) are valid under the declared common reward range and uniform conditional-kernel hypotheses.",
+    "The dynamic clauses do not silently replace persistent latent information by independently reselected ambiguity, treat a marginal predictor as a sufficient state, or replace average conditional CE by pooled partition."
+  ],
+  "qualifications": [
+    "When common latency/cost is computed using only retained (a_i,C_i) pairs, it must be a known measurable function of those retained quantities; other O-dependent cost features must also be retained in the joint-law interface.",
+    "The theorem covers the fixed terminal comparison or explicitly stated complete control class. It establishes neither a globally optimal learned generator nor empirical calibration of a new predictor.",
+    "No new oracle, training, model evaluation, native HIA operation, ref update or scientific execution was performed."
+  ],
+  "disposition": "no_mathematical_blocker_found_with_stated_conditions",
+  "new_execution_count": 0
+}

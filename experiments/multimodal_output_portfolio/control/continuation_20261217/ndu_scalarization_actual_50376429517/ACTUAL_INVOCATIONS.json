@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.ndu-scalarization.actual-reception-invocations.v1",
+  "scope": "Only normal artifact download and pure original-data inspection; no Rust/science/candidate execution, H, rerun or refs.",
+  "receiver": {
+    "source_git_blob": "fa616261ec1c469ae4baa346f53060cccf37facb",
+    "source_sha256": "f4c644de2b5fbaf7f13a410ef9f4f39a94f23a33bc704ca91abe29709d0572be",
+    "first_attempt": {
+      "argv_representation": [
+        "python3",
+        "-c",
+        "exact frozen receiver source"
+      ],
+      "stdin_complete": false,
+      "tool_result": {
+        "chunk_id": "967aff",
+        "wall_time_seconds": 0.073713417,
+        "exit_code": 1,
+        "original_token_count": 31,
+        "output": "Traceback (most recent call last):\n  File \"<string>\", line 19, in <module>\nValueError: bounded complete one-line request\n"
+      },
+      "scope": "EOF rejected before create-only directory creation and before HTTP; no original data consumed."
+    },
+    "second_attempt": {
+      "argv_representation": [
+        "python3",
+        "-c",
+        "same exact frozen receiver source"
+      ],
+      "stdin": {
+        "kind": "one complete JSON line from the normal download_workflow_artifact result",
+        "host": "sdmntpreastus3.oaiusercontent.com",
+        "signed_url_not_archived": true
+      },
+      "tool_initial": {
+        "chunk_id": "1304e6",
+        "wall_time_seconds": 1.000733221,
+        "session_id": 91091,
+        "original_token_count": 0,
+        "output": ""
+      },
+      "tool_completion": {
+        "chunk_id": "01bf33",
+        "wall_time_seconds": 0.000045088,
+        "exit_code": 0,
+        "original_token_count": 65,
+        "output": "{\"passed\": true, \"zip_identity\": {\"bytes\": 2118106, \"sha256\": \"97794b982c43036b047b0268129013a2b3cc9d2939c2b2ed3698b7defe5aa5a0\", \"git_blob\": \"c121533f60c7250149d696605da10eb89f0f4a25\"}, \"file_members\": 584, \"uncompressed_file_bytes\": 8303353, \"error\": null}\n"
+      },
+      "receiver_recorded_elapsed_seconds": 1.0134460129993386,
+      "receiver_resource_usage": {
+        "ru_utime": 0.321331,
+        "ru_stime": 0.141308,
+        "ru_maxrss": 25492
+      },
+      "note": "Initial tool wall is only the first yield and completion wall is the final poll; neither is asserted as whole download wall."
+    }
+  },
+  "verifier": {
+    "source_git_blob": "3b762b48580568477b4f749cda8417d1dfd08099",
+    "source_sha256": "0edd0a872370620e21c524ef436d8e0d1f1eeb219c06f6d9cd2eeeb93d65f0b0",
+    "argv_representation": [
+      "python3",
+      "-c",
+      "exact frozen pure-data verifier source"
+    ],
+    "tool_result": {
+      "chunk_id": "5f83a8",
+      "wall_time_seconds": 0.342640236,
+      "exit_code": 0,
+      "original_token_count": 418,
+      "output": "{\"passed\": true, \"check_count\": 1601, \"source_pin_count\": 70, \"manifest_member_count\": 578, \"archive_file_count\": 584, \"command_count\": 46, \"junit\": {\"identity\": {\"bytes\": 29057, \"sha256\": \"2d35333d20a02d94ef94e0007c4bfe79e244a06b4d3b70f511ccf0fc05a585f2\", \"git_blob\": \"b385f81e788f022517205441e77dd18297127f0c\"}, \"tests\": 153, \"classes\": {\"codex-hepta-ndu\": 147, \"codex-hepta-ndu::bin/ndu-modality-portfolio\": 6}, \"failures\": 0, \"errors\": 0, \"skipped\": 0, \"child_tags\": [], \"required\": {\"evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape\": {\"name\": \"evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape\", \"classname\": \"codex-hepta-ndu\", \"timestamp\": \"2026-12-18T20:36:12.598+00:00\", \"time\": \"0.005\"}, \"owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store\": {\"name\": \"owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store\", \"classname\": \"codex-hepta-ndu\", \"timestamp\": \"2026-12-18T20:36:12.885+00:00\", \"time\": \"0.007\"}}}, \"postprocess\": {\"path\": \"codex-rs/hepta-ndu/src/evaluator_tests.rs\", \"before\": {\"bytes\": 15039, \"sha256\": \"3f9bda841a6b43f44ada6f27413180c9da322b975d9cac8a9cd20b11698a42f7\", \"git_blob\": \"192a5947d33ec4d3eb618aa3471a2a72120df3c9\"}, \"after\": {\"bytes\": 15074, \"sha256\": \"646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423\", \"git_blob\": \"a01f8dda01ff5e7992a666065dc37aa3851f9ca9\"}, \"patch\": {\"bytes\": 775, \"sha256\": \"fbd47d19218ed6282dad769b9c0ccc1a2e1734654e4b0e4ee92cdf20a33ed25a\", \"git_blob\": \"483265761525d9b693664f7908803db0b5d8655a\"}, \"format_only_static_review\": true, \"postprocessed_content_tested\": false}, \"error\": null}\n"
+    },
+    "reader_recorded_elapsed_seconds": 0.3517522749971249,
+    "note": "Tool wall and in-reader elapsed are separately preserved observations; no claim they are identical."
+  },
+  "immutable_originals": {
+    "zip_git_blob": "c121533f60c7250149d696605da10eb89f0f4a25",
+    "zip_sha256": "97794b982c43036b047b0268129013a2b3cc9d2939c2b2ed3698b7defe5aa5a0"
+  },
+  "result": {
+    "reception_passed": true,
+    "verification_passed": true,
+    "checks": 1601
+  },
+  "production_authority": false
+}

@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.controlled-ce-neural-engineering.v1",
+  "scope": "Deterministic CPU float64 first-order controlled CE and an explicit 18-parameter encoder/reset/four-head graph; zero model-training updates",
+  "source_code_commit": "a38c8d6c6539b9d28fb473da4feed95aa1b23eb4",
+  "format_base": "08daaebdab960fba807e12c682fa2494bae788ce",
+  "files": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/controlled_ce.py": "e4ef327f494613c3b663cb272028a9eec63399d3",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/verify_controlled_ce_torch.py": "54091e738e999afaa40bbd4736016bf216ddf1df",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/CONTROLLED_CE_TORCH.md": "729e9d67638eea979c92b64edd6610e8a3dfd2e1",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py": "4288aef86f1b57718c6d499f5feaf88127c36c4f",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py": "ec64289e24a55b77cf9fda5291ff1102721af491",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_moments/polynomial_moments.py": "8a3e317ab2a38cc6293b2829b17d21a750a31a29",
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/adapter.py": "967abe62c1694a3c8deb4da3a173e0490dcb8a8f",
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": "289f1d16a94510d97255b08926dca12d01303c1f",
+    "experiments/multimodal_output_portfolio/control/renewal/reset_gap_law.py": "1025ab7e0a86d3debfec16744fbcaca5a9070d0f",
+    "justfile": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+    "scripts/format.py": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+    "scripts/just-shell.py": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+    "codex-rs/rust-toolchain.toml": "917d2492264a35bc9c0feaef41878d8825870866"
+  },
+  "expected_python": "3.12.16",
+  "expected_torch": "2.14.1+cpu",
+  "expected_numpy": "2.4.6",
+  "timeout_seconds": 120,
+  "threads": 1,
+  "expected_groups": 5,
+  "expected_group_names": [
+    "finite_law",
+    "zero_eta_and_payoff",
+    "neural_graph",
+    "batch_axis",
+    "rejections"
+  ],
+  "neural_parameters": 18,
+  "neural_reset_intervals": 1,
+  "replicas": 4,
+  "modality_heads": 4,
+  "training_updates": 0,
+  "random_draws": 0,
+  "higher_order_supported": false,
+  "scientific_quality_trial": false
+}

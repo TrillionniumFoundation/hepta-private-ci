@@ -1,0 +1,174 @@
+{
+  "schema": "hepta.joint-subtree-tightening.independent-source-review.v1",
+  "reviewer": "/root/repo_audit",
+  "conclusion": "No blocking defect found within the reviewed mathematical, immutable-input, and output-accounting scope. This is a source review, not an executed numerical result.",
+  "status": "full_static_review_no_AST_import_or_execution",
+  "reviewed": {
+    "helper": {
+      "git_blob": "4eb7b4df4187450ee33bcc2cba5e43205ceb1975",
+      "bytes": 12142,
+      "sha256": "89d4f0a75deaeb7e01e8ac18b833d1772b448057421b733ec5e826994b8e5915",
+      "scope": "Complete source"
+    },
+    "main": {
+      "git_blob": "da858e44d490253aac21a280be34e4001faeae6f",
+      "bytes": 18351,
+      "sha256": "fd93c802a62e47bca6de95a03b32519be7e54e53efadac94b53285e42ff1c0ef",
+      "scope": "Complete source"
+    },
+    "input_index": {
+      "git_blob": "e4bc4bff71080471953ccda467009932ab7c0b1d",
+      "bytes": 4357,
+      "sha256": "231d5cde98c9807eb1385f839534bf48ffc299a1db7ed2d7fe91241bd1a2e4ef",
+      "scope": "Complete metadata and exact old18-to-new19 comparison"
+    },
+    "api": {
+      "git_blob": "819d7d13794e432c0cd7a07b413104624c0c4208",
+      "bytes": 4918,
+      "sha256": "6a182cd8d0911d1468c5ae68f79138aac3b051c6e8a111ba4ad70c8a298996bd"
+    },
+    "proof": {
+      "git_blob": "61bcefed077c3d487dd91ee072ae5c8d76c3bb7d",
+      "previous_independent_review": "66178bb7a8a59421efaf6152fcc6873ad224fbcc"
+    },
+    "inherited_scope": "Re-read the inherited constructors, coefficient/groups logic, fixed symbolic plan, row formulas and elementary-function call paths. The original evaluator remains a read-only pinned reference and is not required as an executed module."
+  },
+  "static_identity_checks": {
+    "method": "JavaScript UTF-8 SHA256 and exact JSON metadata comparison plus integer fixed-structure arithmetic only; no Python evaluation/import, source execution, CDF, LP or integration.",
+    "all_ten_source_bytes_and_SHA256_matched_declared_API": true,
+    "source_files": [
+      {
+        "file": "strict_intervals.py",
+        "git_blob": "44ce191bc6aa9abd3ad7816218f32cae67a0b1bc",
+        "bytes": 12547,
+        "sha256": "c946e41089631e26c7ed7943d651fcfd336ac129ace8822ca930b4b6da709f0d"
+      },
+      {
+        "file": "partition_rows.py",
+        "git_blob": "c3e5c74bf0b0dd675aad08f984d28cd745a5e6c8",
+        "bytes": 10980,
+        "sha256": "165c1509b25bb4fe740cb3920f6c5fa82e609f5e2f2cafe55cb6e28a32a67897"
+      },
+      {
+        "file": "bounded_policy_partition_plan.py",
+        "git_blob": "97cc35cb31aebf7f5c068f4cbd712c2a7218cd9d",
+        "bytes": 8661,
+        "sha256": "dad3f7f8e47b6fc068f70cf7c557aa8bc9177f02cfe4ee4c556c7b6b5adfacc1"
+      },
+      {
+        "file": "evaluate_bounded_partition.py",
+        "git_blob": "6d45baf28faa556c60bdc0cc00a6ddf8f29735ad",
+        "bytes": 14172,
+        "sha256": "591b0fd0fe931ac3bbd424297ce1fee4dea8d814a8f67bf90f76a52ccc392e16"
+      },
+      {
+        "file": "tighten_ttt_pairs.py",
+        "git_blob": "778abd4867393c4bffbf3934952fd71d4acfe523",
+        "bytes": 17912,
+        "sha256": "86840a5c253d7f4c633e4f86d8545e440cc503ef94e53a0e571c1e46de274e0b"
+      },
+      {
+        "file": "tighten_one_dimensional.py",
+        "git_blob": "bc7f19c30515e258c3d303e44c212796d2f3d3d5",
+        "bytes": 19951,
+        "sha256": "0c63c9171e72e43fedc37099ece7c2a710b45c642b2b489071caa142a9f415fc"
+      },
+      {
+        "file": "joint_subtree_rows.py",
+        "git_blob": "4eb7b4df4187450ee33bcc2cba5e43205ceb1975",
+        "bytes": 12142,
+        "sha256": "89d4f0a75deaeb7e01e8ac18b833d1772b448057421b733ec5e826994b8e5915"
+      },
+      {
+        "file": "tighten_joint_subtree.py",
+        "git_blob": "da858e44d490253aac21a280be34e4001faeae6f",
+        "bytes": 18351,
+        "sha256": "fd93c802a62e47bca6de95a03b32519be7e54e53efadac94b53285e42ff1c0ef"
+      },
+      {
+        "file": "INPUTS_JOINT_SUBTREE.json",
+        "git_blob": "e4bc4bff71080471953ccda467009932ab7c0b1d",
+        "bytes": 4357,
+        "sha256": "231d5cde98c9807eb1385f839534bf48ffc299a1db7ed2d7fe91241bd1a2e4ef"
+      },
+      {
+        "file": "JOINT_COUNT_GAP_SUBTREE_TIGHTENING_ZH.md",
+        "git_blob": "61bcefed077c3d487dd91ee072ae5c8d76c3bb7d",
+        "bytes": 12198,
+        "sha256": "2fc6c6cb8f217e1fd77b791bc69a7dc68aef8db28b20f0cc1a850a50dcccbc94"
+      }
+    ],
+    "source_count": 10,
+    "source_bytes": 131271,
+    "old18_index_entries_unchanged": true,
+    "added_only": "one_dimensional_result.json",
+    "added_result_git_blob": "c167844c050677db3869d9619444c66ca0f4b477",
+    "total_input_count": 19,
+    "total_input_bytes_declared": 5237853,
+    "raw_input_limitation": "This review checks the immutable index lineage and source authentication logic. It does not claim to have freshly downloaded and rehashed all 19 original mathematical artifacts; the execution wrapper must authenticate their original bytes and the externally trusted index SHA."
+  },
+  "mathematical_findings": [
+    {
+      "subject": "Cached count-gap rows and conditional tail domain",
+      "result": "The low and high branches reproduce the frozen two-Gaussian C/D formulas, including image[n-1] and the (n-2)b high-branch offset. Intervals crossing b are split. Full rows require input-gap upper <=15; count0..7 totals, positive-count mass and retained [epsilon,29] masses remain distinct.",
+      "boundary": "The per-count outside enclosure is P_n minus its retained mass, clipped by the proved uniform GAP_TAIL. Those outside leaves retain the original one-dimensional constants. The implementation explicitly does not enforce the stronger all-count common outside cap; this enlarges the feasible domain and may reduce sharpness, not coverage."
+    },
+    {
+      "subject": "Laminar exact mass optimization",
+      "result": "Bottom-up prepared bounds intersect each node with the sums of its children. Each subtree returns its optimum at its minimum mass and ordered marginal capacities up to its maximum. Merging these capacities, filling the parent minimum and truncating at the parent maximum yields the exact piecewise-linear optimum for the laminar relaxation. Lower weights use ascending order; upper weights use descending order with stable leaf-index ties.",
+      "boundary": "All leaf weights are checked nonnegative, which justifies choosing root minimum mass for the lower objective and root maximum mass for the upper objective. This claim is for the declared box/laminar relaxation, not for realizing arbitrary relaxed allocations under the nonlinear physical model."
+    },
+    {
+      "subject": "Allocation records are reconstructable",
+      "result": "Both extrema validate every prepared node mass and independently resummarize the exact weighted leaf objective before outward conversion. Every leaf and internal-node mass is retained as an exact prepared-bound code L/U or a shared exact finite-decimal word index. Objective and root masses are also stored; hashes supplement rather than replace these allocations.",
+      "boundary": "L/U refer to prepared, tightened bounds in deterministic preorder. Rechecking an allocation requires reconstructing those constraints from the pinned original inputs and source; the report is not an input-free standalone object. Nonterminating or over-cap word representations fail instead of rounding into the dictionary."
+    },
+    {
+      "subject": "Joint 1D and TTT integrand",
+      "result": "The unchanged 64 one-dimensional atoms and 32 terminal pairs feed four rho/G coefficient groups. For input gap <=15 the two applicable 1D constants and the TTT continuation share one count-gap tree. For the last (15,29] bin only the G29 one-dimensional term remains. TTT factors retain all eight overwrite flag combinations, the three TEXT visits, fee exponent 63/1000, and the actual four-action third legal set.",
+      "boundary": "No old count is paid as a terminal quality twice. Coefficients may differ across terminal flags and targets; the code preserves those coefficients rather than imposing equal weights."
+    },
+    {
+      "subject": "Outer probability normalization and historical intersections",
+      "result": "The two flags each contain nested G15 and G29 masses. The outer eighteen leaves use the proved retained total lower bound 1-STEP_TAIL and count upper bound. New child, component and mixture bounds intersect only historical enclosures for the same original retained quantity. The unchanged zero-dimensional component is added once.",
+      "boundary": "The inherited global partition tail is added once after the retained mixture, and the finite-lambda transfer is applied once. Reusing historical finite-lambda enclosures does not treat them as raw retained masses. Equal weighting of the fixed sixteen normalized prompt ratios retains the previously proved common static-baseline normalization."
+    },
+    {
+      "subject": "Zero new CDF and old-path guard",
+      "result": "Static call-path inspection finds no new normal-CDF invocation: CachedRow.cdf only retrieves a pinned saved cache entry and rejects an absent key. The called inherited constructor/coefficient/groups paths use fixed symbolic algebra, saved marginals and elementary exp; original KernelRow/Work.cdf and the old prompt evaluators are not called. Composition.row rejects the former independent flat-row route.",
+      "boundary": "The zero-CDF metadata is consistent with this inspected call graph. This review does not claim that a new runtime monkeypatch guard or a bounded runner has been executed or reviewed."
+    }
+  ],
+  "fixed_structure_static_counts": {
+    "per_prompt_trees": 28,
+    "tree_interfaces": 448,
+    "exact_extrema": 896,
+    "leaves": 22176,
+    "nodes": 27216,
+    "cached_cdf_entries": 12208,
+    "cached_image_exponentials": 1088,
+    "recomposed_cells": 9216
+  },
+  "scope_and_failure_conditions": [
+    "Fixed original heldout16, mesh, ideal-real constants and lambda500 candidate only; no candidate selection, shared85 Bellman optimum or original F64 sampler error proof.",
+    "accepted and statistical_acceptance remain false even if an ideal-real partition sign is enclosed.",
+    "The fixed ten-source closure must remain immutable and be imported from its admitted raw bytes; source identity is an external runner responsibility.",
+    "The 32KiB exact-word dictionary and 64KiB prompt/final JSON limits are checked failure boundaries, not a prediction that the first execution will fit or finish.",
+    "The numerical module uses the previously reviewed outward Decimal contract; this review is not a proof of the Python/libmpdec implementation.",
+    "No fresh numerical oracle, LP, CDF, integration, actor, RNG, training, H, native or VM execution was performed. The resource/process-group runner is outside this review."
+  ],
+  "operations_performed": {
+    "full_text_review": true,
+    "javascript_SHA256_and_JSON_identity_checks": true,
+    "integer_structure_count_arithmetic": true,
+    "Python_AST": 0,
+    "Python_imports": 0,
+    "LP_optimizations": 0,
+    "CDF_calls": 0,
+    "numerical_integrations": 0,
+    "actor_or_RNG_calls": 0,
+    "H_calls": 0,
+    "ref_updates": 0
+  },
+  "blocking_findings": []
+}

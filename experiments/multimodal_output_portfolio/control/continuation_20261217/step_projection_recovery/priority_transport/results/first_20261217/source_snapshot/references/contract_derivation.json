@@ -1,0 +1,15 @@
+{
+  "schema": "hepta-frozen-projection-contract-source-derivation-v1",
+  "source_blob": "8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1",
+  "source_sha256": "cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2",
+  "derived_without_importing_scientific_source": true,
+  "scientific_execution": false,
+  "canonical_json_sha256": "8ba3afe92ffc63742d0d143ebf374af19f4a49a49aab13cffe08eccdc7937c9f",
+  "canonical_json_bytes": 1565,
+  "canonical_json": "{\"applied_candidate\":{\"factor\":\"mixed\",\"factor_projected\":\"projected\",\"native\":\"primary\"},\"arms\":[\"native\",\"factor\",\"factor_projected\"],\"aux_seed_formula\":\"12001000 + base_seed\",\"base_seeds\":[11,23,37],\"batch\":256,\"candidate_epochs\":[0,5,10,15,20],\"clip_norm\":1.0,\"epochs\":20,\"finite_step_diagnostic_steps\":[1,80,160,240,320],\"modes\":[\"hepta\",\"ordinary\"],\"ood_scope\":\"fresh samples from an already observed a=b=3 support hole\",\"optimizer\":{\"amsgrad\":false,\"betas\":[0.9,0.999],\"eps\":1e-08,\"foreach\":false,\"lr\":0.001,\"weight_decay\":0.0001},\"planned_cost\":{\"actual_model_updates\":5760,\"actual_parameter_assignment_entries\":59880960,\"all_forward_backward_dense_macs\":52534075392,\"all_forward_dense_macs\":17710866432,\"all_linear_calls\":125010,\"candidate_and_selected_evaluation_forward_macs\":1356300288,\"finite_step_diagnostic_forward_macs\":726589440,\"original_heldout_baseline_forward_macs\":127401984,\"projection_dimension\":10396,\"projection_vectors\":5760,\"runs\":18,\"shadow_adamw_steps\":11520,\"shadow_parameter_update_entries\":119761920,\"steps_per_run\":320,\"training_backward_dense_macs\":34823208960,\"training_forward_backward_dense_macs\":50323783680,\"training_forward_dense_macs\":15500574720},\"scope\":\"fixed-budget synthetic mechanism test; no foundation-model or dynamic-NDU claim\",\"selection\":\"maximum mean select native U; earliest epoch exact tie\",\"shadow_mixed_lambda\":0.25,\"shuffle_seed_formula\":\"12002000 + 1000 * base_seed + epoch\",\"splits\":{\"ood\":[1024,12000404,true],\"select\":[1024,12000202,false],\"test\":[1024,12000303,false],\"train\":[4096,12000101,false]}}",
+  "serialization_notes": [
+    "recursive sorted keys, compact separators, ASCII",
+    "retain Python float spellings clip_norm=1.0 and optimizer.eps=1e-08; JavaScript default JSON float serialization is not the same"
+  ],
+  "expected_runtime_verification": "before admitting science transport, fixed source c.canonical_hash(c.contract()) must equal this derived digest"
+}

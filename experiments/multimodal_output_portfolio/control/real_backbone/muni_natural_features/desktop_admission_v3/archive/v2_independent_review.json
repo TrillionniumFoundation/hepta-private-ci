@@ -1,0 +1,32 @@
+{
+  "schema": "natural36_git_archive_missing_ok_delta_review_v1",
+  "reviewer": "control_theory",
+  "source": "ed22faba8e7f91b98552ddcc448935018baf28e2",
+  "baseline": "75f2b35b92b5c1fec007cd6e6c12db340594bd9b",
+  "baseline_full_review": "d220c2bbb72257a570a3b53a334051b42ca98533",
+  "exact_inverse": true,
+  "changes": [
+    "Fresh OUT artifact_archive_v2",
+    "write-tree --missing-ok",
+    "receipt schema v2"
+  ],
+  "conclusion": "No static blocker in the narrow mechanism change; complete-parent tree and exact eleven new blobs remain protected by the unchanged index/diff/tree checks.",
+  "reasoning": [
+    "write-tree --missing-ok disables local referenced-object existence checks, not index entries or object IDs. read-tree loads the exact parent index and the diff admits only the eleven added paths; no --prefix is used.",
+    "Unchanged parent blobs absent in the partial clone remain referenced by their original IDs and are already reachable from the same remote parent. New artifact blobs are created by successful git add and their exact IDs are checked against admitted raw bytes.",
+    "The non-force single push, push_intent, parent/remote checks and no-retry policy remain unchanged. The old failed task is preserved in its original OUT.",
+    "A later Git phase may still demand-fetch objects, fail or time out. This review does not guarantee no further lazy fetch or success within the fixed budget. The receipt continues to disclaim a strict 180-second final-publication bound."
+  ],
+  "primary_documents_actually_read": [
+    "https://git-scm.com/docs/git-write-tree",
+    "https://git-scm.com/docs/partial-clone"
+  ],
+  "execution": {
+    "text_diff_only": true,
+    "ast": false,
+    "import": false,
+    "git_script_run": false,
+    "H": false,
+    "refs": false
+  }
+}

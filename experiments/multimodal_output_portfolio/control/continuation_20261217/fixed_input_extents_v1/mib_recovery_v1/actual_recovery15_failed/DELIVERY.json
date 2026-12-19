@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.original-failed-reception.v1",
+  "scope": "recovery15_failed",
+  "actual_status": {
+    "bytes": 730,
+    "sha256": "9ca13311ff851d7800c5fd454da6e23c1a1881bc789f9e321cb14c7b4f18b170",
+    "git_blob": "2fa6b3e15b2a8f711e6816faf4bce3b05b2329e0"
+  },
+  "receipt": {
+    "bytes": 16099,
+    "sha256": "4260478694b4bdd63f35c327a5ba96c5eef1fd5d63b9aa568b8f4282241b336b",
+    "git_blob": "0de2126077814c2a552f72fd703565c2e50e7aae"
+  },
+  "originals": [
+    {
+      "bytes": 855,
+      "path": "extent_records/e224.json",
+      "sha256": "34dbe0162a921bfef8e31603e16233073701600c84a6f7842e3589d5367b966b",
+      "git_blob": "82b0340b14304c7d6484be1be246ad4a3e68bd2e",
+      "version": "2050:57320194:855:1797636984640449231:1797636984643205241",
+      "original_h_git": "ee8810b850cff82e3ba813612e61cbfaf9a02860"
+    },
+    {
+      "bytes": 1760,
+      "path": "part_records/e224_p0.json",
+      "sha256": "0eb8b717f24dfe9a93e414661855b8dd9fa4f0f415671cfdd5716bd523156b50",
+      "git_blob": "97d8aa0467d0cdf84c3066cc4adb38a3eddf85ab",
+      "version": "2050:57320188:1760:1797636967995294364:1797636967998756776",
+      "original_h_git": "ee8810b850cff82e3ba813612e61cbfaf9a02860"
+    },
+    {
+      "bytes": 1574,
+      "path": "part_records/e224_p1.json",
+      "sha256": "755278b9565c53d3a650e1695fe95fc56718dcc99233e452ce78d38bff174b95",
+      "git_blob": "a2e3b93ed020b17a0652cb97d4e783466a0662fa",
+      "version": "2050:57320193:1574:1797636984634390782:1797636984637205440",
+      "original_h_git": "ee8810b850cff82e3ba813612e61cbfaf9a02860"
+    },
+    {
+      "bytes": 1759,
+      "path": "part_records/e224_p2.json",
+      "sha256": "ec9ac1686cf4e632caed1ff71ed572637ed4a7c9da37362403a46c05661de92d",
+      "git_blob": "02103842c2b1288045faaf0c63f27c938ed39f4d",
+      "version": "2050:57320190:1759:1797636974837385325:1797636974841530035",
+      "original_h_git": "ee8810b850cff82e3ba813612e61cbfaf9a02860"
+    },
+    {
+      "bytes": 1759,
+      "path": "part_records/e224_p3.json",
+      "sha256": "e51aa6ce002d6ac5d32c02a9380e31aa7864797097a3d764cdcc34834dd41e3f",
+      "git_blob": "c874e078e73140a1dbfe0fe919fbc675eba864e4",
+      "version": "2050:57320192:1759:1797636982060610609:1797636982064290698",
+      "original_h_git": "ee8810b850cff82e3ba813612e61cbfaf9a02860"
+    }
+  ],
+  "raw_transport_blobs": [
+    "ee8810b850cff82e3ba813612e61cbfaf9a02860",
+    "e64d1e2419c8b4cec92eff67a0be3f19e639df13"
+  ],
+  "complete_receipt_received": true,
+  "standalone_metadata_received": 5,
+  "standalone_metadata_total": 19,
+  "standalone_metadata_not_received": [
+    "binding.original.json",
+    "helper.original.py",
+    "original_failed_receipt.json",
+    "original_failed_records/e224.json",
+    "original_failed_status.json",
+    "original_parent_part_records/e224_p0.json",
+    "original_parent_part_records/e224_p1.json",
+    "original_parent_part_records/e224_p2.json",
+    "original_parent_part_records/e224_p3.json",
+    "plan.original.json",
+    "prefix_receipt.original.json",
+    "producer.original.py",
+    "source.original.py",
+    "subrange_plan.json"
+  ],
+  "payload_bytes_read": 0,
+  "models_executed": 0,
+  "failed_extent_ids": [
+    "e224"
+  ],
+  "failed_part_ids": [
+    "e224_p1"
+  ],
+  "failed_parts": [
+    {
+      "id": "e224_p1",
+      "bytes": 2097152,
+      "written_bytes": 1048576,
+      "error": {
+        "code": "OPERATION_FAILED",
+        "errno": null,
+        "type": "TimeoutError"
+      },
+      "http_statuses": [
+        206
+      ],
+      "partial_identity_verified": false
+    }
+  ],
+  "whole_attempt_written_network_payload_bytes": 7340032,
+  "elapsed_seconds": 31.2728436794132,
+  "cpu_seconds": 0.625837,
+  "maxrss_bytes": 31891456,
+  "success": false,
+  "interpretation": "Authoritative failed exit2. Exact receipt and listed standalone records received; no old media payload read, reused or independently hashed. Unlisted standalone metadata is not claimed received. HTTP206 is header admission, not body completion."
+}

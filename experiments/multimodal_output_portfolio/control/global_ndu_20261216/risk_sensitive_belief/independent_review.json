@@ -1,0 +1,75 @@
+{
+  "schema": "hepta-independent-static-review-v1",
+  "reviewer": "repo_audit",
+  "target_source_git_blob": "63856a869e6ba5d6f21fd2f258985740994e6e4e",
+  "proof_full_body_review_git_blob": "68879d8f2ddb04c066895e45b44c5222481415bc",
+  "amended_proof_git_blob": "89674ca82c05a4eb0aef98f358aba2874c412149",
+  "final_proof_git_blob": "89b3e224caa1f643319df6f4d9f7ad1b420db682",
+  "final_root_conditional_objective_paragraph_read": true,
+  "final_proof_diff_is_only_added_root_objective_paragraph": false,
+  "source_review": "complete static source read, 371 nonempty/blank physical lines as frozen by author",
+  "source_imported": false,
+  "oracle_executed": false,
+  "findings": [
+    "All four hidden atoms, four observable policies, sixteen revealed-reward policies, and four filter joint atoms are enumerated from their fixed probabilities.",
+    "Hidden-state generation is separated from observable action lookup; revealed case uses only observed (I,W).",
+    "Conditional nu divides by the physical observation probability; normalized risk belief, non-unit tilted mass, and duplicate full-trajectory weighting are distinguished.",
+    "Mass-weighted performance difference and old/new residual optimality distances agree with independent hand algebra.",
+    "Decimal 80/120 recomputes log-reward expectations, Gibbs probabilities and the two KL terms; the receipt does not merely copy the rational target constants.",
+    "Exact likelihood-ratio envelope 1/8..8 matches prefix factors [1,4] and stage factors [1/2,2].",
+    "Failure state, traceback, source-before/after identity, and output replacement are explicit; AST or this static review is not an actual oracle pass."
+  ],
+  "conditional_math_contract": [
+    "Fixed conditional root; average conditional CE and joint-root CE are distinct objectives.",
+    "Finite horizon, bounded reward, fixed risk schedule and common physical kernel/support.",
+    "Separated scale-invariant policy or an explicitly retained fixed history subtree for homogeneity.",
+    "New-policy reachable-state coverage and the correct physical or tilted occupancy measure.",
+    "Exact-filter RN bounds do not automatically apply to approximate filters."
+  ],
+  "blocking_findings": [],
+  "requested_document_clarifications": "eta=beta=1 cohort convention, history-subtree argument, new-policy coverage, tilted expectation measure, and no duplicate STOP terminal were accepted by the author",
+  "result": "static_review_no_blocking_finding; original_single_run_result_and_receipt_read",
+  "previous_review_git_blob": "20ad9a17fddaf94cb41c8f44c83b12920794e834",
+  "final_scope_amendment_git_blob": "a5dc05628ed8005d514f793d500cf7834fa49e33",
+  "final_scope_amendment_read": true,
+  "final_scope_amendment": "Normalized-u optimal selectors are limited to the full observation-admissible policy class with information-state pasting and sufficient-state assumptions; arbitrary shared neural subclasses need not be closed or expressive enough.",
+  "post_execution_document_change": "Read and diffed: only Section 8 execution status changed from pending to the author's single actual four-group pass, with RUN_01_ZH.md link. Mathematics and source unchanged.",
+  "oracle_executed_by_reviewer": false,
+  "original_execution_receipt_read": {
+    "result_git_blob": "041cd9a49d6bdf38f5055ef17bad3b23e1c94e1a",
+    "receipt_git_blob": "85832bb3ef27125b661e00af5e237ec939b0692c",
+    "reported_status": "passed",
+    "groups": 4,
+    "exit_code": 0,
+    "run_count": 1,
+    "timed_out": false,
+    "source_git_blob": "63856a869e6ba5d6f21fd2f258985740994e6e4e",
+    "source_sha256": "cbfa1ec005350d28b76710047360784160e33f81d487d1bea6ed23a937899677",
+    "source_before_after_equal": true,
+    "cpu_affinity_count": 1,
+    "memory_limit_bytes": 268435456,
+    "wall_timeout_seconds": 10,
+    "wall_seconds": 0.11614322199966409,
+    "cpu_seconds": 0.07918,
+    "peak_rss_kib": 13568,
+    "max_cross_precision_difference": "1.5350275734977663338067994257480548496206E-79",
+    "training_steps": 0,
+    "random_draws": 0,
+    "scientific_trials": 0,
+    "interpretation": "Original result and runner receipt were read, and frozen identities, exact finite outputs and resource claims were cross-checked. This reviewer did not run the oracle again."
+  },
+  "final_document_lineage": [
+    {
+      "git_blob": "c603e30be71c41537d7d0a0ac0e8bf024f3d1b1e",
+      "change": "Added fixed-root versus mean conditional CE/joint-root CE objective paragraph to the previously reviewed body."
+    },
+    {
+      "git_blob": "a5dc05628ed8005d514f793d500cf7834fa49e33",
+      "change": "Added the full observation-admissible policy class, sufficient-state and information-state pasting scope; arbitrary shared neural subclasses are not automatically closed or expressive."
+    },
+    {
+      "git_blob": "89b3e224caa1f643319df6f4d9f7ad1b420db682",
+      "change": "Updated only the execution-status paragraph to the author's single actual four-group pass and linked RUN_01_ZH.md."
+    }
+  ]
+}

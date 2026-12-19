@@ -1,0 +1,51 @@
+{
+  "schema": "hepta.desktop-dependency-install-v3.static-delta-review.v1",
+  "reviewer": "control_theory",
+  "status": "PASS_no_remaining_static_blocker_in_requested_delta",
+  "source": {
+    "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/desktop_portability_20261217/dependency_install_v3.py",
+    "git_blob": "36ea70010498bcdada55368e2a56ccc6150ac08b",
+    "bytes": 11095,
+    "split_newline_lines": 185,
+    "sha256": "7bf3c620bb4526d40b9faaa5a11d3bb10ed9a545cea0a61dc15aa394787d3ddd"
+  },
+  "baseline": {
+    "git_blob": "d62315b13147fbf50a64c209bf0c1f656bcf6de2",
+    "bytes": 10208,
+    "sha256": "5d93e6b91398df303077ad747eb5a37a1e6a5c87b77924ff5acfe280366faa92"
+  },
+  "performed": [
+    "Read all185 displayed source lines and the complete actual unified diff against local frozen v2.",
+    "Used Node byte hashing only to independently reproduce both source SHA256 and Git blob identities.",
+    "Read the unchanged preparation_runtime.py resource, command, publication and disk-control implementation; no runtime imported."
+  ],
+  "confirmed_changes": [
+    "New create-only dependencies_install_v3 directory/schema; original dependencies_install_v2 remains intact.",
+    "Reads the exact prior failure receipt SHA d56848ce2ebbce7321ac9c52fc091e2a4763fb752821d5217732cfd8af5a9beb; requires correct prior schema/source, complete=false and exactly one successful download command with group_absent=true.",
+    "Reuses only that old ordinary wheelhouse; removes the download command and does not create another wheelhouse or silently retry download.",
+    "All expected filenames must match the frozen wheel plan exactly; each complete wheel is independently streamed through SHA256 and actual-byte count before ZIP metadata and local install.",
+    "Adds filename.count('/')==1 before the existing .dist-info/METADATA suffix test. This selects the top-level distribution metadata and excludes nested vendored dist-info records. Still requires exactly one bounded unencrypted metadata member and canonical Name/Version equality.",
+    "Creates local file-URI requirements with each frozen SHA; preserves --require-hashes --no-deps --only-binary --no-index --force-reinstall --no-compile, pip check, the pinned isolated import verifier and pip freeze.",
+    "The old failed directory is included in monitored disk usage; no old receipts, wheels or failure logs are deleted or overwritten.",
+    "Rechecks the exact failed receipt at final publication, alongside original resolution/source/import-verifier checks.",
+    "All source/runtime/import-verifier pins, prospective frozen-plan requirements and no-science-before-dependencies gate remain unchanged."
+  ],
+  "resources_unchanged": {
+    "deadline_seconds": 600,
+    "command_cleanup_seconds": 2,
+    "per_wheel_max_bytes": 536870912,
+    "complete_wheelhouse_max_bytes": 2147483648,
+    "observed_preparation_disk_max_bytes": 4294967296,
+    "required_linux_cgroup_memory_max_bytes": 4294967296,
+    "cpu": "normal cgroup quota at most one CPU plus one-CPU affinity, nice15",
+    "address_space_limit_modified": false,
+    "metadata_max_bytes": 2097152,
+    "log_cap_per_stream_bytes": 2097152
+  },
+  "evidence_limits": [
+    "The code is bound to the actual failure receipt by SHA, but this narrow review did not re-read the remote receipt bytes or actual wheel ZIPs.",
+    "The reported setuptools top-level-plus-vendored metadata counts are root-observed evidence, not an independent ZIP scan in this review.",
+    "No guarantee of successful import or install follows from static review; root retains the unique actual execution and failure capture.",
+    "No Python AST/import, child process from candidate, network/download, pip, Torch/model/forward, science, H or ref update was executed."
+  ]
+}

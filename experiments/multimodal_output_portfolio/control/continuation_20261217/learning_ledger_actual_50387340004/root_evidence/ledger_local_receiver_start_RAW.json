@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "-c",
+      "import hashlib, io, json, os, pathlib, resource, signal, stat, sys, time, urllib.error, urllib.parse, urllib.request, zipfile, zlib\nROOT = pathlib.Path(\"/Users/qianqi/HeptaRuntimeTasks/ndu-ledger-original-50387340004-v1\")\nEXPECTED_SIZE = 2280878\nEXPECTED_SHA = \"f4f13b97cb2624e74b8d1fe46b6008a12bec60970423ad4382c743c190da91d2\"\ndef fail_timeout(*_):\n    raise TimeoutError(\"pure reception 60-second deadline\")\ndef identity(raw):\n    return {\"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest(),\n            \"git_blob\": hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw).hexdigest()}\nsignal.signal(signal.SIGALRM, fail_timeout)\nsignal.alarm(60)\nresource.setrlimit(resource.RLIMIT_CPU, (10, 12))\nresource.setrlimit(resource.RLIMIT_FSIZE, (64 * 1024**2, 64 * 1024**2))\nresource.setrlimit(resource.RLIMIT_AS, (256 * 1024**2, 256 * 1024**2))\nresource.setrlimit(resource.RLIMIT_CORE, (0, 0))\nstart = time.monotonic()\nrequest_raw = sys.stdin.buffer.readline(16385)\nif not request_raw.endswith(b\"\\n\") or len(request_raw) > 16384:\n    raise ValueError(\"bounded complete one-line request\")\nrequest = json.loads(request_raw)\nif set(request) != {\"source_zip\", \"source_version\"}:\n    raise ValueError(\"fixed existing archive input\")\nsource_zip = pathlib.Path(request[\"source_zip\"])\nif str(source_zip) != \"/private/tmp/hepta-ndu-ledger-reception-oaa95tep/artifact.zip\" or source_zip.resolve() != source_zip:\n    raise ValueError(\"original canonical archive\")\nif request[\"source_version\"] != \"16777232:754867339:2280878:1797635314311977934:1797635314314033358\":\n    raise ValueError(\"original archive version\")\nROOT.mkdir(mode=0o700, parents=True, exist_ok=False)\n(ROOT / \"originals\").mkdir()\nreport = {\"schema\": \"hepta.learning-ledger-original-artifact.reception.v1\", \"run_id\": 50387340004,\n          \"artifact_id\": 17272878215, \"expected_zip_bytes\": EXPECTED_SIZE,\n          \"expected_zip_sha256\": EXPECTED_SHA, \"members\": [], \"passed\": False,\n          \"science_or_candidate_execution\": False}\ntry:\n    with os.fdopen(os.open(source_zip, os.O_RDONLY | os.O_NOFOLLOW), \"rb\") as stream:\n        before = os.fstat(stream.fileno())\n        version = lambda s: \":\".join(str(x) for x in (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns))\n        if not stat.S_ISREG(before.st_mode) or version(before) != request[\"source_version\"]:\n            raise ValueError(\"original archive descriptor\")\n        raw = stream.read(EXPECTED_SIZE + 1)\n        if version(os.fstat(stream.fileno())) != request[\"source_version\"]:\n            raise ValueError(\"original archive changed\")\n    report[\"source_zip\"] = str(source_zip)\n    report[\"source_version\"] = request[\"source_version\"]\n    report[\"http_requests\"] = 0\n    report[\"origin\"] = \"previous successful normal GitHub artifact download; ROOT H job 1a28b69f748-774e-677f\"\n    with (ROOT / \"original_artifact.zip\").open(\"xb\") as stream:\n        stream.write(raw)\n    report[\"zip_identity\"] = identity(raw)\n    if len(raw) != EXPECTED_SIZE or report[\"zip_identity\"][\"sha256\"] != EXPECTED_SHA:\n        raise ValueError(\"original platform ZIP identity\")\n    with zipfile.ZipFile(io.BytesIO(raw)) as archive:\n        infos = archive.infolist()\n        if len(infos) > 2048 or len({i.filename for i in infos}) != len(infos):\n            raise ValueError(\"bounded unique ZIP members\")\n        if sum(i.file_size for i in infos) > 128 * 1024**2:\n            raise ValueError(\"uncompressed cap\")\n        for info in infos:\n            path = pathlib.PurePosixPath(info.filename)\n            if not info.filename or path.is_absolute() or \"..\" in path.parts or \"\\\\\" in info.filename or \"\\0\" in info.filename:\n                raise ValueError(\"ZIP member path\")\n            mode = (info.external_attr >> 16) & 0xFFFF\n            if stat.S_ISLNK(mode) or info.flag_bits & 1 or info.file_size > 32 * 1024**2:\n                raise ValueError(\"ZIP member type or size\")\n            dest = ROOT / \"originals\" / path\n            if info.is_dir():\n                dest.mkdir(parents=True, exist_ok=True)\n                continue\n            data = archive.read(info)\n            crc = zlib.crc32(data) & 0xFFFFFFFF\n            if len(data) != info.file_size or crc != info.CRC:\n                raise ValueError(\"full member size/CRC\")\n            dest.parent.mkdir(parents=True, exist_ok=True)\n            with dest.open(\"xb\") as stream:\n                stream.write(data)\n            report[\"members\"].append({\"path\": info.filename, **identity(data), \"crc32\": \"%08x\" % crc,\n                                      \"compressed_bytes\": info.compress_size, \"crc_verified\": True})\n        report[\"central_directory_entries\"] = len(infos)\n        report[\"file_members\"] = len(report[\"members\"])\n        report[\"uncompressed_file_bytes\"] = sum(i[\"bytes\"] for i in report[\"members\"])\n        report[\"all_member_crc_verified\"] = True\n    report[\"passed\"] = True\nexcept BaseException as error:\n    report[\"error_type\"] = type(error).__name__\n    report[\"error\"] = str(error) if not isinstance(error, urllib.error.URLError) else type(error).__name__\nfinally:\n    report[\"elapsed_seconds\"] = time.monotonic() - start\n    report[\"resource_usage\"] = {k: getattr(resource.getrusage(resource.RUSAGE_SELF), k) for k in (\"ru_utime\", \"ru_stime\", \"ru_maxrss\")}\n    (ROOT / \"RECEPTION.json\").write_text(json.dumps(report, indent=2) + \"\\n\", encoding=\"utf-8\")\n    signal.alarm(0)\nprint(json.dumps({k: report.get(k) for k in (\"passed\", \"zip_identity\", \"file_members\", \"uncompressed_file_bytes\", \"error\")}), flush=True)\nraise SystemExit(0 if report[\"passed\"] else 1)\n"
+    ],
+    "created_unix_ms": 1797635560133,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a28b6dd2c5-774e-6793",
+    "idempotency_key": "ndu-root-ledger-local-archive-reception-mac-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a28b6dd2c5-774e-6793",
+    "request_digest": "a39c780f78db6a61d32f131b8817715a800154f60ba0c1ff0db03f5b11a4a0cf",
+    "request_fingerprint": 11789429932396604001,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a28b6dd2c5-774e-6793"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 98296,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a28b6dd2c5-774e-6793"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

@@ -1,0 +1,65 @@
+{
+  "schema": "ndu-readonly-capacity-after-cpu-v1",
+  "checks": [
+    {
+      "check": "lazy_same_request_status_after_cpu",
+      "exit_code": 0,
+      "ok": true,
+      "raw_sha256": "544b9df613e6b3559324fa88b6f9652b2a03b17ad6d0dd697b7b2a89bb7221e3",
+      "raw_bytes": 4645,
+      "request_id": "ndu-lazy-decoder-20261214-kaggle-v1",
+      "provider_request_id": "hc-ae6089d9d231702ce4b4adf41de7fe5bb67503fd",
+      "state": "RECONCILIATION_REQUIRED",
+      "observation_error": "HTTP_ERROR",
+      "updated_at": "2026-12-14T16:50:01.613454+00:00",
+      "submit_error": {
+        "code": "PROVIDER_REJECTED"
+      },
+      "gpu_execution_confirmed": false
+    },
+    {
+      "check": "colab_capacity_after_cpu",
+      "exit_code": 0,
+      "ok": true,
+      "raw_sha256": "12ae6e7b1f91b3a16b30bb57335e99f691f86ad1f338c84852c28b4b65b96f08",
+      "raw_bytes": 1623,
+      "result_keys": [
+        "automatic_account_rotation",
+        "candidates",
+        "elapsed_seconds",
+        "observed_at",
+        "quota_is_allocation_guarantee",
+        "schema"
+      ],
+      "candidates": [
+        {
+          "active_runtime_count": 0,
+          "authenticated": true,
+          "blockers": [],
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true
+        },
+        {
+          "active_runtime_count": 0,
+          "authenticated": true,
+          "blockers": [],
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true
+        },
+        {
+          "active_runtime_count": 0,
+          "authenticated": true,
+          "blockers": [],
+          "profile_binding_ready": true,
+          "provider": "colab",
+          "ready": true
+        }
+      ],
+      "error_code": null
+    }
+  ],
+  "provider_execute_called": false,
+  "runtime_profiles_edited": false
+}

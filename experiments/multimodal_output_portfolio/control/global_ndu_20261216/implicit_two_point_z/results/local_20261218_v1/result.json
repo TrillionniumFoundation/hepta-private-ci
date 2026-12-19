@@ -1,0 +1,107 @@
+{
+  "schema": "ndu-two-point-implicit-z-exact-v1",
+  "scope": "A fixed finite Bernoulli implicit BSDE scheme; not a continuous BSDE solver, real model or population experiment.",
+  "source_sha256": "64f0c5bdb80bf6ab95d2fba199cecd585da4ed034562f7f6933acd45aee9c5dd",
+  "python": "3.12.16",
+  "isolated": true,
+  "bytecode_disabled": true,
+  "groups": 3,
+  "parameter_points": 5,
+  "rows": [
+    {
+      "theta": "-1/16",
+      "mean": "79/160",
+      "z": "7/16",
+      "value": "2283/6400",
+      "weights": [
+        "5/16",
+        "39/80"
+      ],
+      "derivative": "-19/200"
+    },
+    {
+      "theta": "-3/400",
+      "mean": "1997/4000",
+      "z": "197/400",
+      "value": "280711/800000",
+      "weights": [
+        "603/2000",
+        "997/2000"
+      ],
+      "derivative": "-117/1000"
+    },
+    {
+      "theta": "0/1",
+      "mean": "1/2",
+      "z": "1/2",
+      "value": "7/20",
+      "weights": [
+        "3/10",
+        "1/2"
+      ],
+      "derivative": "-3/25"
+    },
+    {
+      "theta": "1/200",
+      "mean": "1001/2000",
+      "z": "101/200",
+      "value": "69879/200000",
+      "weights": [
+        "299/1000",
+        "501/1000"
+      ],
+      "derivative": "-61/500"
+    },
+    {
+      "theta": "1/16",
+      "mean": "81/160",
+      "z": "9/16",
+      "value": "2187/6400",
+      "weights": [
+        "23/80",
+        "41/80"
+      ],
+      "derivative": "-29/200"
+    }
+  ],
+  "true_gradient": "-3/25",
+  "omitted_g_z_gradient": "2/25",
+  "learning_rate": "1/16",
+  "true_step": "-3/400",
+  "omitted_step": "1/200",
+  "true_gain": "711/800000",
+  "omitted_gain": "-121/200000",
+  "outside_domain_increase_in_child_value": "1/100",
+  "outside_domain_change_in_parent_value": "-201/200000",
+  "all_checks_passed": true,
+  "accepted_real_candidate": false,
+  "new_rng_calls": 0,
+  "model_forward_calls": 0,
+  "training_steps": 0,
+  "child_processes": 0,
+  "resource_observation": {
+    "cpu_soft_hard": [
+      2,
+      3
+    ],
+    "as_soft_hard": [
+      134217728,
+      134217728
+    ],
+    "fsize_soft_hard": [
+      131072,
+      131072
+    ],
+    "core_soft_hard": [
+      0,
+      0
+    ],
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "process_cpu_seconds": 0.037710092,
+    "max_rss_kib_linux": 10752,
+    "elapsed_before_serialization_seconds": 0.0008967610046966001
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "schema": "owner-terminal-joint-isolated-source-candidate-v1",
+  "base_commit": "e8732f21ade84a250128a8cf9a8cb3cf168d1da7",
+  "publication_owner": "/root",
+  "files": [
+    {"name":"owner_terminal_joint.rs","path":"codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs","bytes":13005,"lines":272,"sha256":"2c5617c486a5f2bc78013ce2eca8c6e79f56357c8ea35e81a66b44cb56c3c391","git_blob":"090af9af66f2bafd7bcc068251923d952a8b5457"},
+    {"name":"owner_terminal_joint_tests.rs","path":"codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs","bytes":16249,"lines":290,"sha256":"7ecd4e445d3a343340cb0575c2e11f79b1d845f792a3e86a0f7f6611f57df49e","git_blob":"e98ecd47068b900aa2ed1c273d9bab3b306e4f95"},
+    {"name":"owner_terminal.rs","path":"codex-rs/hepta-bellman-operator/src/owner_terminal.rs","bytes":8815,"lines":231,"sha256":"b3a1995de73005b2cf663b67caf7b05f3bb1c0f03e9003bded69aa791facc2f4","git_blob":"ba9f09c6c5a6b16a460dd8121b98676b81263343"},
+    {"name":"lib.rs","path":"codex-rs/hepta-bellman-operator/src/lib.rs","bytes":13152,"lines":344,"sha256":"0f9cea76e67dcd5328debf6ba4bf7b14864314586597782a3e7d2f2c3b10ff7c","git_blob":"7f71245e6812f12273ef1d89b966dcf936b627ae"}
+  ],
+  "base_files": [
+    {"path":"codex-rs/hepta-bellman-operator/src/owner_terminal.rs","git_blob":"66563aa4ca9758d6f1d9491ece8eaef6d07f75c4","added_lines":9,"removed_lines":0,"inverse_exact":true},
+    {"path":"codex-rs/hepta-bellman-operator/src/lib.rs","git_blob":"4a7b7ba298f01667cc3d513586511687410c0940","added_lines":6,"removed_lines":0,"inverse_exact":true}
+  ],
+  "dependencies_and_source_evidence": [
+    {"path":"codex-rs/hepta-learning-ledger/src/model.rs","git_blob":"ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d","read_scope":"full"},
+    {"path":"codex-rs/hepta-learning-ledger/src/production.rs","git_blob":"9b45e099134fb06df367fd13eac87f06f26f4980","read_scope":"1-470 and 576-706; read_dataset_records exact Vec<&LedgerRecord>"},
+    {"path":"codex-rs/hepta-bellman-operator/src/joint_world_model.rs","git_blob":"a4b7e67d330c5b0c62de3119c84c524de6514177","read_scope":"full; unchanged"},
+    {"path":"codex-rs/hepta-bellman-operator/src/joint_entropic.rs","git_blob":"c674248f084d67d5691dde8d0e8f4042ca377ee7","read_scope":"full; unchanged"},
+    {"path":"codex-rs/hepta-bellman-operator/src/work_control.rs","git_blob":"e5d070ea8162e98353961aa133636c5d965bbfdc","read_scope":"full; unchanged"},
+    {"path":"codex-rs/hepta-bellman-operator/Cargo.toml","git_blob":"5231fed894f15b6e5ba6255523709067ea656e3d","read_scope":"full; no new dependency"},
+    {"path":"codex-rs/hepta-agentd/tests/support/terminal_cell_owner.rs","git_blob":"ca00208afec224039dc1d0c7ce18024ca63c2db7","read_scope":"full; fixture API source, not runtime include"},
+    {"path":"codex-rs/hepta-learning-ledger/src/trust_distribution.rs","git_blob":"4a077f8f9601b0ca1dc5973c044da2201b8c6686","read_scope":"activate_learning_trust signature/opening only"}
+  ],
+  "root_agents_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+  "normal_404_nested_agents": ["codex-rs/AGENTS.md","codex-rs/hepta-bellman-operator/AGENTS.md","codex-rs/hepta-bellman-operator/src/AGENTS.md"],
+  "original_bytes_read_back_from_git": true,
+  "authored_rust_added_lines_before_formatter": 577,
+  "rust_removed_lines": 0,
+  "planned_real_owner_tests": 4,
+  "new_dependencies": false,
+  "cross_crate_include": false,
+  "original_joint_cores_modified": false,
+  "old_mean_api_modified": false,
+  "e873_existing_ci_identity_changed": false,
+  "ast_or_rust_parse_run": false,
+  "rust_compilation_run": false,
+  "tests_run": false,
+  "just_fix_run": false,
+  "just_fmt_run": false,
+  "H_calls": 0,
+  "git_tree_commit_ref_writes": 0,
+  "production_shared_caller_connected": false,
+  "observed_value_goal_only": true,
+  "global_net_payoff_established": false,
+  "natural_control_benefit_established": false
+}

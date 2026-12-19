@@ -1,0 +1,68 @@
+{
+  "schema": "population-joint-entropic-source-scope-v1",
+  "prior_sources": [
+    {
+      "path": "NDU_CLOSED_LOOP_ERROR_BUDGET_ZH.md",
+      "git_blob": "9959c32740f3e41e7429a15c7121851f8e65da6e",
+      "scope": "Full current published text retrieved through Git; proof assumptions and recurrence reused"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "git_blob": "c674248f084d67d5691dde8d0e8f4042ca377ee7",
+      "scope": "Previous authored/frozen source; 16384 source rows, 1024 atom and finite target capacity; not modified or rerun"
+    },
+    {
+      "path": "joint_entropic_rust/CONTRACT_AND_TEST_PLAN_ZH.md",
+      "git_blob": "2c27cc30ff6018c9b6b6e0e05dbcd887a6d3d662",
+      "scope": "Previous frozen interface contract; separate population and numerical errors"
+    }
+  ],
+  "primary_public_sources": [
+    {
+      "author": "Wassily Hoeffding",
+      "year": 1963,
+      "title": "Probability Inequalities for Sums of Bounded Random Variables",
+      "url": "https://doi.org/10.1080/01621459.1963.10500830",
+      "pdf": "https://www.cs.rpi.edu/academics/courses/spring06/random/hoefding.pdf",
+      "scope": "Publisher abstract and original scan located; PDF text extraction returned zero lines. The used MGF/Chernoff inequality is independently proved in the note; no claimed full OCR review."
+    },
+    {
+      "authors": "Nicolas Fournier; Arnaud Guillin",
+      "url": "https://arxiv.org/pdf/1312.2128",
+      "version_observed": "v1 dated 2013-12-07",
+      "scope": "Retrieved pages1-3, definitions and Theorems1-2, moment/dimension dependence; unspecified theorem constants not silently used as computable radii"
+    },
+    {
+      "authors": "Jonathan Weed; Francis Bach",
+      "year": 2019,
+      "url": "https://www.jonathannilesweed.com/files/WeeBac19.pdf",
+      "doi": "10.3150/18-BEJ1065",
+      "scope": "Author-hosted published paper; retrieved pp2620-2628 concerning bounded metric, W1 dual, dimension/covering and main theorem; not entire paper re-proved"
+    }
+  ],
+  "new_derivations": [
+    "Fixed-payoff finite-class entropic Hoeffding log-ratio and confidence interval",
+    "Support-aware W1-to-CE continuity",
+    "Explicit cell coupling and category union radius",
+    "Uniform-cube finite-support lower bound",
+    "Capacity-compatible post-selection target counterexample",
+    "Rare-bad reward indistinguishability",
+    "Substitution into existing dynamic critic/policy error recurrence"
+  ],
+  "execution": {
+    "candidate_python_executed": false,
+    "candidate_ast_or_import": false,
+    "new_samples": 0,
+    "new_training": 0,
+    "old_gate_reruns": 0,
+    "H_calls": 0,
+    "git_tree_commit_ref_writes": 0
+  },
+  "unresolved": [
+    "Actual sampling design and conditional independence",
+    "Whole reachable support and continuation extension",
+    "Numerical error bound for current F64 Rust point estimates",
+    "Population residual and actual shared actor suboptimality",
+    "General NDU innovation/time/reset fields absent from current joint API"
+  ]
+}

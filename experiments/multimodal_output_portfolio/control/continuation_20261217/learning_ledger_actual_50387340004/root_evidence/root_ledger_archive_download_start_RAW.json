@@ -1,0 +1,38 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-S",
+      "-B",
+      "-u",
+      "-c",
+      "import sys,json,hashlib,urllib.request,urllib.parse,tempfile,os,time\nfrom pathlib import Path\np=json.loads(sys.stdin.buffer.read(32769))\nif set(p)!={\"schema\",\"url\",\"bytes\",\"sha256\"} or p[\"schema\"]!=\"hepta.root.artifact-download.v1\": raise ValueError(\"input\")\nif p[\"bytes\"]!=2280878 or p[\"sha256\"]!=\"f4f13b97cb2624e74b8d1fe46b6008a12bec60970423ad4382c743c190da91d2\": raise ValueError(\"fixed archive\")\nu=urllib.parse.urlsplit(p[\"url\"])\nif u.scheme!=\"https\" or u.hostname!=\"sdmntpreastus3.oaiusercontent.com\" or u.username or u.password or u.fragment: raise ValueError(\"normal file origin\")\nclass NoRedirect(urllib.request.HTTPRedirectHandler):\n def redirect_request(self,*args,**kwargs): return None\nout=Path(tempfile.mkdtemp(prefix=\"hepta-ndu-ledger-reception-\",dir=\"/tmp\"))\nstart=time.monotonic(); n=0; sha=hashlib.sha256(); git=hashlib.sha1(b\"blob \"+str(p[\"bytes\"]).encode()+b\"\\0\")\nreport={\"schema\":\"hepta.root.artifact-download.result.v1\",\"artifact_id\":17272878215,\"expected_bytes\":p[\"bytes\"],\"expected_sha256\":p[\"sha256\"],\"candidate_execution\":False,\"candidate_AST\":False,\"http_requests\":0,\"output_directory\":str(out),\"complete\":False}\ntry:\n report[\"http_requests\"]=1\n with urllib.request.build_opener(NoRedirect()).open(urllib.request.Request(p[\"url\"],headers={\"User-Agent\":\"HeptaRootEvidenceReader/1\"}),timeout=20) as response:\n  if response.status!=200: raise ValueError(\"HTTP status\")\n  report[\"http_status\"]=response.status\n  with os.fdopen(os.open(out/\"artifact.zip.part\",os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),\"wb\") as f:\n   while True:\n    if time.monotonic()-start>45: raise TimeoutError(\"data deadline\")\n    b=response.read(min(65536,p[\"bytes\"]+1-n))\n    if not b: break\n    n+=len(b)\n    if n>p[\"bytes\"]: raise ValueError(\"body exceeds fixed size\")\n    sha.update(b);git.update(b);f.write(b)\n   f.flush();os.fsync(f.fileno())\n if n!=p[\"bytes\"] or sha.hexdigest()!=p[\"sha256\"]: raise ValueError(\"archive identity\")\n os.rename(out/\"artifact.zip.part\",out/\"artifact.zip\")\n report.update(complete=True,artifact_path=str(out/\"artifact.zip\"),git_blob=git.hexdigest())\nexcept BaseException as error:\n report[\"error_type\"]=type(error).__name__\nreport.update(observed_body_bytes=n,sha256=sha.hexdigest(),elapsed_seconds=time.monotonic()-start)\nraw=json.dumps(report,sort_keys=True,ensure_ascii=True,allow_nan=False)+\"\\n\"\nwith (out/\"receipt.json\").open(\"x\") as f: f.write(raw);f.flush();os.fsync(f.fileno())\nprint(raw,end=\"\",flush=True)\nraise SystemExit(0 if report[\"complete\"] else 2)\n"
+    ],
+    "created_unix_ms": 1797635307336,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a28b69f748-774e-677f",
+    "idempotency_key": "ndu-root-ledger-artifact-download-mac-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a28b69f748-774e-677f",
+    "request_digest": "dc2291f621164be7881b525f75e4075ec3524a7a7a5a8a51da9b8f28b0a83e85",
+    "request_fingerprint": 15862401323855399911,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a28b69f748-774e-677f"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 92896,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a28b69f748-774e-677f"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

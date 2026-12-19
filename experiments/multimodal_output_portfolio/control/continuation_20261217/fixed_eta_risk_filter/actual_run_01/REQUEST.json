@@ -1,0 +1,48 @@
+{
+  "schema": "finite-risk-filter-actual-invocation-v1",
+  "started_utc": "2026-12-18T12:15:05.115023+00:00",
+  "argv": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/workspace/hepta-ndu-research/publication_queue/fixed_eta_risk_filter/verify_finite_risk_filter.py",
+    "--core",
+    "/workspace/hepta-ndu-research/publication_queue/fixed_eta_risk_filter/finite_risk_filter.py",
+    "--out",
+    "/workspace/hepta-ndu-research/publication_queue/fixed_eta_risk_filter/actual_run_01/checks",
+    "--expected-core-sha256",
+    "728c42a91722a1af91a3e1b38b8791bb8ff2e23f9b12960f5047f9b03af364c6",
+    "--expected-source-sha256",
+    "fa07c63a9600037bca59fefe0f1f1349a01560045d8df07b5ee9ca993657aa7c"
+  ],
+  "cwd": "/workspace/hepta-ndu-research/publication_queue/fixed_eta_risk_filter",
+  "source_before": {
+    "finite_risk_filter.py": {
+      "bytes": 8189,
+      "sha256": "728c42a91722a1af91a3e1b38b8791bb8ff2e23f9b12960f5047f9b03af364c6"
+    },
+    "verify_finite_risk_filter.py": {
+      "bytes": 18756,
+      "sha256": "fa07c63a9600037bca59fefe0f1f1349a01560045d8df07b5ee9ca993657aa7c"
+    }
+  },
+  "parent_source": {
+    "bytes": 4873,
+    "sha256": "c7d43b73fb90a6c4385a6e70a9d035a4292abd6b3bb495d57bf725b146c4f3fb"
+  },
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "machine": "x86_64",
+  "limits": {
+    "cpu_soft_seconds": 5,
+    "cpu_hard_seconds": 6,
+    "address_space_bytes": 134217728,
+    "file_bytes": 2097152,
+    "wall_seconds": 10,
+    "cleanup_wall_seconds": 2,
+    "cpu_affinity": [
+      0
+    ]
+  },
+  "scope": "six fixed exact filter/path groups; 134 policies and 16402 original finite paths; no model learning, RNG or old solvers"
+}

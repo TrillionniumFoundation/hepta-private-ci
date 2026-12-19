@@ -1,0 +1,216 @@
+{
+  "schema": "tiny-final-policy-hia-conditional-binding-v1",
+  "status": "ANALYTIC_MODEL_EXPECTATION_NO_NEW_KERNEL_EXECUTION",
+  "model": {
+    "git_blob": "ef3522d56f7b293db520fcd2f1ce593515d6da2b",
+    "bytes": 132,
+    "sha256": "632105447980bde962fe5f9ee6ca703799b3eabd5337860b1f0add16558adc53",
+    "omega": [
+      "3",
+      "4"
+    ],
+    "p": [
+      "3",
+      "4"
+    ],
+    "parameter_count": 2
+  },
+  "source": {
+    "git_blob": "ef2825b44be0c48e5c85f189b65eff50343c4681",
+    "bytes": 26685,
+    "sha256": "eed469698c80ae5beef2f4583de94e1b3fcde0168642bfffdacb5d3488eb047e"
+  },
+  "kernel": {
+    "function": "risk_terminal_numerator",
+    "git_blob": "febda1d67eaf556e09b4ad69b0c9ea88a0dbc81a",
+    "bytes": 1329,
+    "sha256": "3bda058c97028a12fcb96b8a4509593afcef1a5b5c82a9d34ada0530efd13d88",
+    "argument_order": [
+      "u0:u64",
+      "u1:u64",
+      "reward_state0:bool"
+    ],
+    "formula": "u0+u1+(reward_state0?u1:u0)",
+    "canonical_locally_derived_blob": "a50070cfc8a9403a6d1a44b963a5c86e2c497c5a",
+    "canonical_sha256": "1f9fff89a22bdd58f12824ce700cb470ecfb6a3edc5985f1fadc76d394b3a50c"
+  },
+  "contract": {
+    "eta": "exact ln(2)",
+    "target": "fixed input XOR T",
+    "base_reward": "1[Y1=T]+1[Y2!=Y1]",
+    "coin_law": "M1,M2~Bernoulli(omega), B~Bernoulli(p), mutually independent in the declared model",
+    "second_command": "B?1-Y1:Y1",
+    "flip_probability": [
+      "5",
+      "8"
+    ],
+    "risk_mass": "rho_y(s)=E[2^(-1[Y1=T])*1[Y1=y,Y2=s]]",
+    "terminal_state_order": [
+      "Y2=0",
+      "Y2=1"
+    ],
+    "selector": "bool(Y1), distinct from sampled policy coin B",
+    "physical_branch_probability_already_in_rho": true,
+    "normalize_and_drop_mass": false
+  },
+  "branches": [
+    {
+      "target": 0,
+      "y1": 0,
+      "branch_probability": [
+        "3",
+        "4"
+      ],
+      "risk_numerators": [
+        "9",
+        "15"
+      ],
+      "reward_state0": false,
+      "terminal_reward": [
+        0,
+        1
+      ],
+      "exact_return": "33",
+      "risk_denominator": "64",
+      "terminal_partition": [
+        "33",
+        "128"
+      ]
+    },
+    {
+      "target": 0,
+      "y1": 1,
+      "branch_probability": [
+        "1",
+        "4"
+      ],
+      "risk_numerators": [
+        "10",
+        "6"
+      ],
+      "reward_state0": true,
+      "terminal_reward": [
+        1,
+        0
+      ],
+      "exact_return": "22",
+      "risk_denominator": "64",
+      "terminal_partition": [
+        "22",
+        "128"
+      ]
+    },
+    {
+      "target": 1,
+      "y1": 1,
+      "branch_probability": [
+        "3",
+        "4"
+      ],
+      "risk_numerators": [
+        "15",
+        "9"
+      ],
+      "reward_state0": true,
+      "terminal_reward": [
+        1,
+        0
+      ],
+      "exact_return": "33",
+      "risk_denominator": "64",
+      "terminal_partition": [
+        "33",
+        "128"
+      ]
+    },
+    {
+      "target": 1,
+      "y1": 0,
+      "branch_probability": [
+        "1",
+        "4"
+      ],
+      "risk_numerators": [
+        "6",
+        "10"
+      ],
+      "reward_state0": false,
+      "terminal_reward": [
+        0,
+        1
+      ],
+      "exact_return": "22",
+      "risk_denominator": "64",
+      "terminal_partition": [
+        "22",
+        "128"
+      ]
+    }
+  ],
+  "result": {
+    "partition_each_target": [
+      "55",
+      "128"
+    ],
+    "partition_fixed_64_cells": [
+      "55",
+      "128"
+    ],
+    "maximum_input": "15",
+    "maximum_first_sum": "24",
+    "maximum_return": "33",
+    "host_branch_sum": "55",
+    "host_denominator": "128",
+    "risk_total_before_terminal": [
+      "5",
+      "8"
+    ],
+    "symbolic_ce": "-log2(55/128)"
+  },
+  "fee": {
+    "comparison_fee": [
+      "1",
+      "64"
+    ],
+    "included_in_base_partition": false,
+    "net_partition": "2^(1/64)*55/128",
+    "net_ce": "-log2(55/128)-1/64",
+    "non_dyadic_fee_factor_implemented_by_hia": false,
+    "total_deployment_cost_established": false
+  },
+  "non_claims": {
+    "empirical_sample_partition": false,
+    "new_native_execution": false,
+    "new_vm_execution": false,
+    "new_smt_execution": false,
+    "new_hia_execution": false,
+    "new_scientific_execution": false,
+    "new_optimization": false,
+    "hia_filter": false,
+    "hia_media_decode": false,
+    "hia_sampler": false,
+    "hia_branch_aggregation": false,
+    "hia_division": false,
+    "hia_ce_or_log": false,
+    "hia_training": false,
+    "all_training_parameters_dyadic": false,
+    "full_path_order_reconstructed": false,
+    "prng_iid_proved": false,
+    "original_acceptance_fields_modified": false,
+    "new_runtime_gain_established": false
+  },
+  "midtraining_out_of_scope_p": [
+    "409628476254983",
+    "548219924643840"
+  ],
+  "history": {
+    "original_canonical_read_unknown_and_cancel_unknown_preserved": true,
+    "prior_22_cases_unchanged": true
+  },
+  "prior_evidence": {
+    "dyadic_proof": "3f55eb469f9dc65ac5cff845ad22ef4a73ecff4c",
+    "hia_actual_peer": "e4e8a953d4a8d75bc7420b965ff9c26b93e2b48d",
+    "hia_bytes_cost_addendum": "236856ce1427223a03462202ba5494c4012a1fa5",
+    "tiny_actual_peer": "38be12f0b8679264a389f0ceb7036a088a694950"
+  }
+}

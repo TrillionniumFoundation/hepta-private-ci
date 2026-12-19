@@ -1,0 +1,178 @@
+{
+  "schema": "hepta-neural-residual-cloud-receipt-public-v1",
+  "request_id": "ndu-neural-residual-20261214-v1",
+  "provider": "colab",
+  "provider_job_id": "8fe2e6f1-8799-4c49-b8a8-ea3151f00cc4",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "router_state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "compute_succeeded": true,
+  "source_exit_code": 0,
+  "runtime_release_phase": "released",
+  "owned_runtime_released": true,
+  "provider_allocation_spec": {
+    "accelerator": "T4",
+    "shape": "STANDARD",
+    "variant": "GPU"
+  },
+  "source_work_budget_seconds": 540.0,
+  "provider_timeout_seconds": 600,
+  "provider_default_networking": true,
+  "inputs_downloaded_without_authentication": true,
+  "source_commit": "e39462cfea48353884e0b15a0f13f4f56430811c",
+  "protocol": "anchored-residual-v1",
+  "protocol_document_sha256": "e3cd7efb128886edd18ce1844d3f2b212a97baf91524442784f77a9eced58170",
+  "source_sha256": "ad5069bf236ee16b103a0def0dea2654886e0de7d7d24cfa521fc1cc6d67603e",
+  "base_source_sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+  "base_result_sha256": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138",
+  "base_manifest_sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+  "wrapper_sha256": "5e0421335882cd6bc41fe487bacfa1ee5337716cbdfa47a945dcd6de74b25d2f",
+  "wrapper_bytes": 5962,
+  "all_input_file_bytes_verified_before_execution": true,
+  "inputs": [
+    {
+      "bytes": 802287,
+      "name": "result.json",
+      "sha256": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/result.json"
+    },
+    {
+      "bytes": 2155,
+      "name": "artifact-manifest.json",
+      "sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/artifact-manifest.json"
+    },
+    {
+      "bytes": 19981,
+      "name": "frozen_source.py",
+      "sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/run_neural_portfolio.py"
+    },
+    {
+      "bytes": 22642,
+      "name": "run_residual_refinement.py",
+      "sha256": "ad5069bf236ee16b103a0def0dea2654886e0de7d7d24cfa521fc1cc6d67603e",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/run_residual_refinement.py"
+    },
+    {
+      "bytes": 70618,
+      "name": "checkpoint_11_hepta.pt",
+      "sha256": "daeaba3919a1938c0be07641df658f9683d93100925991538b9a310681aa5874",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_11_hepta.pt"
+    },
+    {
+      "bytes": 70865,
+      "name": "checkpoint_11_ordinary.pt",
+      "sha256": "c192c92ac13c5605736159a2b8619f96837c1c9b3f43b6b026cb404d03d3cdd0",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_11_ordinary.pt"
+    },
+    {
+      "bytes": 70618,
+      "name": "checkpoint_23_hepta.pt",
+      "sha256": "aa68846b518e702014c1855fa423fc081e2a6868a356826dfe6f3972d17ce0b6",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_23_hepta.pt"
+    },
+    {
+      "bytes": 70865,
+      "name": "checkpoint_23_ordinary.pt",
+      "sha256": "0405ba053efaa62e0d6ab21bea0c17a8e1a6609af5c35f6f30525e24023d9fc7",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_23_ordinary.pt"
+    },
+    {
+      "bytes": 70618,
+      "name": "checkpoint_37_hepta.pt",
+      "sha256": "381519c922678d522da27b6da4dc7931ce7a66dc7246395b6a9869f694978706",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_37_hepta.pt"
+    },
+    {
+      "bytes": 70865,
+      "name": "checkpoint_37_ordinary.pt",
+      "sha256": "286155be9a79c5eb907631de7fdbb853b91146d1a90e1734ef7e8d66235b65f7",
+      "url": "https://raw.githubusercontent.com/TrillionniumFoundation/hepta-private-ci/e39462cfea48353884e0b15a0f13f4f56430811c/experiments/multimodal_output_portfolio/control/neural/results/original/checkpoint_37_ordinary.pt"
+    }
+  ],
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "cuda_available": true,
+  "torch": "2.14.1+cu130",
+  "cuda_execution_scope": "The pinned source requires CUDA before dataset/model construction, places inputs, models and training generators on cuda, completes all recorded optimization steps, and synchronizes CUDA around each measured phase. This experiment does not record a separate CUDA kernel-profiler trace.",
+  "complete": true,
+  "completed_runs": 12,
+  "residual_optimizer_steps": 3072,
+  "critic_optimizer_steps": 2880,
+  "refiner_gate_passed": true,
+  "controller_gate_passed": false,
+  "controller_gate_groups": [
+    {
+      "mode": "hepta",
+      "arm": "latest",
+      "passed": false
+    },
+    {
+      "mode": "hepta",
+      "arm": "initial_only",
+      "passed": false
+    },
+    {
+      "mode": "ordinary",
+      "arm": "latest",
+      "passed": false
+    },
+    {
+      "mode": "ordinary",
+      "arm": "initial_only",
+      "passed": false
+    }
+  ],
+  "outcome": "controller_gate_failed_test_not_opened",
+  "test_evaluated": false,
+  "test_and_ood_not_opened": true,
+  "source_elapsed_seconds": 72.62266118100001,
+  "input_download_seconds": 1.3200426899999798,
+  "wrapper_elapsed_seconds": 78.137557647,
+  "budget_dense_macs": 25184,
+  "initial_dense_macs": 10368,
+  "action_dense_macs": [
+    3504,
+    3504,
+    3600,
+    5328
+  ],
+  "critic_query_dense_macs": 2080,
+  "absolute_compute_price": 5.453752181500872e-07,
+  "cost_scope": "Executed dense Linear MACs; scalar/special functions and memory excluded. Fixed absolute kappa; synchronized phases and overall elapsed time separate.",
+  "data_scope": "Fresh noise, same60 IID clean factors and4 OOD factors. Test810404/OOD810505 created only after the global development gate.",
+  "archive": {
+    "file": "residual_v1_artifacts.zip",
+    "bytes": 871861,
+    "sha256": "2606b0be6117fb0dd8dd8aaf003477484c72f9436b3073261e44ef88daee66b2",
+    "members": 41
+  },
+  "result": {
+    "file": "result.json",
+    "bytes": 2392801,
+    "sha256": "fe8c5da8b87159b3039b8548dbce55947c6d9113be51036b8c8b15571cd9d850"
+  },
+  "artifact_manifest_sha256": "9dcc3b00f5b2f62b870779073c4a7a389060e6f57ede680d6d4ed795fc8a8b0a",
+  "manifest_members_size_and_hash_verified": 37,
+  "adapter_checkpoints": 12,
+  "controller_checkpoints": 12,
+  "predetermined_validation_previews": 12,
+  "missing_expected_artifacts": [],
+  "stdout": {
+    "bytes": 152,
+    "sha256": "c19d974bd64ece4ef48bdb9450f54c905c7fd4cb7f4bf27d609d865d7ffd9dd5",
+    "complete": true
+  },
+  "stderr": {
+    "bytes": 452,
+    "sha256": "40a6386d302f7c8874aa7cc316109b709e495e3c95c21720e7db6e8a14ea9d37",
+    "complete": true
+  },
+  "interpretation_limits": [
+    "The fixed engineering gates failed at the controller stage. This is retained negative development evidence, not a significance claim or a proof that every conditional controller must fail.",
+    "The run did not open sealed test/OOD data, extend the fixed training schedule, search new thresholds or fall back to CPU.",
+    "Fresh noise on 60 IID clean combinations is a bounded synthetic mechanism experiment, not real-data foundation-model or all-modality validation."
+  ],
+  "redaction": "Account identities, runtime endpoints, private directory paths and raw provider session details are omitted. The complete private provider receipts remain separately retained."
+}

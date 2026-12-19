@@ -1,0 +1,185 @@
+{
+  "schema": "ndu-shared-prefix-publication-and-runtime-observation-v1",
+  "publication_commit": "764dce2d039e41249d0b403cb08f64d840a6a2de",
+  "publication_tree": "634affd67ca09845cc0a7c068f77942e1c597d00",
+  "protocol_sha256": "c62ac9f4e46eb42f0e1392e3444fcaecb894e21341c26f2e0451b89d24f07b8f",
+  "new_sources": {
+    "prefix_cursor.py": "d1b98d64182282677dae2947850796d03cdca6caa84dc597715ff9c52f7d0288",
+    "run_prefix.py": "4c3324ab576bc98c73085a2621efd4d63e53b2c571a6294cb285b9a8bf061273"
+  },
+  "source_archive": {
+    "bytes": 12826,
+    "sha256": "aadb2766d16bfd1ce854f1c4a1670b02a8483b56e9b46c593f75bc29c506b5f6",
+    "create_only_remote_upload_returned_success": true
+  },
+  "remote_original_admission": {
+    "bytes": 37193,
+    "sha256": "7065e79927b01ec4b8a769d8d17152fdcdf314fd09d9c4415c2fd1ab92052371",
+    "read_complete": true
+  },
+  "source_only_stage": {
+    "host": "desktop",
+    "job_id": "1a28812579b-774e-4968",
+    "idempotency_key": "ndu81f0-prefix-source-stage-764dce2d-v1",
+    "request_digest": "7d0e21a964f3134dd5c75c7d590e3ed0bf99d7d481e6ed0068b936be78086306",
+    "launch_state": "launch_unknown",
+    "replayed": false,
+    "model_execution_in_request": false,
+    "subsequent_observations": "Remote job/source directory absent at observation; historical effects and future execution were not authoritatively resolved."
+  },
+  "scientific_request": {
+    "host": "desktop",
+    "job_id": "1a2881ad637-774e-49db",
+    "idempotency_key": "ndu81f0-shared-prefix-science-764dce2d-v1",
+    "request_digest": "101510306751efb84cbb43bdb0c1433cdac6eac1432e8cce2fc9a792fb952477",
+    "created_unix_ms": 1797579789879,
+    "launch_state": "launch_unknown",
+    "submitted_count": 1,
+    "replayed": false,
+    "launcher_sha256": "3510cf8cf9bdf77a9d03be15868c20691ad006d9f4a35b0c29586360c1a74242",
+    "request_file_sha256": "38548dfe9f1327b58f62cc897795ac281c054f0c45f9ec4d925bf5fdf3dd4146",
+    "separate_create_only_namespace": true,
+    "timeout_seconds": 660,
+    "memory_max_bytes_requested": 4294967296,
+    "cpu_quota_percent_requested": 100
+  },
+  "reconciliation": {
+    "process_status": "direct SSH original deadline expired; no automatic retry",
+    "process_read": "direct SSH original deadline expired; no automatic retry",
+    "status_authoritative": false,
+    "scientific_execution_outcome": "unknown",
+    "model_started": null,
+    "model_completed": null,
+    "exit_code": null,
+    "completed_cases": null,
+    "observed_decoder_calls": null,
+    "observed_decoder_linear_mac": null,
+    "result_artifacts_recovered": false
+  },
+  "protocol_expected_only": {
+    "cases": 12,
+    "scientific_checkpoints": 36,
+    "batch_nfe": 600,
+    "sample_nfe": 4800,
+    "decoder_linear_mac": 329357721600,
+    "endpoint_arrays_byte_exact": 12,
+    "trace_events_exact": 600
+  },
+  "claim_status": {
+    "source_published": true,
+    "source_syntax_checked": true,
+    "shared_prefix_numerical_equivalence_verified": false,
+    "end_to_end_multimodal_training_completed": false,
+    "policy_attached": false,
+    "early_stop_quality_measured": false,
+    "crash_recovery_demonstrated": false,
+    "no_execution_inferred_from_missing_artifact": false
+  },
+  "blocker": "One durable scientific request remains launch_unknown. A later bounded status/read pair reached the remote helper but it could not find the original private job directory. This establishes neither success nor failure nor non-execution.",
+  "next_step": "After normal runtime access is available, reconcile the original job 1a2881ad637-774e-49db with process_status/process_read. This observation does not authorize repeated polling or a replacement launch. Preserve frozen source/old artifacts while outcome is unknown. If outputs become available, verify their exact manifest and frozen all-case endpoint/trace contract.",
+  "prior_readonly_unknown": {
+    "idempotency_key": "ndu81f0-prefix-readonly-source-v1",
+    "job_id": null,
+    "replayed": false,
+    "inventory_reconciliation_error": "durable inventory source entry bound exceeded"
+  },
+  "evidence": {
+    "SCIENCE_LAUNCHER.py": {
+      "bytes": 4085,
+      "sha256": "3510cf8cf9bdf77a9d03be15868c20691ad006d9f4a35b0c29586360c1a74242"
+    },
+    "SCIENCE_REQUEST.json": {
+      "bytes": 4830,
+      "sha256": "38548dfe9f1327b58f62cc897795ac281c054f0c45f9ec4d925bf5fdf3dd4146"
+    },
+    "SCIENCE_START.raw.json": {
+      "bytes": 5604,
+      "sha256": "56dc0559ab7cd4d6f92481f814ccb08256f5e0b311702e551fe6782fd0d939e5"
+    },
+    "SCIENCE_STATUS_INITIAL.tool.json": {
+      "bytes": 216,
+      "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841"
+    },
+    "SCIENCE_READ_INITIAL.tool.json": {
+      "bytes": 216,
+      "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841"
+    },
+    "SOURCE_STAGE_REQUEST.json": {
+      "bytes": 3589,
+      "sha256": "091d42ed141f25e827dc584dbaf342def15bc9bc3ff844169554422d91339250"
+    },
+    "SOURCE_STAGE_START.raw.json": {
+      "bytes": 4396,
+      "sha256": "5ead4a3c95fbb688124133baa8571fd259457fa17424400e7f8d5c74a678474b"
+    },
+    "SOURCE_STAGE_STATUS_AFTER_PATH.tool.json": {
+      "bytes": 438,
+      "sha256": "dbb9589a00ede5aa1365b05d888f16976de57842c96c7f82c52e8c25d7049c0e"
+    },
+    "SOURCE_STAGE_PATH_OBSERVATION.tool.json": {
+      "bytes": 321,
+      "sha256": "ac812cc4411dc2cb7c3c5b43695626b05d21adfdb45d79f630da935aedd165bd"
+    },
+    "JOB_INVENTORY_OBSERVATION.tool.json": {
+      "bytes": 267,
+      "sha256": "300892b78bdaea6d910214d6224e56b122a36ea767b4af37fa1a1d85866e4915"
+    },
+    "SCIENCE_RECONCILIATION_02_STATUS.tool.json": {
+      "bytes": 438,
+      "sha256": "d342dcddbb4bccebc06a3ebc2831ce11d67659226cd56dbbbae1829e74d1b094"
+    },
+    "SCIENCE_RECONCILIATION_02_READ.tool.json": {
+      "bytes": 438,
+      "sha256": "d342dcddbb4bccebc06a3ebc2831ce11d67659226cd56dbbbae1829e74d1b094"
+    },
+    "SCIENCE_RECONCILIATION_02_CLOCK.json": {
+      "bytes": 132,
+      "sha256": "90646fed05473ecdf9521288e9e322f30b62bfc672034c27449b8b05cdbe23f4"
+    },
+    "SCIENCE_RECONCILIATION_02.json": {
+      "bytes": 1518,
+      "sha256": "7a8fd97d2ce19fc48e6a85b986e1e5695fd365f8b10f49be269be78b7e99fe2d"
+    },
+    "PUBLICATION_93e1c9e2_VERIFICATION.json": {
+      "bytes": 3991,
+      "sha256": "f4c6e0a27b53c79ff420ca9910d06aaa197405d42feeace48f9bdeb5349b2f66"
+    }
+  },
+  "latest_reconciliation": {
+    "schema": "ndu-shared-prefix-original-job-reconciliation-v1",
+    "job_id": "1a2881ad637-774e-49db",
+    "request_digest": "101510306751efb84cbb43bdb0c1433cdac6eac1432e8cce2fc9a792fb952477",
+    "created_unix_ms": 1797579789879,
+    "created_utc": "2026-12-18T07:43:09.879000+00:00",
+    "observation": {
+      "before": {
+        "current_time": "2026-12-18 07:54:07 UTC"
+      },
+      "after": {
+        "current_time": "2026-12-18 07:55:12 UTC"
+      }
+    },
+    "elapsed_since_request_seconds": 722.121,
+    "requested_outer_timeout_seconds": 660,
+    "requested_interval_elapsed": true,
+    "status_calls_this_observation": 1,
+    "read_calls_this_observation": 1,
+    "remote_helper_observation": "Both returned FileNotFoundError for the original private job directory.",
+    "status_authoritative": false,
+    "execution_outcome": "unknown",
+    "exit_code": null,
+    "model_started": null,
+    "model_completed": null,
+    "result_artifacts_recovered": false,
+    "replacement_jobs_created": 0,
+    "route_changed": false,
+    "deadline_interpretation": "Elapsed time from controller request creation is an arithmetic observation, not a remote execution status or proof that execution did not occur.",
+    "missing_directory_interpretation": "The remote helper did not find the original job directory at this observation. Historical execution remains unknown.",
+    "publication_verification": {
+      "commit": "93e1c9e2f34b40cc4a6044fd46f8976c2cf5f2ed",
+      "tree": "e784e799c19807833716ad769550186dbafc12b9",
+      "files": 12,
+      "all_bytes_equal": true
+    }
+  }
+}

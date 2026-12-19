@@ -205,7 +205,14 @@ pub(crate) fn learning(
 }
 
 pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
-    std::fs::create_dir(path)?;
+    artifact_owner_at(path, now, true)
+}
+pub(crate) fn reopen_artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifactOwnerService> {
+    artifact_owner_at(path, now, false)
+}
+fn artifact_owner_at(path: &Path, now: u64, create: bool) -> TestResult<LearningArtifactOwnerService> {
+    if create { std::fs::create_dir(path)?; }
+    else if !path.is_dir() { return Err("missing existing artifact owner".into()); }
     let key = SigningKey::from_bytes(&[9; 32]);
     let withdrawals = DatasetWithdrawalRegistry::new_scoped(DatasetWithdrawalScopeV1 {
         authority_domain_id: id("native-dataset-authority")?,
@@ -253,7 +260,7 @@ pub(crate) fn artifact_owner(path: &Path, now: u64) -> TestResult<LearningArtifa
             required_current_head: None,
             withdrawal_registry: withdrawals,
             storage_binding: digest("native-artifact-binding"),
-            now,
+            now: if create { now } else { now_ms()? },
         },
     )?)
 }

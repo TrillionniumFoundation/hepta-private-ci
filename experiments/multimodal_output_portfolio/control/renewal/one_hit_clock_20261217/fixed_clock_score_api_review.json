@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.root-static-score-api-review.v1",
+  "source_blob": "d14a18e3022dd984923c50008966d7bef4dcf47b",
+  "dependency_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+  "proof_blob": "28940edb1233f65c97847788a1a75d937ebb5472",
+  "status": "no_static_mathematical_blocker",
+  "reviewed": [
+    "All 124 source lines and the complete exact initial-gap dependency were read.",
+    "Hit log density and four physical score coordinates agree with the first-passage law. Survival calls the original n=0 branch and takes exactly its (g,mu,sigma,b) columns.",
+    "The observed branch mark and s/U coordinates remain fixed. Hit reconstructs gap=b with derivative one; survival reconstructs voltage=b-U with derivative one. The fixed-initial-gap barrier law score remains zero.",
+    "Float64/bool/broadcast inputs, strict 0<s<h boundary and compact physical profile are explicit. Detected overflow/subnormal and nonfinite outputs are rejected.",
+    "No sampler import or inverse-CDF differentiation was introduced; dependency identity is metadata until the prospective execution verifies exact bytes."
+  ],
+  "actual_AST_blob": "4bfad18bce1e41ba93fd8d85d8c0b54bf8acc924",
+  "executed_by_this_review": {
+    "candidate_imports": 0,
+    "numerical_cases": 0,
+    "sampler_calls": 0,
+    "training": 0
+  },
+  "pending": "One frozen bounded deterministic integration, finite-difference, state-path and domain-rejection gate."
+}

@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.policy90.actual-execution-binding.v1",
+  "record_kind": "Root recovery ledger derived from frozen source, original parent receipt and previously retrieved durable runtime records; not a second launch.",
+  "source_commit": "1623d7d57460810f42101669b00e70ed435f0f16",
+  "source_tree": "9d5e2aa125c8c87c9fe7f326e57a04d209ca0860",
+  "host": "desktop",
+  "job_id": "1a287c7a4b0-774e-4702",
+  "idempotency_key": "ndu-policy90-fixed-mechanism-20261218-v1",
+  "request_digest": "d3b44b9fc6ffe1dd0204fbc88747ccef5062433a0a4bbf2b1359604cde3f7c89",
+  "parent_source": {
+    "bytes": 11301,
+    "git_blob": "b891fa6887287ca579f62d1caba01c17453d9c49",
+    "sha256": "77f650f767e9cf393833e0e45c8cc5f2dd6509a71d1d12087b29286255277f2b"
+  },
+  "stdin_original": {
+    "bytes": 957720,
+    "git_blob": "c83b2bb37745289e4dcf68da05fc7ad02b1c8df7",
+    "sha256": "fd5d51eba263e4dcbf95699718f1b73f39d8cbc8479965cb909b1e7d71e703de"
+  },
+  "runtime_terminal_state": "succeeded",
+  "runtime_terminal_exit_code": 0,
+  "original_runtime_response_blobs": {
+    "process_start": "26665a5505ed4e09757f293a31dd4e98341550d9",
+    "process_status": "177ea50ec0dfd01643d6f6be96a9f9be37df353d",
+    "process_read": "0509ce9c238cbda2156ee1dd4182d848ef442d67"
+  },
+  "parent_record_passed": true,
+  "child_exit_code": 0,
+  "group_absent": true,
+  "whole_seconds": 120,
+  "actual_cgroup_limits": {
+    "affinity": [
+      0
+    ],
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max_bytes": 1073741824,
+    "nice": 15,
+    "rlimit_as": [
+      -1,
+      -1
+    ],
+    "rlimit_cpu": [
+      30,
+      31
+    ]
+  },
+  "cpu_limit_scope": "per process 30/31; no aggregate CPU gate",
+  "accepted": false,
+  "training": false,
+  "fresh_quality_evaluation": false
+}

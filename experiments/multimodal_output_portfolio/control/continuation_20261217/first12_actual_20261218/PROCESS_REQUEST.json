@@ -1,0 +1,35 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/worker.py",
+    "--model-dir",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/assembly_model_02/model",
+    "--model-api",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/model_api.original.json",
+    "--runtime-lock",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/runtime_lock.original.json",
+    "--output-dir",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/out_01"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1",
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "HF_HUB_OFFLINE": "1",
+    "TRANSFORMERS_OFFLINE": "1",
+    "HF_HUB_DISABLE_TELEMETRY": "1",
+    "TOKENIZERS_PARALLELISM": "false"
+  },
+  "idempotency_key": "ndu-first12-encoder-root-20261218-v1",
+  "timeout_seconds": 600,
+  "memory_max_bytes": 12884901888,
+  "cpu_quota_percent": 100,
+  "nice": 5
+}

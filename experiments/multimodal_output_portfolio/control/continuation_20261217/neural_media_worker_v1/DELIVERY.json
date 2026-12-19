@@ -1,0 +1,128 @@
+{
+  "schema": "neural-media-worker-static-delivery-v1",
+  "status": "SOURCE_CANDIDATE_REQUIRES_PEER_NATURAL_BANK_AND_NEW_RESOURCE_ADMISSION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_worker_v1",
+  "local_directory": "/dev/shm/hepta-ndu-control-theory-publication/neural_media_worker_v1",
+  "files": {
+    "neural_media_codecs.py": {
+      "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb",
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+      "bytes": 7793,
+      "lines": 194
+    },
+    "neural_media_model.py": {
+      "git_blob": "ba632fa504946c2a1f5d90898bc90dbe1fe1b085",
+      "sha256": "add4ecfb4b46d4488c5374543d9be80e0d66a95ba2fb337404138dcee960242d",
+      "bytes": 8867,
+      "lines": 198
+    },
+    "neural_media_tree.py": {
+      "git_blob": "15d0c6b38aeb922751cbaf5d9e2ab8a167adfa16",
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+      "bytes": 11638,
+      "lines": 259
+    },
+    "neural_media_worker.py": {
+      "git_blob": "2e63e87a3420cf9753f15137d477eae175240d0f",
+      "sha256": "efac5ce7e2023c31590519ded4ab2d1a2b6427d3ecd075377585267ad17f1f28",
+      "bytes": 22820,
+      "lines": 450
+    },
+    "empirical_entropic_interval.py": {
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "bytes": 8862,
+      "lines": 242
+    },
+    "CONTRACT_AND_PLAN_ZH.md": {
+      "git_blob": "fafa1786d333438fdb7765fc7aa5c10f915070ce",
+      "sha256": "25c172325413d35aff2679afacc6f2f6102e51c2a553448464f62ab5d133b47c",
+      "bytes": 10702,
+      "lines": 105
+    },
+    "SOURCE_MANIFEST.json": {
+      "git_blob": "c2d29785e8fcccd267ae45e7e3a4c9129328cdcf",
+      "sha256": "964ec48fc5b0a788bb14c059a035775cc98b39069378ba6be78a76a7527210bc",
+      "bytes": 1401,
+      "lines": 39
+    }
+  },
+  "all_seven_git_readbacks_byte_identical": true,
+  "new_python_lines": 1101,
+  "unchanged_reference_python_lines": 242,
+  "source_manifest_sha256": "964ec48fc5b0a788bb14c059a035775cc98b39069378ba6be78a76a7527210bc",
+  "source_only_static_observation": {
+    "candidate_ast": false,
+    "candidate_import": false,
+    "torch_invocation": false,
+    "rng_invocation": false,
+    "codec_invocation": false,
+    "interval_invocation": false,
+    "model_or_training_execution": false
+  },
+  "fixed_design": {
+    "parameters": 827187,
+    "arms": 4,
+    "proposals_per_arm": 4,
+    "full_checkpoints": 17,
+    "checkpoint_bytes": 56248716,
+    "actual_trees": 224,
+    "actual_heads": 17024,
+    "actual_policy_calls": 2016,
+    "leaf_scores": 16352,
+    "strict_enclose_calls": 28,
+    "oracle_calls": 4,
+    "per_batch_atoms": 584,
+    "per_batch_total_count": 8192,
+    "eta": "1",
+    "unquantized_gate_margin": "1/4294967296"
+  },
+  "no_automatic_old_gate_expansion": true,
+  "proposed_new_resource_scope": {
+    "cpu_affinity_count": 1,
+    "cpu_soft_seconds": 480,
+    "cpu_hard_seconds": 481,
+    "whole_seconds": 600,
+    "cooperative_remaining_duration_maximum": 576,
+    "cgroup_or_observed_memory_bytes": 1073741824,
+    "output_bytes": 100663296,
+    "derived_input_bank_bytes": 8388608,
+    "maximum_checkpoint_bytes": 3308748,
+    "source_inputs_separate": true,
+    "hard_parent_not_implemented_in_this_package": true
+  },
+  "pending": [
+    "independent source review",
+    "actual EPIC full originals/audio/PTS and deterministic derived target/input bank",
+    "64 actual frozen encoder forward records over the new natural inputs",
+    "external bank manifest SHA and provenance review",
+    "ROOT-approved fresh phase supervisor and exact run argv"
+  ],
+  "run_template_not_executed": [
+    "<existing-CPU-Torch2.14.1+cpu-python>",
+    "-I",
+    "-B",
+    "-u",
+    "<frozen-source-root>/neural_media_worker.py",
+    "--bank-root",
+    "<actual-read-only-bank-root>",
+    "--bank-manifest-sha256",
+    "<ROOT-fixed-actual-bank-SHA256>",
+    "--source-manifest-sha256",
+    "964ec48fc5b0a788bb14c059a035775cc98b39069378ba6be78a76a7527210bc",
+    "--output",
+    "<fresh-owned-output-root>",
+    "--remaining-seconds",
+    "<parent-derived-finite-duration-at-most-576>"
+  ],
+  "artifact_limitations": [
+    "all 16 proposals plus initial weights saved even on hold",
+    "full gradient arrays omitted; block hashes only",
+    "all-prefix payloads omitted; full hashes/size/score/tree records only",
+    "128 fixed-by-count final representative payloads saved",
+    "cannot independently rescore omitted raw media from hashes",
+    "generic physical resource cost and natural population guarantee unestablished"
+  ],
+  "contract_scope_revision": "Text only: invalid text retains positive probability; forward-record SHA shape is not original-record verification; gradient hashes cannot reconstruct gradients/updates."
+}

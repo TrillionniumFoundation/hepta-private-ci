@@ -1,0 +1,81 @@
+{
+  "schema": "h2-neural-head-operator-preflight-v1",
+  "complete": true,
+  "seed": 930199,
+  "synthetic_state_checks": [
+    {
+      "mode": "hepta",
+      "maximum_error": 1.6114986733928305e-07
+    },
+    {
+      "mode": "ordinary",
+      "maximum_error": 2.014736715377774e-07
+    }
+  ],
+  "quality_error": 1.6653345369377348e-16,
+  "loss_error": 2.220446049250313e-16,
+  "derivatives": [
+    {
+      "direction": "head0_weight",
+      "maximum_error": 1.1230291327955777e-12,
+      "requests": 3
+    },
+    {
+      "direction": "head0_bias",
+      "maximum_error": 4.28325153868799e-12,
+      "requests": 3
+    },
+    {
+      "direction": "head1_weight",
+      "maximum_error": 4.802320338810097e-12,
+      "requests": 3
+    },
+    {
+      "direction": "head1_bias",
+      "maximum_error": 1.5570632890676839e-12,
+      "requests": 3
+    },
+    {
+      "direction": "head2_weight",
+      "maximum_error": 2.444604306310605e-12,
+      "requests": 3
+    },
+    {
+      "direction": "head2_bias",
+      "maximum_error": 2.2040286262736686e-12,
+      "requests": 3
+    },
+    {
+      "direction": "head3_weight",
+      "maximum_error": 1.90062332192098e-12,
+      "requests": 3
+    },
+    {
+      "direction": "head3_bias",
+      "maximum_error": 1.572776956414168e-12,
+      "requests": 3
+    },
+    {
+      "direction": "dense_sin",
+      "maximum_error": 2.3195454346321143e-12,
+      "requests": 3
+    },
+    {
+      "direction": "dense_cos",
+      "maximum_error": 1.5149218685062138e-12,
+      "requests": 3
+    }
+  ],
+  "maximum_derivative_error": 4.802320338810097e-12,
+  "seconds": 0.09582012495957315,
+  "source_hashes": {
+    "recursive_adjoint.py": "ae228ee9057389905bfe0ea8ef293161b439e54c21abf5d22f50de3ddf600c87",
+    "frozen_recursive_runner.py": "047a55c954ef0aee7e0748e07202e4f2026cb68cb5f13fed21961f4c8efb13f6",
+    "audit_stop_head_vjp.py": "732933c6b8bfacf027b5dd464da6b15115415d1558fe5d491abaa523fc025639",
+    "audit_h2_head_vjp.py": "012bc9ddb03383ccd47d84f3e519691d1c6841cf11601d7e831544265fb68020",
+    "risk_reference.py": "dfcc5a541a51e7507f897a31c5ebaa95c8929b7c761f45ba748161ac77261825",
+    "frozen_numpy_forward.py": "8cb91c2bd48b2b90cc5300ec39127af4da1f9f752105da54fe205fa178009e83",
+    "verify_h2_head_vjp.py": "092a934c908e216feda2bec1fc2cf7c9fa2ab00f29b931a27f4d5bc90775bd69"
+  },
+  "scope": "Random synthetic models and targets, not the actual frozen checkpoint study."
+}

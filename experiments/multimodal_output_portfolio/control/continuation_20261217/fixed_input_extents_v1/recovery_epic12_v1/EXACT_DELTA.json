@@ -1,0 +1,126 @@
+{
+  "schema": "hepta.exact-source-replacements.v1",
+  "before_git": "12935499b94fdf83827c6196e7e2815d94253340",
+  "after_git": "6a3feb6f1a89c92a3f60c629e7fadf0e011f9dcf",
+  "forward_equal": true,
+  "inverse_equal": true,
+  "replacements": [
+    {
+      "before": "One frozen recovery of five failed EPIC extents through twenty new 2 MiB ranges.",
+      "after": "One frozen recovery of four failed EPIC extents through sixteen new 2 MiB ranges."
+    },
+    {
+      "before": "ndu-fixed-input-epic10-subranges-20261218-v1.py",
+      "after": "ndu-fixed-input-epic12-subranges-20261218-v1.py"
+    },
+    {
+      "before": "OUT = TASK / \"recovery_epic10_01\"",
+      "after": "OUT = TASK / \"recovery_epic12_01\""
+    },
+    {
+      "before": "FAILED_SHA = \"8368a32a946cf4935eaae998f7b6c33bc8e8b06093f0efadc18d449ca60446c9\"",
+      "after": "FAILED_SHA = \"34564d418e38efd8286e54dd56e63f6b4978c1754a7e7ad2744d63d8f9b65930\""
+    },
+    {
+      "before": "IDS = (\"e136\", \"e139\", \"e140\", \"e145\", \"e146\")",
+      "after": "IDS = (\"e168\", \"e171\", \"e176\", \"e178\")"
+    },
+    {
+      "before": "OLD_BYTES = (5242880, 4194304, 6291456, 4194304, 7340032)",
+      "after": "OLD_BYTES = (5242880, 6291456, 6127326, 4194304)"
+    },
+    {
+      "before": "\"recovery_id\": \"epic10_01\"",
+      "after": "\"recovery_id\": \"epic12_01\""
+    },
+    {
+      "before": "\"original_phase_index\": 10",
+      "after": "\"original_phase_index\": 12"
+    },
+    {
+      "before": "\"additional_planned_body_bytes\": 41943040",
+      "after": "\"additional_planned_body_bytes\": 33554432"
+    },
+    {
+      "before": "\"new_payload_storage_bytes\": 83886080, \"full_model_verified\": False",
+      "after": "\"new_payload_storage_bytes\": 67108864, \"full_model_verified\": False"
+    },
+    {
+      "before": "\"hepta.fixed-inputs.epic10-subrange-plan.v1\"",
+      "after": "\"hepta.fixed-inputs.epic12-subrange-plan.v1\""
+    },
+    {
+      "before": "\"failed_phase_index\": 10",
+      "after": "\"failed_phase_index\": 12"
+    },
+    {
+      "before": "\"total_get_requests\": 20, \"total_http_body_bytes\": 41943040",
+      "after": "\"total_get_requests\": 16, \"total_http_body_bytes\": 33554432"
+    },
+    {
+      "before": "\"new_payload_storage_bytes\": 83886080, \"outer_seconds\": 900",
+      "after": "\"new_payload_storage_bytes\": 67108864, \"outer_seconds\": 900"
+    },
+    {
+      "before": "\"hepta.fixed-inputs.epic10-subrange-binding.v1\"",
+      "after": "\"hepta.fixed-inputs.epic12-subrange-binding.v1\""
+    },
+    {
+      "before": "\"206dbfe97007a10abe9f249620fa8a09cc4f190f\"",
+      "after": "\"3f68f3952b6eada5f2f325e9e7d9223c0dd1706f\""
+    },
+    {
+      "before": "\"1a28ad9a753-774e-64e0\"",
+      "after": "\"1a28b04f30a-774e-65e9\""
+    },
+    {
+      "before": "TASK/\"phase_10/receipt.json\"",
+      "after": "TASK/\"phase_12/receipt.json\""
+    },
+    {
+      "before": "{\"bytes\": 35910, \"sha256\": FAILED_SHA,\n             \"git_blob\": \"ba71174f5998b42da7199b86f83d64fc85a3249f\"}",
+      "after": "{\"bytes\": 36105, \"sha256\": FAILED_SHA,\n             \"git_blob\": \"cc18dd65d7fe9519fbedcd8ab7f65ee51b9bfca5\"}"
+    },
+    {
+      "before": "old[\"schema\"] == \"hepta.fixed-inputs.extent-phase.v1\" and old[\"phase_index\"] == 10",
+      "after": "old[\"schema\"] == \"hepta.fixed-inputs.extent-phase.v1\" and old[\"phase_index\"] == 12"
+    },
+    {
+      "before": "\"ONLY_FIVE_FROZEN_FAILURES\"",
+      "after": "\"ONLY_FOUR_FROZEN_FAILURES\""
+    },
+    {
+      "before": "\"EXACT_TWENTY_SUBRANGES\"",
+      "after": "\"EXACT_SIXTEEN_SUBRANGES\""
+    },
+    {
+      "before": "TASK/\"phase_10/records\"",
+      "after": "TASK/\"phase_12/records\""
+    },
+    {
+      "before": "str(TASK/\"phase_10\"/row[\"retained_path\"])",
+      "after": "str(TASK/\"phase_12\"/row[\"retained_path\"])"
+    },
+    {
+      "before": "+1073741824+83886080,",
+      "after": "+1073741824+67108864,"
+    },
+    {
+      "before": "resources=resources, max_network_threads=2, total_planned_get_requests=20,",
+      "after": "resources=resources, max_network_threads=2, total_planned_get_requests=16,"
+    },
+    {
+      "before": "len(R[\"extents\"]) == 5",
+      "after": "len(R[\"extents\"]) == 4"
+    }
+  ],
+  "unchanged_functions": [
+    "need",
+    "failure",
+    "encode",
+    "frozen_producer",
+    "transfer_part",
+    "assemble_extent"
+  ],
+  "candidate_execution": false
+}

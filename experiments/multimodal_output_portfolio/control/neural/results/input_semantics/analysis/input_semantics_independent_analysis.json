@@ -1,0 +1,1714 @@
+{
+  "passed": true,
+  "counts": {
+    "exact_array_checks": 634,
+    "numeric_array_checks": 818,
+    "likelihood_values": 786432,
+    "posterior_argmax_decisions": 6144,
+    "output_portfolios": 4096,
+    "neural_reference_requests": 12288
+  },
+  "maximum_absolute_replay_errors": {
+    "dictionary": 0.0,
+    "rss": 2.1316282072803006e-14,
+    "text": 0.0,
+    "likelihood": 1.4210854715202004e-13,
+    "posterior": 1.7053025658242404e-13,
+    "summary": 0.0,
+    "quality": 4.163336342344337e-17
+  },
+  "verified_manifest_members": 5,
+  "result_sha256": "60dba099d8b68ae7762ba952ffdf289533604a7d1737649de1c08be7085e7799",
+  "manifest_sha256": "702c198fd7e29eb3aa5de19683fc710f0b8933cc62411e9573d546e47313d1fc",
+  "source_sha256": "2ae6eae47e01f7ecd300c56a6dbb39d4bb8cc6d9acb5cdf23881b34a79a63fbf",
+  "protocol_sha256": "eadcca69813e4ce80df2b9861649e0bdc4bc455036d0ef929aea04b441787dff",
+  "independent_method": "Scalar-factor dictionary; einsum squared norms; logaddexp quadrature reduction; independent posterior and output/loss/factor replay. No experiment helper imported.",
+  "numerical_acceptance": {
+    "general_atol": 2e-10,
+    "general_rtol": 2e-13,
+    "posterior_atol": 2e-11,
+    "posterior_rtol": 2e-11,
+    "quality_atol": 2e-12,
+    "quality_rtol": 2e-12,
+    "argmax_disagreements_allowed": 0
+  },
+  "element_operation_ledger": {
+    "sigma_mapping_multiplications": 448,
+    "sigma_mapping_additions": 448,
+    "missingness_zero_comparisons": 212992,
+    "missingness_boolean_reductions": 208896,
+    "rss_subtractions": 13631488,
+    "rss_multiplications": 13631488,
+    "rss_reduction_additions": 13369344,
+    "text_candidate_index_reads": 262144,
+    "text_candidate_additions": 196608,
+    "text_argmax_comparisons": 124928,
+    "quadrature_setup_divisions": 1792,
+    "quadrature_setup_multiplications": 5376,
+    "quadrature_setup_logarithms": 1810,
+    "quadrature_setup_additions_subtractions": 10752,
+    "quadrature_multiplications": 99291136,
+    "quadrature_subtractions": 198582272,
+    "quadrature_exp": 99291136,
+    "quadrature_max_comparisons": 98626240,
+    "quadrature_sum_additions": 98626240,
+    "quadrature_log": 664896,
+    "quadrature_final_additions": 664896,
+    "joint_loglik_additions": 1179648,
+    "posterior_argmax_comparisons": 374784,
+    "posterior_subtractions": 387072,
+    "posterior_exp": 380928,
+    "posterior_reduction_additions": 374784,
+    "posterior_divisions": 380928,
+    "posterior_log": 6156,
+    "posterior_logevidence_additions": 6144,
+    "text_loss_max_and_label_comparisons": 229376,
+    "text_loss_subtractions": 393216,
+    "text_loss_exp": 131072,
+    "text_loss_sum_additions": 126976,
+    "text_loss_divisions": 8192,
+    "text_loss_target_gathers": 16384,
+    "text_loss_negations": 4096,
+    "semantic_text_template_gathers": 1048576,
+    "semantic_text_template_sum_additions": 786432,
+    "semantic_text_template_mean_divisions": 262144,
+    "semantic_text_template_negations": 262144,
+    "semantic_text_argmin_comparisons": 258048,
+    "text_loss_log": 16392,
+    "semantic_template_subtractions": 46137344,
+    "semantic_template_multiplications": 46137344,
+    "semantic_template_sum_additions": 45350912,
+    "semantic_template_mean_divisions": 786432,
+    "semantic_template_argmin_comparisons": 774144,
+    "continuous_loss_subtractions": 720896,
+    "continuous_loss_multiplications": 720896,
+    "continuous_loss_sum_additions": 708608,
+    "continuous_loss_divisions": 24576,
+    "utility_negations": 16384,
+    "utility_exp": 16384,
+    "utility_additions": 16384,
+    "utility_multiplications": 20480,
+    "utility_divisions": 4096,
+    "semantic_correctness_comparisons": 32768,
+    "semantic_correctness_boolean_reductions": 24576
+  },
+  "maximum_named_temporary_bytes": 57327616,
+  "execution_receipt": {
+    "elapsed_seconds": 0.9396102679893374,
+    "process_cpu_seconds": 0.918074681,
+    "os_peak_rss_kib": 144792,
+    "numpy": "2.3.5"
+  },
+  "evaluation": {
+    "iid": {
+      "requests": 512,
+      "methods": {
+        "text_support60": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.8810965606930118,
+            "losses": [
+              0.3291452469379498,
+              0.05304199379587027,
+              0.02393488207154191,
+              0.02244524904841058
+            ],
+            "modality_accuracy": [
+              0.83203125,
+              0.83203125,
+              0.83203125,
+              0.83203125
+            ],
+            "all4correct": 0.83203125,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 258,
+              "utility": 0.968561768429531,
+              "losses": [
+                0.056030294646061934,
+                0.0047819768714685,
+                0.002093890668453101,
+                0.0018473508266436704
+              ],
+              "modality_accuracy": [
+                0.9883720930232558,
+                0.9883720930232558,
+                0.9883720930232558,
+                0.9883720930232558
+              ],
+              "all4correct": 0.9883720930232558,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 192,
+              "utility": 0.8263714262640608,
+              "losses": [
+                0.4980624441333779,
+                0.0844726587172222,
+                0.037346424636331144,
+                0.0355295552246371
+              ],
+              "modality_accuracy": [
+                0.734375,
+                0.734375,
+                0.734375,
+                0.734375
+              ],
+              "all4correct": 0.734375,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 57,
+              "utility": 0.6987510363996161,
+              "losses": [
+                0.912781824168275,
+                0.14688597000566744,
+                0.07185065904835966,
+                0.0660539746396024
+              ],
+              "modality_accuracy": [
+                0.5087719298245614,
+                0.5087719298245614,
+                0.5087719298245614,
+                0.5087719298245614
+              ],
+              "all4correct": 0.5087719298245614,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 5,
+              "utility": 0.5480759805050553,
+              "losses": [
+                1.2819994324693733,
+                0.2665000053233972,
+                0.0896869464472935,
+                0.08571996838489862
+              ],
+              "modality_accuracy": [
+                0.2,
+                0.2,
+                0.2,
+                0.2
+              ],
+              "all4correct": 0.2,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 429,
+              "utility": 0.9710049079088886,
+              "losses": [
+                0.051248758315547795,
+                0.0028758742024216155,
+                0.0012592629194892776,
+                0.0011109942034360535
+              ],
+              "modality_accuracy": [
+                0.993006993006993,
+                0.993006993006993,
+                0.993006993006993,
+                0.993006993006993
+              ],
+              "all4correct": 0.993006993006993,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 83,
+              "utility": 0.4163895612278168,
+              "losses": [
+                1.7655017965645912,
+                0.3123343468752615,
+                0.1411377810622718,
+                0.13271507228327895
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.013072718982584774,
+            "cpu_seconds": 0.012086829000000021,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        },
+        "text_support64": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.8797912689092907,
+            "losses": [
+              0.3321676222356811,
+              0.05445312668677429,
+              0.024667598474689644,
+              0.02302723651753721
+            ],
+            "modality_accuracy": [
+              0.830078125,
+              0.830078125,
+              0.830078125,
+              0.830078125
+            ],
+            "all4correct": 0.830078125,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 258,
+              "utility": 0.965971421944007,
+              "losses": [
+                0.062028186709776695,
+                0.007582364623960198,
+                0.003547963530513719,
+                0.003002302703360072
+              ],
+              "modality_accuracy": [
+                0.9844961240310077,
+                0.9844961240310077,
+                0.9844961240310077,
+                0.9844961240310077
+              ],
+              "all4correct": 0.9844961240310077,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 192,
+              "utility": 0.8263714262640608,
+              "losses": [
+                0.4980624441333779,
+                0.0844726587172222,
+                0.037346424636331144,
+                0.0355295552246371
+              ],
+              "modality_accuracy": [
+                0.734375,
+                0.734375,
+                0.734375,
+                0.734375
+              ],
+              "all4correct": 0.734375,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 57,
+              "utility": 0.6987510363996161,
+              "losses": [
+                0.912781824168275,
+                0.14688597000566744,
+                0.07185065904835966,
+                0.0660539746396024
+              ],
+              "modality_accuracy": [
+                0.5087719298245614,
+                0.5087719298245614,
+                0.5087719298245614,
+                0.5087719298245614
+              ],
+              "all4correct": 0.5087719298245614,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 5,
+              "utility": 0.5480759805050553,
+              "losses": [
+                1.2819994324693733,
+                0.2665000053233972,
+                0.0896869464472935,
+                0.08571996838489862
+              ],
+              "modality_accuracy": [
+                0.2,
+                0.2,
+                0.2,
+                0.2
+              ],
+              "all4correct": 0.2,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 429,
+              "utility": 0.9694470771553567,
+              "losses": [
+                0.05485588221400566,
+                0.004560023480143896,
+                0.0021337403050641947,
+                0.0018055806467759874
+              ],
+              "modality_accuracy": [
+                0.9906759906759907,
+                0.9906759906759907,
+                0.9906759906759907,
+                0.9906759906759907
+              ],
+              "all4correct": 0.9906759906759907,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 83,
+              "utility": 0.4163895612278168,
+              "losses": [
+                1.7655017965645912,
+                0.3123343468752615,
+                0.1411377810622718,
+                0.13271507228327895
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.012100901920348406,
+            "cpu_seconds": 0.012096238000000037,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        },
+        "posterior_support60": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.971055640888365,
+            "losses": [
+              0.05410909484440297,
+              0.0001098632829690648,
+              5.916490494437408e-05,
+              0.00018651317952810123
+            ],
+            "modality_accuracy": [
+              0.990234375,
+              0.990234375,
+              0.990234375,
+              0.990234375
+            ],
+            "all4correct": 0.990234375,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 258,
+              "utility": 0.9746910481759901,
+              "losses": [
+                0.04403451051863235,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "modality_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "all4correct": 1.0,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 192,
+              "utility": 0.9708201275056156,
+              "losses": [
+                0.05478073379945484,
+                0.0001171875038262226,
+                6.32568289500879e-05,
+                0.00017452627265954882
+              ],
+              "modality_accuracy": [
+                0.9895833333333334,
+                0.9895833333333334,
+                0.9895833333333334,
+                0.9895833333333334
+              ],
+              "all4correct": 0.9895833333333334,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 57,
+              "utility": 0.9681517319148272,
+              "losses": [
+                0.06213341288633349,
+                0.00019736838408848022,
+                0.00010778072716068727,
+                0.00036276761203385204
+              ],
+              "modality_accuracy": [
+                0.9824561403508771,
+                0.9824561403508771,
+                0.9824561403508771,
+                0.9824561403508771
+              ],
+              "all4correct": 0.9824561403508771,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 5,
+              "utility": 0.8256169010428416,
+              "losses": [
+                0.4566894845022128,
+                0.004500000450496612,
+                0.0024007237449886953,
+                0.008261589936364982
+              ],
+              "modality_accuracy": [
+                0.6,
+                0.6,
+                0.6,
+                0.6
+              ],
+              "all4correct": 0.6,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 429,
+              "utility": 0.97469104817599,
+              "losses": [
+                0.0440345105186321,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "modality_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "all4correct": 1.0,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 83,
+              "utility": 0.9522654032210031,
+              "losses": [
+                0.10618134394989459,
+                0.0006777108539778455,
+                0.00036496905218698226,
+                0.0011505391315468412
+              ],
+              "modality_accuracy": [
+                0.9397590361445783,
+                0.9397590361445783,
+                0.9397590361445783,
+                0.9397590361445783
+              ],
+              "all4correct": 0.9397590361445783,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.012717724894173443,
+            "cpu_seconds": 0.012666454999999965,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        },
+        "posterior_support64": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.971055640888365,
+            "losses": [
+              0.05410909484440297,
+              0.0001098632829690648,
+              5.916490494437408e-05,
+              0.00018651317952810123
+            ],
+            "modality_accuracy": [
+              0.990234375,
+              0.990234375,
+              0.990234375,
+              0.990234375
+            ],
+            "all4correct": 0.990234375,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 258,
+              "utility": 0.9746910481759901,
+              "losses": [
+                0.04403451051863235,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "modality_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "all4correct": 1.0,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 192,
+              "utility": 0.9708201275056156,
+              "losses": [
+                0.05478073379945484,
+                0.0001171875038262226,
+                6.32568289500879e-05,
+                0.00017452627265954882
+              ],
+              "modality_accuracy": [
+                0.9895833333333334,
+                0.9895833333333334,
+                0.9895833333333334,
+                0.9895833333333334
+              ],
+              "all4correct": 0.9895833333333334,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 57,
+              "utility": 0.9681517319148272,
+              "losses": [
+                0.06213341288633349,
+                0.00019736838408848022,
+                0.00010778072716068727,
+                0.00036276761203385204
+              ],
+              "modality_accuracy": [
+                0.9824561403508771,
+                0.9824561403508771,
+                0.9824561403508771,
+                0.9824561403508771
+              ],
+              "all4correct": 0.9824561403508771,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 5,
+              "utility": 0.8256169010428416,
+              "losses": [
+                0.4566894845022128,
+                0.004500000450496612,
+                0.0024007237449886953,
+                0.008261589936364982
+              ],
+              "modality_accuracy": [
+                0.6,
+                0.6,
+                0.6,
+                0.6
+              ],
+              "all4correct": 0.6,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 429,
+              "utility": 0.97469104817599,
+              "losses": [
+                0.0440345105186321,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "modality_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "all4correct": 1.0,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 83,
+              "utility": 0.9522654032210031,
+              "losses": [
+                0.10618134394989459,
+                0.0006777108539778455,
+                0.00036496905218698226,
+                0.0011505391315468412
+              ],
+              "modality_accuracy": [
+                0.9397590361445783,
+                0.9397590361445783,
+                0.9397590361445783,
+                0.9397590361445783
+              ],
+              "all4correct": 0.9397590361445783,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.013474539970047772,
+            "cpu_seconds": 0.013463245999999984,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        }
+      },
+      "missing_count_histogram": [
+        258,
+        192,
+        57,
+        5,
+        0
+      ],
+      "missing_per_modality": [
+        83,
+        78,
+        89,
+        71
+      ],
+      "numerical_convergence": {
+        "q64_vs256_support60": {
+          "maximum_absolute_loglik_difference": 3.47194245762239e-05,
+          "maximum_posterior_l1": 5.183840798018897e-10,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        },
+        "q64_vs256_support64": {
+          "maximum_absolute_loglik_difference": 3.47194245762239e-05,
+          "maximum_posterior_l1": 5.183840798018897e-10,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        },
+        "q128_vs256_support60": {
+          "maximum_absolute_loglik_difference": 4.547473508864641e-13,
+          "maximum_posterior_l1": 5.7626041805006335e-15,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        },
+        "q128_vs256_support64": {
+          "maximum_absolute_loglik_difference": 4.547473508864641e-13,
+          "maximum_posterior_l1": 5.871017010201154e-15,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        }
+      },
+      "paired": {
+        "posterior_support60_minus_text_support60": {
+          "mean_utility_difference": 0.0899590801953533,
+          "all4correct_difference": 0.158203125,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 5,
+            "left0_right1": 0,
+            "left1_right0": 81,
+            "left1_right1": 426
+          }
+        },
+        "posterior_support64_minus_text_support64": {
+          "mean_utility_difference": 0.0912643719790744,
+          "all4correct_difference": 0.16015625,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 5,
+            "left0_right1": 0,
+            "left1_right0": 82,
+            "left1_right1": 425
+          }
+        },
+        "text_support64_minus_text_support60": {
+          "mean_utility_difference": -0.0013052917837210985,
+          "all4correct_difference": -0.001953125,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 86,
+            "left0_right1": 1,
+            "left1_right0": 0,
+            "left1_right1": 425
+          }
+        },
+        "posterior_support64_minus_posterior_support60": {
+          "mean_utility_difference": 0.0,
+          "all4correct_difference": 0.0,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 5,
+            "left0_right1": 0,
+            "left1_right0": 0,
+            "left1_right1": 507
+          }
+        }
+      },
+      "neural_stop_joint_correct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "ood": {
+      "requests": 512,
+      "methods": {
+        "text_support60": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.4331928673306677,
+            "losses": [
+              1.2096639170103425,
+              0.4835058751280433,
+              0.16553822304938,
+              0.14518842308322916
+            ],
+            "modality_accuracy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "all4correct": 0.0,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 273,
+              "utility": 0.4396776704720924,
+              "losses": [
+                1.0888980664385972,
+                0.5092399442999563,
+                0.1660434384435288,
+                0.14482276945643602
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 177,
+              "utility": 0.4282758420576149,
+              "losses": [
+                1.2650968982242812,
+                0.484576287117257,
+                0.16806590158892637,
+                0.14772175217135083
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 51,
+              "utility": 0.42308947863547824,
+              "losses": [
+                1.5510342929586671,
+                0.36573530382694946,
+                0.1534094893781972,
+                0.13700138336943724
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 11,
+              "utility": 0.39821423452849164,
+              "losses": [
+                1.7321684949969154,
+                0.3736363597037726,
+                0.16856026969737486,
+                0.15145780643962228
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 433,
+              "utility": 0.4380370606474498,
+              "losses": [
+                1.0947322214121704,
+                0.5177078699367093,
+                0.1675925982131347,
+                0.14713311051247513
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 79,
+              "utility": 0.40664178244248217,
+              "losses": [
+                1.8396059954155393,
+                0.29604430864510434,
+                0.15427816677209016,
+                0.1345295666672351
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.012291609076783061,
+            "cpu_seconds": 0.012287075000000036,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        },
+        "text_support64": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.8833700380865352,
+            "losses": [
+              0.32914524693794994,
+              0.04803466882668395,
+              0.024446696996053768,
+              0.021396732495299095
+            ],
+            "modality_accuracy": [
+              0.837890625,
+              0.837890625,
+              0.837890625,
+              0.837890625
+            ],
+            "all4correct": 0.837890625,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 273,
+              "utility": 0.9678028973596763,
+              "losses": [
+                0.05915007733121753,
+                0.004418498374721386,
+                0.0012041526995765772,
+                0.0011988691241082907
+              ],
+              "modality_accuracy": [
+                0.9853479853479854,
+                0.9853479853479854,
+                0.9853479853479854,
+                0.9853479853479854
+              ],
+              "all4correct": 0.9853479853479854,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 177,
+              "utility": 0.8498781964582098,
+              "losses": [
+                0.43745556622331716,
+                0.06487288252628064,
+                0.03380734297112119,
+                0.029333928399497416
+              ],
+              "modality_accuracy": [
+                0.7796610169491526,
+                0.7796610169491526,
+                0.7796610169491526,
+                0.7796610169491526
+              ],
+              "all4correct": 0.7796610169491526,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 51,
+              "utility": 0.640160418899056,
+              "losses": [
+                1.1161283154759734,
+                0.17205882693740476,
+                0.08966532856783267,
+                0.07815592499149401
+              ],
+              "modality_accuracy": [
+                0.4117647058823529,
+                0.4117647058823529,
+                0.4117647058823529,
+                0.4117647058823529
+              ],
+              "all4correct": 0.4117647058823529,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 11,
+              "utility": 0.45442239855995337,
+              "losses": [
+                1.6383832736370108,
+                0.28454545472762743,
+                0.14828579201338193,
+                0.13179802413039357
+              ],
+              "modality_accuracy": [
+                0.09090909090909091,
+                0.09090909090909091,
+                0.09090909090909091,
+                0.09090909090909091
+              ],
+              "all4correct": 0.09090909090909091,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 433,
+              "utility": 0.9703481724881062,
+              "losses": [
+                0.053564648485920234,
+                0.0027857968967642914,
+                0.0007592002008877727,
+                0.0007558689858696613
+              ],
+              "modality_accuracy": [
+                0.9907621247113164,
+                0.9907621247113164,
+                0.9907621247113164,
+                0.9907621247113164
+              ],
+              "all4correct": 0.9907621247113164,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 79,
+              "utility": 0.40664178244248217,
+              "losses": [
+                1.8396059954155393,
+                0.29604430864510434,
+                0.15427816677209016,
+                0.1345295666672351
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.012416591984219849,
+            "cpu_seconds": 0.012399255000000053,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        },
+        "posterior_support60": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.46673500987227545,
+            "losses": [
+              1.3668274324923737,
+              0.32084473679039405,
+              0.08156353300719883,
+              0.08345253033493491
+            ],
+            "modality_accuracy": [
+              0.0,
+              0.0,
+              0.0,
+              0.0
+            ],
+            "all4correct": 0.0,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 273,
+              "utility": 0.47184441230924296,
+              "losses": [
+                1.3760938358777242,
+                0.30010990034128937,
+                0.07216335730777343,
+                0.07770412761541345
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 177,
+              "utility": 0.46370177603513035,
+              "losses": [
+                1.3321241891961904,
+                0.3457627226874885,
+                0.09005296996350882,
+                0.08815691478058997
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 51,
+              "utility": 0.45945387524955367,
+              "losses": [
+                1.3993229054647038,
+                0.32705883385179346,
+                0.09418464488250113,
+                0.08887176426046384
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 11,
+              "utility": 0.42249440893058254,
+              "losses": [
+                1.544598052277106,
+                0.4056818183075455,
+                0.11973998019229176,
+                0.12529407263914677
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 433,
+              "utility": 0.4693180081300267,
+              "losses": [
+                1.3437070758075744,
+                0.3217840751828146,
+                0.08058849791480038,
+                0.0821109846289006
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 79,
+              "utility": 0.45257756372536057,
+              "losses": [
+                1.4935504001444984,
+                0.3156962111711781,
+                0.08690771269085254,
+                0.0908055593312995
+              ],
+              "modality_accuracy": [
+                0.0,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "all4correct": 0.0,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.01215823006350547,
+            "cpu_seconds": 0.012155287999999986,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        },
+        "posterior_support64": {
+          "metrics": {
+            "requests": 512,
+            "utility": 0.9696190277988556,
+            "losses": [
+              0.058138928574711375,
+              0.00015380858047232436,
+              8.01634486188215e-05,
+              0.0002016781203478929
+            ],
+            "modality_accuracy": [
+              0.986328125,
+              0.986328125,
+              0.986328125,
+              0.986328125
+            ],
+            "all4correct": 0.986328125,
+            "all4agree": 1.0
+          },
+          "groups": {
+            "missing_count_0": {
+              "requests": 273,
+              "utility": 0.9746910481759902,
+              "losses": [
+                0.04403451051863232,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "modality_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "all4correct": 1.0,
+              "all4agree": 1.0
+            },
+            "missing_count_1": {
+              "requests": 177,
+              "utility": 0.9725964412941484,
+              "losses": [
+                0.04986297060314636,
+                6.355932525763085e-05,
+                3.3126462044158326e-05,
+                7.86327142010618e-05
+              ],
+              "modality_accuracy": [
+                0.9943502824858758,
+                0.9943502824858758,
+                0.9943502824858758,
+                0.9943502824858758
+              ],
+              "all4correct": 0.9943502824858758,
+              "all4agree": 1.0
+            },
+            "missing_count_2": {
+              "requests": 51,
+              "utility": 0.9456129761692467,
+              "losses": [
+                0.12494725051541304,
+                0.0008823529859294635,
+                0.00045987323778949206,
+                0.0010916070912617992
+              ],
+              "modality_accuracy": [
+                0.9215686274509803,
+                0.9215686274509803,
+                0.9215686274509803,
+                0.9215686274509803
+              ],
+              "all4correct": 0.9215686274509803,
+              "all4agree": 1.0
+            },
+            "missing_count_3": {
+              "requests": 11,
+              "utility": 0.9071321988430047,
+              "losses": [
+                0.2316049532384418,
+                0.0020454536680751608,
+                0.0010660697076142265,
+                0.0030608405045619512
+              ],
+              "modality_accuracy": [
+                0.8181818181818182,
+                0.8181818181818182,
+                0.8181818181818182,
+                0.8181818181818182
+              ],
+              "all4correct": 0.8181818181818182,
+              "all4agree": 1.0
+            },
+            "missing_count_4": {
+              "requests": 0,
+              "utility": null,
+              "losses": null,
+              "modality_accuracy": null,
+              "all4correct": null,
+              "all4agree": null
+            },
+            "text_missing_0": {
+              "requests": 433,
+              "utility": 0.9746910481759898,
+              "losses": [
+                0.044034510518632095,
+                0.0,
+                0.0,
+                0.0
+              ],
+              "modality_accuracy": [
+                1.0,
+                1.0,
+                1.0,
+                1.0
+              ],
+              "all4correct": 1.0,
+              "all4agree": 1.0
+            },
+            "text_missing_1": {
+              "requests": 79,
+              "utility": 0.9418192199089928,
+              "losses": [
+                0.13544542247702035,
+                0.0009968353569851907,
+                0.0005195403252257799,
+                0.0013070784508622932
+              ],
+              "modality_accuracy": [
+                0.9113924050632911,
+                0.9113924050632911,
+                0.9113924050632911,
+                0.9113924050632911
+              ],
+              "all4correct": 0.9113924050632911,
+              "all4agree": 1.0
+            }
+          },
+          "output_metric_execution": {
+            "wall_seconds": 0.012126209097914398,
+            "cpu_seconds": 0.012113270000000065,
+            "element_operations": {
+              "text_loss_max_and_label_comparisons": 28672,
+              "text_loss_subtractions": 49152,
+              "text_loss_exp": 16384,
+              "text_loss_log": 2049,
+              "text_loss_sum_additions": 15872,
+              "text_loss_divisions": 1024,
+              "text_loss_target_gathers": 2048,
+              "text_loss_negations": 512,
+              "semantic_text_template_gathers": 131072,
+              "semantic_text_template_sum_additions": 98304,
+              "semantic_text_template_mean_divisions": 32768,
+              "semantic_text_template_negations": 32768,
+              "semantic_text_argmin_comparisons": 32256,
+              "semantic_template_subtractions": 5767168,
+              "semantic_template_multiplications": 5767168,
+              "semantic_template_sum_additions": 5668864,
+              "semantic_template_mean_divisions": 98304,
+              "semantic_template_argmin_comparisons": 96768,
+              "continuous_loss_subtractions": 90112,
+              "continuous_loss_multiplications": 90112,
+              "continuous_loss_sum_additions": 88576,
+              "continuous_loss_divisions": 3072,
+              "utility_negations": 2048,
+              "utility_exp": 2048,
+              "utility_additions": 2048,
+              "utility_multiplications": 2560,
+              "utility_divisions": 512,
+              "semantic_correctness_comparisons": 4096,
+              "semantic_correctness_boolean_reductions": 3072
+            }
+          },
+          "scope": "Shared analytic factor generates all four outputs; agreement is built into the interface."
+        }
+      },
+      "missing_count_histogram": [
+        273,
+        177,
+        51,
+        11,
+        0
+      ],
+      "missing_per_modality": [
+        79,
+        81,
+        76,
+        76
+      ],
+      "numerical_convergence": {
+        "q64_vs256_support60": {
+          "maximum_absolute_loglik_difference": 3.6266533697926207e-05,
+          "maximum_posterior_l1": 2.4943042915443207e-06,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        },
+        "q64_vs256_support64": {
+          "maximum_absolute_loglik_difference": 3.6266533697926207e-05,
+          "maximum_posterior_l1": 4.647987162848713e-09,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        },
+        "q128_vs256_support60": {
+          "maximum_absolute_loglik_difference": 4.263256414560601e-13,
+          "maximum_posterior_l1": 2.750590583244574e-14,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        },
+        "q128_vs256_support64": {
+          "maximum_absolute_loglik_difference": 4.263256414560601e-13,
+          "maximum_posterior_l1": 6.161746574639529e-15,
+          "map_changed_requests": 0,
+          "primary_order_is_predeclared": true
+        }
+      },
+      "paired": {
+        "posterior_support60_minus_text_support60": {
+          "mean_utility_difference": 0.03354214254160778,
+          "all4correct_difference": 0.0,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 512,
+            "left0_right1": 0,
+            "left1_right0": 0,
+            "left1_right1": 0
+          }
+        },
+        "posterior_support64_minus_text_support64": {
+          "mean_utility_difference": 0.0862489897123204,
+          "all4correct_difference": 0.1484375,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 7,
+            "left0_right1": 0,
+            "left1_right0": 76,
+            "left1_right1": 429
+          }
+        },
+        "text_support64_minus_text_support60": {
+          "mean_utility_difference": 0.4501771707558677,
+          "all4correct_difference": 0.837890625,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 83,
+            "left0_right1": 0,
+            "left1_right0": 429,
+            "left1_right1": 0
+          }
+        },
+        "posterior_support64_minus_posterior_support60": {
+          "mean_utility_difference": 0.5028840179265803,
+          "all4correct_difference": 0.986328125,
+          "all4agree_difference": 0.0,
+          "paired_correctness_counts": {
+            "left0_right0": 7,
+            "left0_right1": 0,
+            "left1_right0": 505,
+            "left1_right1": 0
+          }
+        }
+      },
+      "neural_stop_joint_correct": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "scope": [
+    "This replays the finite quadrature implementations, not an exact-real or quantized-noise integration certificate.",
+    "The 64-class analytic dictionary is privileged structural knowledge; OOD success is not learned compositional generalization.",
+    "All four outputs share a chosen factor by construction. Agreement alone does not measure learned semantic alignment.",
+    "Request examples are shared across twelve frozen neural references; they are not twelve independent experimental datasets.",
+    "Reported element counts exclude library eigensolver internals, copies, allocation and Python overhead as declared; zero neural Linear MAC is not zero compute.",
+    "Only the retained 512 IID and 512 OOD requests are numerically certified; this does not prove universal recovery."
+  ],
+  "analyzer_source_sha256": "b60c6602cbeec6407ba4cf0b6d262b6e0a5a63a29f5e50c3f13394e10436b922",
+  "audit_elapsed_seconds": 2.2259020899655297
+}

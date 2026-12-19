@@ -77,6 +77,10 @@ pub(super) fn artifact_owner(
     owners::artifact_owner(path, now).expect("fixture artifact owner")
 }
 
+pub(super) fn reopen_artifact_owner(path: &Path, now: u64) -> codex_hepta_learning_artifacts::LearningArtifactOwnerService {
+    owners::reopen_artifact_owner(path, now).expect("original fixture artifact owner")
+}
+
 pub(super) fn learning(
     path: &Path,
     mode: WitnessMode,
@@ -105,6 +109,16 @@ pub(crate) struct Fixture {
 
 impl Fixture {
     pub async fn new(mode: WitnessMode) -> Self {
+        Self::new_with_parameter_scope(mode, "native.terminal".into()).await
+    }
+
+    pub async fn new_with_parameter_scope(mode: WitnessMode, parameter_scope: String) -> Self {
+        Self::build(mode, parameter_scope, false).await
+    }
+    pub async fn new_with_settlement(mode: WitnessMode, parameter_scope: String) -> Self {
+        Self::build(mode, parameter_scope, true).await
+    }
+    async fn build(mode: WitnessMode, parameter_scope: String, settle: bool) -> Self {
         let root = tempfile::tempdir().expect("temporary root");
         let canonical = root.path().canonicalize().expect("canonical root");
         let fleet_path = canonical.join("fleet");
@@ -180,7 +194,7 @@ impl Fixture {
                 agent_id.clone(),
                 codex_hepta_memory::workspace_binding_digest(&identity.workspace),
             ),
-            "native.terminal".into(),
+            parameter_scope,
             agent_id,
         )
         .expect("Replay host");
@@ -193,6 +207,12 @@ impl Fixture {
             1,
         )
         .expect("native bootstrap");
+        let bootstrap = if settle {
+            let open = |name| std::fs::OpenOptions::new().read(true).write(true).create_new(true)
+                .open(root.path().join(name)).expect("new host-owned attempt file");
+            bootstrap.with_terminal_attempt_settlement_v1(&identity, open("terminal-attempt-journal"),
+                open("terminal-attempt-witness"), crate::TerminalAttemptOpenV1::CreateEmptyV2).expect("attempt owner")
+        } else { bootstrap };
         let mut config = config
             .with_intuition_policy_host(Arc::clone(&host))
             .expect("attach product host")
@@ -232,6 +252,43 @@ impl Fixture {
             handle,
             cancellation: CancellationToken::new(),
             owner: Some(owner),
+        }
+    }
+
+    /// Every test caller supplies a named ID; no request-derived identity is invented.
+    pub async fn train(
+        &self, attempt_id: codex_hepta_types::StableId,
+        request: crate::SharedTerminalRuntimeRequestV1,
+    ) -> Result<crate::SharedTerminalRuntimeReplyV1, crate::SharedTerminalRuntimeErrorV1> {
+        #[cfg(not(unix))]
+        { let _ = attempt_id; self.handle.call(request).await }
+        #[cfg(unix)]
+        {
+            use crate::SharedTerminalRuntimeReplyV1 as Reply;
+            let Reply::LegacyTrainingSettledV2 { outcome, receipt } = self.handle.call(
+                crate::SharedTerminalRuntimeRequestV1::TrainWithAttemptV2 {
+                    attempt_id, request:Box::new(request),
+                }).await? else { panic!("first explicit ID must produce a settled live outcome") };
+            assert_eq!(receipt.state(), "final_witnessed");
+            assert!(receipt.final_witnessed());
+            let value = receipt.final_observation().expect("durable final");
+            assert_eq!(value["complete_cost_accounting"], false);
+            assert!(value["settlement_io_cost"].is_null());
+            let result = outcome.into_result();
+            let work = match &result {
+                Ok(Reply::TrainingAttempt(a)) => a.fit_work(),
+                Ok(Reply::ProcessTrainingAttemptV2(a)) => a.fit_work(),
+                Ok(Reply::TerminalTableUpdateV2(a)) => a.fit_work(),
+                _ => None,
+            };
+            if let Some(work) = work {
+                let saved = &value["observation"]["fit_work"];
+                assert_eq!(saved["completed_sample_units"], work.completed_sample_units());
+                assert_eq!(saved["completed_cell_units"], work.completed_cell_units());
+                assert_eq!(saved["elapsed_nanoseconds"], work.elapsed().as_nanos().to_string());
+                assert!(saved["peak_working_bytes"].is_null());
+            }
+            result
         }
     }
 

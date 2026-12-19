@@ -1,0 +1,27 @@
+# Desktop 环境 V4：唯一外部 manpage 排除的窄差分独审
+
+结论：PASS_STATIC_FOR_DECLARED_DELTA。只封闭本次源码差分，不宣称环境准备、模型加载或科学运行已经成功。
+新源fd0a36b2c8f35ea2e37434b4b183f4aab79d8cec，415行/22505 B。
+SHA256 39490916266d65df2f24aabca30ddcf5eb8961a560c3135496d28c5003b3ade3。
+前版dbec9675d726052c245f9779e3ed9a2bb9bc4e72，SHA256 ff78e785affbbf94c29338981dcf0332ba95849297259d6ccfaac4108d41e5df。
+本次实际完整取回新源与delta4a0bb440c455f374673e780728690860c79aa8ea；逐条逆替换五处后，与此前已读V3原字完全相同。
+前代完整copy流程沿本人V3独审471dbbf2ae6211761faab3919d710c6123e31aac；本次没有重新执行或导入源码。
+
+## 五处变化与准入
+
+三处仅新task根目录、schema、保存源名；另一处在每distribution报告增加skipped_documentation数组。
+唯一控制流增量只匹配四元组：sympy、../../../share/man/man1/isympy.1、6659、sha256=9DZdSOIQLikrATHlbkdDZ04LBQigZDUE0_oCXBDvdBs。
+名称/相对路径/声明长度/声明hash任一不同都仍走旧路径拒绝；原固定14包版本检查保持。
+匹配时只保存RECORD声明，明确original_external_file_read=false、copied=false并继续；不读取或写入task外文件，不跟随相对路径逃逸。
+同一distribution第二次匹配拒绝DUPLICATE_SKIPPED_DOCUMENTATION；其余外部路径、重复/重叠和逐文件hash/size限制逐字不变。
+所有vendor与运行库数据仍按原RECORD逐字验证/复制/读回，不因这条文档例外跳过package代码。
+该结果是明确缺省一条文档的环境复制，不能称为整个wheel字节已完整恢复；来源RECORD也不被升级为外部wheel认证。
+
+## 证据与资源范围
+
+ROOT报告的14 RECORD诊断及官方SymPy包装源针保存在作者delta中；本审没有独立读取H诊断或官方SymPy两个原文件，不冒领这些来源验证。
+我独立核的是已冻结代码、精确排除谓词、完整五差分、逆恢复与bytes/SHA；不把ROOT观察当本人实跑。
+900秒外层、840命令窗口、4GiB/CPU100请求、4GiB/40000文件copy门与原组清理均不变。
+bootstrap不在wheel lock之内，8MiB仍为末receipt前证据观察口径；没有据此宣称完整whole-process硬预算或环境就绪。
+旧V1/V2/V3失败和原件保留；V4是否成功须以其真实新回执判断。后续asset与science仍需实际前阶段身份准入。
+0候选AST/import/源码执行/模型/RNG/H/ref；仅文本、hash与Git blob/readback。本次不建议改动已冻结或已启动的V4 source。

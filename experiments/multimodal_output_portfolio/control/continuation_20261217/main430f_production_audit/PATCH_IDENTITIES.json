@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.main430f.contract-doc-clarifications.v1",
+  "fixed_preimage_ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+  "patch_type": "doc-comments-only-no-runtime-change",
+  "applied": false,
+  "execution": false,
+  "items": [
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "preimage": {
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+        "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+        "bytes": 11146,
+        "sha256": "95695915cc1c71ae9523d8f521e5ad40aeff450846d1d98d55b314295ab7e886",
+        "lines": 361
+      },
+      "candidate": {
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "bytes": 11299,
+        "sha256": "f767b0134b237b1facdf78ebd0405e2aab9c70bc6cdd1bd688a747169aac9313",
+        "git_blob": "7f2583ccdc15ceb2ff763b7c64fc3552b3de1468",
+        "lines": 363
+      },
+      "non_doc_lines_unchanged": true,
+      "exact_unique_replacement": {
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "before": "    /// Performs exactly one physical Encoder call and returns one immutable\n    /// feature artifact addressed to all accepted Cell ids.\n",
+        "after": "    /// Calls the configured driver at most once; on success, returns one immutable\n    /// feature artifact addressed to all accepted Cell ids.\n    /// A driver may read existing features; this call count alone does not\n    /// establish a new physical model forward or its execution cost.\n"
+      }
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "preimage": {
+        "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+        "ref": "430f7da79585611adc14e192c1c349aa822f37ee",
+        "git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+        "bytes": 21603,
+        "sha256": "94806c0e0cc3321089d3b4fb874dab95ac7f8eaa2432646f77d937d84c83c176",
+        "lines": 638
+      },
+      "candidate": {
+        "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+        "bytes": 21750,
+        "sha256": "2bd9ecd7b2e84924d601fe3bc359aea0ff45f09d616b66eb6f4e9d4b89d8fcf7",
+        "git_blob": "089fe9b84a0c9e1b51ab3052f7860ba3ce5310da",
+        "lines": 640
+      },
+      "non_doc_lines_unchanged": true,
+      "exact_unique_replacement": {
+        "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+        "before": "/// Maximum number of affine parameters in one modality projector.\n",
+        "after": "/// Maximum number of weight-matrix entries in one modality projector.\n/// The bias adds `output_width` parameters, bounded separately by\n/// `MAX_MULTIMODAL_OUTPUT_WIDTH_V1`; this V1 limit excludes those entries.\n"
+      }
+    }
+  ]
+}

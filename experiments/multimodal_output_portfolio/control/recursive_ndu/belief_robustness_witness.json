@@ -1,0 +1,107 @@
+{
+  "schema": "conditional-belief-tv-reference-witness-v1",
+  "complete": true,
+  "python": "3.14.4",
+  "seconds": 0.39750964601989836,
+  "checks": {
+    "decimal_cases": 80,
+    "simplex_cases": 80,
+    "simplex_distributions": 2280,
+    "sensitivity_pairs": 1000,
+    "invalid_inputs": 6
+  },
+  "maximum_errors": {
+    "decimal": 1.1102230246251565e-16,
+    "enumerated_lower": 1.1102230246251565e-16,
+    "enumerated_upper": 1.1102230246251565e-16,
+    "tv_bound_excess": 1.3877787807814457e-16,
+    "common_hidden_static_variation": 0.0
+  },
+  "rectangularity_counterexample": [
+    {
+      "eta": 0.0,
+      "single_prior_worst_value": 0.5,
+      "nodewise_reselected_prior_worst_value": 0.0,
+      "same_hidden_target_and_independent_noise_required": true
+    },
+    {
+      "eta": 4.0,
+      "single_prior_worst_value": 0.1687493131605339,
+      "nodewise_reselected_prior_worst_value": 0.0,
+      "same_hidden_target_and_independent_noise_required": true
+    }
+  ],
+  "unit_range_sensitivity": [
+    {
+      "eta": 0.0,
+      "radius": 0.01,
+      "unit_range_bound": 0.01
+    },
+    {
+      "eta": 0.0,
+      "radius": 0.05,
+      "unit_range_bound": 0.05
+    },
+    {
+      "eta": 0.0,
+      "radius": 0.1,
+      "unit_range_bound": 0.1
+    },
+    {
+      "eta": 2.0,
+      "radius": 0.01,
+      "unit_range_bound": 0.03096626470816591
+    },
+    {
+      "eta": 2.0,
+      "radius": 0.05,
+      "unit_range_bound": 0.13860855447247034
+    },
+    {
+      "eta": 2.0,
+      "radius": 0.1,
+      "unit_range_bound": 0.2470143540220894
+    },
+    {
+      "eta": 4.0,
+      "radius": 0.01,
+      "unit_range_bound": 0.10729239764947493
+    },
+    {
+      "eta": 4.0,
+      "radius": 0.05,
+      "unit_range_bound": 0.32572190411142593
+    },
+    {
+      "eta": 4.0,
+      "radius": 0.1,
+      "unit_range_bound": 0.4624998223499504
+    },
+    {
+      "eta": 8.0,
+      "radius": 0.01,
+      "unit_range_bound": 0.4284376311644535
+    },
+    {
+      "eta": 8.0,
+      "radius": 0.05,
+      "unit_range_bound": 0.6263276612098463
+    },
+    {
+      "eta": 8.0,
+      "radius": 0.1,
+      "unit_range_bound": 0.7125536902669194
+    }
+  ],
+  "source_sha256": {
+    "belief_robustness.py": "78790c958fac7c51ec58b3796ff64885fcb854991df52a48f2d94011e66cbd16",
+    "verify_belief_robustness.py": "53d32baa07b748220f57993ed71be771bf37b34fa04ed4ebfa2c2d6faaedd265"
+  },
+  "limits": [
+    "Finite-support ambiguity reference; no learned belief or neural experiment.",
+    "A true conditional TV radius and population utility range are assumptions.",
+    "Floating-point extrema are not outward-rounded numerical certificates.",
+    "Nodewise robustification may be a rectangular conservative relaxation, not a single static posterior model.",
+    "Grid enumeration checks exact grid-aligned vertices; the general argument is a sorted linear-moment transport proof."
+  ]
+}

@@ -1,0 +1,353 @@
+{
+  "schema": "hepta.cache-postprocess.independent-metadata.v1",
+  "subjects": {
+    "helper": "d53c53977ac43e29c186f430d57188a40367cabd",
+    "workflow": "e142f132da0c605403f9725bdf309585ec583c55",
+    "run": "4353bb8e4bf3eba723ea2c2f71259801525c9077"
+  },
+  "replay": {
+    "helper": {
+      "forward_equal": true,
+      "reverse_equal": true,
+      "replacement_groups": 21,
+      "instances": 21
+    },
+    "workflow": {
+      "forward_equal": true,
+      "reverse_equal": true,
+      "replacement_groups": 9,
+      "instances": 14
+    }
+  },
+  "functions": [
+    {
+      "name": "need",
+      "byte_equal": true
+    },
+    {
+      "name": "identity",
+      "byte_equal": true
+    },
+    {
+      "name": "identity_file",
+      "byte_equal": true
+    },
+    {
+      "name": "protected_lines",
+      "byte_equal": true
+    },
+    {
+      "name": "owned",
+      "byte_equal": true
+    },
+    {
+      "name": "save",
+      "byte_equal": true
+    },
+    {
+      "name": "save_json",
+      "byte_equal": true
+    },
+    {
+      "name": "absent",
+      "byte_equal": true
+    },
+    {
+      "name": "cleanup",
+      "byte_equal": true
+    },
+    {
+      "name": "run",
+      "byte_equal": true
+    },
+    {
+      "name": "git",
+      "byte_equal": true
+    },
+    {
+      "name": "text",
+      "byte_equal": true
+    },
+    {
+      "name": "snapshot",
+      "byte_equal": true
+    },
+    {
+      "name": "interrupted",
+      "byte_equal": true
+    }
+  ],
+  "actual": {
+    "prior_identity_checks": [
+      {
+        "name": "receipt.json",
+        "bytes": 136859,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "name": "junit.xml",
+        "bytes": 49791,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "name": "workflow_context.json",
+        "bytes": 208,
+        "bytes_equal": true,
+        "sha_equal": true
+      },
+      {
+        "name": "RUN_ACTIONS.original.json",
+        "bytes": 10064,
+        "bytes_equal": true,
+        "sha_equal": true
+      }
+    ],
+    "prior_total_bytes": 196922,
+    "source_tuples_exact": true,
+    "source_pins": 34,
+    "source_bytes": 778174,
+    "snapshots": [
+      {
+        "stage": "before_test",
+        "clean": true,
+        "unchanged": true,
+        "empty_diff": true,
+        "pins": true
+      },
+      {
+        "stage": "after_test",
+        "clean": true,
+        "unchanged": true,
+        "empty_diff": true,
+        "pins": true
+      },
+      {
+        "stage": "final",
+        "clean": true,
+        "unchanged": true,
+        "empty_diff": true,
+        "pins": true
+      }
+    ],
+    "actual_context": {
+      "sha": "7c6aef7e557b5397e68ec01f46d9dca82f81df26",
+      "run_id": "50373299389",
+      "run_attempt": "1",
+      "source_commit": "f6c34307bdd884b577783bac6e5617779eaaaae9",
+      "format_base": "c3955df63675bcfdb759974d914d585e21980731"
+    },
+    "actual_prior_phase": {
+      "build_codex": {
+        "argv": [
+          "/home/runner/.cargo/bin/cargo",
+          "build",
+          "--locked",
+          "-p",
+          "codex-cli",
+          "--bin",
+          "codex"
+        ],
+        "exit_code": 0,
+        "state": "completed",
+        "timeout_seconds": 1800,
+        "elapsed_seconds": 1203.0998902320862,
+        "group_absent": true
+      },
+      "just_fix": {
+        "argv": [
+          "/home/runner/.cargo/bin/just",
+          "fix",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host"
+        ],
+        "exit_code": 143,
+        "state": "timed_out",
+        "timeout_seconds": 600,
+        "elapsed_seconds": 600.097060918808,
+        "group_absent": true
+      },
+      "just_fmt": {
+        "exit_code": null,
+        "state": "not_started"
+      },
+      "just_test": {
+        "argv": [
+          "/home/runner/.cargo/bin/just",
+          "test",
+          "--locked",
+          "-p",
+          "codex-hepta-infer-core",
+          "-p",
+          "codex-hepta-infer-worker-host"
+        ],
+        "exit_code": 0,
+        "state": "completed",
+        "timeout_seconds": 1800,
+        "elapsed_seconds": 922.1446831226349,
+        "group_absent": true
+      }
+    },
+    "original_junit_identity": {
+      "bytes": 49791,
+      "git_blob": "541febc273bcd57536857126bd2f26286b98537a",
+      "sha256": "a7c99f9dd9389bff47840cae681ee59e8652c0d2a2f9ef495b1111436896403f"
+    },
+    "junit_literal_testcase_tags": 236,
+    "junit_failure_error_skipped_tags": 0,
+    "selected": [
+      {
+        "name": "sequence_feature_v3::cache_v4::tests::revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop",
+        "matches": 1,
+        "tag": "<testcase name=\"sequence_feature_v3::cache_v4::tests::revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop\" classname=\"codex-hepta-infer-core\" timestamp=\"2026-12-18T21:01:58.584+00:00\" time=\"0.005\"/>"
+      },
+      {
+        "name": "sequence_feature_v3::cache_v4::tests::expiry_replacement_charges_old_borrow_and_preserves_expected_hash",
+        "matches": 1,
+        "tag": "<testcase name=\"sequence_feature_v3::cache_v4::tests::expiry_replacement_charges_old_borrow_and_preserves_expected_hash\" classname=\"codex-hepta-infer-core\" timestamp=\"2026-12-18T21:01:58.575+00:00\" time=\"0.005\"/>"
+      },
+      {
+        "name": "sequence_feature_v3::cache_v4::tests::empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation",
+        "matches": 1,
+        "tag": "<testcase name=\"sequence_feature_v3::cache_v4::tests::empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation\" classname=\"codex-hepta-infer-core\" timestamp=\"2026-12-18T21:01:58.570+00:00\" time=\"0.005\"/>"
+      },
+      {
+        "name": "sequence_feature_v3::cache_v4::tests::fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge",
+        "matches": 1,
+        "tag": "<testcase name=\"sequence_feature_v3::cache_v4::tests::fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge\" classname=\"codex-hepta-infer-core\" timestamp=\"2026-12-18T21:01:58.580+00:00\" time=\"0.004\"/>"
+      },
+      {
+        "name": "sequence_feature_v3::cache_v4::tests::a_separately_borrowed_mask_keeps_the_retired_entry_charged",
+        "matches": 1,
+        "tag": "<testcase name=\"sequence_feature_v3::cache_v4::tests::a_separately_borrowed_mask_keeps_the_retired_entry_charged\" classname=\"codex-hepta-infer-core\" timestamp=\"2026-12-18T21:01:58.566+00:00\" time=\"0.004\"/>"
+      },
+      {
+        "name": "model_worker::sequence_v3::tests::cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation",
+        "matches": 1,
+        "tag": "<testcase name=\"model_worker::sequence_cpu_v3::tests::cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation\" classname=\"codex-hepta-infer-worker-host\" timestamp=\"2026-12-18T21:02:00.989+00:00\" time=\"0.018\"/>"
+      },
+      {
+        "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+        "matches": 1,
+        "tag": "<testcase name=\"native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone\" classname=\"codex-hepta-infer-worker-host\" timestamp=\"2026-12-18T21:02:02.420+00:00\" time=\"2.998\"/>"
+      }
+    ],
+    "candidate_execution": false
+  },
+  "xml_reader_result": {
+    "testcases": 236,
+    "failed_error_skipped": 0,
+    "required": [
+      {
+        "requested": "sequence_feature_v3::cache_v4::tests::revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop",
+        "actual": [
+          {
+            "attributes": {
+              "name": "sequence_feature_v3::cache_v4::tests::revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop",
+              "classname": "codex-hepta-infer-core",
+              "timestamp": "2026-12-18T21:01:58.584+00:00",
+              "time": "0.005"
+            },
+            "child_tags": []
+          }
+        ]
+      },
+      {
+        "requested": "sequence_feature_v3::cache_v4::tests::expiry_replacement_charges_old_borrow_and_preserves_expected_hash",
+        "actual": [
+          {
+            "attributes": {
+              "name": "sequence_feature_v3::cache_v4::tests::expiry_replacement_charges_old_borrow_and_preserves_expected_hash",
+              "classname": "codex-hepta-infer-core",
+              "timestamp": "2026-12-18T21:01:58.575+00:00",
+              "time": "0.005"
+            },
+            "child_tags": []
+          }
+        ]
+      },
+      {
+        "requested": "sequence_feature_v3::cache_v4::tests::empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation",
+        "actual": [
+          {
+            "attributes": {
+              "name": "sequence_feature_v3::cache_v4::tests::empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation",
+              "classname": "codex-hepta-infer-core",
+              "timestamp": "2026-12-18T21:01:58.570+00:00",
+              "time": "0.005"
+            },
+            "child_tags": []
+          }
+        ]
+      },
+      {
+        "requested": "sequence_feature_v3::cache_v4::tests::fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge",
+        "actual": [
+          {
+            "attributes": {
+              "name": "sequence_feature_v3::cache_v4::tests::fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge",
+              "classname": "codex-hepta-infer-core",
+              "timestamp": "2026-12-18T21:01:58.580+00:00",
+              "time": "0.004"
+            },
+            "child_tags": []
+          }
+        ]
+      },
+      {
+        "requested": "sequence_feature_v3::cache_v4::tests::a_separately_borrowed_mask_keeps_the_retired_entry_charged",
+        "actual": [
+          {
+            "attributes": {
+              "name": "sequence_feature_v3::cache_v4::tests::a_separately_borrowed_mask_keeps_the_retired_entry_charged",
+              "classname": "codex-hepta-infer-core",
+              "timestamp": "2026-12-18T21:01:58.566+00:00",
+              "time": "0.004"
+            },
+            "child_tags": []
+          }
+        ]
+      },
+      {
+        "requested": "model_worker::sequence_v3::tests::cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation",
+        "actual": [
+          {
+            "attributes": {
+              "name": "model_worker::sequence_cpu_v3::tests::cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation",
+              "classname": "codex-hepta-infer-worker-host",
+              "timestamp": "2026-12-18T21:02:00.989+00:00",
+              "time": "0.018"
+            },
+            "child_tags": []
+          }
+        ]
+      },
+      {
+        "requested": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+        "actual": [
+          {
+            "attributes": {
+              "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+              "classname": "codex-hepta-infer-worker-host",
+              "timestamp": "2026-12-18T21:02:02.420+00:00",
+              "time": "2.998"
+            },
+            "child_tags": []
+          }
+        ]
+      }
+    ]
+  },
+  "metadata_reader_failure": {
+    "reader": "one-off pure XML metadata reader",
+    "candidate_executed": false,
+    "exit_code": 1,
+    "chunk_id": "66b5ac",
+    "error": "SyntaxError: closing parenthesis ']' does not match opening parenthesis '{'",
+    "artifact_mutation": false
+  },
+  "candidate_execution": false
+}

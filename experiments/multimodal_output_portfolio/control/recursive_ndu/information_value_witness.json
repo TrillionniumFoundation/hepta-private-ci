@@ -1,0 +1,152 @@
+{
+  "schema": "finite-information-value-witness-v1",
+  "complete": true,
+  "tests": 9,
+  "failures": 0,
+  "errors": 0,
+  "seconds": 0.6025431889938773,
+  "tolerance": 2e-12,
+  "witnesses": {
+    "noisy_binary": [
+      {
+        "eta": 0,
+        "voi": 0.30000000000000004,
+        "upper": 0.30000000000000004,
+        "paid_net": -9.999999999732445e-07
+      },
+      {
+        "eta": 1,
+        "voi": 0.3247199778379299,
+        "upper": 0.32471997783792994,
+        "paid_net": -1.0000000000287557e-06
+      },
+      {
+        "eta": 4,
+        "voi": 0.21593438327689773,
+        "upper": 0.2159343832768977,
+        "paid_net": -9.999999999732445e-07
+      },
+      {
+        "eta": 8,
+        "voi": 0.11441064840153575,
+        "upper": 0.11441064840153584,
+        "paid_net": -1.0000000000842668e-06
+      }
+    ],
+    "computational_not_shannon": {
+      "affine_grid_max_correct": 3,
+      "total_inputs": 4,
+      "augmented_correct": 4,
+      "declared_feature_fee": 0.1,
+      "net_gain": 0.15000000000000002,
+      "information_given_complete_input": [
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ],
+      "note": "All-real affine impossibility proved by inequalities in document."
+    },
+    "decimal_and_garbling": {
+      "cases": 60,
+      "full_policies": 1620,
+      "decimal_digits": 90,
+      "maximum_errors": {
+        "value": 1.1102230246251565e-16,
+        "bound": 0.0,
+        "tower": 1.1102230246251565e-16,
+        "tilt": 1.1102230246251565e-16,
+        "garbling": 1.1102230246251565e-16
+      }
+    },
+    "external_error_contract": [
+      {
+        "net_gain_upper_bound": -0.004999999999999999,
+        "reject_under_supplied_assumptions": true,
+        "error_bounds_require_external_population_validation": true,
+        "numeric_allowance_is_not_a_rounding_proof": true
+      },
+      {
+        "net_gain_upper_bound": 0.039999999999999994,
+        "reject_under_supplied_assumptions": false,
+        "error_bounds_require_external_population_validation": true,
+        "numeric_allowance_is_not_a_rounding_proof": true
+      }
+    ],
+    "domain": {
+      "invalid_rejected": 7,
+      "unreachable_signal_omitted": 2
+    },
+    "target_vs_payoff_state": {
+      "I_H_signal": 0.0,
+      "I_omega_signal": 0.6931471805599453,
+      "feedback_voi": 0.8312506868394661
+    },
+    "null_signals": {
+      "independent_voi": 0.0,
+      "irrelevant_voi": 0.0,
+      "irrelevant_mi": 0.6931471805599453
+    },
+    "small_information_and_eta": {
+      "information": 2.0000000089968067e-16,
+      "decimal_information": 2.0000000089968067e-16,
+      "eta_small_bound": 0.100000000000005,
+      "neutral_limit": 0.1
+    },
+    "ordinary_average_not_a_voi_bound": {
+      "true_voi": 0.09779820872740042,
+      "ordinary_mean": 0.05,
+      "tilted_mass": [
+        0.9820137900379085,
+        0.017986209962091555
+      ]
+    },
+    "single_action_information_resolution": [
+      {
+        "no_signal_value": 0.0866014717733812,
+        "ignore_revealed_signal_value": 0.28310958475848635,
+        "adapt_to_signal_value": 0.28310958475848635,
+        "action_adaptation_value": 0.0,
+        "information_tree_revaluation": 0.19650811298510515,
+        "total_information_value": 0.19650811298510515,
+        "paid_gain": 0.19650811298510515,
+        "eta_signal": 2.0,
+        "eta_terminal": 8.0,
+        "query_cost": 0.0
+      },
+      {
+        "no_signal_value": 0.28310958475848635,
+        "ignore_revealed_signal_value": 0.0866014717733812,
+        "adapt_to_signal_value": 0.0866014717733812,
+        "action_adaptation_value": 0.0,
+        "information_tree_revaluation": -0.19650811298510515,
+        "total_information_value": -0.19650811298510515,
+        "paid_gain": -0.19650811298510515,
+        "eta_signal": 8.0,
+        "eta_terminal": 2.0,
+        "query_cost": 0.0
+      },
+      {
+        "no_signal_value": 0.16874931316053388,
+        "ignore_revealed_signal_value": 0.16874931316053388,
+        "adapt_to_signal_value": 0.16874931316053388,
+        "action_adaptation_value": 0.0,
+        "information_tree_revaluation": 0.0,
+        "total_information_value": 0.0,
+        "paid_gain": 0.0,
+        "eta_signal": 4.0,
+        "eta_terminal": 4.0,
+        "query_cost": 0.0
+      }
+    ]
+  },
+  "source_sha256": "3abeef4dc383d119da16bf1ecea40179331832c72a75cc70b8687c8ce2e70141",
+  "verifier_sha256": "b8099b2d833831d91dbf66b39e799f15e929b74e64b33184938be854f16150ab",
+  "belief_reference_sha256": "78790c958fac7c51ec58b3796ff64885fcb854991df52a48f2d94011e66cbd16",
+  "limits": [
+    "Known finite model, not calibrated learned belief.",
+    "Floating checks, not outward-rounded certificates.",
+    "No training, GPU run or online deployment.",
+    "Common-eta bounds require a fixed payoff table and feasible actions."
+  ]
+}

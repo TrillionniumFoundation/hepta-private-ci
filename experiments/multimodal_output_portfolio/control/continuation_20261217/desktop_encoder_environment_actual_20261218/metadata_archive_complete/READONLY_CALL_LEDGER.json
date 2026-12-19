@@ -1,0 +1,134 @@
+{
+  "schema": "hepta.runtime.authorized-readonly-reception-ledger.v1",
+  "authorization": "ROOT explicitly delegated only read-only receipt/artifact access to these two existing desktop tasks; later allowed the two fixed task-directory h_view reads.",
+  "calls": [
+    {
+      "key": "v5_status",
+      "tool": "mcp__codex_apps__h_process_status",
+      "args": {
+        "host": "desktop",
+        "job_id": "1a289ff905b-774e-5d99"
+      }
+    },
+    {
+      "key": "v5_read_000",
+      "tool": "mcp__codex_apps__h_process_read",
+      "args": {
+        "host": "desktop",
+        "job_id": "1a289ff905b-774e-5d99",
+        "limit": 16384,
+        "stdout_offset": 0,
+        "stderr_offset": 0
+      }
+    },
+    {
+      "key": "metadata_archive_status",
+      "tool": "mcp__codex_apps__h_process_status",
+      "args": {
+        "host": "desktop",
+        "job_id": "1a28a0417d9-774e-5dc6"
+      }
+    },
+    {
+      "key": "v5_evidence_files",
+      "tool": "mcp__codex_apps__h_read_multiple_files",
+      "args": {
+        "host": "desktop",
+        "paths": [
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/evidence/03_download.stdout",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/evidence/reuse_summary.json",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/evidence/environment_receipt.json"
+        ],
+        "max_file_bytes": 65536,
+        "max_response_bytes": 131072
+      }
+    },
+    {
+      "key": "metadata_archive_read_000",
+      "tool": "mcp__codex_apps__h_process_read",
+      "args": {
+        "host": "desktop",
+        "job_id": "1a28a0417d9-774e-5dc6",
+        "limit": 16384,
+        "stdout_offset": 0,
+        "stderr_offset": 0
+      }
+    },
+    {
+      "key": "metadata_zip_000",
+      "tool": "mcp__codex_apps__h_binary_read",
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-package-metadata-archive-20261218-v1/evidence.zip",
+        "expected_version": "2050:56756911:323862:1797611858333025107:1797611858371023871",
+        "limit": 65535,
+        "offset": 0
+      }
+    },
+    {
+      "key": "metadata_zip_001",
+      "tool": "mcp__codex_apps__h_binary_read",
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-package-metadata-archive-20261218-v1/evidence.zip",
+        "expected_version": "2050:56756911:323862:1797611858333025107:1797611858371023871",
+        "limit": 65535,
+        "offset": 65535
+      }
+    },
+    {
+      "key": "metadata_zip_002",
+      "tool": "mcp__codex_apps__h_binary_read",
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-package-metadata-archive-20261218-v1/evidence.zip",
+        "expected_version": "2050:56756911:323862:1797611858333025107:1797611858371023871",
+        "limit": 65535,
+        "offset": 131070
+      }
+    },
+    {
+      "key": "metadata_zip_003",
+      "tool": "mcp__codex_apps__h_binary_read",
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-package-metadata-archive-20261218-v1/evidence.zip",
+        "expected_version": "2050:56756911:323862:1797611858333025107:1797611858371023871",
+        "limit": 65535,
+        "offset": 196605
+      }
+    },
+    {
+      "key": "metadata_zip_004",
+      "tool": "mcp__codex_apps__h_binary_read",
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-package-metadata-archive-20261218-v1/evidence.zip",
+        "expected_version": "2050:56756911:323862:1797611858333025107:1797611858371023871",
+        "limit": 65535,
+        "offset": 262140
+      }
+    },
+    {
+      "key": "v5_tmp_listing",
+      "tool": "mcp__codex_apps__h_view",
+      "args": {
+        "path": "ssh://desktop/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/tmp",
+        "max_depth": 2,
+        "pattern": "*.whl"
+      }
+    },
+    {
+      "key": "v5_wheelhouse_listing",
+      "tool": "mcp__codex_apps__h_view",
+      "args": {
+        "path": "ssh://desktop/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/wheelhouse",
+        "max_depth": 1
+      }
+    }
+  ],
+  "author_mutating_H_calls": 0,
+  "author_new_process_starts": 0,
+  "author_scientific_executions": 0,
+  "earlier_source_static_reviews_H_zero_unchanged": true
+}

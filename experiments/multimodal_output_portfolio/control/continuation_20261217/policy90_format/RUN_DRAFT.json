@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.policy90.real-git-format-run.v1",
+  "binding_status": "DRAFT_REQUIRES_ROOT_FINAL_SOURCE_COMMIT_BRANCH_AND_POLICY90_CODE_PINS",
+  "source_commit": null,
+  "branch": null,
+  "git_path": "/usr/bin/git",
+  "just_path": "/home/qian-qi/.cargo/bin/just",
+  "changed_code_files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/run_policy90_fmt.py",
+      "bytes": 11862,
+      "sha256": "ea42406bcb0ae2802a4503a7aa226fdbcbdbb5b473705c7b73a36904e82ae98d",
+      "git_blob": "3f637ff0e7eedac90154e2c67f286a210abe7e61"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/frozen_phase.py",
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    }
+  ],
+  "policy90_module_pins_pending": true,
+  "expected_versions": {
+    "python": "3.12.3",
+    "just": "1.51.0"
+  },
+  "format_base": "c48dc9df0021443679094df8d0fbedfa1fdf134e",
+  "actual_format_executed": false,
+  "actual_format_passed": false,
+  "source_only_delivery": true,
+  "preflight_evidence": {
+    "job_id": "1a287a6784b-774e-45ae",
+    "source_sha256": "c82616ed19a129e3fcc8e4ebc054732633d1a0d1bf6bf444feed4419e49d6ca4",
+    "root_reported_exit_code": 0,
+    "root_reported_stdout_bytes": 933,
+    "independently_reread_by_this_agent": false
+  },
+  "execution_plan": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "stage_directory_proposal": "/home/qian-qi/HeptaRuntimeTasks/ndu-policy90-format-20261218-v1",
+    "idempotency_key_to_be_bound_by_root": null,
+    "timeout_seconds": 150,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "args_template": [
+      "-I",
+      "-B",
+      "<stage>/run_policy90_fmt.py",
+      "--contract",
+      "<stage>/RUN_BOUND.json",
+      "--bundle",
+      "<stage>/format_source_bundle.json",
+      "--phase",
+      "<stage>/frozen_phase.py",
+      "--out",
+      "<stage>/run_01",
+      "--source-sha256",
+      "ea42406bcb0ae2802a4503a7aa226fdbcbdbb5b473705c7b73a36904e82ae98d"
+    ],
+    "order": "Publish and fix the exact final source; finish policy90 tests on the pinned code; run this format operation once; archive actual original receipts.",
+    "install_dependencies": false,
+    "automatic_retries": 0,
+    "automatic_fetch_deepen": false,
+    "remote_ref_writes": false,
+    "group_cleanup_acceptance": "Every child command must complete with group_absent=true; outer job terminal status is additionally required and is not itself proof of child-group absence.",
+    "cgroup_required": "Actual Linux cgroup v2 memory.max <= 1 GiB and cpu.max <= one CPU; missing or unlimited values reject before clone.",
+    "source_budgets": {
+      "phase_deadline_seconds": 110,
+      "total_observed_deadline_seconds": 120,
+      "command_seconds": 60,
+      "cleanup_seconds": 2,
+      "log_bytes_per_stream": 262144,
+      "full_diff_log_bytes_per_stream": 2097152,
+      "per_file_fsize_max_bytes": 67108864,
+      "observed_directory_max_bytes": 268435456,
+      "free_disk_min_bytes": 536870912
+    },
+    "known_limit": "The post-command directory bound is observational; no hard total disk quota is claimed. Source-only review has not executed or syntax-tested the runner."
+  }
+}

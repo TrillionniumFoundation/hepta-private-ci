@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.independent_static_review.v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "subject": "Mac exact-scalar engineering supervisor: resource and artifact boundary",
+  "source": "789fb380b4f4e74d97034d054c45b05a0154e9f0",
+  "reviewed_scope": {
+    "source_fully_read": true,
+    "child_numeric_verifier_not_reviewed_here": true,
+    "protocol_not_independently_reread_here": true
+  },
+  "findings": [
+    "START is captured before source reads/import completion; the successful path checks the 60-second phase deadline before launch, after child completion, before and after receipt publication, and after summary stdout. Late observations downgrade success and rewrite only a failed receipt.",
+    "Exactly one child is launched. It has a new session, stdin disabled, CPU soft/hard 45/46 seconds, CORE=0 and nice=15. These settings are checked against the child started record.",
+    "Darwin ru_maxrss is treated as a measured byte threshold for both child and parent. No hard address-space, cgroup memory or CPU-affinity guarantee is asserted.",
+    "A surviving owned process group after leader exit fails the run. Finally sends SIGKILL when needed, uses a single two-second cleanup deadline with remaining-time-clamped polling, requires child reap and group absence, and preserves failure if cleanup is unverified.",
+    "The fixed new output directory is create-only. Four admitted source byte identities are checked before snapshot, in child output and after execution; the supervisor raw bytes and its snapshot are also rechecked.",
+    "Aggregate retained staging is bounded by 1 MiB and counted alongside run payload. The 16 MiB logical final envelope reserves three 512 KiB JSON capacities for manifest, receipt, and a temporary failure replacement. Log limits are checked during and after the child and again at finalization.",
+    "The result validator binds the five declared engineering groups, fixed counts, zero scientific trials/RNG, unchanged sources, no actual training artifacts read and no statistical acceptance.",
+    "Successful final-envelope admission is an observed byte/peak-resource check, not a filesystem quota, hard RSS cap, or proof of strict real-time preemption."
+  ],
+  "blocking_static_findings": [],
+  "activity": {
+    "python_ast": false,
+    "import": false,
+    "child_execution": false,
+    "actual_result_read": false,
+    "rng": false,
+    "h_or_ssh": false,
+    "filesystem_write": false
+  },
+  "limitations": [
+    "No actual Mac run, duration, RSS, output size, group absence or numeric result is established by this review.",
+    "Canonical path and before/after byte checks assume the task directory has no concurrent adversarial writer; they are not a dirfd-based concurrent-symlink defense.",
+    "The numeric five-group verifier has separate review and is not re-executed or independently re-reviewed by this resource-only record."
+  ]
+}

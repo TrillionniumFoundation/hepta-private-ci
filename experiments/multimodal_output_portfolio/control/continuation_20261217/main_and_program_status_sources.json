@@ -1,0 +1,256 @@
+{
+  "schema": "hepta.main-and-program-status.sources.v1",
+  "document_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/MAIN_AND_PROGRAM_STATUS_ZH.md",
+  "research_snapshot": "6cd237998986fa96a6ef9d9dcc0c7ff9658a4981",
+  "main_snapshot": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+  "main_observation": {
+    "blob": "5c67660640cfdbf0165463d04ea47a4d357ffd9a",
+    "utc": "2026-12-18 01:43:42 UTC",
+    "new_source_files_in_that_observation": 0
+  },
+  "inventory": {
+    "snapshot": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+    "blob": "ab92a94aa129459b45d45fc3e88a5a2851f5bbdc",
+    "nodes": 14255,
+    "files": 12586,
+    "directories": 1669,
+    "all_files_line_review": false
+  },
+  "reused_scope": [
+    {
+      "blob": "ca2c92e42ef01f7ef232cef249a8b52be4662063",
+      "scope": "54-source bridge scan and specific modality boundaries; not 54 full algorithm reviews"
+    },
+    {
+      "blob": "56beb24610350a14a2ec8f6321d7e3d9ac24527d",
+      "scope": "20 main-source entries with whole-file or named segment reads; not repeated or added to overlapping 54"
+    },
+    {
+      "blob": "dd355e72db96adb67da6a912e02f1417903e31c5",
+      "scope": "root mapping: six complete math/spec files and three NDU traceability entries/source locks"
+    }
+  ],
+  "source_reads_added_for_this_status_task": [
+    {
+      "path": "codex-rs/hepta-infer-core/src/cell_batch.rs",
+      "blob": "fa8bbe165f0d400599e60715e0d00088c0e2468d",
+      "ref": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+      "scope": "whole file"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/cell_worker.rs",
+      "blob": "e96de8e5f2afe110b171632b92b503798a6a06c9",
+      "ref": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+      "scope": "whole file"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/memory_model.rs",
+      "blob": "c56f0e472acdc7568bbb7776a7c528cddbc29997",
+      "ref": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+      "scope": "whole file"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "blob": "3aefbb428544b6f13044ea00329d2535e8e50711",
+      "ref": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+      "scope": "module/export surface; not all declared implementations"
+    }
+  ],
+  "notes_read": [
+    {
+      "name": "canonical_ndu_bridge",
+      "commit": "20e8366bc31406dd2cdb13389025a4b83cc67cb1",
+      "blob": "1d197431fdf8206e484fd130f4d109c3f46ed6a5",
+      "scope_blob": "fe65f52c1071fdf89311ca2a868bd3b66fe302db",
+      "review": "ac285787598633998b0079f16df2536d051721a7",
+      "canonical_repo": "TrillionniumFoundation/NDU",
+      "canonical_ref": "f44cdee08c20f5883f1bd8588245f11301326dd5",
+      "scope": "whole bridge note; original upstream range audit reused, not all appendices newly read"
+    },
+    {
+      "name": "encoder_information_state",
+      "commit": "610bcd5b4d04b14385c8ce35b439c2540d081660",
+      "blob": "c6d8b4f9d456f376c14b4dfc2e0024ad5586b5a1",
+      "scope": "complete proof note; no execution"
+    },
+    {
+      "name": "matched_step_adjoint",
+      "commit": "0347ac64df272bbd7d96072248da63203c0f0bb8",
+      "blob": "05cb214ac43b6394d4c2682a68d08befda565e02",
+      "scope": "complete proof note; no new matched-step terminal result observed"
+    }
+  ],
+  "actual_records": [
+    {
+      "name": "teacher_first_round",
+      "run": 50148127313,
+      "source_commit": "75efa615069a17bffe373022acec822e7348e7e3",
+      "readme_at": "0347ac64df272bbd7d96072248da63203c0f0bb8",
+      "calls": 2576,
+      "updates": 1,
+      "accepted": false,
+      "scope": "read original archive README; prior source reviews reused; not rerun"
+    },
+    {
+      "name": "teacher_posthoc",
+      "run": 50170476194,
+      "report_blob": "781fae3428aa6d03581728817758d36faee43336",
+      "scope": "read original report summary, gradient reference-scope fields, evaluation, numeric maximum, and observation_limits; no recomputation of coordinate arrays, actor replay, or new original ZIP download",
+      "observation_limits": [
+        "event normal/exponential inputs were not saved; physical samples are not replayed or independently reconstructed",
+        "original per-world training utility/backward words are missing; gradient uses a new scalar expm1 reference",
+        "saved seeds/states do not prove IID; candidate-freeze-before-RNG order is source-grounded, not independently timed",
+        "fee arithmetic diagnostic uses exact sums of saved fee words, not a claim of reproducing Python3.12 sum on3.9",
+        "structural consistency is not task improvement, ideal-law validity, or a numerical error bound"
+      ]
+    },
+    {
+      "name": "recursive_two_stage",
+      "commit": "c8df6972f8f0be5bcf62abe286f7e7ed557ccc91",
+      "readme_blob": "fded4d080d46072cca9f45a30828dbcd4f2b5f67",
+      "verification_blob": "956eed9e36111e8cb6d0049d864b7b205dc55405",
+      "groups": 5,
+      "scope": "original README and prior independent source review; fixed finite model, not continuous-law/natural quality verification"
+    },
+    {
+      "name": "joint_v4",
+      "commit": "2696b94c0c52c04f2818f27d04f9a6cf2fd08d05",
+      "readme_blob": "dc70262b8a785f8025b3c2b3ecc3beeb3e77335b",
+      "result_blob": "aaadc264ff29db3c7cdcaa5dd7656433e76dde7c",
+      "prompts": 16,
+      "trees": 448,
+      "extrema": 896,
+      "accepted": false,
+      "conclusion": "inconclusive",
+      "scope": "whole actual summary JSON and archive README; no LP/CDF recomputation"
+    },
+    {
+      "name": "rational_native",
+      "commit": "e0bfba1210cd3ee75d16cd634cd969d38d4ad38e",
+      "readme_blob": "ffa5c9c5d65a5952ef8367df3d4699a2222f5c57",
+      "run": 50186452758,
+      "native_calls": 830,
+      "vm_calls": 830,
+      "scope": "whole full-ZIP archive review README; no new native execution or ZIP verification in this status task"
+    },
+    {
+      "name": "tt_values",
+      "commit": "60203a185844d76a0b9f99ce1b9e0b37145f3a0d",
+      "states": 1152,
+      "requests": 2304,
+      "native_calls_at_value_stage": 0,
+      "scope": "prior complete core/request review and exact actual input bindings; no recomputation"
+    },
+    {
+      "name": "source42",
+      "commit": "2da49e9b56a768e16d9576c6f29bc089e554d206",
+      "receipt_blob": "285ae36f481076fe582205b142960bbc7ccd4cab",
+      "files": 42,
+      "bytes": 597103,
+      "job": "1a286598d75-774e-3747",
+      "scope": "original receipt read in prior guard review; publication metadata read here"
+    },
+    {
+      "name": "dependencies14",
+      "commit": "ee96719a35538d4f77e7ab80ee42fddaee13a52b",
+      "receipt_blob": "110a2c8d5b7336fb2930ce6204e71fada9b3f927",
+      "imports_blob": "95955c237e68747515843c7e21a43bd20e0f61be",
+      "wheels": 14,
+      "imports": 5,
+      "job": "1a286b4e59a-774e-3c7b",
+      "scope": "original receipts in prior guard review; full archive README and move commit read here"
+    },
+    {
+      "name": "assets12",
+      "commit": "ef945c95d6e540754bd484b0f10389fe37daa89d",
+      "receipt_blob": "51c9300cd19eb092f1cfc7501b0452948d0272de",
+      "files": 12,
+      "bytes": 2251181069,
+      "job": "1a2865fce6c-774e-379d",
+      "scope": "original receipt in prior guard review; final archive README read here"
+    },
+    {
+      "name": "natural_cpu_admission",
+      "receipt_blob": "d7198f9f3e7a294dec33cb3241c7297fa2441664",
+      "bytes": 37193,
+      "sha256": "7065e79927b01ec4b8a769d8d17152fdcdf314fd09d9c4415c2fd1ab92052371",
+      "receipt_created_utc": "2026-12-18T02:15:08.627823+00:00",
+      "job": "1a286ee6752-774e-3f3c",
+      "host": "desktop",
+      "route": "cpu_reference",
+      "receipt_complete": true,
+      "original_child_commands": 1,
+      "child_returncode": 0,
+      "group_absent": true,
+      "model_forwards": 0,
+      "scientific_plan_count": 36,
+      "scope": "Original final JSON read here. Root independently communicated ordinary H terminal exit0; no H status call made by this reviewer. Plan count is not a completed scientific result count."
+    }
+  ],
+  "pending": [
+    {
+      "name": "tt_native_consumer",
+      "observed_at_utc": "2026-12-18 02:10:46 UTC",
+      "run": 50206482207,
+      "job": 154840093780,
+      "source_commit": "50fd1091a7566beea12732842655b0fddb5aa973",
+      "run_status": "queued",
+      "job_status": "queued",
+      "conclusion": null,
+      "actual_calls_observed": null,
+      "logs_requested": false,
+      "local_observation_blob": "6efbdc6b5172a0b3793dc502572efe490fdaef99"
+    },
+    {
+      "name": "natural36",
+      "actual_completion_observed_here": false,
+      "guard_review": "30db9008a857bb71d5dc272d050adc9ee242aafa",
+      "scope": "CPU admission complete; 36 scientific plans remain unexecuted as of this bounded record. No GPU route/allocation or future science result is inferred.",
+      "cpu_admission_completed": true,
+      "cpu_admission_receipt": "d7198f9f3e7a294dec33cb3241c7297fa2441664"
+    }
+  ],
+  "original_observation_files": {
+    "directory": "status_observations_20261218/tt_run_50206482207_021046/",
+    "files": [
+      {
+        "name": "workflow_run_raw.json",
+        "git_blob": "d058807bcb30c6e100c5a7cc3e3adbf9d93c0ad9"
+      },
+      {
+        "name": "workflow_jobs_original.json",
+        "git_blob": "450b1715fd8e6d7c6b516bdce221b3992def5da6"
+      },
+      {
+        "name": "observation.json",
+        "git_blob": "6efbdc6b5172a0b3793dc502572efe490fdaef99"
+      },
+      {
+        "name": "job_endpoint_rejected_original.json",
+        "git_blob": "14c384649ccff88545c5e9bab9a8f4aa57bdab79"
+      }
+    ]
+  },
+  "execution_in_this_task": {
+    "ast": 0,
+    "imports": 0,
+    "rng": 0,
+    "actor": 0,
+    "training": 0,
+    "tests": 0,
+    "lp": 0,
+    "cdf": 0,
+    "native": 0,
+    "vm": 0,
+    "h": 0,
+    "provider_allocation": 0,
+    "workflow_trigger": 0,
+    "git_ref_mutation": 0
+  },
+  "limitations": [
+    "Each source count uses its own snapshot/method; overlapping audit sets are not summed.",
+    "Actual outcomes are attributed to original archives; this status task did not rerun them.",
+    "No exhaustive absence theorem, merge approval, general SafeCore proof, natural quality gain, or shared-85 global optimality is claimed.",
+    "Current provider-availability messages are not substituted for a raw route/asset/admission record."
+  ]
+}

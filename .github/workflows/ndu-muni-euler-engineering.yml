@@ -1,0 +1,219 @@
+name: NDU MUNI Euler adapter engineering
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/RUN_MUNI_EULER_TORCH_20261217.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-muni-euler-engineering
+  cancel-in-progress: false
+
+jobs:
+  muni-affine-cpu:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_EULER: experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference
+      NDU_FORMAT_BASE: 'b99de85284d9418af4c71a46c7bc0e14bdbfc6f1'
+    steps:
+      - name: Read the exact source commit
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 128
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ndu-muni-euler-engineering.yml
+            /justfile
+            /scripts/format.py
+            /scripts/just-shell.py
+            /codex-rs/rust-toolchain.toml
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/
+            /experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock
+            /experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/flow.py
+      - name: Check source identities and preserve exact input bytes
+        id: preflight
+        shell: bash
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, subprocess, sys, traceback
+          from pathlib import Path, PurePosixPath
+          def identity(raw):
+              return dict(bytes=len(raw), sha256=hashlib.sha256(raw).hexdigest(),
+                          git_blob=hashlib.sha1(b"blob "+str(len(raw)).encode()+b"\0"+raw).hexdigest())
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-muni-euler-engineering"
+          out.mkdir()
+          source = Path(os.environ["NDU_EULER"]) / "RUN_MUNI_EULER_TORCH_20261217.json"
+          record = {"status": "running", "files": {}, "training_updates": 0, "scientific_trial": False}
+          try:
+              if sys.flags.optimize:
+                  raise RuntimeError("unoptimized source preflight required")
+              raw_manifest = source.read_bytes()
+              (out / source.name).write_bytes(raw_manifest)
+              manifest = json.loads(raw_manifest)
+              commit = subprocess.check_output(["git", "rev-parse", "HEAD"], text=True).strip()
+              assert commit == os.environ["GITHUB_SHA"]
+              tracked_blob = subprocess.check_output(["git", "rev-parse", "HEAD:"+source.as_posix()], text=True).strip()
+              assert tracked_blob == identity(raw_manifest)["git_blob"]
+              (out / "execution_identity.json").write_text(json.dumps({
+                  "commit": commit, "run_id": os.environ["GITHUB_RUN_ID"], "attempt": os.environ["GITHUB_RUN_ATTEMPT"],
+                  "manifest": identity(raw_manifest), "source_code_commit": manifest["source_code_commit"],
+                  "scope": manifest["scope"], "prior_finish_receipt_used_as_adapter_evidence": False
+              }, indent=2)+"\n")
+              for name, expected in manifest["files"].items():
+                  relative = PurePosixPath(name)
+                  assert not relative.is_absolute() and ".." not in relative.parts and relative.as_posix() == name
+                  path = Path(name)
+                  assert path.is_file() and not path.is_symlink() and path.resolve().is_relative_to(Path.cwd().resolve())
+                  raw = path.read_bytes()
+                  target = out / "source" / path
+                  target.parent.mkdir(parents=True, exist_ok=True)
+                  target.write_bytes(raw)
+                  record["files"][name] = identity(raw)
+                  assert record["files"][name] == expected, name
+              assert len(record["files"]) == 18
+              record["status"] = "passed"
+          except Exception as error:
+              record.update(status="failed", error_type=type(error).__name__, error=str(error), traceback=traceback.format_exc())
+              raise
+          finally:
+              (out / "source_preflight.json").write_text(json.dumps(record, indent=2, allow_nan=False)+"\n")
+          PY
+      - name: Set the pinned CPython version
+        id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Install the pinned repository command runner
+        id: just
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0
+      - name: Run the actual repository formatting gate
+        id: format
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          python -I -B - <<'PY'
+          import json, os, subprocess, sys, time, traceback
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-muni-euler-engineering"
+          os.sched_setaffinity(0, {min(os.sched_getaffinity(0))})
+          record = {"status": "running", "commands": [], "affinity": sorted(os.sched_getaffinity(0))}
+          try:
+              if sys.flags.optimize:
+                  raise RuntimeError("unoptimized formatting receipt required")
+              with (out / "format.stdout").open("xb") as stdout, (out / "format.stderr").open("xb") as stderr:
+                  for command in (["just", "--version"], ["just", "fmt", "--base", os.environ["NDU_FORMAT_BASE"]],
+                                  ["git", "diff", "--exit-code"]):
+                      started = time.monotonic()
+                      process = subprocess.run(command, stdin=subprocess.DEVNULL, stdout=stdout, stderr=stderr, check=False)
+                      record["commands"].append({"argv": command, "returncode": process.returncode, "wall_seconds": time.monotonic()-started})
+                      if process.returncode:
+                          raise RuntimeError("repository formatting command failed")
+                      if command == ["just", "--version"]:
+                          assert (out / "format.stdout").read_text().strip() == "just 1.51.0"
+              record["status"] = "passed"
+          except Exception as error:
+              record.update(status="failed", error_type=type(error).__name__, error=str(error), traceback=traceback.format_exc())
+              raise
+          finally:
+              (out / "format_receipt.json").write_text(json.dumps(record, indent=2)+"\n")
+          PY
+      - name: Install exact official CPU wheels within one 240-second deadline
+        id: install
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          python -I -u -B "$NDU_EULER/muni_euler_ci_supervisor.py" --phase install \
+            --manifest "$NDU_EULER/RUN_MUNI_EULER_TORCH_20261217.json" \
+            --out "$RUNNER_TEMP/ndu-muni-euler-engineering" \
+            --venv "$RUNNER_TEMP/ndu-muni-euler-venv"
+      - name: Execute and validate the bounded MUNI affine adapter gate
+        id: euler
+        timeout-minutes: 3
+        shell: bash
+        run: |
+          python -I -u -B "$NDU_EULER/muni_euler_ci_supervisor.py" --phase gate \
+            --manifest "$NDU_EULER/RUN_MUNI_EULER_TORCH_20261217.json" \
+            --out "$RUNNER_TEMP/ndu-muni-euler-engineering" \
+            --venv "$RUNNER_TEMP/ndu-muni-euler-venv"
+      - name: Record all available success or failure artifacts including hidden sources
+        if: always()
+        id: inventory
+        shell: bash
+        env:
+          NDU_STEP_OUTCOMES: ${{ toJSON(steps) }}
+        run: |
+          python3 -I -B - <<'PY'
+          import hashlib, json, os, sys
+          from pathlib import Path
+          if sys.flags.optimize:
+              raise RuntimeError("unoptimized artifact inventory required")
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-muni-euler-engineering"
+          out.mkdir(exist_ok=True)
+          (out / "workflow_steps.json").write_text(os.environ["NDU_STEP_OUTCOMES"]+"\n")
+          files = {}
+          for path in sorted(out.rglob("*")):
+              if path.is_file() and path.name != "artifact_manifest.json":
+                  assert not path.is_symlink()
+                  raw = path.read_bytes()
+                  files[path.relative_to(out).as_posix()] = {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+          hidden = "source/.github/workflows/ndu-muni-euler-engineering.yml"
+          trigger = out / "RUN_MUNI_EULER_TORCH_20261217.json"
+          expected, source_error = {}, None
+          try:
+              expected = json.loads(trigger.read_bytes())["files"]
+          except Exception as error:
+              source_error = {"type": type(error).__name__, "message": str(error)}
+          expected_sources = ["source/"+p for p in expected]
+          missing = sorted(set(expected_sources)-set(files))
+          mismatched = ["source/"+name for name, pin in expected.items() if "source/"+name in files
+                        and files["source/"+name] != {"bytes": pin["bytes"], "sha256": pin["sha256"]}]
+          complete = len(expected_sources) == 18 and not missing and not mismatched and hidden in files
+          record = {"schema": "hepta.muni-euler-artifact-inventory.v1", "files": files,
+                    "expected_zip_members": sorted([*files, "artifact_manifest.json"]),
+                    "file_count_excluding_manifest": len(files), "required_hidden_workflow": hidden,
+                    "required_hidden_workflow_present_on_runner": hidden in files,
+                    "missing_source_members": missing,
+                    "source_hash_mismatches": mismatched, "source_manifest_error": source_error,
+                    "expected_source_count": 18,
+                    "source_inventory_status": "complete_on_runner" if complete else "incomplete",
+                    "actual_uploaded_zip_verified": False,
+                    "zip_validation_contract": "Compare non-directory ZIP member set exactly, reject duplicates, then bytes/SHA-256 for every files entry; hash this manifest separately."}
+          (out / "artifact_manifest.json").write_text(json.dumps(record, indent=2, allow_nan=False)+"\n")
+          if not complete:
+              raise RuntimeError("source archive is incomplete; preserved artifacts require inspection")
+          PY
+      - name: Preserve complete source, manifest, receipts and failure logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-muni-euler-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-muni-euler-engineering/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false

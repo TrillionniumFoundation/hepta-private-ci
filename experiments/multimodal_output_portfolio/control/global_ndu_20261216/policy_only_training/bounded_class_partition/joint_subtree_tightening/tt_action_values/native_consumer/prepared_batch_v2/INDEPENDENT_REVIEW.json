@@ -1,0 +1,340 @@
+{
+  "schema": "hepta.tt-prepared-scalar-batch.combined-independent-review.v1",
+  "status": "PASS_STATIC_FINAL_RUN_MANIFEST_REQUIRES_ROOT_CHECK",
+  "compiled_by": "repo_audit_v2",
+  "independent_reviewer": "control_theory",
+  "compilation_scope": "Lossless JSON inclusion of two separately authored independent static reviews. No additional independent execution or proof is claimed by this compilation.",
+  "original_review_pins": [
+    {
+      "git_blob": "7bceb2d85f35202adc2f2e11d3952f5013233b61",
+      "bytes": 8074,
+      "sha256": "24f17082f825dc2862a4bd8d6d94a0d07fe45655024cbb7dc8178554c9763c7d"
+    },
+    {
+      "git_blob": "fa0b32528b163631b50eb42c25721e31c426dce8",
+      "bytes": 9105,
+      "sha256": "8496550aa00114482da6052c7a60c9ab782c205ff883a25d1920e0596539550e"
+    }
+  ],
+  "core_review": {
+    "schema": "hepta.tt-prepared-scalar-batch.independent-static-review.v1",
+    "reviewer": "control_theory",
+    "status": "PASS_STATIC_INTERNAL_FIXED_PROGRAM_SCOPE",
+    "blocking_findings": [],
+    "source_pins": [
+      {
+        "role": "helper",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "8fc44f4a2376ffce497b4a1b90c43a18ce4c32fe",
+        "bytes": 5260,
+        "sha256": "ada2c47ccc7d4d7b19c14da636841912698c8f8a4f20172d446d3e5e4c20437d"
+      },
+      {
+        "role": "program",
+        "repository": "TrillionniumFoundation/Hepta",
+        "git_blob": "6656756e67180e75079c9fa3fbb2590010397d25",
+        "bytes": 45270,
+        "sha256": "7406078ff8a1d1b0d2e5981cefb6124858b846fcaa2ffb6701e02f0cb340f363"
+      },
+      {
+        "role": "runtime",
+        "repository": "TrillionniumFoundation/Hepta",
+        "git_blob": "fc63fc236a4cbf56e4445c6b7e14ffc5e08feae4",
+        "bytes": 30899,
+        "sha256": "db118314608168799a0d2c1210cec04ba38981a329e8da6cf4debcd07b267aa0"
+      },
+      {
+        "role": "decoder",
+        "repository": "TrillionniumFoundation/Hepta",
+        "git_blob": "065b32ce7d725fd92f537804b529975b6cf81851",
+        "bytes": 2842,
+        "sha256": "0f122e34ed779ed7eb1e2ed43e3cba18c0e6ff342c47a2d7c83cab5e8aec2e7e"
+      },
+      {
+        "role": "old_consumer",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "cc6f2f97039d19c817a29cb48ce66512bec02f3f",
+        "bytes": 13756,
+        "sha256": "babe4e3225664ab7e5e66ef1289e444367bb7500709246716cafbf52bf6d4d9f"
+      },
+      {
+        "role": "protocol",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "1f00541754d70c5c0c9cc255a17c1f7b7a43fe84",
+        "bytes": 5068,
+        "sha256": "c1d832d08ebdd331bb0a888bedd08a0535b96c1661dd1904fac0bb8a57e9bcc2",
+        "split_lines": 78
+      },
+      {
+        "role": "new_consumer",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "a6db95dc0138cc784be165ef6aa25f06eed752e6",
+        "bytes": 15150,
+        "sha256": "78886ac67078f4c5aa07a0a76236c14fe7e33056b539c94b282bf56de47161a9",
+        "split_lines": 270
+      }
+    ],
+    "read_scope": {
+      "helper": "Complete final 88 split lines, including admission, all invocation branches and return.",
+      "protocol": "Complete 78 split lines.",
+      "runtime": "Complete frozen runtime, with specific inspection of fresh _Machine initialization, all operation dispatch, invoke, report and public execute_program.",
+      "program": "Relevant exact scalar/type declarations and _decode, VerifiedProgram, verify_program and convenience execute_program. This review does not claim a new independent proof of every verifier rule in the 971-line file.",
+      "decoder": "Complete 59 split lines; both default fresh JSON decoding and configurable decoder selection inspected.",
+      "consumer": "Complete new 270 split lines; previous consumer previously read in full, with all 12 line-diff hunks mechanically inspected here.",
+      "not_read_or_recomputed": "New parent runner/CI/closure not covered. Old actual TT receipt/prefix and actual Q input payloads were not retrieved or recomputed for this review."
+    },
+    "actual_static_checks": {
+      "finalTwoChangeReverseEqualsDraft": true,
+      "fullInvocationBodyEqualsOriginalAfterIndentAndImportNormalization": true,
+      "bodyOriginalBytes": 3681,
+      "consumer_diff_hunks": 12,
+      "consumer_reverse_diff_exactly_restores_original": true,
+      "candidate_source_sha256_recomputed": true,
+      "work_performed": "Connected Git reads, JavaScript text/JSON inspection, UTF-8 byte counts, SHA256 and line-diff comparisons only.",
+      "python_ast": false,
+      "python_import": false,
+      "candidate_compile": false,
+      "candidate_execution": false,
+      "vm_execution": false,
+      "native_execution": false,
+      "benchmark": false,
+      "H_calls": 0,
+      "ref_updates": 0
+    },
+    "conclusions": [
+      {
+        "topic": "Factory admission",
+        "finding": "Only exact immutable bytes are admitted. The original full verifier is called before any closure is returned. Structured inputs and canonicalization changes are rejected. An externally fabricated VerifiedProgram or a claimed hash is not accepted as authority."
+      },
+      {
+        "topic": "Closed program identity",
+        "finding": "The closure has no program argument and captures only the factory-produced checked program. Its returned admission dictionary contains primitive metadata, not checked/IR/Machine references, and is never read by execute. Mutating that dictionary cannot change the executed program through the ordinary interface."
+      },
+      {
+        "topic": "Fresh dynamic state",
+        "finding": "Every call creates the original _Machine and invokes checked.as_dict again. Function/IR dictionaries, environments, counters, owners, loans, chains and heap bookkeeping are fresh. No per-case result or Machine is cached."
+      },
+      {
+        "topic": "Invocation semantics",
+        "finding": "After normalizing one indentation level and the independent-module absolute import, the complete 3681-byte invocation body equals the original exactly. Function and limit types, scalar export selection, tuple argument snapshot, arity/capability checks, budget qualification, runtime errors and leak checks are preserved."
+      },
+      {
+        "topic": "Observation semantics",
+        "finding": "The original invoke/report implementation remains responsible for values, status, hashes, word width, steps and resources. For the fixed admitted TT scalar programs, identical arguments execute the same instructions; 175 ticks remains an actual per-case assertion rather than a substituted reported value. Error traceback locations, object identities and external CPU kill times are outside this equivalence claim."
+      },
+      {
+        "topic": "Optional static budget",
+        "finding": "The absolute import hepta.hia_static_budget fixes the independent-module relative-import issue. That original optional path may reverify in qualify_bounded_resources; factory_full_verifier_admissions counts only the factory. Fixed TT calls retain bounded_resource_limits=None."
+      },
+      {
+        "topic": "Consumer binding",
+        "finding": "The new helper is loaded from the same bytes that passed source identity checks. Each of the two variants first retains the original assembly/Core equality check, then prepares one closure from program.canonical_bytes. All 1152 requests per variant still make separate real native and fresh VM calls and preserve whole-u64, lossless report reconstruction, 175 ticks, zero resources, input/source-after checks and failure rows."
+      },
+      {
+        "topic": "Public boundary",
+        "finding": "The public verifier, public execute_program and upstream VM source are unchanged. This is a private fixed-worker adapter; the proof does not authorize using a user-supplied VerifiedProgram to skip a public verification call."
+      },
+      {
+        "topic": "Frozen host condition",
+        "finding": "The equivalence requires unchanged trusted Python modules, verifier/Core-selection, decoder selection and helpers. Default decoding is fresh. The conclusion does not protect against Python closure reflection, object.__setattr__, monkeypatching or replacement of decoder/helper implementations by code with host privileges."
+      },
+      {
+        "topic": "Execution boundary",
+        "finding": "The old failed run remains failed. Removing repeated static verification has source-level motivation but no measured time attribution in this review. There is no guarantee of completing 2304 cases within the unchanged CPU20/21, wall60 limits; a fresh authorized full attempt and its original artifacts remain necessary."
+      }
+    ],
+    "scope_precision": {
+      "no_upstream_monkeypatch": true,
+      "existing_old_cohort_forbidden_guards_retained": true,
+      "metadata_is_not_unforgeable_proof": true,
+      "whole_language_soundness_proved": false,
+      "native_backend_refinement_proved": false,
+      "prepared_batch_is_public_api_adoption": false,
+      "new_runtime_success_claimed": false,
+      "new_math_or_training_claimed": false
+    }
+  },
+  "runner_ci_addendum": {
+    "schema": "hepta.tt-prepared-scalar-batch.runner-ci-independent-static-review.v1",
+    "reviewer": "control_theory",
+    "status": "PASS_STATIC_FINAL_RUN_MANIFEST_STILL_REQUIRED",
+    "blocking_findings": [],
+    "supplements": "7bceb2d85f35202adc2f2e11d3952f5013233b61",
+    "source_pins": [
+      {
+        "role": "previous_runner",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "bf0d3e65af6165bbc601f2949866a02073b76517",
+        "bytes": 25367,
+        "sha256": "0e504b2889d4fd2436d00a42427a4db813add76efa2eaee395d50d1242cc0e8d",
+        "split_lines": 386
+      },
+      {
+        "role": "runner",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "5aa0d7a3ed4064a375230141e17c58efd656091c",
+        "bytes": 26423,
+        "sha256": "9a910a1abcc7ce8662fe984d445b8b5ca3cc644a95ead8bdc061077a349e9139",
+        "split_lines": 397
+      },
+      {
+        "role": "source_closure",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "c6219433b2d33db6a416b124202047174a041090",
+        "bytes": 15752,
+        "sha256": "b91ad727d82a2c6d50dfe9572ea92bcebb78e6b95850e5f37e36b623b5fab585",
+        "split_lines": 237
+      },
+      {
+        "role": "previous_ci",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "fc588f4f40ec532e27d57aa2ed796dd2ecc2bdda",
+        "bytes": 17831,
+        "sha256": "d7389ae00d1b40f015f53f34035d573fad4b2c92d21b48f4d69efe208a32466d",
+        "split_lines": 374
+      },
+      {
+        "role": "ci",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "0f9314aaf3e11d67ae4f9f0ba514e8230aaaad19",
+        "bytes": 17864,
+        "sha256": "345b688cacc6bd88ddc121cfe019f761fa0b8e3282b3f86036fb334715ece564",
+        "split_lines": 374
+      },
+      {
+        "role": "previous_workflow",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "28adfc8c0c9a87bb638b6a94cb78dfba4cc1c6ea",
+        "bytes": 5197,
+        "sha256": "c1572bb11f4acf3599870dcc1d7ddf7f7622157de29e2fe6ee86cd8088bf1f3a",
+        "split_lines": 114
+      },
+      {
+        "role": "workflow",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "bd43048136db0c729ae9618071ef0e2f49701037",
+        "bytes": 5257,
+        "sha256": "0e98cff347f93707b9dd493930169b128b4b6c6f45cbb0ac250504c83d5cf04f",
+        "split_lines": 114
+      },
+      {
+        "role": "supplied_exact_diff",
+        "repository": "TrillionniumFoundation/hepta-private-ci",
+        "git_blob": "a8e72dd9626e9d965b752f3df965e106368c8834",
+        "bytes": 24357,
+        "sha256": "01149898441427bf37e43574353c48c3cf3195b47f91ad6e4f6f27ef5de58b91",
+        "split_lines": 236
+      }
+    ],
+    "read_scope": {
+      "runner": "Complete new 397 split lines; independently derived 10 line-hunks and reversed them to the original source. Also applied the supplied 8 grouped substitutions to original bytes.",
+      "ci": "Complete new 374 split lines. Original CI fetched independently by exact path at 588976e4f68abfa91c01afae56f8f153d7aca19f; all 9 grouped substitutions reproduce new source exactly.",
+      "workflow": "Complete new 114 split lines. Original workflow fetched independently by exact path at 588976e4f68abfa91c01afae56f8f153d7aca19f; all 7 grouped substitutions reproduce new source exactly. Reviewed as text; no YAML execution/parser claim.",
+      "closure": "All 35 file records, paths, totals and runner identity compared. Scientific payloads and complete upstream bundle were not reread or recomputed.",
+      "limits": "Existing frozen phase source is retained by identical pin; this review checks its unchanged call site and resource parameters, not a new dynamic process-cleanup observation.",
+      "not_yet_available": "The final 44-file RUN manifest was not supplied in this review. Its concrete review pin, workflow self-pin and complete file set must be frozen and matched before any trigger."
+    },
+    "actual_static_checks": {
+      "source_derivations": {
+        "consumer": true,
+        "runner": true,
+        "ci": true,
+        "workflow": true
+      },
+      "runner_and_closure": {
+        "runnerDiffHunks": 10,
+        "runnerReverseExact": true,
+        "oldPinCount": 34,
+        "newPinCount": 35,
+        "changed": [
+          "consume_tt_native.py",
+          "PROTOCOL_ZH.md"
+        ],
+        "added": [
+          "prepared_scalar_batch.py"
+        ],
+        "closurePinsEqual": true,
+        "sourceAndDataBytes": 1790748,
+        "totalWithRunner": 1817171,
+        "inputBudget": 2097152
+      },
+      "old_ci_independent_fetch": {
+        "git_blob": "fc588f4f40ec532e27d57aa2ed796dd2ecc2bdda",
+        "ref": "588976e4f68abfa91c01afae56f8f153d7aca19f",
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/native_ci.py"
+      },
+      "old_workflow_independent_fetch": {
+        "git_blob": "28adfc8c0c9a87bb638b6a94cb78dfba4cc1c6ea",
+        "ref": "588976e4f68abfa91c01afae56f8f153d7aca19f",
+        "path": ".github/workflows/ndu-tt-actual-q-native.yml"
+      },
+      "sha256_and_utf8_bytes_recomputed": true,
+      "only_text_json_and_hash_work": true,
+      "AST": false,
+      "imports": false,
+      "compile": false,
+      "YAML_parser": false,
+      "VM": false,
+      "native": false,
+      "benchmark": false,
+      "H_calls": 0,
+      "ref_updates": 0,
+      "CI_trigger": false
+    },
+    "findings": [
+      {
+        "topic": "Inner immutable closure",
+        "finding": "35 inputs exactly equal runner PINS and SOURCE_CLOSURE. Only consumer/protocol replace old records; prepared_scalar_batch.py is the single added input. All 20 actual Q-artifact identities and all upstream/HIA/Core identities remain unchanged. Sum 1,790,748 plus runner 26,423 = 1,817,171 bytes < original 2,097,152."
+      },
+      {
+        "topic": "Parent prepared metadata",
+        "finding": "Parent validates exactly two factory admissions and each complete per-variant dictionary. Canonical length is taken from the retained canonical bytes; program/input hashes must agree with actual VM templates, and the program hash is independently recomputed from that canonical file."
+      },
+      {
+        "topic": "Complete real request consumption",
+        "finding": "Original 1152 states and 2304 ordered rows are required in both consumer and parent. Parent reconstructs arguments and expected full tuple from immutable prompt data, then checks native/VM whole u64 and lossless VM SHA. No prefix stitching, old 830 replay, case dropping, Q/LP/CDF/actor/RNG call or accepted=True is introduced."
+      },
+      {
+        "topic": "Inner resource invariants",
+        "finding": "CPU20/21, aggregate observed CPU<=20, wall60, one CPU, nice15, AS256MiB, CORE0, FSIZE8MiB, artifact8MiB, JSONL2MiB, cleanup2 and all original final publication/source checks remain byte-for-byte unchanged outside the scope/schema patches. Parent-death guarded child exec and the frozen phase supervision call are unchanged."
+      },
+      {
+        "topic": "Outer resource invariants",
+        "finding": "CI preflight remains60 seconds, format/native each90 seconds, inventory60 seconds. The inner native budget remains60 seconds and aggregate20 CPU; the outer launcher does not grant more inner CPU. Outer8MiB payload accounting and512KiB final metadata reserve are unchanged. Existing evidence-forwarding combined cap, partial-status records and final deadline checks are unchanged."
+      },
+      {
+        "topic": "CI source admission",
+        "finding": "New CI requires44 unique source paths and35 one-to-one flat logical inputs, checks pinned SOURCE_CLOSURE and own helper, hashes original and staged bytes, and retains56 upstream sources plus5 formatter sources. The same raw frozen phase bytes are compiled only at future execution. Exact Python3.12.16, isolated/no-optimize/no-bytecode and attempt1 checks remain."
+      },
+      {
+        "topic": "Workflow scope",
+        "finding": "Only the new prepared_batch_v2 RUN path on the declared research branch triggers this candidate workflow. It uses the same four action SHAs, Python3.12.16, read-only contents permissions, no persisted checkout credentials, cancel-in-progress=false, unchanged8-minute job/2-minute step caps, actual just fmt plus git diff, and always-on inventory/upload including hidden files. New path, group and artifact names keep the old failure intact."
+      },
+      {
+        "topic": "Success interpretation",
+        "finding": "Outer success still requires the actual inner runner receipt passed=True, one child, phase complete and group_absent=True. Outer timeout/missing-inner-receipt is not upgraded to successful cleanup. No performance guarantee follows from the static equivalence; the full new2304 attempt may still fail within its original resource caps."
+      }
+    ],
+    "preserved_nonclaims": {
+      "old_run_failure_remains_failure": true,
+      "public_runtime_adoption": false,
+      "global_NDU_optimality": false,
+      "shared85_representability": false,
+      "new_model_or_training_result": false,
+      "measured_speedup": false,
+      "new_gate_passed": false,
+      "fresh_artifact_size_or_cleanup_observed": false
+    }
+  },
+  "final_manifest_limit": "The final 44-file RUN manifest is compiled later and is not asserted to have been reviewed in either included review. Root must match every file pin, source event and format-base ancestry before the sole activation commit.",
+  "blocking_findings": [],
+  "claims": {
+    "AST": false,
+    "import": false,
+    "YAML_parse": false,
+    "candidate_execution": false,
+    "H_calls": 0,
+    "ref_updates": 0,
+    "CI_trigger": false
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.output-control.hia-native-receipt.v1",
+  "claim": "fixed integer feasibility and deterministic argmax only",
+  "runtime_profile": "direct-linux-x86_64.v1",
+  "self_hosted": false,
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "installation": {
+    "backend_sha256": "929d12c5e99c8df5cc8c138aad7e9d527560b31dd8953126beec0a2920f0febe",
+    "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+    "worker_sha256": "7f767953145e722f4cf62cbb4e3617fa2f9b388f3940ad926b5bb9a7309ae642"
+  },
+  "source_sha256": "28f7a4ae24b881bd796589f1450a72bbb851aa21ff1bab96f1d5c44b3db6cae8",
+  "canonical_core_sha256": "3cffcc659fd7b133dc1458292c7b811ba5302be94c7a70bb25bea8d76979c8e0",
+  "workload_sha256": "8e69f0acc9fdb859cab833f422b29c9558e7192d4e6d827d8b30c60ce4d0e417",
+  "native_artifact_sha256": "da0d699f7f4bd631939c30377a4fcdcdda09a09d9d6b7aaa594d618e5feb771a",
+  "native_bytes": 13720,
+  "build_receipt_sha256": "122f760df276bfe7927a1e98e84b2abd1042636a1dc24462c40fa9041d001259",
+  "core_admission_verification_sha256": "75bff3d092c3c09842a2de59244d4b9164d21be5966700ac60ccde724302c7c9",
+  "encoding_verification_sha256": "b25d59b365ae1956ad056cc23d64aed84a272a8d7d1631a5b8d761fcf041b9b6",
+  "evaluation_receipt_sha256": "264f05cd4b5f22ee9c5bcc6b590e67ba4c6b3f18953282f82cf0c6f3c7111648",
+  "measurements_sha256": "813e9abe8ad97ff1834d2b7c06731c6081c09fe3ae681fd20aa3a26dc995b2ae",
+  "same_image_used_as_baseline": true,
+  "outcome": "unchanged",
+  "planned_cases": 512,
+  "planned_workload_complete": true,
+  "report_complete": true,
+  "termination_confirmed": true,
+  "local_replay": {
+    "completed_cases": 512,
+    "mismatches": 0
+  },
+  "codegen_backend": "hia-direct",
+  "llvm_codegen_used": false,
+  "external_assembler_used": false,
+  "linker_used": true,
+  "adopted": false,
+  "universal_equivalence_or_native_refinement_proved": false,
+  "optimization_benefit_proved": false,
+  "test_scope": "15 nonempty feasibility masks times all 32 binary Q assignments, plus 32 boundary/seeded cases; exact integers including u64/i64 extremes"
+}

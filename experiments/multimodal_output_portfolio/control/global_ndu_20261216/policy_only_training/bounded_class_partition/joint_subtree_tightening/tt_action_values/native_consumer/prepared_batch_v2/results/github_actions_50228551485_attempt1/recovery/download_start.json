@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,io,json,os,resource,signal,stat,sys,time,urllib.request,urllib.parse,zipfile\nfrom pathlib import Path\nstarted=time.monotonic()\nsignal.signal(signal.SIGALRM,lambda *unused: (_ for _ in ()).throw(TimeoutError(\"archive retrieval deadline\")))\nsignal.alarm(40)\nresource.setrlimit(resource.RLIMIT_CPU,(5,6))\nresource.setrlimit(resource.RLIMIT_FSIZE,(8<<20,8<<20))\nresource.setrlimit(resource.RLIMIT_CORE,(0,0))\nurl=sys.stdin.read(8192).strip()\nu=urllib.parse.urlsplit(url)\nif u.scheme!=\"https\" or u.hostname!=\"sdmntpreastus3.oaiusercontent.com\": raise ValueError(\"download host\")\nroot=Path(\"/Users/qianqi/HeptaRuntimeTasks/ndu-tt2304-prepared-ci-original-20261218-v1\")\nif root.exists(): raise FileExistsError(str(root))\nroot.mkdir(mode=0o700)\nwith urllib.request.urlopen(url,timeout=15) as response:\n    raw=response.read(1386553)\nif len(raw)!=1386552 or hashlib.sha256(raw).hexdigest()!=\"5409fc92d03ecb72eb81579f8637843613dcbf8854ad8851ee262b2e1adbaf24\": raise ValueError(\"original ZIP identity\")\narchive=root/\"TT2304_Prepared_CI_50228551485.zip\"\nwith archive.open(\"xb\") as f: f.write(raw)\ndef ident(raw):\n    return {\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"git_blob\":hashlib.sha1(b\"blob \"+str(len(raw)).encode()+b\"\\0\"+raw).hexdigest()}\ninventory={}\nselected={}\nwith zipfile.ZipFile(io.BytesIO(raw)) as z:\n    infos=z.infolist()\n    if not 1 <= len(infos) <= 256 or sum(i.file_size for i in infos)>8<<20: raise ValueError(\"original archive envelope\")\n    for i in infos:\n        p=Path(i.filename)\n        if i.is_dir() or p.is_absolute() or any(v in (\".\",\"..\") for v in p.parts) or i.filename in inventory: raise ValueError(\"archive path\")\n        data=z.read(i)\n        if len(data)!=i.file_size: raise ValueError(\"entry length\")\n        inventory[i.filename]=ident(data)\n        if p.name in (\"outer_receipt.json\",\"native_receipt.json\",\"artifact_inventory.json\",\"artifact_manifest.json\",\"runner_receipt.json\",\"format_receipt.json\",\"preflight_receipt.json\",\"verification.json\"):\n            selected[i.filename]=json.loads(data)\n            dest=root/(\"selected_\"+str(len(selected))+\".json\")\n            with dest.open(\"xb\") as f: f.write(data)\n    if z.testzip() is not None: raise ValueError(\"archive CRC\")\nreport={\"schema\":\"hepta.tt2304.prepared-original-ci-zip-recovery.v1\",\"run_id\":50228551485,\"artifact_id\":17198943305,\"zip\":ident(raw),\"files\":inventory,\"file_count\":len(inventory),\"uncompressed_bytes\":sum(i[\"bytes\"] for i in inventory.values()),\"selected_paths\":list(selected),\"elapsed_seconds\":time.monotonic()-started,\"numerical_execution\":False}\nwith (root/\"archive_inventory.json\").open(\"x\") as f: json.dump(report,f,sort_keys=True,indent=2);f.write(\"\\n\")\nwith (root/\"selected_records.json\").open(\"x\") as f: json.dump(selected,f,sort_keys=True,indent=2);f.write(\"\\n\")\nprint(json.dumps({\"root\":str(root),\"zip\":report[\"zip\"],\"file_count\":report[\"file_count\"],\"uncompressed_bytes\":report[\"uncompressed_bytes\"],\"selected_paths\":report[\"selected_paths\"],\"elapsed_seconds\":report[\"elapsed_seconds\"]}),flush=True)\n"
+    ],
+    "created_unix_ms": 1797572976095,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a287b2dddf-774e-466c",
+    "idempotency_key": "ndu-tt2304-prepared-ci-zip-retrieval-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a287b2dddf-774e-466c",
+    "request_digest": "bbf0e15d66f96a7d99dc1bbcb11f19f42c10f23bf9cb8ecdf90fc1653fd317b7",
+    "request_fingerprint": 13542571870778911357,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a287b2dddf-774e-466c"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 25100,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a287b2dddf-774e-466c"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

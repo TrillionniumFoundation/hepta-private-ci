@@ -1,0 +1,2417 @@
+{
+  "schema": "hepta-tiny-eta-budget-engineering-result-v1",
+  "scope": "exact budget algebra and fixed analytic examples",
+  "python": "3.12.16",
+  "source_before": {
+    "tiny_eta_budget.py": {
+      "bytes": 7626,
+      "sha256": "c90de87e509348bf1eefd1957b611d0c2e44fe3ccfc305de8e0ac355a836d035",
+      "git_blob": "be3b93ef238afcb1c0884ff87d176125ea1b4579"
+    },
+    "fixtures.json": {
+      "bytes": 19505,
+      "sha256": "19dfdcca0abd7e197e7ff057db591243549a87bdfa9fe3791c4e65fa4ff59117",
+      "git_blob": "6b4297e24d476b23f64409e8e7df46ea516fed95"
+    },
+    "verify_tiny_eta_budget.py": {
+      "bytes": 10035,
+      "sha256": "086444ae54789241798138356cb51473af3437b53532cf6d86c5136a11b9d35f",
+      "git_blob": "744d41df933496533d8f2e5e55e99410c746a171"
+    }
+  },
+  "cases": [
+    {
+      "name": "eta_1e_minus_200_loose_value",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-200",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-12",
+          "sampling_error": "0",
+          "machine_error": "0"
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "5e-201",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-200"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "remaining_budget": {
+              "fraction": "199999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "eta_1e_minus_200_strict_value",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-200",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-210",
+          "sampling_error": "0",
+          "machine_error": "0"
+        },
+        "expected": {
+          "value": false,
+          "eta_zero": false,
+          "bias": "5e-201",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-200"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_not_admissible",
+            "admissible": false,
+            "tolerance": {
+              "fraction": "1/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-210"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "remaining_budget": {
+              "fraction": "-4999999999/1000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "-4.999999999000000000E-201"
+            },
+            "failure_action": "Evaluate the declared CE with separately controlled precision/error, or reduce the sampling/machine error bounds; preserve the exact eta."
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "eta_1e_minus_400_is_not_zero",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-400",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "0",
+          "sampling_error": "0",
+          "machine_error": "0"
+        },
+        "expected": {
+          "value": false,
+          "eta_zero": false,
+          "bias": "5e-401",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-400"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_not_admissible",
+            "admissible": false,
+            "tolerance": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-401"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-401"
+            },
+            "remaining_budget": {
+              "fraction": "-1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "-5.000000000000000000E-401"
+            },
+            "failure_action": "Evaluate the declared CE with separately controlled precision/error, or reduce the sampling/machine error bounds; preserve the exact eta."
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "eta_1e_minus_400_explicit_positive_tolerance",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-400",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-400",
+          "sampling_error": "0",
+          "machine_error": "0"
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "5e-401",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-400"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/10000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-400"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-401"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-401"
+            },
+            "remaining_budget": {
+              "fraction": "1/20000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-401"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "exact_zero_without_moments",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "0",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "0",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "0",
+            "sampling_error": "0",
+            "machine_error": "0"
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": true,
+          "bias": "0",
+          "gradient_status": "within_declared_budget",
+          "gradient_admissible": true,
+          "gradient_bias": "0"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "0",
+            "decimal_display_rounded": "0.000000000000000000E+18"
+          },
+          "target_eta_is_exactly_zero": true,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "remaining_budget": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "within_declared_budget",
+            "admissible": true,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "bias_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "bias_method": "exact_eta_zero_identity",
+            "eta_times_width": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "sampling_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "path_l2": null,
+            "joint_score_l2": null,
+            "regularity_declared": false,
+            "missing_contract": [],
+            "total_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "remaining_budget": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            }
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "exact_zero_missing_gradient_machine_bound",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "0",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "0",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "1e-12",
+            "sampling_error": "0"
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": true,
+          "bias": "0",
+          "gradient_status": "uncertified",
+          "gradient_admissible": null,
+          "gradient_bias": "0",
+          "missing": [
+            "machine_error"
+          ]
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "0",
+            "decimal_display_rounded": "0.000000000000000000E+18"
+          },
+          "target_eta_is_exactly_zero": true,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "remaining_budget": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "uncertified",
+            "admissible": null,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "bias_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "bias_method": "exact_eta_zero_identity",
+            "eta_times_width": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "sampling_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error": null,
+            "path_l2": null,
+            "joint_score_l2": null,
+            "regularity_declared": false,
+            "missing_contract": [
+              "machine_error"
+            ],
+            "total_error_bound": null,
+            "remaining_budget": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "value_budget_exactly_spent_before_positive_bias",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-200",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-12",
+          "sampling_error": "9e-13",
+          "machine_error": "1e-13"
+        },
+        "expected": {
+          "value": false,
+          "eta_zero": false,
+          "bias": "5e-201",
+          "remaining_value": "-5e-201",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-200"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_not_admissible",
+            "admissible": false,
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "sampling_error_bound": {
+              "fraction": "9/10000000000000",
+              "decimal_display_rounded": "9.000000000000000000E-13"
+            },
+            "machine_error_bound": {
+              "fraction": "1/10000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-13"
+            },
+            "total_error_bound": {
+              "fraction": "200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "remaining_budget": {
+              "fraction": "-1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "-5.000000000000000000E-201"
+            },
+            "failure_action": "Evaluate the declared CE with separately controlled precision/error, or reduce the sampling/machine error bounds; preserve the exact eta."
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "exact_zero_value_budget_equality",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "0",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-12",
+          "sampling_error": "9e-13",
+          "machine_error": "1e-13"
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": true,
+          "bias": "0",
+          "remaining_value": "0",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "0",
+            "decimal_display_rounded": "0.000000000000000000E+18"
+          },
+          "target_eta_is_exactly_zero": true,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "sampling_error_bound": {
+              "fraction": "9/10000000000000",
+              "decimal_display_rounded": "9.000000000000000000E-13"
+            },
+            "machine_error_bound": {
+              "fraction": "1/10000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-13"
+            },
+            "total_error_bound": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "remaining_budget": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "missing_gradient_moments",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-200",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-12",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "1e-12",
+            "sampling_error": "0",
+            "machine_error": "0",
+            "regularity_declared": true
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "5e-201",
+          "gradient_status": "uncertified",
+          "gradient_admissible": null,
+          "gradient_bias": null,
+          "missing": [
+            "path_l2",
+            "joint_score_l2"
+          ]
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-200"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "remaining_budget": {
+              "fraction": "199999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "uncertified",
+            "admissible": null,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "bias_bound": null,
+            "bias_method": "unavailable",
+            "eta_times_width": {
+              "fraction": "1/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "2.000000000000000000E-200"
+            },
+            "sampling_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "path_l2": null,
+            "joint_score_l2": null,
+            "regularity_declared": true,
+            "missing_contract": [
+              "path_l2",
+              "joint_score_l2"
+            ],
+            "total_error_bound": null,
+            "remaining_budget": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "missing_gradient_regularity",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-200",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-12",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "1",
+            "sampling_error": "0",
+            "machine_error": "0",
+            "path_l2": "1",
+            "joint_score_l2": "2",
+            "regularity_declared": false
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "5e-201",
+          "gradient_status": "uncertified",
+          "gradient_admissible": null,
+          "gradient_bias": null,
+          "missing": [
+            "regularity_contract"
+          ]
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-200"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "remaining_budget": {
+              "fraction": "199999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "uncertified",
+            "admissible": null,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "bias_bound": null,
+            "bias_method": "unavailable",
+            "eta_times_width": {
+              "fraction": "1/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "2.000000000000000000E-200"
+            },
+            "sampling_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "path_l2": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "joint_score_l2": {
+              "fraction": "2",
+              "decimal_display_rounded": "2.000000000000000000E+0"
+            },
+            "regularity_declared": false,
+            "missing_contract": [
+              "regularity_contract"
+            ],
+            "total_error_bound": null,
+            "remaining_budget": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "gradient_exact_fraction_boundary",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1/10",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1/10",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "7/8",
+            "sampling_error": "1/8",
+            "machine_error": "1/8",
+            "path_l2": "1",
+            "joint_score_l2": "2",
+            "regularity_declared": true
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "1/20",
+          "gradient_status": "within_declared_budget",
+          "gradient_admissible": true,
+          "gradient_bias": "5/8",
+          "gradient_total": "7/8"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/10",
+            "decimal_display_rounded": "1.000000000000000000E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/10",
+              "decimal_display_rounded": "1.000000000000000000E-1"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "remaining_budget": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "within_declared_budget",
+            "admissible": true,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "7/8",
+              "decimal_display_rounded": "8.750000000000000000E-1"
+            },
+            "bias_bound": {
+              "fraction": "5/8",
+              "decimal_display_rounded": "6.250000000000000000E-1"
+            },
+            "bias_method": "expm1_majorant_t_over_one_minus_t",
+            "eta_times_width": {
+              "fraction": "1/5",
+              "decimal_display_rounded": "2.000000000000000000E-1"
+            },
+            "sampling_error": {
+              "fraction": "1/8",
+              "decimal_display_rounded": "1.250000000000000000E-1"
+            },
+            "machine_error": {
+              "fraction": "1/8",
+              "decimal_display_rounded": "1.250000000000000000E-1"
+            },
+            "path_l2": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "joint_score_l2": {
+              "fraction": "2",
+              "decimal_display_rounded": "2.000000000000000000E+0"
+            },
+            "regularity_declared": true,
+            "missing_contract": [],
+            "total_error_bound": {
+              "fraction": "7/8",
+              "decimal_display_rounded": "8.750000000000000000E-1"
+            },
+            "remaining_budget": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            }
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "gradient_just_below_required_budget",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1/10",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1/10",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "0.8749999999",
+            "sampling_error": "1/8",
+            "machine_error": "1/8",
+            "path_l2": "1",
+            "joint_score_l2": "2",
+            "regularity_declared": true
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "1/20",
+          "gradient_status": "outside_declared_budget",
+          "gradient_admissible": false,
+          "gradient_bias": "5/8",
+          "gradient_total": "7/8"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/10",
+            "decimal_display_rounded": "1.000000000000000000E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/10",
+              "decimal_display_rounded": "1.000000000000000000E-1"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "remaining_budget": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "outside_declared_budget",
+            "admissible": false,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "8749999999/10000000000",
+              "decimal_display_rounded": "8.749999999000000000E-1"
+            },
+            "bias_bound": {
+              "fraction": "5/8",
+              "decimal_display_rounded": "6.250000000000000000E-1"
+            },
+            "bias_method": "expm1_majorant_t_over_one_minus_t",
+            "eta_times_width": {
+              "fraction": "1/5",
+              "decimal_display_rounded": "2.000000000000000000E-1"
+            },
+            "sampling_error": {
+              "fraction": "1/8",
+              "decimal_display_rounded": "1.250000000000000000E-1"
+            },
+            "machine_error": {
+              "fraction": "1/8",
+              "decimal_display_rounded": "1.250000000000000000E-1"
+            },
+            "path_l2": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "joint_score_l2": {
+              "fraction": "2",
+              "decimal_display_rounded": "2.000000000000000000E+0"
+            },
+            "regularity_declared": true,
+            "missing_contract": [],
+            "total_error_bound": {
+              "fraction": "7/8",
+              "decimal_display_rounded": "8.750000000000000000E-1"
+            },
+            "remaining_budget": {
+              "fraction": "-1/10000000000",
+              "decimal_display_rounded": "-1.000000000000000000E-10"
+            }
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "eta_times_width_exactly_one",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1/2",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "1",
+            "sampling_error": "0",
+            "machine_error": "0",
+            "path_l2": "1",
+            "joint_score_l2": "2",
+            "regularity_declared": true
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "1/4",
+          "gradient_status": "uncertified",
+          "gradient_admissible": null,
+          "gradient_bias": null,
+          "missing": [
+            "rational_envelope_requires_eta_times_width_less_than_one"
+          ]
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/2",
+            "decimal_display_rounded": "5.000000000000000000E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/4",
+              "decimal_display_rounded": "2.500000000000000000E-1"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/4",
+              "decimal_display_rounded": "2.500000000000000000E-1"
+            },
+            "remaining_budget": {
+              "fraction": "3/4",
+              "decimal_display_rounded": "7.500000000000000000E-1"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "uncertified",
+            "admissible": null,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "bias_bound": null,
+            "bias_method": "unavailable",
+            "eta_times_width": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "sampling_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "path_l2": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "joint_score_l2": {
+              "fraction": "2",
+              "decimal_display_rounded": "2.000000000000000000E+0"
+            },
+            "regularity_declared": true,
+            "missing_contract": [
+              "rational_envelope_requires_eta_times_width_less_than_one"
+            ],
+            "total_error_bound": null,
+            "remaining_budget": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "eta_times_width_exactly_below_one",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "0.499999999999999999",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "1e18",
+            "sampling_error": "0",
+            "machine_error": "0",
+            "path_l2": "1",
+            "joint_score_l2": "0",
+            "regularity_declared": true
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "gradient_status": "within_declared_budget",
+          "gradient_admissible": true,
+          "gradient_bias": "499999999999999999/2"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "499999999999999999/1000000000000000000",
+            "decimal_display_rounded": "4.999999999999999990E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "499999999999999999/2000000000000000000",
+              "decimal_display_rounded": "2.499999999999999995E-1"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "499999999999999999/2000000000000000000",
+              "decimal_display_rounded": "2.499999999999999995E-1"
+            },
+            "remaining_budget": {
+              "fraction": "1500000000000000001/2000000000000000000",
+              "decimal_display_rounded": "7.500000000000000005E-1"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "within_declared_budget",
+            "admissible": true,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "1000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E+18"
+            },
+            "bias_bound": {
+              "fraction": "499999999999999999/2",
+              "decimal_display_rounded": "2.499999999999999995E+17"
+            },
+            "bias_method": "expm1_majorant_t_over_one_minus_t",
+            "eta_times_width": {
+              "fraction": "499999999999999999/500000000000000000",
+              "decimal_display_rounded": "9.999999999999999980E-1"
+            },
+            "sampling_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "path_l2": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "joint_score_l2": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "regularity_declared": true,
+            "missing_contract": [],
+            "total_error_bound": {
+              "fraction": "499999999999999999/2",
+              "decimal_display_rounded": "2.499999999999999995E+17"
+            },
+            "remaining_budget": {
+              "fraction": "1500000000000000001/2",
+              "decimal_display_rounded": "7.500000000000000005E+17"
+            }
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "gradient_budget_spent_before_positive_bias",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-200",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-12",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "1e-12",
+            "sampling_error": "9e-13",
+            "machine_error": "1e-13",
+            "path_l2": "1",
+            "joint_score_l2": "0",
+            "regularity_declared": true
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "5e-201",
+          "gradient_status": "outside_declared_budget",
+          "gradient_admissible": false
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-200"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "remaining_budget": {
+              "fraction": "199999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "outside_declared_budget",
+            "admissible": false,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "bias_bound": {
+              "fraction": "1/99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998",
+              "decimal_display_rounded": "1.000000000000000000E-200"
+            },
+            "bias_method": "expm1_majorant_t_over_one_minus_t",
+            "eta_times_width": {
+              "fraction": "1/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "2.000000000000000000E-200"
+            },
+            "sampling_error": {
+              "fraction": "9/10000000000000",
+              "decimal_display_rounded": "9.000000000000000000E-13"
+            },
+            "machine_error": {
+              "fraction": "1/10000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-13"
+            },
+            "path_l2": {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            },
+            "joint_score_l2": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "regularity_declared": true,
+            "missing_contract": [],
+            "total_error_bound": {
+              "fraction": "50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000499999999999/49999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "remaining_budget": {
+              "fraction": "-1/99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999998",
+              "decimal_display_rounded": "-1.000000000000000000E-200"
+            }
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "tiny_value_large_derivative_moment",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1e-200",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1e-12",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "gradient": {
+            "tolerance": "1e-12",
+            "sampling_error": "0",
+            "machine_error": "0",
+            "path_l2": "5e199",
+            "joint_score_l2": "0",
+            "regularity_declared": true
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "5e-201",
+          "gradient_status": "outside_declared_budget",
+          "gradient_admissible": false
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+            "decimal_display_rounded": "1.000000000000000000E-200"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E-201"
+            },
+            "remaining_budget": {
+              "fraction": "199999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "outside_declared_budget",
+            "admissible": false,
+            "norm": "Euclidean parameter-gradient norm",
+            "tolerance": {
+              "fraction": "1/1000000000000",
+              "decimal_display_rounded": "1.000000000000000000E-12"
+            },
+            "bias_bound": {
+              "fraction": "25000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/49999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+              "decimal_display_rounded": "5.000000000000000000E-1"
+            },
+            "bias_method": "expm1_majorant_t_over_one_minus_t",
+            "eta_times_width": {
+              "fraction": "1/50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "2.000000000000000000E-200"
+            },
+            "sampling_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "path_l2": {
+              "fraction": "50000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+              "decimal_display_rounded": "5.000000000000000000E+199"
+            },
+            "joint_score_l2": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "regularity_declared": true,
+            "missing_contract": [],
+            "total_error_bound": {
+              "fraction": "25000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000/49999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+              "decimal_display_rounded": "5.000000000000000000E-1"
+            },
+            "remaining_budget": {
+              "fraction": "-24999999999950000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001/49999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999000000000000",
+              "decimal_display_rounded": "-4.999999999990000000E-1"
+            }
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "one_sided_regret_with_mean_gap",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1/10",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1/10",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "mean_suboptimality_bound": "1/50"
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "1/20",
+          "gradient_status": "not_requested",
+          "regret_bound": "7/100"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/10",
+            "decimal_display_rounded": "1.000000000000000000E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/10",
+              "decimal_display_rounded": "1.000000000000000000E-1"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "remaining_budget": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": {
+            "mean_suboptimality_bound": {
+              "fraction": "1/50",
+              "decimal_display_rounded": "2.000000000000000000E-2"
+            },
+            "ce_regret_bound": {
+              "fraction": "7/100",
+              "decimal_display_rounded": "7.000000000000000000E-2"
+            },
+            "requires_common_policy_class_and_external_mean_gap_bound": true,
+            "pointwise_sampling_errors_were_not_promoted_to_uniform_policy_bounds": true
+          },
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "finite_eta_rademacher_policy_pair",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1/2",
+          "bounds": [
+            "-1",
+            "1"
+          ],
+          "value_tolerance": "1/4",
+          "sampling_error": "0",
+          "machine_error": "0",
+          "mean_suboptimality_bound": "0"
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "1/4",
+          "gradient_status": "not_requested",
+          "regret_bound": "1/4"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/2",
+            "decimal_display_rounded": "5.000000000000000000E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/4",
+              "decimal_display_rounded": "2.500000000000000000E-1"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/4",
+              "decimal_display_rounded": "2.500000000000000000E-1"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "1/4",
+              "decimal_display_rounded": "2.500000000000000000E-1"
+            },
+            "remaining_budget": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": {
+            "mean_suboptimality_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "ce_regret_bound": {
+              "fraction": "1/4",
+              "decimal_display_rounded": "2.500000000000000000E-1"
+            },
+            "requires_common_policy_class_and_external_mean_gap_bound": true,
+            "pointwise_sampling_errors_were_not_promoted_to_uniform_policy_bounds": true
+          },
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "zero_width_is_not_zero_eta",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": "1/2",
+          "bounds": [
+            "2",
+            "2"
+          ],
+          "value_tolerance": "0",
+          "sampling_error": "0",
+          "machine_error": "0"
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "0",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/2",
+            "decimal_display_rounded": "5.000000000000000000E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "2",
+              "decimal_display_rounded": "2.000000000000000000E+0"
+            },
+            {
+              "fraction": "2",
+              "decimal_display_rounded": "2.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "0",
+            "decimal_display_rounded": "0.000000000000000000E+18"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "sampling_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "machine_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "total_error_bound": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "remaining_budget": {
+              "fraction": "0",
+              "decimal_display_rounded": "0.000000000000000000E+18"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "exact_decimal_and_fraction_inputs",
+      "status": "passed",
+      "details": {
+        "input": {
+          "eta": {
+            "$decimal": "0.1"
+          },
+          "bounds": [
+            -1,
+            1
+          ],
+          "value_tolerance": {
+            "$fraction": "1/10"
+          },
+          "sampling_error": {
+            "$fraction": "1/100"
+          },
+          "machine_error": {
+            "$decimal": "0.01"
+          }
+        },
+        "expected": {
+          "value": true,
+          "eta_zero": false,
+          "bias": "1/20",
+          "gradient_status": "not_requested"
+        },
+        "result": {
+          "schema": "hepta-explicit-mean-surrogate-budget-v1",
+          "scope": "conditional budget check, not validation of supplied bounds",
+          "target_eta": {
+            "fraction": "1/10",
+            "decimal_display_rounded": "1.000000000000000000E-1"
+          },
+          "target_eta_is_exactly_zero": false,
+          "bounds": [
+            {
+              "fraction": "-1",
+              "decimal_display_rounded": "-1.000000000000000000E+0"
+            },
+            {
+              "fraction": "1",
+              "decimal_display_rounded": "1.000000000000000000E+0"
+            }
+          ],
+          "width": {
+            "fraction": "2",
+            "decimal_display_rounded": "2.000000000000000000E+0"
+          },
+          "value": {
+            "status": "mean_value_admissible",
+            "admissible": true,
+            "tolerance": {
+              "fraction": "1/10",
+              "decimal_display_rounded": "1.000000000000000000E-1"
+            },
+            "one_sided_risk_bias_bound": {
+              "fraction": "1/20",
+              "decimal_display_rounded": "5.000000000000000000E-2"
+            },
+            "sampling_error_bound": {
+              "fraction": "1/100",
+              "decimal_display_rounded": "1.000000000000000000E-2"
+            },
+            "machine_error_bound": {
+              "fraction": "1/100",
+              "decimal_display_rounded": "1.000000000000000000E-2"
+            },
+            "total_error_bound": {
+              "fraction": "7/100",
+              "decimal_display_rounded": "7.000000000000000000E-2"
+            },
+            "remaining_budget": {
+              "fraction": "3/100",
+              "decimal_display_rounded": "3.000000000000000000E-2"
+            },
+            "failure_action": null
+          },
+          "gradient": {
+            "status": "not_requested",
+            "admissible": null
+          },
+          "policy_regret": null,
+          "bounds_verified_by_planner": false,
+          "training_or_policy_improvement_guaranteed": false
+        }
+      }
+    },
+    {
+      "name": "negative_eta",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "eta must be nonnegative",
+        "eta_input_type": "str",
+        "eta_input_repr": "'-1'"
+      }
+    },
+    {
+      "name": "float_eta",
+      "status": "passed",
+      "details": {
+        "expected_exception": "TypeError",
+        "observed_exception": "TypeError",
+        "message": "eta requires an exact integer, string, Decimal or Fraction",
+        "eta_input_type": "float",
+        "eta_input_repr": "0.1"
+      }
+    },
+    {
+      "name": "binary_float_underflowed_eta",
+      "status": "passed",
+      "details": {
+        "expected_exception": "TypeError",
+        "observed_exception": "TypeError",
+        "message": "eta requires an exact integer, string, Decimal or Fraction",
+        "eta_input_type": "float",
+        "eta_input_repr": "0.0"
+      }
+    },
+    {
+      "name": "nan_string",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "eta must be a finite rational value",
+        "eta_input_type": "str",
+        "eta_input_repr": "'NaN'"
+      }
+    },
+    {
+      "name": "infinity_string",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "eta must be a finite rational value",
+        "eta_input_type": "str",
+        "eta_input_repr": "'Infinity'"
+      }
+    },
+    {
+      "name": "decimal_nan",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "eta must be finite",
+        "eta_input_type": "Decimal",
+        "eta_input_repr": "Decimal('NaN')"
+      }
+    },
+    {
+      "name": "decimal_infinity",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "eta must be finite",
+        "eta_input_type": "Decimal",
+        "eta_input_repr": "Decimal('Infinity')"
+      }
+    },
+    {
+      "name": "negative_sampling_bound",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "sampling error must be nonnegative",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "negative_machine_bound",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "machine error must be nonnegative",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "negative_value_tolerance",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "value tolerance must be nonnegative",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "reversed_bounds",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "bounds are reversed",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "float_value_tolerance",
+      "status": "passed",
+      "details": {
+        "expected_exception": "TypeError",
+        "observed_exception": "TypeError",
+        "message": "value tolerance requires an exact integer, string, Decimal or Fraction",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "negative_gradient_moment",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "gradient path_l2 must be nonnegative",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "gradient_contract_not_boolean",
+      "status": "passed",
+      "details": {
+        "expected_exception": "TypeError",
+        "observed_exception": "TypeError",
+        "message": "regularity_declared must be a boolean",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "unknown_gradient_field",
+      "status": "passed",
+      "details": {
+        "expected_exception": "ValueError",
+        "observed_exception": "ValueError",
+        "message": "gradient must be a dictionary with the declared fields",
+        "eta_input_type": "str",
+        "eta_input_repr": "'1e-200'"
+      }
+    },
+    {
+      "name": "boolean_eta",
+      "status": "passed",
+      "details": {
+        "expected_exception": "TypeError",
+        "observed_exception": "TypeError",
+        "message": "eta requires an exact integer, string, Decimal or Fraction",
+        "eta_input_type": "bool",
+        "eta_input_repr": "True"
+      }
+    },
+    {
+      "name": "tiny_rademacher_strict_failure",
+      "status": "passed",
+      "details": {
+        "eta_exact": "1/100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "positive_ce_bias_lower": "59999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/12000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "positive_ce_bias_upper": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "strict_tolerance": "1e-210",
+        "lower_exceeds_tolerance": true,
+        "justification": "tanh(x)<=x and tanh(x)>=x-x^3/3, integrated from zero",
+        "actual_ce_formula": "-log(cosh(eta))/eta",
+        "mean": "0"
+      }
+    },
+    {
+      "name": "finite_rademacher",
+      "status": "passed",
+      "details": {
+        "eta": "1/2",
+        "rows": [
+          {
+            "precision": 80,
+            "ce": "-0.24022901391655504926352674701935814767955990262018624119676701068760255907898498",
+            "risk_bias": "0.24022901391655504926352674701935814767955990262018624119676701068760255907898498"
+          },
+          {
+            "precision": 120,
+            "ce": "-0.240229013916555049263526747019358147679559902620186241196767010687602559078985010660674158561747407694039131589787335576",
+            "risk_bias": "0.240229013916555049263526747019358147679559902620186241196767010687602559078985010660674158561747407694039131589787335576"
+          }
+        ],
+        "cross_precision_difference": "3.0660674158561747407694039131589787335576E-80",
+        "bias_lower": "23/96",
+        "bias_upper": "1/4"
+      }
+    },
+    {
+      "name": "one_sided_policy_regret",
+      "status": "passed",
+      "details": {
+        "policy_class": [
+          "fair +/-1",
+          "constant -1/10"
+        ],
+        "mean_optimizer": "fair +/-1",
+        "ce_optimizer": "constant -1/10",
+        "fair_ce": "-0.240229013916555049263526747019358147679559902620186241196767010687602559078985010660674158561747407694039131589787335576",
+        "constant_ce": "-0.1",
+        "ce_regret": "0.140229013916555049263526747019358147679559902620186241196767010687602559078985010660674158561747407694039131589787335576",
+        "mean_suboptimality": "0",
+        "one_sided_ce_regret_bound": "1/4",
+        "bound_is_one_risk_bias_not_two": true
+      }
+    },
+    {
+      "name": "gradient_value_separation",
+      "status": "passed",
+      "details": {
+        "source": {
+          "payoff": "equiprobable +/-s(theta)",
+          "s": "(1+sin(K*theta))/2",
+          "theta": "0",
+          "mean_gradient": "0",
+          "ce_gradient": "-(K/2)*tanh(eta/2)",
+          "eta": "1e-200",
+          "K": "1e200",
+          "path_l2_at_zero": "5e199",
+          "joint_score_l2": "0",
+          "note": "Analytic scope illustration; no sampled gradient or Torch execution"
+        },
+        "absolute_ce_gradient_lower": "119999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999/480000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "absolute_ce_gradient_upper": "1/4",
+        "mean_gradient": "0",
+        "value_bias_upper": "1/200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+        "scope": "analytic exact-rational inequalities, not a sampled gradient"
+      }
+    }
+  ],
+  "complete": true,
+  "passed": true,
+  "training_updates": 0,
+  "random_draws": 0,
+  "torch_imported": false,
+  "scientific_trial": false,
+  "source_after": {
+    "tiny_eta_budget.py": {
+      "bytes": 7626,
+      "sha256": "c90de87e509348bf1eefd1957b611d0c2e44fe3ccfc305de8e0ac355a836d035",
+      "git_blob": "be3b93ef238afcb1c0884ff87d176125ea1b4579"
+    },
+    "fixtures.json": {
+      "bytes": 19505,
+      "sha256": "19dfdcca0abd7e197e7ff057db591243549a87bdfa9fe3791c4e65fa4ff59117",
+      "git_blob": "6b4297e24d476b23f64409e8e7df46ea516fed95"
+    },
+    "verify_tiny_eta_budget.py": {
+      "bytes": 10035,
+      "sha256": "086444ae54789241798138356cb51473af3437b53532cf6d86c5136a11b9d35f",
+      "git_blob": "744d41df933496533d8f2e5e55e99410c746a171"
+    }
+  },
+  "source_unchanged": true,
+  "wall_seconds": 0.012847442005295306,
+  "case_count": 40
+}

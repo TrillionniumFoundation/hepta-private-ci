@@ -1,0 +1,719 @@
+{
+  "protocol": "cross-modal-intervention-v1",
+  "complete": true,
+  "runs": [
+    {
+      "seed": 11,
+      "mode": "hepta",
+      "training_arm": "initial_only",
+      "tensor_sha256": "7a46154b861e02972a464980985a79d20b7689f9dc2f31e49aabf5ba8dc1690c",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.2101639480000017,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.04676145499999507,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.04570170200000234,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.04416090999998801,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "hepta",
+      "training_arm": "latest",
+      "tensor_sha256": "2062bd28ef29a2d4862c36b1b904edd865e887a07cebf898fdbe17a06aff6a93",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.04474364399999331,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.0424573960000032,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.04836554899998191,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.051269493000006605,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "ordinary",
+      "training_arm": "initial_only",
+      "tensor_sha256": "8a7ead03c766c920cf07dad6a7c75d3484595b68aaf7ffa018871c175b674cd4",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.02845930899999871,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.029225526999994145,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.028605728000002273,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.029798704999990377,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 11,
+      "mode": "ordinary",
+      "training_arm": "latest",
+      "tensor_sha256": "6b250d30e40be8b68f6640e3fa7f50566d67dab84fc1e1815482017d5db3ab1f",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.027555596000013338,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.02827662699999678,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.028506125999996357,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.049730097999997724,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "hepta",
+      "training_arm": "initial_only",
+      "tensor_sha256": "7c99a16a467f45021a916998a716110343592749a21e04e99454bbf4394d6ea8",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.05761630099999593,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.0687860889999854,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.06171296799999482,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.05513749600001461,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "hepta",
+      "training_arm": "latest",
+      "tensor_sha256": "b1af0164d5c26c6be54abaa2cd5181746d3958303257fa5111a1c5e24b988cf5",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.05463993099999698,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.055261115999996946,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.055857280999987324,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.055207224999975324,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "ordinary",
+      "training_arm": "initial_only",
+      "tensor_sha256": "a6c1a4a64b7cb2233bcd731d92852604d8b1abd72a3896354242e781159f95ba",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.03634596200001283,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.03735663300000169,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.04154052500001626,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.03547234100000196,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 23,
+      "mode": "ordinary",
+      "training_arm": "latest",
+      "tensor_sha256": "238995c6d081bfed1a332bbcc6514fac25e18afdf49c03e938420fff92f020af",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.0471404089999794,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.04161938800001508,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.034606347999982745,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.034834856000003356,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "hepta",
+      "training_arm": "initial_only",
+      "tensor_sha256": "807d1e5d39be27169baddb6e553aeecc52f5539801ee214627194e1d45a74304",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.06554099900000665,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.05567565100000138,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.055086173999995935,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.05823289999997883,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "hepta",
+      "training_arm": "latest",
+      "tensor_sha256": "c02a292af41f4c05a82928b4c199f2c7f5508be7b8a37a32dd216efdf2565ba4",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.07450366000000486,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.07351251300002559,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.07699448699997902,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.04410161399999879,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "ordinary",
+      "training_arm": "initial_only",
+      "tensor_sha256": "1c6efd3eddaeb4e5266527bebb58ae7c42b7f4993650bac5c05bb71a1d2d0a3f",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.028774094000027617,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.02888913699996465,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.027823237000006884,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.02923088000000007,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    },
+    {
+      "seed": 37,
+      "mode": "ordinary",
+      "training_arm": "latest",
+      "tensor_sha256": "9c9ea357fcabf37fe5cab9b3cec3c837a89804ff8623a2ab775c3ae6c50d44c7",
+      "splits": {
+        "iid": {
+          "execution": [
+            {
+              "seconds": 0.027098635000015747,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.033807015999968826,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        },
+        "ood": {
+          "execution": [
+            {
+              "seconds": 0.027661654000041835,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            },
+            {
+              "seconds": 0.028508058999989316,
+              "forward_dense_macs": 46104576,
+              "training_dense_macs": 0,
+              "linear_calls": 198
+            }
+          ],
+          "invariant_paths": 9,
+          "mixed_paths": 12,
+          "actual_nonzero_values": 6144
+        }
+      },
+      "meter_final": {
+        "forward_dense_macs": 184418304,
+        "training_dense_macs": 0,
+        "linear_calls": 792
+      }
+    }
+  ],
+  "source_sha256": "fcb32d5022ed967b4ba0933d5d474830957be598bdd2096d7a93cefd934ad526",
+  "protocol_sha256": "1ec523d1b2df3de06960d77ed44ae8a8e01fcf67eb032c222de0daca536b95d4",
+  "paths": [
+    [],
+    [
+      0
+    ],
+    [
+      1
+    ],
+    [
+      2
+    ],
+    [
+      3
+    ],
+    [
+      0,
+      0
+    ],
+    [
+      0,
+      1
+    ],
+    [
+      0,
+      2
+    ],
+    [
+      0,
+      3
+    ],
+    [
+      1,
+      0
+    ],
+    [
+      1,
+      1
+    ],
+    [
+      1,
+      2
+    ],
+    [
+      1,
+      3
+    ],
+    [
+      2,
+      0
+    ],
+    [
+      2,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      0
+    ],
+    [
+      3,
+      1
+    ],
+    [
+      3,
+      2
+    ],
+    [
+      3,
+      3
+    ]
+  ],
+  "contexts": [
+    "initial_only",
+    "latest"
+  ],
+  "data": {
+    "iid": [
+      910611,
+      512
+    ],
+    "ood": [
+      910612,
+      512
+    ]
+  },
+  "scope": "Exploratory held-weight forced-path diagnostic; no training or policy selection.",
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "elapsed_seconds": 6.664903956000018,
+  "tables_sha256": "3061deb4d94baa68e91593e06c71e65b1e068fe7dcb03186ec49b94fbe3e958e"
+}

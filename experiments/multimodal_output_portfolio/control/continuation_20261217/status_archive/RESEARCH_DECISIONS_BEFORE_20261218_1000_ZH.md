@@ -1,0 +1,242 @@
+# NDU 多模态 output portfolio：研究判断与实现决策
+
+本页连接本轮仓库审计、条件推导和实际实验，给出一个可执行的设计判断。本页已接入g_z、count-tail v5、Natural36全原件与独立数组复核、完整TT prepared归档、新encoder元数据及policy90实际机制；执行身份和时间见对应原始回执。本页不是新增实验报告。
+
+## 1. 判断
+
+encoder 将输入变为受控 forward 的初始条件，再用递归 NDU 配置多个生成过程的动作、计算量、停止和最终输出，是可定义、可实现的方向。它适合形成训练目标、critic、生成器和推理控制器共同工作的架构。现有证据支持其数学可行性、局部接口和有限参考计算；还不足以推出真实四模态质量优势或共享神经参数的全局最优。
+
+“Merton 型”最有用的部分是预算约束、随机动态、反馈决策和联合风险。全局任务质量通常没有金融资产的线性可加收益，因此只在已明确的局部二次子问题中使用 Merton 解析结构。通用部分应从递归控制问题本身导出。
+
+固定主仓 main 8e49e8b6d8ce994d898e19e336b2aa9c6884374c 的全树/模块覆盖见 [workspace audit](workspace_module_inventory_8e49/)。已清点 12,592 路径、239 Cargo 文件及 190 workspace 成员；55 件完整源码/文档与明确局部范围的语义审阅不等于全树逐行证明。真实学习链、Hepta Cell 和原生执行部件已经存在，剩余工作集中在共同控制语义及端到端接线。该清点固定了来源；未审阅文件仍须按实际覆盖账本处理。
+
+最新main为1c9bba2f4add855f5f47bde99d340bad3b7ab731，完整增量仅4个Rust路径（2新增），当前文件12,594、Hepta Rust路径1,536，其余Cargo/workspace清点不变。新增累计holdout风险预算接到原CAS/file-store/runner；ROOT全文审阅两新文件及两完整修改片段，未重跑Rust测试。[最新增量与并行复核](LATEST_MAIN_AND_CONCURRENT_REVIEW_ZH.md)记录其可用范围。
+
+本轮[生产接线增量审阅](PRODUCTION_WIRING_SOURCE_REVIEW_ZH.md)另实际全文19件源码、5件局部，逐件去重关系在清单中。已有Q32动态owner证据和独立评价的参数proposal生产路径，也有从真实Decision/Outcome派生的窄terminal训练、发布、加载、预测链。通用CellUpdatePort适配、实际候选权重物化与152参数/自然多模态消费者仍有缺口；world model输入虽然成对，输出却只保留均值与next-state边际，尚未提供一般NDU需要的联合随机结构。这一修订不将静态实现存在写成本轮运行成功。
+
+## 2. 精确定义对象
+
+令输入 x 包含文字、声音、图像、视频及任务要求。编码上下文 c=Eθ(x)，初始生成状态 X0=Iθ(c,ξ)，其中 ξ 是记录分布和身份的生成噪声。把条件上下文保留为后续状态的一部分，避免只有一个初始向量却在后续失去任务条件。
+
+控制状态至少包括：
+
+- 每种输出模态的当前 latent、生成时钟与完成状态；
+- 剩余计算预算、已发生费用、必要模态约束及可行动作 mask；
+- 条件上下文、共享信息与有身份的已付费缓存；
+- 如果仅 latent 不足以决定未来联合 law，则补充历史/信念状态。
+
+状态充分性应针对收益、后继状态和终端完成的联合条件 law，而非只保证重构 MSE 小。非线性效用还可能依赖过去费用与未来风险的相关性；普通后验并非总是充分。条件与反例见 [encoder 信息状态证明](ENCODER_INFORMATION_STATE_NDU_ZH.md)及[交叉审阅](CROSS_MODEL_THEORY_REVIEW_ZH.md)的固定来源。
+
+动作 a 可包含模态调用、各分支更新步数、精度、候选保留/丢弃、停止/完成及计算分配。动作组合必须真正可执行：同一时刻的 branch portfolio 不意味着可免费看到每个候选完成后的质量。
+
+用 Pθ(ds',dr|s,a) 表示真实联合转移和即时收益/费用。终端 G 必须评价实际输出和跨模态一致性。若 STOP 之后还有 decoder、随机采样或费用，就将完成过程纳入 terminal kernel；不可把未生成的必需模态视为已完成。
+
+## 3. 一般 NDU 的控制形式
+
+随机微分递归效用的存在、时间一致性及Markov下的HJB联系已有经典框架，参见 [Duffie–Epstein (1992)](https://people.bu.edu/lepstein/files-research/SDU1992.pdf)。本项目仍须验证自己的driver条件。一般连续形式为：
+
+\[
+Y_t=G(S_T)+\int_t^T g(u,S_u,Y_u,Z_u,a_u)\,du
+      -\int_t^T Z_u^\top dW_u,
+\qquad \sup_a Y_0.
+\]
+
+这里 Z 是 BSDE 的噪声积分系数，不能混同 encoder latent、梯度或正 partition。g 的单调性、增长条件、可积性与控制可行性决定方程是否良定。仅写出这条方程并不解决这些条件，也不自动获得求解效率。
+
+若受控状态为扩散且值函数足够光滑，相应 HJB 为：
+
+\[
+\partial_t V+\sup_{a\in A(s)}
+\left\{b_\theta(s,a)^\top\nabla V+
+\tfrac12\operatorname{tr}(\sigma_\theta\sigma_\theta^\top D^2V)+
+g(t,s,V,\sigma_\theta^\top\nabla V,a)\right\}=0.
+\]
+
+真实生成器还可以有离散 token、调用、reset 和跳变；此时用其实际转移核或混合生成元。没有必要为了类比金融模型而把所有模态伪装成同一连续扩散。
+
+固定 η>0 的 exponential certainty equivalent 是一个可处理的子类。有限时域、无额外不一致折扣时，设正 partition U：
+
+\[
+U_H(s)=e^{-\eta G(s)},\qquad
+U_k(s)=\inf_{a\in A(s)}
+\mathbb E[e^{-\eta r_k}U_{k+1}(S_{k+1})\mid s,a],
+\qquad V_k=-\eta^{-1}\log U_k.
+\]
+
+这仍是对真实联合 law 的备份。把 E[r] 和 P(S') 分别存储，一般不能恢复 E[e^{-ηr}U(S')]。本轮 [JointAtom 参考接口与实际结果](joint_observation_reference/results/mac_20261217_v1/)用精确经验联合原子展示了同边际、不同配对引起排序反转，并保留旧风险中性摘要兼容性。
+
+一般 driver 依赖 y/z 时，必须使用相应递归算子。不能直接把 exponential 子类的备份当作全部 NDU。项目原理论与该子类的对应、符号和范围见 [跨文档审阅](CROSS_MODEL_THEORY_REVIEW_ZH.md)及其来源索引。
+
+### 3.1 从局部计算到根 NDU 的误差界
+
+[一般离散NDU误差预算](NDU_CLOSED_LOOP_ERROR_BUDGET_ZH.md)补齐一个关键条件链。对明确的implicit节点，令X_i=r_i+C_next(s_i)、z=E[Xw]/Delta、y=E[X]+Delta*g(y,z)，并要求创新条件均值0、协方差Delta*I、根存在及kappa=inf(1−Delta*g_y)>0。只有同时满足1+g_z·w_i>=0，才得到所用离散节点的比较性；连续BSDE比较定理不能自动移植到任意Gaussian Euler离散步。
+
+在有效共同域内L<=1/kappa。对已经冻结的critic，记算子误差epsilon、Bellman拟合残差b及真实部署actor的近似最优gap tau，则
+
+\[
+E_H=e_H,\quad E_k=L_kE_{k+1}+\epsilon_k+b_k,\qquad
+V_0^*-V_0^\pi\le2E_0+
+\sum_{k=0}^{H-1}\left(\prod_{j<k}L_j\right)\tau_k.
+\]
+
+需要的联合law一般是(r,S',创新,时钟,reset,费用)，仅保存(r,S')也未必足够。z的误差可按1/sqrt(Delta)放大，均值误差为0不保证z误差为0。该界使用实际actor的tau，不把不可实现的逐态oracle代替共享网络。它也没有证明非凸训练达到全局最优。
+
+对两份完整候选分别做policy evaluation，真实改善的接受下界为Delta_C_lower−E_eval,1−E_eval,0；只有严格为正才接受。外部目标、共同输入、完成要求及统计事件必须一致。新的账本模板保留未测量常数为null，没有用有限机制门虚构自然任务误差界。
+
+## 4. Merton 型子问题的正确位置
+
+[Merton (1971)](https://www.sfu.ca/~kkasa/Merton_71.pdf)提供了随机动态下的消费与投资组合控制结构。如果某一步已经得到合法的条件增益 μ、协方差 Σ 及风险参数 γ，可形成局部目标：
+
+\[
+\max_{w\in\Delta,\ c^\top w\le b}
+\left\{\mu^\top w-\frac\gamma2 w^\top\Sigma w\right\}.
+\]
+
+若 Σ 正定、仅有 sum(w)=1 且内点，解满足：
+
+\[
+w=\frac1\gamma\Sigma^{-1}(\mu-\lambda\mathbf1),\qquad
+\lambda=\frac{\mathbf1^\top\Sigma^{-1}\mu-\gamma}
+{\mathbf1^\top\Sigma^{-1}\mathbf1}.
+\]
+
+有非负、预算或模态覆盖约束时应解相应 KKT/active set。直接把无约束解逐项截断再归一化，一般不满足这些条件。若 Σ 奇异或条件增益不是二次近似可覆盖的范围，须使用不同求解器及误差合同。
+
+这个 μ 必须已经包含有效 continuation，Σ 必须来自同一控制语义下的联合变化。即时得分、不同状态的 critic 或离线生成后的真值不能免费代替它们。该局部二次优化也不证明共享神经参数的全局最优。
+
+已实现的 HIA 有界赔率选择器属于另一个明确冻结的有限动作子问题，173-op 原生/VM 已有真实算术验证。其严格赔率近似界和 oracle 不自动覆盖真实 critic、模型核或 F64 sampler 的误差；各层误差必须一次性、按正确单位接到总控制界中。
+
+### 4.1 真实输出组合与策略随机化是两个变量
+
+一次物理控制动作可包含多分支资源向量 w、输出集合和共同预算，改变同一个请求实际执行的联合生成过程。策略概率 p(a|s) 则表示在不同控制动作之间如何选择。两者要分别进入模型。
+
+在上面的 entropic 子类，固定同一状态的动作值 U_a>0 后，仅优化随机选择概率会得到
+
+\[
+\min_{p\in\Delta}\sum_a p_a U_a=\min_a U_a.
+\]
+
+因此在有限完全观测动作问题中，没有额外约束时可以选择一个最优动作；单纯随机选择输出，不会自动产生 Merton 式内点分散配置。已有 bounded-odds/softmax 合同限制了 p，所以其内层解属于该受限概率类。该计算不能被解释为已经证明物理多模态组合的分散收益。
+
+一个确切的区别是：令 Z 以相等概率取±1，Y_1=Z、Y_2=−Z。实际线性组合 (Y_1+Y_2)/2 恒为0，CE为0；在未观察Z时，使用独立于Z的固定随机选择，return仍为±1，CE=−log(cosh η)/η<0。先观察Z再选获胜分支改变了可用信息，属于另一控制问题。这个抽象例子仅区分共同实现的组合与随机混合，不假设真实语义质量可线性相加。真正的 output portfolio 必须把跨模态质量、共享噪声和成本写入联合动态与终端评分，才能讨论分散配置是否有效。
+
+### 4.2 物理组合可解的充分条件
+
+[物理output portfolio推导](MERTON_PHYSICAL_PORTFOLIO_NDU_ZH.md)进一步固定共同真实创新xi和实际组合return R(w,xi)。若微分/可积支配条件成立，令Q_w按exp(−eta*R)倾斜原law，则
+
+\[
+\nabla J=E_{Q_w}\nabla R,\qquad
+\nabla^2J=E_{Q_w}\nabla^2R-\eta\,\operatorname{Cov}_{Q_w}(\nabla R).
+\]
+
+所以pathwise return关于真实资源向量w凹时，J也凹；紧凸可行域给最优值存在，严格方向条件可给唯一性。对联合Gaussian、线性质量R=w^T Y−c(w)，Merton型二次目标是精确式。真实质量不满足这些条件时，应使用真实非线性求解。
+
+在简单形上若总体|Y_i|<=M，mean–variance近似的一致误差至多delta=4*eta^2*M^3/3。再加均值、协方差、费用估计误差e_stat，计算目标的全局epsilon_opt解满足真实regret<=2(delta+e_stat)+epsilon_opt。该界可能保守到无法判定，样本最大值不能替代总体支持界。动态时R必须包含真实continuation；只证明即时得分凹不够。真实生成law的w依赖也必须进入导数。
+
+## 5. 训练分工
+
+最小可研究架构应明确四组身份：
+
+1. encoder/generator/decoder 参数 θ，决定真实输入表示、动态与终端输出；
+2. critic 参数 ψ，拟合固定评价目标的 continuation；
+3. controller 参数 φ，依据同一状态选择可行动作；
+4. 外部评价 profile，定义质量、成本和跨模态一致性，不能由候选免费改写。
+
+若 scorer 被允许无代价增加常数 c，entropic 报告值会增加 c，即使输出完全不变。因此评价准则必须固定，或有独立监督、校准和明确的可比较定义。合法的 preference 控制可以进入带成本的预定义 driver family，但不同目标的数值不能当作原目标改进。
+
+先训练/接通固定生成器下的 controller 和 critic，再研究联合更新，是一种便于定位问题的实现顺序。联合训练也可直接定义，但验证必须覆盖模型变化，不能只沿旧模型的 Q 优化策略。
+
+一般递归 NDU 的反向计算含 driver 对 y/z 的导数及递归伴随。两阶段参考验证了 g_y 链式因子；新增 [implicit_two_point_z](../global_ndu_20261216/implicit_two_point_z/) 的实际 Fraction 计算验证了一个非零 g_z 隐式两原子节点：同一步长下，正确方向收益提高 711/800000，遗漏 g_z 的方向降低 121/200000；另保留单调区间外反例。该有限结果没有验证一般连续 BSDE 求解。原相同学习率下遗漏 g_y 的 proposal 反而增益更大，这一观察保留；相同原概率 L2 位移的严格比较及一个共享参数反例说明，原学习率比较不能检验梯度公式是否正确。见 [实际等位移结果](../global_ndu_20261216/recursive_two_stage/matched_step/results/mac_20261217_v1/)。
+
+[双层 encoder–portfolio 导数](BILEVEL_ENCODER_CONTROL_ENVELOPE_ZH.md)进一步把用户的训练问题写成内层 \(\inf_\pi Z(\theta,\pi)\)、外层 \(\sup_\theta[-\log Z^*(\theta)/\eta]\)。有限完整状态、固定可行域与严格最优动作间隔下，envelope 允许固定内层动作分支，但仍必须保留初值 \(dq\)、联合转移 \(dp\)、阶段收益 \(dr\)、终端 decoder \(dG\) 四类导数。共享策略只达到驻点时，结论只属于该驻点分支；有限步更新通常还需 hypergradient。并列动作、可学 mask/预算和步长的边界项均明确列出，不能以 stop-gradient 代替。
+
+对同时更新 encoder、generator 和 policy 的候选，关键残差是新算子作用于旧值：T1 V0−V0。必须加上新 law、terminal、初始分布及可达域的变化。[联合模型/策略改进定理](JOINT_MODEL_POLICY_IMPROVEMENT_ZH.md)给出单调有限时域的条件展开；它没有消除新 law 的测量与误差估计要求。
+
+### 5.1 共享策略的一个结构阻碍已经定位并给出有限修复
+
+[四态表达证明](SHARED_85_TT_REPRESENTATION_ZH.md)从原actor与原TT action-value原件得到一个具体结论：冻结原62个非策略参数，在理想实数与有效q外包内，raw_TEXT−raw_STOP=A(x,g)+β tanh(n)，β对所有prompt共享。每组count比较使用同一个精确gap点及相同其余状态；同bin而不同gap并不足够。prompt00的count0→1要求T→STOP，prompt10的count0→2要求STOP→T；分别要求β<0与β>0，无法同时满足。原q外包进一步给任意85参数策略至少一态的normalized partition损失下界γ=19/48300。
+
+新增一个可见特征χ=z0 tanh(n_T)，将policy扩为90参数，取解析指定的六个非零系数40、−40、−20、20、−40、−40，四态统一残差严格小于exp(−12)<1/160000<γ/4。该有限实数构造和独立复核已经发布4def777，无需为了这四态再搜索参数。新模块已完成固定CPU/F64机制验收；真实逐次调用费用、全1152态修复收益、自然任务与static STOP比较仍需各自验证。
+
+在固定理想物理law、同费用和正密度合同下，报告另给包含forced-TT overlap M的root差距下界；M没有数值下界，所以不能把局部γ当实测root收益。该新结构是在读取既有heldout q后设计的，同状态机制检验不构成新的泛化评估。接下来应该检查交互特征的真实接线与代价，而不是继续仅靠收紧旧85候选的同一数值区间来解决表达问题。
+
+### 5.2 Policy90 已完成真实 CPU/F64 机制验收
+
+[完整原件与逐行/独立审阅](../global_ndu_20261216/policy_only_training/policy90_mechanism/results/desktop_20261218_v1/)已在ddb85c8发布，源版本1623d7d，原desktop作业1a287c7a4b0-774e-4702成功退出。16次encoder、1152次旧policy、1156次新policy；16 prompt × 9 gap × 8 count的全部1152态，旧16特征、5 logits、4合法log probabilities和4 probabilities四组各1152次位级一致，最大绝对差均为0。新增chi也逐态按原F64字核对。
+
+前1152次是旧解析lambda500的零交互扩展；它有33个非零系数，并非原单轮SGD checkpoint。仅额外4次使用lambda40修复。对实际F64权重精确归一化，在原q盒与Rhi=10043/500下，partition误差上界依次约2.2436152e-7、1.0964557e-7、1.4343029e-7、2.5054474e-7，均小于19/193200。ROOT另枚举每态14个赔率多面体顶点，核到相同精确上界。
+
+实际权重只证明属于P_Rhi；相对P_exp(3)可使用单侧上界，不声称其regret非负或权重必属该更窄类别。q>=1/3、eta=7/10时CE单侧上界为30/7乘partition上界。有限均匀随机数sampler、真实生成核和root误差仍单列。
+
+parent aggregate CPU为7.9549199999999995秒，publication前elapsed为14.618227097205818秒；后者不是精确最终退出墙钟。parent/reaped-child peak RSS分别23,986,176 B和242,364,416 B，不能相加。原120秒whole deadline、1 GiB cgroup、单CPU/nice15有原回执；CPU30/31秒作用于每进程，不冒称aggregate CPU30秒。进程组消失，11源与20输入前后身份一致。
+
+本轮没有训练、rollout、新Q、CDF、LP、RNG或physical sampler；accepted=false、fresh_quality_evaluation=false。完整1,440,432 B JSONL显示5760个旧bounded logits恰为±1.5，属于饱和观察，未执行backward。新90策略加62非策略会形成152参数生产布局；本模块未改写原147参数checkpoint。
+
+### 5.3 零点附近存在共同小步改善方向
+
+[小参数方向证明](POLICY90_NEAR_ZERO_LOCAL_DESCENT_ZH.md)固定同一四态q盒和62非策略参数，从phi90=0出发，取d[0]=-1、d[4]=1、d[80]=2、d[84]=-2，其余为0。令h=e(-1+2*tanh(n))，合法logits为(l,0,0,-l)、l=1.5*tanh(epsilon*h)，于是U'(0)=3h(q_TEXT−q_STOP)/8。
+
+四态整个q盒均有U'(0)<=−3/8000及|U''|<=8。固定epsilon=1/32000可保证每态partition下降至少3/512000000，eta=7/10下CE改善至少3/358400000。这说明结构修复也有零点附近的小步方向；它是事后固定q的理想实数证明，没有执行SGD或实际F64有限步，不覆盖其他1148态、早期占用、root收益或新增特征费用。
+
+## 6. 推理循环与实验闭环
+
+可执行推理循环是：编码并记录初值/噪声/预算；根据同一当前状态构造 legal actions；计算带身份的 continuation 或区间；解 portfolio；实际执行选中动作并扣真实费用；更新状态/信念；直到终端完成或预算规定的强制完成。回退策略必须在相同生成模型与费用下有效；生成器已经更新时，仅回退旧 policy 不等于回退旧系统。
+
+[端点不可识别反例](ENDPOINT_NONIDENTIFIABILITY_ZH.md)还证明：相同encoder初值与强制完成终点law，即使decoder、费用、预算和信息类全相同，也可对应不同的最优STOP和初始资源配置。动态law必须另有识别或明确结构假设。
+
+已有 Natural36 不是这个在线闭环。它是固定 8 图的同图像特征重构，36 个预设计划，既没有 NDU learner，也没有像素或四模态输出。1/7/25 步各自完成 [0,1] 网格，共享初噪声而不共享中间状态。若作为整条宏动作，必须收取整条轨迹费用；若要 STOP/CONTINUE，需要同一中间状态、同一后继推进语义及可部署的 continuation。
+
+并行764dce2d039e41249d0b403cb08f64d840a6a2de已新增[固定网格cursor及事前协议](../real_backbone/muni_natural_features/shared_prefix_20261218/)。ROOT读完两份完整源码和协议：同一25步master grid分1/6/18步推进，1与7处保存后创建新cursor恢复，绑定真实状态、时间、context、模型、精度和NFE预算，并要求最终与已存25步端点及600条调用轨迹逐字一致。此处记录源码及验收设计，尚不据此填入执行成功；它没有接NDU actor、评价中间输出或证明进程崩溃恢复。实际完成后可关闭同进程固定网格分段恢复这一项，仍不能直接关闭自然控制收益。
+
+后续93e1c9e/66de0b5已保存唯一科学请求job1a2881ad637-774e-49db及原identity对账；该请求返回launch_unknown。正常status/read先超时，随后原管理目录不存在；ROOT另核原launcher明确的SOURCE_BINDING和结果manifest业务路径，当次也未找到业务目录。这些观察没有给出权威exit或模型结果，不据此宣称从未执行，也不把源码冻结写成数值通过。并发提交完整保留，未启动替代科学请求。
+
+本轮真实结果在 matched 条件下显示：一步标准化 MSE 约7.5，明显较差；7→25 的 NFE 从14到50，raw cosine 平均收益极小，第三噪声还下降；25步 MSE 两 posterior 均低于标准化零基线，但八图检索不能代替独立语义质量。原负比较和所有 seed 保留。[接线静审](../real_backbone/muni_natural_features/NATURAL36_WIRING_SEMANTICS_AUDIT_ZH.md)未找到足以解释这些现象的具体归一化/后验/CFG 接错。
+
+下一项应复用已存在的 FieldSession/rollout，将它接到准入的自然请求、当前状态特征和完整费用合同。其 FINISH 用当前已付费 field 构造到 u=1 的 Euler 大步并反标准化输出；它不执行剩余所有细网格步，也不在接口内调用外部 scorer，后续媒体解码/评分须按真实终端合同另接并计费。以独立、固定评价比较静态预算、随机合法分配、风险中性及递归 NDU，并分开报告模态质量、一致性、成本和失败率。训练/评价划分、共同初噪声耦合与完整负结果必须在执行前固定。现有8图诊断不足以承担泛化比较。
+
+同图像重构还保留已可访问的 identity-copy 基线；在非负额外费用和同一单调重构目标下，不能承诺生成控制器优于直接复制。已有 FieldSession 的最小请求适配、因果特征与费用缺口，以及尚未形成可执行闭包的 caption→image-feature 准入，见[当前措辞和接口核查](../real_backbone/muni_natural_features/NATURAL36_WORDING_AND_CONTROLLER_GAP_ZH.md)。
+
+[Natural36 全部原件](../real_backbone/muni_natural_features/desktop_admission_v3/results/desktop_science_20261217_v1/)现已在25849ac完整可达：11件、5,469,231 B，含输入、噪声、输出、配对差值、权重绑定和完整执行账本。独立对象传输24.547秒，原Git身份逐件一致。原件可达性与独立解码重算分开验收。并行e9c25fe现已完成全部NPZ的CRC/数组读取与派生指标复算：1264项指标比较最大误差9.992007221626409e-16；另14项输入检查的sampled context跨库最大差9.5367431640625e-7，在其2e-6门限内。没有重跑模型、RNG或训练。原未知NPZ job仍保留未知历史状态，但不再阻断新的独立复算结论。用于传输原件的唯一临时ref已在确认11原件可达后，按预期commit条件删除，记录见304fc7b。
+
+[Count-tail v5 实际结果](../global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/count_tail_v5/actual_mac_20261218/)在冻结候选、原网格和同一理想law下新增两个嵌套尾质量约束。实际448 LP、896精确极值、32个新增image-exp、0新增CDF，约4.16秒完成。16个prompt均严格收紧，但总体区间宽度只减少约0.0116432%；partition ratio仍为[0.9847350644247666,1.0016493155273277]，CE gain仍为[-0.00235422414305455,0.02197520588020125]。因此仍inconclusive、accepted=false。已经回收54原件、1,412,995 B，不能把区间变窄当成严格正收益。
+
+## 7. 四模态 encoder 的新候选
+
+本轮核对了2026年10月公开的EmbeddingGemma 2，并实际取得固定revision f9972ac的API/config/README。API返回公开、gated=false、Apache2.0；四模态统一768维，权重标称1,488,915,288 B，15资产共1,525,810,627 B，固定LFS SHA与事前声明一致。这次小元数据查询没有下载、哈希权重或执行模型。
+
+[官方核对与最小合同](embeddinggemma2_encoder_research/)保留8192 token官方支持范围、实际config与模型卡sliding-window差异、BF16/FP32数值要求和预处理身份。新候选可以按正常流程准入，旧一代的访问门槛不适用于该公开版本；生成器条件适配仍需解决。[适配与控制目标证明](embeddinggemma2_encoder_research/ENCODER_ADAPTER_CONTROL_BOUND_ZH.md)说明：相同768维、甚至完全相同的cosine几何，也不能证明固定decoder的输出不变；八图不能识别一般768维跨基底线性映射；岭回归的唯一正则化解不能替代未见条件验证。该证明还给出entropic目标在一致return和联合law误差下的策略转移界，明确不能把embedding MSE直接代入TV误差。实际模型准入、四模态数值检查、条件映射与独立生成评价仍需执行。
+
+## 8. HIA 的作用与真实边界
+
+HIA 适合实现有清晰离散语义的动作 mask、预算账本、portfolio 求解、联合原子备份、资源/状态版本绑定以及可重复的 host ABI。本轮有理选择器的真实 830 native + 830 VM 调用已经通过；原 2304 条 TT consumer 的 run50206482207 因 CPU 上限退出，保留2069条完整前缀，未达到完整验收。其完整1,356,515 B ZIP及167成员身份已恢复并在83fe7ac归档；恢复原件没有改变原失败结果。新 prepared batch 只将两个固定程序的完整静态验证前移，仍逐次执行全新原 VM 和 native；源、等价论证与两轮独审已发布。其独立 [run50228551485](https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/50228551485) 绑定0311ac3，已实际completed/success。原始JSONL完整包含2304条：两赔率配置各1152，native=VM=expected；独立审阅另从原Q原件恢复完整host tuple和VM report hash。原runner记录aggregate CPU3.794407秒、运行段墙钟4.142101秒，在原20/21 CPU、60秒wholewall、256MiB上限内完成且group_absent=true。prepared factory admission为2，实际native和VM调用仍各2304。这个有限执行门已通过；accepted=false、物理采样误差与全局NDU最优性未由它验证。完整1,386,552 B ZIP、170成员CRC及两份inventory已恢复，53项交付在a90f68a发布；ZIP SHA256为5409fc92d03ecb72eb81579f8637843613dcbf8854ad8851ee262b2e1adbaf24。旧失败继续保留。
+
+将高维 encoder/flow/decoder 真正迁入 HIA，还需要张量布局、浮点与混合精度、并行 reduction、attention、自动微分/伴随、GPU/NPU 后端、checkpoint 与算子误差合同。当前小整数控制核的原生正确性不代表这些神经张量能力已完成。
+
+可行的增量路径是在已经固定的边界上先让 HIA 接管控制与账本，再逐步迁入有明确行为和性能证据的神经算子；最终是否全 HIA 由实际覆盖决定，不能把 Python 驱动或外部 PyTorch 执行重新命名为 HIA 原生。HIA 能帮助实现与验证控制语义，不能补出不存在的数据、critic 误差界或全局神经优化定理。
+
+## 9. 未闭合项的验收条件
+
+| 项目 | 已有证据 | 还缺的决定性证据 |
+|---|---|---|
+| 共同控制状态 | encoder/历史充分性的条件证明 | 真实可达域充分性或可用近似误差界 |
+| 非线性备份 | 经验 JointAtom 与9个backup/11拒绝实际通过 | 总体联合 law、可信目标与外层 driver 接线 |
+| controller 训练 | 有限递归梯度/等位移严格参考 | 同模型实际 critic 与共享权重端到端收益 |
+| 共享策略 | 原85四态障碍、90解析修复、1152零扩展与四态F64机制、零点有限步证明 | 实际费用、152参数生产接线、全状态训练及独立自然收益；旧v5比率仍跨1 |
+| 实际数值 | 有理HIA控制核与原生执行 | 浮点生成/采样误差到控制目标的总界 |
+| 自然输入 | 固定图像特征链36组已执行；已有 FieldSession/FINISH 源码 | 自然请求与因果特征接线、独立质量评价及四模态输出 |
+| 工程闭环 | 账本、回执、回滚与局部实现 | 生产消费者、完整重启/版本/费用一致性 |
+| 原件完整性 | JointAtom、v5、Natural36全部11件与独立数组复算、TT完整2304及ZIP、policy90完整结果已核 | 原Colab19件完整恢复；原未知作业保留历史状态账本 |
+
+不能用一个完成百分比把这些不同性质的任务合并。理论可行、接口可执行、有限算法正确、真实学习收益和生产完成是不同结论；每一项应由其对应证据关闭。
+
+## 10. 当前资源与执行选择
+
+最新复核为2026-12-18 07:47 UTC：[正常资源查询原件](resource_recheck_20261218_0747/)显示Colab qiqian/T4已authenticated=true、ready=true、profile_binding_ready=true，active_runtime_count=0；资格仍不保证分配。Kaggle三个已配置账号仍HTTP_ERROR。两个查询实际exit0且日志完整，没有新云科学任务或账户轮换。下段05:42结果保留为当时选择desktop机制验收的历史依据，不能继续据此称Colab当前未认证。
+
+原科学请求07:51的完整inspect保持原request/account/job/source/intent与21项manifest，报告REMOTE_TERMINAL和provider成功终态；没有outputs或release证据。原5,418 B execute回执也已按原SHA恢复，与manifest及terminal构成完整三锚。对精确原CAS目录的有界文件名遍历完整结束，只见原stdout/stderr两个日志，19件科学数据仍缺；旧collector管理目录不存在不等于从未执行。见[恢复观察](resource_recheck_20261218_0747/RECOVERY_OBSERVATION_ZH.md)。
+
+旧collector随后经正常运行时正式future-launch fence，历史unknown保留。保持原科学身份的正常collection-only v3实际failed/exit2、日志完整，空间预检通过，明确返回COLAB_FIXED_CLOUD_RUNTIME_NO_LONGER_EXISTS。因此当前provider路径已不能恢复旧runtime数据；后续独立复现必须采用新执行身份，不能把其结果补写成原19件。
+
+独立格式run50250701225在08:04 UTC结束为failure。完整42成员ZIP与平台SHA匹配，回执确认Git status因threaded lstat资源错误退出128，尚未调用just fmt；source pin、完整1,076路径diff及其0个formatter-owned变化检查已通过。此处是工程门的实际失败，完整原件保留，修复与后续真实格式执行另记，不改写policy90机制结果。
+
+2026-12-18 00:42纽约时间，正常hepta-compute的Colab qiqian evaluate返回AUTH_KEYRING_LOCKED，Kaggle已配置候选返回HTTP_ERROR，均ready=false；较早Colab ready的回执作为历史保留。小规模policy90机制验收随后已在已有desktop CPU reference完成，见5.2。实际metadata与工具版本检查已确认Python3.12.3、Torch2.14.1+cpu、NumPy2.4.6和just1.51.0；该preflight没有调用Torch模型、训练或科学计算。原始回执及待source闭包复核的选择见[环境记录](../global_ndu_20261216/policy_only_training/policy90_mechanism/environment_20261218/)。本次没有修改正常路由、凭证或资源限制。

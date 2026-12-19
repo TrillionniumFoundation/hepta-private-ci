@@ -1,0 +1,39 @@
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md:33:| fit action-conditioned tabular dynamics | `fit_transition_model` | `src/world_model.rs` | implemented; evidence uniqueness canonical |
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md:34:| bind frozen dataset to world-model training | `verify_world_model_dataset_v2` / `fit_transition_model_verified_v2` | `src/dataset_bound.rs` | implemented |
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md:35:| predict supported transition distribution | `predict_transition` | `src/world_model.rs` | implemented |
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md:94:`verify_world_model_dataset_v2` applies the same frozen-receipt and exact evidence-set rule to world-model rows. The compatibility `fit_transition_model` also rejects duplicate evidence globally, so a relabelled observation cannot alter transition counts, probabilities or mean outcome.
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md:96:`fit_transition_model` builds a deterministic action-conditioned tabular model
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/NATIVE_MAPPING.md:99:exactly to one. `predict_transition` rejects unsupported pairs rather than
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/dataset_bound.rs:24:use crate::fit_transition_model;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/dataset_bound.rs:100:pub fn fit_transition_model_verified_v2(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/dataset_bound.rs:103:    fit_transition_model(verified.model_id, verified.dataset_digest, verified.samples)
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/dataset_bound_tests.rs:135:    let model = fit_transition_model_verified_v2(verified).expect("fit");
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/lib.rs:49:pub use dataset_bound::fit_transition_model_verified_v2;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/lib.rs:92:pub use world_model::fit_transition_model;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/lib.rs:93:pub use world_model::fit_transition_model_controlled_v3;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/lib.rs:94:pub use world_model::predict_transition;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model.rs:126:pub fn fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model.rs:131:    fit_transition_model_inner(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model.rs:141:pub fn fit_transition_model_controlled_v3(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model.rs:147:    fit_transition_model_inner(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model.rs:156:fn fit_transition_model_inner(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model.rs:283:pub fn predict_transition(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:27:    let model = match fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:63:    let model = match fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:71:    let prediction = match predict_transition(&model, &id("state-a"), &id("action-a")) {
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:78:        predict_transition(&model, &id("state-unknown"), &id("action-a")),
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:89:        fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:102:        fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:112:        fit_transition_model(id("world-model-2"), digest("dataset"), vec![invalid],),
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:124:        |rows| fit_transition_model(id("world-model"), digest("dataset"), rows).expect("fit rows");
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:157:    let original = fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:190:            predict_transition(&changed, &id("state-a"), &id("action-a")),
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:199:    let original = fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-bellman-operator/src/world_model_tests.rs:218:            predict_transition(&changed, &id("state-a"), &id("action-a")),
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs:5:use codex_hepta_bellman_operator::fit_transition_model;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-shadow-qualification/src/lane_e_closure_tests.rs:425:    let world_model = match fit_transition_model(
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:93:    let _ = codex_hepta_bellman_operator::fit_transition_model;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:94:    let _ = codex_hepta_bellman_operator::predict_transition;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:codex-rs/hepta-shadow-qualification/tests/lane_e_api_contract.rs:104:    let _ = codex_hepta_bellman_operator::fit_transition_model_verified_v2;
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:qualification/module-execution-dossiers/IMPLEMENTATION_PROFILES.json:1810:            "symbol": "fit_transition_model"
+8e49e8b6d8ce994d898e19e336b2aa9c6884374c:qualification/module-execution-dossiers/detail/learning.operator.md:15:`build_sensor_core(design) -> OperatorSensorCoreManifestV1`; structural compatibility APIs `validate_applicability_certificate`, `admit_operator_regularity`, `fit_transition_model` and `fit_tabular_operator`; qualification APIs `validate_applicability_with_signed_evidence_v2`, `admit_operator_regularity_with_signed_evidence_v2`, `verify_tabular_operator_plan_v2 -> fit_tabular_operator_verified_v2`, and `verify_world_model_dataset_v2 -> fit_transition_model_verified_v2`; prediction APIs remain deny-all and synthetic.

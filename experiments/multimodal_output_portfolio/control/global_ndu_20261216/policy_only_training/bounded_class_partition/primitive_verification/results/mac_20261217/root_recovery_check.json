@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.strict-intervals.root-recovery.v1",
+  "host": "mac",
+  "id": "1a286034420-774e-3194",
+  "request_digest": "ed7632ff5d30c19bb9bfd044c0bcaef1a951894dc4d16e8643477e6638436f0c",
+  "idempotency_key": "ndu-bounded-partition-primitives-20261217-v1",
+  "source_commit": "72e204539b2e8623e8b736d0ad3dec58fc0e029e",
+  "created_utc": "2026-12-17T21:58:10.720Z",
+  "passed": true,
+  "groups": [
+    {
+      "context_cases": 1,
+      "name": "exact_arithmetic",
+      "operation_cases": 16,
+      "passed": true,
+      "scalar_cases": 8
+    },
+    {
+      "cases": 11,
+      "name": "transcendental_enclosures",
+      "passed": true,
+      "reference_precision": 160
+    },
+    {
+      "bbp_terms": 160,
+      "cases": 34,
+      "name": "normal_cdf_enclosures",
+      "passed": true,
+      "positive_reference_calls": 14,
+      "ratio_levels": 427520
+    },
+    {
+      "lp_cases": 4,
+      "name": "positive_row_extrema",
+      "passed": true,
+      "physical_rows": 1,
+      "row_cdf_calls": 83,
+      "summed_terms": 9332
+    },
+    {
+      "cases": 16,
+      "name": "domain_rejections",
+      "passed": true
+    }
+  ],
+  "usage": {
+    "cpu_seconds": 1.22555,
+    "peak_rss_bytes": 24395776,
+    "rss_units": "Darwin ru_maxrss bytes",
+    "system_seconds": 0.011464,
+    "user_seconds": 1.214086
+  },
+  "retained_staging_bytes": 145010,
+  "payload_bytes": 170183,
+  "total_retained_bytes": 321998,
+  "full_manifest_members": 14,
+  "read_original_files": 17,
+  "archive_scope": "17 complete original text files read through ordinary H; all 14 run manifest members independently rehashed and recreated as original Git blobs",
+  "input_bundle": "original frozen Git blob retained; matched by actual stage receipt, not a second binary download",
+  "engineering_only": true,
+  "actual_teacher_artifacts_read": false,
+  "actual_training_executions": 0,
+  "accepted": false
+}

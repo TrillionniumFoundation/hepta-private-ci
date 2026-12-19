@@ -1,0 +1,410 @@
+{
+  "schema": "hepta.ndu-scalarization.actual-original-delivery.v1",
+  "status": "ACTUAL_PASS_FIXED_TEST_SOURCE_POSTPROCESS_NOT_RETESTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "local_root": "/dev/shm/hepta-ndu-repo-audit-publication/ndu_actual_50376429517",
+  "target_root": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/",
+  "root_only_publisher": true,
+  "run_id": 50376429517,
+  "job_id": 155416488338,
+  "run_attempt": 1,
+  "artifact_id": 17264118884,
+  "event_commit": "18b1d6457314fd276993be2430602f54721ec14c",
+  "source_commit": "f3b3d4af1a654c05d3f1f90d94bd9f602e016aed",
+  "source_tree": "930924be291180f99b3cc2df3ae3ad77affcb952",
+  "base_commit": "497f712bc1a73819bac4778a173991b1163459ce",
+  "original_zip": {
+    "bytes": 2118106,
+    "sha256": "97794b982c43036b047b0268129013a2b3cc9d2939c2b2ed3698b7defe5aa5a0",
+    "git_blob": "c121533f60c7250149d696605da10eb89f0f4a25"
+  },
+  "archive_file_count": 584,
+  "archive_uncompressed_bytes": 8303353,
+  "manifest_member_count": 578,
+  "original_source_pin_count": 70,
+  "original_engineering_pin_count": 2,
+  "actual_command_count": 46,
+  "independent_verification": {
+    "git_blob_sha": "089cb70da8459c911fb17b68e4616416e7d6b542",
+    "checks": 1601,
+    "passed": true,
+    "pure_original_data_only": true
+  },
+  "actual_junit": {
+    "identity": {
+      "bytes": 29057,
+      "sha256": "2d35333d20a02d94ef94e0007c4bfe79e244a06b4d3b70f511ccf0fc05a585f2",
+      "git_blob": "b385f81e788f022517205441e77dd18297127f0c"
+    },
+    "tests": 153,
+    "classes": {
+      "codex-hepta-ndu": 147,
+      "codex-hepta-ndu::bin/ndu-modality-portfolio": 6
+    },
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "child_tags": [],
+    "required": {
+      "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape": {
+        "name": "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-18T20:36:12.598+00:00",
+        "time": "0.005"
+      },
+      "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store": {
+        "name": "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+        "classname": "codex-hepta-ndu",
+        "timestamp": "2026-12-18T20:36:12.885+00:00",
+        "time": "0.007"
+      }
+    }
+  },
+  "actual_phases": {
+    "just_test": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 54.70286011695862,
+      "group_absent": true
+    },
+    "just_fix": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 19.016586542129517,
+      "group_absent": true
+    },
+    "just_fmt": {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "497f712bc1a73819bac4778a173991b1163459ce"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.4153721332550049,
+      "group_absent": true
+    }
+  },
+  "actual_cost": {
+    "pre_publication_elapsed_seconds": 76.334459831,
+    "aggregate_reaped_cpu_seconds": 70.19953699999999,
+    "usage_before_publication": {
+      "reaped_children": {
+        "maxrss_bytes": 581246976,
+        "system_cpu_seconds": 13.590781,
+        "user_cpu_seconds": 56.212162
+      },
+      "self": {
+        "maxrss_bytes": 25276416,
+        "system_cpu_seconds": 0.12524,
+        "user_cpu_seconds": 0.271354
+      }
+    },
+    "limits": {
+      "cleanup": 2,
+      "command_deadline": 2040,
+      "final_capture": 90,
+      "fix": 600,
+      "fmt": 120,
+      "short": 30,
+      "test": 1200
+    },
+    "temporary_directory": {
+      "mode": "0o700",
+      "path": "/tmp/ht-1eg6pnjr",
+      "scope": "create-only private test TMPDIR; contents not archived; retained for CI job lifetime",
+      "uid": 1001
+    },
+    "free_disk_before": 90182709248
+  },
+  "postprocess": {
+    "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "before": {
+      "bytes": 15039,
+      "sha256": "3f9bda841a6b43f44ada6f27413180c9da322b975d9cac8a9cd20b11698a42f7",
+      "git_blob": "192a5947d33ec4d3eb618aa3471a2a72120df3c9"
+    },
+    "after": {
+      "bytes": 15074,
+      "sha256": "646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423",
+      "git_blob": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9"
+    },
+    "patch": {
+      "bytes": 775,
+      "sha256": "fbd47d19218ed6282dad769b9c0ccc1a2e1734654e4b0e4ee92cdf20a33ed25a",
+      "git_blob": "483265761525d9b693664f7908803db0b5d8655a"
+    },
+    "format_only_static_review": true,
+    "postprocessed_content_tested": false
+  },
+  "root_apply_guard": {
+    "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "require_current_exact_git_blob": "192a5947d33ec4d3eb618aa3471a2a72120df3c9",
+    "after_git_blob": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9",
+    "after_sha256": "646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423",
+    "patch_git_blob": "483265761525d9b693664f7908803db0b5d8655a",
+    "static_delta_review": "Only tuple expression line wrapping; exact one-substitution byte reconstruction; no source change after test before fmt.",
+    "postprocessed_content_tested": false,
+    "ref_mutation_done_by_this_agent": false
+  },
+  "scope": {
+    "source_qualification": "Only fixed f3b3d4a NDU package default-feature whole-crate test, followed by fix/fmt.",
+    "code_execution_during_review": "Only bounded normal artifact reception and independent stdlib original-data verifier; no science/candidate/test rerun.",
+    "first_reader_stdin_failure_retained": true,
+    "all_signed_download_urls_excluded": true,
+    "production_authority": false,
+    "no_new_training_or_global_NDU_or_multimodal_generation_claim": true
+  },
+  "payload_count": 21,
+  "payload_bytes": 3069885,
+  "payload": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/RECEPTION.json",
+      "name": "RECEPTION.json",
+      "git_blob_sha": "93a9b81b652b3d2be52e4eab1622605ee912138f",
+      "bytes": 198115,
+      "sha256": "cdf26728180c25c4047d9a66c241af20643f829d1cb682bf76380d0d4c67af41",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "RECEPTION.json"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/INDEPENDENT_VERIFICATION.json",
+      "name": "INDEPENDENT_VERIFICATION.json",
+      "git_blob_sha": "089cb70da8459c911fb17b68e4616416e7d6b542",
+      "bytes": 184794,
+      "sha256": "05a41f8e3bb36bdd2b63870bd01799596a5d32f99c5196c4cb4e8c7b69510853",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "INDEPENDENT_VERIFICATION.json"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/execution_receipt.json",
+      "name": "execution_receipt.json",
+      "git_blob_sha": "7d1f6478ed3dc25eb514d090246830168e99ab10",
+      "bytes": 256663,
+      "sha256": "4566ead82943bdf7c14d44a157bd8315966b1a0b7bde920d7e46ce9b388538b4",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/gate/execution_receipt.json"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/artifact_manifest.json",
+      "name": "artifact_manifest.json",
+      "git_blob_sha": "a10cb5c1c3637127e3aeb258e9c2f0132ad5a99d",
+      "bytes": 134773,
+      "sha256": "da0ca31660c8f1fa54ee8c37a32b8a68930dfa4ecb994c8a22db8c94be638b6c",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/gate/artifact_manifest.json"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/junit.xml",
+      "name": "junit.xml",
+      "git_blob_sha": "b385f81e788f022517205441e77dd18297127f0c",
+      "bytes": 29057,
+      "sha256": "2d35333d20a02d94ef94e0007c4bfe79e244a06b4d3b70f511ccf0fc05a585f2",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/gate/junit.xml"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/postprocess.patch",
+      "name": "postprocess.patch",
+      "git_blob_sha": "483265761525d9b693664f7908803db0b5d8655a",
+      "bytes": 775,
+      "sha256": "fbd47d19218ed6282dad769b9c0ccc1a2e1734654e4b0e4ee92cdf20a33ed25a",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/gate/stages/final/source.patch"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/postprocess/evaluator_tests.rs",
+      "name": "postprocess/evaluator_tests.rs",
+      "git_blob_sha": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9",
+      "bytes": 15074,
+      "sha256": "646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/gate/stages/final/files/codex-rs/hepta-ndu/src/evaluator_tests.rs"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/logs/23_just_test.stderr",
+      "name": "logs/23_just_test.stderr",
+      "git_blob_sha": "154993441688fcce295d63bc395006bc29eb100d",
+      "bytes": 26390,
+      "sha256": "1e855ca5c9fae0e12b75bc73e12b93aebd5db4f7784a4d253da6c884459b8d90",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/gate/logs/23_just_test.stderr"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/logs/29_just_fix.stderr",
+      "name": "logs/29_just_fix.stderr",
+      "git_blob_sha": "3da3e3fe90ebf37d85efb2292e806ad0c6d3122a",
+      "bytes": 2223,
+      "sha256": "e984d6a872783b752daa3eb44281c037e229d0898b5746142cd8282730629dc2",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/gate/logs/29_just_fix.stderr"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/workflow_context.json",
+      "name": "workflow_context.json",
+      "git_blob_sha": "e6af57d784c5a048cd67c2577d396ff2b168d450",
+      "bytes": 208,
+      "sha256": "48f94c9bd52e13c2335d42f311ba9f320f1793b6553fc88a4557264fa361a32f",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/workflow_context.json"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/workflow_steps.json",
+      "name": "workflow_steps.json",
+      "git_blob_sha": "273e52b12a6b426e38934e19d21dbf79dfed11fe",
+      "bytes": 831,
+      "sha256": "175dbaa10b2ce15408612d3909c0cf2972eb031bb3223c173bc02ddf65dcf25d",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/workflow_steps.json"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/workflow_metadata.sha256",
+      "name": "workflow_metadata.sha256",
+      "git_blob_sha": "027d5b7500e0f6905101159cfbc12844ca9d34ae",
+      "bytes": 288,
+      "sha256": "68cfbd10e4803bd2c0e5930760b3bfa67be759c421ff1a666b69819cc05913d2",
+      "origin": {
+        "kind": "original_artifact_member_or_actual_receiver_report",
+        "local_path": "originals/workflow_metadata.sha256"
+      },
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "RUN_API.json",
+      "bytes": 14948,
+      "sha256": "4e58569163bee5b80fa9070a8563571f5e9d96e065d793a66847179826267553",
+      "git_blob_sha": "4ea4e418583d9526c9366bf67c0c858e4cd8c7df",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/RUN_API.json",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "JOBS_TOOL_RESPONSE.json",
+      "bytes": 2701,
+      "sha256": "9cad797f518f3c5b06054d11cb87896a2779aa483d3e2be59437d2fb71091186",
+      "git_blob_sha": "8fab16865ef3b757a20060b6d20257a29791ebc2",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/JOBS_TOOL_RESPONSE.json",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "ARTIFACTS_TOOL_RESPONSE.json",
+      "bytes": 1106,
+      "sha256": "479e2e6d551e3988582d1eeb453237ed96bd8ca347cbbf8edcad07a7f146b55a",
+      "git_blob_sha": "05f96ff969bd2c8b4deb606972d7b164102acb94",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/ARTIFACTS_TOOL_RESPONSE.json",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "JOB_LOG.txt",
+      "bytes": 56295,
+      "sha256": "38903f1620ceaf0adb3fe284f85eed06ad050b56ed31b1ed6a2d9c23aa0b8740",
+      "git_blob_sha": "41a8dfd521c0a2953db197d7fef644270637d17a",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/JOB_LOG.txt",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "ACTUAL_INVOCATIONS.json",
+      "bytes": 5082,
+      "sha256": "a88b4543ff6dca7fcf4c5b80c9fcb7d1a48f257e9c5b80c0ceab66b37ee840f8",
+      "git_blob_sha": "7c4d5536f0a2e883bfb43d8dd9110542411d4ae4",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/ACTUAL_INVOCATIONS.json",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "name": "ACTUAL_REVIEW_ZH.md",
+      "bytes": 5403,
+      "sha256": "0de3e2514c7059f94937a1bd8ce122b07b1b9f0c13e433207080ad078923ecc6",
+      "git_blob_sha": "082da6b66d4d97a5e057d92493f9dd9d05e0ac25",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/ACTUAL_REVIEW_ZH.md",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/receive_ndu_original.py",
+      "name": "receive_ndu_original.py",
+      "git_blob_sha": "fa616261ec1c469ae4baa346f53060cccf37facb",
+      "bytes": 4686,
+      "sha256": "f4c644de2b5fbaf7f13a410ef9f4f39a94f23a33bc704ca91abe29709d0572be",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/verify_ndu_original.py",
+      "name": "verify_ndu_original.py",
+      "git_blob_sha": "3b762b48580568477b4f749cda8417d1dfd08099",
+      "bytes": 12367,
+      "sha256": "0edd0a872370620e21c524ef436d8e0d1f1eeb219c06f6d9cd2eeeb93d65f0b0",
+      "mode": "100644",
+      "encoding": "utf-8"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actual_50376429517/original_artifact.zip",
+      "name": "original_artifact.zip",
+      "git_blob_sha": "c121533f60c7250149d696605da10eb89f0f4a25",
+      "bytes": 2118106,
+      "sha256": "97794b982c43036b047b0268129013a2b3cc9d2939c2b2ed3698b7defe5aa5a0",
+      "mode": "100644",
+      "encoding": "binary-original"
+    }
+  ]
+}

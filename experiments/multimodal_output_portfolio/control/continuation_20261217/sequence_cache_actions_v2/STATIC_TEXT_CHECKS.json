@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.sequence-cache.compile-input-fix.static-checks.v2",
+  "original_helper": "962477c3ed7238acfef37d07d5d26fef621a6c08",
+  "original_workflow": "b284a76e30b48edb068242bff24025069304efab",
+  "original_run": "883dd6e01ef5199421eb0307ab2f9c4af501d045",
+  "helper_substitutions": [
+    {
+      "old": "sequence_cache_actions_v1",
+      "new": "sequence_cache_actions_v2",
+      "count": 1
+    },
+    {
+      "old": "ndu-sequence-cache-engineering.yml",
+      "new": "ndu-sequence-cache-engineering-v2.yml",
+      "count": 1
+    },
+    {
+      "old": "hepta.sequence-cache.actions.v1",
+      "new": "hepta.sequence-cache.actions.v2",
+      "count": 1
+    },
+    {
+      "old": "hepta.sequence-cache.actions.run.v1",
+      "new": "hepta.sequence-cache.actions.run.v2",
+      "count": 1
+    },
+    {
+      "old": "len(cfg[\"pins\"]) == 28 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 28",
+      "new": "len(cfg[\"pins\"]) == 30 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 30",
+      "count": 1
+    },
+    {
+      "old": "\"28 unique pins and six cache Rust paths\"",
+      "new": "\"30 unique pins and six cache Rust paths\"",
+      "count": 1
+    },
+    {
+      "old": "== {\".cargo\", \"codex-rs\", \"scripts\"}, \"complete genuine workspace and scripts\"",
+      "new": "== {\".cargo\", \"codex-rs\", \"docs/modules\", \"scripts\"}, \"complete genuine workspace, compile data and scripts\"",
+      "count": 1
+    },
+    {
+      "old": "\"HEAD\", \"--\", \".cargo\", \"codex-rs\", \"scripts\", \"AGENTS.md\", \"justfile\"",
+      "new": "\"HEAD\", \"--\", \".cargo\", \"codex-rs\", \"docs/modules\", \"scripts\", \"AGENTS.md\", \"justfile\"",
+      "count": 1
+    }
+  ],
+  "workflow_substitutions": [
+    {
+      "old": "name: NDU fixed sequence cache crates test fix and format",
+      "new": "name: NDU fixed sequence cache compile inputs test fix and format",
+      "count": 1
+    },
+    {
+      "old": "sequence_cache_actions_v1",
+      "new": "sequence_cache_actions_v2",
+      "count": 3
+    },
+    {
+      "old": "ndu-sequence-cache-engineering",
+      "new": "ndu-sequence-cache-engineering-v2",
+      "count": 5
+    },
+    {
+      "old": "ndu-sequence-cache-engineering-v2-20261218-v1",
+      "new": "ndu-sequence-cache-engineering-20261218-v2",
+      "count": 1
+    },
+    {
+      "old": "            .cargo\n            codex-rs\n            scripts",
+      "new": "            .cargo\n            codex-rs\n            docs/modules\n            scripts",
+      "count": 1
+    }
+  ],
+  "inverse_replay_exact": true,
+  "source_commit_unchanged": true,
+  "source_tree_unchanged": true,
+  "base_unchanged": true,
+  "original_pins_unchanged": true,
+  "six_Rust_pins_unchanged": true,
+  "six_required_tests_unchanged": true,
+  "resource_limits_unchanged": true,
+  "just_commands_unchanged": true,
+  "postprocessed_content_tested": false,
+  "AST_or_import_or_compile_or_tests": false,
+  "H_calls": 0,
+  "ref_writes": 0
+}

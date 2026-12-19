@@ -1,0 +1,34 @@
+{
+  "schema": "hepta-priority-integration-same-bytes-static-review-v1",
+  "reviewer": "runtime_compute",
+  "scope": "Two-line fixture identity delta and supervisor pin delta; no import, AST or execution.",
+  "prior_complete_review": "af7565c665fcc45288dbc574891375861cff2fc5",
+  "verifier": {
+    "before": "8bc7d3f1f4bb9b28d843f17748d3dd1e3e56ea4f",
+    "after": "d1b54c948194587cd59eef28bb5d0c1cbba7d157",
+    "bytes": 17600
+  },
+  "runner": {
+    "before": "0648b2c1a6ec99f75b800a2f83ce66e4fcfeca9c",
+    "after": "492c7ec0bd0cd9aa399ee9c264c8aa47b7b52951",
+    "bytes": 13049
+  },
+  "checks": {
+    "exact_reverse_text_delta_recreates_both_prior_files": true,
+    "template_compiles_same_admitted_raw_bytes": true,
+    "supervisor_changes_only_verifier_pin_bytes_sha": true,
+    "cohort_formula_threshold_resource_contract_unchanged": true
+  },
+  "observations": {
+    "ast_parsed": false,
+    "module_imported": false,
+    "child_executions": 0,
+    "H_calls": 0,
+    "provider_calls": 0
+  },
+  "static_blockers": [],
+  "limitations": [
+    "This is source review, not proof of successful first execution.",
+    "The original full review's process-group and resource scope remains unchanged."
+  ]
+}

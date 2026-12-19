@@ -1,0 +1,75 @@
+{
+  "schema": "hepta-upstream-incremental-review.v1",
+  "base": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+  "head": "07c9e395975298ac25d63885cd376c6a5548d489",
+  "compare": {
+    "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "base": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+    "head": "07c9e395975298ac25d63885cd376c6a5548d489",
+    "status": "ahead",
+    "ahead_by": 20,
+    "behind_by": 0,
+    "total_commits": 20,
+    "too_large": null,
+    "base_commit": {
+      "sha": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/215ae819345d0211b512edcbfbe59a03176ee4b8",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/215ae819345d0211b512edcbfbe59a03176ee4b8"
+    },
+    "merge_base_commit": {
+      "sha": "215ae819345d0211b512edcbfbe59a03176ee4b8",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/commits/215ae819345d0211b512edcbfbe59a03176ee4b8",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/215ae819345d0211b512edcbfbe59a03176ee4b8"
+    },
+    "files": [
+      {
+        "filename": "codex-rs/hepta-runtime/src/cell_split.rs",
+        "status": "modified",
+        "additions": 3,
+        "deletions": 3,
+        "changes": 6,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-runtime/src/cell_split_persistence.rs",
+        "status": "modified",
+        "additions": 51,
+        "deletions": 10,
+        "changes": 61,
+        "previous_filename": null
+      },
+      {
+        "filename": "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+        "status": "modified",
+        "additions": 41,
+        "deletions": 0,
+        "changes": 41,
+        "previous_filename": null
+      }
+    ]
+  },
+  "files": [
+    {
+      "filename": "codex-rs/hepta-runtime/src/cell_split.rs",
+      "sha": "7f376c82a3d8d36344ba67254244b6ad797c0811",
+      "patch": "@@ -10,7 +10,6 @@\n \n use std::error::Error as StdError;\n use std::fmt;\n-use std::fs;\n use std::path::Path;\n use std::path::PathBuf;\n \n@@ -32,6 +31,7 @@ use persistence::encode_state;\n use persistence::lock_journal;\n use persistence::parse_digest;\n use persistence::phase_name;\n+use persistence::read_journal;\n use persistence::sync_journal_directory;\n use persistence::validate_envelope;\n use persistence::write_atomic;\n@@ -276,7 +276,7 @@ impl CellSplitMigrationOwnerV1 {\n     ) -> Result<Self, CellSplitMigrationError> {\n         let path = path.as_ref();\n         let _lock = lock_journal(path)?;\n-        let bytes = fs::read(path).map_err(|_| CellSplitMigrationError::JournalIo)?;\n+        let bytes = read_journal(path).map_err(|_| CellSplitMigrationError::JournalIo)?;\n         let envelope: PersistedEnvelope =\n             serde_json::from_slice(&bytes).map_err(|_| CellSplitMigrationError::JournalCorrupt)?;\n         validate_envelope(&envelope)?;\n@@ -401,7 +401,7 @@ impl CellSplitMigrationOwnerV1 {\n         envelope.witness = witness.to_string();\n         if let Some(path) = &self.journal_path {\n             let _lock = lock_journal(path)?;\n-            match fs::read(path) {\n+            match read_journal(path) {\n                 Ok(current) => {\n                     let current: PersistedEnvelope = serde_json::from_slice(&current)\n                         .map_err(|_| CellSplitMigrationError::JournalCorrupt)?;"
+    },
+    {
+      "filename": "codex-rs/hepta-runtime/src/cell_split_persistence.rs",
+      "sha": "68dee33f6eb57f89dcfbb6fbea08619838835079",
+      "patch": "@@ -1,5 +1,8 @@\n use std::fs;\n use std::fs::File;\n+use std::fs::OpenOptions;\n+use std::io;\n+use std::io::Read;\n use std::io::Write;\n use std::path::Path;\n \n@@ -169,23 +172,61 @@ pub(super) fn lock_journal(path: &Path) -> Result<File, CellSplitMigrationError>\n     {\n         use std::os::unix::fs::OpenOptionsExt;\n \n-        options.mode(0o600).custom_flags(libc::O_NOFOLLOW);\n+        options.mode(0o600);\n     }\n-    let lock = options\n-        .open(path.with_file_name(name))\n+    let lock = open_journal_entry(&mut options, &path.with_file_name(name))\n         .map_err(|_| CellSplitMigrationError::JournalIo)?;\n-    if !lock\n-        .metadata()\n-        .map_err(|_| CellSplitMigrationError::JournalIo)?\n-        .is_file()\n-    {\n-        return Err(CellSplitMigrationError::JournalIo);\n-    }\n     lock.lock()\n         .map_err(|_| CellSplitMigrationError::JournalIo)?;\n     Ok(lock)\n }\n \n+/// Open the final directory entry without redirecting an owner to a different\n+/// file. Check the opened handle before any read or advisory lock.\n+fn open_journal_entry(options: &mut OpenOptions, path: &Path) -> io::Result<File> {\n+    #[cfg(unix)]\n+    {\n+        use std::os::unix::fs::OpenOptionsExt;\n+\n+        options.custom_flags(libc::O_NOFOLLOW | libc::O_NONBLOCK);\n+    }\n+    #[cfg(windows)]\n+    {\n+        use std::os::windows::fs::OpenOptionsExt;\n+\n+        const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;\n+        options.custom_flags(FILE_FLAG_OPEN_REPARSE_POINT);\n+    }\n+    let file = options.open(path)?;\n+    let metadata = file.metadata()?;\n+    if !metadata.is_file() {\n+        return Err(io::Error::new(\n+            io::ErrorKind::InvalidData,\n+            \"cell split journal entry must be an ordinary file\",\n+        ));\n+    }\n+    #[cfg(windows)]\n+    {\n+        use std::os::windows::fs::MetadataExt;\n+\n+        const FILE_ATTRIBUTE_REPARSE_POINT: u32 = 0x0400;\n+        if metadata.file_attributes() & FILE_ATTRIBUTE_REPARSE_POINT != 0 {\n+            return Err(io::Error::new(\n+                io::ErrorKind::InvalidData,\n+                \"cell split journal entry must not be a reparse point\",\n+            ));\n+        }\n+    }\n+    Ok(file)\n+}\n+\n+pub(super) fn read_journal(path: &Path) -> io::Result<Vec<u8>> {\n+    let mut file = open_journal_entry(File::options().read(true), path)?;\n+    let mut bytes = Vec::new();\n+    file.read_to_end(&mut bytes)?;\n+    Ok(bytes)\n+}\n+\n pub(super) fn write_atomic(\n     path: &Path,\n     envelope: &PersistedEnvelope,"
+    },
+    {
+      "filename": "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+      "sha": "2a20ecb668f7bfb71488ae78b7a8bf10e305b532",
+      "patch": "@@ -1,3 +1,5 @@\n+use std::fs;\n+\n use super::*;\n use codex_hepta_types::Generation;\n use tempfile::tempdir;\n@@ -284,6 +286,45 @@ fn committed_journal_reopens_with_children_and_witness() {\n     assert_eq!(reopened.writer_fence(), 8);\n }\n \n+#[cfg(unix)]\n+#[test]\n+fn persistent_journal_requires_an_ordinary_final_entry() {\n+    let directory = tempdir().expect(\"tempdir\");\n+    let journal = directory.path().join(\"journal\");\n+    let alias = directory.path().join(\"alias\");\n+    let wrong_kind = directory.path().join(\"directory\");\n+    let parent = parent();\n+    let plan = plan(&parent);\n+    let handoff = digest(\"handoff\");\n+    let owner = CellSplitMigrationOwnerV1::create_persistent(\n+        &journal,\n+        plan.clone(),\n+        handoff,\n+        parent,\n+        children(),\n+    )\n+    .expect(\"valid journal\");\n+    std::os::unix::fs::symlink(&journal, &alias).expect(\"create fixture alias\");\n+    std::fs::create_dir(&wrong_kind).expect(\"create wrong-kind entry\");\n+\n+    for invalid in [&alias, &wrong_kind] {\n+        assert!(matches!(\n+            CellSplitMigrationOwnerV1::reopen_persistent(\n+                invalid,\n+                plan.clone(),\n+                handoff,\n+                children(),\n+            ),\n+            Err(CellSplitMigrationError::JournalIo),\n+        ));\n+    }\n+\n+    let reopened =\n+        CellSplitMigrationOwnerV1::reopen_persistent(&journal, plan, handoff, children())\n+            .expect(\"regular journal remains readable\");\n+    assert_eq!(reopened.journal_head(), owner.journal_head());\n+}\n+\n #[test]\n fn stale_reopened_writer_loses_the_journal_cas() {\n     let directory = tempdir().expect(\"tempdir\");"
+    }
+  ],
+  "scope": "Full three-file compare patch inspected; no whole-file or execution claim.",
+  "finding": "Journal reads now use final-entry no-follow/reparse and ordinary-file checks before reading or advisory locking; two call sites route through read_journal, and Unix alias/directory rejection plus regular-file reopening are tested. This changes cell-split persistence, not the NDU research modules directly.",
+  "limits": [
+    "Final-entry checks do not by themselves prove arbitrary parent-directory safety.",
+    "Current-head1d09 native results do not cover this later main delta.",
+    "No new code or workflow was executed by this incremental review."
+  ]
+}

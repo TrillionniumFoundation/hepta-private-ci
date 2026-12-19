@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.sequence-cache-v4.delivery.v1",
+  "status": "SOURCE_FROZEN_NOT_EXECUTED",
+  "fixed_source_commit": "c3955df63675bcfdb759974d914d585e21980731",
+  "local_directory": "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/sequence_cache_v4_patch",
+  "source_files": [
+    {"path":"codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs","bytes":9152,"lines":273,"sha256":"2dc6a55e82a3c2f823316e467b8f8a6f5aa99783bd4634ce09de4ddd5c6da8e0","git_blob":"24f306931f843c53ea4e2eb1694c735c7f30b2ba","baseline_git_blob":null,"added_lines":273,"removed_lines":0},
+    {"path":"codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs","bytes":6787,"lines":142,"sha256":"f48ecd3a737971d9bf32c1e5b9bcef8af8443f8fa762c4fc6dab03297feeca72","git_blob":"fa1d07aa4075e62f3f1143a78d998f4e1c93bf38","baseline_git_blob":null,"added_lines":142,"removed_lines":0},
+    {"path":"codex-rs/hepta-infer-core/src/sequence_feature_v3.rs","bytes":22114,"lines":629,"sha256":"f6994c4d1d0f6033662235833c9d507309848983fd1c3c133a88c7b0ac9fee22","git_blob":"55bf53df54f361d91877c7ebfe34b2fc3a21019d","baseline_git_blob":"685d53563195dcee0db482c67fbc1c15c4ffc6b2","added_lines":5,"removed_lines":0},
+    {"path":"codex-rs/hepta-infer-worker-host/src/model_worker.rs","bytes":37606,"lines":1024,"sha256":"7ac74f62a7a8d99de66ec5840a2dfcdc6730677f70a1fbf400a9937eacde273a","git_blob":"ddbf4323e9854f54b23316ea242599d04d35ca79","baseline_git_blob":"b4112130bad55a3b2c2e1f5b0f411f96bb40c6c7","added_lines":4,"removed_lines":0},
+    {"path":"codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs","bytes":1500,"lines":29,"sha256":"e0cfb80f1febe2949825b835514858747ecb2d55e076745b4206c7cddd098b03","git_blob":"cfa4eb239dae885daa679ec279c6d1267e68873f","baseline_git_blob":null,"added_lines":29,"removed_lines":0},
+    {"path":"codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs","bytes":15214,"lines":422,"sha256":"633dbd7a8e04d60681d968c39a05d21934995b82ad7566b97e66d9ac6b2c74d8","git_blob":"f28c3fb7ae9ec8773025ecae5ccfc52996fbce47","baseline_git_blob":"b774de47bfc38520b82f67f36c3250936dd87683","added_lines":20,"removed_lines":0}
+  ],
+  "document_blobs": [
+    {"name":"SOURCE_IDENTITIES.json","bytes":2447,"lines":68,"sha256":"08e06700b4bf57f281172f1a7dea86abb116c281be350a5522cd72fe2902a465","git_blob":"83902ed10317ac2e7effeaeff16bc89399b2d2a4"},
+    {"name":"CONTRACT_AND_TEST_PLAN_ZH.md","bytes":8522,"lines":77,"sha256":"a5e7034f270d4d8f048f50cd8d12cf6b0a81aa5f46c5d7d04a76c902aa563e17","git_blob":"20cd7c5b39f9efc0a90c060faeade985c8493430"},
+    {"name":"SOURCE_SCOPE.json","bytes":3762,"lines":30,"sha256":"bf2ea1b79765eac5277688500605de85e5c9874984cd840484918341eeb42a81","git_blob":"c543ef0fc8f1893ef1f177b34cb42c3ae39fc724"},
+    {"name":"TEXT_DELTA_REVIEW.json","bytes":958,"lines":28,"sha256":"2c4fcb122e651c3f7f77bf2f723d10a085cd94f3398b3cc52f7502b038ceb423","git_blob":"64b8b4ecfbd774035aaec3615bed9c0740656cbc"},
+    {"name":"PATCH.diff","bytes":20617,"lines":506,"sha256":"54f8a55588102ced580f04beec226c1f35b51a6832e2e1d2d236cbbdd10f79f9","git_blob":"2ceb6427d468bcdb77587440a7515a9b669e1c06"}
+  ],
+  "independent_peer": {"name":"SEQUENCE_CACHE_V4_PEER_ZH.md","git_blob":"5a5e8cd3b2c1942482bdb81762b8e936ef3ffe57","bytes":6535,"lines":56,"sha256":"d60c4865aef67dbdb534e07c37d6077b35b82f437de61f7c5abfdd7d0dcdf0ac","review":"PASS_STATIC_WITH_ACTUAL_BUILD_AND_TESTS_REQUIRED"},
+  "delta": {"added_lines":473,"removed_lines":0,"new_implementation_modules_lines":[273,29],"new_core_test_count":5,"new_existing_reader_integration_test_count":1},
+  "apply_guards": {"existing_paths_must_match_baseline_git_blob":true,"new_paths_must_be_absent":true,"caller_must_check_current_destination_sources_before_publication":true,"no_main009f_file_overwrites_of_research_baseline":true},
+  "static_checks": {"six_source_git_readbacks_exact":true,"three_existing_file_inverse_deltas_exact":true,"actual_reader_consumer_call_present":true,"core_and_host_public_module_exports_present":true,"normal_bazel_rs_glob_covers_new_modules":true},
+  "validation": {"ast":false,"import":false,"compilation":false,"tests":false,"fix":false,"fmt":false,"H":false,"ref_mutation":false},
+  "remaining": ["Root source review and independently frozen affected-crate gate","Actual tests then required fix/fmt and preserved postprocessing delta","Owner current-use authorization remains external; no new production grant"],
+  "proposed_test_packages": ["codex-hepta-infer-core","codex-hepta-infer-worker-host"],
+  "publish_owner": "root_only",
+  "final_clarification": {"core_old":"046829dc463c5cb0042320b5518af445ce9259ad","core_new":"24f306931f843c53ea4e2eb1694c735c7f30b2ba","contract_old":"c2c3575a8016ee43c653967b2337ac7e4b28844b","contract_new":"20cd7c5b39f9efc0a90c060faeade985c8493430","code_semantics_unchanged":true,"only_early_rejection_cleanup_wording":true},
+  "total_payload_bytes_excluding_delivery_and_baseline_snapshots": 135214
+}

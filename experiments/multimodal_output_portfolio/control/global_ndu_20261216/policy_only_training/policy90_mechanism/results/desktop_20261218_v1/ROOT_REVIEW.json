@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.policy90.root-original-review.v2",
+  "scope": "Independent decoding and exact arithmetic on the original outputs; no scientific rerun or new model calls.",
+  "source_commit": "1623d7d57460810f42101669b00e70ed435f0f16",
+  "job_id": "1a287c7a4b0-774e-4702",
+  "original_trace": {
+    "bytes": 1440432,
+    "sha256": "5b7c38c428bd39d2d977b43b98e89c2e1c73ace2ed42aebbcf0ff29270ec6679",
+    "git_blob": "0d3b3b8cdb99ecdb426af0bab9b898401fd48c08"
+  },
+  "raw_chunks_verified": 22,
+  "rows": 1152,
+  "state_grid": [
+    16,
+    9,
+    8
+  ],
+  "equality_groups": [
+    "original16features",
+    "five_logits",
+    "four_legal_log_probabilities",
+    "four_probabilities"
+  ],
+  "raw_word_equality_counts": [
+    1152,
+    1152,
+    1152,
+    1152
+  ],
+  "all_legal_actions": [
+    0,
+    1,
+    2,
+    4
+  ],
+  "old_bounded_logits_at_exact_plus_or_minus_1_point_5": 5760,
+  "saturation_observation_is_not_an_executed_backward": true,
+  "four_state_exact_review": [
+    {
+      "state": [
+        0,
+        0,
+        0
+      ],
+      "odds_vertices_enumerated": 14,
+      "box_partition_regret_upper": "18661511896808279607986869083792699332919136096173803215265292261424283483800577038152954953451/83176080797980224604900000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ce_regret_upper": "55984535690424838823960607251378097998757408288521409645795876784272850451401731114458864860353/58223256558586157223430000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "upper_approximation": 2.2436151977554393e-07
+    },
+    {
+      "state": [
+        0,
+        0,
+        1
+      ],
+      "odds_vertices_enumerated": 14,
+      "box_partition_regret_upper": "4559944466571746722332847892764621898043007265160363251551763696545413250369101002035954849937/41588040398990104510925000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ce_regret_upper": "13679833399715240166998543678293865694129021795481089754655291089636239751107303006107864549811/29111628279293073157647500000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "upper_approximation": 1.0964557172745455e-07
+    },
+    {
+      "state": [
+        10,
+        0,
+        0
+      ],
+      "odds_vertices_enumerated": 14,
+      "box_partition_regret_upper": "213035164823682455122668987786045053274452166153180449283757664097953836290784410894617036579/1485287157106789405593750000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ce_regret_upper": "213035164823682455122668987786045053274452166153180449283757664097953836290784410894617036579/346567003324917527971875000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "upper_approximation": 1.434302880788766e-07
+    },
+    {
+      "state": [
+        10,
+        0,
+        2
+      ],
+      "odds_vertices_enumerated": 14,
+      "box_partition_regret_upper": "8335731593047650793083234640771511921407433769352146905265029554987671188861316961539114195333/33270432319192085917340000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "ce_regret_upper": "25007194779142952379249703922314535764222301308056440715795088664963013566583950884617342585999/23289302623434460142138000000000000000000000000000000000000000000000000000000000000000000000000000000",
+      "upper_approximation": 2.5054473332584784e-07
+    }
+  ],
+  "original_small_file_identities": {
+    "calculation/states.jsonl": {
+      "bytes": 1440432,
+      "sha256": "5b7c38c428bd39d2d977b43b98e89c2e1c73ace2ed42aebbcf0ff29270ec6679",
+      "git_blob": "0d3b3b8cdb99ecdb426af0bab9b898401fd48c08"
+    },
+    "calculation/verification.json": {
+      "bytes": 25042,
+      "sha256": "2d4ce8a5fe6caaeec2fa5edb63cd0a4fb54f8d56a412fa79c1f471b3a569cbb8",
+      "git_blob": "6c7efe756fdb621f9fc1d8dd85352e92331e97b3"
+    },
+    "child.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "child.stdout": {
+      "bytes": 232,
+      "sha256": "2eb66de2685e6f620d65e53daa6fce9c6397dbb0ba7746fe943174a5beada767",
+      "git_blob": "f0faf692fb419acfcfa51827c6e56cb217962b9c"
+    },
+    "child_phase.json": {
+      "bytes": 1317,
+      "sha256": "9a25d47b838ce2b521bdeff1cab5da84e0c3803bf7f70d4d77d6de341e664c78",
+      "git_blob": "7125ccfb12b4ad04a52567508ae28db129d6818c"
+    },
+    "parent_receipt.json": {
+      "bytes": 9284,
+      "sha256": "10a6b57aa0edd1402d45e72f866345a31ac03977d19a091257f3090e97866fcd",
+      "git_blob": "08960efb306eebe7f17b03ea31e6329cd9a8948d"
+    },
+    "artifact_manifest.json": {
+      "bytes": 1133,
+      "sha256": "6fd7dee3c41e81db36b60207698caac4b5125aad89e134c397675744cc704f4a",
+      "git_blob": "d86026e0268c1b3ab8b64140875a97c931e3e3b7"
+    }
+  },
+  "all_original_manifest_identities_match": true,
+  "source_and_input_identity_tables_agree": true,
+  "source_files": 11,
+  "input_files": 20,
+  "no_new_Q_CDF_LP_RNG_or_physical_sampler": true,
+  "mechanism_passed": true,
+  "fresh_quality_evaluation": false,
+  "training": false,
+  "accepted": false,
+  "limits_of_claim": [
+    "Bounded-odds Rhi represented-weight law only, not finite-uniform physical sampler.",
+    "Only four extra states use lambda40; all 1152 zero-extension checks preserve the analytic lambda500 candidate, not the original SGD checkpoint.",
+    "No all-state repair gain, root CE gain, natural-task improvement or four-modal model training claim.",
+    "Raw MCP originals are retained as text strings; no lossy integer reserialization."
+  ],
+  "original_stage_bundle_recovered_exactly": {
+    "bytes": 957720,
+    "git_blob": "c83b2bb37745289e4dcf68da05fc7ad02b1c8df7",
+    "sha256": "fd5d51eba263e4dcbf95699718f1b73f39d8cbc8479965cb909b1e7d71e703de"
+  },
+  "stage_recovery": "All 11 sources, 20 inputs and three metadata texts recovered from already present offline Git blobs; original JSON member order restored, then exact original bytes, SHA256 and Git blob identity matched.",
+  "extra_chi_word_matches_binary64_product": 1152
+}

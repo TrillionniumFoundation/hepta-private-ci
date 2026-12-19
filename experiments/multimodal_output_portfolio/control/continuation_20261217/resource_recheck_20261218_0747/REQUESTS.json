@@ -1,0 +1,42 @@
+[
+  {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--provider",
+      "colab",
+      "--account",
+      "qiqian",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "120",
+      "--json"
+    ],
+    "idempotency_key": "ndu-normal-resource-recheck-20261218-0746-colab-v1",
+    "timeout_seconds": 150,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  {
+    "host": "rog",
+    "executable": "/home/qian-qi/.local/bin/hepta-compute",
+    "args": [
+      "evaluate",
+      "--provider",
+      "kaggle",
+      "--accelerator",
+      "cpu",
+      "--timeout",
+      "120",
+      "--json"
+    ],
+    "idempotency_key": "ndu-normal-resource-recheck-20261218-0746-kaggle-v1",
+    "timeout_seconds": 150,
+    "memory_max_bytes": 536870912,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  }
+]

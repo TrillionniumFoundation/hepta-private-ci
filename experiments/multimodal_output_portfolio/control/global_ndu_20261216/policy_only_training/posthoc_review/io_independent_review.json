@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.teacher-artifact-io-independent-static-review.v1",
+  "reviewer": "runtime_compute",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_source": {
+    "path": "policy_only_artifact_io.py (final repository path assigned by parent)",
+    "bytes": 11491,
+    "sha256": "f747ecf4230c4dee11a8ee91df3c2db8f0b5e3b838d1f5eac908ddd0f7819148",
+    "git_blob": "7fb18ef98bdff95cc589e908c136f1c52496a390",
+    "lines": 228
+  },
+  "prior_full_read_source_blob": "cf227334c80c294f0f34ce5741c91f17a6b06bfe",
+  "scope": "Full static reading of the 225-line prior IO source and complete 228-line final source, plus exact line delta and independent UTF-8 byte/hash calculations. No main/numeric mathematics re-review.",
+  "findings": [
+    {
+      "topic": "external_archive_anchor",
+      "conclusion": "Exact externally supplied archive SHA256 and size are required, and input must resolve to a canonical ordinary non-symlink file. Archive is opened and hashed through the retained descriptor; a final unchanged check is available. Stable exclusive input remains an explicit caller precondition."
+    },
+    {
+      "topic": "zip_members",
+      "conclusion": "Only ordinary files or empty directories, stored/deflated and unencrypted; duplicate raw names, unsafe/noncanonical paths, casefold-prefix aliases, file/directory collisions and file-parent conflicts are rejected. Empty directories are CRC-read; only file members form the exact artifact inventory."
+    },
+    {
+      "topic": "manifest_and_source_binding",
+      "conclusion": "The final expected_zip_members list must equal sorted actual file names exactly, preserving uniqueness and canonical order. All member bytes/SHA256/Git hashes, manifest totals, the fixed outer RUN blob with 26 source pins and 242663 bytes, the fixed inner 15-source manifest, and run/head/attempt identity are checked. Externally supplied artifact ID is explicitly recorded as external evidence rather than falsely revalidated inside the ZIP."
+    },
+    {
+      "topic": "json_and_traces",
+      "conclusion": "Duplicate JSON keys, nonstandard constants, nonfinite exponent-overflow floats and excessively long integer literals are rejected. JSON and trace line sizes are bounded."
+    },
+    {
+      "topic": "npz_npy",
+      "conclusion": "NPZ is parsed with the standard library and no scientific module execution. Inner ZIP members must be ordinary, unencrypted stored/deflated files. Fixed exact keys, sizes and shapes; only NPY v1/v2, C order, <f8/<i8/|b1; finite scalars, canonical boolean bytes, count and header/payload caps are checked. No pickle deserialization."
+    },
+    {
+      "topic": "final_delta",
+      "conclusion": "The final delta is exactly the sorted-unique inventory declaration check and ordinary-file/compression constraints for NPZ members. No numeric formulas, thresholds, data or scientific cohorts changed."
+    }
+  ],
+  "frozen_references": {
+    "outer_run_blob": "4033b5eb92606807133bfeeba7edc1174e2b51ca",
+    "inner_run_blob": "77d10880dba375e7387729e0faef1a70c299142f",
+    "original_head": "75efa615069a17bffe373022acec822e7348e7e3"
+  },
+  "remaining_blockers": [],
+  "verdict": "no_static_blocker_in_reviewed_io_scope",
+  "actual_artifact_examined": false,
+  "ast_compiled": false,
+  "module_imported": false,
+  "tests_executed": false,
+  "scientific_code_executed": false,
+  "network_download_performed": false,
+  "h_calls_performed": false,
+  "limitations": [
+    "This static review does not establish that the original teacher run passed, that its artifact is available or complete, or that numeric conclusions are correct.",
+    "Main/numeric logic is separately reviewed by parent and control_theory.",
+    "No claims are made about execution-time CPU, memory, archive throughput or deadline compliance."
+  ]
+}

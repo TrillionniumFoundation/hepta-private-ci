@@ -1,0 +1,142 @@
+{
+  "schema": "hepta-rational-odds-static-interface-observation-v1",
+  "observer": "repo_audit",
+  "status": "textual_checks_completed_no_execution",
+  "manifest_git_blob": "321d283210b3b995bd7a392508528dbe5c2d254f",
+  "input_files": [
+    {
+      "path": "bounded_odds_r20085_b1000.hia",
+      "kind": "HIA assembly",
+      "git_blob": "646831e46590d1f0227797e5baaa204a7b9b0724",
+      "lines": 179,
+      "bytes": 9721,
+      "sha256": "da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40"
+    },
+    {
+      "path": "bounded_odds_r20085_b1000.core.json",
+      "kind": "mechanical Core JSON",
+      "git_blob": "e7f4d4500d03a5e6a217069542437dadcb397f43",
+      "lines": 2560,
+      "bytes": 61089,
+      "sha256": "6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f"
+    },
+    {
+      "path": "bounded_odds_r20086_b1000.hia",
+      "kind": "HIA assembly",
+      "git_blob": "8b791f795741f50a4e36a4d1d761c2053df18abe",
+      "lines": 179,
+      "bytes": 9721,
+      "sha256": "53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1"
+    },
+    {
+      "path": "bounded_odds_r20086_b1000.core.json",
+      "kind": "mechanical Core JSON",
+      "git_blob": "2f6d7473d723f0fbac49021face737df4386b767",
+      "lines": 2560,
+      "bytes": 61089,
+      "sha256": "e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a"
+    },
+    {
+      "path": "rational_odds_oracle.py",
+      "kind": "independent Fraction corner oracle",
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6",
+      "lines": 139,
+      "bytes": 6430,
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994"
+    }
+  ],
+  "observations": [
+    "The restricted assembler renderer exactly reproduced the previously published R21 assembly bytes from its actual Core JSON before generating either new program.",
+    "Each new Core object contains one six-u64 function, one block, 173 operations, one u64 return and no effects. All SSA inputs are defined earlier with compatible u64/bool types under the existing operator subset.",
+    "Each new assembly is a deterministic line rendering of its corresponding Core. No new opcode, float, memory, call, loop or division appears.",
+    "Removing the three added operations (constant1000 and two base multiplies), reverting the two constants/identifiers and base references, and restoring module/export names exactly restores the old R21 Core object for both variants.",
+    "Every candidate numerator uses base_num=1000*S. First denominator/cross/best fallback uses base_den=1000*K; later candidates preserve the existing strict prefix fold.",
+    "Packing uses multiplier4194304, denominator multiplier32, and the same final invalid-u64 zero selection.",
+    "The independent Python reference constructs every box-corner weight vector explicitly, sums its numerator/denominator and compares Fractions. Sorting is used only as a secondary canonical tie key, not to restrict the enumerated optimization set.",
+    "The wire helper emits every input and output u64 as a decimal string; the parser rejects float inputs, non-ASCII/noncanonical strings and values above u64. This code has not yet been imported or executed."
+  ],
+  "per_program": [
+    {
+      "module": "ndu_local_odds_r20085_b1000_pack22_v1",
+      "export": "bounded_odds_r20085_b1000",
+      "ops": 173,
+      "blocks": 1,
+      "ssa_names": 179,
+      "constants": 15,
+      "op_counts": {
+        "const": 15,
+        "bit.or": 8,
+        "compare.gt": 12,
+        "compare.eq": 1,
+        "bool.or": 2,
+        "bit.and": 5,
+        "compare.ne": 5,
+        "select": 71,
+        "int.add.wrap": 20,
+        "compare.le": 5,
+        "int.mul.wrap": 19,
+        "compare.lt": 5,
+        "bool.and": 5
+      },
+      "no_new_opcode": true,
+      "type_checks": "restricted textual SSA checks only, not upstream compiler/checker"
+    },
+    {
+      "module": "ndu_local_odds_r20086_b1000_pack22_v1",
+      "export": "bounded_odds_r20086_b1000",
+      "ops": 173,
+      "blocks": 1,
+      "ssa_names": 179,
+      "constants": 15,
+      "op_counts": {
+        "const": 15,
+        "bit.or": 8,
+        "compare.gt": 12,
+        "compare.eq": 1,
+        "bool.or": 2,
+        "bit.and": 5,
+        "compare.ne": 5,
+        "select": 71,
+        "int.add.wrap": 20,
+        "compare.le": 5,
+        "int.mul.wrap": 19,
+        "compare.lt": 5,
+        "bool.and": 5
+      },
+      "no_new_opcode": true,
+      "type_checks": "restricted textual SSA checks only, not upstream compiler/checker"
+    }
+  ],
+  "exact_inverse_checks": [
+    {
+      "a": 20085,
+      "exact_inverse_to_old_r21_core": true
+    },
+    {
+      "a": 20086,
+      "exact_inverse_to_old_r21_core": true
+    }
+  ],
+  "prospective_case_count": "31*8+5!+2*3!+5+5*3*2 =415 per variant; this is a declaration/count derivation, not a case run",
+  "scopes_not_performed": {
+    "upstream_parser_or_typechecker": false,
+    "python_ast": false,
+    "python_import": false,
+    "oracle_evaluation": false,
+    "assembler_interpreter": false,
+    "compiler": false,
+    "linker": false,
+    "vm": false,
+    "native": false,
+    "h": false,
+    "CI": false,
+    "ref_update": false
+  },
+  "limitations": [
+    "Textual SSA checking is not formal verification or the upstream checker.",
+    "173 exceeds the old independent <=64-op SafeCore contract.",
+    "The old R20/R21 sources, layout and 830-case gate are unchanged.",
+    "Raw lossless transport and separate new-program admission remain obligations of any future native gate.",
+    "Local statewise integer optimization does not establish a shared85 controller or a complete action-value interval producer."
+  ]
+}

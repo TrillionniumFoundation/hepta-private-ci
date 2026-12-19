@@ -1,0 +1,5 @@
+# ROOT private V2 原checkout失败接收
+
+完整880 B原ZIP、16文本原件以及3成员经ROOT69项独立纯数据核验，source/test/fix/fmt均未执行。正常job log保留三次actions/checkout内部fetch连接github.com:443失败128；没有证据指向产品源码错误。原声明8c4bc源码/68pins尚未在这次runner验收。
+
+原helper4465495754912bb02e97d955691465f0600c58b6要求GITHUB_RUN_ATTEMPT等于1，不能直接重发原event为attempt2。后续只在完整原失败已保全后，审查同产品源、pins、工具和资源的新单push事件数据；不修改旧gate拒绝条件，不覆盖原失败。

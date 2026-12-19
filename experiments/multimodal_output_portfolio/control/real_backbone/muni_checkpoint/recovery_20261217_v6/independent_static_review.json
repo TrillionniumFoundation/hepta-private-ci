@@ -1,0 +1,35 @@
+{
+  "schema": "hepta-static-transfer-review-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewer": "repo_audit",
+  "objects": {
+    "parent_source": "fd6a77907ef7b156e639cf40d31b6bfdc94ff47a",
+    "source": "8a0dab49d2a9a37ad325ff7b6b2593b75d319e2b",
+    "source_diff": "5c282bebeee067aa156c17c0a0f436344ed740da",
+    "final_protocol": "fe693d7cedf76994d928dcf0cfb493b7f41d4228",
+    "protocol_clarification_receipt": "7bca19326253e862e98d6a8175e9f752178cf6ba"
+  },
+  "source_identity": {
+    "bytes": 12247,
+    "sha256": "d4f23a7211038d3d62637ae996ed53b2cf329bfb03a5598efc67ce1aa6ba436e"
+  },
+  "scope": "Previously read the complete 233-line candidate, complete source diff and protocol. Now read the final protocol-only revision and its receipt. No source import, AST execution, remote read, file staging, download, model forward or training by this review.",
+  "findings": [
+    "The failed v5 receipt is bound by byte length and SHA256 and parsed from those same bounded bytes; its exact false completion flag, full asset identity and failed prefix are required.",
+    "The same partial inode is protected by regular-file/no-follow checks and an exclusive lock, then fully rehashed against the exact 1021601959-byte prefix anchor.",
+    "The final 1315848919-byte model identity is unchanged. New output is create-only; canonical publication cannot overwrite an existing asset.",
+    "Only a qualifying transport interruption or validated early EOF can use one of the eight declared resumptions. Identity, authorization/HTTP, write and deadline failures are not silently retried.",
+    "The reduced 2MiB range is a prospective transport choice, not a demonstrated speed or success improvement.",
+    "The final protocol correctly labels 149 as the number of explicit outer urlopen Range attempts. Redirect hops can produce additional wire requests; the legacy max_http_requests source field is retained with that scoped meaning.",
+    "The approved source bytes remain 8a0dab49; the unused 7106 metadata candidate is not adopted."
+  ],
+  "remaining_root_admission": [
+    "Verify no predecessor writer remains active and the failed v5 identity is unchanged.",
+    "Stage and hash the exact source, start only the declared unique new transfer job, and reconcile an unknown launch by its original key/ID.",
+    "A successful transfer still requires complete final receipt/full model hash and does not establish natural-quality or scientific success."
+  ],
+  "disposition": "no_static_blocker_found_after_protocol_counter_clarification",
+  "new_execution_count": 0,
+  "remote_mutations": 0,
+  "transfer_success_claimed": false
+}

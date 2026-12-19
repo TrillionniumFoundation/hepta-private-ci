@@ -1,0 +1,23 @@
+{
+  "schema": "hepta-canary-config-cause-review-v1",
+  "head": "1d09b070c5e15400890483171d53275154f5d289",
+  "latest_main_read": "07c9e395975298ac25d63885cd376c6a5548d489",
+  "wrapper_same_at_both_refs": true,
+  "source_blob": "a2458a5a1fe39950c905be4c7b404941cfaea92d",
+  "classifier_tests_blob": "268d10dc4df53ec90e68bbda14052282344c7dae",
+  "workflow_path": ".github/workflows/v8-canary.yml",
+  "bazelrc_path": ".bazelrc",
+  "observations": [
+    "ci-v8 is explicitly in REMOTE_EXECUTION_CONFIGS.",
+    "The existing classifier tests require generic-rbe for private ci-linux, ci-macos, ci-v8 and ci-windows-cross.",
+    "The failed Linux canary log explicitly reports buildbuddy-generic-rbe.",
+    "All ten failed canary job logs contain RemoteExecutionCapabilitiesException/UNAVAILABLE and exit 37 while computing the main repository mapping/fetching v8+.",
+    "The latest-main wrapper is byte-identical to the audited source-head wrapper."
+  ],
+  "rejected_hypothesis": "This is not a mere missing entry in the native-config allowlist. Adding ci-v8 there alone is ineffective; removing it from remote execution classification would change the current execution contract.",
+  "change_made": false,
+  "rerun_requested": false,
+  "tests_skipped": false,
+  "deadline_changed": false,
+  "log_bundle_blob": "259f7c4c94419b2557d75e31f2db14636f100c21"
+}

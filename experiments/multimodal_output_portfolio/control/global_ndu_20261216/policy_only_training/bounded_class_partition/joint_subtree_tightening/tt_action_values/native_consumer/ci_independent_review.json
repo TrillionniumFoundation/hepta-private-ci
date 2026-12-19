@@ -1,0 +1,143 @@
+{
+  "schema": "hepta.tt-actual-native.actions-wiring-independent-review.v1",
+  "reviewer": "runtime_compute",
+  "conclusion": "no_static_blocker_in_reviewed_scope",
+  "execution": {
+    "ast": false,
+    "yaml_parser": false,
+    "python_import": false,
+    "compiler": false,
+    "native_calls": 0,
+    "vm_calls": 0,
+    "new_CDF_or_LP": false,
+    "training": false,
+    "H": false,
+    "ref_mutation": false,
+    "CI_trigger": false
+  },
+  "bindings": {
+    "native_ci": {
+      "git_blob": "fc588f4f40ec532e27d57aa2ed796dd2ecc2bdda",
+      "bytes": 17831,
+      "sha256": "d7389ae00d1b40f015f53f34035d573fad4b2c92d21b48f4d69efe208a32466d"
+    },
+    "workflow": {
+      "git_blob": "28adfc8c0c9a87bb638b6a94cb78dfba4cc1c6ea",
+      "bytes": 5197,
+      "sha256": "c1572bb11f4acf3599870dcc1d7ddf7f7622157de29e2fe6ee86cd8088bf1f3a"
+    },
+    "protocol": {
+      "git_blob": "dc6e712af29b202ff8542e956a4c4f8039722f5b",
+      "bytes": 7843,
+      "sha256": "c068737692f1f87cbec1b9b202a96a4034c6ade4708d34e24c3241df73413684"
+    },
+    "run_manifest": {
+      "git_blob": "58b76ef2c2faa2ce5809b22779fc13947af9644a",
+      "bytes": 31460,
+      "sha256": "740828619466382e9a0013dd320042ed1312c8557002a0a60d45a721ef1d804f"
+    },
+    "format_bundle": {
+      "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b",
+      "bytes": 53854,
+      "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378"
+    },
+    "unchanged_inner_runner": "bf0d3e65af6165bbc601f2949866a02073b76517",
+    "original_34_input_closure": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e",
+    "previous_full_inner_resource_review": "ef70e00308f1d27a92943bdb95e3447e492864e7",
+    "prior_ci": "b6a6ed0ff2dc4983725bec564c84d181318fba2d",
+    "prior_clean_environment_workflow": "e847c85857b9c4ce9afa562a88f39b5c15d7ea2b",
+    "static_performance_assessment": "397d9900a24492699bb6651c78a7691eebd415ec"
+  },
+  "actual_read_scope": [
+    "Full 373-line helper, 113-line workflow, 55-line protocol and complete 43-pin RUN.",
+    "Helper text comparison against the previously reviewed rational CI helper, and official action/clean-environment comparison against its workflow.",
+    "All 34 flattened input names and identities compared with the previously reviewed SOURCE_CLOSURE; this review did not fetch all 43 payloads again.",
+    "Actual bytes/SHA256 checks on the four new helper/workflow/protocol/formatter-bundle blobs.",
+    "All five decoded formatter files checked by bytes/SHA256 and against their exact identities in the previous rational RUN.",
+    "Complete static performance assessment read; its earlier actual CPU receipt was not independently re-read in this review."
+  ],
+  "closure": {
+    "files": 43,
+    "bytes": 1925557,
+    "exact34closure": true,
+    "flat_bytes": 1786337,
+    "formatter_files": 5,
+    "formatter_raw_bytes": 50582,
+    "sparse_uncovered": []
+  },
+  "new_pin_checks": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/native_ci.py",
+      "bytes": 17831,
+      "sha256": "d7389ae00d1b40f015f53f34035d573fad4b2c92d21b48f4d69efe208a32466d",
+      "git_blob": "fc588f4f40ec532e27d57aa2ed796dd2ecc2bdda"
+    },
+    {
+      "path": ".github/workflows/ndu-tt-actual-q-native.yml",
+      "bytes": 5197,
+      "sha256": "c1572bb11f4acf3599870dcc1d7ddf7f7622157de29e2fe6ee86cd8088bf1f3a",
+      "git_blob": "28adfc8c0c9a87bb638b6a94cb78dfba4cc1c6ea"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/CI_PROTOCOL_ZH.md",
+      "bytes": 7843,
+      "sha256": "c068737692f1f87cbec1b9b202a96a4034c6ade4708d34e24c3241df73413684",
+      "git_blob": "dc6e712af29b202ff8542e956a4c4f8039722f5b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/format_source_bundle.json",
+      "bytes": 53854,
+      "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378",
+      "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b"
+    }
+  ],
+  "formatter_against_prior": [
+    {
+      "path": "AGENTS.md",
+      "prior_exact": true
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "prior_exact": true
+    },
+    {
+      "path": "justfile",
+      "prior_exact": true
+    },
+    {
+      "path": "scripts/format.py",
+      "prior_exact": true
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "prior_exact": true
+    }
+  ],
+  "invariants": [
+    "The 34 flat sources are stored once under inputs/<logical name>; the nine other source files remain under source/<repository path>. No duplicate 1,786,337-byte flat closure is introduced.",
+    "The new preflight checks exact 34-input mapping and original runner identity, expands the five fixed formatter sources, and rechecks checkout/staged identities. Compile-only checks do not execute the numerical modules.",
+    "The inner finite request set remains the original 2,304 native plus 2,304 VM calls over 1,152 states; there is no old 830-case cohort, new model/Q/CDF/LP run, RNG or training.",
+    "Canonical decimal strings and the unchanged inner validator retain complete u64 packed-word comparison. accepted remains false.",
+    "Original inner whole wall 60 s, CPU 20/21 s, aggregate observed CPU <=20 s, AS 256 MiB, one affinity core, nice 15, core dumps disabled and shared two-second cleanup are unchanged.",
+    "The outer action phase allows 90 s for launching and collecting the unchanged inner process; it does not extend the inner scientific/engineering deadline.",
+    "The native step explicitly clears LD_LIBRARY_PATH and LD_PRELOAD. The original fail-closed child guard is preserved.",
+    "The package includes original source snapshots, all partial/failed receipts and logs, including hidden workflow files. No NumPy/Torch/pip/model dependency is installed.",
+    "The outer observed artifact envelope remains 8 MiB with its final 512 KiB reservation; it is an observed output envelope, not a hard filesystem quota.",
+    "Always-inventory relays exact selected file bytes using indexed 24-KiB base64 records, with an aggregate selected raw cap of 2 MiB. Missing and oversize files are explicit; no successful partial result is synthesized.",
+    "Relay filenames are format_receipt.json, run_01/runner_receipt.json, run_01/results/verification.json, run_01/child.stderr.txt and run_01/results/actual_request_results.jsonl.",
+    "The inventory 60-second deadline is checked after publication and final stdout. Late completion is failure-only.",
+    "An absent inner receipt leaves inner cleanup/resource status unknown. Outer process-group absence alone does not prove the inner session's cleanup.",
+    "Producer artifact inventory is not claimed to be an independently downloaded ZIP verification."
+  ],
+  "performance_limit": {
+    "preserved_cpu_seconds": 20,
+    "old_830_plus_830_observed_aggregate_cpu_seconds": "8.477052",
+    "proportional_2304_projection_seconds": "23.53147928674698795180722892",
+    "projection_is_prediction_or_bound": false,
+    "risk": "The fixed 20-second CPU acceptance budget may fail. No benchmark, automatic retry, larger budget or replacement cohort is authorized by this review."
+  },
+  "publication_conditions": [
+    "Root should verify FORMAT_BASE c48dc9df0021443679094df8d0fbedfa1fdf134e remains reachable within the declared fetch-depth 128 from the final trigger commit. The producer's prior 42-ahead/0-behind comparison is not a fresh final-head check.",
+    "Root is the sole publisher and trigger owner. This source review does not claim a completed Actions run, real just fmt result, native result, model-quality gain or deployment."
+  ]
+}

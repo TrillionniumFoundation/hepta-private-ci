@@ -1,0 +1,549 @@
+{
+  "schema": "hepta.ndu-budget-partition-gate.workload-notes.v1",
+  "core_git_blob": "69956ca8e2aaa30c5acadc5a95624edf33f84bed",
+  "workload_git_blob": "76a20e0958fe3a4139ae298ff5ee83a1ed170882",
+  "status": "prospective_not_executed",
+  "case_count": 40,
+  "unique_argument_vectors": 40,
+  "warmup_iterations": 0,
+  "repetitions": 1,
+  "status_codes": {
+    "0": "INVALID_BOUND_OR_FLAG",
+    "1": "INSUFFICIENT_EMISSION_BUDGET",
+    "2": "ONLY_STOP_FEASIBLE",
+    "3": "STOP_WEAKLY_DOMINATES_ALL_CONTINUATIONS",
+    "4": "REFINEMENT_NOT_EXCLUDED"
+  },
+  "argument_order": [
+    "remaining",
+    "reserve",
+    "min_refine_cost",
+    "stop_partition_upper_q",
+    "all_continuation_partition_lower_q",
+    "intervals_valid"
+  ],
+  "expected_result_origin": "Predeclared exact integer piecewise specification; no HIA verifier, interpreter, native build or evaluation has executed this candidate.",
+  "integer_serialization": "Arguments are exact JSON integer literals. The construction used BigInt and exact decimal serialization, not binary64 Number for u64 endpoints.",
+  "cases": [
+    {
+      "index": 0,
+      "name": "zero_budget_nonzero_reserve",
+      "arguments_decimal": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected_code": 1
+    },
+    {
+      "index": 1,
+      "name": "zero_budget_max_reserve",
+      "arguments_decimal": [
+        "0",
+        "18446744073709551615",
+        "18446744073709551615",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0"
+      ],
+      "expected_code": 1
+    },
+    {
+      "index": 2,
+      "name": "below_max_reserve",
+      "arguments_decimal": [
+        "18446744073709551614",
+        "18446744073709551615",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 1
+    },
+    {
+      "index": 3,
+      "name": "exact_max_reserve_no_refinement",
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 4,
+      "name": "exact_max_reserve_positive_refinement",
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551615",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 5,
+      "name": "full_u64_cost_exact_fit_dominance",
+      "arguments_decimal": [
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 6,
+      "name": "full_u64_cost_exact_fit_unexcluded",
+      "arguments_decimal": [
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "2",
+        "1",
+        "1"
+      ],
+      "expected_code": 4
+    },
+    {
+      "index": 7,
+      "name": "one_reserved_full_u64_cost_no_fit",
+      "arguments_decimal": [
+        "18446744073709551615",
+        "1",
+        "18446744073709551615",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 8,
+      "name": "unsigned_boundary_budget_fit",
+      "arguments_decimal": [
+        "9223372036854775808",
+        "9223372036854775807",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 9,
+      "name": "unsigned_boundary_budget_no_emit",
+      "arguments_decimal": [
+        "9223372036854775807",
+        "9223372036854775808",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 1
+    },
+    {
+      "index": 10,
+      "name": "unsigned_boundary_partition_unexcluded",
+      "arguments_decimal": [
+        "9223372036854775808",
+        "0",
+        "9223372036854775808",
+        "9223372036854775808",
+        "9223372036854775807",
+        "1"
+      ],
+      "expected_code": 4
+    },
+    {
+      "index": 11,
+      "name": "unsigned_boundary_partition_dominance",
+      "arguments_decimal": [
+        "9223372036854775808",
+        "0",
+        "9223372036854775808",
+        "9223372036854775807",
+        "9223372036854775808",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 12,
+      "name": "max_minus_one_reserve_exact_fit",
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551614",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 13,
+      "name": "max_minus_one_reserve_one_too_expensive",
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551614",
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 14,
+      "name": "small_exact_cost_fit",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "3",
+        "7",
+        "7",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 15,
+      "name": "small_cost_one_over",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "4",
+        "7",
+        "7",
+        "1"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 16,
+      "name": "empty_refinement_set_ignores_missing_bounds",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 17,
+      "name": "missing_bounds_with_feasible_refinement",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "0"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 18,
+      "name": "noncanonical_flag_two",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "2"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 19,
+      "name": "noncanonical_flag_max",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "18446744073709551615"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 20,
+      "name": "noncanonical_flag_rejected_before_budget",
+      "arguments_decimal": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "2"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 21,
+      "name": "noncanonical_flag_rejected_before_empty_set",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 22,
+      "name": "zero_stop_upper_invalid",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "0",
+        "9",
+        "1"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 23,
+      "name": "zero_stop_upper_and_zero_lower_invalid",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 24,
+      "name": "zero_continuation_floor_valid",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "1",
+        "0",
+        "1"
+      ],
+      "expected_code": 4
+    },
+    {
+      "index": 25,
+      "name": "equal_partition_bounds_weak_dominance",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 26,
+      "name": "comparison_direction_unexcluded",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "9",
+        "7",
+        "1"
+      ],
+      "expected_code": 4
+    },
+    {
+      "index": 27,
+      "name": "comparison_direction_dominance",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 28,
+      "name": "external_reversed_object_interval_flagged",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "8",
+        "10",
+        "0"
+      ],
+      "expected_code": 0
+    },
+    {
+      "index": 29,
+      "name": "max_upper_lower_one_smaller",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551615",
+        "18446744073709551614",
+        "1"
+      ],
+      "expected_code": 4
+    },
+    {
+      "index": 30,
+      "name": "max_lower_upper_one_smaller",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551614",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 31,
+      "name": "both_partition_words_max",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 32,
+      "name": "max_upper_zero_lower",
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551615",
+        "0",
+        "1"
+      ],
+      "expected_code": 4
+    },
+    {
+      "index": 33,
+      "name": "zero_emission_reserve_positive_cost",
+      "arguments_decimal": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 3
+    },
+    {
+      "index": 34,
+      "name": "zero_emission_reserve_no_available_work",
+      "arguments_decimal": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 35,
+      "name": "all_zero_words_empty_set",
+      "arguments_decimal": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 36,
+      "name": "exact_reserve_missing_bounds",
+      "arguments_decimal": [
+        "5",
+        "5",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 37,
+      "name": "one_less_than_reserve_valid_bounds",
+      "arguments_decimal": [
+        "4",
+        "5",
+        "1",
+        "1",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_code": 1
+    },
+    {
+      "index": 38,
+      "name": "large_cost_unsigned_not_negative",
+      "arguments_decimal": [
+        "9223372036854775807",
+        "0",
+        "9223372036854775808",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 2
+    },
+    {
+      "index": 39,
+      "name": "large_reserve_unsigned_not_negative",
+      "arguments_decimal": [
+        "9223372036854775807",
+        "18446744073709551615",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_code": 1
+    }
+  ]
+}

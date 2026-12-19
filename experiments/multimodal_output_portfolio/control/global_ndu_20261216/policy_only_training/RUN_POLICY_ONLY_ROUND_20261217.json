@@ -1,0 +1,357 @@
+{
+  "schema": "hepta.policy-only-single-round-source-manifest.v1",
+  "status": "frozen_candidate_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "control_root": "experiments/multimodal_output_portfolio/control",
+  "output_directory_contract": "fresh absolute path with an existing parent; create-only and not a repository source directory",
+  "entrypoint": {
+    "file": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/run_policy_only_round_bounded.py",
+    "argv": [
+      "python",
+      "-I",
+      "-B",
+      "<control_root>/global_ndu_20261216/policy_only_training/run_policy_only_round_bounded.py",
+      "--control-root",
+      "<control_root>",
+      "--out",
+      "<fresh_absolute_run_directory>"
+    ],
+    "supervisor_launch_count": 1,
+    "automatic_retries": 0,
+    "source_snapshot_inputs": 13,
+    "separately_anchored_supervisor": 1,
+    "external_execution_protocol": 1
+  },
+  "execution_at_freeze": {
+    "python_ast": false,
+    "python_import": false,
+    "rng_draws": 0,
+    "training_rounds": 0,
+    "evaluations": 0,
+    "h_calls": 0,
+    "ci_runs": 0,
+    "identity_work": "UTF-8 byte counts, SHA-256 and Git blob SHA-1 computed from exact source strings; all Git blob identities matched; no Python source execution"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "platform": "linux",
+    "architecture": "x86_64",
+    "numpy": "2.4.6",
+    "torch": "2.14.1+cpu",
+    "cuda_required": false,
+    "cpu_lock": "neural/step_projection/ci/requirements_cpu.lock",
+    "installation_contract": "external require-hashes/no-deps installation using the exact lock; import versions alone do not attest all wheel bytes",
+    "no_experiment_download_or_install": true
+  },
+  "limits": {
+    "cpu_affinity_count": 1,
+    "nice": 15,
+    "thread_environment_values": 1,
+    "torch_threads": 1,
+    "torch_interop_threads": 1,
+    "experiment_whole_wall_seconds": 300,
+    "rlimit_cpu_seconds": [
+      300,
+      301
+    ],
+    "rlimit_core_bytes": 0,
+    "observed_peak_rss_limit_bytes": 1073741824,
+    "rlimit_as_override": null,
+    "hard_memory_cgroup_claimed": false,
+    "owned_process_group_cleanup_seconds": 2,
+    "cleanup_is_not_extra_science_time": true,
+    "log_cap_per_stream_bytes": 4194304,
+    "final_log_size_rechecked_after_leader_exit": true,
+    "artifact_final_envelope_bytes": 272629760,
+    "pre_final_metadata_envelope_bytes": 268435456,
+    "final_metadata_cap_each_bytes": 2097152,
+    "success_requires_actual_supervisor_exit_zero": true,
+    "limits_are_not_hard_filesystem_or_realtime_guarantees": true
+  },
+  "cohort": {
+    "task": "fixed_quadrant_teacher_four_feature_control",
+    "target_function": "one_hot(2*int(x0>0)+int(x1>0),4)",
+    "train_prompt_values": [
+      -0.75,
+      -0.25,
+      0.25,
+      0.75
+    ],
+    "heldout_prompt_values": [
+      -0.875,
+      -0.375,
+      0.375,
+      0.875
+    ],
+    "prompt_construction": "ordered Cartesian square; 16 train and 16 disjoint heldout prompts",
+    "train_worlds_per_prompt": 32,
+    "train_worlds": 512,
+    "heldout_worlds_per_prompt": 64,
+    "heldout_worlds_per_stochastic_arm": 1024,
+    "stochastic_arms": [
+      "incumbent",
+      "candidate"
+    ],
+    "actual_static_stop_calls": 16,
+    "total_actual_trajectory_calls": 2576,
+    "train_rng": {
+      "algorithm": "NumPy Generator(PCG64)",
+      "seed": 2026121701
+    },
+    "eval_rng": {
+      "algorithm": "NumPy Generator(PCG64)",
+      "seed": 2026121702,
+      "created_only_after_candidate_freeze": true
+    },
+    "paired_bases": "same fresh heldout U/normal/Exp arrays, each stochastic arm follows its own state and action history",
+    "no_invalid_world_drop_or_resample": true,
+    "random_seed_retries": 0
+  },
+  "update": {
+    "parameter_count": 147,
+    "policy_slice_start": 42,
+    "policy_slice_stop": 127,
+    "policy_parameter_count": 85,
+    "frozen_parameter_count": 62,
+    "mode": "joint_root",
+    "eta": 0.7,
+    "gamma": 1,
+    "center": 0,
+    "learning_rate": 1,
+    "updates": 1,
+    "optimizer": "one explicit SGD step",
+    "gradient_clipping": false,
+    "momentum": false,
+    "parameter_search": false,
+    "fixed_actor_profile": {
+      "budget": 14,
+      "horizon": 4,
+      "initial_cost": 2,
+      "policy_cost": 1,
+      "refine_costs": [
+        2,
+        3,
+        3,
+        4
+      ],
+      "decoder_cost": 2,
+      "unit_price": 0.01
+    },
+    "external_quality": "1 - mean((frozen_four_features - prompt_teacher_target)^2)",
+    "score_contract": "selected categorical policy logs only; frozen physical transition score is not added",
+    "static_stop_contract": "actual encoder and terminal decoder; zero policy calls, zero reset calls, no invented policy fee"
+  },
+  "evaluation": {
+    "comparisons": [
+      "candidate_minus_incumbent",
+      "candidate_minus_static_stop"
+    ],
+    "one_sided_delta_each": 0.025,
+    "family_union_bound": 0.05,
+    "utility_difference_hoeffding_radius": "2 * utility_range * sqrt(log(1/0.025)/(2*1024))",
+    "heldout_prompt_scope": "fixed stratified prompt grid; not an IID prompt-population generalization claim",
+    "common_base_variance_monotonicity_claimed": false,
+    "certified_paired_numeric_error_bound": null,
+    "accepted": false,
+    "acceptance_reason": "no_certified_paired_numeric_error_bound",
+    "failed_or_inconclusive_results_retained": true
+  },
+  "meaning": {
+    "synthetic_training_round": true,
+    "natural_media": false,
+    "muni_training": false,
+    "global_parameter_optimum": false,
+    "general_recursive_ndu_covered": false,
+    "target": "constant-risk additive entropic terminal subclass at the declared joint-root objective",
+    "fixed_seed_replacement_is_not_an_additional_independent_trial": true
+  },
+  "required_top_level_outputs": [
+    "launch.json",
+    "child_limits.json",
+    "stdout.txt",
+    "stderr.txt",
+    "supervisor_snapshot.py",
+    "source_snapshot/",
+    "experiment/",
+    "all_artifacts.json",
+    "receipt.json"
+  ],
+  "required_success_experiment_outputs": [
+    "source_before.json",
+    "source_after.json",
+    "resources_before_import.json",
+    "resources_final.json",
+    "runtime.json",
+    "task.npz",
+    "task_contract.json",
+    "initial_parameters.npz",
+    "train.bases.npz",
+    "train.rng.json",
+    "train.trace.jsonl",
+    "train.collection.json",
+    "proposal.npz",
+    "candidate_frozen_before_evaluation.json",
+    "heldout.bases.npz",
+    "heldout.rng.json",
+    "incumbent.trace.jsonl",
+    "incumbent.collection.json",
+    "incumbent.scores.npz",
+    "incumbent.summary.json",
+    "candidate.trace.jsonl",
+    "candidate.collection.json",
+    "candidate.scores.npz",
+    "candidate.summary.json",
+    "static_stop.trace.jsonl",
+    "static_stop.collection.json",
+    "static_stop.scores.npz",
+    "static_stop.summary.json",
+    "paired_differences.npz",
+    "progress.json",
+    "artifact_inventory.json",
+    "round_result.json"
+  ],
+  "failure_contract": "retain every produced original and complete-call prefix; absent success artifacts are not reconstructed; actual failed actor inputs remain in saved bases",
+  "static_reviews": {
+    "api_review_git_blob": "50cb51354359235a48076be7f33c7a41d59af7b8",
+    "final_entry_resource_review_git_blob": "6fcd634e2d03c7a8bafb726e6095583225623391",
+    "review_does_not_attest_execution": true
+  },
+  "sources": [
+    {
+      "path": "global_ndu_20261216/policy_only_training/policy_only_step.py",
+      "lines": 204,
+      "bytes": 11270,
+      "sha256": "9134ed1425f41f61d5a903494ae7f8cf65f9c9709f587ebfd4c61ea92a316cbd",
+      "git_blob": "e608fb62e6bfd9df7615c1b3eb3be48bbd24cae5",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/policy_only_step.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/policy_only_training/held_clock_features.py",
+      "lines": 104,
+      "bytes": 5689,
+      "sha256": "858217998cd163b2bb6ad880c48b4df2d741c3bca077cfa09e76bd9d3d9afe7c",
+      "git_blob": "ab1ab98344b197e59ffae591afb2c5a2ec3bfba3",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/held_clock_features.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/policy_only_training/run_policy_only_round.py",
+      "lines": 349,
+      "bytes": 20267,
+      "sha256": "f1e1693af17076ebcf61eb026c415ed114cfd87224ae5906e5caee8a596ce11c",
+      "git_blob": "f4bb6270d3d64887a20a66021149886129a082c5",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/run_policy_only_round.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/policy_only_training/round_io.py",
+      "lines": 195,
+      "bytes": 9209,
+      "sha256": "dae8f893af66eb515a0848763d4d6761a650b830d6068e083bc98f049b2382d0",
+      "git_blob": "943b83f506a8e675779f417389ab141aebca1e23",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/round_io.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/policy_only_training/ONE_ROUND_PLAN_ZH.md",
+      "lines": 101,
+      "bytes": 7138,
+      "sha256": "6135d9c99e10b389cddf7b6417ca8f1a4d0154e8f82437a06263eaa43dc86dea",
+      "git_blob": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/ONE_ROUND_PLAN_ZH.md",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/policy_only_training/README.md",
+      "lines": 104,
+      "bytes": 8753,
+      "sha256": "a6069301a5dc80d17f926dc4ec94e7bf1bac15a9a84f52d7c6671e4903d54f62",
+      "git_blob": "36677e96cf78a5979f7a0ef9d658d7be3afa142a",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/README.md",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/budgeted_action_reference/budgeted_four_neuron.py",
+      "lines": 391,
+      "bytes": 19931,
+      "sha256": "40afaba6fc920efe85ea7682b0252a7c4f8d949425994f7f11cd4cc0c9ee2fcb",
+      "git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/budgeted_action_reference/budgeted_four_neuron.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/trajectory_partition/partition_utility.py",
+      "lines": 94,
+      "bytes": 4639,
+      "sha256": "5183823a56dab4c06439ad3d64719d33673a09c22a71ad73f838efddff250062",
+      "git_blob": "a30362c156377ba8538e813210a15735d5bf9fc8",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/partition_utility.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/polynomial_cotangent/torch_polynomial.py",
+      "lines": 106,
+      "bytes": 4997,
+      "sha256": "0705f5351c91995fd0a19cd7c87aabddeeb138d6d0215f6877131abfe3c8526b",
+      "git_blob": "ec64289e24a55b77cf9fda5291ff1102721af491",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py",
+      "lines": 67,
+      "bytes": 3109,
+      "sha256": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af",
+      "git_blob": "4288aef86f1b57718c6d499f5feaf88127c36c4f",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "renewal/initial_gap_20261217/torch_initial_gap.py",
+      "lines": 103,
+      "bytes": 4411,
+      "sha256": "383aaffa7eeb9e33d473f085b13a51a2a78d7d1935b08e05889c28b15363665c",
+      "git_blob": "9934243e291e1d5f78091b75c786f09694052bb7",
+      "repository_path": "experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/torch_initial_gap.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "renewal/initial_gap_20261217/initial_gap_kernel.py",
+      "lines": 179,
+      "bytes": 7663,
+      "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac",
+      "git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+      "repository_path": "experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/initial_gap_kernel.py",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "neural/step_projection/ci/requirements_cpu.lock",
+      "lines": 13,
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+      "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f",
+      "repository_path": "experiments/multimodal_output_portfolio/control/neural/step_projection/ci/requirements_cpu.lock",
+      "role": "supervisor_snapshot_input"
+    },
+    {
+      "path": "global_ndu_20261216/policy_only_training/run_policy_only_round_bounded.py",
+      "lines": 315,
+      "bytes": 16989,
+      "sha256": "7324ddefc1fd0a1cf3cd3dba9ac19fcb58d356a3d36f2be910da088e0b4fb11c",
+      "git_blob": "600328ef2a4ac5c56ddea23293495089f2047c48",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/run_policy_only_round_bounded.py",
+      "role": "supervisor_separately_anchored"
+    },
+    {
+      "path": "global_ndu_20261216/policy_only_training/EXECUTION_PROTOCOL_ZH.md",
+      "lines": 108,
+      "bytes": 8121,
+      "sha256": "47c325a74def37630cb17fd4deedacc5ef2f4064ed865a5659dd525a7c988dba",
+      "git_blob": "77541e58c024c41a75e459a79dad878c93f7c6f2",
+      "repository_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/EXECUTION_PROTOCOL_ZH.md",
+      "role": "external_execution_protocol"
+    }
+  ],
+  "manifest_trust": "This manifest is externally pinned by root/CI; a self-selected hash is not approval or evidence of execution. The manifest and review files are not Python runtime imports."
+}

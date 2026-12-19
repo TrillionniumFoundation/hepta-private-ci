@@ -1,0 +1,33 @@
+{
+  "schema": "empirical-entropic-interval-delivery-v1",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/empirical_entropic_interval",
+  "intended_workspace_directory": "/workspace/hepta-ndu-research/publication_queue/control_theory/empirical_entropic_interval",
+  "local_materialization_performed": false,
+  "files": [
+    {"path":"empirical_entropic_interval.py","git_blob":"e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40","bytes":8862,"lines":242,"sha256":"bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a","git_readback_equal":true},
+    {"path":"EXACT_EMPIRICAL_ENTROPIC_INTERVAL_ZH.md","git_blob":"31a00a468f9ea0d02763f8bf16a462ec1073a43a","bytes":8271,"lines":128,"sha256":"2e32328c0a25d828a6828bc45c09070220f1aea5826a579f9e541dac04a4d940","git_readback_equal":true},
+    {"path":"verify_empirical_interval.py","git_blob":"9be8751e8ab6f7ec6c565e864c32089842b63ef0","bytes":10100,"lines":206,"sha256":"f7c139590358f246766645efc3f391ea301e96e735e5ee13e9f806184b23aaa8","git_readback_equal":true},
+    {"path":"CHECK_PLAN_ZH.md","git_blob":"6e9fede5637e470489e01312a0f7e807a20a3d27","bytes":4975,"lines":68,"sha256":"609c6c579045db632d3a4cde5b1d59001215127c53cd48642d02276aed1cc945","git_readback_equal":true},
+    {"path":"INDEPENDENT_REVIEW_ZH.md","git_blob":"8c357f9256c1b4521b87992415ed6db4a7fd2891","bytes":7375,"lines":95,"sha256":"974db841a04038fa34ff53921048556ccd5c939004b6c5b3f4accfd9e6e447b3","git_readback_equal":true}
+  ],
+  "prior_rust_core_unchanged": "c674248f084d67d5691dde8d0e8f4042ca377ee7",
+  "prior_published_rust_commit_unchanged": "e8732f21ade84a250128a8cf9a8cb3cf168d1da7",
+  "planned_work": {"successful_core_calls":8,"independent_decimal_references":4,"fixed_rejections":26,"python_source_lines":448,"source_proof_and_plan_lines":644},
+  "source_runtime_caps": {"max_atoms":1024,"max_total_count":16384,"input_bytes":196608,"core_output_bytes":65536,"verification_output_bytes":262144,"max_exp_recurrence_terms_per_call":40960,"max_squares_per_call":6144,"max_log_terms_per_call":288,"max_returned_ce_width":"1/2^100"},
+  "suggested_parent_profile": {"cpu_affinity_count":1,"cpu_soft_seconds":5,"cpu_hard_seconds":6,"whole_wall_seconds":10,"address_space_bytes":134217728,"actual_cpu_rss_and_limits_must_be_recorded":true},
+  "argv": ["python3","-I","-B","<source_directory>/verify_empirical_interval.py","--core","<source_directory>/empirical_entropic_interval.py","--output","<fresh_run_directory>/verification.json"],
+  "observation": {"candidate_ast_import_execution":false,"new_samples":0,"model_calls":0,"training_calls":0,"Rust_calls":0,"H_calls":0,"git_tree_commit_ref_writes":0,"actual_verification":null},
+  "scope": {"exact_input_empirical_interval":true,"input_owner_provenance_verified":false,"population_error_bound":null,"production_adopted":false,"candidate_accepted":false,"tilted_weights_error_bound":null},
+  "notes": ["Core exp/log uses only exact integer/Fraction arithmetic with fixed-grid outward rounding and explicit series remainders.","Only the independent planned check uses documented correctly-rounded Decimal exp/ln and directed arithmetic.","The source computes a rigorous error interval for any supplied finite point, but does not prove that the point was produced by Rust.","No broad F64/Rust population bound or old acceptance field is changed. Root owns materialization, actual execution and publication.","This stage bounds only CE and an optionally supplied scalar point; it does not bound the Rust tilted_weights or weight_sum outputs."],
+  "tree_elements": [
+    {"path":"experiments/multimodal_output_portfolio/control/continuation_20261217/empirical_entropic_interval/empirical_entropic_interval.py","mode":"100644","type":"blob","sha":"e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"},
+    {"path":"experiments/multimodal_output_portfolio/control/continuation_20261217/empirical_entropic_interval/EXACT_EMPIRICAL_ENTROPIC_INTERVAL_ZH.md","mode":"100644","type":"blob","sha":"31a00a468f9ea0d02763f8bf16a462ec1073a43a"},
+    {"path":"experiments/multimodal_output_portfolio/control/continuation_20261217/empirical_entropic_interval/verify_empirical_interval.py","mode":"100644","type":"blob","sha":"9be8751e8ab6f7ec6c565e864c32089842b63ef0"},
+    {"path":"experiments/multimodal_output_portfolio/control/continuation_20261217/empirical_entropic_interval/CHECK_PLAN_ZH.md","mode":"100644","type":"blob","sha":"6e9fede5637e470489e01312a0f7e807a20a3d27"},
+    {"path":"experiments/multimodal_output_portfolio/control/continuation_20261217/empirical_entropic_interval/INDEPENDENT_REVIEW_ZH.md","mode":"100644","type":"blob","sha":"8c357f9256c1b4521b87992415ed6db4a7fd2891"}
+  ],
+  "independent_review": {"git_blob":"8c357f9256c1b4521b87992415ed6db4a7fd2891","result":"PASS_STATIC_WITH_ACTUAL_EXECUTION_REQUIRED","candidate_executed":false},
+  "total_payload_bytes": 39583,
+  "total_payload_lines": 739
+}

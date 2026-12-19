@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.output-control.hia-bellman-bridge.v1",
+  "native_sha256": "da0d699f7f4bd631939c30377a4fcdcdda09a09d9d6b7aaa594d618e5feb771a",
+  "quantization_scale": 4294967296,
+  "score_error_bound": 1.1641532182693481e-10,
+  "one_step_regret_bound": 2.3283064365386963e-10,
+  "horizon_regret_bound": 1.3969838619232178e-09,
+  "scope": "known finite model, identical legal actions, no neural critic or real data",
+  "controller_value_computation": "Python Bellman; HIA executes feasible integer argmax",
+  "completed_states": 978,
+  "elapsed_seconds": 0.05881165100004182,
+  "results": [
+    {
+      "context": "balanced",
+      "joint_weight": 0.0,
+      "reachable_states_checked": 163,
+      "quantized_action_mismatches": 0,
+      "floating_tie_or_near_tie_action_disagreements": 0,
+      "maximum_one_step_true_value_regret": 0.0,
+      "native_policy_utility": 0.9080729732837098,
+      "unquantized_optimal_utility": 0.9080729732837098,
+      "initial_utility_gap": 0.0
+    },
+    {
+      "context": "balanced",
+      "joint_weight": 0.75,
+      "reachable_states_checked": 163,
+      "quantized_action_mismatches": 0,
+      "floating_tie_or_near_tie_action_disagreements": 0,
+      "maximum_one_step_true_value_regret": 0.0,
+      "native_policy_utility": 0.8441169826101782,
+      "unquantized_optimal_utility": 0.8441169826101782,
+      "initial_utility_gap": 0.0
+    },
+    {
+      "context": "unequal",
+      "joint_weight": 0.0,
+      "reachable_states_checked": 163,
+      "quantized_action_mismatches": 0,
+      "floating_tie_or_near_tie_action_disagreements": 0,
+      "maximum_one_step_true_value_regret": 0.0,
+      "native_policy_utility": 0.8694736854301925,
+      "unquantized_optimal_utility": 0.8694736854301925,
+      "initial_utility_gap": 0.0
+    },
+    {
+      "context": "unequal",
+      "joint_weight": 0.75,
+      "reachable_states_checked": 163,
+      "quantized_action_mismatches": 0,
+      "floating_tie_or_near_tie_action_disagreements": 0,
+      "maximum_one_step_true_value_regret": 0.0,
+      "native_policy_utility": 0.723284466884178,
+      "unquantized_optimal_utility": 0.723284466884178,
+      "initial_utility_gap": 0.0
+    },
+    {
+      "context": "difficult_video",
+      "joint_weight": 0.0,
+      "reachable_states_checked": 163,
+      "quantized_action_mismatches": 0,
+      "floating_tie_or_near_tie_action_disagreements": 0,
+      "maximum_one_step_true_value_regret": 0.0,
+      "native_policy_utility": 0.8301198261390372,
+      "unquantized_optimal_utility": 0.8301198261390372,
+      "initial_utility_gap": 0.0
+    },
+    {
+      "context": "difficult_video",
+      "joint_weight": 0.75,
+      "reachable_states_checked": 163,
+      "quantized_action_mismatches": 0,
+      "floating_tie_or_near_tie_action_disagreements": 0,
+      "maximum_one_step_true_value_regret": 0.0,
+      "native_policy_utility": 0.5775014948332566,
+      "unquantized_optimal_utility": 0.5775014948332566,
+      "initial_utility_gap": 0.0
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "hepta-independent-static-delta-review-v1",
+  "reviewer": "/root/repo_audit",
+  "subject": "Bounded original-file relay in the ordinary HIA native Actions inventory",
+  "prior_full_review": "7c91655be3a1c29ea8896924f82f85c087d44332",
+  "conclusion": "No new static blocker found in this narrow relay and inventory delta. No original gate or relay has been executed by this reviewer.",
+  "final_sources": {
+    "native_ci": "a5a61d5667b8f683e99d4cac2bccf3fafe71e009",
+    "protocol": "cba1b7649deb1c0286dd9795cded1dd655900359",
+    "supervisor": "232a08e3e18d94b13d2de16a1e7972b8d63acdd1",
+    "RUN": "4201eb7cd199ab7f68d58be2fae46bf34819a3d7",
+    "unchanged_workflow": "d153dc6cb269931fec24041489205b3a73ff5ef1",
+    "unchanged_verifier": "cc91156ca94216f4d0710a1abcc843d9ccdf6987",
+    "author_closure_read": "a08e1ebb85b76bfc48fff5b3d17754d639e6872e"
+  },
+  "independent_exact_checks": {
+    "source_count": 18,
+    "source_bytes": 1056937,
+    "changed_paths": [
+      "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/GATE_PROTOCOL_ZH.md",
+      "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/bounded_runner.py",
+      "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/native_ci.py"
+    ],
+    "unchanged_other_file_identities": 15,
+    "pre_inventory_prefix_unchanged": true,
+    "main_unchanged": true,
+    "old_protocol_exact_prefix": true,
+    "runner_only_protocol_pin_changed": true,
+    "cohort_unchanged": true,
+    "inner_resources_unchanged": true,
+    "workflow_pin_unchanged": true
+  },
+  "changed_sources_hashes": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/GATE_PROTOCOL_ZH.md",
+      "expected": {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/GATE_PROTOCOL_ZH.md",
+        "bytes": 11649,
+        "sha256": "e5ecf92cf9c86b52ae31e32fab754d39a95199dc84ad411b62eaba8071a42bd3",
+        "git_blob": "cba1b7649deb1c0286dd9795cded1dd655900359"
+      },
+      "actual": {
+        "bytes": 11649,
+        "sha256": "e5ecf92cf9c86b52ae31e32fab754d39a95199dc84ad411b62eaba8071a42bd3"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/bounded_runner.py",
+      "expected": {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/bounded_runner.py",
+        "bytes": 15381,
+        "sha256": "872badbcd9e6a9432aa668b6857178e54e69aef662de410758e3d4addadab21b",
+        "git_blob": "232a08e3e18d94b13d2de16a1e7972b8d63acdd1"
+      },
+      "actual": {
+        "bytes": 15381,
+        "sha256": "872badbcd9e6a9432aa668b6857178e54e69aef662de410758e3d4addadab21b"
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/native_ci.py",
+      "expected": {
+        "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/native_ci.py",
+        "bytes": 15457,
+        "sha256": "7bd4b51892cdf679900d8f990f3cf10113b6a4b5616e278d0179acf88233b7d5",
+        "git_blob": "a5a61d5667b8f683e99d4cac2bccf3fafe71e009"
+      },
+      "actual": {
+        "bytes": 15457,
+        "sha256": "7bd4b51892cdf679900d8f990f3cf10113b6a4b5616e278d0179acf88233b7d5"
+      }
+    }
+  ],
+  "inspected": [
+    "Full added forward_evidence body and revised always-inventory control flow, plus exact old/new comparison.",
+    "The old pre-inventory prefix is restored exactly after removing the added base64 import; main/entrypoint are unchanged.",
+    "The supervisor changes only the three fields of the protocol pin. The prior full protocol is an exact prefix of the new one.",
+    "The manifest changes three of eighteen identities, totaling 1,056,937 bytes; fifteen other identities, all native/VM cases, inner budgets and workflow remain unchanged."
+  ],
+  "relay_contract": {
+    "fixed_paths": [
+      "format_receipt.json",
+      "run_01/runner_receipt.json",
+      "run_01/results/verification.json",
+      "run_01/child.stderr.txt",
+      "run_01/results/case_results.jsonl"
+    ],
+    "combined_raw_cap": 2097152,
+    "raw_chunk_bytes": 24576,
+    "whole_file_admission": "A file exceeding remaining raw capacity is explicitly omitted in full. Selected bytes are charged before BEGIN; no partial prefix is passed off as a complete file.",
+    "byte_identity": "Inventoried files must match the earlier full raw identity. An unindexed but ordinary bounded file is independently read/hashed and marked inventory_bound=false.",
+    "envelopes": "BEGIN and END bind path, whole-file bytes/SHA256/Git blob and chunk count. CHUNK indices are zero-based. Empty files have no chunks and a BEGIN/END pair.",
+    "missing_and_errors": "Missing files, changed/unreadable files and combined-cap omissions have explicit status. A scan failure does not suppress the attempt to relay existing originals.",
+    "deadline": "The unchanged 60-second inventory allowance covers rereads, hashing, encoding and every flushed output line; checks occur before and after each emit, after final output and after final inventory publication. Late/interrupted paths cannot pass.",
+    "inventory_semantics": "scan_error, disappeared inventoried files, read errors, unindexed recovery or interrupted/late forwarding leave complete_inventory=false. Complete inventory and all_requested_files_forwarded are separate predicates.",
+    "result_semantics": "Missing/oversize omission may leave all_requested_files_forwarded=false without fabricating a report. Forwarding completion never means a native test passed; only original receipts/results determine that."
+  },
+  "limitations": [
+    "A receiver must reconstruct every unique consecutive chunk, require both matching envelopes and verify the complete byte identity before treating a file as recovered. Truncated CI logs remain incomplete.",
+    "inventory_bound=false is explicitly weaker provenance and needs independent source/execution binding. Base64 plus a self-reported hash is not an external provenance anchor.",
+    "The 16 MiB artifact envelope and 2 MiB selected-raw logging budget remain successful-output accounting, not real-time aggregate filesystem or CI-log quotas.",
+    "No actual compiled library, 830 native calls, 830 VM calls, format step, uploaded ZIP or recovered log payload was examined or executed in this review."
+  ],
+  "executed": {
+    "javascript_exact_text_and_hash_checks": true,
+    "python_AST": false,
+    "python_import": false,
+    "compile": false,
+    "native": false,
+    "VM": false,
+    "cohort": false,
+    "relay": false,
+    "H": false,
+    "ref_update": false
+  }
+}

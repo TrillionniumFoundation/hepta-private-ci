@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.tiny-multimodal.root-run-binding.v1",
+  "source_commit": "b81acc30874e195d15b22c0a9745c5805996f268",
+  "source_tree": "da499bb5e1aa1238ef4915cc484a421eaee9735f",
+  "preparation_blob": "1694dbf8f85ec714ee4aca28dfda0c47961740c1",
+  "delivery_blob": "66c16584497899cb828813341a0297cc6126a1d5",
+  "root_read": {
+    "prior_science_lines": 470,
+    "final_unique_math_delta_read": true,
+    "owner_lines": 304,
+    "protocol_lines": 67,
+    "independent_peer_lines": 72
+  },
+  "stage": [
+    {
+      "kind": "science",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-joint-20261218-v1.py",
+      "original_tool_text": "{\"mode\":384,\"sha256\":\"eed469698c80ae5beef2f4583de94e1b3fcde0168642bfffdacb5d3488eb047e\",\"size\":26685,\"version\":\"66306:45350966:26685:1797599896589622081:1797599896590129756\",\"written\":26685}"
+    },
+    {
+      "kind": "owner",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.py",
+      "original_tool_text": "{\"mode\":384,\"sha256\":\"292f1cc5cae9ed40cc289cdd2ec9d8c09579d2f2ee25c641ae23c1c3b710f32a\",\"size\":14423,\"version\":\"66306:45351118:14423:1797599901314170739:1797599901315419776\",\"written\":14423}"
+    },
+    {
+      "kind": "config",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.json",
+      "original_tool_text": "{\"mode\":384,\"sha256\":\"1a8fce445db3dcd348b516870ce245f4cbc885d76bfed6f1515a4051229c0f71\",\"size\":352,\"version\":\"66306:45351418:352:1797599906222610932:1797599906225131019\",\"written\":352}"
+    }
+  ],
+  "proposed_launch": {
+    "host": "rog",
+    "argv": [
+      "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.py",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.json"
+    ],
+    "idempotency_key": "ndu-tiny-four-media-owner-root-20261218-v1",
+    "outer_wall_seconds": 2160,
+    "controller_memory_bytes": 1073741824,
+    "controller_cpu_percent": 100,
+    "nice": 5,
+    "limits_scope": "Proposed normal H launch constraints; ROOT must preserve actual tool receipt. No claim applied now, and no cloud cgroup/RSS quota is inferred."
+  },
+  "executed": false,
+  "scientific_acceptance": false
+}

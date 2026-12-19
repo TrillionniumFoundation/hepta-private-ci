@@ -1,0 +1,483 @@
+{
+  "schema": "ndu-tt-actual-native-actions-v1",
+  "source_baseline_commit": "697be2e012f1c0a0756971d68547e577729209c1",
+  "source_code_commit_scope": "Observed research baseline before final CI publication; explicit file pins bind newly created CI sources and retained original data. Not every pin is asserted to have existed at this baseline.",
+  "actual_TT_repository_commit": "60203a185844d76a0b9f99ce1b9e0b37145f3a0d",
+  "source_closure": {
+    "bytes": 15117,
+    "sha256": "4d6e4e89f8f8d22ed7a97f286279942d29778815864cc45256f42bbb3c18361b",
+    "git_blob": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e"
+  },
+  "frozen_runner": {
+    "bytes": 25367,
+    "sha256": "0e504b2889d4fd2436d00a42427a4db813add76efa2eaee395d50d1242cc0e8d",
+    "git_blob": "bf0d3e65af6165bbc601f2949866a02073b76517"
+  },
+  "input_paths": {
+    "upstream_bundle.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification/upstream_bundle.json",
+    "bounded_odds_r20085_b1000.hia": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20085_b1000.hia",
+    "bounded_odds_r20085_b1000.core.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20085_b1000.core.json",
+    "bounded_odds_r20086_b1000.hia": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20086_b1000.hia",
+    "bounded_odds_r20086_b1000.core.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20086_b1000.core.json",
+    "rational_odds_oracle.py": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/rational_odds_oracle.py",
+    "frozen_native_host.py": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification/verify_rational_native_selector.py",
+    "tt_native_requests.py": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/tt_native_requests.py",
+    "TT_PRODUCER_SOURCE_MANIFEST.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/manifest.json",
+    "TT_ORIGINAL_INPUT_INDEX.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/INPUTS_TT_ACTION_VALUES.json",
+    "consume_tt_native.py": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/consume_tt_native.py",
+    "frozen_phase.py": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification/frozen_phase.py",
+    "PROTOCOL_ZH.md": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/PROTOCOL_ZH.md",
+    "TT_ACTUAL_INPUT_INDEX.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/TT_ACTUAL_INPUT_INDEX.json",
+    "artifact_manifest.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/artifact_manifest.json",
+    "child_receipt.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/child_receipt.json",
+    "parent_receipt.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/receipt.json",
+    "prompt_00.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_00.json",
+    "prompt_01.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_01.json",
+    "prompt_02.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_02.json",
+    "prompt_03.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_03.json",
+    "prompt_04.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_04.json",
+    "prompt_05.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_05.json",
+    "prompt_06.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_06.json",
+    "prompt_07.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_07.json",
+    "prompt_08.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_08.json",
+    "prompt_09.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_09.json",
+    "prompt_10.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_10.json",
+    "prompt_11.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_11.json",
+    "prompt_12.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_12.json",
+    "prompt_13.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_13.json",
+    "prompt_14.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_14.json",
+    "prompt_15.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_15.json",
+    "result.json": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/result.json"
+  },
+  "source_count": 43,
+  "source_bytes": 1925557,
+  "files": [
+    {
+      "path": ".github/workflows/ndu-tt-actual-q-native.yml",
+      "bytes": 5197,
+      "sha256": "c1572bb11f4acf3599870dcc1d7ddf7f7622157de29e2fe6ee86cd8088bf1f3a",
+      "git_blob": "28adfc8c0c9a87bb638b6a94cb78dfba4cc1c6ea"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20085_b1000.core.json",
+      "bytes": 61089,
+      "sha256": "6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f",
+      "git_blob": "e7f4d4500d03a5e6a217069542437dadcb397f43"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20085_b1000.hia",
+      "bytes": 9721,
+      "sha256": "da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40",
+      "git_blob": "646831e46590d1f0227797e5baaa204a7b9b0724"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20086_b1000.core.json",
+      "bytes": 61089,
+      "sha256": "e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a",
+      "git_blob": "2f6d7473d723f0fbac49021face737df4386b767"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/bounded_odds_r20086_b1000.hia",
+      "bytes": 9721,
+      "sha256": "53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1",
+      "git_blob": "8b791f795741f50a4e36a4d1d761c2053df18abe"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification/frozen_phase.py",
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification/upstream_bundle.json",
+      "bytes": 780259,
+      "sha256": "a3480590f3461fda3e5aa48bf49a6026f620ce8b0a17e39b9dbbab7e350f836a",
+      "git_blob": "6eeec3d60281c507b3676241b2682a7367f70e41"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification/verify_rational_native_selector.py",
+      "bytes": 21417,
+      "sha256": "cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7",
+      "git_blob": "3cd3cb5f164f874353d55e78fa98ab8249f01dde"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/rational_odds_oracle.py",
+      "bytes": 6430,
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994",
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/INPUTS_TT_ACTION_VALUES.json",
+      "bytes": 3690,
+      "sha256": "ae3618917692a808ffb96ac2523b354d752837a42fae38c20b0d05eb0b8b7dea",
+      "git_blob": "3ef4bcd259ab43180c7bfb4d5247076fbd4f9112"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/manifest.json",
+      "bytes": 3327,
+      "sha256": "dd074629c1e481196c722cbfc2d90c79475d09f8a87c1cf603db36aa5732c684",
+      "git_blob": "b68b3bc2fe763a9e14c1ec5e01a5bfaf7f9eb66c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/CI_PROTOCOL_ZH.md",
+      "bytes": 7843,
+      "sha256": "c068737692f1f87cbec1b9b202a96a4034c6ade4708d34e24c3241df73413684",
+      "git_blob": "dc6e712af29b202ff8542e956a4c4f8039722f5b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/PROTOCOL_ZH.md",
+      "bytes": 7311,
+      "sha256": "c43f3cf5c3719c36f6c105f01a10cd845f10a50749126d28b0cfa74f2c1d5e97",
+      "git_blob": "19ee43727497448ac1e15e2389ee2fe693d6da64"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/SOURCE_CLOSURE.json",
+      "bytes": 15117,
+      "sha256": "4d6e4e89f8f8d22ed7a97f286279942d29778815864cc45256f42bbb3c18361b",
+      "git_blob": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/TT_ACTUAL_INPUT_INDEX.json",
+      "bytes": 6216,
+      "sha256": "221c6f522e29aa66acf1405bc86e2712b1b0e45f445ea1da2eb968deb63dd78c",
+      "git_blob": "ab63af13eaac67db88c3b530bc5dab12de389ade"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/bounded_runner.py",
+      "bytes": 25367,
+      "sha256": "0e504b2889d4fd2436d00a42427a4db813add76efa2eaee395d50d1242cc0e8d",
+      "git_blob": "bf0d3e65af6165bbc601f2949866a02073b76517"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/consume_tt_native.py",
+      "bytes": 13756,
+      "sha256": "babe4e3225664ab7e5e66ef1289e444367bb7500709246716cafbf52bf6d4d9f",
+      "git_blob": "cc6f2f97039d19c817a29cb48ce66512bec02f3f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/format_source_bundle.json",
+      "bytes": 53854,
+      "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378",
+      "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/independent_request_review.json",
+      "bytes": 4421,
+      "sha256": "e842fc3a9df4bc11ca7470093a2a6297d31879b87e78530f62f0de5681963132",
+      "git_blob": "ba593aa12c34edc6bd8baebd68a3fae5b72d6409"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/independent_resource_review.json",
+      "bytes": 4603,
+      "sha256": "dbc0a03c94cb2fd7c8ec4923421f2434344f0fd0bbb238aa9914df4425003592",
+      "git_blob": "ef70e00308f1d27a92943bdb95e3447e492864e7"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/native_ci.py",
+      "bytes": 17831,
+      "sha256": "d7389ae00d1b40f015f53f34035d573fad4b2c92d21b48f4d69efe208a32466d",
+      "git_blob": "fc588f4f40ec532e27d57aa2ed796dd2ecc2bdda"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/performance_static_assessment.json",
+      "bytes": 4987,
+      "sha256": "585a20ed3cbd09a9ab028ebb5d27595dac3c3017209911cc371a419679ea7332",
+      "git_blob": "397d9900a24492699bb6651c78a7691eebd415ec"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/tt_native_requests.py",
+      "bytes": 11068,
+      "sha256": "d1dcbd8febf2371105debf1efd3db0f64caf359cd7baa27c1178e7fbec8cf6af",
+      "git_blob": "32882015cf66cdcf6ad7a1299f6af5529c0d5533"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/artifact_manifest.json",
+      "bytes": 14189,
+      "sha256": "ea8484b23f1ce647d92ff7ff6fc01596ae07dde7cd989b7ba62cce1187ef7be6",
+      "git_blob": "addc21c563a45a3e8bf905c6dccc708d7b74664c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/child_receipt.json",
+      "bytes": 16033,
+      "sha256": "d9d8d5caccf2b401185bc996f00abcb399251899212b6cbdcf1ee63ce123b6bb",
+      "git_blob": "9ed3f17a2f21c0242ac9a70372889a73b7c30271"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_00.json",
+      "bytes": 44663,
+      "sha256": "32351bbc710f456b34356882f1d66b0b80719dafd76bf47f8875044f7e39087b",
+      "git_blob": "36f59b1433e9c462f3ea08e67dd55347b7bdc960"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_01.json",
+      "bytes": 44658,
+      "sha256": "0aa05203aafcce7911d7a6605734432c6a4ad0aef18a7d67b296159fae4b7350",
+      "git_blob": "9f466fdba41dd206a04584e83d34fc815335d676"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_02.json",
+      "bytes": 47028,
+      "sha256": "1b3d7497a590c9f5042d19dbd6790d061177d39c739a7dd71addc8667e6ad1e5",
+      "git_blob": "301923d67f4af66c8ea52ff045c6e9d727afd6bd"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_03.json",
+      "bytes": 47020,
+      "sha256": "9c954bf30f8c1dd092c75a1d61e906c4f8c540881f10922536e8aafa2c129976",
+      "git_blob": "cd0c26e1c5b4a8cc48ca09fc1e2f88156200a24d"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_04.json",
+      "bytes": 44645,
+      "sha256": "e024c61b1a800e934125b909c11b6c43cf35e3a46fe0f518b67f4176037b49e0",
+      "git_blob": "76440c19bbffe45a42ee520a853ee3da7bc6f278"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_05.json",
+      "bytes": 44641,
+      "sha256": "93226fb89e61d2ff8a857cff6b1f69b050a413f1bed810ec15779081c47ed059",
+      "git_blob": "9e495c3351818cbf34b80e19de85ebbfea6b438f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_06.json",
+      "bytes": 47022,
+      "sha256": "b428f2c7165960acc8de231a735c90b35d464666db87b789c1f3a2ac619a1145",
+      "git_blob": "aca3574ef7c59079793f4566aa9bc02a0e4d992c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_07.json",
+      "bytes": 47037,
+      "sha256": "0f12030da781b6f440880aae2fcbf06cacb69e4c49d026eaa9f106251c7ae843",
+      "git_blob": "bea2885f4f34cdf912854867ee75c566cb967e3f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_08.json",
+      "bytes": 47039,
+      "sha256": "3f234c5aace715971d122cdb236d0871ae75aaf758dcdd08871901461dbf4b0b",
+      "git_blob": "6b00bdf3d580e8d0fdc7e60cade90c99d4cfb0cd"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_09.json",
+      "bytes": 47039,
+      "sha256": "220d794b75949d9fde5f9f73b56e77821d23fa7ab0beade10efcf8af3aa8f55a",
+      "git_blob": "52115ac455b564a2f2bf045ca4a8fe54e579995c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_10.json",
+      "bytes": 44437,
+      "sha256": "c986a9d29281b422342e3056c7b7f9f720eb4a318ae565a16004f16dad1c15f3",
+      "git_blob": "529571742758431bc8d394fcdae33e18096655d1"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_11.json",
+      "bytes": 44440,
+      "sha256": "b3ba3606b49da63d1acacab930ff10c8a2f6abbcf5c1d89b65964afbb055a9ba",
+      "git_blob": "57ea833ccf20f651824daf7828b49b2e15679dfe"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_12.json",
+      "bytes": 47031,
+      "sha256": "5a7ed75fe3ade78cf57aa206f4604abf73b26aa05e4d6d4ecc8e1b308a25a594",
+      "git_blob": "ae0940985933a9a266c7e0985afa058df650535d"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_13.json",
+      "bytes": 47037,
+      "sha256": "c0f5fe001f4f0f625d65879e6684df118a970131445d2a5cdaf4fad9aa5be7f3",
+      "git_blob": "5c0c18b5074e3092132bf7b8f8c82cbc20bc62fd"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_14.json",
+      "bytes": 44436,
+      "sha256": "af6a195ba0091a363ac22c6ab188115bae1ba3150f5a9610e606b04d03bc11fa",
+      "git_blob": "eb0d45bdb97a011c0c814982044c24aca1ded098"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/prompt_15.json",
+      "bytes": 44437,
+      "sha256": "49e6677194bae46a211b0e318bf08686857d549ef8b36bc17e6951d60782a295",
+      "git_blob": "cee6db98c4c9259d74fc85fd59d35dd74bac619f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/calculation/result.json",
+      "bytes": 9489,
+      "sha256": "f6a1e366e09a00e85baaa0d50f3dc8aaeaf6279d8c75078c483d8fd035e25104",
+      "git_blob": "bc064cdd5da7022a777c3baefe242cb3f1deb8c2"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/results/mac_20261217_v1/run_01/receipt.json",
+      "bytes": 13308,
+      "sha256": "7885bb7cbdbbfa9a3085fe5b837fc86dfa7284f09fb21395f475ee8c91b9442a",
+      "git_blob": "478e03b1216cd5350fff269bc46c8bc810d8ff28"
+    }
+  ],
+  "format_source_bundle": {
+    "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/format_source_bundle.json",
+    "bytes": 53854,
+    "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378",
+    "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b",
+    "expanded_files": 5,
+    "expanded_raw_bytes": 50582
+  },
+  "upstream": {
+    "repository": "TrillionniumFoundation/Hepta",
+    "commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "tree": "4d61e95c141b8bfe27dc668a64954e0be8e26a41",
+    "files": 56,
+    "raw_source_bytes": 736960,
+    "bundle": {
+      "bytes": 780259,
+      "sha256": "a3480590f3461fda3e5aa48bf49a6026f620ce8b0a17e39b9dbbab7e350f836a",
+      "git_blob": "6eeec3d60281c507b3676241b2682a7367f70e41"
+    }
+  },
+  "python": "3.12.16",
+  "os": "ubuntu-24.04",
+  "format_base": "c48dc9df0021443679094df8d0fbedfa1fdf134e",
+  "just": "1.51.0",
+  "attempt": 1,
+  "frozen_consumer": {
+    "original_states": 1152,
+    "actual_input_files": 20,
+    "actual_input_bytes": 785629,
+    "native_calls": 2304,
+    "vm_calls": 2304,
+    "variant_numerators_in_order": [
+      "20086",
+      "20085"
+    ],
+    "roles_in_order": [
+      "optimistic_Rhi",
+      "feasible_Rlo"
+    ],
+    "odds_denominator": "1000",
+    "operations_per_variant": 173,
+    "vm_limits": {
+      "steps": 175,
+      "heap_bytes": 0,
+      "call_depth": 1
+    },
+    "wire_encoding": "canonical_decimal_strings",
+    "packed_layout": "N22_D17_mask5",
+    "old_830_cases_replayed": false,
+    "old_cohort_call_count": 0,
+    "Q_LP_CDF_actor_RNG_calls": 0,
+    "accepted": false
+  },
+  "inner_resource": {
+    "wall_seconds": 60,
+    "cpu_seconds": [
+      20,
+      21
+    ],
+    "aggregate_observed_cpu_seconds": 20,
+    "address_space_bytes": 268435456,
+    "affinity_cores": 1,
+    "nice": 15,
+    "core_bytes": 0,
+    "file_size_bytes": 8388608,
+    "success_artifact_bytes": 8388608,
+    "case_jsonl_bytes": 2097152,
+    "cleanup_seconds": 2,
+    "automatic_retries": 0
+  },
+  "outer_resource": {
+    "preflight_seconds": 60,
+    "format_seconds": 90,
+    "native_launch_seconds": 90,
+    "inventory_seconds": 60,
+    "success_artifact_bytes": 8388608,
+    "final_manifest_reservation_bytes": 524288,
+    "artifact_envelope_is_not_filesystem_quota": true,
+    "flat_input_copies": 1,
+    "duplicate_outer_input_payload_avoided_bytes": 1786337,
+    "original_inner_snapshot_unchanged": true,
+    "log_forwarding": {
+      "combined_selected_raw_cap": 2097152,
+      "raw_chunk_bytes": 24576,
+      "paths": [
+        "format_receipt.json",
+        "run_01/runner_receipt.json",
+        "run_01/results/verification.json",
+        "run_01/child.stderr.txt",
+        "run_01/results/actual_request_results.jsonl"
+      ],
+      "missing_or_oversize": "Explicit status; original file remains for full artifact upload.",
+      "partial_inventory_recovery": "Available raw files may be relayed with inventory_bound=false; complete_inventory remains false.",
+      "deadline_seconds": 60,
+      "after_each_stdout_checked": true,
+      "after_final_stdout_checked": true,
+      "after_final_publication_checked": true
+    }
+  },
+  "artifact_layout": {
+    "source_records": "The 34 input-mapped repository paths are stored once as inputs/<logical-name>; all other manifest files use source/<repository-path>. RUN uses source/<RUN-path>. The format_source_bundle carries all five original formatter/AGENTS/toolchain payloads without extraction or modification.",
+    "full_input_map_is_frozen_SOURCE_CLOSURE": true,
+    "runner_independent_snapshot_kept": true,
+    "symlinks_or_hardlinks_created": false
+  },
+  "performance_risk": {
+    "path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/performance_static_assessment.json",
+    "bytes": 4987,
+    "sha256": "585a20ed3cbd09a9ab028ebb5d27595dac3c3017209911cc371a419679ea7332",
+    "git_blob": "397d9900a24492699bb6651c78a7691eebd415ec",
+    "status": "FIXED_BUDGET_COMPLETION_NOT_CERTIFIED",
+    "actual_success_required": true,
+    "resource_failure_is_retained_not_retried": true
+  },
+  "command": [
+    "python",
+    "-I",
+    "-B",
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/native_ci.py",
+    "--phase",
+    "native",
+    "--out",
+    "$RUNNER_TEMP/ndu-tt-actual-q-native"
+  ],
+  "workflow": {
+    "path": ".github/workflows/ndu-tt-actual-q-native.yml",
+    "trigger_path": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/policy_only_training/bounded_class_partition/joint_subtree_tightening/tt_action_values/native_consumer/RUN_TT_ACTUAL_NATIVE_20261217.json",
+    "source_sha_checkout": true,
+    "native_step_empty_ld_library_path": true,
+    "native_step_empty_ld_preload": true,
+    "original_guards_unchanged": true,
+    "fetch_depth": 128,
+    "no_schedule": true,
+    "manual_dispatch": false,
+    "automatic_retries": 0,
+    "results_commits_do_not_touch_trigger": true,
+    "other_workflows_modified": false,
+    "bounded_log_relay_prefix": "HIA_NATIVE_EVIDENCE_",
+    "recovery_binding": "Actual run/head and this RUN/source closure identify relayed originals; the textual prefix is not an identity."
+  },
+  "publication_order": [
+    "Publish source/review/format bundle/helper/workflow first without RUN",
+    "Root confirms all43 paths and the current reachable format base within128 ancestors",
+    "Publish this one RUN separately",
+    "Retain actual originals and results without changing this trigger"
+  ],
+  "format_base_observation": {
+    "base": "c48dc9df0021443679094df8d0fbedfa1fdf134e",
+    "head": "697be2e012f1c0a0756971d68547e577729209c1",
+    "status": "ahead",
+    "ahead_by": 42,
+    "behind_by": 0,
+    "total_commits": 42,
+    "merge_base_sha": "c48dc9df0021443679094df8d0fbedfa1fdf134e"
+  },
+  "claims": {
+    "prospective_only": true,
+    "raw_source_identity_checked_in_Node": true,
+    "candidate_AST_or_import": false,
+    "YAML_parsed": false,
+    "HIA_parsed_or_compiled": false,
+    "native_or_VM_called": false,
+    "old_science_rerun": false,
+    "H_called": false,
+    "ref_changed": false,
+    "just_fmt_run_in_this_preparation": false,
+    "shared85_or_global_NDU_optimality": false,
+    "downloaded_new_ZIP_verified": false
+  }
+}

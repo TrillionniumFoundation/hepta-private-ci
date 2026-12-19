@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.actor-supervisor-independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "observed_at_utc": "2026-12-17T08:50:09Z",
+  "supervisor_git_blob": "0d9074122cece1630948f89f14bcd77744d1df6e",
+  "workflow_git_blob": "dc2f215d0959d64b61b6b7b2842d30f817ffacd2",
+  "trigger_manifest_git_blob": "57fb81ea5e214aedb13cb95b49e6ade92714d2a5",
+  "source_files_declared": 21,
+  "scope": "Complete static read of supervisor, final workflow and manifest. No import, actor child, package installation, workflow launch or scientific execution by reviewer.",
+  "checks": [
+    "Child affinity, 4 GiB address-space limit, 90/100 CPU seconds and zero core limit are applied before same-PID exec of the pinned actor verifier.",
+    "Gate uses a 120-second monotonic execution deadline; installation uses one shared 240-second deadline across four commands, with pip retries zero.",
+    "Original process group is checked after leader completion and SIGKILLed if still present. Unexpected descendants fail the command; at most five cleanup seconds are for reap/absence observation, not more scientific execution.",
+    "Existing per-command and per-phase receipt paths reject automatic replay. Failure preserves traceback, stdout/stderr identities, observed limits and resource usage.",
+    "Source pins are checked before and after each phase. Result checks bind the fixed eight stages, 147 parameters, 12 full VJP comparisons, 72 central-difference pairs and 46 rejections without changing their declared tolerances.",
+    "Workflow checks out exact github.sha with pinned actions and 128 history depth, has a single trigger path and cancel-in-progress false, and performs the actual repository just fmt entry point.",
+    "All 21 source files are copied and checked against trigger bytes/SHA/git blob identities; hidden workflow is explicitly included.",
+    "Always inventory writes source completeness/mismatch findings before failing; always upload preserves available failure evidence. Inventory explicitly does not claim downloaded ZIP verification.",
+    "No result is presented as IID expectation validation, learned multimodal quality, training, higher-order support or a new GPU scientific trial."
+  ],
+  "limits": [
+    "No child execution or operating-system cleanup experiment was performed during this review.",
+    "Actual package availability, runtime completion, formatting outcome and artifact ZIP completeness remain the responsibility of the single frozen workflow and later downloaded-byte verification.",
+    "The repository formatter's ownership rules determine which files it formats; this review does not claim Ruff formats experiments."
+  ],
+  "blocking_findings": [],
+  "result": "static_review_no_blocking_finding"
+}

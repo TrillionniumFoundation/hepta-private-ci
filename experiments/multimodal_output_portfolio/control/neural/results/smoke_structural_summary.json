@@ -1,0 +1,27 @@
+{
+  "complete": true,
+  "source_sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "elapsed_seconds": 10.632423328000016,
+  "runs": [
+    {
+      "mode": "hepta",
+      "seed": 11,
+      "parameters": 11512,
+      "cuda_event_types": 49,
+      "blas_device_events": 20,
+      "device_us": 4131.914000000006
+    },
+    {
+      "mode": "ordinary",
+      "seed": 11,
+      "parameters": 11512,
+      "cuda_event_types": 41,
+      "blas_device_events": 20,
+      "device_us": 3577.139000000015
+    }
+  ],
+  "inspection_note": "Single-request Linear calls use GEMV CUDA kernels; an initial postprocessing GEMM-name-only assertion was too narrow. No experiment source or protocol was changed."
+}

@@ -1,0 +1,849 @@
+{
+  "schema": "hepta.epic16.original-full-get.actual-failure-reception.v1",
+  "job": {
+    "host": "desktop",
+    "id": "1a28a4bf1b0-774e-603d",
+    "request_digest": "797b2157ed491750ae9e8864f39d7d4a7ce513f3e00b0ff1ac53bb90975ae79c",
+    "request_digest_origin": "ROOT launch report; this reception independently reads the original status and logs by job id"
+  },
+  "state": "FAILED_ORIGINAL_PRESERVED",
+  "authoritative_status": {
+    "git_blob": "8fb52a228a7ecc1f31ae4d61d938c66c67526c09",
+    "at_unix_ms": 1797617406221,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 1,
+    "job_id": "1a28a4bf1b0-774e-603d",
+    "launch_nonce": "3b65a6fc46c9fe09c6425c8f6048783f",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 24232,
+        "stored": 24232
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "failed",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "full_logs": {
+    "stdout": {
+      "bytes": 24232,
+      "sha256": "822167321e780ce251381930de76dffa617543d2381b39f5d8b870856adca217",
+      "git_blob": "d29af904bd008db3aaa2511e8a8eac1398720504",
+      "two_pages_cursor_hex_utf8_eof_verified": true
+    },
+    "stderr": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "eof": true
+    }
+  },
+  "source": {
+    "bytes": 19699,
+    "git_blob": "e49ad76fce4e7f76b07b56b96b1f1a4be0fc9422",
+    "sha256": "d6f723b9a77ee5dde761025fee150089031f471fb57d61b46a50c7c26a80f854"
+  },
+  "source_after": {
+    "bytes": 19699,
+    "sha256": "d6f723b9a77ee5dde761025fee150089031f471fb57d61b46a50c7c26a80f854"
+  },
+  "inputs": {
+    "head_reception": {
+      "bytes": 5438,
+      "git_blob": "7a45cf21fa5919420ea6b1d04a70689d65e67d90",
+      "sha256": "09530ffd1852b3125dc737a814683a91c7b3cdc06735a584a02d12803ed24427"
+    },
+    "head_stdout": {
+      "bytes": 14206,
+      "git_blob": "f3424422d680a1f3ebd8c054366038ae1aeabc90",
+      "sha256": "a5380590eee0b2b6cca1d8cb990f883288f36ea98b9554434951b20025cb602c"
+    },
+    "manifest": {
+      "bytes": 37741,
+      "git_blob": "da04c042773e088f0e6a4d17b158d497e5c135c6",
+      "sha256": "0314e1f1ddef85a20be36131f64d56b3260a69198ade64211c5bbb7a0161f4ed"
+    }
+  },
+  "receipt_original_equals_stdout": true,
+  "receipt_file_version": "2050:56799707:24232:1797617406144325616:1797617406144325616",
+  "actual_result": {
+    "exit_code": 1,
+    "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+    "elapsed_seconds": 840.3630788312294,
+    "cpu_seconds": 17.409368,
+    "reported_process_peak_rss_bytes": 31391744,
+    "source": "actual complete original receipt, independently matched per-object records; media bodies not received by this author",
+    "observed_rows": 16,
+    "attempted": 9,
+    "complete_remote_reported": 3,
+    "incomplete_attempted": 6,
+    "not_attempted": 7,
+    "complete_bytes": 217210073,
+    "written_prefix_bytes": 553064179,
+    "exact_small_metadata_files": 22,
+    "exact_small_metadata_bytes": 131856,
+    "all_delivery_files": 81,
+    "all_delivery_bytes": 402367,
+    "read_only_h_calls": 24,
+    "read_only_h_errors": 9
+  },
+  "rows": [
+    {
+      "index": 0,
+      "id": "P03_26",
+      "attempted": true,
+      "complete": true,
+      "disk_verified": true,
+      "status": 200,
+      "expected": 42750590,
+      "written": 42750590,
+      "bytes": 42750590,
+      "error": null,
+      "elapsed": 54.56210703775287,
+      "file": "media/P03_26.MP4",
+      "sha256": "0158a5c22a0af6e6034d530fa5591696c23a0539ebb8d77dd325e42d02fac45a",
+      "md5": "f75be33b42cea0bfa7797e8269858acd"
+    },
+    {
+      "index": 1,
+      "id": "P26_30",
+      "attempted": true,
+      "complete": true,
+      "disk_verified": true,
+      "status": 200,
+      "expected": 58297794,
+      "written": 58297794,
+      "bytes": 58297794,
+      "error": null,
+      "elapsed": 76.94784326804802,
+      "file": "media/P26_30.MP4",
+      "sha256": "ce68fda55b9278ed3bc8fd1c1f990a52c4e2c2ac8f80a1dff72387f47d781463",
+      "md5": "d82b31a32ef9c9d70007db924cd5e4ba"
+    },
+    {
+      "index": 2,
+      "id": "P28_23",
+      "attempted": true,
+      "complete": false,
+      "disk_verified": false,
+      "status": 200,
+      "expected": 95260341,
+      "written": 4587269,
+      "bytes": 4587269,
+      "error": "TimeoutError: The read operation timed out",
+      "elapsed": 56.20155264623463,
+      "file": "media/P28_23.MP4.partial"
+    },
+    {
+      "index": 3,
+      "id": "P32_07",
+      "attempted": true,
+      "complete": false,
+      "disk_verified": false,
+      "status": 200,
+      "expected": 109790478,
+      "written": 3555076,
+      "bytes": 3555076,
+      "error": "TimeoutError: The read operation timed out",
+      "elapsed": 55.29688237886876,
+      "file": "media/P32_07.MP4.partial"
+    },
+    {
+      "index": 4,
+      "id": "P02_13",
+      "attempted": true,
+      "complete": false,
+      "disk_verified": false,
+      "status": 200,
+      "expected": 111407806,
+      "written": 92159748,
+      "bytes": 92159748,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 785.6787692722864,
+      "file": "media/P02_13.MP4.partial"
+    },
+    {
+      "index": 5,
+      "id": "P11_21",
+      "attempted": true,
+      "complete": true,
+      "disk_verified": true,
+      "status": 200,
+      "expected": 116161689,
+      "written": 116161689,
+      "bytes": 116161689,
+      "error": null,
+      "elapsed": 754.6290961001068,
+      "file": "media/P11_21.MP4",
+      "sha256": "215f70b94f111f89c0ce6e96a5e9e11d872e7a8b6344efb00252b3b386cbbe6c",
+      "md5": "0491e02bab6d233c111971b617d8ce1d"
+    },
+    {
+      "index": 6,
+      "id": "P04_26",
+      "attempted": true,
+      "complete": false,
+      "disk_verified": false,
+      "status": 200,
+      "expected": 139539166,
+      "written": 125533956,
+      "bytes": 125533956,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 783.9162350338884,
+      "file": "media/P04_26.MP4.partial"
+    },
+    {
+      "index": 7,
+      "id": "P07_18",
+      "attempted": true,
+      "complete": false,
+      "disk_verified": false,
+      "status": 200,
+      "expected": 153575988,
+      "written": 107708164,
+      "bytes": 107708164,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 763.2869647690095,
+      "file": "media/P07_18.MP4.partial"
+    },
+    {
+      "index": 8,
+      "id": "P06_02",
+      "attempted": true,
+      "complete": false,
+      "disk_verified": false,
+      "status": 200,
+      "expected": 52556185,
+      "written": 2309893,
+      "bytes": 2309893,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 30.267217095009983,
+      "file": "media/P06_02.MP4.partial"
+    },
+    {
+      "index": 9,
+      "id": "P09_01",
+      "attempted": false,
+      "complete": false,
+      "disk_verified": false,
+      "status": null,
+      "expected": 54214497,
+      "written": 0,
+      "bytes": null,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 0.00007507996633648872,
+      "file": null
+    },
+    {
+      "index": 10,
+      "id": "P14_03",
+      "attempted": false,
+      "complete": false,
+      "disk_verified": false,
+      "status": null,
+      "expected": 75977051,
+      "written": 0,
+      "bytes": null,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 0.00004656892269849777,
+      "file": null
+    },
+    {
+      "index": 11,
+      "id": "P08_25",
+      "attempted": false,
+      "complete": false,
+      "disk_verified": false,
+      "status": null,
+      "expected": 81667850,
+      "written": 0,
+      "bytes": null,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 0.00002809334546327591,
+      "file": null
+    },
+    {
+      "index": 12,
+      "id": "P15_11",
+      "attempted": false,
+      "complete": false,
+      "disk_verified": false,
+      "status": null,
+      "expected": 104172401,
+      "written": 0,
+      "bytes": null,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 0.00003718724474310875,
+      "file": null
+    },
+    {
+      "index": 13,
+      "id": "P16_02",
+      "attempted": false,
+      "complete": false,
+      "disk_verified": false,
+      "status": null,
+      "expected": 210533900,
+      "written": 0,
+      "bytes": null,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 0.00002464698627591133,
+      "file": null
+    },
+    {
+      "index": 14,
+      "id": "P12_05",
+      "attempted": false,
+      "complete": false,
+      "disk_verified": false,
+      "status": null,
+      "expected": 341606802,
+      "written": 0,
+      "bytes": null,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 0.000024654902517795563,
+      "file": null
+    },
+    {
+      "index": 15,
+      "id": "P22_105",
+      "attempted": false,
+      "complete": false,
+      "disk_verified": false,
+      "status": null,
+      "expected": 208872238,
+      "written": 0,
+      "bytes": null,
+      "error": "RuntimeError: SHARED_840_SECOND_DEADLINE",
+      "elapsed": 0.0000866549089550972,
+      "file": null
+    }
+  ],
+  "scope": {
+    "all_22_small_stage_originals_fully_received_and_hashed": true,
+    "all_16_independent_record_originals_equal_corresponding_final_receipt_rows": true,
+    "stage_file_bytes_equal_pre_receipt_metadata_total_plus_receipt": true,
+    "git_original_readback_files": 81,
+    "git_unique_original_readbacks": 67,
+    "physical_media_bodies_received_by_this_author": false,
+    "three_complete_remote_media_full_readback": "Claimed by the actual frozen worker and per-file records; this receiver has not independently read their media bodies.",
+    "partial_stream_hashes": "Observed successfully written prefixes in the actual worker, not publisher-certified complete files. Any future reuse requires a new full disk SHA/MD5/stat verification.",
+    "missing_or_failed_H_reads_preserved": true,
+    "error_wrappers": "Exact tool content is stored separately. *.error_wrapper.serialized.json is explicitly a JSON serialization of the complete returned error object, not its original wire bytes.",
+    "separate_files_snapshot": "H read_multiple_files reports atomic_snapshot=false. All 22 received identities are checked individually.",
+    "local_materialization": "The executor became offline before this final package could be materialized locally; complete originals are preserved as Git blobs and session stores.",
+    "no_new_GET_or_process_launch_by_this_author": true
+  },
+  "files": [
+    {
+      "path": "get_01/receipt.json",
+      "git_blob": "d29af904bd008db3aaa2511e8a8eac1398720504",
+      "bytes": 24232,
+      "sha256": "822167321e780ce251381930de76dffa617543d2381b39f5d8b870856adca217"
+    },
+    {
+      "path": "get_01/source.original.py",
+      "git_blob": "e49ad76fce4e7f76b07b56b96b1f1a4be0fc9422",
+      "bytes": 19699,
+      "sha256": "d6f723b9a77ee5dde761025fee150089031f471fb57d61b46a50c7c26a80f854"
+    },
+    {
+      "path": "get_01/launch_plan.json",
+      "git_blob": "32a82becc88065a0bcd807162e13f19026fe9e8e",
+      "bytes": 8359,
+      "sha256": "a3dcb1ba9fa8f9db5b8aba52bbee4c244e9548c89a60a86ffdb63e5a24bc1d93"
+    },
+    {
+      "path": "get_01/inputs/manifest.original.json",
+      "git_blob": "da04c042773e088f0e6a4d17b158d497e5c135c6",
+      "bytes": 37741,
+      "sha256": "0314e1f1ddef85a20be36131f64d56b3260a69198ade64211c5bbb7a0161f4ed"
+    },
+    {
+      "path": "get_01/inputs/head_stdout.original.json",
+      "git_blob": "f3424422d680a1f3ebd8c054366038ae1aeabc90",
+      "bytes": 14206,
+      "sha256": "a5380590eee0b2b6cca1d8cb990f883288f36ea98b9554434951b20025cb602c"
+    },
+    {
+      "path": "get_01/inputs/head_reception.original.json",
+      "git_blob": "7a45cf21fa5919420ea6b1d04a70689d65e67d90",
+      "bytes": 5438,
+      "sha256": "09530ffd1852b3125dc737a814683a91c7b3cdc06735a584a02d12803ed24427"
+    },
+    {
+      "path": "get_01/records/00.json",
+      "git_blob": "7baf38e0aa5709efb09ef572c4cc7e64490eb6d6",
+      "bytes": 1742,
+      "sha256": "3dcdde54dd0300979afd9d05199316233e22472168734c2f86a83b4a13fb2876"
+    },
+    {
+      "path": "get_01/records/01.json",
+      "git_blob": "aa4ee5705032ffb0b22ff4309d172f95ab93438d",
+      "bytes": 1742,
+      "sha256": "0f8b728b495d43c3e687a2715ce83c27defa7eb755461fbcbee0f0fbdde6f329"
+    },
+    {
+      "path": "get_01/records/02.json",
+      "git_blob": "e582d0d860ab377b64dcfd6714c6ec194a52e2ed",
+      "bytes": 1644,
+      "sha256": "bd4f727f455d09513bc871c59f85a997af1dae5a9a2cc787d05d2c383bf9ae13"
+    },
+    {
+      "path": "get_01/records/03.json",
+      "git_blob": "ddd23711f760e9f9a53bbee920d4402783edefab",
+      "bytes": 1647,
+      "sha256": "d34026b9fd203cc7306d48b1200786350314d938a5ecbdcec0fd18846b746168"
+    },
+    {
+      "path": "get_01/records/05.json",
+      "git_blob": "096a0946ee39db7e4286acef7eab73e490eb7b04",
+      "bytes": 1747,
+      "sha256": "36c381e46b7933f5126a7e62d9362b8d06dda4e675f3af9f1f2d2729c54d0de1"
+    },
+    {
+      "path": "get_01/records/06.json",
+      "git_blob": "e927a2d43594c5cf54957678e186dd573a64131f",
+      "bytes": 1650,
+      "sha256": "3bb0d287cf5cf13c8c2cf9292865a5c2680012f3caabd71ad33cac40799fccc5"
+    },
+    {
+      "path": "get_01/records/07.json",
+      "git_blob": "77a76039de35ca7e0b240949738445e27414c1a6",
+      "bytes": 1650,
+      "sha256": "69862a8a9c08fc525158714f2875b2dfc34282c02f8b9c0617d9a6c3e5226cf7"
+    },
+    {
+      "path": "get_01/records/10.json",
+      "git_blob": "ba518c4cdd4c61a06ca8fa4e53a017b579a35fb4",
+      "bytes": 1009,
+      "sha256": "48ea445f2b61120ab0dcd698db26c6b8772803402cf7505141475d159f8f19c5"
+    },
+    {
+      "path": "get_01/records/04.json",
+      "git_blob": "fac33e52d5e66eb88b2549047295a0d1e936d978",
+      "bytes": 1648,
+      "sha256": "15c9556b4aacc96204c730586f247b6cbb331d3a547a0a4c9afb70a6cc80efe4"
+    },
+    {
+      "path": "get_01/records/08.json",
+      "git_blob": "25b18cf9490f1aad8e84a0ee2c0cd384d6453696",
+      "bytes": 1645,
+      "sha256": "9ec0c27ff0cf561270ddb8384b405663bcc8369581ab8274349ca6c92ed742e2"
+    },
+    {
+      "path": "get_01/records/09.json",
+      "git_blob": "4b78552dca80c905a1633a55747c6e0d7c80328c",
+      "bytes": 1007,
+      "sha256": "7df8be3ad1089d920e76131b70cc7eaf5d8353d9a7f5ab7eec96322c76c6d495"
+    },
+    {
+      "path": "get_01/records/11.json",
+      "git_blob": "6bf7b80933742515970649dceb22e1cec87b9587",
+      "bytes": 1009,
+      "sha256": "45d930a8959a65e43eab3c8559ad01d92ded48a14477f44ab61e14bd9eba1b41"
+    },
+    {
+      "path": "get_01/records/12.json",
+      "git_blob": "ab8dc4f3957a3713ac0cc0ac78c2590ee908e32f",
+      "bytes": 1011,
+      "sha256": "c9ea2228769ec45f604f4f6ad248c1b649057e26e1446a9f3a0a3846d189a16f"
+    },
+    {
+      "path": "get_01/records/13.json",
+      "git_blob": "7a00f95d07b3d7214c9b69b765e515c4fd6b746d",
+      "bytes": 1011,
+      "sha256": "4752e4a23f31c3489e662a10367309a9da4e311c6cc4500746375c777debd09a"
+    },
+    {
+      "path": "get_01/records/14.json",
+      "git_blob": "f3a4e892e0e1f54920ba64aa5b12373fcd49b969",
+      "bytes": 1013,
+      "sha256": "57d7cefedde746f6402e58d5565d11c63d1c614de38b285af5abd35f41cd681f"
+    },
+    {
+      "path": "get_01/records/15.json",
+      "git_blob": "eff92e66011abfb5d4a649a1e4f86c60c8a1dce8",
+      "bytes": 1006,
+      "sha256": "337e51e94f93d9d1b0359958dc45483fbce62355ea5364bb180916be452933cc"
+    },
+    {
+      "path": "stdout.original.json",
+      "git_blob": "d29af904bd008db3aaa2511e8a8eac1398720504",
+      "bytes": 24232,
+      "sha256": "822167321e780ce251381930de76dffa617543d2381b39f5d8b870856adca217"
+    },
+    {
+      "path": "stderr.original.txt",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_status_001.original.txt",
+      "git_blob": "4e82569ce66203a3929e21953af65f56befb9994",
+      "bytes": 56,
+      "sha256": "530b92eb33c2169bee59c37b3ee3fe3037e81ac2781fab94049342c95c63542e"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_status_001.request.json",
+      "git_blob": "8ee88d7f383aac05b598555dd60e7de94e17a551",
+      "bytes": 61,
+      "sha256": "9cb2e2468cd70b3a8a33de1f49e7e98eadbabc6d025ac5b2d322c61a968a2e84"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_status_001.error_wrapper.serialized.json",
+      "git_blob": "e18a680ed404998eea570a5636b808fcd441df44",
+      "bytes": 216,
+      "sha256": "1a120154529fbdf1f49d9109c4caf6a4e3008811aafb5145a76cbc826c379841"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_read_000.original.txt",
+      "git_blob": "56c37e1596399b2ea67ad27c1fead0a925547d40",
+      "bytes": 122,
+      "sha256": "21f79825ed4e80a65e509fe9dda31ee6d62718b20b0c035fb6d48389c5dac83c"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_read_000.request.json",
+      "git_blob": "bafbd70c2cc217165e04ec1364192fe28ed83f45",
+      "bytes": 123,
+      "sha256": "a65cea1aa201434a5e974e55e4b9567c55a6fe6f8f7be319c38f324fd6b506db"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_read_000.error_wrapper.serialized.json",
+      "git_blob": "4d4ad28a9f1e2c0ebcbc9474349fdfb72d8786d1",
+      "bytes": 218,
+      "sha256": "8a12f082809adbd62d567ab20e2c58ced3d75fda16bd66a697111bf132672cba"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_binary_000.original.txt",
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_binary_000.request.json",
+      "git_blob": "6d261abbfa197fbd0bc8f26450705fc60384f359",
+      "bytes": 158,
+      "sha256": "9a280500951d0dba9a1d93c8d010ed6070efef0294bae8b4ffcf380ac2b8af15"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_binary_000.error_wrapper.serialized.json",
+      "git_blob": "ee720552601b4fd39acb31c5a6b5128f3dce17cd",
+      "bytes": 265,
+      "sha256": "fc9983a0a6f18cff1cb03c0583d9c286ad88336cd0d2c9bbeb2d39cb17d2439b"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_status_002.original.txt",
+      "git_blob": "8fb52a228a7ecc1f31ae4d61d938c66c67526c09",
+      "bytes": 730,
+      "sha256": "5b8f158caf150c93828320fdeb4ec2818fb0d5eeb78e7306594a73714a1ab914"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_status_002.request.json",
+      "git_blob": "8ee88d7f383aac05b598555dd60e7de94e17a551",
+      "bytes": 61,
+      "sha256": "9cb2e2468cd70b3a8a33de1f49e7e98eadbabc6d025ac5b2d322c61a968a2e84"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_text_001.original.txt",
+      "git_blob": "6cfc83c0e805977f7d49aa6b4474be007d1c604f",
+      "bytes": 122,
+      "sha256": "d40b6b8de3dc37f237e4c6f610e1828c25f63bff670dd8e7bb8f607f93bce616"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_text_001.request.json",
+      "git_blob": "7498d4ca9a0b4912a877b8b8824359a2b8c7da74",
+      "bytes": 195,
+      "sha256": "c6958e02ef912cc8ee6a0b8cbe77aa4e67835e6b37f428fba68d4cfbf983e4ec"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_text_001.error_wrapper.serialized.json",
+      "git_blob": "4e8238cfa6a7d71340d64640aebb25504c7be8a3",
+      "bytes": 282,
+      "sha256": "13126eadab73969915d2a352b198cd129b7a49e7465723c4ec27622bb5036b43"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_read_001.original.txt",
+      "git_blob": "51709d093b22264b361c6e58c26337f81abaa164",
+      "bytes": 50989,
+      "sha256": "d0d8ccd6ebcb0afb03fede5f370f326f628f603c10e7fb54be8f134faeef31d9"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_read_001.request.json",
+      "git_blob": "bafbd70c2cc217165e04ec1364192fe28ed83f45",
+      "bytes": 123,
+      "sha256": "a65cea1aa201434a5e974e55e4b9567c55a6fe6f8f7be319c38f324fd6b506db"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_read_002.original.txt",
+      "git_blob": "5c77f389d7f580b72f32fd045120fb86015cabfb",
+      "bytes": 24591,
+      "sha256": "c20282f6ab94881ac9d881d85a6bf4a1de6df610158af67a62d179d14ea7afcd"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_read_002.request.json",
+      "git_blob": "6334f81c8b8aa6690d37aa323eb9780b0b169629",
+      "bytes": 127,
+      "sha256": "1b5692e7e5e8fddc8d9a4f61be218ca45d72c2f7603999aef3dd1313b9f2c172"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_binary_001.original.txt",
+      "git_blob": "66bc5db7209f5f1024500a21a6aae7972a3e7840",
+      "bytes": 32636,
+      "sha256": "f8974c3bfb68b89e2573bb57439ffbd8f424dd93b6d84e3bd5a631c48c7089b7"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_receipt_binary_001.request.json",
+      "git_blob": "6d261abbfa197fbd0bc8f26450705fc60384f359",
+      "bytes": 158,
+      "sha256": "9a280500951d0dba9a1d93c8d010ed6070efef0294bae8b4ffcf380ac2b8af15"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_directory_001.original.txt",
+      "git_blob": "298ff7718bf6f74f7e4188197a226ad874c7df4e",
+      "bytes": 818,
+      "sha256": "49a7bd61446b1c57fc0d05c2daf95597f1db18cbabdbaf2c66f4ae05f4bcc052"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_directory_001.request.json",
+      "git_blob": "c849654e65b2eb8f29614a99e2e30d28423c967f",
+      "bytes": 122,
+      "sha256": "b19f7b90215778ce418ff4c075b36a50deba9c79cd37f16ccbca393af490d5ec"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_records_001.original.txt",
+      "git_blob": "6cfc83c0e805977f7d49aa6b4474be007d1c604f",
+      "bytes": 122,
+      "sha256": "d40b6b8de3dc37f237e4c6f610e1828c25f63bff670dd8e7bb8f607f93bce616"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_records_001.request.json",
+      "git_blob": "ed50d9a3e71e8d24dd1cd64e3b727390659d18c8",
+      "bytes": 1668,
+      "sha256": "180fffd987f7ef0336c9b03796fc41da669c02aa71c1820e1ca6d5ceb7e25d07"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_records_001.error_wrapper.serialized.json",
+      "git_blob": "4e8238cfa6a7d71340d64640aebb25504c7be8a3",
+      "bytes": 282,
+      "sha256": "13126eadab73969915d2a352b198cd129b7a49e7465723c4ec27622bb5036b43"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_inputs_source_plan_001.original.txt",
+      "git_blob": "801208b19fe21138361aafe58dca989223fdca9d",
+      "bytes": 94711,
+      "sha256": "d82dddb229bd9fc0d48291e84410a13b94bd28dc922cd63f7d7948f44187bdb6"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_inputs_source_plan_001.request.json",
+      "git_blob": "67a2515831512792fe7e892a6208a0d118e21308",
+      "bytes": 645,
+      "sha256": "c1369ca962999d78087f112c459425e491c1ed911ca16ddde99af6b44f929ea2"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_00.original.txt",
+      "git_blob": "b505bbfd38a5f2162984ab68563d1de222c37180",
+      "bytes": 2648,
+      "sha256": "c11c543ad525241d73e26755400f2038723ea9d1eb30d3d9a2da295902be0569"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_00.request.json",
+      "git_blob": "8a1f24846ac13aab9bdb09e266494e345d5ff401",
+      "bytes": 161,
+      "sha256": "55ddcacd9adbb9af981bcd7b66100dbcb5b63d596f528da030cc915f5d12007a"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_01.original.txt",
+      "git_blob": "f28d5a99372af855f482e7110f9a8caa8ec8aefe",
+      "bytes": 2648,
+      "sha256": "06bba8873689deede6028eacceb42a0db6d9dd29aa70f0c9a85b57ade8b0d46b"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_01.request.json",
+      "git_blob": "02cfdd3369e50d50d136e487409a9ad73e4ad7f6",
+      "bytes": 161,
+      "sha256": "fb1336a9102f5cd7f13510ca37dfbdc2d27073142e7302424c79633477bd9acb"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_02.original.txt",
+      "git_blob": "a2ac1d1a9389422a85202d17320b61bf98222f90",
+      "bytes": 2516,
+      "sha256": "a6e64a685d28d1837582828f67f220c38186fd33044a72f56d995858c0f62446"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_02.request.json",
+      "git_blob": "0125236530f4c10cd0dbbcb5863a948579b05686",
+      "bytes": 161,
+      "sha256": "426f08b7bf60d26805c443cb6d892af9a03467ffbf8289c9f353e3d736ef9e02"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_03.original.txt",
+      "git_blob": "d06d7bf9018cd40a8eacad20063e65c431c31fbf",
+      "bytes": 2520,
+      "sha256": "64f2bb8669bcb8cb5c03030590e576396f858ee7db9b750dd624c1d8dbde9619"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_03.request.json",
+      "git_blob": "a2a7b305e2775142a336a88aadde252b8385643c",
+      "bytes": 161,
+      "sha256": "e2fec5b1b307eb4b3ca2f6fc8ca269570bf185cd99426d672e43da8881a40b7d"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_04.original.txt",
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_04.request.json",
+      "git_blob": "b57b59fbf15ee4826df8e86df6b779baf60b1c16",
+      "bytes": 161,
+      "sha256": "ac6ad70b5a0a032b670b1a921de41aa96f76ee0a953b9ba0a423b4902cceddba"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_04.error_wrapper.serialized.json",
+      "git_blob": "ee720552601b4fd39acb31c5a6b5128f3dce17cd",
+      "bytes": 265,
+      "sha256": "fc9983a0a6f18cff1cb03c0583d9c286ad88336cd0d2c9bbeb2d39cb17d2439b"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_05.original.txt",
+      "git_blob": "9b6307cc5fe54f185f33b9a5d967d0be1a39a91f",
+      "bytes": 2656,
+      "sha256": "0d419fbf5293b5e2eff448ba14361dc83b5a1d9dd90e45efcea5b23ec7d263b3"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_05.request.json",
+      "git_blob": "1460a37831e78bd0c1ed1a9975b8110ddebabc3e",
+      "bytes": 161,
+      "sha256": "d146c7f8dac0891dab044c1dab192adc5ef36515119e505dab131dd9d7a2e11d"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_06.original.txt",
+      "git_blob": "d1162b595e3e3c245d1f203ed9910b1185d93fa7",
+      "bytes": 2524,
+      "sha256": "81542c031f04731c32c6d972ef0f974ad1e1aeb5e0b91afbbc3c3e509b8b3b12"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_06.request.json",
+      "git_blob": "5bdbb846ca22b5ac2d46ee0465261899ea802f2b",
+      "bytes": 161,
+      "sha256": "08572bdd482836ed31722a46dcf3bd93dd40f2bd983c11fc7fc40149305af1f5"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_07.original.txt",
+      "git_blob": "92fea6840b516bf9d6a33ab29bb9cb9eaab11ec2",
+      "bytes": 2524,
+      "sha256": "ecd1b3f13cb6114e48531dc034bb0abfc6fc68e9fe776f9a056d25322e7506ea"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_07.request.json",
+      "git_blob": "af1770c9a211d2e6b51ff0c1be668687f532ad24",
+      "bytes": 161,
+      "sha256": "7b654b01e4393327e7634d7c7210bbe86f48a453524ab1a881ca1dba51b55e0f"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_08.original.txt",
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_08.request.json",
+      "git_blob": "956a9981f0c220a21810a9e94151703b76b38134",
+      "bytes": 161,
+      "sha256": "1766bcf11018e089a1ac5077c3e633adb1f478b632d0c00b2e5609a3eeb47067"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_08.error_wrapper.serialized.json",
+      "git_blob": "ee720552601b4fd39acb31c5a6b5128f3dce17cd",
+      "bytes": 265,
+      "sha256": "fc9983a0a6f18cff1cb03c0583d9c286ad88336cd0d2c9bbeb2d39cb17d2439b"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_09.original.txt",
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_09.request.json",
+      "git_blob": "9baaf179faf722887b430a8c936265e40783ea09",
+      "bytes": 161,
+      "sha256": "8f017cc1f6baf180d0bf2ac255fdc21cc6fac81e4b6bddb6f6c2e70767301728"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_09.error_wrapper.serialized.json",
+      "git_blob": "ee720552601b4fd39acb31c5a6b5128f3dce17cd",
+      "bytes": 265,
+      "sha256": "fc9983a0a6f18cff1cb03c0583d9c286ad88336cd0d2c9bbeb2d39cb17d2439b"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_10.original.txt",
+      "git_blob": "6014fe9210fa66b763d6cde07b3a412e1da2ff8b",
+      "bytes": 1672,
+      "sha256": "4f5dade538c31ec89f4623ce60a42610502736abf6e4b444d5b9305dd51ddf70"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_10.request.json",
+      "git_blob": "565272e26b86312f100aa54eb7d8d3904d61a50a",
+      "bytes": 161,
+      "sha256": "96a11e93b085ab8ac311db194658468fee9096446251179d6a5f963038bb77b9"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_11.original.txt",
+      "git_blob": "2ae6c1c3bf4224d1c98ef32a91d6d7934267ee71",
+      "bytes": 101,
+      "sha256": "25d3e56b32319f160684572c7b3af0916642fa287ffad3dc8e4b39ff75ea4028"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_11.request.json",
+      "git_blob": "b4bfceeccd9e5fab9c0edc75c749a159ed4e9300",
+      "bytes": 161,
+      "sha256": "593acafd3e5172d84737ca00c1dd1dbb8502eed4bc7464488a491a5763fe0309"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_record_binary_11.error_wrapper.serialized.json",
+      "git_blob": "ee720552601b4fd39acb31c5a6b5128f3dce17cd",
+      "bytes": 265,
+      "sha256": "fc9983a0a6f18cff1cb03c0583d9c286ad88336cd0d2c9bbeb2d39cb17d2439b"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_remaining_records_001.original.txt",
+      "git_blob": "3b094af8a604edab6ecab47244f101a5394e2789",
+      "bytes": 12590,
+      "sha256": "358308a92dbae4a0c964f1509a569cd61a309d2a4a7e0869a60c1f4a38891c03"
+    },
+    {
+      "path": "raw_h/readonly_epic16_get_remaining_records_001.request.json",
+      "git_blob": "78685a7f2fec69e550486bb1156ac29d7e7aecc0",
+      "bytes": 883,
+      "sha256": "be8a130be569b865ccce2181943ea5e38fa331e6c92a72178ab7142add307b0e"
+    }
+  ],
+  "media_admitted": false,
+  "decode_accepted": false,
+  "encoder_accepted": false,
+  "next_step": "ROOT may authorize a separately identified segmented acquisition. Preserve this failed 16-object cohort and all prior originals; do not relabel a subset as the original successful experiment."
+}

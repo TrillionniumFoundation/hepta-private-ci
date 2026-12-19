@@ -1,0 +1,359 @@
+{
+  "schema": "hepta-step-projection-source-only-output-inventory-v1",
+  "status": "source-derived expected inventory; actual scientific archives not yet recovered",
+  "science_artifacts_examined": false,
+  "executed_scientific_code_for_inventory": false,
+  "frozen_commit": "0258ddd19087b9b55c33b6df80abd253eb3ccf2c",
+  "scientific_request_id": "ndu-generator-step-projection-20261215-v1",
+  "transport_request_id": "ndu-generator-step-projection-20261216-attempt2",
+  "source_wrapper": {
+    "git_blob": "ed4c9449d72a32ff900ccb6124f01306461329f0",
+    "bytes": 16229,
+    "sha256": "6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866"
+  },
+  "source_manifest": {
+    "git_blob": "748f3f661c36263132bfc49b665820759b04ae54",
+    "bytes": 3561,
+    "sha256": "12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7"
+  },
+  "execution_sources": {
+    "base": {
+      "file": "run_neural_portfolio.py",
+      "bytes": 19981,
+      "sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+      "git_blob": "c40eaff83cd2b9a83f28fa1ddec386145819872c"
+    },
+    "helper": {
+      "file": "legacy_generator_repair.py",
+      "bytes": 47643,
+      "sha256": "1b9fc429d1c57f712790f743b56057157ff509f80a3160d914ff30f8b6ab2563",
+      "git_blob": "aed1e8c4103917bb2fa70508e1c74ba8096cd305"
+    },
+    "runner": {
+      "file": "run_generator_step_projection.py",
+      "bytes": 27393,
+      "sha256": "527c5e06ec502814a62fb5e3fce1537733879acb1e8cde706ff86da6da498f3e",
+      "git_blob": "9002f5e822f51b359392649a680084c98b699365"
+    },
+    "contract": {
+      "file": "projection_contract.py",
+      "bytes": 4718,
+      "sha256": "cd730e1ccc81f5d620b4ebbbc271b3960fc654baffa161419a38f3fa3c7150a2",
+      "git_blob": "8345fc1ca53f24d7ab82bef4c4d2b79130e7dfc1"
+    },
+    "projection": {
+      "file": "step_projection.py",
+      "bytes": 9698,
+      "sha256": "65ca4743a3ec350d7e81b32fee4287a89d0a4a7d8471d7afbf40124c3bc360c1",
+      "git_blob": "70023b431c4d5c8ccddbb625d43ee47c0a805041"
+    },
+    "train": {
+      "file": "train_projection.py",
+      "bytes": 10949,
+      "sha256": "0978083012220e1b8ce49a604f721153befa6e1e9d27a9e5f287082c68a2626b",
+      "git_blob": "9ace4ae38b3af878c8a728b0f091cae82ac38d41"
+    },
+    "preflight": {
+      "file": "preflight_projection.py",
+      "bytes": 7796,
+      "sha256": "a35571c22bb05be0fc46b079dff6bc5905e8415216ba569b54a1f1bc8a6e42b9",
+      "git_blob": "6a6c86da37b3489988a3a447ce2fca14527254ea"
+    },
+    "protocol": {
+      "file": "PROTOCOL.md",
+      "bytes": 15037,
+      "sha256": "32c5b7e28e8e4bbf8db328af90fddc97a1634cd8596b2f3568003abd4473c04d",
+      "git_blob": "a5a71fe604d19680fdabeb1573f50e167a059ec0"
+    }
+  },
+  "execution_role_count": 8,
+  "wrapper_pins_agree_with_manifest": true,
+  "historical_boundary_metadata": {
+    "included_in_runtime_source_roles": false,
+    "notes": "The two boundary-check records and torch_preflight_executed=false describe the prospective freeze, not the later cloud execution. Runtime engineering_preflight.json must be read after verified recovery."
+  },
+  "cohort": {
+    "cells": [
+      "11_hepta_native",
+      "11_hepta_factor",
+      "11_hepta_factor_projected",
+      "11_ordinary_native",
+      "11_ordinary_factor",
+      "11_ordinary_factor_projected",
+      "23_hepta_native",
+      "23_hepta_factor",
+      "23_hepta_factor_projected",
+      "23_ordinary_native",
+      "23_ordinary_factor",
+      "23_ordinary_factor_projected",
+      "37_hepta_native",
+      "37_hepta_factor",
+      "37_hepta_factor_projected",
+      "37_ordinary_native",
+      "37_ordinary_factor",
+      "37_ordinary_factor_projected"
+    ],
+    "epochs": 20,
+    "batches_per_epoch": 16,
+    "selection_candidate_epochs": [
+      0,
+      5,
+      10,
+      15,
+      20
+    ],
+    "selection": "maximum mean select native U; earliest exact-tie epoch; freeze all 18 choices before heldout data generation",
+    "heldout_splits": [
+      "test",
+      "ood"
+    ],
+    "fixed_epoch_20_sensitivity": "available in original output only for cells whose selected_epoch equals 20; missing additional final-epoch evaluation does not invalidate the original protocol",
+    "finite_step_diagnostics": [
+      1,
+      80,
+      160,
+      240,
+      320
+    ],
+    "planned_applied_updates_per_cell": 320,
+    "planned_shadow_adamw_steps_per_cell": 640,
+    "planned_applied_updates_total": 5760,
+    "planned_shadow_adamw_steps_total": 11520,
+    "counts_are_planned_not_observed": true
+  },
+  "expected_complete_counts": {
+    "science_output_files": 167,
+    "science_inner_manifest_entries": 166,
+    "source_files": 9,
+    "log_files": 2,
+    "root_provenance_and_execution_files": 3,
+    "reconstructed_files": 181,
+    "actual_transport_index_read": false
+  },
+  "outer_manifest": {
+    "git_blob": "d4b1802818d984bf5ee2b46fbc8a1affebb7fef8",
+    "bytes": 4872,
+    "sha256": "556af5468101d280f94654e212f760d6242cc1c71cc71e6e4bf83307589b7013",
+    "job_id": "b41fd542-fcf8-4e60-9016-5abd8bfecb11",
+    "payload_sha256": "dad710895916736892ae99e92fb80513fc17403db604e82c6acb4eb8dfb8ccad",
+    "entries": [
+      {
+        "name": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "name": "stdout",
+        "bytes": 444,
+        "sha256": "1e30273afee745f58a93707847e4b3e21c4635a48c7ab0a16002bcb6f2e05f34"
+      },
+      {
+        "name": "step_projection_00.zip",
+        "bytes": 31253618,
+        "sha256": "624fdf19ebd1d59e9a747b39c6016f20113d5d853f35e358a9bb3fad24806e71"
+      },
+      {
+        "name": "step_projection_01.zip",
+        "bytes": 31184589,
+        "sha256": "ec05a81ad3da3f95afb33b65178cb917f172a0f7c15596034a9d7fd65ef386a8"
+      },
+      {
+        "name": "step_projection_02.zip",
+        "bytes": 31165044,
+        "sha256": "9f14e92148054e8d0903e4be6ca28f5ae8398037685660fbb258cb2e1b467fe3"
+      },
+      {
+        "name": "step_projection_03.zip",
+        "bytes": 31406845,
+        "sha256": "3c598786a0b3ebc2ccfb34e2556a2db0b616ef1a18a6b04ffc3d45a021bdf465"
+      },
+      {
+        "name": "step_projection_04.zip",
+        "bytes": 31256458,
+        "sha256": "15a8b6276fcb28550cb44b708ea2e14894b4dbd1ab80a992a6e50f86d4c01460"
+      },
+      {
+        "name": "step_projection_05.zip",
+        "bytes": 31265007,
+        "sha256": "67e4a10e1ab32caabefc4fdb0987170473ec1e82dac855d1d5b50559905f3eb5"
+      },
+      {
+        "name": "step_projection_06.zip",
+        "bytes": 31263935,
+        "sha256": "a7093389f32b3d50b544c2c71c6d073c1e8c32a509f1c96f5e20c299918fc9d7"
+      },
+      {
+        "name": "step_projection_07.zip",
+        "bytes": 31375807,
+        "sha256": "7b8cefcafefc7ccf8e6b4f0ec3ae704f79d182beb7f336b0c91e6263e2344369"
+      },
+      {
+        "name": "step_projection_08.zip",
+        "bytes": 31171784,
+        "sha256": "307457c3fbcfaa8119b65aee48dc18e4afa93f818a1658a463578faf91bc151d"
+      },
+      {
+        "name": "step_projection_09.zip",
+        "bytes": 31316351,
+        "sha256": "f7e9eb9aff5f6ff71063f93da590c2348c7cf0ba82829a3186e0a16987033e43"
+      },
+      {
+        "name": "step_projection_10.zip",
+        "bytes": 31151877,
+        "sha256": "b6bbd5f0bc3606a46f7be09a65b938a2a13a3e1c2f74a39757fa11ee7223bb87"
+      },
+      {
+        "name": "step_projection_11.zip",
+        "bytes": 31147295,
+        "sha256": "212947a735773e5470def359566da18b4f701867d8338f40bfab19b3b1147f7d"
+      },
+      {
+        "name": "step_projection_12.zip",
+        "bytes": 31294929,
+        "sha256": "5c6ac7ddc0b188d08120043630682928811f5152ae5458034bbc1cb8720469b1"
+      },
+      {
+        "name": "step_projection_13.zip",
+        "bytes": 31383856,
+        "sha256": "aafa691f98f61c854c9adfe97fae88e22d8030a1f4edb245ec516d7752c5995c"
+      },
+      {
+        "name": "step_projection_14.zip",
+        "bytes": 31302913,
+        "sha256": "ec9de35f225642dc93b1701a2040f5543dd1e45c0be5851ab34d1ea0c538aa9b"
+      },
+      {
+        "name": "step_projection_15.zip",
+        "bytes": 31289547,
+        "sha256": "d84b72184298de705a5f2a145d04d63ecb9f51a5316cfa6dcd87aece57a9fda6"
+      },
+      {
+        "name": "step_projection_16.zip",
+        "bytes": 28200447,
+        "sha256": "fd1eae81c9399314a178348dd1c6255f898427b7a3db3461116a1b2366cfe0fe"
+      },
+      {
+        "name": "step_projection_delivery.json",
+        "bytes": 4692,
+        "sha256": "984645290f167bcb077c54c8c13a0edb6eff11386c48fa1df2963a5d5784e672"
+      },
+      {
+        "name": "step_projection_transport.json",
+        "bytes": 603206,
+        "sha256": "b060f613106d5e50262f4d4fc3c2d42a2cd1f1ef1a2b42331f0988418530a568"
+      }
+    ],
+    "total_bytes": 529038644,
+    "declared_data_bytes": 529038200,
+    "errors": []
+  },
+  "raw_anchor_status": {
+    "execute": {
+      "bytes": 5418,
+      "sha256": "4ff04ad0ffa1548019a556f77a0f8580e0ada3616bab4a352d4e81e8e3aa045e",
+      "latest_h_file_info_matches": true,
+      "body_not_re_read_in_this_source_only_check": true
+    },
+    "terminal": {
+      "git_blob": "1ecc21f892958f10da293e6e1b94dbbb9a1f0329",
+      "bytes": 648,
+      "sha256": "0547e5290b9a0072674dffa9e5adc536b5719c9c4a80e4f89449a7b52ab845ab",
+      "terminal_manifest_binding_matches": true,
+      "terminal_job_payload_endpoint_kernel_session_match": true
+    },
+    "prior_real_three_anchor_and_cache_verification": {
+      "report_blob": "3b702809ef71041aaf00c519a8f6fcab8aead24a",
+      "data_artifacts_missing": 19,
+      "available_stdout_stderr": 2,
+      "integrity_complete": false
+    }
+  },
+  "limits": [
+    "181 is derived from the normal-complete frozen writers, not an observed artifact count.",
+    "No heldout metrics or training gains have been read.",
+    "Runtime release and normal router collection remain unverified; no new science was launched."
+  ],
+  "expected_file_patterns": [
+    {
+      "root": "outputs/step_projection/",
+      "count": 72,
+      "patterns": [
+        "weights_{seed}_{mode}_{arm}.pt",
+        "step_witnesses_{seed}_{mode}_{arm}.pt",
+        "finite_step_raw_{seed}_{mode}_{arm}.npz",
+        "training_{seed}_{mode}_{arm}.json"
+      ]
+    },
+    {
+      "root": "outputs/step_projection/",
+      "count": 36,
+      "patterns": [
+        "finite_step_decoded_{seed}_{mode}_{arm}.npz",
+        "selection_{seed}_{mode}_{arm}.npz"
+      ]
+    },
+    {
+      "root": "outputs/step_projection/",
+      "count": 36,
+      "patterns": [
+        "heldout_{seed}_{mode}_{arm}_{test|ood}.npz"
+      ]
+    },
+    {
+      "root": "outputs/step_projection/",
+      "count": 12,
+      "patterns": [
+        "baseline_{seed}_{mode}_{test|ood}.npz"
+      ]
+    },
+    {
+      "root": "outputs/step_projection/",
+      "count": 11,
+      "files": [
+        "engineering_preflight.json",
+        "data_train.npz",
+        "data_select.npz",
+        "data_test.npz",
+        "data_ood.npz",
+        "shuffle_permutations.npz",
+        "semantic_templates.npz",
+        "selection_freeze.json",
+        "paired_deltas.npz",
+        "result.json",
+        "artifact-manifest.json"
+      ]
+    },
+    {
+      "root": "sources/",
+      "count": 9,
+      "files": [
+        "run_neural_portfolio.py",
+        "legacy_generator_repair.py",
+        "run_generator_step_projection.py",
+        "projection_contract.py",
+        "step_projection.py",
+        "train_projection.py",
+        "preflight_projection.py",
+        "PROTOCOL.md",
+        "source_manifest.json"
+      ]
+    },
+    {
+      "root": "logs/",
+      "count": 2,
+      "files": [
+        "step_projection.stdout.txt",
+        "step_projection.stderr.txt"
+      ]
+    },
+    {
+      "root": "",
+      "count": 3,
+      "files": [
+        "input_provenance.json",
+        "execution.json",
+        "cloud_step_projection_bundle.py"
+      ]
+    }
+  ]
+}

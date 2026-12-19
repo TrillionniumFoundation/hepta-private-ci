@@ -1,0 +1,74 @@
+{
+  "schema": "hepta.recursive-two-stage.equal-displacement-independent-review.v1",
+  "reviewer": "runtime_compute",
+  "conclusion": "no_static_mathematical_blocker_in_the_finite_model_and_explicit_new_comparator_scope",
+  "subjects": {
+    "note": {
+      "git_blob": "05cb214ac43b6394d4c2682a68d08befda565e02",
+      "bytes": 10027,
+      "sha256": "6ce449dfde6e7787ca25191e21df86767fe4094c905d24b53e1cc2dc601262e7"
+    },
+    "source_audit": "e73451d71f9124ef198b9bf71c0f42f9c5c29b31",
+    "core": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+    "verifier": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+    "actual_verification": "956eed9e36111e8cb6d0049d864b7b205dc55405"
+  },
+  "read_scope": {
+    "note_full_171_lines": true,
+    "source_audit_full": true,
+    "original_core_and_verifier_from_prior_full_source_work": true,
+    "actual_verification_retrieved": true,
+    "actual_report_top_level_identity_and_complete_proposal_group_read": true,
+    "all_187459_report_bytes_mathematically_reaudited": false
+  },
+  "findings": [
+    {
+      "topic": "Correctness versus a finite update",
+      "finding": "d=diag(1,1/F'(v0),1/F'(v1))g is exact in this independent probability-coordinate box. Its positive preconditioner preserves an ascent direction and enlarges two downstream steps. The larger original equal-RATE gain is preserved and does not refute the exact derivative/adjoint identity."
+    },
+    {
+      "topic": "Exact fixed-class optimum",
+      "finding": "Strict p1 increase and p2 decrease throughout the box fix p1=3/4,p2=1/4. Only on that resulting face, p0 derivative equals -353/32768, so p*=(1/4,3/4,1/4), J*=124547/524288 and regret1771249/37748736 follow. No whole-box negative p0 sign or optimizer-convergence claim is made."
+    },
+    {
+      "topic": "Uniform Hessian bound",
+      "finding": "The symmetric nonzero Hessian terms and row bounds123/1024,7317/131072,37973/524288 were algebraically checked. They imply operator norm<=1/8 and apply along both legal matched line segments."
+    },
+    {
+      "topic": "Strict equal-L2 finite-step comparison",
+      "finding": "For rho=||g||/64, Taylor bounds give J(pC)-J(pM)>=||g||²(1-c-1/512)/64. The cross-product lower bound52081/154618822656, norm bounds and displayed positive integer difference imply1-c>1/512. Thus the retained original correct proposal strictly beats the prospective normalized omitted proposal without another numerical objective evaluation. Both matched updates improve."
+    },
+    {
+      "topic": "Prospective arithmetic",
+      "finding": "Exact normalization generally leaves Fraction-only coordinates. The proposed A+B sqrt(s) arithmetic or predeclared outward intervals are appropriate; the note does not feed a float into the frozen Fraction core or call a future calculation already executed."
+    },
+    {
+      "topic": "Shared-coordinate limitation",
+      "finding": "Nonparallel g,d and B>0 imply the rational interval B/D²<c0<G²/B is nonempty. w=g-c0*d then has g·w>0,d·w<0. The one-dimensional class changes the policy parameterization and is explicitly prospective, constructed from known derivatives, with no natural/general performance claim."
+    }
+  ],
+  "preserved_original_evidence": {
+    "both_original_proposals_positive": true,
+    "original_omitted_gain_larger": true,
+    "both_adopted": false,
+    "selection_between_original_proposals": false,
+    "original_source_and_trials_changed": false
+  },
+  "performed": {
+    "paper_and_source_reasoning": true,
+    "JSON_and_text_reads": true,
+    "JavaScript_source_hashing": true,
+    "Python_AST": false,
+    "Python_import": false,
+    "new_policy_objective_evaluations": 0,
+    "model_training": false,
+    "RNG": false,
+    "H": false,
+    "ref_change": false
+  },
+  "limits": [
+    "The algebraic claims apply to this fixed two-stage finite model and its stated probability box.",
+    "The prospective matched proposal and shared-coordinate diagnostic have not been executed.",
+    "The review does not assert general recursive NDU convergence, raw-media quality or a universal superiority of one finite step."
+  ]
+}

@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.independent-static-math-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_blocking_mathematical_finding",
+  "subject": {
+    "file": "POLICY_ONLY_GLOBAL_SMOOTHNESS_ZH.md",
+    "git_blob": "c5e84dd9682288021d021c0973786943c6867c9f",
+    "lines": 260
+  },
+  "actually_read": [
+    "Full 260-line proof candidate",
+    "Actor39a098: policy features, bounded logits, physical parameters, decoder and paid-decision loop",
+    "Frozen teacher plan d8ea2c and final teacher nontriviality proof2419154"
+  ],
+  "checked": [
+    {
+      "claim": "fixed-history policy-only score",
+      "finding": "The 85-parameter slice affects categorical logits only; fixed psi, action history, mask and conditional physical law supply no additional phi score."
+    },
+    {
+      "claim": "directional Fisher bound",
+      "finding": "Categorical covariance operator norm<=1/2 and bounded tanh slope A give E[(v.S)^2]<=A^2 Q/2. This is a directional/operator bound, not a trace bound divided by dimension."
+    },
+    {
+      "claim": "second log derivative",
+      "finding": "E|sum ell''_j(1_a-p_j)z_j^2| <= M ||x||^2/2 since E|1_a-p_j|=2p_j(1-p_j)<=1/2."
+    },
+    {
+      "claim": "full-path Hessian",
+      "finding": "Score martingale cross terms vanish; midpoint centering yields norm<=Delta Q(A^2/2+M/4), M=4A/(3sqrt3)."
+    },
+    {
+      "claim": "differentiation under expectation",
+      "finding": "Finite horizon, bounded features/logit derivatives, fixed physical kernels and the same-mask uniform-policy reference yield an integrable likelihood derivative envelope."
+    },
+    {
+      "claim": "B14 structural Q",
+      "finding": "At most3 paid decisions; the coefficient identity 3+9+126/196+5/16=1451/112 and the 9*c0+6*t^2 terms match actual post-policy remaining-budget features."
+    },
+    {
+      "claim": "teacher payoff range",
+      "finding": "Frozen outputs lie in[a,1-a]; one-hot squared quality lies in[2a-a^2,1-a^2]. Exact real fee range[.04,.14] yields stated tightened return range."
+    },
+    {
+      "claim": "one-step condition",
+      "finding": "Smoothness plus explicit gradient-error epsilon yields stated lower bound; LR1 not covered by these sufficient global constants and no epsilon or numerical error is set to zero."
+    }
+  ],
+  "limits": [
+    "No Python AST/import, rollout, RNG, numerical integration, derivative measurement, model execution or training was performed for this review.",
+    "Illustrative decimal constants were not treated as outward-rounded numerical bounds.",
+    "The ideal-law theorem does not certify finite-precision sampler/VJP errors, average conditional CE, joint psi training or global optimality.",
+    "Fixed train and heldout root distributions remain distinct; a heldout-gradient guarantee needs an additional distribution-shift term."
+  ],
+  "scientific_execution_count": 0
+}

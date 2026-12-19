@@ -1,0 +1,646 @@
+{
+  "schema": "hepta-native-original-four-shard-independent-read-v1",
+  "source_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+  "base_sha": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+  "run_id": 49986513005,
+  "original_artifacts": [
+    {
+      "schema": "hepta-original-native-artifact-independent-read-v1",
+      "artifact_id": 17090738094,
+      "artifact_bytes": 352026,
+      "artifact_sha256": "3184024409a9fd9fce27a8f98469ed34a3554fc37f23d485a98b294f1854baaf",
+      "downloaded_original_zip": "/tmp/hepta-native-shard0-49986513005-yhiu1bjd/original.zip",
+      "members": [
+        {
+          "path": "cargo-impact.json",
+          "bytes": 25862,
+          "sha256": "d899cc134373059141881ba680713eea495bf315641b1c56aec56595d54e8f97"
+        },
+        {
+          "path": "impact-test.json.ae804c9e9dc546719a76ec093403304a.log",
+          "bytes": 3379108,
+          "sha256": "0547fd8ccf9a9fd57533f8253c7d623f5a04b9c36d1dd060018bb215eca80f4e"
+        },
+        {
+          "path": "impact-test.json",
+          "bytes": 1714,
+          "sha256": "1dc8d84b6b6ef6198b1e704127ce90a74185dea78ee25a940d062a64ecad3521"
+        },
+        {
+          "path": "scoped-disk-after-tests.json",
+          "bytes": 1256,
+          "sha256": "d27f5b365f09fe5e13b757990db318744665591e20006b1b4aebb7e6e5508fa6"
+        },
+        {
+          "path": "scoped-disk-prepare.json",
+          "bytes": 3905,
+          "sha256": "f04507b05a8d4efa9eda1f22c00160bda9c144eb88aab94c09bf7f24bab33b4d"
+        }
+      ],
+      "receipt": {
+        "after": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "base_sha": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+        "before": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "command": [
+          "python3",
+          "scripts/hepta_ci_dependencies.py",
+          "--base",
+          "ce719c539b3b2e59be459aae7286c18f57cb0709",
+          "--tested",
+          "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "--shard-count",
+          "4",
+          "--shard-index",
+          "0",
+          "--output",
+          "/home/runner/work/_temp/cargo-impact.json",
+          "--run"
+        ],
+        "command_exit_code": 0,
+        "elapsed_seconds": 2678.43808771,
+        "exit_code": 0,
+        "finished_at": "2026-12-17T07:32:23.769119+00:00",
+        "job": "hepta-scoped",
+        "lane": "source-head",
+        "log_bytes": 3379108,
+        "log_file": "impact-test.json.ae804c9e9dc546719a76ec093403304a.log",
+        "log_sha256": "0547fd8ccf9a9fd57533f8253c7d623f5a04b9c36d1dd060018bb215eca80f4e",
+        "minimum_tests": 0,
+        "observed_failed_tests": 0,
+        "observed_passed_tests": 5299,
+        "output_limit_exceeded": false,
+        "returncode": 0,
+        "run_attempt": "1",
+        "run_id": "49986513005",
+        "schema_version": 1,
+        "source_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "started_at": "2026-12-17T06:47:45.331125+00:00",
+        "status": "passed",
+        "tested_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "timed_out": false,
+        "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci"
+      },
+      "selection": {
+        "full_workspace": true,
+        "packages": 196,
+        "nextest_partition": "hash:1/4"
+      },
+      "model_or_test_executed": false,
+      "artifact_url_credentials_saved": false
+    },
+    {
+      "schema": "hepta-original-native-artifact-independent-read-v1",
+      "artifact_id": 17093935089,
+      "artifact_bytes": 347260,
+      "artifact_sha256": "0d600e42a7e9643c75904f0f91f0990a6431e2bfe329849228e38c13ac29a1b6",
+      "downloaded_original_zip": "/tmp/hepta-native-shard1-49986513005-8xsmrewu/original.zip",
+      "members": [
+        {
+          "path": "cargo-impact.json",
+          "bytes": 25862,
+          "sha256": "0bcf16ac5cf87ad7ffe7ea33c818e2da9c51c14a33bbf9268e4243423572bb7b"
+        },
+        {
+          "path": "impact-test.json.4bf6ba8e93d64cd0b9019d25b586406d.log",
+          "bytes": 3352281,
+          "sha256": "217ab20bc9b6bffb7ffc0c910478d2e2be864384c6bb7c6fc741426abdcf3bc2"
+        },
+        {
+          "path": "impact-test.json",
+          "bytes": 1719,
+          "sha256": "3357108ac6e1f727f75ee13a4ed31bd456016090fede2bd7c9bc60f684eee569"
+        },
+        {
+          "path": "scoped-disk-after-tests.json",
+          "bytes": 1253,
+          "sha256": "875b068f84fde98036fbda075e987a2bcccab3caeb75c7f80f19789e9b27c709"
+        },
+        {
+          "path": "scoped-disk-prepare.json",
+          "bytes": 3899,
+          "sha256": "426e2c57aed1fb324ee6fa2fb0d5e5d5138046031eb115ece3838f465c284275"
+        }
+      ],
+      "receipt": {
+        "after": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "base_sha": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+        "before": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "command": [
+          "python3",
+          "scripts/hepta_ci_dependencies.py",
+          "--base",
+          "ce719c539b3b2e59be459aae7286c18f57cb0709",
+          "--tested",
+          "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "--shard-count",
+          "4",
+          "--shard-index",
+          "1",
+          "--output",
+          "/home/runner/work/_temp/cargo-impact.json",
+          "--run"
+        ],
+        "command_exit_code": 0,
+        "elapsed_seconds": 2656.3293714439997,
+        "exit_code": 0,
+        "finished_at": "2026-12-17T07:57:46.317339+00:00",
+        "job": "hepta-scoped",
+        "lane": "source-head",
+        "log_bytes": 3352281,
+        "log_file": "impact-test.json.4bf6ba8e93d64cd0b9019d25b586406d.log",
+        "log_sha256": "217ab20bc9b6bffb7ffc0c910478d2e2be864384c6bb7c6fc741426abdcf3bc2",
+        "minimum_tests": 0,
+        "observed_failed_tests": 0,
+        "observed_passed_tests": 5085,
+        "output_limit_exceeded": false,
+        "returncode": 0,
+        "run_attempt": "1",
+        "run_id": "49986513005",
+        "schema_version": 1,
+        "source_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "started_at": "2026-12-17T07:13:29.988332+00:00",
+        "status": "passed",
+        "tested_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "timed_out": false,
+        "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci"
+      },
+      "selection": {
+        "full_workspace": true,
+        "packages": 196,
+        "nextest_partition": "hash:2/4"
+      },
+      "model_or_test_executed": false,
+      "artifact_url_credentials_saved": false
+    },
+    {
+      "schema": "hepta-original-native-artifact-independent-read-v1",
+      "artifact_id": 17091867855,
+      "artifact_bytes": 350567,
+      "artifact_sha256": "4ddc28f9b6c5fab35698a546adc74e220c1fb6f1e58df913afa051076fb043a7",
+      "downloaded_original_zip": "/tmp/hepta-native-shard2-49986513005-3__yezhb/original.zip",
+      "members": [
+        {
+          "path": "impact-test.json",
+          "bytes": 1776,
+          "sha256": "21c066b36cca66f5fee0ec154ba033c6436ffb5e9708dce250bf786259335a7b"
+        },
+        {
+          "path": "cargo-impact.json",
+          "bytes": 25862,
+          "sha256": "bab1940896ab7c3c42480349fdad6d3a92fb2e8beeba43040170aad582109be6"
+        },
+        {
+          "path": "impact-test.json.0195d4f4927b4aa3b77812b183a19688.log",
+          "bytes": 3371458,
+          "sha256": "a286de51023f1d98c4da31d17550915a4e56a1c1575257031169870e554cd448"
+        },
+        {
+          "path": "scoped-disk-after-tests.json",
+          "bytes": 1253,
+          "sha256": "2a26ff561d8ce27ec3e4015f8507fde385d14df25d81cb0e6380296b6dc4a883"
+        },
+        {
+          "path": "scoped-disk-prepare.json",
+          "bytes": 3899,
+          "sha256": "198edb643f495b130fbddbc735defb83cd79e241756434650c1c6db767095019"
+        }
+      ],
+      "receipt": {
+        "after": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "base_sha": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+        "before": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "command": [
+          "python3",
+          "scripts/hepta_ci_dependencies.py",
+          "--base",
+          "ce719c539b3b2e59be459aae7286c18f57cb0709",
+          "--tested",
+          "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "--shard-count",
+          "4",
+          "--shard-index",
+          "2",
+          "--output",
+          "/home/runner/work/_temp/cargo-impact.json",
+          "--run"
+        ],
+        "command_exit_code": 100,
+        "elapsed_seconds": 2760.382043858,
+        "error": "required tests were not observed passing",
+        "exit_code": 100,
+        "finished_at": "2026-12-17T07:44:44.793836+00:00",
+        "job": "hepta-scoped",
+        "lane": "source-head",
+        "log_bytes": 3371458,
+        "log_file": "impact-test.json.0195d4f4927b4aa3b77812b183a19688.log",
+        "log_sha256": "a286de51023f1d98c4da31d17550915a4e56a1c1575257031169870e554cd448",
+        "minimum_tests": 0,
+        "observed_failed_tests": 1,
+        "observed_passed_tests": 5219,
+        "output_limit_exceeded": false,
+        "returncode": 100,
+        "run_attempt": "1",
+        "run_id": "49986513005",
+        "schema_version": 1,
+        "source_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "started_at": "2026-12-17T06:58:44.411950+00:00",
+        "status": "failed",
+        "tested_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "timed_out": false,
+        "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci"
+      },
+      "selection": {
+        "full_workspace": true,
+        "packages": 196,
+        "nextest_partition": "hash:3/4"
+      },
+      "model_or_test_executed": false,
+      "artifact_url_credentials_saved": false
+    },
+    {
+      "schema": "hepta-original-native-artifact-independent-read-v1",
+      "artifact_id": 17093586035,
+      "artifact_bytes": 351833,
+      "artifact_sha256": "d0d76052bb7a7e06aa0ae77c30697b1340ca86beb47ddd427d30c8daa5d8838d",
+      "downloaded_original_zip": "/tmp/hepta-native-shard3-49986513005-b6z_i16e/original.zip",
+      "members": [
+        {
+          "path": "cargo-impact.json",
+          "bytes": 25862,
+          "sha256": "053a49c1d78819f7742c36d84d273835bfe049a3bac071c48c30c7bc971008a1"
+        },
+        {
+          "path": "impact-test.json.dbb87e33e7a84debb25d4b94a20514e1.log",
+          "bytes": 3376231,
+          "sha256": "02a10c76d517624a79fb25bfa03f1742b548a78890d0042fef16ca7999a5a170"
+        },
+        {
+          "path": "impact-test.json",
+          "bytes": 1719,
+          "sha256": "2d5ac1fa97917e46f592447d8721b88fc1ac51f6036835e67a594a22faa03fb7"
+        },
+        {
+          "path": "scoped-disk-after-tests.json",
+          "bytes": 1253,
+          "sha256": "cfead75c32cd31ccaa0ade99afad751370b9a0a8c36ea3f9ffbc77e23f65ee29"
+        },
+        {
+          "path": "scoped-disk-prepare.json",
+          "bytes": 3899,
+          "sha256": "d494ca82ea027b340ca2af910037d3cf697fa1ec6df8523dcff53a617b9c70be"
+        }
+      ],
+      "receipt": {
+        "after": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "base_sha": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+        "before": {
+          "commit": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "dirty": false,
+          "parents": [
+            "65e8125f14742f2a3685ec012a3c0c842cbc7a1e"
+          ],
+          "tree": "76020c163cb756a6a8042038705d48b77745f527"
+        },
+        "command": [
+          "python3",
+          "scripts/hepta_ci_dependencies.py",
+          "--base",
+          "ce719c539b3b2e59be459aae7286c18f57cb0709",
+          "--tested",
+          "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+          "--shard-count",
+          "4",
+          "--shard-index",
+          "3",
+          "--output",
+          "/home/runner/work/_temp/cargo-impact.json",
+          "--run"
+        ],
+        "command_exit_code": 0,
+        "elapsed_seconds": 3325.5001181680004,
+        "exit_code": 0,
+        "finished_at": "2026-12-17T07:59:38.789496+00:00",
+        "job": "hepta-scoped",
+        "lane": "source-head",
+        "log_bytes": 3376231,
+        "log_file": "impact-test.json.dbb87e33e7a84debb25d4b94a20514e1.log",
+        "log_sha256": "02a10c76d517624a79fb25bfa03f1742b548a78890d0042fef16ca7999a5a170",
+        "minimum_tests": 0,
+        "observed_failed_tests": 0,
+        "observed_passed_tests": 5268,
+        "output_limit_exceeded": false,
+        "returncode": 0,
+        "run_attempt": "1",
+        "run_id": "49986513005",
+        "schema_version": 1,
+        "source_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "started_at": "2026-12-17T07:04:13.289736+00:00",
+        "status": "passed",
+        "tested_sha": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+        "timed_out": false,
+        "working_directory": "/home/runner/work/hepta-private-ci/hepta-private-ci"
+      },
+      "selection": {
+        "full_workspace": true,
+        "packages": 196,
+        "nextest_partition": "hash:4/4"
+      },
+      "model_or_test_executed": false,
+      "artifact_url_credentials_saved": false
+    }
+  ],
+  "parsed_observed_identities": [
+    {
+      "shard": 0,
+      "unique_observed_test_display_identities": 5299,
+      "failed": [],
+      "outcome": "passed",
+      "distinct_observed_identity_status_pairs": 5299
+    },
+    {
+      "shard": 1,
+      "unique_observed_test_display_identities": 5085,
+      "failed": [],
+      "outcome": "passed",
+      "distinct_observed_identity_status_pairs": 5085
+    },
+    {
+      "shard": 2,
+      "unique_observed_test_display_identities": 5220,
+      "failed": [
+        "codex-v8-poc tests::sandbox_feature_matches_linked_v8"
+      ],
+      "outcome": "failed",
+      "distinct_observed_identity_status_pairs": 5220
+    },
+    {
+      "shard": 3,
+      "unique_observed_test_display_identities": 5268,
+      "failed": [],
+      "outcome": "passed",
+      "distinct_observed_identity_status_pairs": 5268
+    }
+  ],
+  "pairwise_intersections": [
+    {
+      "left": 0,
+      "right": 1,
+      "count": 0,
+      "identities": []
+    },
+    {
+      "left": 0,
+      "right": 2,
+      "count": 0,
+      "identities": []
+    },
+    {
+      "left": 0,
+      "right": 3,
+      "count": 0,
+      "identities": []
+    },
+    {
+      "left": 1,
+      "right": 2,
+      "count": 0,
+      "identities": []
+    },
+    {
+      "left": 1,
+      "right": 3,
+      "count": 0,
+      "identities": []
+    },
+    {
+      "left": 2,
+      "right": 3,
+      "count": 0,
+      "identities": []
+    }
+  ],
+  "observed_union": 20872,
+  "total_passed": 20871,
+  "total_failed": 1,
+  "all_original_commands_completed_without_timeout": true,
+  "identity_archive": {
+    "path": "observed_test_identities.json.gz",
+    "bytes": 433212,
+    "sha256": "3783a00f705859befef5383cb3155f9aaf2ae4516ab99a8f8f6159988022fa8a",
+    "decoded_bytes": 2050214,
+    "decoded_sha256": "84881247286ae572fc1767611ade91604649b4598cb6bfc600cfe4a320eb18cd"
+  },
+  "rust_reexecuted": false,
+  "limitations": [
+    "This parses actual nextest rendered identities and retains full original logs; it is not a new unpartitioned nextest list or rerun.",
+    "Exact native source is 8c87ca2; main later advanced.",
+    "Aggregate CI remains failed because one real V8 assertion failed."
+  ],
+  "repo_archive_blobs": [
+    {
+      "path": "/tmp/hepta-native-shard0-49986513005-yhiu1bjd/original.zip",
+      "bytes": 352026,
+      "sha256": "3184024409a9fd9fce27a8f98469ed34a3554fc37f23d485a98b294f1854baaf",
+      "git_blob": "73e55cb0c5ad7f09d54cd1ce155af6d34b46fd10",
+      "blob": "73e55cb0c5ad7f09d54cd1ce155af6d34b46fd10",
+      "repository_filename": "native_shard0_original.zip"
+    },
+    {
+      "path": "/tmp/hepta-native-shard1-49986513005-8xsmrewu/original.zip",
+      "bytes": 347260,
+      "sha256": "0d600e42a7e9643c75904f0f91f0990a6431e2bfe329849228e38c13ac29a1b6",
+      "git_blob": "2e905f230d41de0e3adb6c88a3d2da186226f08a",
+      "blob": "2e905f230d41de0e3adb6c88a3d2da186226f08a",
+      "repository_filename": "native_shard1_original.zip"
+    },
+    {
+      "path": "/tmp/hepta-native-shard2-49986513005-3__yezhb/original.zip",
+      "bytes": 350567,
+      "sha256": "4ddc28f9b6c5fab35698a546adc74e220c1fb6f1e58df913afa051076fb043a7",
+      "git_blob": "28b1cfcdf1fee2796773412c9bac773f9a970dde",
+      "blob": "28b1cfcdf1fee2796773412c9bac773f9a970dde",
+      "repository_filename": "native_shard2_original.zip"
+    },
+    {
+      "path": "/tmp/hepta-native-shard3-49986513005-b6z_i16e/original.zip",
+      "bytes": 351833,
+      "sha256": "d0d76052bb7a7e06aa0ae77c30697b1340ca86beb47ddd427d30c8daa5d8838d",
+      "git_blob": "508b890107652581cc6bd451fbac06f638844f81",
+      "blob": "508b890107652581cc6bd451fbac06f638844f81",
+      "repository_filename": "native_shard3_original.zip"
+    },
+    {
+      "path": "/tmp/hepta-native-four-shards-49986513005/observed_test_identities.json.gz",
+      "bytes": 433212,
+      "sha256": "3783a00f705859befef5383cb3155f9aaf2ae4516ab99a8f8f6159988022fa8a",
+      "git_blob": "f0028e7328af6ba8b37bfc56067eb17a855870ac",
+      "blob": "f0028e7328af6ba8b37bfc56067eb17a855870ac",
+      "repository_filename": "observed_test_identities.json.gz"
+    }
+  ],
+  "native_fixture": {
+    "commands": [
+      [
+        "just",
+        "test",
+        "--locked",
+        "--workspace"
+      ],
+      [
+        "just",
+        "test",
+        "--locked",
+        "--workspace",
+        "--partition",
+        "hash:1/4"
+      ],
+      [
+        "just",
+        "test",
+        "--locked",
+        "--workspace",
+        "--partition",
+        "hash:2/4"
+      ],
+      [
+        "just",
+        "test",
+        "--locked",
+        "--workspace",
+        "--partition",
+        "hash:3/4"
+      ],
+      [
+        "just",
+        "test",
+        "--locked",
+        "--workspace",
+        "--partition",
+        "hash:4/4"
+      ]
+    ],
+    "empty_hash_buckets_remain_failures": true,
+    "nextest_version": "cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)\nrelease: 0.9.103\ncommit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0\ncommit-date: 2025-08-25\nhost: x86_64-unknown-linux-gnu",
+    "original_ignored_preserved": true,
+    "pairwise_disjoint": true,
+    "partition_counts": [
+      13,
+      6,
+      8,
+      6
+    ],
+    "source_sha256": {
+      "codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "scripts/hepta_ci_dependencies.py": "a8656b48e8446fbefaea9d08248d521c85f7373fc5d2191214d623bfa73d1053",
+      "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "scripts/tests/verify_hepta_full_workspace_partition.py": "b2b085544d714cf6ed407b21e2e626ba7908ae777ab8878739a8859cf4245869"
+    },
+    "status": "passed",
+    "tiny_partition_exit_codes": [
+      4,
+      0,
+      4,
+      4
+    ],
+    "union_exact": true,
+    "unpartitioned_tests": 33,
+    "workspace_features_unified": true
+  },
+  "native_fixture_original_step_log_blob": "fa38e31054da84cc5d3894ead15e232e68c53408",
+  "nextest_version_evidence": [
+    {
+      "shard": 0,
+      "lines": [
+        "2026-12-17T06:47:31.1610502Z cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)",
+        "2026-12-17T06:47:31.1610905Z release: 0.9.103",
+        "2026-12-17T06:47:31.1611187Z commit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0",
+        "2026-12-17T06:47:31.1611835Z host: x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "shard": 1,
+      "lines": [
+        "2026-12-17T07:13:16.2849912Z cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)",
+        "2026-12-17T07:13:16.2850444Z release: 0.9.103",
+        "2026-12-17T07:13:16.2850816Z commit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0",
+        "2026-12-17T07:13:16.2851850Z host: x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "shard": 2,
+      "lines": [
+        "2026-12-17T06:58:32.1816656Z cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)",
+        "2026-12-17T06:58:32.1817270Z release: 0.9.103",
+        "2026-12-17T06:58:32.1817743Z commit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0",
+        "2026-12-17T06:58:32.1818754Z host: x86_64-unknown-linux-gnu"
+      ]
+    },
+    {
+      "shard": 3,
+      "lines": [
+        "2026-12-17T07:03:59.0934330Z cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)",
+        "2026-12-17T07:03:59.0935473Z release: 0.9.103",
+        "2026-12-17T07:03:59.0935825Z commit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0",
+        "2026-12-17T07:03:59.0936546Z host: x86_64-unknown-linux-gnu"
+      ]
+    }
+  ],
+  "observation_source_urls": [
+    "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49986513005/job/154094863038",
+    "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49986513005/job/154094863098",
+    "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49986513005/job/154094863029",
+    "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49986513005/job/154094863226"
+  ],
+  "native_shard0_earlier_recovery_json_blob": "6153ee53f0cd2687fa19d0b24f68ef5cbfe31862"
+}

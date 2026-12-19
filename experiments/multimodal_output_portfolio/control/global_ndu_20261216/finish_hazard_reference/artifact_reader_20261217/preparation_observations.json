@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.euler-original-artifact-preparation.v1",
+  "reader_executed": false,
+  "supervisor_executed": false,
+  "original_run_id": 50100629981,
+  "original_artifact_id": 17140596911,
+  "run_attempt": 1,
+  "original_download": {
+    "file_id": "file_0000000086d48212812b17e5a25f001a",
+    "file_name": "ndu-muni-euler-50100629981-1.zip",
+    "artifact_bytes_reported": 206543,
+    "artifact_sha256_reported": "cbfa2fd58df16ea93abff7a68022f37e1d76f580655ed97e6ea4b7f5be0faad8",
+    "signed_url_retained_only_in_private_tool_state": true
+  },
+  "materialization": {
+    "method": "Library resolved-reference helper, exact returned transfer; expected SHA supplied",
+    "exit_code": 0,
+    "path": "/tmp/hepta-euler-artifact-read-50100629981-v1/ndu-muni-euler-50100629981-1.zip",
+    "zip_member_validation_not_yet_run": true
+  },
+  "preparation_failures": [
+    {
+      "stage": "combined source/helper/log staging",
+      "process_created": false,
+      "error": "Argument list too long (os error7)",
+      "reader_executed": false
+    },
+    {
+      "stage": "workspace source-only staging",
+      "exit_code": 1,
+      "error": "OSError[28] No space left on device",
+      "reader_placeholder_bytes": 0,
+      "ast_not_completed": true,
+      "reader_executed": false
+    }
+  ],
+  "ast_preflight": {
+    "bytes": 812,
+    "sha256": "a4b3f18eb7fed3b72974e4bbcf7869431e6b20a8c29c21688b603ba3abad5b9e",
+    "python": "3.12.16",
+    "source_only": true,
+    "child_gate_executed": false
+  },
+  "new_task_root": "/tmp/hepta-euler-artifact-read-50100629981-v1",
+  "source_reviewer": "a81e3503d7a8aef02d7ea5ae2787fa1ed7f90600",
+  "no_h_or_cloud_call": true,
+  "no_credential_files_read": true
+}

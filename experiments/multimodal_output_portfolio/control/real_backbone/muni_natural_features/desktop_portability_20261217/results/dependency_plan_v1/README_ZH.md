@@ -1,0 +1,15 @@
+# 第一次 desktop 依赖准备：下载时限失败，科学调用为零
+
+实际 job 1a28643a517-774e-35d2，request digest 734002fead7a9dd2f9042ef65360453b9ecef68fd2e7c2ee4014f33cb06a6d8a；原 b43d9bd8025ad0aade2945ec7ceee7948d4cdf9f / 5425a96daf1d83f4def0b57ba0f9e67cef726b2c 已执行，不能记成未执行草稿。23:08:29 UTC 启动，23:14:31 左右原H回执terminal confirmed，exit4，automatic_retry=false。
+
+venv创建11.136153446976095秒成功；pip dry-run在固定Torch2.14.1+cpu 196.3MB下载过程中用348.7479210481979秒，触及原360秒准备窗口而SIGKILL，group_absent=true。没有metadata解析报告、没有科学依赖安装、science_launches=0。父进程CPU32.204061617秒/RSS20094976B；实际单核affinity0、nice15、cgroup1GiB及cpu.max100000/100000；没有改AS。这个CPU数不是全部下载子树的总CPU。
+
+原最终receipt为3479B/SHA3079f23761b67bae0fc37cd74d19b62b6a8cab824686e93c3133135a1b6299b8，elapsed360.01849313732237、late_publication=true。stdout先发出的3451B/SHAca592180…是晚时限覆盖前的旧receipt身份；这里保留原stdout和实际重新读取的最终文件，不冒用旧身份。两个原command均报告group_absent=true；旧runtime没有独立记录cleanup elapsed，不能由此补写新的cleanup<=2实际结论。
+
+7件原小文件逐字节读取并验证bytes/SHA/Git。正式源仍是原版本；独立复核后提出的finish总字节/cleanup观测修订不追写本次执行。原准备后半段没有完成，所以没有声称4GiB final byte cap的成功证明。
+
+两件partial均由普通h.file_info取得完整SHA：67880960B，70faaf543f0e33da8107eb4242fd179e4faf0f7be2bd8f5ee167ca1542485133。一件位于tmp/pip-unpack-7y59y0wq/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl，另一件tmp/tmpl74vopcv。约0.195MB/s是本次下载阶段与partial字节的粗估，不是网络带宽承诺。它们不是完整wheel，不能安装，也不能把两份相同prefix拼成完整输入。
+
+随后只读清点job1a2864a46ee-774e-364b发生launch_unknown。按原digest648988771f4b630ca548dc86c998bce3f78d1825f379d7e82e6e2d4f96c9d181正常retire得到future_original_launch_fenced=true；历史执行仍unknown，未重放。两个file_info为独立只读工具结果，不是该未知job的输出。
+
+下一阶段仅准备显式完整wheel transport、保留原partial与失败，固定最终原SHA后再解析METADATA；不重建旧venv，不重复原科学实验，也不延长自然科学300秒窗口。

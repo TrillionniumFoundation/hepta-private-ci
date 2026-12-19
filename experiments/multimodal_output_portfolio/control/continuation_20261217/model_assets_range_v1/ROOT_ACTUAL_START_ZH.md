@@ -1,0 +1,19 @@
+# 固定模型 Range 阶段：ROOT 审查与实际启动
+
+ROOT全文阅读451行源、原65行协议及追加修订、50行独审与固定请求/区间计划。
+独审找到rename成功后chmod失败时回执仍指partial的问题，最终两处立即记录final retained_path，其他源码逐字相同。
+最终源码aef1476f31c0d0ed40b56bd9d3a57305a4f20de1，23248 B，SHA256 0eba637ce0d827815b87d6d06aa44dda1ed5fae47c43e7237cbf53c1c0816160。
+
+初版source-create成功但没有启动。第一次str_replace运输失败，正常binary_read确认仍是精确初版。
+之后按该实际version执行正常原子binary_write，完整读回新源23248 B/eof；ROOT解码全部原binary并逐字匹配最终源。
+最终stdin6684 B与此前已核固定API原请求逐字相同；12段连续覆盖0…1488915287，全部<=128MiB，整数计划独核。
+新6件本地载荷身份已在executor离线前逐项取出比对。离线后另一次纯数据exec_command未创建进程，不能将其写成完成的本地验收；ROOT随后用已留原文完成上述等值核对。
+原始工具文本和version均保留，派生ROOT_IDENTITY明确不包含候选执行。
+
+唯一正常H实际启动：job1a28a61a030-774e-60f8，host desktop，created_unix_ms1797617983536。
+request digest：6fd0635c76a3c2faac7717757d227f079116591055ee141b65a78d8c64460900。
+正常systemd backend已launched，reused=false；稳定key ndu-embeddinggemma2-assets-range-root-20261218-v1。
+外层900秒/1GiB/CPU100/nice5保持；所有GET、落盘重读、拼接和最终全权重LFS复核共享840秒。
+实际HEAD/206/同ETag和完整LFS能力尚待本次运行；三线程不承诺三倍吞吐。
+这次不读取旧partial或7小件，不重放任何原科学过程；权重下载成功也不等同模型forward成功。
+全部source/request/peer/原始准备及启动记录随本提交发布。实际H终态、完整日志、所有记录和15完整资产尚待接收。

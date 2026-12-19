@@ -1,0 +1,567 @@
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs
+@@ -0,0 +1,272 @@
++//! Linux OS-reported process memory around the actual native terminal fit.
++//! This is a separate V2 observation budget, not CellUpdateBudgetV1 working bytes.
++//! VmHWM/VmRSS are approximate, shared process observations, never fit-exclusive
++//! allocations or a physical upper bound. No process limit or authority is set.
++
++use std::fs::File;
++use std::io::Read;
++use std::time::Duration;
++use std::time::Instant;
++
++use codex_hepta_bellman_operator::TerminalCellFitWorkV1;
++use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_bellman_operator::WorkControlV1;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_types::Digest32;
++use tokio_util::sync::CancellationToken;
++
++use super::SharedTerminalRuntimeErrorV1 as RuntimeError;
++use super::SharedTerminalRuntimeOwnerV1;
++use super::SharedTerminalRuntimeReplyV1 as Reply;
++use super::SharedTerminalRuntimeRequestV1 as Request;
++use crate::AgentdState;
++use crate::SharedTerminalCandidateV1;
++use crate::SharedTerminalCellError;
++use crate::SharedTerminalTrainingAttemptV1;
++use crate::SignedDecisionReplayBindingV1;
++
++const STATUS_LIMIT: usize = 65_536;
++
++/// Opt-in limit on the two OS-reported whole-process high-water observations.
++/// A caller supplies a resource ceiling, never an observation or an approval.
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub struct SharedTerminalProcessBudgetV2 {
++    maximum_reported_process_peak_bytes: u64,
++}
++
++impl SharedTerminalProcessBudgetV2 {
++    pub fn new(maximum_reported_process_peak_bytes: u64) -> Result<Self, ProcessMemoryRefusalV2> {
++        if maximum_reported_process_peak_bytes == 0 {
++            return Err(ProcessMemoryRefusalV2::InvalidBudget);
++        }
++        Ok(Self { maximum_reported_process_peak_bytes })
++    }
++
++    pub fn maximum_reported_process_peak_bytes(self) -> u64 {
++        self.maximum_reported_process_peak_bytes
++    }
++
++    fn admit(
++        self,
++        before: &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
++        after: &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
++    ) -> Result<(), ProcessMemoryRefusalV2> {
++        let before = before.as_ref().map_err(|_| ProcessMemoryRefusalV2::Unobserved)?;
++        let after = after.as_ref().map_err(|_| ProcessMemoryRefusalV2::Unobserved)?;
++        if before.pid != after.pid || after.reported_peak_bytes < before.reported_peak_bytes {
++            return Err(ProcessMemoryRefusalV2::IdentityOrHighWaterChanged);
++        }
++        if before.reported_peak_bytes.max(after.reported_peak_bytes)
++            > self.maximum_reported_process_peak_bytes
++        {
++            return Err(ProcessMemoryRefusalV2::ReportedPeakExceeded);
++        }
++        Ok(())
++    }
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum ProcessMemoryObservationErrorV2 {
++    UnsupportedPlatform,
++    Io { kind: std::io::ErrorKind, raw_os_error: Option<i32> },
++    StatusShape,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum ProcessMemoryRefusalV2 {
++    InvalidBudget,
++    Unobserved,
++    IdentityOrHighWaterChanged,
++    ReportedPeakExceeded,
++}
++
++/// Constructed only from the owner's bounded /proc/self/status read.
++/// Raw source bytes include the original kB units; reported fields use bytes.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct ProcessMemorySampleV2 {
++    pid: u32,
++    reported_peak_bytes: u64,
++    reported_resident_bytes: u64,
++    raw_status: Box<[u8]>,
++    status_digest: Digest32,
++}
++
++impl ProcessMemorySampleV2 {
++    pub fn pid(&self) -> u32 { self.pid }
++    pub fn reported_peak_bytes(&self) -> u64 { self.reported_peak_bytes }
++    pub fn reported_resident_bytes(&self) -> u64 { self.reported_resident_bytes }
++    pub fn raw_status(&self) -> &[u8] { &self.raw_status }
++    pub fn status_digest(&self) -> Digest32 { self.status_digest }
++
++    fn observe() -> Result<Self, ProcessMemoryObservationErrorV2> {
++        if !cfg!(target_os = "linux") {
++            return Err(ProcessMemoryObservationErrorV2::UnsupportedPlatform);
++        }
++        let read = || -> std::io::Result<Vec<u8>> {
++            let mut bytes = Vec::new();
++            File::open("/proc/self/status")?
++                .take((STATUS_LIMIT + 1) as u64)
++                .read_to_end(&mut bytes)?;
++            Ok(bytes)
++        };
++        let bytes = read().map_err(|error| ProcessMemoryObservationErrorV2::Io {
++            kind: error.kind(), raw_os_error: error.raw_os_error(),
++        })?;
++        Self::parse(bytes, std::process::id())
++    }
++
++    fn parse(bytes: Vec<u8>, expected_pid: u32) -> Result<Self, ProcessMemoryObservationErrorV2> {
++        use ProcessMemoryObservationErrorV2::StatusShape;
++        if bytes.len() > STATUS_LIMIT { return Err(StatusShape); }
++        let text = std::str::from_utf8(&bytes).map_err(|_| StatusShape)?;
++        let mut fields = [None; 3];
++        for line in text.lines() {
++            let Some((key, value)) = line.split_once(':') else { continue; };
++            let index = match key { "Pid" => 0, "VmHWM" => 1, "VmRSS" => 2, _ => continue };
++            if fields[index].is_some() { return Err(StatusShape); }
++            let mut words = value.split_whitespace();
++            let value = words.next().ok_or(StatusShape)?.parse::<u64>().map_err(|_| StatusShape)?;
++            let value = if index == 0 {
++                value
++            } else {
++                if words.next() != Some("kB") { return Err(StatusShape); }
++                value.checked_mul(1_024).ok_or(StatusShape)?
++            };
++            if words.next().is_some() || value == 0 { return Err(StatusShape); }
++            fields[index] = Some(value);
++        }
++        let [Some(pid), Some(peak), Some(resident)] = fields else { return Err(StatusShape); };
++        if pid != u64::from(expected_pid) || resident > peak { return Err(StatusShape); }
++        Ok(Self {
++            pid: expected_pid, reported_peak_bytes: peak, reported_resident_bytes: resident,
++            status_digest: Digest32::of_bytes(&bytes), raw_status: bytes.into_boxed_slice(),
++        })
++    }
++}
++
++/// Before/after are original process observations, including previous work and
++/// concurrent threads. Their difference is deliberately not reported as fit use.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct SharedTerminalProcessWorkV2 {
++    budget: SharedTerminalProcessBudgetV2,
++    before: Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
++    after: Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
++    memory_admission: Result<(), ProcessMemoryRefusalV2>,
++    observed_elapsed: Duration,
++}
++
++impl SharedTerminalProcessWorkV2 {
++    pub fn basis(&self) -> &'static str { "linux-proc-self-status-reported-process-hwm.v2" }
++    pub fn budget(&self) -> SharedTerminalProcessBudgetV2 { self.budget }
++    pub fn before(&self) -> &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2> { &self.before }
++    pub fn after(&self) -> &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2> { &self.after }
++    pub fn memory_admission(&self) -> Result<(), ProcessMemoryRefusalV2> { self.memory_admission }
++    /// Native dispatch through the final observation/control check; excludes
++    /// queue wait, reply construction and later final owner-admission checking.
++    pub fn observed_elapsed(&self) -> Duration { self.observed_elapsed }
++}
++
++#[derive(Debug, thiserror::Error)]
++pub enum SharedTerminalProcessTrainingErrorV2 {
++    #[error("original terminal fit or source validation: {0}")]
++    Fit(SharedTerminalCellError),
++    #[error("original native runtime error: {0}")]
++    Runtime(Box<RuntimeError>),
++    #[error("reported process memory refused: {0:?}")]
++    Memory(ProcessMemoryRefusalV2),
++    #[error("native owner admission changed after process-observed training")]
++    AdmissionChanged,
++}
++
++/// Owner-produced attempt. Earlier fit/runtime errors retain priority over a
++/// later memory refusal, whose independent result remains in process_work.
++#[derive(Debug)]
++pub struct SharedTerminalProcessTrainingAttemptV2 {
++    outcome: Result<SharedTerminalCandidateV1, SharedTerminalProcessTrainingErrorV2>,
++    fit_work: Option<TerminalCellFitWorkV1>,
++    process_work: SharedTerminalProcessWorkV2,
++}
++
++impl SharedTerminalProcessTrainingAttemptV2 {
++    pub fn outcome(&self) -> Result<&SharedTerminalCandidateV1, &SharedTerminalProcessTrainingErrorV2> {
++        self.outcome.as_ref()
++    }
++    pub fn fit_work(&self) -> Option<&TerminalCellFitWorkV1> { self.fit_work.as_ref() }
++    pub fn process_work(&self) -> &SharedTerminalProcessWorkV2 { &self.process_work }
++    pub fn into_parts(self) -> (
++        Result<SharedTerminalCandidateV1, SharedTerminalProcessTrainingErrorV2>,
++        Option<TerminalCellFitWorkV1>, SharedTerminalProcessWorkV2,
++    ) { (self.outcome, self.fit_work, self.process_work) }
++
++    pub(super) fn reject_after_admission_change(&mut self) {
++        if self.outcome.is_ok() {
++            self.outcome = Err(SharedTerminalProcessTrainingErrorV2::AdmissionChanged);
++        }
++    }
++}
++
++/// Same real terminal data and source signatures as V1, with an explicitly new
++/// resource basis. No artifact, working-memory number or credit approval input.
++pub struct SharedTerminalProcessTrainingRequestV2 {
++    pub policy_id: Sha256Digest,
++    pub dataset: Box<DatasetSnapshotReceiptV3>,
++    pub profile: TerminalCellProfileV1,
++    pub source_bindings: Vec<SignedDecisionReplayBindingV1>,
++    pub control: WorkControlV1,
++    pub process_budget: SharedTerminalProcessBudgetV2,
++}
++
++impl SharedTerminalRuntimeOwnerV1 {
++    pub(super) async fn train_bound_process_observed_v2(
++        &self,
++        request: SharedTerminalProcessTrainingRequestV2,
++        state: &AgentdState,
++        cancellation: &CancellationToken,
++    ) -> Reply {
++        let started = Instant::now();
++        let SharedTerminalProcessTrainingRequestV2 {
++            policy_id, dataset, profile, source_bindings, control, process_budget,
++        } = request;
++        let before = ProcessMemorySampleV2::observe();
++        let before_admission = process_budget.admit(&before, &before);
++        let (mut outcome, fit_work) = match before_admission {
++            Err(error) => (Err(SharedTerminalProcessTrainingErrorV2::Memory(error)), None),
++            Ok(()) => match self.train_bound_observed(Request::TrainBoundObserved {
++                policy_id, dataset, profile, source_bindings, control: control.clone(),
++            }, state, cancellation).await {
++                Ok(Reply::TrainingAttempt(attempt)) => {
++                    let (outcome, work) = attempt.into_parts();
++                    (outcome.map_err(SharedTerminalProcessTrainingErrorV2::Fit), work)
++                }
++                Ok(_) => (Err(SharedTerminalProcessTrainingErrorV2::Runtime(Box::new(
++                    RuntimeError::Binding("observed fit reply family"),
++                ))), None),
++                Err(error) => (Err(SharedTerminalProcessTrainingErrorV2::Runtime(Box::new(error))), None),
++            },
++        };
++        let after = ProcessMemorySampleV2::observe();
++        let memory_admission = process_budget.admit(&before, &after);
++        if outcome.is_ok() {
++            let check = fit_work.as_ref().and_then(TerminalCellFitWorkV1::required_units)
++                .ok_or(SharedTerminalCellError::Binding("missing process-observed fit work"))
++                .and_then(|units| control.checkpoint(units).map_err(SharedTerminalTrainingAttemptV1::control_error));
++            if let Err(error) = check {
++                outcome = Err(SharedTerminalProcessTrainingErrorV2::Fit(error));
++            } else if let Err(error) = memory_admission {
++                outcome = Err(SharedTerminalProcessTrainingErrorV2::Memory(error));
++            }
++        }
++        Reply::ProcessTrainingAttemptV2(Box::new(SharedTerminalProcessTrainingAttemptV2 {
++            outcome, fit_work,
++            process_work: SharedTerminalProcessWorkV2 {
++                budget: process_budget, before, after, memory_admission,
++                observed_elapsed: started.elapsed(),
++            },
++        }))
++    }
++}
++
++#[cfg(test)]
++#[path = "shared_terminal_process_memory_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs
+@@ -0,0 +1,43 @@
++//! Synthetic status bytes exercise parsing and the distinct reported-process budget.
++//! They are never accepted as production observations or injected into the actor.
++
++use super::*;
++
++fn sample(peak_kib: u64, resident_kib: u64) -> Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2> {
++    ProcessMemorySampleV2::parse(
++        format!("Name:\tfixture\nPid:\t17\nVmHWM:\t{peak_kib} kB\nVmRSS:\t{resident_kib} kB\n").into_bytes(),
++        17,
++    )
++}
++
++#[test]
++fn reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation() {
++    let before = sample(8_192, 1_024);
++    let unchanged = sample(8_192, 512);
++    let limit = SharedTerminalProcessBudgetV2::new(4_096 * 1_024).unwrap();
++    assert_eq!(limit.admit(&before, &unchanged), Err(ProcessMemoryRefusalV2::ReportedPeakExceeded));
++    let limit = SharedTerminalProcessBudgetV2::new(8_192 * 1_024).unwrap();
++    assert_eq!(limit.admit(&before, &unchanged), Ok(()));
++    assert_eq!(limit.admit(&before, &sample(8_191, 512)), Err(ProcessMemoryRefusalV2::IdentityOrHighWaterChanged));
++    assert_eq!(limit.admit(&before, &Err(ProcessMemoryObservationErrorV2::UnsupportedPlatform)), Err(ProcessMemoryRefusalV2::Unobserved));
++    let before = before.unwrap();
++    assert_eq!((before.pid(), before.reported_peak_bytes(), before.reported_resident_bytes()), (17, 8_388_608, 1_048_576));
++    assert_eq!(before.status_digest(), Digest32::of_bytes(before.raw_status()));
++}
++
++#[test]
++fn status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields() {
++    let original = "Pid: 17\nVmHWM: 8192 kB\nVmRSS: 1024 kB\n";
++    for bad in [
++        original.replace("Pid: 17", "Pid: 18"),
++        original.replace("VmHWM: 8192 kB", "VmHWM: 8192 bytes"),
++        original.replace("VmHWM: 8192 kB", "VmHWM: 18014398509481984 kB"),
++        original.replace("VmRSS: 1024 kB\n", ""),
++        format!("{original}VmHWM: 8192 kB\n"),
++        original.replace("VmRSS: 1024 kB", "VmRSS: 8193 kB"),
++    ] {
++        assert_eq!(ProcessMemorySampleV2::parse(bad.into_bytes(), 17), Err(ProcessMemoryObservationErrorV2::StatusShape));
++    }
++    assert_eq!(ProcessMemorySampleV2::parse(vec![b'x'; STATUS_LIMIT + 1], 17), Err(ProcessMemoryObservationErrorV2::StatusShape));
++    assert_eq!(SharedTerminalProcessBudgetV2::new(0), Err(ProcessMemoryRefusalV2::InvalidBudget));
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs
+@@ -0,0 +1,106 @@
++//! Invoked inside the existing signed native owner/publication fixture.
++//! Actual Linux proc observations are used; no mocked meter or RSS difference.
++
++use codex_hepta_bellman_operator::LearnedOperatorError;
++use codex_hepta_bellman_operator::StrictLearnedOperatorError;
++use codex_hepta_bellman_operator::TerminalCellError;
++use codex_hepta_bellman_operator::TerminalCellFitCostErrorV1;
++use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_bellman_operator::WorkControlError;
++use codex_hepta_bellman_operator::WorkControlV1;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_types::Digest32;
++
++use crate::ProcessMemoryObservationErrorV2;
++use crate::ProcessMemoryRefusalV2;
++use crate::SharedTerminalCandidateV1;
++use crate::SharedTerminalCellError;
++use crate::SharedTerminalProcessBudgetV2;
++use crate::SharedTerminalProcessTrainingErrorV2 as ProcessError;
++use crate::SharedTerminalProcessTrainingRequestV2;
++use crate::SharedTerminalRuntimeErrorV1 as Error;
++use crate::SharedTerminalRuntimeReplyV1 as Reply;
++use crate::SharedTerminalRuntimeRequestV1 as Request;
++use crate::SignedDecisionReplayBindingV1;
++use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
++use super::super::support::Fixture;
++
++enum Case { Success, PreviousProcessPeak, Cancelled, InsufficientSamples }
++
++pub(super) async fn exercise(
++    fixture: &Fixture,
++    policy_id: &Sha256Digest,
++    dataset: &DatasetSnapshotReceiptV3,
++    profile: &TerminalCellProfileV1,
++    bindings: &[SignedDecisionReplayBindingV1],
++    original: &SharedTerminalCandidateV1,
++) {
++    let before = fixture.learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap();
++    for case in [Case::Success, Case::PreviousProcessPeak, Case::Cancelled, Case::InsufficientSamples] {
++        let (control, cancel) = WorkControlV1::new(60_000, 4).unwrap();
++        if matches!(case, Case::Cancelled) { cancel.cancel(); }
++        let mut profile = profile.clone();
++        if matches!(case, Case::InsufficientSamples) { profile.minimum_samples_per_action = 2; }
++        let limit = if matches!(case, Case::PreviousProcessPeak) { 1 } else { u64::MAX };
++        let Reply::ProcessTrainingAttemptV2(attempt) = fixture.handle.call(
++            Request::TrainBoundProcessObservedV2(Box::new(SharedTerminalProcessTrainingRequestV2 {
++                policy_id: policy_id.clone(), dataset: Box::new(dataset.clone()),
++                profile, source_bindings: bindings.to_vec(), control,
++                process_budget: SharedTerminalProcessBudgetV2::new(limit).unwrap(),
++            })),
++        ).await.expect("actual native process-observed request") else { panic!("attempt reply") };
++        if !cfg!(target_os = "linux") {
++            assert!(matches!(attempt.outcome(), Err(ProcessError::Memory(ProcessMemoryRefusalV2::Unobserved))));
++            assert_eq!(attempt.process_work().before(), &Err(ProcessMemoryObservationErrorV2::UnsupportedPlatform));
++            assert_eq!(attempt.process_work().after(), &Err(ProcessMemoryObservationErrorV2::UnsupportedPlatform));
++            assert!(attempt.fit_work().is_none());
++        } else {
++            for sample in [attempt.process_work().before(), attempt.process_work().after()] {
++                let sample = sample.as_ref().expect("real proc observation");
++                assert_eq!(sample.pid(), std::process::id());
++                assert_eq!(sample.status_digest(), Digest32::of_bytes(sample.raw_status()));
++                assert!(sample.reported_peak_bytes() >= sample.reported_resident_bytes());
++                assert!(sample.reported_resident_bytes() > 0);
++            }
++            match case {
++                Case::Success => {
++                    let candidate = attempt.outcome().expect("actual fitted artifact");
++                    assert_eq!(candidate.artifact(), original.artifact());
++                    assert_eq!(candidate.source_use_digest(), original.source_use_digest());
++                    let work = attempt.fit_work().expect("actual fit");
++                    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (2, 2));
++                    assert_eq!(work.require_cell_update_memory(), Err(TerminalCellFitCostErrorV1::MemoryUnobserved));
++                    assert_eq!(attempt.process_work().memory_admission(), Ok(()));
++                    let retained_fit = work.clone();
++                    let retained_process = attempt.process_work().clone();
++                    let Error::ProcessTrainingAdmissionChangedV2(refused) =
++                        SharedTerminalRuntimeOwnerV1::admission_changed_reply(Reply::ProcessTrainingAttemptV2(attempt))
++                        else { panic!("retained process refusal") };
++                    assert!(matches!(refused.outcome(), Err(ProcessError::AdmissionChanged)));
++                    assert_eq!(refused.fit_work(), Some(&retained_fit));
++                    assert_eq!(refused.process_work(), &retained_process);
++                }
++                Case::PreviousProcessPeak => {
++                    assert!(matches!(attempt.outcome(), Err(ProcessError::Memory(ProcessMemoryRefusalV2::ReportedPeakExceeded))));
++                    assert!(attempt.fit_work().is_none(), "the old process peak alone rejects before fit");
++                }
++                Case::Cancelled => {
++                    assert!(matches!(attempt.outcome(), Err(ProcessError::Fit(SharedTerminalCellError::Cell(
++                        TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                            LearnedOperatorError::WorkControl(WorkControlError::Cancelled))))))));
++                    assert!(attempt.fit_work().is_none());
++                }
++                Case::InsufficientSamples => {
++                    assert!(matches!(attempt.outcome(), Err(ProcessError::Fit(SharedTerminalCellError::Cell(
++                        TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                            LearnedOperatorError::InsufficientCellSamples { .. })))))));
++                    let work = attempt.fit_work().expect("actual partial fit");
++                    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (2, 0));
++                }
++            }
++        }
++        let after = fixture.learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap();
++        assert_eq!(after, before, "observation and training do not rewrite the source ledger");
++    }
++}
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+@@ -28,6 +28,16 @@
+ mod pen;
+ #[path = "shared_terminal_runtime_observed.rs"]
+ mod observed;
++#[path = "shared_terminal_process_memory.rs"]
++mod process_memory;
++pub use process_memory::ProcessMemoryObservationErrorV2;
++pub use process_memory::ProcessMemoryRefusalV2;
++pub use process_memory::ProcessMemorySampleV2;
++pub use process_memory::SharedTerminalProcessBudgetV2;
++pub use process_memory::SharedTerminalProcessTrainingAttemptV2;
++pub use process_memory::SharedTerminalProcessTrainingErrorV2;
++pub use process_memory::SharedTerminalProcessTrainingRequestV2;
++pub use process_memory::SharedTerminalProcessWorkV2;
+ #[path = "shared_terminal_runtime_protocol.rs"]
+ mod protocol;
+ use protocol::Command;
+@@ -388,6 +398,9 @@
+             request @ Request::TrainBoundObserved { .. } => {
+                 self.train_bound_observed(request, state, cancellation).await?
+             }
++            Request::TrainBoundProcessObservedV2(request) => {
++                self.train_bound_process_observed_v2(*request, state, cancellation).await
++            }
+             Request::Publish { candidate, request } => Reply::Publication(Box::new(
+                 self.replay
+                     .publish_with_ledger_check(
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+@@ -32,6 +32,8 @@
+ use crate::SharedTerminalCandidateV1;
+ use crate::SharedTerminalCellError;
+ use crate::SharedTerminalTrainingAttemptV1;
++use crate::SharedTerminalProcessTrainingAttemptV2;
++use crate::SharedTerminalProcessTrainingRequestV2;
+ use crate::SignedDecisionReplayBindingV1;
+ 
+ /// Native typed values, not a public wire protocol. Signatures and open files
+@@ -91,6 +93,8 @@
+         source_bindings: Vec<SignedDecisionReplayBindingV1>,
+         control: WorkControlV1,
+     },
++    /// Linux reported-process memory basis; V1 working bytes remain unobserved.
++    TrainBoundProcessObservedV2(Box<SharedTerminalProcessTrainingRequestV2>),
+     Publish {
+         candidate: Box<SharedTerminalCandidateV1>,
+         request: Box<LearningArtifactPublishRequestV1>,
+@@ -126,6 +130,7 @@
+     Dataset(Box<DatasetSnapshotReceiptV3>),
+     Candidate(Box<SharedTerminalCandidateV1>),
+     TrainingAttempt(Box<SharedTerminalTrainingAttemptV1>),
++    ProcessTrainingAttemptV2(Box<SharedTerminalProcessTrainingAttemptV2>),
+     Publication(Box<PublishedSharedTerminalCandidateV1>),
+     Loaded(SharedTerminalRuntimeModelV1),
+     Prediction(TabularOperatorPredictionV1),
+@@ -168,6 +173,8 @@
+     PenPhase(#[from] HcsnPenModelErrorV1),
+     #[error("agentd admission changed after observed training; no candidate is returned")]
+     ObservedTrainingAdmissionChanged(Box<SharedTerminalTrainingAttemptV1>),
++    #[error("agentd admission changed after process-observed training; no candidate is returned")]
++    ProcessTrainingAdmissionChangedV2(Box<SharedTerminalProcessTrainingAttemptV2>),
+     #[error("agentd admission changed after terminal operation")]
+     AdmissionChanged {
+         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
+@@ -191,6 +198,7 @@
+                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
+             ),
+             Self::ObservedTrainingAdmissionChanged(_)
++            | Self::ProcessTrainingAdmissionChangedV2(_)
+             | Self::CaptureRefused(_)
+             | Self::Busy
+             | Self::ModelCapacity
+@@ -267,6 +275,13 @@
+                 || dataset.snapshot.source_record_digests.len() > 4096)
+         {
+             return Err(SharedTerminalRuntimeErrorV1::Binding("observed training bounds"));
++        }
++        if let SharedTerminalRuntimeRequestV1::TrainBoundProcessObservedV2(request) = &request
++            && (!(1..=4096).contains(&request.source_bindings.len())
++                || !(1..=128).contains(&request.profile.action_ids.len())
++                || request.dataset.snapshot.source_record_digests.len() > 4096)
++        {
++            return Err(SharedTerminalRuntimeErrorV1::Binding("process-observed training bounds"));
+         }
+         let (response, receive) = oneshot::channel();
+         self.sender
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
+@@ -67,6 +67,10 @@
+ 
+     pub(crate) fn admission_changed_reply(reply: Reply) -> Error {
+         let recovery = match reply {
++            Reply::ProcessTrainingAttemptV2(mut attempt) => {
++                attempt.reject_after_admission_change();
++                return Error::ProcessTrainingAdmissionChangedV2(attempt);
++            }
+             Reply::TrainingAttempt(mut attempt) => {
+                 attempt.reject_candidate(SharedTerminalCellError::Binding(
+                     "native owner admission changed",
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
+@@ -49,6 +49,8 @@
+ 
+ #[path = "shared_terminal_runtime_observed_tests.rs"]
+ mod observed;
++#[path = "shared_terminal_runtime_process_memory_tests.rs"]
++mod process_memory;
+ 
+ #[tokio::test]
+ async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
+@@ -260,6 +262,7 @@
+         panic!("expected candidate")
+     };
+     observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
++    process_memory::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
+     let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
+     let Reply::Publication(published) = fixture
+         .handle
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -89,6 +89,14 @@
+ pub use shared_terminal_runtime::NativeTerminalRunBindingV1;
+ pub use shared_terminal_runtime::NativeTerminalSignedOutcomeWireV1;
+ pub use shared_terminal_runtime::PreparedNativeTerminalCaptureV1;
++pub use shared_terminal_runtime::ProcessMemoryObservationErrorV2;
++pub use shared_terminal_runtime::ProcessMemoryRefusalV2;
++pub use shared_terminal_runtime::ProcessMemorySampleV2;
++pub use shared_terminal_runtime::SharedTerminalProcessBudgetV2;
++pub use shared_terminal_runtime::SharedTerminalProcessTrainingAttemptV2;
++pub use shared_terminal_runtime::SharedTerminalProcessTrainingErrorV2;
++pub use shared_terminal_runtime::SharedTerminalProcessTrainingRequestV2;
++pub use shared_terminal_runtime::SharedTerminalProcessWorkV2;
+ pub use shared_terminal_runtime::SharedTerminalRuntimeBootstrapV1;
+ pub use shared_terminal_runtime::SharedTerminalRuntimeErrorV1;
+ pub use shared_terminal_runtime::SharedTerminalRuntimeHandleV1;

@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "subject": "priority original-artifact Actions transport; no gate execution",
+  "sources": {
+    "helper": "aee2f0b8e7c4e6b4934ae70b8c4adac580fb460c",
+    "protocol": "e23d63785a1db30735854e633f34684ed4c53638",
+    "workflow": "28501dfb73fe86cbb11f3385bf3ab18acc0c2d94",
+    "run": "021ccbfb2f32ab91db8f7d397e9a3f4616c15665",
+    "reader": "311e9e9d6a0c68e875b2ddb1a8740d3b8296189b",
+    "phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+    "original_run": "83012e9931be1957551425aa2f5e04e299a115ad"
+  },
+  "scope": {
+    "helper_original_394_lines_fully_read": true,
+    "final_eight_line_delta_read": true,
+    "protocol_130_lines_and_workflow_72_lines_fully_read": true,
+    "run_six_source_closure_read": true,
+    "frozen_reader_download_unpack_validate_re_read": true,
+    "phase_implementation_not_reaudited_in_this_review": true
+  },
+  "findings": {
+    "remaining_static_blockers": [],
+    "resolved": [
+      "Both child and parent now observe the original deadline after final stdout; an otherwise successful late observation rewrites only failure and returns1."
+    ],
+    "auth": "Bearer token only goes to the two fixed GitHub API paths. NoRedirect does not forward the authenticated Request. A fresh frozen download opener carries no Authorization/Cookie. No token or signed URL is intentionally persisted; memory secure erasure is not claimed.",
+    "identity": "One fixed original artifact17158357988/run50141019854/attempt1/head e226be...; metadata size/digest then downloaded original ZIP SHA and36source raw pins. Full original bytes are preserved and errors do not switch artifact.",
+    "scope": "Transport integrity can pass with the original integration receipt failed. Original gate code is never imported from the ZIP or executed. Known pinned311e and phase are the only reusable execution support.",
+    "resources": "Separate per-process CPU15/16,AS256MiB,one CPU/nice15; child120,parent150,shared phase cleanup2.72MiB is a final admitted payload envelope, not a quota. Source/preflight failure may prevent a complete receipt; unknown is not success.",
+    "archive": "Original ZIP,all original members,source snapshots,raw API metadata and available failure/partial logs retained. Bounded escaped display is not a replacement for raw originals. New uploaded ZIP remains to be independently checked.",
+    "workflow": "One push path/attempt1,contents:read/actions:read,pinned actions,event SHA,nonpersistent credentials,always hidden-artifact upload; no schedule/workflow_dispatch/old gate trigger."
+  },
+  "actual_static_checks": {
+    "reverse_delta_matches": true,
+    "source_count": 6,
+    "declared_bytes": 70499
+  },
+  "official_version_reference": {
+    "url": "https://docs.github.com/en/rest/about-the-rest-api/api-versions",
+    "observed_supported_version": "2026-03-10",
+    "retrieved_search_ref": "turn163096828search0"
+  },
+  "execution": {
+    "ast": false,
+    "import": false,
+    "child": false,
+    "download": false,
+    "gate": false,
+    "science": false,
+    "h": false
+  },
+  "decision": "no_remaining_static_blocker_within_declared_scope; actual transport and artifact verification pending"
+}

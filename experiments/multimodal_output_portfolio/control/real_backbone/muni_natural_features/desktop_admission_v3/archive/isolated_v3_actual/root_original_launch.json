@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "import hashlib, sys\nsource = sys.stdin.buffer.read(65537)\nif len(source) != 15193 or hashlib.sha256(source).hexdigest() != \"58fcaa2cf24e0e42489f48fc8df5136bc21ef1e5e0fa1ba9061e8e9a62935d15\":\n    raise SystemExit(\"archive source byte identity mismatch\")\nexec(compile(source, \"<natural36_isolated_archive_v3>\", \"exec\"), {\"__name__\": \"__main__\"})\n"
+    ],
+    "created_unix_ms": 1797569090868,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a287779534-774e-43d0",
+    "idempotency_key": "ndu-natural36-isolated-git-archive-v3-20261218-58fcaa2c",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a287779534-774e-43d0",
+    "request_digest": "75ed6bd08d72ca6734cb31ab4616fd337ebb07498601565965cf94606b22e335",
+    "request_fingerprint": 8497566615388473959,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a287779534-774e-43d0"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a287779534-774e-43d0"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

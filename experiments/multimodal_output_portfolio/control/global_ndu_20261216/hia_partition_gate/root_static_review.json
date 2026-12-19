@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.hia-gate-root-static-review.v1",
+  "core_git_blob": "69956ca8e2aaa30c5acadc5a95624edf33f84bed",
+  "workload_git_blob": "76a20e0958fe3a4139ae298ff5ee83a1ed170882",
+  "contract_git_blob": "d3bb069cfe7d883146000ded26a662d0662a823a",
+  "core_complete_read": true,
+  "contract_complete_read": true,
+  "workload_decimal_tokens_checked_with_bigint": true,
+  "case_count": 40,
+  "unique_vectors": 40,
+  "expected_counts": {
+    "0": 8,
+    "1": 6,
+    "2": 10,
+    "3": 10,
+    "4": 6
+  },
+  "checks": [
+    "Six-argument u64 ABI; ten acyclic blocks; subtraction reached only after unsigned remaining>=reserve",
+    "Noncanonical flag rejected first; missing bounds do not invalidate independent budget-only results",
+    "Zero cost is empty-set sentinel only under strict positive-cost action contract",
+    "STOP upper and continuation lower are bounds of different objects; the weak dominance direction is <=, with common outward quantization",
+    "Min refinement cost and complete emission reserve are external invariant contracts; return4 does not authorize an arbitrary action",
+    "All 40 exact workload argument vectors and expected codes cross-checked independently as BigInt tokens; JSON.parse of large numeric literals was not used"
+  ],
+  "limits": [
+    "Static semantic and integer expectation review only",
+    "No HIA candidate, verify, emit, evaluate, adopt, model execution or training performed by root for this candidate",
+    "External bounds and common objective/state/version/coverage remain caller obligations"
+  ],
+  "result": "no_static_blocking_finding"
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "hepta-static-review-v1",
+  "reviewer": "repo_audit",
+  "reviewed_blob": "da7f8776dbcb2ce75bbb576e074f0286c6e9e048",
+  "source_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/da7f8776dbcb2ce75bbb576e074f0286c6e9e048",
+  "review_scope": "Full text mathematical and interface-scope review of this 146-line note. Upstream ECTA/NDU-RL/FBSDE sources were not all independently reread in this review.",
+  "read_at_utc": "2026-12-17 15:01:09 UTC",
+  "result": "No mathematical or scope-blocking issue found in the reviewed note.",
+  "checks": [
+    "Action-inclusive CE is at most the linear action mixture of conditional action CE; the stated two-action 0/1 example gives log(8/5)/log(4), strictly below 1/2.",
+    "The negative-exponential terminal expectation is negative, and -log(-v)/eta has derivative -1/(eta*v)>0. The root ranking statement is valid for the fixed root problem; averaging over prompts does not generally commute with that readout.",
+    "For reward CE with adapted additive reward, the Brownian equation has drift -r+eta*||Z||^2/2. The stated quadratic-driver sign is correct, and martingale representation/integrability/jump restrictions are preserved.",
+    "The discount flattening condition eta_next=beta*eta and reward measurability/tower conditions remain explicit; no general nonlinear NDU flattening claim is made.",
+    "The three child-perturbation derivatives distinguish E[Psi(V)], Psi(E[V]), and conditional CE. The action mixture derivative applies only to its declared linear-action-mixing profile.",
+    "The joint-law derivative is scoped to common coordinates/support and permits explicit-parameter, path, score, and necessary boundary terms without double-counting one noise source.",
+    "Differentiating Z*Sigma=B gives (dZ)*Sigma=dB-Z*dSigma. The note explicitly separates Z from a neural parameter gradient and requires conditional moment and covariance domain contracts.",
+    "The unsigned HIA gate, MUNI ODE, Merton local/quadratic analogy, and natural feature-generation experiment are not presented as an implemented general tensor/BSDE/global-neural-optimality backend."
+  ],
+  "qualifications": [
+    "This is a static mathematical review, not a fresh proof of all upstream existence/HJB/discretization results.",
+    "No code import, new oracle, training, model inference, native compile, verify, emit, or evaluate was performed by this review.",
+    "External source fidelity remains attached to the note author's exact source-read evidence; this review does not replace that evidence."
+  ],
+  "execution_performed": false,
+  "science_performed": false
+}

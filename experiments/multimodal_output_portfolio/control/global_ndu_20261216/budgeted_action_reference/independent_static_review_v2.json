@@ -1,0 +1,66 @@
+{
+  "review_type": "independent_static_delta_review",
+  "status": "passed_no_new_execution",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_v1_git_blob": "7a6b5f6a03d42e676f7196d3bf5fb411d5b99f46",
+  "source_v2_git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+  "inherited_full_source_review_git_blob": "b2c180c28003a4dd7d96fe5a440b2fccfb1ffbbe",
+  "method": {
+    "both_source_bytes_retrieved": true,
+    "source_text_compared": true,
+    "comparison": "line-sequence comparison against the fully read v1; all added/deleted lines inspected in context",
+    "old_lines": 351,
+    "new_lines": 391,
+    "added_lines": 49,
+    "removed_lines": 9,
+    "net_additional_lines": 40,
+    "torch_imported": false,
+    "source_executed": false,
+    "fixtures_executed": false,
+    "scientific_trials": 0
+  },
+  "changes_reviewed": [
+    {
+      "change": "Named POLICY_LOGIT_BOUND=1.5 replaces the same literal",
+      "finding": "The actor family is unchanged by this substitution."
+    },
+    {
+      "change": "Explicit static mode and public static_stop",
+      "finding": "Exactly one of supplied-base rollout, fixed-history replay and static mode is required. Static mode has one replica, performs the existing encoder initialization and one decoder evaluation, bypasses the policy/reset loop, and records terminal reason static_stop."
+    },
+    {
+      "change": "Static-stop ledger and law",
+      "finding": "Spent is initialization plus decoder reserve consumed once; no policy work, policy fee, refine work, reset density or selected-action factor is added. Terminal index is zero and terminal discount is one. Joint log density is the correct parameter-independent zero for this deterministic baseline."
+    },
+    {
+      "change": "Existing rollout/replay behavior",
+      "finding": "For static=False, loop and actual action/reset operations retain v1 behavior. Replay length validation now explicitly applies only when histories is not None. Missing/extra replay actions still fail."
+    },
+    {
+      "change": "Additional report metadata",
+      "finding": "Mode, policy class, channel/action order, explicit fee schedule and fixed reward bounds distinguish the two algorithm contracts. Cached encoder invocation count remains separate from per-trajectory logical deployment work."
+    },
+    {
+      "change": "detached_trace",
+      "finding": "For the reference's owned tensors, scalar types, immutable profile and string-keyed containers, it produces detached JSON-safe values, rejects nonfinite tensors/floats and unsupported values, and never pickles or executes graph-bearing content."
+    }
+  ],
+  "gradient_contract": {
+    "raw_payoff_relation": "For a legal learned immediate-STOP history, R_static = R_learned_STOP + fee_policy. Their raw payoff path derivatives agree because that fee is fixed.",
+    "transformed_path_relation": "For eta>0 with the same fixed center, h_learned_STOP = exp(eta*fee_policy)*h_static. Therefore transformed-payoff path gradients must not be asserted equal merely because raw-payoff derivatives agree.",
+    "law_relation": "Static STOP has zero law score. A learned STOP history retains the selected categorical score, including the full encoder/state dependence of policy logits.",
+    "legitimate_zeros": "Static baseline policy-only and refine-only parameters are unused and should have zero full-objective gradient, while encoder/initial-state/decoder paths can remain active."
+  },
+  "interface_limits": [
+    "freeze_histories extracts action/N/U coordinates but does not encode the static algorithm choice. A static result must be replayed with static_stop, not silently turned into a learned STOP history; fixed-history replay can reject an empty history when a policy call is required.",
+    "The detached_trace helper is reviewed for the reference's declared result schema, not as a general serializer for arbitrary Python graphs, cyclic containers or undeclared tensor dtypes.",
+    "The v1 mathematical proof and review remain source-scoped; a new execution receipt must bind v2 rather than borrowing the old fixed-continue or v1 outcome.",
+    "Static STOP and bounded learned categorical control have different actual call/fee contracts. Neither one trajectory nor this static review establishes a quality improvement or global controller optimum."
+  ],
+  "blocking_findings": [],
+  "next_engineering_checks": [
+    "Compare immediate learned STOP and static STOP raw quality, raw payoff shift, logical ledger and actual invocation counters.",
+    "Check the correct transformed-gradient relation and zero static score rather than asserting transformed gradients equal.",
+    "Serialize a complete v2 result and retain exact source/dependency identity in the bounded gate."
+  ]
+}

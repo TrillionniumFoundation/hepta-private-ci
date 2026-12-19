@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.muni.range-recovery.v6",
+  "status": "prospective_source_frozen_not_staged_or_executed",
+  "parent_source_git_blob": "fd6a77907ef7b156e639cf40d31b6bfdc94ff47a",
+  "parent_source_sha256": "0defa5e579a576766694f6b9b70eca228c1d92211a8812f83dacac281a0f109a",
+  "parent_protocol_git_blob": "43c164a79651c7dcd9fe483d03cd4ab88407d8f3",
+  "source_git_blob": "8a0dab49d2a9a37ad325ff7b6b2593b75d319e2b",
+  "source_sha256": "d4f23a7211038d3d62637ae996ed53b2cf329bfb03a5598efc67ce1aa6ba436e",
+  "source_bytes": 12247,
+  "original_job": "1a28499384d-774e-2614",
+  "original_request_key": "ndu-muni-checkpoint-range-recovery-20261217-v5",
+  "original_exit_code": 4,
+  "original_timed_out": false,
+  "original_receipt": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-checkpoint-root-20261214-v1/restoration_20261217_v5/restoration.json",
+    "bytes": 33073,
+    "sha256": "d67da8fa6bd81def5f45bac69c241a1197c1b3ac7a642a24e8315ba28ed607c9",
+    "observation_basis": "Parent read the complete original receipt through read_multiple_files and supplied its byte identity; this candidate preparation does not claim a new remote observation.",
+    "elapsed_seconds": 1733.9381410218775,
+    "new_download_bytes": 223635623,
+    "automatic_resumptions_used": 8,
+    "transport_interruptions_reported": 9,
+    "complete": false
+  },
+  "original_stdout": {
+    "bytes_reported": 53780,
+    "full_stdout_archived_by_this_preparation": false,
+    "receipt_and_stdout_are_distinct": true
+  },
+  "verified_prefix": {
+    "bytes": 1021601959,
+    "sha256": "a6fef2689e9c6e853462d54433c661b5f34d8bc779033558babf5acdd9365076",
+    "launch_requires_full_rehash": true
+  },
+  "expected_final": {
+    "bytes": 1315848919,
+    "sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523"
+  },
+  "remaining_bytes": 294246960,
+  "changes": [
+    "Bind the failed v5 receipt by exact 33073-byte length and SHA256; parse the same bounded bytes that were hashed.",
+    "Require the old receipt schema to be v5 and complete to be the JSON boolean false; verify unchanged final asset and exact new prefix identity.",
+    "Use a fresh create-only restoration_20261217_v6 output directory while continuing the same locked partial file.",
+    "Reduce each HTTP Range extent from 8MiB to 2MiB. Keep existing read1 streaming at most 64KiB and all accepted-byte/prefix integrity checks.",
+    "Retain eight total qualifying resumptions and compute the finite maximum of149 logical urlopen Range attempts. Normal redirect hops within each attempt are not counted."
+  ],
+  "range_tradeoff": {
+    "choice_is_prospective_not_validated_performance": true,
+    "old_range_bytes": 8388608,
+    "new_range_bytes": 2097152,
+    "stream_read_bytes_unchanged": 65536,
+    "rationale": "Shorter response lifetimes and more frequent successful segment boundaries may help transport progress; accepted read1 blocks were already retained in v5.",
+    "limits_of_inference": "A smaller HTTP range does not reduce the 90s socket stall deadline or prove the timeout cause. More connections and response headers can increase total elapsed time. No throughput or success improvement is claimed.",
+    "minimum_complete_range_attempts_without_interruptions": {
+      "old_8MiB": 36,
+      "new_2MiB": 141
+    },
+    "counter_scope": "The149 bound covers outer urlopen Range attempts, not total wire-level HTTP requests. Normal redirects within an attempt add requests and latency. The frozen source report field named max_http_requests is retained for compatibility and has this logical-attempt meaning."
+  },
+  "unchanged_contract": {
+    "url": "https://huggingface.co/32V/MUNI/resolve/052aabbb6f07673a671edae187280a4196fb5917/muni_poe.pth",
+    "etag": "\"748aa96b2173625f1bd02a301f089a2877162e3356f41ae7874f56733be86512\"",
+    "partial_path": "cache/muni_poe.pth.restore_20261217_v1.partial",
+    "canonical_path": "cache/muni_poe.pth",
+    "response_requirements": "Exact206/Content-Range/Content-Length/ETag; identity encoding; no Transfer-Encoding",
+    "resumption_scope": "Transport-phase direct ConnectionResetError, TimeoutError, or validated early EOF only; resume exact fsynced offset under the original exclusive file lock.",
+    "non_retryable": "HTTP/auth/rate-limit errors, identity errors, file write errors, source/range deadline expiry, and integrity failures.",
+    "publication": "Same-file prefix lock and full SHA; create-only final hard-link publication; never overwrite an existing canonical asset.",
+    "space_guard": "Remaining bytes plus1GiB reserve; unchanged finite RLIMIT_FSIZE must admit the complete unchanged asset."
+  },
+  "limits": {
+    "range_bytes": 2097152,
+    "read_bytes": 65536,
+    "max_resumptions": 8,
+    "source_seconds": 3600,
+    "per_range_seconds": 600,
+    "socket_seconds": 90,
+    "supervisor_seconds": 3660,
+    "cpu_quota_percent": 100,
+    "memory_bytes": 536870912,
+    "nice": 10,
+    "max_logical_range_attempts": 149,
+    "redirect_hops_included_in_attempt_counter": false
+  },
+  "request_key": "ndu-muni-checkpoint-range-recovery-20261217-v6",
+  "output_directory": "restoration_20261217_v6",
+  "execution_admission": "Parent first verifies no active predecessor writer and unchanged failed v5 terminal. Stage exact candidate bytes, verify SHA, then start only the single new declared native transfer job; unknown launch must be reconciled by that job/key, never blindly replayed.",
+  "scope": {
+    "model_loaded": false,
+    "inventory_reexecuted": false,
+    "neural_forward_calls": 0,
+    "training_steps": 0,
+    "cloud_job_replayed": false,
+    "source_executed_during_preparation": false,
+    "H_or_SSH_called_during_preparation": false
+  },
+  "next_after_success": "Read the complete v6 final receipt and canonical asset identity; only then proceed to the separately frozen natural admission and36-plan pilot. A transfer success alone is no inference or quality result.",
+  "pre_execution_protocol_revision": "Clarify the counter unit only. The root-reviewed source8a0dab49d2a9a37ad325ff7b6b2593b75d319e2b is unchanged; no new transfer or Python execution is claimed."
+}

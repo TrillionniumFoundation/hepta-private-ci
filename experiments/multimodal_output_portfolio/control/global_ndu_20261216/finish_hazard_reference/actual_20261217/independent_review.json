@@ -1,0 +1,802 @@
+{
+  "schema": "hepta.finish-original-artifact-independent-review.v1",
+  "status": "passed",
+  "run_id": 50085041044,
+  "attempt": 1,
+  "head": "9dfea12208a53375df33c4f9e173c7a408de56f1",
+  "artifact_id": 17134316080,
+  "actual_uploaded_zip_verified": true,
+  "zip": {
+    "bytes": 115466,
+    "sha256": "f718d92515e73cc5ba7314dae6e3d5fe4c2aa4e496540cac56757aab3661d046",
+    "git_blob": "65c5fb4dc43804b17b35abe8275a6952d5926efe"
+  },
+  "file_count": 54,
+  "source_count": 17,
+  "numeric": {
+    "full_gradients": 12,
+    "independent_decimal_rows": 6,
+    "saved_fd_pairs_checked": 240,
+    "rejection_receipts_witnessed": 27,
+    "max_abs_gradient_error": 3.469446951953614e-17,
+    "max_abs_saved_fd_error": 2.506689300574294e-11,
+    "max_abs_value_error": 1.1102230246251565e-16,
+    "forward_product_reference": [
+      {
+        "profile": "horizon_only",
+        "risk": "neutral",
+        "value": 0.46578275154703147,
+        "gradient": [
+          -0.012435274199866479,
+          0.03499948586416777,
+          -0.011745533390807915,
+          0.012082992200615197,
+          -0.03422235542329037,
+          0.013247795866621637,
+          0.0748608846467952,
+          -0.07917483034663432
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.23521093208640756,
+            0.1317943302787575,
+            0.08350126171941974
+          ],
+          [
+            0.5587510902838351,
+            0.2850270207893072,
+            0.08584290876049099,
+            0.07037898016636678
+          ],
+          [
+            0.43719064992062207,
+            0.26284245215584967,
+            0.16760683126383127,
+            0.132360066659697
+          ]
+        ]
+      },
+      {
+        "profile": "horizon_only",
+        "risk": "eta3",
+        "value": 0.23028216583794617,
+        "gradient": [
+          -0.0021408044501054326,
+          0.011501301454859033,
+          -0.005167855165252518,
+          0.001977364698448131,
+          -0.011328059227040999,
+          0.005646990337273488,
+          0.021301729278110405,
+          -0.02252498379333505
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.23521093208640756,
+            0.1317943302787575,
+            0.08350126171941974
+          ],
+          [
+            0.5587510902838351,
+            0.2850270207893072,
+            0.08584290876049099,
+            0.07037898016636678
+          ],
+          [
+            0.43719064992062207,
+            0.26284245215584967,
+            0.16760683126383127,
+            0.132360066659697
+          ]
+        ]
+      },
+      {
+        "profile": "budget_only",
+        "risk": "neutral",
+        "value": 0.4688361105575288,
+        "gradient": [
+          -0.022232076998374904,
+          0.06157231775362382,
+          -0.004156059181749589,
+          0.019580874920278695,
+          -0.05992778763199944,
+          0.0061024626362924965,
+          0.0586352725863394,
+          -0.06573304064435441
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.4505065240845848
+          ],
+          [
+            0.5587510902838351,
+            0.4412489097161649
+          ],
+          [
+            0.43719064992062207,
+            0.5628093500793779
+          ]
+        ]
+      },
+      {
+        "profile": "budget_only",
+        "risk": "eta3",
+        "value": 0.23323650052000086,
+        "gradient": [
+          -0.004232539162297345,
+          0.018950263635581898,
+          -0.0038890023958091844,
+          0.003377090467936595,
+          -0.018499421069604748,
+          0.0045512328476082975,
+          0.01289349082312641,
+          -0.014786549434049674
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.4505065240845848
+          ],
+          [
+            0.5587510902838351,
+            0.4412489097161649
+          ],
+          [
+            0.43719064992062207,
+            0.5628093500793779
+          ]
+        ]
+      },
+      {
+        "profile": "minimum_budget",
+        "risk": "neutral",
+        "value": 0.565,
+        "gradient": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_probabilities": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "profile": "minimum_budget",
+        "risk": "eta3",
+        "value": 0.2559630343651143,
+        "gradient": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_probabilities": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "profile": "one_segment",
+        "risk": "neutral",
+        "value": 0.565,
+        "gradient": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_probabilities": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "profile": "one_segment",
+        "risk": "eta3",
+        "value": 0.2559630343651143,
+        "gradient": [
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ],
+        "terminal_probabilities": [
+          [
+            1.0
+          ],
+          [
+            1.0
+          ],
+          [
+            1.0
+          ]
+        ]
+      },
+      {
+        "profile": "joint_boundary",
+        "risk": "neutral",
+        "value": 0.46578275154703147,
+        "gradient": [
+          -0.012435274199866479,
+          0.03499948586416777,
+          -0.011745533390807915,
+          0.012082992200615197,
+          -0.03422235542329037,
+          0.013247795866621637,
+          0.0748608846467952,
+          -0.07917483034663432
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.23521093208640756,
+            0.1317943302787575,
+            0.08350126171941974
+          ],
+          [
+            0.5587510902838351,
+            0.2850270207893072,
+            0.08584290876049099,
+            0.07037898016636678
+          ],
+          [
+            0.43719064992062207,
+            0.26284245215584967,
+            0.16760683126383127,
+            0.132360066659697
+          ]
+        ]
+      },
+      {
+        "profile": "joint_boundary",
+        "risk": "eta3",
+        "value": 0.23028216583794617,
+        "gradient": [
+          -0.0021408044501054326,
+          0.011501301454859033,
+          -0.005167855165252518,
+          0.001977364698448131,
+          -0.011328059227040999,
+          0.005646990337273488,
+          0.021301729278110405,
+          -0.02252498379333505
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.23521093208640756,
+            0.1317943302787575,
+            0.08350126171941974
+          ],
+          [
+            0.5587510902838351,
+            0.2850270207893072,
+            0.08584290876049099,
+            0.07037898016636678
+          ],
+          [
+            0.43719064992062207,
+            0.26284245215584967,
+            0.16760683126383127,
+            0.132360066659697
+          ]
+        ]
+      },
+      {
+        "profile": "zero_fixed_cost",
+        "risk": "neutral",
+        "value": 0.48626522621455454,
+        "gradient": [
+          -0.005490328171278283,
+          0.03017855728103194,
+          -0.008786166520425033,
+          0.005435790879579436,
+          -0.028721808342336633,
+          0.010636739922108474,
+          0.03186904055394992,
+          -0.03527611536847893
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.23521093208640756,
+            0.21529559199817724
+          ],
+          [
+            0.5587510902838351,
+            0.2850270207893072,
+            0.15622188892685776
+          ],
+          [
+            0.43719064992062207,
+            0.26284245215584967,
+            0.29996689792352826
+          ]
+        ]
+      },
+      {
+        "profile": "zero_fixed_cost",
+        "risk": "eta3",
+        "value": 0.23717931444407525,
+        "gradient": [
+          0.0014839898077320726,
+          0.009645348192083921,
+          -0.002792872846322196,
+          -0.0014700289096939631,
+          -0.009325464298814957,
+          0.003263065004484079,
+          0.00722004745291271,
+          -0.008139499792385348
+        ],
+        "terminal_probabilities": [
+          [
+            0.5494934759154152,
+            0.23521093208640756,
+            0.21529559199817724
+          ],
+          [
+            0.5587510902838351,
+            0.2850270207893072,
+            0.15622188892685776
+          ],
+          [
+            0.43719064992062207,
+            0.26284245215584967,
+            0.29996689792352826
+          ]
+        ]
+      }
+    ],
+    "executed_archived_source": false,
+    "torch_imported": false,
+    "reran_engineering_gate": false,
+    "natural_quality_verified": false,
+    "population_expectation_verified": false
+  },
+  "members": {
+    "RUN_FINISH_HAZARD_TORCH_20261217.json": {
+      "bytes": 8637,
+      "sha256": "156b6174142860edb861e69895e3c63c310b1de9d917447865ca008d338017ad",
+      "git_blob": "c97102489b9679062093e798e7c7e249b664dba8"
+    },
+    "artifact_manifest.json": {
+      "bytes": 12321,
+      "sha256": "dc154f7936de98033c196b630373fcf22e44aace40415bea6a52b710df86b3e3",
+      "git_blob": "22b025281bd72c28ccc94143d0a9fda5920e7803"
+    },
+    "execution_identity.json": {
+      "bytes": 550,
+      "sha256": "7d7d6343b5739813fd180760ba696a1c6956d6223accacd27d5acaa12daacb5b",
+      "git_blob": "b3a9be5b91dfc8ea26671c21537db46e7024eefa"
+    },
+    "finish_gate.child_limits.json": {
+      "bytes": 224,
+      "sha256": "44bf809b82e1996b9e02263cda3f99771ba6546b918c6f3b0fed0c20effffee0",
+      "git_blob": "fc2da15d8a507645f6308439d9980df23fecf8c1"
+    },
+    "finish_gate.launch.json": {
+      "bytes": 138,
+      "sha256": "36fedd421108ed2016c9db94100df6c1670fd399651a7d59cb55466ea2f79cde",
+      "git_blob": "d4d5cb28054efb9669fbc53871040267845a9c9f"
+    },
+    "finish_gate.receipt.json": {
+      "bytes": 2657,
+      "sha256": "dde629128b8c20d5ca0d5d35d9480b14dcd8213c9ff51870a2076109ce20c468",
+      "git_blob": "bdab299964419670b42ac64f1da877ee15c0d38d"
+    },
+    "finish_gate.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "finish_gate.stdout": {
+      "bytes": 83,
+      "sha256": "0602126414e3449f7caac14c2993a4c964c7738a91a852f629331b1a0c3c50a1",
+      "git_blob": "7df0d21c79cd87e4341749f8c1c56063d12302fc"
+    },
+    "format.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "format.stdout": {
+      "bytes": 85,
+      "sha256": "6cf82c8a0b4a7844a07b535a5fb5de360550b12b912d09fdc9d40e6d21ccecf1",
+      "git_blob": "13cc7f0083b01d382d63995bde5f8dd721bcf1fc"
+    },
+    "format_receipt.json": {
+      "bytes": 571,
+      "sha256": "f041353038faa9cab04aeddc52a0e59f35cf7697ee4f1b31098141561a94ae13",
+      "git_blob": "2444fb4713acbd9a9a7dab19befed35e2a914dab"
+    },
+    "gate_phase_receipt.json": {
+      "bytes": 13215,
+      "sha256": "5f3920c2f6330d852805db9e10846a4a8990b3bb1769a92435dfd9b78dd4ab13",
+      "git_blob": "050dda3c3820f3ad390d1e7e0eb7d26e26c4bf3e"
+    },
+    "install_check.child_limits.json": {
+      "bytes": 209,
+      "sha256": "a06c625bb6deb81b7e7861c24cc133d22204a7962b7fc5a7726823e56eb78000",
+      "git_blob": "b8f8d7bdc86e7659756449722e754f37884a2083"
+    },
+    "install_check.launch.json": {
+      "bytes": 141,
+      "sha256": "a3b93b7b490ca4d5a567dbe326241256e1fa9355d92c880d911ef56666766188",
+      "git_blob": "42c3946a005f38e567c75aa758877965b044758d"
+    },
+    "install_check.receipt.json": {
+      "bytes": 2073,
+      "sha256": "1f77d9194bd66a6514f0d49f02de3e88ea4c58dc044d2e839c291ce1b243125d",
+      "git_blob": "ae0fbf66d4ef392fc400e99c79a1a22da1f45a41"
+    },
+    "install_check.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "install_check.stdout": {
+      "bytes": 30,
+      "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+      "git_blob": "c688d8ccdad82420475fc31cb40020cccfeeef2b"
+    },
+    "install_freeze.child_limits.json": {
+      "bytes": 209,
+      "sha256": "591df51ec2e5c80f08ce5dfa70520cbb1d07e86754ba072d6bd2637a77644f2c",
+      "git_blob": "941c2bc5fa6d1dcc1889a460a2216bb9615222c8"
+    },
+    "install_freeze.launch.json": {
+      "bytes": 142,
+      "sha256": "b3da7700e5c582eb26d488b995bff4bcebe668000ed9d37ecc78da0a343e1ed2",
+      "git_blob": "8b42fcc10165b4c8118b3f66ca7d7a4f9c5cdda1"
+    },
+    "install_freeze.receipt.json": {
+      "bytes": 2117,
+      "sha256": "b8a6cc74b38b4847ed3ac461cd1bce60e5eb687cb3efdfab40cf9a954f1cb1fb",
+      "git_blob": "ef0d14490541e46f9a5633a9b5210b18b67786f0"
+    },
+    "install_freeze.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "install_freeze.stdout": {
+      "bytes": 2523,
+      "sha256": "3be254bfcc590cc44259b3ff39eaabf735641b84e958fa10dc9209f77a91c393",
+      "git_blob": "739c6a6508aa8ad25525df5b55320f4dac2b7d47"
+    },
+    "install_phase_receipt.json": {
+      "bytes": 20377,
+      "sha256": "9ec5851dfb2db5ab8d865c1c9a0b85c00d2653c7ea3895fcdcaea24b334fd68b",
+      "git_blob": "75ae81158db31f6bce62be6315ff277740913fa2"
+    },
+    "install_report.json": {
+      "bytes": 111792,
+      "sha256": "5d9cdbeafa807624b56cfd62c50fbbf45ff163f5a8dbfec75c598a2859a6e390",
+      "git_blob": "a384317168e4cc19d4a54854988e859e7080cbb3"
+    },
+    "install_venv.child_limits.json": {
+      "bytes": 209,
+      "sha256": "740797a2da66a617dbf7f8b93fad943bc4bc9ea5b44b76ed13eebab3fa87979b",
+      "git_blob": "f9f4e86921ed04fe1e98b8d178becf25c7dff8bf"
+    },
+    "install_venv.launch.json": {
+      "bytes": 140,
+      "sha256": "21f6b1ff669838799b0c8da4594b39ca4d48f9314907ea8abf3d13042358dbcb",
+      "git_blob": "e1601fe9bed61def12bf435dcc019a638ac0c447"
+    },
+    "install_venv.receipt.json": {
+      "bytes": 2145,
+      "sha256": "197ef0605dbef0ed45b1534420d99c56727d6e1508b172c351aa8853714a3cd4",
+      "git_blob": "108199a189929c82c0bfa4e65be6120b4367a8bf"
+    },
+    "install_venv.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "install_venv.stdout": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "install_wheels.child_limits.json": {
+      "bytes": 209,
+      "sha256": "e3716352565ae8d6f487f219d144819beabb8fc3714cc3a9685840f315c202e7",
+      "git_blob": "3ef80cc7281642682c94dcb1641ca439fb2597ae"
+    },
+    "install_wheels.launch.json": {
+      "bytes": 142,
+      "sha256": "61bf716377e454207879e40d2daadb8aa5ca5684547d2de3212fe3daadea88b8",
+      "git_blob": "9f4a9a0d146aba39bf893fdc0966f2fad16b6b93"
+    },
+    "install_wheels.stdout": {
+      "bytes": 5219,
+      "sha256": "7d84b11dee4573147f342f46a79e35a52ac3d8915a36eaf705bac0e59bd4fe36",
+      "git_blob": "0d866476285a8b19ce2076837a33a79ed5ec4caa"
+    },
+    "install_wheels.stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    "install_wheels.receipt.json": {
+      "bytes": 2947,
+      "sha256": "74a36dce8f61e7e16e83fdf01bc08dd27453864031a684ce55a96865354a840b",
+      "git_blob": "7c566ae541ff5e373dc81ea61b2624b4a4ddbded"
+    },
+    "result.json": {
+      "bytes": 81977,
+      "sha256": "0586ca9ee32ddfbc7d1bf7fabec04163c02d2ea5df3f4aa3589654598e82180e",
+      "git_blob": "563e4d1f7a3fa93683809ce54c1f237eed4a25ad"
+    },
+    "source/.github/workflows/ndu-finish-hazard-engineering.yml": {
+      "bytes": 11053,
+      "sha256": "82ab92c6b05575e0a58e351abda2bec2fb02fa307fbeafbfa2f78be23efe6224",
+      "git_blob": "998d02d67fedb607a2ffdf46cf3c28c4683f0833"
+    },
+    "source/codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/GATE_PROTOCOL.md": {
+      "bytes": 4326,
+      "sha256": "54b755b4c74119f718f3a486d6dbf50e659187cae89e0bc454c9b9a663445106",
+      "git_blob": "e657d02e503a5c56c8127443d9ab8e63e4ca9052"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/PROTOCOL.md": {
+      "bytes": 7420,
+      "sha256": "f1c3bd85b0f6b240c7d3d27ab7cce7264b0149c9bfa77605fbbf690344689ed8",
+      "git_blob": "e493353c56b1aa991ed44d7fbabdbdf7d68f668c"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_budget.py": {
+      "bytes": 3977,
+      "sha256": "8822cce0c99507795834d2114ac0e7cf5dcc8067136a142ffbff543c489c1c1e",
+      "git_blob": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py": {
+      "bytes": 18318,
+      "sha256": "62f9aeb3eff4849f723ba7ba2dccbba99f2e625cb1a43e04a20674eb467d9141",
+      "git_blob": "322cd60766e820508699e0a4e9ee03815182389f"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_hazard.py": {
+      "bytes": 5416,
+      "sha256": "5a132df90243c38fe03b7d64e4790de1fc7f21aa683ab62617de906bd8431740",
+      "git_blob": "f16ad9020b8febcf22c332ce8489efe265b051cd"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/fixtures.json": {
+      "bytes": 8604,
+      "sha256": "4e0da8566985a5cf69d5eedcc87ed458690215413cbe0813428ffe22bf0ba14a",
+      "git_blob": "54b1aecc8d094ee930c3ab6cdaf4a8bf3c4f51ec"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/gate_independent_review.json": {
+      "bytes": 3607,
+      "sha256": "778c1fc95300a06ebbfdb9adf61b67d31e70ca00228bd0f56ccb7e87a5dddb51",
+      "git_blob": "77ceb4ac175fd54b3fc9a72684ba85c7ca863a2e"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/independent_static_review.json": {
+      "bytes": 3649,
+      "sha256": "0f51de904ec1a1c1fcab4041f391de8144e00406e1682f06e1a899aa25e140ea",
+      "git_blob": "4f8480550bebd234a3daf5c427e87a272b3b1505"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/root_static_review.json": {
+      "bytes": 2005,
+      "sha256": "2fa2da8b9eff1cc29a4015a5adc99fd30b82e3fe3752033cebae57121bcbfbaf",
+      "git_blob": "dae99fbac20718eea91a9ccb78e3c8d9c0bd04b3"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/static_preflight.json": {
+      "bytes": 2969,
+      "sha256": "a0245ef06ff1ed12f7b3a42f356b9a11e7e27ea8b0f33f1415f167458a8db111",
+      "git_blob": "8b0ba18e2d5cceabcb3e81b548efb119eebdb138"
+    },
+    "source/experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": {
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+      "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f"
+    },
+    "source/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/verify_finish_hazard.py": {
+      "bytes": 17269,
+      "sha256": "e75a4363c29692e462a2ec16b04bf42139cabd677c815c54c5c9abc69e5dd2de",
+      "git_blob": "0949bb4ca4289f819e30b5fa089ac16b0606618c"
+    },
+    "source/justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "source/scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "source_preflight.json": {
+      "bytes": 4666,
+      "sha256": "275a5a51585818f052445e28f2552c70ce7df8362ccc02dd7eb165f1a74e1483",
+      "git_blob": "ab2599dfa47a46fc8eb9346639459abfe13df253"
+    },
+    "source/scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    "workflow_steps.json": {
+      "bytes": 846,
+      "sha256": "226827504ba4ef6696d74898081f805d5400a58fc72c336041ae701b04824bf9",
+      "git_blob": "24c325436b88919602e19c012b2e598f6e9e7baa"
+    }
+  },
+  "resource_receipt": {
+    "name": "finish_gate",
+    "argv": [
+      "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+      "-I",
+      "-u",
+      "-B",
+      "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/verify_finish_hazard.py",
+      "--output",
+      "/home/runner/work/_temp/ndu-finish-hazard-engineering/result.json"
+    ],
+    "state": "finished",
+    "wall_timeout": false,
+    "requested_limits": {
+      "cpu_affinity_count": 1,
+      "address_space_bytes": 4294967296,
+      "cpu_soft_seconds": 90,
+      "cpu_hard_seconds": 100,
+      "wall_seconds": 120,
+      "core_bytes": 0,
+      "cleanup_wait_seconds": 5
+    },
+    "requested_cpu": 0,
+    "thread_environment": {
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1"
+    },
+    "cuda_visible_devices": "",
+    "launcher_argv": [
+      "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+      "-I",
+      "-u",
+      "-B",
+      "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_ci_supervisor.py",
+      "_child",
+      "/home/runner/work/_temp/ndu-finish-hazard-engineering/finish_gate.launch.json",
+      "/home/runner/work/_temp/ndu-finish-hazard-venv/bin/python",
+      "-I",
+      "-u",
+      "-B",
+      "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/verify_finish_hazard.py",
+      "--output",
+      "/home/runner/work/_temp/ndu-finish-hazard-engineering/result.json"
+    ],
+    "pid": 2610,
+    "unexpected_live_group_after_leader": false,
+    "owned_group_absent": true,
+    "returncode": 0,
+    "wall_seconds": 2.29298596000001,
+    "rusage": {
+      "user_seconds": 1.732287,
+      "system_seconds": 0.160655,
+      "max_rss_kib_linux": 323904,
+      "max_rss_bytes_linux": 331677696,
+      "minor_faults": 41705,
+      "major_faults": 6,
+      "voluntary_context_switches": 139,
+      "involuntary_context_switches": 11
+    },
+    "child_limits_observed": {
+      "pid": 2610,
+      "python_optimization": 0,
+      "affinity": [
+        0
+      ],
+      "address_space": [
+        4294967296,
+        4294967296
+      ],
+      "cpu_seconds": [
+        90,
+        100
+      ],
+      "core": [
+        0,
+        0
+      ],
+      "bounded_gate": true
+    },
+    "log_files": {
+      ".stdout": {
+        "bytes": 83,
+        "sha256": "0602126414e3449f7caac14c2993a4c964c7738a91a852f629331b1a0c3c50a1",
+        "git_blob": "7df0d21c79cd87e4341749f8c1c56063d12302fc"
+      },
+      ".stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      }
+    },
+    "passed": true
+  },
+  "format_receipt": {
+    "status": "passed",
+    "commands": [
+      {
+        "argv": [
+          "just",
+          "--version"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.001406799999983832
+      },
+      {
+        "argv": [
+          "just",
+          "fmt",
+          "--base",
+          "b99de85284d9418af4c71a46c7bc0e14bdbfc6f1"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.5394573500000206
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--exit-code"
+        ],
+        "returncode": 0,
+        "wall_seconds": 0.008407981000004838
+      }
+    ],
+    "affinity": [
+      0
+    ]
+  },
+  "format_stdout": "just 1.51.0\nNo changed files need formatting. Use --all for a full repository check.\n",
+  "all_science_or_model_execution_performed_by_this_reader": false
+}

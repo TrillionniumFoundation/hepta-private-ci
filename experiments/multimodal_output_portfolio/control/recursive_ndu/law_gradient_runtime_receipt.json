@@ -1,0 +1,92 @@
+{
+  "schema": "law-gradient-runtime-receipt-v1",
+  "job_id": "1a275c62f05-10ced-1a945",
+  "execution": {
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true
+  },
+  "bindings": [
+    {
+      "name": "law_gradient_reference.py",
+      "bytes": 5088,
+      "sha256": "7e1b904d71220f5e7826230c22f97f9eb264bf42aa20b8aa2041b5b09585049a",
+      "blobsha": "7ec766a4ca2465a7b4dfcfa81b6c400f4c6fd51e"
+    },
+    {
+      "name": "verify_law_gradient.py",
+      "bytes": 6380,
+      "sha256": "4d975c9a9659654ccb67c897bd470738c828c51afa4a460a05ad4e2d1ff2920b",
+      "blobsha": "af06e34652ceae7b520f72f0de1438e0975220ca"
+    },
+    {
+      "name": "law_gradient_witness.json",
+      "bytes": 15838,
+      "sha256": "8f60e5020fb37eb673b5169b1af9c2bbb47d3c55f533fcf1bc39497853f63d1d"
+    }
+  ],
+  "artifacts": [
+    {
+      "name": "law_gradient_witness.json",
+      "bytes": 15838,
+      "sha256": "8f60e5020fb37eb673b5169b1af9c2bbb47d3c55f533fcf1bc39497853f63d1d"
+    },
+    {
+      "name": "witness_manifest.json",
+      "bytes": 569,
+      "sha256": "5cc41367670d15f088305624d8d5b15ab61c66fd7c2f2bcb3415b858824f970d"
+    }
+  ],
+  "python": "3.14.4",
+  "decimal_precision": 90,
+  "central_step": "1e-18",
+  "central_tolerance": "1e-30",
+  "coordinate_checks": 23,
+  "shared_parameter_checks": 2,
+  "max_central_error": "2.57448879471910760599552833835733228764894585094284186E-37",
+  "eta_zero_one_sided": [
+    {
+      "one_sided_eta_fd": "-0.164724653128793256583919632271170356705041965799566453008014497310011645",
+      "derivative": "-0.164724653128793256564725084655918000194457116727915502065764065905059056280026614440683492",
+      "error": "1.9194547615252356510584849071650950942250431404952588719973385559316508E-20"
+    }
+  ],
+  "eta_zero_limit": {
+    "eta": "1e-24",
+    "max_logit_difference": "2.99084992011604685152975559287445743335333055225185251840707475925E-25",
+    "eta_derivative_difference": "5.71630587669665509342596794813893068502146819569598944298075334392E-25"
+  },
+  "observation_law_counterexample": [
+    {
+      "eta": "0",
+      "bayes_coupled_derivative": "-0.093749999999999999999999999999999999998046875000000000000000000000000000",
+      "joint_derivative": "-0.093749999999999999999999999999999999998046875000000000000000000000000000",
+      "frozen_observation_marginal_derivative": "-0.0999999999999999999999999999999999999976666666666666666666666666666666665",
+      "incorrect_to_correct_ratio": "1.06666666666666666666666666666666666666399999999999999999999999999999999822216666666666667"
+    },
+    {
+      "eta": "4",
+      "bayes_coupled_derivative": "-0.059537817299647813508326519936663244490740369953937183192939112882959605",
+      "joint_derivative": "-0.0595378172996478135083265199366632444907403699539371831929391128829596055",
+      "frozen_observation_marginal_derivative": "-0.063507005119624334408881621265774127458157564072598216507751069782934182",
+      "incorrect_to_correct_ratio": "1.06666666666666666666666666666666666668964090696922439892177635003714737040104682059260649"
+    }
+  ],
+  "action_semantics": {
+    "outside_value": "0.5",
+    "inside_value": "0.168749313160533892265562200792605670828337815099168519610786383600586354133492935192226450",
+    "outside_current_action_logit_gradient": "0.25",
+    "inside_current_action_logit_gradient": "0.120503447509477110493301715512615393781878747030116847006032902176638493289701275319934356",
+    "eta_derivative": "-0.0376907757996105835596922657107668114889632008049089769087294980767850818230745091179909688",
+    "true_belief_not_trained": true
+  },
+  "elapsed_seconds": 0.02881114708725363,
+  "scope": "Prospective finite law/eta derivative reference only; no new generator training or heldout data.",
+  "upstream": {
+    "repository": "TrillionniumFoundation/NDU",
+    "ref": "a9bb347c1f957faebfce0bca1f161de121d80f28",
+    "semantics_blob": "24cd0773e2d4c1730cda38085bbf8d4c5a7edcf0",
+    "shared_actor_blob": "edacc9f24f8254bf37303caa8a1882a68a6d2a36"
+  }
+}

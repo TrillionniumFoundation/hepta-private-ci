@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.terminal-table-v2.static-source-scope.v1",
+  "base_commit": "8335ae83f0df47fe9f6edd0d4f0995ba6dbae5bf",
+  "new_source_full_texts": [
+    "shared_terminal_table_update.rs",
+    "shared_terminal_table_update_runtime.rs",
+    "shared_terminal_table_update_tests.rs"
+  ],
+  "existing_changed_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "exact_inverse": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "exact_inverse": true
+    }
+  ],
+  "whole_repository_semantic_review": false,
+  "execution": {
+    "AST": false,
+    "compile": false,
+    "test": false,
+    "fmt": false,
+    "H": false,
+    "ref_write": false
+  },
+  "specific_source_reads": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "scope": "DatasetFreezePlanV2; revalidate_dataset_snapshot/read_dataset_records/freeze_dataset; freeze_dataset_from_ledger; existing actual terminal writer chain"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/signed_evidence.rs",
+      "git_blob": "979019c0a447e0c7e61a730024d31e4e0873524b",
+      "scope": "types/signing_bytes and complete LearningEvidenceVerifierV1::verify; not whole module semantic audit"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/owner_service.rs",
+      "git_blob": "b20bd96b5756f1b0dfd37636b68299d0c2d764d6",
+      "scope": "actual publish request; acknowledged_receipt/validate_request; no claim of new full 800-line semantic audit"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/publication.rs",
+      "git_blob": "aa4c5ddf61967715220d08d29389043e2f9de7e8",
+      "scope": "intent/receipt types, complete begin/digest_intent; prior staged registry fixture projection reused"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/src/lib.rs",
+      "git_blob": "1d7d2b0a8cde2e479c521b766aa54481b7dd2c8a",
+      "scope": "public type exports, especially WithdrawalBoundArtifactAdmissionV3"
+    }
+  ],
+  "prior_review_dependency": "c47663dd7fceda5cbbde3f1b27ea4345754011dc",
+  "mutations_allowed_only": "own publication_queue and create_blob",
+  "historical_ACK_retry": {
+    "request_bound_before_current_preflight": true,
+    "lookup_only_after_error_without_existing_recovery": true,
+    "original_error_and_receipt_retained": true,
+    "real_revoked_source_and_nonresident_fixture_proposed": true,
+    "executed": false
+  }
+}

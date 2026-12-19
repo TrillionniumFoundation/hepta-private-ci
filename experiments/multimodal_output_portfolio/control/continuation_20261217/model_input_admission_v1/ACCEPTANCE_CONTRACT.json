@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.model-input-admission.acceptance-contract.v1",
+  "status": "prepared_not_executed",
+  "actual_tests_run": 0,
+  "actual_model_downloads": 0,
+  "current_admitted": false,
+  "cases": [
+    {
+      "id": "old_intent_compatibility",
+      "layer": "upstream router",
+      "expected": "Old source-only plans retain exact canonical intent/digest; absent new fields do not migrate old records."
+    },
+    {
+      "id": "unsupported_provider",
+      "layer": "upstream router",
+      "expected": "Legacy Colab refs and adoption remain unsupported before allocation; caller-supplied ready/capability never authorizes an input."
+    },
+    {
+      "id": "immutable_request",
+      "layer": "router/provider",
+      "expected": "Changed model/revision/manifest/source/account/provider under same ID fails; no floating latest re-resolution or new-ID retry."
+    },
+    {
+      "id": "normal_resolution",
+      "layer": "new provider capability",
+      "expected": "Only a formally admitted public model version resolves; provider records complete original resource identity and lease, never a caller hidden-cache path."
+    },
+    {
+      "id": "private_cap_preserved",
+      "layer": "router",
+      "expected": "1.49GB is rejected by existing64MiB private-input/source gates; no splitting or calling a weight an output to avoid limits."
+    },
+    {
+      "id": "original_api_identity",
+      "layer": "candidate observer",
+      "expected": "Exact6684B API/SHA only; changed/truncated metadata or replaced duplicate keys cannot be normalized into acceptance."
+    },
+    {
+      "id": "all_original_assets",
+      "layer": "observer/provider fixture",
+      "expected": "15 exact files required; corrupt/short/missing/extra file or LFS pointer substituted for content fails; all original bytes are hashed."
+    },
+    {
+      "id": "path_and_type",
+      "layer": "candidate observer",
+      "expected": "Symlink ancestors/leaves, special files, traversal, extra dirs/too many entries reject before import; bounded traversal, no root search."
+    },
+    {
+      "id": "true_read_only",
+      "layer": "provider/observer",
+      "expected": "Real ST_RDONLY plus provider lease required; chmod0444 on writableFS fails; lack of mount-reporting support is not silently waived."
+    },
+    {
+      "id": "legacy_fsize_preserved",
+      "layer": "authorized runner integration",
+      "expected": "Read a legitimately provider-created existing input larger than32MiB while original child FSIZE remains33554432; new file growth beyond limit must fail. No unbounded parent staging."
+    },
+    {
+      "id": "changed_or_slow_input",
+      "layer": "provider/observer",
+      "expected": "Mutation/stat/tree differences, deadlines or read errors prevent complete receipt/model launch; preserve raw failure and actual timing; checkpoints are not hard IO preemption."
+    },
+    {
+      "id": "input_lease_lifetime",
+      "layer": "new provider capability",
+      "expected": "Reject stale/revoked/mismatched lease and writable alias/runtime mismatch; byte hashes are not a lifetime immutability proof."
+    },
+    {
+      "id": "bounded_prepare",
+      "layer": "new provider capability",
+      "expected": "Insufficient approved quota/disk/time or interrupted acquisition means no science; record original uncertainty; no hidden extra stage/retry/account rotation."
+    },
+    {
+      "id": "before_after_encoder",
+      "layer": "future encoder integration",
+      "expected": "Before/after full input observations and valid provider lease; actual dependency lock/device/memory and12forward numerical records independently required; no foundation/generation inference."
+    },
+    {
+      "id": "collect_release",
+      "layer": "normal lifecycle",
+      "expected": "REMOTE_TERMINAL is not COLLECTED; incomplete bytes/oversize/runtime loss/release failure remain incomplete, never rerun science to replace originals."
+    }
+  ],
+  "constraints": {
+    "h_calls": 0,
+    "model_imports": 0,
+    "model_downloads": 0,
+    "ast_or_compilation": 0,
+    "git_ref_writes": 0,
+    "candidate_pass_seconds_max": 120,
+    "candidate_chunk_bytes": 1048576,
+    "existing_compute_profile_seconds": 600,
+    "existing_child_file_limit_bytes": 33554432,
+    "new_resource_profile_installed": false,
+    "future_input_stage_budget": "Must be a formally reviewed upstream contract, charged in lifecycle; not already admitted",
+    "future_executor": "ROOT/upstream owner only"
+  }
+}

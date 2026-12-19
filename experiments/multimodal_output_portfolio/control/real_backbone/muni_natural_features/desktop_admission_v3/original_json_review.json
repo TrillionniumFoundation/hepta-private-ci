@@ -1,0 +1,1253 @@
+{
+  "schema": "muni-natural36-original-json-review-v1",
+  "status": "actual_original_json_read_and_arithmetic_only",
+  "original_result": {
+    "git_blob": "962107653e30439a7a1bf80d42f8d40699bc3da1",
+    "bytes": 83278,
+    "sha256": "86facfde1fb698b71768d0862239fb775e2279f433b0d3295bfa5c72d60b9819"
+  },
+  "original_manifest": {
+    "git_blob": "b47526826e25e68866a5b747c8be127f6a8199e1",
+    "bytes": 1650,
+    "sha256": "abd0bedbe4b74e8459e9e819ae36164f9084e159d000694eb56e76f570eee153"
+  },
+  "manifest_declared_files": [
+    {
+      "path": "clip_weight_bindings.json",
+      "bytes": 190782,
+      "sha256": "23065252201057940441bf3fdfecd922de2b51172fee37d3698375275324686c"
+    },
+    {
+      "path": "executed_ledger.json",
+      "bytes": 586621,
+      "sha256": "d225218698a98f4f5c2a5fc8f73894f48e580d6c8b538a6199891a1b682bbfbe"
+    },
+    {
+      "path": "image_metadata.json",
+      "bytes": 5882,
+      "sha256": "68e0be102cea21aa5879f5bf5e658f3b282d0d03fed19cc0a55b09ef5082f2cc"
+    },
+    {
+      "path": "inputs.npz",
+      "bytes": 1423721,
+      "sha256": "0a6de5147e43c50a3f347b55cb8060e096d3a5b979b2a498e8136c2027d533be"
+    },
+    {
+      "path": "muni_weight_bindings.json",
+      "bytes": 32548,
+      "sha256": "ff639200849f34e0d19481a54f2ecf47fe095c1f9676b9c2d4a5cf8f9b581fc4"
+    },
+    {
+      "path": "noises.npz",
+      "bytes": 158885,
+      "sha256": "3b7244ad127dc18abecd9a535934b29f381c757d6e909a5d12b1180ee2e55928"
+    },
+    {
+      "path": "outputs.npz",
+      "bytes": 2945275,
+      "sha256": "a39b7070922800b53f3abd8434d623e5bda7eb5f156d87b9f084013250380531"
+    },
+    {
+      "path": "paired_effects.npz",
+      "bytes": 40478,
+      "sha256": "d0f1d68867ed2fbaf54a6c9c322f575d538e0bb88ed30d9f97651eb7b84ede26"
+    },
+    {
+      "path": "progress.json",
+      "bytes": 111,
+      "sha256": "8d03a84039b54c380af13c08162a19bd8be878a314bfb8203fb8a2bdd2f0eadf"
+    },
+    {
+      "path": "result.json",
+      "bytes": 83278,
+      "sha256": "86facfde1fb698b71768d0862239fb775e2279f433b0d3295bfa5c72d60b9819"
+    }
+  ],
+  "manifest_total_declared_payload_bytes": 5467581,
+  "scope": {
+    "original_result_full_read": true,
+    "manifest_full_read": true,
+    "original_npz_opened": false,
+    "numpy_metric_recomputed": false,
+    "torch_imported": false,
+    "model_forwards": 0,
+    "new_rng_calls": 0,
+    "new_scientific_trials": 0,
+    "independent_terminal_status_raw_read": false,
+    "terminal_exit0_reported_by_root": true,
+    "all_seeds_used": true,
+    "no_population_confidence_claim": true,
+    "no_selection_or_acceptance_decision": true
+  },
+  "checks": [
+    {
+      "name": "all36_ordered_plans",
+      "passed": true,
+      "detail": 36
+    },
+    {
+      "name": "row_call_and_cost_arithmetic",
+      "passed": true,
+      "detail": {
+        "final_nfe": 792,
+        "sum_flow_mac": 434752192512
+      }
+    },
+    {
+      "name": "all36_before_after_pair_hashes",
+      "passed": true,
+      "detail": 36
+    },
+    {
+      "name": "every_seed_uses_one_common_flow_noise",
+      "passed": true,
+      "detail": 3
+    },
+    {
+      "name": "paired_image_mean_and_row_summaries",
+      "passed": true,
+      "detail": {
+        "max_abs_double_difference": 1.7763568394002505e-15,
+        "scope": "arithmetic over original JSON only; no array re-evaluation"
+      }
+    }
+  ],
+  "groups": [
+    {
+      "posterior": "mean",
+      "steps": 1,
+      "nfe": 2,
+      "seeds": [
+        1011101,
+        1011102,
+        1011103
+      ],
+      "matched_mse": 7.53413214309418,
+      "cyclic_mse": 12.513462558176661,
+      "matched_cosine": 0.8194434870625923,
+      "cyclic_cosine": 0.3755279097899795,
+      "matched_R1": 1,
+      "cyclic_R1": 0,
+      "matched_raw_norm": 52.69614291479639,
+      "cyclic_raw_norm": 52.79332247567384,
+      "matched_elapsed": 0.14978311288480958,
+      "matched_MSE_seed_values": [
+        7.597437183565146,
+        7.451656887483917,
+        7.553302358233474
+      ],
+      "matched_cosine_seed_values": [
+        0.8192234196225496,
+        0.8209991779521604,
+        0.818107863613067
+      ]
+    },
+    {
+      "posterior": "mean",
+      "steps": 7,
+      "nfe": 14,
+      "seeds": [
+        1011101,
+        1011102,
+        1011103
+      ],
+      "matched_mse": 1.0504561472911642,
+      "cyclic_mse": 3.336538327363396,
+      "matched_cosine": 0.8873614177794608,
+      "cyclic_cosine": 0.5026765336661517,
+      "matched_R1": 1,
+      "cyclic_R1": 0,
+      "matched_raw_norm": 27.183764327265596,
+      "cyclic_raw_norm": 27.040245014543984,
+      "matched_elapsed": 0.8583979958978792,
+      "matched_MSE_seed_values": [
+        1.0569462438162374,
+        1.0401043144445081,
+        1.0543178836127471
+      ],
+      "matched_cosine_seed_values": [
+        0.8863717530161153,
+        0.8871561292728968,
+        0.8885563710493705
+      ]
+    },
+    {
+      "posterior": "mean",
+      "steps": 25,
+      "nfe": 50,
+      "seeds": [
+        1011101,
+        1011102,
+        1011103
+      ],
+      "matched_mse": 0.9722168440993574,
+      "cyclic_mse": 3.1795596540443682,
+      "matched_cosine": 0.8874680026263743,
+      "cyclic_cosine": 0.5063608065587193,
+      "matched_R1": 1,
+      "cyclic_R1": 0,
+      "matched_raw_norm": 26.412093221204056,
+      "cyclic_raw_norm": 26.307219362043572,
+      "matched_elapsed": 3.057616378956785,
+      "matched_MSE_seed_values": [
+        0.9811400413226785,
+        0.966583715686717,
+        0.9689267752886768
+      ],
+      "matched_cosine_seed_values": [
+        0.8868602007736727,
+        0.887504939247332,
+        0.8880388678581179
+      ]
+    },
+    {
+      "posterior": "sampled",
+      "steps": 1,
+      "nfe": 2,
+      "seeds": [
+        1011101,
+        1011102,
+        1011103
+      ],
+      "matched_mse": 7.494113722380604,
+      "cyclic_mse": 12.366373679029598,
+      "matched_cosine": 0.813381714478314,
+      "cyclic_cosine": 0.37348576923571836,
+      "matched_R1": 1,
+      "cyclic_R1": 0,
+      "matched_raw_norm": 52.27135254560636,
+      "cyclic_raw_norm": 52.32504867986487,
+      "matched_elapsed": 0.11974920673916738,
+      "matched_MSE_seed_values": [
+        7.596903970840174,
+        7.387224733896897,
+        7.498212462404739
+      ],
+      "matched_cosine_seed_values": [
+        0.8131709363489759,
+        0.8155051626587646,
+        0.8114690444272014
+      ]
+    },
+    {
+      "posterior": "sampled",
+      "steps": 7,
+      "nfe": 14,
+      "seeds": [
+        1011101,
+        1011102,
+        1011103
+      ],
+      "matched_mse": 1.086306670484046,
+      "cyclic_mse": 3.3404128507729527,
+      "matched_cosine": 0.881294591845438,
+      "cyclic_cosine": 0.49918404568671,
+      "matched_R1": 1,
+      "cyclic_R1": 0,
+      "matched_raw_norm": 27.052258466806038,
+      "cyclic_raw_norm": 26.90242804417058,
+      "matched_elapsed": 0.8758573544522127,
+      "matched_MSE_seed_values": [
+        1.0896676244611965,
+        1.0926161252907305,
+        1.076636261700211
+      ],
+      "matched_cosine_seed_values": [
+        0.8812169354840604,
+        0.8796779652924465,
+        0.8829888747598069
+      ]
+    },
+    {
+      "posterior": "sampled",
+      "steps": 25,
+      "nfe": 50,
+      "seeds": [
+        1011101,
+        1011102,
+        1011103
+      ],
+      "matched_mse": 1.0088805963060148,
+      "cyclic_mse": 3.1832951434885683,
+      "matched_cosine": 0.881378570219541,
+      "cyclic_cosine": 0.5030629628574221,
+      "matched_R1": 1,
+      "cyclic_R1": 0,
+      "matched_raw_norm": 26.309182010046694,
+      "cyclic_raw_norm": 26.18071530811702,
+      "matched_elapsed": 3.8195656463503838,
+      "matched_MSE_seed_values": [
+        1.0161247659979191,
+        1.0158447465777676,
+        0.9946722763423577
+      ],
+      "matched_cosine_seed_values": [
+        0.8815974969049827,
+        0.8802406567024269,
+        0.8822975570512135
+      ]
+    }
+  ],
+  "baseline_rows": [
+    {
+      "name": "identity_copy",
+      "requests": 8,
+      "defined_target_cosines": 8,
+      "standardized_mse": 0,
+      "raw_target_cosine_valid_mean": 0.9999999999999998,
+      "recall_at_1": 1,
+      "recall_at_3": 1,
+      "mean_reciprocal_rank": 1,
+      "mean_target_rank": 1,
+      "mean_shifted_context_rank": 4.625,
+      "mean_standardized_norm": 28.06870364895699,
+      "mean_raw_norm": 19.478823883226056
+    },
+    {
+      "name": "standardized_zero",
+      "requests": 8,
+      "defined_target_cosines": 8,
+      "standardized_mse": 1.029228217846598,
+      "raw_target_cosine_valid_mean": 0.7172480358989554,
+      "recall_at_1": 0.125,
+      "recall_at_3": 0.375,
+      "mean_reciprocal_rank": 0.3397321428571428,
+      "mean_target_rank": 4.5,
+      "mean_shifted_context_rank": 4.5,
+      "mean_standardized_norm": 0,
+      "mean_raw_norm": 13.076156713636378
+    },
+    {
+      "name": "initial_noise_seed1011101",
+      "requests": 8,
+      "defined_target_cosines": 8,
+      "standardized_mse": 2.0169878362586546,
+      "raw_target_cosine_valid_mean": 0.5035952543673144,
+      "recall_at_1": 0,
+      "recall_at_3": 0.5,
+      "mean_reciprocal_rank": 0.30431547619047616,
+      "mean_target_rank": 4.5,
+      "mean_shifted_context_rank": 4.125,
+      "mean_standardized_norm": 27.411356902058195,
+      "mean_raw_norm": 18.44487129669166
+    },
+    {
+      "name": "initial_noise_seed1011102",
+      "requests": 8,
+      "defined_target_cosines": 8,
+      "standardized_mse": 2.0128607627829664,
+      "raw_target_cosine_valid_mean": 0.4905897292866637,
+      "recall_at_1": 0,
+      "recall_at_3": 0.5,
+      "mean_reciprocal_rank": 0.2834821428571428,
+      "mean_target_rank": 4.625,
+      "mean_shifted_context_rank": 4.5,
+      "mean_standardized_norm": 27.522897740589492,
+      "mean_raw_norm": 18.16001007648169
+    },
+    {
+      "name": "initial_noise_seed1011103",
+      "requests": 8,
+      "defined_target_cosines": 8,
+      "standardized_mse": 2.0898846292710545,
+      "raw_target_cosine_valid_mean": 0.4873996542565249,
+      "recall_at_1": 0.125,
+      "recall_at_3": 0.375,
+      "mean_reciprocal_rank": 0.3270833333333333,
+      "mean_target_rank": 4.875,
+      "mean_shifted_context_rank": 4.5,
+      "mean_standardized_norm": 28.102485900507013,
+      "mean_raw_norm": 19.009543466686356
+    }
+  ],
+  "paired_image_summaries": [
+    {
+      "posterior": "mean",
+      "steps": 1,
+      "effect": "mse_reduction",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        3.387359619148537,
+        5.636601841059547,
+        2.79011780423795,
+        7.641259379126872,
+        3.4226440548644916,
+        5.325708725360479,
+        0.7718663253789172,
+        10.859085571483043
+      ],
+      "mean_over_images": 4.9793304150824795,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 1,
+      "effect": "raw_target_cosine_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.5206253903017445,
+        0.42424190175990656,
+        0.43976689551452736,
+        0.3460205014317324,
+        0.5183481144717692,
+        0.3771066105744734,
+        0.3778545909256672,
+        0.5473606132010815
+      ],
+      "mean_over_images": 0.44391557727261277,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 1,
+      "effect": "recall_at_1_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_over_images": 1,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 1,
+      "effect": "recall_at_3_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mean_over_images": 0.5,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 1,
+      "effect": "reciprocal_rank_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.8333333333333334,
+        0.8571428571428572,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8000000000000002,
+        0.8333333333333334,
+        0.5,
+        0.5
+      ],
+      "mean_over_images": 0.7071428571428572,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 7,
+      "effect": "mse_reduction",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        3.531848823418256,
+        1.305564860797129,
+        2.2887865875330236,
+        1.7950238099792983,
+        2.9224956741319885,
+        2.3721489655764496,
+        1.2956097832720468,
+        2.777178935869662
+      ],
+      "mean_over_images": 2.2860821800722313,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 7,
+      "effect": "raw_target_cosine_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.5014107068118733,
+        0.35393309819568547,
+        0.4041214567559471,
+        0.2568430293359163,
+        0.44112629932409925,
+        0.3338996508861358,
+        0.3053415623472438,
+        0.48080326924957256
+      ],
+      "mean_over_images": 0.38468488411330914,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 7,
+      "effect": "recall_at_1_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_over_images": 1,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 7,
+      "effect": "recall_at_3_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mean_over_images": 0.5,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 7,
+      "effect": "reciprocal_rank_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.8690476190476191,
+        0.8571428571428572,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.75,
+        0.8333333333333334,
+        0.5,
+        0.5
+      ],
+      "mean_over_images": 0.7053571428571428,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 25,
+      "effect": "mse_reduction",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        3.3633548839426766,
+        1.257838976070374,
+        2.2687260363578297,
+        1.6685370587362034,
+        2.8370646051068804,
+        2.3038808488833387,
+        1.3474424575235602,
+        2.6118976129392224
+      ],
+      "mean_over_images": 2.2073428099450103,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 25,
+      "effect": "raw_target_cosine_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.4959001817687007,
+        0.35195957992331994,
+        0.40030836283570786,
+        0.25320448235249066,
+        0.43577115149258266,
+        0.33347321339859537,
+        0.3059337948793707,
+        0.47230680189047175
+      ],
+      "mean_over_images": 0.381107196067655,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 25,
+      "effect": "recall_at_1_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_over_images": 1,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 25,
+      "effect": "recall_at_3_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mean_over_images": 0.5,
+      "defined_images": 8
+    },
+    {
+      "posterior": "mean",
+      "steps": 25,
+      "effect": "reciprocal_rank_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.875,
+        0.8571428571428572,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.75,
+        0.8333333333333334,
+        0.5,
+        0.5
+      ],
+      "mean_over_images": 0.7061011904761905,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 1,
+      "effect": "mse_reduction",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        3.635456726213707,
+        5.298795758688013,
+        2.7806849123666546,
+        7.28977686134193,
+        3.577152668571987,
+        5.335796908786335,
+        0.579389322516961,
+        10.481026494706375
+      ],
+      "mean_over_images": 4.872259956648996,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 1,
+      "effect": "raw_target_cosine_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.5327080123401297,
+        0.41361467813223546,
+        0.4338135691856686,
+        0.34182474873997,
+        0.5196122722606892,
+        0.3744685063397884,
+        0.3735858491244249,
+        0.5295399258178581
+      ],
+      "mean_over_images": 0.43989594524259557,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 1,
+      "effect": "recall_at_1_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_over_images": 1,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 1,
+      "effect": "recall_at_3_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mean_over_images": 0.5,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 1,
+      "effect": "reciprocal_rank_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.8000000000000002,
+        0.8571428571428572,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.8000000000000002,
+        0.8492063492063493,
+        0.5,
+        0.5
+      ],
+      "mean_over_images": 0.7049603174603175,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 7,
+      "effect": "mse_reduction",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        3.5287358910673507,
+        1.2157436747000754,
+        2.26533940780895,
+        1.7439653466921172,
+        2.88871717679225,
+        2.4022653247668955,
+        1.247441375013482,
+        2.740641245470133
+      ],
+      "mean_over_images": 2.2541061802889066,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 7,
+      "effect": "raw_target_cosine_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.5073710000847468,
+        0.34537474118367933,
+        0.3993776807638126,
+        0.25417936799947155,
+        0.44260550340562554,
+        0.33358774716614104,
+        0.30420250233759755,
+        0.47018582632874945
+      ],
+      "mean_over_images": 0.38211054615872797,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 7,
+      "effect": "recall_at_1_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_over_images": 1,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 7,
+      "effect": "recall_at_3_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mean_over_images": 0.5,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 7,
+      "effect": "reciprocal_rank_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.8690476190476191,
+        0.8571428571428572,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.75,
+        0.8333333333333334,
+        0.5,
+        0.5
+      ],
+      "mean_over_images": 0.7053571428571428,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 25,
+      "effect": "mse_reduction",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        3.355221976038809,
+        1.177481224025949,
+        2.2483711038515874,
+        1.6188202000050724,
+        2.805592106218515,
+        2.3245128183895627,
+        1.2920022138367353,
+        2.573314735094198
+      ],
+      "mean_over_images": 2.174414547182554,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 25,
+      "effect": "raw_target_cosine_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.5016708907647139,
+        0.3436837964566995,
+        0.39607272016886313,
+        0.25008682150131506,
+        0.4366877258102002,
+        0.3322985035976145,
+        0.30475456307037846,
+        0.46126983752716616
+      ],
+      "mean_over_images": 0.3783156073621189,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 25,
+      "effect": "recall_at_1_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1,
+        1
+      ],
+      "mean_over_images": 1,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 25,
+      "effect": "recall_at_3_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        1,
+        1,
+        0,
+        0,
+        1,
+        1,
+        0,
+        0
+      ],
+      "mean_over_images": 0.5,
+      "defined_images": 8
+    },
+    {
+      "posterior": "sampled",
+      "steps": 25,
+      "effect": "reciprocal_rank_gain",
+      "positive_means_matched_better": true,
+      "image_order": [
+        "astronaut.png",
+        "camera.png",
+        "chelsea.png",
+        "clock_motion.png",
+        "coffee.png",
+        "grass.png",
+        "hubble_deep_field.jpg",
+        "rocket.jpg"
+      ],
+      "image_means_across_three_noise_draws": [
+        0.8690476190476191,
+        0.8571428571428572,
+        0.6666666666666666,
+        0.6666666666666666,
+        0.75,
+        0.8333333333333334,
+        0.5,
+        0.5
+      ],
+      "mean_over_images": 0.7053571428571428,
+      "defined_images": 8
+    }
+  ],
+  "original_failures": [],
+  "original_complete": true,
+  "actual_cost": {
+    "neural_dense_mac": 1083093417984,
+    "gallery_dense_mac": 2015232,
+    "total_counted_dense_mac": 1083095433216,
+    "flow_batch_nfe": 792,
+    "flow_sample_nfe": 6336,
+    "cost_kind": "Dense mathematical MAC from actual observed calls/shapes; no hardware throughput claim."
+  },
+  "runtime": {
+    "python": "3.12.3",
+    "packages": {
+      "torch": "2.14.1+cpu",
+      "torchvision": "0.29.2+cpu",
+      "numpy": "2.4.6",
+      "Pillow": "13.0.0",
+      "einops": "0.8.2"
+    },
+    "device": "cpu",
+    "device_name": "CPU reference",
+    "cuda_version": null,
+    "cuda_available": false,
+    "threads": 1,
+    "interop_threads": 1,
+    "clip_precision": "official_native_then_float",
+    "muni_dtype": "torch.float32",
+    "deterministic_algorithms": true,
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "precision_profile": {
+      "schema": "muni-natural-precision-v1",
+      "route": "cpu_reference",
+      "cpu_autocast": false,
+      "cuda_autocast": false,
+      "matmul_precision": "highest",
+      "matmul_tf32": false,
+      "cudnn_tf32": false,
+      "mkldnn_precision_checked": true,
+      "mkldnn_matmul_precision": "ieee",
+      "mkldnn_conv_precision": "ieee"
+    },
+    "AMP": false,
+    "torch_compile": false
+  },
+  "elapsed_before_publication": 153.08579844143242,
+  "process_cpu_seconds": 121.980545651,
+  "peak_rss_bytes": 1801265152
+}

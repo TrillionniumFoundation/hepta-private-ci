@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.hia.program.v1",
+  "module": "ndu_dyadic_terminal_v1",
+  "exports": ["risk_terminal_numerator"],
+  "functions": [
+    {
+      "name": "risk_terminal_numerator",
+      "params": [
+        {"name": "u0", "type": "u64"},
+        {"name": "u1", "type": "u64"},
+        {"name": "reward_state0", "type": "bool"}
+      ],
+      "returns": ["u64"],
+      "effects": ["trap"],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {"name": "u0", "type": "u64"},
+            {"name": "u1", "type": "u64"},
+            {"name": "reward_state0", "type": "bool"}
+          ],
+          "ops": [
+            {
+              "op": "int.add.checked",
+              "args": ["u0", "u1"],
+              "out": [{"name": "sum", "type": "u64"}],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": ["reward_state0", "u1", "u0"],
+              "out": [{"name": "extra", "type": "u64"}],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.checked",
+              "args": ["sum", "extra"],
+              "out": [{"name": "result", "type": "u64"}],
+              "attrs": {}
+            }
+          ],
+          "term": {"op": "ret", "values": ["result"]}
+        }
+      ]
+    }
+  ]
+}

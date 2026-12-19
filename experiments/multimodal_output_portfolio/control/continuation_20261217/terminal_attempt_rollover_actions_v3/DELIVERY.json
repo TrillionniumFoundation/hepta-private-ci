@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.terminal-attempt-rollover-actions.delivery.v3",
+  "status": "prepared_static_review_complete_actual_gate_pending",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "delivery_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/DELIVERY.json",
+  "source": {
+    "commit": "ca42f670e3e2501363d22f952df578a314290b14",
+    "tree": "7ce64db75d0180d7a24c036e37cf5c96f3d30d17",
+    "format_base": "856d7e28dbc5bc5a542535f05688f4f2808e360e",
+    "ahead": 16,
+    "behind": 0,
+    "compare_paths": 233,
+    "changed_rust": 28,
+    "pins": 86,
+    "pin_bytes": 1333478,
+    "previous_fixed_source": "fc46c116600bc1e40e1c3308d6c57624887a4213",
+    "previous_pin_transition": {
+      "unchanged": 74,
+      "updated": 8,
+      "added": 4
+    },
+    "twelve_changed_product_sources_bytes": 137155,
+    "actual_fixed_ref_read": true
+  },
+  "execution": {
+    "triggered": false,
+    "actual_run": null,
+    "candidate_AST": false,
+    "candidate_import": false,
+    "compiled": false,
+    "tested": false,
+    "formatted": false,
+    "H_used": false,
+    "refs_modified": false,
+    "publisher": "root_only"
+  },
+  "scope": {
+    "whole_crate": "codex-hepta-agentd",
+    "unfiltered": true,
+    "required_tests": 23,
+    "required_old_fifteen_preserved": true,
+    "new_v3_required_tests": 8,
+    "expected_whole_crate_total": null,
+    "actual_whole_crate_total": null,
+    "original_retries_preserved": true,
+    "postprocessed_content_tested": false
+  },
+  "budget": {
+    "job_minutes": 90,
+    "gate_step_minutes": 79,
+    "command_window_seconds": 4500,
+    "build_codex_seconds": 1800,
+    "test_seconds": 1800,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "CARGO_BUILD_JOBS": 1,
+    "NEXTEST_TEST_THREADS": 1,
+    "RUST_TEST_THREADS": 1,
+    "physical_memory_or_aggregate_CPU_limit_claimed": false
+  },
+  "limits_scope": "4500-second shared command admission/wait window plus separate 90-second final capture; real outer 79-minute step and 90-minute job remain the hard workflow cancellation boundaries. No claim all Python/fsync/publication is bounded by the command window, or hard cancellation always leaves a complete artifact.",
+  "ordered_engineering_actions": [
+    "build actual codex CLI from the identical fixed checkout and independent target; hash complete binary and observe --version",
+    "just test --locked -p codex-hepta-agentd --success-output immediate; preserve every suite/case/log without filters",
+    "required just fix -p codex-hepta-agentd",
+    "just fmt --base 856d7e28dbc5bc5a542535f05688f4f2808e360e",
+    "retain all command exit codes, process-group observations, raw JUnit, all source snapshots, scoped final patch and binary identities; do not retest postprocessed content"
+  ],
+  "static_review": {
+    "source_and_engineering_all_readback_equal": true,
+    "author_text_replay": {
+      "helper": 11,
+      "workflow": 6,
+      "protocol": 13,
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    "fourteen_lifecycle_functions_byte_identical": true,
+    "independent_peer": "2c37166b0d6cf61cfcb7b905ca292a96834eae8f",
+    "independent_checks": "fcf77e88ae29e19e1fabc9a277fe37e0306c51a2",
+    "conclusion": "PASS_STATIC_WITH_ACTUAL_GATE_REQUIRED",
+    "new_product_semantics_review": "d5b6c98e06dbab66142ffc5f3badbf5fe4623af7",
+    "no_whole_repository_full_semantic_audit_claim": true
+  },
+  "history_preserved": {
+    "old_fc46_event": "be456d9cdef0b96e3eaf74186ad04a779a609183",
+    "old_fc46_run": 50406283311,
+    "old_jobs_unchanged": true,
+    "no_rerun_or_cancel": true,
+    "V1_V2_recovery_remains_read_only": true,
+    "V3_requires_explicit_resume_and_roll": true,
+    "unknown_cost_not_zero": true
+  },
+  "nonmechanical_lines": {
+    "helper": 387,
+    "workflow": 114,
+    "protocol": 76,
+    "peer": 41,
+    "total": 618
+  },
+  "files": [
+    {
+      "key": "helper",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/run_terminal_attempt_rollover_ci.py",
+      "git_blob": "ca80ea27fd3693aa8f841cddb34772fc38263a9d",
+      "bytes": 28103,
+      "sha256": "0c040f325af428b876462b755bdad9fa0d9661ef6cb045ab37d82ab80d689d12",
+      "lines": 387
+    },
+    {
+      "key": "workflow",
+      "path": ".github/workflows/ndu-terminal-attempt-rollover-engineering-v3.yml",
+      "git_blob": "36f7a7a6936ad0fc2d4a8d66979cc1bd79bdd3c5",
+      "bytes": 4795,
+      "sha256": "7e8c454db1bffa7dc693d0d39c05ec91f77c1baf135b92433532cf5041eef8e3",
+      "lines": 114
+    },
+    {
+      "key": "protocol",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/PROTOCOL_ZH.md",
+      "git_blob": "72fb82a3f19debcd82c15f0de62912bbbb834eee",
+      "bytes": 9389,
+      "sha256": "354079b059b2f43c367d833745e62bc870dfb74724cf578fdcb987b8b2f9d854",
+      "lines": 76
+    },
+    {
+      "key": "run",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/RUN_ACTIONS.json",
+      "git_blob": "56f9295f28e2a3d843373bb87f12a5c2919bb545",
+      "bytes": 37886,
+      "sha256": "655185ae63c2b22b807bbad1f111d59e0a919d247d8d85ed5913949764f51a5e",
+      "lines": 938
+    },
+    {
+      "key": "delta",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/EXACT_DELTA.json",
+      "git_blob": "c40cad7ce9e75f87f03708cc71f0f88b4e5e8adf",
+      "bytes": 20494,
+      "sha256": "87e93e325c8a5c4afc00b37a019b00ee6d13ea1006180103baae6223c6eb7c8c",
+      "lines": 442
+    },
+    {
+      "key": "observations",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/NORMAL_GIT_OBSERVATIONS.json",
+      "git_blob": "ad8de7a416cd42a6b4e175866c5d0b8d5209772e",
+      "bytes": 86721,
+      "sha256": "6d115016ebbec8896cce040055951aaab3d9fa5dbb4380ec256c22f604c493ef",
+      "lines": 2256
+    },
+    {
+      "key": "peer",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/CONTROL_THEORY_PEER_ZH.md",
+      "git_blob": "2c37166b0d6cf61cfcb7b905ca292a96834eae8f",
+      "bytes": 5150,
+      "sha256": "7d754abc1747f1e6ea4d1f7b26fbb18c7cd3a5a562c374cee79c6e5c7f2ee9f4",
+      "lines": 41
+    },
+    {
+      "key": "checks",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3/CONTROL_THEORY_STATIC_CHECKS.json",
+      "git_blob": "fcf77e88ae29e19e1fabc9a277fe37e0306c51a2",
+      "bytes": 7069,
+      "sha256": "a9477adc2cb73877308407c21c8a2dcfce2fff5cf28fbf80f310d4a0ddfb2cdd",
+      "lines": 241
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+# HIA 风险终值核首次实际资格计划
+
+冻结：2026-12-18 UTC。ROOT已全文审阅三操作Core、dyadic证明和22项手推期望。Core原SHA256=3bda058c97028a12fcb96b8a4509593afcef1a5b5c82a9d34ada0530efd13d88；原workload=e933e90451a3ff89fea058b5fb9d1438834ff4ef85c38ebc639f5f3be6a7af62。
+
+工具WORKLOAD.hia.json仅转换已发现schema字段，Python任意精度整数保留全部u64；5098B，SHA256=48d0962888f3a8c4cc9f0327e8ed7080cf720e8278f95eeffe8611cf397a7f82。22例顺序不变，16返回、6overflow；warmup=0、repetitions=1。转换没有执行Core或重新生成期望。
+
+使用实际发现catalog61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8及其artifact/compiler/target/backend/lowering/validation原profile；完整manifest和原profile随后随回执保留。新context的baseline_program=null，一个候选，canonical direct codegen/shared ELF。
+
+先Core admission，再对同次build实际object/final ELF做encoding_check及independent_safe_core_machine_validation。保留每项完整subject/property/checker/assumptions/未证明义务/evidence。本核只用unsigned checked-add/select，不申报mul、浮点、tensor或一般后端证明。
+
+预算：max_candidates=1，服务内部max_model_tokens=0，max_total_wall_ms=600000，max_native_wall_ms=30000，max_memory_bytes=536870912。外部Agent token/模型墙钟/discovery成本均null；external_costs_complete=false，expected_invocations=0。服务0token额度不表示外部研究免费。
+
+objective=artifact_bytes，required_claims=[core_admission,encoding_check,lowering_refinement]，allow_unchanged=true，min_improvement_ratio=0，require_net_benefit=false。这是首次行为资格；baseline/candidate使用同一个实际native artifact，无人为冗余基线，不声明速度/压缩/净收益。正常API若拒绝该用法，保留拒绝，不改状态或弱化所需证明。
+
+required claims通过后，正常evaluate对冻结22例核native/VM状态值和手推期望。abort只能观测trap终态，不能从进程退出推断第一条trap位置。所有失败/未知保留原身份并观察；不重启新key。完整保留资源、measurement及cost ledger。无adopt或slot修改。
+
+全部原件身份、Core、direct build、精确ELF独立refinement及冻结workload完成才关闭本三操作终值核。它不关闭filter、argmin、encoder、tensor/GPU、多模态生成或训练。全零与u64边界是算术域检查，不都代表合法正概率模型。

@@ -1,0 +1,177 @@
+{
+  "schema": "shared85-four-state-proof.independent-review.v1",
+  "reviewer": "repo_audit_v2",
+  "status": "PASS_STATIC_IDEAL_REAL_LOCAL_THEOREM_AND_CONDITIONAL_OCCUPANCY_EXTENSION",
+  "blocking_findings": [],
+  "reviewed_artifacts": {
+    "proof": {
+      "git_blob": "7f000b948ec3774c9f7dd3333955f856e2614cc2",
+      "bytes": 13034,
+      "sha256": "ee7ddddc120a2dac5ca6a0aac37ca3025aaa6a46d903ad79c7bf6f670ad93389"
+    },
+    "witness": {
+      "git_blob": "c4beb1e15b571e27360a4363c42c68bac08067b6",
+      "bytes": 14455,
+      "sha256": "ff873605cfa90ba34146d1e414b439ffbc36eeef3422c02f9570fd02f2cf91d2"
+    },
+    "independent_weaker_exact_certificate": {
+      "git_blob": "775e9b39b5ba98f296f724ca44f24ef0e803cc8b",
+      "bytes": 18712,
+      "sha256": "509b51cd6042d30af54ae24cb1323b36eefc429d8fec629e49123d8031a84a81"
+    }
+  },
+  "sources": {
+    "actor": {
+      "git_blob": "39a098712a83959c9484a92588299a60b7d1aa37",
+      "bytes": 19931,
+      "sha256": "40afaba6fc920efe85ea7682b0252a7c4f8d949425994f7f11cd4cc0c9ee2fcb"
+    },
+    "teacher_plan": {
+      "git_blob": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+      "bytes": 7138,
+      "sha256": "6135d9c99e10b389cddf7b6417ca8f1a4d0154e8f82437a06263eaa43dc86dea"
+    },
+    "q_contract": {
+      "git_blob": "d8ee4b9331827d616a54bb7b65e64f4430b4283e",
+      "bytes": 8764,
+      "sha256": "a154d9c32e349fdb2f5e7fe9065ff58d74a7e466a802f0e0d79bb6bfe8e9c431"
+    },
+    "q_producer": {
+      "git_blob": "a993b9108233eb58cbfc4624df69d21478e052ac",
+      "bytes": 9494,
+      "sha256": "bb598bc15623ad1749dd157576e1017f6071abdf6362c7bc8b56a7cae4290819"
+    },
+    "value_rows": {
+      "git_blob": "68f9057a1fc04d9b8ec840e471480f11c480259f",
+      "bytes": 5542,
+      "sha256": "eae2a5cc2fafb567f0e4041037cbc4a078d4dd58b55b38f968ad0dcd1ba9b965"
+    },
+    "prompt00": {
+      "bytes": 44663,
+      "sha256": "32351bbc710f456b34356882f1d66b0b80719dafd76bf47f8875044f7e39087b",
+      "git_blob": "36f59b1433e9c462f3ea08e67dd55347b7bdc960"
+    },
+    "prompt10": {
+      "bytes": 44437,
+      "sha256": "c986a9d29281b422342e3056c7b7f9f720eb4a318ae565a16004f16dad1c15f3",
+      "git_blob": "529571742758431bc8d394fcdae33e18096655d1"
+    }
+  },
+  "read_scope": "Complete proof and witness, complete teacher/q contracts, original prompt00/10 text, and exact policy/ledger and producer/value-row definitions relevant to these statements. No independent numerical reconstruction of the prior Q enclosures or physical density integrals.",
+  "witness_checks": [
+    {
+      "prompt_index": 0,
+      "n": 0,
+      "original_record_equal": true,
+      "all_Q_objects_equal": true,
+      "outward_boxes_verified_exactly": true,
+      "threshold_upper_numerator": 12606,
+      "denominator": 23000,
+      "margin_numerator": 297,
+      "supplied_certificate_equal": true
+    },
+    {
+      "prompt_index": 0,
+      "n": 1,
+      "original_record_equal": true,
+      "all_Q_objects_equal": true,
+      "outward_boxes_verified_exactly": true,
+      "threshold_upper_numerator": 11526,
+      "denominator": 23000,
+      "margin_numerator": 20,
+      "supplied_certificate_equal": true
+    },
+    {
+      "prompt_index": 10,
+      "n": 0,
+      "original_record_equal": true,
+      "all_Q_objects_equal": true,
+      "outward_boxes_verified_exactly": true,
+      "threshold_upper_numerator": 13074,
+      "denominator": 23000,
+      "margin_numerator": 542,
+      "supplied_certificate_equal": true
+    },
+    {
+      "prompt_index": 10,
+      "n": 2,
+      "original_record_equal": true,
+      "all_Q_objects_equal": true,
+      "outward_boxes_verified_exactly": true,
+      "threshold_upper_numerator": 14569,
+      "denominator": 23000,
+      "margin_numerator": 105,
+      "supplied_certificate_equal": true
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Shared slope",
+      "finding": "The actor has 147 total parameters, with85 policy coordinates theta[42:127]. For a fixed TT state and psi, only feature10=tanh(n_TEXT) varies with count. raw_TEXT-raw_STOP has coefficient theta[92]-theta[96], shared across prompts and gaps. The teacher's identity encoder gives z0=tanh(x0). The correct budget feature is3/14 after the policy fee, not4/14."
+    },
+    {
+      "topic": "Recorded four states",
+      "finding": "Each original state_record and all16 Q objects across the four records exactly match the independently read original prompt payloads. All integer-thousandth boxes enclose their original decimal endpoints by exact rational comparison. The high-mask order T,S,S,T is supported by the intervals, not merely by the recorded masks."
+    },
+    {
+      "topic": "Unique local optimum",
+      "finding": "The independent integer calculations reproduce upper numerators12606/11526/13074/14569 over23000 and nonbest margins297/20/542/105 over23000. Hence every nonbest q_j-t_star is at least1/1150. Identity(4) follows from R*q_i+sum_nonbest(q_j)=(R+3)*t_star. All factors p_j-p_i/R are nonnegative; equality forces the unique singleton-high distribution."
+    },
+    {
+      "topic": "Stronger local constant",
+      "finding": "Wrong order p_i<=p_j and the two remaining bounds p_k>=p_i/R give p_i<=R/(2R+2). Summing identity(4) then gives loss >=(1/1150)*(R-1)/(2R+2)>19/48300 because R>20. This is stronger than, and consistent with, my separate347/2921600 certificate. Constants must retain their own derivations."
+    },
+    {
+      "topic": "Unbounded parameters and CE",
+      "finding": "The shared-slope sign contradiction forces wrong order at least once for every finite actor. The stated infimum maximum-loss lower bound correctly uses >=, allowing nonattainment. Since local optimal normalized cost is at most1, a partition loss greater than gamma implies CE regret greater than eta^-1*log(1+gamma). No compact weight assumption is needed."
+    },
+    {
+      "topic": "Forced TT occupation",
+      "finding": "In the declared ideal positive-density law, two forced-T kernels give positive latest-count/gap densities for all selected finite counts and positive gaps. Thus the min-density overlap integrals on an interior positive-length J are positive. This review relies on that earlier physical-law contract; it does not compute or independently re-prove kernel densities. If that contract is unavailable, M>0 remains an explicit additional premise."
+    },
+    {
+      "topic": "Action-probability lower bound",
+      "finding": "Before the two T decisions all five actions are legal. Their bounded-odds class implies each T probability >=a=1/(1+4R), including after conditioning on the first physical outcome. Therefore the actual TT joint subdensity is bounded below by a^2 times the forced-TT density; normalization conditional on selecting TT must not be substituted for this subdensity."
+    },
+    {
+      "topic": "Integrated override argument",
+      "finding": "For beta>=0, at least one A-count state is wrong at every common gap; for beta<=0 the corresponding B statement holds. Replacing all four subdomains with the unique local selector cannot worsen any of them, because every post-third-action branch is forced terminal and the recorded Q values do not depend on later policy. The min-density integral therefore yields the stated uniform a^2*gamma*M/16 normalized improvement for the original uniform16-prompt mixture."
+    },
+    {
+      "topic": "Root normalization and ideal value theorem",
+      "finding": "The frozen teacher uses gamma_discount=1 and unit price1/100. Before the TT decision8 units have been spent and6 remain; undoing the budget potential gives exp(.14*eta), matching(9). Nonnegative quality and cost<=.14 give Z_fb_star<=exp(.14*eta). Taking infima over phi and using the larger rectangular feedback class gives(10), under the declared fixed-psi, same-fee, positive-density ideal contract. It is not an unconditional measured NDU or F64 improvement and does not compare static STOP."
+    },
+    {
+      "topic": "One interaction feature",
+      "finding": "Adding z0*tanh(n_TEXT) permits the explicit raw-head construction using the new feature, old z0 and biases. z0 has opposite signs for the two selected prompts; tanh(1)>1/2 and tanh(2)>1/2. The required singleton highsets follow and the probabilities converge to exp3-odds optima as lambda grows. This resolves this witness in a90-parameter policy class, without claiming full-state fit, measured cost, training success or exact boundary attainment at finite lambda."
+    }
+  ],
+  "scope_preserved": {
+    "ideal_real_only": true,
+    "frozen_psi_required": true,
+    "teacher_gamma_is_one_not_actor_default_point_nine": true,
+    "previous_Q_enclosure_contract_required": true,
+    "positive_density_contract_required_for_root_gap": true,
+    "numerical_M_lower_bound_computed": false,
+    "practical_root_gain_certified": false,
+    "general_recursive_NDU_covered": false,
+    "static_comparison_proved": false,
+    "all_1152_state_fit_proved": false,
+    "policy_cost_of_new_feature_measured": false,
+    "F64_acceptance": false,
+    "statistical_acceptance": false,
+    "new_training": false
+  },
+  "actual_work": {
+    "Git_reads": true,
+    "JSON_and_raw_text_hash_checks": true,
+    "exact_rational_endpoint_and_small_integer_certificate_checks": true,
+    "symbolic_proof_review": true,
+    "LP_CDF_actor_RNG_calls": 0,
+    "Python_AST_import_compile": false,
+    "torch_execution": false,
+    "native_VM_execution": false,
+    "H_calls": 0,
+    "ref_updates": 0
+  }
+}

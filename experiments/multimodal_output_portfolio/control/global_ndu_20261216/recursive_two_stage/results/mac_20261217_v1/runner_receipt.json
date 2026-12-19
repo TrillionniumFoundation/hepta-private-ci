@@ -1,0 +1,139 @@
+{
+  "actual_child_limits": {
+    "as_inherited": [
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "clock_scope": "child-local start plus remaining duration",
+    "core": [
+      0,
+      0
+    ],
+    "cpu": [
+      5,
+      6
+    ],
+    "isolated": 1,
+    "nice": 15,
+    "optimize": 0,
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+    "remaining_seconds": 8.0,
+    "rss_scope": "observed peak only; no hard RSS or affinity claim",
+    "schema": "hepta.recursive-control-child-start.v1"
+  },
+  "child_elapsed_observed_seconds": 0.275828917,
+  "child_launches_with_pid": 1,
+  "child_pid": 32343,
+  "child_relative_duration_seconds": 8.0,
+  "child_returncode": 0,
+  "child_usage": {
+    "cpu_seconds": 0.257376,
+    "peak_rss_bytes": 23363584
+  },
+  "cleanup_elapsed_seconds": 4.000000000004e-06,
+  "command_without_source_bytes": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "<pinned same-byte launcher>",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/run_01/source_snapshot/bounded_runner.py",
+    "f9a76896396bbf8ca19819de5bc45f5e94af2e75",
+    "--child",
+    "--source-root",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/run_01/source_snapshot",
+    "--output",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-recursive-control-20261217-v1/run_01",
+    "--remaining-seconds",
+    "8.0"
+  ],
+  "group_absent": true,
+  "groups": [
+    "exact_tree_and_adjoint",
+    "independent_differences",
+    "wrong_adjoint_and_one_proposal",
+    "global_ce_comparator",
+    "domain_and_extension"
+  ],
+  "inventory": {
+    "bytes": 1903,
+    "git_blob": "bdf95d855ac500789aa0c7f88c7cf6d8a7d261a7",
+    "sha256": "d464bd3dce237aabf359824492658996b90fa7a17d11f8434f61e91cb5ab5d3f"
+  },
+  "launch_attempts": 1,
+  "limits": {
+    "child_cpu": [
+      5,
+      6
+    ],
+    "child_duration_max_seconds": 8,
+    "cleanup_seconds": 2.0,
+    "input_plus_output_bytes": 2097152,
+    "parent_plus_child_peak_rss_bytes": 268435456,
+    "parent_wall_seconds": 10.0
+  },
+  "parent_elapsed_before_receipt_seconds": 0.290645292,
+  "parent_plus_child_peak_rss_bytes": 44646400,
+  "parent_usage": {
+    "cpu_seconds": 0.09156099999999999,
+    "peak_rss_bytes": 21282816
+  },
+  "passed": true,
+  "reaped": true,
+  "resource_observation_stage": "after source verification/inventory, before final receipt",
+  "resource_scope": "Mac peak-RSS observation, no hard RSS/affinity guarantee",
+  "schema": "hepta.recursive-control-runner.v1",
+  "source_after": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 6703,
+      "git_blob": "48f9ab65bfaf7b5313f1cf905e03428b09765c78",
+      "sha256": "253bf7f1630fc03911c280f09cb08c75ce11453985e33bd0d387fc2f1680be06"
+    },
+    "bounded_runner.py": {
+      "bytes": 16580,
+      "git_blob": "f9a76896396bbf8ca19819de5bc45f5e94af2e75",
+      "sha256": "68f4920e54d8c612c1c136aa3a139528f8d13e82c5637ca5b7912e3424e93974"
+    },
+    "recursive_control_reference.py": {
+      "bytes": 6196,
+      "git_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+      "sha256": "2ab9392fdddb95daf0e07229f20b48dbc85e0c53dbc5d641a0da229a0e4e254c"
+    },
+    "verify_recursive_control.py": {
+      "bytes": 16251,
+      "git_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+      "sha256": "cb84a71c529712005ff2f3dcc8fa52c524b0ffe1facc4b4bfb630b5f0bc25d84"
+    }
+  },
+  "source_before": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 6703,
+      "git_blob": "48f9ab65bfaf7b5313f1cf905e03428b09765c78",
+      "sha256": "253bf7f1630fc03911c280f09cb08c75ce11453985e33bd0d387fc2f1680be06"
+    },
+    "bounded_runner.py": {
+      "bytes": 16580,
+      "git_blob": "f9a76896396bbf8ca19819de5bc45f5e94af2e75",
+      "sha256": "68f4920e54d8c612c1c136aa3a139528f8d13e82c5637ca5b7912e3424e93974"
+    },
+    "recursive_control_reference.py": {
+      "bytes": 6196,
+      "git_blob": "abaa899a0e42b568e3c0e8c27669eb43ce17fae5",
+      "sha256": "2ab9392fdddb95daf0e07229f20b48dbc85e0c53dbc5d641a0da229a0e4e254c"
+    },
+    "verify_recursive_control.py": {
+      "bytes": 16251,
+      "git_blob": "dd0176f4c01bcfa42ea6a0451959406af169eb00",
+      "sha256": "cb84a71c529712005ff2f3dcc8fa52c524b0ffe1facc4b4bfb630b5f0bc25d84"
+    }
+  },
+  "stderr_bytes": 0,
+  "stdout_bytes": 32,
+  "timed_out": false,
+  "verification": {
+    "bytes": 187459,
+    "git_blob": "956eed9e36111e8cb6d0049d864b7b205dc55405",
+    "sha256": "e5874c872d0b3ae224740ab1014c7ed4d8a9667d690fbf084e6c3ed8f4281e46"
+  }
+}

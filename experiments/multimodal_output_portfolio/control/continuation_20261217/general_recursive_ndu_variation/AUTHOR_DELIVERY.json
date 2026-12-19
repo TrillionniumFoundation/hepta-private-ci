@@ -1,0 +1,91 @@
+{
+  "schema": "hepta.general-recursive-ndu.variation-delivery.v1",
+  "status": "MATHEMATICAL_PEER_PASSED_UNDER_EXPLICIT_CONDITIONS",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/GENERAL_RECURSIVE_NDU_FORWARD_HJB_VARIATION_ZH.md",
+      "git_blob": "4714433b790932a7b876251674b690fae93ce0bd",
+      "bytes": 21368,
+      "lines": 307,
+      "sha256": "bab8543f50de67ae1e1e121bf869090da7443df309273133d8dbf3c06a4f8216"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/general_recursive_ndu_variation/SOURCE_SCOPE.json",
+      "git_blob": "854886aeaf9aaa7bdc9da564fd231e180cbb5d6c",
+      "bytes": 5424,
+      "lines": 149,
+      "sha256": "1363f2edeb09da442ddda0de7b478fedf020b77274b80b6c63695a7b73a240ce"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/general_recursive_ndu_variation/INDEPENDENT_REVIEW_ZH.md",
+      "git_blob": "b87c3acd18b3aa6c7c341aa07428fe72fc5fff42",
+      "bytes": 2581,
+      "lines": 25,
+      "sha256": "45e7ba7eb745d5f45bf25e758c828fc3ae04b72b34cf9b688867ad1db7fa70c1"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/GENERAL_RECURSIVE_NDU_FORWARD_HJB_VARIATION_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "4714433b790932a7b876251674b690fae93ce0bd"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/general_recursive_ndu_variation/SOURCE_SCOPE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "854886aeaf9aaa7bdc9da564fd231e180cbb5d6c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/general_recursive_ndu_variation/INDEPENDENT_REVIEW_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b87c3acd18b3aa6c7c341aa07428fe72fc5fff42"
+    }
+  ],
+  "suggested_delivery_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/general_recursive_ndu_variation/DELIVERY.json",
+  "main_lines": 307,
+  "source_and_scope_lines": 456,
+  "peer_lines": 25,
+  "principal_addition": [
+    "Controlled sigma enters both the diffusion generator and g through Z=sigma^T Dv; complete Hamiltonian variation retains both terms.",
+    "Weighted and normalized adjoint derivation carries gy, gz, diffusion-control and shared-parameter products.",
+    "Closed-loop total derivative retains initial encoder Jacobian, feedback state/parameter derivatives, physical terminal decoder and running costs.",
+    "Fixed-time reset is differentiated through its real boundary; varying stopping times are outside that formula.",
+    "A non-entropic linear-y/linear-z quadratic physical-control subproblem has an explicit global solution and a controlled-sigma omission counterexample."
+  ],
+  "scope_kept_distinct": [
+    "Prescribed-policy well-posedness versus classical/viscosity HJB hypotheses and feedback-class verification.",
+    "A stationary neural parameter vector versus a concave control-class optimum.",
+    "General recursive utility versus the existing fixed-eta finite codec/quantized probability training source.",
+    "Physical portfolio configurations versus action lotteries.",
+    "Theoretical comparison/derivatives versus actual solver, numerical/gradient error and natural population quality."
+  ],
+  "superseded_unpublished_draft": {
+    "git_blob": "39f5562f7a703fe81f247d082a943029ca71691f",
+    "changes": "Final 471443 declares scalar gradients as columns, corrects shared scalar-driver Jacobian transpose and dot products, and states common coordinates/information/local-feasibility assumptions; normalized adjoint and analytic control formulas unchanged.",
+    "reverse_text_replay_exact": true
+  },
+  "actual_actions": {
+    "git_raw_read_and_hash": true,
+    "git_create_blob_and_readback": true,
+    "mathematical_derivation": true,
+    "candidate_ast": false,
+    "candidate_import": false,
+    "candidate_execution": false,
+    "arithmetic_gate": false,
+    "model": false,
+    "training": false,
+    "H": false,
+    "tree_commit_ref": false
+  },
+  "existing_artifacts_changed": false,
+  "current_typed_v2_worker": "f6e0d6c34c785af1c5bcb9ad8aa2d7ff1f9f60cb",
+  "remaining_actual_requirements": [
+    "A specific general driver, sufficient observed state and complete forward/innovation/completion law must be implemented and admitted.",
+    "A matching stable and consistent solver, real derivatives, numerical and statistical error bounds are still separate requirements.",
+    "No current bank, parameter optimization result or natural task gain is supplied by this note."
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "cases": 16,
+  "rejections": [
+    {
+      "error": "only int, Fraction, Decimal or exact string scalars; no float/bool",
+      "error_type": "TypeError",
+      "name": "float"
+    },
+    {
+      "error": "only int, Fraction, Decimal or exact string scalars; no float/bool",
+      "error_type": "TypeError",
+      "name": "bool"
+    },
+    {
+      "error": "finite Decimal endpoint required",
+      "error_type": "TypeError",
+      "name": "nan"
+    },
+    {
+      "error": "finite Decimal endpoint required",
+      "error_type": "TypeError",
+      "name": "infinity"
+    },
+    {
+      "error": "bounded ASCII exact scalar string required",
+      "error_type": "ValueError",
+      "name": "unicode"
+    },
+    {
+      "error": "exact scalar numerator/denominator bit budget",
+      "error_type": "ValueError",
+      "name": "huge_integer"
+    },
+    {
+      "error": "reversed exact bounds",
+      "error_type": "ValueError",
+      "name": "reversed_exact"
+    },
+    {
+      "error": "reversed interval",
+      "error_type": "ValueError",
+      "name": "reversed_decimal"
+    },
+    {
+      "error": "only int, Fraction, Decimal or exact string scalars; no float/bool",
+      "error_type": "TypeError",
+      "name": "interval_bound"
+    },
+    {
+      "error": "interval divisor contains zero",
+      "error_type": "ZeroDivisionError",
+      "name": "zero_divisor"
+    },
+    {
+      "error": "logarithm interval must be strictly positive",
+      "error_type": "ValueError",
+      "name": "log_zero"
+    },
+    {
+      "error": "square-root interval must be nonnegative",
+      "error_type": "ValueError",
+      "name": "sqrt_negative"
+    },
+    {
+      "error": "empty interval intersection",
+      "error_type": "ArithmeticError",
+      "name": "empty_intersection"
+    },
+    {
+      "error": "nonempty matched row required",
+      "error_type": "ValueError",
+      "name": "empty_row"
+    },
+    {
+      "error": "positive child enclosure required",
+      "error_type": "ArithmeticError",
+      "name": "negative_child"
+    },
+    {
+      "error": "infeasible probability boxes and total mass",
+      "error_type": "ArithmeticError",
+      "name": "infeasible_mass"
+    }
+  ]
+}

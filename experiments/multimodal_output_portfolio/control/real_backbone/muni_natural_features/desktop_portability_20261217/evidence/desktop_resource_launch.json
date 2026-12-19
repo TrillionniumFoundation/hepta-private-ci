@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import json,os,sys,pathlib,shutil,importlib.metadata; h=pathlib.Path.home(); packages={};\nfor name in ('torch','numpy','Pillow','ftfy','regex'):\n try: packages[name]=importlib.metadata.version(name)\n except importlib.metadata.PackageNotFoundError: packages[name]=None\ncg=pathlib.Path('/proc/self/cgroup').read_text(); limits={}\nfor line in cg.splitlines():\n if line.startswith('0::'):\n  p=pathlib.Path('/sys/fs/cgroup')/line[3:].lstrip('/')\n  for name in ('memory.max','cpu.max','memory.current'):\n   f=p/name\n   if f.is_file(): limits[name]=f.read_text().strip()\nprint(json.dumps({'python':sys.version,'home':str(h),'free_bytes':shutil.disk_usage(h).free,'affinity':sorted(os.sched_getaffinity(0)),'provider_launchers':{n:(h/'.local/bin'/n).exists() for n in ('hepta-colab-account','hepta-kaggle-account','hepta-compute')},'installed_metadata_only':packages,'cgroup':cg,'observed_cgroup':limits},sort_keys=True))"
+    ],
+    "created_unix_ms": 1797547811134,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a28632e13e-774e-34f6",
+    "idempotency_key": "ndu-natural-desktop-resource-discovery-20261217-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a28632e13e-774e-34f6",
+    "request_digest": "0337c1dd7bc0a645f8fb111858112beec3193f847f59ff31ff03d5df040153d1",
+    "request_fingerprint": 231867062841026117,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a28632e13e-774e-34f6"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a28632e13e-774e-34f6"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

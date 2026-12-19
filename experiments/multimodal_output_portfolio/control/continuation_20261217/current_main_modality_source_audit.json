@@ -1,0 +1,597 @@
+{
+  "schema": "hepta.latest-main-modality-generation.scoped-source-audit.v1",
+  "created_at_utc": "2026-12-17 19:14:21 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "frozen_main": "67a1b2ad50ae25c87a956fc859de7487fde573db",
+  "main_identity_source": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/ref/heads/main",
+  "previous_audit": {
+    "commit": "dd7bd13a68f8ad74f08c7cf4afdcd752c699f35d",
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261216/modality_order_boundary_audit.json",
+    "git_blob": "ca2c92e42ef01f7ef232cef249a8b52be4662063",
+    "frozen_main": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+    "scanned_sources": 54,
+    "reread_scope": "complete audit JSON including representations, boundaries, source manifest and limitations; not a second line review of all 54 original files"
+  },
+  "conclusion": "The frozen main increment adds no raw-modality encoder or emission decoder to the inspected Hepta Neuron/NDU route. The current interfaces provide feature projection and sharing, frozen task-head inference, budget/state handshakes, supplied-value action choice and evidence evaluation. This inspection does not establish a native end-to-end text/audio/image/video generative model or its global NDU training.",
+  "comparisons": [
+    {
+      "base": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+      "head": "67a1b2ad50ae25c87a956fc859de7487fde573db",
+      "status": "ahead",
+      "ahead_by": 47,
+      "behind_by": 0,
+      "net_file_count": 21,
+      "files": [
+        {
+          "filename": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+          "status": "added",
+          "additions": 249,
+          "deletions": 0,
+          "changes": 249,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner_tests.rs",
+          "status": "added",
+          "additions": 475,
+          "deletions": 0,
+          "changes": 475,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-intelligence-eval/src/fenced_holdout.rs",
+          "status": "modified",
+          "additions": 5,
+          "deletions": 0,
+          "changes": 5,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-intelligence-eval/src/fenced_holdout_file.rs",
+          "status": "modified",
+          "additions": 13,
+          "deletions": 0,
+          "changes": 13,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-intelligence-eval/src/lib.rs",
+          "status": "modified",
+          "additions": 8,
+          "deletions": 0,
+          "changes": 8,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-intelligence-eval/src/product_runner_tests.rs",
+          "status": "modified",
+          "additions": 2,
+          "deletions": 0,
+          "changes": 2,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-learning-artifacts/src/test_support.rs",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-runtime/src/cell_split.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-runtime/src/cell_split_persistence.rs",
+          "status": "modified",
+          "additions": 51,
+          "deletions": 10,
+          "changes": 61,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+          "status": "modified",
+          "additions": 41,
+          "deletions": 0,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/control.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/control_admission.rs",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/exit_finalization_tests.rs",
+          "status": "added",
+          "additions": 285,
+          "deletions": 0,
+          "changes": 285,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lease.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lease_removal.rs",
+          "status": "added",
+          "additions": 82,
+          "deletions": 0,
+          "changes": 82,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lease_removal_tests.rs",
+          "status": "added",
+          "additions": 171,
+          "deletions": 0,
+          "changes": 171,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lib.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/release.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/runtime.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/supervisor.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/tick.rs",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 3,
+          "changes": 28,
+          "previous_filename": null
+        }
+      ],
+      "source_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/ce719c539b3b2e59be459aae7286c18f57cb0709...67a1b2ad50ae25c87a956fc859de7487fde573db"
+    },
+    {
+      "base": "215ae819",
+      "head": "67a1b2ad50ae25c87a956fc859de7487fde573db",
+      "status": "ahead",
+      "ahead_by": 44,
+      "behind_by": 0,
+      "net_file_count": 15,
+      "files": [
+        {
+          "filename": "codex-rs/hepta-learning-artifacts/src/test_support.rs",
+          "status": "modified",
+          "additions": 7,
+          "deletions": 2,
+          "changes": 9,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-runtime/src/cell_split.rs",
+          "status": "modified",
+          "additions": 3,
+          "deletions": 3,
+          "changes": 6,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-runtime/src/cell_split_persistence.rs",
+          "status": "modified",
+          "additions": 51,
+          "deletions": 10,
+          "changes": 61,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-runtime/src/cell_split_tests.rs",
+          "status": "modified",
+          "additions": 41,
+          "deletions": 0,
+          "changes": 41,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/control.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/control_admission.rs",
+          "status": "added",
+          "additions": 18,
+          "deletions": 0,
+          "changes": 18,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/exit_finalization_tests.rs",
+          "status": "added",
+          "additions": 285,
+          "deletions": 0,
+          "changes": 285,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lease.rs",
+          "status": "modified",
+          "additions": 4,
+          "deletions": 0,
+          "changes": 4,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lease_removal.rs",
+          "status": "added",
+          "additions": 82,
+          "deletions": 0,
+          "changes": 82,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lease_removal_tests.rs",
+          "status": "added",
+          "additions": 171,
+          "deletions": 0,
+          "changes": 171,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/lib.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/release.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/runtime.rs",
+          "status": "modified",
+          "additions": 10,
+          "deletions": 0,
+          "changes": 10,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/supervisor.rs",
+          "status": "modified",
+          "additions": 1,
+          "deletions": 0,
+          "changes": 1,
+          "previous_filename": null
+        },
+        {
+          "filename": "codex-rs/hepta-supervisor/src/tick.rs",
+          "status": "modified",
+          "additions": 25,
+          "deletions": 3,
+          "changes": 28,
+          "previous_filename": null
+        }
+      ],
+      "source_url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/compare/215ae819...67a1b2ad50ae25c87a956fc859de7487fde573db"
+    }
+  ],
+  "delta_scope": {
+    "ndu_changed": false,
+    "neuron_encoder_or_decoder_changed": false,
+    "infer_core_changed": false,
+    "experiments_changed": false,
+    "observed_changes": "Six intelligence-evaluation payload/holdout-related files plus fifteen learning-artifact/runtime/supervisor files. The new artifact provider is an external trusted-host execution boundary, not an embedded neural decoder."
+  },
+  "source_inventory": [
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "git_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "read_scope": "complete_source",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-ndu/src/modality_portfolio.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "git_blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "read_scope": "complete_source",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "git_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "read_scope": "complete_source",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-ndu/src/feedback_generation.rs"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "git_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "read_scope": "module_header_types_and_parser_through_candidate_bounds",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-ndu/src/generation_rollout.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+      "read_scope": "types_projector_and_stem_execution_through_output_construction",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-neuron/src/multimodal_stem.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+      "read_scope": "complete_source",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-neuron/src/shared_encoder.rs"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+      "git_blob": "1830ff2ead109637e9995b0f81b0b32e29cdc860",
+      "read_scope": "types_buffer_and_request_materialization",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-infer-core/src/stem_feature_binding.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/task_head_native.rs",
+      "git_blob": "de86c6716dc495f257f16b3f17fea66d13f7b232",
+      "read_scope": "types_artifact_loading_and_complete_predict_function",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-neuron/src/task_head_native.rs"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/runtime_output.rs",
+      "git_blob": "c3e48797c098c0cfae913e13d009e6d46f3fb22a",
+      "read_scope": "complete_source",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-neuron/src/runtime_output.rs"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs",
+      "git_blob": "6dc9fe64b5d76c262cc7d56299238f7d7e1b4406",
+      "read_scope": "complete_source",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs"
+    },
+    {
+      "path": "docs/design/shared-stem-multimodal-ndu-fastpath.md",
+      "git_blob": "dfac1dfdcd5696ba9fa7fbccd76b2aa6d453e468",
+      "read_scope": "historical_status_multimodal_frontends_decoders_training_and_phased_implementation_sections",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/docs/design/shared-stem-multimodal-ndu-fastpath.md"
+    },
+    {
+      "path": "qualification/cell_circuit_route_20261208/native_profile.rs",
+      "git_blob": "5305246590f1b171cd9820de32d2543aff62d9ee",
+      "read_scope": "RecordedFeaturePort_encoder_implementation",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/qualification/cell_circuit_route_20261208/native_profile.rs"
+    },
+    {
+      "path": "qualification/head_learning_contract_20261208/native_owner_probe.rs",
+      "git_blob": "240f9215c2e74603bbb99a59452a43a7849ec61b",
+      "read_scope": "ProvidedFeatures_encoder_and_evaluate_cases",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/blob/67a1b2ad50ae25c87a956fc859de7487fde573db/qualification/head_learning_contract_20261208/native_owner_probe.rs"
+    }
+  ],
+  "findings": [
+    {
+      "id": "M1",
+      "paths": [
+        "codex-rs/hepta-neuron/src/multimodal_stem.rs"
+      ],
+      "implemented": "Bounded deterministic Q24 affine projection of caller-supplied per-modality feature vectors, ordered concatenation, zero filling and missing-mask features.",
+      "missing_for_user_goal": "Concrete raw text/audio/image/video tokenization or preprocessing into those features, with actual model/runtime/source identities and media temporal/spatial conventions. A modality name or projector is not evidence of a raw encoder."
+    },
+    {
+      "id": "M2",
+      "paths": [
+        "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "codex-rs/hepta-infer-core/src/stem_feature_binding.rs",
+        "qualification/cell_circuit_route_20261208/native_profile.rs",
+        "qualification/head_learning_contract_20261208/native_owner_probe.rs"
+      ],
+      "implemented": "One driver invocation returns immutable feature vectors shared across cells, with content/binding checks. Two inspected qualification drivers return already supplied Q24 features; RecordedFeaturePort explicitly is not a new Qwen forward.",
+      "missing_for_user_goal": "Bind a genuine admitted encoder implementation and its outputs to the chosen neuron initial-state law. The buffer and digest checks cannot by themselves prove model execution, state sufficiency or that raw multimodal evidence was encoded."
+    },
+    {
+      "id": "M3",
+      "paths": [
+        "codex-rs/hepta-neuron/src/task_head_native.rs",
+        "codex-rs/hepta-neuron/src/runtime_output.rs"
+      ],
+      "implemented": "Frozen bounded gate/low-rank residual/task-head inference returns logits, class probabilities, predicted_class and acceptance; runtime_output constructs neural signal and resource receipts.",
+      "missing_for_user_goal": "A class prediction or activation vector is not an emitted text sequence, audio waveform/codec stream, image, or video. Modality-specific decoder execution, payload validation and costs must be connected separately."
+    },
+    {
+      "id": "M4",
+      "paths": [
+        "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+        "codex-rs/hepta-ndu/src/feedback_generation.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs"
+      ],
+      "implemented": "MP1 compares five caller-supplied action values under a fixed two-refinement/MAC profile; feedback supports an external finite Bellman solver and fresh state acknowledgments. Both seal four nonzero caller-supplied output digests.",
+      "missing_for_user_goal": "Execute the intended controller/critic and real generators, authenticate the bound observations and payloads at the host, and show the solved objective is the declared NDU under the actual transition law. These owners explicitly do not solve Bellman equations or execute neural kernels."
+    },
+    {
+      "id": "M5",
+      "paths": [
+        "codex-rs/hepta-ndu/src/generation_rollout.rs",
+        "codex-rs/hepta-intelligence-eval/src/artifact_product_runner.rs"
+      ],
+      "implemented": "Offline completed-rollout evidence is evaluated under pinned scopes, modeled-work and measured-wall axes. New main binds immutable candidate/baseline payloads before a trusted host releases heldout evaluation.",
+      "missing_for_user_goal": "Supply genuine complete heldout outputs, external task quality and all actual costs. Payload/hash agreement is not executed inference, scientific benefit, independent data origin or generalization."
+    },
+    {
+      "id": "M6",
+      "paths": [
+        "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+        "codex-rs/hepta-ndu/src/feedback_generation.rs",
+        "codex-rs/hepta-ndu/src/generation_rollout.rs"
+      ],
+      "implemented": "T/A/I/V positional outputs and T/I/A/V fulfillment bits remain separately versioned. Their core blobs equal the earlier audit.",
+      "missing_for_user_goal": "When a real caller joins them, map names explicitly: text=1,audio=4,image=2,video=8. The order difference alone is not a reproduced existing defect; the prior 54-source audit found no such crossing in its scope."
+    }
+  ],
+  "modality_output_mapping": [
+    {
+      "modality": "text",
+      "observed_in_route": "named latent/output digest and general feature/task interfaces",
+      "actual_emission_needed": "token sequence generation, tokenizer/decoder identity and text payload"
+    },
+    {
+      "modality": "audio",
+      "observed_in_route": "named latent/output digest and general feature/task interfaces",
+      "actual_emission_needed": "codec or spectrogram generation plus admitted waveform decoder/vocoder and sample-rate contract"
+    },
+    {
+      "modality": "image",
+      "observed_in_route": "named latent/output digest and general feature/task interfaces",
+      "actual_emission_needed": "pixel or latent generator plus image decoding and actual external task evaluation"
+    },
+    {
+      "modality": "video",
+      "observed_in_route": "named latent/output digest and general feature/task interfaces",
+      "actual_emission_needed": "temporal generation and frame decoding with duration/frame-rate/alignment contract"
+    }
+  ],
+  "main_research_subtree": {
+    "path": "experiments/multimodal_output_portfolio",
+    "tree": {
+      "sha": "6301e77d105969ac1bbb41e4e1a26ca7f28e38c8",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6301e77d105969ac1bbb41e4e1a26ca7f28e38c8",
+      "tree": [
+        {
+          "path": "v6",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0a0805b233af4ebb23f62b3b2da95ee6f4907b43",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0a0805b233af4ebb23f62b3b2da95ee6f4907b43"
+        },
+        {
+          "path": "v6/CONTINUATION_NATIVE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8803678a50bf33e550e727a053a3b0045e112807",
+          "size": 1477,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/8803678a50bf33e550e727a053a3b0045e112807"
+        },
+        {
+          "path": "v6/continuation_differential.py",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c06fbfa0f3695e89d432ea4bad5c5b2dd3afb3d5",
+          "size": 3684,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/c06fbfa0f3695e89d432ea4bad5c5b2dd3afb3d5"
+        },
+        {
+          "path": "v6/continuation_evidence",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d56e32e442a79beeb539def1348da938ece67d36",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/d56e32e442a79beeb539def1348da938ece67d36"
+        },
+        {
+          "path": "v6/continuation_evidence/20261104",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6641b7d9c95858ecac6ca153275762e7f8835262",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6641b7d9c95858ecac6ca153275762e7f8835262"
+        },
+        {
+          "path": "v6/continuation_evidence/20261104/fixture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8e4f6d1373600e714f9707156b4252df47a00658",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8e4f6d1373600e714f9707156b4252df47a00658"
+        },
+        {
+          "path": "v6/continuation_evidence/20261104/fixture/continuation.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "17b9a1f8323cf3d30e75a6634fb3e782e572c8db",
+          "size": 12937,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/17b9a1f8323cf3d30e75a6634fb3e782e572c8db"
+        },
+        {
+          "path": "v6/continuation_evidence/20261104/fixture/paired_records.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8c688ecdb14812e9ee96d4a8dd9d508a27af0b0a",
+          "size": 10163,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/8c688ecdb14812e9ee96d4a8dd9d508a27af0b0a"
+        },
+        {
+          "path": "v6/continuation_native.rs",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6fff03e3fc5b7955a43bfda0f20a3e45a3a359d5",
+          "size": 3416,
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/6fff03e3fc5b7955a43bfda0f20a3e45a3a359d5"
+        }
+      ],
+      "truncated": false
+    },
+    "file_count": 5,
+    "directory_count": 4,
+    "conclusion": "At this frozen main the complete nontruncated subtree contains only the v6 continuation fixture and two small execution sources. Later PR8570/PR8583 research developments must be cited under their own frozen branch commits, not attributed to main."
+  },
+  "search_limitations": {
+    "queries": [
+      "SharedEncoderDriver",
+      "decoder modality"
+    ],
+    "index_reported_commit": "76b8786461a4e63ea1aca1c279d16a79f3677e2b",
+    "usage": "Only discovery of candidate paths. Relevant paths were fetched again at frozen main 67a1 before using their content; search coverage is not a global absence proof."
+  },
+  "evidence_limits": [
+    "Narrow incremental source audit, not a new line-by-line review of the whole repository.",
+    "The compare lists are complete returned net-file metadata, not a claim that every changed implementation or test was independently reviewed.",
+    "No inference, training, benchmark, CI, H request, cloud allocation, download or model execution occurred in this audit.",
+    "No statement here denies external-provider text/audio/image/video features elsewhere in the larger Codex application. The conclusion concerns the inspected Hepta Neuron/NDU integration route.",
+    "A fixed-main snapshot remains fixed even if main later advances. No test result for an older head is promoted to this head.",
+    "Historical design language is treated as a proposal; documented desired decoders are not counted as implemented outputs."
+  ],
+  "source_mutations": 0,
+  "scientific_executions": 0,
+  "new_tests_executed": 0,
+  "provider_requests": 0
+}

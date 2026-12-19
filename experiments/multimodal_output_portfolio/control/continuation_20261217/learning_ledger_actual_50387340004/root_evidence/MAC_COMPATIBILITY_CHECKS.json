@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.root.mac-data-reader.static-peer-checks.v1",
+  "scope": "Pure UTF-8/hash/substitution checks only; no candidate execution",
+  "files": {
+    "receiver": {
+      "git_blob": "1586981003114d925c5c8ea3402468ecd9ca3378",
+      "bytes": 5802,
+      "lines": 94,
+      "sha256": "faa98d9ca4cba5dd1e3fb68f400ba19bf215b4b63770b7dcdbf2956bd21055fa",
+      "prior_blob": "0ef94f0b0bef74a9ef867a457822cf446e124754"
+    },
+    "verifier": {
+      "git_blob": "5cc9f168661b9d67e784cc2da0b2e12ed55fed2e",
+      "bytes": 14046,
+      "lines": 190,
+      "sha256": "8e5be97ee0f6b26a0c0795144e06114ee3de3d892716301fc0fb30a994117e5d",
+      "prior_blob": "0e27736d275ea37ce0a9a3cbde4b484067c93421"
+    }
+  },
+  "replays": {
+    "receiver": {
+      "edit_blocks": 5,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    "verifier": {
+      "edit_blocks": 3,
+      "forward_exact": true,
+      "inverse_exact": true
+    }
+  },
+  "limits": {
+    "receiver_alarm": 60,
+    "verifier_alarm": 30,
+    "cpu": [
+      10,
+      12
+    ],
+    "receiver_fsize": 67108864,
+    "verifier_fsize": 8388608,
+    "core": 0,
+    "address_space_enforced": false
+  },
+  "candidate_AST_or_import": false,
+  "candidate_execution": false,
+  "HTTP": false,
+  "H": false,
+  "ref_write": false,
+  "old_AS_precedes_mkdir_and_payload": true,
+  "receiver_exact_source_identity": true,
+  "receipt_prior_failure_id_preserved": true,
+  "no_AS_calls": true,
+  "Darwin_explicit": true
+}

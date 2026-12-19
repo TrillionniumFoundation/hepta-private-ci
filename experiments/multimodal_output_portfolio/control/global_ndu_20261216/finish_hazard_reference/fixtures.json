@@ -1,0 +1,493 @@
+{
+  "schema": "hepta.finish-hazard.fixed-engineering-fixtures.v1",
+  "prospective": true,
+  "scientific_data": false,
+  "randomness_generated": false,
+  "source_blobs": {
+    "finish_budget": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356",
+    "finish_hazard": "f16ad9020b8febcf22c332ce8489efe265b051cd"
+  },
+  "parameters": {
+    "theta": [
+      "-1/5",
+      "1/10",
+      "3/10",
+      "-2/5",
+      "1/5",
+      "-1/10",
+      "1/20",
+      "-1/20"
+    ],
+    "width": 3,
+    "worlds": 3,
+    "fees": {
+      "init": "1/50",
+      "policy": "1/100",
+      "field": "1/100",
+      "output": "1/200"
+    },
+    "risk_profiles": [
+      "neutral",
+      "eta3"
+    ],
+    "root_center": 0,
+    "logit_bound": "3/2"
+  },
+  "profiles": [
+    {
+      "name": "horizon_only",
+      "budget": {
+        "total": 20,
+        "grid_steps": 4,
+        "init": 2,
+        "policy": 1,
+        "field": 2,
+        "output": 1
+      },
+      "expected_decisions": 3,
+      "expected_forced": [
+        "last_segment"
+      ],
+      "observed_features": [
+        [
+          [
+            "7/10",
+            "-7/10",
+            "-4/10"
+          ],
+          [
+            "-5/10",
+            "-2/10",
+            "1/10"
+          ],
+          [
+            "0/10",
+            "3/10",
+            "6/10"
+          ]
+        ],
+        [
+          [
+            "-3/10",
+            "0/10",
+            "3/10"
+          ],
+          [
+            "2/10",
+            "5/10",
+            "8/10"
+          ],
+          [
+            "7/10",
+            "-7/10",
+            "-4/10"
+          ]
+        ],
+        [
+          [
+            "4/10",
+            "7/10",
+            "-7/10"
+          ],
+          [
+            "-8/10",
+            "-5/10",
+            "-2/10"
+          ],
+          [
+            "-3/10",
+            "0/10",
+            "3/10"
+          ]
+        ]
+      ],
+      "terminal_quality": [
+        [
+          "6/20",
+          "13/20",
+          "5/20",
+          "12/20"
+        ],
+        [
+          "17/20",
+          "9/20",
+          "16/20",
+          "8/20"
+        ],
+        [
+          "13/20",
+          "5/20",
+          "12/20",
+          "4/20"
+        ]
+      ]
+    },
+    {
+      "name": "budget_only",
+      "budget": {
+        "total": 9,
+        "grid_steps": 4,
+        "init": 2,
+        "policy": 1,
+        "field": 2,
+        "output": 1
+      },
+      "expected_decisions": 1,
+      "expected_forced": [
+        "budget"
+      ],
+      "observed_features": [
+        [
+          [
+            "7/10",
+            "-7/10",
+            "-4/10"
+          ]
+        ],
+        [
+          [
+            "-3/10",
+            "0/10",
+            "3/10"
+          ]
+        ],
+        [
+          [
+            "4/10",
+            "7/10",
+            "-7/10"
+          ]
+        ]
+      ],
+      "terminal_quality": [
+        [
+          "6/20",
+          "13/20"
+        ],
+        [
+          "17/20",
+          "9/20"
+        ],
+        [
+          "13/20",
+          "5/20"
+        ]
+      ]
+    },
+    {
+      "name": "minimum_budget",
+      "budget": {
+        "total": 5,
+        "grid_steps": 4,
+        "init": 2,
+        "policy": 1,
+        "field": 2,
+        "output": 1
+      },
+      "expected_decisions": 0,
+      "expected_forced": [
+        "budget"
+      ],
+      "observed_features": [
+        [],
+        [],
+        []
+      ],
+      "terminal_quality": [
+        [
+          "6/20"
+        ],
+        [
+          "17/20"
+        ],
+        [
+          "13/20"
+        ]
+      ]
+    },
+    {
+      "name": "one_segment",
+      "budget": {
+        "total": 20,
+        "grid_steps": 1,
+        "init": 2,
+        "policy": 1,
+        "field": 2,
+        "output": 1
+      },
+      "expected_decisions": 0,
+      "expected_forced": [
+        "last_segment"
+      ],
+      "observed_features": [
+        [],
+        [],
+        []
+      ],
+      "terminal_quality": [
+        [
+          "6/20"
+        ],
+        [
+          "17/20"
+        ],
+        [
+          "13/20"
+        ]
+      ]
+    },
+    {
+      "name": "joint_boundary",
+      "budget": {
+        "total": 14,
+        "grid_steps": 4,
+        "init": 2,
+        "policy": 1,
+        "field": 2,
+        "output": 1
+      },
+      "expected_decisions": 3,
+      "expected_forced": [
+        "last_segment",
+        "budget"
+      ],
+      "observed_features": [
+        [
+          [
+            "7/10",
+            "-7/10",
+            "-4/10"
+          ],
+          [
+            "-5/10",
+            "-2/10",
+            "1/10"
+          ],
+          [
+            "0/10",
+            "3/10",
+            "6/10"
+          ]
+        ],
+        [
+          [
+            "-3/10",
+            "0/10",
+            "3/10"
+          ],
+          [
+            "2/10",
+            "5/10",
+            "8/10"
+          ],
+          [
+            "7/10",
+            "-7/10",
+            "-4/10"
+          ]
+        ],
+        [
+          [
+            "4/10",
+            "7/10",
+            "-7/10"
+          ],
+          [
+            "-8/10",
+            "-5/10",
+            "-2/10"
+          ],
+          [
+            "-3/10",
+            "0/10",
+            "3/10"
+          ]
+        ]
+      ],
+      "terminal_quality": [
+        [
+          "6/20",
+          "13/20",
+          "5/20",
+          "12/20"
+        ],
+        [
+          "17/20",
+          "9/20",
+          "16/20",
+          "8/20"
+        ],
+        [
+          "13/20",
+          "5/20",
+          "12/20",
+          "4/20"
+        ]
+      ]
+    },
+    {
+      "name": "zero_fixed_cost",
+      "budget": {
+        "total": 8,
+        "grid_steps": 3,
+        "init": 0,
+        "policy": 1,
+        "field": 2,
+        "output": 0
+      },
+      "expected_decisions": 2,
+      "expected_forced": [
+        "last_segment",
+        "budget"
+      ],
+      "observed_features": [
+        [
+          [
+            "7/10",
+            "-7/10",
+            "-4/10"
+          ],
+          [
+            "-5/10",
+            "-2/10",
+            "1/10"
+          ]
+        ],
+        [
+          [
+            "-3/10",
+            "0/10",
+            "3/10"
+          ],
+          [
+            "2/10",
+            "5/10",
+            "8/10"
+          ]
+        ],
+        [
+          [
+            "4/10",
+            "7/10",
+            "-7/10"
+          ],
+          [
+            "-8/10",
+            "-5/10",
+            "-2/10"
+          ]
+        ]
+      ],
+      "terminal_quality": [
+        [
+          "6/20",
+          "13/20",
+          "5/20"
+        ],
+        [
+          "17/20",
+          "9/20",
+          "16/20"
+        ],
+        [
+          "13/20",
+          "5/20",
+          "12/20"
+        ]
+      ]
+    }
+  ],
+  "rational_hazard_rows": [
+    [
+      "1/2",
+      "1/3",
+      "2/5"
+    ],
+    [
+      "3/4",
+      "1/4",
+      "2/3"
+    ],
+    [
+      "1/5",
+      "3/5",
+      "1/2"
+    ]
+  ],
+  "gradient": {
+    "finite_difference_steps": [
+      "1/100000",
+      "3/1000000"
+    ],
+    "coordinate_directions": 8,
+    "dense_directions": [
+      [
+        "1",
+        "-2",
+        "3",
+        "-4",
+        "5",
+        "-6",
+        "7",
+        "-8"
+      ],
+      [
+        "8",
+        "7",
+        "6",
+        "5",
+        "4",
+        "3",
+        "2",
+        "1"
+      ]
+    ],
+    "normalize_dense_by_l2": true
+  },
+  "tolerances": {
+    "probability_abs": "2e-14",
+    "utility_abs": "5e-13",
+    "full_gradient_atol": "2e-12",
+    "full_gradient_rtol": "2e-11",
+    "finite_difference_atol": "2e-8",
+    "finite_difference_rtol": "2e-6"
+  },
+  "execution_status": "not_executed",
+  "valid_boundary_quality": [
+    "0",
+    "1"
+  ],
+  "invalid_cases": [
+    "budget_bool",
+    "budget_float",
+    "budget_exceeds_2pow53",
+    "budget_below_reserve",
+    "grid_zero",
+    "grid_above_64",
+    "policy_cost_zero",
+    "field_cost_zero",
+    "negative_output_cost",
+    "fee_float",
+    "fee_negative",
+    "fee_nonfinite_string",
+    "fee_total_above_one",
+    "fee_positive_underflow",
+    "features_requires_grad",
+    "quality_requires_grad",
+    "theta_wrong_size",
+    "theta_nonfinite",
+    "logits_wrong_shape",
+    "logits_above_bound",
+    "logits_float32",
+    "logits_meta_device",
+    "quality_wrong_shape",
+    "quality_negative",
+    "quality_above_one",
+    "unknown_risk_token",
+    "float_risk_token"
+  ],
+  "pre_execution_revisions": [
+    "Bounded Budget integers by 2**53 after independent static review; original six positive profiles/cases unchanged.",
+    "Renamed no-backbone-call and non-exact world-population metadata; no formulas changed."
+  ]
+}

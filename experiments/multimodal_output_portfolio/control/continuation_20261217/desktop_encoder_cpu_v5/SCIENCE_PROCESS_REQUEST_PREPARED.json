@@ -1,0 +1,51 @@
+{
+  "dispatchable_before_preparation_acceptance": false,
+  "required_predecessors": [
+    "V5 environment accepted and full original runtime_lock retained",
+    "V5 15-asset stage accepted and original manifest/receipt retained",
+    "unchanged addcc source created, byteSHA/version confirmed; fresh encoder_output_v1, encoder_bundle.zip, encoder_receipt.json destinations"
+  ],
+  "source": {
+    "git": "addcc972aa8efa5e0e042fc5db1e13fa235c9ec8",
+    "bytes": 21234,
+    "sha256": "46569018a9ccdcddcc55a42dfec2b4060d452852fddf550470738f67d47af500"
+  },
+  "process_request": {
+    "host": "desktop",
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/venv/bin/python",
+    "args": [
+      "-I",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/sources/encoder_cpu_worker.py",
+      "--model-dir",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/model",
+      "--model-api",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/asset_stage_v1/model_api.original.json",
+      "--runtime-lock",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/evidence/runtime_lock.json",
+      "--output-dir",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/encoder_output_v1"
+    ],
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5",
+    "env": {
+      "PYTHONUNBUFFERED": "1",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "TMPDIR": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/tmp",
+      "HF_HOME": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/cache/huggingface",
+      "XDG_CACHE_HOME": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v5/cache",
+      "HF_HUB_OFFLINE": "1",
+      "TRANSFORMERS_OFFLINE": "1",
+      "HF_HUB_DISABLE_IMPLICIT_TOKEN": "1",
+      "HF_HUB_DISABLE_TELEMETRY": "1",
+      "OMP_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "TOKENIZERS_PARALLELISM": "false"
+    },
+    "idempotency_key": "ndu-embeddinggemma2-four-input-cpu-first12-root-20261218-v5",
+    "timeout_seconds": 600,
+    "memory_max_bytes": 12884901888,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  }
+}

@@ -1,0 +1,480 @@
+{
+  "schema": "ndu-kaggle-embeddinggemma2-version1-readonly-plan-v1",
+  "status": "prepared_only",
+  "scope": {
+    "h_calls": 0,
+    "provider_evaluations": 0,
+    "plans_created": 0,
+    "runtimes_allocated": 0,
+    "downloads": 0,
+    "imports_or_inference": 0,
+    "training": 0,
+    "git_ref_writes": 0
+  },
+  "model": {
+    "candidate_reference": "google/embeddinggemma-2/transformers/embeddinggemma-2/1",
+    "candidate_reference_is_derived": true,
+    "derivation": "Official Google Kaggle page fields plus official Kaggle five-part model_sources syntax.",
+    "publicly_observed_page_fields": {
+      "owner": "google",
+      "model_slug": "embeddinggemma-2",
+      "framework_label": "Transformers",
+      "variation": "embeddinggemma-2",
+      "version_number": 1,
+      "license_label": "Apache 2.0",
+      "advertised_modalities": [
+        "text",
+        "image",
+        "audio",
+        "video"
+      ],
+      "advertised_embedding_dimension": 768,
+      "advertised_parameter_count_label": "740M"
+    },
+    "page_url": "https://www.kaggle.com/models/google/embeddinggemma-2",
+    "public_numeric_model_id": null,
+    "public_numeric_instance_id": null,
+    "public_numeric_version_id": null,
+    "asset_inventory": null,
+    "total_uncompressed_bytes": null,
+    "kaggle_file_hashes_verified": false,
+    "kaggle_equals_hf_revision": false,
+    "public_metadata_read_status": "Search indexing supplies the official model card and Version 1 field; direct page/API tool reads returned no readable model metadata. This is a retrieval limitation, not a Kaggle denial or proof that the model is absent."
+  },
+  "hf_comparison_reference_only": {
+    "repository": "google/embeddinggemma-2",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "root_metadata_asset_count": 15,
+    "root_metadata_total_asset_bytes": 1525810627,
+    "advertised_weight_bytes": 1488915288,
+    "advertised_weight_lfs_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+    "root_metadata_parameter_count": 744371512,
+    "root_metadata_parameter_dtype": "BF16",
+    "locally_read_weight_sha256": null,
+    "kaggle_identity_transfer_admitted": false
+  },
+  "installed_sources_for_root_read": {
+    "ordinary_entry": "/home/qian-qi/.local/bin/hepta-compute",
+    "ordinary_account_entry": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+    "outer_wrapper": {
+      "bytes": 1076,
+      "sha256": "38019d7c7fbdf23d07c22e81e40a8e5ea5a15c7cf90e919888e172ae2410d59b",
+      "full_bytes_verified": true,
+      "whole_source_read": true
+    },
+    "groups": [
+      {
+        "accounts": [
+          "qiqian",
+          "tomas"
+        ],
+        "launcher": "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-196d-20261203-v3/account_launcher.py",
+        "launcher_bytes": 6490,
+        "launcher_sha256": "ddcaeaea5f7d52c029962b0824ce6f8a29421af6d0a934964d3e40c620752bf2",
+        "batch_release": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-196d-20261203-v3",
+        "transport_bytes": 24673,
+        "transport_sha256": "28f4183a8c541077c85c3a0e04d7a0a2b84b7e6736ad06ddf79a9226155e710a",
+        "contract_bytes": 6177,
+        "contract_sha256": "5b6a7fe714fdd32506707651ee3a98d9e81846e3eaaab4db83bda13d5895f309"
+      },
+      {
+        "accounts": [
+          "sunfo"
+        ],
+        "launcher": "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-nbm-20261204-create-ref-v1/account_launcher.py",
+        "launcher_bytes": 6500,
+        "launcher_sha256": "8eafc6f286b23cb63616d259dc62b16d6f076b70e115a007ed2148c4e022f870",
+        "batch_release": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-nbm-20261204-create-ref-v1",
+        "transport_bytes": 24998,
+        "transport_sha256": "54cf44baba15112b4cc6bc9b31d83bae2cbc1b9c0f7c4df0a5507368f04914e2",
+        "contract_bytes": 6242,
+        "contract_sha256": "250a0888a08c90151b5c17495a9f14ba6219db839e26d0bdf2dc658663e92293"
+      }
+    ],
+    "shared_module_identities": {
+      "hepta_kaggle.py": {
+        "bytes": 10637,
+        "sha256": "a7c0f17d16f1f7cde6a8687998f1d471f1b5f20db35a5bb2905ef862e0efc3de",
+        "scope": "Both group originals independently byte-hashed and compared exact; full common CLI read."
+      },
+      "kaggle_create_only.py": {
+        "bytes": 19000,
+        "sha256": "cf47a57c22447a2b018d9613dc4b52a6b7bfa30eb76a6a0f930a8d5a11f7d5d1",
+        "scope": "Both originals hashed; full common 274-line source read."
+      },
+      "kaggle_jobs.py": {
+        "bytes": 66760,
+        "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef",
+        "scope": "ROOT file_info gives this same size/SHA in both actual releases; qiqian/tomas full original independently hashed locally. Relevant actual base receipt/ref/status/resume/manifest/artifact functions read; no claim of second complete sunfo byte transport or whole-library audit."
+      }
+    },
+    "actual_model_source_argument_chain_source_closed": true,
+    "actual_execution_or_import_validation": false,
+    "chain": [
+      "hepta-compute parser plan --model-source",
+      "base plan immutable intent.kaggle_model_sources",
+      "base kaggle_submit_args",
+      "actual ordinary account shell -> account launcher -> selected batch release",
+      "actual hepta_kaggle.py parser a.model_source -> CreateOnlyKaggleAdapter.submit(model_sources=...)",
+      "CreateOnly submit intent.model_sources -> values.model_data_sources",
+      "actual transport submit -> kernels.KernelsApiService/SaveKernel, ApiSaveKernelRequest"
+    ],
+    "distinction": "v13 70039-byte jobs and old batch-0.1.8 57631-byte jobs are separately verified historical/reference copies; neither is substituted for the actual 66760-byte backing source.",
+    "excluded_branches": [
+      "qiqian input-diagnose",
+      "signed completed-target adoption",
+      "private dataset input-* actions",
+      "recovered cache artifact import"
+    ],
+    "credentials_or_account_config_read": false
+  },
+  "metadata_read_protocol": {
+    "executed": false,
+    "authorization": "Use only an already authorized ordinary read context. These API descriptions do not authorize a new H entry, account substitution, or private backend route.",
+    "official_sdk_commit": "0d773843bd91f26f34d1f61636ce4dec2f5a98c6",
+    "calls": [
+      {
+        "type": "ApiGetModelRequest",
+        "fields": {
+          "owner_slug": "google",
+          "model_slug": "embeddinggemma-2"
+        },
+        "purpose": "Read model ID, author, privacy and variation records; do not infer version-specific assets from latest variation.",
+        "schema_rest_endpoint": "/api/v1/models/google/embeddinggemma-2/get",
+        "sdk_rpc": "GetModel"
+      },
+      {
+        "type": "ApiGetModelInstanceRequest",
+        "fields": {
+          "owner_slug": "google",
+          "model_slug": "embeddinggemma-2",
+          "framework": "MODEL_FRAMEWORK_TRANSFORMERS",
+          "instance_slug": "embeddinggemma-2"
+        },
+        "purpose": "Read official variation ID, license, current version and advertised total bytes; current fields alone do not bind Version 1.",
+        "schema_rest_endpoint": "/api/v1/models/google/embeddinggemma-2/transformers/embeddinggemma-2/get",
+        "sdk_rpc": "GetModelInstance"
+      },
+      {
+        "type": "ApiListModelInstanceVersionsRequest",
+        "fields": {
+          "owner_slug": "google",
+          "model_slug": "embeddinggemma-2",
+          "framework": "MODEL_FRAMEWORK_TRANSFORMERS",
+          "instance_slug": "embeddinggemma-2",
+          "page_size": 100
+        },
+        "purpose": "Find the explicit Version 1 record and its ID/privacy; follow only returned cursor within preregistered bound.",
+        "schema_rest_endpoint": "/api/v1/models/google/embeddinggemma-2/transformers/embeddinggemma-2/list",
+        "sdk_rpc": "ListModelInstanceVersions"
+      },
+      {
+        "type": "ApiListModelInstanceVersionFilesRequest",
+        "fields": {
+          "owner_slug": "google",
+          "model_slug": "embeddinggemma-2",
+          "framework": "MODEL_FRAMEWORK_TRANSFORMERS",
+          "instance_slug": "embeddinggemma-2",
+          "version_number": 1,
+          "page_size": 100
+        },
+        "purpose": "Enumerate exactly Version 1. Reject missing/duplicate/unsafe names; keep original response and next_page_token.",
+        "schema_rest_endpoint": "/api/v1/models/google/embeddinggemma-2/transformers/embeddinggemma-2/1/files",
+        "sdk_rpc": "ListModelInstanceVersionFiles"
+      }
+    ],
+    "proposed_page_bound_per_list": 4,
+    "bound_exceeded_behavior": "Keep partial raw pages and report incomplete inventory; do not silently claim completion or expand limits.",
+    "file_response_fields": [
+      "name",
+      "size",
+      "creation_date"
+    ],
+    "file_response_has_cryptographic_digest_field": false,
+    "local_file_identity_requirement": "After a separately admitted provider mount, read complete mounted files and compute SHA256; preserve advertised metadata and observed bytes separately. Matching size alone does not prove matching weights.",
+    "cli_reference_only": [
+      "kaggle",
+      "models",
+      "variations",
+      "versions",
+      "files",
+      "google/embeddinggemma-2/transformers/embeddinggemma-2/1",
+      "--page-size",
+      "100",
+      "--csv"
+    ],
+    "installed_kaggle_cli_path_or_version_verified": false,
+    "official_sdk_transport": {
+      "method": "POST",
+      "production_base_as_documented": "https://api.kaggle.com/v1",
+      "service": "models.ModelApiService",
+      "rpc_names": [
+        "GetModel",
+        "GetModelInstance",
+        "ListModelInstanceVersions",
+        "ListModelInstanceVersionFiles"
+      ],
+      "status": "source read only; not called",
+      "note": "The request types also expose REST endpoint() labels. Those labels do not establish that a direct web GET replicates the SDK call. No new execution route is authorized."
+    }
+  },
+  "ordinary_evaluate_request_only": {
+    "argv": [
+      "/home/qian-qi/.local/bin/hepta-compute",
+      "evaluate",
+      "--provider",
+      "kaggle",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "600",
+      "--json"
+    ],
+    "executed": false,
+    "account_omitted_for_normal_router_assessment": true,
+    "timeout_meaning": "Proposed requested workload horizon for admission assessment; not a child execution, memory/VRAM guarantee, or override of existing jobs.",
+    "no_source_no_model_no_runtime_allocation": true,
+    "prereqs": "ROOT owns the H lease. Preserve existing launch_unknown jobs and use no other launcher to bypass their uncertainty. ROOT decides whether and when the normal read request is admissible."
+  },
+  "mount_and_limit_scope": {
+    "normal_router_parameter": "--model-source",
+    "frozen_intent_field": "kaggle_model_sources",
+    "public_submit_field": "SaveKernel.model_data_sources",
+    "mechanism": "Provider-declared input resource, not upload of weight bytes in source/private-input manifest, not a child download, and not a returned artifact.",
+    "public_kagglehub_contract": "In Kaggle notebook, attached resources are Input files served by shared Kaggle resource cache rather than the VM local disk.",
+    "inference": "If the normal provider prepares the declared input before the bounded workload and the workload only reads it, its reads are not child file-growth operations subject to RLIMIT_FSIZE. Actual deployed route, mount path, permissions and resource availability must still be observed.",
+    "installed_premount_verified": false,
+    "actual_mount_path": null,
+    "changing_rlimit_or_profile_permitted": false,
+    "current_colab_route_admitted": false,
+    "colab_reason": "Installed normal router rejects model/input refs. Actual Colab child RLIMIT_FSIZE is a file-growth limit, including child downloads; no pre-existing verified full weight has been observed.",
+    "private_input_manifest_limit_bytes": 67108864,
+    "required_return_artifacts": "Small embeddings, raw observations, identities, logs, costs and receipts only; do not return weight files.",
+    "installed_copy_submit_field": "Active adapter is CreateOnlyKaggleAdapter in selected private-input batch releases; v13 is not the active ordinary adapter.",
+    "ordinary_batch_import_binding_verified": false,
+    "frozen_copy_has_child_fsize_code": false,
+    "frozen_copy_absence_scope": "Actual selected CLI/CreateOnly/backing jobs and transport contain no resource/RLIMIT_FSIZE setter (whole-source text scan plus relevant function reads). This does not establish all provider/host/container/workload limits.",
+    "actual_ordinary_modules_submit_field": "Source-closed through actual wrapper, two ordinary launchers, selected CLI/CreateOnly adapter, backing jobs and actual SaveKernel transport. Full model source is passed as provider model_data_sources, not uploaded by child.",
+    "ordinary_batch_source_paths_and_bytes_bound": true,
+    "ordinary_batch_import_validation": "No runtime import executed; source dispatch and selected module bytes are bound."
+  },
+  "dependency_candidate": {
+    "status": "source-supported candidate; not installed, resolved, imported or executed",
+    "python_requirement": ">=3.10",
+    "sentence_transformers": {
+      "version": "6.1.0",
+      "commit": "b0bf39968ba461c34b29372144794eff1be06f6d",
+      "extras": [
+        "image",
+        "audio",
+        "video"
+      ]
+    },
+    "transformers": {
+      "version": "5.19.0",
+      "commit": "c4c4605f961877852b89b97478536bb3a26b6fd1",
+      "architecture": "EmbeddingGemma2Model",
+      "processor": "EmbeddingGemma2Processor"
+    },
+    "derived_constraint_intersection": {
+      "huggingface-hub": ">=1.31.0,<2.0.0",
+      "torch": ">=2.5",
+      "tokenizers": ">=0.23.1,<0.24.0",
+      "safetensors": ">=0.8.0",
+      "numpy": ">=1.24.0"
+    },
+    "media_extra_declarations": {
+      "vision": [
+        "torchvision",
+        "Pillow>=10.0.1,<=15.0"
+      ],
+      "audio": [
+        "torchaudio",
+        "librosa",
+        "pyctcdecode>=0.4.0",
+        "phonemizer",
+        "kenlm when Python <3.13"
+      ],
+      "video": [
+        "av"
+      ]
+    },
+    "package_declarations_are_not_a_minimal_decoder_proof": true,
+    "checks_before_loading": [
+      "Observe installed Python and distribution versions via ordinary metadata; compare constraints and freeze the actual complete environment.",
+      "Verify torch/torchvision/torchaudio binary and CUDA compatibility; record actual decoder/backend versions rather than treating extras as an ABI proof.",
+      "Verify AutoConfig/AutoModel/AutoProcessor mapping supports embedding_gemma2 and both modality towers; no trust_remote_code or silent fallback.",
+      "Bind all mounted config, tokenizer, processor, chat template, pooling and normalization files before loading.",
+      "Record input ordering, task prefix, RGB conversion, mono16kHz audio, explicit video frame timestamps and token limits.",
+      "Resolve any missing dependency through an independently reviewed normal environment plan; no automatic pip -U or unreviewed large wheel download under FSIZE."
+    ],
+    "dtype_rule": "Use native supported BF16 only when actual capability is observed; otherwise FP32. Do not use FP16 for this checkpoint.",
+    "fp32_parameter_storage_estimate_bytes": 2977486048,
+    "fp32_estimate_is_derived_not_peak_memory": true,
+    "additional_memory": "Add actual activations, media decoding, buffers, framework overhead and temporary load copies. No VRAM or load-time feasibility has been measured.",
+    "documented_context_tokens": 8192,
+    "config_max_position_embeddings_is_not_validated_context": true,
+    "processor_truncation_requires_explicit_check": true
+  },
+  "four_input_acceptance_plan": {
+    "executed": false,
+    "scope": "encoder engineering admission only; no generation, optimizer, training or NDU policy acceptance",
+    "inputs": [
+      {
+        "id": "text_01",
+        "kind": "text",
+        "proposed_bound": "One fixed UTF-8 text, <=256 tokens after the frozen processor",
+        "sha256": null
+      },
+      {
+        "id": "image_01",
+        "kind": "image",
+        "proposed_bound": "One fixed small RGB image, recorded bytes/dimensions; processor resize/crop policy explicit",
+        "sha256": null
+      },
+      {
+        "id": "audio_01",
+        "kind": "audio",
+        "proposed_bound": "One fixed <=1 second WAV, mono 16000 Hz; record raw bytes/sample count and any resampling",
+        "sha256": null
+      },
+      {
+        "id": "video_01",
+        "kind": "video",
+        "proposed_bound": "One fixed <=2 second clip; exact sampled timestamps [0,1] seconds at configured 1 FPS, record decoder and resulting frames",
+        "sha256": null
+      }
+    ],
+    "fixtures_are_proposed_not_created_or_observed": true,
+    "vision_and_audio_towers_must_both_be_loaded": true,
+    "expected_per_input_embedding_shape": [
+      1,
+      768
+    ],
+    "embedding_dtype_after_normalization": "float32",
+    "require_finite_and_nonzero_before_normalization": true,
+    "proposed_post_normalization_l2_tolerance": 0.00001,
+    "output_order_matches_input_ids": true,
+    "record": [
+      "original input bytes/SHA256",
+      "model and all processor identities",
+      "dtype/device/version/capability observations",
+      "actual tokens, audio samples and video frame timestamps",
+      "normalization and pooling configuration",
+      "embedding exact bytes/SHA256",
+      "per-phase monotonic elapsed and resource observations",
+      "normal terminal status, raw logs and provider release evidence"
+    ],
+    "no_inherited_muni_clip_coordinate_basis": true,
+    "no_inherited_ndu_policy_or_quality_guarantee": true
+  },
+  "remaining_gates": [
+    "Narrow normal model_source argument/dispatch/source closure is complete. Actual ordinary readiness/quota/environment and every live model mount/output remain unobserved; no new source-routing workaround is needed.",
+    "Normal Kaggle account assessment succeeds; no automatic rotation around HTTP_ERROR or access denial.",
+    "Exact Version 1 API identity and complete file metadata are read; actual mount and full-byte hashes subsequently bind the model.",
+    "Complete four-modality dependency environment and decoder ABI are fixed and observed.",
+    "A separately admitted finite workload has sufficient actual RAM/VRAM/time/space and normal release/collection coverage.",
+    "Four independent real modality inputs and output identities are observed; all downstream control/scientific claims remain separately gated."
+  ],
+  "admitted": {
+    "resource": false,
+    "model_identity": false,
+    "dependencies": false,
+    "four_modal_encoder": false,
+    "downstream_ndu": false
+  },
+  "normal_lifecycle_source_review": {
+    "executed": false,
+    "base_source_git_blob": "7b440647992d6a19747b72552a3be602a9542584",
+    "plan": "Normal plan freezes source SHA, input references, requested timeout/provider/accelerator/artifacts and digest, evaluates normal account readiness, records one selected account and 900-second lease. Same request with a different intent is rejected.",
+    "execute": "Normal execute rechecks frozen intent/source/account then invokes one submit effect. The actual selected CreateOnlyKaggleAdapter freezes model_sources in its new-job intent and never resubmits an already recorded request, including UNKNOWN/SUBMITTING/REJECTED cases; its actual backing jobs source is 66760 bytes, SHA256 5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef.",
+    "inspect": "Normal inspect uses same provider request and original pinned notebook/source identity; uncertain submit uses resume/observation, not re-execution. Latest matching notebook cannot establish the original unbound version.",
+    "collect": "Normal collect requires actual REMOTE_TERMINAL, retains logs, and for COMPLETE invokes artifacts with original notebook version and wrapper manifest. Adapter rejects ACCEPTED_WITH_INVALID_INPUTS and hashes every downloaded output against complete declared manifest and HTTP lengths.",
+    "notebook_version_is_not_model_version": "Adapter notebook version pinning protects execution/output provenance. It does not compute the model input's weight/config hashes or prove Kaggle Version 1 equals the HF revision.",
+    "router_max_collect_bytes": 1073741824,
+    "inspected_adapter_max_collect_bytes": 68719476736,
+    "effective_limit_rule": "Use the narrower ordinary router and ROOT-bound task limit; the adapter's 64 GiB range is not permission to enlarge the user's task.",
+    "public_model_asset_metadata_is_not_an_exposed_hepta_compute_subcommand": "The currently read hepta-compute parser exposes no model metadata/list-files command. Official model SDK endpoints are metadata protocol references, not authorization to call a different execution route.",
+    "cli_grammar": {
+      "plan_has_json_flag": true,
+      "evaluate_has_json_flag": true,
+      "execute_inspect_collect_have_json_flag": false
+    },
+    "actual_ordinary_source_sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef",
+    "old_installed_batch_reference_sha256": "44405daa976f741639ca9596ced1e131263e17e90b71b81010b4947c60a4a337",
+    "readiness": "Actual CreateOnly readiness authenticates and reports targetless creation protocol; inventory_verified=false, quota_checked=false, cloud_mutation_performed=false. Normal base probe separately checks quota and local reservations, then this readiness. Do not require a legacy owned-notebook enumeration or claim allocation.",
+    "creation_protocol": "SaveKernel.targetless-new-title.v1; no existing id/slug in submit; require original returned owner/ref and notebook version exactly 1; atomic_create_only=false in source preflight.",
+    "fixed_gpu_image": "gcr.io/kaggle-private-byod/python@sha256:151618ddd491958a87b4badd21e5e9fb646f408ad4582dcdde1c331f53864d71",
+    "collection_note": "Actual CreateOnly catalog override permits provider display-basename/size conflicts only as warnings under explicit execution-manifest mode; pinned session full-path URL catalog and fresh manifest cover every exact payload, with local full hashes and HTTP lengths for normal downloads. No recovered-cache route is proposed."
+  },
+  "document_scope_note": "This task closes the narrow ordinary model-source dispatch/argument/source chain. It does not claim a whole-library semantic audit, installed third-party import success, live account readiness, complete model metadata, mounted bytes, or model inference.",
+  "proposed_smoke_lifecycle": {
+    "status": "data-only plan; no source or fixtures created and no live commands dispatched",
+    "fresh_request_id_required": true,
+    "preserve_all_existing_request_identities": true,
+    "plan_argv_template": [
+      "/home/qian-qi/.local/bin/hepta-compute",
+      "plan",
+      "--provider",
+      "kaggle",
+      "--accelerator",
+      "T4",
+      "--timeout",
+      "600",
+      "--request-id",
+      "<fresh-smoke-request-id>",
+      "--source",
+      "<reviewed-frozen-smoke-source.py>",
+      "--model-source",
+      "google/embeddinggemma-2/transformers/embeddinggemma-2/1",
+      "--artifact",
+      "model_identity.json",
+      "--artifact",
+      "input_identity.json",
+      "--artifact",
+      "environment.json",
+      "--artifact",
+      "embeddings.f32le",
+      "--artifact",
+      "smoke_receipt.json",
+      "--json"
+    ],
+    "account": "Selected by normal plan from successful readiness/quota assessment; no automatic account substitution after access denial.",
+    "internet": "Not requested in this minimal template. If frozen dependencies are absent, stop and prepare a separate ordinary environment admission; do not silently enable internet or install packages.",
+    "execution_order": [
+      "read exact Version 1 metadata and freeze inventory",
+      "ordinary evaluate/plan and review actual fixed intent/lease",
+      "one ordinary execute under fresh task identity",
+      "provider-mounted full-file identity and existing environment checks before model load",
+      "load both modality towers once; perform four bounded independent modality encodings",
+      "same original request normal inspect until factual terminal; do not replay uncertain execution",
+      "normal collect small declared outputs; verify complete manifest/local hashes and retain release evidence"
+    ],
+    "execute_argv_template": [
+      "/home/qian-qi/.local/bin/hepta-compute",
+      "execute",
+      "--request-id",
+      "<same-smoke-request-id>"
+    ],
+    "inspect_argv_template": [
+      "/home/qian-qi/.local/bin/hepta-compute",
+      "inspect",
+      "--request-id",
+      "<same-smoke-request-id>"
+    ],
+    "collect_argv_template": [
+      "/home/qian-qi/.local/bin/hepta-compute",
+      "collect",
+      "--request-id",
+      "<same-smoke-request-id>",
+      "--max-bytes",
+      "16777216"
+    ],
+    "proposed_return_cap_bytes": 16777216,
+    "proposed_embedding_raw_payload_bytes": 12288,
+    "payload_size_is_derived": "4 inputs * 768 coordinates * 4 bytes FP32, fixed order; this is a proposed headerless layout, not an observed artifact.",
+    "absent_dependencies_or_mount_behavior": "Record factual failure with original receipts, do not load another model or download a replacement checkpoint.",
+    "workload_budget": "600 seconds is a proposed finite admission horizon, not a demonstrated loading/inference duration or an increase to an existing task. Exact existing provider/workload CPU, memory, FSIZE and release restrictions must be preserved and recorded.",
+    "tests_or_training": false
+  }
+}

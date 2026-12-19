@@ -1,0 +1,111 @@
+name: NDU reset-gap Torch engineering
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/RUN_20261216.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-reset-gap-torch-engineering
+  cancel-in-progress: false
+
+jobs:
+  first-order-cpu:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_ADAPTER: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+    steps:
+      - name: Read the exact source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/
+            /experiments/multimodal_output_portfolio/control/renewal/reset_gap_law.py
+      - name: Set the pinned CPython version
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Check source identities and preserve inputs
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          root = Path(os.environ["NDU_ADAPTER"])
+          manifest = json.loads((root / "RUN_20261216.json").read_text())
+          def git_blob(path):
+              raw = path.read_bytes()
+              return hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+          for name, expected in manifest["files"].items():
+              assert git_blob(root / name) == expected, name
+          reference = root.parent / "reset_gap_law.py"
+          assert git_blob(reference) == manifest["reference_blob"]
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-reset-gap-engineering"
+          out.mkdir()
+          shutil.copytree(root, out / "source")
+          shutil.copy2(reference, out / "reset_gap_law.py")
+          (out / "execution_identity.json").write_text(json.dumps({
+              "commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "scope": manifest["scope"]
+          }, indent=2) + "\n")
+          print("Pinned source identities verified; no scientific data opened.")
+          PY
+      - name: Install exact official CPU wheels
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/ndu-reset-gap-venv"
+          timeout --signal=TERM --kill-after=10s 240s \
+            "$RUNNER_TEMP/ndu-reset-gap-venv/bin/python" -m pip --isolated \
+            install --no-input --disable-pip-version-check --no-cache-dir \
+            --only-binary=:all: --no-deps --require-hashes --retries 0 --timeout 30 \
+            --report "$RUNNER_TEMP/ndu-reset-gap-engineering/install_report.json" \
+            -r "$NDU_ADAPTER/requirements_cpu.lock"
+          "$RUNNER_TEMP/ndu-reset-gap-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/ndu-reset-gap-venv/bin/python" -m pip freeze --all >"$RUNNER_TEMP/ndu-reset-gap-engineering/pip_freeze.txt"
+      - name: Execute bounded first-order integration checks
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=10s 120s \
+            "$RUNNER_TEMP/ndu-reset-gap-venv/bin/python" "$NDU_ADAPTER/verify_adapter.py" \
+            --output "$RUNNER_TEMP/ndu-reset-gap-engineering/result.json" \
+            >"$RUNNER_TEMP/ndu-reset-gap-engineering/test.stdout" \
+            2>"$RUNNER_TEMP/ndu-reset-gap-engineering/test.stderr"
+          ndu_exit=$?
+          cat "$RUNNER_TEMP/ndu-reset-gap-engineering/test.stdout"
+          cat "$RUNNER_TEMP/ndu-reset-gap-engineering/test.stderr"
+          exit "$ndu_exit"
+      - name: Preserve source, results and failure logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-reset-gap-torch-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-reset-gap-engineering/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false

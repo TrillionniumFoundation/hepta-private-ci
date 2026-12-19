@@ -1,0 +1,522 @@
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs
+@@ -0,0 +1,115 @@
++//! Native owner-produced training attempts for the existing terminal profile.
++//! Fit observations do not authorize CellUpdate: working memory remains absent.
++//! Source acquisition/verification and payload encoding are outside fit elapsed.
++
++use codex_hepta_bellman_operator::LearnedOperatorError;
++use codex_hepta_bellman_operator::StrictLearnedOperatorError;
++use codex_hepta_bellman_operator::TerminalCellError;
++use codex_hepta_bellman_operator::TerminalCellFitWorkV1;
++use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_bellman_operator::WorkControlError;
++use codex_hepta_bellman_operator::WorkControlV1;
++use codex_hepta_bellman_operator::freeze_terminal_cell_from_owner_v1;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_memory::SharedExperienceUseV1;
++
++use super::AgentdSharedReplayHostV1;
++use super::SharedTerminalCandidateV1;
++use super::SharedTerminalCellError;
++use super::bound_training::SharedTerminalSourceRelationV1;
++use crate::SignedDecisionReplayBindingV1;
++use crate::verify_decision_replay_bindings_v1;
++
++/// Only the native owner constructs this value. None means fit was not entered;
++/// it never means a measured zero cost. An ordinary fit Err retains its work.
++#[derive(Debug)]
++pub struct SharedTerminalTrainingAttemptV1 {
++    outcome: Result<SharedTerminalCandidateV1, SharedTerminalCellError>,
++    fit_work: Option<TerminalCellFitWorkV1>,
++}
++
++impl SharedTerminalTrainingAttemptV1 {
++    pub fn outcome(&self) -> Result<&SharedTerminalCandidateV1, &SharedTerminalCellError> {
++        self.outcome.as_ref()
++    }
++
++    pub fn fit_work(&self) -> Option<&TerminalCellFitWorkV1> {
++        self.fit_work.as_ref()
++    }
++
++    pub fn into_parts(
++        self,
++    ) -> (
++        Result<SharedTerminalCandidateV1, SharedTerminalCellError>,
++        Option<TerminalCellFitWorkV1>,
++    ) {
++        (self.outcome, self.fit_work)
++    }
++
++    pub(crate) fn before_fit(error: SharedTerminalCellError) -> Self {
++        Self { outcome: Err(error), fit_work: None }
++    }
++
++    pub(crate) fn control_error(error: WorkControlError) -> SharedTerminalCellError {
++        TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++            LearnedOperatorError::WorkControl(error),
++        )).into()
++    }
++
++    /// Preserve an earlier fit error. A later owner refusal destroys a successful
++    /// candidate while retaining the actual fit observation.
++    pub(crate) fn reject_candidate(&mut self, error: SharedTerminalCellError) {
++        if self.outcome.is_ok() {
++            self.outcome = Err(error);
++        }
++    }
++
++    pub(crate) fn finish_control(&mut self, control: &WorkControlV1) {
++        if self.outcome.is_ok() {
++            let check = self.fit_work.as_ref().and_then(|work| work.required_units())
++                .ok_or(SharedTerminalCellError::Binding("missing observed fit work"))
++                .and_then(|units| control.checkpoint(units).map_err(Self::control_error));
++            if let Err(error) = check {
++                self.reject_candidate(error);
++            }
++        }
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Called by the native actor while holding its actual learning writer.
++    /// No caller-provided artifact, meter result or authorization flag is accepted.
++    pub(crate) fn fit_bound_observed_from_source(
++        source: SharedExperienceUseV1,
++        ledger: &LedgerWriter,
++        dataset: &DatasetSnapshotReceiptV3,
++        profile: TerminalCellProfileV1,
++        bindings: Vec<SignedDecisionReplayBindingV1>,
++        now: u64,
++        control: &WorkControlV1,
++    ) -> SharedTerminalTrainingAttemptV1 {
++        let mut fit_work = None;
++        let outcome = (|| {
++            control.checkpoint(0).map_err(SharedTerminalTrainingAttemptV1::control_error)?;
++            let frozen = freeze_terminal_cell_from_owner_v1(ledger, dataset, profile, now)?;
++            let records = ledger.read_dataset_records(dataset, now)?;
++            let digest = verify_decision_replay_bindings_v1(
++                &source, source.consumer(), dataset, &records, ledger.verifier(), &bindings, now,
++            )?;
++            drop(records);
++            let (outcome, work) = frozen.fit_observed_v3(ledger, now, control).into_parts();
++            fit_work = Some(work);
++            let artifact = outcome?;
++            let candidate = SharedTerminalCandidateV1::from_artifact(
++                artifact, dataset, source,
++                SharedTerminalSourceRelationV1::GeneratorAttested { bindings, digest },
++            )?;
++            candidate.revalidate_ledger(ledger, now)?;
++            Ok(candidate)
++        })();
++        let mut attempt = SharedTerminalTrainingAttemptV1 { outcome, fit_work };
++        attempt.finish_control(control);
++        attempt
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
+@@ -0,0 +1,93 @@
++//! Actual native actor wiring for observed terminal fits; no new authority.
++
++use std::sync::Arc;
++use tokio_util::sync::CancellationToken;
++
++use super::SharedTerminalRuntimeOwnerV1;
++use super::SharedTerminalRuntimeErrorV1 as Error;
++use super::SharedTerminalRuntimeRecoveryV1 as Recovery;
++use super::SharedTerminalRuntimeReplyV1 as Reply;
++use super::SharedTerminalRuntimeRequestV1 as Request;
++use crate::AgentdSharedReplayHostV1;
++use crate::AgentdState;
++use crate::SharedTerminalCandidateV1;
++use crate::SharedTerminalCellError;
++use crate::SharedTerminalTrainingAttemptV1 as Attempt;
++use crate::shared_terminal_clock::SharedTerminalClockV1;
++
++impl SharedTerminalRuntimeOwnerV1 {
++    pub(super) async fn train_bound_observed(
++        &self,
++        request: Request,
++        state: &AgentdState,
++        cancellation: &CancellationToken,
++    ) -> Result<Reply, Error> {
++        let Request::TrainBoundObserved {
++            policy_id, dataset, profile, source_bindings, control,
++        } = request else {
++            return Err(Error::Binding("observed training request"));
++        };
++        let clock = SharedTerminalClockV1::NativeMilliseconds;
++        let learning = Arc::clone(&self.learning);
++        let source = match control.checkpoint(0) {
++            Ok(()) => self.replay.read_source(&policy_id).await,
++            Err(error) => Err(Attempt::control_error(error)),
++        };
++        let mut attempt = match source {
++            Err(error) => Attempt::before_fit(error),
++            Ok(source) => learning.with_writer(|writer| {
++                let admitted_now = Self::require_admission(state, cancellation)
++                    .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))
++                    .and_then(|()| clock.now());
++                match admitted_now {
++                    Err(error) => Attempt::before_fit(error),
++                    Ok(now) => AgentdSharedReplayHostV1::fit_bound_observed_from_source(
++                        source, writer, &dataset, profile, source_bindings, now, &control,
++                    ),
++                }
++            })?,
++        };
++        if let Ok(candidate) = attempt.outcome() {
++            let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
++                learning.with_writer(|writer| {
++                    Self::require_admission(state, cancellation)
++                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
++                    candidate.revalidate_ledger(writer, clock.now()?)
++                }).map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
++            };
++            let current = self.replay
++                .revalidate_with_ledger_check(candidate, clock, &mut check_ledger).await;
++            if let Err(error) = current {
++                attempt.reject_candidate(error);
++            }
++        }
++        attempt.finish_control(&control);
++        Ok(Reply::TrainingAttempt(Box::new(attempt)))
++    }
++
++    pub(crate) fn admission_changed_reply(reply: Reply) -> Error {
++        let recovery = match reply {
++            Reply::TrainingAttempt(mut attempt) => {
++                attempt.reject_candidate(SharedTerminalCellError::Binding(
++                    "native owner admission changed",
++                ));
++                return Error::ObservedTrainingAdmissionChanged(attempt);
++            }
++            Reply::Append(receipt) => Some(Recovery::LedgerAcknowledged(*receipt)),
++            Reply::Publication(publication) => {
++                Some(Recovery::PublicationAcknowledged(publication.receipt().clone()))
++            }
++            Reply::HistoricalAppend(receipt) => {
++                receipt.map(|receipt| Recovery::HistoricalAppend(*receipt))
++            }
++            Reply::NativeTerminalPrepared(_)
++            | Reply::Snapshot(_)
++            | Reply::Dataset(_)
++            | Reply::Candidate(_)
++            | Reply::Loaded(_)
++            | Reply::Prediction(_)
++            | Reply::PenPhasePrediction(_) => None,
++        };
++        Error::AdmissionChanged { recovery: recovery.map(Box::new) }
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs
+@@ -0,0 +1,113 @@
++//! Extend the existing native Fleet/Memory/ledger fixture with observed fitting.
++//! This helper is invoked by its existing full publication/load/current-use test.
++
++use codex_hepta_bellman_operator::LearnedOperatorError;
++use codex_hepta_bellman_operator::StrictLearnedOperatorError;
++use codex_hepta_bellman_operator::TerminalCellError;
++use codex_hepta_bellman_operator::TerminalCellFitCostErrorV1;
++use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_bellman_operator::WorkControlError;
++use codex_hepta_bellman_operator::WorkControlV1;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_types::AuthorityPosture;
++
++use crate::SharedTerminalCandidateV1;
++use crate::SharedTerminalCellError;
++use crate::SharedTerminalRuntimeErrorV1 as Error;
++use crate::SharedTerminalRuntimeReplyV1 as Reply;
++use crate::SharedTerminalRuntimeRequestV1 as Request;
++use crate::SignedDecisionReplayBindingV1;
++use crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1;
++use super::super::support::Fixture;
++
++enum Case { Success, ShortBudget, Cancelled, InsufficientSamples, MissingRelation }
++
++pub(super) async fn exercise(
++    fixture: &Fixture,
++    policy_id: &Sha256Digest,
++    dataset: &DatasetSnapshotReceiptV3,
++    profile: &TerminalCellProfileV1,
++    bindings: &[SignedDecisionReplayBindingV1],
++    original: &SharedTerminalCandidateV1,
++) {
++    let before = fixture.learning.with_writer(|writer| writer.snapshot())
++        .expect("actual owner").expect("snapshot");
++    for case in [Case::Success, Case::ShortBudget, Case::Cancelled,
++        Case::InsufficientSamples, Case::MissingRelation] {
++        let maximum = if matches!(case, Case::ShortBudget) { 3 } else { 4 };
++        let (control, cancellation) = WorkControlV1::new(60_000, maximum).expect("bounded work");
++        if matches!(case, Case::Cancelled) { cancellation.cancel(); }
++        let mut selected_profile = profile.clone();
++        if matches!(case, Case::InsufficientSamples) {
++            selected_profile.minimum_samples_per_action = 2;
++        }
++        let mut selected_bindings = bindings.to_vec();
++        if matches!(case, Case::MissingRelation) { selected_bindings.pop(); }
++        let Reply::TrainingAttempt(attempt) = fixture.handle.call(Request::TrainBoundObserved {
++            policy_id: policy_id.clone(),
++            dataset: Box::new(dataset.clone()),
++            profile: selected_profile,
++            source_bindings: selected_bindings,
++            control,
++        }).await.expect("native attempt reply") else { panic!("expected observed attempt") };
++        match case {
++            Case::Success => {
++                let candidate = attempt.outcome().expect("actual fitted candidate");
++                assert_eq!(candidate.artifact(), original.artifact());
++                assert_eq!(candidate.source_use_digest(), original.source_use_digest());
++                assert_eq!(candidate.artifact().authority, AuthorityPosture::DENY_ALL);
++                let work = attempt.fit_work().expect("fit entered");
++                assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (2, 2));
++                assert_eq!(work.dataset_digest(), dataset.snapshot.dataset_digest);
++                assert_eq!(work.artifact_id(), &profile.artifact_id);
++                assert_eq!(work.generation(), profile.generation);
++                assert_eq!(work.required_units(), Some(4));
++                assert_eq!(work.require_cell_update_memory(), Err(TerminalCellFitCostErrorV1::MemoryUnobserved));
++                let micros = u128::from(work.elapsed_micros_ceil().expect("elapsed representable"));
++                assert_eq!(micros, work.elapsed().as_nanos().div_ceil(1_000));
++                let retained = work.clone();
++                // Exercise the exact post-admission conversion with a real attempt;
++                // this is not a synthetic race or a claimed live Fleet transition.
++                let Error::ObservedTrainingAdmissionChanged(refused) =
++                    SharedTerminalRuntimeOwnerV1::admission_changed_reply(Reply::TrainingAttempt(attempt))
++                    else { panic!("expected retained admission refusal") };
++                assert!(matches!(refused.outcome(), Err(SharedTerminalCellError::Binding("native owner admission changed"))));
++                assert_eq!(refused.fit_work(), Some(&retained));
++            }
++            Case::ShortBudget => {
++                assert!(matches!(attempt.outcome(), Err(SharedTerminalCellError::Cell(
++                    TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                        LearnedOperatorError::WorkControl(WorkControlError::OperationBudgetExceeded)))))));
++                let work = attempt.fit_work().expect("fit admission measured");
++                assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (0, 0));
++                assert_eq!(work.required_units(), Some(4));
++            }
++            Case::Cancelled => {
++                assert!(matches!(attempt.outcome(), Err(SharedTerminalCellError::Cell(
++                    TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                        LearnedOperatorError::WorkControl(WorkControlError::Cancelled)))))));
++                assert!(attempt.fit_work().is_none(), "fit was never entered");
++            }
++            Case::InsufficientSamples => {
++                let work = attempt.fit_work().expect("actual partial work");
++                assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (2, 0));
++                let retained = work.clone();
++                let Error::ObservedTrainingAdmissionChanged(refused) =
++                    SharedTerminalRuntimeOwnerV1::admission_changed_reply(Reply::TrainingAttempt(attempt))
++                    else { panic!("expected retained admission refusal") };
++                assert!(matches!(refused.outcome(), Err(SharedTerminalCellError::Cell(
++                    TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                        LearnedOperatorError::InsufficientCellSamples { .. }))))));
++                assert_eq!(refused.fit_work(), Some(&retained), "original error and work survive");
++            }
++            Case::MissingRelation => {
++                assert!(matches!(attempt.outcome(), Err(SharedTerminalCellError::SourceRelation(_))));
++                assert!(attempt.fit_work().is_none(), "signed relation rejected before fitting");
++            }
++        }
++        let after = fixture.learning.with_writer(|writer| writer.snapshot())
++            .expect("actual owner").expect("snapshot");
++        assert_eq!(after, before, "training does not rewrite the source ledger");
++    }
++}
+--- a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+@@ -40,6 +40,9 @@
+ 
+ #[path = "shared_terminal_bound_training.rs"]
+ mod bound_training;
++#[path = "shared_terminal_observed_training.rs"]
++mod observed_training;
++pub use observed_training::SharedTerminalTrainingAttemptV1;
+ use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
+ use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
+ use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+@@ -26,6 +26,8 @@
+ 
+ #[path = "shared_terminal_pen_runtime.rs"]
+ mod pen;
++#[path = "shared_terminal_runtime_observed.rs"]
++mod observed;
+ #[path = "shared_terminal_runtime_protocol.rs"]
+ mod protocol;
+ use protocol::Command;
+@@ -184,31 +186,7 @@
+                         Ok(reply)
+                     } else {
+                         self.models.clear();
+-                        let recovery = match reply {
+-                            SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
+-                                SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
+-                            ),
+-                            SharedTerminalRuntimeReplyV1::Publication(publication) => {
+-                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
+-                                    publication.receipt().clone(),
+-                                ))
+-                            }
+-                            SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
+-                                receipt.map(|receipt| {
+-                                    SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
+-                                })
+-                            }
+-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
+-                            | SharedTerminalRuntimeReplyV1::Snapshot(_)
+-                            | SharedTerminalRuntimeReplyV1::Dataset(_)
+-                            | SharedTerminalRuntimeReplyV1::Candidate(_)
+-                            | SharedTerminalRuntimeReplyV1::Loaded(_)
+-                            | SharedTerminalRuntimeReplyV1::Prediction(_)
+-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
+-                        };
+-                        Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
+-                            recovery: recovery.map(Box::new),
+-                        })
++                        Err(Self::admission_changed_reply(reply))
+                     }
+                 }
+                 Err(error) => Err(error),
+@@ -407,6 +385,9 @@
+                     .await?;
+                 Reply::Candidate(Box::new(candidate))
+             }
++            request @ Request::TrainBoundObserved { .. } => {
++                self.train_bound_observed(request, state, cancellation).await?
++            }
+             Request::Publish { candidate, request } => Reply::Publication(Box::new(
+                 self.replay
+                     .publish_with_ledger_check(
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+@@ -5,6 +5,7 @@
+ 
+ use codex_hepta_bellman_operator::TabularOperatorPredictionV1;
+ use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_bellman_operator::WorkControlV1;
+ use codex_hepta_contracts::Sha256Digest;
+ use codex_hepta_learning_artifacts::ArtifactPublicationReceiptV1;
+ use codex_hepta_learning_artifacts::LearningArtifactManifestV2;
+@@ -30,6 +31,7 @@
+ use crate::PublishedSharedTerminalCandidateV1;
+ use crate::SharedTerminalCandidateV1;
+ use crate::SharedTerminalCellError;
++use crate::SharedTerminalTrainingAttemptV1;
+ use crate::SignedDecisionReplayBindingV1;
+ 
+ /// Native typed values, not a public wire protocol. Signatures and open files
+@@ -79,6 +81,15 @@
+         dataset: Box<DatasetSnapshotReceiptV3>,
+         profile: TerminalCellProfileV1,
+         source_bindings: Vec<SignedDecisionReplayBindingV1>,
++    },
++    /// Real owner fit with a retained work observation. The reply's inner Result
++    /// must be inspected; an attempted fit is not an approved CellUpdate.
++    TrainBoundObserved {
++        policy_id: Sha256Digest,
++        dataset: Box<DatasetSnapshotReceiptV3>,
++        profile: TerminalCellProfileV1,
++        source_bindings: Vec<SignedDecisionReplayBindingV1>,
++        control: WorkControlV1,
+     },
+     Publish {
+         candidate: Box<SharedTerminalCandidateV1>,
+@@ -114,6 +125,7 @@
+     HistoricalAppend(Option<Box<HistoricalAppendReceiptV1>>),
+     Dataset(Box<DatasetSnapshotReceiptV3>),
+     Candidate(Box<SharedTerminalCandidateV1>),
++    TrainingAttempt(Box<SharedTerminalTrainingAttemptV1>),
+     Publication(Box<PublishedSharedTerminalCandidateV1>),
+     Loaded(SharedTerminalRuntimeModelV1),
+     Prediction(TabularOperatorPredictionV1),
+@@ -154,6 +166,8 @@
+     Cell(#[from] SharedTerminalCellError),
+     #[error("terminal HCSN Pen model: {0}")]
+     PenPhase(#[from] HcsnPenModelErrorV1),
++    #[error("agentd admission changed after observed training; no candidate is returned")]
++    ObservedTrainingAdmissionChanged(Box<SharedTerminalTrainingAttemptV1>),
+     #[error("agentd admission changed after terminal operation")]
+     AdmissionChanged {
+         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
+@@ -176,7 +190,8 @@
+             }) => Some(
+                 SharedTerminalRuntimeRecoveryV1::LedgerCommittedUnacknowledged(receipt.clone()),
+             ),
+-            Self::CaptureRefused(_)
++            Self::ObservedTrainingAdmissionChanged(_)
++            | Self::CaptureRefused(_)
+             | Self::Busy
+             | Self::ModelCapacity
+             | Self::Closed
+@@ -239,14 +254,19 @@
+         {
+             return Err(SharedTerminalRuntimeErrorV1::Binding("Pen manifest bounds"));
+         }
+-        if let SharedTerminalRuntimeRequestV1::TrainBound {
+-            source_bindings, ..
+-        } = &request
++        if let SharedTerminalRuntimeRequestV1::TrainBound { source_bindings, .. }
++            | SharedTerminalRuntimeRequestV1::TrainBoundObserved { source_bindings, .. } = &request
+             && !(1..=4096).contains(&source_bindings.len())
+         {
+             return Err(SharedTerminalRuntimeErrorV1::Binding(
+                 "source relation count",
+             ));
++        }
++        if let SharedTerminalRuntimeRequestV1::TrainBoundObserved { dataset, profile, .. } = &request
++            && (!(1..=128).contains(&profile.action_ids.len())
++                || dataset.snapshot.source_record_digests.len() > 4096)
++        {
++            return Err(SharedTerminalRuntimeErrorV1::Binding("observed training bounds"));
+         }
+         let (response, receive) = oneshot::channel();
+         self.sender
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
+@@ -46,6 +46,9 @@
+ use super::support::decision;
+ use super::support::digest;
+ use super::support::id;
++
++#[path = "shared_terminal_runtime_observed_tests.rs"]
++mod observed;
+ 
+ #[tokio::test]
+ async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
+@@ -247,15 +250,16 @@
+         .handle
+         .call(Request::TrainBound {
+             policy_id: source.policy_id().clone(),
+-            dataset,
+-            profile,
+-            source_bindings: bindings,
++            dataset: dataset.clone(),
++            profile: profile.clone(),
++            source_bindings: bindings.clone(),
+         })
+         .await
+         .expect("native bound training")
+     else {
+         panic!("expected candidate")
+     };
++    observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
+     let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
+     let Reply::Publication(published) = fixture
+         .handle
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -76,6 +76,7 @@
+ pub use shared_terminal_cell::SharedTerminalCandidateV1;
+ pub use shared_terminal_cell::SharedTerminalCellError;
+ pub use shared_terminal_cell::SharedTerminalModelV1;
++pub use shared_terminal_cell::SharedTerminalTrainingAttemptV1;
+ pub use shared_terminal_publication::SharedTerminalPublicationErrorV1;
+ pub use shared_terminal_runtime::NativeTerminalAppendIntentV1;
+ pub use shared_terminal_runtime::NativeTerminalBoundaryV1;

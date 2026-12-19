@@ -1,0 +1,520 @@
+{
+  "schema": "hepta.output-control.source-inventory.v1",
+  "base_commit": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+  "tree_sha": "790ce6fe9c3022ddaa2e5c78aab152a50d408bb3",
+  "tree_listing_sha256": "cc35ac962cae1eab2e2b68168c3b01f104f1c25d13d3ac15877a452bf6d3abe3",
+  "tracked_entries": 12550,
+  "entry_kinds": {
+    "blob": 12550
+  },
+  "top_level_entries": {
+    ".bazelignore": 1,
+    ".bazelrc": 1,
+    ".bazelversion": 1,
+    ".cargo": 1,
+    ".codespellignore": 1,
+    ".codespellrc": 1,
+    ".codex": 18,
+    ".devcontainer": 11,
+    ".g1": 6,
+    ".gitattributes": 1,
+    ".github": 159,
+    ".gitignore": 1,
+    ".markdownlint-cli2.yaml": 1,
+    ".npmrc": 1,
+    ".prettierignore": 1,
+    ".prettierrc.toml": 1,
+    ".vscode": 3,
+    ".worktreeinclude": 1,
+    "AGENTS.md": 1,
+    "BUILD.bazel": 1,
+    "CALLERS.toml": 1,
+    "CHANGELOG.md": 1,
+    "LICENSE": 1,
+    "MODULE.bazel": 1,
+    "MODULE.bazel.lock": 1,
+    "NOTICE": 1,
+    "README.md": 1,
+    "SECURITY.md": 1,
+    "announcement_tip.toml": 1,
+    "apps": 93,
+    "bazel": 18,
+    "codex-cli": 7,
+    "codex-rs": 10331,
+    "defs.bzl": 1,
+    "docs": 244,
+    "evidence": 18,
+    "experiments": 37,
+    "external": 2,
+    "flake.lock": 1,
+    "flake.nix": 1,
+    "justfile": 1,
+    "package.json": 1,
+    "patches": 28,
+    "pnpm-lock.yaml": 1,
+    "pnpm-workspace.yaml": 1,
+    "qa": 31,
+    "qualification": 689,
+    "rbe.bzl": 1,
+    "research": 8,
+    "scratch": 1,
+    "scripts": 190,
+    "sdk": 118,
+    "third_party": 15,
+    "tools": 489,
+    "workspace_root_test_launcher.bat.tpl": 1,
+    "workspace_root_test_launcher.sh.tpl": 1
+  },
+  "hia_extension_files": 0,
+  "registered_modules": 40,
+  "registered_production_true": 2,
+  "interpretation": "Inventory and registry declarations; not completeness percentages, activation, or executed-test results. Test counts are filenames, not test cases. HIA absence in this tree does not describe external runtime capabilities.",
+  "modules": [
+    {
+      "module": "platform.types",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-types"
+      ],
+      "tracked_entries": 52,
+      "rust_source_files": 36,
+      "test_named_rust_files": 15
+    },
+    {
+      "module": "platform.wire",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-wire"
+      ],
+      "tracked_entries": 18,
+      "rust_source_files": 15,
+      "test_named_rust_files": 7
+    },
+    {
+      "module": "kernel.authority",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-contracts"
+      ],
+      "tracked_entries": 53,
+      "rust_source_files": 46,
+      "test_named_rust_files": 16
+    },
+    {
+      "module": "kernel.operations",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-operations"
+      ],
+      "tracked_entries": 24,
+      "rust_source_files": 20,
+      "test_named_rust_files": 8
+    },
+    {
+      "module": "kernel.evidence",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-evidence"
+      ],
+      "tracked_entries": 50,
+      "rust_source_files": 34,
+      "test_named_rust_files": 12
+    },
+    {
+      "module": "runtime.supervisor",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-supervisor"
+      ],
+      "tracked_entries": 80,
+      "rust_source_files": 73,
+      "test_named_rust_files": 24
+    },
+    {
+      "module": "runtime.fleet",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-fleet"
+      ],
+      "tracked_entries": 23,
+      "rust_source_files": 21,
+      "test_named_rust_files": 5
+    },
+    {
+      "module": "runtime.agentd",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-agentd"
+      ],
+      "tracked_entries": 170,
+      "rust_source_files": 165,
+      "test_named_rust_files": 84
+    },
+    {
+      "module": "runtime.codex",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/codex-app-server",
+        "codex-rs/hepta-codex-adapter"
+      ],
+      "tracked_entries": 17,
+      "rust_source_files": 12,
+      "test_named_rust_files": 5
+    },
+    {
+      "module": "auth.authbus",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-authbus",
+        "codex-rs/hepta-authbus-p1-3-qualification"
+      ],
+      "tracked_entries": 33,
+      "rust_source_files": 24,
+      "test_named_rust_files": 9
+    },
+    {
+      "module": "secrets.heptabao",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "external/HeptaBao",
+        "codex-rs/hepta-bao-adapter"
+      ],
+      "tracked_entries": 21,
+      "rust_source_files": 11,
+      "test_named_rust_files": 4
+    },
+    {
+      "module": "inference.control",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-infer-core",
+        "codex-rs/hepta-inferd"
+      ],
+      "tracked_entries": 26,
+      "rust_source_files": 22,
+      "test_named_rust_files": 10
+    },
+    {
+      "module": "inference.worker",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-infer-worker-host"
+      ],
+      "tracked_entries": 41,
+      "rust_source_files": 38,
+      "test_named_rust_files": 15
+    },
+    {
+      "module": "objective.compiler",
+      "registered_status": "existing_bound",
+      "registered_production": true,
+      "declared_roots": [
+        "codex-rs/hepta-objective"
+      ],
+      "tracked_entries": 25,
+      "rust_source_files": 23,
+      "test_named_rust_files": 7
+    },
+    {
+      "module": "utility.ndu",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-ndu"
+      ],
+      "tracked_entries": 58,
+      "rust_source_files": 54,
+      "test_named_rust_files": 21
+    },
+    {
+      "module": "neuron.runtime",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-neuron"
+      ],
+      "tracked_entries": 127,
+      "rust_source_files": 98,
+      "test_named_rust_files": 49
+    },
+    {
+      "module": "intuition.policy",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-intuition"
+      ],
+      "tracked_entries": 17,
+      "rust_source_files": 13,
+      "test_named_rust_files": 4
+    },
+    {
+      "module": "prompt.registry",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-prompt-registry"
+      ],
+      "tracked_entries": 14,
+      "rust_source_files": 12,
+      "test_named_rust_files": 4
+    },
+    {
+      "module": "prompt.optimizer",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-prompt-optimizer"
+      ],
+      "tracked_entries": 26,
+      "rust_source_files": 24,
+      "test_named_rust_files": 5
+    },
+    {
+      "module": "context.compiler",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-context-compiler"
+      ],
+      "tracked_entries": 17,
+      "rust_source_files": 14,
+      "test_named_rust_files": 6
+    },
+    {
+      "module": "intelligence.control",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-intelligence"
+      ],
+      "tracked_entries": 50,
+      "rust_source_files": 44,
+      "test_named_rust_files": 20
+    },
+    {
+      "module": "cognitive.types",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-cognitive-types"
+      ],
+      "tracked_entries": 16,
+      "rust_source_files": 13,
+      "test_named_rust_files": 4
+    },
+    {
+      "module": "cognitive.store",
+      "registered_status": "existing_bound",
+      "registered_production": true,
+      "declared_roots": [
+        "codex-rs/hepta-cognitive-store"
+      ],
+      "tracked_entries": 9,
+      "rust_source_files": 7,
+      "test_named_rust_files": 3
+    },
+    {
+      "module": "cognitive.read",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-cognitive-read"
+      ],
+      "tracked_entries": 11,
+      "rust_source_files": 9,
+      "test_named_rust_files": 5
+    },
+    {
+      "module": "memory.retrieval",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-memory-retrieval"
+      ],
+      "tracked_entries": 19,
+      "rust_source_files": 17,
+      "test_named_rust_files": 8
+    },
+    {
+      "module": "memory.federation",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-memory-federation"
+      ],
+      "tracked_entries": 7,
+      "rust_source_files": 5,
+      "test_named_rust_files": 2
+    },
+    {
+      "module": "knowledge.graph",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-kg"
+      ],
+      "tracked_entries": 9,
+      "rust_source_files": 7,
+      "test_named_rust_files": 3
+    },
+    {
+      "module": "compact.engine",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-compact-engine"
+      ],
+      "tracked_entries": 27,
+      "rust_source_files": 24,
+      "test_named_rust_files": 8
+    },
+    {
+      "module": "learning.ledger",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-learning-ledger"
+      ],
+      "tracked_entries": 54,
+      "rust_source_files": 44,
+      "test_named_rust_files": 18
+    },
+    {
+      "module": "learning.operator",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-bellman-operator"
+      ],
+      "tracked_entries": 20,
+      "rust_source_files": 17,
+      "test_named_rust_files": 7
+    },
+    {
+      "module": "learning.eval",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-intelligence-eval"
+      ],
+      "tracked_entries": 67,
+      "rust_source_files": 61,
+      "test_named_rust_files": 26
+    },
+    {
+      "module": "learning.artifacts",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-learning-artifacts"
+      ],
+      "tracked_entries": 60,
+      "rust_source_files": 51,
+      "test_named_rust_files": 20
+    },
+    {
+      "module": "learning.plasticity",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-plasticity"
+      ],
+      "tracked_entries": 25,
+      "rust_source_files": 23,
+      "test_named_rust_files": 5
+    },
+    {
+      "module": "automation.taskflow",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-automation"
+      ],
+      "tracked_entries": 70,
+      "rust_source_files": 46,
+      "test_named_rust_files": 21
+    },
+    {
+      "module": "channel.matrix",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-matrix-sdk",
+        "codex-rs/hepta-matrixd"
+      ],
+      "tracked_entries": 67,
+      "rust_source_files": 61,
+      "test_named_rust_files": 24
+    },
+    {
+      "module": "browser.servo",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "apps/hepta-browser",
+        "third_party/servo-patches"
+      ],
+      "tracked_entries": 34,
+      "rust_source_files": 1,
+      "test_named_rust_files": 0
+    },
+    {
+      "module": "ui.control",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "apps/hepta-control-ui"
+      ],
+      "tracked_entries": 51,
+      "rust_source_files": 38,
+      "test_named_rust_files": 8
+    },
+    {
+      "module": "ui.native",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "apps/hepta-native"
+      ],
+      "tracked_entries": 6,
+      "rust_source_files": 0,
+      "test_named_rust_files": 0
+    },
+    {
+      "module": "control.runtime",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "codex-rs/hepta-control-plane"
+      ],
+      "tracked_entries": 66,
+      "rust_source_files": 61,
+      "test_named_rust_files": 25
+    },
+    {
+      "module": "control.engineering",
+      "registered_status": "existing_bound",
+      "registered_production": false,
+      "declared_roots": [
+        "tools/hepta-engineering-control"
+      ],
+      "tracked_entries": 77,
+      "rust_source_files": 0,
+      "test_named_rust_files": 0
+    }
+  ]
+}

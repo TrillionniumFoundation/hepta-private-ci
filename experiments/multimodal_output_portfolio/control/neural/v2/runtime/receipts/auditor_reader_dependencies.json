@@ -1,0 +1,51 @@
+{
+  "schema": "ndu-auditor-reader-dependencies-v1",
+  "scope": "Copy the already frozen numerical checkpoint reader into each auditor directory that imports and hashes it by sibling filename; no numerical source changes.",
+  "files": [
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/critic_specialization/verify_algebra.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/critic_specialization/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/analyze_decoder_affine.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/analyze_decoder_affine_cpu.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/audit_failures/analyze_decoder_affine_cpu_v1_failed.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/audit_failures/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/audit_failures/analyze_decoder_affine_cpu_v2_failed.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/decoder_affine/cpu/audit_failures/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/lazy_decoder/analyze_lazy_decoder.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/lazy_decoder/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/v2/analysis/analyze_control_v2_v1_failed.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/v2/analysis/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/v2/analyze_control_v2.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/v2/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    },
+    {
+      "consumer": "experiments/multimodal_output_portfolio/control/neural/v2/compare_control_replay.py",
+      "reader_path": "experiments/multimodal_output_portfolio/control/neural/v2/checkpoint_numpy.py",
+      "reader_sha256": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5"
+    }
+  ]
+}

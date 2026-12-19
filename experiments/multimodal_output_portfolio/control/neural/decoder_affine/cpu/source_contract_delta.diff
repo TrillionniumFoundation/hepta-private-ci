@@ -1,0 +1,57 @@
+--- cuda/run_decoder_affine.py
++++ cpu/run_decoder_affine_cpu.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Prospective frozen-feature decoder-affine repair with independently selected fixed paths."""
++"""Explicit CPU variant of frozen-feature decoder-affine repair; original CUDA source is unchanged."""
+ import argparse
+ import copy
+ import hashlib
+@@ -12,7 +12,6 @@
+ import traceback
+ from pathlib import Path
+ 
+-os.environ["CUBLAS_WORKSPACE_CONFIG"] = ":4096:8"
+ os.environ["OPENBLAS_NUM_THREADS"] = "1"
+ os.environ["MKL_NUM_THREADS"] = "1"
+ import numpy as np
+@@ -155,28 +154,31 @@
+         raise ValueError("output must be empty or absent")
+     output.mkdir(parents=True, exist_ok=True)
+     started = time.perf_counter()
+-    result = {"protocol": "decoder-affine-repair-v1", "complete": False, "runs": [], "data_artifacts": {},
++    result = {"protocol": "decoder-affine-repair-cpu-v1", "complete": False, "runs": [], "data_artifacts": {},
+               "source_sha256": sha(__file__), "streaming_source_sha256": sha(args.streaming_source),
+               "protocol_sha256": sha(args.protocol), "config": vars(args), "splits": SPLITS,
+               "paths": PATHS, "path_macs": PATH_MAC.tolist(), "kappa": KAPPA, "budget": BUDGET,
+               "ridge_lambda": .001, "batch_requests": BATCH, "allowed_changed_parameter_count": 5200,
+               "training_path_rows_per_head": 4096 * 21, "test_evaluated": False,
+-              "old_sealed_data_opened": False, "critic_reused": False}
++              "old_sealed_data_opened": False, "critic_reused": False,
++              "derived_from": {"cuda_source_sha256": "23653231750478ca61d8b911d7886b41cc480082d0cf38ffef0bbf203910c08b",
++                               "cuda_protocol_sha256": "b32af0d66d418632f1220d7aebee71892a6303519db806a671d14950217adac8",
++                               "scope": "Separate prospective CPU execution; no CUDA result or bitwise device replay claim."}}
+     try:
+         if not 0 < args.max_seconds <= 480:
+             raise ValueError("source bound must be positive and <=480 seconds")
+         base = module(args.base_source, BASE_SHA, "frozen_decoder_base")
+         residual = module(args.residual_source, RESIDUAL_SHA, "frozen_decoder_residual")
+         streaming = module(args.streaming_source, STREAMING_SHA, "frozen_streaming_ridge")
+-        if not torch.cuda.is_available():
+-            raise RuntimeError("CUDA required")
+-        device = torch.device("cuda")
++        if torch.__version__ != "2.14.1+cpu":
++            raise RuntimeError("CPU contract requires torch 2.14.1+cpu")
++        device = torch.device("cpu")
+         torch.set_num_threads(1)
+         torch.set_grad_enabled(False)
+         torch.use_deterministic_algorithms(True)
+-        torch.backends.cuda.matmul.allow_tf32 = False
+-        result.update(torch=torch.__version__, numpy=np.__version__, device="cuda",
+-                      device_name=torch.cuda.get_device_name(device), cuda_available=True)
++        result.update(torch=torch.__version__, numpy=np.__version__, device="cpu",
++                      device_name="CPU", cuda_available=torch.cuda.is_available(),
++                      cuda_execution=False, cpu_threads=torch.get_num_threads())
+         _, base_members = frozen(roots[0], BASE_RESULT, BASE_MANIFEST)
+         prior, residual_members = frozen(roots[1], RESIDUAL_RESULT, RESIDUAL_MANIFEST)
+         old_records = {(r["seed"], r["mode"], r["arm"]): r for r in prior["runs"]}

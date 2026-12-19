@@ -1,0 +1,28 @@
+2026-12-17T10:02:52.6316677Z ##[group]Run rustup show active-toolchain
+2026-12-17T10:02:52.6316961Z [36;1mrustup show active-toolchain[0m
+2026-12-17T10:02:52.6352672Z shell: /usr/bin/bash -e {0}
+2026-12-17T10:02:52.6352880Z env:
+2026-12-17T10:02:52.6353047Z   CARGO_BUILD_JOBS: 2
+2026-12-17T10:02:52.6353233Z   CARGO_INCREMENTAL: 0
+2026-12-17T10:02:52.6353422Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-17T10:02:52.6353622Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-17T10:02:52.6353818Z ##[endgroup]
+2026-12-17T10:02:52.6483046Z info: syncing channel updates for 1.96.0-x86_64-unknown-linux-gnu
+2026-12-17T10:02:52.8463604Z info: latest update on 2026-05-28 for version 1.96.0 (ac68faa20 2026-05-25)
+2026-12-17T10:02:52.8466137Z info: downloading 6 components
+2026-12-17T10:03:00.6805304Z warn: the missing active toolchain `1.96.0-x86_64-unknown-linux-gnu` has been auto-installed
+2026-12-17T10:03:00.6805941Z warn: auto-installation is deprecated for most `rustup` commands
+2026-12-17T10:03:00.6806607Z warn: scripts relying on this behavior in `rustup` may stop working in the future
+2026-12-17T10:03:00.6807172Z warn: to install the active toolchain, use `rustup install` instead
+2026-12-17T10:03:00.6807946Z 1.96.0-x86_64-unknown-linux-gnu (overridden by '/home/runner/work/hepta-private-ci/hepta-private-ci/codex-rs/rust-toolchain.toml')
+2026-12-17T10:03:00.6808851Z warn: see <https://github.com/rust-lang/rustup/issues/4836> for more info
+2026-12-17T10:03:00.7032345Z ##[group]Run python3 scripts/tests/verify_hepta_full_workspace_partition.py
+2026-12-17T10:03:00.7032813Z [36;1mpython3 scripts/tests/verify_hepta_full_workspace_partition.py[0m
+2026-12-17T10:03:00.7068851Z shell: /usr/bin/bash -e {0}
+2026-12-17T10:03:00.7069066Z env:
+2026-12-17T10:03:00.7069233Z   CARGO_BUILD_JOBS: 2
+2026-12-17T10:03:00.7069421Z   CARGO_INCREMENTAL: 0
+2026-12-17T10:03:00.7069605Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-17T10:03:00.7069806Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-17T10:03:00.7070001Z ##[endgroup]
+2026-12-17T10:03:02.4595040Z {"commands": [["just", "test", "--locked", "--workspace"], ["just", "test", "--locked", "--workspace", "--partition", "hash:1/4"], ["just", "test", "--locked", "--workspace", "--partition", "hash:2/4"], ["just", "test", "--locked", "--workspace", "--partition", "hash:3/4"], ["just", "test", "--locked", "--workspace", "--partition", "hash:4/4"]], "empty_hash_buckets_remain_failures": true, "nextest_version": "cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)\nrelease: 0.9.103\ncommit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0\ncommit-date: 2025-08-25\nhost: x86_64-unknown-linux-gnu", "original_ignored_preserved": true, "pairwise_disjoint": true, "partition_counts": [13, 6, 8, 6], "source_sha256": {"codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380", "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124", "scripts/hepta_ci_dependencies.py": "a8656b48e8446fbefaea9d08248d521c85f7373fc5d2191214d623bfa73d1053", "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9", "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127", "scripts/tests/verify_hepta_full_workspace_partition.py": "b2b085544d714cf6ed407b21e2e626ba7908ae777ab8878739a8859cf4245869"}, "status": "passed", "tiny_partition_exit_codes": [4, 0, 4, 4], "union_exact": true, "unpartitioned_tests": 33, "workspace_features_unified": true}

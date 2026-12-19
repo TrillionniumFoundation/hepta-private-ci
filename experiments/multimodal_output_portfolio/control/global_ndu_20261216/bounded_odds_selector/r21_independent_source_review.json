@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.bounded-odds-r21.hia.static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_static_mathematical_or_integer_domain_blocker",
+  "sources": {
+    "assembly": "2ec8962b8140c7bd4b596119af31db8eb9828a03",
+    "core_json": "653cd7216fc2fe45bb227ee6226ac2ef88cbbbee",
+    "mathematical_contract": "22d32dd71c6577bab5549bf122c6cc9559d7b5e9"
+  },
+  "scope": "Full 176-line assembly plus all 170 Core operations and structural metadata; static source parsing/comparison only.",
+  "structural": {
+    "operation_count": 170,
+    "assembly_core_ops_exact": true,
+    "ssa_static_complete": true,
+    "opcodes": [
+      "bit.and",
+      "bit.or",
+      "bool.and",
+      "bool.or",
+      "compare.eq",
+      "compare.gt",
+      "compare.le",
+      "compare.lt",
+      "compare.ne",
+      "const",
+      "int.add.wrap",
+      "int.mul.wrap",
+      "select"
+    ]
+  },
+  "findings": [
+    "All five q words must be u16 even when the corresponding action is inactive. A nonempty mask in 1..31 is required. OR-of-q detects any out-of-range high bit. Invalid input returns the separate word zero.",
+    "On valid input, replacing inactive q by 65536 makes them sort after every legal u16 q. The ten strict-greater adjacent comparisons implement stable insertion of five labelled values; the first K ranks contain precisely the legal actions and stable IDs.",
+    "The k=0 initial candidate is the uniform ratio S/K. For k=1..5, the guarded candidate is (S+20*S_k)/(K+20*k), considered only when k<=K. Cross multiplication with positive denominators implements the exact prefix minimum; strict comparisons preserve the first smaller k on ties.",
+    "A selected high-weight mask is a subset of the legal mask and has k bits. Its output numerator is S+20*sum(high q), denominator K+20*k. The resulting normalized weights are 21 on the selected prefix and 1 on the other legal actions.",
+    "For valid data, S<=327675, N<=6881175, D<=105, and both comparison products are <=722523375<2^30. Thus u64 wrap arithmetic equals integer arithmetic on the admitted domain.",
+    "The packed tail D*32+mask<=3391<4096, so N*4096+D*32+mask is unambiguous. A conservative bound is 28185296191<2^35. Every valid output is positive, including all-zero q; invalid zero cannot collide.",
+    "On invalid input, only total wrap, bit, comparison and select operations are evaluated before the final rejection. There is no division, memory access, call, recursion or loop in this one-block Core.",
+    "R=21 is a valid outward relaxation since e^3<21. This selector produces the pointwise relaxed local optimum, not a guarantee that the original shared 85 parameters can express it or that the selected distribution satisfies the original tighter odds cap."
+  ],
+  "limitations": [
+    "No HIA parse/type/evaluate/native compile, Python import, sample cohort, exhaustive numeric test or scientific execution was performed.",
+    "Static reasoning assumes the declared u64 wrap arithmetic, comparisons and select semantics. Native runtime conformance remains a separate actual gate.",
+    "170 operations exceed the existing independent Safe Core 64-operation profile. This review does not enlarge that profile or claim its prior proof applies.",
+    "A true full-state continuation-value bound and outward quantization remain external requirements. Original fixed-candidate 129-term compression cannot be reused as the general Bellman oracle merely by replacing its coefficients."
+  ],
+  "blocking_findings": []
+}

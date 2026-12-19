@@ -1,0 +1,238 @@
+{
+  "schema": "hepta.f32-word-stem-joint.exact-text-delta.v1",
+  "source_helper": "e75848173a82f1e192028e927f0c948e00ac5d1c",
+  "target_helper": {
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1/run_f32_word_stem_ci.py",
+    "git_blob": "5792fa138c59759cceb861abbf070e83ccdf9546",
+    "bytes": 25739,
+    "sha256": "8c4dc4be455bf167287cdde8eefe92a8d7266aba0bda70c851fed69d4773005d",
+    "lines": 362
+  },
+  "source_workflow": "fe6b89843da5accab201db73a9360adbb91c31d9",
+  "target_workflow": {
+    "path": ".github/workflows/ndu-f32-word-stem-engineering-v1.yml",
+    "git_blob": "7a55d38f876a035ad3ef363f47e01a3ddb2c2035",
+    "bytes": 4676,
+    "sha256": "03981246408803420fdee29b3c148102716d0089119507ae2c0880ac0e943ddb",
+    "lines": 114
+  },
+  "helper_replacements": [
+    {
+      "before": "\"\"\"One fixed NDU package test -> scoped fix -> format with original evidence.\"\"\"",
+      "after": "\"\"\"Fixed whole Neuron and NDU tests -> scoped Neuron fix -> format, retaining originals.\"\"\"",
+      "count": 1
+    },
+    {
+      "before": "SOURCE = \"f3b3d4af1a654c05d3f1f90d94bd9f602e016aed\"",
+      "after": "SOURCE = \"925d28ba8460d035da489a6ea8a583b942d1a0a7\"",
+      "count": 1
+    },
+    {
+      "before": "TREE = \"930924be291180f99b3cc2df3ae3ad77affcb952\"",
+      "after": "TREE = \"20071745c4491097e07aee5d128bb2b8b0e45c20\"",
+      "count": 1
+    },
+    {
+      "before": "BASE = \"497f712bc1a73819bac4778a173991b1163459ce\"",
+      "after": "BASE = \"7b34b68349dbfc167581f166f1772cc92c842468\"",
+      "count": 1
+    },
+    {
+      "before": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_scalarization_actions_v1\"",
+      "after": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/f32_word_stem_actions_v1\"",
+      "count": 1
+    },
+    {
+      "before": "WORKFLOW = \".github/workflows/ndu-scalarization-engineering-v1.yml\"",
+      "after": "WORKFLOW = \".github/workflows/ndu-f32-word-stem-engineering-v1.yml\"",
+      "count": 1
+    },
+    {
+      "before": "RUST_PINS = {\n    \"codex-rs/hepta-ndu/src/evaluator.rs\": \"12cb16fb406350fc9a91024855d170af7dcd690e\",\n    \"codex-rs/hepta-ndu/src/evaluator_tests.rs\": \"192a5947d33ec4d3eb618aa3471a2a72120df3c9\",\n    \"codex-rs/hepta-ndu/src/owner.rs\": \"1796ecb3ab677f69d9e1cfaa2917b290fd24a7aa\",\n    \"codex-rs/hepta-ndu/src/owner_tests.rs\": \"8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72\",\n    \"codex-rs/hepta-ndu/src/scoring.rs\": \"0d7be0b8a5731013cbe8bc0265889e652e35f2fd\",\n}",
+      "after": "RUST_PINS = {\n    \"codex-rs/hepta-neuron/src/f32_word_stem.rs\": \"d17d1b8b9fd56cafa92a47bb0c7244530103f4ed\",\n    \"codex-rs/hepta-neuron/src/f32_word_stem_tests.rs\": \"fdfc6e2c70cd0266d686ba631c23965cfc16d216\",\n    \"codex-rs/hepta-neuron/src/lib.rs\": \"6bc636e122500197b1ce7e5107aa70d43f231bf4\",\n}",
+      "count": 1
+    },
+    {
+      "before": "PACKAGES = (\"codex-hepta-ndu\",)",
+      "after": "PACKAGES = (\"codex-hepta-neuron\", \"codex-hepta-ndu\")",
+      "count": 1
+    },
+    {
+      "before": "REQUIRED_TESTS = (\n    \"evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape\",\n    \"owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store\",\n)",
+      "after": "REQUIRED_TESTS = (\n    \"evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape\",\n    \"owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store\",\n    \"f32_word_stem::tests::exact_word_rounding_keeps_halfway_even_signs_and_boundaries\",\n    \"f32_word_stem::tests::invalid_words_reject_before_any_rounding_or_clamping\",\n    \"f32_word_stem::tests::actual_stem_truncates_negative_dot_product_and_omits_missing_bias\",\n    \"f32_word_stem::tests::original_words_kind_and_declared_identities_survive_equal_quantization\",\n    \"f32_word_stem::tests::changed_frozen_projector_changes_binding_even_when_slot_is_missing\",\n    \"f32_word_stem::tests::wrong_slot_empty_identity_shape_and_all_missing_never_make_output\",\n    \"f32_word_stem::tests::existing_stem_output_range_failure_is_preserved\",\n)",
+      "count": 1
+    },
+    {
+      "before": "\"schema\": \"hepta.ndu-scalarization.actions.v1\"",
+      "after": "\"schema\": \"hepta.f32-word-stem-joint.actions.v1\"",
+      "count": 1
+    },
+    {
+      "before": "need(len(names) <= 160, \"bounded complete source snapshot\")",
+      "after": "need(len(names) <= 224, \"bounded complete source snapshot\")",
+      "count": 1
+    },
+    {
+      "before": "need(cfg[\"schema\"] == \"hepta.ndu-scalarization.actions.run.v1\"",
+      "after": "need(cfg[\"schema\"] == \"hepta.f32-word-stem-joint.actions.run.v1\"",
+      "count": 1
+    },
+    {
+      "before": "need(len(cfg[\"pins\"]) == 70 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 70 and len(cfg[\"changed_rust\"]) == 5 and set(cfg[\"changed_rust\"]) == set(RUST_PINS), \"70 unique pins and five scalarization Rust paths\")",
+      "after": "need(len(cfg[\"pins\"]) == 197 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 197 and len(cfg[\"changed_rust\"]) == 3 and set(cfg[\"changed_rust\"]) == set(RUST_PINS), \"197 unique pins and three F32 stem Rust paths\")",
+      "count": 1
+    },
+    {
+      "before": "\"frozen five scalarization source identities\"",
+      "after": "\"frozen three F32 stem source identities\"",
+      "count": 1
+    },
+    {
+      "before": "\"exact one package and two required fixtures\"",
+      "after": "\"two complete packages and nine required fixtures\"",
+      "count": 1
+    },
+    {
+      "before": "{GATE + \"/run_ndu_scalarization_ci.py\", WORKFLOW}",
+      "after": "{GATE + \"/run_f32_word_stem_ci.py\", WORKFLOW}",
+      "count": 1
+    },
+    {
+      "before": "engineering / GATE / \"run_ndu_scalarization_ci.py\"",
+      "after": "engineering / GATE / \"run_f32_word_stem_ci.py\"",
+      "count": 1
+    },
+    {
+      "before": "\"exact five changed scalarization Rust sources\"",
+      "after": "\"exact three changed F32 stem Rust sources\"",
+      "count": 1
+    },
+    {
+      "before": "run(\"just_test\", [tools[\"just\"], \"test\", \"--locked\", \"-p\", PACKAGES[0]], source / \"codex-rs\", LIMITS[\"test\"])",
+      "after": "run(\"just_test\", [tools[\"just\"], \"test\", \"--locked\", \"-p\", PACKAGES[0], \"-p\", PACKAGES[1]], source / \"codex-rs\", LIMITS[\"test\"])",
+      "count": 1
+    },
+    {
+      "before": "\"fix preserves protected lines and the five scalarization Rust source scope\"",
+      "after": "\"fix preserves protected lines and the three F32 stem Rust source scope\"",
+      "count": 1
+    },
+    {
+      "before": "\"format preserves protected lines and the five scalarization Rust source scope\"",
+      "after": "\"format preserves protected lines and the three F32 stem Rust source scope\"",
+      "count": 1
+    }
+  ],
+  "workflow_replacements": [
+    {
+      "before": "name: NDU scalarization configuration test fix and format",
+      "after": "name: Neuron F32 word stem and NDU regression test fix and format",
+      "count": 1
+    },
+    {
+      "before": "ndu_scalarization_actions_v1",
+      "after": "f32_word_stem_actions_v1",
+      "count": 3
+    },
+    {
+      "before": "ndu-scalarization-engineering-20261218-v1",
+      "after": "ndu-f32-word-stem-engineering-20261218-v1",
+      "count": 1
+    },
+    {
+      "before": "ndu-scalarization-engineering-v1",
+      "after": "ndu-f32-word-stem-engineering-v1",
+      "count": 4
+    },
+    {
+      "before": "  ndu-crate:",
+      "after": "  neuron-ndu-crates:",
+      "count": 1
+    },
+    {
+      "before": "f3b3d4af1a654c05d3f1f90d94bd9f602e016aed",
+      "after": "925d28ba8460d035da489a6ea8a583b942d1a0a7",
+      "count": 2
+    },
+    {
+      "before": "497f712bc1a73819bac4778a173991b1163459ce",
+      "after": "7b34b68349dbfc167581f166f1772cc92c842468",
+      "count": 1
+    },
+    {
+      "before": "Run the full NDU package then scoped fix and format",
+      "after": "Run both full Neuron and NDU packages then scoped Neuron fix and format",
+      "count": 1
+    },
+    {
+      "before": "run_ndu_scalarization_ci.py",
+      "after": "run_f32_word_stem_ci.py",
+      "count": 1
+    }
+  ],
+  "helper_forward_reverse_equal": true,
+  "workflow_forward_reverse_equal": true,
+  "unchanged_functions": [
+    {
+      "name": "need",
+      "identical": true
+    },
+    {
+      "name": "identity",
+      "identical": true
+    },
+    {
+      "name": "identity_file",
+      "identical": true
+    },
+    {
+      "name": "protected_lines",
+      "identical": true
+    },
+    {
+      "name": "owned",
+      "identical": true
+    },
+    {
+      "name": "save",
+      "identical": true
+    },
+    {
+      "name": "save_json",
+      "identical": true
+    },
+    {
+      "name": "absent",
+      "identical": true
+    },
+    {
+      "name": "cleanup",
+      "identical": true
+    },
+    {
+      "name": "run",
+      "identical": true
+    },
+    {
+      "name": "git",
+      "identical": true
+    },
+    {
+      "name": "text",
+      "identical": true
+    },
+    {
+      "name": "retain_junit_original",
+      "identical": true
+    },
+    {
+      "name": "retain_junit",
+      "identical": true
+    },
+    {
+      "name": "interrupted",
+      "identical": true
+    }
+  ],
+  "executing_or_parsing_candidates": false
+}

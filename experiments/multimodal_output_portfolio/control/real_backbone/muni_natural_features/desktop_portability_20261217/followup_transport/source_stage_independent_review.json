@@ -1,0 +1,121 @@
+{
+  "schema": "hepta-natural36-desktop-source-stage-independent-static-review-v1",
+  "reviewer": "control_theory",
+  "status": "no_static_blocker_for_the_pinned_create_only_source_stage",
+  "stager": {
+    "git_blob": "c58b206c95e89c2c50fb00ec6ed33e4e1e2f5cdd",
+    "bytes": 5209,
+    "sha256": "df7f4f99a844df6885a34e0310d4b99b0e6a316e40b367e899b1258f8e2306f7"
+  },
+  "common": {
+    "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+    "bytes": 8864,
+    "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c"
+  },
+  "manifest": "d310f9f97328a2966270d38cffe7ffbf065721a9",
+  "bundle": "7656c55247a48b6fb431dcf5d9de0e50c11bfbca",
+  "read_scope": "Read the complete100-line stager and198-line common runtime; inspected the fixed manifest and decoded42 source payloads for exact identities/path uniqueness. Scientific source contents were not re-audited as a new model evaluation.",
+  "findings": [
+    {
+      "topic": "Pinned source bytes",
+      "conclusion": "Stager's three hardcoded SHA256 pins match the common runtime,649031B bundle and28080B manifest. All42 distinct canonical relative paths and decoded597103B match both bundle row and manifest identities. No source substitution or dependency installation occurs."
+    },
+    {
+      "topic": "Create-only and owned paths",
+      "conclusion": "Preexisting receipt/target files, symlinks and nonordinary/unauthenticated bytes are rejected. Parent directories are owned canonical directories. Each new file uses exclusive creation; partial failures remain and do not trigger deletion, overwrite or a retry."
+    },
+    {
+      "topic": "No science execution",
+      "conclusion": "Only the same captured authenticated common-runtime bytes are compiled. None of the42 staged Python files is imported or executed. The original19-source scientific closure,36 plans and unchanged loader are copied as bytes; staging success is not model admission or scientific completion."
+    },
+    {
+      "topic": "Preparation resources",
+      "conclusion": "Common host() requires Linux unified cgroup MemoryMax<=512MiB and CPU quota<=oneCPU, sets and verifies single-CPU affinity/nice15, and does not claim an AS cap. No child command is launched by this stager. External H45s lifecycle enforcement remains the parent's responsibility."
+    },
+    {
+      "topic": "Deadline and final receipt",
+      "conclusion": "The source stage observes its local30s deadline before mutation, during writes and after receipt/stdout publication. An over-deadline result is forced false with nonzero return and failure-only receipt rewrite. The final source_stage.json and process exit are authoritative; an earlier stdout summary is not a replacement for that final receipt."
+    },
+    {
+      "topic": "Post-write checks",
+      "conclusion": "Every staged file is reread and hash/byte checked; own stager and bundle are rechecked. Report binds the exact captured manifest/common bytes actually used. This review does not turn copied dependency metadata into verified packages/assets or a fresh admission receipt."
+    }
+  ],
+  "static_identity_checks": {
+    "common_identity": {
+      "bytes": 8864,
+      "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c",
+      "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93"
+    },
+    "bundle_identity": {
+      "bytes": 649031,
+      "sha256": "cdc11c7b1f4ce20079bfa623b5601c346a4e8caf2c31414d8b30ed0f713f56c3",
+      "git_blob": "7656c55247a48b6fb431dcf5d9de0e50c11bfbca"
+    },
+    "manifest_identity": {
+      "bytes": 28080,
+      "sha256": "f7ca905a8426dfb62a4c67bd3c53350f7204048815bade98263ffa2d0075b00d",
+      "git_blob": "d310f9f97328a2966270d38cffe7ffbf065721a9"
+    },
+    "sources": 42,
+    "total_source_bytes": 597103,
+    "every_source_matches_manifest": true,
+    "every_path_canonical": true,
+    "unique_paths": 42,
+    "source_paths": [
+      "components/pretrained_components.py",
+      "components/upstream/base.yaml",
+      "components/upstream/decoder.py",
+      "components/upstream/encoder.py",
+      "components/upstream/mlp.py",
+      "components/upstream/MUNI_LICENSE",
+      "components/upstream/timm_helpers.py",
+      "components/upstream/TIMM_LICENSE",
+      "components/upstream/timm_mlp.py",
+      "components/upstream/transformer.py",
+      "components/WEIGHT_MAP.json",
+      "cursor/upstream/core.py",
+      "cursor/upstream/flow.py",
+      "cursor/upstream/LICENSE",
+      "cursor/upstream/ops.py",
+      "inventory/artifact-manifest.json",
+      "inventory/checkpoint_receipt.json",
+      "inventory/released_model_terms/LICENSE",
+      "inventory/released_model_terms/NOTICE",
+      "inventory/released_model_terms/README.md",
+      "inventory/summary.json",
+      "inventory/tensor_inventory.json",
+      "isolated_entry.py",
+      "sources/ACQUISITION_PROTOCOL.md",
+      "sources/admit_quality.py",
+      "sources/CLIP_RANGE_PROTOCOL.md",
+      "sources/cost_plan.json",
+      "sources/image_assets.json",
+      "sources/named_cache_stat.json",
+      "sources/preflight_quality.py",
+      "sources/preflight.json",
+      "sources/prerequisite_summary.json",
+      "sources/PROTOCOL.md",
+      "sources/quality_components.py",
+      "sources/quality_contract.py",
+      "sources/quality_metrics.py",
+      "sources/quality_precision.py",
+      "sources/run_quality.py",
+      "sources/SMALL_ASSET_RECOVERY_PROTOCOL.md",
+      "sources/upstream/CLIP_LICENSE",
+      "sources/upstream/clip_loader.py",
+      "sources/upstream/clip_model.py"
+    ]
+  },
+  "execution": {
+    "AST": false,
+    "python_import": false,
+    "staging": false,
+    "H": false,
+    "network_download": false,
+    "dependency_install": false,
+    "model_forward": false,
+    "science": false,
+    "performed": "Git reads and JavaScript JSON/UTF8/hash identity comparisons only."
+  }
+}

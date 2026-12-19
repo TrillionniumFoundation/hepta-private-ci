@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.hia.formal-prerequisite-proposal.v1",
+  "repository": "TrillionniumFoundation/Hepta",
+  "base_commit": "a4a87186313f4fbc180702b8977ea5827d979536",
+  "path": ".github/workflows/hia-formal.yml",
+  "before": {
+    "git_blob": "40837cb3fd8837285e4ea28b41ffd6511166e4a0",
+    "sha256": "420e9ac3f87262ed0fe0850215c29f62eee052bb8feb02ff58de875f874093e4",
+    "bytes": 11619,
+    "lines": 212
+  },
+  "after": {
+    "git_blob": "00faf4a057ee895949a7517a27c8d70bec8aa306",
+    "sha256": "2921143ce510b8daadfe1ceeb7f7eaaa0edfdb045b11c065666ce3ff31708ed2",
+    "bytes": 11587,
+    "lines": 211
+  },
+  "exact_text_edits": [
+    {
+      "from": "          python -m pip install z3-solver==4.15.4.0\n",
+      "to": "          python -m pip install z3-solver==4.15.4.0 jsonschema==4.26.0\n"
+    },
+    {
+      "from": "          python -m pip install jsonschema==4.26.0\n          mkdir \"$HEPTA_HIA_ARM64_AGENT_PROOF_EVIDENCE\"\n",
+      "to": "          mkdir \"$HEPTA_HIA_ARM64_AGENT_PROOF_EVIDENCE\"\n"
+    }
+  ],
+  "forward_inverse_exact": true,
+  "reason": "actual formal job 155362133012 imports jsonschema in step17; existing pinned install is delayed until step20 which is skipped after step17 failure",
+  "resource_change": false,
+  "test_or_threshold_change": false,
+  "execution_performed": false
+}

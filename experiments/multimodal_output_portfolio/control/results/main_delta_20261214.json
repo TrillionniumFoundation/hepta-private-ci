@@ -1,0 +1,140 @@
+{
+  "schema": "hepta.incremental-main-audit.v1",
+  "observed_at_utc": "2026-12-14 06:02:07 UTC",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base": "b49ecb2b7b88c95a855572b815bc514ac8413ca2",
+  "head": "7c2c37af4de526e2e8372eb06b54ccb6bb0fafb6",
+  "compare_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/compare/b49ecb2b7b88c95a855572b815bc514ac8413ca2...7c2c37af4de526e2e8372eb06b54ccb6bb0fafb6",
+  "status": "ahead",
+  "ahead_by": 3,
+  "behind_by": 0,
+  "total_commits": 3,
+  "commits": [
+    {
+      "sha": "9913a1b5288963da8c2d3de43d8eadf6bdd6ed9b",
+      "subject": "Index shared encoder Cell membership without changing feature ownership"
+    },
+    {
+      "sha": "8ad887fdfc5b8fb0b27e1e7219f1236af3eaa265",
+      "subject": "Reanchor audited #8556 Rust changes on actual main"
+    },
+    {
+      "sha": "7c2c37af4de526e2e8372eb06b54ccb6bb0fafb6",
+      "subject": "Merge pull request #8556 from TrillionniumFoundation/fix/rust-neuron-shared-membership-index-20261213-5757"
+    }
+  ],
+  "changed_files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "status": "modified",
+      "additions": 28,
+      "deletions": 10
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+      "status": "modified",
+      "additions": 93,
+      "deletions": 0
+    }
+  ],
+  "source_assessment": {
+    "changed_component": "shared encoder Cell membership index and tests",
+    "new_index": "Arc<[usize]> sorted by Cell id and original position; binary-search membership",
+    "semantics_preserved": [
+      "public Cell order",
+      "first duplicate in original input order",
+      "request error precedence",
+      "limit-before-duplicate precedence",
+      "one physical encoder call",
+      "same immutable feature allocation across Cells and clones"
+    ],
+    "algorithmic_effect": "comparison-count complexity: duplicate validation O(n^2) to O(n log n), membership O(n) to O(log n); O(n) index storage; no measured speedup claim",
+    "unchanged_paths": [
+      "codex-rs/hepta-ndu/",
+      "codex-rs/hepta-bellman-operator/",
+      "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+      "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+      "docs/modules/SOURCE_BINDINGS.json",
+      "docs/DEVELOPMENT.md",
+      "docs/learning/NDU_FBSDE_SPEC.md",
+      "experiments/multimodal_output_portfolio/"
+    ],
+    "conclusion_revision_required": "Update current-main observation and shared-membership indexing detail only; the b49-bound audit remains historical and mathematical/model-capability conclusions stand."
+  },
+  "head_runs": [
+    {
+      "id": 49223221855,
+      "name": "Push on main",
+      "event": "dynamic",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49223221855"
+    },
+    {
+      "id": 49223222398,
+      "name": "blocking-ci",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49223222398"
+    },
+    {
+      "id": 49223222515,
+      "name": "postmerge-ci",
+      "event": "push",
+      "status": "queued",
+      "conclusion": null,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49223222515"
+    }
+  ],
+  "base_runs": [
+    {
+      "id": 49220435007,
+      "name": "rust-release-prepare",
+      "event": "schedule",
+      "status": "completed",
+      "conclusion": "skipped",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49220435007"
+    },
+    {
+      "id": 49196747283,
+      "name": "Push on main",
+      "event": "dynamic",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49196747283"
+    },
+    {
+      "id": 49196746390,
+      "name": "postmerge-ci",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49196746390"
+    },
+    {
+      "id": 49196746384,
+      "name": "blocking-ci",
+      "event": "push",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49196746384"
+    }
+  ],
+  "head_checks_observed": {
+    "total_count": 33,
+    "status_counts": {
+      "queued:none": 33
+    },
+    "observed_at_utc": "2026-12-14 05:59:51 UTC",
+    "note": "Check runs read separately before the final workflow refresh; queued is not successful."
+  },
+  "limitations": [
+    "read-only API inspection; no compilation or tests rerun",
+    "queued checks are not passes",
+    "old base blocking/postmerge cancelled; CodeQL analyses succeeded; no all-green statement",
+    "original branch-count snapshot not recounted"
+  ],
+  "live_main_ref_verified": "7c2c37af4de526e2e8372eb06b54ccb6bb0fafb6",
+  "head_tree_sha": "50a7a22eb67a14c225937f6c08951e601bd25ac2"
+}

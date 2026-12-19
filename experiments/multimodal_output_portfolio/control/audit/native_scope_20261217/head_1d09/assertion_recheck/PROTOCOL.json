@@ -1,0 +1,26 @@
+{
+  "schema": "hepta-original-native-artifact-assertion-recheck-plan-v1",
+  "purpose": "Close the recorded assert-activation gap by re-reading the same four already local original ZIPs. No download, CI/build/test workload, or scientific execution.",
+  "original_directory": "/tmp/hepta-native-1d09-recovery-20261217",
+  "create_only_output_directory": "/tmp/hepta-native-assertion-recheck-20261217-v1",
+  "verifier": {
+    "git_blob": "410b546caca8de4ddf43bf5249bb0e07198d5007",
+    "sha256": "628587463c3bc367298a455c794f41eaaf2e69a44491d8777e6f701fcffce8de",
+    "source_unchanged": true
+  },
+  "limits": {
+    "cpu_affinity_count": 1,
+    "address_space_bytes": 268435456,
+    "cpu_soft_seconds": 5,
+    "cpu_hard_seconds": 6,
+    "wall_seconds": 10
+  },
+  "invocation": "existing Python executable -I -B -c explicit optimize==0 guard + runpy.run_path of exact verifier",
+  "expected_outputs": {
+    "native_verification.json": "34c476a856035a4bf99cd43904258a42aa91bd7d03f34de5a13495c634c59e52",
+    "passed_test_identities.json.gz": "1143f7c0c663df84ce133d2c22b6177de7afe5928450839f278cec586b9796a3"
+  },
+  "failure_policy": "If local inputs are absent or wrong, refuse without download. If any restriction, assertion, output comparison, timeout or identity check fails, preserve the original failure and do not retry.",
+  "execution_count_limit": 1,
+  "network_used_by_runner": false
+}

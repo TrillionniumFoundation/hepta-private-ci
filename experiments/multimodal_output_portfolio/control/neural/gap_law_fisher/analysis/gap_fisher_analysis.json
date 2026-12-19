@@ -1,0 +1,464 @@
+{
+  "schema": "hepta-fixed-gap-fisher-retained-draw-analysis-v1",
+  "complete": true,
+  "scope": "descriptive reuse of frozen scores; source frozen before this postprocessing execution",
+  "analysis_source_sha256": "2e5c748faaca3e924a0aaa7512b4636c1428358f0b16e6f8a37f3ce88a1c3fd6",
+  "inputs": {
+    "analysis.json": {
+      "bytes": 318774,
+      "sha256": "762fdb9ba4616bf070fb6d5eba443811d8efdaa7457c3c6c7c7c65a469566fea"
+    },
+    "artifact-manifest.json": {
+      "bytes": 1409,
+      "sha256": "c5b7fb9f132d22a4e5b97cb5f2ab56b74bb8c7fc21430537daef59cd5039820e"
+    },
+    "joint_draws_902501.npz": {
+      "bytes": 4148441,
+      "sha256": "129dadcf3c403db2c881b77a719714c2087a405ec8acf58b289b3c70c99bedad"
+    },
+    "joint_draws_902502.npz": {
+      "bytes": 4223295,
+      "sha256": "13d0aa6cbc85332e7c5abc96c5d43fc986b0a7029ba1c15b89a5a6a26271b215"
+    },
+    "joint_draws_902503.npz": {
+      "bytes": 4304435,
+      "sha256": "d48bf3619729a577dbd1b922fa44379fcf3175e5d114d6845246bf4e1dc3ca28"
+    }
+  },
+  "geometries": [
+    {
+      "seed": 902501,
+      "physical_order": [
+        "v",
+        "mu",
+        "sigma",
+        "b",
+        "t"
+      ],
+      "physical": [
+        -0.2,
+        -0.6,
+        0.7,
+        0.9,
+        0.8
+      ],
+      "samples_reused": 65536,
+      "npz_sha256": "129dadcf3c403db2c881b77a719714c2087a405ec8acf58b289b3c70c99bedad",
+      "fisher_estimator": "uncentered S.T @ S / N at fixed (N,U)",
+      "empirical_fisher": [
+        [
+          2.5955417547172526,
+          2.02845883812954,
+          0.17259136802543476,
+          -2.5699858493808265,
+          -1.4458354050860271
+        ],
+        [
+          2.02845883812954,
+          1.622603828910891,
+          -0.012939918312749146,
+          -2.0538774518938867,
+          -1.222614085944996
+        ],
+        [
+          0.17259136802543476,
+          -0.012939918312749146,
+          4.6221170108103635,
+          -0.14301911666837114,
+          2.031881130964096
+        ],
+        [
+          -2.5699858493808265,
+          -2.0538774518938867,
+          -0.14301911666837114,
+          2.7291464949587176,
+          1.4778372253780028
+        ],
+        [
+          -1.4458354050860271,
+          -1.222614085944996,
+          2.031881130964096,
+          1.4778372253780028,
+          1.8059085592555388
+        ]
+      ],
+      "empirical_entry_standard_errors": [
+        [
+          0.016099320649834457,
+          0.011339389504775556,
+          0.03449299089449222,
+          0.01699815091704473,
+          0.0167291400633588
+        ],
+        [
+          0.011339389504775556,
+          0.008955318312733659,
+          0.02296948179656025,
+          0.013493843458165154,
+          0.012167922470569824
+        ],
+        [
+          0.03449299089449222,
+          0.02296948179656025,
+          0.07668312204902378,
+          0.038252200479887054,
+          0.035829007131078935
+        ],
+        [
+          0.01699815091704473,
+          0.013493843458165154,
+          0.038252200479887054,
+          0.027395445046986395,
+          0.016219169564277006
+        ],
+        [
+          0.0167291400633588,
+          0.012167922470569824,
+          0.035829007131078935,
+          0.016219169564277006,
+          0.022497718965172716
+        ]
+      ],
+      "score_mean": [
+        -0.008797827145294531,
+        -0.00738690236621505,
+        -0.007393213099901413,
+        0.011445089914662691,
+        0.002305646043454419
+      ],
+      "eigenvalues_f64_ascending_signed": [
+        -2.92100754469911e-16,
+        0.020567369463524495,
+        0.09718429446020911,
+        5.339611926315155,
+        7.917954058413869
+      ],
+      "eigenvalue_scope": "sample matrix only; coordinate dependent; no uniform spectral bound or exact rank certificate",
+      "gauge_tangent": [
+        0.0,
+        0.6,
+        -0.35,
+        0.0,
+        0.8
+      ],
+      "pointwise_gauge_max_abs_residual": 1.850949948867253e-15,
+      "pointwise_gauge_rms_residual": 1.2018084542669063e-16,
+      "pointwise_gauge_max_scaled_residual": 1.7788887990456388e-16,
+      "empirical_fisher_times_gauge": [
+        -4.0657581468206416e-17,
+        -3.496552006265752e-17,
+        9.64939933512099e-18,
+        4.434386885465713e-17,
+        2.0599841277224584e-17
+      ],
+      "matrix_gauge_relative_frobenius_residual": 7.234921751776066e-18,
+      "numerical_identity_tolerance": 1e-12,
+      "numerical_gauge_identity_passed": true,
+      "drift_score_vs_endpoint_max_abs_difference": 9.77950359581925e-16,
+      "drift_score_vs_endpoint_max_scaled_difference": 2.854674664784276e-16,
+      "numerical_drift_identity_passed": true,
+      "drift_fisher_exact": 1.63265306122449,
+      "drift_fisher_empirical": 1.622603828910891,
+      "drift_fisher_empirical_minus_exact": -0.010049232313598987,
+      "drift_fisher_sample_standard_error": 0.008955318312733659,
+      "drift_fisher_exact_iid_standard_error": 0.009019219147787598,
+      "drift_fisher_standardized_difference": -1.1142020333394438,
+      "drift_statistic_scope": "descriptive observed difference; not a post-hoc pass/fail gate or confidence guarantee"
+    },
+    {
+      "seed": 902502,
+      "physical_order": [
+        "v",
+        "mu",
+        "sigma",
+        "b",
+        "t"
+      ],
+      "physical": [
+        0.15,
+        0.0,
+        0.7,
+        0.9,
+        0.8
+      ],
+      "samples_reused": 65536,
+      "npz_sha256": "13d0aa6cbc85332e7c5abc96c5d43fc986b0a7029ba1c15b89a5a6a26271b215",
+      "fisher_estimator": "uncentered S.T @ S / N at fixed (N,U)",
+      "empirical_fisher": [
+        [
+          3.114204581086421,
+          2.0326530688518822,
+          1.246776067643191,
+          -3.1304369925590665,
+          0.545464529593896
+        ],
+        [
+          2.0326530688518822,
+          1.6291400020403186,
+          -0.012526409111618625,
+          -2.5172618659566606,
+          -0.005480303986333157
+        ],
+        [
+          1.246776067643191,
+          -0.012526409111618625,
+          6.824061955662771,
+          -1.2876316114414037,
+          2.9855271056024617
+        ],
+        [
+          -3.1304369925590665,
+          -2.5172618659566606,
+          -1.2876316114414037,
+          5.081186189609794,
+          -0.563338830005614
+        ],
+        [
+          0.545464529593896,
+          -0.005480303986333157,
+          2.9855271056024617,
+          -0.563338830005614,
+          1.3061681087010768
+        ]
+      ],
+      "empirical_entry_standard_errors": [
+        [
+          0.016790614527357216,
+          0.011440088158061763,
+          0.03562791251018461,
+          0.025466309136609435,
+          0.015587211723205764
+        ],
+        [
+          0.011440088158061763,
+          0.008951987908037657,
+          0.0232108058128197,
+          0.020392172521390875,
+          0.010154727543108618
+        ],
+        [
+          0.03562791251018461,
+          0.0232108058128197,
+          0.07960770569502514,
+          0.053619689282056154,
+          0.034828371241573494
+        ],
+        [
+          0.025466309136609435,
+          0.020392172521390875,
+          0.053619689282056154,
+          0.06147590454094684,
+          0.023458614060899562
+        ],
+        [
+          0.015587211723205764,
+          0.010154727543108618,
+          0.034828371241573494,
+          0.023458614060899562,
+          0.015237412418188401
+        ]
+      ],
+      "score_mean": [
+        -0.013313034524638024,
+        -0.006529027003073009,
+        -0.01505353150532198,
+        0.009387347781797364,
+        -0.006585920033578383
+      ],
+      "eigenvalues_f64_ascending_signed": [
+        -8.133345380167202e-17,
+        0.05894381787267325,
+        0.8428182222833169,
+        6.745189030127712,
+        10.307809766816675
+      ],
+      "eigenvalue_scope": "sample matrix only; coordinate dependent; no uniform spectral bound or exact rank certificate",
+      "gauge_tangent": [
+        0.0,
+        -0.0,
+        -0.35,
+        0.0,
+        0.8
+      ],
+      "pointwise_gauge_max_abs_residual": 2.147153982390293e-15,
+      "pointwise_gauge_rms_residual": 9.665630845896467e-17,
+      "pointwise_gauge_max_scaled_residual": 1.67488507954615e-16,
+      "empirical_fisher_times_gauge": [
+        -5.963111948670274e-19,
+        -7.716470149486676e-18,
+        6.5052130349130266e-18,
+        5.6107462426124854e-18,
+        8.348356728138384e-18
+      ],
+      "matrix_gauge_relative_frobenius_residual": 1.3227160151896448e-18,
+      "numerical_identity_tolerance": 1e-12,
+      "numerical_gauge_identity_passed": true,
+      "drift_score_vs_endpoint_max_abs_difference": 8.586881206085195e-16,
+      "drift_score_vs_endpoint_max_scaled_difference": 4.964150235123275e-16,
+      "numerical_drift_identity_passed": true,
+      "drift_fisher_exact": 1.63265306122449,
+      "drift_fisher_empirical": 1.6291400020403186,
+      "drift_fisher_empirical_minus_exact": -0.00351305918417144,
+      "drift_fisher_sample_standard_error": 0.008951987908037657,
+      "drift_fisher_exact_iid_standard_error": 0.009019219147787598,
+      "drift_fisher_standardized_difference": -0.3895081299840894,
+      "drift_statistic_scope": "descriptive observed difference; not a post-hoc pass/fail gate or confidence guarantee"
+    },
+    {
+      "seed": 902503,
+      "physical_order": [
+        "v",
+        "mu",
+        "sigma",
+        "b",
+        "t"
+      ],
+      "physical": [
+        0.2,
+        0.9,
+        0.7,
+        0.9,
+        0.8
+      ],
+      "samples_reused": 65536,
+      "npz_sha256": "d48bf3619729a577dbd1b922fa44379fcf3175e5d114d6845246bf4e1dc3ca28",
+      "fisher_estimator": "uncentered S.T @ S / N at fixed (N,U)",
+      "empirical_fisher": [
+        [
+          3.0450872145980745,
+          2.0250005184497155,
+          1.1659063088563868,
+          -4.087866421924573,
+          2.7882095933805995
+        ],
+        [
+          2.0250005184497155,
+          1.6220306508201041,
+          -0.003054731561558635,
+          -3.605299055024497,
+          1.823448037114435
+        ],
+        [
+          1.1659063088563868,
+          -0.003054731561558635,
+          6.979145106316946,
+          -1.3080334852701208,
+          3.0499394110069105
+        ],
+        [
+          -4.087866421924573,
+          -3.605299055024497,
+          -1.3080334852701208,
+          11.682968757284845,
+          -4.628226086708237
+        ],
+        [
+          2.7882095933805995,
+          1.823448037114435,
+          3.0499394110069105,
+          -4.628226086708237,
+          3.3857275340692627
+        ]
+      ],
+      "empirical_entry_standard_errors": [
+        [
+          0.014606616042625434,
+          0.011662031925057537,
+          0.032384981689095586,
+          0.03401752490902672,
+          0.01891989479141473
+        ],
+        [
+          0.011662031925057537,
+          0.008932083077022755,
+          0.023941708830458385,
+          0.02644822701603052,
+          0.014460247300227207
+        ],
+        [
+          0.032384981689095586,
+          0.023941708830458385,
+          0.08208066855811597,
+          0.06805491837735395,
+          0.04376959217095964
+        ],
+        [
+          0.03401752490902672,
+          0.02644822701603052,
+          0.06805491837735395,
+          0.105923747801686,
+          0.0552687937237727
+        ],
+        [
+          0.01891989479141473,
+          0.014460247300227207,
+          0.04376959217095964,
+          0.0552687937237727,
+          0.03289478300621842
+        ]
+      ],
+      "score_mean": [
+        0.0034122465035271343,
+        0.002739273009271278,
+        -0.009920927803879502,
+        0.0024830318597886167,
+        -0.001258723778767113
+      ],
+      "eigenvalues_f64_ascending_signed": [
+        -8.719245985442829e-16,
+        0.08475328637189117,
+        1.8033396224033869,
+        7.1921337635654865,
+        17.634732590748463
+      ],
+      "eigenvalue_scope": "sample matrix only; coordinate dependent; no uniform spectral bound or exact rank certificate",
+      "gauge_tangent": [
+        0.0,
+        -0.9,
+        -0.35,
+        0.0,
+        0.8
+      ],
+      "pointwise_gauge_max_abs_residual": 2.73826100682939e-15,
+      "pointwise_gauge_rms_residual": 1.6737357817069212e-16,
+      "pointwise_gauge_max_scaled_residual": 1.742512564577065e-16,
+      "empirical_fisher_times_gauge": [
+        7.611099250848241e-17,
+        3.469446951953614e-17,
+        3.230922474006803e-17,
+        -1.0343288725511712e-16,
+        4.423544863740858e-17
+      ],
+      "matrix_gauge_relative_frobenius_residual": 5.996822458643223e-18,
+      "numerical_identity_tolerance": 1e-12,
+      "numerical_gauge_identity_passed": true,
+      "drift_score_vs_endpoint_max_abs_difference": 1.031726787337206e-15,
+      "drift_score_vs_endpoint_max_scaled_difference": 3.8105933590438144e-16,
+      "numerical_drift_identity_passed": true,
+      "drift_fisher_exact": 1.63265306122449,
+      "drift_fisher_empirical": 1.6220306508201041,
+      "drift_fisher_empirical_minus_exact": -0.010622410404386088,
+      "drift_fisher_sample_standard_error": 0.008932083077022755,
+      "drift_fisher_exact_iid_standard_error": 0.009019219147787598,
+      "drift_fisher_standardized_difference": -1.1777527777437085,
+      "drift_statistic_scope": "descriptive observed difference; not a post-hoc pass/fail gate or confidence guarantee"
+    }
+  ],
+  "total_draws_reused": 196608,
+  "new_random_draws": 0,
+  "new_scientific_verification_runs": 0,
+  "model_forward_calls": 0,
+  "training_updates": 0,
+  "production_kernel_calls": 0,
+  "statistical_acceptance_gates": [],
+  "uniform_parameter_domain_bound_certified": false,
+  "fisher_coordinates": "fixed gap U=b-V; not fixed terminal-voltage observation",
+  "floating_point_enclosure": false,
+  "environment": {
+    "python": "3.12.16",
+    "numpy": "2.3.5",
+    "longdouble_precision_bits": 64,
+    "eigensolver_dtype": "float64"
+  },
+  "elapsed_seconds_before_output_write": 0.35415909199946327
+}

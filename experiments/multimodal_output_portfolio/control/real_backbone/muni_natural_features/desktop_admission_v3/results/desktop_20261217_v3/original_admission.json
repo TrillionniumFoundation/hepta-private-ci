@@ -1,0 +1,441 @@
+{
+  "schema": "muni-natural-feature-admission-v1",
+  "complete": true,
+  "quality_output_observed": false,
+  "created_utc": "2026-12-18T02:15:08.627823+00:00",
+  "config": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/admission_inputs_v3/config.json",
+    "bytes": 4623,
+    "sha256": "d0ce47c2f1767f8b2f826239e7d5e00a35d8c6a555d5c04e6bb7c6aa04d51481"
+  },
+  "errors": [],
+  "precision_profile": {
+    "schema": "muni-natural-precision-v1",
+    "route": "cpu_reference",
+    "cpu_autocast": false,
+    "cuda_autocast": false,
+    "matmul_precision": "highest",
+    "matmul_tf32": false,
+    "cudnn_tf32": false,
+    "mkldnn_precision_checked": true,
+    "mkldnn_matmul_precision": "ieee",
+    "mkldnn_conv_precision": "ieee"
+  },
+  "route": "cpu_reference",
+  "resource_contract": {
+    "device": "cpu",
+    "clip_precision": "official_native_then_float",
+    "muni_dtype": "float32",
+    "threads": 1,
+    "memory_max_bytes": 4294967296,
+    "gpu_peak_max_bytes": 0,
+    "science_seconds": 300,
+    "outer_seconds": 360
+  },
+  "package_versions": {
+    "torch": "2.14.1+cpu",
+    "torchvision": "0.29.2+cpu",
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "einops": "0.8.2"
+  },
+  "package_module_paths": {
+    "torch": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torch/__init__.py",
+    "torchvision": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/torchvision/__init__.py",
+    "numpy": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/numpy/__init__.py",
+    "Pillow": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/PIL/__init__.py",
+    "einops": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/lib/python3.12/site-packages/einops/__init__.py"
+  },
+  "paths": {
+    "clip_checkpoint": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/ViT-L-14.pt",
+    "muni_checkpoint": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/muni_poe.pth",
+    "key_map": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/WEIGHT_MAP.json",
+    "inventory_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory",
+    "muni_components_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components",
+    "cursor_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor",
+    "images_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small",
+    "stats_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small"
+  },
+  "scientific_output": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/science",
+  "route_evidence": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/route_evidence.json",
+    "bytes": 2841,
+    "sha256": "94a991f48374a5ad6a745d68081547764535754c1755ec32a15e6de22c05669e",
+    "content": {
+      "schema": "muni-natural36-prospective-preparation-route-v3",
+      "observed_priority_utc": "2026-12-18T01:57:11.528314+00:00",
+      "selected_route": "cpu_reference",
+      "selected_route_scope": "Preparation/admission of already downloaded exact assets only. Scientific execution route remains pending the preferred Colab exact-asset contract review.",
+      "quality_output_observed": false,
+      "normal_cloud_exact_asset_admitted": false,
+      "preferred_provider": "colab",
+      "preferred_accelerator": "T4",
+      "preferred_account": "qiqian",
+      "normal_colab_evaluation": {
+        "ready": true,
+        "authenticated": true,
+        "profile_binding_ready": true,
+        "active_runtime_count": 0,
+        "allocation_blockers": [],
+        "quota_is_allocation_guarantee": false,
+        "job_id": "1a286dddda0-774e-3e9b",
+        "raw_stdout_git_blob": "00a3538bbd05458fabcd6b9c14e208eaaceeb703",
+        "raw_status_git_blob": "550c6efccdb55b85029067ab5fec59c8eac22aa7",
+        "raw_logs_git_blob": "7f3c560f156621e13fd5f3b878ce8a89f3c856d3"
+      },
+      "normal_kaggle_evaluation": {
+        "ready": false,
+        "authenticated": false,
+        "blockers": [
+          "HTTP_ERROR"
+        ],
+        "job_id": "1a286dde72e-774e-3e9c",
+        "raw_stdout_git_blob": "50dd87ad54701637f802b9c44afc355dd83853c3",
+        "raw_status_git_blob": "f2d3ed8f853f6f369ff20d39e67011216e319f20",
+        "raw_logs_git_blob": "78f417b7bf4add4c0868763eca3ca782bc8689c3"
+      },
+      "exact_asset_contract": {
+        "status": "under_review",
+        "reason": "Ready/eligibility does not establish access to the frozen 1,315,848,919-byte MUNI checkpoint and 932,768,134-byte CLIP checkpoint through the ordinary cloud input/filesize contract. Current deployed identity and selected profile must be verified.",
+        "new_allocation_attempted": false,
+        "new_cloud_scientific_job_submitted": false,
+        "new_cpu_scientific_job_submitted": false
+      },
+      "desktop_preparation": {
+        "source_files": 42,
+        "source_bytes": 597103,
+        "installed_wheels": 14,
+        "actual_imports": 5,
+        "complete_assets": 12,
+        "asset_bytes": 2251181069,
+        "source_stage_receipt_git_blob": "285ae36f481076fe582205b142960bbc7ccd4cab",
+        "dependency_receipt_git_blob": "110a2c8d5b7336fb2930ce6204e71fada9b3f927",
+        "asset_receipt_git_blob": "51c9300cd19eb092f1cfc7501b0452948d0272de"
+      },
+      "claims": {
+        "no_20_hour_run_claim": true,
+        "no_quality_or_speed_gain_claim": true,
+        "three_preparation_jobs_actual_exit_zero_confirmed_by_root": true,
+        "admission_not_yet_run": true,
+        "science_not_yet_run": true,
+        "automatic_account_rotation": false,
+        "resource_limits_unchanged": true
+      },
+      "next_decision": "Use the preferred normal Colab T4 route if exact assets and the frozen quality contract are admitted. CPU admission prepares the existing reference route while this provider contract is checked; it does not declare Colab unavailable."
+    }
+  },
+  "dependency_receipt": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_install_v3/receipt.json",
+    "bytes": 14250,
+    "sha256": "4c942252eadd1c99f4657853721c17404edc1abb67f1d8a4d403d7bca29726c3"
+  },
+  "source_files": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/PROTOCOL.md",
+      "bytes": 25193,
+      "sha256": "d397c6669cc64225a479d88212ba2e5308414556de504c4e2224e9dbf1f75607"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/ACQUISITION_PROTOCOL.md",
+      "bytes": 3173,
+      "sha256": "5cdb197b7a46333881268e2dc95fedd847f1d763777e79dea7828e579465c373"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/SMALL_ASSET_RECOVERY_PROTOCOL.md",
+      "bytes": 1629,
+      "sha256": "b89ee0e2951cb2df9b88d4d03537a8c2b1b6f1f2a26e5e4dcbdefc843861b858"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/CLIP_RANGE_PROTOCOL.md",
+      "bytes": 1807,
+      "sha256": "9e1c6399d07c13033e8ab1a9fa391545357df4ad9c44767be19b643753e82578"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_contract.py",
+      "bytes": 5229,
+      "sha256": "6b9c18660259272c0e3827f477b4c436e47bb923248ffdb75cafd00edae1a785"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_components.py",
+      "bytes": 16700,
+      "sha256": "a85ca94710ac7809f709fbb79d19d3d39348fc35b3e2da503a8ca362f30f2f72"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_metrics.py",
+      "bytes": 3780,
+      "sha256": "0b2b849311a8accebd3f52ac694d6d48ed96b15275364563f18217bf39e4e67e"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/quality_precision.py",
+      "bytes": 2143,
+      "sha256": "72071aa8379a5b1c248a4a1a205a2f9261efc0e539baa04d54b0da6009cba8e0"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/run_quality.py",
+      "bytes": 28023,
+      "sha256": "d4aafd242e5b965389a0c40f568170ff61e9f2c2466fd182f908ec8e0696e11b"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/admit_quality.py",
+      "bytes": 9117,
+      "sha256": "63bba8d04fa9d963be2349a9d5e4e2d8c88948283d985e57c0c43083d0c53efd"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/image_assets.json",
+      "bytes": 2553,
+      "sha256": "2793977094c96eaeaca7a88a071b7e609bb1987f7400eb0f861411f5b0092129"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/cost_plan.json",
+      "bytes": 1718,
+      "sha256": "26ab4d10038296183382d496787a9fc7c6ceb770bca9d1559cd893339695f3c9"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/prerequisite_summary.json",
+      "bytes": 4358,
+      "sha256": "ecdc367d287eb498489734ca92318f368019243af8b99d323d38129a37ae969d"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/upstream/clip_model.py",
+      "bytes": 17374,
+      "sha256": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/upstream/clip_loader.py",
+      "bytes": 9644,
+      "sha256": "9540f200fbf8145479fa655382a56dab048d238cc698b9cbd8df3b6d86d3f1b6"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/sources/upstream/CLIP_LICENSE",
+      "bytes": 1064,
+      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db"
+    }
+  ],
+  "assets": [
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/ViT-L-14.pt",
+      "bytes": 932768134,
+      "sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/muni_poe.pth",
+      "bytes": 1315848919,
+      "sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/WEIGHT_MAP.json",
+      "bytes": 1191,
+      "sha256": "bb45372fd7f0e7c5cd4dba06ba5cfff4288321a58eac5c1e8426e8c4c99c406c"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/inventory/artifact-manifest.json",
+      "bytes": 1169,
+      "sha256": "61d829d87ba0e693b268ad60600b6d3ed06326358531d565aef06f2327c90bee"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/pretrained_components.py",
+      "bytes": 3166,
+      "sha256": "d9e499a65a2c84d026efce79b1d562a6b93f446aa16a787434ca85fc93106f94"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/components/upstream/base.yaml",
+      "bytes": 18183,
+      "sha256": "6974f947c4f6f09705f8ac1edc2a62ecaf81981c06bdcabd1bb715d053c9f639"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/flow.py",
+      "bytes": 28851,
+      "sha256": "c23cabb631d4b4a108e1953a61f9dc80f38645897d750a66b936c7db08ef8823"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/core.py",
+      "bytes": 6698,
+      "sha256": "88ad873c940a70acc7e3d2f4bccd2a9e1b2f8e0acd03c83a3fe5031138256400"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/ops.py",
+      "bytes": 3667,
+      "sha256": "eed3015b7c0e2b7b6a424c53cc36092f1d00128279c176ee2aad49c3c1b0b8ed"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/cursor/upstream/LICENSE",
+      "bytes": 1126,
+      "sha256": "6b22797c4d5287f5a389076ade0edfe0416a86396a65cec34402e54f501ac632"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/astronaut.png",
+      "bytes": 791555,
+      "sha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/camera.png",
+      "bytes": 139512,
+      "sha256": "b0793d2adda0fa6ae899c03989482bff9a42d3d5690fc7e3648f2795d730c23a"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/chelsea.png",
+      "bytes": 240512,
+      "sha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/clock_motion.png",
+      "bytes": 58784,
+      "sha256": "f029226b28b642e80113d86622e9b215ee067a0966feaf5e60604a1e05733955"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/coffee.png",
+      "bytes": 466706,
+      "sha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/grass.png",
+      "bytes": 217893,
+      "sha256": "b6b6022426b38936c43a4ac09635cd78af074e90f42ffa8227ac8b7452d39f89"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/hubble_deep_field.jpg",
+      "bytes": 527940,
+      "sha256": "3a19c5dd8a927a9334bb1229a6d63711b1c0c767fb27e2286e7c84a3e2c2f5f4"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/rocket.jpg",
+      "bytes": 112525,
+      "sha256": "c2dd0de7c538df8d111e479619b129464d0269d0ae5fd18ca91d33a7fdfea95c"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/unclip_img_mean.pt",
+      "bytes": 4297,
+      "sha256": "c527e28857926ac5e46ea28aa7362600d582685d10dafcf58d1fb45b9b2ab357"
+    },
+    {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/assets/small/unclip_img_std.pt",
+      "bytes": 4292,
+      "sha256": "e02f59a07ebd5df04425f0243e48283375bda00aeba33e62987f108d46a49763"
+    }
+  ],
+  "image_geometry": [
+    {
+      "name": "astronaut.png",
+      "original_mode": "RGB",
+      "original_size": [
+        512,
+        512
+      ],
+      "decoded_rgb_size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "camera.png",
+      "original_mode": "L",
+      "original_size": [
+        512,
+        512
+      ],
+      "decoded_rgb_size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "chelsea.png",
+      "original_mode": "RGB",
+      "original_size": [
+        451,
+        300
+      ],
+      "decoded_rgb_size": [
+        451,
+        300
+      ]
+    },
+    {
+      "name": "clock_motion.png",
+      "original_mode": "L",
+      "original_size": [
+        400,
+        300
+      ],
+      "decoded_rgb_size": [
+        400,
+        300
+      ]
+    },
+    {
+      "name": "coffee.png",
+      "original_mode": "RGB",
+      "original_size": [
+        600,
+        400
+      ],
+      "decoded_rgb_size": [
+        600,
+        400
+      ]
+    },
+    {
+      "name": "grass.png",
+      "original_mode": "L",
+      "original_size": [
+        512,
+        512
+      ],
+      "decoded_rgb_size": [
+        512,
+        512
+      ]
+    },
+    {
+      "name": "hubble_deep_field.jpg",
+      "original_mode": "RGB",
+      "original_size": [
+        1000,
+        872
+      ],
+      "decoded_rgb_size": [
+        1000,
+        872
+      ]
+    },
+    {
+      "name": "rocket.jpg",
+      "original_mode": "RGB",
+      "original_size": [
+        640,
+        427
+      ],
+      "decoded_rgb_size": [
+        640,
+        427
+      ]
+    }
+  ],
+  "host_memory_snapshot": {
+    "MemTotal": 134923042816,
+    "MemAvailable": 44057604096
+  },
+  "memory_snapshot_is_reservation": false,
+  "file_size_rlimit": [
+    -1,
+    -1
+  ],
+  "actual_muni_prerequisite_reexecuted": false,
+  "expected_dense_cost": {
+    "clip_per_image": 81012768768,
+    "clip_batch": 648102150144,
+    "encoder_batch": 239075328,
+    "flow_conditional_per_sample": 69206016,
+    "flow_unconditional_per_sample": 68026368,
+    "flow_conditional_calls": 396,
+    "flow_unconditional_calls": 396,
+    "flow_batch_nfe": 792,
+    "flow_sample_nfe": 6336,
+    "flow_mac": 434752192512,
+    "neural_dense_mac": 1083093417984,
+    "gallery_dense_mac": 2015232,
+    "total_counted_dense_mac": 1083095433216
+  },
+  "elapsed_seconds": 27.912925133947283,
+  "elapsed_seconds_scope": "before_final_admission_publication"
+}

@@ -1,0 +1,195 @@
+{
+  "schema": "hepta.native-owner-observed.static-text-checks.v1",
+  "original_helper": "1c230e8b0834375f8c9a309b003b90e2ea329cf5",
+  "original_workflow": "cc37b8854c586aa5d426f894b01f1f78f768a9f8",
+  "helper_exact_reverse_replay": true,
+  "workflow_exact_reverse_replay": true,
+  "helper_substitutions": [
+    {
+      "old": "\"\"\"One fixed owner numeric-source test -> scoped fix -> format, retaining actual edits.\"\"\"",
+      "new": "\"\"\"One fixed Bellman and native owner consumer test -> scoped fix -> format.\"\"\"",
+      "count": 1
+    },
+    {
+      "old": "CRATE = \"codex-rs/hepta-bellman-operator/\"",
+      "new": "CRATES = (\"codex-rs/hepta-bellman-operator/\", \"codex-rs/hepta-agentd/\")",
+      "count": 1
+    },
+    {
+      "old": "    \"controlled_owner_fit_rejects_changed_owner_evidence_and_old_time\",\n)",
+      "new": "    \"controlled_owner_fit_rejects_changed_owner_evidence_and_old_time\",\n    \"observed_owner_fit_records_success_without_inventing_memory\",\n    \"observed_owner_fit_retains_partial_units_and_original_missing_cell_error\",\n    \"observed_owner_fit_does_not_count_an_unfinished_cell\",\n    \"observed_owner_fit_reports_zero_completed_units_for_preflight_failures\",\n)\nAGENTD_REQUIRED = \"native_original_sink_to_bound_training_publication_load_and_current_use\"",
+      "count": 1
+    },
+    {
+      "old": "all(n.startswith(CRATE + \"src/\") and n.endswith(\".rs\") for n in dirty)",
+      "new": "all(any(n.startswith(crate + \"src/\") for crate in CRATES) and n.endswith(\".rs\") for n in dirty)",
+      "count": 1
+    },
+    {
+      "old": "len(cfg[\"pins\"]) == 32 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 32 and len(set(cfg[\"changed_rust\"])) == 8, \"32 unique original pins and eight crate Rust changes\"",
+      "new": "len(cfg[\"pins\"]) == 55 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 55 and len(set(cfg[\"changed_rust\"])) == 16, \"55 unique original pins and sixteen Rust changes\"",
+      "count": 1
+    },
+    {
+      "old": "\"exact eight changed crate Rust sources\"",
+      "new": "\"exact sixteen changed crate Rust sources\"",
+      "count": 1
+    },
+    {
+      "old": "\"tests preserved the fixed source\"",
+      "new": "\"tests preserved the fixed two-crate source\"",
+      "count": 1
+    },
+    {
+      "old": "\"-p\", \"codex-hepta-bellman-operator\", \"--success-output\"",
+      "new": "\"-p\", \"codex-hepta-bellman-operator\", \"-p\", \"codex-hepta-agentd\", \"--success-output\"",
+      "count": 1
+    },
+    {
+      "old": "[tools[\"just\"], \"fix\", \"-p\", \"codex-hepta-bellman-operator\"]",
+      "new": "[tools[\"just\"], \"fix\", \"-p\", \"codex-hepta-bellman-operator\", \"-p\", \"codex-hepta-agentd\"]",
+      "count": 1
+    },
+    {
+      "old": "\"fix changes limited to this crate Rust sources\"",
+      "new": "\"fix changes limited to the two declared crate Rust sources\"",
+      "count": 1
+    },
+    {
+      "old": "\"format changes limited to this crate Rust sources\"",
+      "new": "\"format changes limited to the two declared crate Rust sources\"",
+      "count": 1
+    },
+    {
+      "old": "    def retain_junit():\n        path = source / \"codex-rs/target/nextest/local/junit.xml\"\n        need(path.is_file() and path.stat().st_size <= 8 * 1024**2, \"complete bounded original JUnit\")\n        raw = path.read_bytes()\n        save(\"junit.xml\", raw)\n        cases = list(ET.fromstring(raw).iter(\"testcase\"))\n        need(len(cases) == 64 and all(not any(c.find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\")) for c in cases), \"64 complete passing Bellman tests\")\n        selected = {}\n        for name in REQUIRED_TESTS:\n            matches = [c for c in cases if c.get(\"name\", \"\").split(\"::\")[-1] == name]\n            need(len(matches) == 1 and not any(matches[0].find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\")), \"required test \" + name)\n            selected[name] = dict(matches[0].attrib)\n        report[\"junit\"] = {**identity(raw), \"origin\": str(path), \"observed_testcases\": len(cases), \"required_tests\": selected,\n                           \"repository_retry_policy_unchanged\": True}\n        return True\n\n",
+      "new": "    def retain_junit():\n        path = source / \"codex-rs/target/nextest/local/junit.xml\"\n        need(path.is_file() and path.stat().st_size <= 8 * 1024**2, \"complete bounded original JUnit\")\n        raw = path.read_bytes()\n        save(\"junit.xml\", raw)\n        cases = list(ET.fromstring(raw).iter(\"testcase\"))\n        need(cases and all(not any(c.find(tag) is not None for tag in (\"failure\", \"error\", \"skipped\")) for c in cases),\n             \"all reported tests passed and were not skipped\")\n        bellman = [c for c in cases if c.get(\"classname\") == \"codex-hepta-bellman-operator\"]\n        agentd = [c for c in cases if c.get(\"classname\") == \"codex-hepta-agentd\"]\n        need(len(bellman) == 68 and agentd, \"68 complete Bellman tests and actual Agentd unit results\")\n        selected = {}\n        for binary, names in ((\"codex-hepta-bellman-operator\", REQUIRED_TESTS),\n                              (\"codex-hepta-agentd\", (AGENTD_REQUIRED,))):\n            for name in names:\n                matches = [c for c in cases if c.get(\"classname\") == binary and c.get(\"name\", \"\").split(\"::\")[-1] == name]\n                need(len(matches) == 1, \"unique required test \" + binary + \"::\" + name)\n                selected[binary + \"::\" + name] = dict(matches[0].attrib)\n        by_binary = {}\n        for case in cases:\n            binary = case.get(\"classname\", \"\")\n            by_binary[binary] = by_binary.get(binary, 0) + 1\n        report[\"junit\"] = {**identity(raw), \"origin\": str(path), \"observed_testcases\": len(cases),\n                           \"observed_by_binary\": by_binary, \"required_tests\": selected,\n                           \"repository_retry_policy_unchanged\": True,\n                           \"all_attempts_success_claimed\": False}\n        return True\n\n",
+      "count": 1
+    },
+    {
+      "old": "SOURCE = \"2bc2d45fb1d138c76a51160e2e8d8b911242f66b\"",
+      "new": "SOURCE = \"fc6733d6e51548528c5a2c9a9ea077eecc23f677\"",
+      "count": 1
+    },
+    {
+      "old": "TREE = \"47eaea665f2917afa2353f642ddc8a6366f343d9\"",
+      "new": "TREE = \"b389d524d766de0c159cf543e6708b3165b24cfc\"",
+      "count": 1
+    },
+    {
+      "old": "BASE = \"9f5538c6c9cde5299f5b08eb1cde040168e143a7\"",
+      "new": "BASE = \"2bc2d45fb1d138c76a51160e2e8d8b911242f66b\"",
+      "count": 1
+    },
+    {
+      "old": "owner_numeric_actions_v1",
+      "new": "owner_observed_actions_v1",
+      "count": 1
+    },
+    {
+      "old": "ndu-owner-numeric-engineering.yml",
+      "new": "ndu-owner-observed-engineering.yml",
+      "count": 1
+    },
+    {
+      "old": "run_owner_numeric_ci.py",
+      "new": "run_owner_observed_ci.py",
+      "count": 2
+    },
+    {
+      "old": "hepta.owner-terminal-numeric.actions.v1",
+      "new": "hepta.native-owner-observed.actions.v1",
+      "count": 1
+    },
+    {
+      "old": "hepta.owner-terminal-numeric.actions.run.v1",
+      "new": "hepta.native-owner-observed.actions.run.v1",
+      "count": 1
+    },
+    {
+      "old": "== \"1\", \"fixed real ancestry\"",
+      "new": "== \"5\", \"fixed real ancestry\"",
+      "count": 1
+    },
+    {
+      "old": "len(cfg[\"pins\"]) == 55 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 55",
+      "new": "len(cfg[\"pins\"]) == 57 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 57",
+      "count": 1
+    },
+    {
+      "old": "\"55 unique original pins and sixteen Rust changes\"",
+      "new": "\"57 unique original pins and sixteen Rust changes\"",
+      "count": 1
+    },
+    {
+      "old": "== {\".cargo\", \"codex-rs\", \"scripts\"}, \"complete genuine workspace and scripts\"",
+      "new": "== {\".cargo\", \"codex-rs\", \"docs/modules\", \"scripts\"}, \"complete genuine workspace, compile data and scripts\"",
+      "count": 1
+    },
+    {
+      "old": "\"HEAD\", \"--\", \".cargo\", \"codex-rs\", \"scripts\", \"AGENTS.md\", \"justfile\"",
+      "new": "\"HEAD\", \"--\", \".cargo\", \"codex-rs\", \"docs/modules\", \"scripts\", \"AGENTS.md\", \"justfile\"",
+      "count": 1
+    }
+  ],
+  "workflow_substitutions": [
+    {
+      "old": "name: NDU owner numeric binding test fix and format",
+      "new": "name: NDU owner observed fit test fix and format",
+      "count": 1
+    },
+    {
+      "old": "owner_numeric_actions_v1",
+      "new": "owner_observed_actions_v1",
+      "count": 3
+    },
+    {
+      "old": "ndu-owner-numeric-engineering",
+      "new": "ndu-owner-observed-engineering",
+      "count": 5
+    },
+    {
+      "old": "numeric-crate:",
+      "new": "observed-crates:",
+      "count": 1
+    },
+    {
+      "old": "Run owner numeric tests then scoped fix and format",
+      "new": "Run Bellman and native owner tests then scoped fix and format",
+      "count": 1
+    },
+    {
+      "old": "run_owner_numeric_ci.py",
+      "new": "run_owner_observed_ci.py",
+      "count": 1
+    },
+    {
+      "old": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+      "new": "fc6733d6e51548528c5a2c9a9ea077eecc23f677",
+      "count": 2
+    },
+    {
+      "old": "9f5538c6c9cde5299f5b08eb1cde040168e143a7",
+      "new": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+      "count": 1
+    },
+    {
+      "old": "            .cargo\n            codex-rs\n            scripts",
+      "new": "            .cargo\n            codex-rs\n            docs/modules\n            scripts",
+      "count": 1
+    }
+  ],
+  "candidate_AST": false,
+  "candidate_import": false,
+  "candidate_execution": false,
+  "compiled": false,
+  "tests": false,
+  "H_calls": 0,
+  "ref_writes": 0,
+  "observed_missing_compile_input": "docs/modules/MODULES.json",
+  "compile_input_change_only": {
+    "helper_replacements": 4,
+    "workflow_added_sparse_lines": 1,
+    "pins_added": 2,
+    "tests_or_resources_changed": false
+  }
+}

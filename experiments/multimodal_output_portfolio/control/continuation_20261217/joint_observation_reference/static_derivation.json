@@ -1,0 +1,71 @@
+{
+  "schema": "joint-observation-source-only-static-construction-v1",
+  "core": {
+    "old": "dada0c11c93141e2b9e51f1c1285f0f40e4deaea",
+    "final": "9995843bae0263dca2ed302b2681c467df689867",
+    "changes": "Snapshots of rows/dictionaries and target tuples precede semantic validation; no formula/profile/case change. No atomic multirow concurrency claim."
+  },
+  "verifier": {
+    "old": "2fd05375fb61966b618c575a2270d26e505ff356",
+    "final": "7a65852076344a496ae8316e6037603d7d4a93bd",
+    "changes": "Updated core byte pins; distinct frozen continuation identities for value-b/c, value-x/y and partition-x/y. Three groups, nine positive backups, eleven rejections unchanged."
+  },
+  "runner": {
+    "old": "f9a76896396bbf8ca19819de5bc45f5e94af2e75",
+    "final": "65535669c67f6951e54d06dac968318400c0cbdd",
+    "inverse_text_equal": true,
+    "scope_replacements": [
+      {
+        "old": "\"\"\"Bounded owner of one frozen recursive-control reference gate; stdlib only.\"\"\"",
+        "new": "\"\"\"Bounded owner of one frozen joint-observation interface gate; stdlib only.\"\"\""
+      },
+      {
+        "old": "PINS = {\n    \"recursive_control_reference.py\": (\"abaa899a0e42b568e3c0e8c27669eb43ce17fae5\", 6196),\n    \"verify_recursive_control.py\": (\"dd0176f4c01bcfa42ea6a0451959406af169eb00\", 16251),\n    \"PROTOCOL_ZH.md\": (\"48f9ab65bfaf7b5313f1cf905e03428b09765c78\", 6703),\n}\nGROUPS = [\"exact_tree_and_adjoint\", \"independent_differences\",\n          \"wrong_adjoint_and_one_proposal\", \"global_ce_comparator\",\n          \"domain_and_extension\"]",
+        "new": "PINS = {\n    \"joint_observation_reference.py\": (\"9995843bae0263dca2ed302b2681c467df689867\", 10721),\n    \"verify_joint_observation.py\": (\"7a65852076344a496ae8316e6037603d7d4a93bd\", 14067),\n    \"PROTOCOL_ZH.md\": (\"5c4a0f12173beb74824a47f71fcac0da33d10149\", 6794),\n}\nGROUPS = [\"G1_existing_fixture_and_joint_mass\",\n          \"G2_joint_pairing_and_frozen_operators\", \"G3_necessary_contract_rejections\"]"
+      },
+      {
+        "old": "schema=\"hepta.recursive-control-child-start.v1\"",
+        "new": "schema=\"hepta.joint-observation-child-start.v1\""
+      },
+      {
+        "old": "    p = snapshot/\"verify_recursive_control.py\"\n    sys.argv = [str(p), \"--core\", str(snapshot/\"recursive_control_reference.py\"),\n                \"--output\", str(args.output/\"results\"),\n                \"--remaining-seconds\", str(remaining)]",
+        "new": "    results = args.output/\"results\"\n    results.mkdir(mode=0o700)\n    p = snapshot/\"verify_joint_observation.py\"\n    sys.argv = [str(p), \"--source\", str(snapshot/\"joint_observation_reference.py\"),\n                \"--output\", str(results/\"verification.json\")]"
+      },
+      {
+        "old": "def validate(report):\n    need(report[\"complete\"] is True and report[\"model_training\"] is False\n         and report[\"stochastic_samples\"] == 0, \"child result scope/complete differs\")\n    need(report[\"source_before\"] == report[\"source_after\"], \"child source changed\")\n    for key, name in ((\"core\", \"recursive_control_reference.py\"), (\"verifier\", \"verify_recursive_control.py\")):\n        got = report[\"source_before\"][key]\n        need((got[\"git_blob\"], got[\"bytes\"]) == PINS[name], \"child source identity mismatch\")\n    groups = report[\"groups\"]\n    need([g[\"name\"] for g in groups] == GROUPS and all(g[\"passed\"] is True for g in groups),\n         \"fixed groups incomplete\")\n    need(groups[0][\"result\"][\"policies\"] == 4 and groups[0][\"result\"][\"histories\"] == 64\n         and groups[0][\"result\"][\"derivative_equalities\"] == 28, \"tree count differs\")\n    need(groups[1][\"result\"][\"exact_coordinates\"] == 7 and groups[1][\"result\"][\"exact_steps\"] == 2\n         and groups[1][\"result\"][\"logit_comparisons\"] == 12, \"derivative cohort differs\")\n    need(groups[2][\"result\"][\"adopted\"] is False\n         and groups[2][\"result\"][\"selected_between_proposals\"] is False, \"adoption scope differs\")\n    need(groups[3][\"result\"][\"eta\"] == 1 and groups[3][\"result\"][\"profiles\"] == 4, \"CE cohort differs\")\n    need(groups[4][\"result\"][\"extension_points\"] == 5\n         and len(groups[4][\"result\"][\"rejections\"]) == 12, \"domain cohort differs\")\n",
+        "new": "def validate(report):\n    need(report[\"complete\"] is True and report[\"scientific_trials\"] == 0\n         and report[\"model_forwards\"] == 0 and report[\"rng_calls\"] == 0\n         and report[\"rust_executed\"] is False and report[\"authority_mask\"] == 0,\n         \"child result scope/complete differs\")\n    need(report[\"python_optimization\"] == 0, \"child optimization differs\")\n    need(report[\"source_before\"] == report[\"source_after\"], \"child source changed\")\n    got = report[\"source_before\"]\n    need((got[\"git_blob\"], got[\"bytes\"]) == PINS[\"joint_observation_reference.py\"],\n         \"child source identity mismatch\")\n    groups = report[\"groups\"]\n    need([g[\"group\"] for g in groups] == GROUPS and all(g[\"passed\"] is True for g in groups),\n         \"fixed groups incomplete\")\n    need(report[\"positive_backups\"] == 9 and len(groups[0][\"original_rows\"]) == 3\n         and groups[0][\"legacy_projection\"][\"sample_count\"] == 3,\n         \"existing-fixture/backup count differs\")\n    need(len(groups[1][\"arms\"]) == 2\n         and all(set(arm[\"backups\"]) == {\"affine\", \"monotone_phi\", \"eta_log2_partition\"}\n                 for arm in groups[1][\"arms\"]), \"joint operator cases differ\")\n    cases = groups[2][\"cases\"]\n    need(len(cases) == 11 and all(case[\"rejected\"] is True\n         and case[\"actual_message\"] == case[\"expected_message\"] for case in cases),\n         \"fixed rejection cases differ\")\n"
+      },
+      {
+        "old": "schema=\"hepta.recursive-control-runner.v1\"",
+        "new": "schema=\"hepta.joint-observation-runner.v1\""
+      },
+      {
+        "old": "need(len(child_report_raw) <= 1024*1024, \"child report exceeds1MiB\")",
+        "new": "need(len(child_report_raw) <= 256*1024, \"child report exceeds256KiB\")"
+      },
+      {
+        "old": "schema=\"hepta.recursive-control-artifact-inventory.v1\"",
+        "new": "schema=\"hepta.joint-observation-artifact-inventory.v1\""
+      }
+    ]
+  },
+  "manifest_git_blob": "875a7b4dea528459181b46077ed23ecdbf7c9f76",
+  "source_bytes": 48117,
+  "source_count": 4,
+  "operations_performed": [
+    "JS source-string editing",
+    "JS byte hashing",
+    "read/create unreferenced Git blobs",
+    "static mathematical reading"
+  ],
+  "not_performed": [
+    "Python AST",
+    "Python import",
+    "fixture evaluation",
+    "model/RNG/training",
+    "H/native/VM",
+    "Git ref update",
+    "CI"
+  ],
+  "status": "PROSPECTIVE_NOT_EXECUTED"
+}

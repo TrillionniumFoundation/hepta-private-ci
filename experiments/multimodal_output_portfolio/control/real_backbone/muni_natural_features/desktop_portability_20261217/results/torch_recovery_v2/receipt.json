@@ -1,0 +1,173 @@
+{
+  "actual_requires_dist": [
+    "filelock",
+    "typing-extensions>=4.10.0",
+    "setuptools>=77.0.3",
+    "sympy>=1.13.3",
+    "networkx>=2.5.1",
+    "jinja2",
+    "fsspec>=0.8.5",
+    "optree>=0.13.0; extra == \"optree\"",
+    "opt-einsum>=3.3; extra == \"opt-einsum\"",
+    "pyyaml; extra == \"pyyaml\""
+  ],
+  "children_peak_rss_bytes": 44101632,
+  "cleanup_seconds": 2,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-u",
+        "-c",
+        "import hashlib, sys\nfrom pathlib import Path\np = Path(sys.argv[1])\nraw = p.read_bytes()\nif len(raw) > 65536 or hashlib.sha256(raw).hexdigest() != sys.argv[2]:\n    raise ValueError(\"Frozen worker bytes\")\nsys.argv = [str(p)] + sys.argv[3:]\nexec(compile(raw, str(p), \"exec\"), {\"__name__\": \"__main__\", \"__file__\": str(p), \"__admitted_raw__\": raw})\n",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/torch_wheel_recovery_v2/source_snapshot/torch_wheel_transport_v2.py",
+        "83e376c573c08d19960ce7b6ca761427a61b3e42c797e39bd8c81b3d9345ea90",
+        "--remaining-seconds",
+        "1739.9275766122155",
+        "--parent-pid",
+        "3966546"
+      ],
+      "cleanup_deadline_met": true,
+      "cleanup_seconds": 5.989056080579758e-05,
+      "elapsed_seconds": 1421.041002877988,
+      "group_absent": true,
+      "label": "transfer",
+      "observed_task_bytes": 485646050,
+      "pid": 3966562,
+      "returncode": 0,
+      "started": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 3060
+    }
+  ],
+  "complete": true,
+  "complete_wheel": {
+    "bytes": 196253677,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/torch_wheel_recovery_v2/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+    "sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f"
+  },
+  "elapsed_before_receipt_seconds": 1422.453440005891,
+  "errors": [],
+  "expected_complete_bytes": 196253677,
+  "expected_complete_sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f",
+  "external_original_observations": {
+    "v1_original_launch.json": {
+      "bytes": 1100,
+      "git_blob": "d434241b317cbb4492d9b5d5edaccac7740160cd",
+      "sha256": "960151e9c62f0b4bf8f013c0e99fd908fabd40c947b8d77e8a817986858b6264"
+    },
+    "v1_partial_file_info.json": {
+      "bytes": 547,
+      "git_blob": "a3ac3b4989cc97a940eeaeea4fc6c188449752ce",
+      "sha256": "b1ae46f523bb11ad7929fa8d3bb07452509fe06e0198a7e06da8d5e117de5a16"
+    },
+    "v1_timeout_status.json": {
+      "bytes": 732,
+      "git_blob": "a55754ae5a939570d598cc7cd2c3e749b3abd0c1",
+      "sha256": "0f8efda74a12287561457b44c452b39dc7d3d3946c73202246aed1837a332a3d"
+    }
+  },
+  "final_output_bytes_before_receipt": 196348704,
+  "final_preparation_bytes_before_receipt": 485646050,
+  "final_publication_budget_admitted": true,
+  "host": {
+    "address_space_limit_modified": false,
+    "affinity": [
+      0
+    ],
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a28684181f-774e-3a17.service\n",
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max": "536870912",
+    "nice": 15,
+    "rlimit_as": [
+      -1,
+      -1
+    ],
+    "rlimit_fsize": [
+      -1,
+      -1
+    ]
+  },
+  "logical_range_attempts": 27,
+  "max_logical_range_attempts": 30,
+  "max_transport_resumptions": 3,
+  "model_forwards": 0,
+  "network_command_deadline_seconds": 1740,
+  "network_workers_launched": 1,
+  "observed_output_cap_bytes": 268435456,
+  "observed_preparation_cap_bytes": 4294967296,
+  "old_self_receipt_required": false,
+  "old_self_receipt_status": "Not acquired; external original H observations are used",
+  "original_failed_plan": {
+    "bytes": 3479,
+    "git_blob": "ab1f955e0b56769978a938763764bc749b525e31",
+    "sha256": "3079f23761b67bae0fc37cd74d19b62b6a8cab824686e93c3133135a1b6299b8"
+  },
+  "original_job_id": "1a286569b8f-774e-3715",
+  "original_prefix": {
+    "bytes": 140232704,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/torch_wheel_recovery_v1/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl.partial",
+    "sha256": "2721ddf3ca010325779111eaa78c625f05b44a654246a8448a75947d559ba7cd"
+  },
+  "original_prefix_observation": {
+    "metadata": {
+      "acl_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gid": 1000,
+      "link_count": 1,
+      "metadata_platform": "linux",
+      "mode": 384,
+      "uid": 1000,
+      "xattr_names": [],
+      "xattr_sha256": {}
+    },
+    "mode": 384,
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/torch_wheel_recovery_v1/torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl.partial",
+    "sha256": "2721ddf3ca010325779111eaa78c625f05b44a654246a8448a75947d559ba7cd",
+    "size": 140232704,
+    "version": "2050:16259878:140232704:1797551931240139103:1797551931240139103"
+  },
+  "original_prefix_unchanged": true,
+  "original_request_digest": "5cb1bdd4bb7ee18ae1af62e620667d5bb67f833e8a84f175dd864059d3ff4107",
+  "owned_worker_cleanup_verified": true,
+  "parent_independent_hashes_complete": true,
+  "parent_peak_rss_bytes": 19607552,
+  "pip_invocations": 0,
+  "process_cpu_seconds": 141.597666041,
+  "publication_reserve_seconds": 60,
+  "runtime": {
+    "bytes": 8864,
+    "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+    "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c"
+  },
+  "schema": "muni-desktop-fixed-torch-wheel-supervised-v2",
+  "source": {
+    "bytes": 14952,
+    "git_blob": "549529a8457ac296baaecc438c25b9aaeaa65454",
+    "sha256": "888f975c0b93e58626f464e3a846b0cea3b0b308bf52052e2fa1fc553481aaa2"
+  },
+  "source_and_observation_bytes_unchanged": true,
+  "source_public_url": "https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl",
+  "transport_resumptions": 1,
+  "venv_creations": 0,
+  "wheel_metadata": {
+    "bytes": 37280,
+    "git_blob": "1e86a3a749406949299223544c4f8a03537fa641",
+    "sha256": "a3fd232f82dcc389c6dab2665dfc17649c03ffb72cb641e96a76a0690177b918"
+  },
+  "whole_seconds": 1800,
+  "worker_receipt": {
+    "bytes": 11011,
+    "git_blob": "86708e17381562691558bb296e25c36d2f47ac5e",
+    "sha256": "a2dc20a7ccf350b252ff3684b6f38755aa59dddc992e3949f34004ee7601ebcb"
+  },
+  "worker_source": {
+    "bytes": 14002,
+    "git_blob": "bbd9fb89d10d372849c896f13f84fb7aaab67876",
+    "sha256": "83e376c573c08d19960ce7b6ca761427a61b3e42c797e39bd8c81b3d9345ea90"
+  }
+}

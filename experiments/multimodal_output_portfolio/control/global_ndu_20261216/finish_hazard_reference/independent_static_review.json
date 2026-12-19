@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.finish_policy.independent_static_review.v1",
+  "reviewer": "control_theory",
+  "status": "no_blocking_findings_after_integer_domain_fix",
+  "final_sources": {
+    "finish_budget.py": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356",
+    "finish_hazard.py": "f16ad9020b8febcf22c332ce8489efe265b051cd"
+  },
+  "review_method": {
+    "original_complete_reads": [
+      "9ace844319a541820424cffd7e63d33accddc263",
+      "354259613142249fe2191222e051ba378b99d7e2"
+    ],
+    "final_complete_fetch_and_delta_review": true,
+    "original_sources_imported": false,
+    "final_sources_imported": false,
+    "torch_executed_by_reviewer": false,
+    "numerical_oracle_executed_by_reviewer": false,
+    "scientific_trials_started": 0,
+    "fixture_file_not_independently_executed": true
+  },
+  "checked": [
+    "Canonical integer topology reserves one FINISH field query and terminal output before optional policy/CONTINUE work.",
+    "At prefix k, terminal fields equal k+1 and policy calls equal k+1 for voluntary FINISH or k for a forced terminal; spent and remaining use the actual declared path.",
+    "The last grid segment and insufficient continuation budget force FINISH without an extra policy score or policy fee.",
+    "Survival times FINISH probabilities plus the final forced survival mass telescope to total mass one; no renormalization hides failed normalization.",
+    "Conditional expected utility is a convex combination of all declared terminal utilities for each supplied world.",
+    "Eta is restricted to neutral or 3, center is zero, detached quality is in [0,1], and exact total fees are at most one, giving reward in [-1,1].",
+    "Autograd differentiates the policy action probabilities only; supplied prefix features and terminal qualities are required to be detached.",
+    "The reported scalar is supplied-world root mean utility, not average conditional CE and not an exact world-population expectation.",
+    "Observed feature causality remains a caller contract; terminal target/future quality must not be included in controller inputs."
+  ],
+  "resolved_finding": {
+    "original_counterexample": {
+      "total": "2**53+2",
+      "grid_steps": 1,
+      "init": 0,
+      "policy": 1,
+      "field": 1,
+      "output": 0,
+      "exact_forced_remaining": "2**53+1",
+      "original_F64_conversion": "rounds to 2**53"
+    },
+    "correction": "All admitted Budget integer fields now satisfy value <= 2**53. Canonical terminal spent/remaining are within the admitted total, so this integer-to-F64 conversion defect is excluded.",
+    "final_delta_only": [
+      "MAX_EXACT_COUNT and upper integer-domain validation",
+      "world_expectation_exact renamed world_population_expectation_exact",
+      "actual_model_calls renamed actual_backbone_calls"
+    ],
+    "numerical_formula_or_positive_cohort_changed": false
+  },
+  "necessary_execution_gate": [
+    "Verify the zero-decision empty-operation graph remains connected to supplied theta and gives a zero gradient without unused-input failure.",
+    "Run the declared positive and rejection fixtures against the final frozen sources under the separately approved CPU gate.",
+    "Keep numerical and resource receipts separate from this static review."
+  ],
+  "scope_limits": [
+    "No claim of natural media quality, training progress, heldout improvement, or global optimality.",
+    "Exact conditional action marginalization removes action randomness only; world, prompt, scorer and generalization uncertainty remain.",
+    "F64 expected counters are numerical expectations; the integer-domain fix does not assert globally exact floating-point arithmetic."
+  ]
+}

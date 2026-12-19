@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.tt-actual-native.local-debian13.independent-resource-review.v1",
+  "reviewer": "runtime_compute",
+  "verdict": "PASS_STATIC_WITH_EXECUTION_PREREQUISITES",
+  "blocking_findings": [],
+  "final_sources": {
+    "outer": {
+      "git_blob": "ce705d42200f4f1b687113a39c78a96434d37995",
+      "bytes": 15168,
+      "lines": 295,
+      "sha256": "d5c3f6d4c4780314b03e7c3d5ff709e023b8c7736e85430ddfde39be8ac89352"
+    },
+    "protocol": {
+      "git_blob": "ff8cfd04381923a566a9377ddce69387950df75e",
+      "bytes": 7789,
+      "lines": 74,
+      "sha256": "24ed90d7803e2348160eb97dd8cfa84f77bd5a81d1e7ee4ef63feea961d6cf88"
+    },
+    "run": {
+      "git_blob": "36c7d7110d6e42b8da7c4f683e885aab9d012875",
+      "bytes": 16498,
+      "sha256": "6d2f11e75ea45e392756547a47809f8489de3ec16b5bb01b7a1c36d473aa3439"
+    },
+    "source_static_check": {
+      "git_blob": "8e264310bcb15496e5413fcc3513625372d3041e",
+      "bytes": 1322,
+      "sha256": "ca2d5a25ea7786e5ee587b7c129a9e8c5dda8c928de3401af9a2dbe0a0142d4f"
+    }
+  },
+  "unchanged_dependencies": {
+    "original_closure": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e",
+    "original_inner_runner": "bf0d3e65af6165bbc601f2949866a02073b76517",
+    "original_phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+    "original_CI_reference": "fc588f4f40ec532e27d57aa2ed796dd2ecc2bdda",
+    "platform_assessment": "6d3f232e2fe46c3d5932f80af77d2284e8d84a58",
+    "performance_assessment": "397d9900a24492699bb6651c78a7691eebd415ec"
+  },
+  "actual_review_work": [
+    "Read the complete 295-line new outer, complete final protocol, full RUN, complete original 111-line phase and the supplied static-check record.",
+    "Read the original runner configuration, child guardian, parent launch, publication and final deadline/CPU paths. Its numerical validator was not re-executed or independently rederived for this wrapper review.",
+    "Compared the four require/identity/read/save function texts to the original CI reference using exact string comparison; all four matched.",
+    "Compared every one of the 34 RUN input pin triples and all 34 repository paths to the immutable SOURCE_CLOSURE; no differences. The original runner triple also matched; JSON key order is immaterial.",
+    "Read-only local hashing confirmed the outer/protocol/RUN/static-check identities listed above. No candidate Python module was imported or compiled by this reviewer."
+  ],
+  "static_findings": [
+    {
+      "topic": "Honest local execution identity",
+      "finding": "The candidate requires actual Debian13/Linux x86_64, Python3.12.16 isolated nonoptimized no-bytecode operation, LP64 little-endian, and the previously observed exact interpreter and ld SHA256 values. It rejects Hepta helper-selection overrides and nonempty LD loader overrides. It strips GITHUB_* from the child environment and records no CI run identity. It does not claim an Ubuntu/Actions run or invoke formatting."
+    },
+    {
+      "topic": "Closed source admission",
+      "finding": "The original closure Git blob is hard-bound, exactly 34 logical files plus the frozen runner are required, every file is a bounded ordinary single-link file with the expected bytes/SHA256/Git blob, and total inputs plus runner must equal 1811704 bytes. The phase is compiled from the same pinned raw bytes copied into the new output. Inputs, snapshots, outer and closure are rechecked before and after the phase."
+    },
+    {
+      "topic": "Create-only and directory scope",
+      "finding": "Output must be new and canonical with an existing parent; it must be disjoint from the source directory. Initial sources and retained outer files use create-only writes. The final failure-only receipt rewrite affects only the newly owned receipt. The protocol correctly assumes stable exclusively owned parent directories; pathname/lstat checks are not presented as a proof against hostile concurrent directory replacement."
+    },
+    {
+      "topic": "Parent death and process groups",
+      "finding": "One guarded outer child checks its source and original runner identity, checks the expected parent, sets Linux PDEATHSIG to SIGKILL, verifies the parent again and execs the unchanged inner runner in the same PID. The frozen phase creates a new session, reaps via Popen.poll, checks the original process group even after leader exit, and kills residual group members on timeout/overflow/abnormal descendants. The inner runner's separate child guardian and group supervision remain unchanged."
+    },
+    {
+      "topic": "Unknown cleanup is not success",
+      "finding": "Outer group_absent alone is never accepted as proof of the independent inner group. Success requires the original inner receipt, its exact schema, passed=true, one child launch, phase.complete=true and phase.group_absent=true. Missing receipt leaves inner cleanup unknown. Attempted launch and returned PID count are separate; a phase exception is not rewritten as zero actual launches."
+    },
+    {
+      "topic": "Fixed deadlines and cleanup",
+      "finding": "Outer START precedes the substantive imports and all source capture. Before launch, at least 62 seconds remain before START+84. The exact frozen phase uses the original single two-second cleanup deadline without resetting it, marks cleanup overrun/late log hashing as failure, and succeeds only before its phase deadline. The unchanged inner retains whole60, CPU20/21, AS256MiB, affinity1, nice15, CORE0 and aggregate observed CPU<=20. Outer source/inventory/final receipt and final stdout are inside the 90-second success observation. A late post-stdout observation rewrites the owned receipt as failed and exits nonzero."
+    },
+    {
+      "topic": "Full output envelope",
+      "finding": "The inventory covers all files below the new output, including copied inputs, the inner source snapshot, extracted upstream sources, ELF/build artifacts, full verification/request results and logs. Only its own final inventory and outer receipt are excluded from payload summation; each is capped at 256KiB, and 512KiB is reserved before success. Thus a successful observed complete inventory plus the two final writes fits 8MiB. Failed or oversized outputs are preserved and cannot be called a successful complete inventory. This is an observed retained-byte admission, not a hard filesystem quota."
+    },
+    {
+      "topic": "Unchanged request scope",
+      "finding": "The wrapper invokes the frozen runner once and checks 2304 native calls, 2304 VM calls and 1152 states, with old_cohort_replayed=false, Q_recomputed=false and accepted=false. It adds no numerical validator, benchmark, RNG, input generator, compiler shortcut or old830 replay. The original source and result validation remain the inner runner's responsibility."
+    }
+  ],
+  "static_closure_checks": {
+    "original_inputs": 34,
+    "original_input_bytes": 1786337,
+    "original_runner_bytes": 25367,
+    "original_inputs_plus_runner_bytes": 1811704,
+    "all_34_pin_triples_equal": true,
+    "all_34_repository_paths_equal": true,
+    "original_runner_pin_equal": true,
+    "reused_functions_text_equal": {
+      "require": true,
+      "identity": true,
+      "read": true,
+      "save": true
+    }
+  },
+  "execution_prerequisites_and_limits": [
+    "This review does not attest that all 34 local inputs have been materialized. The earlier local assessment found eight absent; root must obtain every exact original object and satisfy the create-only namespace admission before any execution.",
+    "The source platform checks do not prove prctl, affinity, resource setting, linking, VM or native execution will succeed under the current kernel/seccomp policy. No such probe was run here.",
+    "Outer90 is a success observation including publication, not a new hard AS/CPU or disk quota. Outer-only CPU/RSS are reported separately and are not incorrectly charged to the unchanged inner aggregate CPU statistic.",
+    "The original per-process hard limits and aggregate observed CPU gate must not be enlarged. The known 2304-case CPU20 risk remains; a proportional old830 timing is not a bound or proof of likely success.",
+    "The new Debian ld identity may produce different ELF bytes from the previous Ubuntu linker. The unchanged worker records the actual implementation/linker/ELF identities; this review does not claim previous ELF byte identity.",
+    "Actual terminal exit, original receipt and retained artifacts must all be read after the single root-authorized execution. The queued Actions attempt and any local attempt require root's explicit global coordination; this source neither cancels nor retriggers CI.",
+    "No actual just fmt was performed or attributed to this adapter."
+  ],
+  "reviewer_activity": {
+    "AST_parse": false,
+    "candidate_import": false,
+    "prctl_or_resource_probe": false,
+    "compiler_or_linker_execution": false,
+    "consumer_execution": false,
+    "VM_calls": 0,
+    "native_calls": 0,
+    "scientific_forward": false,
+    "RNG_calls": 0,
+    "H_calls": 0,
+    "ref_updates": 0
+  }
+}

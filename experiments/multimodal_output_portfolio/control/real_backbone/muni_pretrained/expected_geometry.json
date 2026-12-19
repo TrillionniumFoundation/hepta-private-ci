@@ -1,0 +1,920 @@
+{
+  "schema": "muni-source-meta-geometry-v1",
+  "checkpoint_loaded": false,
+  "neural_forward_calls": 0,
+  "definitions": {
+    "timm_helpers.py": "609c2a86ed9c7a94877631f10be537c7eed3af164e64a5842d90da152cba3744",
+    "timm_mlp.py": "3d7beb870a389639628b9cc8b414b3e27d7b751116a5f05c37890d807f3b408f",
+    "transformer.py": "c12aaf9358065badd052f3c9a599cebabb77967fd0f244512edeacf129984fb3",
+    "mlp.py": "ebeabfca70bdbe415ac343f6a63c4d49201614b25336b7de767da90d0667d8fd",
+    "encoder.py": "5133a4770618e313bbb13c9be7fa429f2b04f567a319ad95e061324e5096f214",
+    "decoder.py": "3f8232a7b68dcebcf387268b8ad2d6b01c496a60134e32c903216f90c885bd9d"
+  },
+  "models": {
+    "text_encoder_net": {
+      "parameters": 29924864,
+      "tensors": 28,
+      "meta_only": true,
+      "state": {
+        "input_proj.weight": [
+          2048,
+          768
+        ],
+        "input_proj.bias": [
+          2048
+        ],
+        "blocks.0.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.0.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.0.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.0.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.0.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.0.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.0.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.0.out_layers.3.bias": [
+          2048
+        ],
+        "blocks.1.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.1.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.1.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.1.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.1.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.1.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.1.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.1.out_layers.3.bias": [
+          2048
+        ],
+        "blocks.2.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.2.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.2.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.2.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.2.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.2.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.2.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.2.out_layers.3.bias": [
+          2048
+        ],
+        "out_proj.weight": [
+          1536,
+          2048
+        ],
+        "out_proj.bias": [
+          1536
+        ]
+      }
+    },
+    "image_encoder_net": {
+      "parameters": 29924864,
+      "tensors": 28,
+      "meta_only": true,
+      "state": {
+        "input_proj.weight": [
+          2048,
+          768
+        ],
+        "input_proj.bias": [
+          2048
+        ],
+        "blocks.0.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.0.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.0.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.0.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.0.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.0.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.0.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.0.out_layers.3.bias": [
+          2048
+        ],
+        "blocks.1.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.1.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.1.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.1.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.1.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.1.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.1.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.1.out_layers.3.bias": [
+          2048
+        ],
+        "blocks.2.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.2.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.2.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.2.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.2.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.2.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.2.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.2.out_layers.3.bias": [
+          2048
+        ],
+        "out_proj.weight": [
+          1536,
+          2048
+        ],
+        "out_proj.bias": [
+          1536
+        ]
+      }
+    },
+    "audio_encoder_net": {
+      "parameters": 29924864,
+      "tensors": 28,
+      "meta_only": true,
+      "state": {
+        "input_proj.weight": [
+          2048,
+          768
+        ],
+        "input_proj.bias": [
+          2048
+        ],
+        "blocks.0.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.0.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.0.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.0.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.0.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.0.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.0.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.0.out_layers.3.bias": [
+          2048
+        ],
+        "blocks.1.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.1.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.1.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.1.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.1.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.1.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.1.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.1.out_layers.3.bias": [
+          2048
+        ],
+        "blocks.2.in_layers.0.weight": [
+          2048
+        ],
+        "blocks.2.in_layers.0.bias": [
+          2048
+        ],
+        "blocks.2.in_layers.2.weight": [
+          2048,
+          2048
+        ],
+        "blocks.2.in_layers.2.bias": [
+          2048
+        ],
+        "blocks.2.out_layers.0.weight": [
+          2048
+        ],
+        "blocks.2.out_layers.0.bias": [
+          2048
+        ],
+        "blocks.2.out_layers.3.weight": [
+          2048,
+          2048
+        ],
+        "blocks.2.out_layers.3.bias": [
+          2048
+        ],
+        "out_proj.weight": [
+          1536,
+          2048
+        ],
+        "out_proj.bias": [
+          1536
+        ]
+      }
+    },
+    "prior_net": {
+      "parameters": 42117120,
+      "tensors": 47,
+      "meta_only": true,
+      "state": {
+        "input_proj.weight": [
+          768,
+          768
+        ],
+        "input_proj.bias": [
+          768
+        ],
+        "final_layer.linear.weight": [
+          768,
+          768
+        ],
+        "final_layer.linear.bias": [
+          768
+        ],
+        "final_layer.adaLN_modulation.1.weight": [
+          1536,
+          768
+        ],
+        "final_layer.adaLN_modulation.1.bias": [
+          1536
+        ],
+        "t_embedder.mlp.0.weight": [
+          768,
+          256
+        ],
+        "t_embedder.mlp.0.bias": [
+          768
+        ],
+        "t_embedder.mlp.2.weight": [
+          768,
+          768
+        ],
+        "t_embedder.mlp.2.bias": [
+          768
+        ],
+        "y_embedder.embedding_table.weight": [
+          2,
+          768
+        ],
+        "blocks.0.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.0.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.0.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.0.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.0.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.0.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.1.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.1.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.1.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.1.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.1.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.1.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.2.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.2.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.2.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.2.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.2.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.2.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.3.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.3.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.3.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.3.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.3.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.3.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.4.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.4.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.4.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.4.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.4.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.4.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.5.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.5.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.5.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.5.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.5.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.5.adaLN_modulation.1.bias": [
+          2304
+        ]
+      }
+    },
+    "image_decoder_net": {
+      "parameters": 69275136,
+      "tensors": 75,
+      "meta_only": true,
+      "state": {
+        "input_proj.weight": [
+          768,
+          768
+        ],
+        "input_proj.bias": [
+          768
+        ],
+        "final_layer.linear.weight": [
+          768,
+          768
+        ],
+        "final_layer.linear.bias": [
+          768
+        ],
+        "final_layer.adaLN_modulation.1.weight": [
+          1536,
+          768
+        ],
+        "final_layer.adaLN_modulation.1.bias": [
+          1536
+        ],
+        "t_embedder.mlp.0.weight": [
+          768,
+          256
+        ],
+        "t_embedder.mlp.0.bias": [
+          768
+        ],
+        "t_embedder.mlp.2.weight": [
+          768,
+          768
+        ],
+        "t_embedder.mlp.2.bias": [
+          768
+        ],
+        "y_embedder.embedding_table.weight": [
+          2,
+          768
+        ],
+        "context_proj.0.weight": [
+          768,
+          768
+        ],
+        "context_proj.0.bias": [
+          768
+        ],
+        "context_proj.2.weight": [
+          768,
+          768
+        ],
+        "context_proj.2.bias": [
+          768
+        ],
+        "blocks.0.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.0.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.0.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.0.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.0.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.0.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.1.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.1.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.1.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.1.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.1.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.1.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.2.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.2.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.2.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.2.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.2.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.2.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.3.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.3.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.3.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.3.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.3.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.3.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.4.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.4.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.4.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.4.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.4.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.4.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.5.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.5.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.5.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.5.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.5.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.5.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.6.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.6.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.6.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.6.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.6.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.6.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.7.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.7.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.7.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.7.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.7.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.7.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.8.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.8.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.8.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.8.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.8.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.8.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.9.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.9.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.9.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.9.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.9.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.9.adaLN_modulation.1.bias": [
+          2304
+        ]
+      }
+    },
+    "audio_decoder_net": {
+      "parameters": 41918976,
+      "tensors": 45,
+      "meta_only": true,
+      "state": {
+        "query_token": [
+          1,
+          1,
+          768
+        ],
+        "context_proj.0.weight": [
+          768,
+          768
+        ],
+        "context_proj.0.bias": [
+          768
+        ],
+        "context_proj.2.weight": [
+          768,
+          768
+        ],
+        "context_proj.2.bias": [
+          768
+        ],
+        "blocks.0.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.0.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.0.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.0.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.0.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.0.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.1.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.1.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.1.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.1.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.1.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.1.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.2.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.2.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.2.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.2.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.2.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.2.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.3.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.3.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.3.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.3.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.3.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.3.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.4.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.4.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.4.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.4.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.4.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.4.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "blocks.5.mlp.fc1.weight": [
+          3072,
+          768
+        ],
+        "blocks.5.mlp.fc1.bias": [
+          3072
+        ],
+        "blocks.5.mlp.fc2.weight": [
+          768,
+          3072
+        ],
+        "blocks.5.mlp.fc2.bias": [
+          768
+        ],
+        "blocks.5.adaLN_modulation.1.weight": [
+          2304,
+          768
+        ],
+        "blocks.5.adaLN_modulation.1.bias": [
+          2304
+        ],
+        "final_layer.linear.weight": [
+          768,
+          768
+        ],
+        "final_layer.linear.bias": [
+          768
+        ],
+        "final_layer.adaLN_modulation.1.weight": [
+          1536,
+          768
+        ],
+        "final_layer.adaLN_modulation.1.bias": [
+          1536
+        ]
+      }
+    }
+  }
+}

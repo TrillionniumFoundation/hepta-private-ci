@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.finish-hazard.verifier-static-review.v1",
+  "reviewer": "control_theory",
+  "review_kind": "independent full source inspection; final metadata-only delta checked",
+  "reviewed_repository": "TrillionniumFoundation/hepta-private-ci",
+  "reviewed_sources": {
+    "finish_budget": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356",
+    "finish_hazard": "f16ad9020b8febcf22c332ce8489efe265b051cd",
+    "fixtures": "54b1aecc8d094ee930c3ab6cdaf4a8bf3c4f51ec",
+    "verifier_initial": "00633988e86532db8b0179f92d58993efd79fba6",
+    "verifier_final": "0949bb4ca4289f819e30b5fa089ac16b0606618c",
+    "verifier_before_optimization_guard": "b4f95e4fa1d02d1de6b111eb8412d5fa2231efb2"
+  },
+  "inspected_checks": [
+    "Independent integer decisions min(S-1,floor((B-init-field-output)/(policy+field))) and each terminal ledger agree with the stated topology.",
+    "The Fraction fee comparisons independently establish terminal fee/count identities before the scalar utility reference reuses fee_vector.",
+    "Backward conditional values give s_k*h_k*(1-h_k)*(u_k-V_(k+1)); the two-logit tanh/feature/bias chain reaches all eight coordinates.",
+    "Complete terminal likelihood-ratio sums include each prior CONTINUE and voluntary FINISH once, and omit any invented forced FINISH probability.",
+    "The weighted complete path score has mean zero; equality with the path enumeration is tested separately from autograd.",
+    "Zero-decision profiles call torch.autograd.grad without allow_unused and require the actual zero-gradient graph to succeed.",
+    "Twelve profile/risk VJP cohorts and 240 frozen central-difference pairs are counted; fixed directions and step sizes are not selected from results.",
+    "Future-quality changes leave masses unchanged; noncontiguous tensor checks remain value checks, not a semantic proof that a natural feature bank is causal.",
+    "All 27 declared domain cases are matched by exact set equality and must reject; source identities and RNG state are checked before reporting success.",
+    "The final optimization guard raises RuntimeError when sys.flags.optimize != 0 before importing Torch or running assertions."
+  ],
+  "final_delta": {
+    "exact_text_check": true,
+    "changes": [
+      "import importlib.metadata",
+      "Record installed NumPy version beside Python/Torch versions",
+      "Record sys.flags.optimize and fail before Torch import if nonzero, so Python optimization cannot remove assert checks."
+    ],
+    "unchanged": [
+      "mathematical formulas",
+      "positive cases",
+      "negative cases",
+      "tolerances",
+      "resource-free fixtures",
+      "All mathematical assertions remain active only under the explicitly required optimization level zero."
+    ],
+    "method": "Initial-to-b4f: remove exactly added importlib.metadata import and NumPy metadata field and recover the fully read initial verifier. b4f-to-0949: remove exactly sys.flags.optimize metadata and the pre-import RuntimeError guard and recover b4f byte-for-byte. Both text checks succeeded.",
+    "prior_metadata_only_check_preserved": true
+  },
+  "findings": [],
+  "disposition": "No blocking mathematical or fixture-design issue identified.",
+  "limits": {
+    "imported_or_executed_torch": false,
+    "ran_verifier": false,
+    "scientific_trials": 0,
+    "natural_backbone_or_data_examined_by_this_gate": false,
+    "actual_gate_pass_claimed": false,
+    "guarantee": "The pending actual bounded engineering gate remains required. This review does not establish natural quality, unbiased finite-world CE gradients, or general recursive NDU coverage."
+  }
+}

@@ -1,0 +1,93 @@
+{
+  "schema": "hepta-priority-interface-actions-independent-static-review-v1",
+  "reviewer": "runtime_compute",
+  "status": "NO_STATIC_BLOCKER_IN_REVIEWED_SCOPE",
+  "subjects": {
+    "RUN": "83012e9931be1957551425aa2f5e04e299a115ad",
+    "helper": "871800b9d05ccd4e28269892aaf248a06370d091",
+    "workflow": "6799ada1f4ba6682faea24112ea29d2f95a473c9",
+    "phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+    "integration_runner": "492c7ec0bd0cd9aa399ee9c264c8aa47b7b52951",
+    "scope_runner": "0ab2855213bb6aab69ac68291968d9773a071420"
+  },
+  "method": {
+    "helper_and_workflow_full_text_read": true,
+    "RUN_full_structured_read": true,
+    "phase_full_text_and_final_deadline_read": true,
+    "old_gates_reexecuted": false,
+    "old_gate_math_review_repeated": false,
+    "pin_crosscheck": "JS text extraction of fixed PINS sections, compared against the actual final RUN fields. Not Python AST or execution."
+  },
+  "closure": {
+    "declared_sources": 36,
+    "actual_unique_paths": 36,
+    "declared_and_summed_bytes": 459887,
+    "scope_runner_all_17_input_Git_pins_match_RUN": true,
+    "integration_all_6_input_bytes_SHA_pins_match_RUN": true,
+    "helper_workflow_phase_and_original_lock_Git_pins_match": true,
+    "per_file_limit_bytes": 262144,
+    "total_limit_bytes": 2097152,
+    "all_declared_inputs_fit_caps": true,
+    "format_base": "dd7bd13a68f8ad74f08c7cf4afdcd752c699f35d",
+    "source_code_commit_is_explicit_baseline_not_new_source_presence": true
+  },
+  "installation": {
+    "CPU_only": true,
+    "CPython": "3.12.16",
+    "NumPy": "2.4.6",
+    "original_lock": "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock",
+    "original_lock_blob": "289f1d16a94510d97255b08926dca12d01303c1f",
+    "selected_requirement_exactly_one_numpy_line": true,
+    "require_hashes_no_deps_no_cache_and_retries_zero": true,
+    "wall_seconds_all_install_commands_and_final_receipt": 240,
+    "Torch_installed_by_profile": false,
+    "imported_scope_NumPy_version_verified_from_actual_gate_receipt": true,
+    "old_local_NumPy_2_3_5_not_relabelled": true
+  },
+  "execution": {
+    "only_trigger_exact_new_RUN_push": true,
+    "no_schedule_or_dispatch": true,
+    "attempt_1_guard": true,
+    "exact_actions_SHA_pinned": true,
+    "source_and_snapshot_before_after_checks": true,
+    "actual_just_fmt_and_git_diff_required": true,
+    "optimization_rejected_and_isolated_python_required": true,
+    "seven_thread_environment_variables_one": true,
+    "integration_original_wall_10_and_scope_original_wall_15_unchanged": true,
+    "outer_30_seconds_is_not_original_gate_extension": true,
+    "independent_second_gate_after_first_failure_if_preflights_pass": true,
+    "phase_checks_group_even_after_leader_exit": true,
+    "phase_shared_cleanup_2_seconds_not_reset": true,
+    "final_phase_hash_and_first_receipt_time_checked": true,
+    "no_provider_or_model_or_old_T1_T8_invocation_in_new_workflow": true
+  },
+  "artifacts": {
+    "always_inventory_and_upload": true,
+    "include_hidden_files_true": true,
+    "all_36_source_files_and_hidden_workflow_required_on_runner": true,
+    "original_receipts_and_logs_remain_unmodified": true,
+    "all_available_partial_and_success_files_retained": true,
+    "artifact_payload_envelope_bytes": 33554432,
+    "inventory_reserve_bytes": 2097152,
+    "envelope_is_not_filesystem_quota": true,
+    "actual_uploaded_ZIP_independent_validation_still_required": true
+  },
+  "limitations": [
+    "No Python AST, YAML parser, imports, installation, child process, H, provider or numerical gate was executed by this review.",
+    "Runtime-dependent package import, deadlines, disk availability, format ancestry checkout and actual output remain unobserved until the unique authorized run.",
+    "The outer launcher owns its own process group. An interrupted outer launcher must not be treated as proof of every separately owned inner child's completion; retain and inspect original inner evidence.",
+    "Source archive success means complete on the runner, not a downloaded ZIP already authenticated. A failed checkout/setup may prevent complete local artifacts, as the manifest states.",
+    "36 declared pin records were cross-checked structurally against the frozen runners and metadata; this review does not independently rehash all 36 source byte bodies or replay prior mathematics."
+  ],
+  "static_blockers": [],
+  "observations": {
+    "python_AST_or_YAML_parse": false,
+    "imports": 0,
+    "installations": 0,
+    "child_executions": 0,
+    "H_calls": 0,
+    "science_runs": 0,
+    "CI_triggers": 0,
+    "refs_changed": 0
+  }
+}

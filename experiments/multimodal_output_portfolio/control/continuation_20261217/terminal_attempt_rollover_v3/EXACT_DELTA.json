@@ -1,0 +1,207 @@
+{
+  "schema": "hepta.terminal-attempt-rollover.v3.exact-text-delta",
+  "base": "3c00c8d63d0bfe1f110ba32570d3d20d2eac9628",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+      "before_blob": "fa334c581f6eee31029730431c3f8779beaa225b",
+      "after_blob": "ad753c1dcc4d6a61132198758b0e0b98eb1091f2",
+      "replacements": [
+        {
+          "before": "pub use store::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1};",
+          "after": "pub use store::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalAttemptCheckpointV3, TerminalAttemptHistoryV3};\n#[path = \"shared_terminal_attempt_management.rs\"]\nmod management;"
+        },
+        {
+          "before": "active: Option<String>, legacy_active: bool }",
+          "after": "active: Option<String>, legacy_active: bool, management_active: bool }"
+        },
+        {
+          "before": "mode)?, active: None, legacy_active: false,",
+          "after": "mode)?, active: None, legacy_active: false, management_active: false,"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "before_blob": "8c1093de17d5250b44a506263ad37daf548d21a8",
+      "after_blob": "2fbdf81926300544a43a45ba792185b197863c8d",
+      "replacements": [
+        {
+          "before": "TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2};",
+          "after": "TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2, TerminalAttemptCheckpointV3, TerminalAttemptHistoryV3};"
+        },
+        {
+          "before": "            let result = self.settle_terminal_result_v1(result);",
+          "after": "            let result = self.finish_terminal_management_v3(result);\n            let result = self.settle_terminal_result_v1(result);"
+        },
+        {
+          "before": "            Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,",
+          "after": "            Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,\n            Request::ReadTerminalAttemptStoreV3 => self.read_terminal_attempt_store_v3()?,\n            Request::ResumeTerminalAttemptsV3 { expected } => self.manage_terminal_attempt_v3(&expected, false)?,\n            Request::RollTerminalAttemptSegmentV3 { expected } => self.manage_terminal_attempt_v3(&expected, true)?,"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "before_blob": "de0e769bd23663930b5dabdeca680498230a99d4",
+      "after_blob": "1d7ac6787022f18534da64b8158cc821d5752bbd",
+      "replacements": [
+        {
+          "before": "    ReadTerminalAttemptV1 { attempt_id: StableId },",
+          "after": "    ReadTerminalAttemptV1 { attempt_id: StableId },\n    ReadTerminalAttemptStoreV3,\n    ResumeTerminalAttemptsV3 { expected: Box<super::TerminalAttemptCheckpointV3> },\n    RollTerminalAttemptSegmentV3 { expected: Box<super::TerminalAttemptCheckpointV3> },"
+        },
+        {
+          "before": "    TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),",
+          "after": "    TerminalAttemptReadbackV1(Box<super::TerminalAttemptReadbackV1>),\n    TerminalAttemptHistoryV3(Box<super::TerminalAttemptHistoryV3>),"
+        },
+        {
+          "before": "    #[error(\"terminal model cache is full; drop unused handles before loading\")]",
+          "after": "    #[error(\"admission changed; only historical attempt-store facts remain\")]\n    TerminalAttemptHistoryAdmissionChangedV3(Box<super::TerminalAttemptHistoryV3>),\n    #[error(\"terminal attempt management failed; retained facts: {original}\")]\n    TerminalAttemptManagementV3 { original: Box<SharedTerminalRuntimeErrorV1>, history: Box<super::TerminalAttemptHistoryV3> },\n    #[error(\"terminal model cache is full; drop unused handles before loading\")]"
+        },
+        {
+          "before": "            Self::TerminalAttemptUnexpectedV1(original)\n",
+          "after": "            Self::TerminalAttemptManagementV3 { original, .. }\n            | Self::TerminalAttemptUnexpectedV1(original)\n"
+        },
+        {
+          "before": "            | Self::TerminalAttemptReadbackAdmissionChangedV1(_)\n",
+          "after": "            | Self::TerminalAttemptReadbackAdmissionChangedV1(_)\n            | Self::TerminalAttemptHistoryAdmissionChangedV3(_)\n"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "before_blob": "6a2e9d8c9afe6b49b981512e58fa827858342229",
+      "after_blob": "a878ea1ee2276e2ff63a69414e1c9a54325c9ae8",
+      "replacements": [
+        {
+          "before": "            Reply::TerminalAttemptReadbackV1(receipt) => {",
+          "after": "            Reply::TerminalAttemptHistoryV3(history) => {\n                return Error::TerminalAttemptHistoryAdmissionChangedV3(history);\n            }\n            Reply::TerminalAttemptReadbackV1(receipt) => {"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "before_blob": "dbad1f98b54efdd9eaf5537665c4b78b83cc07d1",
+      "after_blob": "9161c698166c3ed3cea1ba30df2b2fbd03b5fb20",
+      "replacements": [
+        {
+          "before": "if fresh { TerminalAttemptOpenV1::CreateEmptyV2 } else { TerminalAttemptOpenV1::RecoverReadOnly },",
+          "after": "if fresh { TerminalAttemptOpenV1::CreateEmptyV3 } else { TerminalAttemptOpenV1::RecoverVersionedV3 },"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "before_blob": "38da466e8a21160b5b97b46433a6c100b1b98207",
+      "after_blob": "935384a659dca170473e4760295af0697b9637a0",
+      "replacements": [
+        {
+          "before": "pub use shared_terminal_runtime::TerminalAttemptOpenV1;",
+          "after": "pub use shared_terminal_runtime::TerminalAttemptCheckpointV3;\npub use shared_terminal_runtime::TerminalAttemptHistoryV3;\npub use shared_terminal_runtime::TerminalAttemptOpenV1;"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "before_blob": "4daae3ff2ce286a6d050d6d450d2583c05423944",
+      "after_blob": "de74ee9f0a138a6ece3e5c96e67d59b3df4dd0ca",
+      "replacements": [
+        {
+          "before": "#[path = \"shared_terminal_legacy_attempt_tests.rs\"]\nmod legacy_guards;",
+          "after": "#[path = \"shared_terminal_legacy_attempt_tests.rs\"]\nmod legacy_guards;\n#[cfg(unix)]\n#[path = \"shared_terminal_attempt_rollover_native_tests.rs\"]\nmod rollover;"
+        },
+        {
+          "before": "async fn native_chain(settle: bool, automatic: bool) {",
+          "after": "#[cfg(unix)]\n#[tokio::test]\nasync fn native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results() {\n    native_chain_mode(true,true,true).await;\n}\nasync fn native_chain(settle: bool, automatic: bool) {\n    native_chain_mode(settle,automatic,false).await;\n}\nasync fn native_chain_mode(settle: bool, automatic: bool, rollover_enabled: bool) {\n    #[cfg(not(unix))]\n    let _ = rollover_enabled;"
+        },
+        {
+          "before": "        let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;\n        fixture.cancellation.cancel();",
+          "after": "        let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;\n        #[cfg(unix)]\n        let boundary = if rollover_enabled {\n            Some(rollover::exercise(&fixture,source.policy_id(),&dataset,&profile,&bindings).await)\n        } else { None };\n        fixture.cancellation.cancel();"
+        },
+        {
+          "before": "        settlement::recover_after_owner_stops(&fixture, &profile, &dataset, source.policy_id(), records, automatic).await;\n        return;",
+          "after": "        settlement::recover_after_owner_stops(&fixture, &profile, &dataset, source.policy_id(), records, automatic).await;\n        #[cfg(unix)]\n        if let Some(boundary) = boundary {\n            rollover::recover_and_continue(&fixture,source.policy_id(),&dataset,&profile,&bindings,boundary).await;\n        }\n        return;"
+        }
+      ]
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_store.rs",
+      "before_blob": "7c76555312dbb385faa2c30f741b1be30088b5ed",
+      "after_blob": "aa57e98187d1f61d476cb30c44f69bd1a422657d",
+      "replacements": [
+        {
+          "before": "const FILE_CAP: u64 = 16_777_216;\n",
+          "after": "const FILE_CAP: u64 = 16_777_216;\n#[path = \"shared_terminal_attempt_lifecycle.rs\"]\nmod lifecycle;\nuse lifecycle::{CursorV3, MAGIC_V3, RECORD_CAP_V3};\npub use lifecycle::{TerminalAttemptCheckpointV3, TerminalAttemptHistoryV3};\n"
+        },
+        {
+          "before": "pub enum TerminalAttemptOpenV1 { CreateEmpty, CreateEmptyV2, RecoverReadOnly }",
+          "after": "pub enum TerminalAttemptOpenV1 { CreateEmpty, CreateEmptyV2, RecoverReadOnly, CreateEmptyV3, RecoverVersionedV3 }"
+        },
+        {
+          "before": "    complete: bool, writable: bool, length: u64, max_attempts: usize,\n",
+          "after": "    complete: bool, writable: bool, length: u64, max_attempts: usize,\n    version: u8, record_cap: usize, cursor: CursorV3, resume_eligible: bool,\n"
+        },
+        {
+          "before": "        let fresh = !matches!(mode, TerminalAttemptOpenV1::RecoverReadOnly);",
+          "after": "        let fresh = matches!(mode, TerminalAttemptOpenV1::CreateEmpty | TerminalAttemptOpenV1::CreateEmptyV2 | TerminalAttemptOpenV1::CreateEmptyV3);"
+        },
+        {
+          "before": "            TerminalAttemptOpenV1::CreateEmptyV2 => 2,\n            TerminalAttemptOpenV1::RecoverReadOnly => {",
+          "after": "            TerminalAttemptOpenV1::CreateEmptyV2 => 2,\n            TerminalAttemptOpenV1::CreateEmptyV3 => 3,\n            TerminalAttemptOpenV1::RecoverReadOnly | TerminalAttemptOpenV1::RecoverVersionedV3 => {"
+        },
+        {
+          "before": "                else if &prefix[..8] == MAGIC_V2 { 2 }\n",
+          "after": "                else if &prefix[..8] == MAGIC_V2 { 2 }\n                else if &prefix[..8] == MAGIC_V3 { 3 }\n"
+        },
+        {
+          "before": "        } else {\n            (MAGIC_V2, MAX_ATTEMPTS_V2, b\"hepta.terminal-attempt-facts.v2\")\n        };",
+          "after": "        } else if version == 2 {\n            (MAGIC_V2, MAX_ATTEMPTS_V2, b\"hepta.terminal-attempt-facts.v2\")\n        } else { (MAGIC_V3, MAX_ATTEMPTS_V2, b\"hepta.terminal-attempt-facts.v3\") };\n        let record_cap = if version == 3 { RECORD_CAP_V3 } else { max_attempts * 2 };\n        let resume_eligible = version == 3 && !matches!(mode, TerminalAttemptOpenV1::RecoverReadOnly);"
+        },
+        {
+          "before": "        }, Generation::new(1).map_err(|_| Error::Invalid(\"store epoch\"))?, max_attempts * 2)?;",
+          "after": "        }, Generation::new(1).map_err(|_| Error::Invalid(\"store epoch\"))?, record_cap)?;"
+        },
+        {
+          "before": "        let mut seen = Vec::new();\n        let mut pending: Option<String> = None;",
+          "after": "        let mut cursor = CursorV3::default();"
+        },
+        {
+          "before": "            require(records.len() < max_attempts * 2, \"record cap\")?;",
+          "after": "            require(records.len() < record_cap, \"record cap\")?;"
+        },
+        {
+          "before": "            require(!record.attempt.is_empty() && record.attempt.len() <= 256, \"attempt ID\")?;\n            match record.kind.as_str() {\n                \"start\" => {\n                    require(pending.is_none() && !seen.contains(&record.attempt), \"unique serial start\")?;\n                    seen.push(record.attempt.clone()); pending = Some(record.attempt.clone());\n                }\n                \"final\" => {\n                    require(pending.as_ref() == Some(&record.attempt), \"matching final\")?;\n                    pending = None;\n                }\n                _ => return Err(Error::Invalid(\"record kind\")),\n            }",
+          "after": "            cursor = cursor.next(&record, records.last().map(|(_, a)| *a), version, max_attempts)?;"
+        },
+        {
+          "before": "            writable: fresh, length, max_attempts })",
+          "after": "            writable: fresh, length, max_attempts, version, record_cap, cursor, resume_eligible })"
+        },
+        {
+          "before": "        require(self.records.len().is_multiple_of(2) && self.records.len() + 2 <= self.max_attempts * 2, \"pending attempt or final reservation\")?;",
+          "after": "        require(self.cursor.pending.is_none() && (self.cursor.completed as usize) < self.max_attempts\n            && self.records.len() + 2 <= self.record_cap, \"pending attempt or final reservation\")?;"
+        },
+        {
+          "before": "        require(raw.len() <= FRAME_CAP && self.records.len() < self.max_attempts * 2, \"record bound\")?;",
+          "after": "        require(raw.len() <= FRAME_CAP && self.records.len() < self.record_cap\n            && self.length + raw.len() as u64 + 36 <= FILE_CAP, \"record bound\")?;"
+        },
+        {
+          "before": "        let previous = self.records.last().map(|(_, a)| *a);\n        let anchor = Self::anchor(&self.header, previous, &raw);",
+          "after": "        let previous = self.records.last().map(|(_, a)| *a);\n        let next = self.cursor.next(&record, previous, self.version, self.max_attempts)?;\n        let anchor = Self::anchor(&self.header, previous, &raw);"
+        },
+        {
+          "before": "        self.records.push((record, anchor));\n        self.complete = true;",
+          "after": "        self.records.push((record, anchor));\n        self.cursor = next;\n        self.complete = true;"
+        },
+        {
+          "before": "    fn anchor(header: &[u8], previous: Option<JournalAnchor>, raw: &[u8]) -> JournalAnchor {",
+          "after": "    pub(super) fn history_v3(&self) -> TerminalAttemptHistoryV3 { self.lifecycle_history_v3() }\n    pub(super) fn hold_v3(&mut self) { self.lifecycle_hold_v3(); }\n    pub(super) fn resume_v3(&mut self, expected: &TerminalAttemptCheckpointV3) -> Result<TerminalAttemptHistoryV3, Error> {\n        self.lifecycle_resume_v3(expected)\n    }\n    pub(super) fn roll_v3(&mut self, expected: &TerminalAttemptCheckpointV3) -> Result<TerminalAttemptHistoryV3, Error> {\n        self.lifecycle_roll_v3(expected)\n    }\n    fn anchor(header: &[u8], previous: Option<JournalAnchor>, raw: &[u8]) -> JournalAnchor {"
+        },
+        {
+          "before": "#[cfg(test)]\n#[path = \"shared_terminal_attempt_store_tests.rs\"]\nmod tests;\n",
+          "after": "#[cfg(test)]\n#[path = \"shared_terminal_attempt_store_tests.rs\"]\nmod tests;\n\n#[cfg(all(test, unix))]\n#[path = \"shared_terminal_attempt_lifecycle_tests.rs\"]\nmod lifecycle_tests;\n"
+        }
+      ]
+    }
+  ],
+  "forward_and_reverse_equal": true
+}

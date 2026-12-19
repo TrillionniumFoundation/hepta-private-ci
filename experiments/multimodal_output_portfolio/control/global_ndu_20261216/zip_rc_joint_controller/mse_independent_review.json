@@ -1,0 +1,26 @@
+{
+  "schema": "hepta-static-mathematical-review-v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "objects": {
+    "MSE_appendix": "a083a66e34c9375cc47c3c6790b9c290d0f4c2cd",
+    "conditional_label_appendix": "2acde8db3e22230a690fef3901972040fdc6eb9f"
+  },
+  "scope": "Complete static reading of both repository notes (184 and 108 lines). No data, label replication, head training, Monte Carlo, calibration or oracle was executed.",
+  "findings": [
+    "The selector's pointwise excess conditional partition is bounded by 2*sqrt(sum_i error_i^2)+epsilon; positive known cost weights give the stated t=0,1,2 Cauchy-Schwarz families and log1p CE regret conversion.",
+    "For a frozen O-measurable predictor, mask and weights, the summed squared-label loss equals summed predictor error plus conditional label variance in expectation. This requires no independence between candidates within a pool.",
+    "The bounded complete-pool Hoeffding ranges, same-sample union coverage, numeric-error terms and cost-moment bounds are consistent. The revised TV-shift clause correctly adjusts all sampled factors used in D_t, not only prediction loss.",
+    "For conditionally IID label vectors at exactly the same O, the ordered distinct-index cross product is unbiased for pure squared conditional prediction error. The sample-variance identity and identical frozen-label head gradient are correct.",
+    "The cross statistic can be negative; its range [-Mmax*Delta^2/4, Mmax*Delta^2] and weighted 5/4 range width are valid. Clamping only the final confidence upper does not mislabel the raw statistic as nonnegative or preserve unbiasedness after raw clipping.",
+    "The independent/shared/antithetic label example gives 1/64, 5/64 and -3/64 as stated. Shared latent dependence must be retained unless the conditional replica contract is actually met.",
+    "The notes correctly count independent complete outer pools, require fresh/frozen head evaluation or joint coverage for selection, preserve target sampling and average-conditional-CE versus joint-root distinctions, and do not make independent target replicas available by assertion."
+  ],
+  "qualifications": [
+    "The probability statements require positive sample counts, failure probabilities in (0,1), and joint alpha allocation for every selected route, cost moment, solver estimate and any estimated shift bound.",
+    "The positive finite partition lower bound and cost/error moment assumptions must hold for the deployment law used in the regret claim.",
+    "An engineering implementation must retain the stated e_num envelope; these real-arithmetic derivations neither provide that envelope nor establish a natural model quality improvement."
+  ],
+  "disposition": "no_mathematical_blocker_found_under_stated_conditions",
+  "new_execution_count": 0
+}

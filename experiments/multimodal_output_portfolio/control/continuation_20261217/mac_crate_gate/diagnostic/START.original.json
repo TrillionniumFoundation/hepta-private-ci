@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import json,os,platform,shutil,subprocess\nfrom pathlib import Path\nkeys=['CARGO_BUILD_BUILD_DIR','RUSTC_WRAPPER','RUSTC_WORKSPACE_WRAPPER','RUSTFLAGS','CARGO_ENCODED_RUSTFLAGS','CARGO_BUILD_TARGET','CARGO_BUILD_RUSTC','NEXTEST_USER_CONFIG_FILE']\nbase=Path(os.environ.get('CARGO_HOME',str(Path.home()/'.cargo')))\npaths=[base/'bin/cargo-nextest',Path('/opt/homebrew/bin/cargo-nextest'),Path('/opt/homebrew/opt/rustup/bin/cargo-nextest'),Path('/Users/qianqi/.local/bin/cargo-nextest')]\nr={'system':platform.system(),'machine':platform.machine(),'git_config_count':os.environ.get('GIT_CONFIG_COUNT'),'present_override_keys':[k for k in keys if os.environ.get(k)],'cargo_home_default_or_configured':str(base),'paths':[{'path':str(p),'is_file':p.is_file(),'is_symlink':p.is_symlink(),'executable':os.access(p,os.X_OK)} for p in paths],'python':{'path':'/opt/homebrew/bin/python3','is_file':Path('/opt/homebrew/bin/python3').is_file()},'which_nextest':shutil.which('cargo-nextest')}\nq=subprocess.run(['/opt/homebrew/opt/rustup/bin/rustup','which','cargo-nextest'],capture_output=True,text=True,timeout=8,check=False)\nr['rustup_which_nextest']={'exit_code':q.returncode,'stdout':q.stdout,'stderr':q.stderr}\nprint(json.dumps(r,sort_keys=True))\n"
+    ],
+    "created_unix_ms": 1797586565252,
+    "cwd": "/Users/qianqi/HeptaRuntimeTasks",
+    "env_keys": [],
+    "executable": "/opt/homebrew/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a288823884-774e-4d75",
+    "idempotency_key": "ndu-mac-crate-initial-admission-diagnostic-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a288823884-774e-4d75",
+    "request_digest": "83a551ca85a59036b7b9fc3c79125b4abfea6be14925765f99272d7d574363a9",
+    "request_fingerprint": 9486078120393281590,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a288823884-774e-4d75"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 84394,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a288823884-774e-4d75"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

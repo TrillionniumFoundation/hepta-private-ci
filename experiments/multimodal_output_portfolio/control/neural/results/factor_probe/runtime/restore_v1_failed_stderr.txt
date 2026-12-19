@@ -1,0 +1,13 @@
+Traceback (most recent call last):
+  File "operator-task-workspace/runtime/restore_multipart.py", line 123, in <module>
+    report = restore(Path(args.input).resolve(), Path(args.manifest).resolve(),
+                     Path(args.output).resolve(), args.sha256)
+  File "operator-task-workspace/runtime/restore_multipart.py", line 26, in restore
+    raw = manifest_path.read_bytes()
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 778, in read_bytes
+    with self.open(mode='rb', buffering=0) as f:
+         ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.14/pathlib/__init__.py", line 772, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'operator-home/factor_probe_manifest.json'

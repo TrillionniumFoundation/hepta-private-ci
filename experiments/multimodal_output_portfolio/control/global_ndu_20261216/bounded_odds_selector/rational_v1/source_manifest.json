@@ -1,0 +1,159 @@
+{
+  "schema": "hepta-rational-odds-selector-source-manifest-v1",
+  "status": "prospective_sources_only_not_executed",
+  "directory": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1",
+  "files": [
+    {
+      "path": "bounded_odds_r20085_b1000.hia",
+      "kind": "HIA assembly",
+      "git_blob": "646831e46590d1f0227797e5baaa204a7b9b0724",
+      "lines": 179,
+      "bytes": 9721,
+      "sha256": "da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40"
+    },
+    {
+      "path": "bounded_odds_r20085_b1000.core.json",
+      "kind": "mechanical Core JSON",
+      "git_blob": "e7f4d4500d03a5e6a217069542437dadcb397f43",
+      "lines": 2560,
+      "bytes": 61089,
+      "sha256": "6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f"
+    },
+    {
+      "path": "bounded_odds_r20086_b1000.hia",
+      "kind": "HIA assembly",
+      "git_blob": "8b791f795741f50a4e36a4d1d761c2053df18abe",
+      "lines": 179,
+      "bytes": 9721,
+      "sha256": "53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1"
+    },
+    {
+      "path": "bounded_odds_r20086_b1000.core.json",
+      "kind": "mechanical Core JSON",
+      "git_blob": "2f6d7473d723f0fbac49021face737df4386b767",
+      "lines": 2560,
+      "bytes": 61089,
+      "sha256": "e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a"
+    },
+    {
+      "path": "rational_odds_oracle.py",
+      "kind": "independent Fraction corner oracle",
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6",
+      "lines": 139,
+      "bytes": 6430,
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994"
+    }
+  ],
+  "implementation_source_lines": 497,
+  "mechanical_core_lines_excluded": 5120,
+  "source_lineage": {
+    "upstream_repository": "TrillionniumFoundation/Hepta",
+    "upstream_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+    "original_r21_assembly": "2ec8962b8140c7bd4b596119af31db8eb9828a03",
+    "original_r21_core": "653cd7216fc2fe45bb227ee6226ac2ef88cbbbee",
+    "original_corner_oracle_reference": "3ee910a72d6622c60ef9ac1d63c7a81d22c3a7c7"
+  },
+  "proof": {
+    "git_blob": "1b04213b9eb77bbf5dbd06e01cbf302de7ad80d5",
+    "independent_review": "f2f4dfb03eeea6b903e2ce6bdc967b9ff822f953"
+  },
+  "abi": {
+    "arguments": [
+      "q0:u64",
+      "q1:u64",
+      "q2:u64",
+      "q3:u64",
+      "q4:u64",
+      "legal_mask:u64"
+    ],
+    "return": "u64",
+    "valid_inputs": "All five q in 0..65535 including inactive; legal mask1..31",
+    "invalid_u64_result": "0",
+    "host_malformed": "Reject before FFI/VM or conversion; no bool,float,string-as-word or out-of-u64",
+    "layout": "ndu.rational-odds.u64.n22-d17-mask5.v1",
+    "fields": {
+      "numerator_shift": 22,
+      "denominator_shift": 5,
+      "denominator_bits": 17,
+      "high_mask_bits": 5
+    },
+    "legal_word_range": [
+      "32000",
+      "36028797018963967"
+    ],
+    "transport": "Use raw u64 bytes or canonical ASCII decimal strings. wire_record emits all six input words and result as strings; never JavaScript Number.",
+    "value_units": "The selector returns integer-q value N/D. A separately justified common rational Delta gives Delta*N/D. No source/provenance/bounds-valid admission is produced."
+  },
+  "variants": [
+    {
+      "a": 20085,
+      "b": 1000,
+      "odds_role": "local upper bound after upper outward q quantization",
+      "program": "ndu_local_odds_r20085_b1000_pack22_v1",
+      "export": "bounded_odds_r20085_b1000"
+    },
+    {
+      "a": 20086,
+      "b": 1000,
+      "odds_role": "local lower bound after lower outward q quantization",
+      "program": "ndu_local_odds_r20086_b1000_pack22_v1",
+      "export": "bounded_odds_r20086_b1000"
+    }
+  ],
+  "canonical_rule": "Stable sorting by q then original action index; initialize k0 scaled numerator1000S/denominator1000K; strict cross comparisons preserve minimum k on ties.",
+  "arithmetic_bounds": {
+    "max_denominator": "100430",
+    "max_numerator": "6581680050",
+    "max_cross_product": "660998127421500",
+    "packed_exclusive_upper": "36028797018963968",
+    "legitimate_odd_packed_example": "11866679429895299",
+    "valid_domain_only": true
+  },
+  "operation_profile": {
+    "per_program_ops": 173,
+    "blocks": 1,
+    "parameters": 6,
+    "effects": [],
+    "return_values": 1,
+    "old_safe_core_limit": 64,
+    "within_independent_64_op_profile": false,
+    "new_opcodes": false,
+    "ordinary_compiler_or_vm_executed": false
+  },
+  "new_prospective_case_design": {
+    "per_variant": 415,
+    "valid": 380,
+    "invalid_u64": 35,
+    "components": {
+      "masks_times_patterns": 248,
+      "distinct_permutations": 120,
+      "three_action_exact_ratio_ties": 12,
+      "invalid_masks": 5,
+      "invalid_q_active_and_inactive": 30
+    },
+    "new_five_action_tie": "pattern6 at mask31 requires high_count1",
+    "new_lossless_word_case": "pattern7 at mask31 requires high_count2 and odd packed>2^53",
+    "old_r20_r21_830_cases_modified": false,
+    "counts_are_design_only_not_executed": true,
+    "malformed_host_plan": "Before FFI, six malformed values at q and mask plus short/long/iterator q; future gate must explicitly execute and report these15 rejections.",
+    "future_gate_status": "No runner/CI trigger/admission created; any future new-version gate must retain the exact raw word, separate program identity, all case records and failures."
+  },
+  "no_claims": [
+    "No native or VM success",
+    "No all-input SafeCore proof",
+    "No replacement of original R20/R21 gate or packed decoder",
+    "No shared85 policy realizability or global Bellman optimum",
+    "No natural quality or training improvement"
+  ],
+  "execution": {
+    "python_ast": false,
+    "python_import": false,
+    "oracle_calls": false,
+    "randomness": false,
+    "compiler": false,
+    "vm": false,
+    "native": false,
+    "h": false,
+    "ref_updates": false
+  }
+}

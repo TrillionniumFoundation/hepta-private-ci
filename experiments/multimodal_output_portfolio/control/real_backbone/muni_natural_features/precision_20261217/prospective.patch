@@ -1,0 +1,175 @@
+--- PROTOCOL.md@original
++++ PROTOCOL.md@candidate
+@@ -329,3 +329,42 @@
+ No generation success or quality value is asserted by this prospective
+ contract. Failure preserves partial artifacts with complete=false. All36plans
+ are required; a completed subset is not presented as the full pilot.
++
++## Prospective precision admission amendment (2026-12-17)
++
++This amendment is frozen before the first natural quality output. It changes
++precision admission and its recorded evidence, not the eight images, 36 plans,
++seeds, grids, CFG, metrics, model weights, cost formulas or resource limits.
++
++Both admission and science use the same source-bound quality_precision.py.
++They explicitly select highest float32 matmul precision and check the effective
++flags, with CPU/CUDA autocast disabled and CUDA matmul/cuDNN TF32 disabled.
++On cpu_reference, MKLDNN matmul and convolution must both report ieee:
++the MUNI MLP uses matmul and CLIP's patch embedding includes Conv2d.
++No undeclared none, high, medium, BF16 or TF32 setting is accepted for these
++CPU operations. No mixed-API exception is swallowed as a successful admission.
++
++This distinction is pinned to PyTorch v2.14.1 Context.cpp
++(blob1198069340f1c51765938e15a28a6af34f1dac02), Context.h
++(blob5e60f3db9b0eb2363c2ac68a12c4b7b49efa1d23), and the MKLDNN backend
++(blob6c7326496a50727ad782e51891d245fc996908ba). The legacy CUDA allow_tf32
++setter alone does not update MKLDNN matmul; highest does. MKLDNN convolution
++has a separate effective precision setting. Its legacy allow_tf32 field is
++not used as a substitute for the CPU per-operation settings.
++
++Admission records the actual profile and binds the helper's bytes. Science
++requires a new matching admission, explicitly configures its own process, and
++checks precision at the existing cooperative guards, before/after the image
++encoder and every flow call, and after the CLIP call. These are boundary
++checks, not a claim to detect transient internal changes that are restored
++before a check. No extra neural forwards, optimizer steps or random draws are
++introduced. Guard overhead counts toward the original science time limit.
++
++These settings do not change the declared native-half CLIP on cuda_t4 or
++CPU CLIP upcast, and do not claim bitwise identity between devices. A missing
++API, incompatible inherited global setting, unavailable dependency or failed
++check stops admission/execution with its original error and partial artifacts;
++there is no silent numerical fallback. The standalone scripts own their
++process configuration; they do not claim to restore arbitrary caller flags.
++Prior source and failed transfer receipts remain historical evidence. This
++pre-execution source repair is not a natural experiment or a successful run.
+--- admit_quality.py@original
++++ admit_quality.py@candidate
+@@ -10,9 +10,10 @@
+ import traceback
+ 
+ import quality_contract as C
++import quality_precision as P
+ 
+ SOURCE_NAMES = ("PROTOCOL.md", "ACQUISITION_PROTOCOL.md", "SMALL_ASSET_RECOVERY_PROTOCOL.md", "CLIP_RANGE_PROTOCOL.md",
+-                "quality_contract.py", "quality_components.py", "quality_metrics.py",
++                "quality_contract.py", "quality_components.py", "quality_metrics.py", "quality_precision.py",
+                 "run_quality.py", "admit_quality.py", "image_assets.json", "cost_plan.json",
+                 "prerequisite_summary.json", "upstream/clip_model.py", "upstream/clip_loader.py",
+                 "upstream/CLIP_LICENSE")
+@@ -48,6 +49,7 @@
+             raise AssertionError("Reviewed CPU Torch identity")
+         if route == "cuda_t4" and (not torch.cuda.is_available() or "T4" not in torch.cuda.get_device_name(0)):
+             raise AssertionError("Actual normal T4 admission")
++        report["precision_profile"] = P.configure(torch, route)
+         package_paths = {"torch": torch.__file__, "torchvision": torchvision.__file__,
+                          "numpy": numpy.__file__, "Pillow": PIL.__file__, "einops": einops.__file__}
+         paths = config["paths"]
+@@ -100,6 +102,8 @@
+                 mem[k.rstrip(":")] = int(value) * 1024
+         if mem["MemAvailable"] < C.ROUTES[route]["memory_max_bytes"]:
+             raise RuntimeError("Current available memory below explicit job cap")
++        if P.check(torch, route) != report["precision_profile"]:
++            raise AssertionError("Precision changed during asset admission")
+         report.update(route=route, resource_contract=C.ROUTES[route], package_versions=versions,
+                       package_module_paths=package_paths, paths=paths,
+                       scientific_output=str(scientific_output.resolve()),
+--- run_quality.py@original
++++ run_quality.py@candidate
+@@ -20,6 +20,7 @@
+ import torch
+ 
+ import quality_contract as C
++import quality_precision as P
+ from quality_components import ClipMeter, LinearMeter, load_clip_visual, load_muni, module_hashes, official_preprocess, tensor_sha
+ from quality_metrics import evaluate, paired, summarize
+ 
+@@ -54,9 +55,12 @@
+         raise AssertionError("Resource choice must precede first quality observation")
+     for row in admission["source_files"]:
+         C.checked(row["path"], row["sha256"], row["bytes"])
+-    source_entry = [r for r in admission["source_files"] if Path(r["path"]).resolve() == Path(__file__).resolve()]
+-    if len(source_entry) != 1:
+-        raise AssertionError("Admission does not bind this exact runner")
++    for required in (Path(__file__).resolve(), (here / "quality_precision.py").resolve()):
++        source_entry = [r for r in admission["source_files"] if Path(r["path"]).resolve() == required]
++        if len(source_entry) != 1:
++            raise AssertionError("Admission must bind this exact runner and precision helper")
++    if admission.get("precision_profile") != P.expected(admission["route"]):
++        raise AssertionError("A new prospective precision admission is required")
+     C.checked(here / "cost_plan.json", C.COST_PLAN_SHA)
+     C.checked(here / "image_assets.json", C.IMAGE_MANIFEST_SHA)
+     prerequisite = C.read_json(C.checked(here / "prerequisite_summary.json", C.PREREQUISITE_SHA))
+@@ -124,11 +128,17 @@
+     arrays, generated_arrays, noise_arrays, pair_arrays = {}, {}, {}, {}
+     clip_binding, muni_binding, image_rows, ledgers = {}, {}, [], {}
+     device = torch.device("cpu")
++    active_precision = None
++    report["precision_boundary_checks"] = 0
+     signal.signal(signal.SIGALRM, timeout_handler)
+     signal.alarm(C.SCIENCE_SECONDS)
+     def guard():
+         if time.perf_counter() - started > C.SCIENCE_SECONDS:
+             raise TimeoutError("Frozen science time cap")
++        if active_precision is not None:
++            if P.check(torch, active_precision["route"]) != active_precision:
++                raise AssertionError("Precision drifted after prospective admission")
++            report["precision_boundary_checks"] += 1
+     try:
+         admission, prerequisite = validate_admission(args.admission, here)
+         report["admission"] = C.descriptor(args.admission)
+@@ -147,8 +157,9 @@
+         torch.set_num_interop_threads(1)
+         torch.set_grad_enabled(False)
+         torch.use_deterministic_algorithms(True)
+-        torch.backends.cuda.matmul.allow_tf32 = False
+-        torch.backends.cudnn.allow_tf32 = False
++        active_precision = P.configure(torch, admission["route"])
++        if active_precision != admission["precision_profile"]:
++            raise AssertionError("Runtime precision differs from frozen admission")
+         torch.backends.cudnn.deterministic = True
+         torch.backends.cudnn.benchmark = False
+         if os.environ["CUBLAS_WORKSPACE_CONFIG"] != ":4096:8":
+@@ -160,7 +171,10 @@
+                              "clip_precision": admission["resource_contract"]["clip_precision"],
+                              "muni_dtype": "torch.float32", "deterministic_algorithms": torch.are_deterministic_algorithms_enabled(),
+                              "matmul_tf32": torch.backends.cuda.matmul.allow_tf32,
+-                             "cudnn_tf32": torch.backends.cudnn.allow_tf32, "AMP": False, "torch_compile": False}
++                             "cudnn_tf32": torch.backends.cudnn.allow_tf32,
++                             "precision_profile": active_precision,
++                             "AMP": active_precision["cpu_autocast"] or active_precision["cuda_autocast"],
++                             "torch_compile": False}
+         report["prior_actual_component"] = {"summary_sha256": C.PREREQUISITE_SHA,
+                                             "git_blob": C.PREREQUISITE_GIT_BLOB, "executed_again": False,
+                                             "actual_selected_parameters": prerequisite["selected_parameters"]}
+@@ -184,6 +198,7 @@
+         raw = clip(images.to(device=device, dtype=clip.conv1.weight.dtype))
+         synchronize(device)
+         report["natural_feature_forward_completed"] = True
++        guard()
+         raw = raw.float()
+         finite(raw, (8, 768))
+         report["phases"]["clip_forward_seconds"] = time.perf_counter() - t
+@@ -213,10 +228,13 @@
+         report["phases"]["muni_binding_seconds"] = time.perf_counter() - t
+         encoder_meter = LinearMeter(models["image_encoder_net"])
+         flow_meter = LinearMeter(models["image_decoder_net"], is_flow=True)
+-        # Every flow call checks the cooperative source bound before neural execution.
++        # Every flow call checks the time and precision boundaries before/after execution.
+         flow_guard = models["image_decoder_net"].register_forward_pre_hook(lambda model, values: guard())
++        flow_post_guard = models["image_decoder_net"].register_forward_hook(lambda model, values, result: guard())
+         t = time.perf_counter()
++        guard()
+         encoded = models["image_encoder_net"](target)
++        guard()
+         finite(encoded, (8, 1, 1536))
+         mu, logvar = upstream["split_posterior_features"](encoded, -2.)
+         finite(mu, (8, 1, 768))
+@@ -326,6 +344,7 @@
+         ledgers["image_encoder"] = encoder_meter.report()
+         ledgers["image_flow"] = flow_meter.report()
+         flow_guard.remove()
++        flow_post_guard.remove()
+         encoder_meter.close()
+         flow_meter.close()
+         expected = C.formula_cost()

@@ -1,0 +1,29 @@
+usage: bootstrap_fixed.py plan [-h] [--provider {kaggle,colab}]
+                               [--account ACCOUNT] [--accelerator {T4,cpu}]
+                               [--timeout TIMEOUT] [--json]
+                               --request-id REQUEST_ID --source SOURCE
+                               [--artifact ARTIFACT] [--internet]
+                               [--dataset-source DATASET_SOURCE]
+                               [--kernel-source KERNEL_SOURCE]
+                               [--model-source MODEL_SOURCE]
+                               [--competition-source COMPETITION_SOURCE]
+                               [--private-input-manifest PRIVATE_INPUT_MANIFEST]
+
+options:
+  -h, --help            show this help message and exit
+  --provider {kaggle,colab}
+  --account ACCOUNT
+  --accelerator {T4,cpu}
+  --timeout TIMEOUT
+  --json                JSON is always emitted
+  --request-id REQUEST_ID
+  --source SOURCE
+  --artifact ARTIFACT
+  --internet            Explicitly allow network access for this frozen Kaggle
+                        task
+  --dataset-source DATASET_SOURCE
+  --kernel-source KERNEL_SOURCE
+  --model-source MODEL_SOURCE
+  --competition-source COMPETITION_SOURCE
+  --private-input-manifest PRIVATE_INPUT_MANIFEST
+                        Complete task-owned private dataset declaration

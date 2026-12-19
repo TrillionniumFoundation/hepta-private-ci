@@ -1,0 +1,171 @@
+{
+  "schema": "hepta.embeddinggemma2.minimum-encoder-protocol.v1",
+  "status": "prospective_readonly_design_not_runnable",
+  "model": {
+    "repository": "google/embeddinggemma-2",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "revision_page_observed": true,
+    "advertised_license": "Apache-2.0",
+    "advertised_rounded_total_parameters": 740000000,
+    "modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "embedding_width": 768
+  },
+  "weight_identity": {
+    "path": "model.safetensors",
+    "advertised_sha256_from_root": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+    "independently_verified_by_this_agent": false,
+    "exact_bytes": 1488915288,
+    "web_display_only": "1.49 GB",
+    "downloaded": false,
+    "content_hashed": false,
+    "advertised_sha256_confirmed_by_root_metadata": true,
+    "observation_scope": "root read a fixed-revision Hugging Face API metadata response; this agent received the report, not the original API bytes. No local model-content hashing."
+  },
+  "asset_closure": {
+    "all_asset_files_bytes_sha256_verified": false,
+    "fixed_revision_required_for_every_asset": true,
+    "config_paths_observed_in_listing": [
+      "config.json",
+      "config_sentence_transformers.json",
+      "modules.json",
+      "preprocessor_config.json",
+      "processor_config.json",
+      "sentence_bert_config.json",
+      "tokenizer_config.json",
+      "chat_template.jinja"
+    ],
+    "module_directories_observed": [
+      "1_Pooling",
+      "2_Normalize"
+    ],
+    "large_tokenizer_assets_observed": [
+      "tokenizer.json",
+      "tokenizer.model"
+    ],
+    "module_dependency_closure": "Derive from original modules/config files; do not invent missing file contents or assume listing is a complete load closure.",
+    "original_small_config_bytes_read_by_this_agent": false,
+    "dependency_lock": null,
+    "dependency_documentation": {
+      "sentence_transformers_minimum_documented": "6.1.0",
+      "transformers_documentation_version_read": "5.19.0",
+      "is_executed_version_pair": false
+    },
+    "executable_remote_custom_code_admitted": false,
+    "root_metadata_observation": {
+      "job_id": "1a2879079a0-774e-44b1",
+      "http_statuses": [
+        200,
+        200,
+        200
+      ],
+      "api_bytes": 6684,
+      "config_bytes": 4455,
+      "readme_bytes": 22234,
+      "gated": false,
+      "private": false,
+      "asset_count": 15,
+      "total_advertised_asset_bytes": 1525810627,
+      "safetensors_parameter_count": 744371512,
+      "safetensors_parameter_dtype": "BF16",
+      "receipt_bytes": 3238,
+      "receipt_sha256": "d88eb65c5b49d2084b14c89e1ba091fa507447ac470f91c90f55dae2e9c9b4f6",
+      "raw_artifact_read_by_this_agent": false
+    },
+    "root_reported_fixed_config": {
+      "embedding_dim": 768,
+      "sliding_window": 512,
+      "max_position_embeddings": 262144,
+      "transformers_version": "5.18.0.dev0",
+      "raw_artifact_read_by_this_agent": false
+    }
+  },
+  "selected_new_basis": {
+    "identifier": "embeddinggemma2:f9972ac22e696a105c482202646979e33e4b5a1e:mean-mask:f32-unit:768",
+    "is_original_muni_image_basis": false,
+    "is_original_muni_text_basis": false,
+    "condition_representation_only": true,
+    "information_sufficient_for_all_generation": false,
+    "initial_state_design": "s0 = (encoder_condition, exact task specification, output modalities, budgets, chosen prior/noise identity); each output process uses a separately trained or validated initialization/conditioning map.",
+    "past_paid_observations_required_for_online_control": true
+  },
+  "preprocessing_contract": {
+    "input_identity": "Original bytes SHA256, modality, source ID and any selected time range recorded before decoding",
+    "input_order": "Explicit ordered modality sequence; placeholder count and media count must agree",
+    "text_role": "Freeze retrieval-query/document or symmetric task role; do not choose prompts on held-out scores",
+    "media_only_task_prefix": false,
+    "context_limit_tokens": 8192,
+    "context_overflow_design": "Reject over-budget inputs in first admission; no silent truncation",
+    "image_soft_tokens_proposed": 280,
+    "video": {
+      "fps_proposed": 1,
+      "max_frames_proposed": 32,
+      "overflow_strategy_proposed": "uniform",
+      "add_timestamps_proposed": false,
+      "soft_tokens_per_frame_proposed": 140,
+      "actual_frame_timestamps_and_byte_hashes_required": true,
+      "video_audio_inclusion": "Video frame encoding alone does not establish audio ingestion; explicit audio input and extraction identity required when audio is part of the task"
+    },
+    "audio": {
+      "target_sampling_rate": 16000,
+      "channels": 1,
+      "resampling_implementation_and_original_rate_required": true
+    },
+    "proposals_are_read_fixed_config_values": false,
+    "documentation_discrepancies": {
+      "config_sliding_window_reported_by_root": 512,
+      "model_card_table_sliding_window": 1024,
+      "config_max_position_embeddings_reported_by_root": 262144,
+      "official_supported_context": 8192,
+      "policy": "Keep first admission at documented 8192-token limit; execute the pinned configuration and record the table discrepancy. Metadata is not conformance or extended-context validation."
+    }
+  },
+  "representation": {
+    "encoder_eval": true,
+    "gradient_disabled_for_first_conformance": true,
+    "inference_dtype": "bfloat16 only on an admitted supported device; otherwise float32",
+    "float16_admitted": false,
+    "projected_token_width": 768,
+    "pooling": "Mean over the exact non-padding token mask; official library documentation includes task prompt tokens",
+    "f32_final_l2_normalization": true,
+    "truncation_for_first_admission": null,
+    "output_dtype": "float32",
+    "output_shape": "N x 768",
+    "failure_rule": "Reject nonfinite values, zero norm, invalid dimensions, missing/mismatched media, or output-count mismatch",
+    "norm_tolerance": "Must be fixed together with the actual F32 final normalization implementation before execution"
+  },
+  "interoperability": {
+    "direct_replacement_of_muni_features": false,
+    "reuse_original_muni_mean_std_on_new_embedding": false,
+    "original_muni_image_pipeline": "raw OpenAI CLIP ViT-L/14 image vector -> released image mean/std, once",
+    "original_muni_text_pipeline": "local embeddinggemma-300m via SentenceTransformer, no explicit prompt, normalize_embeddings=False -> float32 -> released text mean/std",
+    "preferred_first_use": "Separate conditioning or semantic-evaluation branch with a new identity; no inherited quality guarantee",
+    "permitted_future_adapter_design": "Train or validate an explicit map into the preserved target basis using training-only paired examples; freeze adapter and any fitted statistics before held-out evaluation",
+    "alternate_future_design": "Train a new posterior/flow/decoder in the new embedding basis and give it a new scientific contract",
+    "held_out_target_visible_to_online_policy": false
+  },
+  "prospective_acceptance": {
+    "admitted": false,
+    "model_loaded": false,
+    "conformance_executed": false,
+    "first_scope": "One fixed example per modality and one mixed ordered input can check shape/finite/norm/causal input plumbing only; cannot prove semantic quality or global NDU improvement",
+    "essential_checks": [
+      "entire asset and dependency identity closure",
+      "declared preprocessing and actual context/frame/audio counts",
+      "finite N x 768 output and declared F32 norm",
+      "single versus batch behavior within predeclared tolerance",
+      "frozen text prompt and multimodal ordering",
+      "end-to-end encoder/decode/transfer/compute accounting",
+      "no target/future-output leakage into state"
+    ],
+    "scientific_success_requires": "Separate natural data, learned initialization/decoder, independently fixed quality, cost-matched strong baselines and held-out uncertainty; no inference from encoder availability alone"
+  },
+  "hia_role": "Potential typed control boundary for basis IDs, initialization contracts, modality masks, budgets, controller decisions and receipts; neural encoder kernels remain an external provider with a fixed identity and explicit validation status.",
+  "execution_started": false,
+  "training_started": false,
+  "refs_mutated": false
+}

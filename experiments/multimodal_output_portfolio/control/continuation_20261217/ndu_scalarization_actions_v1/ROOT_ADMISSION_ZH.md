@@ -1,0 +1,9 @@
+# ROOT 准入：固定 f3b3 NDU crate 完整工程门
+
+ROOT 已全文阅读357行helper、114行workflow、65行协议与61行peer，读取完整RUN、source binding和差分，并独立完成205项纯字符串/JSON核对。23项helper和10项workflow替换均正反恢复完整原字，16个函数完整文本不变；五个Rust原件与已应用f3b3修复逐项相同。
+
+70项源身份/1045617 B由作者和独立peer各自全字重核；本次ROOT数据reader核完整身份表一致和固定修复来源，没有第三次声称逐件密码哈希或54文件语义审计。运行门将在实际source checkout再次验证全部原字和真实tree/ancestry。
+
+本次唯一push只触发ndu_scalarization_actions_v1/RUN_ACTIONS.json。被测source固定f3b3d4af1a654c05d3f1f90d94bd9f602e016aed，其实际parent/base是497f712bc1a73819bac4778a173991b1163459ce；工程事件头另行记录。完整codex-hepta-ndu、两项新增必要JUnit、真实fix/fmt及原件均是接受条件，不能只用两项测试代替整包结果。
+
+沿45分钟job/36分钟step/2040秒共享command和1200/600/120三命令边界，无额外codex业务CLI预构建。小包源的进程文本检索未发现该依赖；不把其他重型crate的编译时长直接套用。原失败与取消不重发；本发布时未有本门实际执行结果。格式/Clippy后的源码仍未重测，不冒领此前任何测试。

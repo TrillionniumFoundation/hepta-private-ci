@@ -1,0 +1,41 @@
+﻿2026-12-17T11:48:43.4030911Z Current runner version: '2.338.2'
+2026-12-17T11:48:43.4052836Z ##[group]Runner Image Provisioner
+2026-12-17T11:48:43.4053642Z Hosted Compute Agent
+2026-12-17T11:48:43.4054184Z Version: 20261111.635
+2026-12-17T11:48:43.4054739Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-17T11:48:43.4055375Z Build Date: 2026-11-11T01:49:01Z
+2026-12-17T11:48:43.4055982Z Worker ID: {53c707ef-be08-441b-9901-7f16b9888ae0}
+2026-12-17T11:48:43.4056581Z Region: centralus
+2026-12-17T11:48:43.4057040Z Cloud: Azure
+2026-12-17T11:48:43.4057585Z ##[endgroup]
+2026-12-17T11:48:43.4058721Z ##[group]Operating System
+2026-12-17T11:48:43.4059332Z Ubuntu
+2026-12-17T11:48:43.4060040Z 24.04.5
+2026-12-17T11:48:43.4060523Z LTS
+2026-12-17T11:48:43.4061085Z ##[endgroup]
+2026-12-17T11:48:43.4061582Z ##[group]Runner Image
+2026-12-17T11:48:43.4062101Z Image: ubuntu-24.04
+2026-12-17T11:48:43.4062609Z Version: 20261129.29.1
+2026-12-17T11:48:43.4063696Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-17T11:48:43.4064978Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-17T11:48:43.4065779Z ##[endgroup]
+2026-12-17T11:48:43.4066733Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T11:48:43.4068517Z Contents: read
+2026-12-17T11:48:43.4069073Z Metadata: read
+2026-12-17T11:48:43.4069809Z ##[endgroup]
+2026-12-17T11:48:43.4071561Z Secret source: Actions
+2026-12-17T11:48:43.4072316Z Cache mode: write
+2026-12-17T11:48:43.4072953Z Prepare workflow directory
+2026-12-17T11:48:43.4370756Z Prepare all required actions
+2026-12-17T11:48:43.4459606Z Uses: TrillionniumFoundation/hepta-private-ci/.github/workflows/bazel.yml@refs/pull/8583/merge (9ffcc70ee2404b81cb0db67c7501fdfcfe231c45)
+2026-12-17T11:48:43.4464332Z Complete job name: Bazel / Bazel test on windows-latest for x86_64-pc-windows-msvc
+2026-12-17T11:48:43.5645988Z ##[group]Run if [[ "cancelled" != "success" ]]; then
+2026-12-17T11:48:43.5646941Z [36;1mif [[ "cancelled" != "success" ]]; then[0m
+2026-12-17T11:48:43.5648071Z [36;1m  echo "Windows Bazel test shards finished with result: cancelled" >&2[0m
+2026-12-17T11:48:43.5649039Z [36;1m  exit 1[0m
+2026-12-17T11:48:43.5649745Z [36;1mfi[0m
+2026-12-17T11:48:43.6380074Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T11:48:43.6380962Z ##[endgroup]
+2026-12-17T11:48:43.6560458Z Windows Bazel test shards finished with result: cancelled
+2026-12-17T11:48:43.6580340Z ##[error]Process completed with exit code 1.
+2026-12-17T11:48:43.6711780Z Cleaning up orphan processes

@@ -1,0 +1,21 @@
+{
+  "schema": "hepta.ndu.quantization.root-static-review.v1",
+  "source": "e5f9881eb2fd840dc5aebaa85a0525d074945d0b",
+  "note": "cc8f57e164865b94dc454e368417bdab0e8abe4c",
+  "read_scope": "All123 original Python lines and106 note lines; exact final deletion/identity update verified in JavaScript",
+  "checks": [
+    "All five intervals including inactive entries captured and exact int/Fraction domain checked; bool/float/subclasses rejected.",
+    "Positive common Fraction scale; exact floor/ceil and explicit u16 overflow; no saturation or automatic scale change.",
+    "Monotonicity, positive homogeneity and R antitonicity yield Delta*T21(l)<=Texp(3)(q)<=Delta*T20(u).",
+    "Point same-R width<=Delta does not remove R20/R21 relaxation; original interval endpoints can add up to2Delta.",
+    "For K<=5, matching the R21 optimal subset under R20 bounds value loss by span*k(K-k)/((K+19k)(K+20k)); r=(K-k)/k<=4 gives sharp span/150, attained at K5 q=(0,W,W,W,W).",
+    "Mixed local width <=Delta*max(u-l)+Delta*span(l)/150; no unsupported global Bellman error bound.",
+    "The helper returns FFI arguments only. Exact original q provenance and strict positive downstream log lower bound remain caller obligations."
+  ],
+  "actual_numeric_execution": false,
+  "AST_or_import": false,
+  "cohort_changed": false,
+  "native_gate_includes_quantizer": false,
+  "static_blockers": [],
+  "status": "source_and_local_mathematics_reviewed_not_runtime_verified"
+}

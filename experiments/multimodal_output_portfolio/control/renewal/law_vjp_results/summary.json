@@ -1,0 +1,59 @@
+{
+  "schema": "frozen_reset_count_physical_law_vjp_v1",
+  "complete": true,
+  "passed": true,
+  "cells_completed": 80,
+  "cells_expected": 80,
+  "zero_reward_cells_completed": 2,
+  "derivative_comparisons": 800,
+  "failed_cell_indices": [],
+  "count_gate": true,
+  "cost": {
+    "wall_seconds": 5.523738445015624,
+    "cpu_seconds": 5.5066417670000005,
+    "peak_rss_bytes": 67776512,
+    "reference_hit_cdf_calls": 27090,
+    "reference_distributions": 210,
+    "reference_value_evaluations": 1680,
+    "finite_difference_comparisons": 800,
+    "production_derivative_terms": 349,
+    "production_value_terms": 362,
+    "neural_linear_MAC": 0,
+    "neural_training_steps": 0,
+    "gpu_seconds": 0.0,
+    "scope": "scalar special functions, high-precision CDFs, sums and differences"
+  },
+  "max_derivative_absolute_error": 4.0731502820427425e-11,
+  "max_value_absolute_error": 3.557174356425763e-14,
+  "max_space_scaling_residual": 5.551115123125783e-16,
+  "max_time_scaling_residual": 8.326672684688674e-16,
+  "max_derivative_terms": 9,
+  "sigma_negative_examples": [
+    {
+      "eta": 0.0,
+      "gradient": -0.5744788389378171,
+      "passed": true
+    },
+    {
+      "eta": 1e-12,
+      "gradient": -0.5744788389379826,
+      "passed": true
+    },
+    {
+      "eta": 0.7,
+      "gradient": -0.7064566742374595,
+      "passed": true
+    },
+    {
+      "eta": 4.0,
+      "gradient": -1.993558461038173,
+      "passed": true
+    }
+  ],
+  "floating_point_enclosure": false,
+  "fixed_reward": true,
+  "fixed_eta": true,
+  "model_modified": false,
+  "trained": false,
+  "failure": null
+}

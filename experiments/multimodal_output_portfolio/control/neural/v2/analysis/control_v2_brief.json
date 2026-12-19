@@ -1,0 +1,129 @@
+{
+  "schema": "control-v2-conditional-heldout-summary-v1",
+  "complete": true,
+  "result_sha256": "457e990f38d91118b4a546a53080439dfe3d7fb6876c4c4484ec20a8494f7365",
+  "elapsed_gpu_job_seconds": 35.40024035599998,
+  "gate_passed_group_count": 12,
+  "policy_classes": {
+    "text_open": "input-conditioned text-depth open-loop selection",
+    "all_open": "input-conditioned all21 complete-path open-loop selection",
+    "text_feedback": "two-stage text-only feedback; future selector frozen before root fitting"
+  },
+  "confidence_interval": {
+    "family": 24,
+    "normal_bonferroni_quantile": 3.0780880728421613,
+    "unit": "One fresh synthetic request/noise draw; its paired gap is first averaged across the three fixed trained models.",
+    "scope": "Approximate normal intervals conditional on these twelve trained models. Shared requests across models are retained by within-request averaging. Bonferroni does not require groups to be independent.",
+    "excluded_uncertainty": "Training-seed population, unseen factor distributions, real multimodal semantics and deployment distribution shift.",
+    "data_support": "The predeclared60 IID or4 OOD clean factors with fresh noise; no claim of open-world coverage."
+  },
+  "descriptive_overall": [
+    {
+      "split": "test",
+      "method": "old_causal",
+      "mean_gap_vs_fixed_across12models": -0.0008017218688798046,
+      "positive_fixed_comparisons_of12": 0,
+      "mean_gap_vs_stop_across12models": 0.0004972080085507911,
+      "positive_stop_comparisons_of12": 8,
+      "mean_gap_vs_old_causal_across12models": 0.0,
+      "mean_dense_macs_across12models": 16320.115885416666
+    },
+    {
+      "split": "test",
+      "method": "text_open",
+      "mean_gap_vs_fixed_across12models": 0.0008317863125503573,
+      "positive_fixed_comparisons_of12": 12,
+      "mean_gap_vs_stop_across12models": 0.002130716189980953,
+      "positive_stop_comparisons_of12": 12,
+      "mean_gap_vs_old_causal_across12models": 0.001633508181430162,
+      "mean_dense_macs_across12models": 14115.01953125
+    },
+    {
+      "split": "test",
+      "method": "all_open",
+      "mean_gap_vs_fixed_across12models": 0.0006777277903140359,
+      "positive_fixed_comparisons_of12": 12,
+      "mean_gap_vs_stop_across12models": 0.001976657667744632,
+      "positive_stop_comparisons_of12": 12,
+      "mean_gap_vs_old_causal_across12models": 0.0014794496591938402,
+      "mean_dense_macs_across12models": 15705.12890625
+    },
+    {
+      "split": "test",
+      "method": "text_feedback",
+      "mean_gap_vs_fixed_across12models": 0.00088457019571299,
+      "positive_fixed_comparisons_of12": 12,
+      "mean_gap_vs_stop_across12models": 0.002183500073143586,
+      "positive_stop_comparisons_of12": 12,
+      "mean_gap_vs_old_causal_across12models": 0.0016862920645927945,
+      "mean_dense_macs_across12models": 14064.25390625
+    },
+    {
+      "split": "test",
+      "method": "selected_deployment",
+      "mean_gap_vs_fixed_across12models": 0.000864244474410593,
+      "positive_fixed_comparisons_of12": 12,
+      "mean_gap_vs_stop_across12models": 0.002163174351841189,
+      "positive_stop_comparisons_of12": 12,
+      "mean_gap_vs_old_causal_across12models": 0.0016659663432903975,
+      "mean_dense_macs_across12models": 14619.36328125
+    },
+    {
+      "split": "ood",
+      "method": "old_causal",
+      "mean_gap_vs_fixed_across12models": 0.0035093069870086734,
+      "positive_fixed_comparisons_of12": 10,
+      "mean_gap_vs_stop_across12models": 0.0005438027269994568,
+      "positive_stop_comparisons_of12": 4,
+      "mean_gap_vs_old_causal_across12models": 0.0,
+      "mean_dense_macs_across12models": 16484.963541666668
+    },
+    {
+      "split": "ood",
+      "method": "text_open",
+      "mean_gap_vs_fixed_across12models": 0.0002678419975345652,
+      "positive_fixed_comparisons_of12": 8,
+      "mean_gap_vs_stop_across12models": -0.0026976622624746514,
+      "positive_stop_comparisons_of12": 0,
+      "mean_gap_vs_old_causal_across12models": -0.003241464989474108,
+      "mean_dense_macs_across12models": 14712.421875
+    },
+    {
+      "split": "ood",
+      "method": "all_open",
+      "mean_gap_vs_fixed_across12models": 0.004414008216485505,
+      "positive_fixed_comparisons_of12": 4,
+      "mean_gap_vs_stop_across12models": 0.0014485039564762893,
+      "positive_stop_comparisons_of12": 4,
+      "mean_gap_vs_old_causal_across12models": 0.0009047012294768324,
+      "mean_dense_macs_across12models": 16632.16796875
+    },
+    {
+      "split": "ood",
+      "method": "text_feedback",
+      "mean_gap_vs_fixed_across12models": 0.0008095383227746754,
+      "positive_fixed_comparisons_of12": 10,
+      "mean_gap_vs_stop_across12models": -0.0021559659372345414,
+      "positive_stop_comparisons_of12": 0,
+      "mean_gap_vs_old_causal_across12models": -0.002699768664233999,
+      "mean_dense_macs_across12models": 14029.919921875
+    },
+    {
+      "split": "ood",
+      "method": "selected_deployment",
+      "mean_gap_vs_fixed_across12models": 0.004918872157363352,
+      "positive_fixed_comparisons_of12": 9,
+      "mean_gap_vs_stop_across12models": 0.0019533678973541356,
+      "positive_stop_comparisons_of12": 4,
+      "mean_gap_vs_old_causal_across12models": 0.001409565170354679,
+      "mean_dense_macs_across12models": 15097.826171875
+    }
+  ],
+  "limitations": [
+    "Development engineering gate is not a significance test.",
+    "Only three training seeds per core/arm;12 model/arm rows are not twelve independent training seeds.",
+    "Open-loop adaptation gain must not be interpreted as feedback value.",
+    "Synthetic utility/loss does not establish semantic joint correctness.",
+    "No controller fitting, reselection or extra heldout execution was performed."
+  ]
+}

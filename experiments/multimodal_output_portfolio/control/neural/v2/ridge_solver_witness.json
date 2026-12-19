@@ -1,0 +1,152 @@
+{
+  "schema": "ridge-numeric-witness-v1",
+  "source_sha256": "0949ebe907a5c627160dbf6b4730c0630b2706546394787e61d0a0178b270e83",
+  "verifier_sha256": "fb82ea6b492e2cb982e957181449d4cd2a7f64143c635685d5899689520eebad",
+  "numpy": "2.3.5",
+  "cases": [
+    {
+      "case": "rank_deficient_60",
+      "reference_weight_max_error": 9.048317650695026e-14,
+      "translation_prediction_max_error": 4.440892098500626e-15,
+      "accounting": {
+        "n": 127,
+        "feature_dim": 60,
+        "output_dim": 21,
+        "lambda": 0.001,
+        "target_scale": 1000.0,
+        "solver": "explicit_float64_cholesky_cpu",
+        "gram_mac": 457200,
+        "cross_product_mac": 160020,
+        "cholesky_inner_product_mac": 35990,
+        "triangular_solve_mac": 74340,
+        "fit_diagnostic_mac": 160020,
+        "solve_verification_mac": 75600,
+        "cholesky_scalar_divisions": 1770,
+        "cholesky_scalar_square_roots": 60,
+        "triangular_scalar_divisions": 2520,
+        "max_solver_residual": 1.1102230246251565e-16,
+        "train_rmse_scaled": [
+          0.9512009275053563,
+          0.8467420402111834,
+          0.943343041708873,
+          1.0449507276093861,
+          1.063669196738749,
+          0.9170425788056669,
+          0.9162753825889188,
+          0.9360859028576769,
+          1.0686157424480047,
+          0.8171736098871236,
+          0.9794467089767849,
+          0.9727585763322093,
+          0.9758561561152088,
+          0.944680850643204,
+          0.9625812686410848,
+          0.9066365779793814,
+          1.0154328312813448,
+          0.8377662797555036,
+          0.9025530285815029,
+          0.96607047564677,
+          0.9481659769278413
+        ],
+        "inference_mac": 1260,
+        "parameters": 1281,
+        "normalization_scope": "training-only buffers; 2*d pointwise operations per query excluded from dense MAC",
+        "explicit_dense_contractions": 963170
+      }
+    },
+    {
+      "case": "full_rank_72",
+      "reference_weight_max_error": 1.942890293094024e-16,
+      "translation_prediction_max_error": 2.6645352591003757e-15,
+      "accounting": {
+        "n": 193,
+        "feature_dim": 72,
+        "output_dim": 1,
+        "lambda": 0.001,
+        "target_scale": 1000.0,
+        "solver": "explicit_float64_cholesky_cpu",
+        "gram_mac": 1000512,
+        "cross_product_mac": 13896,
+        "cholesky_inner_product_mac": 62196,
+        "triangular_solve_mac": 5112,
+        "fit_diagnostic_mac": 13896,
+        "solve_verification_mac": 5184,
+        "cholesky_scalar_divisions": 2556,
+        "cholesky_scalar_square_roots": 72,
+        "triangular_scalar_divisions": 144,
+        "max_solver_residual": 8.326672684688674e-17,
+        "train_rmse_scaled": [
+          0.8077817307927658
+        ],
+        "inference_mac": 72,
+        "parameters": 73,
+        "normalization_scope": "training-only buffers; 2*d pointwise operations per query excluded from dense MAC",
+        "explicit_dense_contractions": 1100796
+      }
+    },
+    {
+      "case": "constant_features",
+      "reference_weight_max_error": 0.0,
+      "translation_prediction_max_error": 8.881784197001252e-16,
+      "accounting": {
+        "n": 31,
+        "feature_dim": 12,
+        "output_dim": 3,
+        "lambda": 0.001,
+        "target_scale": 1000.0,
+        "solver": "explicit_float64_cholesky_cpu",
+        "gram_mac": 4464,
+        "cross_product_mac": 1116,
+        "cholesky_inner_product_mac": 286,
+        "triangular_solve_mac": 396,
+        "fit_diagnostic_mac": 1116,
+        "solve_verification_mac": 432,
+        "cholesky_scalar_divisions": 66,
+        "cholesky_scalar_square_roots": 12,
+        "triangular_scalar_divisions": 72,
+        "max_solver_residual": 0.0,
+        "train_rmse_scaled": [
+          0.7964688689870002,
+          0.9023756417637411,
+          0.9676572398347819
+        ],
+        "inference_mac": 36,
+        "parameters": 39,
+        "normalization_scope": "training-only buffers; 2*d pointwise operations per query excluded from dense MAC",
+        "explicit_dense_contractions": 7810
+      }
+    },
+    {
+      "case": "analytic_shrinkage_unpenalized_intercept",
+      "error": 6.661338147750939e-16,
+      "accounting": {
+        "n": 129,
+        "feature_dim": 1,
+        "output_dim": 1,
+        "lambda": 0.001,
+        "target_scale": 1000.0,
+        "solver": "explicit_float64_cholesky_cpu",
+        "gram_mac": 129,
+        "cross_product_mac": 129,
+        "cholesky_inner_product_mac": 0,
+        "triangular_solve_mac": 0,
+        "fit_diagnostic_mac": 129,
+        "solve_verification_mac": 1,
+        "cholesky_scalar_divisions": 0,
+        "cholesky_scalar_square_roots": 1,
+        "triangular_scalar_divisions": 2,
+        "max_solver_residual": 2.220446049250313e-16,
+        "train_rmse_scaled": [
+          0.0017437862192523268
+        ],
+        "inference_mac": 1,
+        "parameters": 2,
+        "normalization_scope": "training-only buffers; 2*d pointwise operations per query excluded from dense MAC",
+        "explicit_dense_contractions": 388
+      }
+    }
+  ],
+  "nonfinite_rejected": true,
+  "complete": true,
+  "scope": "Exact solver source only. Does not execute torch, CUDA or neural policy inference."
+}

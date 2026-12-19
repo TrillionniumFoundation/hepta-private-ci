@@ -1,0 +1,92 @@
+{
+  "schema": "hepta-independent-static-review-v1",
+  "reviewer": "/root/repo_audit",
+  "subject": "Frozen TTT terminal-count pair tightening of the original coarse retained estimand",
+  "conclusion": "No remaining mathematical or original-field-binding blocker found in the reviewed candidate. Execution and the resulting interval remain pending.",
+  "source": {
+    "git_blob": "778abd4867393c4bffbf3934952fd71d4acfe523",
+    "bytes": 17912,
+    "sha256": "86840a5c253d7f4c633e4f86d8545e440cc503ef94e53a0e571c1e46de274e0b"
+  },
+  "proof": {
+    "git_blob": "bb668c9357e4a3a0b9bea96874957f971c39ef15",
+    "bytes": 8337,
+    "sha256": "6e3d80530a096702b5b4d9690112e2f85a75bf7bd502fb66e39a49d4cb77e732"
+  },
+  "input_index": {
+    "git_blob": "49bdfda2b473405651dd2951e33d160d803e8ae8",
+    "files": 17,
+    "declared_bytes": 5202602
+  },
+  "scope": {
+    "source_and_proof": "Full static reading",
+    "original_aggregation": "6d45baf28faa556c60bdc0cc00a6ddf8f29735ad",
+    "original_rows": "c3e5c74bf0b0dd675aad08f984d28cd745a5e6c8",
+    "original_primitive": "44ce191bc6aa9abd3ad7816218f32cae67a0b1bc",
+    "original_plan": "97cc35cb31aebf7f5c068f4cbd712c2a7218cd9d",
+    "original_result_and_selected_prompts": "Three original Git blobs were read, SHA256/byte counts checked against the input index, and their actual JSON field layout inspected. This is not a reread of all 17 original payloads."
+  },
+  "original_records_read": [
+    {
+      "name": "result.json",
+      "git_blob": "593ab9a193a92cf5ab392d3dba66e5f9f3592d18",
+      "bytes": 8338,
+      "sha256": "7542563e2ad5bf6d91c6eb063f73c5d509e1520cad5506ee898d547f37246c31"
+    },
+    {
+      "name": "prompt_00.json",
+      "git_blob": "07f14fc30af928e2fc0a99a826466007f89e249f",
+      "bytes": 324579,
+      "sha256": "1e5078ef7d464a4e2032fbc579917742c2e63fef2b70cff16823ce95d20874ef"
+    },
+    {
+      "name": "prompt_15.json",
+      "git_blob": "d98c019ceac52ac4b9cc6146a8247cfceda8cd06",
+      "bytes": 324668,
+      "sha256": "98be1bb2ecfc02ffb52fa1a3904a30385674b9c5238014ee66f0ed15be8790d2"
+    }
+  ],
+  "verified_reasoning": [
+    "F7 = D(-7b) + exp(2m(g+7b)/q) * (1-C(7b)) reuses already saved CDF intervals. The row constraint applies to the eight unweighted probabilities P(N=0..7) with sum 1-F7, not to payoff-weighted M values.",
+    "The last-count positive-row LP uses weights [1,w1,...,w7]; its value and the original separate M0+Mrole enclose the same retained terminal-count integral and may be intersected.",
+    "For TTT, each of the four first/second count-flag pairs has two terminal-count flags with identical paid action probabilities, fee exponent 63/1000, and first two K kernels. The third TEXT refinement leaves insufficient continuation budget and no later policy fee/call, so the pair combines only the last payoff.",
+    "The nine terminal-count LPs, sixteen second-transition LPs and four first-transition LPs total 29 per prompt, 464 for the fixed 16 prompts. The first eight rows have (rho,29) bin/mass keys and the last marginal-only row still carries the required C(7b), D(-7b) and eight count probabilities.",
+    "Every intermediate intersection preserves the same original retained estimand. The 0D/1D components are unchanged; no old count payoff is added again. The four positive TTT coefficients are summed and intersected with the old 2D component before the complete retained prompt value.",
+    "The original global tail upper bound is added exactly once after the 16-prompt mean. The finite-lambda transfer uses the same original alpha and same ideal-real law; per-prompt normalization averages are legitimate here because the frozen static return is common to all 16 prompts.",
+    "The original final gap is already integrated with a count marginal. Tightening its joint count mass does not introduce a second gap truncation or another tail charge.",
+    "The frozen primitive's from_bounds converts exact fractions using directed division; it does not use next_plus. An exact upper endpoint at or below one cannot be rounded above one because one is exactly representable. Thus a positive-row exact upper <=1 is not rejected solely by Fraction-to-Decimal conversion."
+  ],
+  "actual_schema_checks": {
+    "prompt_count_in_original_result": 16,
+    "sampled_prompt_targets": [
+      0,
+      3
+    ],
+    "gap_rows_per_sampled_prompt": 9,
+    "count_probabilities_per_row": 8,
+    "original_flag_terms_per_sampled_prompt": 129,
+    "full_row_CDF_records": 83,
+    "marginal_only_row_CDF_records": 16,
+    "role_mapping": "target TEXT -> plus_target; otherwise TEXT -> plus_wrong",
+    "actual_shared_inner_and_outer_tuple_keys_match_candidate": true
+  },
+  "limits": [
+    "The wrapper must still pin the input index and all original bytes externally; embedded source identities are not self-authentication.",
+    "This review neither executes exp/LP/CDF nor establishes a new numerical interval, wall time, output size, positive gain, statistical acceptance or F64 sampler-error bound.",
+    "Resource supervision, original-byte staging and the eventual complete 16-prompt output require their own actual receipts. Partial prefixes are not a full-mixture conclusion.",
+    "The original unconclusive interval and original source/profile remain unchanged."
+  ],
+  "executed": {
+    "javascript_text_identity_and_JSON_schema_inspection": true,
+    "python_AST": false,
+    "python_import": false,
+    "source_functions": false,
+    "CDF": false,
+    "LP": false,
+    "actor": false,
+    "RNG": false,
+    "H": false,
+    "native": false,
+    "ref_update": false
+  }
+}

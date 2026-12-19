@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.main430f.production-audit-delivery.v1",
+  "status": "complete-static-audit-increment-source-patch-not-applied",
+  "fixed_main": "430f7da79585611adc14e192c1c349aa822f37ee",
+  "previous_main": "009f20254945e6a3b7220c9f43a22a0522d35940",
+  "scope": {
+    "full_files": 30,
+    "full_bytes": 481172,
+    "full_lines": 12872,
+    "prior_partials_completed": 5,
+    "remaining_files_new_full_relative_to_named_ledgers": 25,
+    "one_changed_test_diff_only": true,
+    "whole_repository_semantic_audit_complete": false
+  },
+  "local_directory": "/dev/shm/hepta-ndu-repo-audit-publication/main430f_production_audit",
+  "research_directory_suggestion": "experiments/multimodal_output_portfolio/control/continuation_20261217/main430f_production_audit",
+  "artifacts": [
+    {
+      "path": "MAIN430F_MULTIMODAL_PRODUCTION_AUDIT_ZH.md",
+      "git_blob": "312b06592e4b7e826c2b283ae97584c79b4978f6",
+      "bytes": 20414,
+      "sha256": "c5082c65c40da93cea37db855f20222bfafe31fcc2ca7aa851ab7c566f3be293",
+      "lines": 126,
+      "github_exact_utf8_readback": true
+    },
+    {
+      "path": "SOURCE_READ_LEDGER.json",
+      "git_blob": "21515e30739bf39cbcc2142b0db9c3cb80c36c47",
+      "bytes": 27348,
+      "sha256": "fef6e21cf7e2a6bea62e6aa043162220b6ab8a3acfa9949e8a482761cfe6bc95",
+      "lines": 754,
+      "github_exact_utf8_readback": true
+    },
+    {
+      "path": "OBSERVATIONS.json",
+      "git_blob": "974017751d21ee8dc349bd0af4a82fe4b2840aaf",
+      "bytes": 68641,
+      "sha256": "2a6680639699b8b23bf13fbc9b194abe2725ba4a7877762ca0df172143e401c1",
+      "lines": 1220,
+      "github_exact_utf8_readback": true
+    },
+    {
+      "path": "PATCH_IDENTITIES.json",
+      "git_blob": "79fa399795711ba379e9bc1b447a322807672df0",
+      "bytes": 2762,
+      "sha256": "1559c43b66f64549b72b94add8001e85c756fc45f82537001271465682db4227",
+      "lines": 57,
+      "github_exact_utf8_readback": true
+    },
+    {
+      "path": "proposed_sources/shared_encoder.rs",
+      "git_blob": "7f2583ccdc15ceb2ff763b7c64fc3552b3de1468",
+      "bytes": 11299,
+      "sha256": "f767b0134b237b1facdf78ebd0405e2aab9c70bc6cdd1bd688a747169aac9313",
+      "lines": 363,
+      "github_exact_utf8_readback": true
+    },
+    {
+      "path": "proposed_sources/multimodal_stem.rs",
+      "git_blob": "089fe9b84a0c9e1b51ab3052f7860ba3ce5310da",
+      "bytes": 21750,
+      "sha256": "2bd9ecd7b2e84924d601fe3bc359aea0ff45f09d616b66eb6f4e9d4b89d8fcf7",
+      "lines": 640,
+      "github_exact_utf8_readback": true
+    },
+    {
+      "path": "CONTRACT_COMMENTS.patch",
+      "git_blob": "add3e6a6a940842df2925e0a4c71b38a37fae045",
+      "bytes": 1340,
+      "sha256": "7b5f987773cbf0219ef8b942812e50bb3efb1d3b551b2b31551615c1fd85d556",
+      "lines": 27,
+      "github_exact_utf8_readback": true
+    }
+  ],
+  "source_patch": {
+    "kind": "two doc-comment clarifications only",
+    "added_lines": 6,
+    "deleted_lines": 2,
+    "source_behavior_changed": false,
+    "applied": false,
+    "targets": [
+      {
+        "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "preimage_git_blob": "de693d7e60bbee25ce132f63c6c93d643e65f5a7",
+        "candidate_git_blob": "7f2583ccdc15ceb2ff763b7c64fc3552b3de1468",
+        "non_doc_lines_unchanged": true
+      },
+      {
+        "path": "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+        "preimage_git_blob": "624e4fcbd86d3d0b6604015db547d0a416b3afa9",
+        "candidate_git_blob": "089fe9b84a0c9e1b51ab3052f7860ba3ce5310da",
+        "non_doc_lines_unchanged": true
+      }
+    ]
+  },
+  "findings": [
+    "Production provider-to-independent-Observer-to-owner-terminal learning ingress exists; actual native entry is text-only.",
+    "Shared encoder driver calls do not imply physical model forwards; concrete qualification port reuses recorded Q24 features.",
+    "MP1 binary exists and owns a finite research protocol; external values/digests do not prove critic/decoder execution.",
+    "Moment/covariance numerics, immutable projection/credit validation and actual data provenance are separate obligations."
+  ],
+  "execution": {
+    "candidate_ast": false,
+    "candidate_import": false,
+    "compile": false,
+    "tests": false,
+    "fmt": false,
+    "model": false,
+    "RNG": false,
+    "science": false,
+    "H": false,
+    "git_tree_commit_ref": false
+  },
+  "raw_source_hashes_independently_checked": true,
+  "note": "Root alone applies comments after matching its current research preimages. Main-only audit does not erase implemented research-branch stages or inherit their CI results."
+}

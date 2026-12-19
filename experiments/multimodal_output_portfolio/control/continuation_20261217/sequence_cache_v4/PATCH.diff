@@ -1,0 +1,506 @@
+--- /dev/null
++++ b/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs
+@@ -0,0 +1,273 @@
++//! Bounded V3 sequence reuse. Owner validation and FinalUse remain external.
++//! Charges canonical payload bytes, including retired Arc borrowers, not RSS.
++use std::collections::BTreeMap;
++use std::sync::Arc;
++use std::sync::Weak;
++
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use super::FeatureCoordinatesV3;
++use super::FeatureSequenceIdentityV3;
++use super::ImmutableFeatureSequenceV3;
++use super::MAX_CACHE_ENTRIES;
++use super::SequenceFeatureErrorV3;
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum SequenceCacheErrorV4 {
++    Feature(SequenceFeatureErrorV3),
++    Fenced,
++    FenceCapacityExceeded,
++}
++
++impl From<SequenceFeatureErrorV3> for SequenceCacheErrorV4 {
++    fn from(error: SequenceFeatureErrorV3) -> Self {
++        Self::Feature(error)
++    }
++}
++
++impl std::fmt::Display for SequenceCacheErrorV4 {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        write!(f, "{self:?}")
++    }
++}
++impl std::error::Error for SequenceCacheErrorV4 {}
++
++#[derive(Debug, Default)]
++struct ScopeFence {
++    minimum_epoch: u64,
++    generation: Option<Generation>,
++}
++
++#[derive(Debug)]
++struct Retired {
++    snapshot: Weak<ImmutableFeatureSequenceV3>,
++    values: Weak<[i64]>,
++    mask: Weak<[u8]>,
++    coordinates: Weak<[FeatureCoordinatesV3]>,
++    bytes: usize,
++}
++
++impl Retired {
++    fn live(&self) -> bool {
++        self.snapshot.strong_count() > 0
++            || self.values.strong_count() > 0
++            || self.mask.strong_count() > 0
++            || self.coordinates.strong_count() > 0
++    }
++}
++
++/// Compatible alternative to the V3 data-only cache; does not issue authority.
++/// Fence keys are (principal, purpose), across all source scopes in that pair.
++#[derive(Debug)]
++pub struct SequenceFeatureCacheV4 {
++    maximum_entries: usize,
++    maximum_bytes: usize,
++    resident_bytes: usize,
++    snapshots: BTreeMap<String, Arc<ImmutableFeatureSequenceV3>>,
++    retired: Vec<Retired>,
++    fences: BTreeMap<(StableId, StableId), ScopeFence>,
++    sealed: bool,
++}
++
++impl SequenceFeatureCacheV4 {
++    pub fn new(maximum_entries: usize, maximum_bytes: usize) -> Result<Self, SequenceCacheErrorV4> {
++        if maximum_entries == 0 || maximum_entries > MAX_CACHE_ENTRIES || maximum_bytes == 0 {
++            return Err(SequenceFeatureErrorV3::CapacityExceeded.into());
++        }
++        Ok(Self {
++            maximum_entries,
++            maximum_bytes,
++            resident_bytes: 0,
++            snapshots: BTreeMap::new(),
++            retired: Vec::new(),
++            fences: BTreeMap::new(),
++            sealed: false,
++        })
++    }
++
++    pub fn len(&self) -> usize {
++        self.snapshots.len()
++    }
++
++    pub fn is_empty(&self) -> bool {
++        self.snapshots.is_empty()
++    }
++
++    /// Includes retired payloads; maintenance can reclaim fully dropped payloads.
++    /// Shared arrays across different entries are conservatively charged per entry.
++    pub fn resident_payload_bytes(&self) -> usize {
++        self.resident_bytes
++    }
++
++    pub fn insert(
++        &mut self,
++        now_ms: u64,
++        snapshot: ImmutableFeatureSequenceV3,
++    ) -> Result<Arc<ImmutableFeatureSequenceV3>, SequenceCacheErrorV4> {
++        let key = snapshot.identity.digest()?.to_string();
++        self.check_scope(&snapshot.identity)?;
++        if now_ms >= snapshot.expires_at_ms {
++            return Err(SequenceFeatureErrorV3::Expired.into());
++        }
++        self.reclaim_retired();
++        if self.snapshots.get(&key).is_some_and(|old| now_ms >= old.expires_at_ms) {
++            self.purge_expired(now_ms);
++        }
++        if let Some(old) = self.snapshots.get(&key) {
++            return if old.as_ref() == &snapshot {
++                Ok(Arc::clone(old))
++            } else {
++                Err(SequenceFeatureErrorV3::ConflictingSnapshot.into())
++            };
++        }
++        if self.full(snapshot.payload_bytes) {
++            self.purge_expired(now_ms);
++        }
++        if self.full(snapshot.payload_bytes) {
++            return Err(SequenceFeatureErrorV3::CapacityExceeded.into());
++        }
++        self.resident_bytes = self.resident_bytes.checked_add(snapshot.payload_bytes)
++            .ok_or(SequenceFeatureErrorV3::Overflow)?;
++        let item = Arc::new(snapshot);
++        self.snapshots.insert(key, Arc::clone(&item));
++        Ok(item)
++    }
++
++    pub fn get(
++        &self,
++        now_ms: u64,
++        identity: &FeatureSequenceIdentityV3,
++        expected_content: Digest32,
++    ) -> Result<Option<Arc<ImmutableFeatureSequenceV3>>, SequenceCacheErrorV4> {
++        let key = identity.digest()?.to_string();
++        self.check_scope(identity)?;
++        if expected_content.is_zero() {
++            return Err(SequenceFeatureErrorV3::ContentMismatch.into());
++        }
++        let Some(item) = self.snapshots.get(&key) else {
++            return Ok(None);
++        };
++        if item.identity != *identity || now_ms >= item.expires_at_ms {
++            return Ok(None);
++        }
++        if item.content_digest != expected_content {
++            return Err(SequenceFeatureErrorV3::ContentMismatch.into());
++        }
++        Ok(Some(Arc::clone(item)))
++    }
++
++    /// Only the owner may supply an independently verified current epoch.
++    pub fn revoke_before_epoch(
++        &mut self,
++        principal: &StableId,
++        purpose: &StableId,
++        minimum_epoch: u64,
++    ) -> Result<usize, SequenceCacheErrorV4> {
++        if minimum_epoch == 0 {
++            return Err(SequenceFeatureErrorV3::InvalidIdentity.into());
++        }
++        let fence = self.fence_mut(principal, purpose)?;
++        fence.minimum_epoch = fence.minimum_epoch.max(minimum_epoch);
++        let effective = fence.minimum_epoch;
++        Ok(self.retain(|s| {
++            s.identity.base.principal_id != *principal
++                || s.identity.base.purpose_id != *purpose
++                || s.identity.base.authority_epoch >= effective
++        }))
++    }
++
++    /// Exact selected generation, monotonically advanced; never rolled back.
++    pub fn advance_generation(
++        &mut self,
++        principal: &StableId,
++        purpose: &StableId,
++        generation: Generation,
++    ) -> Result<usize, SequenceCacheErrorV4> {
++        let fence = self.fence_mut(principal, purpose)?;
++        let effective = fence.generation.unwrap_or(generation).max(generation);
++        fence.generation = Some(effective);
++        Ok(self.retain(|s| {
++            s.identity.base.principal_id != *principal
++                || s.identity.base.purpose_id != *purpose
++                || s.identity.base.generation == effective
++        }))
++    }
++
++    pub fn purge_expired(&mut self, now_ms: u64) -> usize {
++        self.retain(|s| now_ms < s.expires_at_ms)
++    }
++
++    fn full(&self, extra: usize) -> bool {
++        self.snapshots.len() + self.retired.len() >= self.maximum_entries
++            || self.resident_bytes.checked_add(extra).is_none_or(|n| n > self.maximum_bytes)
++    }
++
++    fn check_scope(&self, identity: &FeatureSequenceIdentityV3) -> Result<(), SequenceCacheErrorV4> {
++        if self.sealed {
++            return Err(SequenceCacheErrorV4::FenceCapacityExceeded);
++        }
++        let base = &identity.base;
++        if self.fences.get(&(base.principal_id.clone(), base.purpose_id.clone())).is_some_and(|f| {
++            base.authority_epoch < f.minimum_epoch
++                || f.generation.is_some_and(|g| g != base.generation)
++        }) {
++            return Err(SequenceCacheErrorV4::Fenced);
++        }
++        Ok(())
++    }
++
++    fn fence_mut(
++        &mut self,
++        principal: &StableId,
++        purpose: &StableId,
++    ) -> Result<&mut ScopeFence, SequenceCacheErrorV4> {
++        if self.sealed {
++            return Err(SequenceCacheErrorV4::FenceCapacityExceeded);
++        }
++        let key = (principal.clone(), purpose.clone());
++        if self.fences.len() >= self.maximum_entries && !self.fences.contains_key(&key) {
++            // Never evict a fence to make room: disable all admission and reuse.
++            self.sealed = true;
++            self.retain(|_| false);
++            return Err(SequenceCacheErrorV4::FenceCapacityExceeded);
++        }
++        Ok(self.fences.entry(key).or_default())
++    }
++
++    fn retain(&mut self, keep: impl Fn(&ImmutableFeatureSequenceV3) -> bool) -> usize {
++        let old = self.snapshots.len();
++        let retired = &mut self.retired;
++        self.snapshots.retain(|_, s| {
++            if keep(s) {
++                return true;
++            }
++            retired.push(Retired {
++                snapshot: Arc::downgrade(s),
++                values: Arc::downgrade(&s.values_q24),
++                mask: Arc::downgrade(&s.mask),
++                coordinates: Arc::downgrade(&s.coordinates),
++                bytes: s.payload_bytes,
++            });
++            false
++        });
++        self.reclaim_retired();
++        old - self.snapshots.len()
++    }
++
++    fn reclaim_retired(&mut self) {
++        let bytes = &mut self.resident_bytes;
++        self.retired.retain(|r| {
++            if r.live() {
++                return true;
++            }
++            *bytes -= r.bytes;
++            false
++        });
++    }
++}
++
++#[cfg(test)]
++#[path = "sequence_feature_cache_v4_tests.rs"]
++mod tests;
+--- /dev/null
++++ b/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs
+@@ -0,0 +1,142 @@
++use super::*;
++use crate::shared_feature_v2::SharedFeatureIdentityV2;
++use super::super::FeatureModalityV3;
++
++fn identity(principal: &str) -> FeatureSequenceIdentityV3 {
++    let pin = Digest32::of_bytes(b"synthetic cache fixture");
++    FeatureSequenceIdentityV3 {
++        base: SharedFeatureIdentityV2 {
++            principal_id: StableId::new(principal).expect("principal"),
++            purpose_id: StableId::new("read").expect("purpose"),
++            scope_id: StableId::new("cache-test").expect("scope"),
++            generation: Generation::new(1).expect("generation"),
++            authority_epoch: 1,
++            encoder_digest: pin,
++            tokenizer_digest: pin,
++            preprocessor_digest: pin,
++            normalizer_digest: pin,
++            quantization_digest: pin,
++            source_frontier_digest: pin,
++            input_digest: pin,
++        },
++        modality: FeatureModalityV3::Text,
++        preprocessing_digest: pin,
++        adapter_digest: pin,
++    }
++}
++
++fn sample(id: FeatureSequenceIdentityV3, expires_at_ms: u64, value: i64) -> ImmutableFeatureSequenceV3 {
++    ImmutableFeatureSequenceV3::build(
++        id, expires_at_ms, 1, 1, Arc::from([value]), Arc::from([1_u8]),
++        Arc::from([FeatureCoordinatesV3::default()]),
++    ).expect("bounded sequence")
++}
++
++#[test]
++fn revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop() {
++    let id = identity("a");
++    let item = sample(id.clone(), 100, 1);
++    let bytes = item.payload_bytes();
++    let mut cache = SequenceFeatureCacheV4::new(1, bytes).expect("cache");
++    let borrowed = cache.insert(1, item).expect("insert");
++    let detached_clone = borrowed.as_ref().clone();
++    assert_eq!(cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 2), Ok(1));
++    assert_eq!(cache.get(2, &id, borrowed.content_digest()), Err(SequenceCacheErrorV4::Fenced));
++    drop(borrowed);
++    assert_eq!((cache.len(), cache.resident_payload_bytes()), (0, bytes));
++    let mut fresh = id;
++    fresh.base.authority_epoch = 2;
++    assert_eq!(cache.insert(2, sample(fresh.clone(), 100, 2)),
++        Err(SequenceFeatureErrorV3::CapacityExceeded.into()));
++    drop(detached_clone);
++    let expected = sample(fresh, 100, 2);
++    let inserted = cache.insert(2, expected.clone()).expect("reclaim retired loan");
++    assert_eq!(inserted.as_ref(), &expected);
++    assert_eq!((cache.len(), cache.resident_payload_bytes()), (1, bytes));
++}
++
++#[test]
++fn expiry_replacement_charges_old_borrow_and_preserves_expected_hash() {
++    let id = identity("a");
++    let old = sample(id.clone(), 3, 1);
++    let bytes = old.payload_bytes();
++    let mut cache = SequenceFeatureCacheV4::new(2, 2 * bytes).expect("cache");
++    let borrowed = cache.insert(1, old.clone()).expect("old");
++    let current = cache.insert(3, sample(id.clone(), 100, 2)).expect("replacement");
++    assert_eq!(borrowed.as_ref(), &old);
++    assert_eq!(cache.resident_payload_bytes(), 2 * bytes);
++    assert_eq!(cache.get(3, &id, borrowed.content_digest()),
++        Err(SequenceFeatureErrorV3::ContentMismatch.into()));
++    assert_eq!(cache.get(3, &id, current.content_digest()), Ok(Some(Arc::clone(&current))));
++    drop(borrowed);
++    drop(old);
++    cache.purge_expired(3);
++    assert_eq!(cache.resident_payload_bytes(), bytes);
++    let hit = cache.insert(4, current.as_ref().clone()).expect("same immutable entry");
++    assert!(Arc::ptr_eq(&hit, &current));
++    assert_eq!(cache.resident_payload_bytes(), bytes);
++}
++
++#[test]
++fn empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation() {
++    let mut id = identity("a");
++    let principal = id.base.principal_id.clone();
++    let purpose = id.base.purpose_id.clone();
++    let mut cache = SequenceFeatureCacheV4::new(2, 128).expect("cache");
++    cache.revoke_before_epoch(&principal, &purpose, 3).expect("epoch");
++    cache.revoke_before_epoch(&principal, &purpose, 2).expect("no rollback");
++    id.base.authority_epoch = 2;
++    assert_eq!(cache.insert(1, sample(id.clone(), 100, 1)), Err(SequenceCacheErrorV4::Fenced));
++    id.base.authority_epoch = 3;
++    cache.advance_generation(&principal, &purpose, Generation::new(5).expect("five")).expect("generation");
++    for generation in [1, 4, 6] {
++        id.base.generation = Generation::new(generation).expect("generation");
++        assert_eq!(cache.insert(1, sample(id.clone(), 100, 1)), Err(SequenceCacheErrorV4::Fenced));
++    }
++    cache.advance_generation(&principal, &purpose, Generation::new(6).expect("six")).expect("advance");
++    cache.advance_generation(&principal, &purpose, Generation::new(5).expect("five")).expect("no rollback");
++    id.base.generation = Generation::new(6).expect("six");
++    let current = cache.insert(1, sample(id.clone(), 100, 1)).expect("selected generation");
++    assert_eq!(cache.get(1, &id, current.content_digest()), Ok(Some(current)));
++    cache.insert(1, sample(identity("b"), 100, 1)).expect("other principal unaffected");
++}
++
++#[test]
++fn fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge() {
++    let id = identity("a");
++    let other = identity("b");
++    let mut cache = SequenceFeatureCacheV4::new(1, 64).expect("cache");
++    let loan = cache.insert(1, sample(id.clone(), 100, 1)).expect("loan");
++    let hash = loan.content_digest();
++    let bytes = loan.payload_bytes();
++    cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 1).expect("first fence");
++    assert_eq!(cache.revoke_before_epoch(&other.base.principal_id, &other.base.purpose_id, 2),
++        Err(SequenceCacheErrorV4::FenceCapacityExceeded));
++    assert_eq!((cache.len(), cache.resident_payload_bytes()), (0, bytes));
++    assert_eq!(cache.get(1, &id, hash), Err(SequenceCacheErrorV4::FenceCapacityExceeded));
++    drop(loan);
++    cache.purge_expired(1);
++    assert_eq!(cache.resident_payload_bytes(), 0);
++    assert_eq!(cache.insert(1, sample(id, 100, 1)), Err(SequenceCacheErrorV4::FenceCapacityExceeded));
++}
++
++#[test]
++fn a_separately_borrowed_mask_keeps_the_retired_entry_charged() {
++    let id = identity("a");
++    let mask: Arc<[u8]> = Arc::from([1_u8]);
++    let item = ImmutableFeatureSequenceV3::build(
++        id.clone(), 3, 1, 1, Arc::from([1_i64]), Arc::clone(&mask),
++        Arc::from([FeatureCoordinatesV3::default()]),
++    ).expect("bounded sequence");
++    let bytes = item.payload_bytes();
++    let mut cache = SequenceFeatureCacheV4::new(1, bytes).expect("cache");
++    let loan = cache.insert(1, item).expect("insert");
++    cache.purge_expired(3);
++    drop(loan);
++    assert_eq!(cache.insert(3, sample(id.clone(), 100, 2)),
++        Err(SequenceFeatureErrorV3::CapacityExceeded.into()));
++    assert_eq!(cache.resident_payload_bytes(), bytes);
++    drop(mask);
++    cache.insert(3, sample(id, 100, 2)).expect("last payload loan dropped");
++    assert_eq!(cache.resident_payload_bytes(), bytes);
++}
+--- a/codex-rs/hepta-infer-core/src/sequence_feature_v3.rs
++++ b/codex-rs/hepta-infer-core/src/sequence_feature_v3.rs
+@@ -16,6 +16,11 @@
+ use codex_hepta_types::StableId;
+ 
+ use crate::shared_feature_v2::SharedFeatureIdentityV2;
++
++#[path = "sequence_feature_cache_v4.rs"]
++mod cache_v4;
++pub use cache_v4::SequenceCacheErrorV4;
++pub use cache_v4::SequenceFeatureCacheV4;
+ 
+ const MAX_ROWS: usize = 256;
+ const MAX_WIDTH: usize = 512;
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker.rs
+@@ -1006,6 +1006,10 @@
+ pub use sequence_cpu_v3::SequenceReadFenceV3;
+ pub use sequence_cpu_v3::evaluate_sequence_heads_v3;
+ 
++#[path = "model_worker_sequence_cache_v4.rs"]
++mod sequence_cache_v4;
++pub use sequence_cache_v4::evaluate_cached_sequence_heads_v4;
++
+ #[path = "model_worker_stem_v4.rs"]
+ mod frozen_stem_v4;
+ pub use frozen_stem_v4::FrozenProjectionProfileV4;
+--- /dev/null
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs
+@@ -0,0 +1,29 @@
++//! Revalidate cache scope and content immediately before the existing V3 Reader.
++//! The caller still supplies owner-admitted identity, source and FinalUse.
++//! This numeric path never creates authorization or production completion.
++use std::sync::Arc;
++use codex_hepta_infer_core::sequence_feature_v3::SequenceCacheErrorV4;
++use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureCacheV4;
++use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureErrorV3;
++use super::SequenceBatchObservationV3;
++use super::SequenceCellHeadV3;
++use super::SequenceReadErrorV3;
++use super::SequenceReadFenceV3;
++use super::evaluate_sequence_heads_v3;
++
++pub fn evaluate_cached_sequence_heads_v4(
++    cache: &SequenceFeatureCacheV4,
++    fence: &SequenceReadFenceV3,
++    heads: &[Arc<SequenceCellHeadV3>],
++) -> Result<SequenceBatchObservationV3, SequenceReadErrorV3> {
++    let snapshot = cache.get(
++        fence.now_ms, &fence.expected_identity, fence.expected_content_digest,
++    ).map_err(|error| match error {
++        SequenceCacheErrorV4::Fenced => SequenceReadErrorV3::StaleFeature,
++        SequenceCacheErrorV4::FenceCapacityExceeded => SequenceReadErrorV3::BudgetExceeded,
++        SequenceCacheErrorV4::Feature(SequenceFeatureErrorV3::ContentMismatch) =>
++            SequenceReadErrorV3::ContentMismatch,
++        SequenceCacheErrorV4::Feature(_) => SequenceReadErrorV3::InvalidFeatureIdentity,
++    })?.ok_or(SequenceReadErrorV3::StaleFeature)?;
++    evaluate_sequence_heads_v3(fence, &snapshot, heads)
++}
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs
+@@ -400,3 +400,23 @@
+     assert_eq!(a.cells, b.cells);
+     assert_ne!(a.observation_digest, b.observation_digest);
+ }
++
++#[test]
++fn cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation() {
++    use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureCacheV4;
++    use super::super::evaluate_cached_sequence_heads_v4;
++    let id = identity(FeatureModalityV3::Text);
++    let sequence = two_rows(id.clone());
++    let heads = [head(&id, "cell:cached", SequenceAttentionPolicyV3::Causal, vec![Q24, 0])];
++    let mut cache = SequenceFeatureCacheV4::new(2, 2 * sequence.payload_bytes()).expect("cache");
++    let loan = cache.insert(1, sequence.as_ref().clone()).expect("cached sequence");
++    let request = fence(&sequence);
++    let direct = evaluate_sequence_heads_v3(&request, &sequence, &heads).expect("direct reader");
++    let cached = evaluate_cached_sequence_heads_v4(&cache, &request, &heads).expect("cached reader");
++    assert_eq!(cached, direct);
++    cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 4).expect("new epoch");
++    assert_eq!(evaluate_cached_sequence_heads_v4(&cache, &request, &heads),
++        Err(SequenceReadErrorV3::StaleFeature));
++    assert_eq!(loan.as_ref(), sequence.as_ref());
++    assert_eq!(cache.resident_payload_bytes(), sequence.payload_bytes());
++}

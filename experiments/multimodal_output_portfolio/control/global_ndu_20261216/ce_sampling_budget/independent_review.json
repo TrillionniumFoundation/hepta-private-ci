@@ -1,0 +1,163 @@
+{
+  "schema": "hepta-ce-budget-oracle-independent-review-v1",
+  "reviewed_at_utc": "2026-12-17T06:20:58.591376+00:00",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "conclusion": "No blocking mathematical or implementation issue found in the reviewed finite oracle contract.",
+  "scope": "Complete static source/README review plus read-only inspection and identity checks of the already completed execution; no cohort was rerun.",
+  "reviewed_files": {
+    "ce_budget_oracle.py": {
+      "git_blob": "e204bf5065cd12fd21342fc0c7274c2f44ef9b58",
+      "bytes": 13842,
+      "sha256": "0aa1d8f9901d3bfb83d038c9833d130338a500e1c5953ce1da8fff2e1091dc76"
+    },
+    "README.md": {
+      "git_blob": "b37995f9d8705c8fb6f4f73c30fac74b7ddf5824",
+      "bytes": 6188,
+      "sha256": "780bae95a1743eae13afdc46cc850a70e0f5233e652884b72fc10ff03a809eee"
+    },
+    "verification.json": {
+      "git_blob": "d19d46de008f7a435e92e8a6ead46cb32628c134",
+      "bytes": 49821,
+      "sha256": "2ea033121bce4e0c99ca38e1be3fa7dcd31f73607f5275ba324320154067db16"
+    },
+    "execution_receipt.json": {
+      "git_blob": "61bc4947c40f7c924059020bf8ff4e1d60a1120f",
+      "bytes": 1494,
+      "sha256": "3c4d333f7ce092a17dec3fc500baec24ab1cfbe7d2fe3c94f0a4e33471e513e3"
+    },
+    "bounded_runner.py": {
+      "git_blob": "b7a3ff2fb5187e2ba4c181a282507b8f1142dbc0",
+      "bytes": 3304,
+      "sha256": "94701210d52828bced23a96185596771989d75756a2d64b6ebb1a2f2811eeae6"
+    },
+    "stdout.log": {
+      "git_blob": "524c24f77c763e6d146bf2d0897b9592a589213c",
+      "bytes": 189,
+      "sha256": "1c5635b188ecdac6d0313d75e61d87d2caa9a2d4b838d100ebfa159e897dc9c6"
+    }
+  },
+  "checks": {
+    "all_reported_file_hashes_and_lengths_match_actual_bytes": true,
+    "exact_git_blobs_match": true,
+    "kkt_stationarity_lower_bound_sign_and_convex_sufficiency": true,
+    "positive_coefficient_feasible_high_multiplier_bracket": true,
+    "minimum_budget_and_all_zero_boundaries_handled": true,
+    "fraction_cost_check_on_returned_continuous_decimal_strings": true,
+    "integer_minima_and_exact_costs_verified": true,
+    "integer_dp_and_separate_cartesian_enumeration_agree_at_both_precisions": true,
+    "integer_choices_agree_across_80_and_120_digits": true,
+    "zero_coefficient_minimum_canonicalization_preserves_optimal_objective": true,
+    "declared_real_floor_bound_continuous_le_integer_le_floor_le_sqrt2_continuous": true,
+    "unequal_cost_greedy_failures_match_independent_analytic_counterexamples": true
+  },
+  "reviewed_actual_execution": {
+    "python_version": "3.12.16",
+    "exit_code": 0,
+    "wall_seconds": 2.2816740370035404,
+    "child_user_seconds": 2.259292,
+    "child_system_seconds": 0.018135,
+    "peak_rss_bytes": 11796480,
+    "complete": true,
+    "case_count": 7,
+    "precisions": [
+      80,
+      120
+    ],
+    "feasible_canonical_vectors_each_precision": 9858,
+    "cases": [
+      {
+        "name": "budget96",
+        "integer_counts": [
+          12,
+          16,
+          13
+        ],
+        "spent": "96",
+        "feasible_canonical_vectors_each_precision": 9139
+      },
+      {
+        "name": "budget26",
+        "integer_counts": [
+          2,
+          4,
+          4
+        ],
+        "spent": "26",
+        "feasible_canonical_vectors_each_precision": 4
+      },
+      {
+        "name": "minimum_budget",
+        "integer_counts": [
+          2,
+          3,
+          4
+        ],
+        "spent": "24",
+        "feasible_canonical_vectors_each_precision": 1
+      },
+      {
+        "name": "all_zero",
+        "integer_counts": [
+          2,
+          3,
+          4
+        ],
+        "spent": "24",
+        "feasible_canonical_vectors_each_precision": 1
+      },
+      {
+        "name": "one_zero",
+        "integer_counts": [
+          18,
+          3,
+          18
+        ],
+        "spent": "96",
+        "feasible_canonical_vectors_each_precision": 703
+      },
+      {
+        "name": "greedy2",
+        "integer_counts": [
+          1,
+          2
+        ],
+        "spent": "8",
+        "feasible_canonical_vectors_each_precision": 3
+      },
+      {
+        "name": "greedy3",
+        "integer_counts": [
+          1,
+          2,
+          1
+        ],
+        "spent": "9",
+        "feasible_canonical_vectors_each_precision": 7
+      }
+    ]
+  },
+  "independent_counterexamples": {
+    "source_blob": "895584c4431ec1f641a1721af31ab61d54538359",
+    "proof_blob": "3ef9844f22528337c4538334d0a9232c7970b414",
+    "actual_output_blob": "3a2ce60313b861d93d80ea4beec3056523eda7e5",
+    "execution_receipt_blob": "b00b4fe908d11b81066819ccecc95f35cbcd2bfa",
+    "cases": 2,
+    "all_feasible_points": 10,
+    "full_budget_counterexample_gap": "(7/30)*(1-1/sqrt(2)) > 0"
+  },
+  "limitations": [
+    "Objective comparisons use Decimal square roots, not rigorous directed-rounding intervals; cross-precision agreement is numerical evidence.",
+    "Integer DP is restricted to declared positive integer cost units and budget at most 512; fractional costs are not rounded into this domain.",
+    "Only the separable sampling-error bound is optimized; coefficients, degrees, query counts and failure allocation are predeclared.",
+    "Additive modeled costs do not establish costs for a variable nested sampling tree or measured hardware performance.",
+    "No model quality, global neural control optimum, training, cloud allocation or scientific experiment is inferred."
+  ],
+  "review_execution_ledger": {
+    "oracle_cohort_reruns": 0,
+    "model_calls": 0,
+    "training_updates": 0,
+    "scientific_trials": 0,
+    "cloud_allocations": 0
+  }
+}

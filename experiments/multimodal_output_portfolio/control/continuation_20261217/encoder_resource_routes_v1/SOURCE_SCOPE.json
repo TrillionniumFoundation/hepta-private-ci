@@ -1,0 +1,133 @@
+{
+  "schema": "ordinary-kaggle-model-source-static-closure-v2",
+  "status": "source_dispatch_closed_live_admission_unverified",
+  "supersedes": {
+    "route_blob": "f99cd62118cc296f540df9cf3cc7b93fdef698e5",
+    "scope_blob": "07369d8892d88278f01ea721b9a7b2ea0b9c2560",
+    "reason": "Actual ordinary shell selects two private-input batch releases, with 66760-byte backing jobs, rather than the previously reviewed copies."
+  },
+  "installed_base": {
+    "git_blob": "7b440647992d6a19747b72552a3be602a9542584",
+    "bytes": 115383,
+    "sha256": "bd9096289d9e1a8612488f96fb0c91c984e504fef07c0a77d5e7c3050c5ee5e9"
+  },
+  "installed_adoption_sha256": "b4251002dccb3721c02baed34bf8308fe78b8bb88e8fb594ca2ea0ca619d86e3",
+  "active_ordinary_sources": {
+    "ordinary_entry": "/home/qian-qi/.local/bin/hepta-compute",
+    "ordinary_account_entry": "/home/qian-qi/.local/bin/hepta-kaggle-account",
+    "outer_wrapper": {
+      "bytes": 1076,
+      "sha256": "38019d7c7fbdf23d07c22e81e40a8e5ea5a15c7cf90e919888e172ae2410d59b",
+      "full_bytes_verified": true,
+      "whole_source_read": true
+    },
+    "groups": [
+      {
+        "accounts": [
+          "qiqian",
+          "tomas"
+        ],
+        "launcher": "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-196d-20261203-v3/account_launcher.py",
+        "launcher_bytes": 6490,
+        "launcher_sha256": "ddcaeaea5f7d52c029962b0824ce6f8a29421af6d0a934964d3e40c620752bf2",
+        "batch_release": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-196d-20261203-v3",
+        "transport_bytes": 24673,
+        "transport_sha256": "28f4183a8c541077c85c3a0e04d7a0a2b84b7e6736ad06ddf79a9226155e710a",
+        "contract_bytes": 6177,
+        "contract_sha256": "5b6a7fe714fdd32506707651ee3a98d9e81846e3eaaab4db83bda13d5895f309"
+      },
+      {
+        "accounts": [
+          "sunfo"
+        ],
+        "launcher": "/home/qian-qi/.hepta-kaggle-adoption-releases/ordinary-account-private-inputs-nbm-20261204-create-ref-v1/account_launcher.py",
+        "launcher_bytes": 6500,
+        "launcher_sha256": "8eafc6f286b23cb63616d259dc62b16d6f076b70e115a007ed2148c4e022f870",
+        "batch_release": "/home/qian-qi/.hepta-kaggle-adoption-releases/batch-private-inputs-nbm-20261204-create-ref-v1",
+        "transport_bytes": 24998,
+        "transport_sha256": "54cf44baba15112b4cc6bc9b31d83bae2cbc1b9c0f7c4df0a5507368f04914e2",
+        "contract_bytes": 6242,
+        "contract_sha256": "250a0888a08c90151b5c17495a9f14ba6219db839e26d0bdf2dc658663e92293"
+      }
+    ],
+    "shared_module_identities": {
+      "hepta_kaggle.py": {
+        "bytes": 10637,
+        "sha256": "a7c0f17d16f1f7cde6a8687998f1d471f1b5f20db35a5bb2905ef862e0efc3de",
+        "scope": "Both group originals independently byte-hashed and compared exact; full common CLI read."
+      },
+      "kaggle_create_only.py": {
+        "bytes": 19000,
+        "sha256": "cf47a57c22447a2b018d9613dc4b52a6b7bfa30eb76a6a0f930a8d5a11f7d5d1",
+        "scope": "Both originals hashed; full common 274-line source read."
+      },
+      "kaggle_jobs.py": {
+        "bytes": 66760,
+        "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef",
+        "scope": "ROOT file_info gives this same size/SHA in both actual releases; qiqian/tomas full original independently hashed locally. Relevant actual base receipt/ref/status/resume/manifest/artifact functions read; no claim of second complete sunfo byte transport or whole-library audit."
+      }
+    },
+    "actual_model_source_argument_chain_source_closed": true,
+    "actual_execution_or_import_validation": false,
+    "chain": [
+      "hepta-compute parser plan --model-source",
+      "base plan immutable intent.kaggle_model_sources",
+      "base kaggle_submit_args",
+      "actual ordinary account shell -> account launcher -> selected batch release",
+      "actual hepta_kaggle.py parser a.model_source -> CreateOnlyKaggleAdapter.submit(model_sources=...)",
+      "CreateOnly submit intent.model_sources -> values.model_data_sources",
+      "actual transport submit -> kernels.KernelsApiService/SaveKernel, ApiSaveKernelRequest"
+    ],
+    "distinction": "v13 70039-byte jobs and old batch-0.1.8 57631-byte jobs are separately verified historical/reference copies; neither is substituted for the actual 66760-byte backing source.",
+    "excluded_branches": [
+      "qiqian input-diagnose",
+      "signed completed-target adoption",
+      "private dataset input-* actions",
+      "recovered cache artifact import"
+    ],
+    "credentials_or_account_config_read": false
+  },
+  "historical_copies_not_active": {
+    "v13_jobs": {
+      "bytes": 70039,
+      "sha256": "b3611eeef6624952ac0ec6b655e08dcb2ef9b757f12229dc16e060dcd4a14931"
+    },
+    "old_batch_jobs": {
+      "bytes": 57631,
+      "sha256": "44405daa976f741639ca9596ced1e131263e17e90b71b81010b4947c60a4a337"
+    }
+  },
+  "actual_originals_root": "/workspace/hepta-ndu-research/publication_queue/runtime_resource_read_20261218/",
+  "root_raw_transport_records": [
+    "KAGGLE_SOURCE_TRANSPORT.json",
+    "ORDINARY_KAGGLE_CHAIN_TRANSPORT.json",
+    "ACTUAL_NORMAL_LAUNCHERS_TRANSPORT.json",
+    "ACTUAL_BATCH_ENTRY_TRANSPORT.json",
+    "ACTUAL_CREATE_ONLY_TRANSPORT.json",
+    "ACTUAL_NORMAL_JOBS_TRANSPORT.json"
+  ],
+  "manifest": "../encoder_kaggle_version1_readonly_v1/INSTALLED_CHAIN_READS.json",
+  "public_source_manifest": "../encoder_kaggle_version1_readonly_v1/SOURCE_EVIDENCE.json",
+  "scope": "This task closes the narrow ordinary model-source dispatch/argument/source chain. It does not claim a whole-library semantic audit, installed third-party import success, live account readiness, complete model metadata, mounted bytes, or model inference.",
+  "operations": {
+    "h_calls": 0,
+    "provider_evaluations": 0,
+    "plans_created": 0,
+    "runtimes_allocated": 0,
+    "downloads": 0,
+    "imports_or_inference": 0,
+    "training": 0,
+    "git_ref_writes": 0
+  },
+  "admitted": {
+    "resource": false,
+    "model_identity": false,
+    "dependencies": false,
+    "four_modal_encoder": false,
+    "downstream_ndu": false
+  },
+  "model_candidate": "google/embeddinggemma-2/transformers/embeddinggemma-2/1",
+  "candidate_is_derived": true,
+  "actual_model_numeric_ids_and_assets_observed": false,
+  "model_equals_hf_revision": false
+}

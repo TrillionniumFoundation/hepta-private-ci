@@ -1,0 +1,35 @@
+{
+  "schema": "hepta-sandbox-feature-unification-static-review-v1",
+  "source_head": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc",
+  "files": {
+    "codex-rs/v8-poc/src/lib.rs": {
+      "bytes": 5704,
+      "sha256": "7e5efb1b5a5094fd4353d8697190b4408772e47f949d73d4f2c9cc8505f38cef",
+      "git_blob": "09e843f52e5b2cb87b7e218f223c89f2b7103311"
+    },
+    ".github/workflows/blocking-ci.yml": {
+      "bytes": 11300,
+      "sha256": "a2ca01b0091a8b4b989afccbebb2b7d36b8494ad4bedde960d2852340d80e533",
+      "git_blob": "426445126bc4e519c81ef0a988a576bae737502f"
+    },
+    ".github/workflows/v8-canary.yml": {
+      "bytes": 17859,
+      "sha256": "a471d35f6073097d9709e60bf7a09d6f212db5ec3f2157a68c0518e76f1312ef",
+      "git_blob": "5341277e0d2845be012feca1a5c26d18f2f1273c"
+    }
+  },
+  "checks": [
+    "native explicit sandbox expectation present; original dependency command retained",
+    "existing canary both real artifact polarities receive explicit expectation"
+  ],
+  "rust_compiled": false,
+  "rust_tests_executed": false,
+  "just_fmt_executed": false,
+  "missing_local_tools": [
+    "rustc",
+    "cargo",
+    "rustfmt",
+    "just"
+  ],
+  "ci_validation_pending": true
+}

@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.muni-media-boundary.independent-static-review.v1",
+  "reviewer": "runtime_compute",
+  "subject_git_blob": "eb14529665c94e301325f46d99994ce64e4b3a22",
+  "status": "final_static_review_no_remaining_blocker_in_the_reviewed_scope",
+  "upstream_repository": "KAIST-Visual-AI-Group/MUNI",
+  "upstream_commit": "581bcab7921f2046342c294dc4559c806d5e301c",
+  "method": {
+    "report_full_read": true,
+    "report_lines": 130,
+    "full_files_read": [
+      "scripts/data_prep/image_text_audio/features.py",
+      "muni/modules/latent.py",
+      "muni/evaluation/image_text_audio/decoding.py",
+      "muni/evaluation/image_text_audio/encoders.py",
+      "docs/data.md",
+      "configs/image_text_audio/muni_poe.yaml"
+    ],
+    "focused_sections_read": {
+      "configs/image_text_audio/base.yaml": "feature dimension, encoder modules, all decoder modules/routing, prior, model asset paths",
+      "muni/evaluation/image_text_audio/models.py": "full text/image/audio decoder constructors and closures, complete image-renderer defaults, cache/binding interfaces"
+    },
+    "original_cpu_record_read": "9e13e11a3c74548715cd719db9bad8f286c2e176",
+    "whole_upstream_tree_reenumerated": false,
+    "ast_or_code_executed": false,
+    "model_or_data_downloaded": false,
+    "inference_or_training_performed": false,
+    "old_experiment_protocol_modified": false,
+    "final_delta_read": true,
+    "exact_javascript_reversal_of_four_changes_restores_original": true,
+    "error_transfer_proposition_text_unchanged": true
+  },
+  "supported_boundaries": [
+    "The documented raw-text feature basis is local EmbeddingGemma300m through SentenceTransformer with normalization disabled before per-modality standardization; same-dimensional CLIP text vectors are not a drop-in input.",
+    "Raw image features use the checked OpenAI ViT-L/14 architecture, whereas separate metric encoders use ViT-B/32 OpenAI through OpenCLIP.",
+    "Raw audio features use the nonfusion HTSAT-base branch, normalized512-dimensional projected features and512-to768 bridge; this differs from the larger_clap_music_and_speech metric path.",
+    "The768-to1536 modality encoders split mean/log-variance. Feature inputs are not already raw-media encoders, and decoder law includes upstream conditional uncertainty.",
+    "The audio latent-feature decoder really has a one-backbone sample method. Its feature-to-waveform codec adds unstandardization,768-to512 bridge and the AudioLDM pipeline with20 configured inference steps.",
+    "Image feature generation is a10-block MLP flow with25 Euler steps and CFG4 in the fixed base config; later image rendering is a distinct pipeline.",
+    "The main text adapter is autoregressive and its already-decoded string lists pass through; the generic Gemmae feature decoder is an alternative path, not a second mandatory LM stage.",
+    "Stable UnCLIP's wrapper does not specify inference steps, while Cascade has explicit1024 resolution/prior20/decoder10 defaults. None of these settings is an observed latency bound.",
+    "No video decoder route is exposed by this fixed image-text-audio configuration or decoding dispatcher.",
+    "The9e13 record reports243085824 selected parameters,251 state tensors, three feature-encoder calls, one prior call, one audio decoder call and352 total image batch NFE/704 sample NFE. It explicitly reports synthetic inputs, no natural media and zero training."
+  ],
+  "mathematical_review": {
+    "correct_under_stated_same_policy_class_and_undiscounted_constant_eta_contract": true,
+    "terminal_construction": "For a fixed jointly specified decoder law, conditional CE of terminal quality minus decoder cost preserves their correlation and composes with upstream conditional entropic operators.",
+    "error_argument": "A uniform terminal value error epsilon is transported by monotonicity and cash translation into a per-policy value error at most epsilon. Comparing the proxy delta-suboptimal policy to each true-policy candidate and taking the supremum gives2epsilon+delta without requiring an attained optimum.",
+    "additive_cost_error": "A pathwise accumulated upstream cost discrepancy bounded by kappa gives epsilon+kappa per policy and2(epsilon+kappa)+delta regret, provided legal histories/actions and the compared law are unchanged.",
+    "non_claims": [
+      "No epsilon or kappa has been measured.",
+      "A finite pilot mean alignment error is not a uniform reachable-state error bound.",
+      "The constant does not automatically apply to discounted or arbitrary recursive NDU."
+    ]
+  },
+  "remaining_execution_limits": [
+    "Reading local asset paths and documentation does not admit the actual future encoder/decoder weight bytes, tokenizer, license, device, precision or cached assets.",
+    "The plan still needs genuine natural outputs, frozen external quality and independent data before it can claim full multimodal model improvement.",
+    "No part of this review closes the outstanding natural36-plan first-run or video implementation gap."
+  ],
+  "previous_subject_git_blob": "47f95a77f4982fea0f78c319551cb927e889392f",
+  "previous_review_git_blob": "3f732830bbf8517e84980ddaf3ba2eab0133c133",
+  "resolved_findings": [
+    {
+      "severity": "literal_name_correction",
+      "report_location": "section2 text decoder table",
+      "observed": "Official base.yaml uses muni.models.text.gemmae_projector.GemmaeReuseProjector.",
+      "requested": "Replace GemmaReuseProjector with GemmaeReuseProjector.",
+      "resolution": "Final report contains the requested correction or clarification."
+    },
+    {
+      "severity": "clarification",
+      "report_location": "conditional terminal value",
+      "requested": "Treat(z,x) as sufficient conditioning for the fixed joint decoder kernel; expand to history/belief/other decoder state if that law depends on information omitted from the shorthand.",
+      "resolution": "Final report contains the requested correction or clarification."
+    },
+    {
+      "severity": "clarification",
+      "report_location": "existing CPU record",
+      "requested": "The three observed encoders consume already-supplied768-dimensional features and compute posterior parameters; the record does not establish raw EmbeddingGemma/CLIP/CLAP calls.",
+      "resolution": "Final report contains the requested correction or clarification."
+    },
+    {
+      "severity": "implementation_cost_note",
+      "requested": "Cascade currently loops over each feature row and calls prior plus decoder separately. Count actual dispatches and batching; scheduler steps, generated tokens and field evaluations are not interchangeable operation counts.",
+      "resolution": "Final report contains the requested correction or clarification."
+    }
+  ],
+  "remaining_findings": []
+}

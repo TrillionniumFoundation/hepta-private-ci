@@ -1,0 +1,130 @@
+{
+  "schema": "hepta.sequence-cache.actions.delivery.v3",
+  "status": "REVIEWED_CANDIDATE_ROOT_SINGLE_PUSH_REQUIRED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "source_commit": "f6c34307bdd884b577783bac6e5617779eaaaae9",
+  "source_tree": "d0f02b1772c101b8aea870df5e1fe3b1b362dfce",
+  "base_commit": "c3955df63675bcfdb759974d914d585e21980731",
+  "expected_ancestor_distance": 5,
+  "workflow_path": ".github/workflows/ndu-sequence-cache-engineering-v3.yml",
+  "trigger_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v3/RUN_ACTIONS.json",
+  "source_pins": 34,
+  "source_pin_bytes": 778174,
+  "six_product_rust_blobs_unchanged": true,
+  "old_30_pin_tuples_unchanged": true,
+  "sparse_checkout": [
+    ".cargo",
+    "codex-rs",
+    "docs",
+    "scripts"
+  ],
+  "stages": [
+    "same-source cargo build --locked -p codex-cli --bin codex; actual binary SHA/stat/version",
+    "just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host",
+    "just fix -p codex-hepta-infer-core -p codex-hepta-infer-worker-host",
+    "just fmt --base c3955df63675bcfdb759974d914d585e21980731"
+  ],
+  "required_junit_unique_pass_leaves": 7,
+  "whole_just_test_must_succeed": true,
+  "total_test_count": "Observe actual JUnit; not predicted",
+  "junit_path": "source/codex-rs/target/nextest/local/junit.xml",
+  "budget": {
+    "job_minutes": 90,
+    "gate_step_minutes": 79,
+    "shared_command_seconds": 4500,
+    "build_codex_seconds": 1800,
+    "test_seconds": 1800,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "physical_memory_or_aggregate_cpu_limit_claimed": false,
+    "python_publication_not_governed_by_command_window": true
+  },
+  "postprocessed_content_tested": false,
+  "allowed_patch_paths": [
+    "codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs",
+    "codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs",
+    "codex-rs/hepta-infer-core/src/sequence_feature_v3.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs",
+    "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs"
+  ],
+  "old_failure": {
+    "run_id": "50335953407",
+    "job_id": "155275664316",
+    "zip_git_blob": "467954673b17494d8959e0a5f6f11ad9cb6d0455",
+    "zip_bytes": 1021398,
+    "zip_sha256": "8c714eefbe22e33076da6f2ce28864a64e20ee865b9f6771fcf775ad6e9669f9",
+    "complete_reception_report": "d6d7460be27a83d312bb9f0bf677c0da5a270e1a",
+    "preserved": true
+  },
+  "verification": {
+    "all_payload_git_readbacks_identical": true,
+    "text_replay_helper_edits": 24,
+    "text_replay_workflow_edits": 8,
+    "candidate_ast_import_execution": false,
+    "H_or_refs": false,
+    "independent_peer_git_blob": "f8b1e95fbbe3b8e9984332dfe5cbb7538a2c0fdb",
+    "actual_success_claimed": false
+  },
+  "publication": {
+    "sole_ref_writer": "root",
+    "single_new_push_after_root_full_review": true,
+    "old_runs_unchanged": true,
+    "nonmechanical_lines": 642
+  },
+  "payload_count": 6,
+  "payload_bytes": 68890,
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v3/run_sequence_cache_ci.py",
+      "mechanical": false,
+      "bytes": 28969,
+      "lines": 397,
+      "sha256": "caf486296479ea1b373c38f72f4566966d1c2c3235572915c518e68db7bef60f",
+      "git_blob": "3bd0360699a07c6ea5667884767f73c92bc145bc"
+    },
+    {
+      "path": ".github/workflows/ndu-sequence-cache-engineering-v3.yml",
+      "mechanical": false,
+      "bytes": 4672,
+      "lines": 114,
+      "sha256": "3ba52a1bc8a2b937296b2090e4851ea116ca022daebca8a50930cc6a84d988ea",
+      "git_blob": "99f18358385a9116d0dc3b153de63776ff946b98"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v3/RUN_ACTIONS.json",
+      "mechanical": true,
+      "bytes": 10064,
+      "lines": 247,
+      "sha256": "498c452bb27c7fe02821b70beb548099a217f071668f29b422c1a2c55e31b2a5",
+      "git_blob": "fce02f064d67d083cd3488a2fe72d0ff9c56935e"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v3/PROTOCOL_ZH.md",
+      "mechanical": false,
+      "bytes": 6600,
+      "lines": 75,
+      "sha256": "30bf8ce59c27621728b4f9910ba18fe6479e7eedcb9e15e0849ad568f43d5d8d",
+      "git_blob": "54827b911d0eaa9b90ae9578581f58ec38449625"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v3/EXACT_DELTA.json",
+      "mechanical": true,
+      "bytes": 13607,
+      "lines": 263,
+      "sha256": "ab9929bc5853f15c82d59137a5a5e9821fd853f23732dee9a4a7fe286921117c",
+      "git_blob": "82df1afd80c877bac984fca9320972a87f4e291b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v3/INDEPENDENT_REVIEW_ZH.md",
+      "mechanical": false,
+      "bytes": 4978,
+      "lines": 56,
+      "sha256": "7f724d694fadb6f371609b433539f433d1dffd9795a81a4975bdc207a00a9acc",
+      "git_blob": "f8b1e95fbbe3b8e9984332dfe5cbb7538a2c0fdb"
+    }
+  ]
+}

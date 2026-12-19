@@ -1,0 +1,83 @@
+{
+  "schema": "hepta-priority-integration-bounded-static-review-v1",
+  "reviewer": "/root/runtime_compute",
+  "status": "no_static_blocker_found",
+  "sources": {
+    "runner": {
+      "path": "run_priority_integration_bounded.py",
+      "git_blob": "0648b2c1a6ec99f75b800a2f83ce66e4fcfeca9c",
+      "bytes": 13049,
+      "sha256": "de8c286bd8574e80ac4f5a0dac5008dc1a011eb2d38e279d929baf86f69200d3"
+    },
+    "verifier": {
+      "path": "verify_priority_integration.py",
+      "git_blob": "8bc7d3f1f4bb9b28d843f17748d3dd1e3e56ea4f",
+      "bytes": 17579,
+      "sha256": "fcd02cccb0d09248153b1f91c663cdcac76f07d14a15bfdf6e4bd86e2b7b99ce"
+    },
+    "protocol": {
+      "git_blob": "a7cb7efcca6235239c019b304d5c45d6e5fb6c2f"
+    },
+    "previous_runner": {
+      "git_blob": "43140cdae2f760d9ddfc0a0bb1ce300a39fbd18f",
+      "scope": "source comparison only; prior execution is not evidence that the new integration gate passed"
+    }
+  },
+  "method": {
+    "runner_full_text_read": true,
+    "verifier_full_text_read": true,
+    "protocol_full_text_read": true,
+    "previous_runner_text_diff_read": true,
+    "python_ast_parsed": false,
+    "modules_imported": false,
+    "child_or_fixture_executed": false,
+    "scientific_inputs_prepared": false,
+    "provider_calls": 0,
+    "h_calls": 0,
+    "ref_updates": 0,
+    "source_sha256_values": "quoted frozen identities; Git blob contents were read, no new local hashing or execution receipt is asserted"
+  },
+  "findings": [
+    {
+      "area": "source identity",
+      "result": "Six sibling pins are read once into exact byte snapshots before child launch. Original/snapshot identities and the runner's own original/snapshot bytes are checked again; the verifier checks its five dependency source bytes before and after. The bounded runner separately pins the verifier. No recovered scientific Python is executed by these fixtures."
+    },
+    {
+      "area": "declared resource contract",
+      "result": "Child pre-exec applies one selected allowed CPU, RLIMIT_AS=268435456, RLIMIT_CPU=[5,6], RLIMIT_CORE=[0,0]. The observable child contract checks PID, optimize=0, isolated=1, singleton affinity, address-space limit and CPU limits. Python 3.12.16 and -I -B are required by the parent."
+    },
+    {
+      "area": "unclaimed resource details",
+      "result": "RLIMIT_CORE=0 is set but not included in child_limits.json; nice=15 is not set or claimed. The reviewed protocol does not present either as an observed resource guarantee. AS/CPU child limits do not constrain all parent Python or kernel/filesystem work."
+    },
+    {
+      "area": "owned process group",
+      "result": "After leader return the parent still queries the owned process group. Unexpected survivors make success impossible; kill starts a shared two-second cleanup interval before signalling. Both normal and exception cleanup use that original interval, clamp waits and reject an observed cleanup overrun."
+    },
+    {
+      "area": "wall boundary",
+      "result": "The ten-second phase begins before input copying/hashing, constrains the child using only remaining time, is checked after final artifact/source hashing, and is observed again after the first receipt write. A late result is rewritten only as failure and exits nonzero. Failure-only cleanup/reporting is not described as a hard real-time guarantee."
+    },
+    {
+      "area": "result contract",
+      "result": "validate() matches the actual verifier's schema, five ordered groups, seven ordered wrapper modes and exit codes, three real short logging child modes, three simulated edge modes, five dependency identities, thirty work files and exact zero scientific/provider/input-preparation counters."
+    },
+    {
+      "area": "fixture independence and scope",
+      "result": "Mirror checks use real bytes-only PreparedExports and CopyMirror. Wrapper preparation/science/pack are explicitly stubbed with tiny synthetic inputs. The three real children only write fixed stdout/stderr bytes. Popen/kill for descendant/cleanup/hash-edge cases are intercepted, so their synthetic PID is never signalled."
+    },
+    {
+      "area": "retention",
+      "result": "The protocol accurately distinguishes retained outer stdout/stderr/result/limits/receipt/source snapshots from temporary inner fixture trees that are removed on ordinary completion or Python unwinding. Mid-gate failure may lack a final verification.json and cannot be backfilled as success."
+    }
+  ],
+  "limitations": [
+    "This review does not execute or AST-parse the new sources and does not establish that the planned gate will pass within its limits.",
+    "The own-group absence observation is for the gate's process group. Successful I4 additionally checks each phase group; an outer forced interruption is not evidence that every separately sessioned descendant was independently observed absent.",
+    "The full mirror/phase/wrapper implementation is not re-certified by this bounded-runner/schema review; other named independent source reviews remain necessary.",
+    "Synthetic I3 receipts and inputs do not authenticate the real seventeen scientific inputs, real provider anchors, any eighteen-cell result, or 167-file scientific evidence.",
+    "No cloud recovery, checkpoint transfer, statistical quality, all-modal training or global optimality claim follows from this review."
+  ],
+  "outstanding_static_blockers": [],
+  "next_step": "Root may freeze source/runner/protocol and perform the already scoped unique engineering gate if otherwise authorized; preserve any failure and do not reuse old T1-T8 evidence as this gate's result."
+}

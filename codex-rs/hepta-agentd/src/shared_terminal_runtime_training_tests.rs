@@ -47,9 +47,50 @@ use super::support::decision;
 use super::support::digest;
 use super::support::id;
 
+#[path = "shared_terminal_runtime_observed_tests.rs"]
+mod observed;
+#[path = "shared_terminal_runtime_process_memory_tests.rs"]
+mod process_memory;
+#[path = "shared_terminal_table_update_tests.rs"]
+mod table_update;
+#[path = "shared_terminal_attempt_native_tests.rs"]
+mod settlement;
+#[cfg(unix)]
+#[path = "shared_terminal_legacy_attempt_tests.rs"]
+mod legacy_guards;
+#[cfg(unix)]
+#[path = "shared_terminal_attempt_rollover_native_tests.rs"]
+mod rollover;
+
 #[tokio::test]
 async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
-    let mut fixture = Fixture::new(WitnessMode::Writable).await;
+    native_chain(false, false).await;
+}
+#[cfg(unix)]
+#[tokio::test]
+async fn native_terminal_attempt_success_cancel_partial_and_read_only_recovery() {
+    native_chain(true, false).await;
+}
+#[cfg(unix)]
+#[tokio::test]
+async fn native_config_attaches_durable_training_storage_without_an_extra_opt_in() {
+    native_chain(true, true).await;
+}
+#[cfg(unix)]
+#[tokio::test]
+async fn native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results() {
+    native_chain_mode(true,true,true).await;
+}
+async fn native_chain(settle: bool, automatic: bool) {
+    native_chain_mode(settle,automatic,false).await;
+}
+async fn native_chain_mode(settle: bool, automatic: bool, rollover_enabled: bool) {
+    #[cfg(not(unix))]
+    let _ = rollover_enabled;
+    let scope = crate::terminal_table_full_mean_scope_v2(&id("native-qualified-state"), &[id("read"), id("abstain")]).unwrap();
+    let mut fixture = if settle && !automatic {
+        Fixture::new_with_settlement(WitnessMode::Writable, scope.clone()).await
+    } else { Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await };
     fixture.state.mark_app_server_ready().expect("ready");
     let task = fixture.start();
     let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
@@ -96,7 +137,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             codex_hepta_memory::workspace_binding_digest(&fixture.identity.workspace),
         ),
         purpose: SharedExperiencePurposeV1::Replay {
-            parameter_scope: "native.terminal".into(),
+            parameter_scope: scope,
             artifact_consumer: fixture.identity.agent_id.clone(),
         },
         expires_at_unix_seconds: seconds + 3_600,
@@ -232,8 +273,7 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
     };
     assert!(matches!(
         fixture
-            .handle
-            .call(Request::Train {
+            .train(id("legacy-original-train"), Request::Train {
                 policy_id: source.policy_id().clone(),
                 dataset: dataset.clone(),
                 profile: profile.clone(),
@@ -244,18 +284,29 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         )))
     ));
     let Reply::Candidate(candidate) = fixture
-        .handle
-        .call(Request::TrainBound {
+        .train(id("legacy-bound-train"), Request::TrainBound {
             policy_id: source.policy_id().clone(),
-            dataset,
-            profile,
-            source_bindings: bindings,
+            dataset: dataset.clone(),
+            profile: profile.clone(),
+            source_bindings: bindings.clone(),
         })
         .await
         .expect("native bound training")
     else {
         panic!("expected candidate")
     };
+    #[cfg(unix)]
+    {
+        let Reply::TerminalAttemptReadbackV1(prior) = fixture.handle.call(Request::TrainWithAttemptV2 {
+            attempt_id:id("legacy-bound-train"), request:Box::new(Request::Train {
+                policy_id:source.policy_id().clone(), dataset:dataset.clone(), profile:profile.clone(),
+            }),
+        }).await.expect("same ID is lookup even with a different valid body") else { panic!("history only") };
+        assert!(prior.final_witnessed());
+        assert_eq!(prior.start().unwrap()["operation"], "train-bound");
+    }
+    observed::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
+    process_memory::exercise(&fixture, source.policy_id(), &dataset, &profile, &bindings, &candidate).await;
     let request = publication_request(&candidate, crate::authbus_ingress::now_ms().expect("clock"));
     let Reply::Publication(published) = fixture
         .handle
@@ -314,6 +365,23 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
         prediction.authority,
         codex_hepta_types::AuthorityPosture::DENY_ALL
     );
+    #[cfg(unix)]
+    legacy_guards::exercise(&fixture, &model, source.policy_id(), &dataset, &profile, &bindings).await;
+    if settle {
+        let records = settlement::exercise(&fixture, &model, &profile, &bindings).await;
+        #[cfg(unix)]
+        let boundary = if rollover_enabled {
+            Some(rollover::exercise(&fixture,source.policy_id(),&dataset,&profile,&bindings).await)
+        } else { None };
+        fixture.cancellation.cancel(); task.await.expect("join").expect("shutdown");
+        settlement::recover_after_owner_stops(&fixture, &profile, &dataset, source.policy_id(), records, automatic).await;
+        #[cfg(unix)]
+        if let Some(boundary) = boundary {
+            rollover::recover_and_continue(&fixture,source.policy_id(),&dataset,&profile,&bindings,boundary).await;
+        }
+        return;
+    }
+    let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;
     let mut other = Fixture::new(WitnessMode::Writable).await;
     other.state.mark_app_server_ready().expect("other ready");
     let other_task = other.start();
@@ -362,6 +430,13 @@ async fn native_original_sink_to_bound_training_publication_load_and_current_use
             .await,
         Err(Error::Binding("model is not resident"))
     ));
+    if let Some((request, acknowledged)) = update_retry {
+        let error = fixture.handle.call(request).await.err().expect("revoked V2 retry");
+        let Some(Recovery::PublicationAcknowledged(receipt)) = error.recovery() else {
+            panic!("V2 preflight preserves the exact historical ACK")
+        };
+        assert_eq!(receipt, acknowledged);
+    }
     let error = fixture
         .handle
         .call(Request::Publish {

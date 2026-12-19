@@ -1,0 +1,29 @@
+{
+  "reason": "Original metadata-only Python command used a literal backslash-zero in the Git-header calculation. File bytes/SHA256 were correct; those initial calculated_git values are not accepted identities. Accepted blob identities come from create_blob plus exact UTF8 readback; the independent corrected hash uses bytes([0]).",
+  "original_materialize_output": "{\"path\": \"/workspace/hepta-ndu-research/publication_queue/cell_update_adapter_v1/files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs\", \"bytes\": 8873, \"lines\": 234, \"sha256\": \"9b01e6a3b40366c10cb6295e24c4fb2c6da447df82b9ce0b9c65739782c74c61\", \"git_blob\": \"ab1d741b4b7c723c2c5af9335d77be58237d96b7\"}\n{\"path\": \"/workspace/hepta-ndu-research/publication_queue/cell_update_adapter_v1/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs\", \"bytes\": 2738, \"lines\": 61, \"sha256\": \"126fe97d11f79f10f9b61df3ab386b6d615855d0c46944e144ab5ed3b59cc05e\", \"git_blob\": \"c5b0b6e8c5f2054035a9ca5523f8db9046c5fbfc\"}\n{\"path\": \"/workspace/hepta-ndu-research/publication_queue/cell_update_adapter_v1/files/codex-rs/hepta-agentd/tests/terminal_cell_controlled_fit.rs\", \"bytes\": 6440, \"lines\": 166, \"sha256\": \"6dab454b658a957991fe3268ea7fb0fe45187ac0cff6fe3557b9e5283e0cf369\", \"git_blob\": \"0e413e983c0d81e19adf79c8b71c448c910e3944\"}\n",
+  "accepted": [
+    {
+      "path": "files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "git_blob": "c094b64113e213e43a0281c718a1bace229b6d36",
+      "sha256": "9b01e6a3b40366c10cb6295e24c4fb2c6da447df82b9ce0b9c65739782c74c61",
+      "lines": 234
+    },
+    {
+      "path": "files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "git_blob": "7a89b0179653d05e581f4193f9e8e6635e10bc30",
+      "sha256": "126fe97d11f79f10f9b61df3ab386b6d615855d0c46944e144ab5ed3b59cc05e",
+      "lines": 61
+    },
+    {
+      "path": "files/codex-rs/hepta-agentd/tests/terminal_cell_controlled_fit.rs",
+      "git_blob": "fdcb973bd241531781930b8047509b380e9407c7",
+      "sha256": "6dab454b658a957991fe3268ea7fb0fe45187ac0cff6fe3557b9e5283e0cf369",
+      "lines": 166
+    }
+  ],
+  "patch_header_correction": {
+    "initial_unpublished_patch_sha256": "2260e00ea51382eecd9584bc0e707baff0f76d6225c07d533dac39372a8cbb33",
+    "final_patch_sha256": "ecbed414f22add7a1d9cc09c499e9e59cdc68838e4cf2542c2d14523d439f156",
+    "reason": "The metadata-only patch generator wrote three literal backslash-n header separators. Changed only those three separators to linefeed before any patch blob publication; candidate Rust bytes are unchanged."
+  }
+}

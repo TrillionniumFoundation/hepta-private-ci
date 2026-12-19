@@ -1,0 +1,18 @@
+{
+  "schema": "muni-natural-quality-runner-candidate-revision-v2",
+  "applied": false,
+  "executed": false,
+  "scientific_outputs_observed": false,
+  "original_runner_git_blob": "8e1ab9e0d5a2a62488861e075231de058c6f7af4",
+  "supersedes_unapplied_candidate": "4bf28d85a34f1124f620c50f67939c86db9b8294",
+  "candidate": {
+    "git_blob": "d2a7a385eaf417c589adf3a409b2e927ae3f52fa",
+    "sha256": "95d20d3bd4fe4cba7f57fdfcf202137037de87b336c7bdbac69eaa7f51faf804",
+    "syntax_valid": true
+  },
+  "correction": "The completed-forward flag is set immediately after the CLIP return and device synchronization, before float conversion and finiteness validation. A completed forward with nonfinite values must still count as a completed natural-input forward; its quality validation still fails.",
+  "paired_input_guards": "Unchanged from candidate v1: pre/post input hashes with retained finally receipts and hard failure on mutation.",
+  "scientific_definition_changed": false,
+  "unknown_job_repeated": false,
+  "installation_condition": "First reconcile original source and any durable admission/science. Apply only prospectively if no scientific execution has begun; otherwise preserve old scientific artifacts and audit them."
+}

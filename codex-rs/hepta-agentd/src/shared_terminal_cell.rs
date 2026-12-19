@@ -40,6 +40,15 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_bound_training.rs"]
 mod bound_training;
+#[path = "shared_terminal_observed_training.rs"]
+mod observed_training;
+#[path = "shared_terminal_table_update.rs"]
+mod table_update;
+pub(crate) use table_update::TerminalTableBaseV2;
+pub use table_update::TerminalTableUpdateBindingV2;
+pub use table_update::TerminalTableUpdateCandidateV2;
+pub use table_update::terminal_table_full_mean_scope_v2;
+pub use observed_training::SharedTerminalTrainingAttemptV1;
 use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
 use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
 use crate::shared_terminal_publication::PublishedTerminalArtifactV1;
@@ -144,6 +153,13 @@ impl PublishedSharedTerminalCandidateV1 {
 pub struct PublishedSharedTerminalModelV1 {
     candidate: SharedTerminalCandidateV1,
     loaded: LoadedPublishedTerminalV1,
+}
+
+impl PublishedSharedTerminalModelV1 {
+    pub(crate) fn terminal_attempt_base_v1(&self) -> (Digest32, Digest32, Digest32) {
+        (self.candidate.artifact.artifact_digest, self.candidate.source_use_digest(),
+            self.candidate.dataset.snapshot.dataset_digest)
+    }
 }
 
 /// Loaded read-only baseline whose use still requires current source permission.

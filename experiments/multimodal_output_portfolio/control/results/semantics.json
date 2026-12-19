@@ -1,0 +1,344 @@
+{
+  "schema": "hepta.ndu.output-portfolio.mathematical-witnesses.v2",
+  "evidence_type": "exact rational algebra and finite-model enumeration",
+  "stochastic_neural_training": false,
+  "checks": {
+    "merton_special_case": {
+      "scope": "constant-coefficient positive-wealth CRRA special case",
+      "optimum_risky_weights": [
+        {
+          "exact": "4/23",
+          "decimal": 0.17391304347826086
+        },
+        {
+          "exact": "7/23",
+          "decimal": 0.30434782608695654
+        }
+      ],
+      "gradient": [
+        {
+          "exact": "0",
+          "decimal": 0.0
+        },
+        {
+          "exact": "0",
+          "decimal": 0.0
+        }
+      ],
+      "objective": {
+        "exact": "9/230",
+        "decimal": 0.0391304347826087
+      },
+      "certificate": "F(w)-F(w*) = -gamma/2 (w-w*)^T Sigma (w-w*)",
+      "general_generative_optimality_claim": false
+    },
+    "allocation_clock_counterexample": {
+      "assumptions": "two independent unit-variance Brownian processes; unit external horizon",
+      "time_allocation_total_process_time": {
+        "exact": "1",
+        "decimal": 1.0
+      },
+      "cost_warning": "gain mixing usually needs both full process increments; this is not an equal-compute benchmark",
+      "mean_under_both_models": {
+        "exact": "1",
+        "decimal": 1.0
+      },
+      "rows": [
+        {
+          "weights": [
+            {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            {
+              "exact": "1",
+              "decimal": 1.0
+            }
+          ],
+          "linear_gain_mixture_variance": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "independent_time_allocation_variance": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        },
+        {
+          "weights": [
+            {
+              "exact": "1/4",
+              "decimal": 0.25
+            },
+            {
+              "exact": "3/4",
+              "decimal": 0.75
+            }
+          ],
+          "linear_gain_mixture_variance": {
+            "exact": "5/8",
+            "decimal": 0.625
+          },
+          "independent_time_allocation_variance": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        },
+        {
+          "weights": [
+            {
+              "exact": "1/2",
+              "decimal": 0.5
+            },
+            {
+              "exact": "1/2",
+              "decimal": 0.5
+            }
+          ],
+          "linear_gain_mixture_variance": {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          "independent_time_allocation_variance": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        },
+        {
+          "weights": [
+            {
+              "exact": "3/4",
+              "decimal": 0.75
+            },
+            {
+              "exact": "1/4",
+              "decimal": 0.25
+            }
+          ],
+          "linear_gain_mixture_variance": {
+            "exact": "5/8",
+            "decimal": 0.625
+          },
+          "independent_time_allocation_variance": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        },
+        {
+          "weights": [
+            {
+              "exact": "1",
+              "decimal": 1.0
+            },
+            {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          ],
+          "linear_gain_mixture_variance": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "independent_time_allocation_variance": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        }
+      ],
+      "claim": "mixing increments and allocating process time are different actuators"
+    },
+    "full_cap_rejection_counterexample": {
+      "source_commit": "5c4834fb92b10d0baa9f8ab05c43b9b11136ee0a",
+      "source_path": "codex-rs/hepta-ndu/src/output_portfolio.rs",
+      "rust_binary_executed": false,
+      "kind": "exact source-level counterexample, not a Rust integration test",
+      "candidate": {
+        "utility": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "cost": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "cap": {
+          "exact": "1",
+          "decimal": 1.0
+        }
+      },
+      "resource_budget": {
+        "exact": "1",
+        "decimal": 1.0
+      },
+      "source_algorithm_utility": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "feasible_alternative_utility": {
+        "exact": "1/2",
+        "decimal": 0.5
+      }
+    },
+    "covariance_admission_counterexample": {
+      "matrix": [
+        [
+          {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          },
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          }
+        ],
+        [
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          },
+          {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          }
+        ],
+        [
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          },
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          },
+          {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        ]
+      ],
+      "eigenvalues": [
+        {
+          "exact": "14/5",
+          "decimal": 2.8
+        },
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        {
+          "exact": "1/10",
+          "decimal": 0.1
+        }
+      ],
+      "positive_definite": true,
+      "diagonal_dominance_profile_admits": false,
+      "kind": "conservative domain restriction, not evidence that the matrix is indefinite"
+    },
+    "hard_budget_counterexample": {
+      "atomic_actions": [
+        {
+          "cost": {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          "utility": {
+            "exact": "0",
+            "decimal": 0.0
+          }
+        },
+        {
+          "cost": {
+            "exact": "3",
+            "decimal": 3.0
+          },
+          "utility": {
+            "exact": "1",
+            "decimal": 1.0
+          }
+        }
+      ],
+      "budget": {
+        "exact": "2",
+        "decimal": 2.0
+      },
+      "pathwise_feasible_optimum": {
+        "exact": "0",
+        "decimal": 0.0
+      },
+      "expected_budget_relaxation_optimum": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "relaxed_probability_of_exceeding_budget": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "dual_minimizer": {
+        "exact": "1/2",
+        "decimal": 0.5
+      }
+    },
+    "feedback_counterexample": {
+      "scope": "two-step finite model with informative intermediate feedback",
+      "budget_for_both": 2,
+      "best_committed_schedule_value": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "feedback_value": {
+        "exact": "1",
+        "decimal": 1.0
+      },
+      "trained_or_real_multimodal_result": false
+    },
+    "encoder_aliasing_counterexample": {
+      "encoder": "E(x_a)=E(x_b)",
+      "required_outputs": "y_a != y_b with equal input prior",
+      "maximum_average_accuracy_from_code_alone": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "scope": "decoder/controller sees only the aliased code and fresh randomness"
+    },
+    "privileged_lookahead_counterexample": {
+      "scope": "fixed information, unobserved equiprobable bit, risk-neutral two-stage control",
+      "future_observation": "constant; no reward or hidden bit is revealed before the terminal action",
+      "training_only_label_use_is_test_leakage": false,
+      "oracle_expected_maximum": {
+        "exact": "1",
+        "decimal": 1.0
+      },
+      "best_information_admissible_expected_reward": {
+        "exact": "1/2",
+        "decimal": 0.5
+      },
+      "continuation_utility_cost": {
+        "exact": "3/4",
+        "decimal": 0.75
+      },
+      "privileged_continuation_label": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "causal_continuation_value": {
+        "exact": "-1/4",
+        "decimal": -0.25
+      },
+      "privileged_label_selected_action": "continue",
+      "optimal_deployable_action": "stop",
+      "deployable_regret_if_following_privileged_label": {
+        "exact": "1/4",
+        "decimal": 0.25
+      },
+      "repair": "Choose the future action with a frozen target-free policy, then score that chosen path using training targets; conditional regression is policy evaluation, not an exact optimality certificate."
+    }
+  }
+}

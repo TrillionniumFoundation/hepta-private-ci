@@ -1,0 +1,55 @@
+{
+  "schema": "real-stop-head-vjp-artifact-manifest-v1",
+  "source_sha256": "732933c6b8bfacf027b5dd464da6b15115415d1558fe5d491abaa523fc025639",
+  "protocol_sha256": "e6aa4a7d06bfda32fae6177d60226aba3c1fc0a9c23b9b2977462381121adc67",
+  "input_bindings": {
+    "operator-task-workspace/frozen/sources/base.py": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+    "operator-task-workspace/independent_audit_v2/checkpoint_numpy.py": "b11c5ec8aa07394701d46e9b9c85c5f302f0b70ed5ab5c440fa4276c6f0db5f5",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/artifact-manifest.json": "e6aac12e0ef8afef95ed52dba046281960d365ed1b812d7c1e74b4a08a45187c",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/result.json": "457e990f38d91118b4a546a53080439dfe3d7fb6876c4c4484ec20a8494f7365",
+    "operator-task-workspace/frozen/inputs/original/artifact-manifest.json": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+    "operator-task-workspace/frozen/inputs/original/checkpoint_11_hepta.pt": "daeaba3919a1938c0be07641df658f9683d93100925991538b9a310681aa5874",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_hepta_latest_test.npz": "2847e160da5b7aafffee40235ca3a6d8a1da9d060b0761a41b9bda7f8e969e60",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_hepta_latest_ood.npz": "fee06c66ab9ac36b079dab8b936e75247cbc136fecff011072168c1be3ed8d15",
+    "operator-task-workspace/frozen/inputs/original/checkpoint_11_ordinary.pt": "c192c92ac13c5605736159a2b8619f96837c1c9b3f43b6b026cb404d03d3cdd0",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_ordinary_latest_test.npz": "0c2a0dce63042c9ece76d566fab23a4ac1c84d92be675d39a8d16c4b78b2816d",
+    "operator-task-workspace/outputs/combined_replay1/outputs/control_v2/evidence_11_ordinary_latest_ood.npz": "717a3752428f04ed1048f57efc4455828720d9699723a9325f01b85efb8adfd4"
+  },
+  "files": [
+    {
+      "path": "stop_head_vjp_11_hepta_test.npz",
+      "bytes": 367325,
+      "sha256": "3d7c183e70d6df7fb63a5d78cb7aa9b2fc8dfc2f07d4cb0514d438f4a4d91bd5"
+    },
+    {
+      "path": "stop_head_vjp_11_hepta_ood.npz",
+      "bytes": 357661,
+      "sha256": "17912d2c9adbf0fb9a4d64e69cf45590d361391846668865735fac680a294b38"
+    },
+    {
+      "path": "stop_head_vjp_11_ordinary_test.npz",
+      "bytes": 367340,
+      "sha256": "0e44daee4ddfc144a77864571e9ea36755c1e415978d1525f47e78c41ab9b21e"
+    },
+    {
+      "path": "stop_head_vjp_11_ordinary_ood.npz",
+      "bytes": 357581,
+      "sha256": "399b44f4ebd43cae8f5294683132f9cfd6481d28a6f87606044077a61efdb028"
+    },
+    {
+      "path": "analysis.json",
+      "bytes": 74936,
+      "sha256": "4db6b20d35545149b318300c4f5c842da3908807dbef10b7cb42e0d024c4ceff"
+    },
+    {
+      "path": "summary.json",
+      "bytes": 9309,
+      "sha256": "607faa14315f06fdf22c8ceac91a895019b26b6fde72444a7f7d4510e590d53a"
+    }
+  ],
+  "privacy_export": {
+    "original_manifest_sha256": "5af607ca4538ff98ecd1bad121d7c45e6f110aaa36255a088af0273f76b3e2d7",
+    "original_manifest_bytes": 3345,
+    "transformation": "Exact replacement of the operator task prefix by operator-task-workspace; numerical NPZ bytes unchanged; public JSON sizes/hashes updated."
+  }
+}

@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.research.cognitive-store-registry-interpretation-fix.v1",
+  "status": "source_only_candidate",
+  "target_path": "docs/modules/SOURCE_BINDINGS.json",
+  "fixed_main": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+  "base_blob": "fd25123a5af3c62633ed3819a9fd678d031a8dc0",
+  "candidate_blob": "8189f37b5fcb8c21a06ee042583645a88d5f688e",
+  "patch_blob": "3ff0beefca11a3c2d96cc4d4ba7b5442f9c5d84a",
+  "changed_json_field": "bindings[module=cognitive.store].interpretation",
+  "finding": "The canonical MODULES row and both generated projections say production_implementation=true; the independent SOURCE_BINDINGS interpretation still says remains_false. This is a confirmed narrative/field inconsistency, not evidence that the canonical boolean is false or that production has newly been accepted.",
+  "exact_old_text": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_remains_false_until_exact_candidate_execution_and_external_bootstrap_evidence_are_current",
+  "exact_new_text": "normal_agentd_runtime_accepts_only_the_sealed_exact_cut_recovered_cognitive_mutation_capability;_production_implementation_does_not_replace_current_exact_candidate_execution_and_external_bootstrap_evidence_or_grant_activation_acceptance_promotion_or_release",
+  "ownership": {
+    "canonical_owner": "docs/modules/MODULES.json",
+    "canonical_owner_blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+    "second_projection": "docs/modules/MODULE_DOCS.json",
+    "second_projection_blob": "1ac87f5e5d295510524239da07537ee5b183d3c2",
+    "canonical_and_both_projections_preserved": true,
+    "runtime_rust_authority_checks_changed": false,
+    "schema_changed": false,
+    "production_flags_changed": false
+  },
+  "schema_and_consumers": [
+    {
+      "path": "docs/readiness/STATUS_MODEL.json",
+      "blob": "cdac60234d42224c7dd605eb5fae28efbe8b7276",
+      "read": "full",
+      "finding": "production_implementation means a named product caller plus executable product-test coverage; it does not imply independent acceptance, efficacy or release."
+    },
+    {
+      "path": "scripts/hepta_module_views.py",
+      "blob": "94af0ac26b5649fc8a7bf8351ceb4e1bbadd561f",
+      "read": "full",
+      "finding": "project copies six canonical fields; interpretation is not one of them and remains module-local."
+    },
+    {
+      "path": "scripts/hepta-module-docs.py",
+      "blob": "4502b1a78c1c41e95f045ec33c652653c8265534",
+      "read_lines": [
+        [
+          140,
+          270
+        ],
+        [
+          275,
+          391
+        ],
+        [
+          470,
+          498
+        ]
+      ],
+      "finding": "refresh_derived starts with a copy of the old binding and preserves interpretation; verify checks schema/version, booleans, ownership, roots, paths and projections. This prose-only change requires no regeneration of unrelated canonical facts."
+    },
+    {
+      "path": "scripts/hepta_source_registry_closure.py",
+      "blob": "abedc01f9fc04c5eb793075836281b015b23e268",
+      "read_lines": [
+        [
+          1,
+          65
+        ],
+        [
+          340,
+          420
+        ],
+        [
+          450,
+          582
+        ]
+      ],
+      "finding": "Its exact SOURCE_INTERPRETATION constraint is limited to 14 SOURCE_ROOTS module IDs; cognitive.store is not included. General boolean/root invariants are unchanged."
+    },
+    {
+      "path": "scripts/hepta-readiness.py",
+      "blob": "02ff951578689474ce07d97931e5cff9847a9b42",
+      "read_lines": [
+        [
+          800,
+          861
+        ]
+      ],
+      "finding": "The readiness consumer compares the two booleans across MODULES, SOURCE_BINDINGS and MODULE_DOCS; these remain equal."
+    },
+    {
+      "path": "docs/modules/cognitive.store/TECHNICAL.md",
+      "blob": "df2b85789980b950511d8d7ac3ff56403095fe79",
+      "read_lines": [
+        [
+          1,
+          80
+        ]
+      ],
+      "finding": "The guide names the durable facade, hepta-memory physical store and AgentdProductionWriterHost, while retaining exact-candidate execution and independent authority boundaries. This repair does not requalify their execution."
+    }
+  ],
+  "actual_static_checks": [
+    "Fresh research-branch SOURCE_BINDINGS fetch returned the same base blob fd251.",
+    "The old text occurs exactly once, at line 491.",
+    "JSON parsing and complete-object equality after restoring the single interpretation field succeeded.",
+    "All 40 binding rows retain the six canonical projected facts; the corresponding document projections also match.",
+    "Every byte outside the single literal replacement is unchanged.",
+    "Created candidate was fetched back by exact Git blob and matched the candidate text."
+  ],
+  "validation_boundary": {
+    "git_and_javascript_metadata_checks_performed": true,
+    "python_ast_or_import_performed": false,
+    "repository_checker_or_tests_executed": false,
+    "local_execution_environment": "offline",
+    "no_new_tests_needed_for_this_single_prose_field": true,
+    "optional_existing_repository_checks_when_execution_is_available": [
+      "python3 scripts/hepta_module_views.py --check",
+      "python3 scripts/hepta-module-docs.py refresh-derived --check",
+      "python3 scripts/hepta-module-docs.py verify --profile development"
+    ],
+    "checks_are_prospective_not_pass_claims": true
+  },
+  "release_boundary": {
+    "unreferenced_blobs_only": true,
+    "refs_updated": false,
+    "h_calls": false,
+    "runtime_or_science_execution": false,
+    "root_to_compare_base_blob_before_applying": true
+  }
+}

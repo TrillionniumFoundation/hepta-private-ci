@@ -1,0 +1,111 @@
+{
+  "schema": "hepta-priority-wrapper-candidate-manifest-v1",
+  "status": "SOURCE_AND_AST_ONLY_NOT_EXECUTED",
+  "paths": {
+    "mirror": {
+      "path": "provider_export_mirror.py",
+      "git_blob": "7779e1ca63ca68eb3350a1e30b3e5dda69c3b7ac",
+      "bytes": 9889,
+      "lines": 187,
+      "sha256": "222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185",
+      "AST_executed": true,
+      "executed": false
+    },
+    "phase": {
+      "path": "priority_phase.py",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "bytes": 5614,
+      "lines": 111,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "AST_executed": true,
+      "executed": false
+    },
+    "template": {
+      "path": "cloud_priority_wrapper_template.py",
+      "git_blob": "8915fd8f1a14b87e5c1377d446843f3ec7b045c3",
+      "bytes": 11672,
+      "lines": 217,
+      "sha256": "dfeb21502554de2239d016250cd079e6c14a54e42e003588877e3d16bcdcbf03",
+      "AST_executed": true,
+      "executed": false
+    },
+    "builder": {
+      "path": "build_priority_wrapper.py",
+      "git_blob": "ca2835adb0d6b88a141faa6d5d7f6373ecba022c",
+      "bytes": 3538,
+      "sha256": "fe5ae48caa1bcbe8b556d7d774d649bcef3ab986b36a731c60fb5351632674a4",
+      "lines": 90,
+      "AST_executed": true,
+      "executed": false
+    },
+    "bundle": {
+      "path": "cloud_priority_wrapper.py",
+      "git_blob": "64218e2ae81924f83a448941666bb8205eeca831",
+      "bytes": 124114,
+      "sha256": "9652c50a1e585fc56c4153fa9e1e2b17820386940d99d900dcccd0bc01eaf54a",
+      "lines": 217,
+      "AST_executed": true,
+      "executed": false
+    }
+  },
+  "embedded": [
+    {
+      "name": "base_manifest",
+      "path": "references/original_base_manifest.json",
+      "git_blob": "fdeee5dca08ed32289772b54c0746501ae096de3",
+      "bytes": 2155,
+      "sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d"
+    },
+    {
+      "name": "frozen_legacy_wrapper",
+      "path": "frozen_legacy_wrapper.py",
+      "git_blob": "ed4c9449d72a32ff900ccb6124f01306461329f0",
+      "bytes": 16229,
+      "sha256": "6b09ad437608897f05be1b18be7b21bfbcdaf951285deea862603ee66cab7866"
+    },
+    {
+      "name": "inventory",
+      "path": "references/frozen_inventory.json",
+      "git_blob": "daaae20f9e1340eec60b664b7e5addedf7de6a50",
+      "bytes": 26093,
+      "sha256": "fa3a594f21f21681ca3c93823dafb5a8bb37e1842801619951912f362296ff9c"
+    },
+    {
+      "name": "priority_common",
+      "path": "priority_common.py",
+      "git_blob": "231891c56ecda616bd7601baa145a8c5b1f9e869",
+      "bytes": 10494,
+      "sha256": "5d4a74a429bb453e4d863d6569c9cf762e70c3962c2e574e60fc08375ce01b4e"
+    },
+    {
+      "name": "priority_phase",
+      "path": "priority_phase.py",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+    },
+    {
+      "name": "priority_writer",
+      "path": "priority_writer.py",
+      "git_blob": "10a93c1b6263b6bbd450ce9df4c0b696c1837715",
+      "bytes": 13175,
+      "sha256": "d0486a1e847da35e97f0100418b4df15e06ccd8d45a2d6b7c873432c1d08d46a"
+    },
+    {
+      "name": "provider_export_mirror",
+      "path": "provider_export_mirror.py",
+      "git_blob": "7779e1ca63ca68eb3350a1e30b3e5dda69c3b7ac",
+      "bytes": 9889,
+      "sha256": "222a86b7b484dc2e65304ba04f15893f759e19392c9cf10889e849b421c7f185"
+    }
+  ],
+  "actual_AST": "f21acd2945b26af5b0a085dac9a20e3a543b4880",
+  "contract": "844d3d47f0f83eef0ba9a794a56ffd6ec33f7c40",
+  "local_source_root": "/tmp/hepta-priority-integration-20261217-v4",
+  "scientific_parameters_unchanged": true,
+  "original_prepare_inputs": 17,
+  "scientific_files": 167,
+  "provider_requests": 0,
+  "cohorts_run": 0,
+  "cleanup_delta": "Phase waits clamp to one2s cleanup deadline; observed cleanup overrun rejects. No budget extension."
+}

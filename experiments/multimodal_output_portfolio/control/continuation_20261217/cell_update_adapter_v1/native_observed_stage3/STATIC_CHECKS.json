@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.native-observed-fit.static-review.v1",
+  "base": "6c3bc487a5636b656719f0a9b0f734b96e6f19d5",
+  "source_execution": false,
+  "ast": false,
+  "tests": false,
+  "compilation": false,
+  "exact_inverse_checks": [
+    {
+      "candidate": "cell_adapter_stage3_runtime",
+      "exact_inverse": true
+    },
+    {
+      "candidate": "cell_adapter_stage3_protocol",
+      "exact_inverse": true
+    },
+    {
+      "candidate": "cell_adapter_stage3_test_parent",
+      "exact_inverse": true
+    },
+    {
+      "candidate": "cell_adapter_stage3_parent",
+      "exact_inverse": true
+    },
+    {
+      "candidate": "cell_adapter_stage3_lib",
+      "exact_inverse": true
+    }
+  ],
+  "manual_moved_admission_branches": [
+    "Append -> LedgerAcknowledged",
+    "Publication -> PublicationAcknowledged",
+    "HistoricalAppend -> mapped HistoricalAppend",
+    "NativeTerminalPrepared/Snapshot/Dataset/Candidate/Loaded/Prediction/PenPhasePrediction -> no recovery"
+  ],
+  "new_admission_branch": "TrainingAttempt: drop successful candidate; preserve original Err and observed work",
+  "revision": {
+    "unexecuted_initial_runtime_blob": "e7782dbd583b2f9724db25acb851194509ac70f6",
+    "reason": "Static self-review: restore Result Err wrapper around extracted admission error helper; no algorithm/resource/fixture change."
+  },
+  "source_blobs_full_readback": true,
+  "visibility_revision": {
+    "unexecuted_initial_helper_blob": "7d6f91831b23e23690a2331bd608ac520bf198d2",
+    "final_helper_blob": "787faf03a3f82a79fd19ed95fed0b375d0d82bf4",
+    "reason": "Independent source review: admission error conversion is used by sibling native fixture modules; change only that method from pub(super) to pub(crate). train_bound_observed stays pub(super).",
+    "exact_one_line_inverse": true
+  }
+}

@@ -1,0 +1,437 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/learned.rs b/codex-rs/hepta-bellman-operator/src/learned.rs
+--- a/codex-rs/hepta-bellman-operator/src/learned.rs
++++ b/codex-rs/hepta-bellman-operator/src/learned.rs
+@@ -19,6 +19,9 @@
+ 
+ use crate::WorkControlError;
+ use crate::WorkControlV1;
++
++#[path = "learned_progress.rs"]
++pub(crate) mod progress;
+ 
+ const MAX_ACTIONS: usize = 128;
+ const MAX_CELLS: usize = 262_144;
+@@ -138,7 +141,7 @@
+ pub fn fit_tabular_operator(
+     plan: TabularOperatorPlanV1,
+ ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
+-    fit_tabular_operator_inner(plan, /*control*/ None, MAX_COMPATIBILITY_SAMPLES)
++    fit_tabular_operator_inner(plan, /*control*/ None, MAX_COMPATIBILITY_SAMPLES, /*progress*/ None)
+ }
+ 
+ /// Qualification fit for larger datasets. The caller must supply a live work
+@@ -148,13 +151,14 @@
+     plan: TabularOperatorPlanV1,
+     control: &WorkControlV1,
+ ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
+-    fit_tabular_operator_inner(plan, Some(control), MAX_QUALIFIED_SAMPLES)
++    fit_tabular_operator_inner(plan, Some(control), MAX_QUALIFIED_SAMPLES, /*progress*/ None)
+ }
+ 
+ fn fit_tabular_operator_inner(
+     mut plan: TabularOperatorPlanV1,
+     control: Option<&WorkControlV1>,
+     sample_limit: usize,
++    mut progress: Option<&mut progress::TabularFitProgressV1>,
+ ) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
+     checkpoint(control, /*completed_operations*/ 0)?;
+     for (label, digest) in [
+@@ -247,6 +251,9 @@
+         push_id(&mut sample_binding, &sample.action_id);
+         sample_binding.extend_from_slice(&sample.target.raw().to_be_bytes());
+         sample_binding.extend_from_slice(sample.evidence_digest.as_array());
++        if let Some(progress) = progress.as_deref_mut() {
++            progress.completed_sample_units += 1;
++        }
+     }
+     if groups.len() > expected_cells {
+         return Err(LearnedOperatorError::InvalidGrid);
+@@ -308,6 +315,9 @@
+                 evidence_digest,
+             });
+             completed_cells += 1;
++            if let Some(progress) = progress.as_deref_mut() {
++                progress.completed_cell_units += 1;
++            }
+         }
+     }
+     if !groups.is_empty() {
+diff --git a/codex-rs/hepta-bellman-operator/src/learned_strict.rs b/codex-rs/hepta-bellman-operator/src/learned_strict.rs
+--- a/codex-rs/hepta-bellman-operator/src/learned_strict.rs
++++ b/codex-rs/hepta-bellman-operator/src/learned_strict.rs
+@@ -33,6 +33,16 @@
+ ) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
+     reject_duplicate_evidence(&plan)?;
+     Ok(fit_tabular_operator_controlled_v3(plan, control)?)
++}
++
++pub(crate) fn fit_tabular_operator_strict_tracked_v1(
++    plan: TabularOperatorPlanV1,
++    control: &WorkControlV1,
++    progress: &mut crate::learned::progress::TabularFitProgressV1,
++) -> Result<TabularOperatorArtifactV1, StrictLearnedOperatorError> {
++    *progress = crate::learned::progress::TabularFitProgressV1::default();
++    reject_duplicate_evidence(&plan)?;
++    Ok(crate::learned::progress::fit_tracked(plan, control, progress)?)
+ }
+ 
+ fn reject_duplicate_evidence(
+diff --git a/codex-rs/hepta-bellman-operator/src/learned_progress.rs b/codex-rs/hepta-bellman-operator/src/learned_progress.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/learned_progress.rs
+@@ -0,0 +1,26 @@
++//! Private loop progress for observed owner fits; not a grant or cost estimate.
++
++use crate::TabularOperatorArtifactV1;
++use crate::TabularOperatorPlanV1;
++use crate::LearnedOperatorError;
++use crate::WorkControlV1;
++
++#[derive(Default)]
++pub(crate) struct TabularFitProgressV1 {
++    pub(crate) completed_sample_units: u64,
++    pub(crate) completed_cell_units: u64,
++}
++
++pub(crate) fn fit_tracked(
++    plan: TabularOperatorPlanV1,
++    control: &WorkControlV1,
++    progress: &mut TabularFitProgressV1,
++) -> Result<TabularOperatorArtifactV1, LearnedOperatorError> {
++    *progress = TabularFitProgressV1::default();
++    super::fit_tabular_operator_inner(
++        plan,
++        Some(control),
++        super::MAX_QUALIFIED_SAMPLES,
++        Some(progress),
++    )
++}
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs
+@@ -0,0 +1,165 @@
++//! Observations from one real owner-fit attempt, including ordinary failures.
++//! The interval ends when the underlying Result is captured. It excludes receipt
++//! publication and any earlier freeze/source acquisition. Memory is unobserved.
++
++use std::error::Error;
++use std::fmt;
++use std::time::Duration;
++use std::time::Instant;
++
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use super::FrozenTerminalCellV1;
++use super::TerminalCellError;
++use crate::LearnedOperatorError;
++use crate::StrictLearnedOperatorError;
++use crate::TabularOperatorArtifactV1;
++use crate::WorkControlError;
++use crate::WorkControlV1;
++use crate::learned::progress::TabularFitProgressV1;
++use crate::learned_strict::fit_tabular_operator_strict_tracked_v1;
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct TerminalCellFitWorkV1 {
++    artifact_id: StableId,
++    dataset_digest: Digest32,
++    generation: Generation,
++    required_units: Option<u64>,
++    completed_sample_units: u64,
++    completed_cell_units: u64,
++    elapsed: Duration,
++    peak_working_bytes: Option<u64>,
++}
++
++#[derive(Debug)]
++pub struct TerminalCellFitAttemptV1 {
++    outcome: Result<TabularOperatorArtifactV1, TerminalCellError>,
++    work: TerminalCellFitWorkV1,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum TerminalCellFitCostErrorV1 {
++    MemoryUnobserved,
++    ElapsedOverflow,
++}
++
++impl fmt::Display for TerminalCellFitCostErrorV1 {
++    fn fmt(&self, formatter: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(formatter, "{self:?}")
++    }
++}
++impl Error for TerminalCellFitCostErrorV1 {}
++
++impl TerminalCellFitAttemptV1 {
++    /// Retain both the original error/artifact and this attempt's observation.
++    pub fn into_parts(
++        self,
++    ) -> (
++        Result<TabularOperatorArtifactV1, TerminalCellError>,
++        TerminalCellFitWorkV1,
++    ) {
++        (self.outcome, self.work)
++    }
++}
++
++impl TerminalCellFitWorkV1 {
++    pub fn artifact_id(&self) -> &StableId {
++        &self.artifact_id
++    }
++    pub fn dataset_digest(&self) -> Digest32 {
++        self.dataset_digest
++    }
++    pub fn generation(&self) -> Generation {
++        self.generation
++    }
++    /// Full successful loop units; None denotes checked arithmetic overflow.
++    pub fn required_units(&self) -> Option<u64> {
++        self.required_units
++    }
++    pub fn completed_sample_units(&self) -> u64 {
++        self.completed_sample_units
++    }
++    pub fn completed_cell_units(&self) -> u64 {
++        self.completed_cell_units
++    }
++    pub fn elapsed(&self) -> Duration {
++        self.elapsed
++    }
++    /// Round upward when comparing the measured interval with a microsecond cap.
++    pub fn elapsed_micros_ceil(&self) -> Result<u64, TerminalCellFitCostErrorV1> {
++        let nanos = self.elapsed.as_nanos();
++        u64::try_from(nanos.div_ceil(1_000))
++            .map_err(|_| TerminalCellFitCostErrorV1::ElapsedOverflow)
++    }
++    /// No CellUpdate cost admission may reinterpret an absent observation as zero.
++    /// A future observer needs a separately reviewed working-set definition.
++    pub fn require_cell_update_memory(&self) -> Result<u64, TerminalCellFitCostErrorV1> {
++        self.peak_working_bytes
++            .ok_or(TerminalCellFitCostErrorV1::MemoryUnobserved)
++    }
++}
++
++impl FrozenTerminalCellV1 {
++    /// Observe one controlled fit. Panics, process death and allocator aborts are
++    /// not ordinary Result failures and require the external owner's evidence.
++    pub fn fit_observed_v3(
++        self,
++        owner: &LedgerWriter,
++        now: u64,
++        control: &WorkControlV1,
++    ) -> TerminalCellFitAttemptV1 {
++        let started = Instant::now();
++        let artifact_id = self.plan.artifact_id.clone();
++        let dataset_digest = self.dataset.snapshot.dataset_digest;
++        let generation = self.plan.generation;
++        let required_units = self
++            .plan
++            .sensor_ids
++            .len()
++            .checked_mul(self.plan.action_ids.len())
++            .and_then(|cells| self.plan.samples.len().checked_add(cells))
++            .and_then(|work| u64::try_from(work).ok());
++        let mut progress = TabularFitProgressV1::default();
++        let outcome = (|| {
++            let work_error = |error| {
++                TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                    LearnedOperatorError::WorkControl(error),
++                ))
++            };
++            control.checkpoint(0).map_err(work_error)?;
++            if now < self.frozen_at {
++                return Err(TerminalCellError::Unsupported("fit predates dataset freeze"));
++            }
++            let required = required_units
++                .ok_or(TerminalCellError::Unsupported("fit work overflow"))?;
++            if required > control.max_operations() {
++                return Err(work_error(WorkControlError::OperationBudgetExceeded));
++            }
++            owner.revalidate_dataset_snapshot(&self.dataset, now)?;
++            control.checkpoint(0).map_err(work_error)?;
++            let artifact =
++                fit_tabular_operator_strict_tracked_v1(self.plan, control, &mut progress)
++                    .map_err(TerminalCellError::Fit)?;
++            owner.revalidate_dataset_snapshot(&self.dataset, now)?;
++            control.checkpoint(required).map_err(work_error)?;
++            Ok(artifact)
++        })();
++        let elapsed = started.elapsed();
++        TerminalCellFitAttemptV1 {
++            outcome,
++            work: TerminalCellFitWorkV1 {
++                artifact_id,
++                dataset_digest,
++                generation,
++                required_units,
++                completed_sample_units: progress.completed_sample_units,
++                completed_cell_units: progress.completed_cell_units,
++                elapsed,
++                peak_working_bytes: None,
++            },
++        }
++    }
++}
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs
+@@ -0,0 +1,111 @@
++//! Real owner data, partial fit failure, elapsed observation and memory refusal.
++use super::*;
++use crate::LearnedOperatorError;
++use crate::StrictLearnedOperatorError;
++use crate::TerminalCellError;
++use crate::TerminalCellFitCostErrorV1;
++use std::time::Instant;
++
++fn observed_setup() -> (Fixture, LedgerWriter, FrozenTerminalCellV1) {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    collect(&mut owner, "observed-r", "read", FixedQ32::ONE.raw());
++    collect(&mut owner, "observed-s", "abstain", 0);
++    let frozen = freeze(&owner, "observed-dataset", 1);
++    (fixture, owner, frozen)
++}
++
++#[test]
++fn observed_owner_fit_records_success_without_inventing_memory() {
++    let (_fixture, owner, frozen) = observed_setup();
++    let before = owner.snapshot().unwrap();
++    let dataset_digest = frozen.dataset().snapshot.dataset_digest;
++    let expected = crate::fit_terminal_cell_from_owner_v1(&owner, frozen.clone(), 50).unwrap();
++    let (control, _) = WorkControlV1::new(60_000, 4).unwrap();
++    let outer = Instant::now();
++    let (outcome, work) = frozen.fit_observed_v3(&owner, 50, &control).into_parts();
++    let outer_elapsed = outer.elapsed();
++    let actual = outcome.unwrap();
++    assert_eq!(actual, expected);
++    assert_eq!(work.artifact_id(), &actual.artifact_id);
++    assert_eq!(work.dataset_digest(), dataset_digest);
++    assert_eq!(work.generation(), actual.generation);
++    assert_eq!(work.required_units(), Some(4));
++    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (2, 2));
++    assert!(work.elapsed() <= outer_elapsed);
++    let rounded = u128::from(work.elapsed_micros_ceil().unwrap()) * 1_000;
++    assert!(rounded >= work.elapsed().as_nanos());
++    assert!(rounded - work.elapsed().as_nanos() < 1_000);
++    assert_eq!(work.require_cell_update_memory(), Err(TerminalCellFitCostErrorV1::MemoryUnobserved));
++    assert_eq!(owner.snapshot().unwrap(), before);
++    assert!(!actual.authority.grants_any());
++}
++
++#[test]
++fn observed_owner_fit_retains_partial_units_and_original_missing_cell_error() {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    // Canonical abstain precedes the missing read cell.
++    collect(&mut owner, "partial-s", "abstain", 0);
++    let frozen = freeze(&owner, "partial-dataset", 1);
++    let before = owner.snapshot().unwrap();
++    let expected = crate::fit_terminal_cell_from_owner_v1(&owner, frozen.clone(), 50).unwrap_err();
++    let (control, _) = WorkControlV1::new(60_000, 3).unwrap();
++    let (outcome, work) = frozen.fit_observed_v3(&owner, 50, &control).into_parts();
++    assert_eq!(format!("{:?}", outcome.as_ref().unwrap_err()), format!("{expected:?}"));
++    assert!(matches!(outcome, Err(TerminalCellError::Fit(
++        StrictLearnedOperatorError::Learned(LearnedOperatorError::MissingCell {
++            sensor, action
++        }))) if sensor == "constant-profile-state" && action == "read"));
++    assert_eq!(work.required_units(), Some(3));
++    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (1, 1));
++    assert_eq!(work.require_cell_update_memory(), Err(TerminalCellFitCostErrorV1::MemoryUnobserved));
++    assert_eq!(owner.snapshot().unwrap(), before);
++}
++
++#[test]
++fn observed_owner_fit_does_not_count_an_unfinished_cell() {
++    let (_fixture, owner, _) = observed_setup();
++    let frozen = freeze(&owner, "insufficient-dataset", 2);
++    let before = owner.snapshot().unwrap();
++    let (control, _) = WorkControlV1::new(60_000, 4).unwrap();
++    let (outcome, work) = frozen.fit_observed_v3(&owner, 50, &control).into_parts();
++    assert!(matches!(outcome, Err(TerminalCellError::Fit(
++        StrictLearnedOperatorError::Learned(LearnedOperatorError::InsufficientCellSamples {
++            sensor, action
++        }))) if sensor == "constant-profile-state" && action == "abstain"));
++    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (2, 0));
++    assert_eq!(work.required_units(), Some(4));
++    assert_eq!(owner.snapshot().unwrap(), before);
++}
++
++#[test]
++fn observed_owner_fit_reports_zero_completed_units_for_preflight_failures() {
++    let (_fixture, mut owner, frozen) = observed_setup();
++    let before = owner.snapshot().unwrap();
++    let (short, _) = WorkControlV1::new(60_000, 3).unwrap();
++    let (outcome, work) = frozen.clone().fit_observed_v3(&owner, 50, &short).into_parts();
++    assert!(matches!(outcome, Err(TerminalCellError::Fit(
++        StrictLearnedOperatorError::Learned(LearnedOperatorError::WorkControl(
++            WorkControlError::OperationBudgetExceeded))))));
++    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (0, 0));
++    let (cancelled, cancel) = WorkControlV1::new(60_000, 4).unwrap();
++    cancel.cancel();
++    let (outcome, work) = frozen.clone().fit_observed_v3(&owner, 50, &cancelled).into_parts();
++    assert!(matches!(outcome, Err(TerminalCellError::Fit(
++        StrictLearnedOperatorError::Learned(LearnedOperatorError::WorkControl(
++            WorkControlError::Cancelled))))));
++    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (0, 0));
++    assert_eq!(owner.snapshot().unwrap(), before);
++    append_outcome(&mut owner, observation(
++        "observed-correction", "observed-r", 0, Some("observed-r.outcome"),
++    ));
++    let corrected = owner.snapshot().unwrap();
++    let (control, _) = WorkControlV1::new(60_000, 4).unwrap();
++    let (outcome, work) = frozen.fit_observed_v3(&owner, 50, &control).into_parts();
++    assert!(matches!(outcome, Err(TerminalCellError::Ledger(
++        ProductionLedgerError::Binding("dataset source revoked, corrected or unavailable")))));
++    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (0, 0));
++    assert_eq!(work.require_cell_update_memory(), Err(TerminalCellFitCostErrorV1::MemoryUnobserved));
++    assert_eq!(owner.snapshot().unwrap(), corrected);
++}
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
+@@ -27,6 +27,12 @@
+ 
+ #[path = "owner_terminal_controlled.rs"]
+ mod controlled;
++
++#[path = "owner_terminal_observed.rs"]
++mod observed;
++pub use observed::TerminalCellFitAttemptV1;
++pub use observed::TerminalCellFitCostErrorV1;
++pub use observed::TerminalCellFitWorkV1;
+ 
+ #[path = "owner_terminal_joint.rs"]
+ mod joint;
+diff --git a/codex-rs/hepta-bellman-operator/src/lib.rs b/codex-rs/hepta-bellman-operator/src/lib.rs
+--- a/codex-rs/hepta-bellman-operator/src/lib.rs
++++ b/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -29,6 +29,9 @@
+ pub use owner_terminal::OwnerTerminalNumericObservationV1;
+ pub use owner_terminal::OwnerTerminalPairV1;
+ pub use owner_terminal::TerminalCellError;
++pub use owner_terminal::TerminalCellFitAttemptV1;
++pub use owner_terminal::TerminalCellFitCostErrorV1;
++pub use owner_terminal::TerminalCellFitWorkV1;
+ pub use owner_terminal::TerminalCellProfileV1;
+ pub use owner_terminal::evaluate_terminal_joint_from_owner_v1;
+ pub use owner_terminal::fit_terminal_cell_from_owner_v1;
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
+@@ -24,6 +24,9 @@
+ 
+ #[path = "owner_terminal_controlled_tests.rs"]
+ mod controlled;
++
++#[path = "owner_terminal_observed_tests.rs"]
++mod observed;
+ 
+ static NEXT: AtomicU64 = AtomicU64::new(0);
+ 

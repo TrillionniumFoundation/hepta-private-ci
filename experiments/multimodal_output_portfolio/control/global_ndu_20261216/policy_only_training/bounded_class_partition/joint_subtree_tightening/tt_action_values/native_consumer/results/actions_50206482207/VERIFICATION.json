@@ -1,0 +1,116 @@
+{
+  "schema": "tt2304-original-ci-artifact-recovery-verification-v1",
+  "archive_recovery_complete": true,
+  "original_CI_gate_passed": false,
+  "run_id": 50206482207,
+  "artifact_id": 17193138561,
+  "archive": {
+    "bytes": 1356515,
+    "sha256": "8ac00fda7447de5b8149a8159321aebadce6da87b04713506028b72262677448",
+    "git_blob": "5421bbc8509c9743a6dc0de4c12472294407d805"
+  },
+  "binary_chunks": 21,
+  "all_chunk_offsets_contiguous": true,
+  "all_chunk_SHA256_verified": true,
+  "all_chunk_versions_identical": true,
+  "full_SHA256_independently_recomputed": true,
+  "full_Git_blob_matches_original_downloader": true,
+  "base64_intermediate_chunks_unpadded": true,
+  "zip_members": 167,
+  "uncompressed_bytes": 5355681,
+  "original_downloader": {
+    "job_id": "1a287714dfb-774e-4388",
+    "request_digest": "67ac811313a0561fc777b6a155b2ae0e3b8ec614462a94e92f6a79d88a0778d5",
+    "source_git_blob": "ca1bf0d4c5ec06be70ec64148542a0d92ad672ee",
+    "source_bytes_equal_original_H_argv": true,
+    "authoritative_exit_code": 0,
+    "timed_out": false,
+    "all_member_lengths_hashes_and_CRC_checked": true,
+    "reexecuted_by_this_recovery": false
+  },
+  "outer_manifest": {
+    "files": 166,
+    "total_bytes": 5314783,
+    "all_identity_records_match_zip_inventory": true,
+    "all_gates_passed": false,
+    "raw_downloaded_zip_independently_verified_field_left_unchanged": false
+  },
+  "inner_manifest": {
+    "files": 105,
+    "total_bytes": 3307640,
+    "all_identity_records_match_zip_inventory": true
+  },
+  "selected_original_files": [
+    {
+      "path": "artifact_manifest.json",
+      "bytes": 40898,
+      "git_blob": "06ea9e36857835fce7cdfe0a1cc678cf2b57eaa6",
+      "sha256": "8def2c903e32f435f316b250e6c9966ac2ca7a668ac18e3c0a9e76f38cda8f39"
+    },
+    {
+      "path": "format_receipt.json",
+      "bytes": 3012,
+      "git_blob": "3c981d6b9ec0ded03e2a8be27cf260cbbf2f983c",
+      "sha256": "41bdbeb61d647b3a446f641e696473d21e670e0581ba805dd99e7328794e43e5"
+    },
+    {
+      "path": "run_01/artifact_manifest.json",
+      "bytes": 23748,
+      "git_blob": "fbb27e6f944fcb01d7973fe18e6e0bb16caf34cc",
+      "sha256": "748db6ec080e6555ad272b45372f023ff1e21dc2810c7d2b51c74d8bfed41a5d"
+    },
+    {
+      "path": "run_01/runner_receipt.json",
+      "bytes": 17464,
+      "git_blob": "4623ceacb5b11fbc55091f4f60b28b280470df70",
+      "sha256": "fe07e87ae3cd495dc8b80d06f99f863aba20dca25599e405c41171452c2887e7"
+    },
+    {
+      "path": "run_01/child.stderr.txt",
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "run_01/results/actual_request_results.jsonl",
+      "bytes": 649104,
+      "git_blob": "d3d4952ffde8f506b1fcc9037f6c9bd7ec0ae289",
+      "sha256": "20f5a0b0b60a92eaa9ae960d2fdaa0ebd5ffe691ed7b4d4c932eaac540b25f3c"
+    }
+  ],
+  "original_CI_outcome": {
+    "actual_execution": true,
+    "passed": false,
+    "child_exit_code": -24,
+    "child_complete": false,
+    "phase_timeout": false,
+    "group_absent": true,
+    "rlimit_cpu": [
+      20,
+      21
+    ],
+    "rlimit_as": [
+      268435456,
+      268435456
+    ],
+    "affinity": [
+      0
+    ],
+    "nice": 15,
+    "reaped_descendant_CPU_seconds": 20.121489999999998,
+    "total_observed_CPU_seconds": 20.243962999999997,
+    "late_failure": "post-publication or post-stdout deadline/CPU",
+    "source_before_after_equal": true
+  },
+  "recorded_request_prefix": {
+    "bytes": 649104,
+    "rows": 2069,
+    "unique_state_role_pairs": 2069,
+    "all_recorded_native_VM_expected_words_equal": true,
+    "complete_2304_gate": false,
+    "output_verification_json_present": false
+  },
+  "numerical_or_native_or_VM_rerun_by_recovery": false,
+  "new_GitHub_CI_trigger_by_recovery": false,
+  "scope": "Complete byte recovery of the original failed bounded CI artifact; 2069 matching recorded cases are a prefix, not a passed 2304 gate. New prepared-source CI is a separate run."
+}

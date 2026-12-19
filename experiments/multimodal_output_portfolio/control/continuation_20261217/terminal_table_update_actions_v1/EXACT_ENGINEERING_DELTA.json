@@ -1,0 +1,168 @@
+{
+  "schema": "hepta.terminal-table-update.engineering-text-delta.v1",
+  "baseline": {
+    "helper": "f82787d0c609ebbf5fd15303cb048733e450fb0a",
+    "workflow": "de536a9ac21a437b1c61eafa5418226b9067b074",
+    "run": "b2cc6a716b310ef792efc777d2eda8095916b453"
+  },
+  "candidate": {
+    "helper": "f004129a8b99afd5eaf2db4756a3f0481f1fc0fb",
+    "workflow": "5865a34a4ae89552e0b9fb49d3fb5d19018c8f0d",
+    "run": "29ca5dbb9433766da75ed521ef9f0d7522e25ca0"
+  },
+  "helper_replacements": [
+    {
+      "from": "\"\"\"One fixed Bellman and native owner consumer test -> scoped fix -> format.\"\"\"",
+      "to": "\"\"\"One fixed terminal-table owner source test -> scoped fix -> format.\"\"\"",
+      "occurrences": 1
+    },
+    {
+      "from": "SOURCE = \"fc6733d6e51548528c5a2c9a9ea077eecc23f677\"",
+      "to": "SOURCE = None  # Bind only after ROOT publishes the reviewed actual source.",
+      "occurrences": 1
+    },
+    {
+      "from": "TREE = \"b389d524d766de0c159cf543e6708b3165b24cfc\"",
+      "to": "TREE = None",
+      "occurrences": 1
+    },
+    {
+      "from": "owner_observed_actions_v1",
+      "to": "terminal_table_update_actions_v1",
+      "occurrences": 1
+    },
+    {
+      "from": "ndu-owner-observed-engineering",
+      "to": "ndu-terminal-table-update-engineering",
+      "occurrences": 1
+    },
+    {
+      "from": "run_owner_observed_ci.py",
+      "to": "run_terminal_table_update_ci.py",
+      "occurrences": 2
+    },
+    {
+      "from": "hepta.native-owner-observed.actions",
+      "to": "hepta.terminal-table-update.actions",
+      "occurrences": 2
+    },
+    {
+      "from": "AGENTD_REQUIRED = \"native_original_sink_to_bound_training_publication_load_and_current_use\"",
+      "to": "AGENTD_REQUIRED = (\n    \"native_original_sink_to_bound_training_publication_load_and_current_use\",\n    \"reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation\",\n    \"status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields\",\n)\nPIN_COUNT = None\nCHANGED_RUST_COUNT = None\nSOURCE_BASE_DISTANCE = None",
+      "occurrences": 1
+    },
+    {
+      "from": "def main():\n    parser = argparse.ArgumentParser()",
+      "to": "def main():\n    need(all(type(v) is str and len(v) == 40 and all(c in \"0123456789abcdef\" for c in v)\n             for v in (SOURCE, TREE, BASE)) and all(type(v) is int and v > 0\n             for v in (PIN_COUNT, CHANGED_RUST_COUNT, SOURCE_BASE_DISTANCE)), \"reviewed actual source binding required\")\n    parser = argparse.ArgumentParser()",
+      "occurrences": 1
+    },
+    {
+      "from": "(\"codex-hepta-agentd\", (AGENTD_REQUIRED,))",
+      "to": "(\"codex-hepta-agentd\", AGENTD_REQUIRED)",
+      "occurrences": 1
+    },
+    {
+      "from": "len(cfg[\"pins\"]) == 57 and len({p[\"path\"] for p in cfg[\"pins\"]}) == 57 and len(set(cfg[\"changed_rust\"])) == 16, \"57 unique original pins and sixteen Rust changes\"",
+      "to": "len(cfg[\"pins\"]) == PIN_COUNT and len({p[\"path\"] for p in cfg[\"pins\"]}) == PIN_COUNT and len(set(cfg[\"changed_rust\"])) == CHANGED_RUST_COUNT, \"fixed unique original pins and exact Rust changes\"",
+      "occurrences": 1
+    },
+    {
+      "from": "== \"5\", \"fixed real ancestry\"",
+      "to": "== str(SOURCE_BASE_DISTANCE), \"fixed real ancestry\"",
+      "occurrences": 1
+    },
+    {
+      "from": "\"exact sixteen changed crate Rust sources\"",
+      "to": "\"exact bound changed crate Rust sources\"",
+      "occurrences": 1
+    },
+    {
+      "from": "SOURCE = None  # Bind only after ROOT publishes the reviewed actual source.",
+      "to": "SOURCE = \"8c4bc467385f24206fce64d2c05f9e4b4758f16b\"",
+      "occurrences": 1
+    },
+    {
+      "from": "TREE = None",
+      "to": "TREE = \"14ce29df470d5c07352d0cdb875ffe1744d0fd5b\"",
+      "occurrences": 1
+    },
+    {
+      "from": "PIN_COUNT = None",
+      "to": "PIN_COUNT = 64",
+      "occurrences": 1
+    },
+    {
+      "from": "CHANGED_RUST_COUNT = None",
+      "to": "CHANGED_RUST_COUNT = 26",
+      "occurrences": 1
+    },
+    {
+      "from": "SOURCE_BASE_DISTANCE = None",
+      "to": "SOURCE_BASE_DISTANCE = 14",
+      "occurrences": 1
+    }
+  ],
+  "workflow_replacements": [
+    {
+      "from": "owner_observed_actions_v1",
+      "to": "terminal_table_update_actions_v1",
+      "occurrences": 3
+    },
+    {
+      "from": "ndu-owner-observed-engineering",
+      "to": "ndu-terminal-table-update-engineering",
+      "occurrences": 5
+    },
+    {
+      "from": "run_owner_observed_ci.py",
+      "to": "run_terminal_table_update_ci.py",
+      "occurrences": 1
+    },
+    {
+      "from": "NDU owner observed fit test fix and format",
+      "to": "NDU private terminal table update test fix and format",
+      "occurrences": 1
+    },
+    {
+      "from": "fc6733d6e51548528c5a2c9a9ea077eecc23f677",
+      "to": "SOURCE_COMMIT_NOT_BOUND_DO_NOT_PUBLISH",
+      "occurrences": 2
+    },
+    {
+      "from": "SOURCE_COMMIT_NOT_BOUND_DO_NOT_PUBLISH",
+      "to": "8c4bc467385f24206fce64d2c05f9e4b4758f16b",
+      "occurrences": 2
+    }
+  ],
+  "replayed_helper_exact": true,
+  "replayed_workflow_exact": true,
+  "unchanged_functions": [
+    {
+      "name": "absent",
+      "exactly_unchanged": true
+    },
+    {
+      "name": "cleanup",
+      "exactly_unchanged": true
+    },
+    {
+      "name": "run",
+      "exactly_unchanged": true
+    },
+    {
+      "name": "git",
+      "exactly_unchanged": true
+    },
+    {
+      "name": "snapshot",
+      "exactly_unchanged": true
+    },
+    {
+      "name": "retain_numeric",
+      "exactly_unchanged": true
+    }
+  ],
+  "ast_or_candidate_execution": false,
+  "source_commit": "8c4bc467385f24206fce64d2c05f9e4b4758f16b",
+  "source_run_not_executed": true
+}

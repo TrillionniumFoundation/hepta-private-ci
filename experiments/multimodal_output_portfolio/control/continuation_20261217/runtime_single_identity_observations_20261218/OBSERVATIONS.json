@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.original-job-single-observations.v1",
+  "observations": [
+    {
+      "host": "rog",
+      "job_id": "1a28754912e-774e-42ef",
+      "known_original_request_digest": "1acbbae83666f3ce7bb62e206123ffc7945a648ed835f89b7490918d2e8284f0",
+      "calls": {
+        "process_status": 1,
+        "process_read": 1
+      },
+      "raw_status_git_blob": "9a214f56ae82dc3316f2cd361c700ce715ea825f",
+      "raw_read_git_blob": "9a214f56ae82dc3316f2cd361c700ce715ea825f",
+      "observed": "configured rog-ts helper executed and reported FileNotFoundError for the original private job directory",
+      "authoritative_terminal_status_observed": false,
+      "business_effects_known": false,
+      "historical_execution_known": false
+    },
+    {
+      "host": "desktop",
+      "job_id": "1a28724cb2c-774e-416c",
+      "known_original_request_digest": "bc217c65aa183f92e55e3fef97c0e992bb43b34f50eec78b0da6ec704ba6e139",
+      "calls": {
+        "process_status": 1
+      },
+      "raw_status_git_blob": "8019b59ecd7df58c9f083dd00cc4d62ec265028f",
+      "observed": "configured desktop-ts helper executed and reported FileNotFoundError for the original private job directory",
+      "authoritative_terminal_status_observed": false,
+      "business_effects_known": false,
+      "historical_execution_known": false
+    }
+  ],
+  "new_start_calls": 0,
+  "new_keys": 0,
+  "replays": 0,
+  "fence_calls": 0,
+  "route_changes": 0,
+  "credential_or_profile_changes": 0,
+  "H_lease_returned_to_root": true,
+  "interpretation": "The earlier ROG SSH255 error did not occur in these particular requests; the remote helper responded. An absent current original job directory is not proof of no historical execution or no business effect."
+}

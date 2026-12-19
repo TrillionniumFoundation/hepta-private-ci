@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.encoder.loading-report-repair.exact-text-delta.v1",
+  "candidate_execution": false,
+  "AST_or_import": false,
+  "records": [
+    {
+      "name": "first12 worker",
+      "preimage_git": "addcc972aa8efa5e0e042fc5db1e13fa235c9ec8",
+      "preimage_bytes": 21234,
+      "preimage_sha256": "46569018a9ccdcddcc55a42dfec2b4060d452852fddf550470738f67d47af500",
+      "candidate": {
+        "git_blob": "35303f378a57f62000c62908d72c9149f73e9104",
+        "bytes": 22872,
+        "lines": 370,
+        "sha256": "3cc8bb3bfdd576e132996b9c21b2eb336628259cfeb3c8796178dceffe5aea6d",
+        "inverse_exact": true
+      },
+      "replacements": [
+        {
+          "label": "report-only helpers",
+          "old": "def save(name, data):\n",
+          "new": "def loading_info_json(loading):\n    \"\"\"Preserve pinned loading diagnostics; sets become deterministic JSON arrays.\"\"\"\n    def set_default(value):\n        if type(value) is not set:\n            raise TypeError(\"Unsupported loading JSON type: \" + type(value).__name__)\n        key = lambda item: json.dumps(item, ensure_ascii=True, sort_keys=True, allow_nan=False)\n        return sorted(value, key=key)\n    return json.loads(json.dumps(loading, sort_keys=True, allow_nan=False, default=set_default))\n\n\ndef failure_fields(fields):\n    \"\"\"Bound stdout diagnostics; existing full/report field limits stay unchanged.\"\"\"\n    limits = {\"error_type\": 64, \"error\": 256, \"traceback\": 960}\n    values = {key: fields[key] for key in limits}\n    out = {key: value if len(value) <= limits[key] else\n           value[:limits[key]//2] + value[-(limits[key]-limits[key]//2):]\n           for key, value in values.items()}\n    out[\"middle_omitted\"] = [key for key in limits if len(values[key]) > limits[key]]\n    out[\"original_character_counts\"] = {key: len(value) for key, value in values.items()}\n    return out\n\n\ndef save(name, data):\n"
+        },
+        {
+          "label": "normalize loading metadata before storing it",
+          "old": "    R[\"loading_info\"] = loading\n",
+          "new": "    R[\"loading_info\"] = loading_info_json(loading)\n"
+        },
+        {
+          "label": "emit original primary report before publication",
+          "old": "        R.update(encoder_numerical_gate_passed=False, error_type=type(exc).__name__, error=str(exc), traceback=traceback.format_exc())\n",
+          "new": "        R.update(encoder_numerical_gate_passed=False, error_type=type(exc).__name__, error=str(exc), traceback=traceback.format_exc())\n        print(json.dumps({\"primary_error\": failure_fields(R), \"forwards\": R[\"forwards\"],\n                          \"encoder_numerical_gate_passed\": False}, sort_keys=True, allow_nan=False), flush=True)\n"
+        },
+        {
+          "label": "independent bounded publication diagnostic",
+          "old": "                print(json.dumps({\"publication_error\": type(exc).__name__, \"detail\": str(exc), \"raw_preserved\": True}))\n",
+          "new": "                failure = failure_fields({\"error_type\": type(exc).__name__, \"error\": str(exc),\n                                          \"traceback\": traceback.format_exc()})\n                failure[\"publication_error\"] = failure.pop(\"error_type\")\n                failure[\"detail\"] = failure.pop(\"error\")\n                failure[\"raw_preserved\"] = True\n                print(json.dumps(failure, sort_keys=True, allow_nan=False), flush=True)\n"
+        }
+      ],
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "name": "natural E",
+      "preimage_git": "22249997742a955bb436b7a5866dda7aed898759",
+      "preimage_bytes": 19320,
+      "preimage_sha256": "8c68d76d88911f997b8bb9671592a0ec4411c778ca9782900803c50a08a61810",
+      "candidate": {
+        "git_blob": "07ba1c6ca18c173835879fe355edb44ce5f7bd21",
+        "bytes": 21015,
+        "lines": 359,
+        "sha256": "02cdcda3b556226ef3778584cc4be1a8af8ec90a4e58f048469c538555c68a79",
+        "inverse_exact": true
+      },
+      "replacements": [
+        {
+          "label": "same report-only helpers",
+          "old": "def bootstrap(expected):\n",
+          "new": "def loading_info_json(loading):\n    \"\"\"Preserve pinned loading diagnostics; sets become deterministic JSON arrays.\"\"\"\n    def set_default(value):\n        if type(value) is not set:\n            raise TypeError(\"Unsupported loading JSON type: \" + type(value).__name__)\n        key = lambda item: json.dumps(item, ensure_ascii=True, sort_keys=True, allow_nan=False)\n        return sorted(value, key=key)\n    return json.loads(json.dumps(loading, sort_keys=True, allow_nan=False, default=set_default))\n\n\ndef failure_fields(fields):\n    \"\"\"Bound stdout diagnostics; existing full/report field limits stay unchanged.\"\"\"\n    limits = {\"error_type\": 64, \"error\": 256, \"traceback\": 960}\n    values = {key: fields[key] for key in limits}\n    out = {key: value if len(value) <= limits[key] else\n           value[:limits[key]//2] + value[-(limits[key]-limits[key]//2):]\n           for key, value in values.items()}\n    out[\"middle_omitted\"] = [key for key in limits if len(values[key]) > limits[key]]\n    out[\"original_character_counts\"] = {key: len(value) for key, value in values.items()}\n    return out\n\n\ndef bootstrap(expected):\n"
+        },
+        {
+          "label": "normalize loading metadata before storing it",
+          "old": "    REPORT[\"loading_info\"] = loading\n",
+          "new": "    REPORT[\"loading_info\"] = loading_info_json(loading)\n"
+        },
+        {
+          "label": "emit existing capped primary report before finish",
+          "old": "        REPORT.update(complete=False, error_type=type(exc).__name__, error=str(exc)[:2048],\n                      traceback=traceback.format_exc()[-16384:])\n",
+          "new": "        REPORT.update(complete=False, error_type=type(exc).__name__, error=str(exc)[:2048],\n                      traceback=traceback.format_exc()[-16384:])\n        print(json.dumps({\"primary_error\": failure_fields(REPORT),\n                          \"completed_forwards\": REPORT[\"completed_forwards\"], \"complete\": False},\n                         sort_keys=True, allow_nan=False), flush=True)\n"
+        },
+        {
+          "label": "independent bounded publication diagnostic",
+          "old": "                print(json.dumps({\"publication_error\": str(exc)[:1024], \"raw_prefix_preserved\": True}))\n",
+          "new": "                failure = failure_fields({\"error_type\": type(exc).__name__, \"error\": str(exc),\n                                          \"traceback\": traceback.format_exc()})\n                failure[\"publication_error\"] = failure.pop(\"error_type\")\n                failure[\"detail\"] = failure.pop(\"error\")\n                failure[\"raw_prefix_preserved\"] = True\n                print(json.dumps(failure, sort_keys=True, allow_nan=False), flush=True)\n"
+        }
+      ],
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "name": "first12 pure receiver",
+      "preimage_git": "4e324229f513c450ab3955ce1758d02b857802cb",
+      "preimage_bytes": 15078,
+      "preimage_sha256": "d09117693b0902134d4ba118c9f6329d3817672513270172ae7d95c728adee2a",
+      "candidate": {
+        "git_blob": "03240f761d87479191aa89c40d9a5af3508f22d8",
+        "bytes": 15078,
+        "lines": 256,
+        "sha256": "967031127597d8c26088b43a9385490858f410d07dbb7d2537cfa679b4975f76",
+        "only_worker_identity_changed": true
+      },
+      "replacements": [
+        {
+          "old": "WORKER = {\"bytes\": 21234, \"git\": \"addcc972aa8efa5e0e042fc5db1e13fa235c9ec8\",\n          \"sha256\": \"46569018a9ccdcddcc55a42dfec2b4060d452852fddf550470738f67d47af500\"}",
+          "new": "WORKER = {\"bytes\": 22872, \"git\": \"35303f378a57f62000c62908d72c9149f73e9104\",\n          \"sha256\": \"3cc8bb3bfdd576e132996b9c21b2eb336628259cfeb3c8796178dceffe5aea6d\"}"
+        }
+      ],
+      "forward_exact": true,
+      "inverse_exact": true
+    }
+  ],
+  "closure": {
+    "preimage_git": "7aad08bde0031f09cec153380542204bd52ccd8b",
+    "candidate": {
+      "git_blob": "e377bb6b9606363d8401e77ca580080dcfeaa7bb",
+      "bytes": 3170,
+      "lines": 83,
+      "sha256": "4b0532230770b8cc972fb12761f49857a0d7649509aef3f6d0b559062685f209",
+      "source_count": 5,
+      "source_bytes": 72182
+    },
+    "changed_json_paths": [
+      "sources.encode_epic64.py",
+      "revision",
+      "predecessor_source_manifest_git",
+      "predecessor_status"
+    ],
+    "unchanged_other_source_tuples": [
+      "epic_bank_support.py",
+      "epic_media_windows.py",
+      "neural_media_codecs.py",
+      "prepare_epic16.py"
+    ],
+    "all_four_equal": true
+  },
+  "scientific_scope": {
+    "first12_sequence_thresholds_assets_model_source_pins_resources_unchanged": true,
+    "natural64_model_inputs_targets_decode_forward_thresholds_and_caps_unchanged": true,
+    "first12_save_function_unchanged": true,
+    "natural_support_canonical_and_Output_unchanged": true,
+    "ordinary_error_details_new_bounded_stdout": true,
+    "first12_original_R_fields_unchanged": true,
+    "natural_original_2048_16384_error_field_caps_unchanged": true
+  }
+}

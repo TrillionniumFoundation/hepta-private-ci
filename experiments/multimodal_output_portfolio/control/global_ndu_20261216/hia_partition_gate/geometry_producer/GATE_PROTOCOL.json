@@ -1,0 +1,245 @@
+{
+  "schema": "hepta.finite-rational-geometry-gate-plan.v1",
+  "status": "prospective_not_executed",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/hia_partition_gate/geometry_producer",
+  "source_pins": {
+    "rational_geometry.py": {
+      "git_blob": "bdf7fe7fbc25af292d20f628467e900800cec4f3",
+      "bytes": 10092,
+      "sha256": "91e62fe51e3c16e4a540445d9efa97935e374763374fce9a86340a84bfd304aa"
+    },
+    "../quantization_bridge/partition_quantization.py": {
+      "git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+      "bytes": 4881,
+      "sha256": "83b762fca413a05e38c3189534c029f53acc2659f3e2ee2305e6c8b5226e907f"
+    },
+    "verify_rational_geometry.py": {
+      "git_blob": "8db3e5a776f5d3f7c0109541646be1f0402c0bad",
+      "bytes": 15023,
+      "sha256": "689b009f0505e201bff1e0e01778025335391fd752ab7374830826806fe10420"
+    },
+    "run_geometry_gate.py": {
+      "git_blob": "e56311be4ca6bf5fb8a4a2f23d51f8ad9849c344",
+      "bytes": 9956,
+      "sha256": "a0b44545f6723cfa2b34f76c110e36e95331481cb58bd9dcb42a73d7b4b8adca"
+    }
+  },
+  "proof_and_prior_static_review": {
+    "README": "388cb0174d6dd3698e71888b5ae54dfdcd13f578",
+    "kernel_AST_only": "f3c1f8685f7b8e64c5b98fb3532c217163b3887b",
+    "independent_kernel_review": "875b30b1d08ae77e9983df448197935fee2ccdad"
+  },
+  "cohort": [
+    {
+      "id": "G1_exact_units",
+      "exact_unit_rows": 7,
+      "fee_profiles": [
+        "2/5",
+        "1/5"
+      ],
+      "known_distance": "5/13",
+      "eta": "3",
+      "unit": "1/65",
+      "expected_integer_pairs": [
+        [
+          "65",
+          "68"
+        ],
+        [
+          "65",
+          "29"
+        ]
+      ],
+      "counterexample_target": [
+        "-5/13",
+        "12/13"
+      ],
+      "actual_quality_pair": [
+        "4/13",
+        "9/13"
+      ],
+      "continuation_gain_at_fee_1_5": "12/65"
+    },
+    {
+      "id": "G2_full_bank",
+      "endpoints": 2,
+      "extra_endpoint": [
+        "-1",
+        "0"
+      ],
+      "extra_fee": "0",
+      "expected_global_margin": "-1",
+      "expected_continuation_lower": "0",
+      "coverage_rejections": 2,
+      "coverage_limit": "The fixture checks declared count and ID holes; it cannot prove real-model completeness from caller labels."
+    },
+    {
+      "id": "G3_irrational_enclosures",
+      "rows": 6,
+      "Decimal_precision": 100,
+      "Decimal_absolute_tolerance": "1e-90",
+      "independent_exact_checks": [
+        "lo^2 <= norm_product <= hi^2",
+        "sign-aware squared cosine orientation",
+        "distance_upper^2 >= (1-cosine_lower)/2"
+      ],
+      "tiny_negative_endpoint": [
+        "-1/2^200",
+        "1/2^200"
+      ],
+      "tiny_negative_expected": [
+        "sqrt_lower=0",
+        "cosine_lower=-1",
+        "distance_upper=1"
+      ],
+      "scope": "Decimal is an engineering approximation, not a formal outward rounding proof."
+    },
+    {
+      "id": "G4_errors_and_paid_cache",
+      "error_profiles": [
+        [
+          "0",
+          "0"
+        ],
+        [
+          "1/65",
+          "0"
+        ],
+        [
+          "0",
+          "1/65"
+        ],
+        [
+          "1/65",
+          "1/65"
+        ]
+      ],
+      "expected_margins": [
+        "1/65",
+        "0",
+        "0",
+        "-1/65"
+      ],
+      "uncached_additional_fee": "2/5",
+      "cached_additional_fee": "0",
+      "cached_margin": "-5/13",
+      "cached_continuation_lower": "0",
+      "cached_true_gain": "5/13",
+      "scope": "A declared deterministic accounting fixture; it is not a measurement of real model-query costs."
+    },
+    {
+      "id": "G5_domain_rejections",
+      "count": 23,
+      "scope": [
+        "non-Fraction or mutable coordinates",
+        "zero or mismatched vectors",
+        "D/K/type/ID violations",
+        "negative errors and nonpositive eta/unit",
+        "missing/extra/oversized/blank provenance labels"
+      ]
+    },
+    {
+      "id": "G6_finite_limits",
+      "rejections": 6,
+      "accepted_256_bit_scalings": 2,
+      "accepted_dimension": 768,
+      "accepted_endpoints": 64,
+      "overflow_prime_bases": [
+        2,
+        3,
+        5,
+        7,
+        11,
+        13,
+        17,
+        19,
+        23
+      ],
+      "overflow_powers": [
+        255,
+        160,
+        109,
+        90,
+        73,
+        68,
+        62,
+        60,
+        56
+      ],
+      "overflow_expected_message": "inner product exceeds the rational bit cap",
+      "overflow_validation": "Matching-dimensional endpoint prevents a dimension-rejection false positive.",
+      "combined_worst_case_performance_claimed": false
+    },
+    {
+      "id": "G7_withheld_admission",
+      "expected_arguments_not_executed": [
+        "5",
+        "3",
+        "2",
+        "65",
+        "68",
+        "0"
+      ],
+      "producer_bounds_valid": null,
+      "external_admission_established": false,
+      "None_to_bool_rejections": 1,
+      "native_invocations": 0
+    }
+  ],
+  "runtime": {
+    "python": "3.12.16",
+    "flags": [
+      "-I",
+      "-B"
+    ],
+    "dependencies": "standard library only; no installation",
+    "child_cpu_affinity_count": 1,
+    "child_address_space_bytes": 268435456,
+    "child_cpu_soft_seconds": 5,
+    "child_cpu_hard_seconds": 6,
+    "whole_gate_wall_seconds": 10,
+    "cleanup_only_seconds": 2,
+    "cleanup_deadline_never_reset": true,
+    "final_late_observation_cannot_pass": true,
+    "resource_scope": "CPU/address-space rlimits apply to the worker. The supervisor only snapshots and hashes these bounded files, supervises the worker, validates its small JSON, and writes receipts. Whole-phase wall acceptance includes source preparation and final checks."
+  },
+  "admission": {
+    "review_before_first_run": true,
+    "automatic_retries": 0,
+    "create_only_output_directory": true,
+    "source_files_hashed_before_and_after": true,
+    "pinned_module_bytes_are_the_compiled_bytes": true,
+    "source_snapshot_preserved": true,
+    "output_complete_required": true,
+    "expected_groups": 7,
+    "expected_explicit_rejections": 32,
+    "real_source_or_native_bounds_admission_granted_by_gate": false
+  },
+  "invocation_template": "python3 -I -B <geometry_producer>/run_geometry_gate.py --source-root <hia_partition_gate> --out <fresh-private-absolute-output-directory>",
+  "outputs": [
+    "receipt.json",
+    "verification.json",
+    "child_limits.json",
+    "stdout.txt",
+    "stderr.txt",
+    "source_snapshot/geometry_producer/rational_geometry.py",
+    "source_snapshot/geometry_producer/verify_rational_geometry.py",
+    "source_snapshot/quantization_bridge/partition_quantization.py",
+    "runner_snapshot.py"
+  ],
+  "scope": {
+    "model_calls": 0,
+    "training_updates": 0,
+    "random_world_draws": 0,
+    "neural_forward_calls": 0,
+    "HIA_verify_emit_evaluate_calls": 0,
+    "native_gate_calls": 0,
+    "scientific_trial": false
+  },
+  "remaining_after_a_pass": [
+    "Real-model vector/quality-error/cost provenance and complete action coverage remain external admission conditions.",
+    "Positive finite STOP partition is required for relative normalization; the fixed finite-fee bounded-quality fixtures satisfy it.",
+    "No live producer query-cost integration, neural utility improvement or deployed STOP decision is established."
+  ]
+}

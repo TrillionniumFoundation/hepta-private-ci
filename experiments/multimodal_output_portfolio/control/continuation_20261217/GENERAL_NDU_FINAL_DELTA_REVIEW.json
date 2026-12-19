@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.repo-audit.general-ndu-final-delta-review.v1",
+  "subjects": [
+    {
+      "file": "NDU_CLOSED_LOOP_ERROR_BUDGET_ZH.md",
+      "bytes": 17686,
+      "lines": 285,
+      "sha256": "dfaf1bbdb15a598788ffb3601ca01d6c5a0b1fe3e8ba56a0ae79115d8bd38973",
+      "full_text_read": true
+    },
+    {
+      "file": "NDU_ERROR_BUDGET_LEDGER_TEMPLATE.json",
+      "bytes": 4820,
+      "lines": 108,
+      "sha256": "977493fbcb36342babcf6e60f339ddf0ce06cc3dd6ee626ca7c1bbff7ba84044",
+      "full_text_read": true
+    },
+    {
+      "file": "GENERAL_NDU_ERROR_BUDGET_PEER_ZH.md",
+      "bytes": 16879,
+      "lines": 281,
+      "sha256": "aa49b60200a71aed0234a68541424f1930ed5aaf39131fb13581fad04c5e9b22",
+      "full_text_read": true
+    }
+  ],
+  "all_exact_replays_match": true,
+  "replacement_occurrences": {
+    "theorem": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "ledger": [
+      1,
+      8,
+      2,
+      1,
+      1,
+      1
+    ]
+  },
+  "mathematical_result": "Valid conditional theorem; no new numerical experiment or production acceptance.",
+  "absolute_residual_check": "C-B_pi(Cnext) is in [-b-epsilon,b+tau+epsilon]; hence absolute residual <= b+epsilon+tau. True L-Lipschitz propagation gives |C-Vpi| <= E + propagated tau.",
+  "feedback_bound_checked": "V*_fb - Vpi <= 2 E0 + sum_k (product_(j<k) L_j) tau_k.",
+  "source_reference_wording": "[1] says existing, not formally published.",
+  "budget_precision": "A common strictly positive event-cost lower bound is now explicit; common finite H remains a theorem assumption.",
+  "table_rendering": "G_hat absolute value uses words, avoiding unescaped table separators.",
+  "ledger_delta": "Proposal keys and scope wording only: error_bound/evidence/validated names. No consumer is claimed; numerical formulas, nulls and accepted=false are unchanged.",
+  "scope": "Complete author text and peer read; exact local text replay/hash verification; no expansion of the earlier 55-file audit.",
+  "GitHub_H_model_CDF_LP_RNG_calls": 0,
+  "production_acceptance_claimed": false
+}

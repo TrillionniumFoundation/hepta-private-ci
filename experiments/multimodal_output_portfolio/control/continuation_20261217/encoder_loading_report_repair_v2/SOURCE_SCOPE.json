@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.encoder.loading-report-repair.source-scope.v1",
+  "candidate_execution": false,
+  "candidate_AST_import_compile": false,
+  "model_or_RNG_calls": 0,
+  "H_calls": 0,
+  "refs_changed": false,
+  "official_sources": [
+    {
+      "repository": "huggingface/transformers",
+      "commit": "c4c4605f961877852b89b97478536bb3a26b6fd1",
+      "path": "src/transformers/modeling_utils.py",
+      "git_blob": "1de78cec46c43b549e4dba23b14f040acc70a6a1",
+      "bytes": 270870,
+      "sha256": "037ef3ca1d0fab4e080bae880adb5c24d68d191e0bd1fe0d626f14f0636ae448",
+      "actual_semantic_read": "import/type/return/finalize excerpts; especially 4334-4341, 4375-4387, 4494-4531",
+      "full_file_semantic_review": false,
+      "host_installed_bytes_newly_measured": false
+    },
+    {
+      "repository": "huggingface/transformers",
+      "commit": "c4c4605f961877852b89b97478536bb3a26b6fd1",
+      "path": "src/transformers/utils/loading_report.py",
+      "git_blob": "8d7e71944fa9edc98d94a0601783b3390cd39cde",
+      "bytes": 11784,
+      "sha256": "2ade91b3101cd8370ca17083e0c33039cde4236d4d4a94295604224269d333e8",
+      "actual_semantic_read": "full 318 lines",
+      "full_file_semantic_review": true,
+      "host_installed_bytes_newly_measured": false
+    }
+  ],
+  "project_sources": [
+    {
+      "git_blob": "addcc972aa8efa5e0e042fc5db1e13fa235c9ec8",
+      "read_scope": "full original 341 lines plus four exact replacements"
+    },
+    {
+      "git_blob": "22249997742a955bb436b7a5866dda7aed898759",
+      "read_scope": "full original 329 lines plus four exact replacements"
+    },
+    {
+      "git_blob": "596b95927f701b6469535990a843d64197625f70",
+      "read_scope": "full unchanged 172 lines; canonical and Output.finish"
+    },
+    {
+      "git_blob": "4e324229f513c450ab3955ce1758d02b857802cb",
+      "read_scope": "earlier full review inherited; this round WORKER identity and fixed-result checks; only WORKER tuple changed"
+    },
+    {
+      "git_blob": "7aad08bde0031f09cec153380542204bd52ccd8b",
+      "read_scope": "full original 83-line source closure and unchanged four source tuples"
+    }
+  ],
+  "actual_evidence": {
+    "failure_delivery_git": "ea2f894126561df0a17a293e46ceb11214ba3f41",
+    "status_git": "ceb1caebc59fbc6b0d1da7c64db86912616417a0",
+    "stdout_git": "f13020e5c75a2f9a0bab9c2c1c6239dc532b87eb",
+    "stderr_git": "d095462be1735615713b3b4ca1198c611bacfbea",
+    "out_listing_git": "846b4ce8d8956ab1e24233c12831ced6dffd695a",
+    "absent_zip_read_git": "154442fef27954778eeecaca83552d58470d9a90",
+    "small_originals_read_git": "5dc556f465f1226216da78a72de51626b5eeb0e7",
+    "start_git": "ff2d79e75776f072d1fe71a1c067578cb25d354d",
+    "small_original_text_checks": [
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/out_01/0.txt",
+        "bytes": 33,
+        "sha256": "35b9c8fa401c2c3594b61d70190228ac4c40d5fa79f87d097ddff7b06abb3eac",
+        "text_identity_equal": true
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/out_01/1.txt",
+        "bytes": 33,
+        "sha256": "45b554d5d9ca1bcbff8da718dc27b9a65fc5fbc393a71c0f477aa3a8cef60366",
+        "text_identity_equal": true
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/out_01/media.json",
+        "bytes": 1239,
+        "sha256": "c8836dc54f5add372f8ca1c53bd3e3f6fb6734cbfed1f2a2ad23876913ed1046",
+        "text_identity_equal": true
+      },
+      {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-first12-encoder-20261218-v1/out_01/forwards.jsonl",
+        "bytes": 920,
+        "sha256": "ca09169816f8b45c35cff9f9b058fce6d60f18ca16436d003b92b67942789240",
+        "text_identity_equal": true
+      }
+    ],
+    "completed_forward_record_count": 1,
+    "completed_forward_modality": "text",
+    "completed_forward_case": "base",
+    "binary_media_and_vector_payloads_independently_read_by_this_review": false,
+    "primary_traceback_recovered": false,
+    "cpu_or_RSS_recovered": false,
+    "new_12forward_success": false,
+    "natural64_execution_observed": false
+  },
+  "changes": {
+    "two_workers": 729,
+    "all_six_git_readbacks_exact": true,
+    "worker_four_replacements": true,
+    "natural_E_four_replacements": true,
+    "receiver_one_identity_replacement": true,
+    "all_other_scientific_text_and_caps_retained": true
+  },
+  "static_conclusion": "Pinned upstream uses three sets; original first12 bytes/status and exact write order support the first-progress/final-result serialization failure analysis. No old primary traceback is claimed recovered. The unexecuted E shares the same report-format gap.",
+  "non_claims": [
+    "No second model run, forward, AST or candidate helper execution",
+    "No guarantee that the eleven not-yet-completed first12 cases will pass",
+    "No overall byte-for-byte measurement of installed upstream beyond existing runtime checks",
+    "No natural data or P/E parent admission"
+  ]
+}

@@ -249,8 +249,10 @@ impl AgentdPromptRuntimeOwner {
         })
     }
 
-    /// Explicit cleanup for aborted turns is permitted only when no provider
-    /// attempt is unresolved. Unknown possible dispatch must be reconciled.
+    /// Clear an undispatched staged turn. Unknown provider attempts require
+    /// reconciliation and return `IndeterminatePending`. Resolved non-final
+    /// attempts retain their stage for retry and return `StageConflict`.
+    /// Final terminal observations already release their staged attachment.
     pub fn clear_turn(
         &self,
         thread_id: &str,
@@ -265,6 +267,16 @@ impl AgentdPromptRuntimeOwner {
         self.commit_state(|state| {
             if has_unresolved_dispatch(state, &key) {
                 return Err(AgentdPromptRuntimeError::IndeterminatePending);
+            }
+            if state
+                .dispatch_records
+                .values()
+                .any(|record| dispatch_key(record) == key)
+                && !state.terminal_records.values().any(|record| {
+                    terminal_key(record) == key && terminal_clears_stage(record)
+                })
+            {
+                return Err(AgentdPromptRuntimeError::StageConflict);
             }
             Ok(state.staged.remove(&key).is_some())
         })

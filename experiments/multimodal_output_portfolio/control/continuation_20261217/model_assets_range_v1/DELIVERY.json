@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.model-assets.range.prepared-delivery.v1",
+  "state": "PREPARED_STATICALLY_REVIEWED_NOT_EXECUTED",
+  "candidate_stage": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-assets-range-20261218-v1/run_01",
+  "prior_pending_delivery_preserved": "b1afbc0940a038ad242b7e9126479d6464a7bbad",
+  "final_failure_path_delta": "a84dc58e850cba3e482f62c38306f8b62a1bf4dd",
+  "files": [
+    {
+      "path": "download_assets_range.py",
+      "git_blob": "aef1476f31c0d0ed40b56bd9d3a57305a4f20de1",
+      "bytes": 23248,
+      "sha256": "0eba637ce0d827815b87d6d06aa44dda1ed5fae47c43e7237cbf53c1c0816160"
+    },
+    {
+      "path": "PROCESS_REQUEST.json",
+      "git_blob": "7c037056f98b091d1a561c428cc2d1ab8d568125",
+      "bytes": 7929,
+      "sha256": "e3c4caa0516481218d12e0bed9b78650c86891326bfb34711ada83481961df69"
+    },
+    {
+      "path": "CREATE_SOURCE_TEXT_REQUEST.json",
+      "git_blob": "afd6359a28c31be4e5cdade138be99ff7fd6e063",
+      "bytes": 24655,
+      "sha256": "9961ab3b0866407eb7ef80db16a33e17d4ad9ddb084d754e73742ad4ad55a38c"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "git_blob": "7ea527761fc8174875b1840a8fae29bc7b91ed11",
+      "bytes": 7559,
+      "sha256": "1e7422f870f13431bf48432f3dd5dc9e080e761dbf051cfb92bb99338539e4a6"
+    },
+    {
+      "path": "STATIC_TRANSFER_PLAN.json",
+      "git_blob": "60943821192d7eadbebb3a736c6ef224fd6e9ca4",
+      "bytes": 2334,
+      "sha256": "be3b88fe3ae9a8804cc9c7f55e0be1e9dce7042a6f4f207f840be1951bc5f617"
+    },
+    {
+      "path": "EXACT_CHMOD_DELTA.json",
+      "git_blob": "a84dc58e850cba3e482f62c38306f8b62a1bf4dd",
+      "bytes": 1000,
+      "sha256": "68ffc28845096cb0e9cd67c70950bca7ede359c358eb0e5ea627c4f6cf44c23e"
+    },
+    {
+      "path": "MODEL_RANGE_FINAL_PEER_ZH.md",
+      "git_blob": "448ba76210849107b1e67860796323cefd5c1030",
+      "bytes": 4729,
+      "sha256": "4e8422bee17ca9fe3203f0d8d9ef10dc5ebcd5f6ec8428f7a864399d8eb7e41b"
+    }
+  ],
+  "final_source": {
+    "git_blob": "aef1476f31c0d0ed40b56bd9d3a57305a4f20de1",
+    "sha256": "0eba637ce0d827815b87d6d06aa44dda1ed5fae47c43e7237cbf53c1c0816160",
+    "bytes": 23248,
+    "lines": 451
+  },
+  "old_source_create_history": "ROOT reported only the old source create had been sent; no range process start was observed by this author. Inspect the actual source and use an exact prior-version update if present; never overwrite unverified contents.",
+  "execution_owner": "ROOT",
+  "request": {
+    "git_blob": "7c037056f98b091d1a561c428cc2d1ab8d568125",
+    "outer_seconds": 900,
+    "memory_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 5
+  },
+  "fixed_model": {
+    "repository": "google/embeddinggemma-2",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "asset_count": 15,
+    "asset_bytes": 1525810627,
+    "model_safetensors_bytes": 1488915288,
+    "model_safetensors_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79"
+  },
+  "network": {
+    "head_logical_requests": 1,
+    "range_get_logical_requests": 12,
+    "small_asset_get_logical_requests": 14,
+    "max_concurrency": 3,
+    "max_redirects_per_logical_request": 4,
+    "retry_count": 0,
+    "shared_checkpoint_seconds": 840,
+    "normal_environment_proxy_unchanged": true
+  },
+  "static_peer": {
+    "git_blob": "448ba76210849107b1e67860796323cefd5c1030",
+    "result": "PASS_STATIC_FOR_FINAL_SOURCE",
+    "candidate_execution": false
+  },
+  "mandatory_actual_evidence": [
+    "normal H terminal state and complete original stdout/stderr",
+    "full original receipt plus all per-object records",
+    "all 15 complete original files matching full Git/LFS identity",
+    "final independent whole-weight disk SHA256",
+    "unchanged original successful environment and runtime lock"
+  ],
+  "limitations": [
+    "No proof the server supports Range yet.",
+    "No assumption three transfers yield triple bandwidth or complete in this budget.",
+    "Segment digests are newly observed, not independent publisher signatures.",
+    "chmod 0444 is not an immutable provider lease.",
+    "A hard kill or I/O failure can leave preserved partials without final JSON.",
+    "This stage performs no model import or encoder forward."
+  ],
+  "assets_verified": false,
+  "model_loaded": false,
+  "encoder_accepted": false,
+  "author_activity": {
+    "candidate_execution": 0,
+    "model_import": 0,
+    "H_mutation": 0,
+    "tree_commit_ref_mutation": 0
+  },
+  "local_directory": "/dev/shm/hepta-ndu-runtime-publication/model_assets_range_v1/final/"
+}

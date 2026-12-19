@@ -1,0 +1,97 @@
+{
+  "schema": "partition-gradient-gate-source-delivery-v1",
+  "status": "FROZEN_NOT_AST_IMPORTED_OR_EXECUTED",
+  "root_sole_executor_and_ref_writer": true,
+  "repo": "TrillionniumFoundation/hepta-private-ci",
+  "base_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/partition_gradient_gate/",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/partition_gradient_gate/train_partition_gate.py",
+      "lines": 279,
+      "bytes": 12718,
+      "sha256": "7a53aa07b5aa3e143400506bcb55cc7eaeebf8145ab2f66b89a38ff60db278b4",
+      "blob": "c197d97c57e81414aa15bcdaf1f32fe34feb5bf4"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/partition_gradient_gate/PARTITION_GRADIENT_GATE_ZH.md",
+      "lines": 124,
+      "bytes": 8173,
+      "sha256": "3f33379545dbf8e88ad3847f3f16f040d28abdadadffa386c08e526dc7fc2c00",
+      "blob": "463857c6d2a48bcfbf51648a1039dea874fc75db"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/partition_gradient_gate/PROTOCOL_AND_RUN_ZH.md",
+      "lines": 74,
+      "bytes": 5522,
+      "sha256": "684029f70a1feb9bd58a75f8d438a153ae1f6e7090bab954d0076ea1365aeb55",
+      "blob": "456d0c040253247212ea02e352399662e21a3dee"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/partition_gradient_gate/train_partition_gate.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "c197d97c57e81414aa15bcdaf1f32fe34feb5bf4"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/partition_gradient_gate/PARTITION_GRADIENT_GATE_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "463857c6d2a48bcfbf51648a1039dea874fc75db"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/partition_gradient_gate/PROTOCOL_AND_RUN_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "456d0c040253247212ea02e352399662e21a3dee"
+    }
+  ],
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "train_partition_gate.py",
+    "--out",
+    "run_01",
+    "--expected-source-sha256",
+    "7a53aa07b5aa3e143400506bcb55cc7eaeebf8145ab2f66b89a38ff60db278b4"
+  ],
+  "cwd": "new materialized source directory",
+  "out_must_be_absent": "run_01",
+  "resources": {
+    "cpus": 1,
+    "child_cpu_seconds": [
+      8,
+      9
+    ],
+    "parent_whole_seconds": 12,
+    "cleanup_seconds": 2,
+    "rlimit_as_bytes": 134217728,
+    "rlimit_core_bytes": 0,
+    "fs_size_bytes": 262144,
+    "all_new_outputs_including_parent_bytes": 262144
+  },
+  "fixed_workload": {
+    "random_rounds": 4,
+    "paths_per_round": 65536,
+    "paths_total": 262144,
+    "public_randrange_calls": 524288,
+    "internal_rng_word_count": null,
+    "seeds": [
+      17001,
+      17002,
+      17003,
+      17004
+    ],
+    "additional_fixed_count_table": 1,
+    "previous_gate_reruns": 0
+  },
+  "non_claims": [
+    "PRNG seeds and identity do not establish conditional IID.",
+    "complete does not assert all accepted steps improve.",
+    "Only shared independent p family is optimized; history feedback is a larger class.",
+    "No natural model, backpropagation replacement or production acceptance."
+  ],
+  "static_peer": "pending independent source/proof review; no actual result"
+}

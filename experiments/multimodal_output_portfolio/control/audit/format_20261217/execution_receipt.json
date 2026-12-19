@@ -1,0 +1,31 @@
+{
+  "schema": "hepta.research-format-engineering.v1",
+  "commit": "bb1b3bcf1993b524d6ea4c9c79911fdaa6e07904",
+  "run_id": "50000893140",
+  "run_attempt": "1",
+  "python": "3.12.16",
+  "format_base": "b99de85284d9418af4c71a46c7bc0e14bdbfc6f1",
+  "working_directory": "codex-rs",
+  "commands": [
+    [
+      "just",
+      "fmt",
+      "--base",
+      "b99de85284d9418af4c71a46c7bc0e14bdbfc6f1"
+    ],
+    [
+      "git",
+      "diff",
+      "--exit-code"
+    ]
+  ],
+  "checkout_outcome": "success",
+  "source_verification_outcome": "success",
+  "format_step_outcome": "success",
+  "format_exit_code": 0,
+  "diff_exit_code": 0,
+  "scope": "Repository-selected formatting only. An empty owning-formatter set is not a claim that Ruff formatted experiments.",
+  "oracle_executed": false,
+  "model_executed": false,
+  "scientific_trial": false
+}

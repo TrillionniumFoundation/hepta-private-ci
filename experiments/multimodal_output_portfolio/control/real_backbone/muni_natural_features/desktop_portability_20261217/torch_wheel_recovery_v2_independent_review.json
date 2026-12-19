@@ -1,0 +1,198 @@
+{
+  "schema": "hepta.muni-desktop-torch-recovery-v2.independent-review.v1",
+  "reviewer": "/root/repo_audit",
+  "status": "full_static_review_no_AST_import_download_or_execution",
+  "conclusion": "No remaining blocking defect found in the reviewed fixed-wheel recovery, parent supervision and explicit v2 dependency handoff after the final deadline-state and atime wording corrections.",
+  "manifest": {
+    "git_blob": "b160fb19493bcbea7e291833a9ad4f7ff45fe463",
+    "bytes": 8385,
+    "sha256": "9bcc34156ca15f2d5cfd79e1637fc69e44eac146fa4ae336afeb403444691fe5"
+  },
+  "protocol": {
+    "git_blob": "3abd30e637d9fc9eeef20da1b5c841154ed57cbc",
+    "bytes": 8731,
+    "sha256": "ff13b97fa3cf11706549537a53ab4ce45f00cab6e21fd26dc0559ba79b09ecf6"
+  },
+  "reviewed_files": [
+    {
+      "path": "recover_torch_wheel_v2.py",
+      "git_blob": "549529a8457ac296baaecc438c25b9aaeaa65454",
+      "bytes": 14952,
+      "sha256": "888f975c0b93e58626f464e3a846b0cea3b0b308bf52052e2fa1fc553481aaa2",
+      "match": true
+    },
+    {
+      "path": "torch_wheel_transport_v2.py",
+      "git_blob": "bbd9fb89d10d372849c896f13f84fb7aaab67876",
+      "bytes": 14002,
+      "sha256": "83e376c573c08d19960ce7b6ca761427a61b3e42c797e39bd8c81b3d9345ea90",
+      "match": true
+    },
+    {
+      "path": "dependency_resolution_v2.py",
+      "git_blob": "0086a4bb065c086bf4679420c1ea50e81cf57249",
+      "bytes": 15532,
+      "sha256": "d0fb2ec7261e45d44001ea489f9325ff6817ecf0fc0c83aca373daaac7011c86",
+      "match": true
+    },
+    {
+      "path": "dependency_install_v2.py",
+      "git_blob": "d62315b13147fbf50a64c209bf0c1f656bcf6de2",
+      "bytes": 10208,
+      "sha256": "5d93e6b91398df303077ad747eb5a37a1e6a5c87b77924ff5acfe280366faa92",
+      "match": true
+    },
+    {
+      "path": "verify_installed_dependencies.py",
+      "git_blob": "5d7ca4866f073b20fa74d50dfa6b3f47a8ddbe85",
+      "bytes": 4188,
+      "sha256": "e725591f643a262db65db15fd57b0653f13dbd1be142716cf3dc86e930d39104",
+      "match": true
+    },
+    {
+      "path": "preparation_runtime.py",
+      "git_blob": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+      "bytes": 8864,
+      "sha256": "b8584781a91e088e9f882a6a57f2368afb590d3dfcae205d79699b8fcd80bc5c",
+      "match": true
+    },
+    {
+      "path": "TORCH_WHEEL_RECOVERY_V2_PROTOCOL_ZH.md",
+      "git_blob": "3abd30e637d9fc9eeef20da1b5c841154ed57cbc",
+      "bytes": 8731,
+      "sha256": "ff13b97fa3cf11706549537a53ab4ce45f00cab6e21fd26dc0559ba79b09ecf6",
+      "match": true
+    },
+    {
+      "path": "v1_timeout_status.json",
+      "git_blob": "a55754ae5a939570d598cc7cd2c3e749b3abd0c1",
+      "bytes": 732,
+      "sha256": "0f8efda74a12287561457b44c452b39dc7d3d3946c73202246aed1837a332a3d",
+      "match": true
+    },
+    {
+      "path": "v1_partial_file_info.json",
+      "git_blob": "a3ac3b4989cc97a940eeaeea4fc6c188449752ce",
+      "bytes": 547,
+      "sha256": "b1ae46f523bb11ad7929fa8d3bb07452509fe06e0198a7e06da8d5e117de5a16",
+      "match": true
+    },
+    {
+      "path": "v1_original_launch.json",
+      "git_blob": "d434241b317cbb4492d9b5d5edaccac7740160cd",
+      "bytes": 1100,
+      "sha256": "960151e9c62f0b4bf8f013c0e99fd908fabd40c947b8d77e8a817986858b6264",
+      "match": true
+    }
+  ],
+  "full_text_scope": [
+    "Both parent/worker recovery sources, both v2 resolution/installation sources, unchanged common67b, all three raw external observations, manifest and protocol were read in full.",
+    "Final parent return-state edit and resolver/installer pin-only cascades were checked as exact line changes. The actual-import verifier is unchanged from the prior full dependency review.",
+    "The source closure was independently rehashed in JavaScript; no Python source was compiled, imported or executed."
+  ],
+  "historical_boundary": {
+    "prior_dependency_plan": "The original b43d9/5425 dependency plan actually failed with exit4. Its3479B receipt SHA3079f23761b67bae0fc37cd74d19b62b6a8cab824686e93c3133135a1b6299b8 remains a failure.",
+    "prior_recovery_job": "1a286569b8f-774e-3715",
+    "prior_recovery_observation": "The read raw terminal anchor records timed_out, exit124 and terminal_publication_confirmed=true. The old self-written receipt was not obtained; its absence is not proved and v2 does not fabricate or require it.",
+    "prior_prefix": {
+      "bytes": 140232704,
+      "sha256": "2721ddf3ca010325779111eaa78c625f05b44a654246a8448a75947d559ba7cd"
+    },
+    "observation_scope": "This review read the frozen original H observations from Git; it made no fresh H observation and did not itself read the remote140232704B prefix."
+  },
+  "findings": [
+    {
+      "topic": "Separate immutable-prefix recovery",
+      "result": "The original prefix is opened read-only, checked as an ordinary owned single-link file, and copied to a create-only v2 partial. The copy validates its original SHA and stable metadata before HTTP begins. Original names, content, permissions and logs are not overwritten.",
+      "qualification": "Normal reads may update atime. The final protocol now correctly limits the stable signature to the actual checked metadata including mtime/ctime, and makes no atime preservation promise."
+    },
+    {
+      "topic": "Independent parent deadline and cleanup",
+      "result": "Parent START is captured before input loading. The unique network command is supervised against parent START+1740, leaving60 seconds within the unchanged1800-second whole budget for cleanup, independent hashes and publication. R.command kills/reaps the owned session group and checks disappearance using the unchanged shared two-second cleanup. The worker installs PDEATHSIG and checks its original parent PID.",
+      "qualification": "Worker duration rebasing cannot extend the parent's command or whole deadline. This is a bounded success contract with an external normal1830-second supervisor, not a real-time scheduling or guaranteed-I/O-completion claim."
+    },
+    {
+      "topic": "Fixed byte ranges and finite transport continuations",
+      "result": "The remaining56020973 bytes require27 nominal two-MiB ranges. Up to three explicitly limited transient resumptions fit the30 logical-attempt cap. Each request requires exact unencoded206, matching start/end/total and Content-Length.64KiB writes update the retained count/hash; continuation starts at the bytes actually written, with no gap or duplicated prefix.",
+      "qualification": "HTTP200, authentication/4xx, bad ranges, final hash or local deadline failures do not become automatic new jobs. Redirects are manually bounded, HTTPS credentials are rejected, and the opener has no proxy/authentication/cookie source. Logical attempts are not described as total wire-level request counts."
+    },
+    {
+      "topic": "Complete artifact validation before dependency use",
+      "result": "Streaming full SHA must match the fixed196253677B wheel. Worker then independently rehashes the full wheel and original prefix and reads only the bounded actual METADATA; parent independently rehashes both files again after worker exit/group closure and checks all source/observation snapshots. Failed partials retain stat/stream evidence with independent-rehash=false rather than being promoted to complete artifacts.",
+      "fixed_sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f"
+    },
+    {
+      "topic": "Final publication consistency",
+      "result": "The one-line final parent correction removes the extra return-only clock test that could disagree with the already published completion state. The observed post-stdout/disk deadline result controls both failure-only receipt replacement and the exit status. Old pre-final stdout receipt identities are explicitly not final admission evidence.",
+      "qualification": "Root must observe the actual normal H terminal exit0 and retrieve the final receipt. A true receipt field, printed summary or complete-looking filename alone cannot admit the next phase. Filesystem or external interruption can still prevent a receipt from being written; that remains an incomplete observation."
+    },
+    {
+      "topic": "Explicit v2 resolution and installation handoff",
+      "result": "The new resolver pins the exact parent/worker/common sources, all three old raw anchors, successful stopped-worker receipt, cleanup and independent file hashes, then rehashes the actual local wheel. It uses that local Torch URI and preserves the original eleven wheel identities. The actual pip METADATA compatibility check, hashed frozen wheel closure, local wheelhouse, pip check and five isolated imports remain in their original separate phases.",
+      "qualification": "The resolver's receipt SHA parameter is an integrity input, not proof of an external successful H terminal. Installer admission and subsequent scientific admission still require their own actual exit/complete/import evidence. No original failed receipt or earlier unexecuted candidate is retrospectively converted into success."
+    },
+    {
+      "topic": "Resource scope and unchanged common",
+      "result": "Recovery verifies the normal shared512MiB cgroup, one CPU quota/affinity and nice15 without changing AS/FSIZE. New recovery output has a256MiB observed admission envelope and reserves two512KiB publication records; whole monitored preparation retains its4GiB envelope. Resolution1200/1GiB and installation600/4GiB remain distinct later phases.",
+      "qualification": "Free-space/byte counts are observed or logical admission checks, not reserved filesystem quota. Common.finish retains its old monitored-directory list; the v2 callers separately check their complete monitored lists with512KiB receipt reservation, and receipt creation itself has that cap. No enlarged source or scientific budget is hidden in this adaptation."
+    }
+  ],
+  "static_checks": {
+    "all_ten_manifest_pins_match": true,
+    "source_bytes": 78856,
+    "source_pin_chain": {
+      "parent_worker": true,
+      "resolver_parent": true,
+      "resolver_worker": true,
+      "installer_resolver": true,
+      "installer_import": true,
+      "all_common_unchanged": true
+    },
+    "exact_final_line_deltas": {
+      "parent": [
+        {
+          "line": 103,
+          "old": "    return 0 if report[\"complete\"] and time.monotonic() <= DEADLINE else 4",
+          "new": "    return 0 if report[\"complete\"] else 4"
+        }
+      ],
+      "resolution": [
+        {
+          "line": 18,
+          "old": "RECOVERY_SOURCE_SHA = \"6c164839ecfe136a5968e2a2133289e6914a8539c127c9bed3233d7163bea458\"",
+          "new": "RECOVERY_SOURCE_SHA = \"888f975c0b93e58626f464e3a846b0cea3b0b308bf52052e2fa1fc553481aaa2\""
+        }
+      ],
+      "install": [
+        {
+          "line": 20,
+          "old": "PLAN_SOURCE_SHA = \"249050c8a6d20e649f03a27b66e96971b751adc2cc05f515ae1582b51103f845\"",
+          "new": "PLAN_SOURCE_SHA = \"d0fb2ec7261e45d44001ea489f9325ff6817ecf0fc0c83aca373daaac7011c86\""
+        }
+      ]
+    },
+    "metadata_checker_unchanged": true,
+    "wheel_url_contract_unchanged": true,
+    "installer_from_download_onward_unchanged": true,
+    "remaining_bytes": 56020973,
+    "nominal_ranges": 27,
+    "ranges_plus_allowed_transient_failures": 30
+  },
+  "limitations": [
+    "No remote file existence, space, source stage, normal launch, transport success, dependency resolution or import result was newly observed by this reviewer.",
+    "The fixed official full-wheel SHA is the artifact identity; METADATA reading does not execute the wheel and does not by itself establish installation or model capability.",
+    "The exact recovery source and task namespace must be admitted externally before launch. Self-reported source identities are not independent authentication of an arbitrary running program.",
+    "The protocol preserves the original42 scientific/support files,12 assets,36 plans, seeds, metrics and scientific budgets. Preparation success would not establish natural quality or recovery of the old Colab18-cell outputs."
+  ],
+  "activity": {
+    "JavaScript_identity_and_text_checks": true,
+    "Python_AST": 0,
+    "Python_imports": 0,
+    "network_downloads": 0,
+    "H_calls": 0,
+    "pip_invocations": 0,
+    "model_or_science_runs": 0,
+    "ref_updates": 0
+  },
+  "blocking_findings": []
+}

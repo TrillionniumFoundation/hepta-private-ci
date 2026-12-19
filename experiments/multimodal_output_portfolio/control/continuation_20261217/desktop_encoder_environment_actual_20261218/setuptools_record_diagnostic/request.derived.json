@@ -1,0 +1,20 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+  "args": [
+    "-I",
+    "-B",
+    "-"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stdin": "import hashlib, importlib.metadata as md, json, sys\nfrom pathlib import PurePosixPath\nx=md.distribution('setuptools')\nrecords=[str(p) for p in (x.files or []) if str(p).endswith('.dist-info/RECORD')]\nraw=x.read_text('RECORD')\nprint(json.dumps({'schema':'hepta.setuptools.record-inspection.v1','name':x.metadata['Name'],'version':x.version,'site':str(x.locate_file('')),'matching_record_paths':records,'matching_record_count':len(records),'top_level_records':[p for p in records if len(PurePosixPath(p).parts)==2],'own_read_text_present':raw is not None,'own_record_utf8_bytes':len(raw.encode()) if raw is not None else None,'own_record_text_sha256':hashlib.sha256(raw.encode()).hexdigest() if raw is not None else None,'model_modules_loaded':[n for n in sys.modules if n.split('.')[0] in {'torch','transformers','numpy','PIL','av'}]},sort_keys=True))\n",
+  "idempotency_key": "ndu-encoder-setuptools-record-inspection-root-20261218-v1",
+  "timeout_seconds": 30,
+  "memory_max_bytes": 134217728,
+  "cpu_quota_percent": 100,
+  "nice": 5
+}

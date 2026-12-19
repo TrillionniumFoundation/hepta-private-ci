@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.independent_static_review.v1",
+  "reviewer": "control_theory",
+  "scope": "priority-wrapper/phase boundary review only; no source import, phase, provider, model or scientific execution",
+  "artifacts": {
+    "template": "8915fd8f1a14b87e5c1377d446843f3ec7b045c3",
+    "phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+    "constraints": "844d3d47f0f83eef0ba9a794a56ffd6ec33f7c40",
+    "frozen_writer": "10a93c1b6263b6bbd450ce9df4c0b696c1837715"
+  },
+  "actual_reads": {
+    "full_template": true,
+    "full_original_phase": "07ecda527068ec8df6ed164b1a5b869bbf5bd8ef",
+    "full_final_phase": true,
+    "original_constraints_full": "4c12afadbce94ff1a13fa31bda79258a8ba7ba25",
+    "final_constraints_changed_lines_verified": true,
+    "frozen_writer_lines": "171-248; final p.write and deadline downgrade"
+  },
+  "resolved_finding": {
+    "prior": "Fixed selector/sleep waits could cross a cleanup deadline without a dedicated overrun observation while prose promised at most two seconds.",
+    "final": "One cleanup start precedes kill; both waits clamp to the same remaining deadline. Actual cleanup duration/overrun is retained and overrun prevents success. Prose expressly excludes a hard realtime return guarantee."
+  },
+  "conclusions": [
+    "All work-root placeholders/mirror installation precede prepare and science according to the wrapper's call order; CopyMirror byte-copy internals are outside this review.",
+    "Preparation phase deadline is startup+65; after preparation/provenance checks, at least 490 seconds must remain before startup+555, so no scientific launch after that admission cutoff.",
+    "Original science argv retains max-seconds=480; supervisor receives min(startup+555, stage-start+487); no retry is introduced.",
+    "Unknown or nonquiescent child groups prevent task-tree packing, including phase exceptions before a trustworthy returned group status.",
+    "Log overflow keeps a bounded prefix, records overflow and prevents complete; leader exit does not imply process-group absence.",
+    "Pack receives startup+590. Frozen writer checks time after synchronous final delivery publication and changes a would-be success to failure if late. Failure records may be late and no hard-return claim is made.",
+    "Mirror failures, delivery required_exit_code, scientific completion, final verified work-root files and whole-wrapper deadline are independent gates; private pack.complete alone is insufficient.",
+    "Final outer write is followed by the startup+600 check for exit zero. This does not establish provider/router collection or runtime release."
+  ],
+  "remaining_static_blockers": [],
+  "limitations": [
+    "No wrapper, child, mirror, archive, model or provider execution was performed.",
+    "This review does not replace the existing writer/mirror ownership and capacity reviews or future narrow wrapper engineering gate.",
+    "Original 17 inputs/eight scientific roles/18 cells were inspected as retained interface commitments, not rerun or independently regenerated."
+  ]
+}

@@ -1,3 +1,6 @@
+#[path = "shared_terminal_attempt_bootstrap.rs"]
+mod terminal_attempt_bootstrap;
+
 use std::ffi::OsString;
 use std::fs::File;
 use std::fs::OpenOptions;
@@ -489,6 +492,7 @@ impl AgentdConfig {
                 "shared terminal runtime already configured".into(),
             ));
         }
+        let bootstrap = self.attach_terminal_attempt_storage_v1(bootstrap)?;
         self.shared_terminal_bootstrap = Some(bootstrap);
         Ok(self)
     }

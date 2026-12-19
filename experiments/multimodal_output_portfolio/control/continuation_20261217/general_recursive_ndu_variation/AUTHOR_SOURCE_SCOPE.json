@@ -1,0 +1,149 @@
+{
+  "schema": "hepta.general-recursive-ndu.derivation-source-scope.v1",
+  "canonical_repository": "TrillionniumFoundation/NDU",
+  "canonical_fixed_ref": "f44cdee08c20f5883f1bd8588245f11301326dd5",
+  "manuscript_scope": [
+    {
+      "path": "papers/Neural_foundations__ECTA_/source/ECTA.tex",
+      "git_blob": "b2a81d10ac2039d082c551361aca3b33cdc4995f",
+      "bytes": 140646,
+      "sha256": "d7203dc2490c35eab69af92e3495f89cac5ed88f68bad44860236a21e400d3fc",
+      "read": [
+        [
+          596,
+          791
+        ],
+        [
+          1546,
+          1585
+        ]
+      ]
+    },
+    {
+      "path": "papers/NDU_AoS/source/ECTA.tex",
+      "git_blob": "ab822978a203d4b8fb9124d2a8610b3084faf237",
+      "bytes": 322562,
+      "sha256": "07eb3f95f9b7526c66761657beec24944584f1ca52846f2e39d5db70487c157c",
+      "read": [
+        [
+          371,
+          529
+        ]
+      ]
+    },
+    {
+      "path": "main.tex",
+      "git_blob": "602c51c6a5dadd040935415f8f2afd1cf9638c7c",
+      "bytes": 289600,
+      "sha256": "247afb2fe65eb763c2c66163a378822a0b78adf4f6f4a2bc29c11b3d9971a35e",
+      "read": [
+        [
+          249,
+          310
+        ]
+      ]
+    },
+    {
+      "path": "papers/Neural_foundations__ECTA_/source/dynamic_monetary_compatibility.tex",
+      "git_blob": "0cd0f888d3886c46f77c5071801095364c6e4553",
+      "bytes": 4453,
+      "sha256": "db057994f514c4f35caf6ef836801b19e50279ce874ce2b14379342b97f7789f",
+      "read": "full"
+    },
+    {
+      "path": "papers/Neural_foundations__ECTA_/source/compact_neural_feedback.tex",
+      "git_blob": "48e5947afd03719935b09ab1feeb2ce1a43bf7ed",
+      "bytes": 2475,
+      "sha256": "9a5ec4dde1142b1bd302864c957fad993c7731a6a1126825ccc5fad1332a7667",
+      "read": "full"
+    }
+  ],
+  "existing_project_proofs": [
+    {
+      "path": "NDU_CANONICAL_BRIDGE_ZH.md",
+      "git_blob": "1d197431fdf8206e484fd130f4d109c3f46ed6a5",
+      "read": "full"
+    },
+    {
+      "path": "BILEVEL_ENCODER_CONTROL_ENVELOPE_ZH.md",
+      "git_blob": "cd48a8878f3603755e46a5f19b401fa73f62677a",
+      "read": "full"
+    },
+    {
+      "path": "JOINT_MODEL_POLICY_IMPROVEMENT_ZH.md",
+      "git_blob": "6925356adbc596d4a3f064b65b810f79d42e5338",
+      "read": "full"
+    },
+    {
+      "path": "NDU_CLOSED_LOOP_ERROR_BUDGET_ZH.md",
+      "git_blob": "9959c32740f3e41e7429a15c7121851f8e65da6e",
+      "read": "full"
+    },
+    {
+      "path": "MONOTONE_TILTED_NDU_SOLVER_ZH.md",
+      "git_blob": "3e72041e5071daa29d0b6c345c4cdb805d09255d",
+      "read": "full"
+    },
+    {
+      "path": "MERTON_PHYSICAL_PORTFOLIO_NDU_ZH.md",
+      "git_blob": "bf5a6b0e6d7389d15662dbec03c76d02e0db9152",
+      "read": "full"
+    },
+    {
+      "path": "ENCODER_INFORMATION_STATE_NDU_ZH.md",
+      "git_blob": "c6d8b4f9d456f376c14b4dfc2e0024ad5586b5a1",
+      "read": "retrieved; inherits prior information-state proof and scope, no new sufficiency claim"
+    }
+  ],
+  "project_repository": "TrillionniumFoundation/hepta-private-ci",
+  "existing_file_fetch_ref": "d647750aa4ff711d22b2cac625d8f732d8c6b80b",
+  "primary_scope_boundary": [
+    "NF gy-only adjoint is not claimed as a general gz theorem.",
+    "OR control-independent diffusion and affine-y objective are kept distinct.",
+    "AoS regularity/selection/comparison assumptions are read as explicit hypotheses, not independently proved all-paper claims.",
+    "No current empirical or publication-status claim is inferred from repository family names."
+  ],
+  "new_derived_results": [
+    "General scalar Lipschitz BSDE controlled-sigma HJB and positive-dual verification under a smooth admissible solution.",
+    "Complete weighted and normalized first variation including all gz and diffusion-control products.",
+    "Closed-loop shared-parameter chain rule with initial encoder Jacobian and physical terminal dependence.",
+    "Fixed-time reset chain rule and variable-stop-time missing-term counterexample.",
+    "Non-entropic linear-y/linear-z quadratic physical-control subproblem, explicit value/control and weighted global gap.",
+    "Concave-control sufficient conditions separated from nonlinear shared-parameter stationarity."
+  ],
+  "implementation_boundary": {
+    "typed_v2_worker_git_blob": "f6e0d6c34c785af1c5bcb9ad8aa2d7ff1f9f60cb",
+    "source_changed": false,
+    "new_solver_implemented": false,
+    "typed_worker_reinterpreted_as_general_ndu": false,
+    "existing_monotone_scheme_and_error_bounds_replaced": false
+  },
+  "actual_actions": [
+    "Git primary and project source retrieval",
+    "pure text/range/hash review",
+    "mathematical derivation",
+    "Git create_blob and exact raw-text readback"
+  ],
+  "not_performed": {
+    "candidate_ast": false,
+    "candidate_import": false,
+    "candidate_execution": false,
+    "arithmetic_check_run": false,
+    "model_or_training": false,
+    "sampling_or_rng": false,
+    "H": false,
+    "git_tree_commit_ref": false,
+    "complete_manuscript_proof_review": false,
+    "population_or_natural_quality_validation": false
+  },
+  "final_note": {
+    "git_blob": "4714433b790932a7b876251674b690fae93ce0bd",
+    "bytes": 21368,
+    "lines": 307,
+    "sha256": "bab8543f50de67ae1e1e121bf869090da7443df309273133d8dbf3c06a4f8216"
+  },
+  "independent_peer": {
+    "git_blob": "b87c3acd18b3aa6c7c341aa07428fe72fc5fff42",
+    "scope": "final mathematical note and exact notation/assumption delta; no claim of rereading all historical primary sources"
+  }
+}

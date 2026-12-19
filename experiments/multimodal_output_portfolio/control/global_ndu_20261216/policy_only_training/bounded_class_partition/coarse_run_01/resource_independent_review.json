@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.bounded-partition.coarse-runner-independent-static-review.v1",
+  "reviewer": "runtime_compute",
+  "subject": {
+    "path": "bounded_class_partition/coarse_evaluation/bounded_runner.py",
+    "identity": {
+      "bytes": 26193,
+      "sha256": "bf6680cfec4f16f006f0c46e545b5031ee9853c87a9ac0867c8025eb15ce4fd3",
+      "git_blob": "42b504c2fa3527f7e59e541dc40b315fb4fb9d2b"
+    },
+    "path_is_proposed_only": true
+  },
+  "scope": "Full 528-line static source review of resources, source loading, partial retention and original-byte gzip archive. Mathematical aggregator proof and numerical execution are outside this review.",
+  "static_blockers": [],
+  "review_outcome": "no_resource_or_archive_static_blocker_identified",
+  "checked": [
+    {
+      "topic": "source_identity",
+      "finding": "Four mathematical sources are admitted by exact bytes/SHA256/Git blob, then the same raw bytes are compiled in MODULE_ORDER. Parent pins its own source, snapshots it, and compares original/snapshot after quiescence. Stage manifest SHA is external; retained stage files are rechecked after child."
+    },
+    {
+      "topic": "single_child",
+      "finding": "Exactly one serial standard-library child uses the same frozen runner in child mode; no model, sampler, RNG, package installation, network or adaptive mesh is invoked by the supervisor."
+    },
+    {
+      "topic": "resource_profile",
+      "finding": "Whole parent phase is 240 seconds from before source admission through final publication/stdout; child CPU is 180/181 seconds, CORE0 and nice15. Darwin 512MiB ru_maxrss is an observed rejection threshold, not a hard RSS/AS/cgroup or affinity guarantee."
+    },
+    {
+      "topic": "original_process_cleanup",
+      "finding": "wait4 reaps the original PID. The original process group is checked even after leader exit; surviving descendants cause failure and SIGKILL. Reaping/group-absence cleanup has one shared two-second deadline and does not extend the success deadline."
+    },
+    {
+      "topic": "bounded_partial_outputs",
+      "finding": "Only a complete prompt is emitted; index/order, 512KiB per prompt, nine-MiB child payload, 128KiB final result and 64KiB child receipt are checked before writes. Earlier prompt files remain after later failure."
+    },
+    {
+      "topic": "total_storage",
+      "finding": "Retained staging is capped at one MiB and counted in the whole sixteen-MiB task. Raw source/output plus compressed pieces are checked against a fourteen-MiB payload ceiling; final files retain two MiB of headroom. Logs are each capped at one MiB, including after leader exit."
+    },
+    {
+      "topic": "archive_integrity",
+      "finding": "Compression runs only after group absence is verified. It reads original JSON/log bytes, uses gzip level9/mtime0/empty filename, checks decompression equals those bytes, then writes create-only <=40KiB pieces and their hashes. Original raw files are preserved. No scientific or numerical reexecution occurs during archive creation."
+    },
+    {
+      "topic": "strict_success_boundary",
+      "finding": "Observed late child completion, late compression/publication, final receipt time and post-stdout time/RSS can turn success into a failed receipt/nonzero exit. Original inner failure remains failed even if compressed partial transport succeeds."
+    },
+    {
+      "topic": "schema_scope",
+      "finding": "The runner requires16 prompts,160 rows,12208 CDF calls,2064 grouped terms, no mesh refinement and an ideal-real-only verdict. These are acceptance predicates, not evidence that the profile has actually run or that its mathematical formula was independently verified here."
+    }
+  ],
+  "minor_observation": {
+    "text": "Child argv already includes -I -B. started.json records isolated/optimize but not dont_write_bytecode; no modification is required for the stated resource/archive scope.",
+    "blocking": false
+  },
+  "limits": [
+    "Stable owned task directory is assumed; this is not a hostile concurrent filesystem proof.",
+    "Source existence and static review do not establish completion within CPU/wall/RSS/storage budgets.",
+    "A missing final receipt or unknown process-group state must remain unresolved; outer process exit alone is insufficient.",
+    "This review does not validate the aggregator mathematics or replace the separate primitive engineering gate."
+  ],
+  "activity": {
+    "full_source_read": true,
+    "js_identity_recomputed": true,
+    "python_ast": false,
+    "python_import": false,
+    "numerical_execution": false,
+    "child_started": false,
+    "h_called": false,
+    "ref_updated": false,
+    "ci_triggered": false
+  }
+}

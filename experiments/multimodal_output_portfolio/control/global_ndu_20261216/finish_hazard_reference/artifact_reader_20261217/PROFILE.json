@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.euler-original-zip-reader-prospective-profile.v1",
+  "status": "FROZEN_FOR_REVIEW_NOT_EXECUTED",
+  "execution_request_id": "ndu-euler-original-zip-byte-read-50100629981-v1",
+  "original": {
+    "run_id": 50100629981,
+    "attempt": 1,
+    "artifact_id": 17140596911,
+    "head": "ccb16d202710bc5c0472ba4ca3afd6782049a9f6",
+    "zip_name": "ndu-muni-euler-50100629981-1.zip",
+    "zip_bytes": 206543,
+    "zip_sha256": "cbfa2fd58df16ea93abff7a68022f37e1d76f580655ed97e6ea4b7f5be0faad8"
+  },
+  "reader": {
+    "git_blob": "0d7518494ab084023522de9f4cfde2217b93bb46",
+    "bytes": 21804,
+    "sha256": "49f12783dcbe93119b3489874a388b38e48122cbda2d4cee23a5f1ba84d090c6",
+    "independent_static_review_blob": "a81e3503d7a8aef02d7ea5ae2787fa1ed7f90600"
+  },
+  "supervisor": {
+    "bytes": 9745,
+    "sha256": "e7377d9120d09ef15c838216a5f203c4116797cc58cc53bdf5d883838500035b"
+  },
+  "runtime": {
+    "python": "3.12.16",
+    "stdlib_only": true,
+    "isolated": true,
+    "optimization": 0,
+    "child_cpu_affinity_count": 1,
+    "nice": 15,
+    "child_address_space_bytes": 268435456,
+    "child_cpu_soft_seconds": 5,
+    "child_cpu_hard_seconds": 6,
+    "core_dump_bytes": 0,
+    "whole_phase_wall_seconds": 10,
+    "cleanup_only_seconds": 2,
+    "automatic_retries": 0
+  },
+  "paths": {
+    "task_root": "/tmp/hepta-euler-artifact-read-50100629981-v1",
+    "create_only_output": "read_01",
+    "reader_output": "read_01/review/independent_review.json",
+    "supervisor_receipt": "read_01/receipt.json",
+    "initial_requested_task_root": "/workspace/scratch/722d298732ac/euler_artifact_50100629981_v1",
+    "stage_location_reason": "Actual workspace candidate write failed ENOSPC before AST; fresh /tmp is a separate observed filesystem. No original source/ZIP reader has executed."
+  },
+  "boundaries": [
+    "Materialization uses the already resolved original download file ID and exact SHA; it is preparation, outside the10-second reader phase.",
+    "The supervisor records one stable local execution identity and creates its output once. An unknown/interrupt requires reading that original execution/output before any next action; no blind rerun.",
+    "Child limits apply before same-PID exec, including Python reader imports; parent input copy/hash and final identity/hash work are included in final10-second observation.",
+    "One shared2-second window is only for killing/reaping and proving process-group absence; it never turns a timeout into success.",
+    "Read every original ZIP member, verify fixed full ZIP/hash/CRC/manifest18pins/hidden workflow/run/resource/install/format/result chain; do not import or execute archivedsource.",
+    "Pure saved-result predicates reuse frozen supervisor checks; independent numerical implementation is false.",
+    "All failures keep raw ZIP, available stdout/stderr/result/receipt and before/after source identities. A missing result is not success.",
+    "No Torch or NumPy import, no RNG/model/inference/training, no replay of originalCI or cloud allocation."
+  ],
+  "expected_reader_scope": {
+    "source_pins": 18,
+    "groups": 5,
+    "paid_field_cases": 10,
+    "online_terminals": 15,
+    "domain_rejections": 15,
+    "engineering_probe_dispatches_in_original_report": 202,
+    "reader_model_calls": 0,
+    "reran_original_gate": false,
+    "natural_quality_verified": false
+  },
+  "preparation_observations": {
+    "workspace_write_error": "OSError[28] No space left on device",
+    "workspace_reader_placeholder_bytes": 0,
+    "workspace_statvfs_available_bytes": 100970496,
+    "tmp_statvfs_available_bytes": 3563945984,
+    "workspace_st_dev": 65040,
+    "tmp_st_dev": 39,
+    "statvfs_is_not_a_quota_guarantee": true
+  }
+}

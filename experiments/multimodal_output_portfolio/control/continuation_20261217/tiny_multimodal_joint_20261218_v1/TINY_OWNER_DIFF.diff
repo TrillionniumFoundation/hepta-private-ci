@@ -1,0 +1,79 @@
+{
+  "schema": "tiny_multimodal_static_review_deltas.v1",
+  "science": {
+    "old": "2f6f1fea99282fc53f739023f8aec1bf482e77f8",
+    "final": "ef2825b44be0c48e5c85f189b65eff50343c4681",
+    "before": "    fee, certified_net_gain = F(1, 64), 1-z/static-F(1, 64)\n",
+    "after": "    fee, relative_z = F(1, 64), z/static\n    certified_net_gain = (1-relative_z if relative_z <= 1 else 2*(1-relative_z))-fee\n",
+    "old_occurrences": 1,
+    "exact_replay": true
+  },
+  "owner": {
+    "old": "cc07b85c8991b1d6e3c73b3cdd140f158fa5ea2a",
+    "final": "1294098a176312d49695731b12b8a2bf8014e038",
+    "substitutions": [
+      {
+        "old_line": 1,
+        "new_line": 1,
+        "before": "\"\"\"Prepared owner only; current model admission fails before normal plan.\"\"\"",
+        "after": "\"\"\"Independent tiny synthetic owner: one execute, immediate normal collection.\"\"\""
+      },
+      {
+        "old_line": 14,
+        "new_line": 14,
+        "before": "GUARD_SHA256 = \"70335ea17e0b3b8097f87e503cf02363753edfbf282fbcefea4763488811f015\"\nMODEL_API_SHA256 = \"b3b4a48986789f62fd96c7318e324c26409473c512776d7c19dc0624a2c5378b\"",
+        "after": "SCIENCE_SHA256 = \"eed469698c80ae5beef2f4583de94e1b3fcde0168642bfffdacb5d3488eb047e\""
+      },
+      {
+        "old_line": 21,
+        "new_line": 20,
+        "before": "ARTIFACTS = [\"encoder_bundle.zip\", \"encoder_receipt.json\"]",
+        "after": "ARTIFACTS = [\"tiny_multimodal_bundle.zip\", \"tiny_multimodal_receipt.json\"]"
+      },
+      {
+        "old_line": 27,
+        "new_line": 26,
+        "before": "REPORT = {\"schema\": \"hepta.ndu.encoder-owner-candidate.v1\", \"phases\": [],",
+        "after": "REPORT = {\"schema\": \"hepta.ndu.tiny-multimodal-owner-candidate.v1\", \"phases\": [],"
+      },
+      {
+        "old_line": 30,
+        "new_line": 29,
+        "before": "          \"encoder_numerical_gate_passed\": False, \"release_confirmed\": False}",
+        "after": "          \"synthetic_mechanism_gate_passed\": False, \"release_confirmed\": False}"
+      },
+      {
+        "old_line": 192,
+        "new_line": 191,
+        "before": "    per_artifact_cap = {\"encoder_bundle.zip\": 1048576, \"encoder_receipt.json\": 65536}",
+        "after": "    per_artifact_cap = {\"tiny_multimodal_bundle.zip\": 1048576, \"tiny_multimodal_receipt.json\": 65536}"
+      },
+      {
+        "old_line": 233,
+        "new_line": 232,
+        "before": "    guard = Path(__file__).with_name(\"normal_model_input_guard.py\")\n    guard_raw = guard.read_bytes()\n    if hashlib.sha256(guard_raw).hexdigest() != GUARD_SHA256:\n        raise RuntimeError(\"GUARD_SOURCE_MISMATCH\")\n    guard_namespace = {\"__name__\": \"normal_model_input_guard\", \"__file__\": str(guard)}\n    exec(compile(guard_raw, str(guard), \"exec\"), guard_namespace)\n    current_normal_colab_admission = guard_namespace[\"current_normal_colab_admission\"]\n    with Path(cfg[\"model_api_path\"]).open(\"rb\") as stream:\n        api = stream.read(6685)\n    if hashlib.sha256(api).hexdigest() != MODEL_API_SHA256:\n        raise RuntimeError(\"MODEL_API_ORIGINAL_MISMATCH\")\n    admission = current_normal_colab_admission(api)\n    save(\"admission.original.json\", admission)\n    REPORT[\"admission\"] = admission\n    if admission[\"ready\"] is not True:\n        raise RuntimeError(\"MODEL_INPUT_BLOCKED_BEFORE_PLAN\")",
+        "after": "    if cfg.get(\"source_sha256\") != SCIENCE_SHA256:\n        raise RuntimeError(\"FROZEN_TINY_SCIENCE_SOURCE_REQUIRED\")\n    REPORT[\"admission\"] = {\"scope\": \"source-initialized synthetic tiny model\",\n                           \"external_model_or_input_refs\": [], \"normal_profile_unchanged\": True}"
+      }
+    ],
+    "exact_replay": true,
+    "unchanged_functions": {
+      "sha_file": true,
+      "save": true,
+      "group_absent": true,
+      "cleanup": true,
+      "phase": true,
+      "record": true,
+      "terminal": true
+    }
+  },
+  "execution": {
+    "candidate_ast": false,
+    "candidate_import": false,
+    "codec": false,
+    "rng": false,
+    "training": false,
+    "H": false,
+    "refs": false,
+    "only": "UTF-8 byte hashes and exact source-text comparisons"
+  }
+}

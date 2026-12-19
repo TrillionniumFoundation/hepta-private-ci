@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.joint_subtree.compact_codec_independent_static_review.v2",
+  "reviewer": "repo_audit",
+  "source": {
+    "git_blob": "f29c2e430e176cd4f4e569cd19a935cfb34b2fd0",
+    "bytes": 4956,
+    "sha256": "06dbdfd253f22b223683fe0ac568e6e95988bf4d2f61a4166389b11fda6677e2",
+    "lines": 103
+  },
+  "fixed_original_dependencies": {
+    "exact_word_and_allocation_producer": "4eb7b4df4187450ee33bcc2cba5e43205ceb1975",
+    "prompt_report_producer": "da858e44d490253aac21a280be34e4001faeae6f",
+    "original_validator": "03dc2bef89c8fe4bdf2066a3cbfd216f0fa5a261",
+    "original_prior_serializer": "778abd4867393c4bffbf3934952fd71d4acfe523"
+  },
+  "actual_read_scope": [
+    "All 103 codec source lines read.",
+    "Re-read ExactWords.put and the final prompt report shape from the previously fully reviewed frozen helper/main.",
+    "Re-read the original runner's dictionary, tree, certificate and size admission context; this review does not re-review the whole runner."
+  ],
+  "outcome": "no_static_blocker_for_the_fixed_source_generated_prompt_schema",
+  "checks": [
+    "Only exact_words and 28 tree objects are structurally encoded. All other top-level fields and all per-row fields are shallow-copied unchanged.",
+    "Each tree preserves node/leaf counts, both root word indices, the constraint SHA256, both complete primal certificates and the fixed traversal order.",
+    "Each certificate preserves all leaf and internal L/U/I codes, all interior positions and word indices, the objective word index and complete-allocation SHA256.",
+    "The map (position,word_index) -> 128*word_index+position is injective for 0<=position<128. The old 32 KiB character-sum dictionary cap and nonempty words imply word_index<32768, hence the encoded value is less than 2^22. Decode recovers quotient and remainder exactly.",
+    "The old ExactWords producer emits canonical nonnegative finite-decimal strings with fractional scale at most 384. Integer numerator bytes plus scale reconstruct those exact canonical words without float, Decimal rounding or numerical arithmetic.",
+    "Words are encoded only if the JSON representation becomes shorter. Numerator byte encoding is minimal in the producer. Strings retained unchanged remain subject to the original runner's complete dictionary admission.",
+    "Canonical whole logical JSON is SHA256-bound and byte-count-bound. pack calls unpack and requires full canonical logical JSON equality, so silently dropping an extra tree/certificate field cannot pass.",
+    "unpack requires the four exact envelope keys, fixed schema, canonical wire bytes, 64 KiB wire limit, at most 256 KiB declared/restored logical JSON, and the exact original logical SHA256.",
+    "The original 32 KiB logical dictionary cap is unchanged in the existing producer/validator. The codec's new 256 KiB logical ceiling bounds a pre-existing in-memory object; it does not enlarge the 64 KiB per-prompt wire cap.",
+    "No mathematical coefficient, bound, primal allocation, dictionary precision, candidate, grid, probability, tail or historical result is modified by this codec."
+  ],
+  "historical_failure_scope": {
+    "actual_v1_child_receipt": "b4b652b80c6336b2f650b02a50ce08d6c62da69a",
+    "actual_v1_readme": "ff458c4d91a0c65a09cc0477ca95006ccac9b5a2",
+    "failed_prior_serializer_was_already_compact": true,
+    "first_prompt_was_not_published": true,
+    "numerical_success_not_credited": true
+  },
+  "limits": [
+    "No Python AST, import, pack/unpack execution, LP, CDF, integration or numerical source execution performed.",
+    "No actual v1 full prompt object was recovered; this review does not predict that the corrected wire representation will fit 64 KiB.",
+    "Only a fixed source-generated report codec is reviewed, not a general adversarial JSON parser. The enclosing pinned runner and resource limits remain necessary.",
+    "The wire-cap failure includes measured logical bytes, wire bytes, dictionary characters and logical SHA256. The separate logical-ceiling failure is generic; do not claim every possible failure provides all four size diagnostics.",
+    "The updated main/runner/stager integration and source closure are not yet part of this review."
+  ]
+}

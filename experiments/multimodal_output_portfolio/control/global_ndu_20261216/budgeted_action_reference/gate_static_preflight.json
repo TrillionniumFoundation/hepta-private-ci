@@ -1,0 +1,54 @@
+{
+  "schema": "hepta-budgeted-actor-gate-static-preflight-v2",
+  "status": "syntax_passed_runtime_not_executed",
+  "utc": "2026-12-17T08:16:35.956414+00:00",
+  "python": "3.12.16",
+  "source_files": [
+    {
+      "name": "actor_verifier_checks.py",
+      "lines": 300,
+      "bytes": 18457,
+      "sha256": "ca3adf01e0e8757217cd0dbd92e235e84f3d31bb41c99b9ec25daf90317af524",
+      "git_blob": "5a332d4596fff3d702c4f49743a30a72b00cbf33",
+      "ast_parsed": true
+    },
+    {
+      "name": "verify_budgeted_actor.py",
+      "lines": 198,
+      "bytes": 11647,
+      "sha256": "52c7b7a2706130c5a3c5d64fc25323932b253140d92efa29401d718b2f939254",
+      "git_blob": "f8317f91415daedb304cf758210f00db0bc82428",
+      "ast_parsed": true
+    },
+    {
+      "name": "GATE_PROTOCOL.md",
+      "lines": 223,
+      "bytes": 11955,
+      "sha256": "052a8c9ada4de65ff80e246a5661d4e3a27d2f1446d39a6e145c98ab24c676ad",
+      "git_blob": "11921b20e2dd5192bad3a65982ddaec8558f3380",
+      "ast_parsed": false
+    }
+  ],
+  "python_source_lines": 498,
+  "tool_process_exit": 0,
+  "operations": [
+    "read exact source bytes",
+    "AST parse both Python files",
+    "compute SHA-256 and Git blob identity"
+  ],
+  "torch_imported": false,
+  "model_imported": false,
+  "gate_executed": false,
+  "rng_draw_calls": 0,
+  "training_updates": 0,
+  "scientific_trial": false,
+  "git_refs_updated": false,
+  "runtime_authorization": "pending parent review and separate frozen workflow",
+  "predecessor_static_preflight_blob": "9c4795fdb731809536a33d24fec5de6a4fd94fff",
+  "pre_execution_revision": [
+    "preserve current-stage trace and latest VJP/FD on failure",
+    "tag nonfinite diagnostic numbers for valid failure JSON",
+    "explicit package import compatible with isolated Python launcher"
+  ],
+  "formulas_cases_tolerances_unchanged": true
+}

@@ -1,0 +1,8 @@
+# ROOT：单阶段网络恢复
+
+ROOT全文阅读374行source、54行契约、51行peer，核实际prefix succeeded/exit0和receipt10项完整观测，再核d496请求只选phase1及实际receipt SHA。
+正常binary_write实际19194B/SHAab33cbccf1e908490afb08ef9d9ecf2b65c9ab50a39bf13a777bfbbaf8768bec；未改任何旧源/receipt或系统限制。
+正常process_start返回launched/systemd、reused=false：job1a28a937a7a-774e-6269，request digest28ab804b51da8b9ba54c8ab5636d447cf802ca4070e14800dd891ef301648b9a。
+固定7小完整GET加9权重extent、总75,528,230B；每extent≤8MiB，两线程，完整文件FSIZE仍需容1,488,915,288B。
+无网络重试、账户/路由切换、自动后续phase或模型执行；完整块独立fsync/hash保存，失败和未完成留在分母。
+本提交记录真实启动，未收到终态前不声称phase完成。后续完整assembly必须再核所有输入与最终全文件身份。

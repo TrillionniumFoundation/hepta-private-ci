@@ -1,0 +1,66 @@
+{
+  "schema": "hepta.joint-v5.actual-result-review.v1",
+  "status": "PASS_INTERPRETATION_STILL_INCONCLUSIVE",
+  "sources": [
+    "e4672059bd5c22f137128af26818d4d382a03589",
+    "42e2a9a7cbba5c12ceabf566d3bd48f79fe8a221",
+    "aaadc264ff29db3c7cdcaa5dd7656433e76dde7c"
+  ],
+  "read": "v5 result/receipt全文；v4总界及全部16summary比对",
+  "ratio": [
+    "0.98473506442476656824120092668116089991615548257619899576808368896892907710010472",
+    "1.0016493155273277213922883772519013664475498846573195375765556500348361602128504"
+  ],
+  "CE": [
+    "-0.002354224143054548727706584380519068537103837236578455410626808987814042436777922",
+    "0.021975205880201249335270171856379286544870394745944298535578550134593982882456145"
+  ],
+  "width_reduction": "0.00000196959272093499431191145978983339412291879755267583811671397331851133793820",
+  "width_reduction_percent_display_only": 0.011643219584409368,
+  "all16_strictly_nested": true,
+  "ratio_contains_one": true,
+  "CE_contains_zero": true,
+  "accepted": false,
+  "work": {
+    "LP_calls": 448,
+    "RNG_calls": 0,
+    "TTT_full_gate_rerun": false,
+    "actor_calls": 0,
+    "additional_count_tail_image_exp_evaluations": 32,
+    "cached_CDF_entries_read": 12208,
+    "cached_image_exp_evaluations": 1120,
+    "completed_prompts": 16,
+    "count_gap_cells_recomposed": 9216,
+    "count_tail_intervals": 288,
+    "count_tail_rows": 144,
+    "exact_extrema": 896,
+    "exp_re_evaluated": true,
+    "mesh_refinements": 0,
+    "new_CDF_calls": 0,
+    "new_physical_rows": 0,
+    "tree_leaves": 22176,
+    "tree_nodes": 28080
+  },
+  "elapsed_before_receipt": 4.156052708,
+  "child_usage": {
+    "peak_rss_bytes": 40714240,
+    "rss_units": "Darwin bytes",
+    "system_seconds": 0.020055999999999997,
+    "user_seconds": 3.935702
+  },
+  "receipt_passed": true,
+  "returncode": 0,
+  "group_absent": true,
+  "notes": [
+    "新界确实严格缩小，但仅约0.0116432%的宽度。仍跨ratio=1/CE=0；inconclusive与accepted=false准确，不能断言候选胜过或输给static STOP。",
+    "父回执标记saved_count_upper_corner_excluded=true。冻结parent在prompt10,row0检查原n=2..7各count upper之和超过新tail2 upper逾13/10000；本审读取代码及标记，没有重新解极值或展开全primal。",
+    "保留原lambda500/16prompt/网格/law/候选与历史结果。448LP、896extrema、32额外image exp明确；0新CDF/mesh/actor/RNG。不等于全85策略最优、统计接受或F64误差验收。",
+    "跨bin非线性依赖与共同outside约束未全闭合；原global tail和finite-lambda transfer各一次。原训练结果不改。",
+    "资源值来自原receipt；elapsed在receipt前、RSS为两峰值之和，无affinity或硬AS/cgroup保证，未重扫全部输出。"
+  ],
+  "before_after": {
+    "source_equal": true,
+    "input_equal": true
+  },
+  "operations": "Git全文/JSON/SHA；保存十进制端点用JS BigInt精确比较相减，百分比仅显示近似。0LP/CDF/exp/log重算、0候选AST/import/执行、0H/ref。"
+}

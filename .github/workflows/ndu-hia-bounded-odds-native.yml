@@ -1,0 +1,105 @@
+name: NDU ordinary HIA bounded-odds native gate
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification/RUN_HIA_NATIVE_20261217.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-hia-bounded-odds-native-20261217
+  cancel-in-progress: false
+
+jobs:
+  ordinary-native:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_HIA_GATE: experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/native_verification
+    steps:
+      - name: Check out the exact source event
+        id: checkout
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 128
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ndu-hia-bounded-odds-native.yml
+            /AGENTS.md
+            /justfile
+            /scripts/format.py
+            /scripts/just-shell.py
+            /codex-rs/rust-toolchain.toml
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/
+      - name: Use the exact ordinary Python host
+        id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Freeze the exact source snapshot and input staging
+        id: preflight
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          python -I -B "$NDU_HIA_GATE/native_ci.py" --phase preflight \
+            --out "$RUNNER_TEMP/ndu-hia-ordinary-native"
+      - name: Install the pinned repository command runner
+        id: just
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0
+      - name: Execute the actual repository format entry
+        id: format
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          python -I -B "$NDU_HIA_GATE/native_ci.py" --phase format \
+            --out "$RUNNER_TEMP/ndu-hia-ordinary-native"
+      - name: Compile and compare the fixed R20 and R21 cohort once
+        id: native
+        if: steps.preflight.outcome == 'success' && steps.format.outcome == 'success'
+        timeout-minutes: 2
+        shell: bash
+        env:
+          LD_LIBRARY_PATH: ''
+          LD_PRELOAD: ''
+        run: |
+          python -I -B "$NDU_HIA_GATE/native_ci.py" --phase native \
+            --out "$RUNNER_TEMP/ndu-hia-ordinary-native"
+      - name: Inventory every retained original result or failure
+        id: inventory
+        if: always()
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          python -I -B "$NDU_HIA_GATE/native_ci.py" --phase inventory \
+            --out "$RUNNER_TEMP/ndu-hia-ordinary-native"
+      - name: Preserve all original source and native evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-hia-ordinary-native-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-hia-ordinary-native/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false

@@ -1,0 +1,134 @@
+{
+  "schema": "muni-pretrained-feature-cursor-v1",
+  "complete": true,
+  "failures": [],
+  "source_sha256": "480f562e26e80a4c85355623deb107a136c9a4c3e5f8317b8daa204a5c76a847",
+  "protocol_sha256": "c2cd62afc9a39fe080e8bb88f3d1e226e25ef271cd6295978d41ee5f3692b1a1",
+  "key_map_sha256": "bb45372fd7f0e7c5cd4dba06ba5cfff4288321a58eac5c1e8426e8c4c99c406c",
+  "loader_sha256": "d9e499a65a2c84d026efce79b1d562a6b93f446aa16a787434ca85fc93106f94",
+  "python": "3.14.4",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.3.5",
+  "device": "cpu",
+  "dtype": "float32",
+  "training_steps": 0,
+  "synthetic_feature_inputs": true,
+  "natural_media_evaluated": false,
+  "checkpoint_sha256": "067063aa20bfd2c78f00557e21458228aa7e6db5c1542661b9fd3d13912ad523",
+  "phases": {
+    "weight_binding_seconds": 0.5218043479835615,
+    "image_flow_comparisons_seconds": 7.4167022469919175
+  },
+  "dependency_sha256": {
+    "flow_cursor.py": "caa4e36fa97b647b2ecdf382a9bdf8a2d3fb473d170eed50b048bcd971154248",
+    "verify_cursor.py": "802fc432fc3ddb6cb07d28d0d33cf18a8658d8ec8c316d84ddfb6a3efaa720ab",
+    "hia_flow_budget.py": "82e7b68d5e4c67d7ad775bb310d311cd97218ebb759cef3e3bb79e63f43a3119"
+  },
+  "definition_ast_sha256": {
+    "timm_helpers.py": "609c2a86ed9c7a94877631f10be537c7eed3af164e64a5842d90da152cba3744",
+    "timm_mlp.py": "3d7beb870a389639628b9cc8b414b3e27d7b751116a5f05c37890d807f3b408f",
+    "transformer.py": "c12aaf9358065badd052f3c9a599cebabb77967fd0f244512edeacf129984fb3",
+    "mlp.py": "ebeabfca70bdbe415ac343f6a63c4d49201614b25336b7de767da90d0667d8fd",
+    "encoder.py": "5133a4770618e313bbb13c9be7fa429f2b04f567a319ad95e061324e5096f214",
+    "decoder.py": "3f8232a7b68dcebcf387268b8ad2d6b01c496a60134e32c903216f90c885bd9d"
+  },
+  "sampler_ast_sha256": {
+    "core.py": "b5c3112ac0abfb40d56f7f13c4969c2f83005b2850a9425d5dbc01f6228b5265",
+    "ops.py": "fed29d8f8d21fbba6bb116122b030e2785f735cc6ef0d7404d505a743b77ea53",
+    "flow.py": "5650b6b6ca79596ae6faa84c791ddad2a817b90ab73b426b3ce5eaa8524c7318"
+  },
+  "weights_unchanged": true,
+  "reference_nfe": 176,
+  "cursor_nfe": 176,
+  "combined_batch_nfe": 352,
+  "combined_sample_nfe": 704,
+  "snapshot_restores": 8,
+  "native_calls": 164,
+  "selected_parameters": 243085824,
+  "selected_state_tensors": 251,
+  "executed_component_ledger": {
+    "text_encoder_net": {
+      "batch_calls": 1,
+      "linear_calls": 8,
+      "linear_macs": 59768832
+    },
+    "image_encoder_net": {
+      "batch_calls": 1,
+      "linear_calls": 8,
+      "linear_macs": 59768832
+    },
+    "audio_encoder_net": {
+      "batch_calls": 1,
+      "linear_calls": 8,
+      "linear_macs": 59768832
+    },
+    "prior_net": {
+      "batch_calls": 1,
+      "linear_calls": 23,
+      "linear_macs": 84148224
+    },
+    "image_decoder_net": {
+      "batch_calls": 352,
+      "linear_calls": 12672,
+      "linear_macs": 48305799168
+    },
+    "audio_decoder_net": {
+      "batch_calls": 1,
+      "linear_calls": 22,
+      "linear_macs": 83755008
+    }
+  },
+  "seconds": 11.286268961033784,
+  "process_cpu_seconds": 10.411432,
+  "peak_rss_bytes": 1313595392,
+  "cases": [
+    {
+      "id": 0,
+      "context": "text",
+      "method": "euler",
+      "steps": 25,
+      "expected_nfe": 50,
+      "reference_nfe": 50,
+      "cursor_nfe": 50,
+      "exact_equal": true,
+      "max_abs_error": 0.0,
+      "final_sha256": "46a0fb0253a84a203c9824b1afd665f6d3aad078c028406b63812996044cc098"
+    },
+    {
+      "id": 1,
+      "context": "image",
+      "method": "euler",
+      "steps": 25,
+      "expected_nfe": 50,
+      "reference_nfe": 50,
+      "cursor_nfe": 50,
+      "exact_equal": true,
+      "max_abs_error": 0.0,
+      "final_sha256": "bd19147ee244ffd9978ce50d6a99e5e2545624a8098ef7a24082c218142b958b"
+    },
+    {
+      "id": 2,
+      "context": "audio",
+      "method": "euler",
+      "steps": 25,
+      "expected_nfe": 50,
+      "reference_nfe": 50,
+      "cursor_nfe": 50,
+      "exact_equal": true,
+      "max_abs_error": 0.0,
+      "final_sha256": "348d25cf3ddb7ccb585aab7bcc941fa66865fe0efbbc8ca3665a8117cfc7e419"
+    },
+    {
+      "id": 3,
+      "context": "image",
+      "method": "heun",
+      "steps": 7,
+      "expected_nfe": 26,
+      "reference_nfe": 26,
+      "cursor_nfe": 26,
+      "exact_equal": true,
+      "max_abs_error": 0.0,
+      "final_sha256": "e04169612c9e8166a1cb8d547c34676a362854db9b7760c859777990a4abb9a0"
+    }
+  ]
+}

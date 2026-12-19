@@ -1,0 +1,32 @@
+usage: bootstrap_fixed.py [-h] [--version]
+                          {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect} ...
+
+Six-account router with a separate signed completed-target adoption route.
+Eligibility uses current provider observations, not historical job rows.
+Explicit inspection can still reconcile the original request without replay.
+
+positional arguments:
+  {evaluate,plan,execute,inspect,collect,adoption-intent,authorize-adoption,batch-plan,batch-execute,batch-inspect,batch-collect}
+    execute
+    inspect
+    collect
+    adoption-intent     Export the frozen intent for the current Mac to sign
+    authorize-adoption  Verify the transported Mac signature and freeze the
+                        provider plan
+    batch-plan          Freeze independent task sources and spread across
+                        ready account slots; no cloud dispatch
+    batch-execute       Parallel execute of the same frozen independent
+                        children; no account rotation
+    batch-inspect       Parallel inspect of the same frozen independent
+                        children; no account rotation
+    batch-collect       Parallel collect of the same frozen independent
+                        children; no account rotation
+
+options:
+  -h, --help            show this help message and exit
+  --version             show program's version number and exit
+
+Adoption order: plan (REQUIRED) -> adoption-intent -> Mac hepta-kaggle-
+authorize -> ROG import-authorization -> authorize-adoption (VERIFIED) ->
+execute -> inspect/collect. One registered CPU target permits one new frozen
+request permanently.

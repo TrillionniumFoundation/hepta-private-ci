@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.tiny-multimodal.normal-single-run.prepare.v1",
+  "status": "PREPARED_FOR_ROOT_REVIEW_NOT_EXECUTED",
+  "source_commit": null,
+  "source_tree": null,
+  "science": {
+    "git_blob": "ef2825b44be0c48e5c85f189b65eff50343c4681",
+    "bytes": 26685,
+    "lines": 471,
+    "sha256": "eed469698c80ae5beef2f4583de94e1b3fcde0168642bfffdacb5d3488eb047e",
+    "host_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-joint-20261218-v1.py",
+    "self_initialized_parameters": 2,
+    "external_model_or_input_refs": [],
+    "dependencies": "Python standard library only; actual interpreter/limits recorded by science"
+  },
+  "owner": {
+    "git_blob": "1294098a176312d49695731b12b8a2bf8014e038",
+    "bytes": 14423,
+    "lines": 304,
+    "sha256": "292f1cc5cae9ed40cc289cdd2ec9d8c09579d2f2ee25c641ae23c1c3b710f32a",
+    "host_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.py",
+    "derived_from_reviewed_blob": "cc07b85c8991b1d6e3c73b3cdd140f158fa5ea2a",
+    "original_encoder_guard_modified": false
+  },
+  "configuration": {
+    "git_blob": "c7a10ca718f177cb9db0098da18c2338cb0732a5",
+    "bytes": 352,
+    "sha256": "1a8fce445db3dcd348b516870ce245f4cbc885d76bfed6f1515a4051229c0f71",
+    "host_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.json",
+    "fields": {
+      "task_dir": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1",
+      "source_path": "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-joint-20261218-v1.py",
+      "source_bytes": 26685,
+      "source_sha256": "eed469698c80ae5beef2f4583de94e1b3fcde0168642bfffdacb5d3488eb047e",
+      "request_id": "ndu-tiny-four-media-joint-20261218-v1"
+    }
+  },
+  "proposed_h": {
+    "host": "rog",
+    "argv": [
+      "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python",
+      "-B",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.py",
+      "/home/qian-qi/HeptaRuntimeTasks/ndu-tiny-four-media-owner-20261218-v1.json"
+    ],
+    "idempotency_key": "ndu-tiny-four-media-owner-root-20261218-v1",
+    "outer_wall_seconds": 2160,
+    "controller_memory_bytes": 1073741824,
+    "controller_cpu_percent": 100,
+    "nice": 5,
+    "limits_scope": "Proposed normal H launch constraints; ROOT must preserve actual tool receipt. No claim applied now, and no cloud cgroup/RSS quota is inferred."
+  },
+  "normal_cli": {
+    "path": "/home/qian-qi/.local/bin/hepta-compute",
+    "provider": "colab",
+    "account": "qiqian",
+    "accelerator": "T4",
+    "request_id": "ndu-tiny-four-media-joint-20261218-v1",
+    "source_timeout_seconds": 600,
+    "profile": "legacy-600s-32m-v1",
+    "artifacts": [
+      "tiny_multimodal_bundle.zip",
+      "tiny_multimodal_receipt.json"
+    ],
+    "execute_count_max": 1,
+    "normal_inspect_count_max_after_execute": 2,
+    "collect_count_max": 1,
+    "collect_max_bytes": 2097152,
+    "independent_aggregate_includes": [
+      "complete artifact files",
+      "complete stdout",
+      "complete stderr",
+      "raw collect JSON envelope"
+    ],
+    "no_intermediate_git_or_chat_before_collect": true
+  },
+  "resource_scopes": {
+    "science_wall_gate_seconds": 480,
+    "science_publication_window_seconds": 30,
+    "owner_command_window_seconds": 2100,
+    "owner_cleanup_per_group_seconds": 2,
+    "owner_final_publication_hard_2100_guaranteed": false,
+    "normal_outer_is_authoritative": true,
+    "cloud_fsize_unchanged_bytes": 33554432,
+    "cloud_output_per_file_observation_cap": 262144,
+    "cloud_output_total_observation_cap": 786432,
+    "cloud_zip_observation_cap": 1048576,
+    "model_weight_file_required": false
+  },
+  "execution_state": {
+    "staged": false,
+    "plan_created": false,
+    "executed": false,
+    "collected": false,
+    "synthetic_mechanism_accepted": false,
+    "natural_model_accepted": false
+  },
+  "pending_root_actions": [
+    "Read final source/protocol and independent peer; bind actual published source commit without changing science workload.",
+    "Stage the three exact UTF-8 files through the normal allowed interface; verify byte size and SHA on the owning host.",
+    "Launch the single proposed owner once with normal H limits; retain actual start/status/read originals. Unknown launch is never a new-key retry.",
+    "Owner immediately uses normal collect at original terminal state; independently read original received scientific records before acceptance.",
+    "Perform required real project formatting gate for newly published code; no such gate was executed by this author."
+  ]
+}

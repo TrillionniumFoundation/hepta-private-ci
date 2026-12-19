@@ -1,0 +1,16 @@
+diff --git a/codex-rs/hepta-ndu/src/evaluator_tests.rs b/codex-rs/hepta-ndu/src/evaluator_tests.rs
+index 192a5947d33ec4d3eb618aa3471a2a72120df3c9..a01f8dda01ff5e7992a666065dc37aa3851f9ca9 100644
+--- a/codex-rs/hepta-ndu/src/evaluator_tests.rs
++++ b/codex-rs/hepta-ndu/src/evaluator_tests.rs
+@@ -466,7 +466,10 @@ fn invalid_scalarization_is_rejected_for_every_frontier_shape() {
+     };
+     let invalid = [
+         (weights(&[]), NduError::IncompleteScalarization),
+-        (weights(&[("success", one)]), NduError::IncompleteScalarization),
++        (
++            weights(&[("success", one)]),
++            NduError::IncompleteScalarization,
++        ),
+         (
+             weights(&[("success", one), ("unknown", 0)]),
+             NduError::IncompleteScalarization,

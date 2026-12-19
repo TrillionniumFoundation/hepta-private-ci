@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.tt-native.static-source-closure.v1",
+  "candidate_runner": {
+    "bytes": 25367,
+    "sha256": "0e504b2889d4fd2436d00a42427a4db813add76efa2eaee395d50d1242cc0e8d",
+    "git_blob": "bf0d3e65af6165bbc601f2949866a02073b76517"
+  },
+  "base_runner": {
+    "bytes": 18823,
+    "sha256": "8f76edd986c8a882c8ad64a4fc90dafc2573ea5487b7b8e02caed2a6edb58b10",
+    "git_blob": "aa79d10db81b7b71a0803fe9dd775cf25c9e0379"
+  },
+  "exact_inverse_restores_original": true,
+  "unchanged_resource_functions": {
+    "require": true,
+    "identity": true,
+    "read": true,
+    "json_bytes": true,
+    "write": true,
+    "cpu_state": true,
+    "configure": true,
+    "wire_u64": true,
+    "main": true
+  },
+  "changes": [
+    "documentation",
+    "34 exact source/data pins",
+    "child CLI to new consumer",
+    "inventory/result schema",
+    "actual2304 row validator",
+    "summary"
+  ],
+  "original_actual_files": 20,
+  "original_actual_bytes": 785629,
+  "source_and_data_files": 34,
+  "source_and_data_bytes": 1786337,
+  "all_inputs_plus_runner_bytes": 1811704,
+  "input_limit": 2097152,
+  "input_remaining": 285448,
+  "source_closure": {
+    "bytes": 15117,
+    "sha256": "4d6e4e89f8f8d22ed7a97f286279942d29778815864cc45256f42bbb3c18361b",
+    "git_blob": "8c8304c3ce6f4d0ed8079dd8cd3fae929288ac6e"
+  },
+  "operations": {
+    "performed": [
+      "file reads",
+      "hashing",
+      "strict textual inverse",
+      "JSON metadata comparison"
+    ],
+    "Python_AST": false,
+    "Python_import": false,
+    "candidate_or_numerical_execution": false,
+    "native_or_VM": false,
+    "H_or_ref_mutation": false
+  },
+  "execution_status": "candidate only; independent review and root authorization required"
+}

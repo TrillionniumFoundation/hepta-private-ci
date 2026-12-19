@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.joint-subtree-count-tails.v5.independent-review.v1",
+  "reviewer": "repo_audit_v2",
+  "verdict": "PASS_STATIC_WITH_ACTUAL_EXECUTION_REQUIRED",
+  "blocking_findings": [],
+  "sources": {
+    "proof": "6805a3548e6f699928c9edd7724e7a48857a5dab",
+    "helper": "0e38d931fd75bc3d4637d303905e3e505bb44b44",
+    "main": "f85cd972b234a89994d2fde810aba1749dea5917",
+    "input_index": "dba8d80aee8aef0309b4f6e09f4fd65524bbc657",
+    "runner": "129f66e23880f2aa9feaa56067093a69b403d9d1",
+    "stage": "4d93a0ee811e09a8db5384d7a64db9938ba14464",
+    "manifest": "4ef3d59135d2fee01f2097b1a0c9132795e8e898"
+  },
+  "actual_read_scope": [
+    "Read complete new proof, 239-line helper, 330-line main, 20-input index, 655-line runner, 167-line stage, complete manifest and all four UTF8 bundles.",
+    "Read original partition_rows clipping/first-passage/count-generation blocks and original prompt10 count words plus its v4 terminal-row0 primal encoding. Did not independently semantically reread all 61 historical artifacts or all 16 original numerical prompt files.",
+    "Compared all 19 old input identity triples exactly: unchanged; joint_v4_result.json is the sole added input.",
+    "Compared all source-bundle member UTF8 byte lengths to manifest; 12 names, 177273 bytes, no mismatch. Bundle helper/main/proof/index/runner text equals the separately retrieved reviewed object text. Runtime still must verify every full SHA256/Git identity.",
+    "Compared unchanged runner functions and exact two substitutions in stage as recorded below; no candidate Python import, AST or numerical evaluation."
+  ],
+  "math_findings": [
+    "F_k=P(N>=k+1), P_n=F_(n-1)-F_n implies sum(P2..P7)=F1-F7 and sum(P3..P7)=F2-F7. The new indices and clipped full-bin interval expressions are correct; the omitted N>=8 tail is not set to zero.",
+    "Full rows reuse images0..7 and existing C/D cache. Only the non-full gap row adds images1,2. Initial row retains count_tails=false. No endpoint-only monotonicity assumption or new CDF argument is introduced.",
+    "Removing tail2/tail3 nodes from a new feasible leaf allocation leaves every old root/plus/count/retained/outside constraint satisfied. Physical probabilities satisfy the added telescoping identities, so the new domain remains a valid outer enclosure and is a subset of the old abstract domain.",
+    "Nonnegative leaf/continuation weights preserve enclosure direction. Historical intersections bind the same retained, joint, full and finite-lambda estimands. The domain tail and finite-lambda transfer are each applied once.",
+    "The full Fraction tree solver, preparation, primal checks and exact-code generation preceding CachedRow are text-identical to v4. Nonnegative weights allow min at root lower mass and max at root upper mass; nested capacity segments preserve subtree feasibility.",
+    "Original prompt10 terminal-row0 upper code actually equals ULUIUUUUUU. The saved original count upper words show P2U>.114337 and P3U>.001410. Together with unclipped P0U>.58289 and P1L>.30271, the original directed 80-digit formulas give tail2U<.114400+2e-80, excluding that saved count-upper corner by more than .0013. Strictly increasing wrong-channel terminal weights support a strict local upper tightening, not a global mixture sign.",
+    "16*27*2=864 added nodes yields 28080; leaves22176, LP448, extrema896 are unchanged. The maximum root/plus/tail2/tail3/count/retained/gap depth is6. Two extra images per prompt gives32 and1120 total;144 tail rows have288 intervals."
+  ],
+  "runner_findings": [
+    "Root TASK is new v5. The exact original19 inputs plus completed v4 result are snapshotted separately and rechecked before/after. The 5254483 input bytes are explicitly excluded from the unchanged 2MiB new-output envelope, not silently deleted.",
+    "Each of 12 sources is bound by externally supplied manifest/runner SHA and immutable manifest triples; only captured verified bytes are compiled. The old explanatory document snapshot is replaced by the full new proof while all nine mathematical Python source dependencies remain. Original evidence stays in Git.",
+    "Parent main, resource limits, wait4/reap, group checks, two-second cleanup, create-only writes, source rechecks, output inventory and final publication/RSS/deadline handling are byte-for-byte unchanged from original v4.",
+    "Original whole parent60s, child CPU30/31, nice15, observed sum of parent+child peak RSS256MiB, logs64KiB, prompt64KiB, child payload1MiB and task output2MiB are preserved. Mac AS/cgroup/affinity hard enforcement is not claimed. Staging keeps10s/1MiB/64KiB and create-only semantics.",
+    "Child-local remaining duration is rebased; parent retains final whole-phase authority. Parent late receipt/stdout observations fail success, and cleanup failure or surviving group prevents success. Failed/partial originals are retained.",
+    "Validator now checks complete20 input identities, same four historical quantities, exact new node/image/tail counters and original prompt10 corner exclusion by Fraction comparison. It does not replay LP or recompute CDF. Parent checks shape/commitments; child performs full exact primal reconstruction.",
+    "accepted, statistical_acceptance and F64_sampler_error_verified remain false regardless of interval verdict. Any fixed-budget failure or inconclusive interval must remain a result, with no automatic retry, new grid, changed seed or expanded cap."
+  ],
+  "unchanged_runner_functions": {
+    "need": true,
+    "identity": true,
+    "read": true,
+    "write": true,
+    "publish": true,
+    "source_bytes": true,
+    "outputs": true,
+    "alive": true,
+    "observe": true,
+    "limits": true,
+    "main": true
+  },
+  "stage_only_task_and_proof_name_changed": true,
+  "source_bundle_names": [
+    "bounded_runner.py",
+    "bounded_policy_partition_plan.py",
+    "tighten_joint_subtree.py",
+    "joint_subtree_rows.py",
+    "joint_prompt_codec.py",
+    "INPUTS_JOINT_SUBTREE.json",
+    "tighten_one_dimensional.py",
+    "strict_intervals.py",
+    "COUNT_TAIL_NESTING_V5_ZH.md",
+    "tighten_ttt_pairs.py",
+    "evaluate_bounded_partition.py",
+    "partition_rows.py"
+  ],
+  "static_limits": [
+    "This is a source review, not evidence the stage or runner executed or met its deadlines/byte envelope.",
+    "No full source hashes were independently recomputed by this reviewer in the unavailable local executor. Git object retrieval, exact string comparisons and UTF8 length checks are distinct from the runner's required real SHA/Git verification.",
+    "The actual outer H launch/result identity, 16 output prompts, all source/input before-after bindings, original stdout/stderr, final receipts and complete artifact inventory must be read after the sole admitted execution.",
+    "The mathematical conclusion is a valid strict local tightening. Global positive improvement, F64 numerical transfer, statistical acceptance, natural multimodal quality and shared-parameter global optimality remain unproved."
+  ],
+  "reviewer_activity": {
+    "Python_AST": false,
+    "candidate_import": false,
+    "LP_calls": 0,
+    "new_exp_or_CDF_calls": 0,
+    "RNG_calls": 0,
+    "H_calls": 0,
+    "ref_updates": 0
+  }
+}

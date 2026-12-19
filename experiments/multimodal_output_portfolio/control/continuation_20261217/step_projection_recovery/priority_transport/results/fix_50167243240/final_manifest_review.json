@@ -1,0 +1,45 @@
+{
+  "review_kind": "independent_static_manifest_addendum",
+  "reviewer": "control_theory",
+  "prior_review": "6dbacd4b039a3db89431ad17189287b95d04aaeb",
+  "manifest_blob": "dde58bb5cff62595bd02f15c657aa2fd85229872",
+  "source_count": 15,
+  "source_payload_bytes": 149053,
+  "changed_sources_git_and_utf8_bytes_checked": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/verify_priority_integration.py",
+      "git_blob": "409c6d5f02523ae9243fe18a8da7112448f73019",
+      "bytes": 17613
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/run_priority_integration_bounded.py",
+      "git_blob": "232111d54e1380a82820b30f8190942200490dd3",
+      "bytes": 13049
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/priority_integration_fix_ci.py",
+      "git_blob": "7c25ffef4bab799370adcb7e579b8461206bc9b8",
+      "bytes": 10616
+    },
+    {
+      "path": ".github/workflows/ndu-priority-integration-fix.yml",
+      "git_blob": "b18baadce6f8d2e6ba8481be8ee9cdf12eb1b69a",
+      "bytes": 4086
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/PRIORITY_INTEGRATION_FIX_ZH.md",
+      "git_blob": "4c2bac7cd8f777f4883cc3626b9f974a35fa47e5",
+      "bytes": 2263
+    }
+  ],
+  "runner_input_size_sha256_tuples_matched": 6,
+  "findings": [
+    "The final manifest closes the exact five reviewed changed sources and the seven-file integration runtime closure.",
+    "All six bounded-runner input byte-count/SHA-256 tuples match the final manifest; unchanged runner entries were already compared with the original runner.",
+    "The remaining declared entries are the five repository formatting dependencies. This addendum does not claim a fresh rehash of those older files.",
+    "Scope, attempt one, format base, unchanged 5/6 CPU, 256MiB address-space, 10-second gate, 2-second cleanup, 30-second launcher and 90-second formatter are consistent with the reviewed code."
+  ],
+  "execution_performed": false,
+  "remaining_static_blockers": [],
+  "status": "final_manifest_matches_reviewed_repair_scope"
+}

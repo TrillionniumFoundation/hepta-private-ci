@@ -1,0 +1,27 @@
+{
+  "official_url": "https://git-scm.com/docs/git-config",
+  "manual_version_observed": "2.56.1",
+  "git_version_in_failure": "2.56.1",
+  "sections": [
+    {
+      "name": "core.preloadIndex",
+      "reference": "https://git-scm.com/docs/git-config",
+      "meaning": "Controls parallel index preload for worktree/index comparison; false disables that preload parallelism.",
+      "web_reference": "turn150194684view1"
+    },
+    {
+      "name": "index.threads",
+      "reference": "https://git-scm.com/docs/git-config",
+      "meaning": "A value of 1 disables multithreaded index loading.",
+      "web_reference": "turn150194684view2"
+    },
+    {
+      "name": "ENVIRONMENT / GIT_CONFIG_COUNT",
+      "reference": "https://git-scm.com/docs/git-config",
+      "meaning": "Zero-indexed KEY/VALUE pairs are runtime command configuration, above files and below explicit git -c options.",
+      "web_reference": "turn150194684view3"
+    }
+  ],
+  "verbatim_documentation_copied": false,
+  "recipe_propagation_basis": "Same phase environment; unchanged justfile, execvp shell adapter and format.py subprocess calls inherit it; neither overridden key appears in direct Git -c arguments."
+}

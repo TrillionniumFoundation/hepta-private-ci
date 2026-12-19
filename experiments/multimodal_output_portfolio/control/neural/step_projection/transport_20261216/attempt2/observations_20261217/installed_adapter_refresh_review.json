@@ -1,0 +1,90 @@
+{
+  "schema": "hepta.colab.retained-integrity-source-analysis.v1",
+  "scope": "Source-based diagnostic separation for the original attempt2; no remote action by this analysis.",
+  "original": {
+    "transport_request_id": "ndu-generator-step-projection-20261216-attempt2",
+    "provider_key": "hc-5b425d9f20ec0bd2f159f70d0159a5b0345504ea",
+    "adapter_job_id": "b41fd542-fcf8-4e60-9016-5abd8bfecb11",
+    "scientific_reexecuted": false
+  },
+  "identity": {
+    "runtime_contract_git_blob": "8e655d452e32b4adadbc25410b131410759c4cd8",
+    "archived_job_release": "research-30ec7cd-20261130",
+    "archived_adapter_sha256": "df65c50a3e34100c4b24225c2687c656a953ff2752da5a1cf4de3508e93d2a2e",
+    "public_repository": "TrillionniumFoundation/hepta-runtime",
+    "public_commit": "8d2cb6168d03ab03a3a0fc525342efef29c478e8",
+    "adapter_path": "tools/cloud-compute/colab/hepta_colab.py",
+    "adapter_git_blob": "cecd2673c5976f816f334afce68f6f603a80bd19",
+    "adapter_bytes": 48719,
+    "independently_computed_sha256_matches_archived_installation": true,
+    "current_host_source_rehashed_by_this_analysis": false
+  },
+  "finding": {
+    "status_retained_integrity_error": "In this exact adapter source, status provider construction errors and errors before successful metadata reconciliation produce retained historical receipt plus refresh_error type.",
+    "refresh_order": [
+      "read original status.json",
+      "check job/payload/runtime/kernel/session identity and terminal stopped proof",
+      "read exact artifacts.json and check its terminal-anchored bytes/SHA and per-entry contract",
+      "reconcile original ledger",
+      "set observed=True",
+      "attempt artifact caching independently per entry"
+    ],
+    "per_artifact_failure": "Artifact-cache exceptions are caught individually and recorded as artifact_cache_failed. They do not undo observed=True, so an ordinary per-file IntegrityError alone does not produce cloud_observation=retained.",
+    "not_proven": [
+      "Whether the original runtime still exists.",
+      "Which exact IntegrityError safe code occurred in the latest root observation.",
+      "Whether current cloud data is still present.",
+      "Whether19 missing local data files were ever absent in cloud.",
+      "The causal explanation of historical OSError cache events."
+    ]
+  },
+  "safe_entry_points": {
+    "fixed_wrapper": "/home/qian-qi/.local/bin/hepta-colab-account",
+    "local_receipt_argv": [
+      "qiqian",
+      "--provision-key",
+      "hc-5b425d9f20ec0bd2f159f70d0159a5b0345504ea",
+      "run",
+      "status",
+      "--job-id",
+      "b41fd542-fcf8-4e60-9016-5abd8bfecb11",
+      "--local"
+    ],
+    "manager_help_argv": [
+      "qiqian",
+      "manage",
+      "--help"
+    ],
+    "public_version_reconcile_argv": [
+      "qiqian",
+      "manage",
+      "reconcile",
+      "--key",
+      "hc-5b425d9f20ec0bd2f159f70d0159a5b0345504ea"
+    ],
+    "provision_key_scope": "The public wrapper allows--provision-key before run or manage bind. Do not apply it to manage reconcile.",
+    "current_manager_version_not_equated_to_public": true,
+    "public_manager_sha256": "d6049978a29e03596715174a66c561c5cde94d939ff39688b406aaf517a51cbb",
+    "archived_current_manager_sha256": "02d1441298864825d8cba9250393e8be90242a70667fbe334b66cddbc72640a6",
+    "public_reconcile_behavior_for_already_bound_record": "Observe the original assignment and dedicated session through official read APIs; update the original journal observation without provisioning or submitting a job.",
+    "public_reconcile_possible_codes": [
+      "FIXED_RUNTIME_NOT_FOUND",
+      "DEDICATED_KERNEL_IDENTITY_CHANGED",
+      "KERNEL_NOT_OBSERVED_NO_RESUBMIT"
+    ],
+    "host_runtime_manager_path": "Not established by this analysis; resolve only the already known fixed wrapper and its explicit installed release metadata."
+  },
+  "fetch_caution": "The public fetch/read commands can first call _refresh and eagerly cache all manifest entries when not already cached. They must not be treated as cheap single-file diagnostics or started as parallel writers.",
+  "privacy": "Original account/runtime identity fields may be returned by supported manager observations. Public reports should use a narrow field projection; no credential/session-store contents were read here.",
+  "actions": {
+    "H_or_SSH_calls": 0,
+    "collection_started": false,
+    "model_execution": false,
+    "refs_changed": false
+  },
+  "source_read_basis": {
+    "account_launcher_git_blob": "a6488f58e6467b45308377c51cc02a19ed2048c0",
+    "manager_git_blob": "af9fa14e546d7d3a38b9720837e3c1153f30f969",
+    "readme_git_blob": "78c3243a1c06fdbc001f54c89fb3094b81e8ca7b"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.policy90.real-git-format-delivery.v1",
+  "status": "SOURCE_ONLY_ROOT_REVIEWED_PENDING_FINAL_BINDINGS",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/run_policy90_fmt.py",
+      "git_blob": "3f637ff0e7eedac90154e2c67f286a210abe7e61",
+      "role": "new runnable runner; static review only",
+      "bytes": 11862,
+      "sha256": "ea42406bcb0ae2802a4503a7aa226fdbcbdbb5b473705c7b73a36904e82ae98d"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/frozen_phase.py",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "role": "unchanged prior phase; full source read",
+      "bytes": 5614,
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/format_source_bundle.json",
+      "git_blob": "61f14bb1ec18d7ff9f31187846eef35440a9098b",
+      "role": "unchanged prior five-source bundle; full source read",
+      "bytes": 53854,
+      "sha256": "66b966a2b18bfef52f039ec67653160169726fefd33ec372a958c35f10cad378"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/RUN_DRAFT.json",
+      "git_blob": "80eb64880c1788d3d2f2219703bc41441a96ee2f",
+      "role": "unbound nonexecutable run template",
+      "bytes": 3453,
+      "sha256": "afafbab4ee127beedbf63527eeab593afc27c34f09e55aef6548a2cca40293ae"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/PROTOCOL_ZH.md",
+      "git_blob": "956823ae5a658d7e1407746ac43439956ae07d73",
+      "role": "execution design and limitations",
+      "bytes": 6962,
+      "sha256": "600bb67e2e58606111c074b8e83e0cf95a1d8614a84c719768ae1164c5ec34f4"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/SOURCE_CLOSURE.json",
+      "git_blob": "5675ebbcce237d17461224d7d1838878924017e0",
+      "bytes": 4650,
+      "sha256": "92f8efecb989697d09db06066be9b2b23c2da5c674f89d90abbaaac4d81d81bb",
+      "role": "frozen source closure; excludes self-recursion"
+    }
+  ],
+  "tree_elements": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/run_policy90_fmt.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3f637ff0e7eedac90154e2c67f286a210abe7e61"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/frozen_phase.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b6e6ffa8e1fad77d9f23b217582d38409198567e"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/format_source_bundle.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "61f14bb1ec18d7ff9f31187846eef35440a9098b"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/RUN_DRAFT.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "80eb64880c1788d3d2f2219703bc41441a96ee2f"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/PROTOCOL_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "956823ae5a658d7e1407746ac43439956ae07d73"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/SOURCE_CLOSURE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "5675ebbcce237d17461224d7d1838878924017e0"
+    }
+  ],
+  "root_review": {
+    "runner_git_blob": "3f637ff0e7eedac90154e2c67f286a210abe7e61",
+    "root_reported_full_read": true,
+    "root_reported_blocking_implementation_issues": false,
+    "scope": "static review only; no execution"
+  },
+  "pending": [
+    "root publishes policy90 code and these format sources in the same real commit",
+    "root fills RUN_BOUND with that exact commit/branch and all desired policy90 code pins",
+    "policy90 tests on the pinned code finish before one real fmt operation",
+    "actual H terminal/phase/input/output evidence is collected separately"
+  ],
+  "actual_fmt_executed": false,
+  "actual_fmt_passed": false,
+  "automatic_retries": 0,
+  "H_called_by_this_task": false,
+  "remote_refs_written_by_this_agent": false,
+  "superseded_unreferenced_draft_not_to_execute": "1b8191765bb96a18371a73747eaf4dd85207c837",
+  "self_manifest_note": "Root may publish this DELIVERY.json alongside these six listed files using its returned Git blob. The list excludes DELIVERY itself to avoid a circular identity."
+}

@@ -1,0 +1,63 @@
+{
+  "schema": "hepta-natural36-fixed-assets-independent-static-review-v1",
+  "reviewer": "control_theory",
+  "status": "no_static_blocker_in_reviewed_transport_scope",
+  "source": {
+    "git_blob": "f8f003b14509b2c6fce2745d31f267627b0002b3",
+    "bytes": 12555,
+    "sha256": "eb7d4cb7fb8c2e5a0f95ea47da37c14ad54f17443b4fb04d08d9f6c58f3e4149"
+  },
+  "previous_candidate": "91cd60b58469666ff516fc1551a5e4b822d776d9",
+  "common": "67b78e9bdd7324b669fcddb787302b5ef1af2e93",
+  "manifest": "d310f9f97328a2966270d38cffe7ffbf065721a9",
+  "protocol": {
+    "git_blob": "c912edafcfb043f9b67fed5c8cddb415fa06d6f8",
+    "bytes": 4704,
+    "sha256": "dfd96ab4e5c03d45409fcb78605b4171ad41c1297c05a2736ab02796c5e02883"
+  },
+  "prior_source_stage_review": "152e5c1e2826cd4994e14c363b1ee7e94f4411dd",
+  "read_scope": "Read all253 lines of the original asset candidate, exact final one-field delta,75-line protocol and the already reviewed common runtime. Checked fixed manifest asset metadata; did not access/download any asset.",
+  "findings": [
+    {
+      "topic": "HTTP and byte identity",
+      "conclusion": "Each new asset uses one initial HTTPS GET and at most5 explicit HTTPS redirects, no proxy/auth/cookie handler or partial-range retry. HTTP200, identity content encoding, fixed known length, cap+1 detection before write and final fixed SHA are enforced. A second independent file read/hash follows publication before complete=true."
+    },
+    {
+      "topic": "Create-only files and retained failures",
+      "conclusion": "Existing complete files are only read/hashed; prior partials or mismatched existing files are retained and rejected. New .partial uses exclusive creation; final os.link cannot overwrite an existing destination. Short writes and other failures preserve their known written prefix; no automatic resume/replay is added."
+    },
+    {
+      "topic": "Partial hash scope correction",
+      "conclusion": "The final delta changes only the stat/extent comparison to written_prefix_hash_matches_observed_size. partial_sha256_verified remainsFalse because no independent partial-file rehash occurred. Reversing this field rename recovers the original source exactly."
+    },
+    {
+      "topic": "Resource and quota accounting",
+      "conclusion": "The12 fixed asset caps sum to2282180074B including32MiB aggregate images. Known weights/stats and all named partials count. Per-file byte caps are checked before each write, final named totals are checked, and inadequate inherited FSIZE is rejected without raising it. Common host admission requires512MiB cgroup memory, at mostoneCPU quota, one-core affinity andnice15."
+    },
+    {
+      "topic": "Time and final state",
+      "conclusion": "The18000s data-transfer deadline and prospectiveH18030s outer cap are distinct from the unchanged300s scientific source. Failed or over-deadline publication cannot return success. Final receipt/process identity governs; timeout/unknown/no receipt is not authorization to replay a request."
+    },
+    {
+      "topic": "Scope",
+      "conclusion": "Only the authenticated common preparation code is compiled. No package installation, Torch/model import, forward, changed36-plan cohort, old carrier replay or new training is performed by this entry. Asset-source license metadata and the reported throughput observation are not revalidated by this static code review."
+    }
+  ],
+  "final_delta_inverse_equal": true,
+  "fixed_inputs": {
+    "bytes": 28080,
+    "sha256": "f7ca905a8426dfb62a4c67bd3c53350f7204048815bade98263ffa2d0075b00d",
+    "git_blob": "d310f9f97328a2966270d38cffe7ffbf065721a9"
+  },
+  "execution": {
+    "AST": false,
+    "python_import": false,
+    "H": false,
+    "HTTP": false,
+    "download": false,
+    "install": false,
+    "model": false,
+    "science": false,
+    "performed": "Git source reads, byte identities and one-field text reversal only."
+  }
+}

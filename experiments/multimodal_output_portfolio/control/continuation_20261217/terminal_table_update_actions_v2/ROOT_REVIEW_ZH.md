@@ -1,0 +1,10 @@
+# ROOT：修复工程输入后的一次新验收
+
+固定产品source8c4bc467385f24206fce64d2c05f9e4b4758f16b/tree14ce29df470d5c07352d0cdb875ffe1744d0fd5b。68 source pins中原64逐字不变，增加4件真实CLI依赖来源。
+ROOT全文审421行helper、114行workflow、81行协议、delta和四件CLI源；独立纯数据重放所有delta与身份通过。peer3fbbbb91静态通过不等于测试通过。
+ROOT完整收取旧owner/cache ZIP并复核275/194成员CRC、全部manifest身份、57/30源前后字节一致，结果逐字复现d3bec672/d6d7460。
+旧owner315已完成case中27失败，旧cache201中1失败；两者1200秒cap且fix/fmt未开始。长socket路径、missing codex及18–20分钟冷编译均有日志；wiremock零请求一项保留单独未归因。
+新门只修独占短/tmp、真实同源cargo build codex及完整binary hash/--version，之后仍执行原两crate tests→fix→fmt。无筛掉失败项、无新增重试、无替代binary。
+新有限资源为job90min、gate79min、command绝对4500s，build/test各1800、fix600、fmt120、cleanup2、final capture90；软件线程1不冒称物理隔离或必成功。
+ROOT批准一次新RUN push；实际event另行读取。旧源码/失败保留，queued50354880829未取消：connector无cancel工具，浏览器helper未能启动，本地gh无登录，未声称取消成功。
+实际通过后仍需审fix/fmt差分；postprocessed_content_tested=false，没有自然训练或本门已通过的预先结论。

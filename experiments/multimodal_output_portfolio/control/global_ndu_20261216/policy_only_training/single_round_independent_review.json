@@ -1,0 +1,107 @@
+{
+  "schema": "hepta.policy-only-round-entry-independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "status": "NO_STATIC_BLOCKER_IN_REVIEWED_SCOPE",
+  "subjects": {
+    "entry_initial": "7eff2d463f50def1c1b700bfc8731e4eb9874139",
+    "entry_final": "f4bb6270d3d64887a20a66021149886129a082c5",
+    "round_io": "943b83f506a8e675779f417389ab141aebca1e23",
+    "plan": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+    "policy_step": "e608fb62e6bfd9df7615c1b3eb3be48bbd24cae5",
+    "collector": "ab1ab98344b197e59ffae591afb2c5a2ec3bfba3",
+    "actor": "39a098712a83959c9484a92588299a60b7d1aa37",
+    "initial_gap_bridge": "9934243e291e1d5f78091b75c786f09694052bb7",
+    "initial_gap_kernel": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+    "partition_utility": "a30362c156377ba8538e813210a15735d5bf9fc8",
+    "torch_polynomial": "ec64289e24a55b77cf9fda5291ff1102721af491",
+    "polynomial_cotangent": "4288aef86f1b57718c6d499f5feaf88127c36c4f"
+  },
+  "method": {
+    "initial_entry_full_343_lines_read": true,
+    "IO_full_195_lines_read": true,
+    "plan_and_all_eight_invoked_core_sources_full_text_read": true,
+    "final_349_line_entry_delta_read": true,
+    "exact_reverse_delta_restores_initial_entry": true,
+    "static_only": true
+  },
+  "algorithm_checks": {
+    "frozen_teacher_grids_targets_and_psi_match_plan": true,
+    "actor_count_gap_semantics_unchanged": true,
+    "external_quality_replaces_internal_self_score": true,
+    "full_init_policy_refinement_decoder_costs_reconstructed": true,
+    "policy_features_see_no_target_or_future_bases": true,
+    "each_actual_selected_policy_score_once_including_STOP": true,
+    "no_frozen_physical_score_added_to_policy_only_update": true,
+    "one_collect_callback_and_one_SGD_update": true,
+    "train_counts": {
+      "prompts": 16,
+      "replicas": 32,
+      "complete_trajectories": 512
+    },
+    "only_85_policy_coordinates_updated": true,
+    "incumbent_and_frozen_62_checked_after_update": true,
+    "candidate_identified_and_saved_before_evaluation_RNG_created": true,
+    "eval_counts": {
+      "prompts": 16,
+      "replicas": 64,
+      "worlds_per_stochastic_arm": 1024,
+      "independent_static_calls": 16
+    },
+    "candidate_incumbent_CRN_same_bases_correct_marginals_with_separate_actual_rollouts": true,
+    "true_static_STOP_no_policy_or_reset_calls": true,
+    "evaluation_under_no_grad": true,
+    "fixed_2_comparison_one_sided_Hoeffding_radius_matches_plan": true,
+    "no_claim_of_continuous_prompt_generalization": true,
+    "CE_plugin_labeled_descriptive": true,
+    "numerical_error_bound_None_and_accepted_False": true
+  },
+  "artifacts_checks": {
+    "raw_RNG_arrays_and_pre_post_PCG64_states_saved_before_domain_validation": true,
+    "no_clipping_redraw_drop_or_parameter_search": true,
+    "complete_returned_trajectory_trace_and_actual_call_counts_written_incrementally": true,
+    "collection_failure_records_last_location_and_unreturned_actor_scope": true,
+    "one_encoder_call_per_serial_trajectory_is_explicit_not_falsely_cached": true,
+    "original_input_bases_final_identity_checked": true,
+    "proposal_gradient_loss_qualities_returns_and_candidates_saved": true,
+    "both_stochastic_arms_and_real_static_actual_outputs_retained": true,
+    "finalization_and_post_publication_deadline_fail_closed": true,
+    "source_before_after_and_same_admitted_core_bytes_compiled": true,
+    "no_pickle_serialization_or_checkpoint_load": true,
+    "create_only_artifacts_with_only_explicit_status_replacement": true
+  },
+  "final_delta": {
+    "imports_and_core_admission_checkpoint_before_any_RNG": true,
+    "cheap_deadline_and_peak_RSS_guard_before_every_new_actor_call": true,
+    "post_result_write_timeout_clears_both_completion_fields": true,
+    "proposal_released_only_after_numeric_artifacts_and_traces_saved": true,
+    "evaluation_batch_released_only_after_scores_summaries_saved": true,
+    "scientific_cohort_seeds_math_LR_bounds_acceptance_unchanged": true
+  },
+  "resource_scope": {
+    "entry_checks_exact_CPU_Python_NumPy_Torch_versions_and_single_CPU_nice15_before_import": true,
+    "thread_environment_and_Torch_threads_one": true,
+    "RSS_1GiB_is_observation_and_rejection_not_AS_or_cgroup_guarantee": true,
+    "external_supervisor_limits_and_final_packaging_reviewed_separately": true,
+    "peer_supervisor_review": "6fcd634e2d03c7a8bafb726e6095583225623391",
+    "this_review_does_not_claim_full_supervisor_text_review": true
+  },
+  "limitations": [
+    "No AST, import, dependency installation, RNG, actor call, model forward, optimization, process or CI was performed by this review.",
+    "Actual runtime, memory use, numerical-domain acceptance and a nonzero training update remain unobserved.",
+    "Ideal policy-gradient correctness does not prove the represented F64 sampler/softmax program has zero bias or a certified paired numerical-error bound.",
+    "An actor call that fails before returning cannot supply its unreturned internal trace; the program explicitly preserves input bases and the completed-call prefix instead.",
+    "Final raw result/receipt publication can itself fail due to filesystem or external termination; the separately supervised logs and partial files remain the recovery boundary.",
+    "Only source and protocol identities were statically examined; external wheel installation and actual uploaded artifacts require their own original receipts.",
+    "No claim of natural-media generation, restricted-class/global optimality or a heldout improvement follows from this code review."
+  ],
+  "observations": {
+    "Python_AST": false,
+    "imports": 0,
+    "RNG_calls": 0,
+    "rollouts": 0,
+    "training_updates": 0,
+    "new_gates": 0,
+    "H_calls": 0,
+    "refs_changed": 0
+  }
+}

@@ -56,6 +56,8 @@ use crate::freeze_dataset_receipt_v3;
 use crate::validate_candidate_set_completeness;
 use crate::verify_dataset_snapshot_receipt_v3;
 
+#[path = "production_dataset_currentness.rs"]
+mod dataset_currentness;
 #[path = "historical_append.rs"]
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
@@ -588,11 +590,14 @@ impl LedgerWriter {
     /// source event must still be present in the current canonical active
     /// projection. A later correction, revocation or unlearning event therefore
     /// invalidates stale datasets without rewriting their historical receipts.
+    /// A lagging or unavailable independent witness rejects current dataset use;
+    /// only the existing append/recovery path can acknowledge the pending tail.
     pub fn revalidate_dataset_snapshot(
         &self,
         receipt: &DatasetSnapshotReceiptV3,
         now: u64,
     ) -> Result<(), ProductionLedgerError> {
+        self.require_acknowledged_dataset_frontier()?;
         verify_dataset_snapshot_receipt_v3(receipt, now)?;
         let ledger = self.backend.core()?;
         for digest in &receipt.snapshot.source_record_digests {
@@ -638,12 +643,14 @@ impl LedgerWriter {
     /// Build a dataset receipt from the current anchored ledger. Source records,
     /// correction cut, revocation cut, eligible frontier and outcome watermark
     /// are derived from the snapshot and cannot be supplied by the caller.
+    /// The entire current frontier must already be independently acknowledged.
     pub fn freeze_dataset(
         &self,
         plan: DatasetFreezePlanV2,
         evidence: &SignedLearningEvidenceV1,
         now: u64,
     ) -> Result<DatasetSnapshotReceiptV3, ProductionLedgerError> {
+        self.require_acknowledged_dataset_frontier()?;
         let snapshot = self.backend.snapshot()?;
         let payload = dataset_freeze_signing_payload_v2(&snapshot, &plan)?;
         let verified = self.trust.verifier().verify(

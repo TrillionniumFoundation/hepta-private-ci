@@ -1,0 +1,25 @@
+{
+  "schema": "natural-clip-bounded-range-continuation-v1",
+  "operation_id": "ndu-natural-clip-range-20261214-v1",
+  "complete": false,
+  "source": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/sources/resume_clip.py",
+    "bytes": 4917,
+    "sha256": "da21eb796a289c17833822a53a915f764e389c186c0b2120bd0e05fb2977bd31"
+  },
+  "prefix_bytes": 212860928,
+  "prefix_sha256": "a676cf1dcae52bcdc7c3de92110b1503aac7d643ab0fbe7fa531016a23d7c4bd",
+  "total_expected_bytes": 932768134,
+  "full_expected_sha256": "b8cca3fd41ae0c99ba7e8951adf17d267cdb84cd88be6f7c2e0eca1737a03836",
+  "previous_failure_sha256": "1c9d69d20b3a267e401fed80ee0565a564ee2293a942c6f58e6b06ce15d1db67",
+  "network_seconds_cap": 2400,
+  "outer_seconds_cap": 2460,
+  "new_download_bytes": 0,
+  "quality_output_observed": false,
+  "automatic_retries": 0,
+  "cloud_input_split": false,
+  "errors": [
+    "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-assets-v1/sources/resume_clip.py\", line 31, in main\n    if shutil.disk_usage(out).free<2*1024**3:raise RuntimeError(\"Require 2 GiB free disk\")\n                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: Require 2 GiB free disk\n"
+  ],
+  "elapsed_seconds": 0.4583941319724545
+}

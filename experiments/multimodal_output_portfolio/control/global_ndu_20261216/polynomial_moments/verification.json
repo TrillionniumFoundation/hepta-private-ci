@@ -1,0 +1,148 @@
+{
+  "status": "passed",
+  "scope": "CPU/F64 polynomial-mean estimator engineering",
+  "scientific_trial": false,
+  "training_updates": 0,
+  "random_draws": 0,
+  "python": "3.12.16",
+  "numpy": "2.3.5",
+  "threads": 1,
+  "wall_seconds": 0.07663327500631567,
+  "source_sha256": {
+    "verify_polynomial_moments.py": "485dcd80395efe67f126476620f0ac0aadb7733d1b6fe83dfcf7bf37966082f3",
+    "polynomial_moments.py": "595bf4a3f6d09cef24ec295e36cfeb5197b1177453630bfd537ec04fc26a29aa"
+  },
+  "checks": [
+    {
+      "name": "bernoulli_expectations",
+      "status": "passed",
+      "metrics": {
+        "cases": [
+          {
+            "theta": "1/4",
+            "degree": 2,
+            "samples": 2,
+            "enumerated_worlds": 4,
+            "value_abs_error": 1.4175168975124765e-17,
+            "gradient_abs_error": 5.551115123125783e-18,
+            "naive_gradient_bias_exact": "3/20"
+          },
+          {
+            "theta": "1/4",
+            "degree": 2,
+            "samples": 4,
+            "enumerated_worlds": 16,
+            "value_abs_error": 1.3524647671633464e-17,
+            "gradient_abs_error": 2.0469737016526325e-17,
+            "naive_gradient_bias_exact": "3/40"
+          },
+          {
+            "theta": "1/4",
+            "degree": 3,
+            "samples": 3,
+            "enumerated_worlds": 8,
+            "value_abs_error": 3.345538132240985e-18,
+            "gradient_abs_error": 1.0408340855860842e-18,
+            "naive_gradient_bias_exact": "11/160"
+          },
+          {
+            "theta": "1/4",
+            "degree": 3,
+            "samples": 5,
+            "enumerated_worlds": 32,
+            "value_abs_error": 1.1964945403500746e-17,
+            "gradient_abs_error": 7.507015842289632e-17,
+            "naive_gradient_bias_exact": "153/4000"
+          },
+          {
+            "theta": "2/5",
+            "degree": 2,
+            "samples": 2,
+            "enumerated_worlds": 4,
+            "value_abs_error": 2.3917376016210517e-17,
+            "gradient_abs_error": 0.0,
+            "naive_gradient_bias_exact": "3/25"
+          },
+          {
+            "theta": "2/5",
+            "degree": 2,
+            "samples": 4,
+            "enumerated_worlds": 16,
+            "value_abs_error": 2.4983190119850667e-17,
+            "gradient_abs_error": 1.2789769243681803e-17,
+            "naive_gradient_bias_exact": "3/50"
+          },
+          {
+            "theta": "2/5",
+            "degree": 3,
+            "samples": 3,
+            "enumerated_worlds": 8,
+            "value_abs_error": 5.747783201773668e-18,
+            "gradient_abs_error": 1.865174681370263e-17,
+            "naive_gradient_bias_exact": "19/250"
+          },
+          {
+            "theta": "2/5",
+            "degree": 3,
+            "samples": 5,
+            "enumerated_worlds": 32,
+            "value_abs_error": 2.3440297322200163e-17,
+            "gradient_abs_error": 2.7604585284279892e-17,
+            "naive_gradient_bias_exact": "279/6250"
+          }
+        ],
+        "same_index_Y_G_dependent": true
+      }
+    },
+    {
+      "name": "permutation_reference",
+      "status": "passed",
+      "metrics": {
+        "samples": 5,
+        "parameters": 3,
+        "orders": 2,
+        "ordered_distinct_tuples": 86
+      }
+    },
+    {
+      "name": "multi_parameter_expectations",
+      "status": "passed",
+      "metrics": {
+        "parameters": [
+          "theta",
+          "scale",
+          "shift"
+        ],
+        "enumerated_worlds": 16,
+        "true_gradient_exact": [
+          "-12409/16000",
+          "-12409/96000",
+          "-12409/24000"
+        ],
+        "max_gradient_abs_error": 2.8954847778687545e-17
+      }
+    },
+    {
+      "name": "constant_and_affine",
+      "status": "passed",
+      "metrics": {
+        "constant_gradient_zero": true,
+        "scalar_gradient_axis_preserved": true
+      }
+    },
+    {
+      "name": "domain_rejections",
+      "status": "passed",
+      "metrics": {
+        "invalid_inputs_rejected": 13
+      }
+    },
+    {
+      "name": "arithmetic_rejections",
+      "status": "passed",
+      "metrics": {
+        "overflow_and_underflow_rejected": 2
+      }
+    }
+  ]
+}

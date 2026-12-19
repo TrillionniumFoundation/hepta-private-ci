@@ -1,0 +1,19 @@
+# 原 teacher ZIP 的实际只读复核
+
+原始科学 run 50148127313/job154638181071/source75efa615069a17bffe373022acec822e7348e7e3 保持不变。本次只读 run50170476194/job154716864200/attempt1 在源0bab8f0a247ed41a9f86ae324240a47f66cc7f9c上实际成功，2026-12-17 22:27 UTC。没有重新训练、重放轨迹、调用RNG或导入原actor模块。
+
+## 原件和完整性
+
+原 artifact17166970556 的950629字节ZIP在工作流中重新读取，SHA256为4364a898bd901874fcf77c94ce4043328ed8a84369b6cd4bfcc8ea497faf7059，108个文件，解压payload9345497字节。严格reader检查ZIP成员路径、CRC、文件和源身份、参数/轨迹shape及原完成回执。
+
+本目录 report.json 是原61686字节报告，由原job日志的3个带序号base64块重组，字节数、SHA256 afb2ada2f64ed89a07fc8fc7d6cbe3f6cb9e7ec782c17ac3629e37a9ff4ae9c6 和Git blob781fae3428aa6d03581728817758d36faee43336三重一致。job.log保存完整API返回日志。supervisor_log_line.txt是完整原日志行；supervisor_log_derived.json明确是从该行解析的副本，不冒充原磁盘receipt。新的999159字节ZIP、artifact17170992452和SHA965443e3f202ba2168c21bb1e38147ea7cb19435c22d07d99091b62cc68884b8由原上传与API记录确认；root没有另行下载这个新ZIP。
+
+## 实际结果
+
+- 512训练、1024 incumbent、1024 candidate、16 static STOP，共2576条原轨迹逐条检查。
+- 147参数中62冻结，更新块[42,127)为85坐标，恰一次更新。费用、合法动作、显式STOP、自动终止及原调用账本保持一致。
+- 85个梯度坐标用保存状态的策略score和精确有理数因子和复核；与原梯度的最大描述性差6.591949208711867e-17。原逐world Torch utility词和backward中间词未保存，因此这是独立数学重建诊断，不宣称bitwise backward证明。
+- 保存数据重新汇总的utility差：candidate−incumbent为0.00039471499634949656，candidate−static为−0.06536795822978504。原accepted=false、paired_numeric_error_bound=null保留。
+- reader的source before/after和ZIP before/after相同。唯一worker phase2.682101387秒，总观察CPU1.556718秒，parent/child峰值RSS25288/69064KiB；CPU90/91、768MiB每进程地址空间、全phase180秒及cleanup2秒未扩大。子进程组已消失。
+
+物理normal/exponential输入未保存，本次不独立重建实际物理采样；seed不能证明IID。binary64函数诊断差不充当全域数值误差或采样偏差界。结构审查完成不代表训练收益、自然媒体质量或全局最优已通过。

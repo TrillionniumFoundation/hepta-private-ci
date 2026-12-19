@@ -1,0 +1,299 @@
+{
+  "schema": "hepta.tt-prepared-native.actual-independent-review.v1",
+  "reviewer": "repo_audit_v2",
+  "status": "actual_complete_same2304_finite_gate_passed__full_original_ZIP_recovered",
+  "source_event": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "0311ac3c18d59994601a6e3aea71bb448e89c327",
+    "tree": "aaec1160138fe10af71920878e9779e3687cd4a2",
+    "workflow": ".github/workflows/ndu-tt-prepared-q-native.yml",
+    "run_id": 50228551485,
+    "job_id": 154912842019,
+    "event": "push",
+    "attempt": 1,
+    "status": "completed",
+    "conclusion": "success",
+    "job_started_at": "2026-12-18T05:45:59Z",
+    "job_completed_at": "2026-12-18T05:47:01Z"
+  },
+  "source_checks": {
+    "RUN": "b0e525d49c80250eca76de885b63c3c1c8fd41bf",
+    "source_tree_check": "c45bf703e8a2fae7bac7b722569ed867f3e30b09",
+    "closure": "c6219433b2d33db6a416b124202047174a041090",
+    "static_review": "e768e256fcd575b4f558cbf942e421c13ed37a0e"
+  },
+  "checks": {
+    "actual_run_completed_success": true,
+    "all2304_independent_rows": {
+      "rows": 2304,
+      "role_counts": {
+        "optimistic_Rhi": 1152,
+        "feasible_Rlo": 1152
+      },
+      "all_rows_complete": true,
+      "all_state_order_matches_original": true,
+      "all_original_Q_word_arguments_match": true,
+      "all_original_expected_tuple_fields_match": true,
+      "whole_u64_native_VM_original_match": true,
+      "lossless_VM_report_sha256_matches": 2304,
+      "max_native_word": "6894463558653765",
+      "raw_JSONL_reserialized": false,
+      "native_or_VM_reexecuted": false,
+      "Q_LP_CDF_actor_RNG_calls": 0
+    },
+    "parent35_source_identities_before_after_match": true,
+    "consumer12_before_after_match": true,
+    "original20_inputs_before_after_match": true,
+    "upstream56_full_identity_match": true,
+    "actual_loaded_modules_verified": 42,
+    "archive_170_members_verified": true,
+    "outer169_inventory_matches_archive": true,
+    "inner107_inventory_matches_archive": true,
+    "all35_inputs_and35_source_snapshots_match_frozen_pins": true,
+    "runner_snapshot_matches": true,
+    "all5_log_raw_files_match_downloaded_ZIP": true,
+    "variants": [
+      {
+        "role": "optimistic_Rhi",
+        "canonical": {
+          "bytes": 19806,
+          "git_blob": "891497a50861f02571f91a7a8c33da8db4820745",
+          "sha256": "45f104742f55e0f790e9a138ce90060da4b7f7fe650f6e9d86c7f8a056942180"
+        },
+        "native": {
+          "bytes": 17832,
+          "git_blob": "2677f0cd2cae08395d25f8079f016887ee59ea30",
+          "sha256": "fdfe24b26402df74542dca60f82ac5bfd9d260604d665cce2199e82ed6076330"
+        },
+        "object": {
+          "bytes": 7280,
+          "git_blob": "ee9cd9408ca10816d7879d8763b0e07889cfd7ca",
+          "sha256": "ab131c2fa2f7a5a9657c61f641b24794e8c55d6b76b55cd13c8659f9a5811d40"
+        },
+        "template": {
+          "bytes": 790,
+          "git_blob": "1f8d07c2e60a7a18166b79a225aac30e5b985f27",
+          "sha256": "0a94a3958c80c8fd526890489ef9c45817435506d22446c9d26985c4f016e7c4"
+        },
+        "steps": "175",
+        "resources_all_zero": true,
+        "prepared_factory_admissions": 1
+      },
+      {
+        "role": "feasible_Rlo",
+        "canonical": {
+          "bytes": 19806,
+          "git_blob": "cb966b34c722628819606212e85f92c2ccc9b3d0",
+          "sha256": "26106016e9dc2c8f5da9b550f27e3ca9b7bb3d2558e7352801d3f8758c290946"
+        },
+        "native": {
+          "bytes": 17832,
+          "git_blob": "3feead2f6999107bb5bc830c38323a2d7b7de0d0",
+          "sha256": "6c40b2f0fbe4d972f042e3cfd5f596ea249543fe24cb25e69698a90b49c33d26"
+        },
+        "object": {
+          "bytes": 7280,
+          "git_blob": "069407c9bc03e788d3366b046a90b39fa95c9166",
+          "sha256": "967b55a15176209a1869931851b26f5aed8fd9e8a8fdd2fb213fc784a94095d9"
+        },
+        "template": {
+          "bytes": 790,
+          "git_blob": "161c0df74762e49692630ec6e707bb0c373beca0",
+          "sha256": "3a7767240ec11132a84fb4682d5a20fb5bfcc54c413c8c7f3a34acd1e2b49a15"
+        },
+        "steps": "175",
+        "resources_all_zero": true,
+        "prepared_factory_admissions": 1
+      }
+    ],
+    "actual_format_entry_passed": true,
+    "formatter_owns_experiments_Python": false,
+    "actual_phase": {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-B",
+        "/home/runner/work/_temp/ndu-tt-prepared-q-native/run_01/source_snapshot/bounded_runner.py",
+        "--child",
+        "--sources",
+        "/home/runner/work/_temp/ndu-tt-prepared-q-native/run_01/source_snapshot",
+        "--output",
+        "/home/runner/work/_temp/ndu-tt-prepared-q-native/run_01/results",
+        "--runner-sha256",
+        "9a910a1abcc7ce8662fe984d445b8b5ca3cc644a95ead8bdc061077a349e9139",
+        "--expected-parent",
+        "2552",
+        "--remaining-seconds",
+        "56.868831360000016"
+      ],
+      "automatic_retries": 0,
+      "cleanup_budget_seconds": 2,
+      "cleanup_deadline_exceeded": false,
+      "cleanup_elapsed_seconds": 0,
+      "complete": true,
+      "elapsed_seconds": 3.896352694000001,
+      "exit_code": 0,
+      "finished_monotonic": 88.601827586,
+      "group_absent": true,
+      "log_cap_per_stream": 262144,
+      "log_overflow": [],
+      "logs": {
+        "stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "stdout": {
+          "bytes": 87,
+          "sha256": "e19f97889da079184993ffcab25d7d0140ab5ede763f2290e8b887e9e370520a"
+        }
+      },
+      "pid": 2553,
+      "started_monotonic": 84.70547381,
+      "timeout": false,
+      "unexpected_group_after_leader": false
+    },
+    "usage": {
+      "parent_cpu_seconds": 0.196234,
+      "parent_maxrss_bytes": 30785536,
+      "reaped_child_maxrss_bytes": 33632256,
+      "reaped_descendant_cpu_seconds": 3.598173,
+      "total_observed_cpu_seconds": 3.7944069999999996
+    },
+    "wall_seconds": 4.142101357000001,
+    "limits": {
+      "affinity": [
+        0
+      ],
+      "nice": 15,
+      "python": "3.12.16",
+      "rlimit_as": [
+        268435456,
+        268435456
+      ],
+      "rlimit_core": [
+        0,
+        0
+      ],
+      "rlimit_cpu": [
+        20,
+        21
+      ],
+      "rlimit_fsize": [
+        8388608,
+        8388608
+      ]
+    },
+    "scope": {
+      "F64_physical_sampling_error_verified": false,
+      "all_inputs_machine_proof": false,
+      "global_NDU_optimality_verified": false,
+      "immutable_prepared_batch": true,
+      "policy_update_executed": false,
+      "safe_core_refinement_proved": false,
+      "same_original1152_states": true,
+      "shared85_representability_verified": false
+    },
+    "scientific_accepted": false,
+    "old_cohort_replayed": false,
+    "prepared_factory_admissions_count_is_not_total_verifier_call_count": true,
+    "full_zip_transport_to_Git_completed": true,
+    "tail_transport_bytes_missing": 0,
+    "full_original_ZIP_Git_blob": "160c20d81c41437493df76db1749ad5d604d0190",
+    "transport_errors_preserved": true
+  },
+  "original_evidence": {
+    "job_log": {
+      "bytes": 1095090,
+      "sha256": "0525863ba7a206cf7d4a5001c8da0b55b822ba1a801aaafc123d0a1aa3e86148",
+      "git_blob": "caa6c7b96590e62ee1ba5e39d1d3285f9ffe5e53"
+    },
+    "raw_forwarded_files": [
+      {
+        "path": "format_receipt.json",
+        "bytes": 3009,
+        "git_blob": "654dc5c5180cd3257e666dbfd64a69f73ef8dbab",
+        "sha256": "42ab34287e31667e3bebff680af2cf0f1c5c3b14dc11ac5b9f9dbc9f01e2ca00"
+      },
+      {
+        "path": "run_01/runner_receipt.json",
+        "bytes": 17845,
+        "git_blob": "3ff4730f6edc2990733716bf888275c4c5ba8261",
+        "sha256": "b42d69a445e30a7d0d4693ce4d9bf3a974e067e8cfcb25a2b1acd9c2a44a0d4e"
+      },
+      {
+        "path": "run_01/results/verification.json",
+        "bytes": 43125,
+        "git_blob": "93262f34ee76a87310713915b412526a64f00500",
+        "sha256": "c24babfc07420914fa393c54b838f8ef02c025a599bdc78b9d67dc8259a17ebb"
+      },
+      {
+        "path": "run_01/child.stderr.txt",
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "path": "run_01/results/actual_request_results.jsonl",
+        "bytes": 722680,
+        "git_blob": "4c8b33b2080fcef262d8e044b47d2338a19f922a",
+        "sha256": "b4da5d8f4262fd61ccd460b0c7078dc968f070e5d42a4e5fefbae4ab9a313137"
+      }
+    ],
+    "forwarded_bytes": 786659,
+    "JSONL_u64_rewritten": false,
+    "complete_original_ZIP": {
+      "bytes": 1386552,
+      "git_blob": "160c20d81c41437493df76db1749ad5d604d0190",
+      "sha256": "5409fc92d03ecb72eb81579f8637843613dcbf8854ad8851ee262b2e1adbaf24"
+    },
+    "complete_ZIP_blob_actually_created": true,
+    "archive_inventory": "5fbdba1a9f9053d42b240a1e9f3ce81c0ea2051b",
+    "member_count": 170,
+    "uncompressed_bytes": 5521626,
+    "all_members_read_and_CRC_checked": true,
+    "original_manifest_downloaded_flags_unmodified": true,
+    "member_Git_hashes_are_content_identities_not_always_separately_created_objects": true
+  },
+  "methods": {
+    "actual_native_or_VM_reexecution_by_reviewer": false,
+    "JS_BigInt_original_Q_argument_reference_and_whole_u64_checks": 2304,
+    "lossless_actual_VM_template_hash_reconstructions": 2304,
+    "original_host_source_and_data_closure_before_after_checked": true,
+    "all_original_inner_and_outer_inventories_compared_with_downloaded_ZIP": true,
+    "all22_byte_chunks_same_version_offsets_sizes_and_SHA256_checked": true,
+    "whole_ZIP_SHA256_and_created_Git_identity_checked": true,
+    "no_scientific_retry_or_budget_extension": true,
+    "H_lease_returned": true
+  },
+  "qualification": [
+    "Prepared factory admission count 2 counts prepare_scalar_batch admissions only; assembly, independent Core verification and native compile validations remain in the frozen pipeline.",
+    "Full 2304-row success, if observed, closes this finite native/fresh-VM equality and resource gate only; no all-input native refinement, full-language soundness, global NDU optimality, 85/90 training, physical F64 sampling or statistical acceptance claim.",
+    "Original 2069-row SIGXCPU failure is retained as a distinct prior attempt. A later complete run is not a controlled throughput or speedup experiment; source-level removal of repeated immutable validation does not by itself determine empirical speedup.",
+    "Original integer words must remain decimal strings and exact raw JSONL bytes. Any computed metrics use BigInt, never JavaScript Number for u64 words.",
+    "Log-recovered original files can be independently byte/hash checked without asserting downloaded ZIP extraction or full inventory verification. Retain scope distinction until ZIP read is actually completed by authorized parent/runtime."
+  ],
+  "previous_failure": {
+    "run_id": 50206482207,
+    "runner": "4623ceacb5b11fbc55091f4f60b28b280470df70",
+    "JSONL": "d3d4952ffde8f506b1fcc9037f6c9bd7ec0ae289",
+    "exit_code": -24,
+    "complete_records": 2069,
+    "complete2304_passed": false,
+    "retained_unchanged": true
+  },
+  "scope": {
+    "accepted": false,
+    "global_NDU_optimality": false,
+    "all_input_backend_refinement": false,
+    "whole_language_soundness": false,
+    "public_runtime_adopted": false,
+    "shared_policy_training": false,
+    "F64_physical_sampling_error": false,
+    "natural_output_quality": false
+  },
+  "transport_history": {
+    "old_partial_escrow": "4113760886d35124a5c68f95f2643a6615655058",
+    "errors_retained": "461ceef0d8ddcfa745861597a0dc7673af68a95e",
+    "resolution": "Root sequential same-version tail7 reads completed; reviewer assembled own original prefix15 plus root tail7, verified full1386552 bytes and created the exact original ZIP. No scientific job was rerun."
+  }
+}

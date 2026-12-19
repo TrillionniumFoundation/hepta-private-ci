@@ -1,0 +1,65 @@
+{
+  "paths": {
+    "ci_task": {
+      "available_bytes": 12061683712,
+      "device": 51,
+      "mount": {
+        "device": "0:51",
+        "filesystem": "tmpfs",
+        "mount_options": "rw,nosuid,nodev",
+        "mount_point": "/tmp",
+        "source": "tmpfs",
+        "super_options": "rw,nr_inodes=1048576,inode64,usrquota"
+      },
+      "owner_matches": true
+    },
+    "cloud_cas": {
+      "available_bytes": 15949537280,
+      "device": 66306,
+      "mount": {
+        "device": "259:2",
+        "filesystem": "ext4",
+        "mount_options": "rw,relatime",
+        "mount_point": "/",
+        "source": "/dev/nvme0n1p2",
+        "super_options": "rw"
+      },
+      "owner_matches": true
+    },
+    "science_task": {
+      "available_bytes": 15949537280,
+      "device": 66306,
+      "mount": {
+        "device": "259:2",
+        "filesystem": "ext4",
+        "mount_options": "rw,relatime",
+        "mount_point": "/",
+        "source": "/dev/nvme0n1p2",
+        "super_options": "rw"
+      },
+      "owner_matches": true
+    },
+    "tmp": {
+      "available_bytes": 12061683712,
+      "device": 51,
+      "mount": {
+        "device": "0:51",
+        "filesystem": "tmpfs",
+        "mount_options": "rw,nosuid,nodev",
+        "mount_point": "/tmp",
+        "source": "tmpfs",
+        "super_options": "rw,nr_inodes=1048576,inode64,usrquota"
+      },
+      "owner_matches": false
+    }
+  },
+  "quota_tools": {
+    "/usr/bin/quota": false,
+    "/usr/sbin/quota": false,
+    "/usr/sbin/repquota": false,
+    "/usr/sbin/xfs_quota": false
+  },
+  "read_only": true,
+  "uid": 1000,
+  "schema": "hepta-attempt2-filesystem-domains-v1"
+}

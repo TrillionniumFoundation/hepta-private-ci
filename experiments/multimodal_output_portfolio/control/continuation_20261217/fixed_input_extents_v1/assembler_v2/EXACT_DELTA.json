@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.fixed-inputs.assembler-v2-exact-delta.v1",
+  "baseline_git": "eed59d88184aaf964c2e9c90714beab55df303d8",
+  "baseline_sha256": "31665791a15aec1263e188653d64f9da5e5934ea0dbd0accb445c9997c0479fb",
+  "final_git": "6f37bcaa341c9bfe331e215e1336d821410cb1b3",
+  "final_sha256": "f155d061a70a993ce2f3d045bb626ff611276671fe5659e3d101647d4e616e89",
+  "replacements": [
+    {
+      "before": "\"schema\": \"hepta.fixed-inputs.assembly.v1\"",
+      "after": "\"schema\": \"hepta.fixed-inputs.assembly.v2\""
+    },
+    {
+      "before": "    chosen, tags, observed_phases = {}, {}, []\n",
+      "after": "    chosen, tags, observed_phases, missing = {}, {}, [], None\n"
+    },
+    {
+      "before": "            check_http(spec, objects[spec[\"object_id\"]], row, phase, tags)\n",
+      "after": ""
+    },
+    {
+      "before": "            need(spec[\"id\"] not in chosen, \"DUPLICATE_EXTENT\")\n",
+      "after": "            if spec[\"id\"] == \"e052\":\n                need(binding[\"collection\"] == \"model\" and index == 4 and missing is None\n                     and ident == {\"bytes\": 40425, \"sha256\": \"3669d01d4da5388c1c2bd4defbbaa6ea336a3652e8d151f60e88df9deab8b00c\",\n                         \"git_blob\": \"422616efeeeaadcdf25929e670e2baa51a190b0d\"}\n                     and status[\"raw_status_identity\"][\"git_blob\"] == \"4cc2d15961151aea4ff1517a108fbb1873466d6b\"\n                     and status[\"state\"] == \"failed\" and status[\"exit_code\"] == 2\n                     and phase[\"complete\"] is False and row[\"complete\"] is False\n                     and row[\"written_bytes\"] == 7340032 and row[\"partial_identity_verified\"] is False\n                     and all(row[k] == spec[k] for k in spec), \"ONLY_ACTUAL_FAILED_E052\")\n                missing = {\"extent_id\": \"e052\", \"original_phase_index\": 4, \"receipt_identity\": ident,\n                    \"record_identity\": record_id, \"record_path\": str(record), \"terminal\": status,\n                    \"unread_partial_path\": str(root/row[\"retained_path\"]), \"partial_bytes_not_reused\": 7340032}\n                continue\n            check_http(spec, objects[spec[\"object_id\"]], row, phase, tags)\n            need(spec[\"id\"] not in chosen, \"DUPLICATE_EXTENT\")\n"
+    },
+    {
+      "before": "    need(set(chosen) == set(expected_ids), \"ALL_REQUIRED_EXTENTS\")\n    return chosen, tags, observed_phases\n",
+      "after": "    if binding[\"collection\"] == \"model\":\n        need(missing is not None and set(chosen) == set(expected_ids)-{\"e052\"}, \"ONLY_E052_MISSING\")\n    else:\n        need(missing is None and set(chosen) == set(expected_ids), \"ALL_REQUIRED_EXTENTS\")\n    return chosen, tags, observed_phases, missing\n"
+    },
+    {
+      "before": "parts.append({\"kind\": \"completed_extent\", \"id\": key,",
+      "after": "parts.append({\"kind\": \"recovered_extent\" if found.get(\"replacement\") else \"completed_extent\", \"id\": key,"
+    },
+    {
+      "before": "\"record\": found[\"record_identity\"], \"record_path\": found[\"record_path\"], \"phase_index\": found[\"phase_index\"]})",
+      "after": "\"record\": found[\"record_identity\"], \"record_path\": found[\"record_path\"], \"phase_index\": found[\"phase_index\"],\n            \"replacement\": found.get(\"replacement\")})"
+    },
+    {
+      "before": "\"independent_input_disk_identity\": disk})",
+      "after": "\"independent_input_disk_identity\": disk, \"replacement\": part.get(\"replacement\")})"
+    },
+    {
+      "before": "TASK/\"assemble_inputs.py\"",
+      "after": "TASK/\"assemble_inputs_v2.py\""
+    },
+    {
+      "before": "remember(Path(__file__).absolute(), 32768)",
+      "after": "remember(Path(__file__).absolute(), 65536)"
+    },
+    {
+      "before": "need(set(binding) == {\"schema\", \"collection\", \"prefix_status_original\", \"phases\"}\n             and binding[\"schema\"] == \"hepta.fixed-inputs.assembly-binding.v1\"",
+      "after": "need(set(binding) == {\"schema\", \"collection\", \"prefix_status_original\", \"phases\", \"recovery\"}\n             and binding[\"schema\"] == \"hepta.fixed-inputs.assembly-binding.v2\""
+    },
+    {
+      "before": "OUT = TASK / (\"assembly_\" + binding[\"collection\"] + \"_01\")",
+      "after": "OUT = TASK / (\"assembly_\" + binding[\"collection\"] + \"_02\")"
+    },
+    {
+      "before": "        extents, tags, phases = load_phases(plan, binding, prefix_raw)\n",
+      "after": "        extents, tags, phases, missing = load_phases(plan, binding, prefix_raw)\n        if binding[\"collection\"] == \"model\":\n            replacement = load_e052_recovery(plan, binding[\"recovery\"], missing, extents, tags, phases)\n            R[\"extent_replacements\"] = [replacement]\n        else:\n            need(binding[\"recovery\"] is None, \"NO_MODEL_RECOVERY_FOR_EPIC\")\n            R[\"extent_replacements\"] = []\n        R[\"original_phase_failures_preserved\"] = True\n"
+    },
+    {
+      "before": "\"PREFIX_SUCCESS_TERMINAL\"",
+      "after": "\"REQUIRED_SUCCESS_TERMINAL\""
+    }
+  ],
+  "insert_before": "def hashers(size):\n",
+  "inserted_function": "def load_e052_recovery(plan, declared, missing, chosen, tags, phases):\n    need(type(declared) is dict and set(declared) == {\"job_id\", \"receipt\", \"terminal_status_original\"}\n         and missing is not None and \"e052\" not in chosen, \"EXPLICIT_E052_RECOVERY_BINDING\")\n    need(declared[\"job_id\"] not in {p[\"terminal\"][\"job_id\"] for p in phases}, \"NEW_RECOVERY_JOB\")\n    status = terminal(declared[\"terminal_status_original\"], declared[\"job_id\"], successful=True)\n    root = TASK/\"recovery_e052_01\"\n    raw, ident, _ = remember(root/\"receipt.json\", 262144, declared[\"receipt\"])\n    rec = json.loads(raw)\n    need(rec[\"schema\"] == \"hepta.fixed-inputs.extent-recovery.v1\" and rec[\"recovery_id\"] == \"e052_01\"\n         and rec[\"recovery_extent_id\"] == \"e052\" and rec[\"original_phase_index\"] == 4\n         and rec[\"complete\"] is True and rec[\"exit_code\"] == 0\n         and rec[\"source\"][\"git_blob\"] == \"1bf7fc3aad9ee72195bfeea95262d04b06e2fed4\"\n         and rec[\"source\"][\"sha256\"] == \"d609a9a90348012d403f1e64dc832f6085949845c7f98ccb2bb29102a4c5be70\"\n         and rec[\"producer\"][\"sha256\"] == PHASE_SHA and rec[\"producer\"][\"git_blob\"] == PHASE_GIT\n         and rec[\"helper\"][\"sha256\"] == HELPER_SHA and rec[\"plan\"][\"sha256\"] == PLAN_SHA\n         and rec[\"prefix_receipt\"][\"sha256\"] == PREFIX_SHA\n         and rec[\"original_failed_receipt\"] == missing[\"receipt_identity\"]\n         and rec[\"original_failed_record\"] == missing[\"record_identity\"]\n         and rec[\"original_failed_status\"] == missing[\"terminal\"][\"raw_status_identity\"]\n         and rec[\"original_failed_job_id\"] == missing[\"terminal\"][\"job_id\"], \"FROZEN_RECOVERY_CHAIN\")\n    need(rec[\"old_partial_read\"] is False and rec[\"old_partial_reused\"] is False\n         and rec[\"old_files_modified\"] is False and rec[\"original_failed_partial_bytes_not_reused\"] == 7340032\n         and rec[\"automatic_next_stage\"] is False and rec[\"network_retries\"] == 0\n         and rec[\"additional_planned_body_bytes\"] == rec[\"written_payload_bytes\"] == 8388608\n         and rec[\"source_and_original_metadata_unchanged\"] is True\n         and rec[\"successful_extent_ids\"] == [\"e052\"] and len(rec[\"transfers\"]) == 1,\n         \"ONE_COMPLETE_ADDITIONAL_EXTENT\")\n    evidence = {x[\"path\"]: x for x in rec[\"evidence\"]}\n    need(len(evidence) == len(rec[\"evidence\"]), \"RECOVERY_UNIQUE_EVIDENCE\")\n    originals = {\"source.original.py\": rec[\"source\"], \"producer.original.py\": rec[\"producer\"],\n        \"helper.original.py\": rec[\"helper\"], \"plan.original.json\": rec[\"plan\"],\n        \"prefix_receipt.original.json\": rec[\"prefix_receipt\"], \"binding.original.json\": rec[\"binding\"],\n        \"original_failed_receipt.json\": rec[\"original_failed_receipt\"],\n        \"original_failed_status.json\": rec[\"original_failed_status\"],\n        \"original_failed_record.json\": rec[\"original_failed_record\"]}\n    for name, pin in originals.items():\n        _, observed, _ = remember(root/name, 262144, pin)\n        need(observed[\"bytes\"] == evidence[name][\"bytes\"] and observed[\"sha256\"] == evidence[name][\"sha256\"],\n             \"RECOVERY_ORIGINAL_EVIDENCE\")\n    spec = next(e for e in plan[\"extents\"] if e[\"id\"] == \"e052\")\n    selected, selected_id, _ = remember(root/\"selected_extent.json\", 16384)\n    need(selected == encode(spec) and selected_id[\"sha256\"] == evidence[\"selected_extent.json\"][\"sha256\"],\n         \"ORIGINAL_E052_SELECTION\")\n    obj = plan[\"objects\"][spec[\"object_index\"]]\n    head_raw, head_id, _ = remember(root/\"head_07.json\", 16384)\n    need(head_id[\"sha256\"] == evidence[\"head_07.json\"][\"sha256\"]\n         and json.loads(head_raw) == rec[\"heads\"][obj[\"id\"]], \"RECOVERY_HEAD_ORIGINAL\")\n    row = rec[\"transfers\"][0]\n    check_http(spec, obj, row, rec, tags)\n    record_path = root/\"records/e052.json\"\n    record_raw, record_id, _ = remember(record_path, 16384, row[\"record_original_identity\"])\n    expected = dict(row)\n    del expected[\"record_original_identity\"]\n    need(json.loads(record_raw) == expected and record_id[\"sha256\"] == evidence[\"records/e052.json\"][\"sha256\"],\n         \"RECOVERY_EXTENT_ORIGINAL\")\n    replacement = {\"extent_id\": \"e052\", \"original_failed_source\": missing, \"recovery_receipt_identity\": ident,\n        \"recovery_status\": status, \"recovery_record_identity\": record_id,\n        \"recovery_directory\": str(root), \"additional_planned_body_bytes\": 8388608,\n        \"old_partial_bytes_not_reused\": 7340032, \"original_failed_phase_not_rewritten\": True}\n    chosen[\"e052\"] = {\"path\": root/row[\"retained_path\"], \"disk\": row[\"disk_identity\"],\n        \"receipt_identity\": ident, \"record_identity\": record_id, \"record_path\": str(record_path),\n        \"phase_index\": 4, \"producer_terminal\": status, \"replacement\": replacement}\n    need(set(chosen) == {e[\"id\"] for e in plan[\"extents\"] if e[\"collection\"] == \"model\"}, \"ALL_MODEL_EXTENTS\")\n    save(\"recovery_e052.receipt.original.json\", raw)\n    save(\"recovery_e052.status.original.json\", declared[\"terminal_status_original\"].encode())\n    return replacement\n\n",
+  "text_replay_exact": true,
+  "AST_or_candidate_execution": false
+}

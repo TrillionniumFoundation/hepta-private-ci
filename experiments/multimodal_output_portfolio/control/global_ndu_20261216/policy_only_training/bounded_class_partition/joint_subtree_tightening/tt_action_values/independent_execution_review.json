@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.teacher_tt_action_values.execution_independent_review.v1",
+  "reviewer": "repo_audit",
+  "decision": "PASS_STATIC",
+  "runner": "d52280318183a17b0837670fe45b9db8e384f5e0",
+  "stager": "46e8c1f853e4255b88f49fceb41978b6397bfd6e",
+  "protocol": "574bc3ea9331ac2e40621dafc8264a0b7c933b0d",
+  "manifest": "b68b3bc2fe763a9e14c1ec5e01a5bfaf7f9eb66c",
+  "prior_core_review": "53135f19ba158a0718d64666396e304b8b93bc84",
+  "read_scope": "Full new runner593 lines, stager167 lines, protocol55 lines, manifest, author diff and closure; independently compared old/new text and unchanged resource functions. No candidate Python AST/import/execute.",
+  "independent_byte_closure": {
+    "scope": "read-only text/JSON/base64 and identities; no candidate AST/import/functions",
+    "manifest": {
+      "bytes": 3327,
+      "sha256": "dd074629c1e481196c722cbfc2d90c79475d09f8a87c1cf603db36aa5732c684",
+      "git_blob": "b68b3bc2fe763a9e14c1ec5e01a5bfaf7f9eb66c"
+    },
+    "stager": {
+      "bytes": 7595,
+      "sha256": "36bff5d49fadbd536ac9d8f494a0f4554ac5ce306b2d48d4ea853be5092abe1a",
+      "git_blob": "46e8c1f853e4255b88f49fceb41978b6397bfd6e"
+    },
+    "runner": {
+      "bytes": 32383,
+      "sha256": "45b8c6d9d93112f901b2d339f11d9513f1676c60daf3b76c2d4914c59a389e6d",
+      "git_blob": "d52280318183a17b0837670fe45b9db8e384f5e0"
+    },
+    "bundles": {
+      "bundle_01.json": {
+        "bytes": 65083,
+        "sha256": "59d9c8436951872f40f1b7a789293dc4430e947854c645a03c637090220c1fb6",
+        "git_blob": "065a07d2a413f0647e2b9f8b1940bbdeda4d5a76"
+      },
+      "bundle_02.json": {
+        "bytes": 63182,
+        "sha256": "75cc322890500a6c7e0c275811a8c4ff38f8e6419b5cf31076f007c7e450c296",
+        "git_blob": "d020742c99fa17880b7b1c17cc50da29995d7a52"
+      },
+      "bundle_03.json": {
+        "bytes": 34645,
+        "sha256": "c1d11afac9cca55402c94dc58a10cb9cd230e8f39b8e846fd280985948cf159b",
+        "git_blob": "a80d5025fc601f820eae6b3880a1f4a42ccfdbce"
+      }
+    },
+    "source_files": 11,
+    "source_bytes": 121504,
+    "all_payload_identities_match": true,
+    "all_runner_pins_match": true,
+    "incoming_bytes": 166237,
+    "stage_receipt_conservative_bytes": 3718,
+    "stage_receipt_budget": 8192,
+    "prelaunch_upper": 425032,
+    "prelaunch_limit": 589824,
+    "margin": 164792
+  },
+  "unchanged_resource_functions": {
+    "need": true,
+    "identity": true,
+    "read": true,
+    "write": true,
+    "publish": true,
+    "source_bytes": true,
+    "input_bytes": true,
+    "outputs": true,
+    "alive": true,
+    "observe": true,
+    "limits": true
+  },
+  "actual_text_diff": {
+    "old_runner": "6bd3e693413a61957c0cc7bff54def3a88d7dfb5",
+    "old_stager": "9a7870884a593adc71aec4cb1757978137d0370e",
+    "runner_comparison": "After isolating source PINS and the fully read new validator, all remaining differences are the header, task, module order, renamed index, three guard counters/functions/checks, producer/result encoder and summary fields. The observed wait4/lifecycle/publication code is unchanged.",
+    "stager_changed_lines": [
+      {
+        "line": 1,
+        "old": "\"\"\"Create-only source staging for the immutable-original 1D tightening with completed TTT reuse.\"\"\"",
+        "new": "\"\"\"Create-only source staging for the immutable-original same-state TT action values.\"\"\""
+      },
+      {
+        "line": 14,
+        "old": "TASK = Path(\"/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-one-d-tightening-20261217-v1\")",
+        "new": "TASK = Path(\"/Users/qianqi/HeptaRuntimeTasks/ndu-teacher-tt-action-values-20261217-v1\")"
+      },
+      {
+        "line": 15,
+        "old": "NAMES = {\"strict_intervals.py\", \"partition_rows.py\", \"bounded_policy_partition_plan.py\", \"evaluate_bounded_partition.py\", \"tighten_ttt_pairs.py\", \"tighten_one_dimensional.py\", \"INPUTS_ONE_DIMENSIONAL.json\", \"PROTOCOL_ZH.md\", \"bounded_runner.py\"}",
+        "new": "NAMES = {\"strict_intervals.py\", \"partition_rows.py\", \"bounded_policy_partition_plan.py\", \"tighten_ttt_pairs.py\", \"rational_odds_oracle.py\", \"tt_value_rows.py\", \"tt_action_values.py\", \"INPUTS_TT_ACTION_VALUES.json\", \"TT_ACTION_VALUES_ZH.md\", \"SOURCE_INTERFACE_ZH.md\", \"bounded_runner.py\"}"
+      },
+      {
+        "line": 86,
+        "old": "    record = {\"schema\": \"hepta.one-dimensional-tightening.stage-receipt.v1\", \"passed\": False,",
+        "new": "    record = {\"schema\": \"hepta.tt-action-values.stage-receipt.v1\", \"passed\": False,"
+      },
+      {
+        "line": 104,
+        "old": "        need(manifest[\"schema\"] == \"hepta.one-dimensional-tightening.stage-manifest.v1\"",
+        "new": "        need(manifest[\"schema\"] == \"hepta.tt-action-values.stage-manifest.v1\""
+      },
+      {
+        "line": 128,
+        "old": "        need(set(payload) == NAMES, \"all nine sources required\")",
+        "new": "        need(set(payload) == NAMES, \"all eleven sources required\")"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "topic": "Authenticated source/input closure",
+      "finding": "The same raw bytes admitted by bytes/SHA256/Git are compiled into fresh modules in the declared order. Parent and child bind their runner and external manifest, the staged source and snapshot, and all17 original input identities before/after. The 5.2MiB immutable input snapshot is separately retained, not silently counted as part of the2MiB new-output cap."
+    },
+    {
+      "topic": "Forbidden work guards",
+      "finding": "normal_cdf_details and normal_cdf are replaced immediately after strict_intervals and before partition_rows. KernelRow is replaced after partition_rows; oracle.frozen_cases is replaced after oracle load. Both receipts require all three attempted-call counters0. Only one produce call is made; no old synthetic native cohort, actor or RNG is invoked."
+    },
+    {
+      "topic": "Independent integer validation",
+      "finding": "The core uses all16 corners; the validator independently sorts the four legal q words and evaluates k0..4 scaled prefixes with Fraction. It verifies all1152 state tuples and both variants, exact N/D/highmask/packed22-17-5, canonical decimal u64 strings, catalog outward words after exact [1/3,1] intersection and TEXT-overwrite/other-role reuse. Child and parent each perform2304 prefix checks; these4608 checks are disclosed and are not native calls."
+    },
+    {
+      "topic": "Mathematical validation limits",
+      "finding": "The validator checks identity/order, probability-box shape and mass feasibility, full-M interval intersections, q-word and selector consistency, plus report ranges. It explicitly does not resolve the168 q LPs or recompute1152 logarithms; their correctness rests on the frozen independently reviewed core. A successful host gate is not a certificate of F64 law error, shared85 realizability or all-state critic coverage."
+    },
+    {
+      "topic": "Resource lifecycle",
+      "finding": "Mac3.9.6 -I optimize0, child-B, CPU30/31,CORE0,nice15,serial stdlib; parent whole60s includes source/input reads, snapshots, calculation, validation and final publication. Remaining duration is rebased on the child local clock. The parent remains the whole-phase authority. RSS is the observed sum of parent/child peaks<=256MiB, with no AS/cgroup/affinity claim."
+    },
+    {
+      "topic": "Reaping and final failure state",
+      "finding": "wait4 reaps the owned leader; group existence is checked after leader exit. Any residual group fails and is SIGKILLed within one shared2s cleanup check. Sources, inputs, final logs and publication are rechecked. Observed late/RSS/storage failures rewrite only a failure receipt and result in nonzero exit; no retry is introduced."
+    },
+    {
+      "topic": "Complete bounded output",
+      "finding": "Prompt/result/log files remain64KiB each; complete prompt emission is create-only and ordered. Child output reserves final metadata within its original1MiB contract; all new TASK files, staging, source snapshots, logs and receipts are subject to2MiB and final inventory. Actual new calculation output fit is still unobserved."
+    },
+    {
+      "topic": "Strict staging",
+      "finding": "Three immutable bundles plus manifest form the exact incoming namespace. The stager keeps create-only ownership, per-file identities, external own/manifest hashes and final readback. It does not delete infrastructure lock files, ignore sidecars or reuse a previously owned task. Five normal text transfers are a deployment plan, not a claim that transport cannot produce sidecars."
+    }
+  ],
+  "execution": {
+    "candidate_AST": false,
+    "candidate_import": false,
+    "LP": false,
+    "CDF": false,
+    "exp_ln": false,
+    "corner_or_prefix_numerical_checks": false,
+    "native": false,
+    "actor_RNG": false,
+    "H": false,
+    "refs": false,
+    "readonly_JS_text_diff": true,
+    "readonly_Node_base64_and_hash_processing": true
+  },
+  "blockers": [],
+  "remaining_actual_evidence": [
+    "Root admission and one actual host run with complete retained originals.",
+    "Actual native full-word execution on these2304 new q requests is a separate subsequent data hookup; old830 successes do not count."
+  ]
+}

@@ -27,8 +27,10 @@ use crate::AxisValue;
 use crate::ContributionSet;
 use crate::EvaluationPolicyV1;
 use crate::FeasibilityPosture;
+use crate::NduError;
 use crate::NduProjectionKindV1;
 use crate::RequiredOrganSet;
+use crate::ScalarizationProfile;
 use crate::UtilityContribution;
 use crate::UtilityProfile;
 
@@ -295,4 +297,26 @@ fn live_revocation_frontier_blocks_previously_signed_write() {
             codex_hepta_contracts::FinalUseError::Revoked
         ))
     ));
+}
+
+#[test]
+fn owner_rejects_invalid_scalarization_before_opening_projection_store() {
+    let fixture = fixture();
+    let store_dir = must(tempfile::tempdir());
+    let mut invalid = policy();
+    invalid.scalarization = Some(ScalarizationProfile {
+        profile_id: id("empty-weights"),
+        weights: vec![],
+    });
+    let result = NduAuthenticatedOwnerV1::open(
+        store_dir.path(),
+        fixture.authority.clone(),
+        fixture.owner.context().clone(),
+        invalid,
+    );
+    assert!(matches!(
+        result,
+        Err(NduOwnerError::Ndu(NduError::IncompleteScalarization))
+    ));
+    assert!(must(store_dir.path().read_dir()).next().is_none());
 }

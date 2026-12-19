@@ -1,0 +1,22 @@
+--- original_launcher
++++ independent_v2_launcher
+@@ -12,7 +12,7 @@
+ sys.dont_write_bytecode = True
+ ASSET = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1')
+ ARCHIVE = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-source-764dce2d-81f0.tar.gz')
+-DESTINATION = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-81f0-v1')
++DESTINATION = Path('/home/qian-qi/HeptaRuntimeTasks/ndu-shared-prefix-science-764dce2d-root-20261218-v2')
+ ARCHIVE_SHA = 'aadb2766d16bfd1ce854f1c4a1670b02a8483b56e9b46c593f75bc29c506b5f6'
+ PROTOCOL_SHA = 'c62ac9f4e46eb42f0e1392e3444fcaecb894e21341c26f2e0451b89d24f07b8f'
+ 
+@@ -61,6 +61,10 @@
+            'publication_commit': '764dce2d039e41249d0b403cb08f64d840a6a2de',
+            'publication_tree': '634affd67ca09845cc0a7c068f77942e1c597d00',
+            'archive_sha256': ARCHIVE_SHA, 'protocol_sha256': PROTOCOL_SHA,
++           'independent_attempt': 'root-v2-after-original-future-launch-fence',
++           'original_science_job': '1a2881ad637-774e-49db',
++           'original_science_historical_outcome': 'unknown',
++           'original_future_launch_fence_sha256': '67a4e00e2a3d46c3744b629a20987e7efedafa5e3f0cebc4ead2c1214cbf6c3e',
+            'launcher_sha256': sys.argv[1], 'new_sources': protocol['new_sources'],
+            'cached_sources_verified': len(protocol['cached_sources']),
+            'original_files_verified': len(protocol['original_files']), 'package_versions': versions,

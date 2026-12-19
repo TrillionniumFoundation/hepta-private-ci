@@ -1,0 +1,39 @@
+{
+  "schema": "hepta.independent_static_review.v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "subject": "Predeclared deterministic-static-baseline auxiliary scalar bound",
+  "sources": {
+    "wrapper": "d48744c03790f44fc60de40bf40ae367abf7b8a9",
+    "proof": "c2b79935dafff4d4651ad912f0425dada1b56973",
+    "unchanged_base": "d797abc1679362e844f1251bda79dde2a30891e3",
+    "base_review": "4c34ba2f0e654e84f6d82f7e79fe11f6debcb2e4"
+  },
+  "scope": {
+    "wrapper_fully_read": true,
+    "proof_new_section_fully_read": true,
+    "exact_append_to_de12_verified_in_javascript": true
+  },
+  "findings": [
+    "For a deterministic static return conditional on each fixed prompt, the paired variable has width V, even though different prompts shift its interval. Independent nonidentical Hoeffding therefore permits exactly half the original 2V radius.",
+    "The stochastic incumbent comparison retains the original radius. Each comparison consumes delta=1/40; old static positivity is nested inside new static positivity, so retaining the older weaker report does not add a distinct rejection event.",
+    "The original empirical-mean lower endpoint already includes both scalar exponential enclosures; halving the outward radius requires no second subtraction of those errors.",
+    "The exact eta-word transfer subtracts the same beta=1/(10*2**52) from each gain lower bound and does not consume a new probability event.",
+    "Canonical reduced rational parsing, fixed design and bound words, positive ordered radius, and exact base lower=mean_lower-radius_upper are checked. These schema and consistency checks do not authenticate execution of the base module.",
+    "All accepted fields remain false and input report values are not modified. A random natural baseline conditional on prompt cannot use this radius reduction solely because it is deterministic given a fully sampled world."
+  ],
+  "blocking_static_findings": [],
+  "activity": {
+    "python_ast": false,
+    "import": false,
+    "execution": false,
+    "rng": false,
+    "actor_replay": false,
+    "actual_teacher_data_read": false,
+    "h_or_ssh": false
+  },
+  "limitations": [
+    "The caller must independently bind genuine base output and the static-per-prompt determinism, independent-world, predeclared total payoff and candidate-freezing contracts.",
+    "No actual empirical gain, confidence claim for fixed seeds, ideal-law transfer, or trial acceptance is asserted."
+  ]
+}

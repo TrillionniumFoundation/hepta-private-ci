@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.one_hit_clock.bounded_engineering.v1",
+  "status": "running",
+  "started_utc": "2026-12-17T17:46:23.527345+00:00",
+  "launcher_python": "3.12.16",
+  "launcher_optimization": 0,
+  "scientific_trials": 0,
+  "limits": {
+    "cpu_count": 1,
+    "nice": 15,
+    "address_space_bytes": 268435456,
+    "cpu_soft_seconds": 8,
+    "cpu_hard_seconds": 9,
+    "wall_seconds": 10,
+    "numeric_threads": 1,
+    "core_bytes": 0,
+    "cleanup_seconds": 2
+  },
+  "timed_out": false,
+  "exit_code": null,
+  "source_before": {
+    "one_hit_clock.py": {
+      "bytes": 10273,
+      "sha256": "f764fb3b16bd764ae000ec2990a3613aeaab03932d2a578c5d138c9a8a8b908e",
+      "git_blob": "954557c8b6a0fa3f946d887f8a89c605543f194f"
+    },
+    "initial_gap_kernel.py": {
+      "bytes": 7663,
+      "sha256": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac",
+      "git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996"
+    },
+    "verify_one_hit_clock.py": {
+      "bytes": 16302,
+      "sha256": "e19f4ecb741b30477acc44c74e219734a6e3a9eeae27f27e4bc38c0355e340e4",
+      "git_blob": "25c6939ba32df7146e13e116b0b616df56279b0f"
+    },
+    "README.md": {
+      "bytes": 9521,
+      "sha256": "74a6a4a104cd407235d97f8f46a3f9e97f134ad4120f24d6781c76fe72dcad9b",
+      "git_blob": "26760c9f19b64635d18b77f912541d25bd74b579"
+    },
+    "GATE_PROTOCOL_ZH.md": {
+      "bytes": 5161,
+      "sha256": "63a41c1e496475300cf847e5caba2e8454eb283e085d5837f8c53ff0a021b0e8",
+      "git_blob": "a6d1a36c3dbbfb23243123ff764849dd83fd0712"
+    },
+    "run_bounded_gate.py": {
+      "bytes": 12227,
+      "sha256": "e18b8e5708a5d87ec11e5a99330b50fe8f0c0ca2225614c9259f5e695f11ca26",
+      "git_blob": "172d01dfcb6529b7b5327aafa1b9836dcb0c0ccc"
+    }
+  },
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/tmp/hepta-one-hit-clock-20261217-v1/run_01/source_snapshot/run_bounded_gate.py",
+    "--child",
+    "/tmp/hepta-one-hit-clock-20261217-v1/run_01",
+    "0"
+  ],
+  "chosen_cpu": 0
+}

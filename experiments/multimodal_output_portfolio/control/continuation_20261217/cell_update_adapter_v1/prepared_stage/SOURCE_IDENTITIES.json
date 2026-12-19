@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.controlled-owner-fit-source.v1",
+  "status": "SOURCE_DRAFT_NOT_EXECUTED",
+  "research_base": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+  "parent_rechecked_at": "890ffefae6da43444034ec6343c2900d4f4b3c74",
+  "old_parent": {
+    "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+    "git_blob": "ba9f09c6c5a6b16a460dd8121b98676b81263343",
+    "bytes": 8815,
+    "sha256": "b3a1995de73005b2cf663b67caf7b05f3bb1c0f03e9003bded69aa791facc2f4"
+  },
+  "new_paths_observed_absent_at_parent_recheck": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "git_blob": "c094b64113e213e43a0281c718a1bace229b6d36",
+      "sha256": "9b01e6a3b40366c10cb6295e24c4fb2c6da447df82b9ce0b9c65739782c74c61",
+      "lines": 234,
+      "bytes": 8873
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "git_blob": "7a89b0179653d05e581f4193f9e8e6635e10bc30",
+      "sha256": "126fe97d11f79f10f9b61df3ab386b6d615855d0c46944e144ab5ed3b59cc05e",
+      "lines": 61,
+      "bytes": 2738
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/terminal_cell_controlled_fit.rs",
+      "git_blob": "fdcb973bd241531781930b8047509b380e9407c7",
+      "sha256": "6dab454b658a957991fe3268ea7fb0fe45187ac0cff6fe3557b9e5283e0cf369",
+      "lines": 166,
+      "bytes": 6440
+    }
+  ],
+  "dependency_note": "Review pins only, not a full Cargo compile closure. Keep existing full workspace/.cargo/scripts/Cargo.lock.",
+  "new_non_test_lines": 64,
+  "new_integration_lines": 166,
+  "changed_rust_lines": 230,
+  "required_integration_tests": [
+    "controlled_owner_fit_preserves_actual_artifact_and_ledger",
+    "controlled_owner_fit_rejects_short_budget_and_cancelled_control",
+    "controlled_owner_fit_rejects_changed_owner_evidence_and_old_time"
+  ],
+  "scope": {
+    "old_entry_unchanged": true,
+    "private_plan_not_exposed": true,
+    "new_grants": false,
+    "cell_update_port_connected": false,
+    "working_memory_measured": false,
+    "elapsed_cost_receipt_produced": false,
+    "cooperative_work_control": true,
+    "multi_call_operation_debit": false,
+    "source_compiled": false,
+    "tests_executed": false,
+    "fmt_executed": false
+  },
+  "reviewed_dependencies": [
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "bytes": 4856,
+      "sha256": "35ac40d3a3a82f3c5cc7ed104caf6ecdd2325b02862b867f74ea6f039bc5ec16",
+      "lines": 126,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/work_control.rs",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "e5d070ea8162e98353961aa133636c5d965bbfdc",
+      "bytes": 3472,
+      "sha256": "d938c2796e21ec0e08718fdac97189cd2b97db255ab345b0689bf5748317288d",
+      "lines": 122,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22",
+      "bytes": 19055,
+      "sha256": "096e386bfb85559d91886a1bf7c3ca85166d7d4100661238680cb3077fbfd41c",
+      "lines": 547,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "9b14f10b9296a14e5a9fb8bde2e5ac69805f3abf",
+      "bytes": 6609,
+      "sha256": "ba817b71e97b1bebe98908031c90107c0e12c0cbafc666eb183a929f70e931c6",
+      "lines": 195,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "5231fed894f15b6e5ba6255523709067ea656e3d",
+      "bytes": 435,
+      "sha256": "db68575b26afdda63239bde887d56830f2b46d74c93d4b7bdb567fe51efab352",
+      "lines": 21,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/dataset_receipt_v3.rs",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "342c645e29b6b525df447c8971a24f4fcd69e5c2",
+      "bytes": 12303,
+      "sha256": "534799c43eb6cab7ede909139338efdd38fc024611284160b2959f9342980c78",
+      "lines": 345,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/support/terminal_cell_owner.rs",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "ca00208afec224039dc1d0c7ce18024ca63c2db7",
+      "bytes": 9684,
+      "sha256": "4adabb951f845efa02f92717d91ce4c6b4a27ac5999437a8f40d7b33e6e9a78f",
+      "lines": 320,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "AGENTS.md",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "lines": 322,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/production.rs",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "9b45e099134fb06df367fd13eac87f06f26f4980",
+      "bytes": 48424,
+      "sha256": "dbeed43a3393711f4ffe757e5127f9937be6820153fbd8008f95a0ee08f46db6",
+      "lines": 1251,
+      "read_scope": "lines 130–222, 248–337, 586–725 (overlapping reads merged)"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "ref": "890ffefae6da43444034ec6343c2900d4f4b3c74",
+      "git_blob": "214cf7e4816da92da7bf18a8a49f78a056791fdd",
+      "bytes": 5902,
+      "sha256": "997cc497f51b4ee9646f78a56e94c52475ecef667c73eb2506d355340622fadb",
+      "lines": 151,
+      "read_scope": "full_text"
+    },
+    {
+      "path": "defs.bzl",
+      "ref": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+      "git_blob": "2192bc6d945bf42bf02393d4d196ab0817760226",
+      "bytes": 35262,
+      "sha256": "e50295ae5155e5ec28ae102edb7aa3b054dde494e6332e7a2e551862de1cf813",
+      "lines": 762,
+      "read_scope": "selected integration API docs/context plus lines 549–660 and 699–741; not full"
+    }
+  ]
+}

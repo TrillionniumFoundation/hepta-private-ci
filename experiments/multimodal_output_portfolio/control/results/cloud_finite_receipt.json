@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.output-control.cloud-observation.v1",
+  "kind": "normalized observed provider receipt; operational account identifiers omitted",
+  "source_bundle_sha256": "70e2dc26e180e4b43ee8f51f25df06d2dd426ee23449927401c571e765e3e63a",
+  "bundle_reproduction": "python make_cloud_bundle.py --output finite_cloud_bundle.py",
+  "provider": "colab",
+  "requested_accelerator": "cpu",
+  "actual_allocation_spec": {
+    "accelerator": "NONE",
+    "shape": "STANDARD",
+    "variant": "DEFAULT"
+  },
+  "request_id": "ndu-output-control-finite-20261213-v2",
+  "provider_job_id": "2fc0cefc-1db2-4c28-8db2-2d3af0b03b63",
+  "created_at_utc": "2026-12-14T04:41:50.885609+00:00",
+  "router_state": "COLLECTED",
+  "outcome": {
+    "accelerator_execution_verification": "requires_task_specific_artifact",
+    "accelerator_requested": "cpu",
+    "compute_succeeded": true,
+    "provider_terminal_state": "succeeded"
+  },
+  "resource_release": {
+    "at": "2026-12-14T04:44:05.528937+00:00",
+    "status": "confirmed"
+  },
+  "artifact_manifest": {
+    "finite_results.json": {
+      "sha256": "d56f0e1fedccdefd7b377557f8ee59c0b23bc9e2e0301334bb943463b47a2e5c",
+      "size": 11252
+    },
+    "stderr": {
+      "sha256": "df5cb93df86d891897b59e89e88379406e80b529c6be75d7dff7f99ab3c3ab48",
+      "size": 2049
+    },
+    "stdout": {
+      "sha256": "d56f0e1fedccdefd7b377557f8ee59c0b23bc9e2e0301334bb943463b47a2e5c",
+      "size": 11252
+    }
+  },
+  "raw_collected_receipt_sha256": "a075c3653495e91d0f6304ebee15c56e71060990104740768123e27124de3a7e",
+  "tests": {
+    "executed": 15,
+    "passed": 15,
+    "evidence_file": "finite_tests.log"
+  },
+  "interpretation": "Actual Colab CPU run, known finite model only; not neural training or GPU execution."
+}

@@ -85,17 +85,17 @@ fn axis_value(values: &[AxisValue], axis: &StableId) -> Option<FixedQ32> {
         .map(|index| values[index].value)
 }
 
-pub(crate) fn score_frontier(
-    frontier: &mut [CandidateUtility],
+/// Validate the supplied profile even when no scalarized comparison is needed.
+pub(crate) fn validated_scalarization_weights(
     profile: &UtilityProfile,
-    mut scalarization: ScalarizationProfile,
-) -> Result<(EvaluationDisposition, Option<StableId>), NduError> {
-    normalize_axis_values(&mut scalarization.weights)?;
-    if scalarization.weights.len() != profile.dimensions.len() {
+    scalarization: &ScalarizationProfile,
+) -> Result<BTreeMap<StableId, FixedQ32>, NduError> {
+    let mut values = scalarization.weights.clone();
+    normalize_axis_values(&mut values)?;
+    if values.len() != profile.dimensions.len() {
         return Err(NduError::IncompleteScalarization);
     }
-    let weights: BTreeMap<_, _> = scalarization
-        .weights
+    let weights: BTreeMap<_, _> = values
         .into_iter()
         .map(|value| (value.axis, value.value))
         .collect();
@@ -114,6 +114,16 @@ pub(crate) fn score_frontier(
     if weight_sum != FixedQ32::ONE {
         return Err(NduError::IncompleteScalarization);
     }
+
+    Ok(weights)
+}
+
+pub(crate) fn score_frontier(
+    frontier: &mut [CandidateUtility],
+    profile: &UtilityProfile,
+    scalarization: ScalarizationProfile,
+) -> Result<(EvaluationDisposition, Option<StableId>), NduError> {
+    let weights = validated_scalarization_weights(profile, &scalarization)?;
 
     for candidate in frontier.iter_mut() {
         let mut score = FixedQ32::ZERO;

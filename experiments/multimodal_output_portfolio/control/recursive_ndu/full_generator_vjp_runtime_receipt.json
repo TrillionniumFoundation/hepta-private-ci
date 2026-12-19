@@ -1,0 +1,851 @@
+{
+  "schema": "full-generator-vjp-runtime-receipt-v1",
+  "scope": "Fixed saved history policies; all 16792 registered generator+residual parameters; no optimizer or policy updates.",
+  "source_bindings": [
+    {
+      "name": "frozen_numpy_forward.py",
+      "bytes": 5776,
+      "sha256": "8cb91c2bd48b2b90cc5300ec39127af4da1f9f752105da54fe205fa178009e83",
+      "blobsha": "5b0a04952e15e7ed5ed733f4e3c27f8723b80b97"
+    },
+    {
+      "name": "audit_h2_head_vjp.py",
+      "bytes": 25100,
+      "sha256": "012bc9ddb03383ccd47d84f3e519691d1c6841cf11601d7e831544265fb68020",
+      "blobsha": "b1847d95749aa0c5222a053a161f0577bedf64d0"
+    },
+    {
+      "name": "recursive_adjoint.py",
+      "bytes": 5541,
+      "sha256": "ae228ee9057389905bfe0ea8ef293161b439e54c21abf5d22f50de3ddf600c87",
+      "blobsha": "e809677b4add7b833aab2df085e93be4529eacaf"
+    },
+    {
+      "name": "risk_reference.py",
+      "bytes": 8249,
+      "sha256": "dfcc5a541a51e7507f897a31c5ebaa95c8929b7c761f45ba748161ac77261825",
+      "blobsha": "d55296b00bb92d023a0d9767c79f272c4156a7c0"
+    },
+    {
+      "name": "audit_stop_head_vjp.py",
+      "bytes": 17595,
+      "sha256": "732933c6b8bfacf027b5dd464da6b15115415d1558fe5d491abaa523fc025639",
+      "blobsha": "9ad52686c7e473e050b8e01ebed3bbd183e8c227"
+    },
+    {
+      "name": "frozen_recursive_runner.py",
+      "bytes": 15824,
+      "sha256": "047a55c954ef0aee7e0748e07202e4f2026cb68cb5f13fed21961f4c8efb13f6",
+      "blobsha": "2675f91d7e9cf509da3decd331459923f1e56a45"
+    },
+    {
+      "name": "full_generator_vjp.py",
+      "bytes": 10906,
+      "sha256": "91e3bf6cb0e0ecdd5d8782018346eccc166335cad4dcc8bc0e0b7a0e92e31ae5",
+      "blobsha": "fb349269d1f02d7c7724249a624eaeb4c208dfc9"
+    },
+    {
+      "name": "audit_full_generator_vjp.py",
+      "bytes": 21605,
+      "sha256": "daee72fda48f4c71edd97bfaf691a08de598619a33a2ee4fd03e7986b7615da0",
+      "blobsha": "2c0efc25aeaf9cab24ce60d174cea5b9a3a3cdef"
+    },
+    {
+      "name": "verify_full_generator_vjp.py",
+      "bytes": 5845,
+      "sha256": "7b4da802141ea5279ff293b5c83b8cf2156e0283c6a8d396918059976658e5a4",
+      "blobsha": "7a753377df337bd865d677179772db14bd6d8a28"
+    },
+    {
+      "name": "FULL_GENERATOR_VJP_PROTOCOL.md",
+      "bytes": 10452,
+      "sha256": "b2e3a967b91d93e30dbaa49d939581dcb6cc982e807453e2326294c91c84772b",
+      "blobsha": "00a5d85746b68f6296a9291dd346a3812fe79302"
+    }
+  ],
+  "preflight": {
+    "job_id": "1a275a6918d-10ced-1a6cd",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "artifact": {
+      "path": "operator-task-workspace/full-generator-vjp-theory-20261214-v1/full_generator_vjp_preflight.json",
+      "bytes": 23682,
+      "sha256": "1c8b4fcaa9cce406e2fcf19fb5c2a79a47772587ccfb783af6a32a1bf15d0ead"
+    },
+    "complete": true,
+    "directional_checks": 104,
+    "max_fd_error": 4.736416367077077e-11,
+    "elapsed_seconds": 0.6135768039384857
+  },
+  "actual": {
+    "job_id": "1a275a788ee-10ced-1a6de",
+    "state": "succeeded",
+    "exit_code": 0,
+    "output_complete": true,
+    "output_durable": true,
+    "complete": true,
+    "elapsed_seconds": 14.228413940989412,
+    "cells": 12,
+    "request_direction_checks": 52992,
+    "mean_direction_checks": 1656,
+    "full_mean_parameter_partials": 201504,
+    "artifacts": [
+      {
+        "path": "operator-task-workspace/full-generator-vjp-theory-20261214-v1/actual_v1/summary.json",
+        "bytes": 30937,
+        "sha256": "c7ceec559b19b64bb87aaa3bd1162857d9a18d88d4c666340566e82c85a50058"
+      },
+      {
+        "path": "operator-task-workspace/full-generator-vjp-theory-20261214-v1/actual_v1/artifact-manifest.json",
+        "bytes": 1240,
+        "sha256": "cf0ff9ef504df587b347028410a1a71421251cb5f287798f82bd073a5ac55739"
+      }
+    ],
+    "manifest": {
+      "schema": "hepta-artifact-manifest-v1",
+      "files": [
+        {
+          "path": "analysis.json",
+          "bytes": 797218,
+          "sha256": "949b0c9e8be9ffe7433d6666253774b5c661f6287be6b1e07d406e97ecf49e6e"
+        },
+        {
+          "path": "analysis.partial.json",
+          "bytes": 796961,
+          "sha256": "a5a660351391e985f2a6ca045bfde0439492b053efe710c73786ee6ff901fb9f"
+        },
+        {
+          "path": "full_generator_vjp_11_hepta_initial_only.npz",
+          "bytes": 4450009,
+          "sha256": "da8ca3935843498aa2b259320aafeb1b2fe38abb905d96fe10104b5845cbbb88"
+        },
+        {
+          "path": "full_generator_vjp_11_hepta_latest.npz",
+          "bytes": 4455680,
+          "sha256": "1b1286650717753753b527d988a420d35f2c80c553742a929bb55300195ee516"
+        },
+        {
+          "path": "full_generator_vjp_11_ordinary_initial_only.npz",
+          "bytes": 4471315,
+          "sha256": "90e229d017c8a3bb3daf335a3446a280e3c47d5cf402f6076c421f486465a2b7"
+        },
+        {
+          "path": "full_generator_vjp_11_ordinary_latest.npz",
+          "bytes": 4477111,
+          "sha256": "d2e140e93f26908bb758d6de47926e136846acad0f4c947f8c66fad301164b95"
+        },
+        {
+          "path": "summary.json",
+          "bytes": 30937,
+          "sha256": "c7ceec559b19b64bb87aaa3bd1162857d9a18d88d4c666340566e82c85a50058"
+        }
+      ]
+    },
+    "maximum_errors": {
+      "request_fd_max": 1.8588101977773386e-10,
+      "mean_fd_max": 1.1558762562542679e-10,
+      "adjoint_max": 3.469446951953614e-18,
+      "head_max": 5.204170427930421e-18,
+      "torch_forward": 42898368,
+      "torch_backward": 446259264,
+      "numpy_fd": 856536192,
+      "numpy_fd_diag": 43718400,
+      "numpy_baseline": 3261792,
+      "total_known": 1392674016
+    },
+    "models": [
+      {
+        "mode": "hepta",
+        "arm": "latest",
+        "parameter_groups": {
+          "encoder": 2544,
+          "fusion": 588,
+          "core": 1308,
+          "base_refine_unused": 624,
+          "first_heads": 1248,
+          "last_heads": 5200,
+          "residual_drive": 4656,
+          "residual_delta": 624
+        },
+        "sparse_active_pairs": 110,
+        "sparse_terminal_pairs": 73,
+        "checks": {
+          "original_f64_vs_prior_numpy_z": 1.1102230246251565e-15,
+          "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+          "wrapper_original_sparse_z_error": 0,
+          "wrapper_original_sparse_core_error": 0,
+          "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+          "neutral_independent_value": 2.220446049250313e-16,
+          "constant_independent_value": 2.220446049250313e-16,
+          "increasing_independent_value": 2.220446049250313e-16
+        },
+        "boundary_summary": {
+          "calls": 7,
+          "entries": 1320,
+          "minimum_abs_d": 0.7442811533203664,
+          "minimum_abs_logcdf_before_clamp": 0.5428217987739885,
+          "minimum_abs_rz": 1.0076230965190816,
+          "nonpositive_d": 0,
+          "logcdf_clamped": 0,
+          "rz_positive": 0,
+          "genuine_boundary_entries": 0
+        },
+        "fd_boundary_summary": {
+          "genuine_branch_crossings": 0,
+          "equivalent_rz_switch_crossings": 0,
+          "minimum_abs_d": 0.7442801443932228,
+          "minimum_abs_logcdf_before_clamp": 0.5428199148789479
+        },
+        "softplus": {
+          "minimum_threshold_distance": 19.328263640403748,
+          "threshold_or_above": 0
+        },
+        "ledger": {
+          "forward_linear_macs": 10721088,
+          "backward_linear_macs": 110953920,
+          "forward_calls": 810,
+          "backward_calls": 7064
+        },
+        "numpy_fd_ledger": {
+          "latent_linear_macs": 90006912,
+          "terminal_head_linear_macs": 123789312,
+          "diagnostic_linear_macs": 21859200
+        },
+        "profiles": [
+          {
+            "profile": "neutral",
+            "etas": [
+              0,
+              0,
+              0
+            ],
+            "mean_value": 0.5970049981074803,
+            "mean_gradient_norm": 0.06482396553484918,
+            "request_gradient_norm_min": 0.09540791975437604,
+            "request_gradient_norm_max": 0.4114263489306277,
+            "adjoint_chain_error": 2.6020852139652106e-18,
+            "prior_head_gradient_error": 2.6020852139652106e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.785893286553042e-10,
+            "max_mean_fd_error": 7.530641648462177e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.1.weight",
+              "drive.1.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.1.weight",
+              "delta.1.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "constant",
+            "etas": [
+              4,
+              4,
+              4
+            ],
+            "mean_value": 0.595598793622701,
+            "mean_gradient_norm": 0.06439585370144144,
+            "request_gradient_norm_min": 0.09310156541025985,
+            "request_gradient_norm_max": 0.41385372603484305,
+            "adjoint_chain_error": 3.0357660829594124e-18,
+            "prior_head_gradient_error": 4.336808689942018e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.5708633374113268e-10,
+            "max_mean_fd_error": 8.375159100309018e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.1.weight",
+              "drive.1.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.1.weight",
+              "delta.1.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "increasing",
+            "etas": [
+              2,
+              4,
+              8
+            ],
+            "mean_value": 0.5941996563805817,
+            "mean_gradient_norm": 0.06391350524154348,
+            "request_gradient_norm_min": 0.09402607349039255,
+            "request_gradient_norm_max": 0.41706699320962387,
+            "adjoint_chain_error": 3.0357660829594124e-18,
+            "prior_head_gradient_error": 3.469446951953614e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.3438533966181332e-10,
+            "max_mean_fd_error": 8.724334882997953e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.1.weight",
+              "drive.1.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.1.weight",
+              "delta.1.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "hepta",
+        "arm": "initial_only",
+        "parameter_groups": {
+          "encoder": 2544,
+          "fusion": 588,
+          "core": 1308,
+          "base_refine_unused": 624,
+          "first_heads": 1248,
+          "last_heads": 5200,
+          "residual_drive": 4656,
+          "residual_delta": 624
+        },
+        "sparse_active_pairs": 110,
+        "sparse_terminal_pairs": 73,
+        "checks": {
+          "original_f64_vs_prior_numpy_z": 1.1102230246251565e-15,
+          "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+          "wrapper_original_sparse_z_error": 0,
+          "wrapper_original_sparse_core_error": 0,
+          "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+          "neutral_independent_value": 2.220446049250313e-16,
+          "constant_independent_value": 2.220446049250313e-16,
+          "increasing_independent_value": 2.220446049250313e-16
+        },
+        "boundary_summary": {
+          "calls": 7,
+          "entries": 1320,
+          "minimum_abs_d": 0.7442811533203664,
+          "minimum_abs_logcdf_before_clamp": 0.5390505878682125,
+          "minimum_abs_rz": 1.0056598256066025,
+          "nonpositive_d": 0,
+          "logcdf_clamped": 0,
+          "rz_positive": 0,
+          "genuine_boundary_entries": 0
+        },
+        "fd_boundary_summary": {
+          "genuine_branch_crossings": 0,
+          "equivalent_rz_switch_crossings": 0,
+          "minimum_abs_d": 0.7442801443932228,
+          "minimum_abs_logcdf_before_clamp": 0.5390487076458105
+        },
+        "softplus": {
+          "minimum_threshold_distance": 19.328263640403748,
+          "threshold_or_above": 0
+        },
+        "ledger": {
+          "forward_linear_macs": 10721088,
+          "backward_linear_macs": 110953920,
+          "forward_calls": 810,
+          "backward_calls": 7064
+        },
+        "numpy_fd_ledger": {
+          "latent_linear_macs": 90006912,
+          "terminal_head_linear_macs": 123789312,
+          "diagnostic_linear_macs": 21859200
+        },
+        "profiles": [
+          {
+            "profile": "neutral",
+            "etas": [
+              0,
+              0,
+              0
+            ],
+            "mean_value": 0.5969947364816884,
+            "mean_gradient_norm": 0.0650545650908299,
+            "request_gradient_norm_min": 0.09529008591884698,
+            "request_gradient_norm_max": 0.411338144406591,
+            "adjoint_chain_error": 2.6020852139652106e-18,
+            "prior_head_gradient_error": 3.0357660829594124e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.785893286553042e-10,
+            "max_mean_fd_error": 9.782558199914956e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.1.weight",
+              "drive.1.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.1.weight",
+              "delta.1.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "constant",
+            "etas": [
+              4,
+              4,
+              4
+            ],
+            "mean_value": 0.5955880611918887,
+            "mean_gradient_norm": 0.06463492648110829,
+            "request_gradient_norm_min": 0.09304469408234943,
+            "request_gradient_norm_max": 0.4137673277065392,
+            "adjoint_chain_error": 3.0357660829594124e-18,
+            "prior_head_gradient_error": 4.7704895589362195e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.5708633374113268e-10,
+            "max_mean_fd_error": 9.729415892194802e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.1.weight",
+              "drive.1.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.1.weight",
+              "delta.1.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "increasing",
+            "etas": [
+              2,
+              4,
+              8
+            ],
+            "mean_value": 0.5941881366470685,
+            "mean_gradient_norm": 0.06414903901700302,
+            "request_gradient_norm_min": 0.09402607349039255,
+            "request_gradient_norm_max": 0.4169850233379276,
+            "adjoint_chain_error": 3.469446951953614e-18,
+            "prior_head_gradient_error": 3.0357660829594124e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.3438533966181332e-10,
+            "max_mean_fd_error": 8.076311847958029e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.1.weight",
+              "drive.1.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.1.weight",
+              "delta.1.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "ordinary",
+        "arm": "latest",
+        "parameter_groups": {
+          "encoder": 2544,
+          "fusion": 588,
+          "core": 1308,
+          "base_refine_unused": 624,
+          "first_heads": 1248,
+          "last_heads": 5200,
+          "residual_drive": 4656,
+          "residual_delta": 624
+        },
+        "sparse_active_pairs": 110,
+        "sparse_terminal_pairs": 72,
+        "checks": {
+          "original_f64_vs_prior_numpy_z": 8.881784197001252e-16,
+          "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+          "wrapper_original_sparse_z_error": 0,
+          "wrapper_original_sparse_core_error": 0,
+          "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+          "neutral_independent_value": 2.220446049250313e-16,
+          "constant_independent_value": 2.220446049250313e-16,
+          "increasing_independent_value": 2.220446049250313e-16
+        },
+        "boundary_summary": {
+          "calls": 0,
+          "entries": 0,
+          "genuine_boundary_entries": 0
+        },
+        "fd_boundary_summary": {
+          "genuine_branch_crossings": 0,
+          "equivalent_rz_switch_crossings": 0,
+          "minimum_abs_d": null,
+          "minimum_abs_logcdf_before_clamp": null
+        },
+        "softplus": {
+          "minimum_threshold_distance": 19.327725887298584,
+          "threshold_or_above": 0
+        },
+        "ledger": {
+          "forward_linear_macs": 10721088,
+          "backward_linear_macs": 111481920,
+          "forward_calls": 918,
+          "backward_calls": 12078
+        },
+        "numpy_fd_ledger": {
+          "latent_linear_macs": 90006912,
+          "terminal_head_linear_macs": 122093568,
+          "diagnostic_linear_macs": 0
+        },
+        "profiles": [
+          {
+            "profile": "neutral",
+            "etas": [
+              0,
+              0,
+              0
+            ],
+            "mean_value": 0.5955700170184,
+            "mean_gradient_norm": 0.05805840270844977,
+            "request_gradient_norm_min": 0.09855575920745428,
+            "request_gradient_norm_max": 0.464851638372572,
+            "adjoint_chain_error": 1.8431436932253575e-18,
+            "prior_head_gradient_error": 2.6020852139652106e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.8588101977773386e-10,
+            "max_mean_fd_error": 1.1558762562542679e-10,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "constant",
+            "etas": [
+              4,
+              4,
+              4
+            ],
+            "mean_value": 0.5942199386501312,
+            "mean_gradient_norm": 0.05776322199282107,
+            "request_gradient_norm_min": 0.09663113024067502,
+            "request_gradient_norm_max": 0.4650848406640971,
+            "adjoint_chain_error": 3.0357660829594124e-18,
+            "prior_head_gradient_error": 2.6020852139652106e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.6449407420492286e-10,
+            "max_mean_fd_error": 7.91254764346324e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "increasing",
+            "etas": [
+              2,
+              4,
+              8
+            ],
+            "mean_value": 0.592882186704782,
+            "mean_gradient_norm": 0.057420338825878575,
+            "request_gradient_norm_min": 0.09668756533117238,
+            "request_gradient_norm_max": 0.46505536303899303,
+            "adjoint_chain_error": 2.6020852139652106e-18,
+            "prior_head_gradient_error": 3.469446951953614e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.4404125910080843e-10,
+            "max_mean_fd_error": 1.0625600234208908e-10,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          }
+        ]
+      },
+      {
+        "mode": "ordinary",
+        "arm": "initial_only",
+        "parameter_groups": {
+          "encoder": 2544,
+          "fusion": 588,
+          "core": 1308,
+          "base_refine_unused": 624,
+          "first_heads": 1248,
+          "last_heads": 5200,
+          "residual_drive": 4656,
+          "residual_delta": 624
+        },
+        "sparse_active_pairs": 112,
+        "sparse_terminal_pairs": 74,
+        "checks": {
+          "original_f64_vs_prior_numpy_z": 1.3322676295501878e-15,
+          "original_f64_vs_prior_numpy_u": 3.3306690738754696e-16,
+          "wrapper_original_sparse_z_error": 0,
+          "wrapper_original_sparse_core_error": 0,
+          "sparse_numpy_vs_f64_u": 2.220446049250313e-16,
+          "neutral_independent_value": 2.220446049250313e-16,
+          "constant_independent_value": 2.220446049250313e-16,
+          "increasing_independent_value": 3.3306690738754696e-16
+        },
+        "boundary_summary": {
+          "calls": 0,
+          "entries": 0,
+          "genuine_boundary_entries": 0
+        },
+        "fd_boundary_summary": {
+          "genuine_branch_crossings": 0,
+          "equivalent_rz_switch_crossings": 0,
+          "minimum_abs_d": null,
+          "minimum_abs_logcdf_before_clamp": null
+        },
+        "softplus": {
+          "minimum_threshold_distance": 19.327725887298584,
+          "threshold_or_above": 0
+        },
+        "ledger": {
+          "forward_linear_macs": 10735104,
+          "backward_linear_macs": 112869504,
+          "forward_calls": 918,
+          "backward_calls": 12078
+        },
+        "numpy_fd_ledger": {
+          "latent_linear_macs": 91358208,
+          "terminal_head_linear_macs": 125485056,
+          "diagnostic_linear_macs": 0
+        },
+        "profiles": [
+          {
+            "profile": "neutral",
+            "etas": [
+              0,
+              0,
+              0
+            ],
+            "mean_value": 0.5955904666715951,
+            "mean_gradient_norm": 0.05707176831778542,
+            "request_gradient_norm_min": 0.09843410454361277,
+            "request_gradient_norm_max": 0.4632591215264329,
+            "adjoint_chain_error": 3.469446951953614e-18,
+            "prior_head_gradient_error": 2.6020852139652106e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.8588101977773386e-10,
+            "max_mean_fd_error": 1.0410808716845854e-10,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "constant",
+            "etas": [
+              4,
+              4,
+              4
+            ],
+            "mean_value": 0.5942375534168117,
+            "mean_gradient_norm": 0.0581034362649436,
+            "request_gradient_norm_min": 0.09655199190634059,
+            "request_gradient_norm_max": 0.46349729659157024,
+            "adjoint_chain_error": 3.469446951953614e-18,
+            "prior_head_gradient_error": 5.204170427930421e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.6449407420492286e-10,
+            "max_mean_fd_error": 9.457342981661343e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          },
+          {
+            "profile": "increasing",
+            "etas": [
+              2,
+              4,
+              8
+            ],
+            "mean_value": 0.59289905875,
+            "mean_gradient_norm": 0.057751025978336305,
+            "request_gradient_norm_min": 0.09668756533117238,
+            "request_gradient_norm_max": 0.4634663102612188,
+            "adjoint_chain_error": 3.469446951953614e-18,
+            "prior_head_gradient_error": 4.336808689942018e-18,
+            "unused_parameter_count": 624,
+            "max_request_fd_error": 1.4705039356327498e-10,
+            "max_mean_fd_error": 8.109404487202968e-11,
+            "failed_directions": 0,
+            "exactly_zero_mean_tensors": [
+              "base.refine.0.weight",
+              "base.refine.0.bias",
+              "base.refine.1.weight",
+              "base.refine.1.bias",
+              "base.refine.2.weight",
+              "base.refine.2.bias",
+              "base.refine.3.weight",
+              "base.refine.3.bias",
+              "drive.2.weight",
+              "drive.2.bias",
+              "drive.3.weight",
+              "drive.3.bias",
+              "delta.2.weight",
+              "delta.2.bias",
+              "delta.3.weight",
+              "delta.3.bias"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  "limits": [
+    "New initial wrapper removes original no_grad/freeze isolation; unchanged F64 primal verified.",
+    "Fixed history action table, not reoptimized max or a changing state-feedback map.",
+    "Posterior/coins/fees held fixed, no probability-law/actor derivatives.",
+    "All unused or policy-inactive parameters remain counted; no global/train/test gain claim."
+  ]
+}

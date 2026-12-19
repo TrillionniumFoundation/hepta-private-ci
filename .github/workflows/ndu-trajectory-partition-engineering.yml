@@ -1,0 +1,154 @@
+name: NDU trajectory partition three-step engineering
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/RUN_TRAJECTORY_TORCH_20261217.json
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ndu-trajectory-partition-engineering
+  cancel-in-progress: false
+
+jobs:
+  first-order-trajectory-cpu:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    env:
+      OMP_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      NUMEXPR_NUM_THREADS: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+      NDU_FORMAT_BASE: 'b99de85284d9418af4c71a46c7bc0e14bdbfc6f1'
+      NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+    steps:
+      - name: Read the exact source commit
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 32
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /justfile
+            /scripts/format.py
+            /scripts/just-shell.py
+            /codex-rs/rust-toolchain.toml
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/recursive_policy_regret/
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/ce_sampling_budget/
+            /experiments/multimodal_output_portfolio/control/global_ndu_20261216/gap_structure/
+            /experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/
+            /experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock
+      - name: Set the pinned CPython version
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Check source identities and preserve inputs
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib, json, os, shutil
+          from pathlib import Path
+          root = Path(os.environ["NDU_TRAJECTORY"])
+          manifest_path = root / "RUN_TRAJECTORY_TORCH_20261217.json"
+          manifest = json.loads(manifest_path.read_text())
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-trajectory-partition-engineering"
+          out.mkdir()
+          for name, expected in manifest["files"].items():
+              path = Path(name)
+              raw = path.read_bytes()
+              observed = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()
+              assert observed == expected, name
+              target = out / "source" / path
+              target.parent.mkdir(parents=True, exist_ok=True)
+              shutil.copy2(path, target)
+          shutil.copy2(manifest_path, out / "RUN_TRAJECTORY_TORCH_20261217.json")
+          (out / "execution_identity.json").write_text(json.dumps({
+              "commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "scope": manifest["scope"]
+          }, indent=2) + "\n")
+          print("Pinned source identities verified; finite engineering inputs only.")
+          PY
+      - name: Install the pinned repository command runner
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0
+      - name: Apply repository-selected formatting to these changes
+        working-directory: codex-rs
+        shell: bash
+        run: |
+          just fmt --base "$NDU_FORMAT_BASE"
+          git diff --exit-code
+      - name: Install exact official CPU wheels
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          python -m venv "$RUNNER_TEMP/ndu-trajectory-partition-venv"
+          timeout --signal=TERM --kill-after=10s 240s \
+            "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" -m pip --isolated \
+            install --no-input --disable-pip-version-check --no-cache-dir \
+            --only-binary=:all: --no-deps --require-hashes --retries 0 --timeout 30 \
+            --report "$RUNNER_TEMP/ndu-trajectory-partition-engineering/install_report.json" \
+            -r "$NDU_RESET/requirements_cpu.lock"
+          "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" -m pip check
+          "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" -m pip freeze --all >"$RUNNER_TEMP/ndu-trajectory-partition-engineering/pip_freeze.txt"
+      - name: Execute fixed three-interval graph and root utility checks
+        shell: bash
+        run: |
+          set +e
+          timeout --signal=TERM --kill-after=10s 120s \
+            "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" "$NDU_TRAJECTORY/verify_multistep_torch.py" \
+            --output "$RUNNER_TEMP/ndu-trajectory-partition-engineering/result.json" \
+            >"$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stdout" \
+            2>"$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stderr"
+          ndu_exit=$?
+          cat "$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stdout"
+          cat "$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stderr"
+          exit "$ndu_exit"
+      - name: Check the declared execution scope
+        shell: bash
+        run: |
+          "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" - <<'PY'
+          import json, os
+          from pathlib import Path
+          out = Path(os.environ["RUNNER_TEMP"]) / "ndu-trajectory-partition-engineering"
+          manifest = json.loads((out / "RUN_TRAJECTORY_TORCH_20261217.json").read_text())
+          result = json.loads((out / "result.json").read_text())
+          assert result["status"] == "passed"
+          assert len(result["checks"]) == manifest["expected_groups"]
+          assert [v["name"] for v in result["checks"]] == manifest["expected_group_names"]
+          assert all(v["status"] == "passed" for v in result["checks"])
+          for name in ("python", "numpy", "torch"):
+              assert result[name] == manifest["expected_" + name], name
+          assert result["threads"] == 1 and result["training_updates"] == 0
+          assert result["random_draws"] == 0 and not result["scientific_trial"]
+          assert not result["gpu_requested"]
+          print("Five trajectory engineering groups and the pinned CPU scope verified.")
+          PY
+      - name: Preserve source, results and failure logs
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-trajectory-partition-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-trajectory-partition-engineering/
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false

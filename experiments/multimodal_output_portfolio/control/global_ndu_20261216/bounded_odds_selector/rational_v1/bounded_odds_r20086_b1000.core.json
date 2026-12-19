@@ -1,0 +1,2560 @@
+{
+  "schema": "hepta.hia.program.v6",
+  "module": "ndu_local_odds_r20086_b1000_pack22_v1",
+  "exports": [
+    "bounded_odds_r20086_b1000"
+  ],
+  "functions": [
+    {
+      "name": "bounded_odds_r20086_b1000",
+      "params": [
+        {
+          "name": "q0",
+          "type": "u64"
+        },
+        {
+          "name": "q1",
+          "type": "u64"
+        },
+        {
+          "name": "q2",
+          "type": "u64"
+        },
+        {
+          "name": "q3",
+          "type": "u64"
+        },
+        {
+          "name": "q4",
+          "type": "u64"
+        },
+        {
+          "name": "legal_mask",
+          "type": "u64"
+        }
+      ],
+      "returns": [
+        "u64"
+      ],
+      "effects": [],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [
+            {
+              "name": "q0",
+              "type": "u64"
+            },
+            {
+              "name": "q1",
+              "type": "u64"
+            },
+            {
+              "name": "q2",
+              "type": "u64"
+            },
+            {
+              "name": "q3",
+              "type": "u64"
+            },
+            {
+              "name": "q4",
+              "type": "u64"
+            },
+            {
+              "name": "legal_mask",
+              "type": "u64"
+            }
+          ],
+          "ops": [
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 0
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 2
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 3
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 5
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 8
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c16",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 16
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c31",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 31
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c32",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 32
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c65535",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 65535
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c65536",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 65536
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c4194304",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 4194304
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c19086",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 19086
+              }
+            },
+            {
+              "op": "const",
+              "args": [],
+              "out": [
+                {
+                  "name": "c1000",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {
+                "value": 1000
+              }
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "q0",
+                "q1"
+              ],
+              "out": [
+                {
+                  "name": "q_or_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "q_or_1",
+                "q2"
+              ],
+              "out": [
+                {
+                  "name": "q_or_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "q_or_2",
+                "q3"
+              ],
+              "out": [
+                {
+                  "name": "q_or_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "q_or_3",
+                "q4"
+              ],
+              "out": [
+                {
+                  "name": "q_or_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "q_or_4",
+                "c65535"
+              ],
+              "out": [
+                {
+                  "name": "q_outside_u16",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.eq",
+              "args": [
+                "legal_mask",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "mask_empty",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "legal_mask",
+                "c31"
+              ],
+              "out": [
+                {
+                  "name": "mask_outside_five",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "mask_empty",
+                "mask_outside_five"
+              ],
+              "out": [
+                {
+                  "name": "mask_invalid",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.or",
+              "args": [
+                "q_outside_u16",
+                "mask_invalid"
+              ],
+              "out": [
+                {
+                  "name": "input_invalid",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "legal_mask",
+                "c1"
+              ],
+              "out": [
+                {
+                  "name": "mask_bit_0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ne",
+              "args": [
+                "mask_bit_0",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_0",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_0",
+                "q0",
+                "c65536"
+              ],
+              "out": [
+                {
+                  "name": "filled_q_0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_0",
+                "c1",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_word_0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "legal_mask",
+                "c2"
+              ],
+              "out": [
+                {
+                  "name": "mask_bit_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ne",
+              "args": [
+                "mask_bit_1",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_1",
+                "q1",
+                "c65536"
+              ],
+              "out": [
+                {
+                  "name": "filled_q_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_1",
+                "c1",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_word_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "legal_mask",
+                "c4"
+              ],
+              "out": [
+                {
+                  "name": "mask_bit_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ne",
+              "args": [
+                "mask_bit_2",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_2",
+                "q2",
+                "c65536"
+              ],
+              "out": [
+                {
+                  "name": "filled_q_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_2",
+                "c1",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_word_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "legal_mask",
+                "c8"
+              ],
+              "out": [
+                {
+                  "name": "mask_bit_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ne",
+              "args": [
+                "mask_bit_3",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_3",
+                "q3",
+                "c65536"
+              ],
+              "out": [
+                {
+                  "name": "filled_q_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_3",
+                "c1",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_word_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.and",
+              "args": [
+                "legal_mask",
+                "c16"
+              ],
+              "out": [
+                {
+                  "name": "mask_bit_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.ne",
+              "args": [
+                "mask_bit_4",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_4",
+                "q4",
+                "c65536"
+              ],
+              "out": [
+                {
+                  "name": "filled_q_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "active_4",
+                "c1",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "active_word_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "active_word_0",
+                "active_word_1"
+              ],
+              "out": [
+                {
+                  "name": "legal_count_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "legal_count_2",
+                "active_word_2"
+              ],
+              "out": [
+                {
+                  "name": "legal_count_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "legal_count_3",
+                "active_word_3"
+              ],
+              "out": [
+                {
+                  "name": "legal_count_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "legal_count_4",
+                "active_word_4"
+              ],
+              "out": [
+                {
+                  "name": "legal_count_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "filled_q_0",
+                "filled_q_1"
+              ],
+              "out": [
+                {
+                  "name": "swap_0",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_0",
+                "filled_q_1",
+                "filled_q_0"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_0",
+                "filled_q_0",
+                "filled_q_1"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_0",
+                "c2",
+                "c1"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_0",
+                "c1",
+                "c2"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_0",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_hi_q_0",
+                "filled_q_2"
+              ],
+              "out": [
+                {
+                  "name": "swap_1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_1",
+                "filled_q_2",
+                "sort_hi_q_0"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_1",
+                "sort_hi_q_0",
+                "filled_q_2"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_1",
+                "c4",
+                "sort_hi_id_0"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_1",
+                "sort_hi_id_0",
+                "c4"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_lo_q_0",
+                "sort_lo_q_1"
+              ],
+              "out": [
+                {
+                  "name": "swap_2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_2",
+                "sort_lo_q_1",
+                "sort_lo_q_0"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_2",
+                "sort_lo_q_0",
+                "sort_lo_q_1"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_2",
+                "sort_lo_id_1",
+                "sort_lo_id_0"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_2",
+                "sort_lo_id_0",
+                "sort_lo_id_1"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_hi_q_1",
+                "filled_q_3"
+              ],
+              "out": [
+                {
+                  "name": "swap_3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_3",
+                "filled_q_3",
+                "sort_hi_q_1"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_3",
+                "sort_hi_q_1",
+                "filled_q_3"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_3",
+                "c8",
+                "sort_hi_id_1"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_3",
+                "sort_hi_id_1",
+                "c8"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_hi_q_2",
+                "sort_lo_q_3"
+              ],
+              "out": [
+                {
+                  "name": "swap_4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_4",
+                "sort_lo_q_3",
+                "sort_hi_q_2"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_4",
+                "sort_hi_q_2",
+                "sort_lo_q_3"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_4",
+                "sort_lo_id_3",
+                "sort_hi_id_2"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_4",
+                "sort_hi_id_2",
+                "sort_lo_id_3"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_lo_q_2",
+                "sort_lo_q_4"
+              ],
+              "out": [
+                {
+                  "name": "swap_5",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_5",
+                "sort_lo_q_4",
+                "sort_lo_q_2"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_5",
+                "sort_lo_q_2",
+                "sort_lo_q_4"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_5",
+                "sort_lo_id_4",
+                "sort_lo_id_2"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_5",
+                "sort_lo_id_2",
+                "sort_lo_id_4"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_hi_q_3",
+                "filled_q_4"
+              ],
+              "out": [
+                {
+                  "name": "swap_6",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_6",
+                "filled_q_4",
+                "sort_hi_q_3"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_6",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_6",
+                "sort_hi_q_3",
+                "filled_q_4"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_6",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_6",
+                "c16",
+                "sort_hi_id_3"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_6",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_6",
+                "sort_hi_id_3",
+                "c16"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_6",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_hi_q_4",
+                "sort_lo_q_6"
+              ],
+              "out": [
+                {
+                  "name": "swap_7",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_7",
+                "sort_lo_q_6",
+                "sort_hi_q_4"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_7",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_7",
+                "sort_hi_q_4",
+                "sort_lo_q_6"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_7",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_7",
+                "sort_lo_id_6",
+                "sort_hi_id_4"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_7",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_7",
+                "sort_hi_id_4",
+                "sort_lo_id_6"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_7",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_hi_q_5",
+                "sort_lo_q_7"
+              ],
+              "out": [
+                {
+                  "name": "swap_8",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_8",
+                "sort_lo_q_7",
+                "sort_hi_q_5"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_8",
+                "sort_hi_q_5",
+                "sort_lo_q_7"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_8",
+                "sort_lo_id_7",
+                "sort_hi_id_5"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_8",
+                "sort_hi_id_5",
+                "sort_lo_id_7"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_8",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.gt",
+              "args": [
+                "sort_lo_q_5",
+                "sort_lo_q_8"
+              ],
+              "out": [
+                {
+                  "name": "swap_9",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_9",
+                "sort_lo_q_8",
+                "sort_lo_q_5"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_q_9",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_9",
+                "sort_lo_q_5",
+                "sort_lo_q_8"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_q_9",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_9",
+                "sort_lo_id_8",
+                "sort_lo_id_5"
+              ],
+              "out": [
+                {
+                  "name": "sort_lo_id_9",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "swap_9",
+                "sort_lo_id_5",
+                "sort_lo_id_8"
+              ],
+              "out": [
+                {
+                  "name": "sort_hi_id_9",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "c1",
+                "legal_count_5"
+              ],
+              "out": [
+                {
+                  "name": "rank_1_legal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "rank_1_legal",
+                "sort_lo_q_9",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "rank_1_q",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "c2",
+                "legal_count_5"
+              ],
+              "out": [
+                {
+                  "name": "rank_2_legal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "rank_2_legal",
+                "sort_hi_q_9",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "rank_2_q",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "c3",
+                "legal_count_5"
+              ],
+              "out": [
+                {
+                  "name": "rank_3_legal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "rank_3_legal",
+                "sort_hi_q_8",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "rank_3_q",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "c4",
+                "legal_count_5"
+              ],
+              "out": [
+                {
+                  "name": "rank_4_legal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "rank_4_legal",
+                "sort_hi_q_7",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "rank_4_q",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.le",
+              "args": [
+                "c5",
+                "legal_count_5"
+              ],
+              "out": [
+                {
+                  "name": "rank_5_legal",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "rank_5_legal",
+                "sort_hi_q_6",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "rank_5_q",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "rank_1_q",
+                "rank_2_q"
+              ],
+              "out": [
+                {
+                  "name": "prefix_sum_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "sort_lo_id_9",
+                "sort_hi_id_9"
+              ],
+              "out": [
+                {
+                  "name": "prefix_mask_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "prefix_sum_2",
+                "rank_3_q"
+              ],
+              "out": [
+                {
+                  "name": "prefix_sum_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "prefix_mask_2",
+                "sort_hi_id_8"
+              ],
+              "out": [
+                {
+                  "name": "prefix_mask_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "prefix_sum_3",
+                "rank_4_q"
+              ],
+              "out": [
+                {
+                  "name": "prefix_sum_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "prefix_mask_3",
+                "sort_hi_id_7"
+              ],
+              "out": [
+                {
+                  "name": "prefix_mask_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "prefix_sum_4",
+                "rank_5_q"
+              ],
+              "out": [
+                {
+                  "name": "prefix_sum_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bit.or",
+              "args": [
+                "prefix_mask_4",
+                "sort_hi_id_6"
+              ],
+              "out": [
+                {
+                  "name": "prefix_mask_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "c1000",
+                "prefix_sum_5"
+              ],
+              "out": [
+                {
+                  "name": "base_num",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "c1000",
+                "legal_count_5"
+              ],
+              "out": [
+                {
+                  "name": "base_den",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "c19086",
+                "rank_1_q"
+              ],
+              "out": [
+                {
+                  "name": "extra_sum_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "base_num",
+                "extra_sum_1"
+              ],
+              "out": [
+                {
+                  "name": "candidate_num_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "base_den",
+                "c19086"
+              ],
+              "out": [
+                {
+                  "name": "candidate_den_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "candidate_num_1",
+                "base_den"
+              ],
+              "out": [
+                {
+                  "name": "cross_candidate_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "base_num",
+                "candidate_den_1"
+              ],
+              "out": [
+                {
+                  "name": "cross_best_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "cross_candidate_1",
+                "cross_best_1"
+              ],
+              "out": [
+                {
+                  "name": "strictly_better_1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "rank_1_legal",
+                "strictly_better_1"
+              ],
+              "out": [
+                {
+                  "name": "take_prefix_1",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_1",
+                "candidate_num_1",
+                "base_num"
+              ],
+              "out": [
+                {
+                  "name": "best_num_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_1",
+                "candidate_den_1",
+                "base_den"
+              ],
+              "out": [
+                {
+                  "name": "best_den_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_1",
+                "sort_lo_id_9",
+                "c0"
+              ],
+              "out": [
+                {
+                  "name": "best_mask_1",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "c19086",
+                "prefix_sum_2"
+              ],
+              "out": [
+                {
+                  "name": "extra_sum_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "base_num",
+                "extra_sum_2"
+              ],
+              "out": [
+                {
+                  "name": "candidate_num_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "candidate_den_1",
+                "c19086"
+              ],
+              "out": [
+                {
+                  "name": "candidate_den_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "candidate_num_2",
+                "best_den_1"
+              ],
+              "out": [
+                {
+                  "name": "cross_candidate_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "best_num_1",
+                "candidate_den_2"
+              ],
+              "out": [
+                {
+                  "name": "cross_best_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "cross_candidate_2",
+                "cross_best_2"
+              ],
+              "out": [
+                {
+                  "name": "strictly_better_2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "rank_2_legal",
+                "strictly_better_2"
+              ],
+              "out": [
+                {
+                  "name": "take_prefix_2",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_2",
+                "candidate_num_2",
+                "best_num_1"
+              ],
+              "out": [
+                {
+                  "name": "best_num_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_2",
+                "candidate_den_2",
+                "best_den_1"
+              ],
+              "out": [
+                {
+                  "name": "best_den_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_2",
+                "prefix_mask_2",
+                "best_mask_1"
+              ],
+              "out": [
+                {
+                  "name": "best_mask_2",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "c19086",
+                "prefix_sum_3"
+              ],
+              "out": [
+                {
+                  "name": "extra_sum_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "base_num",
+                "extra_sum_3"
+              ],
+              "out": [
+                {
+                  "name": "candidate_num_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "candidate_den_2",
+                "c19086"
+              ],
+              "out": [
+                {
+                  "name": "candidate_den_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "candidate_num_3",
+                "best_den_2"
+              ],
+              "out": [
+                {
+                  "name": "cross_candidate_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "best_num_2",
+                "candidate_den_3"
+              ],
+              "out": [
+                {
+                  "name": "cross_best_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "cross_candidate_3",
+                "cross_best_3"
+              ],
+              "out": [
+                {
+                  "name": "strictly_better_3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "rank_3_legal",
+                "strictly_better_3"
+              ],
+              "out": [
+                {
+                  "name": "take_prefix_3",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_3",
+                "candidate_num_3",
+                "best_num_2"
+              ],
+              "out": [
+                {
+                  "name": "best_num_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_3",
+                "candidate_den_3",
+                "best_den_2"
+              ],
+              "out": [
+                {
+                  "name": "best_den_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_3",
+                "prefix_mask_3",
+                "best_mask_2"
+              ],
+              "out": [
+                {
+                  "name": "best_mask_3",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "c19086",
+                "prefix_sum_4"
+              ],
+              "out": [
+                {
+                  "name": "extra_sum_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "base_num",
+                "extra_sum_4"
+              ],
+              "out": [
+                {
+                  "name": "candidate_num_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "candidate_den_3",
+                "c19086"
+              ],
+              "out": [
+                {
+                  "name": "candidate_den_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "candidate_num_4",
+                "best_den_3"
+              ],
+              "out": [
+                {
+                  "name": "cross_candidate_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "best_num_3",
+                "candidate_den_4"
+              ],
+              "out": [
+                {
+                  "name": "cross_best_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "cross_candidate_4",
+                "cross_best_4"
+              ],
+              "out": [
+                {
+                  "name": "strictly_better_4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "rank_4_legal",
+                "strictly_better_4"
+              ],
+              "out": [
+                {
+                  "name": "take_prefix_4",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_4",
+                "candidate_num_4",
+                "best_num_3"
+              ],
+              "out": [
+                {
+                  "name": "best_num_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_4",
+                "candidate_den_4",
+                "best_den_3"
+              ],
+              "out": [
+                {
+                  "name": "best_den_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_4",
+                "prefix_mask_4",
+                "best_mask_3"
+              ],
+              "out": [
+                {
+                  "name": "best_mask_4",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "c19086",
+                "prefix_sum_5"
+              ],
+              "out": [
+                {
+                  "name": "extra_sum_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "base_num",
+                "extra_sum_5"
+              ],
+              "out": [
+                {
+                  "name": "candidate_num_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "candidate_den_4",
+                "c19086"
+              ],
+              "out": [
+                {
+                  "name": "candidate_den_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "candidate_num_5",
+                "best_den_4"
+              ],
+              "out": [
+                {
+                  "name": "cross_candidate_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "best_num_4",
+                "candidate_den_5"
+              ],
+              "out": [
+                {
+                  "name": "cross_best_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "compare.lt",
+              "args": [
+                "cross_candidate_5",
+                "cross_best_5"
+              ],
+              "out": [
+                {
+                  "name": "strictly_better_5",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "bool.and",
+              "args": [
+                "rank_5_legal",
+                "strictly_better_5"
+              ],
+              "out": [
+                {
+                  "name": "take_prefix_5",
+                  "type": "bool"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_5",
+                "candidate_num_5",
+                "best_num_4"
+              ],
+              "out": [
+                {
+                  "name": "best_num_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_5",
+                "candidate_den_5",
+                "best_den_4"
+              ],
+              "out": [
+                {
+                  "name": "best_den_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "take_prefix_5",
+                "prefix_mask_5",
+                "best_mask_4"
+              ],
+              "out": [
+                {
+                  "name": "best_mask_5",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "best_num_5",
+                "c4194304"
+              ],
+              "out": [
+                {
+                  "name": "packed_numerator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.mul.wrap",
+              "args": [
+                "best_den_5",
+                "c32"
+              ],
+              "out": [
+                {
+                  "name": "packed_denominator",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "packed_denominator",
+                "best_mask_5"
+              ],
+              "out": [
+                {
+                  "name": "packed_tail",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "int.add.wrap",
+              "args": [
+                "packed_numerator",
+                "packed_tail"
+              ],
+              "out": [
+                {
+                  "name": "packed_result",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            },
+            {
+              "op": "select",
+              "args": [
+                "input_invalid",
+                "c0",
+                "packed_result"
+              ],
+              "out": [
+                {
+                  "name": "result",
+                  "type": "u64"
+                }
+              ],
+              "attrs": {}
+            }
+          ],
+          "term": {
+            "op": "ret",
+            "values": [
+              "result"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

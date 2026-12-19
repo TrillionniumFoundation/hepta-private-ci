@@ -1,0 +1,148 @@
+{
+  "schema": "joint-v5-actual-claims-narrow-independent-review.v1",
+  "reviewer": "repo_audit_v2",
+  "status": "PASS_CLAIM_BOUNDARIES_AND_SELECTED_ORIGINAL_IDENTITIES",
+  "read_blobs": {
+    "delivery": "cfc49eab99c1bfafdefec6467eac0b4e5f92e746",
+    "verification": "d303eb79545165145676aca5408e3d8e14c51036",
+    "readme": "6fa313362353520800d017dbe9f66d2803bf1e6c",
+    "result": "e4672059bd5c22f137128af26818d4d382a03589",
+    "receipt": "42e2a9a7cbba5c12ceabf566d3bd48f79fe8a221"
+  },
+  "selected_original_checks": [
+    {
+      "path": "run_01/calculation/result.json",
+      "expected_blob": "e4672059bd5c22f137128af26818d4d382a03589",
+      "bytes": 23425,
+      "sha256": "9278a5754a0551c9fb6ff8b06b839b33fcae4896aea93bb12397a6900d7f724a",
+      "size_and_SHA256_match": true
+    },
+    {
+      "path": "run_01/receipt.json",
+      "expected_blob": "42e2a9a7cbba5c12ceabf566d3bd48f79fe8a221",
+      "bytes": 15100,
+      "sha256": "10f0c3edd3211b9b081e902448a4cd4d06a010b7d594ce661777b4039a6bf9bc",
+      "size_and_SHA256_match": true
+    }
+  ],
+  "delivery_record_check": {
+    "original_records": 54,
+    "original_bytes": 1412995,
+    "raw_H_records": 11,
+    "all_54_original_payloads_independently_retrieved_by_this_review": false
+  },
+  "claims_equal_original_result": true,
+  "verdict": "inconclusive",
+  "accepted": false,
+  "statistical_acceptance": false,
+  "F64_sampler_error_verified": false,
+  "finite_lambda_500_mixture": [
+    "0.98473506442476656824120092668116089991615548257619899576808368896892907710010472",
+    "1.0016493155273277213922883772519013664475498846573195375765556500348361602128504"
+  ],
+  "finite_lambda_500_CE_gain": [
+    "-0.002354224143054548727706584380519068537103837236578455410626808987814042436777922",
+    "0.021975205880201249335270171856379286544870394745944298535578550134593982882456145"
+  ],
+  "prompt_endpoint_comparisons": [
+    {
+      "index": 0,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 1,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 2,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 3,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 4,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 5,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 6,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 7,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 8,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 9,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 10,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 11,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 12,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 13,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 14,
+      "lower_strict": true,
+      "upper_strict": true
+    },
+    {
+      "index": 15,
+      "lower_strict": true,
+      "upper_strict": true
+    }
+  ],
+  "all_16_strictly_tighten_prior_retained_interval": true,
+  "receipt_consistency": {
+    "passed": true,
+    "returncode": 0,
+    "group_absent": true,
+    "child_reaped": true,
+    "input_before_after_equal": true,
+    "source_before_after_equal": true,
+    "input_count": 20,
+    "hard_AS_or_cgroup_limit": false,
+    "affinity_enforced": false
+  },
+  "interpretation": "The retained interval is narrower for all 16 prompts but still spans ratio 1, and the CE-gain interval spans zero. This remains a fixed-candidate ideal-real enclosure with acceptance false, not a shared85/global NN optimization certificate, statistical acceptance, F64 error certificate or natural-modal quality result.",
+  "provenance_limit": "README and VERIFICATION explicitly state that the 20 prior inputs were not reread in this recovery. This review reads Git originals for result/receipt and reporting/manifest; it does not independently repeat the 54-file H recovery, H terminal observation or any primal/LP solve.",
+  "performed": "Git reads; raw-text SHA256/UTF-8 checks; JSON-field equality; exact decimal endpoint comparisons using BigInt only.",
+  "H_calls": 0,
+  "ref_updates": 0,
+  "numerical_or_LP_replay": false,
+  "blocking_findings": []
+}

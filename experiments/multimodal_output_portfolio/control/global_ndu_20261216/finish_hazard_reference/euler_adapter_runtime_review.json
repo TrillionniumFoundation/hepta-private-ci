@@ -1,0 +1,93 @@
+{
+  "schema": "muni-euler-adapter-independent-static-review-v1",
+  "reviewer": "runtime_compute",
+  "status": "no_remaining_static_blocker_identified",
+  "scope": {
+    "full_original_field_execution_verifier_contract_read": true,
+    "final_field_and_verifier_diff_read": true,
+    "final_contract_and_protocol_read": true,
+    "primary_pytorch_2_14_1_sources_read": true,
+    "stdlib_ast_and_sha256_performed": true,
+    "torch_imported": false,
+    "engineering_gate_executed": false,
+    "natural_weights_loaded": false,
+    "natural_inference_executed": false
+  },
+  "final_sources": [
+    {
+      "file": "muni_euler_field.py",
+      "git_blob": "88bef75c7ab8212c34de31d0f51cf3405f484c68",
+      "bytes": 15956,
+      "sha256": "7cda8daf4133abce3d1647fade31ca39b62e9b35c5ba223ed28ba73212d0ffd7"
+    },
+    {
+      "file": "muni_finish_execution.py",
+      "git_blob": "2e380e522a828b3a3d104eae350a8a2fe69c3ff2",
+      "bytes": 11423,
+      "sha256": "0e1189f3e94a4cb82cdcff6cbfa2350f976d551dc24c54a08985229fc6679cf6"
+    },
+    {
+      "file": "verify_muni_euler_adapter.py",
+      "git_blob": "c4ce51cd9055e1d44a549a50a71e8af62f8d344b",
+      "bytes": 21649,
+      "sha256": "14d2cf567f99e3ac83ac355a8111191638c5e2e33b7d252df6f3b3edb4af3b0a"
+    },
+    {
+      "file": "EULER_ADAPTER_CONTRACT_ZH.md",
+      "git_blob": "025b6cd7bb2e605f5ed72121348aa5fdf863bcec"
+    },
+    {
+      "file": "GATE_PROTOCOL",
+      "git_blob": "f9fe6e6485c9c11b3eb889249f8cce73105955f2"
+    }
+  ],
+  "primary_precision_sources": {
+    "repository": "pytorch/pytorch",
+    "ref": "v2.14.1",
+    "files": [
+      {
+        "path": "aten/src/ATen/Context.cpp",
+        "git_blob": "1198069340f1c51765938e15a28a6af34f1dac02"
+      },
+      {
+        "path": "aten/src/ATen/Context.h",
+        "git_blob": "5e60f3db9b0eb2363c2ac68a12c4b7b49efa1d23"
+      },
+      {
+        "path": "torch/backends/__init__.py",
+        "git_blob": "f07a4797c64da1dd5748175f511ef83137d8461a"
+      },
+      {
+        "path": "torch/backends/mkldnn/__init__.py",
+        "git_blob": "6c7326496a50727ad782e51891d245fc996908ba"
+      }
+    ]
+  },
+  "closed_issue": {
+    "description": "Original CPU profile accepted high/medium matmul and did not check effective MKLDNN precision; original test restore could turn medium into high through the legacy CUDA setter.",
+    "final_guard": "Highest is required on every admitted device; CPU requires effective MKLDNN matmul IEEE; autocast and CUDA TF32 guards remain.",
+    "default_semantics": "Fresh MKLDNN precision slots are none and legacy matmul is normally highest. Global highest query is legal at that default, but the stricter adapter intentionally rejects none until caller admission. Verifier explicitly sets highest before construction, updating both CUDA and MKLDNN matmul to IEEE.",
+    "mixed_api_semantics": "Direct MKLDNN BF16 override with legacy highest causes the actual global getter to throw. Negative case accepts ValueError or RuntimeError; no model call is required.",
+    "restoration": "Negative tests begin from the explicit highest/IEEE snapshot; restore cuDNN legacy flag, then set the complete recorded highest profile last. Final effective snapshot must match. No claim of preserving every arbitrary inherited illegal or reduced precision state."
+  },
+  "reviewed_invariants": [
+    "Paid direct-v CFG4 field has two actual batch calls; one velocity legally supplies next/finish, with terminal reuse and u=1 zero calls.",
+    "Online budget reserves field/output and charges real policy calls before decisions; forced completion has no invented policy factor.",
+    "Offline K+1 field/output bank may exceed deployment budget and is accounted separately; fixed 1/7/25 grids bypass policy.",
+    "Callback receives only current detached observation; no future/target API input. Source and closure admission remain required.",
+    "Actual upstream AST oracle keeps three original definitions and a narrowly declared B-to-B11 reshape shim; it does not rebuild all upstream dependencies.",
+    "Half-CFG failure, nonfinite values, input/model/observation mutations retain started/returned/completed differences and partial reports.",
+    "All nonprecision model, cost, fixture and tolerance logic is unchanged by the reviewed final precision diff.",
+    "The affine probe's strict equalities do not establish real MUNI batch/device equality, quality, speed or training results."
+  ],
+  "remaining_gates": [
+    "One prospective bounded CPU engineering execution with fixed source and recorded failures.",
+    "Natural asset, precision, field, feature, external scorer and actual-law admission remain separate.",
+    "Original natural CLIP pilot needs its own CPU convolution as well as matmul precision repair; that repair is outside these adapter files."
+  ],
+  "local_static_record": {
+    "directory": "/tmp/hepta-muni-precision-review-runtime-20261217-v1",
+    "tool_exit_code": 0,
+    "operation": "AST parse and byte hashes only; no source import"
+  }
+}

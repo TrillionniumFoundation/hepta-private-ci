@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.joint-count-gap-subtree-proof-independent-review.v1",
+  "status": "static_mathematical_review_no_blocker",
+  "reviewed": {
+    "proof_git_blob": "61bcefed077c3d487dd91ee072ae5c8d76c3bb7d",
+    "bytes": 12198,
+    "sha256": "2fc6c6cb8f217e1fd77b791bc69a7dc68aef8db28b20f0cc1a850a50dcccbc94",
+    "lines": 237,
+    "previous_full_reviewed_proof_git_blob": "d9f91623264175e8d746101c57d26afad9311b89"
+  },
+  "scope": {
+    "full_final_proof_read": true,
+    "previous_full_proof_read": true,
+    "construction_3736_section7_read": true,
+    "new_tree_or_reassembly_python_reviewed": false,
+    "execution": false,
+    "ast": false,
+    "imports": false,
+    "cdf_calls": 0,
+    "lp_solves": 0,
+    "rng_calls": 0,
+    "science_runs": 0
+  },
+  "findings": [
+    {
+      "id": "same_estimand",
+      "result": "pass_static",
+      "detail": "Equations (2)-(6) retain all 64 one-dimensional atoms and the TTT term under the same within-prompt physical count-gap law. Coefficients may differ across action skeletons but are independent of the retained gap. Counts overwritten by later T visits affect the corresponding policy factor once and do not re-enter terminal quality."
+    },
+    {
+      "id": "cost_and_support",
+      "result": "pass_static",
+      "detail": "TTT uses the actual third-decision legal set T,A,I,STOP, denominator exp(3)+3 (or uniform 1/4 for an unavailable target V), three paid decisions and three T refinements. The additional logical fee .09 gives exp(.063); forced termination has no fourth policy/STOP charge."
+    },
+    {
+      "id": "uniform_conditional_tail",
+      "result": "pass_static",
+      "detail": "The initial g0<.404/G15 and retained 0<g<=15/G29 domains support the stated uniform one-step count, small-gap and large-gap bounds. The sum lower bound applies to all retained count/bin cells jointly, never to each zero/positive group separately. The g>15 final input bin uses only the full count marginal."
+    },
+    {
+      "id": "rational_tail_notation_fix",
+      "result": "closed_doc_only",
+      "detail": "The final proof now writes barred delta_dom for the frozen rational upper bound 9/2500000000+9/(5*2^50), so delta_s=barred_delta_dom/3 is exact. It no longer identifies that rational number with the earlier expression containing the true Gaussian tail. No numerical bound or target was changed."
+    },
+    {
+      "id": "count_gap_laminar_tree",
+      "result": "pass_static",
+      "detail": "Full count 0/+ masses, individual P_n, each retained t_n, outside mass and its nine bins form nested/disjoint nodes. Outside cells keep the original one-dimensional coefficient and are not assigned a fictitious STOP value. Independent per-count outside caps are accurately distinguished from the unused stronger cross-count outside-sum constraint."
+    },
+    {
+      "id": "bin_boundaries",
+      "result": "pass_static",
+      "detail": "Left-open/right-closed probability bins partition the continuous gap law; interval function evaluation still uses closures. Gap 15 belongs to the preceding bin, while (15,29] contains no subsequent TTT integration. This is consistent with the respective G15/G29 source domains."
+    },
+    {
+      "id": "finite_tree_optimization",
+      "result": "pass_static",
+      "detail": "Fixed-total-mass node minima are convex piecewise-linear functions, maxima concave. Merging marginal segments with child-prefix feasibility and then restricting a node's mass domain gives the stated exact tree dynamic program. Empty feasible domains fail. Nonnegative objective coefficients justify choosing the root's least or greatest feasible mass; this does not claim every relaxed tree allocation corresponds to one physical input g."
+    },
+    {
+      "id": "outer_tree_and_history",
+      "result": "pass_static",
+      "detail": "The 18 outer leaves retain each rho group's nested G15/G29 constraints and a valid all-group retained-mass lower bound. New combined one-dimensional-plus-TTT bounds intersect only historical intervals for that same sum, then the same retained prompt/mixture. Original final weighted tail and finite-lambda transfer occur once."
+    },
+    {
+      "id": "planned_size_and_witness",
+      "result": "pass_static",
+      "detail": "9 terminal-count + 16 inner + 2 last-bin + 1 outer interfaces give 28 per prompt and 448 for 16 prompts, with two exact extrema per interface. L/U codes and exact finite-decimal dictionary entries can preserve allocations without floating compression, provided the source reconstructs the frozen constraints and verifies all nodes/objectives as proposed. The new implementation has not been reviewed by this proof review."
+    }
+  ],
+  "limitations": [
+    "This review covers the final proof and its source-grounded identities; it does not execute or certify the proposed tree solver/reassembly modules.",
+    "Actual historical numerical intervals quoted by the author were not independently recomputed or reread as raw result artifacts in this review.",
+    "Zero new CDF calls does not mean zero numerical work: cached formula reconstruction, directed exp and exact linear optimization remain prospective.",
+    "The original mesh, 16 prompts, costs, candidate and ideal-law interpretation remain fixed. No gain, acceptance, shared85 optimum or deployable policy is inferred."
+  ],
+  "recommendation": "The final proof is ready for parent review. Independently review the new tree and reassembly source and the frozen resource contract before any first execution."
+}

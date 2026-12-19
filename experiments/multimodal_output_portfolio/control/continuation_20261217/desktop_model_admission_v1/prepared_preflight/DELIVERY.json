@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.desktop.full-model.preflight.delivery.v1",
+  "status": "PREPARED_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "desktop_readonly_preflight.py",
+      "bytes": 11916,
+      "lines": 238,
+      "sha256": "da4ed59ec3640ea5f745070c588be2c4fc786146fd70b58029b68c8def8e7100",
+      "git_blob": "6f61de6e449979581b46b00353654f69306f83d4"
+    },
+    {
+      "path": "PROCESS_REQUEST_PREPARED.json",
+      "bytes": 13069,
+      "lines": 20,
+      "sha256": "60a9651049a6dfc9e8a11951a4f42dbf2de71b943dd6dff6ed3b62ff7f4fa850",
+      "git_blob": "504d99dafbe03603c30da60bec5aa849f99a2684"
+    },
+    {
+      "path": "SOURCE_OBSERVATIONS.json",
+      "bytes": 5705,
+      "lines": 118,
+      "sha256": "ceac1db85bcdf3298c234daf7e5e6cb566a2d5d04eb13d37b86fe82ccb699481",
+      "git_blob": "779389efb74841fb54e6473d3c6923bb61db4e62"
+    },
+    {
+      "path": "PROTOCOL_ZH.md",
+      "bytes": 6343,
+      "lines": 64,
+      "sha256": "bbe164fd4f290e704b008d1d6380f7791a1003fc90fca819c91759817c711cad",
+      "git_blob": "987c85c5c44f341698ab9d68d8545deb869290f9"
+    }
+  ],
+  "source_peer": {
+    "agent": "/root/repo_audit_v2",
+    "binding_git_blob": "6f61de6e449979581b46b00353654f69306f83d4",
+    "scope": "Full238-line source static read only; protocol/RUN not independently read by peer",
+    "conclusion": "No static blocker in source scope",
+    "caveats": [
+      "observation_complete true can coexist with missing proc/cgroup or failed GPU query; read each field and keep admissions false",
+      "Outer60s/256MiB depends on actual normal H request/supervisor; source does not prove applied quota"
+    ]
+  },
+  "actual_candidate_execution": false,
+  "model_input_admitted": false,
+  "model_loaded": false,
+  "encoder_accepted": false,
+  "H_calls_by_author": 0,
+  "tree_commit_ref_writes": 0,
+  "source_closure": "SOURCE_OBSERVATIONS.json binds three actual ROOT policy/hardware observations and actual historical successful interpreter request/start/status",
+  "normal_request": "PROCESS_REQUEST_PREPARED.json is exact source-bearing proposed process_start object; ROOT sole execution owner",
+  "new_preflight_budget_only": {
+    "timeout_seconds": 60,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 10,
+    "model_task_budget_inherited": false
+  }
+}

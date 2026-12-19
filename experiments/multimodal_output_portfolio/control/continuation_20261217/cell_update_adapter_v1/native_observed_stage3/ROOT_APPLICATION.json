@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.stage3.root-application.v1",
+  "base_commit": "d647750aa4ff711d22b2cac625d8f732d8c6b80b",
+  "base_tree": "b876c020b430803d0bcf6e65ccde629c9337dabb",
+  "delivery_git": "fe59994bbbf9ec35e9b1028eb1dc78c02e8f0956",
+  "peer_git": "8dbe2c93b58c68909cc89f547ebf0ffd4c6f0678",
+  "root_checks": {
+    "fresh_ref_equal": true,
+    "five_existing_preimages_equal": true,
+    "three_new_paths_absent": true,
+    "full_final_patch_read": true,
+    "full_final_peer_read": true,
+    "full_final_observed_runtime_helper_read": true,
+    "prior_contract_full_read": true
+  },
+  "execution": {
+    "compiled": false,
+    "tests_run": false,
+    "fmt_run": false,
+    "numeric_gate_source": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+    "numeric_gate_does_not_cover_this_source": true
+  },
+  "source_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "git": "484c4fe1b06fd34309e9f282fc3f1dc405b51a9b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "git": "787faf03a3f82a79fd19ed95fed0b375d0d82bf4"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "git": "06799df0701e08491052e1d3a96b575f9accd542"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "git": "63f851ac766c1b8f63f1b1d179c629ff3087cadc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "git": "907c894d820f95073f15e2163532babdade3f1b1"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "git": "588f330987ba2d807d1fc07a6299781030344efe"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "git": "6b366bf70b5d7294000c48b669632eb76430ad24"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git": "f71d78bc81b2d4d46c9fccbc30e10bf100f65dd6"
+    }
+  ],
+  "limits": {
+    "full_cell_update_port": false,
+    "working_memory_observed": false,
+    "authority_added": false,
+    "durable_attempt_cost_receipt": false
+  }
+}

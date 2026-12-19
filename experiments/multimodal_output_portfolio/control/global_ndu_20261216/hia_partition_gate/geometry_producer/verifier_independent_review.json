@@ -1,0 +1,69 @@
+{
+  "schema": "hepta.finite-geometry-verifier-static-review.v1",
+  "reviewer": "control_theory",
+  "review_type": "independent_static_review",
+  "reviewed_sources": {
+    "verifier_git_blob": "8db3e5a776f5d3f7c0109541646be1f0402c0bad",
+    "producer_git_blob": "bdf7fe7fbc25af292d20f628467e900800cec4f3",
+    "quantizer_git_blob": "99e9b2fb1b982166f6da0fb5fafd22f512ee1a73",
+    "prior_core_review_git_blob": "875b30b1d08ae77e9983df448197935fee2ccdad"
+  },
+  "scope": {
+    "verifier_full_text_read": true,
+    "prior_producer_full_review_reused": true,
+    "verifier_imported": false,
+    "verifier_executed": false,
+    "engineering_cohorts_executed_here": 0,
+    "model_calls": 0,
+    "native_calls": 0,
+    "training_updates": 0,
+    "bounded_runner_reviewed_here": false
+  },
+  "findings": [
+    {
+      "area": "G1 exact distance and target arithmetic",
+      "result": "no static blocker",
+      "detail": "Seven unit-vector identities imply the asserted half-normalized distances independently of the producer. The 2/5 and 1/5 fees give margins 1/65 and -12/65, integer pairs (65,68) and (65,29), and the explicit unit target gives CONTINUE gain 12/65 in the latter case."
+    },
+    {
+      "area": "G2 complete finite bank",
+      "result": "no static blocker",
+      "detail": "The second opposite endpoint with zero fee forces the bank minimum to -1. Missing count and gap in endpoint IDs are rejected; this tests declared completeness, not the truth of external coverage."
+    },
+    {
+      "area": "G3 enclosure orientation",
+      "result": "no static blocker",
+      "detail": "Exact squared inequalities independently verify the rational square-root enclosure and the correct cosine-lower direction for both signs of the dot product. Six Decimal100 comparisons supplement the exact checks; they are not presented as formal interval proofs. The tiny negative-dot case explicitly requires zero lower denominator, cosine -1, and distance upper 1."
+    },
+    {
+      "area": "G4 quality errors and sunk costs",
+      "result": "no static blocker",
+      "detail": "Both quality-error contributions enter once with the conservative sign. Removing already-paid generation costs changes the uncached positive margin to -5/13 and preserves the independently computed cached quality advantage 5/13; the old fee is not charged again."
+    },
+    {
+      "area": "G5-G6 finite input limits",
+      "result": "no static blocker",
+      "detail": "The nine coordinates use admissible individual prime-power denominators and matched dimension. The test requires the exact inner-product bit-cap error, preventing a dimensionality rejection from falsely satisfying the work-limit witness. D=768, K=64 and 256-bit scales are separately admitted; the combined worst case is explicitly not benchmarked."
+    },
+    {
+      "area": "G7 admission separation",
+      "result": "no static blocker",
+      "detail": "The producer leaves bounds_valid unset and does not assert external admission or native execution. The explicit false admission tuple and rejection of None preserve the external truth boundary."
+    },
+    {
+      "area": "source identity and failure handling",
+      "result": "no static blocker",
+      "detail": "The verifier reads bounded exact bytes, checks Git blob and SHA256 identities, compiles those same bytes into explicit packages, and rechecks source identities in finally. Completed groups and final errors are retained. The runner must independently enforce process resources and retain launch/timeout failures."
+    }
+  ],
+  "declared_group_count": 7,
+  "rejection_counts": {
+    "coverage": 2,
+    "domain": 23,
+    "finite_limits": 6,
+    "withheld_admission": 1,
+    "total": 32
+  },
+  "blocking_findings": [],
+  "conclusion": "No remaining static mathematical or verifier-logic blocker found. This record does not establish that any cohort has run or that an online natural-task bound has been admitted."
+}

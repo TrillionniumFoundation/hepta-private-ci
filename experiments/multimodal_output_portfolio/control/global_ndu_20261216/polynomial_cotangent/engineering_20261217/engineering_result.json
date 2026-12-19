@@ -1,0 +1,107 @@
+{
+  "status": "passed",
+  "scope": "deterministic polynomial cotangent engineering",
+  "torch_executed": true,
+  "scientific_trial": false,
+  "training_updates": 0,
+  "random_draws": 0,
+  "python": "3.12.16",
+  "numpy": "2.4.6",
+  "torch": "2.14.1+cpu",
+  "wall_seconds": 2.1733889300000016,
+  "failure": null,
+  "source_sha256": {
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/verify_cotangents.py": "e1cb465804566efe39db2ffd0e292f2bb6b24972f053d9167c1af4b3162b906c",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py": "0705f5351c91995fd0a19cd7c87aabddeeb138d6d0215f6877131abfe3c8526b",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_moments/polynomial_moments.py": "595bf4a3f6d09cef24ec295e36cfeb5197b1177453630bfd537ec04fc26a29aa",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/adapter.py": "180ba7bad0ffaabb318858e8c9c30ffe7c66c0ffd29bfb03592ee46f9f9358c9",
+    "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/renewal/reset_gap_law.py": "4168683aa587af905a91bc19eca2aa3668c476a3e827ce4aa1eebd270bc11866"
+  },
+  "checks": [
+    {
+      "name": "core_oracle",
+      "status": "passed",
+      "metrics": {
+        "parameters_in_reference_only": 3,
+        "max_contraction_error": 4.163336342344337e-17
+      }
+    },
+    {
+      "name": "core_pathwise_difference",
+      "status": "passed",
+      "metrics": {
+        "max_abs_finite_difference_error": 1.3606643589625378e-11
+      }
+    },
+    {
+      "name": "core_own_sample_and_baseline",
+      "status": "passed",
+      "metrics": {
+        "own_sample_invariance_cases": 4,
+        "nonzero_baseline": 0.75,
+        "law_gradient": 0.45000000000000007
+      }
+    },
+    {
+      "name": "core_domain_and_edges",
+      "status": "passed",
+      "metrics": {
+        "invalid_cases": 10,
+        "constant_and_affine": "passed"
+      }
+    },
+    {
+      "name": "torch_pathwise_gradcheck",
+      "status": "passed",
+      "metrics": {
+        "reward_only_gradcheck": true,
+        "log_density_is_not_fixed_data_derivative": true
+      }
+    },
+    {
+      "name": "torch_exact_law",
+      "status": "passed",
+      "metrics": {
+        "cases": [
+          {
+            "theta_exact": "1/4",
+            "worlds": 16,
+            "max_gradient_error": 1.1005692884813456e-16
+          },
+          {
+            "theta_exact": "2/5",
+            "worlds": 16,
+            "max_gradient_error": 1.2088108292118704e-16
+          }
+        ],
+        "baseline": 0.17
+      }
+    },
+    {
+      "name": "torch_fixed_gap_bridge",
+      "status": "passed",
+      "metrics": {
+        "physical_coordinates": 5,
+        "max_gradient_error": 4.440892098500626e-16,
+        "fixed_gap_and_dV_db": "verified"
+      }
+    },
+    {
+      "name": "torch_batch_axis",
+      "status": "passed",
+      "metrics": {
+        "noncontiguous_and_negative_axis": true,
+        "max_vjp_error": 6.938893903907228e-18
+      }
+    },
+    {
+      "name": "torch_rejections",
+      "status": "passed",
+      "metrics": {
+        "higher_order_rejected": true,
+        "invalid_inputs_rejected": 9
+      }
+    }
+  ]
+}

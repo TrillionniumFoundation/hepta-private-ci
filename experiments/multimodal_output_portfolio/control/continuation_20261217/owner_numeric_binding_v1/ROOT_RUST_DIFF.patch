@@ -1,0 +1,428 @@
+--- a/codex-rs/hepta-bellman-operator/src/lib.rs
++++ b/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -26,6 +26,7 @@
+ pub use owner_terminal::FrozenTerminalCellV1;
+ pub use owner_terminal::OwnerTerminalJointError;
+ pub use owner_terminal::OwnerTerminalJointEstimateV1;
++pub use owner_terminal::OwnerTerminalNumericObservationV1;
+ pub use owner_terminal::OwnerTerminalPairV1;
+ pub use owner_terminal::TerminalCellError;
+ pub use owner_terminal::TerminalCellProfileV1;
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
+@@ -25,11 +25,15 @@
+ use crate::TabularOperatorSampleV1;
+ use crate::fit_tabular_operator_strict_v2;
+ 
++#[path = "owner_terminal_controlled.rs"]
++mod controlled;
++
+ #[path = "owner_terminal_joint.rs"]
+ mod joint;
+ pub use joint::FrozenOwnerTerminalJointV1;
+ pub use joint::OwnerTerminalJointError;
+ pub use joint::OwnerTerminalJointEstimateV1;
++pub use joint::OwnerTerminalNumericObservationV1;
+ pub use joint::OwnerTerminalPairV1;
+ pub use joint::evaluate_terminal_joint_from_owner_v1;
+ pub use joint::fit_terminal_joint_from_owner_v1;
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs
+@@ -0,0 +1,61 @@
++//! Additive cooperative control for the existing owner-derived terminal fit.
++//!
++//! This consumes the private frozen plan; no caller-supplied samples or artifact
++//! can replace it. Work units are completed sample and output-cell iterations,
++//! not CPU instructions. Sorting, ledger checks and hashing are checked at their
++//! surrounding boundaries; this is not preemptive execution or a memory meter.
++
++use codex_hepta_learning_ledger::LedgerWriter;
++
++use super::FrozenTerminalCellV1;
++use super::TerminalCellError;
++use crate::LearnedOperatorError;
++use crate::StrictLearnedOperatorError;
++use crate::TabularOperatorArtifactV1;
++use crate::WorkControlError;
++use crate::WorkControlV1;
++use crate::fit_tabular_operator_strict_controlled_v3;
++
++impl FrozenTerminalCellV1 {
++    /// Fit the actual frozen owner plan under a live, nonrenewed work control.
++    ///
++    /// Successful work is N sample iterations plus S*A output-cell iterations.
++    /// A known insufficient operation budget rejects before owner traversal or
++    /// fitting. The final check includes artifact construction and revalidation.
++    /// The caller's signed-evidence time is distinct from the control's Instant.
++    /// Neither this method nor its artifact reports an unmeasured memory value.
++    pub fn fit_controlled_v2(
++        self,
++        owner: &LedgerWriter,
++        now: u64,
++        control: &WorkControlV1,
++    ) -> Result<TabularOperatorArtifactV1, TerminalCellError> {
++        let work_error = |error| {
++            TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                LearnedOperatorError::WorkControl(error),
++            ))
++        };
++        control.checkpoint(0).map_err(work_error)?;
++        if now < self.frozen_at {
++            return Err(TerminalCellError::Unsupported("fit predates dataset freeze"));
++        }
++        let required_operations = self
++            .plan
++            .sensor_ids
++            .len()
++            .checked_mul(self.plan.action_ids.len())
++            .and_then(|cells| self.plan.samples.len().checked_add(cells))
++            .and_then(|work| u64::try_from(work).ok())
++            .ok_or(TerminalCellError::Unsupported("fit work overflow"))?;
++        if required_operations > control.max_operations() {
++            return Err(work_error(WorkControlError::OperationBudgetExceeded));
++        }
++        owner.revalidate_dataset_snapshot(&self.dataset, now)?;
++        control.checkpoint(0).map_err(work_error)?;
++        let artifact = fit_tabular_operator_strict_controlled_v3(self.plan, control)
++            .map_err(TerminalCellError::Fit)?;
++        owner.revalidate_dataset_snapshot(&self.dataset, now)?;
++        control.checkpoint(required_operations).map_err(work_error)?;
++        Ok(artifact)
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs
+@@ -0,0 +1,61 @@
++//! Exercise the public owner-fit entry using the existing real ledger fixture.
++use super::*;
++use crate::LearnedOperatorError;
++use crate::StrictLearnedOperatorError;
++use crate::TerminalCellError;
++
++fn setup_controlled() -> (Fixture, LedgerWriter, FrozenTerminalCellV1) {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    collect(&mut owner, "controlled-r", "read", FixedQ32::ONE.raw());
++    collect(&mut owner, "controlled-s", "abstain", /*raw*/ 0);
++    let frozen = freeze(&owner, "controlled-dataset", /*minimum*/ 1);
++    (fixture, owner, frozen)
++}
++
++#[test]
++fn controlled_owner_fit_preserves_actual_artifact_and_ledger() {
++    let (_fixture, owner, frozen) = setup_controlled();
++    let before = owner.snapshot().unwrap();
++    let expected = crate::fit_terminal_cell_from_owner_v1(&owner, frozen.clone(), 50).unwrap();
++    let (control, _) = WorkControlV1::new(60_000, 4).unwrap();
++    let actual = frozen.fit_controlled_v2(&owner, 50, &control).unwrap();
++    assert_eq!(actual, expected);
++    assert_eq!(owner.snapshot().unwrap(), before);
++    assert!(!actual.authority.grants_any());
++    let read = crate::predict_tabular_operator(&actual, &id("constant-profile-state"), &id("read")).unwrap();
++    let stop = crate::predict_tabular_operator(&actual, &id("constant-profile-state"), &id("abstain")).unwrap();
++    assert_eq!((read.value, stop.value), (FixedQ32::ONE, FixedQ32::ZERO));
++}
++
++#[test]
++fn controlled_owner_fit_rejects_short_budget_and_cancelled_control() {
++    let (_fixture, owner, frozen) = setup_controlled();
++    let before = owner.snapshot().unwrap();
++    let (short, _) = WorkControlV1::new(60_000, 3).unwrap();
++    assert!(matches!(frozen.clone().fit_controlled_v2(&owner, 50, &short),
++        Err(TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++            LearnedOperatorError::WorkControl(WorkControlError::OperationBudgetExceeded))))));
++    let (cancelled, cancellation) = WorkControlV1::new(60_000, 4).unwrap();
++    cancellation.cancel();
++    assert!(matches!(frozen.fit_controlled_v2(&owner, 50, &cancelled),
++        Err(TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++            LearnedOperatorError::WorkControl(WorkControlError::Cancelled))))));
++    assert_eq!(owner.snapshot().unwrap(), before);
++}
++
++#[test]
++fn controlled_owner_fit_rejects_changed_owner_evidence_and_old_time() {
++    let (_fixture, mut owner, frozen) = setup_controlled();
++    let (control, _) = WorkControlV1::new(60_000, 4).unwrap();
++    assert!(matches!(frozen.clone().fit_controlled_v2(&owner, 49, &control),
++        Err(TerminalCellError::Unsupported("fit predates dataset freeze"))));
++    append_outcome(&mut owner, observation(
++        "controlled-correction", "controlled-r", 0, Some("controlled-r.outcome"),
++    ));
++    let corrected = owner.snapshot().unwrap();
++    assert!(matches!(frozen.fit_controlled_v2(&owner, 50, &control),
++        Err(TerminalCellError::Ledger(ProductionLedgerError::Binding(
++            "dataset source revoked, corrected or unavailable")))));
++    assert_eq!(owner.snapshot().unwrap(), corrected);
++}
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs
+@@ -29,6 +29,10 @@
+ use crate::evaluate_joint_entropic_controlled_v1;
+ use crate::fit_joint_transition_model_controlled_v1;
+ use crate::push_id;
++
++#[path = "owner_terminal_numeric.rs"]
++mod numeric;
++pub use numeric::OwnerTerminalNumericObservationV1;
+ 
+ const SCHEME: &str = "owner-terminal.observed-unit-value.empirical-count-ce.v1";
+ 
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs
+@@ -18,6 +18,12 @@
+ use std::path::PathBuf;
+ use std::sync::atomic::AtomicU64;
+ use std::sync::atomic::Ordering;
++
++#[path = "owner_terminal_numeric_tests.rs"]
++mod numeric;
++
++#[path = "owner_terminal_controlled_tests.rs"]
++mod controlled;
+ 
+ static NEXT: AtomicU64 = AtomicU64::new(0);
+ 
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs
+@@ -0,0 +1,112 @@
++//! Exact input-word observation of one real owner terminal CE evaluation.
++//! The detached record supplies no policy, publication or numeric-error authority.
++
++use std::fmt::Write;
++
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use super::FrozenOwnerTerminalJointV1;
++use super::OwnerTerminalJointError;
++use super::OwnerTerminalJointEstimateV1;
++use super::admit;
++use super::evaluate_terminal_joint_from_owner_v1;
++use crate::WorkControlV1;
++
++const MAX_INPUT_BYTES: usize = 192 * 1024;
++const SCHEME: &[u8] = b"hepta.owner-terminal-joint.numeric-observation.v1";
++
++/// Created only by evaluating the private owner candidate and revalidating it.
++/// No constructor accepts a public prediction, caller point or continuation.
++#[derive(Clone, Debug, PartialEq)]
++pub struct OwnerTerminalNumericObservationV1 {
++    point: OwnerTerminalJointEstimateV1,
++    input_json: String,
++    input_digest: Digest32,
++    observation_digest: Digest32,
++}
++
++impl OwnerTerminalNumericObservationV1 {
++    pub fn point(&self) -> &OwnerTerminalJointEstimateV1 {
++        &self.point
++    }
++
++    /// Canonical numeric-only JSON: exact integer counts and original F64 bits.
++    /// A downstream interval checker still has its own finite input domain.
++    pub fn input_json(&self) -> &str {
++        &self.input_json
++    }
++
++    pub fn input_digest(&self) -> Digest32 {
++        self.input_digest
++    }
++
++    pub fn observation_digest(&self) -> Digest32 {
++        self.observation_digest
++    }
++}
++
++impl FrozenOwnerTerminalJointV1 {
++    /// Capture one existing owner evaluation without a second point computation.
++    /// The original observed-unit terminal profile has exactly zero continuation.
++    /// Structural work admission is conservative, not a CPU/RSS measurement or
++    /// a cumulative budget shared across multiple calls. Deadline/cancel is the
++    /// same caller-owned control throughout evaluation, encoding and revalidation.
++    pub fn observe_numeric_from_owner_v1(
++        &self,
++        owner: &LedgerWriter,
++        action: &StableId,
++        now: u64,
++        control: &WorkControlV1,
++    ) -> Result<OwnerTerminalNumericObservationV1, OwnerTerminalJointError> {
++        let samples = self.frozen.plan.samples.len();
++        let base_work = self.frozen.dataset.snapshot.source_record_digests.len()
++            + 4 * samples;
++        // Freeze bounds source rows and samples by 4096; fit bounds each atom set.
++        admit(control, (base_work + samples) as u64)?;
++        let point = evaluate_terminal_joint_from_owner_v1(owner, self, action, now, control)?;
++        let estimate = &point.estimate;
++        let mut input_json = format!(
++            "{{\"eta_f64_bits\":\"{:016x}\",\"point_f64_bits\":\"{:016x}\",\"atoms\":[",
++            estimate.eta.to_bits(),
++            estimate.value_f64.to_bits()
++        );
++        for (index, atom) in estimate.source.atoms.iter().enumerate() {
++            control.checkpoint((base_work + index + 1) as u64)
++                .map_err(OwnerTerminalJointError::WorkControl)?;
++            if atom.next_state_id != self.terminal_boundary_id {
++                return Err(OwnerTerminalJointError::Unsupported("numeric terminal boundary"));
++            }
++            if index != 0 {
++                input_json.push(',');
++            }
++            write!(
++                input_json,
++                "{{\"count\":{},\"reward_q32_raw\":{},\"continuation_f64_bits\":\"0000000000000000\"}}",
++                atom.count,
++                atom.outcome.raw()
++            ).map_err(|_| OwnerTerminalJointError::Unsupported("numeric input encoding"))?;
++            if input_json.len() + 2 > MAX_INPUT_BYTES {
++                return Err(OwnerTerminalJointError::Unsupported("numeric input byte limit"));
++            }
++        }
++        input_json.push_str("]}");
++        let input_digest = Digest32::of_bytes(input_json.as_bytes());
++        let observation_digest = Digest32::of_parts(&[
++            SCHEME,
++            point.output_digest.as_array(),
++            input_digest.as_array(),
++        ]);
++        owner.revalidate_dataset_snapshot(self.dataset(), now)
++            .map_err(OwnerTerminalJointError::Ledger)?;
++        control.checkpoint((base_work + estimate.source.atoms.len()) as u64)
++            .map_err(OwnerTerminalJointError::WorkControl)?;
++        Ok(OwnerTerminalNumericObservationV1 {
++            point,
++            input_json,
++            input_digest,
++            observation_digest,
++        })
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs
+@@ -0,0 +1,126 @@
++//! The output is a signed-ledger fixture observation, not production data.
++use super::*;
++use std::fmt::Write as _;
++
++fn hex_bytes(value: &[u8]) -> String {
++    let mut result = String::with_capacity(2 * value.len());
++    for byte in value {
++        write!(result, "{byte:02x}").unwrap();
++    }
++    result
++}
++
++fn hex_id(value: &StableId) -> String {
++    hex_bytes(value.as_str().as_bytes())
++}
++
++fn pairs_json(pairs: &[OwnerTerminalPairV1]) -> String {
++    pairs.iter().map(|pair| format!(
++        "{{\"episode_id_hex\":\"{}\",\"decision_record_id_hex\":\"{}\",\"decision_event_digest\":\"{}\",\"outcome_record_id_hex\":\"{}\",\"outcome_event_digest\":\"{}\"}}",
++        hex_id(&pair.episode_id), hex_id(&pair.decision_record_id), pair.decision_event_digest,
++        hex_id(&pair.outcome_record_id), pair.outcome_event_digest,
++    )).collect::<Vec<_>>().join(",")
++}
++
++fn emit_numeric_case(candidate: &FrozenOwnerTerminalJointV1,
++                     observation: &crate::OwnerTerminalNumericObservationV1) {
++    let point = observation.point();
++    let estimate = &point.estimate;
++    let source = &estimate.source;
++    let plan = &candidate.frozen.plan;
++    let atoms = source.atoms.iter().map(|atom| {
++        let sources = atom.sources.iter().map(|row| format!(
++            "{{\"sample_id_hex\":\"{}\",\"evidence_digest\":\"{}\"}}",
++            hex_id(&row.sample_id), row.evidence_digest,
++        )).collect::<Vec<_>>().join(",");
++        format!("{{\"next_state_id_hex\":\"{}\",\"reward_q32_raw\":{},\"count\":{},\"probability_q32_raw\":{},\"sources\":[{}]}}",
++            hex_id(&atom.next_state_id), atom.outcome.raw(), atom.count, atom.probability.raw(), sources)
++    }).collect::<Vec<_>>().join(",");
++    let weights = estimate.tilted_weights_f64.iter()
++        .map(|value| format!("\"{:016x}\"", value.to_bits()))
++        .collect::<Vec<_>>().join(",");
++    let declaration = format!(
++        "{{\"artifact_id_hex\":\"{}\",\"producer_id_hex\":\"{}\",\"generation\":{},\"objective_digest\":\"{}\",\"dataset_digest\":\"{}\",\"sensor_core_digest\":\"{}\",\"training_profile_digest\":\"{}\",\"minimum_samples_per_cell\":{},\"frozen_at\":{},\"fitted_at\":{},\"state_id_hex\":\"{}\",\"terminal_boundary_id_hex\":\"{}\"}}",
++        hex_id(&plan.artifact_id), hex_id(&plan.producer_id), plan.generation.get(),
++        plan.objective_digest, plan.dataset_digest, plan.sensor_core_digest, plan.training_profile_digest,
++        plan.minimum_samples_per_cell, candidate.frozen.frozen_at, candidate.fitted_at,
++        hex_id(&candidate.state_id), hex_id(&candidate.terminal_boundary_id),
++    );
++    let source_json = format!(
++        "{{\"model_id_hex\":\"{}\",\"dataset_digest\":\"{}\",\"model_digest\":\"{}\",\"state_id_hex\":\"{}\",\"action_id_hex\":\"{}\",\"sample_count\":{},\"estimate_digest\":\"{}\",\"synthetic\":{},\"authority_grants_any\":{},\"atoms\":[{}]}}",
++        hex_id(&source.model_id), source.dataset_digest, source.model_digest, hex_id(&source.state_id),
++        hex_id(&source.action_id), source.sample_count, source.estimate_digest, source.synthetic,
++        source.authority.grants_any(), atoms,
++    );
++    let estimate_json = format!(
++        "{{\"scheme\":\"{}\",\"target_id_hex\":\"{}\",\"target_digest\":\"{}\",\"contract_digest\":\"{}\",\"eta_f64_bits\":\"{:016x}\",\"value_f64_bits\":\"{:016x}\",\"tilted_weights_f64_bits\":[{}],\"weight_sum_f64_bits\":\"{:016x}\",\"output_digest\":\"{}\",\"numerical_error_bound\":null,\"population_error_bound\":null,\"authority_grants_any\":{}}}",
++        estimate.scheme, hex_id(&estimate.target_id), estimate.target_digest, estimate.contract_digest,
++        estimate.eta.to_bits(), estimate.value_f64.to_bits(), weights, estimate.weight_sum_f64.to_bits(),
++        estimate.output_digest, estimate.authority.grants_any(),
++    );
++    println!(
++        "HEPTA_OWNER_NUMERIC_V1 {{\"schema\":\"owner-terminal-rust-numeric-observation-v1\",\"fixture_only\":true,\"input_json_hex\":\"{}\",\"input_sha256\":\"{}\",\"observation_digest\":\"{}\",\"owner_scheme\":\"{}\",\"owner_binding_digest\":\"{}\",\"owner_output_digest\":\"{}\",\"evaluated_at\":{},\"terminal_boundary_id_hex\":\"{}\",\"owner_declaration\":{},\"all_source_pairs\":[{}],\"source_pairs\":[{}],\"estimate\":{},\"source\":{}}}",
++        hex_bytes(observation.input_json().as_bytes()), observation.input_digest(), observation.observation_digest(),
++        point.scheme, point.owner_binding_digest, point.output_digest, point.evaluated_at,
++        hex_id(&point.terminal_boundary_id), declaration, pairs_json(&candidate.pairs),
++        pairs_json(&point.source_pairs), estimate_json, source_json,
++    );
++}
++
++#[test]
++fn actual_owner_numeric_reference_binding_has_exact_counts_and_input_words() {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    let one = FixedQ32::ONE.raw();
++    for (name, action, raw) in [
++        ("nr-low", "read", -one), ("nr-high-a", "read", one),
++        ("nr-high-b", "read", one), ("ns-a", "abstain", 0), ("ns-b", "abstain", 0),
++    ] {
++        collect(&mut owner, name, action, raw);
++    }
++    let frozen = freeze(&owner, "numeric-binding-dataset", /*minimum*/ 2);
++    let before = owner.snapshot().unwrap();
++    for eta in [1.0 / 1024.0, 0.7, 16.0] {
++        let candidate = fit_terminal_joint_from_owner_v1(
++            &owner, frozen.clone(), eta, /*now*/ 50, &control(),
++        ).unwrap();
++        for action in ["read", "abstain"] {
++            let observation = candidate.observe_numeric_from_owner_v1(
++                &owner, &id(action), /*now*/ 50, &control(),
++            ).unwrap();
++            let estimate = &observation.point().estimate;
++            assert_eq!(estimate.eta.to_bits(), eta.to_bits());
++            assert_eq!(estimate.source.sample_count, if action == "read" { 3 } else { 2 });
++            assert_eq!(observation.input_digest(), Digest32::of_bytes(observation.input_json().as_bytes()));
++            assert_eq!((estimate.numerical_error_bound, estimate.population_error_bound), (None, None));
++            assert!(!estimate.authority.grants_any());
++            assert!(!estimate.source.authority.grants_any());
++            assert_eq!(owner.snapshot().unwrap(), before);
++            emit_numeric_case(&candidate, &observation);
++        }
++    }
++}
++
++#[test]
++fn numeric_observation_preserves_owner_correction_and_work_admission() {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    collect(&mut owner, "bound-r", "read", FixedQ32::ONE.raw());
++    collect(&mut owner, "bound-s", "abstain", /*raw*/ 0);
++    let candidate = fit_terminal_joint_from_owner_v1(
++        &owner, freeze(&owner, "numeric-gates", /*minimum*/ 1),
++        /*eta*/ 1.0, /*now*/ 50, &control(),
++    ).unwrap();
++    let work = candidate.frozen.dataset.snapshot.source_record_digests.len()
++        + 5 * candidate.frozen.plan.samples.len();
++    let (too_small, _) = WorkControlV1::new(60_000, (work - 1) as u64).unwrap();
++    assert!(matches!(candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &too_small),
++        Err(OwnerTerminalJointError::WorkControl(WorkControlError::OperationBudgetExceeded))));
++    let (cancelled, cancellation) = WorkControlV1::new(60_000, work as u64).unwrap();
++    cancellation.cancel();
++    assert!(matches!(candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &cancelled),
++        Err(OwnerTerminalJointError::WorkControl(WorkControlError::Cancelled))));
++    append_outcome(&mut owner, observation("bound-corrected", "bound-r", 0, Some("bound-r.outcome")));
++    assert!(matches!(candidate.observe_numeric_from_owner_v1(&owner, &id("read"), 50, &control()),
++        Err(OwnerTerminalJointError::Ledger(_))));
++}

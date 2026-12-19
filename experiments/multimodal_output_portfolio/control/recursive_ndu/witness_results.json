@@ -1,0 +1,110 @@
+{
+  "schema": "recursive-ndu-finite-witnesses-v1",
+  "complete": true,
+  "tests_run": 13,
+  "failures": 0,
+  "errors": 0,
+  "python": "3.12.16",
+  "platform": "Linux",
+  "seconds": 0.05492169900026056,
+  "source_sha256": {
+    "risk_reference.py": "dfcc5a541a51e7507f897a31c5ebaa95c8929b7c761f45ba748161ac77261825",
+    "tree_reference.py": "8c1e6bd90e1f78d63416ebc174ef12bf993e831186a576fdacbfc5cc9ecd0247",
+    "verify.py": "5331717c3830e37c197d770844167d99a98962a6f0fb2842f623478f75e759bc"
+  },
+  "records": {
+    "finite_budgeted_dp": {
+      "policies_enumerated": 36,
+      "best_value": 0.65,
+      "maximum_path_cost": 3,
+      "budget2_value": 0.31999999999999995,
+      "fixed_text_value": 0.3690701963798388
+    },
+    "clairvoyant_overhead_ceiling": {
+      "expensive": {
+        "best_fixed": 0.6690701963798387,
+        "clairvoyant": 0.95,
+        "maximum_possible_controller_gap": -0.2190701963798387,
+        "cannot_beat_fixed": true
+      },
+      "cheap": {
+        "best_fixed": 0.6690701963798387,
+        "clairvoyant": 0.95,
+        "maximum_possible_controller_gap": 0.2709298036201613,
+        "cannot_beat_fixed": false
+      },
+      "positive_ceiling_does_not_prove_learnability": true
+    },
+    "mean_is_not_conditional_distribution": {
+      "risky_ce": 0.3798854930417224,
+      "mean_plugin": 0.5
+    },
+    "constant_eta_tower": {
+      "nested": 0.6112322332116309,
+      "flattened": 0.6112322332116309
+    },
+    "decimal_reference": {
+      "cases": 5,
+      "precision": 90,
+      "max_error": 5.551115123125783e-17
+    },
+    "changing_direct_terminal_criterion": {
+      "root_mean_prefers_risky": 1.0,
+      "later_eta1_risky_value": 0.5662191695169727,
+      "safe": 0.9,
+      "nested_profile_instead_commits_to_future_safe_choice": 0.9
+    },
+    "finite_binomial_coverage": {
+      "distributions": 24,
+      "minimum": 0.9921875,
+      "not_all_distributions_proof": true
+    },
+    "path_value_gradient": {
+      "weights": [
+        0.7499999999999999,
+        0.25
+      ],
+      "finite_difference": 0.7499999999383,
+      "parameter_gradient_without_chain_rule": false
+    },
+    "plugin_upward_bias": {
+      "true_ce": 0.3798854930417224,
+      "expected_n1": 0.5,
+      "expected_n2": 0.4399427465208612,
+      "n2_bias": 0.06005725347913876
+    },
+    "offline_gate": {
+      "strong": {
+        "chosen": "candidate",
+        "promoted": true,
+        "certified_lower_gap": 0.3427913229063917,
+        "scope": "offline frozen-policy selection; floating point bounds"
+      },
+      "small_unproven_gain": {
+        "chosen": "baseline",
+        "promoted": false,
+        "certified_lower_gap": 0.0,
+        "scope": "offline frozen-policy selection; floating point bounds"
+      },
+      "online_fallback_cost_is_not_waived": true
+    },
+    "policy_improvement": {
+      "root_values": [
+        0.31999999999999995,
+        0.3690701963798388,
+        0.65
+      ],
+      "root_actions": [
+        "STOP",
+        "fixed_text",
+        "observe"
+      ]
+    },
+    "equal_terminal_law_different_resolution": {
+      "early": 0.3798854930417224,
+      "late": 0.28310958475848635,
+      "same_terminal_bernoulli_law": true
+    }
+  },
+  "scope": "finite stdlib reference; not neural/GPU performance or formal machine proof"
+}

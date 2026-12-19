@@ -1,0 +1,220 @@
+{
+  "schema": "neural-media-training-inference-equivalence-acceptance-v1",
+  "status": "STATIC_METHOD_AND_ACCEPTANCE_PREDICATES_ONLY",
+  "proof": {
+    "name": "NEURAL_MEDIA_TRAINING_INFERENCE_EQUIVALENCE_ZH.md",
+    "git_blob": "106b06dc946056dd982d64b6da2c2682882d7770",
+    "sha256": "751c649fd15d0705ce8ca73d7c8d685f4244e2904a2010c5d0d062ec53ce843c",
+    "bytes": 17144,
+    "lines": 228
+  },
+  "source_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_worker_v1",
+  "source_bindings": {
+    "neural_media_codecs.py": {
+      "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb",
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+      "bytes": 7793,
+      "lines": 194,
+      "independent_immutable_blob_readback": true
+    },
+    "neural_media_model.py": {
+      "git_blob": "ba632fa504946c2a1f5d90898bc90dbe1fe1b085",
+      "sha256": "add4ecfb4b46d4488c5374543d9be80e0d66a95ba2fb337404138dcee960242d",
+      "bytes": 8867,
+      "lines": 198,
+      "independent_immutable_blob_readback": true
+    },
+    "neural_media_tree.py": {
+      "git_blob": "15d0c6b38aeb922751cbaf5d9e2ab8a167adfa16",
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+      "bytes": 11638,
+      "lines": 259,
+      "independent_immutable_blob_readback": true
+    },
+    "neural_media_worker.py": {
+      "git_blob": "2e63e87a3420cf9753f15137d477eae175240d0f",
+      "sha256": "efac5ce7e2023c31590519ded4ab2d1a2b6427d3ecd075377585267ad17f1f28",
+      "bytes": 22820,
+      "lines": 450,
+      "independent_immutable_blob_readback": true
+    },
+    "empirical_entropic_interval.py": {
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "bytes": 8862,
+      "lines": 242,
+      "scope": "unchanged frozen numerical reference; no new execution"
+    }
+  },
+  "unchanged_contract": {
+    "git_blob": "fafa1786d333438fdb7765fc7aa5c10f915070ce",
+    "sha256": "25c172325413d35aff2679afacc6f2f6102e51c2a553448464f62ab5d133b47c",
+    "bytes": 10702,
+    "lines": 105
+  },
+  "supporting_proofs": {
+    "design": "bbdca2aee9000bda89f6cbca948b7da17751f135",
+    "encoder_fibre": "13639851a146174d1f89eb4f69e32acee5f28fb0",
+    "joint_model_policy": "6925356adbc596d4a3f064b65b810f79d42e5338",
+    "population_error": "b51cea8aeb903ee71a202fc94aff217abdeb28ad"
+  },
+  "numerical_target": {
+    "eta_f64_bits": "3ff0000000000000",
+    "continuation_f64_bits": "0000000000000000",
+    "quality": "sum(q_m)/8+min(q_m)/2",
+    "fee_by_depth": [
+      [
+        "10",
+        "64"
+      ],
+      [
+        "15",
+        "64"
+      ],
+      [
+        "19",
+        "64"
+      ]
+    ],
+    "reward_common_bounds": [
+      [
+        "-19",
+        "64"
+      ],
+      [
+        "54",
+        "64"
+      ]
+    ],
+    "reward_range_width": [
+      "73",
+      "64"
+    ],
+    "per_leaf_q32_error_bound": [
+      "1",
+      "8589934592"
+    ],
+    "gate_margin": [
+      "1",
+      "4294967296"
+    ],
+    "count_law_not_iid_sample": true
+  },
+  "executable_predicates": [
+    {
+      "id": "I_SOURCE_BANK",
+      "scope": "file identities plus external producer admission",
+      "predicate": "Exact final source bytes, source pre/post checks, BANK_MANIFEST external SHA, 16 fixed participant-disjoint packets and full input/target damage relation",
+      "observed": null,
+      "limitation": "Worker itself does not authenticate original video or encoder producer; no live receipt is claimed here"
+    },
+    {
+      "id": "I_ROWS",
+      "scope": "exact rational record checks",
+      "predicate": "For each stored five-word F32 policy row: exact rationals, normalize, floor 11*p, distribute leftovers by decreasing remainder then index, add one; match stored five positive integer counts summing16",
+      "observed": null
+    },
+    {
+      "id": "I_TREE",
+      "scope": "each of224 complete actual tree records",
+      "predicate": "9 nodes/76 payload records/73 leaves; root STOP=64*kS; first+STOP=2*ka*lS; two refinements=ka*lb; total1024; verify referenced node and payload indices/remaining/action path",
+      "observed": null
+    },
+    {
+      "id": "I_REWARD",
+      "scope": "record consistency, not independent rescoring of absent bytes",
+      "predicate": "Recompute Q from four referenced rational payload qualities; fee(depth)=10/64,15/64,19/64; R=Q-fee; round(R*2^32) ties-even; require point error<=2^-33",
+      "observed": null
+    },
+    {
+      "id": "I_ROOT_MIX",
+      "scope": "28 strict batches",
+      "predicate": "Concatenate eight trees in fixed packet/leaf order, 584 atoms totalcount8192, zero continuation and eta1; exact sorted compact original JSON/SHA equals saved strict-reference input",
+      "observed": null
+    },
+    {
+      "id": "I_GATE",
+      "scope": "training accept/hold",
+      "predicate": "For each gated proposal: commit iff CEnew.lower-CEold.upper>2^-32; gain lower is that difference minus2^-32; held old checkpoint/report stay current. Ungated commits always but preserves gate result",
+      "observed": null
+    },
+    {
+      "id": "I_CHAIN",
+      "scope": "17 full F32LE parameter objects plus all16 proposals",
+      "predicate": "Original shapes/order/827187 finite parameters and byte sizes; exact layout.static_output_feedback and arm binding; old/proposed/retained SHA chain;4 arms*4 proposals, no missing hold; initial Q32 inputs identical, and compare rational R if claiming exactly equal reward-unquantized initial law",
+      "observed": null,
+      "limitation": "Gradient hashes alone do not independently reconstruct actual backward or parameter update"
+    },
+    {
+      "id": "I_INFORMATION",
+      "scope": "source/runtime evidence and stored consistency",
+      "predicate": "Actor arguments only original encoder h/mask and action/decoded feedback/remaining; identical public history has identical h/p/count. Target/ID/private sigma not extra actor arguments",
+      "observed": null,
+      "limitation": "Raw prefix media not all retained; public-key bytes framing and full forward computation not independently reconstructible from hashes"
+    },
+    {
+      "id": "I_INITIAL_FINITE_FIBRE",
+      "scope": "one fixed eight-packet finite support and full legal bytes-history policy relaxation",
+      "predicate": "Check that equality of root h0+mask implies equality of externally admitted complete legal input X; eight distinct root keys suffice. Bind the checkpoint including static flag, same legal menus/costs and no extra observations.",
+      "observed": null,
+      "limitation": "Finite inverse-map result only: does not show a shared NN can express the inverse, preserve full history, remain stable under perturbations, or cover natural population/new videos."
+    },
+    {
+      "id": "I_ORACLE",
+      "scope": "four fixed-generator public-history relaxations",
+      "predicate": "Correct public-history groups; original conditional membership weights;T16=(sum q+11min q)/16; positive same-center L/U; report log(U/L)+2^-32 only",
+      "observed": null,
+      "limitation": "Full output-bytes history may reveal more than the actual 15-mean-plus-valid feedback and 16-state actor. This is an optimistic information/row relaxation, not a deployable optimum for that compressed actor, outer-generator or shared-NN global optimum; intervals/source binding still required."
+    },
+    {
+      "id": "I_COMPLETE",
+      "scope": "actual engineering outcome",
+      "predicate": "Normal final exit and all224 actual trees/28 strict batches/4 oracles/16 proposals; source/input postchecks; complete failure and resource receipts within independently approved budget",
+      "observed": null
+    },
+    {
+      "id": "I_ONLINE_EQUIVALENCE",
+      "scope": "future online interpreter only",
+      "predicate": "Same reachable F32 state/head/policy words, same codec bytes, exact k/16 conditional action law, independent fair innovations, same STOP/fees/buffers",
+      "observed": null,
+      "limitation": "No actual online sampler is implemented or tested by this static note"
+    }
+  ],
+  "missing_for_stronger_claims": {
+    "full_prefix_reproduction": false,
+    "full_gradient_reconstruction": false,
+    "foundation_encoder_trained": false,
+    "physical_cost_calibration": null,
+    "natural_population_joint_error_bound": null,
+    "uniform_encoder_fibre_error_bound": null,
+    "recurrent_state_sufficiency_bound": null,
+    "shared_neural_global_optimization_error": null,
+    "online_sampler_law_validation": null,
+    "static_source_proof_implies_deployment_acceptance": false
+  },
+  "transport_boundary": {
+    "current_natural_bank_delivery": "4c8982a2981cabc1e078a6207bb7f0c875acf599",
+    "old_epic_failed_receipt": "d29af904bd008db3aaa2511e8a8eac1398720504",
+    "old_success_rows": 3,
+    "old_partial_rows": 6,
+    "old_unattempted_rows": 7,
+    "prefix_verify_plan": "8e79b282d38ca272c06632b23b1fc5e020213cd4",
+    "prefix_observation_is_future_immutable_lease": false,
+    "future_assembly_schema_required": true,
+    "current_P_accepts_failed_old_receipt": false,
+    "any_old_receipt_modified": false
+  },
+  "new_execution": {
+    "ast": false,
+    "import": false,
+    "model": false,
+    "codec": false,
+    "rng": false,
+    "gradient": false,
+    "interval_call": false,
+    "network_payload": false,
+    "H": false,
+    "git_ref": false,
+    "method_evidence_is_not_actual_science": true
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.ndu.local-odds-native-verifier-static-review.v1",
+  "status": "no_static_interface_blocker",
+  "source": {
+    "final_blob": "cc91156ca94216f4d0710a1abcc843d9ccdf6987",
+    "bytes": 17505,
+    "sha256": "946b784aa0bbed441871038b721728c82377f9c123791a1a5a843b9e5b1b77a3",
+    "initial_fully_read_blob": "c720608ae6090e23cb0d4f6179f1960777db7842",
+    "initial_lines": 343,
+    "final_lines": 356
+  },
+  "scope": "Complete initial verifier source read plus complete ordered final delta. Reviewed against actual HIA assembly, VerifiedProgram, VM and direct-native API source. This does not review the separate supervisor or every upstream bundle module.",
+  "checked": [
+    "Frozen six-input pins bind the two assembly/Core pairs, final exact oracle3ee910 and upstream bundle. Hash and compile use the same admitted bytes for oracle and each intercepted Hepta import.",
+    "Hepta imports must be within the staged pinned module inventory, preexisting Hepta modules are rejected, and hosted-default helper mode is checked by absence of all HEPTA_ environment keys.",
+    "assemble_program and verify_program receive the original frozen assembly/Core bytes and compare canonical_bytes; the exact six-u64/one-u64, one-function/one-block/170-op shape is checked.",
+    "Actual direct emitter result is checked for export and1520-byte function frame, then ordinary GNU ld compilation has an explicit remaining timeout and parent-death guarded tool execution. Generated object, ELF, commands and build receipts are preserved.",
+    "ELF source identity is checked before ctypes.CDLL and again after each variant. Six arguments and return use c_uint64; host_words validates the captured Python values before the FFI call.",
+    "For each frozen415-case variant, native full word equals VM full word before independent Fraction corner verification. VM returned/172ticks/64word/all-zero resources match the actual read runtime source with max_steps172,max_heap_bytes0,max_call_depth1.",
+    "All380valid/35invalid/12tie cases per variant and15pre-FFI host rejections are explicit. Original case data, full VM report and exact oracle expectation are written and flushed per completed case.",
+    "Final changes separately count attempted versus returned native/VM calls, retain partial Python-exception counters, record default helper selection, and change late stdout publication to an explicit failed verification artifact.",
+    "Original inputs and all staged upstream files are hash-checked after invocation; output, logs, source identity and claims retain ordinary hosted finite comparison scope."
+  ],
+  "limitations": [
+    "No Python AST/import, HIA admission, oracle invocation, compile, native call or H/ref operation was performed by this review.",
+    "The planned830native plus830VM and15host rejection counts are prospective; actual receipts remain required.",
+    "The56-file/736960-byte upstream closure is pinned and fail-closed on missing/unfrozen imports, but complete per-module source review and supervisor/resource review remain separately owned.",
+    "A process crash or kill can prevent in-memory attempt counters from being serialized; existing flushed prefix records and outer supervisor result are authoritative in that failure case.",
+    "Compiled native calls have the backend's trusted linker/loader/libc/hardware assumptions. Finite agreement does not establish all-input machine refinement;170ops remain outside the existing64op SafeCore proof.",
+    "No action sampling, actor training, numerical trajectory law or complete Bellman solve is included."
+  ],
+  "related_oracle_review": "0004e6154bb392f9b4b439d68deb4fc3bac29e2a",
+  "related_selector_review": "d4601b1d3faf3a46a6cf45faa13cf773ccd3bc27"
+}

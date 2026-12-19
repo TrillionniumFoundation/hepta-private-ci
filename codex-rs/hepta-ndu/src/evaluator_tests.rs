@@ -450,3 +450,68 @@ fn candidate_support_digest_binds_organ_and_contribution_semantics() {
 
     assert_ne!(first_support, second_support);
 }
+
+#[test]
+fn invalid_scalarization_is_rejected_for_every_frontier_shape() {
+    let one = FixedQ32::ONE.raw();
+    let weights = |values: &[(&str, i64)]| ScalarizationProfile {
+        profile_id: id("invalid-weights"),
+        weights: values
+            .iter()
+            .map(|(axis, raw)| AxisValue {
+                axis: id(axis),
+                value: FixedQ32::from_raw(*raw),
+            })
+            .collect(),
+    };
+    let invalid = [
+        (weights(&[]), NduError::IncompleteScalarization),
+        (
+            weights(&[("success", one)]),
+            NduError::IncompleteScalarization,
+        ),
+        (
+            weights(&[("success", one), ("unknown", 0)]),
+            NduError::IncompleteScalarization,
+        ),
+        (
+            weights(&[("success", -1), ("latency", one)]),
+            NduError::InvalidWeight("success".to_string()),
+        ),
+        (
+            weights(&[("success", one + 1), ("latency", 0)]),
+            NduError::InvalidWeight("success".to_string()),
+        ),
+        (
+            weights(&[("success", 0), ("latency", 0)]),
+            NduError::IncompleteScalarization,
+        ),
+        (
+            weights(&[("success", one), ("latency", one)]),
+            NduError::IncompleteScalarization,
+        ),
+        (
+            weights(&[("success", one), ("success", 0)]),
+            NduError::DuplicateAxis("success".to_string()),
+        ),
+    ];
+    // Only abstain, a unique dominating candidate, and a genuine tradeoff
+    // must apply the same configuration contract before choosing a branch.
+    for rows in [
+        vec![contribution("abstain", 0, 0)],
+        vec![contribution("abstain", 0, 0), contribution("work", 1, 0)],
+        vec![contribution("abstain", 0, 0), contribution("work", 1, 1)],
+    ] {
+        for (scalarization, expected) in &invalid {
+            let profile = profile();
+            let policy = must(legacy_evaluation_policy(&profile));
+            let error = must_err(evaluate_candidates_with_policy(
+                set(rows.clone()),
+                profile,
+                Some(scalarization.clone()),
+                policy,
+            ));
+            assert_eq!(error, expected.clone());
+        }
+    }
+}

@@ -1,0 +1,78 @@
+{
+  "schema": "muni-natural-feature-static-preflight-v1",
+  "complete": true,
+  "source": {
+    "path": "/workspace/scratch/a278d1385037/hepta-private-ci/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/preflight_quality.py",
+    "bytes": 4137,
+    "sha256": "084229677ed212ad87d2f539467da42f03bcec8551a161f8d4695c0dbb4f7fce"
+  },
+  "protocol": {
+    "path": "/workspace/scratch/a278d1385037/hepta-private-ci/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/PROTOCOL.md",
+    "bytes": 19642,
+    "sha256": "de1d6d96f9bc365ec7f28a1092019cadd2d738adea67994c7fbe1371ada9e47b"
+  },
+  "source_files": [
+    {
+      "path": "/workspace/scratch/a278d1385037/hepta-private-ci/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_contract.py",
+      "bytes": 5229,
+      "sha256": "6b9c18660259272c0e3827f477b4c436e47bb923248ffdb75cafd00edae1a785"
+    },
+    {
+      "path": "/workspace/scratch/a278d1385037/hepta-private-ci/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_components.py",
+      "bytes": 16700,
+      "sha256": "a85ca94710ac7809f709fbb79d19d3d39348fc35b3e2da503a8ca362f30f2f72"
+    },
+    {
+      "path": "/workspace/scratch/a278d1385037/hepta-private-ci/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_metrics.py",
+      "bytes": 3780,
+      "sha256": "0b2b849311a8accebd3f52ac694d6d48ed96b15275364563f18217bf39e4e67e"
+    },
+    {
+      "path": "/workspace/scratch/a278d1385037/hepta-private-ci/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/run_quality.py",
+      "bytes": 23421,
+      "sha256": "8dd52a24ab8f43d6589468ba703ed4162ceb1bf50d7fb4d6aaaf10c41bdf4038"
+    },
+    {
+      "path": "/workspace/scratch/a278d1385037/hepta-private-ci/experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/admit_quality.py",
+      "bytes": 7529,
+      "sha256": "533509060974eebf43cf792c539cc0faddde319b98072c7d95b08f6301645d51"
+    }
+  ],
+  "no_learned_model_loaded_or_forwarded": true,
+  "sources_compile_and_global_references_checked": true,
+  "metric_fixture_checks": [
+    "copy ceiling",
+    "cyclic context rank",
+    "undefined zero norm"
+  ],
+  "clip_visual_parameters": 303966208,
+  "clip_cpu_parameter_bytes": 1215864832,
+  "clip_canonical_native_parameter_bytes": 608665600,
+  "muni_selected_parameter_bytes": 396800000,
+  "memory_is_not_peak_guarantee": true,
+  "calculated_dense_cost": {
+    "clip_per_image": 81012768768,
+    "clip_batch": 648102150144,
+    "encoder_batch": 239075328,
+    "flow_conditional_per_sample": 69206016,
+    "flow_unconditional_per_sample": 68026368,
+    "flow_conditional_calls": 396,
+    "flow_unconditional_calls": 396,
+    "flow_batch_nfe": 792,
+    "flow_sample_nfe": 6336,
+    "flow_mac": 434752192512,
+    "neural_dense_mac": 1083093417984,
+    "gallery_dense_mac": 2015232,
+    "total_counted_dense_mac": 1083095433216
+  },
+  "expected_call_counts": {
+    "clip_patch_calls": 1,
+    "clip_mlp_linear_calls": 48,
+    "clip_attention_calls": 24,
+    "clip_final_projection_calls": 1,
+    "muni_encoder_linear_calls": 8,
+    "conditional_flow_linear_calls": 14652,
+    "unconditional_flow_linear_calls": 13860,
+    "total_observed_dense_events_expected": 28594
+  }
+}

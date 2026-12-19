@@ -1,0 +1,156 @@
+{
+  "schema": "hepta.joint-subtree-tightening.static-entry-diff.v1",
+  "status": "source_only_not_AST_imported_or_executed",
+  "runner": {
+    "baseline": {
+      "bytes": 26964,
+      "sha256": "d94c8be0feb6fac637d00759653b4a338924893a9f0bccaa08ccf51ea6cc6f6d",
+      "git_blob": "1446be6198c2d8b8e3e7cf8c7ba0f4b550da5603"
+    },
+    "candidate": {
+      "bytes": 34191,
+      "sha256": "29cf0c5d6b2508ee61b3e67893e0d56425aba5e5900139a9b222b0ee4bb94b6b",
+      "git_blob": "03dc2bef89c8fe4bdf2066a3cbfd216f0fa5a261"
+    },
+    "reverse_byte_exact": true,
+    "changed_blocks": [
+      {
+        "label": "input index name",
+        "count": 7,
+        "global": true
+      },
+      {
+        "label": "scope",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "new task",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "immutable 1D input",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "ten source pins",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "seven modules",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "nineteen input size",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "nineteen input routing",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "joint result and exact encoding schema",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "one joint composition call",
+        "count": 1,
+        "global": false
+      }
+    ],
+    "resource_and_process_body_unchanged": true
+  },
+  "stager": {
+    "baseline": {
+      "bytes": 7582,
+      "sha256": "fe00c70d59293ac3fe8e85a45233a06d3370dcc6a688e86fb8448f518a8dce3f",
+      "git_blob": "9a7870884a593adc71aec4cb1757978137d0370e"
+    },
+    "candidate": {
+      "bytes": 7669,
+      "sha256": "3953438a8968bc2e5fb5aecd747e74717f46ca69b347c6886b1d57d2bf0595fe",
+      "git_blob": "bfc715545522eb8d94cb609057c3df9ccfc5be97"
+    },
+    "reverse_byte_exact": true,
+    "changed_blocks": [
+      {
+        "label": "stage scope",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "new task",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "eleven staged files",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "four bounded bundles",
+        "count": 1,
+        "global": false
+      },
+      {
+        "label": "new stage schema",
+        "count": 2,
+        "global": true
+      },
+      {
+        "label": "complete namespace",
+        "count": 1,
+        "global": false
+      }
+    ],
+    "resource_and_publication_body_unchanged": true
+  },
+  "manifest": {
+    "bytes": 3477,
+    "sha256": "673a9dc78733ab24e4c8b7ce3d7588b9611219afd2ca49f51b55dbf516d169e6",
+    "git_blob": "7a560fc4115c03ddc47e76fa74b114b3c82940a3"
+  },
+  "execution_contract": {
+    "bytes": 5927,
+    "sha256": "1c073c4ee092a47e345714c0468bd3fbc2bcc3bb04533ff8f1b3b81846e879c4",
+    "git_blob": "ae653d8f63969fe3a5593eb3d7af1fb7104ddf42"
+  },
+  "static_bytes": {
+    "source_bytes": 165462,
+    "incoming_bytes": 225500,
+    "stager_bytes": 7669,
+    "stage_success_receipt_upper_bytes": 3931,
+    "staged_retained_upper_bytes": 464167,
+    "runner_prelaunch_retained_upper_bytes": 568024,
+    "unchanged_prelaunch_limit_bytes": 589824,
+    "margin_bytes": 21800,
+    "assumption": "Only fixed incoming/stager/staged/source_snapshot and successful stage receipt; provider logs remain outside task. Actual runner checks all task files before launch."
+  },
+  "inputs": {
+    "count": 19,
+    "bytes": 5237853,
+    "index": {
+      "bytes": 4357,
+      "sha256": "231d5cde98c9807eb1385f839534bf48ffc299a1db7ed2d7fe91241bd1a2e4ef",
+      "git_blob": "e4bc4bff71080471953ccda467009932ab7c0b1d"
+    }
+  },
+  "source_review": "031781cf1306b64e176081b7340c3b1645fa62a0",
+  "not_claimed": [
+    "AST or import",
+    "numerical execution",
+    "output size measured after LP",
+    "independent LP replay",
+    "F64 law accuracy",
+    "new experimental acceptance"
+  ],
+  "all_original_science_and_numerical_sources_unchanged": true
+}

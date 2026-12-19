@@ -1,0 +1,1865 @@
+{
+  "schema": "hepta-risk-calibration-witness-v1",
+  "complete": true,
+  "elapsed_seconds": 0.3861047660029726,
+  "precision_digits": 90,
+  "flat_cases": 30,
+  "binary_derivative_bisections": [
+    {
+      "eta": 0.2,
+      "root": "0.86188325029039215582338498394266679210013502531408737997856921092653638054474653460550751",
+      "discrepancy": 0.0
+    },
+    {
+      "eta": 1.0,
+      "root": "0.75000000000000000000000000000000000000000000000000000001900962149488545192929177584307152",
+      "discrepancy": 1.1102230246251565e-16
+    },
+    {
+      "eta": 4.0,
+      "root": "0.60812675726859313513132407014479557987943373692205795618802130630375308178315702564429325",
+      "discrepancy": 0.0
+    },
+    {
+      "eta": 8.0,
+      "root": "0.56073266412957460047386610091599562659210472799811723592811771489866393220339126345886455",
+      "discrepancy": 1.1102230246251565e-16
+    }
+  ],
+  "flat_maximum_score_error": 2.6645352591003757e-15,
+  "inversion_maximum_error": 1.1102230246251565e-16,
+  "log_kkt_maximum_spread": 2.6645352591003757e-15,
+  "hierarchy_cases": 25,
+  "grid_points_per_case": 969,
+  "grid_evaluations": 24225,
+  "hierarchy_maximum_score_error": 2.220446049250313e-16,
+  "maximum_hierarchy_directional_derivative": 1.982051314382612e-15,
+  "properized_grid_count": 495,
+  "properized_maximum_score_error": 8.881784197001252e-16,
+  "invalid_inputs_rejected": 7,
+  "flat_results": [
+    {
+      "p": [
+        0.9,
+        0.1
+      ],
+      "eta": 0.0,
+      "alpha": 1.0,
+      "q": [
+        0.8999999999999999,
+        0.10000000000000003
+      ],
+      "true_law_risk_score": -0.3250829733914482,
+      "optimal_risk_score": -0.3250829733914483,
+      "risk_score_improvement": -1.1102230246251565e-16,
+      "expected_log_score_regret": 1.124100812432971e-16,
+      "total_variation": 6.938893903907228e-17,
+      "log_kkt_spread": 1.249000902703301e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.9,
+        0.1
+      ],
+      "eta": 0.2,
+      "alpha": 0.8333333333333334,
+      "q": [
+        0.8618832502903921,
+        0.13811674970960783
+      ],
+      "true_law_risk_score": -0.373938953381199,
+      "optimal_risk_score": -0.36501016964919747,
+      "risk_score_improvement": 0.00892878373200151,
+      "expected_log_score_regret": 0.006654532709624933,
+      "total_variation": 0.03811674970960785,
+      "log_kkt_spread": 1.1102230246251565e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.9,
+        0.1
+      ],
+      "eta": 1.0,
+      "alpha": 0.5,
+      "q": [
+        0.7499999999999999,
+        0.25
+      ],
+      "true_law_risk_score": -0.6931471805599452,
+      "optimal_risk_score": -0.47000362924573535,
+      "risk_score_improvement": 0.22314355131420982,
+      "expected_log_score_regret": 0.07246032792714381,
+      "total_variation": 0.15000000000000008,
+      "log_kkt_spread": 1.6653345369377348e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.9,
+        0.1
+      ],
+      "eta": 4.0,
+      "alpha": 0.2,
+      "q": [
+        0.6081267572685931,
+        0.39187324273140683
+      ],
+      "true_law_risk_score": -1.7272815202789786,
+      "optimal_risk_score": -0.5953747915802126,
+      "risk_score_improvement": 1.131906728698766,
+      "expected_log_score_regret": 0.21623345455101148,
+      "total_variation": 0.29187324273140686,
+      "log_kkt_spread": 4.440892098500626e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.9,
+        0.1
+      ],
+      "eta": 8.0,
+      "alpha": 0.1111111111111111,
+      "q": [
+        0.5607326641295747,
+        0.43926733587042543
+      ],
+      "true_law_risk_score": -2.014761982504182,
+      "optimal_risk_score": -0.6376548348050738,
+      "risk_score_improvement": 1.3771071476991081,
+      "expected_log_score_regret": 0.2778416545898894,
+      "total_variation": 0.3392673358704254,
+      "log_kkt_spread": 8.881784197001252e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.9,
+        0.1
+      ],
+      "eta": 1e-09,
+      "alpha": 0.9999999989999999,
+      "q": [
+        0.8999999998022498,
+        0.10000000019775024
+      ],
+      "true_law_risk_score": -0.325082973608699,
+      "optimal_risk_score": -0.32508297360869903,
+      "risk_score_improvement": -5.551115123125783e-17,
+      "expected_log_score_regret": 3.7470027070759276e-17,
+      "total_variation": 1.9775024673318597e-10,
+      "log_kkt_spread": 4.163336342344337e-17,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.5,
+        0.5
+      ],
+      "eta": 0.0,
+      "alpha": 1.0,
+      "q": [
+        0.5,
+        0.5
+      ],
+      "true_law_risk_score": -0.6931471805599453,
+      "optimal_risk_score": -0.6931471805599453,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 0.0,
+      "total_variation": 0.0,
+      "log_kkt_spread": 0.0,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.5,
+        0.5
+      ],
+      "eta": 0.2,
+      "alpha": 0.8333333333333334,
+      "q": [
+        0.5,
+        0.5
+      ],
+      "true_law_risk_score": -0.6931471805599453,
+      "optimal_risk_score": -0.6931471805599453,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 0.0,
+      "total_variation": 0.0,
+      "log_kkt_spread": 0.0,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.5,
+        0.5
+      ],
+      "eta": 1.0,
+      "alpha": 0.5,
+      "q": [
+        0.5,
+        0.5
+      ],
+      "true_law_risk_score": -0.6931471805599453,
+      "optimal_risk_score": -0.6931471805599453,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 0.0,
+      "total_variation": 0.0,
+      "log_kkt_spread": 0.0,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.5,
+        0.5
+      ],
+      "eta": 4.0,
+      "alpha": 0.2,
+      "q": [
+        0.5,
+        0.5
+      ],
+      "true_law_risk_score": -0.6931471805599453,
+      "optimal_risk_score": -0.6931471805599453,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 0.0,
+      "total_variation": 0.0,
+      "log_kkt_spread": 0.0,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.5,
+        0.5
+      ],
+      "eta": 8.0,
+      "alpha": 0.1111111111111111,
+      "q": [
+        0.5,
+        0.5
+      ],
+      "true_law_risk_score": -0.6931471805599453,
+      "optimal_risk_score": -0.6931471805599453,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 0.0,
+      "total_variation": 0.0,
+      "log_kkt_spread": 0.0,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.5,
+        0.5
+      ],
+      "eta": 1e-09,
+      "alpha": 0.9999999989999999,
+      "q": [
+        0.5,
+        0.5
+      ],
+      "true_law_risk_score": -0.6931471805599453,
+      "optimal_risk_score": -0.6931471805599453,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 0.0,
+      "total_variation": 0.0,
+      "log_kkt_spread": 0.0,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "eta": 0.0,
+      "alpha": 1.0,
+      "q": [
+        0.7,
+        0.2,
+        0.10000000000000003
+      ],
+      "true_law_risk_score": -0.8018185525433373,
+      "optimal_risk_score": -0.8018185525433373,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 0.0,
+      "total_variation": 1.3877787807814457e-17,
+      "log_kkt_spread": 0.0,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "eta": 0.2,
+      "alpha": 0.8333333333333334,
+      "q": [
+        0.6453117988845286,
+        0.22718495573549977,
+        0.12750324537997162
+      ],
+      "true_law_risk_score": -0.8537488820513515,
+      "optimal_risk_score": -0.8447552995120173,
+      "risk_score_improvement": 0.008993582539334133,
+      "expected_log_score_regret": 0.007156124494779995,
+      "total_variation": 0.05468820111547136,
+      "log_kkt_spread": 4.440892098500626e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "eta": 1.0,
+      "alpha": 0.5,
+      "q": [
+        0.5228793830078696,
+        0.27949078654617093,
+        0.1976298304459594
+      ],
+      "true_law_risk_score": -1.0986122886681096,
+      "optimal_risk_score": -0.9401339895397859,
+      "risk_score_improvement": 0.15847829912832367,
+      "expected_log_score_regret": 0.06915771849822441,
+      "total_variation": 0.17712061699213033,
+      "log_kkt_spread": 2.220446049250313e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "eta": 4.0,
+      "alpha": 0.2,
+      "q": [
+        0.40716919827869213,
+        0.3169285093671417,
+        0.27590229235416613
+      ],
+      "true_law_risk_score": -1.7570316188137642,
+      "optimal_risk_score": -1.0339893381914875,
+      "risk_score_improvement": 0.7230422806222767,
+      "expected_log_score_regret": 0.18573662851852019,
+      "total_variation": 0.2928308017213078,
+      "log_kkt_spread": 8.881784197001252e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "eta": 8.0,
+      "alpha": 0.1111111111111111,
+      "q": [
+        0.373744886380881,
+        0.3251795714557874,
+        0.3010755421633316
+      ],
+      "true_law_risk_score": -2.0157348745315518,
+      "optimal_risk_score": -1.0626201978394247,
+      "risk_score_improvement": 0.953114676692127,
+      "expected_log_score_regret": 0.23182368470763332,
+      "total_variation": 0.32625511361911896,
+      "log_kkt_spread": 1.7763568394002505e-15,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.7,
+        0.2,
+        0.1
+      ],
+      "eta": 1e-09,
+      "alpha": 0.9999999989999999,
+      "q": [
+        0.6999999996883994,
+        0.20000000016152394,
+        0.10000000015007669
+      ],
+      "true_law_risk_score": -0.8018185527905308,
+      "optimal_risk_score": -0.8018185527905307,
+      "risk_score_improvement": 1.1102230246251565e-16,
+      "expected_log_score_regret": -5.551115125710722e-17,
+      "total_variation": 3.1160057173407196e-10,
+      "log_kkt_spread": 5.551115123125783e-17,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.45,
+        0.45,
+        0.09,
+        0.01
+      ],
+      "eta": 0.0,
+      "alpha": 1.0,
+      "q": [
+        0.44999999999999996,
+        0.44999999999999996,
+        0.08999999999999998,
+        0.010000000000000005
+      ],
+      "true_law_risk_score": -0.9814237332345438,
+      "optimal_risk_score": -0.9814237332345438,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 9.992007221626409e-17,
+      "total_variation": 6.505213034913027e-17,
+      "log_kkt_spread": 1.1102230246251565e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.45,
+        0.45,
+        0.09,
+        0.01
+      ],
+      "eta": 0.2,
+      "alpha": 0.8333333333333334,
+      "q": [
+        0.4341328056408236,
+        0.4341328056408236,
+        0.11353966312359177,
+        0.01819472559476091
+      ],
+      "true_law_risk_score": -1.0213996756601769,
+      "optimal_risk_score": -1.0138902463749835,
+      "risk_score_improvement": 0.007509429285193381,
+      "expected_log_score_regret": 0.005411085523406792,
+      "total_variation": 0.03173438871835273,
+      "log_kkt_spread": 1.1102230246251565e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.45,
+        0.45,
+        0.09,
+        0.01
+      ],
+      "eta": 1.0,
+      "alpha": 0.5,
+      "q": [
+        0.3851657577439178,
+        0.3851657577439178,
+        0.17225136338412325,
+        0.0574171211280411
+      ],
+      "true_law_risk_score": -1.3862943611198908,
+      "optimal_risk_score": -1.1096552992929059,
+      "risk_score_improvement": 0.27663906182698494,
+      "expected_log_score_regret": 0.06411578302918092,
+      "total_variation": 0.12966848451216437,
+      "log_kkt_spread": 4.440892098500626e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.45,
+        0.45,
+        0.09,
+        0.01
+      ],
+      "eta": 4.0,
+      "alpha": 0.2,
+      "q": [
+        0.3133005474063414,
+        0.3133005474063414,
+        0.22707386537920604,
+        0.14632503980811112
+      ],
+      "true_law_risk_score": -3.4542258194165196,
+      "optimal_risk_score": -1.2511134931932157,
+      "risk_score_improvement": 2.203112326223304,
+      "expected_log_score_regret": 0.21575180796693755,
+      "total_variation": 0.2733989051873172,
+      "log_kkt_spread": 8.881784197001252e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.45,
+        0.45,
+        0.09,
+        0.01
+      ],
+      "eta": 8.0,
+      "alpha": 0.1111111111111111,
+      "q": [
+        0.2864218105405139,
+        0.2864218105405139,
+        0.2395205343511773,
+        0.18763584456779486
+      ],
+      "true_law_risk_score": -4.02952393887464,
+      "optimal_risk_score": -1.3067624422302617,
+      "risk_score_improvement": 2.7227614966443787,
+      "expected_log_score_regret": 0.2891899635517491,
+      "total_variation": 0.3271563789189722,
+      "log_kkt_spread": 1.7763568394002505e-15,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        0.45,
+        0.45,
+        0.09,
+        0.01
+      ],
+      "eta": 1e-09,
+      "alpha": 0.9999999989999999,
+      "q": [
+        0.44999999991768774,
+        0.44999999991768774,
+        0.09000000012838695,
+        0.01000000003623747
+      ],
+      "true_law_risk_score": -0.9814237334068312,
+      "optimal_risk_score": -0.9814237334068312,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 6.66133814943115e-17,
+      "total_variation": 1.6462447984672002e-10,
+      "log_kkt_spread": 1.1102230246251565e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        1e-12,
+        0.2,
+        0.7999999999990001
+      ],
+      "eta": 0.0,
+      "alpha": 1.0,
+      "q": [
+        1.0000000000000006e-12,
+        0.19999999999999998,
+        0.799999999999
+      ],
+      "true_law_risk_score": -0.5004024235665957,
+      "optimal_risk_score": -0.5004024235665957,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 1.5543122344738316e-16,
+      "total_variation": 6.938893903937521e-17,
+      "log_kkt_spread": 2.220446049250313e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        1e-12,
+        0.2,
+        0.7999999999990001
+      ],
+      "eta": 0.2,
+      "alpha": 0.8333333333333334,
+      "q": [
+        9.158811270853304e-11,
+        0.23953231195469343,
+        0.7604676879537184
+      ],
+      "true_law_risk_score": -0.5328579957705912,
+      "optimal_risk_score": -0.5272121799220955,
+      "risk_score_improvement": 0.005645815848495772,
+      "expected_log_score_regret": 0.004468292725916258,
+      "total_variation": 0.03953231204528158,
+      "log_kkt_spread": 2.498001805406602e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        1e-12,
+        0.2,
+        0.7999999999990001
+      ],
+      "eta": 1.0,
+      "alpha": 0.5,
+      "q": [
+        7.453554369450992e-07,
+        0.3333330848816599,
+        0.666666169762903
+      ],
+      "true_law_risk_score": -1.0986122886681073,
+      "optimal_risk_score": -0.5877881556127154,
+      "risk_score_improvement": 0.510824133055392,
+      "expected_log_score_regret": 0.043692866023059884,
+      "total_variation": 0.13333383023609693,
+      "log_kkt_spread": 1.9984014443252818e-15,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        1e-12,
+        0.2,
+        0.7999999999990001
+      ],
+      "eta": 4.0,
+      "alpha": 0.2,
+      "q": [
+        0.0023624950670606978,
+        0.43010739489164046,
+        0.5675301100412988
+      ],
+      "true_law_risk_score": -20.72326583694641,
+      "optimal_risk_score": -0.6522909542868529,
+      "risk_score_improvement": 20.070974882659556,
+      "expected_log_score_regret": 0.12151082457620599,
+      "total_variation": 0.23246988995770118,
+      "log_kkt_spread": 8.881784197001252e-16,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        1e-12,
+        0.2,
+        0.7999999999990001
+      ],
+      "eta": 8.0,
+      "alpha": 0.1111111111111111,
+      "q": [
+        0.024979247173920145,
+        0.4500381647397242,
+        0.5249825880863557
+      ],
+      "true_law_risk_score": -24.17714347643748,
+      "optimal_risk_score": -0.6970460113871564,
+      "risk_score_improvement": 23.48009746505032,
+      "expected_log_score_regret": 0.1747943002849426,
+      "total_variation": 0.27501741191264434,
+      "log_kkt_spread": 2.6645352591003757e-15,
+      "calibrated_distribution_claim": false
+    },
+    {
+      "p": [
+        1e-12,
+        0.2,
+        0.7999999999990001
+      ],
+      "eta": 1e-09,
+      "alpha": 0.9999999989999999,
+      "q": [
+        1.0000000271306242e-12,
+        0.2000000002218071,
+        0.7999999997771928
+      ],
+      "true_law_risk_score": -0.5004024237203407,
+      "optimal_risk_score": -0.5004024237203407,
+      "risk_score_improvement": 0.0,
+      "expected_log_score_regret": 1.3319935509379163e-16,
+      "total_variation": 2.2180716986699273e-10,
+      "log_kkt_spread": 6.661338147750939e-16,
+      "calibrated_distribution_claim": false
+    }
+  ],
+  "hierarchy_results": [
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.0,
+      "eta_inner": 0.0,
+      "q": [
+        [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        [
+          0.08999999999999997,
+          0.010000000000000002
+        ]
+      ],
+      "marginal_q": [
+        0.8999999999999999,
+        0.09999999999999998
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8999999999999999,
+          0.10000000000000003
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.3250829733914483
+      ],
+      "optimal_risk_score": -0.9814237332345438,
+      "true_law_risk_score": -0.9814237332345438,
+      "risk_score_improvement": 0.0,
+      "total_variation": 7.025630077706069e-17,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.008849273746371
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.0,
+      "eta_inner": 0.2,
+      "q": [
+        [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        [
+          0.0861883250290392,
+          0.01381167497096078
+        ]
+      ],
+      "marginal_q": [
+        0.8999999999999999,
+        0.09999999999999998
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8618832502903921,
+          0.13811674970960783
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.36501016964919747
+      ],
+      "optimal_risk_score": -0.9854164528603188,
+      "true_law_risk_score": -0.9863093312335189,
+      "risk_score_improvement": 0.0008928783732001788,
+      "total_variation": 0.003811674970960845,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0096101153940333
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.0,
+      "eta_inner": 1.0,
+      "q": [
+        [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        [
+          0.07499999999999997,
+          0.024999999999999994
+        ]
+      ],
+      "marginal_q": [
+        0.8999999999999999,
+        0.09999999999999998
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.7499999999999999,
+          0.25
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.47000362924573535
+      ],
+      "optimal_risk_score": -0.9959157988199725,
+      "true_law_risk_score": -1.0182301539513934,
+      "risk_score_improvement": 0.022314355131420882,
+      "total_variation": 0.015000000000000065,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0130086135106229
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.0,
+      "eta_inner": 4.0,
+      "q": [
+        [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        [
+          0.0608126757268593,
+          0.03918732427314067
+        ]
+      ],
+      "marginal_q": [
+        0.8999999999999999,
+        0.09999999999999998
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.6081267572685931,
+          0.39187324273140683
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.5953747915802126
+      ],
+      "optimal_risk_score": -1.0084529150534203,
+      "true_law_risk_score": -1.1216435879232969,
+      "risk_score_improvement": 0.11319067286987661,
+      "total_variation": 0.02918732427314074,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0182301539513934
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.0,
+      "eta_inner": 8.0,
+      "q": [
+        [
+          0.44999999999999996,
+          0.44999999999999996
+        ],
+        [
+          0.056073266412957457,
+          0.043926733587042535
+        ]
+      ],
+      "marginal_q": [
+        0.8999999999999999,
+        0.09999999999999998
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5607326641295747,
+          0.43926733587042543
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.6376548348050738
+      ],
+      "optimal_risk_score": -1.0126809193759065,
+      "true_law_risk_score": -1.1503916341458171,
+      "risk_score_improvement": 0.1377107147699106,
+      "total_variation": 0.033926733587042596,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0182301539513934
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.2,
+      "eta_inner": 0.0,
+      "q": [
+        [
+          0.4345124480627921,
+          0.4345124480627921
+        ],
+        [
+          0.11787759348697426,
+          0.01309751038744159
+        ]
+      ],
+      "marginal_q": [
+        0.8690248961255842,
+        0.13097510387441585
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8999999999999999,
+          0.10000000000000003
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.3250829733914483
+      ],
+      "optimal_risk_score": -1.0086456320352815,
+      "true_law_risk_score": -1.0146255365837877,
+      "risk_score_improvement": 0.005979904548506276,
+      "total_variation": 0.030975103874415835,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0312317348749427
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.2,
+      "eta_inner": 0.2,
+      "q": [
+        [
+          0.4341328056408236,
+          0.4341328056408236
+        ],
+        [
+          0.11353966312359179,
+          0.018194725594760902
+        ]
+      ],
+      "marginal_q": [
+        0.8682656112816473,
+        0.1317343887183527
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8618832502903921,
+          0.13811674970960783
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.36501016964919747
+      ],
+      "optimal_risk_score": -1.0138902463749844,
+      "true_law_risk_score": -1.0213996756601766,
+      "risk_score_improvement": 0.007509429285192271,
+      "total_variation": 0.031734388718352734,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0321200942187894
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.2,
+      "eta_inner": 1.0,
+      "q": [
+        [
+          0.4331255739887134,
+          0.4331255739887134
+        ],
+        [
+          0.10031163901692988,
+          0.0334372130056433
+        ]
+      ],
+      "marginal_q": [
+        0.8662511479774267,
+        0.1337488520225732
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.7499999999999999,
+          0.25
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.47000362924573535
+      ],
+      "optimal_risk_score": -1.0278270217854268,
+      "true_law_risk_score": -1.0670861339411444,
+      "risk_score_improvement": 0.039259112155717535,
+      "total_variation": 0.03374885202257323,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0361438936086107
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.2,
+      "eta_inner": 4.0,
+      "q": [
+        [
+          0.43190582417671125,
+          0.43190582417671125
+        ],
+        [
+          0.08281978066458802,
+          0.053368570981989445
+        ]
+      ],
+      "marginal_q": [
+        0.8638116483534225,
+        0.13618835164657747
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.6081267572685931,
+          0.39187324273140683
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.5953747915802126
+      ],
+      "optimal_risk_score": -1.0447478034771682,
+      "true_law_risk_score": -1.2332536679226291,
+      "risk_score_improvement": 0.1885058644454609,
+      "total_variation": 0.04336857098198947,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0583626176007839
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 0.2,
+      "eta_inner": 8.0,
+      "q": [
+        [
+          0.4314902713811089,
+          0.4314902713811089
+        ],
+        [
+          0.07683128529452991,
+          0.06018817194325224
+        ]
+      ],
+      "marginal_q": [
+        0.8629805427622178,
+        0.13701945723778214
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5607326641295747,
+          0.43926733587042543
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.6376548348050738
+      ],
+      "optimal_risk_score": -1.050523407464649,
+      "true_law_risk_score": -1.2847558174356388,
+      "risk_score_improvement": 0.23423240997098982,
+      "total_variation": 0.05018817194325227,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.067086133941145
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 1.0,
+      "eta_inner": 0.0,
+      "q": [
+        [
+          0.3914497871343716,
+          0.3914497871343716
+        ],
+        [
+          0.19539038315813104,
+          0.02171004257312568
+        ]
+      ],
+      "marginal_q": [
+        0.7828995742687432,
+        0.21710042573125674
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8999999999999999,
+          0.10000000000000003
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.3250829733914483
+      ],
+      "optimal_risk_score": -1.0772883626140106,
+      "true_law_risk_score": -1.2191014338640358,
+      "risk_score_improvement": 0.14181307125002518,
+      "total_variation": 0.11710042573125676,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0918227433509857
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 1.0,
+      "eta_inner": 0.2,
+      "q": [
+        [
+          0.38974362317307926,
+          0.38974362317307926
+        ],
+        [
+          0.1900562488496575,
+          0.03045650480418404
+        ]
+      ],
+      "marginal_q": [
+        0.7794872463461585,
+        0.22051275365384154
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8618832502903921,
+          0.13811674970960783
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.36501016964919747
+      ],
+      "optimal_risk_score": -1.0860245687910028,
+      "true_law_risk_score": -1.2393732737576053,
+      "risk_score_improvement": 0.15334870496660247,
+      "total_variation": 0.12051275365384152,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.0957985197141964
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 1.0,
+      "eta_inner": 1.0,
+      "q": [
+        [
+          0.3851657577439178,
+          0.3851657577439178
+        ],
+        [
+          0.1722513633841232,
+          0.05741712112804107
+        ]
+      ],
+      "marginal_q": [
+        0.7703315154878356,
+        0.2296684845121643
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.7499999999999999,
+          0.25
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.47000362924573535
+      ],
+      "optimal_risk_score": -1.1096552992929056,
+      "true_law_risk_score": -1.3862943611198906,
+      "risk_score_improvement": 0.27663906182698494,
+      "total_variation": 0.12966848451216434,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.1151415906193203
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 1.0,
+      "eta_inner": 4.0,
+      "q": [
+        [
+          0.37952685405674697,
+          0.37952685405674697
+        ],
+        [
+          0.14652588716083287,
+          0.09442040472567319
+        ]
+      ],
+      "marginal_q": [
+        0.7590537081134939,
+        0.24094629188650607
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.6081267572685931,
+          0.39187324273140683
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.5953747915802126
+      ],
+      "optimal_risk_score": -1.1391521497263968,
+      "true_law_risk_score": -2.031477007249789,
+      "risk_score_improvement": 0.8923248575233922,
+      "total_variation": 0.1409462918865061,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.1482334269068697
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 1.0,
+      "eta_inner": 8.0,
+      "q": [
+        [
+          0.3775831200674583,
+          0.3775831200674583
+        ],
+        [
+          0.13728628643800878,
+          0.1075474734270747
+        ]
+      ],
+      "marginal_q": [
+        0.7551662401349166,
+        0.24483375986508346
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5607326641295747,
+          0.43926733587042543
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.6376548348050738
+      ],
+      "optimal_risk_score": -1.1494214016246085,
+      "true_law_risk_score": -2.251180454440053,
+      "risk_score_improvement": 1.1017590528154444,
+      "total_variation": 0.14483375986508346,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.171037848352692
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 4.0,
+      "eta_inner": 0.0,
+      "q": [
+        [
+          0.3378298508241496,
+          0.3378298508241496
+        ],
+        [
+          0.2919062685165306,
+          0.03243402983517009
+        ]
+      ],
+      "marginal_q": [
+        0.6756597016482992,
+        0.32434029835170075
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8999999999999999,
+          0.10000000000000003
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.3250829733914483
+      ],
+      "optimal_risk_score": -1.1568892136654974,
+      "true_law_risk_score": -2.053512218685955,
+      "risk_score_improvement": 0.8966230050204578,
+      "total_variation": 0.22434029835170075,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.168002827444006
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 4.0,
+      "eta_inner": 0.2,
+      "q": [
+        [
+          0.3343104864004321,
+          0.3343104864004321
+        ],
+        [
+          0.28561003304045934,
+          0.04576899415867635
+        ]
+      ],
+      "marginal_q": [
+        0.6686209728008642,
+        0.3313790271991357
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8618832502903921,
+          0.13811674970960783
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.36501016964919747
+      ],
+      "optimal_risk_score": -1.1699794732138538,
+      "true_law_risk_score": -2.1021042749705243,
+      "risk_score_improvement": 0.9321248017566706,
+      "total_variation": 0.23137902719913578,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.1763335036363254
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 4.0,
+      "eta_inner": 1.0,
+      "q": [
+        [
+          0.32487719247498675,
+          0.32487719247498675
+        ],
+        [
+          0.26268421128751984,
+          0.08756140376250662
+        ]
+      ],
+      "marginal_q": [
+        0.6497543849499735,
+        0.3502456150500265
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.7499999999999999,
+          0.25
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.47000362924573535
+      ],
+      "optimal_risk_score": -1.2057581226589686,
+      "true_law_risk_score": -2.420428700838924,
+      "risk_score_improvement": 1.2146705781799554,
+      "total_variation": 0.2502456150500265,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.2117974597058356
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 4.0,
+      "eta_inner": 4.0,
+      "q": [
+        [
+          0.3133005474063414,
+          0.3133005474063414
+        ],
+        [
+          0.22707386537920604,
+          0.1463250398081111
+        ]
+      ],
+      "marginal_q": [
+        0.6266010948126828,
+        0.37339890518731716
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.6081267572685931,
+          0.39187324273140683
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.5953747915802126
+      ],
+      "optimal_risk_score": -1.2511134931932157,
+      "true_law_risk_score": -3.45422581941652,
+      "risk_score_improvement": 2.2031123262233043,
+      "total_variation": 0.2733989051873172,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.2590825787193676
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 4.0,
+      "eta_inner": 8.0,
+      "q": [
+        [
+          0.30932696947696103,
+          0.30932696947696103
+        ],
+        [
+          0.21383319276568666,
+          0.16751286828039125
+        ]
+      ],
+      "marginal_q": [
+        0.6186539389539221,
+        0.3813460610460779
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5607326641295747,
+          0.43926733587042543
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.6376548348050738
+      ],
+      "optimal_risk_score": -1.2670685858045792,
+      "true_law_risk_score": -3.741702537375288,
+      "risk_score_improvement": 2.4746339515707088,
+      "total_variation": 0.28134606104607796,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.2892044510685843
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 8.0,
+      "eta_inner": 0.0,
+      "q": [
+        [
+          0.31953203456907037,
+          0.31953203456907037
+        ],
+        [
+          0.32484233777567334,
+          0.03609359308618595
+        ]
+      ],
+      "marginal_q": [
+        0.6390640691381407,
+        0.3609359308618593
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8999999999999999,
+          0.10000000000000003
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.3250829733914483
+      ],
+      "optimal_risk_score": -1.1836965016589172,
+      "true_law_risk_score": -2.3398454263508355,
+      "risk_score_improvement": 1.1561489246919183,
+      "total_variation": 0.2609359308618593,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.1915082252245492
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 8.0,
+      "eta_inner": 0.2,
+      "q": [
+        [
+          0.3154189866127743,
+          0.3154189866127743
+        ],
+        [
+          0.318174567520153,
+          0.050987459254298456
+        ]
+      ],
+      "marginal_q": [
+        0.6308379732255486,
+        0.3691620267744515
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.8618832502903921,
+          0.13811674970960783
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.36501016964919747
+      ],
+      "optimal_risk_score": -1.1982716216875147,
+      "true_law_risk_score": -2.3887012456856658,
+      "risk_score_improvement": 1.190429623998151,
+      "total_variation": 0.26916202677445145,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.2075278954598725
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 8.0,
+      "eta_inner": 1.0,
+      "q": [
+        [
+          0.30442560415676784,
+          0.30442560415676784
+        ],
+        [
+          0.2933615937648482,
+          0.09778719792161608
+        ]
+      ],
+      "marginal_q": [
+        0.6088512083135357,
+        0.3911487916864643
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.7499999999999999,
+          0.25
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.47000362924573535
+      ],
+      "optimal_risk_score": -1.2381811488564929,
+      "true_law_risk_score": -2.707909163064127,
+      "risk_score_improvement": 1.469728014207634,
+      "total_variation": 0.29114879168646435,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.2396184517925541
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 8.0,
+      "eta_inner": 4.0,
+      "q": [
+        [
+          0.29100679213093883,
+          0.29100679213093883
+        ],
+        [
+          0.2541887235851464,
+          0.16379769215297596
+        ]
+      ],
+      "marginal_q": [
+        0.5820135842618777,
+        0.4179864157381224
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.6081267572685931,
+          0.39187324273140683
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.5953747915802126
+      ],
+      "optimal_risk_score": -1.2888962933280257,
+      "true_law_risk_score": -3.742043476655441,
+      "risk_score_improvement": 2.4531471833274154,
+      "total_variation": 0.31798641573812236,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.2968031540296152
+    },
+    {
+      "p": [
+        [
+          0.45,
+          0.45
+        ],
+        [
+          0.09,
+          0.01
+        ]
+      ],
+      "eta_outer": 8.0,
+      "eta_inner": 8.0,
+      "q": [
+        [
+          0.28642181054051397,
+          0.28642181054051397
+        ],
+        [
+          0.23952053435117732,
+          0.18763584456779484
+        ]
+      ],
+      "marginal_q": [
+        0.5728436210810279,
+        0.4271563789189721
+      ],
+      "conditional_q": [
+        [
+          0.5,
+          0.5
+        ],
+        [
+          0.5607326641295747,
+          0.43926733587042543
+        ]
+      ],
+      "inner_optimal_values": [
+        -0.6931471805599453,
+        -0.6376548348050738
+      ],
+      "optimal_risk_score": -1.3067624422302615,
+      "true_law_risk_score": -4.02952393887464,
+      "risk_score_improvement": 2.722761496644379,
+      "total_variation": 0.3271563789189721,
+      "calibrated_distribution_claim": false,
+      "best_positive_simplex_grid_value": -1.3424684486062803
+    }
+  ],
+  "scope": "Known finite data laws; independent scalar moments, binary root solves and finite witnesses. No neural training or population calibration claim.",
+  "source_sha256": "e869e879d77ce08b61c218b7382d43917478ab308903d6e053c8c2455ab5f588",
+  "verifier_sha256": "d229ea6723355a25c096fd32f3d0557e1ad3409b6e8fa8f85fdece8d15605453"
+}

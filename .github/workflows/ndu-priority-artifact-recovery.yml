@@ -1,0 +1,72 @@
+name: NDU original priority artifact recovery
+
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/artifact_recovery_20261217/RUN_PRIORITY_ARTIFACT_RECOVERY_20261217.json
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ndu-priority-original-artifact-recovery-20261217
+  cancel-in-progress: false
+
+jobs:
+  original-artifact-only:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      CUDA_VISIBLE_DEVICES: ''
+      OMP_NUM_THREADS: '1'
+      OPENBLAS_NUM_THREADS: '1'
+      MKL_NUM_THREADS: '1'
+      NDU_RECOVERY: experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/artifact_recovery_20261217
+    steps:
+      - name: Check out the exact new transport source event
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ndu-priority-artifact-recovery.yml
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/step_projection_recovery/priority_transport/artifact_recovery_20261217/
+      - name: Use the exact standard-library Python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Download and verify only the original immutable artifact
+        id: recover
+        timeout-minutes: 3
+        shell: bash
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          python -I -B "$NDU_RECOVERY/inspect_original_priority_artifact.py" \
+            --repository "$GITHUB_WORKSPACE" \
+            --output "$RUNNER_TEMP/ndu-priority-artifact-recovery-20261217-v1"
+      - name: Preserve original ZIP, source snapshots and every available raw receipt
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-priority-original-artifact-recovery-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/ndu-priority-artifact-recovery-20261217-v1/
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 30
+          compression-level: 6
+          overwrite: false

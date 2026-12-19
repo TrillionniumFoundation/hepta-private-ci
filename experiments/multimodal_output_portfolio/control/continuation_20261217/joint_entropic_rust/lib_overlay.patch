@@ -1,0 +1,22 @@
+--- a/codex-rs/hepta-bellman-operator/src/lib.rs
++++ b/codex-rs/hepta-bellman-operator/src/lib.rs
+@@ -19,6 +19,7 @@
+ 
+ mod authenticated;
+ mod dataset_bound;
++mod joint_entropic;
+ mod joint_world_model;
+ mod owner_terminal;
+ pub use owner_terminal::FrozenTerminalCellV1;
+@@ -50,6 +51,11 @@
+ pub use dataset_bound::fit_transition_model_verified_v2;
+ pub use dataset_bound::verify_tabular_operator_plan_v2;
+ pub use dataset_bound::verify_world_model_dataset_v2;
++pub use joint_entropic::FrozenJointEntropicTargetV1;
++pub use joint_entropic::JointEntropicError;
++pub use joint_entropic::JointEntropicEstimateV1;
++pub use joint_entropic::evaluate_joint_entropic;
++pub use joint_entropic::evaluate_joint_entropic_controlled_v1;
+ pub use joint_world_model::JointSampleSourceV1;
+ pub use joint_world_model::JointTransitionAtomV1;
+ pub use joint_world_model::JointWorldModelPredictionV1;

@@ -1,0 +1,106 @@
+{
+  "schema": "hepta-trajectory-partition-independent-static-review-v1",
+  "reviewer": "runtime_compute",
+  "scope": "Independent source/math review only; no Torch import, no forward/backward, no new science or engineering fixture execution.",
+  "sources": {
+    "partition_utility.py": {
+      "git_blob": "a30362c156377ba8538e813210a15735d5bf9fc8",
+      "sha256": "5183823a56dab4c06439ad3d64719d33673a09c22a71ad73f838efddff250062",
+      "bytes": 4639,
+      "lines": 94,
+      "ast_parse_passed": true
+    },
+    "verify_multistep_torch.py": {
+      "git_blob": "b9c050ad0dfb519c1fe067dd853c6d86cb2aad35",
+      "sha256": "5d9ce14c5c45d82099137bc42b55cf384a81201262b53ac4fae2a36d7576c85e",
+      "bytes": 15474,
+      "lines": 290,
+      "ast_parse_passed": true
+    }
+  },
+  "protocol_git_blob": "8a00ae040271b3931fd621e5dea96ab46aa1c8e3",
+  "bridge_git_blob": "9934243e291e1d5f78091b75c786f09694052bb7",
+  "kernel_git_blob": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+  "additional_sources_read": [
+    "global_ndu_20261216/polynomial_cotangent/torch_polynomial.py",
+    "global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py",
+    "earlier first-order adapter gradcheck/higher-order checks"
+  ],
+  "findings": [
+    {
+      "id": "utility_sign",
+      "status": "static_pass",
+      "detail": "For h=exp(-eta*(R-c)), the transformed reward is y=(1-h)/eta and its payoff derivative is h. Degree-one polynomial coefficients [0,1] and fixed baseline zero provide reward weight 1/M and joint-law weight y/M. eta=0 is R-c, not a ratio estimator."
+    },
+    {
+      "id": "fixed_center_and_objective_scope",
+      "status": "static_pass",
+      "detail": "eta, center and bounds are fixed Python scalars, not learned tensors; the documentation separates a single root-law ordering from average prompt-wise CEs. Bounds are caller-declared and checked on supplied rewards; global population regularity remains a caller assumption."
+    },
+    {
+      "id": "analytic_exponential_derivative",
+      "status": "static_pass",
+      "detail": "Independent torch.exp(scaled) retains a positive exp(-50) payoff derivative even when the rounded transformed forward equals 1. The dedicated case uses zero absolute tolerance and 5e-15 relative tolerance."
+    },
+    {
+      "id": "degree_one_and_types",
+      "status": "static_pass",
+      "detail": "CPU/F64/strided checks, shape/sample-axis validation delegated to the reviewed polynomial primitive, explicit offset/scaled/value/weight finite-range guards, and fixed-coefficient degree one agree with the stated interface."
+    },
+    {
+      "id": "finite_complete_root_oracle",
+      "status": "static_pass",
+      "detail": "Twelve p/beta/eta settings enumerate all four Bernoulli x,y worlds; Decimal-80 probability, value, p/q law scores and beta payoff derivative form an independent expectation. One-replica calls test the degree-one contract; probability weighting is outside autograd and the explicit score restores both law derivatives."
+    },
+    {
+      "id": "shared_barrier_three_step_graph",
+      "status": "static_pass",
+      "detail": "Initial gap derives from the encoder; later gap inputs are detached previous U. Each conditional density enters the joint log exactly once. Payoff/control/hidden paths retain barrier-U in Torch. Scalar barrier and vector physical terms are expanded correctly in the independent per-replica parameter-Jacobian reconstruction."
+    },
+    {
+      "id": "gradient_reconstruction_scope",
+      "status": "static_pass_with_explicit_limit",
+      "detail": "The independent_gradient is independent of the Torch bridge VJP assembly, using explicit payoff Jacobians plus the sum of physical Jacobian/score products. Its reset score is the same pinned NumPy kernel; separate Decimal engineering, not this graph reconstruction alone, validates the local density derivatives."
+    },
+    {
+      "id": "broadcast_and_noncontiguous",
+      "status": "static_pass",
+      "detail": "The five-coordinate gradcheck includes a vector initial gap and scalar broadcast parameters. The noncontiguous 4-by-2 reward uses sample_dim=-2 and correctly expects payoff/log-density cotangents divided by four, with a two-component output."
+    },
+    {
+      "id": "higher_order_boundary",
+      "status": "static_pass",
+      "detail": "Public utility flows through the polynomial primitive's explicit first-order guard; density flows through the bridge guard. Both create_graph=True fixtures require a RuntimeError containing first-order. Private payoff uses once_differentiable."
+    },
+    {
+      "id": "partial_and_failed_results",
+      "status": "static_pass",
+      "detail": "Final CLI requires a new --output path. Completed groups and a failed group retain their exception details; traceback goes to raw stderr. Only completion of all five groups writes status passed and exit 0. Import/setup failures still depend on outer workflow logs."
+    }
+  ],
+  "corrected_blocker": {
+    "original_verifier_git_blob": "174025f8393895b1038a7c0987aa287a0ad70462",
+    "intermediate_verifier_git_blob": "04bf88562409fa057a20a49d0eb973d329892deb",
+    "issue": "eta=2000 was incorrectly declared an invalid case for rewards [0.2,0.8] centered at 0.5: absolute exponential arguments are approximately 600, within the API limit 700, and the degree-one transformed result is finite.",
+    "resolution": "Before execution the fixture was changed to eta=3000, giving absolute arguments approximately 900 and a required range error.",
+    "final_vs_intermediate_exact_change_verified": true,
+    "api_changed": false,
+    "reviewer_executed_either_candidate": false
+  },
+  "unresolved_static_blockers": [],
+  "limits": [
+    "Passing static review is not a Torch runtime pass.",
+    "The fixed supplied bases test graph algebra, not a population estimate or output-quality improvement.",
+    "The all-23-nonzero-gradient condition and numerical tolerances remain to be checked in the declared runtime.",
+    "The source does not supply a uniform F64 error bound or general nonlinear-NDU equivalence."
+  ],
+  "execution": {
+    "ast_parse": true,
+    "torch_import": false,
+    "kernel_import": false,
+    "fixture_execution": false,
+    "scientific_trial": false,
+    "gpu": false
+  },
+  "verdict": "No unresolved static blocker after the declared eta=3000 correction; proceed to the pinned CPU runtime gate."
+}

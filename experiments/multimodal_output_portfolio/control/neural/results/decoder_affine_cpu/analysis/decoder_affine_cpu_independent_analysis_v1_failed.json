@@ -1,0 +1,5 @@
+{
+  "complete": false,
+  "failure": "AssertionError: path order",
+  "traceback": "Traceback (most recent call last):\n  File \"operator-task-workspace/independent_audit_v2/analyze_decoder_affine_cpu.py\", line 484, in <module>\n    checked = audit(args)\n  File \"operator-task-workspace/independent_audit_v2/analyze_decoder_affine_cpu.py\", line 263, in audit\n    exact(result[\"paths\"], [list(p) for p in PATHS], \"path order\")\n    ~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"operator-task-workspace/independent_audit_v2/analyze_decoder_affine_cpu.py\", line 46, in exact\n    raise AssertionError(label)\nAssertionError: path order\n"
+}

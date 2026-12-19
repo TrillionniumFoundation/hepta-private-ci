@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.joint-v4.conservation-independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_static_math_or_core_implementation_blocker",
+  "source_bindings": {
+    "codec": {
+      "git_blob": "c53f8f4a9ec251efdd818963203d0e97c49fdead",
+      "bytes": 8975,
+      "sha256": "44a69ddebad6cdf0bbfc5badd948c97929074505696d15b97142cdc295f04987"
+    },
+    "helper": {
+      "git_blob": "b7c5fcab474ae4af1020291de98ddfd35746d4e5",
+      "bytes": 10346,
+      "sha256": "1148c84d9b763fc09412d59e364f4de3abf1de6799e3dc35a7cce8985429e37b"
+    },
+    "main": {
+      "git_blob": "d353649039662459b09c1b76c643ef5d926926de",
+      "bytes": 18437,
+      "sha256": "80e756f5b0e17ae78cb465493bf9143162de70cdb2b61ce45668ef356533f2dc"
+    },
+    "proof": {
+      "git_blob": "bcff6755d24eb1b40f3fd8e6ad494276daaffc30",
+      "bytes": 8346,
+      "sha256": "67c1afb60498e991c2c82b5231370957270ec70a2191deccbd249793621b91d4"
+    },
+    "original_helper": "4eb7b4df4187450ee33bcc2cba5e43205ceb1975",
+    "original_main": "7559396ed889d9b1fdbad3c9067ee1c0116f1084"
+  },
+  "actual_read_scope": [
+    "All of the three new Python sources and the complete conservation proof/contract.",
+    "Original helper finite-word conversion and numerical tree/cached-row implementation.",
+    "Original main fetched by exact Git blob; compared every line to the new main.",
+    "Existing-artifact structural projection report was read as metadata, not independently rerun."
+  ],
+  "independently_performed_static_checks": {
+    "all_four_file_byte_SHA_and_Git_identities_matched": true,
+    "exact_unchanged_blocks": [
+      "prepare",
+      "consume",
+      "limit",
+      "visit",
+      "validate",
+      "CachedRow"
+    ],
+    "finite_decimal_conversion_exactly_unchanged_after_dedent": true,
+    "main_only_two_metadata_lines_changed": [
+      {
+        "line": 157,
+        "before": "            \"exact_encoding\": \"finite decimal strings; all indices local to this prompt\",",
+        "after": "            \"exact_encoding\": \"independent finite-decimal anchors; derived masses and objectives reconstructed exactly\","
+      },
+      {
+        "line": 289,
+        "before": "            \"All primal leaf/internal masses use exact bound codes or shared finite-decimal words\",",
+        "after": "            \"All primal masses use bound codes, conservation and only necessary independent anchors\","
+      }
+    ],
+    "no_Python_AST_or_import": true
+  },
+  "findings": [
+    {
+      "id": "unique_reconstruction",
+      "conclusion": "Each equation is parent minus child masses equals zero. The queue's known sum and signed unique-unknown assignment are exact Fraction arithmetic. Assignment updates every incident equation once, checks closed residuals, and never overwrites a known mass."
+    },
+    {
+      "id": "tree_and_anchor_termination",
+      "conclusion": "Preorder child indices and exactly one parent per nonroot node establish a complete rooted tree. If all leaves are known, bottom-up conservation determines every internal mass. Therefore a stalled unresolved certificate has an unknown leaf; choosing the first such leaf canonically terminates after at most the leaf count, capped at80. No zero-anchor guarantee is assumed for unseen prompts."
+    },
+    {
+      "id": "complete_primal",
+      "conclusion": "The verifier checks every prepared bound and canonical L/U/I code, the required root endpoint, the exact weighted leaf objective, the full ordered allocation commitment and objective commitment. The writer additionally compares all rebuilt Fraction masses and cost to the original optimizer's values."
+    },
+    {
+      "id": "independence_scope",
+      "conclusion": "Recovery uses prepared bounds plus conservation and explicit original-value anchors; it does not call visit, consume, limit, greedy or an LP. It verifies feasibility and equality to the original primal. Optimality remains conditional on the unchanged original laminar greedy proof and implementation."
+    },
+    {
+      "id": "exact_word_limits",
+      "conclusion": "Only necessary independent leaf anchors enter the same deduplicated <=32768-character word dictionary. Derived I masses, both root endpoints and the objective still pass the original finite-decimal denominator/scale<=384/round-trip domain checks. The representation is relative to the fixed prepared constraints and complete immutable provenance, not a standalone numeric certificate obtainable from hashes alone."
+    },
+    {
+      "id": "wire_and_history",
+      "conclusion": "The plain canonical envelope preserves all other logical fields and carries complete logical size/SHA; pack/unpack equality is enforced. Wire64KiB and logical256KiB remain, and failure at either cap is retained. Earlier failed runs and original prompt00/01 are not rewritten or relabeled."
+    },
+    {
+      "id": "unchanged_estimator",
+      "conclusion": "The helper's numerical preparation, greedy allocation and CachedRow blocks are byte-identical. Main changes only two encoding descriptions. All448 trees,896 extrema,19 inputs, grid, coefficients, same-estimand intersections, original tail and finite-lambda transfer therefore remain the same declared calculation."
+    }
+  ],
+  "limitations": [
+    "This review does not claim that all16 future prompt outputs fit their byte/time/resource limits.",
+    "The existing00/01 projection counts and sizes were read; no prepared-bound, numerical allocation or objective reconstruction was independently executed.",
+    "No new runner/stager/UTF8 bundle implementation was reviewed here; their resource and namespace review is separate.",
+    "A valid source review is not an actual v4 success or a positive candidate-gain conclusion."
+  ],
+  "operations": {
+    "file_reads": true,
+    "byte_hashes": true,
+    "textual_differences": true,
+    "JSON_metadata_reads": true,
+    "Python_AST": false,
+    "Python_import": false,
+    "LP": false,
+    "CDF": false,
+    "exp": false,
+    "numerical_reconstruction": false,
+    "actor": false,
+    "RNG": false,
+    "native": false,
+    "VM": false,
+    "H": false,
+    "ref_mutation": false
+  }
+}

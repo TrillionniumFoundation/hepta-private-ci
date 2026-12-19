@@ -1,0 +1,72 @@
+{
+  "schema": "hepta.tt-prepared-native.root-actual-review.v1",
+  "run_id": 50228551485,
+  "job_id": 154912842019,
+  "source_commit": "0311ac3c18d59994601a6e3aea71bb448e89c327",
+  "attempt": 1,
+  "root_API_observed_status": "completed",
+  "root_API_observed_conclusion": "success",
+  "original_blobs": {
+    "runner": "3ff4730f6edc2990733716bf888275c4c5ba8261",
+    "verification": "93262f34ee76a87310713915b412526a64f00500",
+    "records": "4c8b33b2080fcef262d8e044b47d2338a19f922a"
+  },
+  "original_before_after_source_equal": true,
+  "original_input_after_equal": true,
+  "root_record_checks": {
+    "records": 2304,
+    "count": {
+      "optimistic_Rhi": 1152,
+      "feasible_Rlo": 1152
+    },
+    "mismatch": 0,
+    "wide_output_word_count": 0,
+    "all_words_strings": true,
+    "original_unmodified": true,
+    "scope": "Root compared original record native/VM/expected word equality and identities; independent reviewer additionally reconstructed original host tuples and complete VM hashes.",
+    "unique_role_state_pairs": 2304,
+    "unique_states_by_variant": {
+      "optimistic_Rhi": 1152,
+      "feasible_Rlo": 1152
+    }
+  },
+  "original_execution": {
+    "native_calls": 2304,
+    "vm_calls": 2304,
+    "prepared_factory_admissions": 2,
+    "elapsed_before_publication": 4.142101357000001,
+    "total_observed_cpu_seconds": 3.7944069999999996,
+    "child_exit_code": 0,
+    "group_absent": true,
+    "rlimit_cpu": [
+      20,
+      21
+    ],
+    "rlimit_as": [
+      268435456,
+      268435456
+    ],
+    "whole_wall_seconds": 60,
+    "reaped_child_maxrss_bytes": 33632256
+  },
+  "passed_finite_comparison": true,
+  "scientific_acceptance": false,
+  "scope": {
+    "Q_recomputed": false,
+    "RNG_calls": 0,
+    "LP_calls": 0,
+    "CDF_calls": 0,
+    "actor_calls": 0,
+    "shared_policy_updated": false,
+    "global_optimality_proved": false,
+    "public_runtime_adopted": false,
+    "F64_physical_sampling_error_verified": false,
+    "whole_language_backend_refinement_proved": false
+  },
+  "archive_note": "Root read the forwarded original runner, verification and full JSONL. The separate archive-recovery delivery binds these originals to the unique uploaded ZIP and contains the independent complete VM reconstruction review.",
+  "no_general_speedup_claim": "The earlier separate run hit its CPU bound with an incomplete prefix. This complete run closes the fixed execution budget gate; the two runs are not a matched performance benchmark.",
+  "review_metadata_correction": {
+    "prior_git_blob": "db32bf56a49eeba0dd08e1ba848c5ea6e9b8de68",
+    "change": "Rename the aggregate unique (role,state) key count; add the per-variant counts. No original execution data or count changed."
+  }
+}

@@ -1,0 +1,4933 @@
+{
+  "actual_test_phase": {
+    "argv": [
+      "/home/runner/.cargo/bin/just",
+      "test",
+      "--locked",
+      "-p",
+      "codex-hepta-bellman-operator",
+      "-p",
+      "codex-hepta-agentd",
+      "--success-output",
+      "immediate"
+    ],
+    "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+    "elapsed_seconds": 1200.516010761261,
+    "error": "ValueError('command timeout')",
+    "exit_code": 143,
+    "group_absent": true,
+    "label": "just_test",
+    "pgid": 2549,
+    "pid": 2549,
+    "start_unix": 1797621698.395229,
+    "state": "timed_out",
+    "stderr": {
+      "bytes": 122881,
+      "git_blob": "ca96c7be6ad3467cf2b8e9cee6fbe2d311485b3d",
+      "path": "logs/23_just_test.stderr",
+      "sha256": "775b8d14a3a09430fc1932c2b543d85f0aa99b90325dac46e6f20d0e9e7ad6f9"
+    },
+    "stdout": {
+      "bytes": 0,
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "logs/23_just_test.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "timed_out": true,
+    "timeout_seconds": 1200
+  },
+  "archive": {
+    "bytes": 1295958,
+    "git_blob": "e10c0dd5fd3fe51d8e44c510e52b4587324eaf81",
+    "sha256": "619a79adb25cf5416fb32da961cf593f869802119fdcf10c08e6b8a765e3b94b"
+  },
+  "artifact_id": 17260824629,
+  "base_commit": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+  "build_completion_observed": false,
+  "checks": [
+    {
+      "check": "platform archive identity",
+      "passed": true
+    },
+    {
+      "check": "295 unique ZIP members",
+      "passed": true
+    },
+    {
+      "check": "declared unpacked bytes",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/artifact_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/artifact_manifest.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/engineering/.github/workflows/ndu-terminal-table-update-engineering.yml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/engineering/.github/workflows/ndu-terminal-table-update-engineering.yml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/RUN_ACTIONS.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/RUN_ACTIONS.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/run_terminal_table_update_ci.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/run_terminal_table_update_ci.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/execution_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/execution_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/00_python.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/00_python.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/00_python.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/00_python.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/00_python.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/00_python.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/01_just.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/01_just.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/01_just.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/01_just.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/01_just.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/01_just.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/02_rustc.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/02_rustc.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/02_rustc.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/02_rustc.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/02_rustc.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/02_rustc.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/03_cargo.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/03_cargo.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/03_cargo.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/03_cargo.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/03_cargo.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/03_cargo.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/04_nextest.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/04_nextest.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/04_nextest.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/04_nextest.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/04_nextest.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/04_nextest.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/05_clippy.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/05_clippy.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/05_clippy.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/05_clippy.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/06_rustfmt.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/06_rustfmt.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/05_clippy.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/05_clippy.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/06_rustfmt.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/06_rustfmt.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/06_rustfmt.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/06_rustfmt.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/07_git.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/07_git.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/07_git.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/07_git.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/07_git.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/07_git.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/08_event_head.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/08_event_head.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/08_event_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/08_event_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/08_event_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/08_event_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/09_source_head.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/09_source_head.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/09_source_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/09_source_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/09_source_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/09_source_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/10_source_tree.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/10_source_tree.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/10_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/10_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/10_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/10_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/11_base_ancestor.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/11_base_ancestor.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/11_base_ancestor.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/11_base_ancestor.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/11_base_ancestor.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/11_base_ancestor.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/12_base_distance.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/12_base_distance.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/12_base_distance.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/12_base_distance.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/12_base_distance.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/12_base_distance.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/13_sparse_scope.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/13_sparse_scope.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/13_sparse_scope.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/13_sparse_scope.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/13_sparse_scope.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/13_sparse_scope.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/14_complete_source_tree.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/14_complete_source_tree.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/14_complete_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/14_complete_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/14_complete_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/14_complete_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/15_source_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/15_source_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/15_source_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/15_source_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/15_source_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/15_source_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/16_engineering_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/16_engineering_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/16_engineering_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/16_engineering_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/16_engineering_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/16_engineering_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/17_full_tree_diff.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/17_full_tree_diff.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/17_full_tree_diff.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/17_full_tree_diff.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/17_full_tree_diff.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/17_full_tree_diff.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/18_before_test_head.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/18_before_test_head.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/18_before_test_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/18_before_test_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/18_before_test_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/18_before_test_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/19_before_test_patch.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/19_before_test_patch.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/19_before_test_patch.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/19_before_test_patch.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/19_before_test_patch.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/19_before_test_patch.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/20_before_test_status.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/20_before_test_status.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/20_before_test_status.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/20_before_test_status.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/20_before_test_status.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/20_before_test_status.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/21_before_test_names.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/21_before_test_names.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/21_before_test_names.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/21_before_test_names.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/21_before_test_names.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/21_before_test_names.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/22_before_test_untracked.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/22_before_test_untracked.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/22_before_test_untracked.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/22_before_test_untracked.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/22_before_test_untracked.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/22_before_test_untracked.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/23_just_test.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/23_just_test.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/23_just_test.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/23_just_test.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/23_just_test.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/23_just_test.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/24_final_head.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/24_final_head.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/24_final_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/24_final_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/24_final_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/24_final_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/25_final_patch.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/25_final_patch.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/25_final_patch.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/25_final_patch.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/25_final_patch.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/25_final_patch.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/26_final_status.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/26_final_status.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/26_final_status.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/26_final_status.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/26_final_status.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/26_final_status.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/27_final_names.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/27_final_names.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/27_final_names.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/27_final_names.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/27_final_names.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/27_final_names.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/28_final_untracked.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/28_final_untracked.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/28_final_untracked.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/28_final_untracked.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/logs/28_final_untracked.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/logs/28_final_untracked.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/justfile",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/justfile",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/source/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/source/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/justfile",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/justfile",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/source.patch",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/source.patch",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/before_test/status.nul",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/before_test/status.nul",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/justfile",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/justfile",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/source.patch",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/source.patch",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member gate/stages/final/status.nul",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member gate/stages/final/status.nul",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member setup/rustup.stderr",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member setup/rustup.stderr",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member setup/rustup.stdout",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member setup/rustup.stdout",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member workflow_context.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member workflow_context.json",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member workflow_metadata.sha256",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member workflow_metadata.sha256",
+      "passed": true
+    },
+    {
+      "check": "relative non-link member workflow_steps.json",
+      "passed": true
+    },
+    {
+      "check": "complete CRC-checked member workflow_steps.json",
+      "passed": true
+    },
+    {
+      "check": "complete ZIP CRC",
+      "passed": true
+    },
+    {
+      "check": "289 exact inner manifest entries",
+      "passed": true
+    },
+    {
+      "check": "manifest identity engineering/.github/workflows/ndu-terminal-table-update-engineering.yml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/RUN_ACTIONS.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity engineering/experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/run_terminal_table_update_ci.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity execution_receipt.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/00_python.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/00_python.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/00_python.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/01_just.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/01_just.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/01_just.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/02_rustc.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/02_rustc.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/02_rustc.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/03_cargo.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/03_cargo.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/03_cargo.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/04_nextest.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/04_nextest.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/04_nextest.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/05_clippy.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/05_clippy.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/05_clippy.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/06_rustfmt.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/06_rustfmt.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/06_rustfmt.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/07_git.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/07_git.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/07_git.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/08_event_head.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/08_event_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/08_event_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/09_source_head.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/09_source_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/09_source_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/10_source_tree.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/10_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/10_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/11_base_ancestor.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/11_base_ancestor.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/11_base_ancestor.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/12_base_distance.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/12_base_distance.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/12_base_distance.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/13_sparse_scope.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/13_sparse_scope.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/13_sparse_scope.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/14_complete_source_tree.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/14_complete_source_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/14_complete_source_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/15_source_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/15_source_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/15_source_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/16_engineering_pinned_tree.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/16_engineering_pinned_tree.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/16_engineering_pinned_tree.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/17_full_tree_diff.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/17_full_tree_diff.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/17_full_tree_diff.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/18_before_test_head.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/18_before_test_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/18_before_test_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/19_before_test_patch.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/19_before_test_patch.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/19_before_test_patch.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/20_before_test_status.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/20_before_test_status.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/20_before_test_status.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/21_before_test_names.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/21_before_test_names.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/21_before_test_names.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/22_before_test_untracked.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/22_before_test_untracked.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/22_before_test_untracked.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/23_just_test.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/23_just_test.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/23_just_test.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/24_final_head.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/24_final_head.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/24_final_head.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/25_final_patch.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/25_final_patch.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/25_final_patch.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/26_final_status.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/26_final_status.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/26_final_status.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/27_final_names.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/27_final_names.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/27_final_names.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/28_final_untracked.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/28_final_untracked.stderr",
+      "passed": true
+    },
+    {
+      "check": "manifest identity logs/28_final_untracked.stdout",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/justfile",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity source/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/justfile",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/source.patch",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/before_test/status.nul",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/justfile",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/files/scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/snapshot.json",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/source.patch",
+      "passed": true
+    },
+    {
+      "check": "manifest identity stages/final/status.nul",
+      "passed": true
+    },
+    {
+      "check": "five exact outer workflow originals",
+      "passed": true
+    },
+    {
+      "check": "two original workflow checksums",
+      "passed": true
+    },
+    {
+      "check": "outer raw SHA workflow_steps.json",
+      "passed": true
+    },
+    {
+      "check": "outer raw SHA workflow_context.json",
+      "passed": true
+    },
+    {
+      "check": "original workflow event and scientific source separated",
+      "passed": true
+    },
+    {
+      "check": "frozen original source/tree/base",
+      "passed": true
+    },
+    {
+      "check": "64 unique source pins",
+      "passed": true
+    },
+    {
+      "check": "receipt source set equals RUN",
+      "passed": true
+    },
+    {
+      "check": "original pinned source .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source .cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source AGENTS.md",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/.cargo/config.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/.config/nextest.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/Cargo.lock",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/learned.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/lib.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-cognitive-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-fleet/src/module_catalog.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-intuition/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-learning-ledger/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-learning-ledger/src/model.rs",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/hepta-types/Cargo.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/rust-toolchain.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source codex-rs/rustfmt.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source docs/modules/MODULES.json",
+      "passed": true
+    },
+    {
+      "check": "original pinned source justfile",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source justfile",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source justfile",
+      "passed": true
+    },
+    {
+      "check": "original pinned source scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source scripts/format.py",
+      "passed": true
+    },
+    {
+      "check": "original pinned source scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source scripts/just-shell.py",
+      "passed": true
+    },
+    {
+      "check": "original pinned source scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source scripts/pyproject.toml",
+      "passed": true
+    },
+    {
+      "check": "original pinned source scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "before_test original pinned source scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "final original pinned source scripts/run-nextest.py",
+      "passed": true
+    },
+    {
+      "check": "original engineering identity experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/run_terminal_table_update_ci.py",
+      "passed": true
+    },
+    {
+      "check": "original engineering identity .github/workflows/ndu-terminal-table-update-engineering.yml",
+      "passed": true
+    },
+    {
+      "check": "no invented after-test/fix/fmt snapshot",
+      "passed": true
+    },
+    {
+      "check": "raw snapshot equals receipt before_test",
+      "passed": true
+    },
+    {
+      "check": "clean snapshot before_test",
+      "passed": true
+    },
+    {
+      "check": "raw snapshot equals receipt final",
+      "passed": true
+    },
+    {
+      "check": "clean snapshot final",
+      "passed": true
+    },
+    {
+      "check": "29 original supervised commands",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/00_python",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/00_pythonstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/00_pythonstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/00_python",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/01_just",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/01_juststdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/01_juststderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/01_just",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/02_rustc",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/02_rustcstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/02_rustcstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/02_rustc",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/03_cargo",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/03_cargostdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/03_cargostderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/03_cargo",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/04_nextest",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/04_nexteststdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/04_nexteststderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/04_nextest",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/05_clippy",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/05_clippystdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/05_clippystderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/05_clippy",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/06_rustfmt",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/06_rustfmtstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/06_rustfmtstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/06_rustfmt",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/07_git",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/07_gitstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/07_gitstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/07_git",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/08_event_head",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/08_event_headstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/08_event_headstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/08_event_head",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/09_source_head",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/09_source_headstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/09_source_headstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/09_source_head",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/10_source_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/10_source_treestdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/10_source_treestderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/10_source_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/11_base_ancestor",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/11_base_ancestorstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/11_base_ancestorstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/11_base_ancestor",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/12_base_distance",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/12_base_distancestdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/12_base_distancestderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/12_base_distance",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/13_sparse_scope",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/13_sparse_scopestdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/13_sparse_scopestderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/13_sparse_scope",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/14_complete_source_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/14_complete_source_treestdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/14_complete_source_treestderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/14_complete_source_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/15_source_pinned_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/15_source_pinned_treestdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/15_source_pinned_treestderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/15_source_pinned_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/16_engineering_pinned_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/16_engineering_pinned_treestdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/16_engineering_pinned_treestderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/16_engineering_pinned_tree",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/17_full_tree_diff",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/17_full_tree_diffstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/17_full_tree_diffstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/17_full_tree_diff",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/18_before_test_head",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/18_before_test_headstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/18_before_test_headstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/18_before_test_head",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/19_before_test_patch",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/19_before_test_patchstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/19_before_test_patchstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/19_before_test_patch",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/20_before_test_status",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/20_before_test_statusstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/20_before_test_statusstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/20_before_test_status",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/21_before_test_names",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/21_before_test_namesstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/21_before_test_namesstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/21_before_test_names",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/22_before_test_untracked",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/22_before_test_untrackedstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/22_before_test_untrackedstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/22_before_test_untracked",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/23_just_test",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/23_just_teststdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/23_just_teststderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/23_just_test",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/24_final_head",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/24_final_headstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/24_final_headstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/24_final_head",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/25_final_patch",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/25_final_patchstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/25_final_patchstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/25_final_patch",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/26_final_status",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/26_final_statusstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/26_final_statusstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/26_final_status",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/27_final_names",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/27_final_namesstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/27_final_namesstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/27_final_names",
+      "passed": true
+    },
+    {
+      "check": "raw command JSON gate/logs/28_final_untracked",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/28_final_untrackedstdout",
+      "passed": true
+    },
+    {
+      "check": "raw command stream gate/logs/28_final_untrackedstderr",
+      "passed": true
+    },
+    {
+      "check": "original final group observation gate/logs/28_final_untracked",
+      "passed": true
+    },
+    {
+      "check": "actual 1200-second compilation/test command timeout",
+      "passed": true
+    },
+    {
+      "check": "all other recorded command exits",
+      "passed": true
+    },
+    {
+      "check": "fix and fmt were not started",
+      "passed": true
+    },
+    {
+      "check": "no original JUnit exists",
+      "passed": true
+    },
+    {
+      "check": "no completed build or nextest start/summary line",
+      "passed": true
+    },
+    {
+      "check": "no explicit Rust compiler error diagnostic in retained stderr",
+      "passed": true
+    },
+    {
+      "check": "failed gate retained without success promotion",
+      "passed": true
+    }
+  ],
+  "compiler_error_diagnostic_observed": false,
+  "cost_scope": "original self/reaped-child snapshots; not all descendants or exclusive fit CPU/RSS",
+  "event_commit": "80d660b80430a0820a7f04ac8046baedf67133b7",
+  "fix_started": false,
+  "fmt_started": false,
+  "inner_manifest_count": 289,
+  "junit_present": false,
+  "member_count": 295,
+  "no_h_or_ref_operations": true,
+  "observed_failure": "1200-second command deadline reached while retained log remained in compilation",
+  "original_commands": 29,
+  "outer_file_count": 5,
+  "passed": true,
+  "postprocessed_content_tested": false,
+  "run_id": 50354880829,
+  "schema": "private-v1-complete-original-data-review-v1",
+  "scientific_or_candidate_execution_by_reader": false,
+  "source_bytes_changed": false,
+  "source_commit": "8c4bc467385f24206fce64d2c05f9e4b4758f16b",
+  "source_pin_bytes": 1067611,
+  "source_pin_count": 64,
+  "source_tree": "14ce29df470d5c07352d0cdb875ffe1744d0fd5b",
+  "test_cases_observed": null,
+  "unpacked_bytes": 5008359
+}

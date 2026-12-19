@@ -26,6 +26,26 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
 
 #[path = "shared_terminal_pen_runtime.rs"]
 mod pen;
+#[path = "shared_terminal_runtime_observed.rs"]
+mod observed;
+#[path = "shared_terminal_process_memory.rs"]
+mod process_memory;
+#[path = "shared_terminal_attempt_settlement.rs"]
+mod attempt_settlement;
+pub use attempt_settlement::{TerminalAttemptOpenV1, TerminalAttemptReadbackV1, TerminalAttemptStoreErrorV1, TerminalLegacyTrainingOutcomeV2, TerminalAttemptCheckpointV3, TerminalAttemptHistoryV3};
+#[path = "shared_terminal_table_update_runtime.rs"]
+mod table_update;
+pub use table_update::TerminalTableUpdateAttemptV2;
+pub use table_update::TerminalTableUpdateErrorV2;
+pub use table_update::TerminalTableUpdateRequestV2;
+pub use process_memory::ProcessMemoryObservationErrorV2;
+pub use process_memory::ProcessMemoryRefusalV2;
+pub use process_memory::ProcessMemorySampleV2;
+pub use process_memory::SharedTerminalProcessBudgetV2;
+pub use process_memory::SharedTerminalProcessTrainingAttemptV2;
+pub use process_memory::SharedTerminalProcessTrainingErrorV2;
+pub use process_memory::SharedTerminalProcessTrainingRequestV2;
+pub use process_memory::SharedTerminalProcessWorkV2;
 #[path = "shared_terminal_runtime_protocol.rs"]
 mod protocol;
 use protocol::Command;
@@ -55,6 +75,9 @@ pub struct SharedTerminalRuntimeBootstrapV1 {
 }
 
 impl SharedTerminalRuntimeBootstrapV1 {
+    pub(crate) fn terminal_attempt_storage_attached_v1(&self) -> bool {
+        self.owner.terminal_attempts.is_some()
+    }
     pub fn new(
         agent_id: AgentId,
         spawn_generation: u64,
@@ -80,6 +103,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
                     receiver,
                     identity: Arc::new(()),
                     models: Vec::new(),
+                    terminal_attempts: None,
                 },
             },
             SharedTerminalRuntimeHandleV1 { sender },
@@ -112,6 +136,7 @@ pub(crate) struct SharedTerminalRuntimeOwnerV1 {
     receiver: mpsc::Receiver<Command>,
     identity: Arc<()>,
     models: Vec<ResidentModel>,
+    terminal_attempts: Option<attempt_settlement::TerminalAttemptOwnerV1>,
 }
 
 // Only this owner stores model bytes. A caller's cloneable slot contains no
@@ -184,35 +209,13 @@ impl SharedTerminalRuntimeOwnerV1 {
                         Ok(reply)
                     } else {
                         self.models.clear();
-                        let recovery = match reply {
-                            SharedTerminalRuntimeReplyV1::Append(receipt) => Some(
-                                SharedTerminalRuntimeRecoveryV1::LedgerAcknowledged(*receipt),
-                            ),
-                            SharedTerminalRuntimeReplyV1::Publication(publication) => {
-                                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged(
-                                    publication.receipt().clone(),
-                                ))
-                            }
-                            SharedTerminalRuntimeReplyV1::HistoricalAppend(receipt) => {
-                                receipt.map(|receipt| {
-                                    SharedTerminalRuntimeRecoveryV1::HistoricalAppend(*receipt)
-                                })
-                            }
-                            SharedTerminalRuntimeReplyV1::NativeTerminalPrepared(_)
-                            | SharedTerminalRuntimeReplyV1::Snapshot(_)
-                            | SharedTerminalRuntimeReplyV1::Dataset(_)
-                            | SharedTerminalRuntimeReplyV1::Candidate(_)
-                            | SharedTerminalRuntimeReplyV1::Loaded(_)
-                            | SharedTerminalRuntimeReplyV1::Prediction(_)
-                            | SharedTerminalRuntimeReplyV1::PenPhasePrediction(_) => None,
-                        };
-                        Err(SharedTerminalRuntimeErrorV1::AdmissionChanged {
-                            recovery: recovery.map(Box::new),
-                        })
+                        Err(Self::admission_changed_reply(reply))
                     }
                 }
                 Err(error) => Err(error),
             };
+            let result = self.finish_terminal_management_v3(result);
+            let result = self.settle_terminal_result_v1(result);
             // Cancelling a producer future does not cancel an admitted operation.
             // A lost reply is reconciled through the existing durable owners.
             let _ = command.response.send(result);
@@ -244,6 +247,10 @@ impl SharedTerminalRuntimeOwnerV1 {
     ) -> Result<SharedTerminalRuntimeReplyV1, SharedTerminalRuntimeErrorV1> {
         use SharedTerminalRuntimeReplyV1 as Reply;
         use SharedTerminalRuntimeRequestV1 as Request;
+        let request = match self.prepare_training_dispatch_v2(request)? {
+            attempt_settlement::TrainingDispatchV2::Execute(request) => request,
+            attempt_settlement::TrainingDispatchV2::Readback(reply) => return Ok(reply),
+        };
         let clock = SharedTerminalClockV1::NativeMilliseconds;
         let learning = Arc::clone(&self.learning);
         let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
@@ -406,6 +413,26 @@ impl SharedTerminalRuntimeOwnerV1 {
                     .revalidate_with_ledger_check(&candidate, clock, &mut check_ledger)
                     .await?;
                 Reply::Candidate(Box::new(candidate))
+            }
+            request @ Request::TrainBoundObserved { .. } => {
+                self.train_bound_observed(request, state, cancellation).await?
+            }
+            Request::TrainBoundProcessObservedV2(request) => {
+                self.train_bound_process_observed_v2(*request, state, cancellation).await
+            }
+            Request::TrainWithAttemptV2 { .. } => return Err(SharedTerminalRuntimeErrorV1::Binding("nested training envelope")),
+            Request::ReadTerminalAttemptV1 { attempt_id } => self.read_terminal_attempt_v1(&attempt_id)?,
+            Request::ReadTerminalAttemptStoreV3 => self.read_terminal_attempt_store_v3()?,
+            Request::ResumeTerminalAttemptsV3 { expected } => self.manage_terminal_attempt_v3(&expected, false)?,
+            Request::RollTerminalAttemptSegmentV3 { expected } => self.manage_terminal_attempt_v3(&expected, true)?,
+            Request::TrainTerminalTableSettledV1 { attempt_id, request } => {
+                self.train_terminal_table_settled_v1(attempt_id, *request, state, cancellation).await?
+            }
+            Request::TrainTerminalTableV2(request) => {
+                self.train_terminal_table_update_v2(*request, state, cancellation).await
+            }
+            Request::PublishTerminalTableV2 { candidate, request } => {
+                self.publish_terminal_table_update_v2(*candidate, *request, state, cancellation).await?
             }
             Request::Publish { candidate, request } => Reply::Publication(Box::new(
                 self.replay

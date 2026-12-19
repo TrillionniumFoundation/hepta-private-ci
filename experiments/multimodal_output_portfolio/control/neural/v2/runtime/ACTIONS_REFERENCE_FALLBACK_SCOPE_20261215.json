@@ -1,0 +1,410 @@
+{
+  "schema": "bounded-math-actions-fallback-discovery-v1",
+  "recorded_at_utc": "2026-12-15T06:11:46Z",
+  "source_commit": "b71d226f55a5ce627ee138d9e7294d5f001570e6",
+  "workflow_yaml_count": 73,
+  "reviewed_workflows": [
+    {
+      "name": "automation-taskflow-focused.yml",
+      "git_blob": "43269479125e8e8b660cee1ad80666fe017205b8"
+    },
+    {
+      "name": "bazel.yml",
+      "git_blob": "da1e9a49afde2bed77b226d65c0d24927e8df1cc"
+    },
+    {
+      "name": "blob-size-policy.yml",
+      "git_blob": "7859e75ecb0b1de71d0131363a32f6ad6bb1512b"
+    },
+    {
+      "name": "blocking-ci.yml",
+      "git_blob": "a37c11e515baeaf8f10ca149d7244e471c8a23ea"
+    },
+    {
+      "name": "cargo-deny.yml",
+      "git_blob": "3b7a31910653acafaefd73a1ad3d6733e9578474"
+    },
+    {
+      "name": "cla.yml",
+      "git_blob": "8316a3562fb2adeda5deb36a94d7aafa3fc5a8df"
+    },
+    {
+      "name": "close-stale-contributor-prs.yml",
+      "git_blob": "cbda37e3105bd47fc22dcd46b3edc47db676162f"
+    },
+    {
+      "name": "codespell.yml",
+      "git_blob": "013e23e9910de00fa35efd884b9d05e498e976c9"
+    },
+    {
+      "name": "hepta-algorithm-docs.yml",
+      "git_blob": "c324bb5be80d978289ed54fb25d6cf4f2b594acd"
+    },
+    {
+      "name": "hepta-architecture-convergence.yml",
+      "git_blob": "6164b484aea89ecaf735da406907b7fc43ab43fc"
+    },
+    {
+      "name": "hepta-artifact-storage.yml",
+      "git_blob": "b6e05d76c3ee4b5e94994937bef77278bb6a1c22"
+    },
+    {
+      "name": "hepta-assimilation-discovery.yml",
+      "git_blob": "12c4ffb399949abd6d0f2cf99fd68d7bbd7dfecf"
+    },
+    {
+      "name": "hepta-audit-remediation.yml",
+      "git_blob": "05b56cd3c6dfff68641a5c9b5e7036140ea760a7"
+    },
+    {
+      "name": "hepta-browser-agentd-composition.yml",
+      "git_blob": "1c856bc9231633413cadb9b7f70e8fcfdb14d8d8"
+    },
+    {
+      "name": "hepta-browser-servo-deployment-qualification.yml",
+      "git_blob": "73db9f4a62ab3027c81363c33f1846f99f6dd8f9"
+    },
+    {
+      "name": "hepta-browser-servo-worker-dev.yml",
+      "git_blob": "f36e53e91ca31b16d5e9202a433f1c7b2ed0a749"
+    },
+    {
+      "name": "hepta-cns-embodiment.yml",
+      "git_blob": "fdd4c690d2c46d858c93960a738fc72282a35d2e"
+    },
+    {
+      "name": "hepta-consolidated-source.yml",
+      "git_blob": "c7d7e7acbec213f2380ca2457737bf2e8aae9087"
+    },
+    {
+      "name": "hepta-contract-gate.yml",
+      "git_blob": "fbb94dec6ee59cb9172b6c379f6bb19576f75096"
+    },
+    {
+      "name": "hepta-converged-learning.yml",
+      "git_blob": "612b8821d7ff64fb547017845dbed540f838f868"
+    },
+    {
+      "name": "hepta-deployment-handoff.yml",
+      "git_blob": "484ddf80b8547212f3bfab73cca8249599f9a772"
+    },
+    {
+      "name": "hepta-development-docs.yml",
+      "git_blob": "7aab1401243b47d5cd08d91173e477dcc63647c3"
+    },
+    {
+      "name": "hepta-diagnostic-source-export.yml",
+      "git_blob": "857fd9a97f62c880ff9c13360501dd34f8276b01"
+    },
+    {
+      "name": "hepta-durable-learning-roundtrip.yml",
+      "git_blob": "02d7d00321cf2531e3bd21f7cc0c69b15ba172ca"
+    },
+    {
+      "name": "hepta-gap-agentd-process.yml",
+      "git_blob": "18a6d4e1108482653ff7560d9e64d91649e41236"
+    },
+    {
+      "name": "hepta-implementation-readiness.yml",
+      "git_blob": "d79bb1fb105a7ef5258a9c5735abd898845dbe40"
+    },
+    {
+      "name": "hepta-inference-maintenance.yml",
+      "git_blob": "f260bd655d0efc9b67daebb3ab24541482caff68"
+    },
+    {
+      "name": "hepta-integration-diagnostics.yml",
+      "git_blob": "fa58a00ef075c620d8d3b682f0656dcc4e7fcd57"
+    },
+    {
+      "name": "hepta-intuition-qualification.yml",
+      "git_blob": "be6988be378481a9c55c221d56e1816dd29ce2a5"
+    },
+    {
+      "name": "hepta-kernel-evidence-qualification.yml",
+      "git_blob": "9a6d90596c82be73e87fc8a2bab0fe8d3e45a4e4"
+    },
+    {
+      "name": "hepta-knowledge-graph-qualification.yml",
+      "git_blob": "08147efcdd975e662e6268add84af966c5c6ae1d"
+    },
+    {
+      "name": "hepta-lane-b-truth.yml",
+      "git_blob": "3f9021acb3fd9ec98c6593bbd45bcc6b92c97ec0"
+    },
+    {
+      "name": "hepta-lane-d-semantic-conformance.yml",
+      "git_blob": "4756be76b745582520ff66d07fa103048fc6ec5c"
+    },
+    {
+      "name": "hepta-lane-e-gap-closure.yml",
+      "git_blob": "d1e1015574c8673d418570ddbfd1dd090758d5ad"
+    },
+    {
+      "name": "hepta-lane-f-shadow-qualification.yml",
+      "git_blob": "f70c4a3a1f35b1e1e81956d066ff096c42b2e42e"
+    },
+    {
+      "name": "hepta-learning-ledger-durable.yml",
+      "git_blob": "30de1cf1befb1a16a412fa0ba91163db88040824"
+    },
+    {
+      "name": "hepta-memory-retrieval-qualification-host.yml",
+      "git_blob": "8d91832441db0cf8f064e27ed8193f9cadbbf462"
+    },
+    {
+      "name": "hepta-ndu-recursion.yml",
+      "git_blob": "2d4d44b3e920bc0e025704ddae82054103a8688f"
+    },
+    {
+      "name": "hepta-objective-admission.yml",
+      "git_blob": "ef98ab5c6918c38949583ecdb4b089a31cb4ceac"
+    },
+    {
+      "name": "hepta-objective-product-composition.yml",
+      "git_blob": "cb8ccf4b403aef6aef4825930e4a4a1c5d67cc1c"
+    },
+    {
+      "name": "hepta-offline-build-inputs.yml",
+      "git_blob": "0cc0026516340a27f041af48e01cf3e835140701"
+    },
+    {
+      "name": "hepta-organ-implementation.yml",
+      "git_blob": "8c9850af7a5816a1895dcaaa6ebfe848071569a6"
+    },
+    {
+      "name": "hepta-repository-integrity.yml",
+      "git_blob": "0a2115eac94a7f25bead86e3859fd3a2b9ec90e8"
+    },
+    {
+      "name": "hepta-self-iteration-activation.yml",
+      "git_blob": "ef8fbdbbe33eb1da199df244a86d6a3708130839"
+    },
+    {
+      "name": "hepta-vnext-qualification.yml",
+      "git_blob": "14be5067e636184be159b380684a14f65fd78d05"
+    },
+    {
+      "name": "hepta-windows-scope-lane-wal.yml",
+      "git_blob": "788a79c88b483730c93407cb214bf992d327bc68"
+    },
+    {
+      "name": "hnmf-qualification.yml",
+      "git_blob": "178e47acc1f35b21bda334345f71e95e784481d3"
+    },
+    {
+      "name": "issue-deduplicator.yml",
+      "git_blob": "05ef554988de56a6ecb9d033243d7df401227f24"
+    },
+    {
+      "name": "issue-labeler.yml",
+      "git_blob": "c9f1a8f1281f9af1dc7998d5d47b604617f4bca9"
+    },
+    {
+      "name": "issue-translator.yml",
+      "git_blob": "8fe85ba0d51bdea3e087f9ce874d82bde887fadd"
+    },
+    {
+      "name": "lane-a-foundation.yml",
+      "git_blob": "a3bd267880a6faf81f4b83af4bb5d54765074851"
+    },
+    {
+      "name": "memory-federation-v2-final-verify.yml",
+      "git_blob": "5e08c0d7d19c4df1e87b2cae7db83c8a1d4c236b"
+    },
+    {
+      "name": "openbao-compatibility.yml",
+      "git_blob": "bb6875c2a0213e6dfe3e8c73eaee4ed843bee9d4"
+    },
+    {
+      "name": "postmerge-ci.yml",
+      "git_blob": "9e2754d6bc9fa7330ccb2925b83cc647aaa886b1"
+    },
+    {
+      "name": "python-runtime-build.yml",
+      "git_blob": "aa8d6d891daf76b5f13a03db92e2e2c8fc7ca1f4"
+    },
+    {
+      "name": "python-runtime-release.yml",
+      "git_blob": "8316bf911c3e383a54ec7417ec72b035cb32ec73"
+    },
+    {
+      "name": "python-sdk-release.yml",
+      "git_blob": "a322c87c5bc250f7026e2700f92b6edfd45ef6be"
+    },
+    {
+      "name": "r2-release.yml",
+      "git_blob": "96a07685cfc41a0383a14fc7bf99d8584d10f865"
+    },
+    {
+      "name": "repo-checks.yml",
+      "git_blob": "5bef4cdb1721deb0a2997ba982bba427ca642260"
+    },
+    {
+      "name": "rust-ci-full-nextest-platform.yml",
+      "git_blob": "d00f2278b722a7b0fadc81d5972700e1bbdff830"
+    },
+    {
+      "name": "rust-ci-full.yml",
+      "git_blob": "eba0ce1e7f04c98d11fc9057805c16349608f505"
+    },
+    {
+      "name": "rust-ci.yml",
+      "git_blob": "21f1393d5e1ab6b22d64977edf580c6018dac6db"
+    },
+    {
+      "name": "rust-release-argument-comment-lint.yml",
+      "git_blob": "dba949eccf7f29bc222bb861a56a6589688b42c1"
+    },
+    {
+      "name": "rust-release-prepare.yml",
+      "git_blob": "fbdcb2e43f2bae3ce34645a6f5d1556069cd8756"
+    },
+    {
+      "name": "rust-release-windows.yml",
+      "git_blob": "cd6ad04c8a7c36b5fcc6d8d4e39942a1677f3c8a"
+    },
+    {
+      "name": "rust-release-zsh.yml",
+      "git_blob": "7c0eab9ee115e68be98202b845d19967fec45b93"
+    },
+    {
+      "name": "rust-release.yml",
+      "git_blob": "3896b366205f769799dc44712d8b7fbd2c5d140c"
+    },
+    {
+      "name": "rusty-v8-release.yml",
+      "git_blob": "4e79880fb5a4bb348216bb43d3b36c10e52d42eb"
+    },
+    {
+      "name": "sdk.yml",
+      "git_blob": "9a303aa13102dcf434fbdcae6e62cd3ad104c4d2"
+    },
+    {
+      "name": "self-hosted-desktop-availability.yml",
+      "git_blob": "b0f1099a82476fd914ea225912fa78a0eeb0820a"
+    },
+    {
+      "name": "self-hosted-fleet-availability.yml",
+      "git_blob": "09d77076acd3a231a3b0245bc946349d7cff2188"
+    },
+    {
+      "name": "trillionnium-os-attestation-handoff-check.yml",
+      "git_blob": "811964e6d542e70b7dd4cae955f80af76e4f411c"
+    },
+    {
+      "name": "v8-canary.yml",
+      "git_blob": "f6d15a951696607b4a7b03b8dc9e58c74334e2f4"
+    }
+  ],
+  "automatic_push_triggers": [
+    {
+      "name": "automation-taskflow-focused.yml",
+      "on": "on:\n  push:\n    branches:\n      - work/automation-taskflow-durable-causal-chain\n    paths:\n      - codex-rs/hepta-automation/**\n      - codex-rs/hepta-agentd/**\n      - codex-rs/hepta-contracts/**\n      - codex-rs/hepta-operations/**\n      - codex-rs/hepta-types/**\n      - codex-rs/Cargo.lock\n      - .github/workflows/automation-taskflow-focused.yml\n  workflow_dispatch:\n"
+    },
+    {
+      "name": "blocking-ci.yml",
+      "on": "on:\n  pull_request: {}\n  push:\n    branches: [main]\n"
+    },
+    {
+      "name": "postmerge-ci.yml",
+      "on": "on:\n  push:\n    branches: [main]\n\n# Reusable workflows cannot elevate GITHUB_TOKEN permissions granted by their\n# caller. v8-canary's build job needs actions: read for the Bazel/BuildBuddy\n# path, so the postmerge caller must grant that read capability explicitly."
+    },
+    {
+      "name": "python-sdk-release.yml",
+      "on": "on:\n  push:\n    tags:\n      - \"python-v*\"\n"
+    },
+    {
+      "name": "rust-ci-full.yml",
+      "on": "on:\n  workflow_call:\n  push:\n    branches:\n      # Main pushes enter through postmerge-ci. Keep this opt-in branch trigger\n      # for developers who want the full suite before merging.\n      - \"**full-ci**\"\n  workflow_dispatch:\n"
+    },
+    {
+      "name": "rust-release-zsh.yml",
+      "on": "on:\n  push:\n    tags:\n      - \"codex-zsh-v*.*.*\"\n"
+    },
+    {
+      "name": "rust-release.yml",
+      "on": "on:\n  push:\n    tags:\n      - \"rust-v*.*.*\"\n"
+    },
+    {
+      "name": "rusty-v8-release.yml",
+      "on": "on:\n  push:\n    tags:\n      - \"rusty-v8-v*.*.*\"\n\n# Cargo's libgit2 transport has been flaky when fetching git dependencies with\n# nested submodules. Prefer the system git CLI for Cargo smoke tests."
+    }
+  ],
+  "existing_ndu_route": {
+    "path": ".github/workflows/hepta-ndu-recursion.yml",
+    "git_blob": "2d4d44b3e920bc0e025704ddae82054103a8688f",
+    "events": [
+      "workflow_call",
+      "workflow_dispatch"
+    ],
+    "job_timeout_minutes": 35,
+    "lanes": [
+      "source-head",
+      "synthetic-merge"
+    ],
+    "scope": "Cargo locked compile, Rust regressions/lint and named-host qualification; not a short runner for new research math sources"
+  },
+  "existing_algorithm_route": {
+    "path": ".github/workflows/hepta-algorithm-docs.yml",
+    "git_blob": "c324bb5be80d978289ed54fb25d6cf4f2b594acd",
+    "scope": "Fixed repository algorithm-document verifications, not an arbitrary research script dispatcher"
+  },
+  "runtime_observations": {
+    "blocking_workflow_id": 336746106,
+    "blocking_workflow_state": "active",
+    "main_run_id": 49471398251,
+    "completed_job_ids": [
+      152292420883,
+      152292421253,
+      152292421325
+    ],
+    "completed_job_names": [
+      "Select blocking CI scope",
+      "Blob size policy / Blob size policy",
+      "Codespell / Check for spelling errors"
+    ],
+    "completed_job_conclusions": [
+      "success",
+      "success",
+      "success"
+    ],
+    "other_main_jobs": "queued at observation",
+    "research_run_id": 49475245598,
+    "research_jobs": "queued at observation",
+    "availability_inference": "At least the three named jobs actually completed. No guarantee of immediate runner availability or new science completion."
+  },
+  "connector_limits": {
+    "workflow_collection_url": "API fetch collection with per_page query rejected by connector URL allowlist (400); directory and specific workflow reads succeeded",
+    "workflow_dispatch_mutator_exposed": false,
+    "workflow_write_permission": "unverified; no workflow mutation attempted"
+  },
+  "prepared_scope_if_needed": {
+    "branch": "research/ndu-law-reference-20261215",
+    "keep_without_pull_request": true,
+    "reason": "Existing blocking-ci and v8-canary run on any PR; inserting a workflow into the active research PR may broaden ordinary CI scope",
+    "permissions": {
+      "contents": "read"
+    },
+    "job_timeout_minutes": 10,
+    "exact_source_and_admission_paths_required": true,
+    "pinned_checkout_and_artifact_actions": true,
+    "raw_artifact_upload_required": true,
+    "source_and_science_identity_frozen_before_execution": true,
+    "automatic_retries": false
+  },
+  "actions_taken": {
+    "new_workflow_files": 0,
+    "workflow_dispatches": 0,
+    "workflow_reruns": 0,
+    "existing_workflow_cancellations": 0,
+    "scientific_runs": 0
+  },
+  "decision": "Local execution restored before any CI mutation. Continue the local short reference route and preserve this read-only fallback discovery. Colab/Kaggle retain training priority.",
+  "h_state_after_local_recovery": {
+    "host": "rog",
+    "tool": "host_health",
+    "result": "MCP -32603 request timed out; no remote terminal job inference"
+  },
+  "math_reference_text_matches": []
+}

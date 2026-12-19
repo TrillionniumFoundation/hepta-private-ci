@@ -1,0 +1,10 @@
+2026-12-17T06:47:41.6739863Z ##[group]Run python3 scripts/tests/verify_hepta_full_workspace_partition.py
+2026-12-17T06:47:41.6740335Z [36;1mpython3 scripts/tests/verify_hepta_full_workspace_partition.py[0m
+2026-12-17T06:47:41.6775503Z shell: /usr/bin/bash -e {0}
+2026-12-17T06:47:41.6775722Z env:
+2026-12-17T06:47:41.6775896Z   CARGO_BUILD_JOBS: 2
+2026-12-17T06:47:41.6776091Z   CARGO_INCREMENTAL: 0
+2026-12-17T06:47:41.6776286Z   CARGO_PROFILE_DEV_DEBUG: 0
+2026-12-17T06:47:41.6776491Z   CARGO_PROFILE_TEST_DEBUG: 0
+2026-12-17T06:47:41.6776699Z ##[endgroup]
+2026-12-17T06:47:43.6389637Z {"commands": [["just", "test", "--locked", "--workspace"], ["just", "test", "--locked", "--workspace", "--partition", "hash:1/4"], ["just", "test", "--locked", "--workspace", "--partition", "hash:2/4"], ["just", "test", "--locked", "--workspace", "--partition", "hash:3/4"], ["just", "test", "--locked", "--workspace", "--partition", "hash:4/4"]], "empty_hash_buckets_remain_failures": true, "nextest_version": "cargo-nextest 0.9.103 (d2e7b879f 2025-08-25)\nrelease: 0.9.103\ncommit-hash: d2e7b879fb79975e8b47a8e3ce569b651e6381c0\ncommit-date: 2025-08-25\nhost: x86_64-unknown-linux-gnu", "original_ignored_preserved": true, "pairwise_disjoint": true, "partition_counts": [13, 6, 8, 6], "source_sha256": {"codex-rs/rust-toolchain.toml": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380", "justfile": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124", "scripts/hepta_ci_dependencies.py": "a8656b48e8446fbefaea9d08248d521c85f7373fc5d2191214d623bfa73d1053", "scripts/just-shell.py": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9", "scripts/run-nextest.py": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127", "scripts/tests/verify_hepta_full_workspace_partition.py": "b2b085544d714cf6ed407b21e2e626ba7908ae777ab8878739a8859cf4245869"}, "status": "passed", "tiny_partition_exit_codes": [4, 0, 4, 4], "union_exact": true, "unpartitioned_tests": 33, "workspace_features_unified": true}

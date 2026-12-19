@@ -1,0 +1,15 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-"
+  ],
+  "stdin": "import json\nimport os\nimport sys\nfrom pathlib import Path\n\nrequest_id = \"ndu-generator-step-projection-20261216-attempt2\"\njob_root = Path(\"/home/qian-qi/.local/state/hepta-compute/jobs/5b425d9f20ec0bd2f159f70d0159a5b0345504eab502e65cb5d3860d88f5e34c\")\ncli = \"/home/qian-qi/.local/bin/hepta-compute\"\nmax_bytes = 536870912\nif not job_root.is_dir() or not (job_root / \"source.py\").is_file():\n    raise SystemExit(\"Original job directory/source is unavailable; collect not started\")\nspace = os.statvfs(job_root)\navailable = space.f_bavail * space.f_frsize\nrequired = 2 * max_bytes\nif available < required:\n    raise SystemExit(\"Insufficient available space for original collection; collect not started\")\nprint(json.dumps({\"preflight\": \"original_collection_space\",\n                  \"request_id\": request_id, \"available_bytes\": available,\n                  \"required_free_bytes\": required, \"max_bytes\": max_bytes,\n                  \"temporary_directory\": str(job_root),\n                  \"cloud_scientific_execution_requested\": False}),\n      file=sys.stderr, flush=True)\nenvironment = dict(os.environ)\nenvironment[\"TMPDIR\"] = str(job_root)\nos.execve(cli, [cli, \"collect\", \"--request-id\", request_id,\n               \"--max-bytes\", str(max_bytes)], environment)\n",
+  "timeout_seconds": 900,
+  "memory_max_bytes": 536870912,
+  "cpu_quota_percent": 100,
+  "nice": 15,
+  "idempotency_key": "ndu-original-colab-collect-after-retired-v2-20261218-0815-v3"
+}

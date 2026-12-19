@@ -1,0 +1,820 @@
+{
+  "schema": "muni-static-ledger-audit-diagnosis-v1",
+  "new_model_forwards": 0,
+  "rows": [
+    {
+      "model": "text_encoder_net",
+      "actual": {
+        "batch_calls": 1,
+        "linear_calls": 8,
+        "linear_macs": 59768832
+      },
+      "candidate_weights": [
+        {
+          "name": "input_proj.weight",
+          "shape": [
+            2048,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.0.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.1.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.1.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.2.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.2.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "out_proj.weight",
+          "shape": [
+            1536,
+            2048
+          ]
+        }
+      ],
+      "candidate_count": 8,
+      "candidate_macs": 59768832
+    },
+    {
+      "model": "image_encoder_net",
+      "actual": {
+        "batch_calls": 1,
+        "linear_calls": 8,
+        "linear_macs": 59768832
+      },
+      "candidate_weights": [
+        {
+          "name": "input_proj.weight",
+          "shape": [
+            2048,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.0.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.1.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.1.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.2.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.2.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "out_proj.weight",
+          "shape": [
+            1536,
+            2048
+          ]
+        }
+      ],
+      "candidate_count": 8,
+      "candidate_macs": 59768832
+    },
+    {
+      "model": "audio_encoder_net",
+      "actual": {
+        "batch_calls": 1,
+        "linear_calls": 8,
+        "linear_macs": 59768832
+      },
+      "candidate_weights": [
+        {
+          "name": "input_proj.weight",
+          "shape": [
+            2048,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.0.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.1.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.1.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.2.in_layers.2.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "blocks.2.out_layers.3.weight",
+          "shape": [
+            2048,
+            2048
+          ]
+        },
+        {
+          "name": "out_proj.weight",
+          "shape": [
+            1536,
+            2048
+          ]
+        }
+      ],
+      "candidate_count": 8,
+      "candidate_macs": 59768832
+    },
+    {
+      "model": "prior_net",
+      "actual": {
+        "batch_calls": 1,
+        "linear_calls": 23,
+        "linear_macs": 84148224
+      },
+      "candidate_weights": [
+        {
+          "name": "input_proj.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "final_layer.linear.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "final_layer.adaLN_modulation.1.weight",
+          "shape": [
+            1536,
+            768
+          ]
+        },
+        {
+          "name": "t_embedder.mlp.0.weight",
+          "shape": [
+            768,
+            256
+          ]
+        },
+        {
+          "name": "t_embedder.mlp.2.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.0.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.1.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.1.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.1.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.2.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.2.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.2.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.3.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.3.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.3.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.4.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.4.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.4.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.5.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.5.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.5.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        }
+      ],
+      "candidate_count": 23,
+      "candidate_macs": 84148224
+    },
+    {
+      "model": "image_decoder_net",
+      "actual": {
+        "batch_calls": 352,
+        "linear_calls": 12672,
+        "linear_macs": 48305799168
+      },
+      "candidate_weights": [
+        {
+          "name": "input_proj.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "final_layer.linear.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "final_layer.adaLN_modulation.1.weight",
+          "shape": [
+            1536,
+            768
+          ]
+        },
+        {
+          "name": "t_embedder.mlp.0.weight",
+          "shape": [
+            768,
+            256
+          ]
+        },
+        {
+          "name": "t_embedder.mlp.2.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "context_proj.0.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "context_proj.2.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.0.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.1.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.1.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.1.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.2.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.2.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.2.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.3.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.3.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.3.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.4.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.4.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.4.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.5.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.5.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.5.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.6.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.6.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.6.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.7.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.7.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.7.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.8.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.8.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.8.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.9.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.9.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.9.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        }
+      ],
+      "candidate_count": 37,
+      "candidate_macs": 48721035264
+    },
+    {
+      "model": "audio_decoder_net",
+      "actual": {
+        "batch_calls": 1,
+        "linear_calls": 22,
+        "linear_macs": 83755008
+      },
+      "candidate_weights": [
+        {
+          "name": "context_proj.0.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "context_proj.2.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.0.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.0.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.1.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.1.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.1.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.2.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.2.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.2.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.3.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.3.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.3.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.4.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.4.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.4.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "blocks.5.mlp.fc1.weight",
+          "shape": [
+            3072,
+            768
+          ]
+        },
+        {
+          "name": "blocks.5.mlp.fc2.weight",
+          "shape": [
+            768,
+            3072
+          ]
+        },
+        {
+          "name": "blocks.5.adaLN_modulation.1.weight",
+          "shape": [
+            2304,
+            768
+          ]
+        },
+        {
+          "name": "final_layer.linear.weight",
+          "shape": [
+            768,
+            768
+          ]
+        },
+        {
+          "name": "final_layer.adaLN_modulation.1.weight",
+          "shape": [
+            1536,
+            768
+          ]
+        }
+      ],
+      "candidate_count": 22,
+      "candidate_macs": 83755008
+    }
+  ]
+}

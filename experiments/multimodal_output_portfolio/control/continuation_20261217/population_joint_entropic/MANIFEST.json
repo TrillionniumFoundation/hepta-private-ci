@@ -1,0 +1,73 @@
+{
+  "schema": "population-joint-entropic-research-manifest-v1",
+  "repository_full_name": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/population_joint_entropic",
+  "intended_workspace_directory": "/workspace/hepta-ndu-research/publication_queue/control_theory/population_joint_entropic",
+  "files": [
+    {
+      "path": "POPULATION_JOINT_ENTROPIC_ZH.md",
+      "git_blob": "b51cea8aeb903ee71a202fc94aff217abdeb28ad",
+      "bytes": 17964,
+      "lines": 260,
+      "sha256": "dcbdf4ce6bc637f93fe5df3deade9d85d81a643851e070b733d0a75fa7834bfb"
+    },
+    {
+      "path": "check_population_bounds.py",
+      "git_blob": "eecbaa5daee6b12c2f8e8740ba7d08780d9eb0a6",
+      "bytes": 4636,
+      "lines": 112,
+      "sha256": "a72f127df0aa9b17d6762ea9fc9ee6eecb89e828d788fa4b85002232a149a2bf"
+    },
+    {
+      "path": "CHECK_PLAN_ZH.md",
+      "git_blob": "61c2137d912c16028aa7312f1cfdcb94c195c165",
+      "bytes": 2520,
+      "lines": 39,
+      "sha256": "337523ec1fb8824761ad84314f24e85327cda6b50f805de6b54fdffce3622c8d"
+    },
+    {
+      "path": "SOURCE_SCOPE.json",
+      "git_blob": "eebbc6e3853453af7d6cf86de4696232b5992c9c",
+      "bytes": 3057,
+      "lines": 68,
+      "sha256": "2643150d13b18617bfa11d4eed98c8bb4d8ba5bb14cabe1177ca63601dda9473"
+    },
+    {
+      "path": "INDEPENDENT_REVIEW_ZH.md",
+      "git_blob": "36cd7c77ac7f2470de268b0ecfaa4c18cb9686ab",
+      "bytes": 9572,
+      "lines": 123,
+      "sha256": "7a8fc49c36038cba0f035658dcfe9dfe3ad7bac38e9887debc5338c71b2f8eea"
+    }
+  ],
+  "total_bytes": 37749,
+  "total_lines": 602,
+  "validation": {
+    "doc_peer_delta_inverse_recovers_93f016": true,
+    "candidate_python_ast_import_or_execution": false,
+    "new_samples": 0,
+    "model_calls": 0,
+    "training_calls": 0,
+    "previous_gate_reruns": 0,
+    "H_calls": 0,
+    "git_tree_commit_ref_writes": 0,
+    "numerical_interval_proved": false,
+    "sampling_assumptions_verified": false,
+    "population_guarantee_established": false,
+    "candidate_accepted": false,
+    "all_five_git_blob_original_byte_readbacks_equal": true,
+    "all_five_local_original_byte_readbacks_equal": true,
+    "independent_static_review": "PASS_STATIC_WITH_POPULATION_ASSUMPTIONS_AND_NUMERICAL_BOUNDS_STILL_OPEN"
+  },
+  "persistence": {
+    "local_new_stage_materialized": true,
+    "reason": "Executor recovered after initial Git preservation. The five exact originals were materialized in the explicit stable project directory and independently SHA256/byte/line checked; candidate source was not imported or executed.",
+    "prior_rust_commit_unchanged": "e8732f21ade84a250128a8cf9a8cb3cf168d1da7",
+    "historical_git_only_manifest": "1c9e6272d81d8445af0a2da4d5735d619acdb902"
+  },
+  "prior_proof_blob": "93f01642c61ce6ab200e920418c07406f8e51abb",
+  "final_proof_delta": [
+    "eta->0 gives min(D,D*t_N); D*t_N only when t_N<=1",
+    "all innovation coordinates require union/delta allocation; Euclidean e_z uses root-sum-square coordinate radii"
+  ]
+}

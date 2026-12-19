@@ -1,0 +1,65 @@
+{
+  "schema": "ndu-local-just-preparation-evidence-v1",
+  "recorded_utc": "2026-12-18 03:38:42 UTC",
+  "wheel": {
+    "chunk_id": "0eac5a",
+    "wall_time_seconds": 0.000041293,
+    "exit_code": 0,
+    "original_token_count": 44,
+    "output": "{\"bytes\": 2093583, \"sha256\": \"71fdbd29ad68d67d0ee885ed0eb74f0e906f3e89601b860f69d88bdd4454a869\", \"metadata\": [\"Name: rust-just\", \"Version: 1.51.0\", \"Requires-Python: >=3.7\"]}\n"
+  },
+  "installation": {
+    "chunk_id": "03407d",
+    "wall_time_seconds": 0.073447336,
+    "exit_code": 0,
+    "original_token_count": 95,
+    "output": "Resolved 1 package in 7ms\nPrepared 1 package in 25ms\nInstalled 1 package in 1ms\n + rust-just==1.51.0 (from file:///tmp/hepta-local-just-20261218-v1/rust_just-1.51.0-py3-none-manylinux_2_17_x86_64.manylinux2014_x86_64.whl)\nInstalled 1 executable: just\nwarning: `/tmp/hepta-local-just-20261218-v1/bin` is not on your PATH. To use installed tools, add the directory to your PATH.\n"
+  },
+  "clone": {
+    "chunk_id": "7ac40c",
+    "wall_time_seconds": 0.00002685,
+    "exit_code": 128,
+    "original_token_count": 41,
+    "output": "fatal: unable to access 'https://github.com/TrillionniumFoundation/hepta-private-ci.git/': SSL certificate problem: self-signed certificate in certificate chain\n"
+  },
+  "clone_with_ca": {
+    "chunk_id": "c0c5a2",
+    "wall_time_seconds": 1.001701563,
+    "session_id": 62009,
+    "original_token_count": 13,
+    "output": "Cloning into '/tmp/hepta-ndu-recovery-20261218'...\n"
+  },
+  "clone_terminal": {
+    "exit_code": 0,
+    "source": "original PTY session62009 root read, chunk84fc2a"
+  },
+  "fetch": {
+    "chunk_id": "b994b5",
+    "wall_time_seconds": 1.001758303,
+    "session_id": 54761,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "index_recovery_precheck": {
+    "chunk_id": "afed29",
+    "wall_time_seconds": 0.000036455,
+    "exit_code": 0,
+    "original_token_count": 27,
+    "output": "{\"head\": \"674f68f215c734ceb552ce0a7ae0a14f586685cc\", \"only_dotgit\": true, \"old_failure_preserved\": true}\n"
+  },
+  "index_materialization": {
+    "chunk_id": "30d714",
+    "wall_time_seconds": 0.00001952,
+    "exit_code": 0,
+    "original_token_count": 0,
+    "output": ""
+  },
+  "actual_format": {
+    "chunk_id": "6c73e1",
+    "wall_time_seconds": 0.000027562,
+    "exit_code": 0,
+    "original_token_count": 244,
+    "output": "{\"schema\": \"ndu-local-original-just-fmt-v1\", \"head\": \"674f68f215c734ceb552ce0a7ae0a14f586685cc\", \"base\": \"c48dc9df0021443679094df8d0fbedfa1fdf134e\", \"just_version\": \"just 1.51.0\", \"changed_path_count\": 582, \"complete_changed_paths_materialized\": true, \"worktree\": \"/tmp/hepta-ndu-format-checkout-20261218\", \"cwd\": \"/tmp/hepta-ndu-format-checkout-20261218/codex-rs\", \"candidate_scientific_program_executed\": false, \"research_python_formatter_coverage\": false, \"argv\": [\"/tmp/hepta-local-just-20261218-v1/bin/just\", \"fmt\", \"--base\", \"c48dc9df0021443679094df8d0fbedfa1fdf134e\"], \"exit_code\": 0, \"elapsed_seconds\": 0.27985211300256196, \"stdout\": {\"bytes\": 73, \"sha256\": \"b6a6d5ad920f48c9b49a3ca8c2308227b7849b9e0a498dc452f3a7bd2f7fb752\"}, \"stderr\": {\"bytes\": 0, \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}, \"status_after\": \"\", \"files_unchanged\": true, \"passed\": true}\nNo changed files need formatting. Use --all for a full repository check.\n\n\n"
+  },
+  "scope": "Actual original recipe on head674f68f215c734ceb552ce0a7ae0a14f586685cc; all582 changed paths materialized; selected formatter-owned files0; experiment Python not covered."
+}

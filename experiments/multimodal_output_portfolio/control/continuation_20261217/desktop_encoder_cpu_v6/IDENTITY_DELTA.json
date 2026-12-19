@@ -1,0 +1,48 @@
+{
+  "schema": "hepta.encoder.environment-v5-v6-text-delta.v1",
+  "old_git": "f339243012fe0b7375f57d26f5718e371c3d6f5b",
+  "old_sha256": "625a5bd30a70b07deaef756644e3b8b933e3e0f42b7eecfb582a756c969622e4",
+  "new_sha256": "88b338fcbbafac6da47e5dc65f03169f3998ba09c8dda8578da6631d9dea1f7e",
+  "download_source_sha256": "48b663b68a738132d4a362489fd8408cc7f4f086856ad1a8c605778f3ca0e21a",
+  "changes": [
+    [
+      "ndu-embeddinggemma2-cpu-20261218-v5",
+      "ndu-embeddinggemma2-cpu-20261218-v6"
+    ],
+    [
+      "ndu-encoder-wheel-lock-20261218-v5.json",
+      "ndu-encoder-wheel-lock-20261218-v6.json"
+    ],
+    [
+      "\"hepta.encoder.desktop-environment-preparation.v5\"",
+      "\"hepta.encoder.desktop-environment-preparation.v6\""
+    ],
+    [
+      "\"prepare_environment_wheelhouse_v5.py\"",
+      "\"prepare_environment_parallel_v6.py\""
+    ],
+    [
+      "CPU_FILES = {\"torch\": \"torch-2.14.1+cpu-cp312-cp312-manylinux_2_28_x86_64.whl\",\n             \"torchvision\": \"torchvision-0.29.2+cpu-py3-none-manylinux_2_28_x86_64.whl\"}\nTF_PINS = {",
+      "TF_PINS = {"
+    ],
+    [
+      "LOCK_SHA256 = \"c772eb3e27f65dac718c10edf74c2b89447ad17f47587f6845bc30db8b015621\"\n",
+      "LOCK_SHA256 = \"c772eb3e27f65dac718c10edf74c2b89447ad17f47587f6845bc30db8b015621\"\nDOWNLOADER = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-wheel-streams-20261218-v6.py\")\nDOWNLOADER_SHA256 = \"48b663b68a738132d4a362489fd8408cc7f4f086856ad1a8c605778f3ca0e21a\"\n"
+    ],
+    [
+      "    R[\"wheel_lock\"] = {\"bytes\":len(lock_raw),\"sha256\":LOCK_SHA256}\n",
+      "    R[\"wheel_lock\"] = {\"bytes\":len(lock_raw),\"sha256\":LOCK_SHA256}\n    with os.fdopen(os.open(DOWNLOADER,os.O_RDONLY|os.O_NOFOLLOW),\"rb\") as f:\n        a=os.fstat(f.fileno());need(stat.S_ISREG(a.st_mode) and a.st_size<=16384,\"DOWNLOADER_FILE\")\n        download_raw=f.read(16385);b=os.fstat(f.fileno())\n    stamp=lambda x:(x.st_dev,x.st_ino,x.st_size,x.st_mtime_ns,x.st_ctime_ns)\n    need(stamp(a)==stamp(b) and len(download_raw)==a.st_size<=16384\n         and hashlib.sha256(download_raw).hexdigest()==DOWNLOADER_SHA256,\"DOWNLOADER_IDENTITY\")\n    R.update(download_source={\"bytes\":len(download_raw),\"sha256\":DOWNLOADER_SHA256},wheel_reuse_set=[])\n"
+    ],
+    [
+      "    R[\"task_root\"] = str(ROOT)\n",
+      "    download_source=ROOT/\"sources\"/\"download_wheels_v6.py\"\n    download_source.write_bytes(download_raw)\n    R[\"task_root\"] = str(ROOT)\n"
+    ],
+    [
+      "    run(\"03_download\",pip+[\"download\",\"--no-index\",\"--no-deps\",\"--only-binary=:all:\",\n        \"--require-hashes\",\"--progress-bar\",\"off\",\"--dest\",str(ROOT/\"wheelhouse\"),\n        \"-r\",str(remote_lock)],360,env)",
+      "    run(\"03_download\",[py,\"-I\",\"-B\",str(download_source),DOWNLOADER_SHA256],360,env)"
+    ]
+  ],
+  "candidate_execution": false,
+  "ast": false,
+  "inverse_exact_v5_bytes": true
+}

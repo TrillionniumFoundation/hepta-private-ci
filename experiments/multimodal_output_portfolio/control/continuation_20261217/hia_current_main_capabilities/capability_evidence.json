@@ -1,0 +1,591 @@
+{
+  "schema": "hepta-ndu-hia-current-main-narrow-capability-audit-v1",
+  "status": "READ_ONLY_SOURCE_AND_ORIGINAL_CI_EVIDENCE",
+  "report_date_utc": "2026-12-17",
+  "reviewer": "runtime_compute",
+  "scope": {
+    "whole_repository_content_audit": false,
+    "repository_path_trees_used_for_discovery": true,
+    "source_pin_count": 19,
+    "H_calls": 0,
+    "local_exec_calls": 0,
+    "AST_or_module_imports": 0,
+    "compiler_or_native_executions": 0,
+    "provider_or_GPU_allocations": 0,
+    "refs_changed": 0,
+    "original_CI_reruns": 0,
+    "artifact_zip_downloaded_or_independently_hashed": false
+  },
+  "heads": [
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "branch": "main",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "tree": "32c5ee9fa7350a25eefe3fee11320e2470714e17",
+      "qualified_candidate": "21328c9acefd6edc105cf92106026b15758ca11c",
+      "qualified_candidate_tree_exactly_equal": true
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "branch": "main",
+      "commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "tree": "cbf4d0da660a60729b8e3dbd33f7c12397fb23eb"
+    }
+  ],
+  "sources": [
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "docs/hia-opcode-catalog.v9.json",
+      "blob_sha": "89479eab15aba21681afde4d84dad1c92c4656e9",
+      "bytes": 22511,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_program_native.py",
+      "blob_sha": "21d8e71df98315ed5a9e33170db78ba23dbb6eed",
+      "bytes": 53423,
+      "read_content_in_this_audit": true,
+      "read_scope": "Relevant capability, dispatch, ABI, lifecycle or qualification sections; full blob retrieved."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_native_byte_abi.py",
+      "blob_sha": "1c5e935b9544f824b1f589c36d34c8bf8a3aadce",
+      "bytes": 6602,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_core_api.py",
+      "blob_sha": "30fdedede6a707fad2f4d229d028986e79241f1b",
+      "bytes": 11524,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_agent_service.py",
+      "blob_sha": "82199429b21d3cba41114e16d346a7a30c81d23b",
+      "bytes": 212587,
+      "read_content_in_this_audit": true,
+      "read_scope": "Relevant capability, dispatch, ABI, lifecycle or qualification sections; full blob retrieved."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_agent_runner.py",
+      "blob_sha": "4f6ab200678533aaed7379c6d10dbba5fddeaeca",
+      "bytes": 22030,
+      "read_content_in_this_audit": true,
+      "read_scope": "Relevant capability, dispatch, ABI, lifecycle or qualification sections; full blob retrieved."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_agent_buffers.py",
+      "blob_sha": "8c1074a9437d4343f0d00c36b8dc3c24c68ce2a0",
+      "bytes": 8823,
+      "read_content_in_this_audit": true,
+      "read_scope": "Relevant capability, dispatch, ABI, lifecycle or qualification sections; full blob retrieved."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_safe_core_discovery.py",
+      "blob_sha": "9c68fa4723e08a498ad871794ed8bf4bdc2d4ce6",
+      "bytes": 5323,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "hepta/hia_agent_binary64_native.py",
+      "blob_sha": "1a7a62784c08955a57076131f2c7541b51196915",
+      "bytes": 1656,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "docs/HIA_AGENT_BINARY64_NATIVE.md",
+      "blob_sha": "2452cef10932d4b7e1c4c66fbece1bbd48bf0739",
+      "bytes": 1644,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "docs/HIA_NDU_NATIVE_VALUE.md",
+      "blob_sha": "f1687561c86ab7985ef495e627d7b576b31e7ff8",
+      "bytes": 16073,
+      "read_content_in_this_audit": true,
+      "read_scope": "Relevant capability, dispatch, ABI, lifecycle or qualification sections; full blob retrieved."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "docs/CURRENT.md",
+      "blob_sha": "9d2b4d7be74dcd07eba4e6dc2db93350d0c6c7fb",
+      "bytes": 37748,
+      "read_content_in_this_audit": true,
+      "read_scope": "Relevant capability, dispatch, ABI, lifecycle or qualification sections; full blob retrieved."
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "path": "src/mcp/hia_provider.rs",
+      "blob_sha": "67a6f8545d1f02c56a1e190ca6b4947e94ee1062",
+      "bytes": 71824,
+      "read_content_in_this_audit": true,
+      "read_scope": "Relevant capability, dispatch, ABI, lifecycle or qualification sections; full blob retrieved."
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "path": "src/mcp/hia_tool_catalog.json",
+      "blob_sha": "3a3d4f3100a3a4d1091f7af806da1049e5ccb18a",
+      "bytes": 330970,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "path": "qualification/ndu_paired_mean_eprocess_20261217_77ebb/README.md",
+      "blob_sha": "1c03795b838caa3051d1a8b0a34577ef515eadce",
+      "bytes": 5652,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "path": "qualification/ndu_paired_mean_eprocess_20261217_77ebb/NATIVE_QUALIFICATION.json",
+      "blob_sha": "162620aedb72754fb780a7522306a8fa3eeb9cba",
+      "bytes": 12670,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "path": "qualification/ndu_paired_mean_eprocess_20261217_77ebb/eprocess_native.py",
+      "blob_sha": "b36bc76e7ce1844a430f9bf93172f04f9b315249",
+      "bytes": 2443,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/hepta-runtime",
+      "commit": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "path": "qualification/ndu_paired_mean_eprocess_20261217_77ebb/ndu_eprocess.hepta",
+      "blob_sha": "01b6ae491be77618ee4cc1fa6ed17ea2ce1fa34e",
+      "bytes": 4263,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    },
+    {
+      "repository": "TrillionniumFoundation/Hepta",
+      "commit": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "path": "docs/HIA_AGENT_NATIVE_TOOL_CATALOG.json",
+      "blob_sha": "2a13f7c2feddb98d624e6d390f030e5ebda1c79f",
+      "bytes": 349477,
+      "read_content_in_this_audit": true,
+      "read_scope": "Complete small source or structured catalog/qualification parsed."
+    }
+  ],
+  "capabilities": {
+    "v9": {
+      "catalog_blob": "89479eab15aba21681afde4d84dad1c92c4656e9",
+      "catalog_declared_sha256": "fd80c16d902437eb24f68eb747cf4a1118e90bbf25f48e0cd8414ab624d6b6ad",
+      "types": [
+        "bool",
+        "buffer",
+        "chain",
+        "i16",
+        "i32",
+        "i64",
+        "i8",
+        "isize",
+        "mutbuf",
+        "readbuf",
+        "u16",
+        "u32",
+        "u64",
+        "u8",
+        "unit",
+        "usize"
+      ],
+      "opcode_count": 54,
+      "new_word_ops": [
+        "buffer.load.u64.le",
+        "buffer.load.u64.be",
+        "buffer.store.u64.le",
+        "buffer.store.u64.be"
+      ],
+      "typed_F32_F64": false,
+      "native_exp_log_erfc_expm1_log1p_sqrt": false,
+      "tensor_shape_dtype_stride_or_device_ABI": false,
+      "type_count": 16
+    },
+    "native_direct": {
+      "target": "x86_64-unknown-linux-gnu",
+      "profile": "hepta.hia.program.direct-linux-x86_64.v1",
+      "imports": [
+        "abort",
+        "calloc",
+        "malloc",
+        "free",
+        "memset",
+        "memcpy",
+        "memmove"
+      ],
+      "floating_or_libm_imports_in_closed_set": false,
+      "producer": "hosted Python emitting actual machine code",
+      "shared_linker": "GNU ld",
+      "reference_execute_core_is_native": false
+    },
+    "borrowed_bytes": {
+      "profile": "hepta.hia.program.direct-linux-x86_64-borrowed-bytes.v1",
+      "synchronous": true,
+      "maximum_loans": 8,
+      "maximum_declared_extent_per_loan": 1048576,
+      "required_single_result_type": "u32",
+      "raw_pointer_liveness_is_external_assumption": true,
+      "arbitrary_tensor_semantics": false
+    },
+    "public_build_backends": [
+      "native",
+      "selfhost",
+      "aarch64-direct",
+      "macos-arm64-scalar-object-hosted",
+      "android-arm64-scalar-object-hosted"
+    ],
+    "GPU_backend_in_this_public_dispatch": false,
+    "binary64_bridge": {
+      "function": "Decimal JSON to rounded IEEE754 binary64 bits and Python float boxing",
+      "floating_arithmetic_or_special_functions": false
+    },
+    "runtime_main_tools": [
+      "hia_describe",
+      "hia_artifact",
+      "hia_read",
+      "hia_context",
+      "hia_inspect",
+      "hia_candidate",
+      "hia_verify",
+      "hia_emit",
+      "hia_evaluate",
+      "hia_adopt",
+      "hia_rollback"
+    ],
+    "hepta_main_tool_catalog": [
+      "hia_describe",
+      "hia_artifact",
+      "hia_read",
+      "hia_context",
+      "hia_inspect",
+      "hia_candidate",
+      "hia_verify",
+      "hia_emit",
+      "hia_evaluate",
+      "hia_adopt",
+      "hia_rollback",
+      "hia_slot_status"
+    ],
+    "async_kind": "Durable subprocess ownership, idempotent same-request observation and terminal-domain report binding; not asynchronous GPU tensor streams.",
+    "deployed_current_service_observed_in_this_audit": false,
+    "old_x230_exit127_is_current_live_capability_probe": false
+  },
+  "ci": {
+    "hepta_main_formal": {
+      "run": 50127115525,
+      "attempt": 1,
+      "job": 154564268814,
+      "head": "8e31166f889349bc6dff811b2c7027191c91dd21",
+      "conclusion": "success",
+      "evidence_level": "Actual run/job/step metadata read; original proof artifacts not downloaded or replayed by this audit.",
+      "selected_steps": [
+        "Explicit v9 borrowed word-memory supplied-ELF semantics",
+        "Explicit acyclic scalar-call supplied-ELF semantics",
+        "Explicit Agent scalar-call proof replay, evaluation and adoption",
+        "Bind fresh model checks to actual loaded executable bytes"
+      ]
+    },
+    "runtime_main": {
+      "run": 50094190987,
+      "attempt": 1,
+      "job": 154448197424,
+      "head": "4c68a0c961904d57d6d3366e8f9126486b28594e",
+      "conclusion": "success",
+      "prospective_merge_job": 154448200913,
+      "prospective_merge_conclusion": "skipped",
+      "evidence_level": "Actual run/job/step metadata read; generic Rust/backend lifecycle CI, not a live HIA deployment or GPU qualification."
+    },
+    "exact_pair": {
+      "run": 50098320424,
+      "attempt": 1,
+      "job": 154462877439,
+      "orchestrator_commit": "7387fa23710f93e4ee3901ab9d0e4475e01d7cf7",
+      "workflow_blob": "41f62b47807e2c63a3f1f561e8ad5f2989253b04",
+      "Hepta_commit": "21328c9acefd6edc105cf92106026b15758ca11c",
+      "Runtime_commit": "e54bbd34e8f5dadc21ef8487146355a28fb0398a",
+      "conclusion": "success",
+      "current_runtime_main_compare": {
+        "status": "diverged",
+        "ahead_by": 15,
+        "behind_by": 3
+      },
+      "current_main_pair_or_live_deployment": false,
+      "raw_decoded_job_log": {
+        "git_blob": "c9c3c79cf34b57af69e22ac45795c24b171ac3d9",
+        "bytes": 203803,
+        "lines": 2139,
+        "raw_text_unmodified": true
+      },
+      "scalar_call_summary": {
+        "original_log_line": 1701,
+        "checks": {
+          "actual_discovery_and_explicit_canonical_profile": true,
+          "authorized_true_export_lease_35_returns_37_and_releases": true,
+          "default_profile_missing_proof_and_wrong_method_refused": true,
+          "exact_product_sources_unchanged": true,
+          "fresh_ssh_worker_revalidates_same_retained_proof": true,
+          "fresh_workers_evaluate_and_adopt_exact_proved_image": true,
+          "runtime_restart_same_key_without_new_job": true,
+          "supplied_final_elf_proof_of_true_last_export": true
+        },
+        "output": "/home/runner/work/_temp/hia-scalar-calls-mcp/report.json",
+        "status": "PASS"
+      },
+      "other_original_summaries": [
+        {
+          "original_log_line": 1723,
+          "checks_passed": 11,
+          "checks_total": 11,
+          "generation_sha256": [
+            "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+            "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a",
+            "515c38463d19e40c88f136b70386902d5dfc9b6cc7ca8ddd2f18bee7a702aa3a"
+          ],
+          "modified_generation_sha256": [
+            "8ccb7ad0c93ecad3b37cbd598368e49542ca01da9e94363b04264330cc60a758",
+            "d8bc255cb302ed3437ad470e2c23d8f9044b369a75bdb51b4ee2683126120684",
+            "d8bc255cb302ed3437ad470e2c23d8f9044b369a75bdb51b4ee2683126120684"
+          ],
+          "output": "/home/runner/work/_temp/hia-common-cold.json",
+          "status": "COLD_SELFHOST_REPLAY_PASS"
+        },
+        {
+          "original_log_line": 1760,
+          "counts": {
+            "checked_arithmetic_traps_per_compiler": 150,
+            "checked_cast_traps_per_compiler": 36,
+            "checks_passed": 1330,
+            "checks_total": 1330,
+            "compilers": 2,
+            "positive_programs_per_compiler": 170,
+            "rejections_per_compiler": 286,
+            "scalar_witnesses": 1183,
+            "shift_traps_per_compiler": 20,
+            "traps_per_compiler": 206
+          },
+          "error": null,
+          "output": "/home/runner/work/_temp/hia-common-language.json",
+          "status": "SELFHOST_LANGUAGE_COVERAGE_PASS"
+        },
+        {
+          "original_log_line": 1958,
+          "checks": {
+            "actual_identity_image_accept_and_reject": true,
+            "actual_request_profile_and_helper_bound_report_retained": true,
+            "actual_tools_list_and_frozen_family_contract_match": true,
+            "common_catalog_and_native_installation": true,
+            "eleven_tool_scripted_loop": true,
+            "fixed_candidate_source_preserved": true,
+            "hosted-arm64-android_actual_MCP_SSH_object_and_original_worker": true,
+            "hosted-arm64-android_target_bytes_receipt_replay_and_Core_only_scope": true,
+            "hosted-arm64-macos_actual_MCP_SSH_object_and_original_worker": true,
+            "hosted-arm64-macos_target_bytes_receipt_replay_and_Core_only_scope": true,
+            "hosted-arm64-proof-android_actual_installed_MCP_SSH_owned_refinement": true,
+            "hosted-arm64-proof-android_original_queries_terminal_and_replay_scope": true,
+            "hosted-arm64-proof-macos_actual_installed_MCP_SSH_owned_refinement": true,
+            "hosted-arm64-proof-macos_original_queries_terminal_and_replay_scope": true,
+            "hosted_arm64_proof_actual_sdist_wheel_and_installed_source_binding": true,
+            "native-arm64-owner-core-android_Core_only_refinement_refused": true,
+            "native-arm64-owner-core-android_actual_installed_MCP_SSH_two_owner_object": true,
+            "native-arm64-owner-core-android_selected_identity_original_receipt_and_replay": true,
+            "native-arm64-owner-core-macos_Core_only_refinement_refused": true,
+            "native-arm64-owner-core-macos_actual_installed_MCP_SSH_two_owner_object": true,
+            "native-arm64-owner-core-macos_selected_identity_original_receipt_and_replay": true,
+            "native-arm64-owner-proof-android_actual_installed_MCP_SSH_two_owner_object": true,
+            "native-arm64-owner-proof-android_fresh_owned_supplied_object_proof_and_raw_queries": true,
+            "native-arm64-owner-proof-android_selected_identity_original_receipt_and_replay": true,
+            "native-arm64-owner-proof-macos_actual_installed_MCP_SSH_two_owner_object": true,
+            "native-arm64-owner-proof-macos_fresh_owned_supplied_object_proof_and_raw_queries": true,
+            "native-arm64-owner-proof-macos_selected_identity_original_receipt_and_replay": true,
+            "native-core-arm64-owner-core-android_Core_only_refinement_refused": true,
+            "native-core-arm64-owner-core-android_actual_current_Core_entry_and_original_replay": true,
+            "native-core-arm64-owner-core-android_actual_installed_MCP_SSH_three_owner_object": true,
+            "native-core-arm64-owner-core-android_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-core-arm64-owner-core-android_selected_identity_original_receipt_and_replay": true,
+            "native-core-arm64-owner-core-macos_Core_only_refinement_refused": true,
+            "native-core-arm64-owner-core-macos_actual_current_Core_entry_and_original_replay": true,
+            "native-core-arm64-owner-core-macos_actual_installed_MCP_SSH_three_owner_object": true,
+            "native-core-arm64-owner-core-macos_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-core-arm64-owner-core-macos_selected_identity_original_receipt_and_replay": true,
+            "native-core-arm64-owner-proof-android_actual_current_Core_entry_and_original_replay": true,
+            "native-core-arm64-owner-proof-android_actual_installed_MCP_SSH_three_owner_object": true,
+            "native-core-arm64-owner-proof-android_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-core-arm64-owner-proof-android_fresh_owned_supplied_object_proof_and_raw_queries": true,
+            "native-core-arm64-owner-proof-android_selected_identity_original_receipt_and_replay": true,
+            "native-core-arm64-owner-proof-macos_actual_current_Core_entry_and_original_replay": true,
+            "native-core-arm64-owner-proof-macos_actual_installed_MCP_SSH_three_owner_object": true,
+            "native-core-arm64-owner-proof-macos_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-core-arm64-owner-proof-macos_fresh_owned_supplied_object_proof_and_raw_queries": true,
+            "native-core-arm64-owner-proof-macos_selected_identity_original_receipt_and_replay": true,
+            "native-json-core-arm64-owner-core-android_Core_only_refinement_refused": true,
+            "native-json-core-arm64-owner-core-android_actual_current_Core_entry_and_original_replay": true,
+            "native-json-core-arm64-owner-core-android_actual_installed_MCP_SSH_six_owner_object": true,
+            "native-json-core-arm64-owner-core-android_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-json-core-arm64-owner-core-android_packet_receipt_bound_without_independent_packet_proof": true,
+            "native-json-core-arm64-owner-core-android_raw_import_and_program_two_original_caller_chains": true,
+            "native-json-core-arm64-owner-core-android_raw_intake_has_zero_packet_lowering_container_entries": true,
+            "native-json-core-arm64-owner-core-android_selected_identity_original_receipt_and_replay": true,
+            "native-json-core-arm64-owner-core-macos_Core_only_refinement_refused": true,
+            "native-json-core-arm64-owner-core-macos_actual_current_Core_entry_and_original_replay": true,
+            "native-json-core-arm64-owner-core-macos_actual_installed_MCP_SSH_six_owner_object": true,
+            "native-json-core-arm64-owner-core-macos_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-json-core-arm64-owner-core-macos_packet_receipt_bound_without_independent_packet_proof": true,
+            "native-json-core-arm64-owner-core-macos_raw_import_and_program_two_original_caller_chains": true,
+            "native-json-core-arm64-owner-core-macos_raw_intake_has_zero_packet_lowering_container_entries": true,
+            "native-json-core-arm64-owner-core-macos_selected_identity_original_receipt_and_replay": true,
+            "native-json-core-arm64-owner-proof-android_actual_current_Core_entry_and_original_replay": true,
+            "native-json-core-arm64-owner-proof-android_actual_installed_MCP_SSH_six_owner_object": true,
+            "native-json-core-arm64-owner-proof-android_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-json-core-arm64-owner-proof-android_fresh_owned_supplied_object_proof_and_raw_queries": true,
+            "native-json-core-arm64-owner-proof-android_packet_receipt_bound_without_independent_packet_proof": true,
+            "native-json-core-arm64-owner-proof-android_raw_import_and_program_two_original_caller_chains": true,
+            "native-json-core-arm64-owner-proof-android_raw_intake_has_zero_packet_lowering_container_entries": true,
+            "native-json-core-arm64-owner-proof-android_selected_identity_original_receipt_and_replay": true,
+            "native-json-core-arm64-owner-proof-macos_actual_current_Core_entry_and_original_replay": true,
+            "native-json-core-arm64-owner-proof-macos_actual_installed_MCP_SSH_six_owner_object": true,
+            "native-json-core-arm64-owner-proof-macos_fresh_Core_worker_does_not_relabel_prior_observation": true,
+            "native-json-core-arm64-owner-proof-macos_fresh_owned_supplied_object_proof_and_raw_queries": true,
+            "native-json-core-arm64-owner-proof-macos_packet_receipt_bound_without_independent_packet_proof": true,
+            "native-json-core-arm64-owner-proof-macos_raw_import_and_program_two_original_caller_chains": true,
+            "native-json-core-arm64-owner-proof-macos_raw_intake_has_zero_packet_lowering_container_entries": true,
+            "native-json-core-arm64-owner-proof-macos_selected_identity_original_receipt_and_replay": true,
+            "native_arm64_two_actual_matching_cold_components": true,
+            "native_core_arm64_three_actual_matching_cold_components": true,
+            "native_json_core_arm64_six_actual_matching_cold_components": true,
+            "native_leaf_execution_MCP_adoption_replay_keeps_original_owner": true,
+            "native_leaf_execution_fresh_proof_full_RX_and_full_RAX_observed": true,
+            "native_leaf_execution_held_and_future_leases_survive_rollback": true,
+            "native_leaf_execution_pair_actual_MCP_evaluated_all_256_inputs": true,
+            "native_leaf_execution_released_lease_refused": true,
+            "native_leaf_execution_unknown_external_costs_not_promoted": true,
+            "native_leaf_explicit_plans_and_HIA_object_final_bytes_bound": true,
+            "native_lease_survives_rollback_and_release_refuses": true,
+            "native_slot_status_actual_MCP_SSH_journal13_ledger2": true,
+            "native_slot_status_key_conflict_keeps_original_owner": true,
+            "native_slot_status_restart_keeps_original_snapshot_and_provenance": true,
+            "native_slot_status_same_key_replay_new_key_fresh": true,
+            "old_operation_observed_through_native_owner": true,
+            "restart_exact_replay_without_new_job": true,
+            "reviewed_and_current_runtime_catalog_original_controls": true,
+            "selfhost_MCP_object_executed_all_256_u8_inputs": true,
+            "selfhost_MCP_object_matches_public_CLI_object": true,
+            "selfhost_cold_B3_installed_through_actual_MCP_and_SSH": true,
+            "selfhost_execution_MCP_adoption_replay_keeps_original_owner": true,
+            "selfhost_execution_fresh_proof_full_RX_and_full_RAX_observed": true,
+            "selfhost_execution_held_and_future_leases_survive_rollback": true,
+            "selfhost_execution_original_object_and_final_bytes_retained": true,
+            "selfhost_execution_pair_actual_MCP_evaluated_all_256_inputs": true,
+            "selfhost_execution_released_lease_refused": true,
+            "selfhost_execution_unknown_external_costs_not_promoted": true,
+            "selfhost_object_receipt_and_same_producer_encoding": true,
+            "selfhost_scalar_leaf_evaluation_and_adoption_refused": true,
+            "selfhost_scalar_leaf_five_queries_bind_actual_object_and_final": true,
+            "selfhost_scalar_leaf_proof_replay_preserves_original_result": true,
+            "selfhost_scalar_leaf_through_actual_MCP_and_SSH": true,
+            "selfhost_scalar_shared_evaluation_and_adoption_refused": true,
+            "selfhost_scalar_shared_five_queries_bind_actual_object_and_final": true,
+            "selfhost_scalar_shared_proof_replay_preserves_original_result": true,
+            "selfhost_scalar_shared_through_actual_MCP_and_SSH": true,
+            "typed_workspace_actual_MCP_SSH_compile_only": true,
+            "typed_workspace_machine_proof_and_execution_routes_refused": true,
+            "typed_workspace_original_raw_module_Core_ELF_binding": true,
+            "typed_workspace_restart_replay_keeps_original_owner": true,
+            "wrong_pin_unknown_keeps_original_job_across_restart": true
+          },
+          "output": "/home/runner/work/_temp/hia-common-native/report.json",
+          "status": "PASS"
+        }
+      ],
+      "zip_reported_by_original_CI": {
+        "artifact_id": 17144707188,
+        "bytes": 152001125,
+        "sha256": "a337cd82a47fa7f6b1cd643951712967a6f158de5cb9fd1902290f4c9605d3ca",
+        "auditor_downloaded": false
+      }
+    }
+  },
+  "existing_NDU_native_component": {
+    "directory": "qualification/ndu_paired_mean_eprocess_20261217_77ebb/",
+    "original_qualification_blob": "162620aedb72754fb780a7522306a8fa3eeb9cba",
+    "original_report_native_calls": {
+      "initial": 1354,
+      "step": 58590,
+      "status": 8320,
+      "total": 68264
+    },
+    "artifact": {
+      "bytes": 13936,
+      "sha256": "b6f403064158f0aa9533c7579471cda9d9899ae1e3ceea7e36bbcbf8aa266aaf"
+    },
+    "compiler_checkout_observed_by_original_execution": "0ff780faf809fc111aaa89a6531c34a2171e429a",
+    "loaded_compiler_files_bound_to_prior_qualification": 38,
+    "auditor_reexecuted_or_loaded_binary": false,
+    "source_interface": [
+      "NativeKernel(artifact, expected_sha256)",
+      "initial(config)",
+      "step(capital, q, config)",
+      "status(capital, config)"
+    ],
+    "production_deployed": false,
+    "public_MCP_handler_implemented": false,
+    "real_checkpoint_quality_tested": false,
+    "cannot_infer": [
+      "authenticated paired episodes",
+      "alpha budget ledger",
+      "model quality",
+      "whole-language refinement",
+      "current main full compiler requalification",
+      "uniform power improvement over Hoeffding"
+    ]
+  },
+  "interpretation": {
+    "currently_reusable": "Bounded integer/bool control and hash-bound byte interfaces; separate integer candidate-evidence arithmetic after external sampling, bounds, quantization and ledger contracts.",
+    "not_yet_available_as_admitted_HIA_native_numeric_surface": [
+      "F64 value/arithmetic semantics",
+      "stable exp/log/expm1/log1p/erfc kernels with numerical error contracts",
+      "tensor/device layout and GPU ownership/dispatch",
+      "autodiff/VJP for the reset-law, encoder or backbone"
+    ],
+    "NDU_research_need_not_wait_for_full_HIA_float_backend": true,
+    "whole_multimodal_training_or_output_quality_demonstrated": false,
+    "documentation_resolution": "CURRENT.md retains an older standalone scalar-call false description; current service explicitly issues validation_scalar_calls for the direct backend, and current formal/exact-pair CI demonstrates the limited integration. Do not generalize that profile to memory, loops, arbitrary calls, or a deployed main/main pair."
+  }
+}

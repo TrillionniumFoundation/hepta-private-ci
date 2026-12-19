@@ -1,0 +1,1174 @@
+﻿2026-12-17T07:32:54.4092379Z Current runner version: '2.338.2'
+2026-12-17T07:32:54.4116684Z ##[group]Runner Image Provisioner
+2026-12-17T07:32:54.4117761Z Hosted Compute Agent
+2026-12-17T07:32:54.4118449Z Version: 20261111.635
+2026-12-17T07:32:54.4119139Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-17T07:32:54.4119894Z Build Date: 2026-11-11T01:49:01Z
+2026-12-17T07:32:54.4120645Z Worker ID: {b1d16000-b6f9-4811-a110-7d7219985d7f}
+2026-12-17T07:32:54.4121636Z Region: westus
+2026-12-17T07:32:54.4122798Z Cloud: Azure
+2026-12-17T07:32:54.4124050Z ##[endgroup]
+2026-12-17T07:32:54.4127297Z ##[group]Operating System
+2026-12-17T07:32:54.4128666Z Ubuntu
+2026-12-17T07:32:54.4129328Z 24.04.5
+2026-12-17T07:32:54.4129840Z LTS
+2026-12-17T07:32:54.4130435Z ##[endgroup]
+2026-12-17T07:32:54.4130995Z ##[group]Runner Image
+2026-12-17T07:32:54.4131634Z Image: ubuntu-24.04
+2026-12-17T07:32:54.4132263Z Version: 20261129.29.1
+2026-12-17T07:32:54.4133577Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-17T07:32:54.4135551Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-17T07:32:54.4136621Z ##[endgroup]
+2026-12-17T07:32:54.4137829Z ##[group]GITHUB_TOKEN Permissions
+2026-12-17T07:32:54.4139806Z Contents: read
+2026-12-17T07:32:54.4140452Z Metadata: read
+2026-12-17T07:32:54.4141028Z ##[endgroup]
+2026-12-17T07:32:54.4143206Z Secret source: Actions
+2026-12-17T07:32:54.4144200Z Cache mode: write
+2026-12-17T07:32:54.4145367Z Prepare workflow directory
+2026-12-17T07:32:54.4546447Z Prepare all required actions
+2026-12-17T07:32:54.4614534Z Getting action download info
+2026-12-17T07:32:54.9439042Z Download action repository 'actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd' (SHA:de0fac2e4500dabe0009e67214ff5f5447ce83dd)
+2026-12-17T07:32:55.1029992Z Download action repository 'actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405' (SHA:a309ff8b426b58ec0e2a45f0f869d46889d02405)
+2026-12-17T07:32:55.2071131Z Download action repository 'taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532' (SHA:44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-17T07:32:55.5345474Z Download action repository 'actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02' (SHA:ea165f8d65b6e75b540449e92b4886f43607fa02)
+2026-12-17T07:32:55.8098117Z Complete job name: first-order-trajectory-cpu
+2026-12-17T07:32:55.9001698Z ##[group]Run actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+2026-12-17T07:32:55.9002891Z with:
+2026-12-17T07:32:55.9003425Z   ref: 445a1e9ec3b604720c578a2addd5052326577167
+2026-12-17T07:32:55.9004096Z   persist-credentials: false
+2026-12-17T07:32:55.9004860Z   fetch-depth: 32
+2026-12-17T07:32:55.9005343Z   fetch-tags: false
+2026-12-17T07:32:55.9005815Z   lfs: false
+2026-12-17T07:32:55.9006264Z   submodules: false
+2026-12-17T07:32:55.9006777Z   sparse-checkout-cone-mode: false
+2026-12-17T07:32:55.9012592Z   sparse-checkout: /justfile
+/scripts/format.py
+/scripts/just-shell.py
+/codex-rs/rust-toolchain.toml
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/recursive_policy_regret/
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/ce_sampling_budget/
+/experiments/multimodal_output_portfolio/control/global_ndu_20261216/gap_structure/
+/experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/
+/experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock
+
+2026-12-17T07:32:55.9018623Z   repository: TrillionniumFoundation/hepta-private-ci
+2026-12-17T07:32:55.9022531Z   token: ***
+2026-12-17T07:32:55.9022998Z   ssh-strict: true
+2026-12-17T07:32:55.9023484Z   ssh-user: git
+2026-12-17T07:32:55.9023958Z   clean: true
+2026-12-17T07:32:55.9024808Z   show-progress: true
+2026-12-17T07:32:55.9025332Z   set-safe-directory: true
+2026-12-17T07:32:55.9026178Z env:
+2026-12-17T07:32:55.9026649Z   OMP_NUM_THREADS: 1
+2026-12-17T07:32:55.9027149Z   MKL_NUM_THREADS: 1
+2026-12-17T07:32:55.9027652Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:32:55.9028178Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:32:55.9028707Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:32:55.9029225Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:32:55.9029735Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:32:55.9030692Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:32:55.9031808Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:32:55.9032804Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:32:55.9033711Z ##[endgroup]
+2026-12-17T07:32:56.1430830Z Syncing repository: TrillionniumFoundation/hepta-private-ci
+2026-12-17T07:32:56.1433566Z ##[group]Getting Git version info
+2026-12-17T07:32:56.1435395Z Working directory is '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-17T07:32:56.1437451Z [command]/usr/bin/git version
+2026-12-17T07:32:56.1517880Z git version 2.56.1
+2026-12-17T07:32:56.1542917Z ##[endgroup]
+2026-12-17T07:32:56.1561036Z Temporarily overriding HOME='/home/runner/work/_temp/37356c2d-38a2-45fa-bf8c-617c6d365960' before making global git config changes
+2026-12-17T07:32:56.1564358Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T07:32:56.1568649Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T07:32:56.1621627Z Deleting the contents of '/home/runner/work/hepta-private-ci/hepta-private-ci'
+2026-12-17T07:32:56.1626054Z ##[group]Initializing the repository
+2026-12-17T07:32:56.1632276Z [command]/usr/bin/git init /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T07:32:56.1759697Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-17T07:32:56.1762033Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-17T07:32:56.1763089Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-17T07:32:56.1763899Z hint: call:
+2026-12-17T07:32:56.1764922Z hint:
+2026-12-17T07:32:56.1765841Z hint: 	git config --global init.defaultBranch <name>
+2026-12-17T07:32:56.1766535Z hint:
+2026-12-17T07:32:56.1767258Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-17T07:32:56.1769170Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-17T07:32:56.1770650Z hint:
+2026-12-17T07:32:56.1771448Z hint: 	git branch -m <name>
+2026-12-17T07:32:56.1772116Z hint:
+2026-12-17T07:32:56.1772796Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-17T07:32:56.1774875Z Initialized empty Git repository in /home/runner/work/hepta-private-ci/hepta-private-ci/.git/
+2026-12-17T07:32:56.1793966Z [command]/usr/bin/git remote add origin https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-17T07:32:56.1846815Z ##[endgroup]
+2026-12-17T07:32:56.1847699Z ##[group]Disabling automatic garbage collection
+2026-12-17T07:32:56.1856104Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-17T07:32:56.1899603Z ##[endgroup]
+2026-12-17T07:32:56.1900900Z ##[group]Setting up auth
+2026-12-17T07:32:56.1901777Z Removing SSH command configuration
+2026-12-17T07:32:56.1909083Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T07:32:56.1950552Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T07:32:56.2349995Z Removing HTTP extra header
+2026-12-17T07:32:56.2359456Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T07:32:56.2417683Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T07:32:56.2677413Z Removing includeIf entries pointing to credentials config files
+2026-12-17T07:32:56.2685189Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T07:32:56.2734952Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T07:32:56.2991627Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-17T07:32:56.3043192Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:56.3087972Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:56.3132375Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:56.3184155Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:56.3222210Z ##[endgroup]
+2026-12-17T07:32:56.3223816Z ##[group]Fetching the repository
+2026-12-17T07:32:56.3232025Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --filter=blob:none --depth=32 origin 445a1e9ec3b604720c578a2addd5052326577167
+2026-12-17T07:32:56.7790913Z From https://github.com/TrillionniumFoundation/hepta-private-ci
+2026-12-17T07:32:56.7792685Z  * branch            445a1e9ec3b604720c578a2addd5052326577167 -> FETCH_HEAD
+2026-12-17T07:32:56.7802857Z [command]/usr/bin/git rev-parse --verify --quiet 445a1e9ec3b604720c578a2addd5052326577167^{object}
+2026-12-17T07:32:56.7838623Z 445a1e9ec3b604720c578a2addd5052326577167
+2026-12-17T07:32:56.7845859Z ##[endgroup]
+2026-12-17T07:32:56.7848101Z ##[group]Determining the checkout info
+2026-12-17T07:32:56.7850289Z ##[endgroup]
+2026-12-17T07:32:56.7852302Z ##[group]Setting up sparse checkout
+2026-12-17T07:32:56.7854095Z [command]/usr/bin/git config core.sparseCheckout true
+2026-12-17T07:32:56.7896981Z [command]/usr/bin/git rev-parse --git-path info/sparse-checkout
+2026-12-17T07:32:56.7929650Z .git/info/sparse-checkout
+2026-12-17T07:32:56.7938153Z ##[endgroup]
+2026-12-17T07:32:56.7940254Z ##[group]Checking out the ref
+2026-12-17T07:32:56.7942861Z [command]/usr/bin/git checkout --progress --force 445a1e9ec3b604720c578a2addd5052326577167
+2026-12-17T07:32:57.5158711Z Note: switching to '445a1e9ec3b604720c578a2addd5052326577167'.
+2026-12-17T07:32:57.5161553Z 
+2026-12-17T07:32:57.5162877Z You are in 'detached HEAD' state. You can look around, make experimental
+2026-12-17T07:32:57.5166536Z changes and commit them, and you can discard any commits you make in this
+2026-12-17T07:32:57.5169105Z state without impacting any branches by switching back to a branch.
+2026-12-17T07:32:57.5170476Z 
+2026-12-17T07:32:57.5171387Z If you want to create a new branch to retain commits you create, you may
+2026-12-17T07:32:57.5173722Z do so (now or later) by using -c with the switch command. Example:
+2026-12-17T07:32:57.5175587Z 
+2026-12-17T07:32:57.5176320Z   git switch -c <new-branch-name>
+2026-12-17T07:32:57.5177675Z 
+2026-12-17T07:32:57.5178231Z Or undo this operation with:
+2026-12-17T07:32:57.5179060Z 
+2026-12-17T07:32:57.5179504Z   git switch -
+2026-12-17T07:32:57.5180101Z 
+2026-12-17T07:32:57.5181128Z Turn off this advice by setting config variable advice.detachedHead to false
+2026-12-17T07:32:57.5184237Z 
+2026-12-17T07:32:57.5185620Z HEAD is now at 445a1e9 ci: pin one CPU three-interval trajectory-partition acceptance run
+2026-12-17T07:32:57.5190520Z ##[endgroup]
+2026-12-17T07:32:57.5229519Z [command]/usr/bin/git log -1 --format=%H
+2026-12-17T07:32:57.5266066Z 445a1e9ec3b604720c578a2addd5052326577167
+2026-12-17T07:32:57.5276849Z ##[group]Removing auth
+2026-12-17T07:32:57.5278581Z Removing SSH command configuration
+2026-12-17T07:32:57.5281452Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T07:32:57.5326768Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T07:32:57.5590874Z Removing HTTP extra header
+2026-12-17T07:32:57.5596013Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T07:32:57.5646979Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T07:32:57.5906520Z Removing includeIf entries pointing to credentials config files
+2026-12-17T07:32:57.5910448Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T07:32:57.5945739Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-17T07:32:57.5949047Z includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-17T07:32:57.5951534Z includeif.gitdir:/github/workspace/.git.path
+2026-12-17T07:32:57.5953375Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T07:32:57.5960556Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path
+2026-12-17T07:32:57.5997117Z /home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6012233Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git.path /home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6060801Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path
+2026-12-17T07:32:57.6097302Z /home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6110699Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/hepta-private-ci/hepta-private-ci/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6154992Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-17T07:32:57.6187612Z /github/runner_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6196450Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6241134Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-17T07:32:57.6273150Z /github/runner_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6281836Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config
+2026-12-17T07:32:57.6324394Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T07:32:57.6586649Z Removing credentials config '/home/runner/work/_temp/git-credentials-25fbc1f5-3477-43fb-8cb2-2c93d739cd1d.config'
+2026-12-17T07:32:57.6594492Z ##[endgroup]
+2026-12-17T07:32:57.6972675Z ##[group]Run actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+2026-12-17T07:32:57.6975042Z with:
+2026-12-17T07:32:57.6975965Z   python-version: 3.12.16
+2026-12-17T07:32:57.6977002Z   architecture: x64
+2026-12-17T07:32:57.6977941Z   check-latest: false
+2026-12-17T07:32:57.6986691Z   token: ***
+2026-12-17T07:32:57.6987627Z   update-environment: true
+2026-12-17T07:32:57.6988706Z   allow-prereleases: false
+2026-12-17T07:32:57.6989742Z   freethreaded: false
+2026-12-17T07:32:57.6990669Z env:
+2026-12-17T07:32:57.6991484Z   OMP_NUM_THREADS: 1
+2026-12-17T07:32:57.6992430Z   MKL_NUM_THREADS: 1
+2026-12-17T07:32:57.6993373Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:32:57.6994389Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:32:57.6995632Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:32:57.6996643Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:32:57.6997659Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:32:57.6999715Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:32:57.7002086Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:32:57.7004192Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:32:57.7006200Z ##[endgroup]
+2026-12-17T07:32:57.8426942Z ##[group]Installed versions
+2026-12-17T07:32:57.8469459Z Successfully set up CPython (3.12.16)
+2026-12-17T07:32:57.8472050Z ##[endgroup]
+2026-12-17T07:32:57.8675041Z ##[group]Run python - <<'PY'
+2026-12-17T07:32:57.8676282Z [36;1mpython - <<'PY'[0m
+2026-12-17T07:32:57.8677365Z [36;1mimport hashlib, json, os, shutil[0m
+2026-12-17T07:32:57.8678625Z [36;1mfrom pathlib import Path[0m
+2026-12-17T07:32:57.8679890Z [36;1mroot = Path(os.environ["NDU_TRAJECTORY"])[0m
+2026-12-17T07:32:57.8681656Z [36;1mmanifest_path = root / "RUN_TRAJECTORY_TORCH_20261217.json"[0m
+2026-12-17T07:32:57.8683374Z [36;1mmanifest = json.loads(manifest_path.read_text())[0m
+2026-12-17T07:32:57.8685588Z [36;1mout = Path(os.environ["RUNNER_TEMP"]) / "ndu-trajectory-partition-engineering"[0m
+2026-12-17T07:32:57.8687382Z [36;1mout.mkdir()[0m
+2026-12-17T07:32:57.8688516Z [36;1mfor name, expected in manifest["files"].items():[0m
+2026-12-17T07:32:57.8689903Z [36;1m    path = Path(name)[0m
+2026-12-17T07:32:57.8690989Z [36;1m    raw = path.read_bytes()[0m
+2026-12-17T07:32:57.8692761Z [36;1m    observed = hashlib.sha1(b"blob " + str(len(raw)).encode() + b"\0" + raw).hexdigest()[0m
+2026-12-17T07:32:57.8694750Z [36;1m    assert observed == expected, name[0m
+2026-12-17T07:32:57.8696037Z [36;1m    target = out / "source" / path[0m
+2026-12-17T07:32:57.8697470Z [36;1m    target.parent.mkdir(parents=True, exist_ok=True)[0m
+2026-12-17T07:32:57.8698918Z [36;1m    shutil.copy2(path, target)[0m
+2026-12-17T07:32:57.8700546Z [36;1mshutil.copy2(manifest_path, out / "RUN_TRAJECTORY_TORCH_20261217.json")[0m
+2026-12-17T07:32:57.8702473Z [36;1m(out / "execution_identity.json").write_text(json.dumps({[0m
+2026-12-17T07:32:57.8704364Z [36;1m    "commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],[0m
+2026-12-17T07:32:57.8706707Z [36;1m    "attempt": os.environ["GITHUB_RUN_ATTEMPT"], "scope": manifest["scope"][0m
+2026-12-17T07:32:57.8708340Z [36;1m}, indent=2) + "\n")[0m
+2026-12-17T07:32:57.8709897Z [36;1mprint("Pinned source identities verified; finite engineering inputs only.")[0m
+2026-12-17T07:32:57.8711586Z [36;1mPY[0m
+2026-12-17T07:32:57.8797202Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T07:32:57.8799460Z env:
+2026-12-17T07:32:57.8800302Z   OMP_NUM_THREADS: 1
+2026-12-17T07:32:57.8801446Z   MKL_NUM_THREADS: 1
+2026-12-17T07:32:57.8802387Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:32:57.8803831Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:32:57.8805211Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:32:57.8806205Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:32:57.8807600Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:32:57.8810800Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:32:57.8813510Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:32:57.8816816Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:32:57.8819466Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.8821809Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:32:57.8825107Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.8827748Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.8830375Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.8833040Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:32:57.8835464Z ##[endgroup]
+2026-12-17T07:32:57.9633445Z Pinned source identities verified; finite engineering inputs only.
+2026-12-17T07:32:57.9873936Z ##[group]Run taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+2026-12-17T07:32:57.9875829Z with:
+2026-12-17T07:32:57.9876670Z   tool: just@1.51.0
+2026-12-17T07:32:57.9877537Z   checksum: true
+2026-12-17T07:32:57.9878414Z   fallback: cargo-binstall
+2026-12-17T07:32:57.9879359Z env:
+2026-12-17T07:32:57.9880128Z   OMP_NUM_THREADS: 1
+2026-12-17T07:32:57.9881022Z   MKL_NUM_THREADS: 1
+2026-12-17T07:32:57.9881927Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:32:57.9882879Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:32:57.9883835Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:32:57.9885034Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:32:57.9885998Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:32:57.9887868Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:32:57.9890014Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:32:57.9891965Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:32:57.9893965Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.9895832Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:32:57.9897608Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.9899123Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.9900660Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:57.9902200Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:32:57.9903517Z ##[endgroup]
+2026-12-17T07:32:57.9970082Z ##[start-action display=Run set -eu;id=__taiki-e_install-action.__run]
+2026-12-17T07:32:58.0028031Z ##[group]Run set -eu
+2026-12-17T07:32:58.0028980Z [36;1mset -eu[0m
+2026-12-17T07:32:58.0029915Z [36;1mif ! command -v bash >/dev/null; then[0m
+2026-12-17T07:32:58.0031250Z [36;1m  if grep -Eq '^ID=alpine' /etc/os-release; then[0m
+2026-12-17T07:32:58.0032981Z [36;1m    printf '::group::Install packages required for install-action (bash)\n'[0m
+2026-12-17T07:32:58.0034781Z [36;1m    # NB: sync with apk_install in main.sh[0m
+2026-12-17T07:32:58.0036094Z [36;1m    if command -v sudo >/dev/null; then[0m
+2026-12-17T07:32:58.0037325Z [36;1m      sudo apk --no-cache add bash[0m
+2026-12-17T07:32:58.0038554Z [36;1m    elif command -v doas >/dev/null; then[0m
+2026-12-17T07:32:58.0039808Z [36;1m      doas apk --no-cache add bash[0m
+2026-12-17T07:32:58.0040908Z [36;1m    else[0m
+2026-12-17T07:32:58.0041781Z [36;1m      apk --no-cache add bash[0m
+2026-12-17T07:32:58.0042823Z [36;1m    fi[0m
+2026-12-17T07:32:58.0043686Z [36;1m    printf '::endgroup::\n'[0m
+2026-12-17T07:32:58.0045008Z [36;1m  else[0m
+2026-12-17T07:32:58.0046085Z [36;1m    printf '::error::install-action requires bash\n'[0m
+2026-12-17T07:32:58.0047352Z [36;1m    exit 1[0m
+2026-12-17T07:32:58.0048191Z [36;1m  fi[0m
+2026-12-17T07:32:58.0048987Z [36;1mfi[0m
+2026-12-17T07:32:58.0081218Z shell: /usr/bin/sh -e {0}
+2026-12-17T07:32:58.0082234Z env:
+2026-12-17T07:32:58.0083028Z   OMP_NUM_THREADS: 1
+2026-12-17T07:32:58.0083939Z   MKL_NUM_THREADS: 1
+2026-12-17T07:32:58.0085341Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:32:58.0086293Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:32:58.0087281Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:32:58.0088268Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:32:58.0089321Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:32:58.0091134Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:32:58.0093281Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:32:58.0095309Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:32:58.0097242Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0098863Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:32:58.0100704Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0102232Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0103735Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0105411Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:32:58.0106692Z ##[endgroup]
+2026-12-17T07:32:58.0188864Z ##[end-action id=__taiki-e_install-action.__run;outcome=success;conclusion=success;duration_ms=21]
+2026-12-17T07:32:58.0216762Z ##[start-action display=Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh";id=__taiki-e_install-action.__run_2]
+2026-12-17T07:32:58.0261201Z ##[group]Run bash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"
+2026-12-17T07:32:58.0262996Z [36;1mbash --noprofile --norc "${GITHUB_ACTION_PATH:?}/main.sh"[0m
+2026-12-17T07:32:58.0310247Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T07:32:58.0311538Z env:
+2026-12-17T07:32:58.0312313Z   OMP_NUM_THREADS: 1
+2026-12-17T07:32:58.0313200Z   MKL_NUM_THREADS: 1
+2026-12-17T07:32:58.0314098Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:32:58.0315301Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:32:58.0316249Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:32:58.0317205Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:32:58.0318145Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:32:58.0319965Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:32:58.0322069Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:32:58.0323920Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:32:58.0325953Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0327573Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:32:58.0329185Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0330663Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0332168Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:32:58.0333682Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:32:58.0335115Z   INPUT_TOOL: just@1.51.0
+2026-12-17T07:32:58.0336045Z   INPUT_CHECKSUM: true
+2026-12-17T07:32:58.0336989Z   INPUT_FALLBACK: cargo-binstall
+2026-12-17T07:32:58.0345345Z   DEFAULT_GITHUB_TOKEN: ***
+2026-12-17T07:32:58.0346828Z   ACTION_USER_AGENT: taiki-e/install-action (44c6d64aa62cd779e873306675c7a58e86d6d532)
+2026-12-17T07:32:58.0348413Z ##[endgroup]
+2026-12-17T07:32:58.0614878Z info: host platform: x86_64_linux
+2026-12-17T07:32:58.0723823Z ##[warning]just@1.51.0 for 'x86_64_linux' is not supported; fallback to cargo-binstall
+2026-12-17T07:32:58.0726624Z info: install-action does not support just@1.51.0; fallback to cargo-binstall
+2026-12-17T07:32:58.0750319Z info: installing cargo-binstall@latest (1.15.11)
+2026-12-17T07:32:58.1095909Z info: downloading https://github.com/cargo-bins/cargo-binstall/releases/download/v1.15.11/cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-17T07:32:58.3503172Z info: verifying sha256 checksum for cargo-binstall-x86_64-unknown-linux-musl.tgz
+2026-12-17T07:32:58.4761129Z info: cargo-binstall installed at /home/runner/.cargo/bin/cargo-binstall
+2026-12-17T07:32:58.4764073Z + cargo-binstall binstall -V
+2026-12-17T07:32:58.4774471Z 1.15.11
+2026-12-17T07:32:58.4929590Z  INFO resolve: Resolving package: 'just@=1.51.0'
+2026-12-17T07:33:00.2095387Z  WARN The package just v1.51.0 (x86_64-unknown-linux-musl) has been downloaded from github.com
+2026-12-17T07:33:00.2096533Z  INFO This will install the following binaries:
+2026-12-17T07:33:00.2097279Z  INFO   - just => /home/runner/.cargo/bin/just
+2026-12-17T07:33:00.2097912Z  INFO Installing binaries...
+2026-12-17T07:33:00.2113444Z  INFO Done in 1.732351823s
+2026-12-17T07:33:00.2135496Z ##[end-action id=__taiki-e_install-action.__run_2;outcome=success;conclusion=success;duration_ms=2191]
+2026-12-17T07:33:00.2193386Z ##[group]Run just fmt --base "$NDU_FORMAT_BASE"
+2026-12-17T07:33:00.2193793Z [36;1mjust fmt --base "$NDU_FORMAT_BASE"[0m
+2026-12-17T07:33:00.2194090Z [36;1mgit diff --exit-code[0m
+2026-12-17T07:33:00.2237312Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T07:33:00.2237715Z env:
+2026-12-17T07:33:00.2237907Z   OMP_NUM_THREADS: 1
+2026-12-17T07:33:00.2238125Z   MKL_NUM_THREADS: 1
+2026-12-17T07:33:00.2238340Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:33:00.2238576Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:33:00.2238801Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:33:00.2239030Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:33:00.2239268Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:33:00.2239760Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:33:00.2240333Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:33:00.2240862Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:33:00.2241381Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.2241811Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:33:00.2242251Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.2242656Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.2243081Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.2243468Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:33:00.2243801Z ##[endgroup]
+2026-12-17T07:33:00.6716536Z No changed files need formatting. Use --all for a full repository check.
+2026-12-17T07:33:00.6942969Z ##[group]Run python -m venv "$RUNNER_TEMP/ndu-trajectory-partition-venv"
+2026-12-17T07:33:00.6943547Z [36;1mpython -m venv "$RUNNER_TEMP/ndu-trajectory-partition-venv"[0m
+2026-12-17T07:33:00.6943993Z [36;1mtimeout --signal=TERM --kill-after=10s 240s \[0m
+2026-12-17T07:33:00.6944468Z [36;1m  "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" -m pip --isolated \[0m
+2026-12-17T07:33:00.6945320Z [36;1m  install --no-input --disable-pip-version-check --no-cache-dir \[0m
+2026-12-17T07:33:00.6945846Z [36;1m  --only-binary=:all: --no-deps --require-hashes --retries 0 --timeout 30 \[0m
+2026-12-17T07:33:00.6946463Z [36;1m  --report "$RUNNER_TEMP/ndu-trajectory-partition-engineering/install_report.json" \[0m
+2026-12-17T07:33:00.6947031Z [36;1m  -r "$NDU_RESET/requirements_cpu.lock"[0m
+2026-12-17T07:33:00.6947457Z [36;1m"$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" -m pip check[0m
+2026-12-17T07:33:00.6948271Z [36;1m"$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" -m pip freeze --all >"$RUNNER_TEMP/ndu-trajectory-partition-engineering/pip_freeze.txt"[0m
+2026-12-17T07:33:00.6991325Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T07:33:00.6991657Z env:
+2026-12-17T07:33:00.6991841Z   OMP_NUM_THREADS: 1
+2026-12-17T07:33:00.6992049Z   MKL_NUM_THREADS: 1
+2026-12-17T07:33:00.6992251Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:33:00.6992472Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:33:00.6992692Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:33:00.6992909Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:33:00.6993323Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:33:00.6993792Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:33:00.6994355Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:33:00.6995016Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:33:00.6995532Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.6995950Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:33:00.6996364Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.6996734Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.6997104Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:00.6997490Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:33:00.6997805Z ##[endgroup]
+2026-12-17T07:33:03.5987230Z Collecting torch@ https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 3))
+2026-12-17T07:33:03.6448210Z   Downloading https://download-r2.pytorch.org/whl/cpu/torch-2.14.1%2Bcpu-cp312-cp312-manylinux_2_28_x86_64.whl (196.3 MB)
+2026-12-17T07:33:04.1749207Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 196.3/196.3 MB 374.5 MB/s eta 0:00:00
+2026-12-17T07:33:04.5419440Z Collecting numpy@ https://files.pythonhosted.org/packages/99/60/14115e6364fa676c5397c2ad3004e527e9aa487abf5d0706ec81bbd08529/numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 4))
+2026-12-17T07:33:04.5946217Z   Downloading numpy-2.4.6-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.6 MB)
+2026-12-17T07:33:04.9629973Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.6/16.6 MB 48.2 MB/s eta 0:00:00
+2026-12-17T07:33:04.9948753Z Collecting filelock@ https://files.pythonhosted.org/packages/b5/36/7fb70f04bf00bc646cd5bb45aa9eddb15e19437a28b8fb2b4a5249fac770/filelock-3.20.3-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 5))
+2026-12-17T07:33:05.0059931Z   Downloading filelock-3.20.3-py3-none-any.whl (16 kB)
+2026-12-17T07:33:05.0078204Z Collecting typing_extensions@ https://files.pythonhosted.org/packages/18/67/36e9267722cc04a6b9f15c7f3441c2363321a3ea07da7ae0c0707beb2a9c/typing_extensions-4.15.0-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 6))
+2026-12-17T07:33:05.0185846Z   Downloading typing_extensions-4.15.0-py3-none-any.whl (44 kB)
+2026-12-17T07:33:05.0204373Z Collecting setuptools@ https://files.pythonhosted.org/packages/a3/dc/17031897dae0efacfea57dfd3a82fdd2a2aeb58e0ff71b77b87e44edc772/setuptools-80.9.0-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 7))
+2026-12-17T07:33:05.0312721Z   Downloading setuptools-80.9.0-py3-none-any.whl (1.2 MB)
+2026-12-17T07:33:05.0436996Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.2/1.2 MB 99.2 MB/s eta 0:00:00
+2026-12-17T07:33:05.0570796Z Collecting sympy@ https://files.pythonhosted.org/packages/a2/09/77d55d46fd61b4a135c444fc97158ef34a095e5681d0a6c10b75bf356191/sympy-1.14.0-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 8))
+2026-12-17T07:33:05.0680597Z   Downloading sympy-1.14.0-py3-none-any.whl (6.3 MB)
+2026-12-17T07:33:05.1193397Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 6.3/6.3 MB 124.9 MB/s eta 0:00:00
+2026-12-17T07:33:05.1380033Z Collecting networkx@ https://files.pythonhosted.org/packages/eb/8d/776adee7bbf76365fdd7f2552710282c79a4ead5d2a46408c9043a2b70ba/networkx-3.5-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 9))
+2026-12-17T07:33:05.1515808Z   Downloading networkx-3.5-py3-none-any.whl (2.0 MB)
+2026-12-17T07:33:05.1669799Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.0/2.0 MB 143.5 MB/s eta 0:00:00
+2026-12-17T07:33:05.1788234Z Collecting jinja2@ https://files.pythonhosted.org/packages/62/a1/3d680cbfd5f4b8f15abc1d571870c5fc3e594bb582bc3b64ea099db13e56/jinja2-3.1.6-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 10))
+2026-12-17T07:33:05.1897388Z   Downloading jinja2-3.1.6-py3-none-any.whl (134 kB)
+2026-12-17T07:33:05.1921146Z Collecting fsspec@ https://files.pythonhosted.org/packages/47/71/70db47e4f6ce3e5c37a607355f80da8860a33226be640226ac52cb05ef2e/fsspec-2025.9.0-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 11))
+2026-12-17T07:33:05.2029264Z   Downloading fsspec-2025.9.0-py3-none-any.whl (199 kB)
+2026-12-17T07:33:05.2302059Z Collecting mpmath@ https://files.pythonhosted.org/packages/43/e3/7d92a15f894aa0c9c4b49b8ee9ac9850d6e63b03c9c32c0367a13ae62209/mpmath-1.3.0-py3-none-any.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 12))
+2026-12-17T07:33:05.2412056Z   Downloading mpmath-1.3.0-py3-none-any.whl (536 kB)
+2026-12-17T07:33:05.2450871Z      ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 536.2/536.2 kB 211.7 MB/s eta 0:00:00
+2026-12-17T07:33:05.2491400Z Collecting markupsafe@ https://files.pythonhosted.org/packages/3c/2e/8d0c2ab90a8c1d9a24f0399058ab8519a3279d1bd4289511d74e909f060e/markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (from -r experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock (line 13))
+2026-12-17T07:33:05.2602461Z   Downloading markupsafe-3.0.3-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (22 kB)
+2026-12-17T07:33:05.3721406Z Installing collected packages: mpmath, typing_extensions, torch, sympy, setuptools, numpy, networkx, markupsafe, jinja2, fsspec, filelock
+2026-12-17T07:33:27.8189264Z Successfully installed filelock-3.20.3 fsspec-2025.9.0 jinja2-3.1.6 markupsafe-3.0.3 mpmath-1.3.0 networkx-3.5 numpy-2.4.6 setuptools-80.9.0 sympy-1.14.0 torch-2.14.1+cpu typing_extensions-4.15.0
+2026-12-17T07:33:28.1342527Z No broken requirements found.
+2026-12-17T07:33:28.4120093Z ##[group]Run set +e
+2026-12-17T07:33:28.4120571Z [36;1mset +e[0m
+2026-12-17T07:33:28.4121032Z [36;1mtimeout --signal=TERM --kill-after=10s 120s \[0m
+2026-12-17T07:33:28.4122086Z [36;1m  "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" "$NDU_TRAJECTORY/verify_multistep_torch.py" \[0m
+2026-12-17T07:33:28.4123343Z [36;1m  --output "$RUNNER_TEMP/ndu-trajectory-partition-engineering/result.json" \[0m
+2026-12-17T07:33:28.4124367Z [36;1m  >"$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stdout" \[0m
+2026-12-17T07:33:28.4125587Z [36;1m  2>"$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stderr"[0m
+2026-12-17T07:33:28.4126295Z [36;1mndu_exit=$?[0m
+2026-12-17T07:33:28.4126913Z [36;1mcat "$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stdout"[0m
+2026-12-17T07:33:28.4127853Z [36;1mcat "$RUNNER_TEMP/ndu-trajectory-partition-engineering/test.stderr"[0m
+2026-12-17T07:33:28.4128567Z [36;1mexit "$ndu_exit"[0m
+2026-12-17T07:33:28.4191549Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T07:33:28.4192145Z env:
+2026-12-17T07:33:28.4192468Z   OMP_NUM_THREADS: 1
+2026-12-17T07:33:28.4192837Z   MKL_NUM_THREADS: 1
+2026-12-17T07:33:28.4193222Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:33:28.4193642Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:33:28.4194056Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:33:28.4194465Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:33:28.4195440Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:33:28.4196269Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:33:28.4197486Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:33:28.4198291Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:33:28.4199124Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:28.4199808Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:33:28.4200522Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:28.4201120Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:28.4201728Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:28.4202340Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:33:28.4202856Z ##[endgroup]
+2026-12-17T07:33:30.8785097Z {
+2026-12-17T07:33:30.8785946Z   "status": "passed",
+2026-12-17T07:33:30.8786665Z   "scope": "CPU F64 three-interval root-partition engineering",
+2026-12-17T07:33:30.8787496Z   "python": "3.12.16",
+2026-12-17T07:33:30.8787967Z   "numpy": "2.4.6",
+2026-12-17T07:33:30.8788439Z   "torch": "2.14.1+cpu",
+2026-12-17T07:33:30.8788929Z   "threads": 1,
+2026-12-17T07:33:30.8789381Z   "wall_seconds": 0.6142475099999984,
+2026-12-17T07:33:30.8789972Z   "training_updates": 0,
+2026-12-17T07:33:30.8790526Z   "random_draws": 0,
+2026-12-17T07:33:30.8791087Z   "scientific_trial": false,
+2026-12-17T07:33:30.8791663Z   "gpu_requested": false,
+2026-12-17T07:33:30.8792169Z   "checks": [
+2026-12-17T07:33:30.8792665Z     {
+2026-12-17T07:33:30.8793154Z       "name": "density_and_sampling",
+2026-12-17T07:33:30.8793741Z       "status": "passed",
+2026-12-17T07:33:30.8794247Z       "metrics": {
+2026-12-17T07:33:30.8795021Z         "broadcast_density_gradcheck": true,
+2026-12-17T07:33:30.8795771Z         "tiny_initial_gap": 1.9287498479639178e-22,
+2026-12-17T07:33:30.8796331Z         "softplus_score": 0.9999999999999999,
+2026-12-17T07:33:30.8796845Z         "zero_count_barrier_score": 0.0,
+2026-12-17T07:33:30.8797327Z         "retained_terminal_gap": 1e-20,
+2026-12-17T07:33:30.8797813Z         "sample_detached": true
+2026-12-17T07:33:30.8798212Z       }
+2026-12-17T07:33:30.8798501Z     },
+2026-12-17T07:33:30.8798790Z     {
+2026-12-17T07:33:30.8799121Z       "name": "finite_root_partition",
+2026-12-17T07:33:30.8799589Z       "status": "passed",
+2026-12-17T07:33:30.8799970Z       "metrics": {
+2026-12-17T07:33:30.8800292Z         "cases": [
+2026-12-17T07:33:30.8801029Z           {
+2026-12-17T07:33:30.8801332Z             "p": ".25",
+2026-12-17T07:33:30.8801556Z             "beta": ".2",
+2026-12-17T07:33:30.8801778Z             "eta": "0",
+2026-12-17T07:33:30.8801977Z             "worlds": 4,
+2026-12-17T07:33:30.8802201Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8802456Z             "value": -0.2505,
+2026-12-17T07:33:30.8802679Z             "gradient": [
+2026-12-17T07:33:30.8802894Z               0.23800000000000007,
+2026-12-17T07:33:30.8803134Z               0.30500000000000005,
+2026-12-17T07:33:30.8803350Z               0.010000000000000002
+2026-12-17T07:33:30.8803697Z             ],
+2026-12-17T07:33:30.8804285Z             "oracle_value": "-0.25050",
+2026-12-17T07:33:30.8805284Z             "oracle_gradient": [
+2026-12-17T07:33:30.8805962Z               "0.23799999999999999999999999999999999999999999999999999999999999999999999999999999",
+2026-12-17T07:33:30.8806698Z               "0.30499999999999999999999999999999999999999999999999999999999999999999999999999999",
+2026-12-17T07:33:30.8807101Z               "0.01000"
+2026-12-17T07:33:30.8807300Z             ],
+2026-12-17T07:33:30.8807502Z             "max_error": 8.326672684688674e-17
+2026-12-17T07:33:30.8807759Z           },
+2026-12-17T07:33:30.8807931Z           {
+2026-12-17T07:33:30.8808113Z             "p": ".25",
+2026-12-17T07:33:30.8808322Z             "beta": ".2",
+2026-12-17T07:33:30.8808535Z             "eta": ".7",
+2026-12-17T07:33:30.8808741Z             "worlds": 4,
+2026-12-17T07:33:30.8809204Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8809466Z             "value": -0.2863452681392138,
+2026-12-17T07:33:30.8809727Z             "gradient": [
+2026-12-17T07:33:30.8809942Z               0.2714379160858352,
+2026-12-17T07:33:30.8810168Z               0.35096694143277285,
+2026-12-17T07:33:30.8810393Z               0.009194312560951245
+2026-12-17T07:33:30.8810609Z             ],
+2026-12-17T07:33:30.8811001Z             "oracle_value": "-0.28634526813921379513350486783388812830737500543035871375606935506428428082716516",
+2026-12-17T07:33:30.8811463Z             "oracle_gradient": [
+2026-12-17T07:33:30.8811837Z               "0.27143791608583509755419439204860400297141468348453524137360712807527104796837963",
+2026-12-17T07:33:30.8812366Z               "0.35096694143277284433296454798187173178334858739885762585647945082294143574870398",
+2026-12-17T07:33:30.8812903Z               "0.0091943125609512467375840699271380723967108985467386934918619938497033462573936718"
+2026-12-17T07:33:30.8813308Z             ],
+2026-12-17T07:33:30.8813509Z             "max_error": 5.551115123125783e-17
+2026-12-17T07:33:30.8813769Z           },
+2026-12-17T07:33:30.8813944Z           {
+2026-12-17T07:33:30.8814121Z             "p": ".25",
+2026-12-17T07:33:30.8814327Z             "beta": ".2",
+2026-12-17T07:33:30.8814535Z             "eta": "3",
+2026-12-17T07:33:30.8814967Z             "worlds": 4,
+2026-12-17T07:33:30.8815192Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8815460Z             "value": -0.4632883562689893,
+2026-12-17T07:33:30.8815711Z             "gradient": [
+2026-12-17T07:33:30.8815925Z               0.4522325591752224,
+2026-12-17T07:33:30.8816149Z               0.5862680683167594,
+2026-12-17T07:33:30.8816372Z               0.006976763260710309
+2026-12-17T07:33:30.8816591Z             ],
+2026-12-17T07:33:30.8816973Z             "oracle_value": "-0.46328835626898919411740448254930354246799345826119780378668803910896445844545195",
+2026-12-17T07:33:30.8817423Z             "oracle_gradient": [
+2026-12-17T07:33:30.8817801Z               "0.45223255917522212201926272942885679434806902637226007953643538764470982635829053",
+2026-12-17T07:33:30.8818421Z               "0.58626806831675925619227564609546792935329421333762089562416407403831611852218231",
+2026-12-17T07:33:30.8818955Z               "0.0069767632607103105720912926383816033022870445079536750152689002293251118962757652"
+2026-12-17T07:33:30.8819341Z             ],
+2026-12-17T07:33:30.8819539Z             "max_error": 2.7755575615628914e-16
+2026-12-17T07:33:30.8819943Z           },
+2026-12-17T07:33:30.8820134Z           {
+2026-12-17T07:33:30.8820317Z             "p": ".25",
+2026-12-17T07:33:30.8820525Z             "beta": ".6",
+2026-12-17T07:33:30.8820742Z             "eta": "0",
+2026-12-17T07:33:30.8820947Z             "worlds": 4,
+2026-12-17T07:33:30.8821173Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8821426Z             "value": -0.2465,
+2026-12-17T07:33:30.8821650Z             "gradient": [
+2026-12-17T07:33:30.8821870Z               0.2540000000000001,
+2026-12-17T07:33:30.8822098Z               0.31500000000000006,
+2026-12-17T07:33:30.8822328Z               0.010000000000000002
+2026-12-17T07:33:30.8822543Z             ],
+2026-12-17T07:33:30.8822742Z             "oracle_value": "-0.24650",
+2026-12-17T07:33:30.8823001Z             "oracle_gradient": [
+2026-12-17T07:33:30.8823383Z               "0.25399999999999999999999999999999999999999999999999999999999999999999999999999999",
+2026-12-17T07:33:30.8823932Z               "0.31499999999999999999999999999999999999999999999999999999999999999999999999999999",
+2026-12-17T07:33:30.8824323Z               "0.01000"
+2026-12-17T07:33:30.8824520Z             ],
+2026-12-17T07:33:30.8824912Z             "max_error": 1.1102230246251565e-16
+2026-12-17T07:33:30.8825172Z           },
+2026-12-17T07:33:30.8825345Z           {
+2026-12-17T07:33:30.8825520Z             "p": ".25",
+2026-12-17T07:33:30.8825723Z             "beta": ".6",
+2026-12-17T07:33:30.8825934Z             "eta": ".7",
+2026-12-17T07:33:30.8826279Z             "worlds": 4,
+2026-12-17T07:33:30.8826497Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8826757Z             "value": -0.282718554054247,
+2026-12-17T07:33:30.8827008Z             "gradient": [
+2026-12-17T07:33:30.8827218Z               0.28594477242570226,
+2026-12-17T07:33:30.8827447Z               0.3600337266451898,
+2026-12-17T07:33:30.8827669Z               0.008940442575003572
+2026-12-17T07:33:30.8827890Z             ],
+2026-12-17T07:33:30.8828275Z             "oracle_value": "-0.28271855405424702137525621957035421375025143568370290565929887246226242325464028",
+2026-12-17T07:33:30.8828737Z             "oracle_gradient": [
+2026-12-17T07:33:30.8829113Z               "0.28594477242570219258718898510273966119990896247115847376068905848335847825847915",
+2026-12-17T07:33:30.8829651Z               "0.36003372664518977872858616864070651817615751176549714609840565732799607968001618",
+2026-12-17T07:33:30.8830194Z               "0.0089404425750035725745066645486906983777122486644727869250880600675618162273169302"
+2026-12-17T07:33:30.8830595Z             ],
+2026-12-17T07:33:30.8830798Z             "max_error": 5.551115123125783e-17
+2026-12-17T07:33:30.8831137Z           },
+2026-12-17T07:33:30.8831352Z           {
+2026-12-17T07:33:30.8831527Z             "p": ".25",
+2026-12-17T07:33:30.8831735Z             "beta": ".6",
+2026-12-17T07:33:30.8831942Z             "eta": "3",
+2026-12-17T07:33:30.8832141Z             "worlds": 4,
+2026-12-17T07:33:30.8832362Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8832614Z             "value": -0.46065859179349294,
+2026-12-17T07:33:30.8832860Z             "gradient": [
+2026-12-17T07:33:30.8833066Z               0.4627516170772078,
+2026-12-17T07:33:30.8833292Z               0.5928424795055003,
+2026-12-17T07:33:30.8833520Z               0.006187833918061407
+2026-12-17T07:33:30.8833737Z             ],
+2026-12-17T07:33:30.8834118Z             "oracle_value": "-0.46065859179349285397299890665171770850017800620837576844852196894792094391771876",
+2026-12-17T07:33:30.8834578Z             "oracle_gradient": [
+2026-12-17T07:33:30.8835144Z               "0.46275161707720748259688503301920013021933083458354822088909966828888388446922330",
+2026-12-17T07:33:30.8835669Z               "0.59284247950550010655328958583943251427283284346967598396957924944092490484151530",
+2026-12-17T07:33:30.8836193Z               "0.0061878339180614085287696198691058531119424088921070644138190791810120575379558072"
+2026-12-17T07:33:30.8836578Z             ],
+2026-12-17T07:33:30.8836919Z             "max_error": 3.3306690738754696e-16
+2026-12-17T07:33:30.8837183Z           },
+2026-12-17T07:33:30.8837358Z           {
+2026-12-17T07:33:30.8837535Z             "p": ".4",
+2026-12-17T07:33:30.8837741Z             "beta": ".2",
+2026-12-17T07:33:30.8837951Z             "eta": "0",
+2026-12-17T07:33:30.8838152Z             "worlds": 4,
+2026-12-17T07:33:30.8838374Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8838627Z             "value": -0.21479999999999996,
+2026-12-17T07:33:30.8838885Z             "gradient": [
+2026-12-17T07:33:30.8839094Z               0.23800000000000007,
+2026-12-17T07:33:30.8839330Z               0.30800000000000005,
+2026-12-17T07:33:30.8839552Z               0.016
+2026-12-17T07:33:30.8839736Z             ],
+2026-12-17T07:33:30.8839931Z             "oracle_value": "-0.2148",
+2026-12-17T07:33:30.8840186Z             "oracle_gradient": [
+2026-12-17T07:33:30.8840567Z               "0.23800000000000000000000000000000000000000000000000000000000000000000000000000001",
+2026-12-17T07:33:30.8841103Z               "0.30800000000000000000000000000000000000000000000000000000000000000000000000000000",
+2026-12-17T07:33:30.8841493Z               "0.0160"
+2026-12-17T07:33:30.8841688Z             ],
+2026-12-17T07:33:30.8841893Z             "max_error": 8.326672684688674e-17
+2026-12-17T07:33:30.8842146Z           },
+2026-12-17T07:33:30.8842317Z           {
+2026-12-17T07:33:30.8842492Z             "p": ".4",
+2026-12-17T07:33:30.8842694Z             "beta": ".2",
+2026-12-17T07:33:30.8843032Z             "eta": ".7",
+2026-12-17T07:33:30.8843399Z             "worlds": 4,
+2026-12-17T07:33:30.8843749Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8844066Z             "value": -0.24562958072633845,
+2026-12-17T07:33:30.8844314Z             "gradient": [
+2026-12-17T07:33:30.8844519Z               0.27143791608583523,
+2026-12-17T07:33:30.8845000Z               0.3467285653639618,
+2026-12-17T07:33:30.8845226Z               0.014710900097521993
+2026-12-17T07:33:30.8845447Z             ],
+2026-12-17T07:33:30.8845825Z             "oracle_value": "-0.24562958072633853050037570902659752786166280290767842755002828585299362363190821",
+2026-12-17T07:33:30.8846275Z             "oracle_gradient": [
+2026-12-17T07:33:30.8846646Z               "0.27143791608583509755419439204860400297141468348453524137360712807527104796837965",
+2026-12-17T07:33:30.8847174Z               "0.34672856536396187385641657121616278951433598434670550483847185653223270605431991",
+2026-12-17T07:33:30.8847698Z               "0.014710900097521994780134511883420915834737437674781909586979190159525354011829875"
+2026-12-17T07:33:30.8848083Z             ],
+2026-12-17T07:33:30.8848291Z             "max_error": 1.1102230246251565e-16
+2026-12-17T07:33:30.8848546Z           },
+2026-12-17T07:33:30.8848720Z           {
+2026-12-17T07:33:30.8848895Z             "p": ".4",
+2026-12-17T07:33:30.8849102Z             "beta": ".2",
+2026-12-17T07:33:30.8849311Z             "eta": "3",
+2026-12-17T07:33:30.8849516Z             "worlds": 4,
+2026-12-17T07:33:30.8849741Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8849993Z             "value": -0.39545347239270595,
+2026-12-17T07:33:30.8850240Z             "gradient": [
+2026-12-17T07:33:30.8850482Z               0.4522325591752223,
+2026-12-17T07:33:30.8850712Z               0.5439772862747061,
+2026-12-17T07:33:30.8850936Z               0.011162821217136494
+2026-12-17T07:33:30.8851152Z             ],
+2026-12-17T07:33:30.8851529Z             "oracle_value": "-0.39545347239270587581451507313497502331578310430535879185622273096225798449170837",
+2026-12-17T07:33:30.8851987Z             "oracle_gradient": [
+2026-12-17T07:33:30.8852354Z               "0.45223255917522212201926272942885679434806902637226007953643538764470982635829056",
+2026-12-17T07:33:30.8852876Z               "0.54397728627470593279823641049802128902620432785350124215224175614107345886248202",
+2026-12-17T07:33:30.8853517Z               "0.011162821217136496915346068221410565283659271212725880024430240366920179034041224"
+2026-12-17T07:33:30.8854180Z             ],
+2026-12-17T07:33:30.8854578Z             "max_error": 1.6653345369377348e-16
+2026-12-17T07:33:30.8855417Z           },
+2026-12-17T07:33:30.8855739Z           {
+2026-12-17T07:33:30.8856102Z             "p": ".4",
+2026-12-17T07:33:30.8856456Z             "beta": ".6",
+2026-12-17T07:33:30.8856801Z             "eta": "0",
+2026-12-17T07:33:30.8857161Z             "worlds": 4,
+2026-12-17T07:33:30.8857486Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8857898Z             "value": -0.20839999999999997,
+2026-12-17T07:33:30.8858269Z             "gradient": [
+2026-12-17T07:33:30.8858577Z               0.2540000000000001,
+2026-12-17T07:33:30.8870381Z               0.32400000000000007,
+2026-12-17T07:33:30.8870649Z               0.016
+2026-12-17T07:33:30.8870842Z             ],
+2026-12-17T07:33:30.8871071Z             "oracle_value": "-0.2084",
+2026-12-17T07:33:30.8871335Z             "oracle_gradient": [
+2026-12-17T07:33:30.8871735Z               "0.25400000000000000000000000000000000000000000000000000000000000000000000000000001",
+2026-12-17T07:33:30.8872275Z               "0.32400000000000000000000000000000000000000000000000000000000000000000000000000000",
+2026-12-17T07:33:30.8872663Z               "0.0160"
+2026-12-17T07:33:30.8872856Z             ],
+2026-12-17T07:33:30.8873060Z             "max_error": 1.1102230246251565e-16
+2026-12-17T07:33:30.8873319Z           },
+2026-12-17T07:33:30.8873500Z           {
+2026-12-17T07:33:30.8873674Z             "p": ".4",
+2026-12-17T07:33:30.8874074Z             "beta": ".6",
+2026-12-17T07:33:30.8874285Z             "eta": ".7",
+2026-12-17T07:33:30.8874492Z             "worlds": 4,
+2026-12-17T07:33:30.8875040Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8875331Z             "value": -0.2398268381903916,
+2026-12-17T07:33:30.8875586Z             "gradient": [
+2026-12-17T07:33:30.8875787Z               0.2859447724257023,
+2026-12-17T07:33:30.8876013Z               0.36123542170382894,
+2026-12-17T07:33:30.8876244Z               0.014304708120005716
+2026-12-17T07:33:30.8876464Z             ],
+2026-12-17T07:33:30.8876854Z             "oracle_value": "-0.23982683819039169248717787180494326457026509131302913459519551368975865151586840",
+2026-12-17T07:33:30.8877313Z             "oracle_gradient": [
+2026-12-17T07:33:30.8877686Z               "0.28594477242570219258718898510273966119990896247115847376068905848335847825847917",
+2026-12-17T07:33:30.8878211Z               "0.36123542170382896888941116427029844774283026333332873722555378694032013634441943",
+2026-12-17T07:33:30.8878735Z               "0.014304708120005716119210663277905117404339597863156459080140896108098905963707088"
+2026-12-17T07:33:30.8879106Z             ],
+2026-12-17T07:33:30.8879315Z             "max_error": 1.1102230246251565e-16
+2026-12-17T07:33:30.8879576Z           },
+2026-12-17T07:33:30.8879742Z           {
+2026-12-17T07:33:30.8879914Z             "p": ".4",
+2026-12-17T07:33:30.8880114Z             "beta": ".6",
+2026-12-17T07:33:30.8880318Z             "eta": "3",
+2026-12-17T07:33:30.8880533Z             "worlds": 4,
+2026-12-17T07:33:30.8880747Z             "replicas_per_world": 1,
+2026-12-17T07:33:30.8880997Z             "value": -0.3912458492319118,
+2026-12-17T07:33:30.8881238Z             "gradient": [
+2026-12-17T07:33:30.8881445Z               0.4627516170772077,
+2026-12-17T07:33:30.8881664Z               0.5544963441766915,
+2026-12-17T07:33:30.8881887Z               0.00990053426889825
+2026-12-17T07:33:30.8882092Z             ],
+2026-12-17T07:33:30.8882465Z             "oracle_value": "-0.39124584923191173158346615169883768896727838102084353531515701870458836124733526",
+2026-12-17T07:33:30.8882917Z             "oracle_gradient": [
+2026-12-17T07:33:30.8883278Z               "0.46275161707720748259688503301920013021933083458354822088909966828888388446922334",
+2026-12-17T07:33:30.8883797Z               "0.55449634417669129337585871408836462489746613606478938350490603678524751697341480",
+2026-12-17T07:33:30.8884475Z               "0.0099005342688982536460313917905693649791078542273713030621105266896192920607292915"
+2026-12-17T07:33:30.8885101Z             ],
+2026-12-17T07:33:30.8885303Z             "max_error": 2.220446049250313e-16
+2026-12-17T07:33:30.8885555Z           }
+2026-12-17T07:33:30.8885723Z         ],
+2026-12-17T07:33:30.8885909Z         "max_error": 3.3306690738754696e-16,
+2026-12-17T07:33:30.8886313Z         "scope": "Exact finite complete-trajectory expectation; no sampled expectation"
+2026-12-17T07:33:30.8886707Z       }
+2026-12-17T07:33:30.8886873Z     },
+2026-12-17T07:33:30.8887045Z     {
+2026-12-17T07:33:30.8887232Z       "name": "multistep_neural_graph",
+2026-12-17T07:33:30.8887490Z       "status": "passed",
+2026-12-17T07:33:30.8887699Z       "metrics": {
+2026-12-17T07:33:30.8887892Z         "cases": [
+2026-12-17T07:33:30.8888069Z           {
+2026-12-17T07:33:30.8888240Z             "eta": 0.0,
+2026-12-17T07:33:30.8888454Z             "parameters": 23,
+2026-12-17T07:33:30.8888687Z             "nonzero_gradients": 23,
+2026-12-17T07:33:30.8888981Z             "minimum_absolute_gradient": 0.00015919079549550776,
+2026-12-17T07:33:30.8889288Z             "value": -0.2591741057209273,
+2026-12-17T07:33:30.8889551Z             "value_error": 5.551115123125783e-17,
+2026-12-17T07:33:30.8889813Z             "gradient": [
+2026-12-17T07:33:30.8890025Z               -0.052209159897400895,
+2026-12-17T07:33:30.8890265Z               -0.03536044362727388,
+2026-12-17T07:33:30.8890499Z               0.09136602982045156,
+2026-12-17T07:33:30.8890718Z               0.061880776347729274,
+2026-12-17T07:33:30.8891113Z               0.13052289974350223,
+2026-12-17T07:33:30.8891329Z               0.08840110906818469,
+2026-12-17T07:33:30.8891544Z               0.010524570442154874,
+2026-12-17T07:33:30.8891763Z               0.010366603397639073,
+2026-12-17T07:33:30.8891983Z               0.01012237578653993,
+2026-12-17T07:33:30.8892198Z               0.010472697092449836,
+2026-12-17T07:33:30.8892417Z               0.004767015649734617,
+2026-12-17T07:33:30.8892635Z               0.004687285902364021,
+2026-12-17T07:33:30.8892857Z               0.004580624805157328,
+2026-12-17T07:33:30.8893072Z               0.004745600112104457,
+2026-12-17T07:33:30.8893285Z               0.03621779555421993,
+2026-12-17T07:33:30.8893496Z               0.035655023104169126,
+2026-12-17T07:33:30.8893711Z               0.03484278437080835,
+2026-12-17T07:33:30.8893931Z               0.036044378536388574,
+2026-12-17T07:33:30.8894149Z               -0.05657294631750707,
+2026-12-17T07:33:30.8894369Z               -0.0203586501529708,
+2026-12-17T07:33:30.8894758Z               -0.0005744033520528001,
+2026-12-17T07:33:30.8895042Z               -0.00015919079549550776,
+2026-12-17T07:33:30.8895283Z               -0.0020527011346122624
+2026-12-17T07:33:30.8895501Z             ],
+2026-12-17T07:33:30.8895702Z             "independent_gradient": [
+2026-12-17T07:33:30.8895942Z               -0.05220915989740089,
+2026-12-17T07:33:30.8896163Z               -0.03536044362727388,
+2026-12-17T07:33:30.8896393Z               0.09136602982045156,
+2026-12-17T07:33:30.8896610Z               0.061880776347729274,
+2026-12-17T07:33:30.8896830Z               0.13052289974350223,
+2026-12-17T07:33:30.8897045Z               0.08840110906818469,
+2026-12-17T07:33:30.8897263Z               0.010524570442154874,
+2026-12-17T07:33:30.8897486Z               0.010366603397639073,
+2026-12-17T07:33:30.8897701Z               0.01012237578653993,
+2026-12-17T07:33:30.8897913Z               0.010472697092449836,
+2026-12-17T07:33:30.8898130Z               0.004767015649734617,
+2026-12-17T07:33:30.8898352Z               0.004687285902364021,
+2026-12-17T07:33:30.8898565Z               0.004580624805157328,
+2026-12-17T07:33:30.8898784Z               0.004745600112104457,
+2026-12-17T07:33:30.8899001Z               0.03621779555421993,
+2026-12-17T07:33:30.8899217Z               0.035655023104169126,
+2026-12-17T07:33:30.8899436Z               0.03484278437080835,
+2026-12-17T07:33:30.8899663Z               0.036044378536388574,
+2026-12-17T07:33:30.8900009Z               -0.05657294631750708,
+2026-12-17T07:33:30.8900238Z               -0.020358650152970805,
+2026-12-17T07:33:30.8900467Z               -0.0005744033520528003,
+2026-12-17T07:33:30.8900699Z               -0.00015919079549550782,
+2026-12-17T07:33:30.8900932Z               -0.0020527011346122615
+2026-12-17T07:33:30.8901145Z             ],
+2026-12-17T07:33:30.8901361Z             "max_gradient_error": 1.3877787807814457e-17,
+2026-12-17T07:33:30.8901652Z             "counts_by_step": [
+2026-12-17T07:33:30.8901876Z               [
+2026-12-17T07:33:30.8902060Z                 0,
+2026-12-17T07:33:30.8902236Z                 1,
+2026-12-17T07:33:30.8902466Z                 1,
+2026-12-17T07:33:30.8902751Z                 2
+2026-12-17T07:33:30.8903016Z               ],
+2026-12-17T07:33:30.8903287Z               [
+2026-12-17T07:33:30.8903464Z                 0,
+2026-12-17T07:33:30.8903637Z                 0,
+2026-12-17T07:33:30.8903811Z                 1,
+2026-12-17T07:33:30.8903982Z                 0
+2026-12-17T07:33:30.8904168Z               ],
+2026-12-17T07:33:30.8904341Z               [
+2026-12-17T07:33:30.8904516Z                 0,
+2026-12-17T07:33:30.8904941Z                 0,
+2026-12-17T07:33:30.8905132Z                 0,
+2026-12-17T07:33:30.8905305Z                 1
+2026-12-17T07:33:30.8905480Z               ]
+2026-12-17T07:33:30.8905649Z             ],
+2026-12-17T07:33:30.8905851Z             "conditional_score_norms": [
+2026-12-17T07:33:30.8906123Z               2.316000807830958,
+2026-12-17T07:33:30.8906345Z               0.4791067169171061,
+2026-12-17T07:33:30.8906726Z               0.5984493820942981
+2026-12-17T07:33:30.8906935Z             ],
+2026-12-17T07:33:30.8907144Z             "joint_score_owners_per_step": [
+2026-12-17T07:33:30.8907396Z               1,
+2026-12-17T07:33:30.8907571Z               1,
+2026-12-17T07:33:30.8907734Z               1
+2026-12-17T07:33:30.8907899Z             ],
+2026-12-17T07:33:30.8908180Z             "duplicate_four_head_score_gradient_change_norm": 0.6050817910323885,
+2026-12-17T07:33:30.8908619Z             "later_initial_gaps_have_zero_parameter_jacobian": true,
+2026-12-17T07:33:30.8908951Z             "shared_barrier": 0.9519946850308673
+2026-12-17T07:33:30.8909197Z           },
+2026-12-17T07:33:30.8909362Z           {
+2026-12-17T07:33:30.8909531Z             "eta": 0.7,
+2026-12-17T07:33:30.8909744Z             "parameters": 23,
+2026-12-17T07:33:30.8909973Z             "nonzero_gradients": 23,
+2026-12-17T07:33:30.8910253Z             "minimum_absolute_gradient": 0.00017652945519345794,
+2026-12-17T07:33:30.8910562Z             "value": -0.28417327740117104,
+2026-12-17T07:33:30.8910829Z             "value_error": 5.551115123125783e-17,
+2026-12-17T07:33:30.8911093Z             "gradient": [
+2026-12-17T07:33:30.8911304Z               -0.057726239171147,
+2026-12-17T07:33:30.8911528Z               -0.03859426381100141,
+2026-12-17T07:33:30.8911763Z               0.10102091854950725,
+2026-12-17T07:33:30.8911984Z               0.06753996166925245,
+2026-12-17T07:33:30.8912206Z               0.1443155979278675,
+2026-12-17T07:33:30.8912451Z               0.09648565952750351,
+2026-12-17T07:33:30.8912667Z               0.012615446111444755,
+2026-12-17T07:33:30.8912881Z               0.012426074202212641,
+2026-12-17T07:33:30.8913096Z               0.01213335632161227,
+2026-12-17T07:33:30.8913312Z               0.012553273147693809,
+2026-12-17T07:33:30.8913524Z               0.005715184804500111,
+2026-12-17T07:33:30.8913739Z               0.005619579929699364,
+2026-12-17T07:33:30.8913955Z               0.00549172305313178,
+2026-12-17T07:33:30.8914171Z               0.005689514053134333,
+2026-12-17T07:33:30.8914386Z               0.04342215925491466,
+2026-12-17T07:33:30.8914747Z               0.04274734300781281,
+2026-12-17T07:33:30.8915030Z               0.04177365218398882,
+2026-12-17T07:33:30.8915246Z               0.04321427231472343,
+2026-12-17T07:33:30.8915459Z               -0.06201240981700127,
+2026-12-17T07:33:30.8915684Z               -0.022316584821501118,
+2026-12-17T07:33:30.8916038Z               -0.0006355049091080046,
+2026-12-17T07:33:30.8916277Z               -0.00017652945519345794,
+2026-12-17T07:33:30.8916507Z               -0.0022816411961036017
+2026-12-17T07:33:30.8916726Z             ],
+2026-12-17T07:33:30.8916918Z             "independent_gradient": [
+2026-12-17T07:33:30.8917153Z               -0.05772623917114698,
+2026-12-17T07:33:30.8917373Z               -0.03859426381100141,
+2026-12-17T07:33:30.8917589Z               0.1010209185495072,
+2026-12-17T07:33:30.8917798Z               0.06753996166925247,
+2026-12-17T07:33:30.8918018Z               0.14431559792786747,
+2026-12-17T07:33:30.8918226Z               0.09648565952750353,
+2026-12-17T07:33:30.8918435Z               0.012615446111444755,
+2026-12-17T07:33:30.8918650Z               0.012426074202212645,
+2026-12-17T07:33:30.8918863Z               0.012133356321612273,
+2026-12-17T07:33:30.8919076Z               0.012553273147693809,
+2026-12-17T07:33:30.8919288Z               0.005715184804500111,
+2026-12-17T07:33:30.8919504Z               0.005619579929699366,
+2026-12-17T07:33:30.8919715Z               0.005491723053131781,
+2026-12-17T07:33:30.8919925Z               0.005689514053134333,
+2026-12-17T07:33:30.8920140Z               0.04342215925491466,
+2026-12-17T07:33:30.8920349Z               0.04274734300781283,
+2026-12-17T07:33:30.8920558Z               0.04177365218398882,
+2026-12-17T07:33:30.8920765Z               0.04321427231472343,
+2026-12-17T07:33:30.8920974Z               -0.06201240981700128,
+2026-12-17T07:33:30.8921194Z               -0.022316584821501114,
+2026-12-17T07:33:30.8921537Z               -0.0006355049091080048,
+2026-12-17T07:33:30.8921757Z               -0.0001765294551934581,
+2026-12-17T07:33:30.8921975Z               -0.0022816411961036013
+2026-12-17T07:33:30.8922185Z             ],
+2026-12-17T07:33:30.8922401Z             "max_gradient_error": 4.163336342344337e-17,
+2026-12-17T07:33:30.8922682Z             "counts_by_step": [
+2026-12-17T07:33:30.8922899Z               [
+2026-12-17T07:33:30.8923080Z                 0,
+2026-12-17T07:33:30.8923255Z                 1,
+2026-12-17T07:33:30.8923425Z                 1,
+2026-12-17T07:33:30.8923592Z                 2
+2026-12-17T07:33:30.8923760Z               ],
+2026-12-17T07:33:30.8923934Z               [
+2026-12-17T07:33:30.8924100Z                 0,
+2026-12-17T07:33:30.8924265Z                 0,
+2026-12-17T07:33:30.8924432Z                 1,
+2026-12-17T07:33:30.8924816Z                 0
+2026-12-17T07:33:30.8925000Z               ],
+2026-12-17T07:33:30.8925172Z               [
+2026-12-17T07:33:30.8925357Z                 0,
+2026-12-17T07:33:30.8925533Z                 0,
+2026-12-17T07:33:30.8925704Z                 0,
+2026-12-17T07:33:30.8925871Z                 1
+2026-12-17T07:33:30.8926041Z               ]
+2026-12-17T07:33:30.8926210Z             ],
+2026-12-17T07:33:30.8926401Z             "conditional_score_norms": [
+2026-12-17T07:33:30.8926651Z               2.316000807830958,
+2026-12-17T07:33:30.8926875Z               0.4791067169171061,
+2026-12-17T07:33:30.8927098Z               0.5984493820942981
+2026-12-17T07:33:30.8927303Z             ],
+2026-12-17T07:33:30.8927597Z             "joint_score_owners_per_step": [
+2026-12-17T07:33:30.8927856Z               1,
+2026-12-17T07:33:30.8928033Z               1,
+2026-12-17T07:33:30.8928204Z               1
+2026-12-17T07:33:30.8928371Z             ],
+2026-12-17T07:33:30.8928652Z             "duplicate_four_head_score_gradient_change_norm": 0.6631196296029895,
+2026-12-17T07:33:30.8929082Z             "later_initial_gaps_have_zero_parameter_jacobian": true,
+2026-12-17T07:33:30.8929426Z             "shared_barrier": 0.9519946850308673
+2026-12-17T07:33:30.8929673Z           },
+2026-12-17T07:33:30.8929839Z           {
+2026-12-17T07:33:30.8930007Z             "eta": 3.0,
+2026-12-17T07:33:30.8930226Z             "parameters": 23,
+2026-12-17T07:33:30.8930462Z             "nonzero_gradients": 23,
+2026-12-17T07:33:30.8930744Z             "minimum_absolute_gradient": 0.0002536368838646764,
+2026-12-17T07:33:30.8931173Z             "value": -0.3920294110697514,
+2026-12-17T07:33:30.8931429Z             "value_error": 0.0,
+2026-12-17T07:33:30.8931648Z             "gradient": [
+2026-12-17T07:33:30.8931857Z               -0.08208817552851416,
+2026-12-17T07:33:30.8932093Z               -0.052340813973017875,
+2026-12-17T07:33:30.8932318Z               0.14365430717489977,
+2026-12-17T07:33:30.8932544Z               0.09159642445278128,
+2026-12-17T07:33:30.8932761Z               0.2052204388212854,
+2026-12-17T07:33:30.8932979Z               0.1308520349325447,
+2026-12-17T07:33:30.8933200Z               0.022881497054711226,
+2026-12-17T07:33:30.8933419Z               0.02253788792049062,
+2026-12-17T07:33:30.8933630Z               0.022007141415506238,
+2026-12-17T07:33:30.8933844Z               0.02276876471365182,
+2026-12-17T07:33:30.8934054Z               0.010372746190535027,
+2026-12-17T07:33:30.8934273Z               0.010199128827249085,
+2026-12-17T07:33:30.8934483Z               0.009967190991525163,
+2026-12-17T07:33:30.8934917Z               0.01032618133069518,
+2026-12-17T07:33:30.8935139Z               0.07881212998744737,
+2026-12-17T07:33:30.8935354Z               0.077586736945925,
+2026-12-17T07:33:30.8935566Z               0.07582016376949921,
+2026-12-17T07:33:30.8935777Z               0.07843496495760245,
+2026-12-17T07:33:30.8935994Z               -0.0854601636630675,
+2026-12-17T07:33:30.8936211Z               -0.03075714556620687,
+2026-12-17T07:33:30.8936433Z               -0.0009057207358425092,
+2026-12-17T07:33:30.8936673Z               -0.0002536368838646764,
+2026-12-17T07:33:30.8937032Z               -0.0033052927759823847
+2026-12-17T07:33:30.8937248Z             ],
+2026-12-17T07:33:30.8937438Z             "independent_gradient": [
+2026-12-17T07:33:30.8937669Z               -0.08208817552851415,
+2026-12-17T07:33:30.8937885Z               -0.05234081397301788,
+2026-12-17T07:33:30.8938097Z               0.14365430717489974,
+2026-12-17T07:33:30.8938307Z               0.09159642445278128,
+2026-12-17T07:33:30.8938525Z               0.2052204388212854,
+2026-12-17T07:33:30.8938736Z               0.1308520349325447,
+2026-12-17T07:33:30.8938949Z               0.022881497054711222,
+2026-12-17T07:33:30.8939169Z               0.022537887920490624,
+2026-12-17T07:33:30.8939385Z               0.02200714141550624,
+2026-12-17T07:33:30.8939594Z               0.022768764713651815,
+2026-12-17T07:33:30.8939810Z               0.010372746190535027,
+2026-12-17T07:33:30.8940023Z               0.010199128827249087,
+2026-12-17T07:33:30.8940238Z               0.009967190991525165,
+2026-12-17T07:33:30.8940458Z               0.01032618133069518,
+2026-12-17T07:33:30.8940670Z               0.07881212998744737,
+2026-12-17T07:33:30.8940883Z               0.077586736945925,
+2026-12-17T07:33:30.8941096Z               0.07582016376949921,
+2026-12-17T07:33:30.8941304Z               0.07843496495760247,
+2026-12-17T07:33:30.8941516Z               -0.0854601636630675,
+2026-12-17T07:33:30.8941731Z               -0.030757145566206862,
+2026-12-17T07:33:30.8941961Z               -0.0009057207358425094,
+2026-12-17T07:33:30.8942188Z               -0.0002536368838646765,
+2026-12-17T07:33:30.8942413Z               -0.0033052927759823847
+2026-12-17T07:33:30.8942623Z             ],
+2026-12-17T07:33:30.8942833Z             "max_gradient_error": 2.7755575615628914e-17,
+2026-12-17T07:33:30.8943115Z             "counts_by_step": [
+2026-12-17T07:33:30.8943325Z               [
+2026-12-17T07:33:30.8943499Z                 0,
+2026-12-17T07:33:30.8943672Z                 1,
+2026-12-17T07:33:30.8943850Z                 1,
+2026-12-17T07:33:30.8944021Z                 2
+2026-12-17T07:33:30.8944196Z               ],
+2026-12-17T07:33:30.8944367Z               [
+2026-12-17T07:33:30.8944546Z                 0,
+2026-12-17T07:33:30.8944933Z                 0,
+2026-12-17T07:33:30.8945116Z                 1,
+2026-12-17T07:33:30.8945294Z                 0
+2026-12-17T07:33:30.8945470Z               ],
+2026-12-17T07:33:30.8945652Z               [
+2026-12-17T07:33:30.8945824Z                 0,
+2026-12-17T07:33:30.8946130Z                 0,
+2026-12-17T07:33:30.8946312Z                 0,
+2026-12-17T07:33:30.8946488Z                 1
+2026-12-17T07:33:30.8946661Z               ]
+2026-12-17T07:33:30.8946827Z             ],
+2026-12-17T07:33:30.8947019Z             "conditional_score_norms": [
+2026-12-17T07:33:30.8947271Z               2.316000807830958,
+2026-12-17T07:33:30.8947488Z               0.4791067169171061,
+2026-12-17T07:33:30.8947715Z               0.5984493820942981
+2026-12-17T07:33:30.8947936Z             ],
+2026-12-17T07:33:30.8948146Z             "joint_score_owners_per_step": [
+2026-12-17T07:33:30.8948398Z               1,
+2026-12-17T07:33:30.8948578Z               1,
+2026-12-17T07:33:30.8948750Z               1
+2026-12-17T07:33:30.8948929Z             ],
+2026-12-17T07:33:30.8949218Z             "duplicate_four_head_score_gradient_change_norm": 0.9131377805731133,
+2026-12-17T07:33:30.8949653Z             "later_initial_gaps_have_zero_parameter_jacobian": true,
+2026-12-17T07:33:30.8949995Z             "shared_barrier": 0.9519946850308673
+2026-12-17T07:33:30.8950247Z           }
+2026-12-17T07:33:30.8950453Z         ],
+2026-12-17T07:33:30.8950652Z         "fixed_root_input": [
+2026-12-17T07:33:30.8950874Z           -0.4,
+2026-12-17T07:33:30.8951053Z           0.7
+2026-12-17T07:33:30.8951222Z         ],
+2026-12-17T07:33:30.8951397Z         "replicas": 4,
+2026-12-17T07:33:30.8951601Z         "intervals": 3,
+2026-12-17T07:33:30.8951804Z         "discounts": [
+2026-12-17T07:33:30.8951994Z           0.9,
+2026-12-17T07:33:30.8952288Z           0.9,
+2026-12-17T07:33:30.8952456Z           0.9
+2026-12-17T07:33:30.8952621Z         ],
+2026-12-17T07:33:30.8952794Z         "heads": 4,
+2026-12-17T07:33:30.8953123Z         "scope": "Fixed supplied-base graph; no population estimate or quality trial"
+2026-12-17T07:33:30.8953502Z       }
+2026-12-17T07:33:30.8953669Z     },
+2026-12-17T07:33:30.8953834Z     {
+2026-12-17T07:33:30.8954034Z       "name": "reductions_and_analytic_payoff",
+2026-12-17T07:33:30.8954316Z       "status": "passed",
+2026-12-17T07:33:30.8954529Z       "metrics": {
+2026-12-17T07:33:30.8954908Z         "noncontiguous": true,
+2026-12-17T07:33:30.8955151Z         "conditional_branches": 2,
+2026-12-17T07:33:30.8955405Z         "max_error": 2.7755575615628914e-17,
+2026-12-17T07:33:30.8955721Z         "negative_50_payoff_derivative": 1.9287498479639178e-22,
+2026-12-17T07:33:30.8956052Z         "negative_50_forward_rounded_value": 1.0,
+2026-12-17T07:33:30.8956446Z         "note": "Analytic payoff derivative uses exp directly, not rounded expm1+1"
+2026-12-17T07:33:30.8956821Z       }
+2026-12-17T07:33:30.8956985Z     },
+2026-12-17T07:33:30.8957146Z     {
+2026-12-17T07:33:30.8957321Z       "name": "rejections",
+2026-12-17T07:33:30.8957542Z       "status": "passed",
+2026-12-17T07:33:30.8957751Z       "metrics": {
+2026-12-17T07:33:30.8957955Z         "invalid_inputs_rejected": 15,
+2026-12-17T07:33:30.8958234Z         "higher_order_requests_rejected": 2
+2026-12-17T07:33:30.8958487Z       }
+2026-12-17T07:33:30.8958649Z     }
+2026-12-17T07:33:30.8958808Z   ],
+2026-12-17T07:33:30.8958980Z   "source_sha256": {
+2026-12-17T07:33:30.8959899Z     "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/verify_multistep_torch.py": "5d9ce14c5c45d82099137bc42b55cf384a81201262b53ac4fae2a36d7576c85e",
+2026-12-17T07:33:30.8961495Z     "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/torch_initial_gap.py": "383aaffa7eeb9e33d473f085b13a51a2a78d7d1935b08e05889c28b15363665c",
+2026-12-17T07:33:30.8963097Z     "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition/partition_utility.py": "5183823a56dab4c06439ad3d64719d33673a09c22a71ad73f838efddff250062",
+2026-12-17T07:33:30.8965002Z     "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/torch_polynomial.py": "0705f5351c91995fd0a19cd7c87aabddeeb138d6d0215f6877131abfe3c8526b",
+2026-12-17T07:33:30.8966678Z     "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/polynomial_cotangent/polynomial_cotangent.py": "eea2320de43bd5ec3307e4e55f47b58c99e847d28005bf70d8d1da299e53d4af",
+2026-12-17T07:33:30.8968261Z     "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/renewal/initial_gap_20261217/initial_gap_kernel.py": "09195505f4d9d40155e1a52a5fff8b3ab5002c0b17ba14411269dbd9df4228ac"
+2026-12-17T07:33:30.8969141Z   }
+2026-12-17T07:33:30.8969303Z }
+2026-12-17T07:33:30.8998300Z ##[group]Run "$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" - <<'PY'
+2026-12-17T07:33:30.8998907Z [36;1m"$RUNNER_TEMP/ndu-trajectory-partition-venv/bin/python" - <<'PY'[0m
+2026-12-17T07:33:30.8999287Z [36;1mimport json, os[0m
+2026-12-17T07:33:30.8999523Z [36;1mfrom pathlib import Path[0m
+2026-12-17T07:33:30.8999922Z [36;1mout = Path(os.environ["RUNNER_TEMP"]) / "ndu-trajectory-partition-engineering"[0m
+2026-12-17T07:33:30.9000475Z [36;1mmanifest = json.loads((out / "RUN_TRAJECTORY_TORCH_20261217.json").read_text())[0m
+2026-12-17T07:33:30.9000949Z [36;1mresult = json.loads((out / "result.json").read_text())[0m
+2026-12-17T07:33:30.9001303Z [36;1massert result["status"] == "passed"[0m
+2026-12-17T07:33:30.9001660Z [36;1massert len(result["checks"]) == manifest["expected_groups"][0m
+2026-12-17T07:33:30.9002294Z [36;1massert [v["name"] for v in result["checks"]] == manifest["expected_group_names"][0m
+2026-12-17T07:33:30.9002790Z [36;1massert all(v["status"] == "passed" for v in result["checks"])[0m
+2026-12-17T07:33:30.9003163Z [36;1mfor name in ("python", "numpy", "torch"):[0m
+2026-12-17T07:33:30.9003525Z [36;1m    assert result[name] == manifest["expected_" + name], name[0m
+2026-12-17T07:33:30.9003956Z [36;1massert result["threads"] == 1 and result["training_updates"] == 0[0m
+2026-12-17T07:33:30.9004430Z [36;1massert result["random_draws"] == 0 and not result["scientific_trial"][0m
+2026-12-17T07:33:30.9005014Z [36;1massert not result["gpu_requested"][0m
+2026-12-17T07:33:30.9005452Z [36;1mprint("Five trajectory engineering groups and the pinned CPU scope verified.")[0m
+2026-12-17T07:33:30.9005865Z [36;1mPY[0m
+2026-12-17T07:33:30.9048115Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-17T07:33:30.9048448Z env:
+2026-12-17T07:33:30.9048635Z   OMP_NUM_THREADS: 1
+2026-12-17T07:33:30.9048850Z   MKL_NUM_THREADS: 1
+2026-12-17T07:33:30.9049051Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:33:30.9049273Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:33:30.9049495Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:33:30.9049711Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:33:30.9049939Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:33:30.9050409Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:33:30.9050959Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:33:30.9051479Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:33:30.9051974Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9052398Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:33:30.9052810Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9053187Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9053566Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9053944Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:33:30.9054258Z ##[endgroup]
+2026-12-17T07:33:30.9381637Z Five trajectory engineering groups and the pinned CPU scope verified.
+2026-12-17T07:33:30.9487682Z ##[group]Run actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+2026-12-17T07:33:30.9488113Z with:
+2026-12-17T07:33:30.9488376Z   name: ndu-trajectory-partition-49996098646-1
+2026-12-17T07:33:30.9488789Z   path: /home/runner/work/_temp/ndu-trajectory-partition-engineering/
+2026-12-17T07:33:30.9489173Z   if-no-files-found: warn
+2026-12-17T07:33:30.9489404Z   retention-days: 30
+2026-12-17T07:33:30.9489622Z   compression-level: 6
+2026-12-17T07:33:30.9489837Z   overwrite: false
+2026-12-17T07:33:30.9490048Z   include-hidden-files: false
+2026-12-17T07:33:30.9490279Z env:
+2026-12-17T07:33:30.9490459Z   OMP_NUM_THREADS: 1
+2026-12-17T07:33:30.9490683Z   MKL_NUM_THREADS: 1
+2026-12-17T07:33:30.9490889Z   OPENBLAS_NUM_THREADS: 1
+2026-12-17T07:33:30.9491117Z   NUMEXPR_NUM_THREADS: 1
+2026-12-17T07:33:30.9491335Z   CUDA_VISIBLE_DEVICES: 
+2026-12-17T07:33:30.9491548Z   PYTHONUNBUFFERED: 1
+2026-12-17T07:33:30.9491769Z   PYTHONDONTWRITEBYTECODE: 1
+2026-12-17T07:33:30.9492290Z   NDU_TRAJECTORY: experiments/multimodal_output_portfolio/control/global_ndu_20261216/trajectory_partition
+2026-12-17T07:33:30.9492840Z   NDU_FORMAT_BASE: b99de85284d9418af4c71a46c7bc0e14bdbfc6f1
+2026-12-17T07:33:30.9493316Z   NDU_RESET: experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216
+2026-12-17T07:33:30.9493823Z   pythonLocation: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9494240Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib/pkgconfig
+2026-12-17T07:33:30.9494884Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9495297Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9495884Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.12.16/x64
+2026-12-17T07:33:30.9496271Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.12.16/x64/lib
+2026-12-17T07:33:30.9496592Z ##[endgroup]
+2026-12-17T07:33:31.1222227Z (node:2612) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.
+2026-12-17T07:33:31.1223276Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-17T07:33:31.1361526Z With the provided path, there will be 20 files uploaded
+2026-12-17T07:33:31.1368813Z Artifact name is valid!
+2026-12-17T07:33:31.1369308Z Root directory input is valid!
+2026-12-17T07:33:31.5071787Z Beginning upload of artifact content to blob storage
+2026-12-17T07:33:31.5606146Z (node:2612) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.
+2026-12-17T07:33:31.9744988Z Uploaded bytes 77713
+2026-12-17T07:33:32.0496684Z Finished uploading artifact content to blob storage!
+2026-12-17T07:33:32.0498246Z SHA256 digest of uploaded artifact zip is be9146b67b00229f7b2f0e8e5cb36fc9cf6e354235d69050026b2421dadf58c0
+2026-12-17T07:33:32.0499515Z Finalizing artifact upload
+2026-12-17T07:33:32.4170054Z Artifact ndu-trajectory-partition-49996098646-1.zip successfully finalized. Artifact ID 17091622640
+2026-12-17T07:33:32.4171354Z Artifact ndu-trajectory-partition-49996098646-1 has been successfully uploaded! Final size is 77713 bytes. Artifact ID is 17091622640
+2026-12-17T07:33:32.4177378Z Artifact download URL: https://github.com/TrillionniumFoundation/hepta-private-ci/actions/runs/49996098646/artifacts/17091622640
+2026-12-17T07:33:32.4376584Z Post job cleanup.
+2026-12-17T07:33:32.5751894Z Post job cleanup.
+2026-12-17T07:33:32.6696102Z [command]/usr/bin/git version
+2026-12-17T07:33:32.6745022Z git version 2.56.1
+2026-12-17T07:33:32.6794812Z Temporarily overriding HOME='/home/runner/work/_temp/51d9605f-7a2b-4760-bfe0-afa69308ef95' before making global git config changes
+2026-12-17T07:33:32.6796236Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-17T07:33:32.6800931Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/hepta-private-ci/hepta-private-ci
+2026-12-17T07:33:32.6837108Z Removing SSH command configuration
+2026-12-17T07:33:32.6845177Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-17T07:33:32.6917797Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-17T07:33:32.7237974Z Removing HTTP extra header
+2026-12-17T07:33:32.7238934Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-17T07:33:32.7284410Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-17T07:33:32.7595638Z Removing includeIf entries pointing to credentials config files
+2026-12-17T07:33:32.7606924Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-17T07:33:32.7659039Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-17T07:33:32.8096925Z Cleaning up orphan processes
+2026-12-17T07:33:32.8509154Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

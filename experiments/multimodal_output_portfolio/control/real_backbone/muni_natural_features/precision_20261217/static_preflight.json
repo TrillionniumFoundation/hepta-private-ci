@@ -1,0 +1,90 @@
+{
+  "schema": "natural-precision-prospective-static-v1",
+  "status": "ast_passed_candidate_not_executed",
+  "python": "3.12.16",
+  "records": {
+    "candidate": {
+      "quality_precision.py": {
+        "bytes": 2143,
+        "sha256": "72071aa8379a5b1c248a4a1a205a2f9261efc0e539baa04d54b0da6009cba8e0",
+        "git_blob": "a922cbaa49f378fe6b356014df1ff012eab676c6",
+        "lines": 46
+      },
+      "run_quality.py": {
+        "bytes": 26124,
+        "sha256": "9a2f4bec96ad45817865b0d56e6cc80d5b560d8193d9f380753112e3f6beea8c",
+        "git_blob": "70ee99969544bd1739fa7f3cd3ee65239f367488",
+        "lines": 417
+      },
+      "admit_quality.py": {
+        "bytes": 7789,
+        "sha256": "8545d5b93e5ec4100c677a3fd72593b5b512498e3f7f871358facc0289f49e2d",
+        "git_blob": "cd35c615ce8cb880ba64204b0bd1e4750138a254",
+        "lines": 134
+      },
+      "PROTOCOL.md": {
+        "bytes": 22077,
+        "sha256": "51e8519f4f30bf389362b38fce33eb311e15057053e22b16ed53b8255f9f7009",
+        "git_blob": "bf9b873fd44026961d09df79a3e8293598377ce2",
+        "lines": 370
+      }
+    },
+    "original": {
+      "run_quality.py": {
+        "bytes": 25000,
+        "sha256": "95d20d3bd4fe4cba7f57fdfcf202137037de87b336c7bdbac69eaa7f51faf804",
+        "git_blob": "d2a7a385eaf417c589adf3a409b2e927ae3f52fa",
+        "lines": 398
+      },
+      "admit_quality.py": {
+        "bytes": 7529,
+        "sha256": "533509060974eebf43cf792c539cc0faddde319b98072c7d95b08f6301645d51",
+        "git_blob": "d82c3bdd9a651552dcca8d573504a6f6064566c5",
+        "lines": 130
+      },
+      "PROTOCOL.md": {
+        "bytes": 19642,
+        "sha256": "de1d6d96f9bc365ec7f28a1092019cadd2d738adea67994c7fbe1371ada9e47b",
+        "git_blob": "8285a538b289cc3635f14221ce6ebef0cd971083",
+        "lines": 331
+      }
+    }
+  },
+  "unchanged_runner_definitions": [
+    "package_versions",
+    "timeout_handler",
+    "finite",
+    "numpy_value",
+    "synchronize",
+    "load_statistics",
+    "load_images"
+  ],
+  "scope": {
+    "torch_imported": false,
+    "admission_executed": false,
+    "natural_inference_executed": false,
+    "engineering_precision_gate_executed": false,
+    "refs_updated": false,
+    "new_model_calls_added": false
+  },
+  "preserved_scientific_contract": {
+    "images": 8,
+    "plans": 36,
+    "flow_seed_count": 3,
+    "steps": [
+      1,
+      7,
+      25
+    ],
+    "science_seconds": 300,
+    "supervisor_seconds": 360,
+    "admission_seconds": 120,
+    "weights_cost_metrics_noise_sources_changed": false
+  },
+  "reviewed_upstream": "pytorch/pytorch@v2.14.1",
+  "pre_execution_adjustment": "Keep actual CLIP completed flag true before the added post-call guard, preserving evidence if that guard rejects.",
+  "initial_static_elapsed_seconds": 0.04606706400227267,
+  "final_runner_ast_verified": true,
+  "final_runner_ast_tool_exit_code": 0,
+  "final_runner_ast_timing_separately_measured": false
+}

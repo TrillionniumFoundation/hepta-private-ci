@@ -1,0 +1,50 @@
+{
+  "schema": "hepta.private-original-data-verification.run.v3",
+  "source": {
+    "git_blob": "3db88243ebbdc8558717b1826c63532b15a7f7ef",
+    "bytes": 39820,
+    "sha256": "4fb6b58113e1a102675b3629b7f7fa2e79f33183d0f909692ab9c36bd5c176ec",
+    "lines": 477
+  },
+  "stage_source": "/Users/qianqi/HeptaRuntimeTasks/verify_private_cache_originals_v3.py",
+  "source_stage_requires_create_only_and_readback": true,
+  "argv": [
+    "/usr/bin/python3",
+    "/Users/qianqi/HeptaRuntimeTasks/verify_private_cache_originals_v3.py",
+    "private"
+  ],
+  "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-private-original-50386516568-v1",
+  "output": "/Users/qianqi/HeptaRuntimeTasks/ndu-private-original-50386516568-v1/INDEPENDENT_VERIFICATION_V3.json",
+  "output_must_not_exist": true,
+  "original_receipt_git_blob": "13141b32e78d8afeb6232c25001bb4879fdf9559",
+  "original_reception_git_blob": "864fda7d8b3d37d76a9162e51fffecaf7f597d5e",
+  "limits": {
+    "h_outer_seconds_each": 30,
+    "alarm_seconds_each": 30,
+    "cpu_soft_seconds_each": 10,
+    "cpu_hard_seconds_each": 12,
+    "fsize_bytes": 8388608,
+    "core_bytes": 0,
+    "address_space_limit_enforced": false,
+    "physical_memory_hard_bound_claimed": false,
+    "archive_max_files": 1024,
+    "archive_max_total_bytes": 16777216,
+    "per_original_file_max_bytes": 8388608,
+    "report_max_bytes": 8388608
+  },
+  "only_authorized_profile": "private",
+  "cache_profile_rerun_authorized": false,
+  "original_v2_failure": {
+    "job_id": "1a28bbec345-774e-6a1c",
+    "preserved": true,
+    "error": "391 actual cases, exact 17 required and receipt",
+    "meaning": "verifier class-map comparison failure; not a new CI test failure"
+  },
+  "original_ci_fix_timeout_preserved": true,
+  "http_requests": 0,
+  "scientific_or_engineering_tests": 0,
+  "new_downloads": 0,
+  "current_candidate_executed": false,
+  "actual_job_id": null,
+  "actual_result": null
+}

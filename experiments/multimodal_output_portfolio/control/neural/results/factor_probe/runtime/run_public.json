@@ -1,0 +1,68 @@
+{
+  "schema": "factor-probe-real-colab-run-v1",
+  "request_id": "ndu-factor-probe-20261214-v1",
+  "provider_request_id": "hc-dbc441752f948fb2378e6ac0422091ea942dcd55",
+  "provider": "colab",
+  "provider_job_id": "3fa0e8ae-f317-49f0-8811-46146b78f782",
+  "route_state": "COLLECTED",
+  "provider_run": {
+    "state": "succeeded",
+    "error_code": null,
+    "job_id": "3fa0e8ae-f317-49f0-8811-46146b78f782",
+    "submit_attempts": 1,
+    "updated_at": 1797269398.8973198,
+    "cloud_execution_stopped": true,
+    "code_sha256": "d79f907db74a225443b85d1dd8fd6b0b828034367314ffaaa6dfad5b69b8c3d9",
+    "payload_sha256": "08c6a48f0416033a6faaa2dbbafb85f197a2440969f072a1b6357c8167957ad4"
+  },
+  "actual_spec": {
+    "accelerator": "T4",
+    "shape": "STANDARD",
+    "variant": "GPU"
+  },
+  "release": {
+    "phase": "released",
+    "updated_at": "2026-12-14T17:33:01.121878+00:00",
+    "owned_runtime": true,
+    "owned_kernel": true
+  },
+  "source_commit": "c59cbce30772c1baa321a6542717620b0d422009",
+  "source_sha256": "b2c993e7b261a37dfdc5ef893ec83bc9302b8ac35e01cdb109e093dc1fc02a63",
+  "protocol_sha256": "b9df48999674fdac1911b095f98c421d7204406442d2fbf0f03f562fa38ef818",
+  "wrapper_sha256": "d79f907db74a225443b85d1dd8fd6b0b828034367314ffaaa6dfad5b69b8c3d9",
+  "result_sha256": "5965f75ebdbba9ce5618cf7edb46016ce9729cad9e2dae75d3affb6a87f0bc5b",
+  "manifest_sha256": "0d146d634d5c8d56a93cd1704006dbc7ec593cf43499435393616529768097e6",
+  "scientific_files": 101,
+  "scientific_bytes": 56420033,
+  "complete": true,
+  "planned_probes": 42,
+  "trained_probes": 42,
+  "selected_probes": 42,
+  "completed_heldout_probe_evaluations": 84,
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "torch": "2.14.1+cu130",
+  "numpy": "2.4.6",
+  "elapsed_seconds": 59.01226126899999,
+  "test_evaluated": true,
+  "old_sealed_data_opened": false,
+  "training_complete_before_selection": true,
+  "selection_frozen_before_heldout_generation": true,
+  "dense_ledger": {
+    "root_extraction_and_arm_verification": {
+      "forward_dense_macs": 891813888,
+      "training_dense_macs": 0,
+      "linear_calls": 864
+    },
+    "probe_training_forward": 3688366080,
+    "probe_training_including_forward": 8037335040,
+    "probe_backward": 4348968960,
+    "all_forward": 4902912000,
+    "all_forward_plus_backward": 9251880960,
+    "all_forward_linear_calls": 21465
+  },
+  "raw_provider_receipt_sha256": "07967f1c94da8205f519f2c3f1b38956721da25f0d2191eaa464d6a656d554c8",
+  "raw_provider_receipt_bytes": 15757,
+  "operator_paths_and_provider_account_fields_omitted": true,
+  "independent_numerical_audit": "pending; original scientific evidence preserved"
+}

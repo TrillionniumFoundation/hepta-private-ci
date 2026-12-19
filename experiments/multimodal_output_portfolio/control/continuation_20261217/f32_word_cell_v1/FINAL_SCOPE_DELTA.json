@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.f32-word-cell.final-scope-delta.v1",
+  "scope": "Comments and contract only; algorithms, features, tests, bindings and resource limits unchanged.",
+  "files": [
+    {
+      "key": "core",
+      "before": {
+        "bytes": 12110,
+        "sha256": "af0a12965226c17d762baec36a4c4ff58f3b8bde9c2b9d8c198ba702426b9c3a",
+        "git_blob": "24b3377c3a3c3fbb6918b800063b64772781e4a4",
+        "lines": 302
+      },
+      "after": {
+        "bytes": 12143,
+        "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8",
+        "git_blob": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+        "lines": 302
+      },
+      "replacements": [
+        {
+          "before": "//! trained for this distinct layout. No daemon, model, or decoder is activated.\n",
+          "after": "//! trained for this distinct layout. Execution uses the supplied control port.\n"
+        },
+        {
+          "before": "    /// final owner commit. An error is returned unchanged; pending native work\n    /// is not cleared, retried or described as zero cost.\n",
+          "after": "    /// final owner commit. The existing Cell pipeline error is returned unchanged;\n    /// a queue-write error may supersede the native error. Pending work is not retried.\n"
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true
+    },
+    {
+      "key": "contract",
+      "before": {
+        "bytes": 6837,
+        "sha256": "c6a98b05d3c514221a1688a4e5659a602f1d1750ade579809d09b7a9b08bbc26",
+        "git_blob": "2f32a5a57ada967b6c36ae5c607ed28764c30c2a",
+        "lines": 57
+      },
+      "after": {
+        "bytes": 7146,
+        "sha256": "52366a6343057cf135383042d2d7f5042ec7952baa61832674f620aa88d6071d",
+        "git_blob": "81daac9649a1604e06d01987f39d16ba8ae5ba29",
+        "lines": 59
+      },
+      "replacements": [
+        {
+          "before": "- execute 返回原 Err；实际已派发或不确定结果仍保原 pending，不清除、不重训、不把失败改成零成本。\n",
+          "after": "- execute 返回旧 Cell pipeline 的 Err，不自行改写；原 queue 持久写失败可能先返回并遮住 native Err，不承诺完整保留双错误。\n- 实际已派发或不确定结果仍沿原 pending 约束，不清除、不重训、不把失败改成零成本。\n"
+        },
+        {
+          "before": "- 后续 deadline 已过时，原 decide/commit 可强制 abstain 并保原已观察成本；恢复时间不替代原 queue 时间。\n",
+          "after": "- decide/commit 所给采样时点已过 deadline 时，原流程可强制 abstain 并保原已观察成本；恢复时间不替代原 queue 时间。\n- 既有 journal 持久化使用该采样值，不证明 fsync/ACK 或之后 effect 时仍未到期；外部 effect owner 仍须真实当前准入。\n"
+        }
+      ],
+      "forward_exact": true,
+      "reverse_exact": true
+    }
+  ]
+}

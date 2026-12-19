@@ -1,0 +1,212 @@
+{
+  "schema": "hepta.terminal-attempt-legacy.prompt-final.exact-delta.v1",
+  "base_candidate": {
+    "source": "3c00c8d63d0bfe1f110ba32570d3d20d2eac9628",
+    "helper": "78247f68d4c7122876ecd27e3dcc4e78b7241a1c",
+    "workflow": "23c1aea36c289e802c1f201307347f104e1f1201",
+    "run": "59687d6fde80fa90ad718bf35e86dcfe739859d4",
+    "protocol": "4830a779015e529c3e4e71a7c4c4760453437862",
+    "initial_exact_delta": "9d7aa110bea17e441f5cb2b009be1f3f5e1de956",
+    "dispatched": false
+  },
+  "final_source": "fc46c116600bc1e40e1c3308d6c57624887a4213",
+  "final_tree": "ad55c926951eb0d146e61ed5d800955a0f7c5e27",
+  "helper_replacements": [
+    {
+      "before": "SOURCE = \"3c00c8d63d0bfe1f110ba32570d3d20d2eac9628\"",
+      "after": "SOURCE = \"fc46c116600bc1e40e1c3308d6c57624887a4213\""
+    },
+    {
+      "before": "TREE = \"dd2d59ba4b542fcb2d536c7ef23d179725ddcbc5\"",
+      "after": "TREE = \"ad55c926951eb0d146e61ed5d800955a0f7c5e27\""
+    },
+    {
+      "before": "    \"v2_header_cannot_be_downgraded_to_a_v1_witness_scope\",\n)",
+      "after": "    \"v2_header_cannot_be_downgraded_to_a_v1_witness_scope\",\n    \"clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen\",\n)"
+    },
+    {
+      "before": "PIN_COUNT = 80",
+      "after": "PIN_COUNT = 82"
+    },
+    {
+      "before": "CHANGED_RUST_COUNT = 22",
+      "after": "CHANGED_RUST_COUNT = 24"
+    },
+    {
+      "before": "SOURCE_BASE_DISTANCE = 9",
+      "after": "SOURCE_BASE_DISTANCE = 14"
+    }
+  ],
+  "workflow_replacements": [
+    {
+      "before": "          ref: 3c00c8d63d0bfe1f110ba32570d3d20d2eac9628",
+      "after": "          ref: fc46c116600bc1e40e1c3308d6c57624887a4213"
+    },
+    {
+      "before": "\"source_commit\":\"3c00c8d63d0bfe1f110ba32570d3d20d2eac9628\"",
+      "after": "\"source_commit\":\"fc46c116600bc1e40e1c3308d6c57624887a4213\""
+    }
+  ],
+  "protocol_replacements": [
+    {
+      "before": "固定 source=3c00c8d63d0bfe1f110ba32570d3d20d2eac9628，tree=dd2d59ba4b542fcb2d536c7ef23d179725ddcbc5。",
+      "after": "固定 source=fc46c116600bc1e40e1c3308d6c57624887a4213，tree=ad55c926951eb0d146e61ed5d800955a0f7c5e27。"
+    },
+    {
+      "before": "ahead 9、behind 0、125 个变更路径，其中 22 个",
+      "after": "ahead 14、behind 0、209 个变更路径，其中 24 个"
+    },
+    {
+      "before": "和 final legacy 3c00c8d63d0bfe1f110ba32570d3d20d2eac9628。",
+      "after": "和 final legacy 3c00c8d63d0bfe1f110ba32570d3d20d2eac9628；prompt cleanup 已真实应用到本次固定 fc46 源。"
+    },
+    {
+      "before": "旧 settlement 门的 source=aeea、event=c2e51d213ec84097d7956461fc4071d5ce3b1c8f 保持原样。",
+      "after": "未派发 3c00 候选六件 Git 原文保留，最终只派发本 fc46 门，不另叠加 prompt 门。\n旧 settlement 门的 source=aeea、event=c2e51d213ec84097d7956461fc4071d5ce3b1c8f 保持原样。"
+    },
+    {
+      "before": "80 项固定输入共 1,218,561 B 已逐文件从上述 source 正常读取并独算 SHA256/Git blob；相对旧 78 项，63 项 tuple 完全相同、15 项真实更新、2 项新增 legacy 模块。",
+      "after": "82 项固定输入共 1,303,090 B：80 项已从 3c00 全字读取并独算 SHA256/Git，完整正常 compare 证明至 fc46 期间这些路径未变；两项 prompt 源从 fc46 实际完整读取/独算。相对 aeea 78 项，63 项同、15 项更新、4 项新增。"
+    },
+    {
+      "before": "22 个实际变更 Rust 路径全部在表内；80 项",
+      "after": "24 个实际变更 Rust 路径全部在表内；82 项"
+    },
+    {
+      "before": "同 source 下 9 个相关嵌套 AGENTS 正常 404 原回执保留。",
+      "after": "3c00 下 9 个相关嵌套 AGENTS 正常 404 原回执保留，至 fc46 完整 compare 无 AGENTS 变动。"
+    },
+    {
+      "before": "## 4. 全部 JUnit 与 14 项必要叶",
+      "after": "## 4. 全部 JUnit 与 15 项必要叶"
+    },
+    {
+      "before": "14 名与真实固定源函数位置均列入 RUN；",
+      "after": "追加 clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen；原 14 名不变，合计 15 名与真实固定源函数位置均列入 RUN；"
+    },
+    {
+      "before": "实际 Agentd unit binary 非空，14 叶唯一且通过。",
+      "after": "实际 Agentd unit binary 非空，15 叶唯一且通过。"
+    },
+    {
+      "before": "不把 14 叶或迁移调用数量冒称总测试数。",
+      "after": "不把 15 叶或迁移调用数量冒称总测试数。"
+    }
+  ],
+  "all_forward_inverse_exact": true,
+  "preserved_functions": [
+    {
+      "name": "need",
+      "unchanged": true
+    },
+    {
+      "name": "identity",
+      "unchanged": true
+    },
+    {
+      "name": "binary_identity",
+      "unchanged": true
+    },
+    {
+      "name": "owned",
+      "unchanged": true
+    },
+    {
+      "name": "save",
+      "unchanged": true
+    },
+    {
+      "name": "save_json",
+      "unchanged": true
+    },
+    {
+      "name": "absent",
+      "unchanged": true
+    },
+    {
+      "name": "cleanup",
+      "unchanged": true
+    },
+    {
+      "name": "run",
+      "unchanged": true
+    },
+    {
+      "name": "git",
+      "unchanged": true
+    },
+    {
+      "name": "text",
+      "unchanged": true
+    },
+    {
+      "name": "snapshot",
+      "unchanged": true
+    },
+    {
+      "name": "retain_junit",
+      "unchanged": true
+    },
+    {
+      "name": "interrupted",
+      "unchanged": true
+    }
+  ],
+  "original_80_pin_tuples_preserved": true,
+  "added_source_pins": [
+    {
+      "path": "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+      "git_blob": "369042468d8c3dfb96b74e8376504775a7dd2f47",
+      "bytes": 49555,
+      "sha256": "fe469f7ed7903f80f3ac48911d187cc75b6b5c451ec3c1e97d7008a9b88f0c9d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/prompt_runtime_tests.rs",
+      "git_blob": "82611aacf804db6a82cb8cf215550054a75f689f",
+      "bytes": 34974,
+      "sha256": "fc8fc88da3a429d77d316e30269db74591803411d460a9ceb1160196d94341a0"
+    }
+  ],
+  "old_required_14_preserved": true,
+  "added_required_test": "clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen",
+  "limits_equal": true,
+  "old_source_files_changed_between_commits": false,
+  "source_read_scope": "80 original files fully read at 3c00 and unchanged by complete normal compare to fc46; two added prompt files fully read at fc46.",
+  "candidate_files": [
+    {
+      "key": "helper",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_legacy_actions_v2/run_terminal_attempt_legacy_ci.py",
+      "git_blob": "9cd3193564d5051cbc02353dd595ca83ae5e4579",
+      "bytes": 27547,
+      "sha256": "e33ebc6085708a614ce8e291dcc8842044435d96e26835cda88581c508e0af66",
+      "lines": 379
+    },
+    {
+      "key": "workflow",
+      "path": ".github/workflows/ndu-terminal-attempt-legacy-engineering-v2.yml",
+      "git_blob": "ebd7784c4830ee9dcd4af64244c0a177ed0f8761",
+      "bytes": 4775,
+      "sha256": "e9fb29a0e6a895be2efef072c6fd96b20242c72789d7661f47d3ff3cb5840e36",
+      "lines": 114
+    },
+    {
+      "key": "protocol",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_legacy_actions_v2/PROTOCOL_ZH.md",
+      "git_blob": "1ab9dc467a88f1b4d4affa62ee259578c7c36f36",
+      "bytes": 8443,
+      "sha256": "204fe55fbad2ba135d525ab4e669612ed22c16966647c2e05c38242961827fce",
+      "lines": 73
+    },
+    {
+      "key": "run",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_legacy_actions_v2/RUN_ACTIONS.json",
+      "git_blob": "f1b7d516e71acd248ac9a440e22ee2c77da090bf",
+      "bytes": 32475,
+      "sha256": "df3c826e946ccc40d6f17d9c95718b9642541c8e71d99f9c08f6c71ce18d120f",
+      "lines": 807
+    }
+  ],
+  "H_called": false,
+  "AST_or_candidate_executed": false,
+  "refs_mutated": false
+}

@@ -1,0 +1,35 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "import hashlib,json,os,pathlib,sys\np=pathlib.Path('/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-checkpoint-root-20261214-v1/restore_checkpoint_ranges_20261217_v6.py')\nb=sys.stdin.buffer.read(12248)\nif len(b)!=12247 or hashlib.sha256(b).hexdigest()!='d4f23a7211038d3d62637ae996ed53b2cf329bfb03a5598efc67ce1aa6ba436e':\n raise RuntimeError('frozen source mismatch')\nfd=os.open(p,os.O_WRONLY|os.O_CREAT|os.O_EXCL|os.O_NOFOLLOW,0o600)\nwith os.fdopen(fd,'wb') as f:\n if f.write(b)!=len(b): raise RuntimeError('incomplete source write')\n f.flush();os.fsync(f.fileno())\nr=p.read_bytes()\nif r!=b: raise RuntimeError('source readback mismatch')\nprint(json.dumps({'path':str(p),'bytes':len(r),'sha256':hashlib.sha256(r).hexdigest(),'source_executed':False}))\n"
+    ],
+    "created_unix_ms": 1797524585341,
+    "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-checkpoint-root-20261214-v1",
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "rog",
+    "id": "1a284d07b7d-774e-28cc",
+    "idempotency_key": "ndu-muni-checkpoint-range-recovery-20261217-v6-stage",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a284d07b7d-774e-28cc",
+    "request_digest": "7c595371dd3febd0b04f5e7c64ad686089cab6d816af8b407aa9b6a2a43591b0",
+    "request_fingerprint": 8960284682138676176,
+    "ssh_target": "rog-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a284d07b7d-774e-28cc"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a284d07b7d-774e-28cc"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

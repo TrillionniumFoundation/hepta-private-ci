@@ -1,0 +1,55 @@
+{
+  "schema": "hepta.policy90.root-preexecution-review.v1",
+  "status": "source_and_algebra_reviewed_execution_not_yet_started",
+  "core": "d68ea88b6caf37488719c7a23b58ca2c3dc946ad",
+  "verifier": "7938f612a3a2308cfc7ab41d6493d0a91aa38ebe",
+  "protocol": "e3b0e5b33b2a3a1080b77c725a3096564d184fa0",
+  "manifest": "435f833cc9dc493b369507be6003b99cbc16b136",
+  "run_candidate": "536594a5eb621da79720cc6241fad3dd2ee5cc02",
+  "parent": "b891fa6887287ca579f62d1caba01c17453d9c49",
+  "frozen_phase": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+  "independent_child_review": "6854f2edccbfdabd97aabb98cd9136f5f198f4df",
+  "independent_parent_review": "c8649e857dcf24d72082c0ac7793ec636a2e53fd",
+  "root_full_reads": [
+    "original actor encode/policy body",
+    "initial core and verifier and complete protocol",
+    "all final core/verifier/protocol deltas",
+    "original full bridge and kernel",
+    "initial full parent and cost-ledger delta",
+    "full original frozen phase",
+    "final run and manifest",
+    "full formatter runner and protocol"
+  ],
+  "actual_originals_integrity": {
+    "sources": 11,
+    "source_bytes": 98316,
+    "inputs": 20,
+    "input_bytes": 785629,
+    "all31_bytes_and_sha256_match": true
+  },
+  "exact_stdin": {
+    "bytes": 957720,
+    "sha256": "fd5d51eba263e4dcbf95699718f1b73f39d8cbc8479965cb909b1e7d71e703de"
+  },
+  "preserved_scientific_scope": "Post hoc fixed-state mechanism check; no training, new physical rollout, Q/CDF/LP/RNG or media generation. G1 fixed absolute tolerance and actual bit comparisons. G2 exact represented-weight normalization and original Q-box one-sided Rhi bound; no asserted F64 P_exp3 feasibility or fresh generalization.",
+  "parent_scope": {
+    "whole_wall_seconds": 120,
+    "child_phase_seconds": 116,
+    "group_cleanup_seconds": 2,
+    "one_launch": true,
+    "one_cpu_affinity": true,
+    "cgroup_memory_max_bytes": 1073741824,
+    "cgroup_cpu_max_percent": 100,
+    "per_process_cpu_soft_hard": [
+      30,
+      31
+    ],
+    "hard_aggregate_cpu_30_seconds_claimed": false,
+    "output_cap_bytes": 2097152,
+    "stage_payload_cap_bytes": 1048576
+  },
+  "actual_execution": false,
+  "accepted": false,
+  "no_new_installs": true,
+  "original_failure_and_unknown_jobs_unchanged": true
+}

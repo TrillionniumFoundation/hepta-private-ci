@@ -1,0 +1,14 @@
+# ROOT：Phase13 已接收范围补齐及 encoder 设计来源
+
+既有2dfc657ddd84d87444b92a44ea6cac74fb083004保留完整receipt和最初32件metadata；该历史DELIVERY不改写。
+本提交补入其余53件：47part record和6份元数据，366901 B；合计85件475527 B，加receipt205869 B为681396 B。
+control独立全文取回新增53 Git原件，按4批normal H text和4页plan逐字比对；其70行完整peer本次归档。
+ROOT全文阅读该peer及完整交付范围表；最初32件的ROOT300项审阅延续，新53件本次按独立审阅接收，不声称ROOT另外重复逐字收读它们。
+64项新增树只含53原件、9份正常读取原件、完整DELIVERY和peer；另存范围表，原所有失败读取仍可追溯。
+全部16canonical/61part在该阶段成功是生产者及metadata链结论；当前仍未独立接收大视频或验证全部16视频publisher MD5。
+目录名actual_partial_v1与其旧32件DELIVERY是历史事实；新增reception_complete明确追加后续已齐范围。
+
+同提交归档fc46固定基线的23文件encoder→Neuron生产接线设计及来源账。
+该设计当时是static/no_product_patch；后续数值第一层实际提交925d28ba8460d035da489a6ea8a583b942d1a0a7已存在，不能改写设计原件时间顺序。
+其中19份生产源码与3个研究example的完整阅读由独立repo审阅者负责；ROOT读完整101行设计及来源账结构，不把全部23件算作本人新全文语义阅读。
+真实producer认证、dynamic状态输入、20维head/calibration与自然任务收益仍有单独验收边界；现有owner机制也不被说成全部缺失。

@@ -1,0 +1,59 @@
+{
+  "schema": "ndu-lazy-decoder-submission-status-v1",
+  "science_status": "not_confirmed_executed",
+  "experiment_request_id": "ndu-lazy-decoder-20261214-v1",
+  "source_commit": "7f1378282e996bc510b6ce8caaba67435bfc497c",
+  "source_sha256": "1b87248cfd05ddfb271f4d6e5ee9ebb34f1e85243d9efba9add3fa46febc5670",
+  "wrapper_sha256": "2bcc302841cc4bd2e6e40f226a650b9e0b6ed2c58dccc711f775b62eb50afc34",
+  "input_files_verified": 54,
+  "input_bytes_verified": 5045884,
+  "source_cap_seconds": 180,
+  "provider_timeout_seconds": 600,
+  "colab_plan": {
+    "request_id": "ndu-lazy-decoder-20261214-v1",
+    "error_code": "NO_READY_ACCOUNT",
+    "gpu_job_submitted": false,
+    "candidate_blockers": [
+      "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING",
+      "BOOTSTRAP_OPERATION_FAILED",
+      "EXISTING_RUNTIME_REQUIRES_EXPLICIT_BINDING"
+    ]
+  },
+  "kaggle": {
+    "request_id": "ndu-lazy-decoder-20261214-kaggle-v1",
+    "provider_request_id": "hc-ae6089d9d231702ce4b4adf41de7fe5bb67503fd",
+    "requested_accelerator": "T4",
+    "requested_internet": true,
+    "plan_state": "PLANNED",
+    "execute_exit_code": 0,
+    "router_state": "RECONCILIATION_REQUIRED",
+    "submit_error_code": "PROVIDER_REJECTED",
+    "observation_error_code": "HTTP_ERROR",
+    "remote_effect_unknown": true,
+    "remote_submission_state": "MAY_HAVE_BEEN_SENT",
+    "provider_job_id": null,
+    "actual_gpu_confirmed": false,
+    "execute_raw_bytes": 4489,
+    "execute_raw_sha256": "56af602c2ae2f8f3298c261f553c39d0af5ed38632873ff20c9c98f08ec0095c",
+    "input_digest": "0853126bbc5781e7d8029e095fd52c5cf63a86583eddb410fe2a983f99cd5d69"
+  },
+  "followup_inspection": {
+    "operator_job_id": "1a275412518-10ced-19e60",
+    "launch_state": "launch_unknown",
+    "same_key_reused": true,
+    "expected_output_file_present": false,
+    "unit_lookup": "not-found",
+    "completed_inspection_not_claimed": true
+  },
+  "safety_of_reconciliation": {
+    "duplicate_execute_submitted": false,
+    "new_request_replay": false,
+    "manual_runtime_database_or_profile_changes": false,
+    "credentials_in_notebook": false,
+    "limits_unchanged": true
+  },
+  "privacy": {
+    "provider_account_notebook_reference_and_operator_home_paths_omitted": true
+  },
+  "scope": "Prepared source and normal route evidence; neither a GPU execution receipt nor scientific results. A missing current operator unit alone does not prove historical nonexecution."
+}

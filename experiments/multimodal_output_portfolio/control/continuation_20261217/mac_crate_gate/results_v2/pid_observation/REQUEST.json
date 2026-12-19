@@ -1,0 +1,14 @@
+{
+  "host": "mac",
+  "executable": "/opt/homebrew/bin/python3",
+  "args": [
+    "-I",
+    "-B",
+    "-c",
+    "import json,subprocess\nr=[]\ncommands=[['/bin/ps','-p','93100,97896','-o','pid=,ppid=,pgid=,uid=,lstart=,etime=,comm='],['/usr/bin/pgrep','-g','93100'],['/usr/bin/pgrep','-g','97896']]\nfor argv in commands:\n p=subprocess.run(argv,capture_output=True,text=True,timeout=5,check=False)\n r.append({'argv':argv,'exit_code':p.returncode,'stdout':p.stdout,'stderr':p.stderr})\nprint(json.dumps({'read_only':True,'signals_sent':0,'results':r},sort_keys=True))\n"
+  ],
+  "cwd": "/Users/qianqi/HeptaRuntimeTasks",
+  "idempotency_key": "ndu-mac-failed-checkout-owned-pid-read-only-20261218-v1",
+  "timeout_seconds": 25,
+  "nice": 10
+}

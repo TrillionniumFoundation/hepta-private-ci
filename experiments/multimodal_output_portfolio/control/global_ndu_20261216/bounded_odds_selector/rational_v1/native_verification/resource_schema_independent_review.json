@@ -1,0 +1,94 @@
+{
+  "schema": "ndu-rational-native-resource-schema-static-review-v1",
+  "reviewer": "runtime_compute",
+  "decision": "no_static_blocker_in_reviewed_resource_and_result_schema_scope",
+  "execution": {
+    "ast": false,
+    "python_import": false,
+    "case_execution": false,
+    "compile_or_link": false,
+    "vm_or_native_calls": 0,
+    "h_calls": 0,
+    "refs_changed": false
+  },
+  "subjects": {
+    "verifier": {
+      "bytes": 21417,
+      "sha256": "cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7",
+      "git_blob": "3cd3cb5f164f874353d55e78fa98ab8249f01dde"
+    },
+    "supervisor": {
+      "bytes": 18823,
+      "sha256": "8f76edd986c8a882c8ad64a4fc90dafc2573ea5487b7b8e02caed2a6edb58b10",
+      "git_blob": "aa79d10db81b7b71a0803fe9dd775cf25c9e0379"
+    },
+    "protocol": {
+      "bytes": 10248,
+      "sha256": "1a24eecc0ecf547463214fc9ae75ca28b94a11f45522b584caf9765acffa86cd",
+      "git_blob": "2d1db7cf12644469d2ab79a056970c69f90d7b4f"
+    },
+    "oracle_schema_cross_reference": {
+      "bytes": 6430,
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994",
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6"
+    }
+  },
+  "prior_sources": {
+    "verifier": "cc91156ca94216f4d0710a1abcc843d9ccdf6987",
+    "supervisor": "232a08e3e18d94b13d2de16a1e7972b8d63acdd1"
+  },
+  "source_identity_checks": {
+    "method": "actual Git UTF-8 content, independent JavaScript SHA256 and Git blob SHA1; no Python execution",
+    "supervisor_pin_count": 10,
+    "supervisor_pinned_input_bytes": 976364,
+    "embedded_verifier_and_protocol_identities_match": true,
+    "six_verifier_input_pins_equal_supervisor": true
+  },
+  "exact_text_comparisons": {
+    "verifier_unchanged_functions": {
+      "require": true,
+      "identity": true,
+      "read": true,
+      "strict_json": true,
+      "write_json": true,
+      "tick": true,
+      "host_state": true,
+      "environment": true,
+      "stage_upstream": true,
+      "CheckedModules": true
+    },
+    "supervisor_unchanged_or_explicitly_normalized_functions": {
+      "require": true,
+      "identity": true,
+      "read": true,
+      "json_bytes": true,
+      "write": true,
+      "cpu_state": true,
+      "configure": true,
+      "main": true,
+      "child_mode": true,
+      "inventory": true,
+      "parent": true
+    },
+    "normalizations": {
+      "child_mode": "only verifier filename",
+      "inventory": "only output schema",
+      "parent": "only output schema and rational result summary"
+    }
+  },
+  "reviewed": [
+    "Read the complete 435-line verifier, 373-line supervisor, protocol, and oracle producer fields. This review is scoped to the preserved execution route and adapted result acceptance, not a second proof of the selector mathematics.",
+    "The original strict source reads, same-byte checked module loader, Linux/Python admission, no HEPTA or LD overrides, one CPU, nice15, AS256MiB, CPU20/21, CORE0, parent-death guardian and owned process phase are retained. The linker remains /usr/bin/ld with bounded remaining timeout and its parent-death guardian.",
+    "The 60s whole deadline includes input snapshots, actual child, source rechecks, output inventory, receipt and final stdout. Aggregate observed parent plus reaped-descendant CPU20s, reserved final metadata within8MiB, per-case JSONL2MiB and captured logs256KiB each are unchanged. These are existing per-process hard limits plus successful observed accounting, not an aggregate RSS or storage quota.",
+    "Child deadline is based on remaining duration. Phase completion, group_absent and exactly one actual child are required before accepting the real verification file. Receipt absence or child failure cannot be treated as success; no automatic retry is added.",
+    "The new parent validates rational schema, 173 operations, 175 VM ticks, frame1536, two exact ratio strings, 415 cases per variant, 380 valid/35 invalid, 13 ratio ties,14 required-high-count cases, one odd >2^53 witness each, and total830 returned/attempted native plus830 VM calls.",
+    "All 830 raw case lines must be complete and unique by variant/id. Six captured words, wire fields, complete native/VM/oracle packed result are canonical ASCII decimal u64 strings. The parent decodes22/17/5 fields, rejects nonzero invalid sentinel, cross-checks VM result list/function/ticks/resources and the exact20086 odd word11866679429895299.",
+    "Small report counters and durations remain JSON numbers. ABI words are captured from original Python integers before conversion to strings, with no float or JavaScript Number bridge.",
+    "The old 170-operation R20/R21 cohort and receipts are not reused. The new173-operation finite comparison remains outside the <=64-op SafeCore profile and does not assert all-input machine proof, runtime adoption, models, random sampling or training."
+  ],
+  "limitations": [
+    "No candidate has been executed by this reviewer. Actual toolchain compatibility, frame, VM tick count, deadlines and full830+830 output acceptance still require the one authorized new gate.",
+    "This review verifies the explicit execution/source and result interfaces. The six new mathematical sources were not all independently re-proved here; the frozen oracle was read only to confirm its result/wire schema.",
+    "No new CI workflow or RUN closure is reviewed here. Environment sanitation for setup-python must be explicit in that separate workflow and must not weaken the preserved child guard."
+  ]
+}

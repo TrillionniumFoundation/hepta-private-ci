@@ -1,0 +1,30 @@
+{
+  "schema": "hepta-finite-geometry-supervisor-independent-static-review-v1",
+  "reviewer": "runtime_compute",
+  "verdict": "no_blocking_issue_in_reviewed_supervisor_scope",
+  "target": {
+    "blob": "e56311be4ca6bf5fb8a4a2f23d51f8ad9849c344",
+    "bytes": 9956,
+    "sha256": "a0b44545f6723cfa2b34f76c110e36e95331481cb58bd9dcb42a73d7b4b8adca"
+  },
+  "full_source_read": true,
+  "reviewer_imported_source": false,
+  "reviewer_executed_child": false,
+  "reviewer_called_h": false,
+  "reviewer_modified_source": false,
+  "checked": [
+    "child requires isolated optimize=0; affinity is one CPU; RLIMIT_AS=256MiB, CPU soft/hard=5/6s and CORE=0 before same-PID exec",
+    "whole-phase start precedes source capture; prelaunch guard uses remaining 10-second deadline; final observed elapsed including source/artifact hashing exceeding10s forces failed",
+    "a single cleanup_until is reused by normal and exception paths; cleanup-only bound is2s and not reset after an exception",
+    "leader completion does not skip group examination; surviving descendants are killed and unexpected_group_after_leader makes success impossible",
+    "out mkdir is create-only with parents=False; three bounded pin reads are copied to a new snapshot, checked again before execution and checked with original sources in finally",
+    "supervisor original bytes are compared in finally; child limits, exit0, no stderr, absent group and exact expected result schema are required for success",
+    "absence or invalid result is failure and available logs/result/limits are retained in receipt; no automatic retry, model/native execution or cloud operation"
+  ],
+  "scope_limits": [
+    "review is static and does not claim an actual resource-limited run or cleanup fault test",
+    "mathematical G1-G7 verifier semantics are assigned to control_theory; this review checks supervisor bindings and declared count gates, not that separate mathematics",
+    "wall bound is the final recorded observation before receipt serialization, not an OS hard real-time scheduling guarantee",
+    "parent supervisor overhead is not itself placed under the child's AS/CPU rlimits; receipt accurately labels these limits as child limits"
+  ]
+}

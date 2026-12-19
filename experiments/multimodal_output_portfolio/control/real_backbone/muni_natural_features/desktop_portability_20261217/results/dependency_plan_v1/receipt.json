@@ -1,0 +1,113 @@
+{
+  "automatic_retry": false,
+  "cleanup_seconds": 2,
+  "commands": [
+    {
+      "argv": [
+        "/usr/bin/python3",
+        "-I",
+        "-B",
+        "-m",
+        "venv",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv"
+      ],
+      "elapsed_seconds": 11.136153446976095,
+      "group_absent": true,
+      "label": "create_venv",
+      "observed_task_bytes": 15086895,
+      "pid": 3556425,
+      "returncode": 0,
+      "started": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 0
+    },
+    {
+      "argv": [
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+        "-I",
+        "-B",
+        "-m",
+        "pip",
+        "--isolated",
+        "--disable-pip-version-check",
+        "--no-input",
+        "--keyring-provider",
+        "disabled",
+        "--retries",
+        "0",
+        "--timeout",
+        "20",
+        "--cache-dir",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_plan/pip_cache",
+        "install",
+        "--dry-run",
+        "--ignore-installed",
+        "--only-binary=:all:",
+        "--index-url",
+        "https://pypi.org/simple",
+        "--extra-index-url",
+        "https://download.pytorch.org/whl/cpu",
+        "--report",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_plan/pip_report.json",
+        "-r",
+        "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/dependencies_plan/resolve.in"
+      ],
+      "elapsed_seconds": 348.7479210481979,
+      "group_absent": true,
+      "label": "resolve",
+      "observed_task_bytes": 149061163,
+      "pid": 3557271,
+      "returncode": -9,
+      "started": true,
+      "stderr_bytes": 0,
+      "stdout_bytes": 505
+    }
+  ],
+  "complete": false,
+  "declared_wall_seconds": 360,
+  "elapsed_seconds": 360.01849313732237,
+  "error": "Traceback (most recent call last):\n  File \"/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-prepare-20261217-v1/dependency_plan.py\", line 131, in main\n    R.command(pip + [\"install\", \"--dry-run\", \"--ignore-installed\", \"--only-binary=:all:\",\n  File \"preparation_runtime.py\", line 165, in command\n  File \"preparation_runtime.py\", line 135, in command\nTimeoutError: Preparation command deadline\n",
+  "host": {
+    "address_space_limit_modified": false,
+    "affinity": [
+      0
+    ],
+    "cgroup": "0::/user.slice/user-1000.slice/user@1000.service/app.slice/hepta-runtime-job-1a28643a517-774e-35d2.service\n",
+    "cpu_max": [
+      "100000",
+      "100000"
+    ],
+    "memory_max": "1073741824",
+    "nice": 15,
+    "rlimit_as": [
+      -1,
+      -1
+    ],
+    "rlimit_fsize": [
+      -1,
+      -1
+    ]
+  },
+  "late_publication": true,
+  "libc": [
+    "glibc",
+    "2.39"
+  ],
+  "parent_peak_rss_bytes": 20094976,
+  "process_cpu_seconds": 32.204061617,
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "runtime": {
+    "bytes": 8099,
+    "git_blob": "5425a96daf1d83f4def0b57ba0f9e67cef726b2c",
+    "sha256": "aeedecbb23b143131e7af7bdbfdbc6b15b39fac105f2a78efba5f2640adfc6c8"
+  },
+  "schema": "muni-desktop-dependency-plan-v1",
+  "science_launches": 0,
+  "scientific_dependencies_installed": false,
+  "source": {
+    "bytes": 10401,
+    "git_blob": "b43d9bd8025ad0aade2945ec7ceee7948d4cdf9f",
+    "sha256": "27541fe18bf3d3fa6699fafb8ec029326417b4a2d416c7aec22b8f6631715c5e"
+  },
+  "venv_bootstrap_may_install_bundled_pip": true
+}

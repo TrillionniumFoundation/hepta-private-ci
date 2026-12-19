@@ -1,0 +1,248 @@
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
+--- a/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal.rs
+@@ -24,6 +24,9 @@
+ use crate::TabularOperatorPlanV1;
+ use crate::TabularOperatorSampleV1;
+ use crate::fit_tabular_operator_strict_v2;
++
++#[path = "owner_terminal_controlled.rs"]
++mod controlled;
+ 
+ #[path = "owner_terminal_joint.rs"]
+ mod joint;
+diff --git a/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs
+--- /dev/null
++++ b/codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs
+@@ -0,0 +1,61 @@
++//! Additive cooperative control for the existing owner-derived terminal fit.
++//!
++//! This consumes the private frozen plan; no caller-supplied samples or artifact
++//! can replace it. Work units are completed sample and output-cell iterations,
++//! not CPU instructions. Sorting, ledger checks and hashing are checked at their
++//! surrounding boundaries; this is not preemptive execution or a memory meter.
++
++use codex_hepta_learning_ledger::LedgerWriter;
++
++use super::FrozenTerminalCellV1;
++use super::TerminalCellError;
++use crate::LearnedOperatorError;
++use crate::StrictLearnedOperatorError;
++use crate::TabularOperatorArtifactV1;
++use crate::WorkControlError;
++use crate::WorkControlV1;
++use crate::fit_tabular_operator_strict_controlled_v3;
++
++impl FrozenTerminalCellV1 {
++    /// Fit the actual frozen owner plan under a live, nonrenewed work control.
++    ///
++    /// Successful work is N sample iterations plus S*A output-cell iterations.
++    /// A known insufficient operation budget rejects before owner traversal or
++    /// fitting. The final check includes artifact construction and revalidation.
++    /// The caller's signed-evidence time is distinct from the control's Instant.
++    /// Neither this method nor its artifact reports an unmeasured memory value.
++    pub fn fit_controlled_v2(
++        self,
++        owner: &LedgerWriter,
++        now: u64,
++        control: &WorkControlV1,
++    ) -> Result<TabularOperatorArtifactV1, TerminalCellError> {
++        let work_error = |error| {
++            TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++                LearnedOperatorError::WorkControl(error),
++            ))
++        };
++        control.checkpoint(0).map_err(work_error)?;
++        if now < self.frozen_at {
++            return Err(TerminalCellError::Unsupported("fit predates dataset freeze"));
++        }
++        let required_operations = self
++            .plan
++            .sensor_ids
++            .len()
++            .checked_mul(self.plan.action_ids.len())
++            .and_then(|cells| self.plan.samples.len().checked_add(cells))
++            .and_then(|work| u64::try_from(work).ok())
++            .ok_or(TerminalCellError::Unsupported("fit work overflow"))?;
++        if required_operations > control.max_operations() {
++            return Err(work_error(WorkControlError::OperationBudgetExceeded));
++        }
++        owner.revalidate_dataset_snapshot(&self.dataset, now)?;
++        control.checkpoint(0).map_err(work_error)?;
++        let artifact = fit_tabular_operator_strict_controlled_v3(self.plan, control)
++            .map_err(TerminalCellError::Fit)?;
++        owner.revalidate_dataset_snapshot(&self.dataset, now)?;
++        control.checkpoint(required_operations).map_err(work_error)?;
++        Ok(artifact)
++    }
++}
+diff --git a/codex-rs/hepta-agentd/tests/terminal_cell_controlled_fit.rs b/codex-rs/hepta-agentd/tests/terminal_cell_controlled_fit.rs
+--- /dev/null
++++ b/codex-rs/hepta-agentd/tests/terminal_cell_controlled_fit.rs
+@@ -0,0 +1,166 @@
++#![allow(
++    clippy::unwrap_used,
++    reason = "integration assertions and real owner fixture setup must fail immediately"
++)]
++
++use codex_hepta_bellman_operator::*;
++use codex_hepta_learning_ledger::*;
++use codex_hepta_types::FixedQ32;
++use codex_hepta_types::Generation;
++
++#[path = "support/terminal_cell_owner.rs"]
++mod support;
++use support::Fixture;
++use support::decision;
++use support::digest;
++use support::id;
++use support::outcome;
++use support::sign;
++
++fn collect(owner: &mut LedgerWriter, prefix: &str, action: &str, value: FixedQ32) {
++    let mut request = decision();
++    request.record_id = id(&format!("{prefix}.decision"));
++    request.episode_id = id(&format!("{prefix}.episode"));
++    request.selected_candidate_id = id(action);
++    let signed = sign(
++        owner.verifier(),
++        "generator",
++        LearningEvidenceRoleV1::Generator,
++        &decision_signing_payload_v2(&request).unwrap(),
++    );
++    let predecessor = owner.witness_frontier().unwrap().anchor.chain_digest;
++    let receipt = owner
++        .append_decision(predecessor, request, &signed, /*now*/ 50)
++        .unwrap();
++    let mut observed = outcome(
++        &format!("{prefix}.result-record"),
++        &format!("{prefix}.result"),
++        /*predecessor*/ None,
++        value.raw(),
++    );
++    observed.episode_id = id(&format!("{prefix}.episode"));
++    let signed = sign(
++        owner.verifier(),
++        "observer",
++        LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&observed),
++    );
++    owner
++        .append_outcome(receipt.chain_digest, observed, &signed, /*now*/ 50)
++        .unwrap();
++}
++
++fn freeze(owner: &LedgerWriter) -> FrozenTerminalCellV1 {
++    let plan = DatasetFreezePlanV2 {
++        snapshot_id: id("controlled-fit.dataset"),
++        objective_digest: digest("objective"),
++        inclusion_policy_digest: digest("all-active-owner-episodes"),
++    };
++    let payload = dataset_freeze_signing_payload_v2(&owner.snapshot().unwrap(), &plan).unwrap();
++    let signed = sign(
++        owner.verifier(),
++        "evaluator",
++        LearningEvidenceRoleV1::Evaluator,
++        &payload,
++    );
++    let dataset = owner.freeze_dataset(plan, &signed, /*now*/ 50).unwrap();
++    let profile = TerminalCellProfileV1 {
++        artifact_id: id("controlled-fit.artifact"),
++        producer_id: id("controlled-fit.owner"),
++        generation: Generation::new(/*value*/ 2).unwrap(),
++        sensor_id: id("single-approved-state"),
++        objective_digest: digest("objective"),
++        run_snapshot_digest: digest("run-snapshot"),
++        unit_profile_digest: digest("reward-units"),
++        action_ids: vec![id("abstain"), id("read")],
++        minimum_samples_per_action: 1,
++    };
++    freeze_terminal_cell_from_owner_v1(owner, &dataset, profile, /*now*/ 50).unwrap()
++}
++
++#[test]
++fn controlled_owner_fit_preserves_actual_artifact_and_ledger() {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    collect(&mut owner, "a", "read", FixedQ32::ONE);
++    collect(&mut owner, "b", "abstain", FixedQ32::ZERO);
++    let frozen = freeze(&owner);
++    let before = owner.snapshot().unwrap();
++    let expected = fit_terminal_cell_from_owner_v1(&owner, frozen.clone(), /*now*/ 50).unwrap();
++    let (control, _) =
++        WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 4).unwrap();
++    let actual = frozen.fit_controlled_v2(&owner, /*now*/ 50, &control).unwrap();
++    assert_eq!(actual, expected);
++    assert_eq!(owner.snapshot().unwrap(), before);
++    assert!(!actual.authority.grants_any());
++    let read = predict_tabular_operator(&actual, &id("single-approved-state"), &id("read")).unwrap();
++    let stop =
++        predict_tabular_operator(&actual, &id("single-approved-state"), &id("abstain")).unwrap();
++    assert_eq!((read.value, stop.value), (FixedQ32::ONE, FixedQ32::ZERO));
++}
++
++#[test]
++fn controlled_owner_fit_rejects_short_budget_and_cancelled_control() {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    collect(&mut owner, "a", "read", FixedQ32::ONE);
++    collect(&mut owner, "b", "abstain", FixedQ32::ZERO);
++    let frozen = freeze(&owner);
++    let before = owner.snapshot().unwrap();
++    let (short, _) =
++        WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 3).unwrap();
++    assert!(matches!(
++        frozen.clone().fit_controlled_v2(&owner, /*now*/ 50, &short),
++        Err(TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++            LearnedOperatorError::WorkControl(WorkControlError::OperationBudgetExceeded)
++        )))
++    ));
++    let (cancelled, handle) =
++        WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 4).unwrap();
++    handle.cancel();
++    assert!(matches!(
++        frozen.fit_controlled_v2(&owner, /*now*/ 50, &cancelled),
++        Err(TerminalCellError::Fit(StrictLearnedOperatorError::Learned(
++            LearnedOperatorError::WorkControl(WorkControlError::Cancelled)
++        )))
++    ));
++    assert_eq!(owner.snapshot().unwrap(), before);
++}
++
++#[test]
++fn controlled_owner_fit_rejects_changed_owner_evidence_and_old_time() {
++    let fixture = Fixture::new();
++    let mut owner = fixture.writer();
++    collect(&mut owner, "a", "read", FixedQ32::ONE);
++    collect(&mut owner, "b", "abstain", FixedQ32::ZERO);
++    let frozen = freeze(&owner);
++    let (control, _) =
++        WorkControlV1::new(/*max_duration_millis*/ 60_000, /*max_operations*/ 4).unwrap();
++    assert!(matches!(
++        frozen.clone().fit_controlled_v2(&owner, /*now*/ 49, &control),
++        Err(TerminalCellError::Unsupported("fit predates dataset freeze"))
++    ));
++    let mut correction = outcome(
++        "correction.record",
++        "correction.result",
++        Some("a.result"),
++        FixedQ32::ZERO.raw(),
++    );
++    correction.episode_id = id("a.episode");
++    let signed = sign(
++        owner.verifier(),
++        "observer",
++        LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&correction),
++    );
++    let head = owner.witness_frontier().unwrap().anchor.chain_digest;
++    owner.append_outcome(head, correction, &signed, /*now*/ 50).unwrap();
++    let corrected = owner.snapshot().unwrap();
++    assert!(matches!(
++        frozen.fit_controlled_v2(&owner, /*now*/ 50, &control),
++        Err(TerminalCellError::Ledger(ProductionLedgerError::Binding(
++            "dataset source revoked, corrected or unavailable"
++        )))
++    ));
++    assert_eq!(owner.snapshot().unwrap(), corrected);
++}

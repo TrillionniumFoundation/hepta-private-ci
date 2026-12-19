@@ -1,0 +1,65 @@
+{
+  "schema": "ndu-rational-native-entry-source-manifest-v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_directory": "experiments/multimodal_output_portfolio/control/global_ndu_20261216/bounded_odds_selector/rational_v1/native_verification",
+  "entry_sources": [
+    {
+      "path": "verify_rational_native_selector.py",
+      "git_blob": "3cd3cb5f164f874353d55e78fa98ab8249f01dde",
+      "bytes": 21417,
+      "sha256": "cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7"
+    },
+    {
+      "path": "GATE_PROTOCOL_ZH.md",
+      "git_blob": "2d1db7cf12644469d2ab79a056970c69f90d7b4f",
+      "bytes": 10248,
+      "sha256": "1a24eecc0ecf547463214fc9ae75ca28b94a11f45522b584caf9765acffa86cd"
+    }
+  ],
+  "logical_inputs": {
+    "upstream_bundle.json": {
+      "bytes": 780259,
+      "sha256": "a3480590f3461fda3e5aa48bf49a6026f620ce8b0a17e39b9dbbab7e350f836a",
+      "git_blob": "6eeec3d60281c507b3676241b2682a7367f70e41"
+    },
+    "bounded_odds_r20085_b1000.hia": {
+      "bytes": 9721,
+      "sha256": "da8d31b37fa81301be98aa6430991854d3bf4755f0f942f90b24324312c8eb40",
+      "git_blob": "646831e46590d1f0227797e5baaa204a7b9b0724"
+    },
+    "bounded_odds_r20085_b1000.core.json": {
+      "bytes": 61089,
+      "sha256": "6d3a2d8ebf56621fe237efc26eacfd21a8dc6ff0c674e4dee05f89a86256165f",
+      "git_blob": "e7f4d4500d03a5e6a217069542437dadcb397f43"
+    },
+    "bounded_odds_r20086_b1000.hia": {
+      "bytes": 9721,
+      "sha256": "53dd1da0252b0c64a4fb2a686b8c2b1acf3dbdc33d1a150c96a468086e9414e1",
+      "git_blob": "8b791f795741f50a4e36a4d1d761c2053df18abe"
+    },
+    "bounded_odds_r20086_b1000.core.json": {
+      "bytes": 61089,
+      "sha256": "e90bea4fbe35ceed06cc0193fb80210c21c4871e646f10dba2991f40239f392a",
+      "git_blob": "2f6d7473d723f0fbac49021face737df4386b767"
+    },
+    "rational_odds_oracle.py": {
+      "bytes": 6430,
+      "sha256": "d2b13dbfdb30eeee3048d7b875b69c36a8bd416ca4e795b1be3eb16b719d0994",
+      "git_blob": "e335a8eed002888d9738c77beadea55c263623a6"
+    }
+  },
+  "new_rational_selector_manifest": "321d283210b3b995bd7a392508528dbe5c2d254f",
+  "new_rational_source_independent_review": "7ff898b2da0809d593a5487cf037fbcc903ff779",
+  "unchanged_upstream_commit": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "baseline_verifier": "cc91156ca94216f4d0710a1abcc843d9ccdf6987",
+  "baseline_supervisor": "232a08e3e18d94b13d2de16a1e7972b8d63acdd1",
+  "baseline_ci": "a5a61d5667b8f683e99d4cac2bccf3fafe71e009",
+  "pending_before_execution": [
+    "new supervisor validate schema/string predicates and pins",
+    "new CI closure/trigger identity",
+    "source publication and root authorization"
+  ],
+  "zero_execution": true,
+  "native_or_vm_calls_performed": 0,
+  "old_r20_r21_cohort_replaced": false
+}

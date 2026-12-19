@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.independent-static-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_static_blocker",
+  "scope": "Final natural/admission publication helpers and their prospective stdlib fixture; no model, helper or fixture execution",
+  "bindings": {
+    "natural_source": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+    "natural_previous": "70ee99969544bd1739fa7f3cd3ee65239f367488",
+    "admission_source": "d65f4da0313e9fc0fdf241923ed7e4c2cc5001d4",
+    "admission_previous": "cd35c615ce8cb880ba64204b0bd1e4750138a254",
+    "fixture": "92d679e407123df976c92f24fc3105a6226f0f86",
+    "fixture_previous_unexecuted": "6b283cd4bd9a3784d4e285ac3d9952c0d33f8f5c",
+    "protocol": "40b109bdbaa504f0c4f576ef3f97778b4ef6ff8e"
+  },
+  "reviewed": [
+    "Both new finalization helpers, their full call sites, all 250 original fixture lines and the final same-byte identity/AST delta were actually read.",
+    "Actual AST-only comparison found only finalize_publication/finalize_admission additions and main publication-tail changes; the preceding natural/admission main bodies and all non-function module nodes are identical.",
+    "Natural timing observation follows result, manifest file hashes, manifest save and both final descriptors; admission timing observation follows its receipt save and descriptor.",
+    "Late or failed publication demotes complete and permits at most one failure-only republication; no preprocessing, model work or scientific plan is rerun.",
+    "Manifest excludes itself and the second publication rebinds the updated result bytes. If failure publication also fails, null descriptors and publication_complete=false do not claim partial files committed.",
+    "Exact 300/120 boundaries use <=; prior science failure stays failed. Final stdout is explicitly within the existing outer supervisor scope rather than the earlier serialized elapsed field.",
+    "Final fixture hashes and parses each natural/admission source from the same exact raw bytes, extracts only the named import-free helper, and performs final source rehash.",
+    "Eight natural cases and four admission cases remain identical across the final identity-only fixture revision; fixtures use real small file writes/hashes and a controlled clock/I/O surface."
+  ],
+  "executed": {
+    "AST_and_source_structure_checks": true,
+    "candidate_imported": false,
+    "helper_calls": 0,
+    "fixture_cases": 0,
+    "torch_imported": false,
+    "model_calls": 0,
+    "scientific_runs": 0,
+    "random_draws": 0
+  },
+  "limitations": [
+    "This is not a successful fixture gate or natural pilot result.",
+    "The unchanged 36-plan model/data/metric pipeline and outer 360-second supervisor were not independently re-executed by this review.",
+    "Successful provenance must retain the final summary/exit and external supervisor record; an available partial file alone is not a completion receipt.",
+    "Permanent I/O failure can leave only partial artifacts and stdout diagnostics; this review does not claim those bytes form a committed publication."
+  ],
+  "blocking_findings": []
+}

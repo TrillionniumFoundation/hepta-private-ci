@@ -1,0 +1,153 @@
+{
+  "schema": "hepta-causal-cloud-receipt-public-v1",
+  "request_id": "ndu-neural-portfolio-causal-20261213-v4",
+  "provider": "colab",
+  "provider_job_id": "a1da807b-9562-4b1e-a18c-f95d8274e85e",
+  "provider_terminal_state": "succeeded",
+  "compute_succeeded": true,
+  "router_state": "COLLECTED",
+  "resource_release_confirmed": true,
+  "created_at_utc": "2026-12-14T06:17:53.556499+00:00",
+  "collected_at_utc": "2026-12-14T06:23:16.651830+00:00",
+  "release_confirmed_at_utc": "2026-12-14T06:23:16.582295+00:00",
+  "provider_timeout_seconds": 600,
+  "source_work_timeout_seconds": 540.0,
+  "source_exit_code": 0,
+  "protocol": "causal-continuation-v1",
+  "source_sha256": "3dd126ff60f7c09fc305081667a3afda51970f18ae490c99935729e4f64c05e7",
+  "base_source_sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804",
+  "transport_wrapper_sha256": "64b4694ea873527b4637ee3de7286eeb7a1e81e93abd0ec29e2679e844da9990",
+  "pinned_input_commit": "940ecfcb618c3d57f5a4bd9b3e4123d378221d0c",
+  "inputs_authenticated": false,
+  "all_input_bytes_verified": true,
+  "input_count": 10,
+  "input_total_bytes": 1270024,
+  "inputs": [
+    {
+      "name": "result.json",
+      "bytes": 802287,
+      "sha256": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138"
+    },
+    {
+      "name": "artifact-manifest.json",
+      "bytes": 2155,
+      "sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d"
+    },
+    {
+      "name": "frozen_source.py",
+      "bytes": 19981,
+      "sha256": "9ba7ff07db3a3666290b8911b6668cfae8aa93f387ed11ffc2ae860af7ec7804"
+    },
+    {
+      "name": "refit_causal_controller.py",
+      "bytes": 21152,
+      "sha256": "3dd126ff60f7c09fc305081667a3afda51970f18ae490c99935729e4f64c05e7"
+    },
+    {
+      "name": "checkpoint_11_hepta.pt",
+      "bytes": 70618,
+      "sha256": "daeaba3919a1938c0be07641df658f9683d93100925991538b9a310681aa5874"
+    },
+    {
+      "name": "checkpoint_11_ordinary.pt",
+      "bytes": 70865,
+      "sha256": "c192c92ac13c5605736159a2b8619f96837c1c9b3f43b6b026cb404d03d3cdd0"
+    },
+    {
+      "name": "checkpoint_23_hepta.pt",
+      "bytes": 70618,
+      "sha256": "aa68846b518e702014c1855fa423fc081e2a6868a356826dfe6f3972d17ce0b6"
+    },
+    {
+      "name": "checkpoint_23_ordinary.pt",
+      "bytes": 70865,
+      "sha256": "0405ba053efaa62e0d6ab21bea0c17a8e1a6609af5c35f6f30525e24023d9fc7"
+    },
+    {
+      "name": "checkpoint_37_hepta.pt",
+      "bytes": 70618,
+      "sha256": "381519c922678d522da27b6da4dc7931ce7a66dc7246395b6a9869f694978706"
+    },
+    {
+      "name": "checkpoint_37_ordinary.pt",
+      "bytes": 70865,
+      "sha256": "286155be9a79c5eb907631de7fdbb853b91146d1a90e1734ef7e8d66235b65f7"
+    }
+  ],
+  "base_result_sha256": "4b2f011a81c2ce97ea4d1166ef5abd73a5bca0abe3f6ecde8d2358051c5f2138",
+  "base_manifest_sha256": "520ddcf4982d881eb9daa7b4fe6543830904ceb999d02b050e004acf12536c1d",
+  "result_sha256": "6aadc70c3c6897becf270b8e3a881a2167c4b990dd652a0b2374743851c7f479",
+  "result_bytes": 1583745,
+  "artifact_manifest_sha256": "7bca5fa9e5f028f7bd4f4db60b7fd40a529ee30b8d788dba085f46f453656dbc",
+  "archive": {
+    "name": "causal_v4_artifacts.zip",
+    "bytes": 411038,
+    "sha256": "86760c98b91786d217051b09d93cf190105358d8c79f4e7bc47e205dab6a79cc",
+    "all_bytes_received_and_verified": true
+  },
+  "output_manifest_files_verified": 19,
+  "controller_checkpoint_count": 6,
+  "samples_count": 6,
+  "preview_count": 6,
+  "complete": true,
+  "run_count": 6,
+  "torch": "2.14.1+cu130",
+  "device": "cuda",
+  "device_name": "Tesla T4",
+  "cuda_available": true,
+  "elapsed_compute_seconds": 24.57404107600007,
+  "input_download_seconds": 1.3282010530000434,
+  "wrapper_elapsed_seconds": 30.127807216000065,
+  "cuda_kernel_evidence": [
+    {
+      "seed": 11,
+      "mode": "hepta",
+      "blas_device_kernel_calls": 20,
+      "blas_device_kernel_us": 107.32599999999002
+    },
+    {
+      "seed": 11,
+      "mode": "ordinary",
+      "blas_device_kernel_calls": 20,
+      "blas_device_kernel_us": 99.26200000000108
+    },
+    {
+      "seed": 23,
+      "mode": "hepta",
+      "blas_device_kernel_calls": 20,
+      "blas_device_kernel_us": 99.03900000000021
+    },
+    {
+      "seed": 23,
+      "mode": "ordinary",
+      "blas_device_kernel_calls": 20,
+      "blas_device_kernel_us": 105.30999999999995
+    },
+    {
+      "seed": 37,
+      "mode": "hepta",
+      "blas_device_kernel_calls": 20,
+      "blas_device_kernel_us": 104.67000000000189
+    },
+    {
+      "seed": 37,
+      "mode": "ordinary",
+      "blas_device_kernel_calls": 20,
+      "blas_device_kernel_us": 104.6710000000021
+    }
+  ],
+  "cost_scope": "Dense Linear MACs only; actual forward hooks checked. Special functions, scalar ops and memory excluded; synchronized time separate.",
+  "data_scope": "Train101; independent root-label noise707; validation202; new test505 and OOD606. IID clean support60; OOD clean support4.",
+  "scientific_scope": "Same six frozen synthetic four-output generators; predeclared causal and matched privileged critic refit. No generator retraining, no test-driven retuning, no general multimodal foundation-model optimality claim.",
+  "transport_recovery": "Same successful provider job and retained immutable archive; smaller version-pinned reads and retained native read results recovered missing bytes. No duplicate model computation was started.",
+  "earlier_attempts": [
+    "causal_v1_input_failure_public.json",
+    "causal_v2_failed_public.json",
+    "causal_v3_capacity_public.json"
+  ],
+  "provider_allocation_spec": {
+    "accelerator": "T4",
+    "shape": "STANDARD",
+    "variant": "GPU"
+  }
+}

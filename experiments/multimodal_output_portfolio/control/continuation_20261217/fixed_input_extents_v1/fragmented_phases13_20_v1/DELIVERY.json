@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.fixed-inputs.fragmented-phase-source-delivery.final.v1",
+  "status": "reviewed_static_not_executed_ROOT_dispatch_required",
+  "repository_prefix": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_input_extents_v1/fragmented_phases13_20_v1",
+  "files": [
+    {
+      "path": "run_fragmented_phase.py",
+      "git_blob": "630996a99244305fe210ffe8b5208ba0437436b9",
+      "bytes": 21004,
+      "sha256": "e55610d8c52a9f6adb36593a9ec24150714c78a8002c7cdadd8f98330affc6e1",
+      "lines": 362
+    },
+    {
+      "path": "PROTOCOL.md",
+      "git_blob": "cfeb1fa3899ddec1de91f3ca3abc0da35e1e0660",
+      "bytes": 6414,
+      "sha256": "d7e6be67a7f511f8b374dce9b06359a2c5761ad4da3c855c2fe4d42b543dae6b",
+      "lines": 81
+    },
+    {
+      "path": "FROZEN_INTENT.json",
+      "git_blob": "68dd0017d16f1d5a12531c0eca1309e711935690",
+      "bytes": 256304,
+      "sha256": "38a1ca409f8ebae4a6e0036cdfca43ca861df1e0697b8c49cd26c5b76c85d7b1",
+      "lines": 7094
+    },
+    {
+      "path": "BINDING_PHASE13.json",
+      "git_blob": "16345d6514efe37f1d7fca1892fc4b71c924e3a4",
+      "bytes": 266,
+      "sha256": "cf47fd24b68741b7a365b67182593b915548d8cc0b97d83381e246869a5b9ad5",
+      "lines": 6
+    },
+    {
+      "path": "PROCESS_PHASE13.json",
+      "git_blob": "6d0740ade4754531362773801f56528795da3c87",
+      "bytes": 1014,
+      "sha256": "abf04521232fd7cae5e9b37196cb907ef253169714c250e68ff7ed6ad6bfeec0",
+      "lines": 24
+    },
+    {
+      "path": "CREATE_SOURCE.json",
+      "git_blob": "ff03e6ad536e3078f3d01953533485ffe9d781f9",
+      "bytes": 28178,
+      "sha256": "1c4b0eb3c184addd6049b202e6e182f3ef968f7c2457a5e71df8e22e36b17d8c",
+      "lines": 6
+    },
+    {
+      "path": "EXACT_DELTA.json",
+      "git_blob": "a7de325311d103ee481300772d4cef6263a4e50f",
+      "bytes": 44371,
+      "sha256": "d51580211227ccedac5342d7a13f8297fdaf72771091fe7913791cb4d970041c",
+      "lines": 84
+    }
+  ],
+  "predecessor_actual_success": {
+    "source_git": "12935499b94fdf83827c6196e7e2815d94253340",
+    "job_id": "1a28af94b4c-774e-65a8",
+    "receipt_git": "fcd6e4ae0df2383f8a296655926b708f3a8ff538",
+    "delivery_git": "e2f5bdd0ec056fa445d65c16bb49efe16ddc8074"
+  },
+  "source_changes": {
+    "need_failure_encode_frozen_producer_unchanged": true,
+    "transfer_size_generalization_replacements": 1,
+    "extent_assembler_bounded_tail_replacements": 10,
+    "exact_five_block_forward_inverse": true
+  },
+  "whole_scope": {
+    "original_canonical_plan_unchanged": true,
+    "phases": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20
+    ],
+    "canonical_count": 125,
+    "http_subrequests": 490,
+    "http_body_bytes": 1022830242,
+    "maximum_body_per_phase": 134217728,
+    "maximum_concurrent_http": 2,
+    "automatic_next_stage": false
+  },
+  "first_request": {
+    "phase_index": 13,
+    "canonical_count": 16,
+    "requests": 61,
+    "body_bytes": 126308699,
+    "stdin_bytes": 266,
+    "stdin_sha256": "cf47fd24b68741b7a365b67182593b915548d8cc0b97d83381e246869a5b9ad5",
+    "h_timeout_seconds": 900,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100
+  },
+  "static_checks": {
+    "create_decodes_exact_source": true,
+    "process_source_and_stdin_sha_match": true,
+    "frozen_coverage_complete": true,
+    "candidate_ast_import_execution": false,
+    "H_actions_by_author": false,
+    "peer_pending": false
+  },
+  "downstream": {
+    "existing_v3_assembler_admits": false,
+    "existing_P_admits": false,
+    "needs_explicit_typed_fragmented_source_adapter": true,
+    "old_phase10_11_12_failures_preserved": true,
+    "encoder_accepted": false
+  },
+  "prior_pending_delivery_git": "5bfebcafdbf0315a4ed7cb0311cd0dc5d7baa8da",
+  "independent_peer": {
+    "git_blob": "3179a80681cd1978c8e494e0e2c69340e0ec4b6b",
+    "sha256": "d1962b1e42153ae0bd6731e08c97a5ed4b23186382b0830a5b9ac581357c7076",
+    "bytes": 4930,
+    "lines": 51,
+    "scope": "full362lines/protocol81/7fileidentities/five-blockinverse/490partcoverage_no_execution",
+    "verdict": "PASS_STATIC_WITH_ACTUAL_TRANSFER_REQUIRED"
+  }
+}

@@ -1,0 +1,260 @@
+{
+  "schema": "hepta.epic-mib-next-independent-checks.v1",
+  "diff": {
+    "phase19": {
+      "hunks": 19,
+      "forward": true,
+      "reverse": true
+    },
+    "phase18": {
+      "hunks": 4,
+      "forward": true,
+      "reverse": true,
+      "all_functions_equal": true
+    },
+    "copied_one_mib_functions": [
+      {
+        "name": "transfer_part",
+        "equal": true
+      },
+      {
+        "name": "assemble_extent",
+        "equal": true
+      }
+    ],
+    "old_base_functions": [
+      {
+        "name": "need",
+        "equal": true
+      },
+      {
+        "name": "failure",
+        "equal": true
+      },
+      {
+        "name": "encode",
+        "equal": true
+      },
+      {
+        "name": "frozen_producer",
+        "equal": true
+      }
+    ]
+  },
+  "phase19_20": [
+    {
+      "phase": 19,
+      "sub": 1,
+      "canonical": [
+        "e277",
+        "e278",
+        "e279",
+        "e280",
+        "e281",
+        "e282",
+        "e283",
+        "e284"
+      ],
+      "requests": 62,
+      "body_bytes": 64782738,
+      "new_payload_bytes": 129565476,
+      "parts_exact": true,
+      "process_exact": true,
+      "tail": [
+        {
+          "id": "e280_q5",
+          "bytes": 819602
+        }
+      ]
+    },
+    {
+      "phase": 19,
+      "sub": 2,
+      "canonical": [
+        "e285",
+        "e286",
+        "e287",
+        "e288",
+        "e289",
+        "e290",
+        "e291",
+        "e292"
+      ],
+      "requests": 64,
+      "body_bytes": 67108864,
+      "new_payload_bytes": 134217728,
+      "parts_exact": true,
+      "process_exact": true,
+      "tail": []
+    },
+    {
+      "phase": 20,
+      "sub": 1,
+      "canonical": [
+        "e293",
+        "e294",
+        "e295",
+        "e296",
+        "e297",
+        "e298",
+        "e299",
+        "e300"
+      ],
+      "requests": 64,
+      "body_bytes": 67108864,
+      "new_payload_bytes": 134217728,
+      "parts_exact": true,
+      "process_exact": true,
+      "tail": []
+    },
+    {
+      "phase": 20,
+      "sub": 2,
+      "canonical": [
+        "e301",
+        "e302",
+        "e303",
+        "e304",
+        "e305"
+      ],
+      "requests": 40,
+      "body_bytes": 41100078,
+      "new_payload_bytes": 82200156,
+      "parts_exact": true,
+      "process_exact": true,
+      "tail": [
+        {
+          "id": "e305_q7",
+          "bytes": 205614
+        }
+      ]
+    }
+  ],
+  "phase19_20_unique29": true,
+  "total_gets": 230,
+  "total_body_bytes": 240100544,
+  "new_total_outer_seconds": 3600,
+  "old_two_phase_outer_seconds": 1800,
+  "phase18": {
+    "id": "e266",
+    "parts": 8,
+    "body_bytes": 8388608,
+    "ranges_equal": true,
+    "process_equal": true,
+    "parent": {
+      "receipt": {
+        "git_blob": "5d9e303876d3f864f27e0175152282d307445f8f",
+        "bytes": 208871,
+        "sha256": "57f14af2fbc66c11ca6fcfb6be536b59ac9a169ece4b434ade3f359988cad900",
+        "version": "2050:57346006:208871:1797638078429488459:1797638078434659659"
+      },
+      "status": {
+        "git_blob": "b16d4bbaefc3d54f9c171c333cb63a57d7e8f567",
+        "bytes": 732,
+        "sha256": "f70a164ee4b6e05468216aac9d3e55b5111d4d8f279471bcef3a6420933cbb04"
+      },
+      "job_id": "1a28b906e1f-774e-68bf",
+      "failed_parts": [
+        {
+          "id": "e266_p0",
+          "written_bytes": 0,
+          "response_count": 0,
+          "error": {
+            "code": "OPERATION_FAILED",
+            "errno": null,
+            "type": "RemoteDisconnected"
+          }
+        },
+        {
+          "id": "e266_p1",
+          "written_bytes": 0,
+          "response_count": 0,
+          "error": {
+            "code": "OPERATION_FAILED",
+            "errno": null,
+            "type": "RemoteDisconnected"
+          }
+        },
+        {
+          "id": "e266_p2",
+          "written_bytes": 0,
+          "response_count": 0,
+          "error": {
+            "code": "OPERATION_FAILED",
+            "errno": null,
+            "type": "RemoteDisconnected"
+          }
+        },
+        {
+          "id": "e266_p3",
+          "written_bytes": 0,
+          "response_count": 0,
+          "error": {
+            "code": "OPERATION_FAILED",
+            "errno": null,
+            "type": "RemoteDisconnected"
+          }
+        }
+      ],
+      "reported_written_network_payload_bytes": 125829120,
+      "records": [
+        {
+          "path": "extent_records/e266.json",
+          "git_blob": "a0f468ff4e6bef64f15796c70272e004124324b2",
+          "bytes": 861,
+          "whole_row_equal": true
+        },
+        {
+          "path": "part_records/e266_p0.json",
+          "git_blob": "67db563a7e96132f384b809ebb3856f4ceb55e70",
+          "bytes": 1003,
+          "whole_row_equal": true
+        },
+        {
+          "path": "part_records/e266_p1.json",
+          "git_blob": "f38c2b43c253db826f6776edbb9b4750520d5151",
+          "bytes": 1004,
+          "whole_row_equal": true
+        },
+        {
+          "path": "part_records/e266_p2.json",
+          "git_blob": "9d22075364b99fa9faa231726abd6f216799c72d",
+          "bytes": 1004,
+          "whole_row_equal": true
+        },
+        {
+          "path": "part_records/e266_p3.json",
+          "git_blob": "74f429420a8cf8c0b754e84fac64e4c60ed63379",
+          "bytes": 1003,
+          "whole_row_equal": true
+        }
+      ],
+      "old_parent_and_repair_entries_unchanged": true
+    }
+  },
+  "creates": [
+    {
+      "name": "19",
+      "keys": [
+        "data_base64",
+        "expected_version",
+        "host",
+        "path"
+      ],
+      "source_bytes_exact": true
+    },
+    {
+      "name": "18",
+      "keys": [
+        "data_base64",
+        "expected_version",
+        "host",
+        "path"
+      ],
+      "source_bytes_exact": true
+    }
+  ],
+  "candidate_execution": false,
+  "H": false,
+  "ref": false
+}

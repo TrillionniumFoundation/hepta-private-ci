@@ -1,0 +1,831 @@
+{
+  "accepted": false,
+  "argv": [
+    "python3",
+    "-I",
+    "-B",
+    "verify_finite_monotone.py"
+  ],
+  "cwd": "/workspace/hepta-ndu-research/publication_queue/control_theory/monotone_solver",
+  "groups": [
+    {
+      "name": "G1_negative_euler",
+      "observations": {
+        "old_exact": "-1/2",
+        "positive_tilt": {
+          "accepted": false,
+          "canonical_facet": 0,
+          "computed_active_facets": [
+            0
+          ],
+          "driver_input_sha256": "9633df4db4dae8130d365cc5c1592bd94677e5f65ebb1803968191239878386b",
+          "exact_kappa": "1",
+          "facet_scores_f64": [
+            0.017986209962091555
+          ],
+          "full_fenchel_solver": false,
+          "kappa_f64": 1.0,
+          "log_normalizers_f64": [
+            1.3250027473578643
+          ],
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "46705f0e2ee0e74717209728514eacfeb7e5416744f302cac750ddcc4bd318f6"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.finite_facets.normalized_tilt.v1",
+          "sensitivity_f64": [
+            0.017986209962091555,
+            0.9820137900379085
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "selected branch derivative; at a real tie one subgradient, not unique",
+          "tie_contract": "exact equality of computed F64 scores; no claim of certified real active set",
+          "tilted_weights_f64": [
+            [
+              0.017986209962091555,
+              0.9820137900379085
+            ]
+          ],
+          "value": 0.017986209962091555,
+          "weight_sums_f64": [
+            1.0
+          ],
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "G2_translation_order_sensitivity",
+      "observations": {
+        "entropic": {
+          "accepted": false,
+          "center": 1.0,
+          "driver_input_sha256": "dec882d3b1f92b3795f8b89cfb6b1a88864a61bda15c68e5aa26198cd872639e",
+          "eta": 0.5,
+          "general_driver_solver": false,
+          "log_centered_partition_f64": -0.3798854930417225,
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "2aceb023536cd8056e3c57dadc1c936423076382e395bd86d0d46aa66d816c0c"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.fixed_eta_entropic.v1",
+          "sensitivity_f64": [
+            0.7310585786300049,
+            0.2689414213699951
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "smooth ideal finite-law derivative",
+          "tilted_weights_f64": [
+            0.7310585786300049,
+            0.2689414213699951
+          ],
+          "value": 1.759770986083445,
+          "weight_sum_f64": 1.0,
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        },
+        "entropic_constant": 5.0,
+        "entropic_greater": 2.612552348890091,
+        "entropic_shift": 8.759770986083446,
+        "poly_greater": 5.083333333333333,
+        "poly_shift": 6.75,
+        "polyhedral": {
+          "accepted": false,
+          "canonical_facet": 0,
+          "computed_active_facets": [
+            0
+          ],
+          "driver_input_sha256": "b7bb10b3337bf4f40c4ccd6065d2cc80b88454b13483f6816568b80d2a7db139",
+          "exact_kappa": "3/4",
+          "facet_scores_f64": [
+            2.9375
+          ],
+          "full_fenchel_solver": false,
+          "kappa_f64": 0.75,
+          "log_normalizers_f64": [
+            0.0
+          ],
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "8a3f1415546d3643aaffe309ad0928ddebe82582530fd2df11ad0b5651aae3ff"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.finite_facets.normalized_tilt.v1",
+          "sensitivity_f64": [
+            0.6666666666666666,
+            0.6666666666666666
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "selected branch derivative; at a real tie one subgradient, not unique",
+          "tie_contract": "exact equality of computed F64 scores; no claim of certified real active set",
+          "tilted_weights_f64": [
+            [
+              0.5,
+              0.5
+            ]
+          ],
+          "value": 4.083333333333333,
+          "weight_sums_f64": [
+            1.0
+          ],
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        },
+        "small_eta": {
+          "accepted": false,
+          "center": 1.0,
+          "driver_input_sha256": "b62c3a7983089760818960ac66ba915ce316e143c8cdb7509d3b19d729f287b9",
+          "eta": 1e-12,
+          "general_driver_solver": false,
+          "log_centered_partition_f64": -9.999999999995e-13,
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "2aceb023536cd8056e3c57dadc1c936423076382e395bd86d0d46aa66d816c0c"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.fixed_eta_entropic.v1",
+          "sensitivity_f64": [
+            0.5000000000005,
+            0.4999999999995
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "smooth ideal finite-law derivative",
+          "tilted_weights_f64": [
+            0.5000000000005,
+            0.4999999999995
+          ],
+          "value": 1.9999999999995,
+          "weight_sum_f64": 1.0,
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        },
+        "tie": {
+          "accepted": false,
+          "canonical_facet": 0,
+          "computed_active_facets": [
+            0,
+            1
+          ],
+          "driver_input_sha256": "744e87f6adc8d2f8c52d66610bcf7f0951a584b3832c3603919e4b3546344b91",
+          "exact_kappa": "1",
+          "facet_scores_f64": [
+            5.0,
+            5.0
+          ],
+          "full_fenchel_solver": false,
+          "kappa_f64": 1.0,
+          "log_normalizers_f64": [
+            0.4337808304830273,
+            0.4337808304830273
+          ],
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "34798128fb437a140014646cf5db55f6cc840c614c8f46ac33900c4b12c94267"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.finite_facets.normalized_tilt.v1",
+          "sensitivity_f64": [
+            0.8807970779778823,
+            0.11920292202211755
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "selected branch derivative; at a real tie one subgradient, not unique",
+          "tie_contract": "exact equality of computed F64 scores; no claim of certified real active set",
+          "tilted_weights_f64": [
+            [
+              0.8807970779778823,
+              0.11920292202211755
+            ],
+            [
+              0.11920292202211755,
+              0.8807970779778823
+            ]
+          ],
+          "value": 5.0,
+          "weight_sums_f64": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "G3_physical_not_lottery",
+      "observations": {
+        "lottery": {
+          "accepted": false,
+          "center": -1.0,
+          "driver_input_sha256": "eede79fc86194b84607ed8ccbf9f47e70bcc384c9c45186b904335d3ea50bf56",
+          "eta": 1.0,
+          "general_driver_solver": false,
+          "log_centered_partition_f64": -0.5662191695169728,
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "6b6bdd48262ed2a8c6f1fe58791082405acc1fc19b695c55c9c48eb02f2b7fa3"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.fixed_eta_entropic.v1",
+          "sensitivity_f64": [
+            0.05960146101105877,
+            0.44039853898894116,
+            0.44039853898894116,
+            0.05960146101105877
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "smooth ideal finite-law derivative",
+          "tilted_weights_f64": [
+            0.05960146101105877,
+            0.44039853898894116,
+            0.44039853898894116,
+            0.05960146101105877
+          ],
+          "value": -0.4337808304830272,
+          "weight_sum_f64": 0.9999999999999999,
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        },
+        "physical": {
+          "accepted": false,
+          "center": 0.0,
+          "driver_input_sha256": "eede79fc86194b84607ed8ccbf9f47e70bcc384c9c45186b904335d3ea50bf56",
+          "eta": 1.0,
+          "general_driver_solver": false,
+          "log_centered_partition_f64": 0.0,
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "c4836db7cb91fb65a3749d1ed90086b3cffb8b07f46bee8e163089bfd2015b37"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.fixed_eta_entropic.v1",
+          "sensitivity_f64": [
+            0.5,
+            0.5
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "smooth ideal finite-law derivative",
+          "tilted_weights_f64": [
+            0.5,
+            0.5
+          ],
+          "value": 0.0,
+          "weight_sum_f64": 1.0,
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "G4_facets_not_full_fenchel",
+      "observations": {
+        "analytic_identity": "A(beta)=-cosh(beta)/(1+cosh(beta)); max on [-1,1] is -1/2 at zero",
+        "scope": "same finite row and g(z)=abs(z); no general Fenchel optimizer executed",
+        "three_facets": {
+          "accepted": false,
+          "canonical_facet": 2,
+          "computed_active_facets": [
+            2
+          ],
+          "driver_input_sha256": "bdab561fd32f9e4086f9eb15b4df1dbc7d7c69020c69574f22507b51aab3e6e6",
+          "exact_kappa": "1",
+          "facet_scores_f64": [
+            -0.6067761335170362,
+            -0.6067761335170362,
+            -0.5
+          ],
+          "full_fenchel_solver": false,
+          "kappa_f64": 1.0,
+          "log_normalizers_f64": [
+            0.24022901391655516,
+            0.24022901391655516,
+            0.0
+          ],
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "9d803d54e02915d23044a6353c0cfee2313d1dd54f6c5eb9d1950f038b847aff"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.finite_facets.normalized_tilt.v1",
+          "sensitivity_f64": [
+            0.25,
+            0.5,
+            0.25
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "selected branch derivative; at a real tie one subgradient, not unique",
+          "tie_contract": "exact equality of computed F64 scores; no claim of certified real active set",
+          "tilted_weights_f64": [
+            [
+              0.5344466453885229,
+              0.3932238664829637,
+              0.07232948812851327
+            ],
+            [
+              0.07232948812851327,
+              0.3932238664829637,
+              0.5344466453885229
+            ],
+            [
+              0.25,
+              0.5,
+              0.25
+            ]
+          ],
+          "value": -0.5,
+          "weight_sums_f64": [
+            0.9999999999999999,
+            0.9999999999999999,
+            1.0
+          ],
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        },
+        "two_facets": {
+          "accepted": false,
+          "canonical_facet": 0,
+          "computed_active_facets": [
+            0,
+            1
+          ],
+          "driver_input_sha256": "24d7a21f244e5db7b061a3eef59935d19386a9a09128cf7b7fa634a4be4518cb",
+          "exact_kappa": "1",
+          "facet_scores_f64": [
+            -0.6067761335170362,
+            -0.6067761335170362
+          ],
+          "full_fenchel_solver": false,
+          "kappa_f64": 1.0,
+          "log_normalizers_f64": [
+            0.24022901391655516,
+            0.24022901391655516
+          ],
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "9d803d54e02915d23044a6353c0cfee2313d1dd54f6c5eb9d1950f038b847aff"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.finite_facets.normalized_tilt.v1",
+          "sensitivity_f64": [
+            0.5344466453885229,
+            0.3932238664829637,
+            0.07232948812851327
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "selected branch derivative; at a real tie one subgradient, not unique",
+          "tie_contract": "exact equality of computed F64 scores; no claim of certified real active set",
+          "tilted_weights_f64": [
+            [
+              0.5344466453885229,
+              0.3932238664829637,
+              0.07232948812851327
+            ],
+            [
+              0.07232948812851327,
+              0.3932238664829637,
+              0.5344466453885229
+            ]
+          ],
+          "value": -0.6067761335170362,
+          "weight_sums_f64": [
+            0.9999999999999999,
+            0.9999999999999999
+          ],
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "G5_zero_probability",
+      "observations": {
+        "entropic": {
+          "accepted": false,
+          "center": -1.0,
+          "driver_input_sha256": "eede79fc86194b84607ed8ccbf9f47e70bcc384c9c45186b904335d3ea50bf56",
+          "eta": 1.0,
+          "general_driver_solver": false,
+          "log_centered_partition_f64": -0.5662191695169728,
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "d510f80c06efae29e0b431e14d5d57f3fe8bbf0a4f9da358bd6e40837ed07798"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.fixed_eta_entropic.v1",
+          "sensitivity_f64": [
+            0.8807970779778823,
+            0.0,
+            0.11920292202211755
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "smooth ideal finite-law derivative",
+          "tilted_weights_f64": [
+            0.8807970779778823,
+            0.0,
+            0.11920292202211755
+          ],
+          "value": -0.4337808304830272,
+          "weight_sum_f64": 0.9999999999999999,
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        },
+        "polyhedral": {
+          "accepted": false,
+          "canonical_facet": 0,
+          "computed_active_facets": [
+            0
+          ],
+          "driver_input_sha256": "e09b3c2ed5427a07251424451fb1566ef47a16482703d373744d156870e54a56",
+          "exact_kappa": "1",
+          "facet_scores_f64": [
+            0.7615941559557647
+          ],
+          "full_fenchel_solver": false,
+          "kappa_f64": 1.0,
+          "log_normalizers_f64": [
+            0.4337808304830273
+          ],
+          "numerical_contract": "binary64/libm point estimates",
+          "operator_error_bound": null,
+          "provenance": {
+            "declared_ids": [
+              "declared-synthetic-joint-row",
+              "frozen-continuation",
+              "declared-reference-target"
+            ],
+            "paired_input_sha256": "d510f80c06efae29e0b431e14d5d57f3fe8bbf0a4f9da358bd6e40837ed07798"
+          },
+          "rigorous_interval": false,
+          "row_metadata": "caller declarations only; cost already included once in reward; no budget or STOP execution",
+          "scheme": "finite_joint_row.finite_facets.normalized_tilt.v1",
+          "sensitivity_f64": [
+            0.11920292202211755,
+            0.0,
+            0.8807970779778823
+          ],
+          "sensitivity_holds_fixed": "probabilities, innovations, driver and metadata; differentiates X_i=r_i+C_i",
+          "sensitivity_status": "selected branch derivative; at a real tie one subgradient, not unique",
+          "tie_contract": "exact equality of computed F64 scores; no claim of certified real active set",
+          "tilted_weights_f64": [
+            [
+              0.11920292202211755,
+              0.0,
+              0.8807970779778823
+            ]
+          ],
+          "value": 0.7615941559557647,
+          "weight_sums_f64": [
+            0.9999999999999999
+          ],
+          "weights_contract": "approximations to normalized ideal weights; F64 sums are reported, not forced to one"
+        }
+      },
+      "passed": true
+    },
+    {
+      "name": "G6_fixed_rejections",
+      "observations": [
+        {
+          "case": "empty row",
+          "exception": "InputError",
+          "message": "bounded joint row"
+        },
+        {
+          "case": "row type",
+          "exception": "InputError",
+          "message": "bounded joint row"
+        },
+        {
+          "case": "atom type",
+          "exception": "InputError",
+          "message": "Atom records required"
+        },
+        {
+          "case": "probability bool",
+          "exception": "InputError",
+          "message": "probability: number type"
+        },
+        {
+          "case": "negative probability",
+          "exception": "InputError",
+          "message": "probability range"
+        },
+        {
+          "case": "infinite probability",
+          "exception": "InputError",
+          "message": "probability: finite number"
+        },
+        {
+          "case": "mass deficit",
+          "exception": "InputError",
+          "message": "exact binary probabilities sum to one"
+        },
+        {
+          "case": "zero total mass",
+          "exception": "InputError",
+          "message": "exact binary probabilities sum to one"
+        },
+        {
+          "case": "rounded decimal mass",
+          "exception": "InputError",
+          "message": "exact binary probabilities sum to one"
+        },
+        {
+          "case": "nan reward",
+          "exception": "InputError",
+          "message": "reward: finite number"
+        },
+        {
+          "case": "zero-mass bad reward",
+          "exception": "InputError",
+          "message": "reward: finite number"
+        },
+        {
+          "case": "outcome overflow",
+          "exception": "NumericalFailure",
+          "message": "reward plus continuation: nonfinite arithmetic"
+        },
+        {
+          "case": "negative cost",
+          "exception": "InputError",
+          "message": "nonnegative recorded cost"
+        },
+        {
+          "case": "terminal int",
+          "exception": "InputError",
+          "message": "terminal bool"
+        },
+        {
+          "case": "empty identity",
+          "exception": "InputError",
+          "message": "bounded identity label"
+        },
+        {
+          "case": "missing innovation",
+          "exception": "InputError",
+          "message": "paired innovation required"
+        },
+        {
+          "case": "empty innovation",
+          "exception": "InputError",
+          "message": "innovation shape"
+        },
+        {
+          "case": "unequal dimensions",
+          "exception": "InputError",
+          "message": "common innovation dimension"
+        },
+        {
+          "case": "nan innovation",
+          "exception": "InputError",
+          "message": "innovation: finite number"
+        },
+        {
+          "case": "innovation bool",
+          "exception": "InputError",
+          "message": "innovation: number type"
+        },
+        {
+          "case": "h zero",
+          "exception": "InputError",
+          "message": "positive h"
+        },
+        {
+          "case": "h negative",
+          "exception": "InputError",
+          "message": "positive h"
+        },
+        {
+          "case": "h bool",
+          "exception": "InputError",
+          "message": "h: number type"
+        },
+        {
+          "case": "a infinity",
+          "exception": "InputError",
+          "message": "a: finite number"
+        },
+        {
+          "case": "kappa zero",
+          "exception": "InputError",
+          "message": "positive exact kappa"
+        },
+        {
+          "case": "kappa negative",
+          "exception": "InputError",
+          "message": "positive exact kappa"
+        },
+        {
+          "case": "eta zero",
+          "exception": "InputError",
+          "message": "positive eta"
+        },
+        {
+          "case": "eta negative",
+          "exception": "InputError",
+          "message": "positive eta"
+        },
+        {
+          "case": "eta bool",
+          "exception": "InputError",
+          "message": "eta: number type"
+        },
+        {
+          "case": "eta nan",
+          "exception": "InputError",
+          "message": "eta: finite number"
+        },
+        {
+          "case": "empty facets",
+          "exception": "InputError",
+          "message": "bounded facet catalog"
+        },
+        {
+          "case": "facet shape",
+          "exception": "InputError",
+          "message": "facet dimension"
+        },
+        {
+          "case": "facet infinity",
+          "exception": "InputError",
+          "message": "facet cost: finite number"
+        },
+        {
+          "case": "dot overflow",
+          "exception": "NumericalFailure",
+          "message": "beta innovation product: nonfinite arithmetic"
+        },
+        {
+          "case": "tilt underflow",
+          "exception": "NumericalFailure",
+          "message": "positive tilted weight underflow"
+        },
+        {
+          "case": "entropic underflow",
+          "exception": "NumericalFailure",
+          "message": "positive tilted weight underflow"
+        },
+        {
+          "case": "entropic perturbation underflow",
+          "exception": "NumericalFailure",
+          "message": "nonzero entropic perturbation underflow"
+        },
+        {
+          "case": "entropic exponent underflow",
+          "exception": "NumericalFailure",
+          "message": "nonzero entropic exponent underflow"
+        },
+        {
+          "case": "cost overflow",
+          "exception": "NumericalFailure",
+          "message": "h facet cost: nonfinite arithmetic"
+        },
+        {
+          "case": "atom cap",
+          "exception": "InputError",
+          "message": "bounded joint row"
+        },
+        {
+          "case": "facet cap",
+          "exception": "InputError",
+          "message": "bounded facet catalog"
+        },
+        {
+          "case": "dimension cap",
+          "exception": "InputError",
+          "message": "innovation shape"
+        },
+        {
+          "case": "identity shape",
+          "exception": "InputError",
+          "message": "three identities"
+        }
+      ],
+      "passed": true
+    }
+  ],
+  "no_models_rng_training_network": true,
+  "passed": true,
+  "pending": null,
+  "resources": {
+    "address_space_limit_bytes": [
+      268435456,
+      268435456
+    ],
+    "cpu_limit_seconds": [
+      5,
+      6
+    ],
+    "cpu_system_seconds": 0.086078,
+    "cpu_user_seconds": 0.241911,
+    "linux_maxrss_bytes": 14155776,
+    "scope": "one local Linux process; no cgroup/RSS hard-limit claim",
+    "wall_before_publication_seconds": 0.2211975860000166
+  },
+  "schema": "finite-monotone-local-verification-v1",
+  "source_after": [
+    {
+      "bytes": 8676,
+      "name": "finite_monotone.py",
+      "sha256": "8618199b6d56b1f7dbd7cc9091a0ecc969dd1c94d5186c1fbecf8a314c98e144"
+    },
+    {
+      "bytes": 13572,
+      "name": "verify_finite_monotone.py",
+      "sha256": "4bc6b24572e06df82315dda74de2ef3f0b1e962d35a08b7962438c6d63fbbcd3"
+    },
+    {
+      "bytes": 14626,
+      "name": "MONOTONE_TILTED_NDU_SOLVER_ZH.md",
+      "sha256": "df91464393bbbe3b173a7a5a8552f408ea32b26f532b5462e5b81a32aa354081"
+    }
+  ],
+  "source_before": [
+    {
+      "bytes": 8676,
+      "name": "finite_monotone.py",
+      "sha256": "8618199b6d56b1f7dbd7cc9091a0ecc969dd1c94d5186c1fbecf8a314c98e144"
+    },
+    {
+      "bytes": 13572,
+      "name": "verify_finite_monotone.py",
+      "sha256": "4bc6b24572e06df82315dda74de2ef3f0b1e962d35a08b7962438c6d63fbbcd3"
+    },
+    {
+      "bytes": 14626,
+      "name": "MONOTONE_TILTED_NDU_SOLVER_ZH.md",
+      "sha256": "df91464393bbbe3b173a7a5a8552f408ea32b26f532b5462e5b81a32aa354081"
+    }
+  ],
+  "tolerances": {
+    "absolute": 2e-13,
+    "relative": 2e-13
+  }
+}

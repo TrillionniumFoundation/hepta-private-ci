@@ -1,0 +1,52 @@
+{
+  "schema": "hepta-trajectory-ce-bounded-engineering-run-v1",
+  "complete": true,
+  "started_utc": "2026-12-17T06:51:42.504323+00:00",
+  "python_version": "3.12.16",
+  "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/tmp/hepta-trajectory-ce-20261216-v1/verify_trajectory_ce.py",
+    "--output",
+    "/tmp/hepta-trajectory-ce-20261216-v1/verification.json"
+  ],
+  "source": {
+    "path": "/tmp/hepta-trajectory-ce-20261216-v1/verify_trajectory_ce.py",
+    "bytes": 16609,
+    "sha256": "d60819fb8c6b1269210d4b7728172cce5c5452c1b5c41148c0e3c40374b19c25"
+  },
+  "execution_error": null,
+  "limits": {
+    "cpu_affinity": [
+      0
+    ],
+    "single_cpu": true,
+    "address_space_bytes": 268435456,
+    "cpu_seconds": 10,
+    "wall_seconds": 20,
+    "nice_increment": 15
+  },
+  "exit_code": 0,
+  "elapsed_wall_seconds": 0.7122667400108185,
+  "child_max_rss_KiB": 16088,
+  "artifacts": [
+    {
+      "path": "/tmp/hepta-trajectory-ce-20261216-v1/verification.json",
+      "bytes": 352435,
+      "sha256": "b366837bd2391dd58bbdc3fecbf029a55bef5a4860409fa46fc8e874d5f1ca3d"
+    },
+    {
+      "path": "/tmp/hepta-trajectory-ce-20261216-v1/oracle.stdout.txt",
+      "bytes": 187,
+      "sha256": "7f8ba94387cf9a9c324ddaae7657c594a7f8fc960641c7623d4b292ac0b75917"
+    },
+    {
+      "path": "/tmp/hepta-trajectory-ce-20261216-v1/oracle.stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "scope": "deterministic finite-tree standard-library oracle; no reset sampling, model or scientific trial"
+}

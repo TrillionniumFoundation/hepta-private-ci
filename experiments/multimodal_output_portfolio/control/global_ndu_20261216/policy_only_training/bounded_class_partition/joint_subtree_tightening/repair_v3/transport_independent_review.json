@@ -1,0 +1,101 @@
+{
+  "schema": "hepta.joint_subtree.transport_namespace_independent_review.v3",
+  "reviewer": "repo_audit",
+  "decision": "PASS_STATIC_DELTA",
+  "prior_complete_v2_review": "f04110ae7d73b514642dfe5096a3be8e14a78a1c",
+  "codec_full_review": "8a6f092bc48f064211d4f1ce54f8afc98b8915fa",
+  "review_basis": "Actual read-only local diff and Node built-in byte/hash processing of repair_v2 and repair_v3; no candidate Python execution.",
+  "actual_closure": {
+    "scope": "readonly source and bundle hashing only; no Python AST/import or math",
+    "manifest": {
+      "bytes": 3681,
+      "sha256": "ec85ae3dfc8f50e126fb580a2d6980f35ae4358296dc9f61212d7a7a94f531bd",
+      "git_blob": "ae7e5c6658dfcba1812998ea1c0ab9a046206e95"
+    },
+    "stage": {
+      "bytes": 7694,
+      "sha256": "bbb7a75276d290ee030f8d9658c5f0ba3efc2c3a2f5c3d1c8348657fe0396595",
+      "git_blob": "86dbff5b3fc11596f62021bbc9049218a2e6bc93"
+    },
+    "runner": {
+      "bytes": 34772,
+      "sha256": "293c224a9f57938f02277f5c04b1d84408a507423bf6b074b5b4765d2909c0ac",
+      "git_blob": "70a6af1ce0bf6ffcbe641c33ee600cbf6ea51ddd"
+    },
+    "bundles": {
+      "bundle_01.json": {
+        "bytes": 65528,
+        "sha256": "64a88ff4e35ea1324d7ca41f74db36d87abc3290a28982fa63f79aecaf3b0880",
+        "git_blob": "b22c9b822db88ed99609d433279393d1310c9623"
+      },
+      "bundle_02.json": {
+        "bytes": 63075,
+        "sha256": "c0d9302ca8631e232a98725697336e35b9e1d45cc4bbdbbd091d18ece1105b69",
+        "git_blob": "540630d44ab618b647d9d7eb50ecb02ef32ce3f4"
+      },
+      "bundle_03.json": {
+        "bytes": 63968,
+        "sha256": "917defb682daa8492fe89f5bee5b2afb6eaa4203cba340854493bb2060ed609b",
+        "git_blob": "fa1af73ce0524ecb4ca94a653d443ed80788084b"
+      },
+      "bundle_04.json": {
+        "bytes": 37008,
+        "sha256": "312228e2a25783b15a6442ab58f673b9174d1c196214ef85854d054800437c2f",
+        "git_blob": "1d695b5e0101d411c62ef07e830831e8ee5adc05"
+      }
+    },
+    "source_files": 12,
+    "source_bytes": 171052,
+    "old_inputs": 19,
+    "old_input_bytes": 5237853,
+    "exactly_one_TASK_literal_changed_in_each_runner_and_stage": true,
+    "all_other11_source_payloads_byte_equal": true,
+    "only_derived_manifest_fields_changed": true,
+    "all_runner_PINS_match": true,
+    "incoming_bytes": 233260,
+    "prelaunch_upper": 587193,
+    "prelaunch_limit": 589824,
+    "margin": 2631
+  },
+  "checked_delta": [
+    "bounded_runner.py and stage_sources.py each change exactly one fixed TASK path character from v2 to v3. Exact inverse recovers their fully reviewed v2 bytes.",
+    "All other11 source payloads, including codec,main,mathematical sources and original19-input index, are byte-identical.",
+    "Only the manifest task root,runner identity,bundle01 identity and stager identity change. The remaining three bundle files are byte-identical.",
+    "All12 source payloads were independently base64-decoded and matched by length,SHA256 and Git blob identity. Runner PINS plus its own new identity close the manifest.",
+    "60s whole phase,CPU30/31,observed256MiB RSS,shared2s cleanup,64KiB per-wire,32KiB logical dictionary,1MiB child payload and2MiB new-task cap remain unchanged.",
+    "Prelaunch bound stays587193<589824 with2631 bytes spare; bundle01 remains65528 bytes and must be transferred verbatim.",
+    "Strict incoming namespace validation is unchanged. No lock-file deletion or ignore rule is added; old v1 and v2 task data remain separate from the new v3 task."
+  ],
+  "historical_v2_stage": {
+    "job_id": "1a2869e0159-774e-3b3d",
+    "observations_reported_by_root": {
+      "exit_code": 1,
+      "owned_stage": false,
+      "staged_sources": 0,
+      "elapsed_seconds": 0.0502,
+      "zero_byte_infrastructure_lock_files": 4
+    },
+    "exact_exception_in_stdout": false,
+    "interpretation": "The observed extra files conflict with the unchanged exact incoming namespace. This is source-based attribution combined with root's remote directory observation, not a recovered exception traceback.",
+    "directly_read_remote_by_this_reviewer": false,
+    "numerical_execution_not_credited": true
+  },
+  "normal_handoff": [
+    "The proposed six create-only UTF8 transfers comprise four bundles,manifest and stager. No binary writer is used by that plan.",
+    "No claim is made that the text-editor implementation can never create sidecars; actual remote namespace and exact file identities remain subject to the original strict stage gate.",
+    "Extra protocol,review and provider logs stay outside TASK. Current actual source-staging success and later wire/output fit are still unobserved by this reviewer.",
+    "No automatic retry,relaxed namespace,deleted infrastructure file,new numerical cohort or enlarged budget is authorized by this review."
+  ],
+  "blockers": [],
+  "execution": {
+    "candidate_AST": false,
+    "candidate_import": false,
+    "candidate_functions": false,
+    "LP": false,
+    "CDF": false,
+    "actor_or_RNG": false,
+    "H": false,
+    "refs": false,
+    "readonly_Node_identity_processing": true
+  }
+}

@@ -1,0 +1,633 @@
+{
+  "phase": "install",
+  "status": "passed",
+  "manifest": {
+    "bytes": 12004,
+    "sha256": "1f3bf6b1acbe217a9082c7cb1eb3a9488a925f2bf583f2f79f1e08f3550f5e5f",
+    "git_blob": "09ad84fc57792233e66e4b6d347ecc1d27608973"
+  },
+  "commands": [
+    {
+      "name": "install_venv",
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-m",
+        "venv",
+        "/home/runner/work/_temp/ndu-muni-euler-venv"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "deadline_budget_seconds": 239.99857511200005,
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-muni-euler-engineering/install_venv.launch.json",
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-m",
+        "venv",
+        "/home/runner/work/_temp/ndu-muni-euler-venv"
+      ],
+      "pid": 2531,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "rusage": {
+        "user_seconds": 2.13774,
+        "system_seconds": 0.141265,
+        "max_rss_kib_linux": 73324,
+        "max_rss_bytes_linux": 75083776,
+        "minor_faults": 38146,
+        "major_faults": 18,
+        "voluntary_context_switches": 257,
+        "involuntary_context_switches": 60
+      },
+      "child_limits_observed": {
+        "pid": 2531,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false,
+        "nice": 0
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "wall_seconds": 2.4168651080000245,
+      "deadline_exceeded_at_final_observation": false,
+      "passed": true
+    },
+    {
+      "name": "install_wheels",
+      "argv": [
+        "/home/runner/work/_temp/ndu-muni-euler-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-input",
+        "--disable-pip-version-check",
+        "--no-cache-dir",
+        "--only-binary=:all:",
+        "--no-deps",
+        "--require-hashes",
+        "--retries",
+        "0",
+        "--timeout",
+        "30",
+        "--report",
+        "/home/runner/work/_temp/ndu-muni-euler-engineering/install_report.json",
+        "-r",
+        "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "deadline_budget_seconds": 237.58081498400003,
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-muni-euler-engineering/install_wheels.launch.json",
+        "/home/runner/work/_temp/ndu-muni-euler-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "--isolated",
+        "install",
+        "--no-input",
+        "--disable-pip-version-check",
+        "--no-cache-dir",
+        "--only-binary=:all:",
+        "--no-deps",
+        "--require-hashes",
+        "--retries",
+        "0",
+        "--timeout",
+        "30",
+        "--report",
+        "/home/runner/work/_temp/ndu-muni-euler-engineering/install_report.json",
+        "-r",
+        "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock"
+      ],
+      "pid": 2553,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "rusage": {
+        "user_seconds": 20.693043,
+        "system_seconds": 1.598497,
+        "max_rss_kib_linux": 151632,
+        "max_rss_bytes_linux": 155271168,
+        "minor_faults": 175894,
+        "major_faults": 8,
+        "voluntary_context_switches": 9879,
+        "involuntary_context_switches": 218
+      },
+      "child_limits_observed": {
+        "pid": 2553,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false,
+        "nice": 0
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 5219,
+          "sha256": "d11339d806377d3eadee25910ff08119b79a74c75d94d6920e2d692b21a8b5d5",
+          "git_blob": "c314ca861e727d6f2c9472056a7f2e512ee8f044"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "wall_seconds": 23.661146081,
+      "deadline_exceeded_at_final_observation": false,
+      "passed": true
+    },
+    {
+      "name": "install_check",
+      "argv": [
+        "/home/runner/work/_temp/ndu-muni-euler-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "deadline_budget_seconds": 213.91835567300004,
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-muni-euler-engineering/install_check.launch.json",
+        "/home/runner/work/_temp/ndu-muni-euler-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "check"
+      ],
+      "pid": 2582,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "rusage": {
+        "user_seconds": 0.27582799999999996,
+        "system_seconds": 0.029980999999999997,
+        "max_rss_kib_linux": 37176,
+        "max_rss_bytes_linux": 38068224,
+        "minor_faults": 9774,
+        "major_faults": 0,
+        "voluntary_context_switches": 5,
+        "involuntary_context_switches": 4
+      },
+      "child_limits_observed": {
+        "pid": 2582,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false,
+        "nice": 0
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 30,
+          "sha256": "9261363b733079a641c2e4cc9bc46ffa1d8336945a87f807b6cf68847dbc9b09",
+          "git_blob": "c688d8ccdad82420475fc31cb40020cccfeeef2b"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "wall_seconds": 0.32343602500000657,
+      "deadline_exceeded_at_final_observation": false,
+      "passed": true
+    },
+    {
+      "name": "install_freeze",
+      "argv": [
+        "/home/runner/work/_temp/ndu-muni-euler-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "state": "finished",
+      "wall_timeout": false,
+      "requested_limits": {
+        "cpu_affinity_count": 1
+      },
+      "requested_cpu": 0,
+      "thread_environment": {
+        "OMP_NUM_THREADS": "1",
+        "MKL_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "NUMEXPR_NUM_THREADS": "1"
+      },
+      "cuda_visible_devices": "",
+      "deadline_budget_seconds": 213.59360768400003,
+      "launcher_argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python",
+        "-I",
+        "-u",
+        "-B",
+        "/home/runner/work/hepta-private-ci/hepta-private-ci/experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_ci_supervisor.py",
+        "_child",
+        "/home/runner/work/_temp/ndu-muni-euler-engineering/install_freeze.launch.json",
+        "/home/runner/work/_temp/ndu-muni-euler-venv/bin/python",
+        "-I",
+        "-m",
+        "pip",
+        "freeze",
+        "--all"
+      ],
+      "pid": 2583,
+      "unexpected_live_group_after_leader": false,
+      "owned_group_absent": true,
+      "returncode": 0,
+      "rusage": {
+        "user_seconds": 0.251349,
+        "system_seconds": 0.026036,
+        "max_rss_kib_linux": 36400,
+        "max_rss_bytes_linux": 37273600,
+        "minor_faults": 9625,
+        "major_faults": 0,
+        "voluntary_context_switches": 1,
+        "involuntary_context_switches": 5
+      },
+      "child_limits_observed": {
+        "pid": 2583,
+        "python_optimization": 0,
+        "affinity": [
+          0
+        ],
+        "address_space": [
+          -1,
+          -1
+        ],
+        "cpu_seconds": [
+          -1,
+          -1
+        ],
+        "core": [
+          0,
+          -1
+        ],
+        "bounded_gate": false,
+        "nice": 0
+      },
+      "log_files": {
+        ".stdout": {
+          "bytes": 2523,
+          "sha256": "3be254bfcc590cc44259b3ff39eaabf735641b84e958fa10dc9209f77a91c393",
+          "git_blob": "739c6a6508aa8ad25525df5b55320f4dac2b7d47"
+        },
+        ".stderr": {
+          "bytes": 0,
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+        }
+      },
+      "wall_seconds": 0.2832768339999916,
+      "deadline_exceeded_at_final_observation": false,
+      "passed": true
+    }
+  ],
+  "python": "3.12.16",
+  "training_updates": 0,
+  "rng_draw_calls": 0,
+  "scientific_trial": false,
+  "source_before": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_field.py": {
+      "bytes": 15956,
+      "sha256": "7cda8daf4133abce3d1647fade31ca39b62e9b35c5ba223ed28ba73212d0ffd7",
+      "git_blob": "88bef75c7ab8212c34de31d0f51cf3405f484c68"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_finish_execution.py": {
+      "bytes": 11423,
+      "sha256": "0e1189f3e94a4cb82cdcff6cbfa2350f976d551dc24c54a08985229fc6679cf6",
+      "git_blob": "2e380e522a828b3a3d104eae350a8a2fe69c3ff2"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/verify_muni_euler_adapter.py": {
+      "bytes": 21649,
+      "sha256": "14d2cf567f99e3ac83ac355a8111191638c5e2e33b7d252df6f3b3edb4af3b0a",
+      "git_blob": "c4ce51cd9055e1d44a549a50a71e8af62f8d344b"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_budget.py": {
+      "bytes": 3977,
+      "sha256": "8822cce0c99507795834d2114ac0e7cf5dcc8067136a142ffbff543c489c1c1e",
+      "git_blob": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/EULER_ADAPTER_CONTRACT_ZH.md": {
+      "bytes": 11023,
+      "sha256": "024dcb9b3967e1e2b3b1d651b52457a326c44c882d247785f1d01d40a497d34f",
+      "git_blob": "025b6cd7bb2e605f5ed72121348aa5fdf863bcec"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/EULER_ADAPTER_GATE_PROTOCOL_ZH.md": {
+      "bytes": 6542,
+      "sha256": "21b498e2cc558932df06c509535b2e88d56aa2685a736fabb548c8ca42582681",
+      "git_blob": "f9fe6e6485c9c11b3eb889249f8cce73105955f2"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/euler_adapter_ast_preflight.json": {
+      "bytes": 1790,
+      "sha256": "d55f2a6cf2c0d59eafd4fa7c6437d5a9f4ae9e1a8391a446a3c50689d0a02c14",
+      "git_blob": "bfc73ec04f7e9feb738d48ea66edc57e34af26a5"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/euler_adapter_repo_review.json": {
+      "bytes": 5060,
+      "sha256": "0b14f9c6ebb11463e91fa7895bea87a14da9cc54153b3cd2f25850b446ddaf79",
+      "git_blob": "3182d40a684ae9b1130fbaf683ebf888c03db5e0"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/euler_adapter_runtime_review.json": {
+      "bytes": 4996,
+      "sha256": "5e62f88731379a359e1c65b75d25e43e0c37004f0a4d40fdf26a54ce2ab961db",
+      "git_blob": "c7ea44ea6cf058caba3d0a86c505861c4752fa19"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/PROTOCOL.md": {
+      "bytes": 7420,
+      "sha256": "f1c3bd85b0f6b240c7d3d27ab7cce7264b0149c9bfa77605fbbf690344689ed8",
+      "git_blob": "e493353c56b1aa991ed44d7fbabdbdf7d68f668c"
+    },
+    "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/flow.py": {
+      "bytes": 28851,
+      "sha256": "c23cabb631d4b4a108e1953a61f9dc80f38645897d750a66b936c7db08ef8823",
+      "git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662"
+    },
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": {
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+      "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_ci_supervisor.py": {
+      "bytes": 25385,
+      "sha256": "0e1f2a5c9da354c2653d2f4962e0c72225275448c3d81486247b085874b221f2",
+      "git_blob": "5bf14cd9ad825f1d6eae4b46482d6cd8563b6047"
+    },
+    ".github/workflows/ndu-muni-euler-engineering.yml": {
+      "bytes": 11481,
+      "sha256": "583bcf7fdf5e04b54a5cd30b9cad584927d3dafc0450066d7228f4c2ea173566",
+      "git_blob": "f7c1d58572b46bdd5a0ee174ab865874a88565e2"
+    }
+  },
+  "installed_wheels": {
+    "torch": {
+      "version": "2.14.1+cpu",
+      "sha256": "5a6363570c753812540a05eb82380e329469cbe668643e88111414c12627711f"
+    },
+    "numpy": {
+      "version": "2.4.6",
+      "sha256": "90f9849678c75fe7afa2d348ac842c168b0a4d3d61919687216dfc547976d853"
+    },
+    "filelock": {
+      "version": "3.20.3",
+      "sha256": "4b0dda527ee31078689fc205ec4f1c1bf7d56cf88b6dc9426c4f230e46c2dce1"
+    },
+    "typing_extensions": {
+      "version": "4.15.0",
+      "sha256": "f0fa19c6845758ab08074a0cfa8b7aecb71c999ca73d62883bc25cc018c4e548"
+    },
+    "setuptools": {
+      "version": "80.9.0",
+      "sha256": "062d34222ad13e0cc312a4c02d73f059e86a4acbfbdea8f8f76b28c99f306922"
+    },
+    "sympy": {
+      "version": "1.14.0",
+      "sha256": "e091cc3e99d2141a0ba2847328f5479b05d94a6635cb96148ccb3f34671bd8f5"
+    },
+    "networkx": {
+      "version": "3.5",
+      "sha256": "0030d386a9a06dee3565298b4a734b68589749a544acbb6c412dc9e2489ec6ec"
+    },
+    "jinja2": {
+      "version": "3.1.6",
+      "sha256": "85ece4451f492d0c13c5dd7c13a64681a86afae63a5f347908daf103ce6d2f67"
+    },
+    "fsspec": {
+      "version": "2025.9.0",
+      "sha256": "530dc2a2af60a414a832059574df4a6e10cce927f6f4a78209390fe38955cfb7"
+    },
+    "mpmath": {
+      "version": "1.3.0",
+      "sha256": "a0b2b9fe80bbcd81a6647ff13108738cfb482d481d826cc0e02f5b35e5c88d2c"
+    },
+    "markupsafe": {
+      "version": "3.0.3",
+      "sha256": "d6dd0be5b5b189d31db7cda48b91d7e0a9795f31430b7f271219ab30f1d3ac9d"
+    }
+  },
+  "source_after": {
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_field.py": {
+      "bytes": 15956,
+      "sha256": "7cda8daf4133abce3d1647fade31ca39b62e9b35c5ba223ed28ba73212d0ffd7",
+      "git_blob": "88bef75c7ab8212c34de31d0f51cf3405f484c68"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_finish_execution.py": {
+      "bytes": 11423,
+      "sha256": "0e1189f3e94a4cb82cdcff6cbfa2350f976d551dc24c54a08985229fc6679cf6",
+      "git_blob": "2e380e522a828b3a3d104eae350a8a2fe69c3ff2"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/verify_muni_euler_adapter.py": {
+      "bytes": 21649,
+      "sha256": "14d2cf567f99e3ac83ac355a8111191638c5e2e33b7d252df6f3b3edb4af3b0a",
+      "git_blob": "c4ce51cd9055e1d44a549a50a71e8af62f8d344b"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/finish_budget.py": {
+      "bytes": 3977,
+      "sha256": "8822cce0c99507795834d2114ac0e7cf5dcc8067136a142ffbff543c489c1c1e",
+      "git_blob": "a98a8f811ffd4295b7ae9dc4b674e40a09a74356"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/EULER_ADAPTER_CONTRACT_ZH.md": {
+      "bytes": 11023,
+      "sha256": "024dcb9b3967e1e2b3b1d651b52457a326c44c882d247785f1d01d40a497d34f",
+      "git_blob": "025b6cd7bb2e605f5ed72121348aa5fdf863bcec"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/EULER_ADAPTER_GATE_PROTOCOL_ZH.md": {
+      "bytes": 6542,
+      "sha256": "21b498e2cc558932df06c509535b2e88d56aa2685a736fabb548c8ca42582681",
+      "git_blob": "f9fe6e6485c9c11b3eb889249f8cce73105955f2"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/euler_adapter_ast_preflight.json": {
+      "bytes": 1790,
+      "sha256": "d55f2a6cf2c0d59eafd4fa7c6437d5a9f4ae9e1a8391a446a3c50689d0a02c14",
+      "git_blob": "bfc73ec04f7e9feb738d48ea66edc57e34af26a5"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/euler_adapter_repo_review.json": {
+      "bytes": 5060,
+      "sha256": "0b14f9c6ebb11463e91fa7895bea87a14da9cc54153b3cd2f25850b446ddaf79",
+      "git_blob": "3182d40a684ae9b1130fbaf683ebf888c03db5e0"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/euler_adapter_runtime_review.json": {
+      "bytes": 4996,
+      "sha256": "5e62f88731379a359e1c65b75d25e43e0c37004f0a4d40fdf26a54ce2ab961db",
+      "git_blob": "c7ea44ea6cf058caba3d0a86c505861c4752fa19"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/PROTOCOL.md": {
+      "bytes": 7420,
+      "sha256": "f1c3bd85b0f6b240c7d3d27ab7cce7264b0149c9bfa77605fbbf690344689ed8",
+      "git_blob": "e493353c56b1aa991ed44d7fbabdbdf7d68f668c"
+    },
+    "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/flow.py": {
+      "bytes": 28851,
+      "sha256": "c23cabb631d4b4a108e1953a61f9dc80f38645897d750a66b936c7db08ef8823",
+      "git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662"
+    },
+    "experiments/multimodal_output_portfolio/control/renewal/torch_adapter_20261216/requirements_cpu.lock": {
+      "bytes": 2726,
+      "sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+      "git_blob": "289f1d16a94510d97255b08926dca12d01303c1f"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "scripts/format.py": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "scripts/just-shell.py": {
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    "experiments/multimodal_output_portfolio/control/global_ndu_20261216/finish_hazard_reference/muni_euler_ci_supervisor.py": {
+      "bytes": 25385,
+      "sha256": "0e1f2a5c9da354c2653d2f4962e0c72225275448c3d81486247b085874b221f2",
+      "git_blob": "5bf14cd9ad825f1d6eae4b46482d6cd8563b6047"
+    },
+    ".github/workflows/ndu-muni-euler-engineering.yml": {
+      "bytes": 11481,
+      "sha256": "583bcf7fdf5e04b54a5cd30b9cad584927d3dafc0450066d7228f4c2ea173566",
+      "git_blob": "f7c1d58572b46bdd5a0ee174ab865874a88565e2"
+    }
+  },
+  "source_unchanged": true,
+  "wall_seconds": 26.692938274,
+  "wall_limit_seconds": 240,
+  "wall_limit_exceeded": false
+}

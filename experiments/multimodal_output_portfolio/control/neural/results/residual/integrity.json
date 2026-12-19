@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.neural.residual.local-integrity.v1",
+  "archive_sha256": "2606b0be6117fb0dd8dd8aaf003477484c72f9436b3073261e44ef88daee66b2",
+  "archive_bytes": 871861,
+  "result_sha256": "fe8c5da8b87159b3039b8548dbce55947c6d9113be51036b8c8b15571cd9d850",
+  "artifact_manifest_sha256": "9dcc3b00f5b2f62b870779073c4a7a389060e6f57ede680d6d4ed795fc8a8b0a",
+  "cloud_receipt_sha256": "9cf16c2b9c5cfdb614961bce9ffdd64dce5fa4a2ce54ebecff0f1eb9473bbcc5",
+  "verified_manifest_members": 37,
+  "frozen_source_matches_existing_repo_files": true,
+  "frozen_residual_source_repo_path": "../../run_residual_refinement.py",
+  "frozen_base_source_repo_path": "../../run_neural_portfolio.py",
+  "copied_content_is_original_bytes": true,
+  "outcome": "controller_gate_failed_test_not_opened",
+  "test_evaluated": false,
+  "notes": "All 37 declared output members retained. Two identical frozen source copies from the archive resolve to existing repository files; no model training or test execution was repeated during integrity review.",
+  "provider_logs": [
+    {
+      "path": "source_stdout.log",
+      "bytes": 152,
+      "sha256": "c19d974bd64ece4ef48bdb9450f54c905c7fd4cb7f4bf27d609d865d7ffd9dd5"
+    },
+    {
+      "path": "source_stderr.log",
+      "bytes": 452,
+      "sha256": "40a6386d302f7c8874aa7cc316109b709e495e3c95c21720e7db6e8a14ea9d37"
+    }
+  ],
+  "stderr_interpretation": "One PyTorch UserWarning from converting tensors to scalar values for logging at line210. No exception; frozen source unchanged; completed steps and gates are retained."
+}

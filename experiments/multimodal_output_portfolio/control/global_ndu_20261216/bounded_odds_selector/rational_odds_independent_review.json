@@ -1,0 +1,199 @@
+{
+  "schema": "hepta-rational-odds-independent-static-review-v1",
+  "status": "no_static_mathematical_blocker_in_reviewed_scope",
+  "document": {
+    "path": "bounded_odds_selector/RATIONAL_ODDS_BRIDGE_ZH.md",
+    "git_blob": "1b04213b9eb77bbf5dbd06e01cbf302de7ad80d5",
+    "bytes": 10776,
+    "sha256": "6e658f384e4098a19e29058bac0fbadc87685c90a30317440e311248db879623",
+    "lines": 214
+  },
+  "reviewer": "repo_audit",
+  "read_scope": {
+    "document": "Full 215-line candidate was read.",
+    "upstream": "Existing R20/R21 selector, bounded-odds and quantization contracts were reviewed earlier; this review does not claim a new full upstream repository audit.",
+    "new_native_source": "No rational-odds HIA source exists in this review; the anticipated 173 operations is a design estimate, not a measured emitted program."
+  },
+  "findings": [
+    {
+      "topic": "Exact exponential bracket",
+      "conclusion": "The positive S12 partial sum and geometric bound beginning at term13 prove 20085/1000 < exp(3) < 20086/1000. Both endpoint cross differences and the stated rational U12 identity were independently checked."
+    },
+    {
+      "topic": "Prefix arithmetic and canonical choice",
+      "conclusion": "For a/b, base numerator b*S and denominator b*K are necessary. The prefix formula, stable (q,index) sorting, k=0 initialization, strict comparison and minimum-k tie rule correctly represent the local odds polytope. Inactive inputs remain subject to u16 validation."
+    },
+    {
+      "topic": "Unsigned width and packed word",
+      "conclusion": "D<=100430, N<=6581680050 and cross product<=660998127421500 fit below 2^17,2^33,2^50 respectively on the declared legal domain. Layout N*2^22+D*32+highmask is lossless below 2^55, valid word is positive, and the documented odd legal example 11866679429895299 is not exactly representable by binary64. Invalid-path wrapping is not falsely covered by the legal-domain no-overflow proof."
+    },
+    {
+      "topic": "Sharp odds gap",
+      "conclusion": "The same-prefix distribution TV is deltaR*r/((Rlo+r)*(Rhi+r)). Its derivative has sign Rlo*Rhi-r^2, positive for 0<=r<=4 in this profile. K=5 with one low action attains C*span(q), C=400/58011131. The ~966.85 factor compares worst-case odds constants only."
+    },
+    {
+      "topic": "Outward interval direction",
+      "conclusion": "Monotonicity in q and antitonicity in R give Delta*T_Rhi(l) <= T_exp3(q) <= Delta*T_Rlo(u). With identical l,u,Delta the interval nests inside the old R21/R20 interval. Width <= Delta*maxlegal(u-l)+Delta*C*spanlegal(l); point-valued u16 input gives the stated nonsharp <1.5*Delta bound."
+    },
+    {
+      "topic": "Bellman and shared parameters",
+      "conclusion": "The statewise class nesting needs the same complete law, cost and feasible-history contract. Rhi supplies a lower bound on the shared85 optimum partition; Rlo statewise upper is not an attainable shared85 candidate upper. Candidate CE gap additionally requires a positive lower partition bound and an actual same-target candidate upper."
+    },
+    {
+      "topic": "Migration boundary",
+      "conclusion": "The new scale/layout/program version, rational oracle and exact host transport are required. Old R20/R21 source, packed decoder, 830+830 cohort and <=64 SafeCore profile remain unchanged. No new primitive/opcode, compiler success, native correctness or GPU capability is inferred."
+    }
+  ],
+  "proof_arithmetic": {
+    "kind": "JavaScript BigInt checks of printed proof identities only",
+    "not_a_gate": true,
+    "checks": [
+      {
+        "name": "S12 numerator recurrence",
+        "actual": "9620848953",
+        "expected": "9620848953",
+        "passed": true
+      },
+      {
+        "name": "12 factorial",
+        "actual": "479001600",
+        "expected": "479001600",
+        "passed": true
+      },
+      {
+        "name": "Rlo below S12 cross difference",
+        "actual": "101817000",
+        "expected": "101817000",
+        "passed": true
+      },
+      {
+        "name": "geometric tail rational equality",
+        "actual": "94238742247597416268800",
+        "expected": "94238742247597416268800",
+        "passed": true
+      },
+      {
+        "name": "Rhi above U12 cross difference",
+        "actual": "31616875800",
+        "expected": "31616875800",
+        "passed": true
+      },
+      {
+        "name": "C denominator product",
+        "actual": "580111310",
+        "expected": "580111310",
+        "passed": true
+      },
+      {
+        "name": "C below 1/145000 margin",
+        "actual": "11131",
+        "expected": "11131",
+        "passed": true
+      },
+      {
+        "name": "max numerator",
+        "actual": "6581680050",
+        "expected": "6581680050",
+        "passed": true
+      },
+      {
+        "name": "max cross product",
+        "actual": "660998127421500",
+        "expected": "660998127421500",
+        "passed": true
+      },
+      {
+        "name": "odd packed example numerator",
+        "actual": "2829236848",
+        "expected": "2829236848",
+        "passed": true
+      },
+      {
+        "name": "odd packed example denominator",
+        "actual": "43172",
+        "expected": "43172",
+        "passed": true
+      },
+      {
+        "name": "odd packed example full word",
+        "actual": "11866679429895299",
+        "expected": "11866679429895299",
+        "passed": true
+      },
+      {
+        "name": "point width margin below 3/2",
+        "actual": "5583131",
+        "expected": "5583131",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20085 k=1",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20085 k=2",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20085 k=3",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20085 k=4",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20086 k=1",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20086 k=2",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20086 k=3",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      },
+      {
+        "name": "nonuniform tie a=20086 k=4",
+        "actual": "0",
+        "expected": "0",
+        "passed": true
+      }
+    ]
+  },
+  "execution": {
+    "python_ast": false,
+    "imports": false,
+    "oracle_cases": false,
+    "h_requests": false,
+    "randomness": false,
+    "actor": false,
+    "training": false,
+    "cdf": false,
+    "numerical_integration": false,
+    "vm": false,
+    "new_gate": false,
+    "ref_updates": false,
+    "hia_or_native": false
+  },
+  "limitations": [
+    "Static mathematics and interface review only.",
+    "No all-input machine proof or new native result.",
+    "No source-provenance, true action-value interval, natural quality, shared-neural expressivity or global-training-optimum conclusion."
+  ]
+}

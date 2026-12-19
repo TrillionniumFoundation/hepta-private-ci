@@ -1,0 +1,204 @@
+{
+  "schema": "hepta.sequence-cache.compile-input-fix.delivery.v2",
+  "status": "SOURCE_FROZEN_STATIC_PEER_COMPLETE_EXECUTION_PENDING_ROOT_SINGLE_TRIGGER",
+  "source_commit": "f6c34307bdd884b577783bac6e5617779eaaaae9",
+  "source_tree": "d0f02b1772c101b8aea870df5e1fe3b1b362dfce",
+  "base_commit": "c3955df63675bcfdb759974d914d585e21980731",
+  "engineering_event_sha": null,
+  "actual_run_id": null,
+  "source_pin_count": 30,
+  "source_pin_bytes": 758197,
+  "source_product_code_changed": false,
+  "source_base_distance": 5,
+  "selected_pins_do_not_replace_full_workspace": true,
+  "original_failed_run": {
+    "run_id": "50304023397",
+    "job_id": "155165001753",
+    "artifact_id": "17237429060",
+    "archive": {
+      "bytes": 971966,
+      "sha256": "6ad30b2799308dd0b1c26cce1cfd0cf09eaacabeb0cb5bd2548f6ab775b4d99e",
+      "git_blob": "0a7558d3cb94d946f83e0da9add74f48aff1accd"
+    },
+    "receipt": {
+      "bytes": 72993,
+      "sha256": "b37d16051463b6e800b4af4cf422cbb163c554a2e582a467a8ecf41e40a6535c",
+      "git_blob": "c82005ea5936887f481c8bb47475588dcae90831"
+    },
+    "original_run": {
+      "bytes": 7397,
+      "sha256": "fa8f85db9294f2095ec42c73b5c044a4096fe73e11072636f71fa31cf761ede6",
+      "git_blob": "883dd6e01ef5199421eb0307ab2f9c4af501d045"
+    },
+    "source_commit": "f6c34307bdd884b577783bac6e5617779eaaaae9",
+    "test_exit_code": 101,
+    "test_elapsed_seconds": 973.2382440567017,
+    "group_absent": true,
+    "has_junit": false,
+    "fix_state": "not_started",
+    "fmt_state": "not_started",
+    "source_before_test_clean": true,
+    "history_preserved": true,
+    "rerun_attempt": false
+  },
+  "minimal_input_fix": {
+    "add_sparse_directory": "docs/modules",
+    "add_complete_NUL_tree_path": "docs/modules",
+    "added_pins": [
+      {
+        "path": "codex-rs/hepta-fleet/src/module_catalog.rs",
+        "git_blob": "0790a39596629b0d042cd1a343688f9f1cb43400",
+        "bytes": 14778,
+        "sha256": "1372843a06d3aaefaad74b6adcd22a5720189e8f43f35cb59c26c336e6cd56fd"
+      },
+      {
+        "path": "docs/modules/MODULES.json",
+        "git_blob": "e4a5965a06b0af917130bd929158e714684a91bc",
+        "bytes": 60117,
+        "sha256": "be10ee569a0a12c94631e0d5f25e5ee627b337369e8bccf5b75f236c98d444a5"
+      }
+    ],
+    "new_run_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/RUN_ACTIONS.json",
+    "new_workflow": ".github/workflows/ndu-sequence-cache-engineering-v2.yml",
+    "old_run_or_workflow_changed": false
+  },
+  "packages": [
+    "codex-hepta-infer-core",
+    "codex-hepta-infer-worker-host"
+  ],
+  "required_tests": [
+    "sequence_feature_v3::cache_v4::tests::revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop",
+    "sequence_feature_v3::cache_v4::tests::expiry_replacement_charges_old_borrow_and_preserves_expected_hash",
+    "sequence_feature_v3::cache_v4::tests::empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation",
+    "sequence_feature_v3::cache_v4::tests::fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge",
+    "sequence_feature_v3::cache_v4::tests::a_separately_borrowed_mask_keeps_the_retired_entry_charged",
+    "model_worker::sequence_v3::tests::cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation"
+  ],
+  "commands": [
+    "just test --locked -p codex-hepta-infer-core -p codex-hepta-infer-worker-host",
+    "just fix -p codex-hepta-infer-core -p codex-hepta-infer-worker-host",
+    "just fmt --base c3955df63675bcfdb759974d914d585e21980731"
+  ],
+  "unchanged_limits": {
+    "job_minutes": 45,
+    "gate_minutes": 36,
+    "rust_install_minutes": 5,
+    "command_window_seconds": 2040,
+    "test_seconds": 1200,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "strict_whole_process_wall_claimed": false,
+    "physical_memory_or_aggregate_cpu_limit_claimed": false
+  },
+  "all_old_28_pins_and_two_engineering_originals_verified_from_actual_zip": true,
+  "original_source_REST_reads_for_added_pins_at_f6_and_fc": true,
+  "postprocessed_content_tested": false,
+  "fix_fmt_changes_require_ROOT_review": true,
+  "new_compilation_or_tests_claimed": false,
+  "full_CellUpdate_or_all_cache_consumer_migration_claimed": false,
+  "author_operations": {
+    "original_artifact_IO": true,
+    "source_text_and_hash": true,
+    "candidate_AST": false,
+    "candidate_import": false,
+    "compiler": false,
+    "tests": false,
+    "H_calls": 0,
+    "ref_writes": 0
+  },
+  "local_root": "/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/sequence_cache_actions_v2",
+  "files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/run_sequence_cache_ci.py",
+      "local_name": "run_sequence_cache_ci.py",
+      "git_blob": "039cdbde1174cbe6b87f0d8a8ab0936a8042dfd9",
+      "bytes": 25316,
+      "sha256": "79795e9513a49f28b8cafaecea78f1cf6c7770fe9a82c6ed1fb9c69249521c54",
+      "lines": 356
+    },
+    {
+      "path": ".github/workflows/ndu-sequence-cache-engineering-v2.yml",
+      "local_name": "ndu-sequence-cache-engineering-v2.yml",
+      "git_blob": "934d84f25b273080d1e73588a737073c14b99517",
+      "bytes": 4665,
+      "sha256": "4d7e56a8d5ce19905ae64c347eb75d62ff27918749cf4fb08a1d887707876881",
+      "lines": 114
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/RUN_ACTIONS.json",
+      "local_name": "RUN_ACTIONS.json",
+      "git_blob": "52f2366c03c26bf3d6e786a0616b68493ef78d42",
+      "bytes": 9052,
+      "sha256": "de2b86f3b8fa418c5184d79dae0ff140afecfe1c810eeccbf9e49df4af342524",
+      "lines": 222
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/PROTOCOL_ZH.md",
+      "git_blob": "02731a4c505d5faf1f6e0ba9bb0a2e9df57c1e23",
+      "bytes": 5429,
+      "sha256": "ab92e18a7c74b60e80e24be84288b86e8b3c6560760c6b7e948a7ed1c48f76ab",
+      "lines": 58,
+      "local_name": "PROTOCOL_ZH.md"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/STATIC_TEXT_CHECKS.json",
+      "git_blob": "8dd6d8450f4613bdc04b6a3a4dd081cd146873fd",
+      "bytes": 2947,
+      "sha256": "b47d6636640a598a6d7082c6c261145f530723c9e7960e5dd3e2450050870184",
+      "lines": 88,
+      "local_name": "STATIC_TEXT_CHECKS.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/ORIGINAL_FAILURE_SELECTED_RECEPTION.json",
+      "git_blob": "636b588d21f03270c8e8556788b09d2f1552b2aa",
+      "bytes": 11860,
+      "sha256": "49a85fcfc301bb5dadf3337d6fe405ddf92e6c05ba879bfce3b3bbe8ef4d10cd",
+      "lines": 364,
+      "local_name": "ORIGINAL_FAILURE_SELECTED_RECEPTION.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/PATH_OBSERVATIONS.tool_results.json",
+      "git_blob": "daf5bf6fad67aa00909d590724a44fadba6d2ede",
+      "bytes": 8769,
+      "sha256": "79e2e11eba4b51d795fb275db4046889a56ee874cf9a80d4be92edb86c7ab187",
+      "lines": 227,
+      "local_name": "PATH_OBSERVATIONS.tool_results.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/COMPILE_INPUT_REVIEW_ZH.md",
+      "git_blob": "3f1cc304541e0296fa50b749bf9d8c98b08453fe",
+      "bytes": 3788,
+      "sha256": "a520be2cf2d4c4781178bf09b123f16283ff70b1f467c98ff5e50cda240fd63d",
+      "lines": 44,
+      "local_name": "COMPILE_INPUT_REVIEW_ZH.md"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/COMPILE_INPUT_SCOPE.json",
+      "git_blob": "508a3cee222f32c754fc7726d0737c222eede6d5",
+      "bytes": 90124,
+      "sha256": "0aaad3e9ff628437112488e1c5353b544d0998cac126bd645121e473cb935884",
+      "lines": 2051,
+      "local_name": "COMPILE_INPUT_SCOPE.json"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/sequence_cache_actions_v2/INDEPENDENT_PEER_ZH.md",
+      "local_name": "INDEPENDENT_PEER_ZH.md",
+      "git_blob": "ad7e914ec72f6507277822f3c64502103c639bea",
+      "bytes": 3561,
+      "sha256": "4f28cc1993bf4794c2130c981048a1725aab973ee5e472bafa1b38c3ee290cfa",
+      "lines": 31
+    }
+  ],
+  "payload_files": 10,
+  "payload_bytes": 165511,
+  "publication_instructions": [
+    "ROOT alone checks fresh event paths and publishes the coherent v2 candidate; only its new RUN path triggers it.",
+    "Keep original run50304023397 and its artifact/failed-reader histories unchanged.",
+    "The production source and original six Rust blobs remain f6c343, not the engineering event HEAD.",
+    "Receive full original new JUnit/logs/manifest and real fix/fmt patch before any passed claim; no after-processing retest."
+  ],
+  "nonmechanical_lines": 603
+}

@@ -1,0 +1,98 @@
+{
+  "status": "PROSPECTIVE_ROOT_ONLY_DO_NOT_EXECUTE_BEFORE_STAGE_AND_FIXTURE_GATE",
+  "python_executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/affine_cpu_venv/bin/python",
+  "isolated_loader": "import json\nimport os\nfrom pathlib import Path\nimport resource\nimport sys\n\nif not sys.flags.isolated or sys.flags.optimize != 0:\n    raise RuntimeError(\"Require isolated Python with optimization disabled\")\nallowed = sorted(os.sched_getaffinity(0))\nif not allowed:\n    raise RuntimeError(\"No allowed CPU available\")\nselected_cpu = allowed[0]\nos.sched_setaffinity(0, {selected_cpu})\nos.setpriority(os.PRIO_PROCESS, 0, 15)\nobserved_affinity = sorted(os.sched_getaffinity(0))\nobserved_nice = os.getpriority(os.PRIO_PROCESS, 0)\nlimit_names = (\n    \"RLIMIT_AS\", \"RLIMIT_CPU\", \"RLIMIT_CORE\", \"RLIMIT_FSIZE\",\n    \"RLIMIT_DATA\", \"RLIMIT_STACK\", \"RLIMIT_NOFILE\", \"RLIMIT_NPROC\",\n    \"RLIMIT_MEMLOCK\",\n)\nobservation = {\n    \"schema\": \"hepta.natural-isolated-preimport-runtime.v1\",\n    \"pid\": os.getpid(),\n    \"allowed_cpus_before\": allowed,\n    \"selected_cpu\": selected_cpu,\n    \"affinity\": observed_affinity,\n    \"nice\": observed_nice,\n    \"isolated\": sys.flags.isolated,\n    \"optimize\": sys.flags.optimize,\n    \"rlimits\": {name: list(resource.getrlimit(getattr(resource, name))) for name in limit_names},\n    \"proc_self_cgroup\": Path(\"/proc/self/cgroup\").read_text(),\n    \"declared_outer_memory_max_bytes\": 4 * 1024**3,\n    \"memory_control\": \"h_process_start MemoryMax; loader does not modify RLIMIT_AS\",\n    \"memory_max_verified_by_loader\": False,\n    \"rlimits_modified_by_loader\": False,\n    \"thread_environment\": {name: os.environ.get(name) for name in\n                           (\"OMP_NUM_THREADS\", \"MKL_NUM_THREADS\", \"OPENBLAS_NUM_THREADS\", \"NUMEXPR_NUM_THREADS\")},\n    \"affinity_and_nice_verified\": observed_affinity == [selected_cpu] and observed_nice == 15,\n    \"scientific_module_entered\": False,\n}\nprint(json.dumps(observation, allow_nan=False), flush=True)\nif not observation[\"affinity_and_nice_verified\"]:\n    raise RuntimeError(\"Single CPU affinity or nice15 was not enforced\")\n\nimport runpy\nsource = Path(sys.argv[1]).resolve(strict=True)\nif sys.argv[2] not in (\"admit_quality.py\", \"run_quality.py\"):\n    raise ValueError(\"Frozen admission/science target required\")\nscript = source / sys.argv[2]\nsys.path.insert(0, str(source))\nsys.argv = [str(script), *sys.argv[3:]]\nrunpy.run_path(str(script), run_name=\"__main__\")\n",
+  "admission_argv": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import json\nimport os\nfrom pathlib import Path\nimport resource\nimport sys\n\nif not sys.flags.isolated or sys.flags.optimize != 0:\n    raise RuntimeError(\"Require isolated Python with optimization disabled\")\nallowed = sorted(os.sched_getaffinity(0))\nif not allowed:\n    raise RuntimeError(\"No allowed CPU available\")\nselected_cpu = allowed[0]\nos.sched_setaffinity(0, {selected_cpu})\nos.setpriority(os.PRIO_PROCESS, 0, 15)\nobserved_affinity = sorted(os.sched_getaffinity(0))\nobserved_nice = os.getpriority(os.PRIO_PROCESS, 0)\nlimit_names = (\n    \"RLIMIT_AS\", \"RLIMIT_CPU\", \"RLIMIT_CORE\", \"RLIMIT_FSIZE\",\n    \"RLIMIT_DATA\", \"RLIMIT_STACK\", \"RLIMIT_NOFILE\", \"RLIMIT_NPROC\",\n    \"RLIMIT_MEMLOCK\",\n)\nobservation = {\n    \"schema\": \"hepta.natural-isolated-preimport-runtime.v1\",\n    \"pid\": os.getpid(),\n    \"allowed_cpus_before\": allowed,\n    \"selected_cpu\": selected_cpu,\n    \"affinity\": observed_affinity,\n    \"nice\": observed_nice,\n    \"isolated\": sys.flags.isolated,\n    \"optimize\": sys.flags.optimize,\n    \"rlimits\": {name: list(resource.getrlimit(getattr(resource, name))) for name in limit_names},\n    \"proc_self_cgroup\": Path(\"/proc/self/cgroup\").read_text(),\n    \"declared_outer_memory_max_bytes\": 4 * 1024**3,\n    \"memory_control\": \"h_process_start MemoryMax; loader does not modify RLIMIT_AS\",\n    \"memory_max_verified_by_loader\": False,\n    \"rlimits_modified_by_loader\": False,\n    \"thread_environment\": {name: os.environ.get(name) for name in\n                           (\"OMP_NUM_THREADS\", \"MKL_NUM_THREADS\", \"OPENBLAS_NUM_THREADS\", \"NUMEXPR_NUM_THREADS\")},\n    \"affinity_and_nice_verified\": observed_affinity == [selected_cpu] and observed_nice == 15,\n    \"scientific_module_entered\": False,\n}\nprint(json.dumps(observation, allow_nan=False), flush=True)\nif not observation[\"affinity_and_nice_verified\"]:\n    raise RuntimeError(\"Single CPU affinity or nice15 was not enforced\")\n\nimport runpy\nsource = Path(sys.argv[1]).resolve(strict=True)\nif sys.argv[2] not in (\"admit_quality.py\", \"run_quality.py\"):\n    raise ValueError(\"Frozen admission/science target required\")\nscript = source / sys.argv[2]\nsys.path.insert(0, str(source))\nsys.argv = [str(script), *sys.argv[3:]]\nrunpy.run_path(str(script), run_name=\"__main__\")\n",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/sources_precision_publication_20261217_v1",
+    "admit_quality.py",
+    "--config",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/config_precision_publication_20261217_v1.json",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/admission_precision_publication_20261217_v1.json"
+  ],
+  "science_argv": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import json\nimport os\nfrom pathlib import Path\nimport resource\nimport sys\n\nif not sys.flags.isolated or sys.flags.optimize != 0:\n    raise RuntimeError(\"Require isolated Python with optimization disabled\")\nallowed = sorted(os.sched_getaffinity(0))\nif not allowed:\n    raise RuntimeError(\"No allowed CPU available\")\nselected_cpu = allowed[0]\nos.sched_setaffinity(0, {selected_cpu})\nos.setpriority(os.PRIO_PROCESS, 0, 15)\nobserved_affinity = sorted(os.sched_getaffinity(0))\nobserved_nice = os.getpriority(os.PRIO_PROCESS, 0)\nlimit_names = (\n    \"RLIMIT_AS\", \"RLIMIT_CPU\", \"RLIMIT_CORE\", \"RLIMIT_FSIZE\",\n    \"RLIMIT_DATA\", \"RLIMIT_STACK\", \"RLIMIT_NOFILE\", \"RLIMIT_NPROC\",\n    \"RLIMIT_MEMLOCK\",\n)\nobservation = {\n    \"schema\": \"hepta.natural-isolated-preimport-runtime.v1\",\n    \"pid\": os.getpid(),\n    \"allowed_cpus_before\": allowed,\n    \"selected_cpu\": selected_cpu,\n    \"affinity\": observed_affinity,\n    \"nice\": observed_nice,\n    \"isolated\": sys.flags.isolated,\n    \"optimize\": sys.flags.optimize,\n    \"rlimits\": {name: list(resource.getrlimit(getattr(resource, name))) for name in limit_names},\n    \"proc_self_cgroup\": Path(\"/proc/self/cgroup\").read_text(),\n    \"declared_outer_memory_max_bytes\": 4 * 1024**3,\n    \"memory_control\": \"h_process_start MemoryMax; loader does not modify RLIMIT_AS\",\n    \"memory_max_verified_by_loader\": False,\n    \"rlimits_modified_by_loader\": False,\n    \"thread_environment\": {name: os.environ.get(name) for name in\n                           (\"OMP_NUM_THREADS\", \"MKL_NUM_THREADS\", \"OPENBLAS_NUM_THREADS\", \"NUMEXPR_NUM_THREADS\")},\n    \"affinity_and_nice_verified\": observed_affinity == [selected_cpu] and observed_nice == 15,\n    \"scientific_module_entered\": False,\n}\nprint(json.dumps(observation, allow_nan=False), flush=True)\nif not observation[\"affinity_and_nice_verified\"]:\n    raise RuntimeError(\"Single CPU affinity or nice15 was not enforced\")\n\nimport runpy\nsource = Path(sys.argv[1]).resolve(strict=True)\nif sys.argv[2] not in (\"admit_quality.py\", \"run_quality.py\"):\n    raise ValueError(\"Frozen admission/science target required\")\nscript = source / sys.argv[2]\nsys.path.insert(0, str(source))\nsys.argv = [str(script), *sys.argv[3:]]\nrunpy.run_path(str(script), run_name=\"__main__\")\n",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/sources_precision_publication_20261217_v1",
+    "run_quality.py",
+    "--admission",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/admission_precision_publication_20261217_v1.json",
+    "--output",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1/muni-natural-quality-v2/science_precision_publication_20261217_v1"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "OPENBLAS_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "CUDA_VISIBLE_DEVICES": "",
+    "CUBLAS_WORKSPACE_CONFIG": ":4096:8"
+  },
+  "required_outer_supervision": {
+    "admission": {
+      "wall_seconds": 120,
+      "memory_bytes": 4294967296,
+      "cpu_affinity_count": 1,
+      "nice": 15,
+      "memory_control": "h_process_start MemoryMax",
+      "cpu_quota_percent": 100,
+      "single_cpu_affinity_enforced_by_loader": true
+    },
+    "science": {
+      "wall_seconds": 360,
+      "memory_bytes": 4294967296,
+      "cpu_affinity_count": 1,
+      "nice": 15,
+      "memory_control": "h_process_start MemoryMax",
+      "cpu_quota_percent": 100,
+      "single_cpu_affinity_enforced_by_loader": true
+    },
+    "source_science_seconds": 300,
+    "automatic_retry": false,
+    "loader_changes_no_rlimits": true,
+    "do_not_substitute_rlimit_as_for_memory_max": true
+  },
+  "source_and_stage_acceptance": [
+    "Root must first verify a successful one-time twelve-fixture gate and matching final source pins.",
+    "The proposed config contains null stage byte/hash fields intentionally; it is not executable as an accepted frozen admission config.",
+    "After actual create-only nineteen-file staging, verify stage receipt and populate exact receipt bytes/SHA256 in the final config before freezing its byte identity.",
+    "Verify all nineteen source names/bytes/SHA256/Git identities against the frozen closure before admission and again before science. The inner admission binds sixteen operational/source-document members; three historical/provenance members remain an outer-stage check.",
+    "The admission receipt binds the entire finalized config SHA and records all operational source file identities. Root must compare config.source_stage with the actual immutable source-stage receipt; the extra metadata keys are not independently enforced by admit_quality.py.",
+    "No direct unbounded command execution: these are inner argv arrays for the normal approved host process supervisor.",
+    "Observe original job identity to terminal on disconnect; never create another identity to bypass unknown state.",
+    "Require the first stdout runtime observation to have verified single CPU affinity and nice15; preserve the normal process-supervisor MemoryMax evidence separately. Never add a 4GiB RLIMIT_AS because it is a different constraint on Torch virtual memory."
+  ],
+  "isolated_loader_git_blob": "9bdc72851d5a4ee9dd6dd9efcf7e75fdd163d1e0",
+  "runtime_observation": {
+    "stdout_first_line_schema": "hepta.natural-isolated-preimport-runtime.v1",
+    "before_scientific_module_import": true,
+    "checks": [
+      "selected CPU is minimum of actual inherited allowed affinity",
+      "observed affinity exactly one selected CPU",
+      "actual nice15",
+      "isolated=1 and optimize=0"
+    ],
+    "records": [
+      "pid",
+      "allowed_cpus_before",
+      "selected_cpu",
+      "affinity",
+      "nice",
+      "isolated",
+      "optimize",
+      "actual RLIMIT_AS/CPU/CORE/FSIZE/DATA/STACK/NOFILE/NPROC/MEMLOCK",
+      "/proc/self/cgroup",
+      "actual thread environment"
+    ],
+    "memory_max_claim": "Declared outer MemoryMax is recorded separately; this loader does not independently verify the cgroup memory.max value.",
+    "included_in_outer_admission_120_and_science_360": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.independent_static_review.v1",
+  "reviewer": "repo_audit",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proof": "db55c61fb8aa98dc526ab1ec9f6c656d2b6e0b89",
+  "subject": "Future profile reachable-state quality and total-return bounds",
+  "full_proof_read": true,
+  "checks": [
+    "Three distinct refinements require at least 2+3+3 refinement units plus three policy units, exceeding the ten units left after init and decoder reservation; at most two distinct channels change.",
+    "With a=sigmoid(-2), all ideal count-readouts are in [a,1-a]. Two wrong channels at their upper bounds and target at a give Q>=1/4+3a/2-a*a; every squared error is at least a*a for the all-channel upper bound Q<=1-a*a.",
+    "The stated exponential geometric-series bound gives e<87/32 and e**2<8, hence a>1/9. The strict Q bounds 131/324 and 80/81 follow.",
+    "Total cost is in [.04,.14]. If target latest count remains zero then R<=Rstatic=309/400-(a-1/4)**2. If it is positive, at least one refinement occurred and the post-first-refinement budget still forces a second paid decision before any complete emission; total cost is at least .08.",
+    "The resulting ideal complete-return interval is (2141/8100,1838/2025). Its margins inside [1/4,15/16] are exactly 29/2025 and 967/32400.",
+    "The output-error bound 2*epsilon_o+epsilon_Q+epsilon_C+epsilon_sub follows from the one-half coordinate Lipschitz constant of the four-head squared score on [0,1]. It is a required uniform contract, not a measured result.",
+    "The proof explicitly refuses to apply the narrower complete-output range to a totalized failure payoff below 1/4; abort-on-failure does not repair that range mismatch."
+  ],
+  "blocking_static_findings": [],
+  "scope_limits": [
+    "Does not change d797, current trial bounds, the model, or an acceptance rule.",
+    "All ideal readout and F64 arithmetic assumptions remain separate; no global Torch function error bound is certified here.",
+    "No new test, RNG, sampling, training, CDF or numerical integration was performed."
+  ]
+}

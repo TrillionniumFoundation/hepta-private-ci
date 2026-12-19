@@ -1,0 +1,94 @@
+{
+  "schema": "hepta.exact-source-replacements.v1",
+  "before_git": "12935499b94fdf83827c6196e7e2815d94253340",
+  "after_git": "720272f64b9e47938a5d297f8f832790dd33a946",
+  "forward_equal": true,
+  "inverse_equal": true,
+  "replacements": [
+    {
+      "before": "ndu-fixed-input-epic10-subranges-20261218-v1.py",
+      "after": "ndu-fixed-input-epic11-subranges-20261218-v1.py"
+    },
+    {
+      "before": "OUT = TASK / \"recovery_epic10_01\"",
+      "after": "OUT = TASK / \"recovery_epic11_01\""
+    },
+    {
+      "before": "FAILED_SHA = \"8368a32a946cf4935eaae998f7b6c33bc8e8b06093f0efadc18d449ca60446c9\"",
+      "after": "FAILED_SHA = \"d6d91f68c06937a68d6de0a350323e787df26477b86a53a734a3a17ab3089593\""
+    },
+    {
+      "before": "IDS = (\"e136\", \"e139\", \"e140\", \"e145\", \"e146\")",
+      "after": "IDS = (\"e150\", \"e151\", \"e155\", \"e160\", \"e164\")"
+    },
+    {
+      "before": "OLD_BYTES = (5242880, 4194304, 6291456, 4194304, 7340032)",
+      "after": "OLD_BYTES = (7340032, 7340032, 2097152, 6291456, 4194304)"
+    },
+    {
+      "before": "\"recovery_id\": \"epic10_01\"",
+      "after": "\"recovery_id\": \"epic11_01\""
+    },
+    {
+      "before": "\"original_phase_index\": 10",
+      "after": "\"original_phase_index\": 11"
+    },
+    {
+      "before": "\"hepta.fixed-inputs.epic10-subrange-plan.v1\"",
+      "after": "\"hepta.fixed-inputs.epic11-subrange-plan.v1\""
+    },
+    {
+      "before": "\"failed_phase_index\": 10",
+      "after": "\"failed_phase_index\": 11"
+    },
+    {
+      "before": "\"hepta.fixed-inputs.epic10-subrange-binding.v1\"",
+      "after": "\"hepta.fixed-inputs.epic11-subrange-binding.v1\""
+    },
+    {
+      "before": "\"206dbfe97007a10abe9f249620fa8a09cc4f190f\"",
+      "after": "\"deb105cf73091792d23f392e0b9868203d676d6c\""
+    },
+    {
+      "before": "\"1a28ad9a753-774e-64e0\"",
+      "after": "\"1a28afc1ee8-774e-65b7\""
+    },
+    {
+      "before": "TASK/\"phase_10/receipt.json\"",
+      "after": "TASK/\"phase_11_successor_01/receipt.json\""
+    },
+    {
+      "before": "{\"bytes\": 35910, \"sha256\": FAILED_SHA,\n             \"git_blob\": \"ba71174f5998b42da7199b86f83d64fc85a3249f\"}",
+      "after": "{\"bytes\": 38843, \"sha256\": FAILED_SHA,\n             \"git_blob\": \"6db949f3e41393301a8749d7cae2425b139c2f29\"}"
+    },
+    {
+      "before": "old[\"schema\"] == \"hepta.fixed-inputs.extent-phase.v1\" and old[\"phase_index\"] == 10",
+      "after": "old[\"schema\"] == \"hepta.fixed-inputs.extent-phase-successor.v1\" and old[\"phase_index\"] == 11"
+    },
+    {
+      "before": "and old[\"source\"][\"sha256\"] == PRODUCER_SHA and old[\"source\"][\"git_blob\"] == PRODUCER_GIT",
+      "after": "and old[\"source\"][\"sha256\"] == \"01494d10cf5fbf853172e788d409b272fb122c62696055879514956d5a8e5ae6\"\n             and old[\"source\"][\"git_blob\"] == \"9e8f39ef751f610713b86726eb16254982cfcb47\"\n             and old[\"producer\"][\"sha256\"] == PRODUCER_SHA and old[\"producer\"][\"git_blob\"] == PRODUCER_GIT\n             and old[\"superseding_attempt_id\"] == \"phase11_successor_01\"\n             and old[\"original_job_id\"] == \"1a28ae04622-774e-650c\"\n             and old[\"original_historical_execution_outcome\"] == \"unknown\" and old[\"original_cost\"] is None\n             and old[\"current_process_quiescence_verified\"] is False and old[\"future_original_launch_fenced\"] is True\n             and old[\"original_request_replayed\"] is False"
+    },
+    {
+      "before": "TASK/\"phase_10/records\"",
+      "after": "TASK/\"phase_11_successor_01/records\""
+    },
+    {
+      "before": "str(TASK/\"phase_10\"/row[\"retained_path\"])",
+      "after": "str(TASK/\"phase_11_successor_01\"/row[\"retained_path\"])"
+    },
+    {
+      "before": "original_failed_records=old_records, original_failed_partial_bytes_not_reused=sum(OLD_BYTES),",
+      "after": "original_failed_records=old_records, original_failed_partial_bytes_not_reused=sum(OLD_BYTES),\n            original_failed_attempt_id=\"phase11_successor_01\", original_predecessor_historical_outcome=\"unknown\",\n            original_predecessor_cost=None, original_predecessor_current_quiescence_verified=False,"
+    }
+  ],
+  "unchanged_functions": [
+    "need",
+    "failure",
+    "encode",
+    "frozen_producer",
+    "transfer_part",
+    "assemble_extent"
+  ],
+  "candidate_execution": false
+}

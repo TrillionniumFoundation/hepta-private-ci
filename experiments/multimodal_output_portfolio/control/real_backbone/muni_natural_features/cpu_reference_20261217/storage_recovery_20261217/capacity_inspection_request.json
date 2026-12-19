@@ -1,0 +1,17 @@
+{
+  "host": "rog",
+  "executable": "/usr/bin/python3.14",
+  "args": [
+    "-I",
+    "-B",
+    "-u",
+    "-c",
+    "import json, os, stat, time\nfrom pathlib import Path\nroot=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1\")\nstart=time.monotonic()\nrows=[]\nfor directory, dirs, files in os.walk(root, followlinks=False):\n    relative=Path(directory).relative_to(root)\n    depth=len(relative.parts)\n    dirs[:]=sorted(d for d in dirs if not (Path(directory)/d).is_symlink()) if depth<2 else []\n    for name in sorted(files):\n        p=Path(directory)/name\n        s=p.lstat()\n        rows.append({\"path\":str(p),\"bytes\":s.st_size,\"allocated_bytes\":s.st_blocks*512,\"nlink\":s.st_nlink,\"kind\":\"file\" if stat.S_ISREG(s.st_mode) else \"symlink\" if stat.S_ISLNK(s.st_mode) else \"other\",\"mtime_ns\":s.st_mtime_ns})\n        if len(rows)>512: raise RuntimeError(\"bounded inventory entry cap\")\n    if time.monotonic()-start>10: raise RuntimeError(\"bounded inventory wall exceeded\")\nspace=os.statvfs(root)\nprint(json.dumps({\"schema\":\"hepta.task-storage-readonly.v1\",\"root\":str(root),\"capacity_bytes\":space.f_blocks*space.f_frsize,\"free_bytes\":space.f_bfree*space.f_frsize,\"available_bytes\":space.f_bavail*space.f_frsize,\"inodes\":space.f_files,\"free_inodes\":space.f_ffree,\"max_depth\":2,\"rows\":rows,\"wall_seconds\":time.monotonic()-start,\"changed_files\":0},sort_keys=True))\n"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-cloud-v2-20261214-v1",
+  "idempotency_key": "ndu-natural-storage-readonly-20261217-v1",
+  "cpu_quota_percent": 100,
+  "memory_max_bytes": 134217728,
+  "nice": 15,
+  "timeout_seconds": 20
+}

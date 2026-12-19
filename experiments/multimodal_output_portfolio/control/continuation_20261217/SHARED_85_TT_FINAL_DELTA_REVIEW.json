@@ -1,0 +1,110 @@
+{
+  "schema": "shared85-four-state-proof.final-delta-independent-review.v1",
+  "reviewer": "repo_audit_v2",
+  "status": "PASS_STATIC_FINAL_IDEAL_REAL_SCOPE",
+  "previous_full_review": {
+    "git_blob": "166ed245bb4654b3e399f5dcaff432f83fd16fbc",
+    "bytes": 9451,
+    "sha256": "9592374b288e02ecb70fee318210cd836432d7afe295e0ae3a78684fdb9590c2"
+  },
+  "previous_proof_blob": "7f000b948ec3774c9f7dd3333955f856e2614cc2",
+  "final_proof": {
+    "git_blob": "af2148ca57036d917b9655c3ab2e513efac5dc05",
+    "bytes": 16282,
+    "sha256": "297a9fd37f0d93626461af1f23481e9c027226fe2193639a91ee3bbcbbd715e3"
+  },
+  "witness_blob_unchanged": "c4beb1e15b571e27360a4363c42c68bac08067b6",
+  "previous_numbered_equations_exact_text_check": [
+    {
+      "tag": "1",
+      "unchanged": true
+    },
+    {
+      "tag": "2",
+      "unchanged": true
+    },
+    {
+      "tag": "3",
+      "unchanged": true
+    },
+    {
+      "tag": "4",
+      "unchanged": true
+    },
+    {
+      "tag": "5",
+      "unchanged": true
+    },
+    {
+      "tag": "6",
+      "unchanged": true
+    },
+    {
+      "tag": "7",
+      "unchanged": true
+    },
+    {
+      "tag": "8",
+      "unchanged": true
+    },
+    {
+      "tag": "9",
+      "unchanged": true
+    },
+    {
+      "tag": "10",
+      "unchanged": true
+    },
+    {
+      "tag": "11",
+      "unchanged": true
+    }
+  ],
+  "blocking_findings": [],
+  "new_findings": [
+    {
+      "topic": "Scope clarifications",
+      "finding": "The final text correctly treats g=1/4 as a mathematical choice inside the preexisting interval, not a new evaluated state; forced-TT densities exclude action-selection probabilities; actual TT occupation is the action-weighted submeasure. New shared90 parameters may change prefix behavior, and the architecture was designed after reading heldout Q evidence, so same-state mechanism checks are not fresh generalization evidence."
+    },
+    {
+      "topic": "Terminal Q star",
+      "finding": "The explicit true-terminal-Q statement follows from the fixed budget ledger: policy leaves3 units; T uses2 and A/I use3, after which policy+minimum refinement is unaffordable. All refinement/STOP branches then decode once. These Q values therefore have no candidate continuation-policy dependence at this node; the statement is not extrapolated to earlier or other budget states."
+    },
+    {
+      "topic": "Finite lambda40 raw margin",
+      "finding": "With zA=-tanh(7/8), zB=tanh(3/8), the four signed raw magnitudes divided by lambda exceed respectively1/3,1/6,1/6,3/20. AUDIO/IMAGE magnitudes arelambda. The listed elementary exponential/Taylor inequalities justify these margins without transcendental evaluation."
+    },
+    {
+      "topic": "Finite probability and cost error",
+      "finding": "The exact tanh tail formula gives infinity-norm logit error<epsilon=3*exp(-3lambda/10). Along the logit interpolation, derivative of expected fixed q is Cov(q,d). The range bound uses span(q)<=2/3 and span(d)<2epsilon, yielding error<epsilon/3. Atlambda40 this is<exp(-12)<1/160000<gamma/4. Since optimal local q-cost>=1/3 and eta=7/10, CE regret<3/112000. This is uniform over the frozen Q boxes and independent of g inside the stated domain."
+    },
+    {
+      "topic": "Explicit finite parameter witness",
+      "finding": "The listed finite coefficients are exact: new interaction row TEXT40/STOP-40; old z0 row TEXT-20/STOP20; AUDIO/IMAGE biases-40; other coordinates zero. No parameter search, training, original actor modification or machine numerical validation is claimed."
+    },
+    {
+      "topic": "Finite exact Rlo interpolation",
+      "finding": "With v=kappa0+kappa1*z0, the two selected prompts give v=0 andv=1. Substitution into(13) yields d=(a_rho,-a_rho,-a_rho,a_rho). Expanding d/2 gives exactly all four coefficients in(14). Since a_rho=2*artanh(log(rho)/3) is finite for1<rho<exp3, one raw is+a_rho/2 and the other three are-a_rho/2; the high/low probability ratio is precisely rho."
+    },
+    {
+      "topic": "Interpolation boundary",
+      "finding": "The finite Rlo construction applies to the selected four states only. v is an affine interpolation of two encodings, not the target-V indicator across all16 prompts; no target observation is added. It does not claim exact reproduction of the earlier three-state Rlo witness containing prompt00 n=2, all1152 states, or other histories. This avoids contradicting the same-prompt affine-count exact-equality obstruction."
+    }
+  ],
+  "inherited_qualifications": [
+    "Ideal-real arithmetic, fixed psi and inherited valid true-Q enclosures remain required.",
+    "The root expected-value theorem remains conditional on the stated positive ideal-density/occupation contract; no numerical M lower bound, practical measured gain, static STOP improvement or general recursive-NDU result is supplied.",
+    "No runtime fee for the extra feature has been measured or admitted. The new wrapper/layout and machine numerical-error checks remain separate.",
+    "No native/VM/Torch/LP/CDF/RNG/actor/optimizer execution or CI rerun occurred in this review."
+  ],
+  "actual_work": {
+    "Git_reads": true,
+    "full_final_doc_read": true,
+    "original_tagged_equations_recompared": true,
+    "symbolic_real_analysis_and_coefficient_expansion": true,
+    "transcendental_functions_evaluated": false,
+    "Python_AST_import_compile": false,
+    "H_calls": 0,
+    "ref_updates": 0
+  }
+}

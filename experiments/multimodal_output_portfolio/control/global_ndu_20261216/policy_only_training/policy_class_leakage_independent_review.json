@@ -1,0 +1,37 @@
+{
+  "schema": "hepta.independent-static-math-review.v1",
+  "reviewer": "control_theory",
+  "status": "no_blocking_mathematical_finding",
+  "subject": {
+    "git_blob": "dbe19dccdefd8d427f8ff44b7bee019111f4a249",
+    "lines": 211
+  },
+  "actual_full_read_sources": [
+    "dbe19dccdefd8d427f8ff44b7bee019111f4a249",
+    "5fc5b60a19a884110494b3131e5ad2059134fe68",
+    "2419154c4476ae877d37ffbaff97223adf0e949e"
+  ],
+  "actual_actor_sections": "39a098712a83959c9484a92588299a60b7d1aa37 policy/features, physical map, decoder and budget/STOP loop",
+  "conclusions": [
+    "For K legal actions and logits in[-1.5,1.5], the individual-action upper/lower and undesired-subset lower probability bounds are correct and sharp over the logit box.",
+    "Finite real tanh parameters only approach the extreme logits; fixed shared features may further restrict simultaneous statewise expressivity.",
+    "The old default task's positive uniform pathwise refinement loss delta retains its fees and discount. Its entropic loss bound D_eta and the additional true static-STOP saving0.01 follow.",
+    "The conditional-on-prompt exponential inequality can be integrated to obtain the same uniform joint-root CE gap without treating a random static reward as constant.",
+    "At decision k, returning the gap to root reward units uses eta*gamma^k inside the normalized-future exponent.",
+    "The new teacher's first two decisions both have five legal actions; probability of copying the deterministic target-refine/STOP witness is at most s5^2. This alone decides neither bounded-class improvement nor bounded-class impossibility.",
+    "For the alternative affine-logit class with fixed bounded features, slope bound1 and curvature0 give the stated policy-only gradient/Hessian bounds; F64 underflow/support and deployment cost remain separate."
+  ],
+  "execution": {
+    "python_ast": false,
+    "python_import": false,
+    "rng": 0,
+    "rollouts": 0,
+    "training_updates": 0,
+    "new_engineering_gates": 0
+  },
+  "limits": [
+    "No illustrative decimal is asserted to be an outward-rounded numerical bound.",
+    "This review does not change the frozen85-parameter one-round plan, learning rate, samples, costs or acceptance rule.",
+    "No new policy architecture or deterministic deployment result was executed or measured."
+  ]
+}

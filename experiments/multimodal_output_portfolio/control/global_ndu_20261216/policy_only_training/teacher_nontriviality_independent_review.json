@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.policy-teacher-reachability-independent-static-review.v1",
+  "reviewer": "repo_audit",
+  "status": "NO_STATIC_BLOCKER_IN_REVIEWED_SCOPE",
+  "subjects": {
+    "teacher_nontriviality_proof": "2419154c4476ae877d37ffbaff97223adf0e949e",
+    "one_round_plan": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+    "original_actor": "39a098712a83959c9484a92588299a60b7d1aa37",
+    "external_feature_collector": "ab1ab98344b197e59ffae591afb2c5a2ec3bfba3",
+    "original_initial_gap_kernel": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+    "teacher_nontriviality_proof_initial": "cb14c36dab5685d8288f9e40481c0824c509d29f"
+  },
+  "method": {
+    "full_text_read_all_five_subjects": true,
+    "checks": "Static source correspondence and independent mathematical derivation; no imported or executed subject.",
+    "source_points": [
+      "BudgetProfile.fees/reward_bounds",
+      "_encode_once",
+      "_policy legal mask and represented weights",
+      "_physical",
+      "_decode last_count readout",
+      "_run policy-before-refine/STOP/forced-terminal/decoder accounting",
+      "collect_held_clock_features selected-policy score and fee reconstruction",
+      "initial_gap.sample_from_base/count threshold semantics"
+    ],
+    "final_proof_delta_read": true,
+    "final_proof_delta": "Exactly one existing paragraph in section 5 was extended to state paid-decision feasibility and forced-terminal zero-policy behavior. All other lines are identical."
+  },
+  "conclusions": {
+    "frozen_task_is_four_feature_teacher_not_natural_media": true,
+    "initial_encoder_is_tanh_of_identity_projection": true,
+    "frozen_barrier": "39/40",
+    "initial_gap": "log(1+exp(-7/10))",
+    "count_is_last_refinement_count_not_cumulative": true,
+    "first_target_refinement_and_paid_STOP_budget_feasible": {
+      "original_budget": 14,
+      "init": 2,
+      "decoder_reserved": 2,
+      "available_initial": 10,
+      "largest_refine_cost": 4,
+      "first_policy_cost": 1,
+      "available_after_first_refine_at_least": 5,
+      "second_decision_feasible_threshold": 3,
+      "explicit_STOP_policy_cost": 1,
+      "extra_fee_relative_to_true_static_at_most": "3/50"
+    },
+    "true_static_STOP_has_zero_policy_and_reset_calls": true,
+    "ideal_continuous_law_initial_hit_probability_uniform_lower_bound": "11/25",
+    "conditional_quality_gain_given_hit_strict_lower_bound": "1403/8000",
+    "joint_root_CE_gain_strict_lower_bound": "397712507/32000000000",
+    "proof_does_not_replace_N_greater_than_one_by_Bernoulli": true,
+    "common_prompt_independent_static_baseline_allows_joint_root_bound": true,
+    "post_hit_STOP_scope": {
+      "required_state": "Only target channel has been refined; all other last_count values are zero; target last_count >=1.",
+      "maximum_quality_gain_strict_upper_bound": "729/40000",
+      "minimum_additional_refinement_fee": "1/50",
+      "net_loss_lower_bound_for_any_refinement_first_suffix": "71/40000",
+      "other_wrong_channel_counts_not_covered": true,
+      "gamma_equals_one_required": true
+    },
+    "unrestricted_measurable_control_existence_is_not_bounded_softmax_optimality": true,
+    "no_one_update_benefit_guarantee": true
+  },
+  "plan_review": {
+    "training_and_heldout_are_two_frozen_finite_prompt_sets": true,
+    "continuous_prompt_population_generalization_not_claimed": true,
+    "teacher_target_derived_only_from_fixed_prompt_quadrant": true,
+    "targets_not_supplied_to_collector": true,
+    "frozen_62_policy_85_separation": true,
+    "training_worlds": 512,
+    "heldout_worlds": 1024,
+    "training_updates": 1,
+    "heldout_candidate_frozen_before_fresh_bases": true,
+    "fixed_stratified_independent_nonidentical_worlds_support_stated_Hoeffding": true,
+    "paired_difference_range_width_at_most": "2V",
+    "two_one_sided_delta_values": [
+      "0.025",
+      "0.025"
+    ],
+    "union_bound_does_not_require_independence_between_two_comparisons": true,
+    "CRN_does_not_guarantee_variance_reduction": true,
+    "unknown_paired_numerical_error_not_set_to_zero": true,
+    "acceptance_requires_both_lower_bounds_and_complete_data": true,
+    "failed_or_zero_update_does_not_authorize_seed_or_hyperparameter_retry": true,
+    "B14_does_not_isolate_the_horizon_guard": true
+  },
+  "nonblocking_wording_suggestion": {
+    "location": "Teacher proof section 5",
+    "suggestion": "State the learned-STOP comparison at a decision with a legal refinement. If budget or horizon already forces termination, the original actor performs no policy call; there is no feasible refinement-first competitor.",
+    "changes_mathematical_nontriviality_bound": false,
+    "reported_to_parent_and_theory": true,
+    "resolved_by_final_proof": true,
+    "final_delta_only": true
+  },
+  "limits": [
+    "The ideal Brownian/instantaneous-reset-law proof is not a uniform numerical-error result for the F64 sampler.",
+    "Finite bounded logits cannot exactly implement the deterministic witness; the proof does not establish the restricted 85-parameter policy-class optimum or a single update's success.",
+    "The strict post-hit stopping argument is restricted to the specified reachable state subset and gamma=1.",
+    "The fixed-seed numerical program requires actual execution receipts; no RNG, model forward, rollout, training, CI or provider task was started by this review.",
+    "Mathematical positivity does not replace the separately frozen heldout acceptance contract or its missing numerical-error bound."
+  ],
+  "observations": {
+    "Python_AST": false,
+    "imports": 0,
+    "RNG_calls": 0,
+    "rollouts": 0,
+    "training_updates": 0,
+    "new_oracles": 0,
+    "H_calls": 0,
+    "CI_triggers": 0,
+    "refs_changed": 0
+  }
+}

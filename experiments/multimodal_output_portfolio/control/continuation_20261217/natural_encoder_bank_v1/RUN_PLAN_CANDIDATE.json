@@ -1,0 +1,103 @@
+{
+  "schema": "epic16-natural-bank-two-phase-plan-v1",
+  "ready_for_launch": false,
+  "candidate_code_executed": false,
+  "root_owns_h_and_ref": true,
+  "not_an_h_process_start_request": true,
+  "source_manifest_sha256": "0f301a5cd2d19025ed941f2ebb338a4031e7d8803e95be7c2bc149f81c5669df",
+  "proposed_source_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-20261218-v1/source",
+  "normal_host_source": "desktop, inherited actual V6 environment and original EPIC16 GET request; no new route",
+  "python_source": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "launch_preconditions_missing": [
+    "ROOT authoritative complete sixteen original MP4 identities and reviewed transport-to-P binding; known original GET failed",
+    "actual complete fifteen model assets under one exact root",
+    "ROOT explicit parent CPU/memory/output/log/cleanup admission for each phase",
+    "actual first12 runtime/cost evidence, or separate explicit ROOT admission without assuming its success"
+  ],
+  "phase_P": {
+    "script": "prepare_epic16.py",
+    "argv_prefix": [
+      "-I",
+      "-B",
+      "-u"
+    ],
+    "required_named_arguments": {
+      "--original-root": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-original-get-20261218-v1/get_01",
+      "--get-receipt-sha256": null,
+      "--candidate-manifest": "SOURCE_ROOT/EPIC_CANDIDATE16_MANIFEST.json",
+      "--runtime-lock": "SOURCE_ROOT/runtime_lock.original.json",
+      "--output-dir": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-20261218-v1/media_01",
+      "--source-manifest-sha256": "0f301a5cd2d19025ed941f2ebb338a4031e7d8803e95be7c2bc149f81c5669df",
+      "--remaining-seconds": null
+    },
+    "context_count": 16,
+    "target_input_media_count": 128,
+    "model_forward_count": 0,
+    "raw_output_limit_bytes": 4194304,
+    "maximum_completed_files": 150,
+    "original_video_full_hash_passes": 2,
+    "original_video_hash_bytes": 3912769552,
+    "parent_resource_configuration": null
+  },
+  "phase_E": {
+    "script": "encode_epic64.py",
+    "argv_prefix": [
+      "-I",
+      "-B",
+      "-u"
+    ],
+    "required_named_arguments": {
+      "--media-root": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-20261218-v1/media_01",
+      "--media-manifest-sha256": null,
+      "--media-result-sha256": null,
+      "--model-dir": null,
+      "--model-api": "SOURCE_ROOT/model_api.original.json",
+      "--runtime-lock": "SOURCE_ROOT/runtime_lock.original.json",
+      "--output-dir": "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-20261218-v1/bank_01",
+      "--source-manifest-sha256": "0f301a5cd2d19025ed941f2ebb338a4031e7d8803e95be7c2bc149f81c5669df",
+      "--remaining-seconds": null
+    },
+    "context_count": 16,
+    "ordered_modalities": [
+      "text",
+      "image",
+      "audio",
+      "video"
+    ],
+    "actual_top_model_calls": 64,
+    "required_tower_calls": {
+      "vision": 32,
+      "audio": 16,
+      "language": 64
+    },
+    "raw_and_unit_forward_word_bytes": 393216,
+    "duplicated_consumer_unit_bank_bytes": 196608,
+    "raw_output_limit_bytes": 8388608,
+    "maximum_completed_files": 295,
+    "model_asset_full_hash_passes": 2,
+    "model_asset_hash_bytes": 3051621254,
+    "f32_parameter_words_bytes_only": 2977486048,
+    "parent_resource_configuration": null
+  },
+  "proposed_whole_window_each_seconds": 600,
+  "child_remaining_duration_max_seconds": 576,
+  "child_cooperative_checks_do_not_replace_parent_enforcement": true,
+  "parent_memory_budget_not_inherited_from_1GiB_neural_worker": true,
+  "wall_time_forecast_seconds": null,
+  "actual_runtime_known": false,
+  "automatic_retry_or_cohort_substitution": false,
+  "archive_copy_budget_included": false,
+  "downstream_training_started": false,
+  "bank_provenance_approved": false,
+  "semantic_or_population_improvement_established": false,
+  "target_rules_restored_to_git": "2e045f18b4221908e2aed324526cf4a88316e720",
+  "latest_root_report": {
+    "get_exit_code": 1,
+    "get_complete_files": 3,
+    "get_deadline_seconds": 840,
+    "actual_receipt_read_by_author": false,
+    "complete_media_admission": false
+  },
+  "future_recovery_transport_binding_review_required": true,
+  "current_P_rejects_failed_or_partial_GET": true
+}

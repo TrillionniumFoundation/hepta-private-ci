@@ -1,0 +1,180 @@
+{
+  "schema": "hepta.terminal-table-update.actions.delivery.v1",
+  "status": "READY_FOR_ROOT_FULL_REVIEW_AND_SINGLE_ENGINEERING_EVENT",
+  "intended_publication_directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1",
+  "source_commit": "8c4bc467385f24206fce64d2c05f9e4b4758f16b",
+  "source_tree": "14ce29df470d5c07352d0cdb875ffe1744d0fd5b",
+  "format_base": "2bc2d45fb1d138c76a51160e2e8d8b911242f66b",
+  "source_base_distance": 14,
+  "single_trigger": {
+    "kind": "new workflow push path",
+    "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/RUN_ACTIONS.json",
+    "publisher": "ROOT only",
+    "not_yet_triggered_by_this_agent": true,
+    "engineering_event_sha": "future ROOT actual push; verified at runtime rather than guessed"
+  },
+  "selected_source_pins": {
+    "count": 64,
+    "bytes": 1067611,
+    "all_fetched_at_fixed_source": true,
+    "independent_Git_SHA1_matches": 64,
+    "full_source_tree_inventory_required": true
+  },
+  "formatter_scope": {
+    "segment_compare_paths": 318,
+    "changed_rust": 26,
+    "other_formatter_owners": 0,
+    "runtime_complete_NUL_diff_required": true
+  },
+  "tests": {
+    "expected_bellman_test_count": 68,
+    "expectation_is_not_actual_result": true,
+    "agentd_total_test_count": null,
+    "required_agentd_tests": [
+      "native_original_sink_to_bound_training_publication_load_and_current_use",
+      "reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation",
+      "status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields"
+    ],
+    "required_bellman_tests": 14,
+    "expected_numeric_rows": 6,
+    "postprocessed_content_tested": false,
+    "prior_64_or_59_test_results_not_reused": true
+  },
+  "limits": {
+    "job_minutes": 45,
+    "gate_step_minutes": 36,
+    "command_window_seconds": 2040,
+    "test_seconds": 1200,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_command_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "physical_memory_or_aggregate_cpu_limit_claimed": false,
+    "command_window_is_not_hard_whole_process_wall": true
+  },
+  "source_readback_checks": [
+    {
+      "name": "helper",
+      "git_blob": "f004129a8b99afd5eaf2db4756a3f0481f1fc0fb",
+      "status": "fulfilled",
+      "isError": false,
+      "equal": true
+    },
+    {
+      "name": "workflow",
+      "git_blob": "5865a34a4ae89552e0b9fb49d3fb5d19018c8f0d",
+      "status": "fulfilled",
+      "isError": false,
+      "equal": true
+    },
+    {
+      "name": "run",
+      "git_blob": "29ca5dbb9433766da75ed521ef9f0d7522e25ca0",
+      "status": "fulfilled",
+      "isError": false,
+      "equal": true
+    },
+    {
+      "name": "protocol",
+      "git_blob": "431193f943928534f81b915215eaef32de4904b6",
+      "status": "fulfilled",
+      "isError": false,
+      "equal": true
+    },
+    {
+      "name": "delta",
+      "git_blob": "582e7271a80200143313ea031ea33ea9c8e1602f",
+      "status": "fulfilled",
+      "isError": false,
+      "equal": true
+    },
+    {
+      "name": "observations",
+      "git_blob": "f9b86947ca23de37d1af48014599b278b52b7e7b",
+      "status": "fulfilled",
+      "isError": false,
+      "equal": true
+    },
+    {
+      "name": "peer",
+      "git_blob": "d622393604401fd529c32dc1f3765a4a51f8b3f8",
+      "status": "fulfilled",
+      "isError": false,
+      "equal": true
+    }
+  ],
+  "entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/run_terminal_table_update_ci.py",
+      "git_blob": "f004129a8b99afd5eaf2db4756a3f0481f1fc0fb",
+      "bytes": 27071,
+      "sha256": "e7ca52e3f49e439ccbf73d13c402697aaa4cb5d16bb422a3dccec5dc96ef1607",
+      "lines": 381
+    },
+    {
+      "path": ".github/workflows/ndu-terminal-table-update-engineering.yml",
+      "git_blob": "5865a34a4ae89552e0b9fb49d3fb5d19018c8f0d",
+      "bytes": 4726,
+      "sha256": "e15c0841b21c31eef6c5b3cebefa34f87ddc9fe4c13509390be6087bbec2a5a7",
+      "lines": 114
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/RUN_ACTIONS.json",
+      "git_blob": "29ca5dbb9433766da75ed521ef9f0d7522e25ca0",
+      "bytes": 19581,
+      "sha256": "4dd9515d81e1402cf67cb44680bdf6d577ec12acc64862308724ed049bb358c2",
+      "lines": 455
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/PROTOCOL_ZH.md",
+      "git_blob": "431193f943928534f81b915215eaef32de4904b6",
+      "bytes": 7525,
+      "sha256": "3f415ae6dff56ec305694b7ce10f9c41d5e0c9606418bc3d922817bf73dd177b",
+      "lines": 78
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/EXACT_ENGINEERING_DELTA.json",
+      "git_blob": "582e7271a80200143313ea031ea33ea9c8e1602f",
+      "bytes": 5690,
+      "sha256": "45ff21f27159b185f946185dd16c7462f127510bb1bee2adceafe8fccf91b501",
+      "lines": 168
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/SOURCE_OBSERVATIONS.json",
+      "git_blob": "f9b86947ca23de37d1af48014599b278b52b7e7b",
+      "bytes": 292465,
+      "sha256": "f83d9ed2ac3283b971c0fae881c1398a5557cccef172a900db7fb96b5295dc66",
+      "lines": 6650
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_table_update_actions_v1/INDEPENDENT_PEER_ZH.md",
+      "git_blob": "d622393604401fd529c32dc1f3765a4a51f8b3f8",
+      "bytes": 3988,
+      "sha256": "654f665f4f31203b973595a5a7bcf2ffa90f524b6ce57b0e7e7d3858914e8c1d",
+      "lines": 48
+    }
+  ],
+  "candidate_ast_import_compile_test_fmt_or_H": false,
+  "github_ref_written": false,
+  "local_directory": "/dev/shm/hepta-ndu-repo-audit-publication/terminal_table_update_actions_v1",
+  "publication_notes": [
+    "Publish these new paths once; do not edit old gate RUN files.",
+    "The active workflow is the exact same pinned workflow in RUN_ACTIONS.",
+    "Retain all failure outcomes and source before/after; no test rerun after fix/fmt.",
+    "Only ROOT decides and performs the actual single trigger.",
+    "Mechanical SOURCE_OBSERVATIONS preserves the truncated direct compare alongside five nontruncated segment observations.",
+    "64 explicit selected source pins are not a substitute for the complete fixed workspace tree."
+  ],
+  "independent_peer": {
+    "git_blob": "d622393604401fd529c32dc1f3765a4a51f8b3f8",
+    "status": "PASS_STATIC_FOR_ROOT_SINGLE_ENGINEERING_EVENT",
+    "read_back_full_text": true,
+    "scope": "helper/workflow/RUN/protocol and exact delta; no candidate execution or actual result"
+  },
+  "nonmechanical_lines_including_peer": 621,
+  "payload_entries": 7,
+  "payload_bytes": 361046,
+  "original_private_binding_source_delivery": "2589704055f157acdb1b3138f92422017dd6b0c1",
+  "original_private_binding_source_peer": "ff52beaa88a98b42313a108b90a055bf8d906d6a"
+}

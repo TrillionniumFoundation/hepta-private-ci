@@ -1,0 +1,39 @@
+{
+  "schema": "ndu-lazy-reconciliation-followup-v1",
+  "inspection_job_id": "1a27557b1b0-10ced-1a020",
+  "inspection_completed": true,
+  "request_id": "ndu-lazy-decoder-20261214-kaggle-v1",
+  "provider_request_id": "hc-ae6089d9d231702ce4b4adf41de7fe5bb67503fd",
+  "provider": "kaggle",
+  "state": "RECONCILIATION_REQUIRED",
+  "observation_error": "HTTP_ERROR",
+  "updated_at": "2026-12-14T16:16:55.841105+00:00",
+  "effects": {
+    "submit": {
+      "at": "2026-12-14T15:48:47.671252+00:00",
+      "status": "unknown"
+    }
+  },
+  "submit_error": {
+    "code": "PROVIDER_REJECTED"
+  },
+  "actual_gpu_confirmed": false,
+  "raw_sha256": "3435e85f725c408f870329dbb21bcec165e779a0bb020d76c39b8ab53bd600df",
+  "raw_bytes": 4567,
+  "prior_unknown_inspection_fence": {
+    "schema": "hepta.process-retire-unobserved-result.v1",
+    "job_id": "1a275412518-10ced-19e60",
+    "state": "retired_unobserved",
+    "request_digest": "50109017fbdfe982afa3a1b2336141ebb2f358ec2b6a3a23ecbfcebc0dbf7c51",
+    "future_original_launch_fenced": true,
+    "historical_execution_outcome": "unknown",
+    "current_process_quiescence_verified": false,
+    "business_effects_reverted": false,
+    "original_request_must_not_be_replayed": true,
+    "fence_sha256": "1d5ddf59121ff013a676a31429aa8a20fab0d0e02485d2156c27e0670322e7d7",
+    "fence_bytes": 824,
+    "retirement_publication_confirmed": true
+  },
+  "duplicate_provider_execute": false,
+  "manual_profile_or_database_edits": false
+}

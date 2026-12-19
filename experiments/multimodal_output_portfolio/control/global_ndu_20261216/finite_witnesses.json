@@ -1,0 +1,710 @@
+{
+  "status": "passed",
+  "scope": "exact rational finite enumeration and algebra",
+  "scientific_trial": false,
+  "neural_training": false,
+  "random_draws": 0,
+  "python": "3.12.16",
+  "script_sha256": "29446a9dd793668f246876e2498794a67c54bfcccc16f026dfc927b7c9713713",
+  "wall_seconds": 0.009616130992071703,
+  "checks": [
+    {
+      "name": "nested_quadratic",
+      "status": "passed",
+      "witness": {
+        "theta": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "degree": 2,
+        "a": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "b": {
+          "exact": "1/5",
+          "decimal": 0.2
+        },
+        "true_value": {
+          "exact": "11/80",
+          "decimal": 0.1375
+        },
+        "true_gradient": {
+          "exact": "3/5",
+          "decimal": 0.6
+        },
+        "derivative_range": [
+          {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          }
+        ],
+        "cases": [
+          {
+            "inner_samples": 1,
+            "plug_value": {
+              "exact": "7/40",
+              "decimal": 0.175
+            },
+            "value_bias": {
+              "exact": "3/80",
+              "decimal": 0.0375
+            },
+            "same_batch_gradient": {
+              "exact": "9/10",
+              "decimal": 0.9
+            },
+            "same_batch_bias": {
+              "exact": "3/10",
+              "decimal": 0.3
+            },
+            "cross_fit_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            },
+            "cross_fit_bias": {
+              "exact": "0",
+              "decimal": 0.0
+            }
+          },
+          {
+            "inner_samples": 2,
+            "plug_value": {
+              "exact": "5/32",
+              "decimal": 0.15625
+            },
+            "value_bias": {
+              "exact": "3/160",
+              "decimal": 0.01875
+            },
+            "same_batch_gradient": {
+              "exact": "3/4",
+              "decimal": 0.75
+            },
+            "same_batch_bias": {
+              "exact": "3/20",
+              "decimal": 0.15
+            },
+            "cross_fit_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            },
+            "cross_fit_bias": {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            "polynomial_u_value": {
+              "exact": "11/80",
+              "decimal": 0.1375
+            },
+            "polynomial_u_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            }
+          },
+          {
+            "inner_samples": 4,
+            "plug_value": {
+              "exact": "47/320",
+              "decimal": 0.146875
+            },
+            "value_bias": {
+              "exact": "3/320",
+              "decimal": 0.009375
+            },
+            "same_batch_gradient": {
+              "exact": "27/40",
+              "decimal": 0.675
+            },
+            "same_batch_bias": {
+              "exact": "3/40",
+              "decimal": 0.075
+            },
+            "cross_fit_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            },
+            "cross_fit_bias": {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            "polynomial_u_value": {
+              "exact": "11/80",
+              "decimal": 0.1375
+            },
+            "polynomial_u_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            }
+          },
+          {
+            "inner_samples": 8,
+            "plug_value": {
+              "exact": "91/640",
+              "decimal": 0.1421875
+            },
+            "value_bias": {
+              "exact": "3/640",
+              "decimal": 0.0046875
+            },
+            "same_batch_gradient": {
+              "exact": "51/80",
+              "decimal": 0.6375
+            },
+            "same_batch_bias": {
+              "exact": "3/80",
+              "decimal": 0.0375
+            },
+            "cross_fit_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            },
+            "cross_fit_bias": {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            "polynomial_u_value": {
+              "exact": "11/80",
+              "decimal": 0.1375
+            },
+            "polynomial_u_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            }
+          },
+          {
+            "inner_samples": 16,
+            "plug_value": {
+              "exact": "179/1280",
+              "decimal": 0.13984375
+            },
+            "value_bias": {
+              "exact": "3/1280",
+              "decimal": 0.00234375
+            },
+            "same_batch_gradient": {
+              "exact": "99/160",
+              "decimal": 0.61875
+            },
+            "same_batch_bias": {
+              "exact": "3/160",
+              "decimal": 0.01875
+            },
+            "cross_fit_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            },
+            "cross_fit_bias": {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            "polynomial_u_value": {
+              "exact": "11/80",
+              "decimal": 0.1375
+            },
+            "polynomial_u_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            }
+          },
+          {
+            "inner_samples": 32,
+            "plug_value": {
+              "exact": "71/512",
+              "decimal": 0.138671875
+            },
+            "value_bias": {
+              "exact": "3/2560",
+              "decimal": 0.001171875
+            },
+            "same_batch_gradient": {
+              "exact": "39/64",
+              "decimal": 0.609375
+            },
+            "same_batch_bias": {
+              "exact": "3/320",
+              "decimal": 0.009375
+            },
+            "cross_fit_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            },
+            "cross_fit_bias": {
+              "exact": "0",
+              "decimal": 0.0
+            },
+            "polynomial_u_value": {
+              "exact": "11/80",
+              "decimal": 0.1375
+            },
+            "polynomial_u_gradient": {
+              "exact": "3/5",
+              "decimal": 0.6
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "nested_cubic",
+      "status": "passed",
+      "witness": {
+        "theta": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "degree": 3,
+        "a": {
+          "exact": "2/5",
+          "decimal": 0.4
+        },
+        "b": {
+          "exact": "1/10",
+          "decimal": 0.1
+        },
+        "true_value": {
+          "exact": "13/128",
+          "decimal": 0.1015625
+        },
+        "true_gradient": {
+          "exact": "67/160",
+          "decimal": 0.41875
+        },
+        "derivative_range": [
+          {
+            "exact": "2/5",
+            "decimal": 0.4
+          },
+          {
+            "exact": "7/10",
+            "decimal": 0.7
+          }
+        ],
+        "cases": [
+          {
+            "inner_samples": 1,
+            "plug_value": {
+              "exact": "1/8",
+              "decimal": 0.125
+            },
+            "value_bias": {
+              "exact": "3/128",
+              "decimal": 0.0234375
+            },
+            "same_batch_gradient": {
+              "exact": "7/10",
+              "decimal": 0.7
+            },
+            "same_batch_bias": {
+              "exact": "9/32",
+              "decimal": 0.28125
+            },
+            "cross_fit_gradient": {
+              "exact": "19/40",
+              "decimal": 0.475
+            },
+            "cross_fit_bias": {
+              "exact": "9/160",
+              "decimal": 0.05625
+            }
+          },
+          {
+            "inner_samples": 2,
+            "plug_value": {
+              "exact": "71/640",
+              "decimal": 0.1109375
+            },
+            "value_bias": {
+              "exact": "3/320",
+              "decimal": 0.009375
+            },
+            "same_batch_gradient": {
+              "exact": "17/32",
+              "decimal": 0.53125
+            },
+            "same_batch_bias": {
+              "exact": "9/80",
+              "decimal": 0.1125
+            },
+            "cross_fit_gradient": {
+              "exact": "143/320",
+              "decimal": 0.446875
+            },
+            "cross_fit_bias": {
+              "exact": "9/320",
+              "decimal": 0.028125
+            }
+          },
+          {
+            "inner_samples": 4,
+            "plug_value": {
+              "exact": "541/5120",
+              "decimal": 0.1056640625
+            },
+            "value_bias": {
+              "exact": "21/5120",
+              "decimal": 0.0041015625
+            },
+            "same_batch_gradient": {
+              "exact": "599/1280",
+              "decimal": 0.46796875
+            },
+            "same_batch_bias": {
+              "exact": "63/1280",
+              "decimal": 0.04921875
+            },
+            "cross_fit_gradient": {
+              "exact": "277/640",
+              "decimal": 0.4328125
+            },
+            "cross_fit_bias": {
+              "exact": "9/640",
+              "decimal": 0.0140625
+            },
+            "polynomial_u_value": {
+              "exact": "13/128",
+              "decimal": 0.1015625
+            },
+            "polynomial_u_gradient": {
+              "exact": "67/160",
+              "decimal": 0.41875
+            }
+          },
+          {
+            "inner_samples": 8,
+            "plug_value": {
+              "exact": "2119/20480",
+              "decimal": 0.103466796875
+            },
+            "value_bias": {
+              "exact": "39/20480",
+              "decimal": 0.001904296875
+            },
+            "same_batch_gradient": {
+              "exact": "2261/5120",
+              "decimal": 0.4416015625
+            },
+            "same_batch_bias": {
+              "exact": "117/5120",
+              "decimal": 0.0228515625
+            },
+            "cross_fit_gradient": {
+              "exact": "109/256",
+              "decimal": 0.42578125
+            },
+            "cross_fit_bias": {
+              "exact": "9/1280",
+              "decimal": 0.00703125
+            },
+            "polynomial_u_value": {
+              "exact": "13/128",
+              "decimal": 0.1015625
+            },
+            "polynomial_u_gradient": {
+              "exact": "67/160",
+              "decimal": 0.41875
+            }
+          },
+          {
+            "inner_samples": 16,
+            "plug_value": {
+              "exact": "1679/16384",
+              "decimal": 0.10247802734375
+            },
+            "value_bias": {
+              "exact": "15/16384",
+              "decimal": 0.00091552734375
+            },
+            "same_batch_gradient": {
+              "exact": "8801/20480",
+              "decimal": 0.429736328125
+            },
+            "same_batch_bias": {
+              "exact": "45/4096",
+              "decimal": 0.010986328125
+            },
+            "cross_fit_gradient": {
+              "exact": "1081/2560",
+              "decimal": 0.422265625
+            },
+            "cross_fit_bias": {
+              "exact": "9/2560",
+              "decimal": 0.003515625
+            },
+            "polynomial_u_value": {
+              "exact": "13/128",
+              "decimal": 0.1015625
+            },
+            "polynomial_u_gradient": {
+              "exact": "67/160",
+              "decimal": 0.41875
+            }
+          },
+          {
+            "inner_samples": 32,
+            "plug_value": {
+              "exact": "33427/327680",
+              "decimal": 0.1020111083984375
+            },
+            "value_bias": {
+              "exact": "147/327680",
+              "decimal": 0.0004486083984375
+            },
+            "same_batch_gradient": {
+              "exact": "6949/16384",
+              "decimal": 0.42413330078125
+            },
+            "same_batch_bias": {
+              "exact": "441/81920",
+              "decimal": 0.00538330078125
+            },
+            "cross_fit_gradient": {
+              "exact": "2153/5120",
+              "decimal": 0.4205078125
+            },
+            "cross_fit_bias": {
+              "exact": "9/5120",
+              "decimal": 0.0017578125
+            },
+            "polynomial_u_value": {
+              "exact": "13/128",
+              "decimal": 0.1015625
+            },
+            "polynomial_u_gradient": {
+              "exact": "67/160",
+              "decimal": 0.41875
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "shared_multimodal_score",
+      "status": "passed",
+      "witness": {
+        "modalities": 4,
+        "true_gradient": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "shared_law_gradient": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "duplicated_shared_score_gradient": {
+          "exact": "4",
+          "decimal": 4.0
+        },
+        "independent_joint_gradient": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "shared_support_size": 2,
+        "independent_support_size": 16
+      }
+    },
+    {
+      "name": "encoder_state_aliasing",
+      "status": "passed",
+      "witness": {
+        "encoder": "E(0)=E(1)=0",
+        "full_state_actions": {
+          "0": 0,
+          "1": 1
+        },
+        "full_state_value": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "every_aliased_random_policy_value": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "value_gap": {
+          "exact": "1/2",
+          "decimal": 0.5
+        }
+      }
+    },
+    {
+      "name": "simplex_quadratic_program",
+      "status": "passed",
+      "witness": {
+        "Q_diagonal": [
+          {
+            "exact": "1",
+            "decimal": 1.0
+          },
+          {
+            "exact": "4",
+            "decimal": 4.0
+          }
+        ],
+        "g": [
+          {
+            "exact": "1/5",
+            "decimal": 0.2
+          },
+          {
+            "exact": "2",
+            "decimal": 2.0
+          }
+        ],
+        "equality_multiplier": {
+          "exact": "-6/25",
+          "decimal": -0.24
+        },
+        "constrained_optimum": [
+          {
+            "exact": "11/25",
+            "decimal": 0.44
+          },
+          {
+            "exact": "14/25",
+            "decimal": 0.56
+          }
+        ],
+        "optimum_value": {
+          "exact": "121/250",
+          "decimal": 0.484
+        },
+        "clipped_normalized": [
+          {
+            "exact": "2/7",
+            "decimal": 0.2857142857142857
+          },
+          {
+            "exact": "5/7",
+            "decimal": 0.7142857142857143
+          }
+        ],
+        "naive_value": {
+          "exact": "104/245",
+          "decimal": 0.42448979591836733
+        },
+        "exact_grid_denominator": 175,
+        "improvement": {
+          "exact": "729/12250",
+          "decimal": 0.059510204081632656
+        }
+      }
+    },
+    {
+      "name": "local_qp_finite_step_failure",
+      "status": "passed",
+      "witness": {
+        "H": "a-a^2/2-2a^3 on [0,1]",
+        "H_prime_at_zero": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "local_Q": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "qp_action": {
+          "exact": "1",
+          "decimal": 1.0
+        },
+        "predicted_gain": {
+          "exact": "1/2",
+          "decimal": 0.5
+        },
+        "actual_gain": {
+          "exact": "-3/2",
+          "decimal": -1.5
+        },
+        "true_optimum": {
+          "exact": "1/3",
+          "decimal": 0.3333333333333333
+        },
+        "true_optimum_value": {
+          "exact": "11/54",
+          "decimal": 0.2037037037037037
+        },
+        "trust_action": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "trust_actual_gain": {
+          "exact": "3/16",
+          "decimal": 0.1875
+        },
+        "trust_taylor_error_bound": {
+          "exact": "1/32",
+          "decimal": 0.03125
+        }
+      }
+    },
+    {
+      "name": "selected_backup_order",
+      "status": "passed",
+      "witness": {
+        "scope": "two explicitly different discrete backups; neither is uniquely canonical NDU",
+        "A_mean": {
+          "exact": "1/4",
+          "decimal": 0.25
+        },
+        "B_constant": {
+          "exact": "7/25",
+          "decimal": 0.28
+        },
+        "A_E_psi": {
+          "exact": "7/40",
+          "decimal": 0.175
+        },
+        "A_psi_E": {
+          "exact": "11/80",
+          "decimal": 0.1375
+        },
+        "B_value": {
+          "exact": "973/6250",
+          "decimal": 0.15568
+        },
+        "E_psi_choice": "A",
+        "psi_E_choice": "B",
+        "psi_derivative_range": [
+          {
+            "exact": "1/2",
+            "decimal": 0.5
+          },
+          {
+            "exact": "9/10",
+            "decimal": 0.9
+          }
+        ]
+      }
+    },
+    {
+      "name": "nested_error_recurrence",
+      "status": "passed",
+      "witness": {
+        "horizon": 5,
+        "q": {
+          "exact": "4/5",
+          "decimal": 0.8
+        },
+        "coupling": {
+          "exact": "2",
+          "decimal": 2.0
+        },
+        "value_error": {
+          "exact": "2101/625000",
+          "decimal": 0.0033616
+        },
+        "gradient_error": {
+          "exact": "3103/156250",
+          "decimal": 0.0198592
+        },
+        "infinite_horizon_bound": {
+          "exact": "3/50",
+          "decimal": 0.06
+        }
+      }
+    }
+  ]
+}

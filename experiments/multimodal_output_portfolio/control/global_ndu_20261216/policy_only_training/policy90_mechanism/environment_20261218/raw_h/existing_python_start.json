@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-u",
+      "-c",
+      "import importlib.metadata, json, os, pathlib, shutil, subprocess, sys\nexpected = {\"torch\": \"2.14.1+cpu\", \"numpy\": \"2.4.6\"}\nversions = {name: importlib.metadata.version(name) for name in expected}\njust_path = shutil.which(\"just\")\nrecord = {\"schema\":\"hepta.policy90.environment-preflight.v1\",\"python\":sys.version,\n          \"executable\":sys.executable,\"prefix\":sys.prefix,\"versions\":versions,\n          \"expected_versions_match\":versions == expected,\"torch_imported\":\"torch\" in sys.modules,\n          \"just_path\":just_path,\"git_path\":shutil.which(\"git\"),\n          \"affinity\":sorted(os.sched_getaffinity(0)),\"nice\":os.getpriority(os.PRIO_PROCESS,0),\n          \"provider\":\"existing_desktop_cpu_reference\",\"scientific_calls\":0,\"model_calls\":0,\n          \"original_dependency_receipt\":\"110a2c8d5b7336fb2930ce6204e71fada9b3f927\"}\nif just_path:\n    result = subprocess.run([just_path,\"--version\"],capture_output=True,text=True,timeout=3,check=False)\n    record[\"just_version\"]={\"returncode\":result.returncode,\"stdout\":result.stdout,\"stderr\":result.stderr}\nprint(json.dumps(record,sort_keys=True),flush=True)\nraise SystemExit(0 if versions == expected and sys.version_info[:2] == (3,12) else 3)\n"
+    ],
+    "created_unix_ms": 1797572163659,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-natural36-desktop-20261217-v1/venv/bin/python",
+    "execution_mode": "operator",
+    "host": "desktop",
+    "id": "1a287a6784b-774e-45ae",
+    "idempotency_key": "ndu-policy90-existing-runtime-preflight-20261218-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/home/qian-qi/.local/state/hepta-runtime-mac-worker/jobs/1a287a6784b-774e-45ae",
+    "request_digest": "c82616ed19a129e3fcc8e4ebc054732633d1a0d1bf6bf444feed4419e49d6ca4",
+    "request_fingerprint": 14422240064293644771,
+    "ssh_target": "desktop-ts",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a287a6784b-774e-45ae"
+  },
+  "launch": {
+    "backend": "systemd",
+    "launcher_pid": null,
+    "ok": true,
+    "unit": "hepta-runtime-job-1a287a6784b-774e-45ae"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

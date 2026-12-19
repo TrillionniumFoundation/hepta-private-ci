@@ -1,0 +1,32 @@
+{
+  "schema": "hepta-independent-static-math-review-v1",
+  "reviewer": "repo_audit",
+  "candidate": {
+    "git_blob": "28940edb1233f65c97847788a1a75d937ebb5472",
+    "title": "首次命中/存活混合 law 的训练导数合同",
+    "read_scope": "Full candidate text, 210 lines; upstream references were not reread in this review"
+  },
+  "outcome": "no_mathematical_blocker_found_with_stated_conditions",
+  "checked": [
+    "Hit density and killed endpoint form disjoint unconditioned branches; Bernoulli score must not be added twice.",
+    "Fixed-observation scores in g, mu, sigma, b; conversion g=b-v; stopped-drift identity I_mumu=E[D]/sigma^2.",
+    "Equations5/6: f_mu<=A f_0 and E[(chi-square1-1)^2]=2; Gaussian full-space upper bounds and survival mass give stated constants.",
+    "Complete joint g^2 I_gg ->2 at fixed mu=0,h>0,sigma>0: hit term tends2; no-hit term<=2g^2/(sigma^2 h)+2P0 tends0.",
+    "Softplus pullback bound and nonzero limiting information; local h/g/sigma domain restrictions retained.",
+    "Hit reset gap=b carries J_b; survival fixed U has zero same-barrier gap path derivative; changing barrier keeps Jacobian difference.",
+    "Moving-clock physical-s boundary and fixed-r change of variables, payoff duration derivative r, branch score integrals +f(h)/-f(h).",
+    "Equation13 h-score second moment: hit A/h^2+mu^4/(2sigma^4), survival (2+4P0)/h^2+2mu^2/(sigma^2h).",
+    "Ideal continuous law versus F64 inversion approximation, rejection handling, hard guards, root versus conditional CE scopes are explicit."
+  ],
+  "limitations": [
+    "No proof of all-parameter or h->0 uniform variance; local compact hypotheses are necessary.",
+    "No numerical evaluation, sampler call, candidate import, Torch execution or training.",
+    "No claim that engineering F64 sampler exactly realizes the continuous score law."
+  ],
+  "execution": {
+    "candidate_imports": 0,
+    "sampler_calls": 0,
+    "cohorts_run": 0,
+    "provider_calls": 0
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.root-static-score-gate-review.v1",
+  "source": "d14a18e3022dd984923c50008966d7bef4dcf47b",
+  "reference": "607ec103d97a4abb6fa4805a658b5abbfb5fc996",
+  "verifier": "ec1b6801af532029d213313d4e8da1f15e2df54c",
+  "runner": "2c20efbb19f4c7735409ed3b457e6e560b459b9f",
+  "protocol": "6ec98b2cf94277b4bedcb373add77575b8d5e3aa",
+  "reviewed": [
+    "Full verifier, protocol and bounded runner read; exact three physical profiles, 32/64 quadrature, CDF derivatives and CDF survival-integral oracle agree with the stated law.",
+    "The rational omitted-tail coefficients for mass, four first scores, drift Fisher and duration were checked independently. They do not establish quadrature/libm/F64 total-error intervals.",
+    "48 fixed-observation differences, the noncontiguous 3x4 mixed batch, six broadcast VJP differences, four next-gap barrier-path differences and 21 domain rejections match the supervisor result predicates.",
+    "Same-byte compilation, exact source pins/snapshots, one CPU/nice15/256MiB/CPU8,9, 10-second phase, process-group absence and the final receipt deadline are retained."
+  ],
+  "blocking_findings": [],
+  "executed_by_this_review": {
+    "candidate_import": 0,
+    "quadrature": 0,
+    "sampler_calls": 0,
+    "model_calls": 0
+  },
+  "acceptance": "A single actual original execution is still required; preserve any failure and do not change the frozen cohort or thresholds."
+}

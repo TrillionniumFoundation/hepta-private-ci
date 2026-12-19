@@ -1,0 +1,703 @@
+{
+  "schema": "hepta-hia-original-measurement-audit-v1",
+  "verified_at_utc": "2026-12-17 15:22:54 UTC",
+  "original_measurements_blob": "81b8b8c92b86c4231646c97e828ccbed49f35740",
+  "original_measurements_bytes": 133312,
+  "original_measurements_sha256": "3fac0aacc3445a19156934abe0b1bb2a0055ef9ba5e08dcd200f728fc541a63c",
+  "integer_parser": "JSON numeric lexemes preserved as decimal strings; BigInt reference comparisons (no IEEE754 u64 rounding)",
+  "native_image_sha256": "a9452adb88ff512a7a13b3dd30a87b2aacbc5278b6d81a2f20b7ef59054d436b",
+  "canonical_core_sha256": "e299a958476f1cc6d734de3762d826576dbb0e05d0fca45ecfaf5f888d10047c",
+  "context": {
+    "id": "ctx-1320c17bbf9c4b51918b7f825b68abb0",
+    "sha256": "c972c659e101d79c5a66463298874ce0316a99787788c6ca2025f6152433fdc7"
+  },
+  "workload": {
+    "id": "a-d9af2bb058cf4a50ae8add8483ebe3a1",
+    "sha256": "22ea7f576478f7b631c79be30e2fc733d1c0605a73a44ed9e9824a734c3fe214",
+    "uri": "hia://artifacts/53b77c19511c4aa4a2e8081c844e2e48"
+  },
+  "source_sha256": "d23bf032167bfa7056f2591ea0b6c7dec80609479fb9f3fdc2e0065fbd68ba5c",
+  "unique_cases": 40,
+  "all_case_inputs_match_frozen_workload": true,
+  "all_baseline_candidate_native_and_vm_outputs_match": true,
+  "arms": {
+    "baseline": {
+      "native_calls": 40,
+      "native_ns": "124649",
+      "native_runner_wall_ns": "92372602",
+      "reference_evaluations": 40,
+      "reference_runner_wall_ns": "394910753",
+      "native_and_reference_termination_confirmed": true
+    },
+    "candidate": {
+      "native_calls": 40,
+      "native_ns": "114696",
+      "native_runner_wall_ns": "91055653",
+      "reference_evaluations": 40,
+      "reference_runner_wall_ns": "389602291",
+      "native_and_reference_termination_confirmed": true
+    }
+  },
+  "total_native_calls": 80,
+  "total_reference_evaluations": 80,
+  "status_counts_per_arm": {
+    "0": 8,
+    "1": 6,
+    "2": 10,
+    "3": 10,
+    "4": 6
+  },
+  "metric": "artifact_bytes",
+  "artifact_bytes_per_arm": 13728,
+  "outcome": "unchanged",
+  "same_immutable_image": true,
+  "improvement_claimed": false,
+  "net_benefit_claimed": false,
+  "adoption_performed": false,
+  "execution_replayed": false,
+  "universal_proof_from_measurements": false,
+  "separate_refinement_evidence_blob": "c481b6262b2ee6e1416bf4410a94a190bdd8b35f",
+  "scope": "Existing 40-case unsigned-scalar native/VM gate evaluation. One repetition per arm, zero warmups; same retained ELF in both arms. The raw latency includes ctypes FFI and does not establish speedup. Formal refinement and its assumptions are separate from this finite workload audit. External critic bounds, multimodal learning quality, and global policy optimality are not proved.",
+  "rows": [
+    {
+      "index": 0,
+      "arguments_decimal": [
+        "0",
+        "1",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected_decimal": "1",
+      "baseline_native_decimal": "1",
+      "candidate_native_decimal": "1",
+      "baseline_vm_decimal": "1",
+      "candidate_vm_decimal": "1"
+    },
+    {
+      "index": 1,
+      "arguments_decimal": [
+        "0",
+        "18446744073709551615",
+        "18446744073709551615",
+        "18446744073709551615",
+        "18446744073709551615",
+        "0"
+      ],
+      "expected_decimal": "1",
+      "baseline_native_decimal": "1",
+      "candidate_native_decimal": "1",
+      "baseline_vm_decimal": "1",
+      "candidate_vm_decimal": "1"
+    },
+    {
+      "index": 2,
+      "arguments_decimal": [
+        "18446744073709551614",
+        "18446744073709551615",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "1",
+      "baseline_native_decimal": "1",
+      "candidate_native_decimal": "1",
+      "baseline_vm_decimal": "1",
+      "candidate_vm_decimal": "1"
+    },
+    {
+      "index": 3,
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551615",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 4,
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551615",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 5,
+      "arguments_decimal": [
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 6,
+      "arguments_decimal": [
+        "18446744073709551615",
+        "0",
+        "18446744073709551615",
+        "2",
+        "1",
+        "1"
+      ],
+      "expected_decimal": "4",
+      "baseline_native_decimal": "4",
+      "candidate_native_decimal": "4",
+      "baseline_vm_decimal": "4",
+      "candidate_vm_decimal": "4"
+    },
+    {
+      "index": 7,
+      "arguments_decimal": [
+        "18446744073709551615",
+        "1",
+        "18446744073709551615",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 8,
+      "arguments_decimal": [
+        "9223372036854775808",
+        "9223372036854775807",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 9,
+      "arguments_decimal": [
+        "9223372036854775807",
+        "9223372036854775808",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "1",
+      "baseline_native_decimal": "1",
+      "candidate_native_decimal": "1",
+      "baseline_vm_decimal": "1",
+      "candidate_vm_decimal": "1"
+    },
+    {
+      "index": 10,
+      "arguments_decimal": [
+        "9223372036854775808",
+        "0",
+        "9223372036854775808",
+        "9223372036854775808",
+        "9223372036854775807",
+        "1"
+      ],
+      "expected_decimal": "4",
+      "baseline_native_decimal": "4",
+      "candidate_native_decimal": "4",
+      "baseline_vm_decimal": "4",
+      "candidate_vm_decimal": "4"
+    },
+    {
+      "index": 11,
+      "arguments_decimal": [
+        "9223372036854775808",
+        "0",
+        "9223372036854775808",
+        "9223372036854775807",
+        "9223372036854775808",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 12,
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551614",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 13,
+      "arguments_decimal": [
+        "18446744073709551615",
+        "18446744073709551614",
+        "2",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 14,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "3",
+        "7",
+        "7",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 15,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "4",
+        "7",
+        "7",
+        "1"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 16,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 17,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "0"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 18,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "2"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 19,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "18446744073709551615"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 20,
+      "arguments_decimal": [
+        "0",
+        "1",
+        "0",
+        "0",
+        "0",
+        "2"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 21,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "0",
+        "0",
+        "0",
+        "18446744073709551615"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 22,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "0",
+        "9",
+        "1"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 23,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "0",
+        "0",
+        "1"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 24,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "1",
+        "0",
+        "1"
+      ],
+      "expected_decimal": "4",
+      "baseline_native_decimal": "4",
+      "candidate_native_decimal": "4",
+      "baseline_vm_decimal": "4",
+      "candidate_vm_decimal": "4"
+    },
+    {
+      "index": 25,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "1",
+        "1",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 26,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "9",
+        "7",
+        "1"
+      ],
+      "expected_decimal": "4",
+      "baseline_native_decimal": "4",
+      "candidate_native_decimal": "4",
+      "baseline_vm_decimal": "4",
+      "candidate_vm_decimal": "4"
+    },
+    {
+      "index": 27,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "7",
+        "9",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 28,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "8",
+        "10",
+        "0"
+      ],
+      "expected_decimal": "0",
+      "baseline_native_decimal": "0",
+      "candidate_native_decimal": "0",
+      "baseline_vm_decimal": "0",
+      "candidate_vm_decimal": "0"
+    },
+    {
+      "index": 29,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551615",
+        "18446744073709551614",
+        "1"
+      ],
+      "expected_decimal": "4",
+      "baseline_native_decimal": "4",
+      "candidate_native_decimal": "4",
+      "baseline_vm_decimal": "4",
+      "candidate_vm_decimal": "4"
+    },
+    {
+      "index": 30,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551614",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 31,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551615",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 32,
+      "arguments_decimal": [
+        "5",
+        "2",
+        "1",
+        "18446744073709551615",
+        "0",
+        "1"
+      ],
+      "expected_decimal": "4",
+      "baseline_native_decimal": "4",
+      "candidate_native_decimal": "4",
+      "baseline_vm_decimal": "4",
+      "candidate_vm_decimal": "4"
+    },
+    {
+      "index": 33,
+      "arguments_decimal": [
+        "1",
+        "0",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "3",
+      "baseline_native_decimal": "3",
+      "candidate_native_decimal": "3",
+      "baseline_vm_decimal": "3",
+      "candidate_vm_decimal": "3"
+    },
+    {
+      "index": 34,
+      "arguments_decimal": [
+        "0",
+        "0",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 35,
+      "arguments_decimal": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 36,
+      "arguments_decimal": [
+        "5",
+        "5",
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 37,
+      "arguments_decimal": [
+        "4",
+        "5",
+        "1",
+        "1",
+        "18446744073709551615",
+        "1"
+      ],
+      "expected_decimal": "1",
+      "baseline_native_decimal": "1",
+      "candidate_native_decimal": "1",
+      "baseline_vm_decimal": "1",
+      "candidate_vm_decimal": "1"
+    },
+    {
+      "index": 38,
+      "arguments_decimal": [
+        "9223372036854775807",
+        "0",
+        "9223372036854775808",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "2",
+      "baseline_native_decimal": "2",
+      "candidate_native_decimal": "2",
+      "baseline_vm_decimal": "2",
+      "candidate_vm_decimal": "2"
+    },
+    {
+      "index": 39,
+      "arguments_decimal": [
+        "9223372036854775807",
+        "18446744073709551615",
+        "1",
+        "1",
+        "2",
+        "1"
+      ],
+      "expected_decimal": "1",
+      "baseline_native_decimal": "1",
+      "candidate_native_decimal": "1",
+      "baseline_vm_decimal": "1",
+      "candidate_vm_decimal": "1"
+    }
+  ]
+}

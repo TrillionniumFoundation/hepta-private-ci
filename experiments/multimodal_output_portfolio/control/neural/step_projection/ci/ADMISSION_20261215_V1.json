@@ -1,0 +1,39 @@
+{
+  "schema": "ndu-step-projection-cpu-engineering-admission-v1",
+  "request_id": "ndu-step-projection-cpu-engineering-20261215-v1",
+  "branch": "research/ndu-step-projection-cpu-preflight-20261215-v1",
+  "source_manifest_git_blob": "748f3f661c36263132bfc49b665820759b04ae54",
+  "source_manifest_sha256": "12710d79c2158bbd1a8c2fb129adcb83fd87a4f9410e8cfcc0153e48d3d66ea7",
+  "driver_git_blob": "aac6d349fe2447b2808859be1d3793690f08d7f2",
+  "driver_sha256": "641da7afdbaed90f78054b749dc2e189f03d402776f9401bdabb8f9567598c7e",
+  "cpu_job_git_blob": "21eb0eea0a8a6806e3f957703082ece65072253e",
+  "cpu_job_sha256": "a8a8293bc585d5ac9ed48f925daef65a269e1fa8afbf3b45f3861fcf3f1d05c4",
+  "requirements_git_blob": "289f1d16a94510d97255b08926dca12d01303c1f",
+  "requirements_sha256": "3de3095b88055a3f36418d27e007c579f18bb4f04548ec84f0232b8cfb69184c",
+  "python_series": "3.12",
+  "torch": "2.14.1+cpu",
+  "numpy": "2.4.6",
+  "dependency_verification_git_blob": "03e3ca3334d7df6215d47ee89e1a92aabd0ea737",
+  "science_scope": "CPU engineering fixtures only; no scientific checkpoints/data, no model training study, no T4 equivalence claim",
+  "fixtures": {
+    "shadow_adamw_modes": 2,
+    "steps_per_mode": 4,
+    "none_zero_semantics": true,
+    "projection_cases": 6,
+    "graph_modes": 2,
+    "samples_per_graph": 4
+  },
+  "resources": {
+    "workflow_minutes": 10,
+    "cpu_affinity_count": 1,
+    "numeric_threads": 1,
+    "cpu_soft_seconds": 120,
+    "cpu_hard_seconds": 121,
+    "address_space_bytes": 4294967296,
+    "outer_fixture_seconds": 180
+  },
+  "first_attempt_only": true,
+  "no_automatic_retry": true,
+  "no_existing_remote_job_reexecution": true,
+  "scientific_training_route": "HeptaRuntime Colab/Kaggle remains preferred; this fixture does not replace the same-source preflight on admitted T4"
+}

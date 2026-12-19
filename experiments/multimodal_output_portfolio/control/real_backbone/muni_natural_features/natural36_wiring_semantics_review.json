@@ -1,0 +1,1071 @@
+{
+  "schema": "natural36-wiring-semantics-independent-review-v1",
+  "reviewer": "repo_audit",
+  "task_scope": "Static source-to-source review of fixed raw image -> raw CLIP -> standardized image feature -> image posterior -> full-grid conditional image feature sampling -> standardized/raw metrics.",
+  "conclusion": "PASS_WITHIN_DECLARED_WIRING_SCOPE_NO_CONCRETE_REPAIR_IDENTIFIED",
+  "document": {
+    "proposed_repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/NATURAL36_WIRING_SEMANTICS_AUDIT_ZH.md",
+    "git_blob": "0295bc398f1d3851a774b9fe70e68bd577d07921",
+    "lines": 108,
+    "bytes": 11666,
+    "exact_tool_readback": true
+  },
+  "fixed_entries": {
+    "run_quality": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+    "loader": "9bdc72851d5a4ee9dd6dd9efcf7e75fdd163d1e0",
+    "portable_manifest": "d310f9f97328a2966270d38cffe7ffbf065721a9",
+    "original_stage_record": "285ae36f481076fe582205b142960bbc7ccd4cab"
+  },
+  "primary_sources": {
+    "muni": {
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "commit": "581bcab7921f2046342c294dc4559c806d5e301c"
+    },
+    "clip": {
+      "repository": "openai/CLIP",
+      "commit": "d05afc436d78f1c48dc0dbf8e5980a9d471f35f6"
+    }
+  },
+  "performed_checks": {
+    "descriptor_comparison": {
+      "count": 42,
+      "stage_count": 42,
+      "same": true,
+      "scope": "manifest/stage descriptor comparison only; not new host byte reads"
+    },
+    "descriptor_count": 42,
+    "total_declared_bytes": 597103,
+    "full_text_reading_entries": 24,
+    "specified_range_entries": 10,
+    "full_text_count_includes_documents_and_prior_inventory_summary": true,
+    "all_42_semantically_read": false,
+    "clip_primary_text_comparisons": [
+      {
+        "key": "clip_model",
+        "path": "clip/model.py",
+        "official_sha": "232b7792eb97440642547bd462cf128df9243933",
+        "pinned_sha": "232b7792eb97440642547bd462cf128df9243933",
+        "exact_content_equal": true,
+        "isError": false
+      },
+      {
+        "key": "clip_loader",
+        "path": "clip/clip.py",
+        "official_sha": "398a6282cc243e449430d91c2562491fc799929d",
+        "pinned_sha": "398a6282cc243e449430d91c2562491fc799929d",
+        "exact_content_equal": true,
+        "isError": false
+      }
+    ],
+    "official_tree_blob_matches": [
+      "0d0ae3da8a6999e3c1df3248ce68e2b05904fba9",
+      "bb535df23e50cec6a47790c6ff4afa65b5ac531e",
+      "78250faa1392b28dc4f49c034592a083459ddccb",
+      "493b1dfc93b63dae8d1232e79aaac3177430a743",
+      "b673cb78e8c74f16de1de37cadb8ce0de7a5b045",
+      "1a159225ca2c8322f024a24d00e5d55afc52e662"
+    ]
+  },
+  "findings": [
+    {
+      "id": "raw_vs_l2",
+      "verdict": "consistent",
+      "detail": "ViT-L/14 visual/encode_image returns raw 768-vector; official preparation and local entry apply affine mean/std once without L2. Official separate ViT-B/32 metric encoder is not this representation input.",
+      "evidence": [
+        "232b7792eb97440642547bd462cf128df9243933",
+        "0671928b5a13723f982926d2ea6bbde3e8ce2ca3",
+        "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40"
+      ]
+    },
+    {
+      "id": "statistics_and_inverse",
+      "verdict": "consistent",
+      "detail": "Original F32 1x768 stats with strictly positive std are hash-bound; generated standardized vectors are transformed back with std and mean once before raw cosine. Standardized zero means raw mean, not raw zero.",
+      "evidence": [
+        "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+        "36fc044ea3ea6d67d102711dc7765f2ae5571c6c",
+        "d50885848d2dd5986380ebc6a0ab6b2a67058ade"
+      ]
+    },
+    {
+      "id": "image_weight_and_posterior",
+      "verdict": "consistent",
+      "detail": "Image-specific prefixes and strict inventory bindings; image backbone outputs 1536, split 768 mean/768 logvar with bias -2 and clamp [-15,5]; sampled context uses exp(logvar/2). Released inventory reports only root model, consistent with official non-EMA fallback.",
+      "evidence": [
+        "1b61738753f7738f0b7c263694757be2267faa2f",
+        "79a0a44d2899591fa164a3998ad171fc1d1c64df",
+        "b65e66fc66db7813a872fed12087cdaf95c2f19b",
+        "b673cb78e8c74f16de1de37cadb8ce0de7a5b045",
+        "21a0508f7d08412aad7033fa4501a80f068a9392"
+      ]
+    },
+    {
+      "id": "direct_reconstruct_vs_poe",
+      "verdict": "consistent_with_official_single_source_reconstruction",
+      "detail": "Official direct/reconstruct uses selected encoder posterior; aggregate is separate. No mandatory missing PoE/private branch in frozen configuration. No claim singleton floating aggregation is bitwise identical.",
+      "evidence": [
+        "ddf95948aa300749b0ce72ef7f89430a2663c7a0",
+        "0d0ae3da8a6999e3c1df3248ce68e2b05904fba9",
+        "849930f6a35975dc139bae721f6aa53d1a9dafd2"
+      ]
+    },
+    {
+      "id": "cfg_and_mask",
+      "verdict": "consistent",
+      "detail": "With context, class label 0 is used both with context and with context=None; velocity is unconditional+4*(conditional-unconditional). Each Euler step therefore has 2 backbone calls.",
+      "evidence": [
+        "1a159225ca2c8322f024a24d00e5d55afc52e662",
+        "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+        "78250faa1392b28dc4f49c034592a083459ddccb"
+      ]
+    },
+    {
+      "id": "step_semantics",
+      "verdict": "terminology_must_be_full_endpoint_grids_not_prefixes",
+      "detail": "Fresh adapter and fresh linspace(0,1,N+1) for N=1,7,25; clone shared initial noise/context; every plan ends at u=1. No monotone MSE or adaptive stopping statement follows.",
+      "evidence": [
+        "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+        "1a159225ca2c8322f024a24d00e5d55afc52e662"
+      ]
+    },
+    {
+      "id": "eps_and_timestep_dist",
+      "verdict": "no_current_inference_mismatch",
+      "detail": "eps is not a .95 endpoint. Current v/rescale0/noise_scale1 path is direct velocity. Omitted timestep_dist default differs from base but is only used by training sample_timestep, absent in inference call graph. Training clamp near u=.96 is upstream semantics, not identified empirical cause or a local repair proposal.",
+      "evidence": [
+        "0d0ae3da8a6999e3c1df3248ce68e2b05904fba9",
+        "1a159225ca2c8322f024a24d00e5d55afc52e662"
+      ]
+    },
+    {
+      "id": "estimand",
+      "verdict": "restricted_feature_reconstruction",
+      "detail": "The target image also provides encoder conditioning. Mean latent leaves flow noise. Standardized MSE and inverse-affine raw cosine are distinct; no pixels, external caption semantics, NDU learning, adaptive stopping, or population generalization demonstrated by this audit.",
+      "evidence": [
+        "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+        "36fc044ea3ea6d67d102711dc7765f2ae5571c6c"
+      ]
+    }
+  ],
+  "execution": {
+    "candidate_ast_or_import": false,
+    "torch_numpy_import": false,
+    "forward_calls": 0,
+    "rng_calls": 0,
+    "training_steps": 0,
+    "science_gate_runs": 0,
+    "metric_recomputations": 0,
+    "weight_tensor_loads": 0,
+    "new_host_reads": false,
+    "h_calls": 0,
+    "refs_written": 0,
+    "original_results_changed": false,
+    "scientific_sources_modified": false
+  },
+  "observations": {
+    "negative_metric_summary": "Supplied by root; not numerically recomputed in this audit.",
+    "original_actual_runtime_claim": "Not independently re-executed or revalidated here.",
+    "corroborating_static_flow_review": "control_theory independently read fixed flow sampling ranges and run_quality 305-350 and confirmed endpoint-grid/eps/CFG semantics; no execution."
+  },
+  "exclusions": [
+    "No claim all 42 files received full semantic reading.",
+    "No claim complete official environment or arbitrary inactive AST-extracted method support.",
+    "No CPU/CUDA/autocast bitwise-equivalence claim.",
+    "No attribution of observed negative MSE to a unique cause.",
+    "No independent probability/power or heldout-population claim from 8 images/3 paired noise seeds.",
+    "No modification or acceptance of science based only on this static review."
+  ],
+  "recommended_action": "Keep original measurements, seeds, metrics and sources. Clarify full-grid endpoint and feature reconstruction wording. No science repair or rerun proposed.",
+  "reading_ledger": [
+    {
+      "key": "run_quality",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/run_quality.py",
+      "git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+      "utf8_bytes": 28023,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "loader",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "immutable isolated_entry.py",
+      "git_blob": "9bdc72851d5a4ee9dd6dd9efcf7e75fdd163d1e0",
+      "utf8_bytes": 2222,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "quality_components",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_components.py",
+      "git_blob": "1b61738753f7738f0b7c263694757be2267faa2f",
+      "utf8_bytes": 16700,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "quality_contract",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_contract.py",
+      "git_blob": "3483f8f79bc9b66949f51962c85ebb1925ed2df7",
+      "utf8_bytes": 5229,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "quality_metrics",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_metrics.py",
+      "git_blob": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c",
+      "utf8_bytes": 3780,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "quality_precision",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_precision.py",
+      "git_blob": "a922cbaa49f378fe6b356014df1ff012eab676c6",
+      "utf8_bytes": 2143,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "pretrained_components",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/pretrained_components.py",
+      "git_blob": "110e88133373ddc78a04f12de9d110116fd2cccf",
+      "utf8_bytes": 3166,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "encoder",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/encoder.py",
+      "git_blob": "bb535df23e50cec6a47790c6ff4afa65b5ac531e",
+      "utf8_bytes": 1692,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "decoder",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/decoder.py",
+      "git_blob": "caa922c30c2974b2cb6eeae9a78b4560d38f8630",
+      "utf8_bytes": 2371,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "mlp",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/mlp.py",
+      "git_blob": "78250faa1392b28dc4f49c034592a083459ddccb",
+      "utf8_bytes": 5209,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "flow_core",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/core.py",
+      "git_blob": "b673cb78e8c74f16de1de37cadb8ce0de7a5b045",
+      "utf8_bytes": 6698,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "clip_loader",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/upstream/clip_loader.py",
+      "git_blob": "398a6282cc243e449430d91c2562491fc799929d",
+      "utf8_bytes": 9644,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "flow_ops",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/ops.py",
+      "git_blob": "176e72f4be47ff3f0e1bbaccae19192f581eded0",
+      "utf8_bytes": 3667,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "timm_helpers",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/timm_helpers.py",
+      "git_blob": "d2202b2aaf62eb25dc75a6dfd9dc9d09582d8a89",
+      "utf8_bytes": 3479,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_features",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "scripts/data_prep/image_text_audio/features.py",
+      "git_blob": "0671928b5a13723f982926d2ea6bbde3e8ce2ca3",
+      "utf8_bytes": 7449,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_data_guide",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "docs/data.md",
+      "git_blob": "6519319e2906e205abfc9933ceac1571f3cc6c12",
+      "utf8_bytes": 3309,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_latent",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/modules/latent.py",
+      "git_blob": "28ae8b82e98219d0ee12dcfc1214596b8a1cf304",
+      "utf8_bytes": 2050,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_aggregation",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/modules/aggregation.py",
+      "git_blob": "849930f6a35975dc139bae721f6aa53d1a9dafd2",
+      "utf8_bytes": 7263,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_poe_config",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "configs/image_text_audio/muni_poe.yaml",
+      "git_blob": "a0ac2ace5c0adb242b65eaf276fdffbeb64aaccc",
+      "utf8_bytes": 404,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_decoding",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/evaluation/image_text_audio/decoding.py",
+      "git_blob": "5a63ddea8ce1afb3908a9342ef76451a12aa4630",
+      "utf8_bytes": 9188,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_sampling",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/evaluation/sampling.py",
+      "git_blob": "41251caf6c1742d8ac55a281a8c497c2fc75c5c8",
+      "utf8_bytes": 5830,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "official_checkpoints",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/evaluation/checkpoints.py",
+      "git_blob": "21a0508f7d08412aad7033fa4501a80f068a9392",
+      "utf8_bytes": 2870,
+      "reading": "full_text",
+      "line_ranges": null,
+      "execution": false
+    },
+    {
+      "key": "base_yaml",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/base.yaml",
+      "git_blob": "0d0ae3da8a6999e3c1df3248ce68e2b05904fba9",
+      "utf8_bytes": 18183,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          1,
+          237
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "flow",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/flow.py",
+      "git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+      "utf8_bytes": 28851,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          71,
+          423
+        ],
+        [
+          597,
+          756
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "clip_model",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/upstream/clip_model.py",
+      "git_blob": "232b7792eb97440642547bd462cf128df9243933",
+      "utf8_bytes": 17374,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          150,
+          246
+        ],
+        [
+          336,
+          436
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "transformer",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/transformer.py",
+      "git_blob": "493b1dfc93b63dae8d1232e79aaac3177430a743",
+      "utf8_bytes": 6997,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          1,
+          165
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "timm_mlp",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/timm_mlp.py",
+      "git_blob": "9523ee1631fef14e27d9395ffaf17970e888f4bd",
+      "utf8_bytes": 10659,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          1,
+          65
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "protocol",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/PROTOCOL.md",
+      "git_blob": "40b109bdbaa504f0c4f576ef3f97778b4ef6ff8e",
+      "utf8_bytes": 25193,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          30,
+          123
+        ],
+        [
+          158,
+          238
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "official_framework",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/framework/model.py",
+      "git_blob": "ddf95948aa300749b0ce72ef7f89430a2663c7a0",
+      "utf8_bytes": 24420,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          390,
+          619
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "official_models",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/evaluation/image_text_audio/models.py",
+      "git_blob": "d50885848d2dd5986380ebc6a0ab6b2a67058ade",
+      "utf8_bytes": 19525,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          132,
+          166
+        ],
+        [
+          396,
+          497
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "official_feature_source",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/data/sources/features.py",
+      "git_blob": "664b209114fc635ba44283bf805afa6964d2d068",
+      "utf8_bytes": 9948,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          1,
+          141
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "official_eval_encoders",
+      "repository": "KAIST-Visual-AI-Group/MUNI",
+      "path": "muni/evaluation/image_text_audio/encoders.py",
+      "git_blob": "39c47c225e95a1e3daaab3e9e0f90f7ee271f652",
+      "utf8_bytes": 6030,
+      "reading": "specified_ranges_only",
+      "line_ranges": [
+        [
+          1,
+          95
+        ]
+      ],
+      "execution": false
+    },
+    {
+      "key": "weight_map",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/WEIGHT_MAP.json",
+      "git_blob": "79a0a44d2899591fa164a3998ad171fc1d1c64df",
+      "utf8_bytes": 1191,
+      "reading": "full_text",
+      "execution": false
+    },
+    {
+      "key": "old_inventory_summary",
+      "repository": "TrillionniumFoundation/hepta-private-ci",
+      "path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/summary.json",
+      "git_blob": "b65e66fc66db7813a872fed12087cdaf95c2f19b",
+      "utf8_bytes": 2324,
+      "reading": "full_text",
+      "execution": false
+    }
+  ],
+  "frozen_42_descriptor_reading_map": [
+    {
+      "path": "sources/PROTOCOL.md",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/PROTOCOL.md",
+      "git_blob": "40b109bdbaa504f0c4f576ef3f97778b4ef6ff8e",
+      "bytes": 25193,
+      "sha256": "d397c6669cc64225a479d88212ba2e5308414556de504c4e2224e9dbf1f75607",
+      "semantic_read": {
+        "reading": "specified_ranges_only",
+        "line_ranges": [
+          [
+            30,
+            123
+          ],
+          [
+            158,
+            238
+          ]
+        ]
+      }
+    },
+    {
+      "path": "sources/quality_contract.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_contract.py",
+      "git_blob": "3483f8f79bc9b66949f51962c85ebb1925ed2df7",
+      "bytes": 5229,
+      "sha256": "6b9c18660259272c0e3827f477b4c436e47bb923248ffdb75cafd00edae1a785",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "sources/quality_components.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_components.py",
+      "git_blob": "1b61738753f7738f0b7c263694757be2267faa2f",
+      "bytes": 16700,
+      "sha256": "a85ca94710ac7809f709fbb79d19d3d39348fc35b3e2da503a8ca362f30f2f72",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "sources/quality_metrics.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_metrics.py",
+      "git_blob": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c",
+      "bytes": 3780,
+      "sha256": "0b2b849311a8accebd3f52ac694d6d48ed96b15275364563f18217bf39e4e67e",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "sources/run_quality.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/run_quality.py",
+      "git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+      "bytes": 28023,
+      "sha256": "d4aafd242e5b965389a0c40f568170ff61e9f2c2466fd182f908ec8e0696e11b",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "sources/admit_quality.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/admit_quality.py",
+      "git_blob": "d65f4da0313e9fc0fdf241923ed7e4c2cc5001d4",
+      "bytes": 9117,
+      "sha256": "63bba8d04fa9d963be2349a9d5e4e2d8c88948283d985e57c0c43083d0c53efd",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/preflight_quality.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/preflight_quality.py",
+      "git_blob": "0569f4149dba8f50e46845fd949d6305171d1210",
+      "bytes": 4137,
+      "sha256": "084229677ed212ad87d2f539467da42f03bcec8551a161f8d4695c0dbb4f7fce",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/preflight.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/preflight.json",
+      "git_blob": "b0b4a84052555718b920533929d9a7eba1f19cae",
+      "bytes": 3376,
+      "sha256": "c29b8c5390047aa3b877ef29604da5d35729bbc8a1ea5147796836f967db5afd",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/prerequisite_summary.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/prerequisite_summary.json",
+      "git_blob": "9e13e11a3c74548715cd719db9bad8f286c2e176",
+      "bytes": 4358,
+      "sha256": "ecdc367d287eb498489734ca92318f368019243af8b99d323d38129a37ae969d",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/upstream/clip_model.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/upstream/clip_model.py",
+      "git_blob": "232b7792eb97440642547bd462cf128df9243933",
+      "bytes": 17374,
+      "sha256": "9902cbe5ee90a1da2aa3e6f043e8a23dc1f8831193b963785c9af03d5c7bef2c",
+      "semantic_read": {
+        "reading": "specified_ranges_only",
+        "line_ranges": [
+          [
+            150,
+            246
+          ],
+          [
+            336,
+            436
+          ]
+        ]
+      }
+    },
+    {
+      "path": "sources/upstream/clip_loader.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/upstream/clip_loader.py",
+      "git_blob": "398a6282cc243e449430d91c2562491fc799929d",
+      "bytes": 9644,
+      "sha256": "9540f200fbf8145479fa655382a56dab048d238cc698b9cbd8df3b6d86d3f1b6",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "sources/upstream/CLIP_LICENSE",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/upstream/CLIP_LICENSE",
+      "git_blob": "4e97f0b45803b7c04ae89548934af4f257a97501",
+      "bytes": 1064,
+      "sha256": "987e63b32f6c89ff5160e429458a872ff048e6860b590a3912e938f9da8f14db",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/cost_plan.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/cost_plan.json",
+      "git_blob": "1102f185f8e1cb27db1a4382854304955924de34",
+      "bytes": 1718,
+      "sha256": "26ab4d10038296183382d496787a9fc7c6ceb770bca9d1559cd893339695f3c9",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/image_assets.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/image_assets.json",
+      "git_blob": "36ba31072394ceae3206799273a9cb373ca489a4",
+      "bytes": 2553,
+      "sha256": "2793977094c96eaeaca7a88a071b7e609bb1987f7400eb0f861411f5b0092129",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/ACQUISITION_PROTOCOL.md",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/ACQUISITION_PROTOCOL.md",
+      "git_blob": "c2aa8b0db8aed5372923099f8144dfcb3dfc8335",
+      "bytes": 3173,
+      "sha256": "5cdb197b7a46333881268e2dc95fedd847f1d763777e79dea7828e579465c373",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/SMALL_ASSET_RECOVERY_PROTOCOL.md",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/SMALL_ASSET_RECOVERY_PROTOCOL.md",
+      "git_blob": "da08f0e0a644bf2d105d9cf3734e2daf19b492b5",
+      "bytes": 1629,
+      "sha256": "b89ee0e2951cb2df9b88d4d03537a8c2b1b6f1f2a26e5e4dcbdefc843861b858",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/CLIP_RANGE_PROTOCOL.md",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/CLIP_RANGE_PROTOCOL.md",
+      "git_blob": "b64700f40dedeb6da1fe620d8373bf897941b147",
+      "bytes": 1807,
+      "sha256": "9e1c6399d07c13033e8ab1a9fa391545357df4ad9c44767be19b643753e82578",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/named_cache_stat.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/named_cache_stat.json",
+      "git_blob": "08c7b0e06f7b38bb3a9fc7eac3dc1788eeeb36ed",
+      "bytes": 1631,
+      "sha256": "8b96bcce036d0b96dabf19c8672a80dddf53fd9e333f9de477b119be866782e2",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "sources/quality_precision.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_natural_features/quality_precision.py",
+      "git_blob": "a922cbaa49f378fe6b356014df1ff012eab676c6",
+      "bytes": 2143,
+      "sha256": "72071aa8379a5b1c248a4a1a205a2f9261efc0e539baa04d54b0da6009cba8e0",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "components/upstream/MUNI_LICENSE",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/MUNI_LICENSE",
+      "git_blob": "70b25de0fad24f73b6163614dc64a7183f25495f",
+      "bytes": 1126,
+      "sha256": "6b22797c4d5287f5a389076ade0edfe0416a86396a65cec34402e54f501ac632",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "components/upstream/TIMM_LICENSE",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/TIMM_LICENSE",
+      "git_blob": "4336819097f8777b9ca64ebe49bc0bc77ae3c5f5",
+      "bytes": 11343,
+      "sha256": "71b111620fa32c17a80ccd6db2da759d31a591e497d8b5f382174f59d1b59d49",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "components/upstream/base.yaml",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/base.yaml",
+      "git_blob": "0d0ae3da8a6999e3c1df3248ce68e2b05904fba9",
+      "bytes": 18183,
+      "sha256": "6974f947c4f6f09705f8ac1edc2a62ecaf81981c06bdcabd1bb715d053c9f639",
+      "semantic_read": {
+        "reading": "specified_ranges_only",
+        "line_ranges": [
+          [
+            1,
+            237
+          ]
+        ]
+      }
+    },
+    {
+      "path": "components/upstream/decoder.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/decoder.py",
+      "git_blob": "caa922c30c2974b2cb6eeae9a78b4560d38f8630",
+      "bytes": 2371,
+      "sha256": "f77b6d9df458f15085a537ccd0b927fef2cdf4f00429aa694a476e7f6cb054eb",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "components/upstream/encoder.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/encoder.py",
+      "git_blob": "bb535df23e50cec6a47790c6ff4afa65b5ac531e",
+      "bytes": 1692,
+      "sha256": "04a74ec21797c81503630ff7c520a0adfb7f2e169f7e5e382c892f6efc1fd5b0",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "components/upstream/mlp.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/mlp.py",
+      "git_blob": "78250faa1392b28dc4f49c034592a083459ddccb",
+      "bytes": 5209,
+      "sha256": "66a4034198034666a2501538ad7aad649e170a8cacc7c1e93216b0ecad13f41a",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "components/upstream/timm_helpers.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/timm_helpers.py",
+      "git_blob": "d2202b2aaf62eb25dc75a6dfd9dc9d09582d8a89",
+      "bytes": 3479,
+      "sha256": "3247dca9f235079e969eb528a7cd2839fecc44308536a6f1234cc007e354d0b8",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "components/upstream/timm_mlp.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/timm_mlp.py",
+      "git_blob": "9523ee1631fef14e27d9395ffaf17970e888f4bd",
+      "bytes": 10659,
+      "sha256": "c024128a1c7e2a55ebc5e33a7c94c585ae1e960cd032b39b08445ea30f05c5a5",
+      "semantic_read": {
+        "reading": "specified_ranges_only",
+        "line_ranges": [
+          [
+            1,
+            65
+          ]
+        ]
+      }
+    },
+    {
+      "path": "components/upstream/transformer.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/upstream/transformer.py",
+      "git_blob": "493b1dfc93b63dae8d1232e79aaac3177430a743",
+      "bytes": 6997,
+      "sha256": "aea365c792548a2487489cbd1d91ca7d74284852f4c55f9794f58266a93780b0",
+      "semantic_read": {
+        "reading": "specified_ranges_only",
+        "line_ranges": [
+          [
+            1,
+            165
+          ]
+        ]
+      }
+    },
+    {
+      "path": "components/pretrained_components.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/pretrained_components.py",
+      "git_blob": "110e88133373ddc78a04f12de9d110116fd2cccf",
+      "bytes": 3166,
+      "sha256": "d9e499a65a2c84d026efce79b1d562a6b93f446aa16a787434ca85fc93106f94",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "components/WEIGHT_MAP.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_pretrained/WEIGHT_MAP.json",
+      "git_blob": "79a0a44d2899591fa164a3998ad171fc1d1c64df",
+      "bytes": 1191,
+      "sha256": "bb45372fd7f0e7c5cd4dba06ba5cfff4288321a58eac5c1e8426e8c4c99c406c",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "cursor/upstream/LICENSE",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/LICENSE",
+      "git_blob": "70b25de0fad24f73b6163614dc64a7183f25495f",
+      "bytes": 1126,
+      "sha256": "6b22797c4d5287f5a389076ade0edfe0416a86396a65cec34402e54f501ac632",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "cursor/upstream/core.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/core.py",
+      "git_blob": "b673cb78e8c74f16de1de37cadb8ce0de7a5b045",
+      "bytes": 6698,
+      "sha256": "88ad873c940a70acc7e3d2f4bccd2a9e1b2f8e0acd03c83a3fe5031138256400",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "cursor/upstream/flow.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/flow.py",
+      "git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+      "bytes": 28851,
+      "sha256": "c23cabb631d4b4a108e1953a61f9dc80f38645897d750a66b936c7db08ef8823",
+      "semantic_read": {
+        "reading": "specified_ranges_only",
+        "line_ranges": [
+          [
+            71,
+            423
+          ],
+          [
+            597,
+            756
+          ]
+        ]
+      }
+    },
+    {
+      "path": "cursor/upstream/ops.py",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_flow_cursor/upstream/ops.py",
+      "git_blob": "176e72f4be47ff3f0e1bbaccae19192f581eded0",
+      "bytes": 3667,
+      "sha256": "eed3015b7c0e2b7b6a424c53cc36092f1d00128279c176ee2aad49c3c1b0b8ed",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "inventory/artifact-manifest.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/artifact-manifest.json",
+      "git_blob": "7c6dfd5ffac3e2286472898285591f86405ec1fc",
+      "bytes": 1169,
+      "sha256": "61d829d87ba0e693b268ad60600b6d3ed06326358531d565aef06f2327c90bee",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "inventory/checkpoint_receipt.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/checkpoint_receipt.json",
+      "git_blob": "ad2f8b9b554b3f7a9ced5f89e10c4953d5b8cae9",
+      "bytes": 411,
+      "sha256": "353e374c770391b62c6628a5c6123b3403b14c874fa543f2d9dc4cc51aacc03a",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "inventory/released_model_terms/LICENSE",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/released_model_terms/LICENSE",
+      "git_blob": "1e1cf977745c896c0f6ee0d18e94b93bcc5bf90c",
+      "bytes": 10382,
+      "sha256": "5165d960fb6f1e5f660fd5e659ae74862b472ce00b66dd1be99c383e335d5dcd",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "inventory/released_model_terms/NOTICE",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/released_model_terms/NOTICE",
+      "git_blob": "27fe1d325f98f3f4643f3ba5735584cffd2553dd",
+      "bytes": 97,
+      "sha256": "66f856d7da72797f528fca46b7c80634ab481f917bfe020960e123d84b19f75f",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "inventory/released_model_terms/README.md",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/released_model_terms/README.md",
+      "git_blob": "02871cd60bbdcf94be81067e2b68a7a0dea277aa",
+      "bytes": 623,
+      "sha256": "c340e032457945f0ae0b1b7caf75ba81ca87198cf1a5de9d3063813afa10678b",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "inventory/summary.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/summary.json",
+      "git_blob": "b65e66fc66db7813a872fed12087cdaf95c2f19b",
+      "bytes": 2324,
+      "sha256": "a4077cbeb51224a73163bb983cdb70c8054823f85c0e1bdc367779c82a74cc71",
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    },
+    {
+      "path": "inventory/tensor_inventory.json",
+      "repository_path": "experiments/multimodal_output_portfolio/control/real_backbone/muni_checkpoint/results/actual_v2/tensor_inventory.json",
+      "git_blob": "3b1c2d1482725c14e262954bd5bbf210c3019a39",
+      "bytes": 331468,
+      "sha256": "722dcf836c4785298192b6047ec42f9980a53d4bb4976d4caad88680537cc932",
+      "semantic_read": {
+        "reading": "not_semantically_reread_in_this_audit"
+      }
+    },
+    {
+      "path": "isolated_entry.py",
+      "bytes": 2222,
+      "sha256": "b9d87b426c81951284a31378ed414a34a1a120a4c98e0ba0291c79d70a424e7d",
+      "git_blob": "9bdc72851d5a4ee9dd6dd9efcf7e75fdd163d1e0",
+      "part_of_scientific19": false,
+      "semantic_read": {
+        "reading": "full_text",
+        "line_ranges": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.natural-final-publication-fixture-profile.v1",
+  "status": "FROZEN_FOR_ROOT_REVIEW_NOT_EXECUTED",
+  "execution_request_id": "ndu-natural-publication-fixtures-20261217-v1",
+  "source_files": {
+    "run_quality.py": {
+      "bytes": 28023,
+      "sha256": "d4aafd242e5b965389a0c40f568170ff61e9f2c2466fd182f908ec8e0696e11b",
+      "git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+      "lines": 462,
+      "ast_parsed": true
+    },
+    "admit_quality.py": {
+      "bytes": 9117,
+      "sha256": "63bba8d04fa9d963be2349a9d5e4e2d8c88948283d985e57c0c43083d0c53efd",
+      "git_blob": "d65f4da0313e9fc0fdf241923ed7e4c2cc5001d4",
+      "lines": 164,
+      "ast_parsed": true
+    },
+    "verify_finalization.py": {
+      "bytes": 13413,
+      "sha256": "ec515e100b197c75ebece655169edf59cb9e9ee2374c73eb342cd7ff29b2e403",
+      "git_blob": "92d679e407123df976c92f24fc3105a6226f0f86",
+      "lines": 255,
+      "ast_parsed": true
+    }
+  },
+  "bounded_runner": {
+    "schema": "hepta.natural-publication-supervisor-ast.v1",
+    "python": "3.12.16",
+    "source": "bounded_finalization.py",
+    "bytes": 12026,
+    "sha256": "ea71087955a0b5a06d885cc888b4de8f751e51e5d1dc82930e56397f19146693",
+    "git_blob": "ab99ecab4ae0166c9768d339055837a3c3a652a8",
+    "lines": 223,
+    "ast_only": true,
+    "supervisor_executed": false,
+    "fixture_runs": 0,
+    "model_calls": 0,
+    "torch_imported": false
+  },
+  "independent_helper_fixture_review_blob": "4761e551b7d9db1aee63ab4c10e851b987a1bd7f",
+  "supervisor_reuse_base_blob": "88fad3133a0c086e477d64ba8b8fb3f2d171595e",
+  "runtime": {
+    "python": "3.12.16",
+    "stdlib_only": true,
+    "isolated": true,
+    "optimization": 0,
+    "child_affinity_count": 1,
+    "nice": 15,
+    "address_space_bytes": 268435456,
+    "cpu_seconds": [
+      5,
+      6
+    ],
+    "core_dump_bytes": 0,
+    "whole_phase_wall_seconds": 10,
+    "cleanup_only_seconds": 2,
+    "automatic_retries": 0
+  },
+  "cohort": {
+    "expected_cases": 12,
+    "natural_cases": 8,
+    "admission_cases": 4,
+    "original_eight_cases_changed": false,
+    "precision_and_inputs_mocked": false,
+    "clock_and_IO_faults_explicitly_injected": true
+  },
+  "source_directory": "/tmp/hepta-natural-publication-runtime-20261217-v1",
+  "create_only_output": "/tmp/hepta-natural-publication-runtime-20261217-v1/run_01",
+  "scope": [
+    "Only same-byte-pinned extracted publication functions run with stdlib file/clock fixtures.",
+    "No import of run_quality.py or admit_quality.py as modules, no Torch/NumPy, weights, tensors or natural images.",
+    "Preparation/hash/child/source-after/artifact inventory are inside the ten-second phase.",
+    "Limits apply before same-PID exec; leader exit does not waive owned process-group absence.",
+    "One shared two-second cleanup budget cannot turn lateness into success.",
+    "The final receipt is written before the last deadline observation; a late receipt is rewritten failed once and exits1.",
+    "Successful acceptance requires supervisor exit0, receipt passed, stdout passed and post_receipt_wall_seconds<=10; receipt elapsed is explicitly pre-publication.",
+    "Failure/unknown execution retains its original output and identity; never rerun blindly."
+  ],
+  "helper_calls_before_first_gate": 0,
+  "fixture_runs_before_first_gate": 0,
+  "model_calls": 0,
+  "science_runs": 0
+}

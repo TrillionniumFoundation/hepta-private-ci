@@ -1,0 +1,68 @@
+{
+  "schema": "hepta.owner-actual.root-application.v1",
+  "applied_from_actual_run": 50287439796,
+  "actual_test_source": "bc450909458a68e53d38d0dfb5d0023eb1411456",
+  "actual_engineering_event": "2cdf545726dc38f81e572c9be0cb5ba79e2f62af",
+  "verified_current_branch_parent": "6da03ecd4a1cb331b45d001d4962c39b4e23fddb",
+  "original_zip": {
+    "git_blob": "c2115da5b335af558d7b5982a2ce22f88839b28a",
+    "bytes": 1466256,
+    "sha256": "a1d30f2a0978c9dc94b7f14c06fabe212f022ee4e39b744fa8d4e6de48dff929"
+  },
+  "required_current_preimages_matched": true,
+  "changes": [
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
+      "required_current_preimage_git_blob": "7f71245e6812f12273ef1d89b966dcf936b627ae",
+      "actual_postprocessed_git_blob": "59662e4c76e1a7c2627b8b1a432ba0037048acb1",
+      "bytes": 13152,
+      "sha256": "81c5ec1033e96b92443b850c0d095d2dbd71638f19045f55eef5ac74c6f7ed2c",
+      "policy": "ROOT review and preimage equality before applying; do not label new bytes tested"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+      "required_current_preimage_git_blob": "f6481d1868e9930059e7317c2bfc586d37e6c7d2",
+      "actual_postprocessed_git_blob": "991a6f8e9187b1eae220b7fa831781bf1cd468a4",
+      "bytes": 11123,
+      "sha256": "05589428308c0b533258bc41c1ff4c59585b9d5284027ffd46941c1d69e3de5a",
+      "policy": "ROOT review and preimage equality before applying; do not label new bytes tested"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+      "required_current_preimage_git_blob": "090af9af66f2bafd7bcc068251923d952a8b5457",
+      "actual_postprocessed_git_blob": "b8cb19cedd210d01cafb9876bb7c3213cf9c6446",
+      "bytes": 14261,
+      "sha256": "a528c0f55a49f1387a58207497aefa046f781f8b76ef1efd96317b57df93b09e",
+      "policy": "ROOT review and preimage equality before applying; do not label new bytes tested"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+      "required_current_preimage_git_blob": "e98ecd47068b900aa2ed1c273d9bab3b306e4f95",
+      "actual_postprocessed_git_blob": "ca1c907ab84ac9007733ed50b98f4345f9bda5f1",
+      "bytes": 19477,
+      "sha256": "08cecbd2d9477ba6d5954c84bb97a2ead8982b5b7ec275ae567d1a7653e4f52b",
+      "policy": "ROOT review and preimage equality before applying; do not label new bytes tested"
+    }
+  ],
+  "root_review": {
+    "actual_junit_59_no_failures_or_skips": true,
+    "actual_three_stage_receipt_read": true,
+    "complete_35_file_delivery_and_two_independent_peers_read": true,
+    "full_clippy_delta_and_surrounding_match_read": true,
+    "formatted_hunks_full_read_by_independent_peer": true
+  },
+  "postprocessed_content_tested": false,
+  "additional_test_runs": 0,
+  "production_authority": false,
+  "first_receiver_history": {
+    "archive_received_and_hash_verified": true,
+    "reception_v1_failed_reason": "old 256-member observation cap; actual archive has 332 members",
+    "independent_original_archive_verifier_succeeded": true
+  },
+  "local_transfer_history": {
+    "single_stdout_capture_truncated": true,
+    "original_zip_unchanged": true,
+    "recovered_with_aligned_bounded_base64_chunks": true,
+    "final_remote_git_blob_identity_matches": true
+  }
+}

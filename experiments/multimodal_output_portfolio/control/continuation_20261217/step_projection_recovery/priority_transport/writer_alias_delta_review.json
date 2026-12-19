@@ -1,0 +1,29 @@
+{
+  "schema": "hepta.priority-writer-alias-budget-static-review.v1",
+  "reviewer": "runtime_compute",
+  "prior_full_static_review_blob": "6486fec691048ab41e748a330e9780eafbae783b",
+  "common_unchanged_blob": "231891c56ecda616bd7601baa145a8c5b1f9e869",
+  "old_writer_blob": "af03fe79f5f5ace1a77d8a596ddf8840ebfd148d",
+  "new_writer_blob": "10a93c1b6263b6bbd450ce9df4c0b696c1837715",
+  "verifier_read_for_T4_delta": "6dafd92c4ed4551234a291aa9cc1d918f0bc9147",
+  "scope": "Ordered old/new writer textual diff, all surrounding alias publication/budget logic, and the added T4 near-cap alias fixture. Reader final delta remains a separate root review.",
+  "findings": [
+    "Before replacing each raw alias, the writer re-reads current on-disk sizes of all four alias slots, including retained typed placeholders.",
+    "The prospective sum equals current actual total minus the replaced slot plus new raw bytes. It is checked against the combined alias cap before publication.",
+    "Re-reading actual slots also accounts for a preceding publication that renamed successfully and then raised; it no longer relies on the prior logical alias success counter.",
+    "The final alias sum is still independently checked and reserved together with index/delivery/log/optional-provider caps and all fixed ZIP end records before chunk packing.",
+    "The T4 near-cap result fixture keeps selection missing, observes every actual alias publication, requires each actual sum within the cap, and requires the oversized raw result alias to retain its typed placeholder.",
+    "Stable exclusive-parent and bounded-failure assumptions remain as documented in the prior full review; this is not adversarial concurrent-filesystem protection."
+  ],
+  "static_blockers_identified": [],
+  "modules_imported": false,
+  "fixtures_executed": false,
+  "h_calls": 0,
+  "science_runs": 0,
+  "not_claimed": [
+    "Whole verifier review",
+    "Provider execution",
+    "Cloud lifecycle closure",
+    "Actual primary/finite/full science recovery"
+  ]
+}

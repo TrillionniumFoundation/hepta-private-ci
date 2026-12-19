@@ -1,0 +1,85 @@
+{
+  "schema": "ndu-rational-native-verifier-static-preparation-v1",
+  "verifier": {
+    "git_blob": "3cd3cb5f164f874353d55e78fa98ab8249f01dde",
+    "bytes": 21417,
+    "sha256": "cc6834cdeb253470d24539ebab0d1388b47ae4439e5aa061153188b79d5103b7"
+  },
+  "protocol": {
+    "git_blob": "2d1db7cf12644469d2ab79a056970c69f90d7b4f",
+    "bytes": 10248,
+    "sha256": "1a24eecc0ecf547463214fc9ae75ca28b94a11f45522b584caf9765acffa86cd"
+  },
+  "baseline_verifier": "cc91156ca94216f4d0710a1abcc843d9ccdf6987",
+  "unchanged_helpers": {
+    "identity": true,
+    "read": true,
+    "strict_json": true,
+    "write_json": true,
+    "tick": true,
+    "host_state": true,
+    "environment": true,
+    "CheckedModules": true,
+    "stage_upstream": true
+  },
+  "static_frame_and_tick_derivation": {
+    "method": "Static read of pinned upstream source and frozen Core; no compiler/VM execution",
+    "native_source": {
+      "path": "hepta/hia_program_native.py",
+      "blob": "21d8e71df98315ed5a9e33170db78ba23dbb6eed"
+    },
+    "vm_source": {
+      "path": "hepta/hia_program_runtime.py",
+      "blob": "fc63fc236a4cbf56e4445c6b7e14ffc5e08feae4"
+    },
+    "operations": 173,
+    "definitions": 179,
+    "frame_formula": "align16(8 + 8*(179 + 6 + 1 + 1 + 4))",
+    "frame_bytes": 1536,
+    "tick_formula": "one invocation tick + 173 operation ticks + one return tick",
+    "vm_ticks": 175
+  },
+  "six_input_byte_hashes": [
+    {
+      "path": "bounded_odds_r20085_b1000.hia",
+      "byte_sha_match": true
+    },
+    {
+      "path": "bounded_odds_r20085_b1000.core.json",
+      "byte_sha_match": true
+    },
+    {
+      "path": "bounded_odds_r20086_b1000.hia",
+      "byte_sha_match": true
+    },
+    {
+      "path": "bounded_odds_r20086_b1000.core.json",
+      "byte_sha_match": true
+    },
+    {
+      "path": "rational_odds_oracle.py",
+      "byte_sha_match": true
+    },
+    {
+      "path": "upstream_bundle.json",
+      "byte_sha_match": true
+    }
+  ],
+  "source_input_bytes": 928309,
+  "candidate_lines": 435,
+  "checks_performed": "JavaScript text/block comparisons and UTF-8 byte/SHA256 checks only.",
+  "not_performed": [
+    "Python AST or import",
+    "frozen_cases generation",
+    "Fraction oracle execution",
+    "assembly frontend",
+    "emission/linking",
+    "VM",
+    "ctypes native calls",
+    "H",
+    "CI/ref mutation"
+  ],
+  "current_status": "prospective_source_candidate_not_executed",
+  "old_r20_r21_source_and_cohort_changed": false,
+  "runner_ci_adaptation_pending": true
+}

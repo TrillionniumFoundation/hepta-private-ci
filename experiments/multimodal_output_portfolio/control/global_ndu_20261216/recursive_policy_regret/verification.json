@@ -1,0 +1,4698 @@
+{
+  "schema": "hepta-recursive-policy-regret-finite-witnesses-v1",
+  "complete": true,
+  "groups_passed": 7,
+  "source_sha256": "d5af82d1ea8336b9f922e91a716c9fae404451f498ee676b6f62e23a55d6a947",
+  "python_version": "3.12.16",
+  "finite_control_cases": [
+    {
+      "H": 1,
+      "L_profile": [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "41",
+              "denominator": "600",
+              "decimal_display_only": 0.06833333333333333
+            },
+            {
+              "numerator": "23",
+              "denominator": "200",
+              "decimal_display_only": 0.115
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1",
+              "denominator": "15",
+              "decimal_display_only": 0.06666666666666667
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "1",
+              "denominator": "30",
+              "decimal_display_only": 0.03333333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "200",
+            "decimal_display_only": 0.015
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "1",
+        "denominator": "30",
+        "decimal_display_only": 0.03333333333333333
+      },
+      "theorem_bound": {
+        "numerator": "7",
+        "denominator": "100",
+        "decimal_display_only": 0.07
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "7",
+        "denominator": "100",
+        "decimal_display_only": 0.07
+      }
+    },
+    {
+      "H": 2,
+      "L_profile": [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "41",
+              "denominator": "600",
+              "decimal_display_only": 0.06833333333333333
+            },
+            {
+              "numerator": "23",
+              "denominator": "200",
+              "decimal_display_only": 0.115
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1",
+              "denominator": "15",
+              "decimal_display_only": 0.06666666666666667
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "1",
+              "denominator": "30",
+              "decimal_display_only": 0.03333333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "200",
+            "decimal_display_only": 0.015
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "49",
+              "denominator": "300",
+              "decimal_display_only": 0.16333333333333333
+            },
+            {
+              "numerator": "17",
+              "denominator": "100",
+              "decimal_display_only": 0.17
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "2",
+              "denominator": "15",
+              "decimal_display_only": 0.13333333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "6",
+              "decimal_display_only": 0.16666666666666666
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "2",
+              "denominator": "15",
+              "decimal_display_only": 0.13333333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "1",
+        "denominator": "30",
+        "decimal_display_only": 0.03333333333333333
+      },
+      "theorem_bound": {
+        "numerator": "7",
+        "denominator": "100",
+        "decimal_display_only": 0.07
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "7",
+        "denominator": "100",
+        "decimal_display_only": 0.07
+      }
+    },
+    {
+      "H": 4,
+      "L_profile": [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "41",
+              "denominator": "600",
+              "decimal_display_only": 0.06833333333333333
+            },
+            {
+              "numerator": "23",
+              "denominator": "200",
+              "decimal_display_only": 0.115
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1",
+              "denominator": "15",
+              "decimal_display_only": 0.06666666666666667
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "1",
+              "denominator": "30",
+              "decimal_display_only": 0.03333333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "200",
+            "decimal_display_only": 0.015
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "200",
+            "decimal_display_only": 0.035
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "49",
+              "denominator": "300",
+              "decimal_display_only": 0.16333333333333333
+            },
+            {
+              "numerator": "17",
+              "denominator": "100",
+              "decimal_display_only": 0.17
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "2",
+              "denominator": "15",
+              "decimal_display_only": 0.13333333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "6",
+              "decimal_display_only": 0.16666666666666666
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "2",
+              "denominator": "15",
+              "decimal_display_only": 0.13333333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          }
+        },
+        {
+          "step": 2,
+          "L": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "local_value_error_b": {
+            "numerator": "3",
+            "denominator": "40",
+            "decimal_display_only": 0.075
+          },
+          "critic_residual_zeta": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "41",
+              "denominator": "200",
+              "decimal_display_only": 0.205
+            },
+            {
+              "numerator": "167",
+              "denominator": "600",
+              "decimal_display_only": 0.2783333333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1",
+              "denominator": "5",
+              "decimal_display_only": 0.2
+            },
+            {
+              "numerator": "7",
+              "denominator": "30",
+              "decimal_display_only": 0.23333333333333334
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "1",
+              "denominator": "10",
+              "decimal_display_only": 0.1
+            },
+            {
+              "numerator": "7",
+              "denominator": "30",
+              "decimal_display_only": 0.23333333333333334
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "9",
+            "denominator": "200",
+            "decimal_display_only": 0.045
+          },
+          "error_to_policy": {
+            "numerator": "21",
+            "denominator": "200",
+            "decimal_display_only": 0.105
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "21",
+            "denominator": "200",
+            "decimal_display_only": 0.105
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "21",
+            "denominator": "200",
+            "decimal_display_only": 0.105
+          }
+        },
+        {
+          "step": 3,
+          "L": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "25",
+            "decimal_display_only": 0.04
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "49",
+              "denominator": "150",
+              "decimal_display_only": 0.32666666666666666
+            },
+            {
+              "numerator": "23",
+              "denominator": "75",
+              "decimal_display_only": 0.30666666666666664
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "4",
+              "denominator": "15",
+              "decimal_display_only": 0.26666666666666666
+            },
+            {
+              "numerator": "3",
+              "denominator": "10",
+              "decimal_display_only": 0.3
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "4",
+              "denominator": "15",
+              "decimal_display_only": 0.26666666666666666
+            },
+            {
+              "numerator": "1",
+              "denominator": "6",
+              "decimal_display_only": 0.16666666666666666
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "50",
+            "decimal_display_only": 0.06
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "1",
+        "denominator": "30",
+        "decimal_display_only": 0.03333333333333333
+      },
+      "theorem_bound": {
+        "numerator": "7",
+        "denominator": "100",
+        "decimal_display_only": 0.07
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "7",
+        "denominator": "100",
+        "decimal_display_only": 0.07
+      }
+    },
+    {
+      "H": 1,
+      "L_profile": [
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "1",
+            "denominator": "80",
+            "decimal_display_only": 0.0125
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "49",
+              "denominator": "400",
+              "decimal_display_only": 0.1225
+            },
+            {
+              "numerator": "91",
+              "denominator": "400",
+              "decimal_display_only": 0.2275
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "3",
+              "denominator": "20",
+              "decimal_display_only": 0.15
+            },
+            {
+              "numerator": "9",
+              "denominator": "40",
+              "decimal_display_only": 0.225
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "3",
+              "denominator": "40",
+              "decimal_display_only": 0.075
+            },
+            {
+              "numerator": "9",
+              "denominator": "40",
+              "decimal_display_only": 0.225
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "11",
+            "denominator": "400",
+            "decimal_display_only": 0.0275
+          },
+          "error_to_policy": {
+            "numerator": "19",
+            "denominator": "400",
+            "decimal_display_only": 0.0475
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "29",
+            "denominator": "400",
+            "decimal_display_only": 0.0725
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "3",
+            "denominator": "50",
+            "decimal_display_only": 0.06
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "3",
+        "denominator": "40",
+        "decimal_display_only": 0.075
+      },
+      "theorem_bound": {
+        "numerator": "53",
+        "denominator": "400",
+        "decimal_display_only": 0.1325
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "53",
+        "denominator": "400",
+        "decimal_display_only": 0.1325
+      }
+    },
+    {
+      "H": 2,
+      "L_profile": [
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "77",
+              "denominator": "400",
+              "decimal_display_only": 0.1925
+            },
+            {
+              "numerator": "289",
+              "denominator": "1200",
+              "decimal_display_only": 0.24083333333333334
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "31",
+              "denominator": "160",
+              "decimal_display_only": 0.19375
+            },
+            {
+              "numerator": "227",
+              "denominator": "960",
+              "decimal_display_only": 0.23645833333333333
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "11",
+              "denominator": "80",
+              "decimal_display_only": 0.1375
+            },
+            {
+              "numerator": "47",
+              "denominator": "240",
+              "decimal_display_only": 0.19583333333333333
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "7",
+            "denominator": "1600",
+            "decimal_display_only": 0.004375
+          },
+          "error_to_policy": {
+            "numerator": "11",
+            "denominator": "200",
+            "decimal_display_only": 0.055
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "13",
+            "denominator": "240",
+            "decimal_display_only": 0.05416666666666667
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "37",
+              "denominator": "150",
+              "decimal_display_only": 0.24666666666666667
+            },
+            {
+              "numerator": "19",
+              "denominator": "75",
+              "decimal_display_only": 0.25333333333333335
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "13",
+              "denominator": "60",
+              "decimal_display_only": 0.21666666666666667
+            },
+            {
+              "numerator": "7",
+              "denominator": "24",
+              "decimal_display_only": 0.2916666666666667
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "13",
+              "denominator": "60",
+              "decimal_display_only": 0.21666666666666667
+            },
+            {
+              "numerator": "11",
+              "denominator": "60",
+              "decimal_display_only": 0.18333333333333332
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "23",
+            "denominator": "600",
+            "decimal_display_only": 0.03833333333333333
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "19",
+            "denominator": "200",
+            "decimal_display_only": 0.095
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "19",
+            "denominator": "200",
+            "decimal_display_only": 0.095
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "9",
+        "denominator": "160",
+        "decimal_display_only": 0.05625
+      },
+      "theorem_bound": {
+        "numerator": "33",
+        "denominator": "200",
+        "decimal_display_only": 0.165
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "33",
+        "denominator": "200",
+        "decimal_display_only": 0.165
+      }
+    },
+    {
+      "H": 4,
+      "L_profile": [
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "209",
+              "denominator": "800",
+              "decimal_display_only": 0.26125
+            },
+            {
+              "numerator": "743",
+              "denominator": "2400",
+              "decimal_display_only": 0.3095833333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "2527",
+              "denominator": "10240",
+              "decimal_display_only": 0.24677734375
+            },
+            {
+              "numerator": "17507",
+              "denominator": "61440",
+              "decimal_display_only": 0.28494466145833336
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "7",
+              "denominator": "40",
+              "decimal_display_only": 0.175
+            },
+            {
+              "numerator": "7",
+              "denominator": "30",
+              "decimal_display_only": 0.23333333333333334
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "2523",
+            "denominator": "102400",
+            "decimal_display_only": 0.024638671875
+          },
+          "error_to_policy": {
+            "numerator": "69",
+            "denominator": "800",
+            "decimal_display_only": 0.08625
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "29",
+            "denominator": "512",
+            "decimal_display_only": 0.056640625
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "81",
+            "denominator": "800",
+            "decimal_display_only": 0.10125
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "461",
+              "denominator": "1200",
+              "decimal_display_only": 0.38416666666666666
+            },
+            {
+              "numerator": "469",
+              "denominator": "1200",
+              "decimal_display_only": 0.3908333333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1309",
+              "denominator": "3840",
+              "decimal_display_only": 0.34088541666666666
+            },
+            {
+              "numerator": "583",
+              "denominator": "1536",
+              "decimal_display_only": 0.3795572916666667
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "7",
+              "denominator": "24",
+              "decimal_display_only": 0.2916666666666667
+            },
+            {
+              "numerator": "31",
+              "denominator": "120",
+              "decimal_display_only": 0.25833333333333336
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "277",
+            "denominator": "6400",
+            "decimal_display_only": 0.04328125
+          },
+          "error_to_policy": {
+            "numerator": "53",
+            "denominator": "400",
+            "decimal_display_only": 0.1325
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "287",
+            "denominator": "3200",
+            "decimal_display_only": 0.0896875
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "57",
+            "denominator": "400",
+            "decimal_display_only": 0.1425
+          }
+        },
+        {
+          "step": 2,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "3",
+            "denominator": "40",
+            "decimal_display_only": 0.075
+          },
+          "critic_residual_zeta": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "163",
+              "denominator": "400",
+              "decimal_display_only": 0.4075
+            },
+            {
+              "numerator": "571",
+              "denominator": "1200",
+              "decimal_display_only": 0.47583333333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "63",
+              "denominator": "160",
+              "decimal_display_only": 0.39375
+            },
+            {
+              "numerator": "419",
+              "denominator": "960",
+              "decimal_display_only": 0.43645833333333334
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "21",
+              "denominator": "80",
+              "decimal_display_only": 0.2625
+            },
+            {
+              "numerator": "89",
+              "denominator": "240",
+              "decimal_display_only": 0.37083333333333335
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "63",
+            "denominator": "1600",
+            "decimal_display_only": 0.039375
+          },
+          "error_to_policy": {
+            "numerator": "29",
+            "denominator": "200",
+            "decimal_display_only": 0.145
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "27",
+            "denominator": "200",
+            "decimal_display_only": 0.135
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "40",
+            "decimal_display_only": 0.175
+          }
+        },
+        {
+          "step": 3,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "25",
+            "decimal_display_only": 0.04
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "41",
+              "denominator": "100",
+              "decimal_display_only": 0.41
+            },
+            {
+              "numerator": "39",
+              "denominator": "100",
+              "decimal_display_only": 0.39
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "7",
+              "denominator": "20",
+              "decimal_display_only": 0.35
+            },
+            {
+              "numerator": "17",
+              "denominator": "40",
+              "decimal_display_only": 0.425
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "7",
+              "denominator": "20",
+              "decimal_display_only": 0.35
+            },
+            {
+              "numerator": "1",
+              "denominator": "4",
+              "decimal_display_only": 0.25
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "50",
+            "decimal_display_only": 0.06
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "33",
+            "denominator": "200",
+            "decimal_display_only": 0.165
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "33",
+            "denominator": "200",
+            "decimal_display_only": 0.165
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "147",
+        "denominator": "2048",
+        "decimal_display_only": 0.07177734375
+      },
+      "theorem_bound": {
+        "numerator": "187",
+        "denominator": "800",
+        "decimal_display_only": 0.23375
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "187",
+        "denominator": "800",
+        "decimal_display_only": 0.23375
+      }
+    },
+    {
+      "H": 1,
+      "L_profile": [
+        {
+          "numerator": "9",
+          "denominator": "10",
+          "decimal_display_only": 0.9
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "9",
+            "denominator": "10",
+            "decimal_display_only": 0.9
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "43",
+            "denominator": "1200",
+            "decimal_display_only": 0.035833333333333335
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "199",
+              "denominator": "1200",
+              "decimal_display_only": 0.16583333333333333
+            },
+            {
+              "numerator": "127",
+              "denominator": "400",
+              "decimal_display_only": 0.3175
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "13",
+              "denominator": "60",
+              "decimal_display_only": 0.21666666666666667
+            },
+            {
+              "numerator": "13",
+              "denominator": "40",
+              "decimal_display_only": 0.325
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "13",
+              "denominator": "120",
+              "decimal_display_only": 0.10833333333333334
+            },
+            {
+              "numerator": "13",
+              "denominator": "40",
+              "decimal_display_only": 0.325
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "61",
+            "denominator": "1200",
+            "decimal_display_only": 0.050833333333333335
+          },
+          "error_to_policy": {
+            "numerator": "23",
+            "denominator": "400",
+            "decimal_display_only": 0.0575
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "139",
+            "denominator": "1200",
+            "decimal_display_only": 0.11583333333333333
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "2",
+            "denominator": "25",
+            "decimal_display_only": 0.08
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "13",
+        "denominator": "120",
+        "decimal_display_only": 0.10833333333333334
+      },
+      "theorem_bound": {
+        "numerator": "47",
+        "denominator": "240",
+        "decimal_display_only": 0.19583333333333333
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "47",
+        "denominator": "240",
+        "decimal_display_only": 0.19583333333333333
+      }
+    },
+    {
+      "H": 2,
+      "L_profile": [
+        {
+          "numerator": "9",
+          "denominator": "10",
+          "decimal_display_only": 0.9
+        },
+        {
+          "numerator": "9",
+          "denominator": "10",
+          "decimal_display_only": 0.9
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "9",
+            "denominator": "10",
+            "decimal_display_only": 0.9
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "2111",
+              "denominator": "6000",
+              "decimal_display_only": 0.35183333333333333
+            },
+            {
+              "numerator": "803",
+              "denominator": "2000",
+              "decimal_display_only": 0.4015
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "889",
+              "denominator": "2400",
+              "decimal_display_only": 0.37041666666666667
+            },
+            {
+              "numerator": "137",
+              "denominator": "320",
+              "decimal_display_only": 0.428125
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "337",
+              "denominator": "1200",
+              "decimal_display_only": 0.2808333333333333
+            },
+            {
+              "numerator": "133",
+              "denominator": "400",
+              "decimal_display_only": 0.3325
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "213",
+            "denominator": "8000",
+            "decimal_display_only": 0.026625
+          },
+          "error_to_policy": {
+            "numerator": "71",
+            "denominator": "1000",
+            "decimal_display_only": 0.071
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "199",
+            "denominator": "2000",
+            "decimal_display_only": 0.0995
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "49",
+            "denominator": "500",
+            "decimal_display_only": 0.098
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "9",
+            "denominator": "10",
+            "decimal_display_only": 0.9
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "23",
+            "denominator": "1200",
+            "decimal_display_only": 0.019166666666666665
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "47",
+              "denominator": "150",
+              "decimal_display_only": 0.31333333333333335
+            },
+            {
+              "numerator": "8",
+              "denominator": "25",
+              "decimal_display_only": 0.32
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "17",
+              "denominator": "60",
+              "decimal_display_only": 0.2833333333333333
+            },
+            {
+              "numerator": "47",
+              "denominator": "120",
+              "decimal_display_only": 0.39166666666666666
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "17",
+              "denominator": "60",
+              "decimal_display_only": 0.2833333333333333
+            },
+            {
+              "numerator": "1",
+              "denominator": "4",
+              "decimal_display_only": 0.25
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "43",
+            "denominator": "600",
+            "decimal_display_only": 0.07166666666666667
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "161",
+            "denominator": "1200",
+            "decimal_display_only": 0.13416666666666666
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "23",
+            "denominator": "200",
+            "decimal_display_only": 0.115
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "153",
+        "denominator": "1600",
+        "decimal_display_only": 0.095625
+      },
+      "theorem_bound": {
+        "numerator": "1177",
+        "denominator": "4000",
+        "decimal_display_only": 0.29425
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "1177",
+        "denominator": "4000",
+        "decimal_display_only": 0.29425
+      }
+    },
+    {
+      "H": 4,
+      "L_profile": [
+        {
+          "numerator": "9",
+          "denominator": "10",
+          "decimal_display_only": 0.9
+        },
+        {
+          "numerator": "9",
+          "denominator": "10",
+          "decimal_display_only": 0.9
+        },
+        {
+          "numerator": "9",
+          "denominator": "10",
+          "decimal_display_only": 0.9
+        },
+        {
+          "numerator": "9",
+          "denominator": "10",
+          "decimal_display_only": 0.9
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "9",
+            "denominator": "10",
+            "decimal_display_only": 0.9
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "45167",
+              "denominator": "60000",
+              "decimal_display_only": 0.7527833333333334
+            },
+            {
+              "numerator": "16049",
+              "denominator": "20000",
+              "decimal_display_only": 0.80245
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "2826697",
+              "denominator": "3840000",
+              "decimal_display_only": 0.7361190104166667
+            },
+            {
+              "numerator": "1996477",
+              "denominator": "2560000",
+              "decimal_display_only": 0.779873828125
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "4111",
+              "denominator": "7500",
+              "decimal_display_only": 0.5481333333333334
+            },
+            {
+              "numerator": "2999",
+              "denominator": "5000",
+              "decimal_display_only": 0.5998
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "11559",
+            "denominator": "512000",
+            "decimal_display_only": 0.022576171875
+          },
+          "error_to_policy": {
+            "numerator": "4093",
+            "denominator": "20000",
+            "decimal_display_only": 0.20465
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "22189",
+            "denominator": "320000",
+            "decimal_display_only": 0.069340625
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "4633",
+            "denominator": "20000",
+            "decimal_display_only": 0.23165
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "9",
+            "denominator": "10",
+            "decimal_display_only": 0.9
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "4553",
+              "denominator": "6000",
+              "decimal_display_only": 0.7588333333333334
+            },
+            {
+              "numerator": "1531",
+              "denominator": "2000",
+              "decimal_display_only": 0.7655
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "13837",
+              "denominator": "19200",
+              "decimal_display_only": 0.7206770833333334
+            },
+            {
+              "numerator": "147263",
+              "denominator": "192000",
+              "decimal_display_only": 0.7669947916666666
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "1741",
+              "denominator": "3000",
+              "decimal_display_only": 0.5803333333333334
+            },
+            {
+              "numerator": "547",
+              "denominator": "1000",
+              "decimal_display_only": 0.547
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "1221",
+            "denominator": "32000",
+            "decimal_display_only": 0.03815625
+          },
+          "error_to_policy": {
+            "numerator": "437",
+            "denominator": "2000",
+            "decimal_display_only": 0.2185
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "6491",
+            "denominator": "80000",
+            "decimal_display_only": 0.0811375
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "2293",
+            "denominator": "10000",
+            "decimal_display_only": 0.2293
+          }
+        },
+        {
+          "step": 2,
+          "L": {
+            "numerator": "9",
+            "denominator": "10",
+            "decimal_display_only": 0.9
+          },
+          "local_value_error_b": {
+            "numerator": "3",
+            "denominator": "40",
+            "decimal_display_only": 0.075
+          },
+          "critic_residual_zeta": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "1259",
+              "denominator": "2000",
+              "decimal_display_only": 0.6295
+            },
+            {
+              "numerator": "4163",
+              "denominator": "6000",
+              "decimal_display_only": 0.6938333333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "499",
+              "denominator": "800",
+              "decimal_display_only": 0.62375
+            },
+            {
+              "numerator": "3271",
+              "denominator": "4800",
+              "decimal_display_only": 0.6814583333333334
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "181",
+              "denominator": "400",
+              "decimal_display_only": 0.4525
+            },
+            {
+              "numerator": "649",
+              "denominator": "1200",
+              "decimal_display_only": 0.5408333333333334
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "99",
+            "denominator": "8000",
+            "decimal_display_only": 0.012375
+          },
+          "error_to_policy": {
+            "numerator": "177",
+            "denominator": "1000",
+            "decimal_display_only": 0.177
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "333",
+            "denominator": "2000",
+            "decimal_display_only": 0.1665
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "231",
+            "denominator": "1000",
+            "decimal_display_only": 0.231
+          }
+        },
+        {
+          "step": 3,
+          "L": {
+            "numerator": "9",
+            "denominator": "10",
+            "decimal_display_only": 0.9
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "25",
+            "decimal_display_only": 0.04
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "143",
+              "denominator": "300",
+              "decimal_display_only": 0.4766666666666667
+            },
+            {
+              "numerator": "137",
+              "denominator": "300",
+              "decimal_display_only": 0.45666666666666667
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "5",
+              "denominator": "12",
+              "decimal_display_only": 0.4166666666666667
+            },
+            {
+              "numerator": "21",
+              "denominator": "40",
+              "decimal_display_only": 0.525
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "5",
+              "denominator": "12",
+              "decimal_display_only": 0.4166666666666667
+            },
+            {
+              "numerator": "19",
+              "denominator": "60",
+              "decimal_display_only": 0.31666666666666665
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "41",
+            "denominator": "600",
+            "decimal_display_only": 0.06833333333333333
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "37",
+            "denominator": "200",
+            "decimal_display_only": 0.185
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "37",
+            "denominator": "200",
+            "decimal_display_only": 0.185
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "144373",
+        "denominator": "768000",
+        "decimal_display_only": 0.18798567708333333
+      },
+      "theorem_bound": {
+        "numerator": "63583",
+        "denominator": "100000",
+        "decimal_display_only": 0.63583
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "63583",
+        "denominator": "100000",
+        "decimal_display_only": 0.63583
+      }
+    },
+    {
+      "H": 1,
+      "L_profile": [
+        {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "1",
+            "denominator": "24",
+            "decimal_display_only": 0.041666666666666664
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "53",
+              "denominator": "300",
+              "decimal_display_only": 0.17666666666666667
+            },
+            {
+              "numerator": "17",
+              "denominator": "50",
+              "decimal_display_only": 0.34
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "7",
+              "denominator": "30",
+              "decimal_display_only": 0.23333333333333334
+            },
+            {
+              "numerator": "7",
+              "denominator": "20",
+              "decimal_display_only": 0.35
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "7",
+              "denominator": "60",
+              "decimal_display_only": 0.11666666666666667
+            },
+            {
+              "numerator": "7",
+              "denominator": "20",
+              "decimal_display_only": 0.35
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "17",
+            "denominator": "300",
+            "decimal_display_only": 0.056666666666666664
+          },
+          "error_to_policy": {
+            "numerator": "3",
+            "denominator": "50",
+            "decimal_display_only": 0.06
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "19",
+            "denominator": "150",
+            "decimal_display_only": 0.12666666666666668
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "17",
+            "denominator": "200",
+            "decimal_display_only": 0.085
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "7",
+        "denominator": "60",
+        "decimal_display_only": 0.11666666666666667
+      },
+      "theorem_bound": {
+        "numerator": "127",
+        "denominator": "600",
+        "decimal_display_only": 0.21166666666666667
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "127",
+        "denominator": "600",
+        "decimal_display_only": 0.21166666666666667
+      }
+    },
+    {
+      "H": 2,
+      "L_profile": [
+        {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "2",
+              "denominator": "5",
+              "decimal_display_only": 0.4
+            },
+            {
+              "numerator": "9",
+              "denominator": "20",
+              "decimal_display_only": 0.45
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "17",
+              "denominator": "40",
+              "decimal_display_only": 0.425
+            },
+            {
+              "numerator": "39",
+              "denominator": "80",
+              "decimal_display_only": 0.4875
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "13",
+              "denominator": "40",
+              "decimal_display_only": 0.325
+            },
+            {
+              "numerator": "3",
+              "denominator": "8",
+              "decimal_display_only": 0.375
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "80",
+            "decimal_display_only": 0.0375
+          },
+          "error_to_policy": {
+            "numerator": "3",
+            "denominator": "40",
+            "decimal_display_only": 0.075
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "23",
+            "denominator": "200",
+            "decimal_display_only": 0.115
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "21",
+            "denominator": "200",
+            "decimal_display_only": 0.105
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "33",
+              "denominator": "100",
+              "decimal_display_only": 0.33
+            },
+            {
+              "numerator": "101",
+              "denominator": "300",
+              "decimal_display_only": 0.33666666666666667
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "3",
+              "denominator": "10",
+              "decimal_display_only": 0.3
+            },
+            {
+              "numerator": "5",
+              "denominator": "12",
+              "decimal_display_only": 0.4166666666666667
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "3",
+              "denominator": "10",
+              "decimal_display_only": 0.3
+            },
+            {
+              "numerator": "4",
+              "denominator": "15",
+              "decimal_display_only": 0.26666666666666666
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "2",
+            "denominator": "25",
+            "decimal_display_only": 0.08
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "29",
+            "denominator": "200",
+            "decimal_display_only": 0.145
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "3",
+            "denominator": "25",
+            "decimal_display_only": 0.12
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "9",
+        "denominator": "80",
+        "decimal_display_only": 0.1125
+      },
+      "theorem_bound": {
+        "numerator": "67",
+        "denominator": "200",
+        "decimal_display_only": 0.335
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "67",
+        "denominator": "200",
+        "decimal_display_only": 0.335
+      }
+    },
+    {
+      "H": 4,
+      "L_profile": [
+        {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "23",
+              "denominator": "24",
+              "decimal_display_only": 0.9583333333333334
+            },
+            {
+              "numerator": "121",
+              "denominator": "120",
+              "decimal_display_only": 1.0083333333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1819",
+              "denominator": "1920",
+              "decimal_display_only": 0.9473958333333333
+            },
+            {
+              "numerator": "1271",
+              "denominator": "1280",
+              "decimal_display_only": 0.99296875
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "17",
+              "denominator": "24",
+              "decimal_display_only": 0.7083333333333334
+            },
+            {
+              "numerator": "91",
+              "denominator": "120",
+              "decimal_display_only": 0.7583333333333333
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "59",
+            "denominator": "3840",
+            "decimal_display_only": 0.015364583333333333
+          },
+          "error_to_policy": {
+            "numerator": "1",
+            "denominator": "4",
+            "decimal_display_only": 0.25
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "161",
+            "denominator": "2400",
+            "decimal_display_only": 0.06708333333333333
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "25",
+            "decimal_display_only": 0.28
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "533",
+              "denominator": "600",
+              "decimal_display_only": 0.8883333333333333
+            },
+            {
+              "numerator": "179",
+              "denominator": "200",
+              "decimal_display_only": 0.895
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "137",
+              "denominator": "160",
+              "decimal_display_only": 0.85625
+            },
+            {
+              "numerator": "869",
+              "denominator": "960",
+              "decimal_display_only": 0.9052083333333333
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "41",
+              "denominator": "60",
+              "decimal_display_only": 0.6833333333333333
+            },
+            {
+              "numerator": "13",
+              "denominator": "20",
+              "decimal_display_only": 0.65
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "77",
+            "denominator": "2400",
+            "decimal_display_only": 0.03208333333333333
+          },
+          "error_to_policy": {
+            "numerator": "49",
+            "denominator": "200",
+            "decimal_display_only": 0.245
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "29",
+            "denominator": "400",
+            "decimal_display_only": 0.0725
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "51",
+            "denominator": "200",
+            "decimal_display_only": 0.255
+          }
+        },
+        {
+          "step": 2,
+          "L": {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          "local_value_error_b": {
+            "numerator": "3",
+            "denominator": "40",
+            "decimal_display_only": 0.075
+          },
+          "critic_residual_zeta": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "52",
+              "denominator": "75",
+              "decimal_display_only": 0.6933333333333334
+            },
+            {
+              "numerator": "227",
+              "denominator": "300",
+              "decimal_display_only": 0.7566666666666667
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "83",
+              "denominator": "120",
+              "decimal_display_only": 0.6916666666666667
+            },
+            {
+              "numerator": "181",
+              "denominator": "240",
+              "decimal_display_only": 0.7541666666666667
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "61",
+              "denominator": "120",
+              "decimal_display_only": 0.5083333333333333
+            },
+            {
+              "numerator": "71",
+              "denominator": "120",
+              "decimal_display_only": 0.5916666666666667
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "1",
+            "denominator": "400",
+            "decimal_display_only": 0.0025
+          },
+          "error_to_policy": {
+            "numerator": "37",
+            "denominator": "200",
+            "decimal_display_only": 0.185
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "109",
+            "denominator": "600",
+            "decimal_display_only": 0.18166666666666667
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "49",
+            "denominator": "200",
+            "decimal_display_only": 0.245
+          }
+        },
+        {
+          "step": 3,
+          "L": {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "25",
+            "decimal_display_only": 0.04
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "37",
+              "denominator": "75",
+              "decimal_display_only": 0.49333333333333335
+            },
+            {
+              "numerator": "71",
+              "denominator": "150",
+              "decimal_display_only": 0.47333333333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "13",
+              "denominator": "30",
+              "decimal_display_only": 0.43333333333333335
+            },
+            {
+              "numerator": "11",
+              "denominator": "20",
+              "decimal_display_only": 0.55
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "13",
+              "denominator": "30",
+              "decimal_display_only": 0.43333333333333335
+            },
+            {
+              "numerator": "1",
+              "denominator": "3",
+              "decimal_display_only": 0.3333333333333333
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "23",
+            "denominator": "300",
+            "decimal_display_only": 0.07666666666666666
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "19",
+            "denominator": "100",
+            "decimal_display_only": 0.19
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "19",
+            "denominator": "100",
+            "decimal_display_only": 0.19
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "153",
+        "denominator": "640",
+        "decimal_display_only": 0.2390625
+      },
+      "theorem_bound": {
+        "numerator": "4",
+        "denominator": "5",
+        "decimal_display_only": 0.8
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "4",
+        "denominator": "5",
+        "decimal_display_only": 0.8
+      }
+    },
+    {
+      "H": 1,
+      "L_profile": [
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "151",
+              "denominator": "600",
+              "decimal_display_only": 0.25166666666666665
+            },
+            {
+              "numerator": "77",
+              "denominator": "200",
+              "decimal_display_only": 0.385
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "4",
+              "denominator": "15",
+              "decimal_display_only": 0.26666666666666666
+            },
+            {
+              "numerator": "2",
+              "denominator": "5",
+              "decimal_display_only": 0.4
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "4",
+              "denominator": "15",
+              "decimal_display_only": 0.26666666666666666
+            },
+            {
+              "numerator": "2",
+              "denominator": "5",
+              "decimal_display_only": 0.4
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "3",
+            "denominator": "200",
+            "decimal_display_only": 0.015
+          },
+          "error_to_policy": {
+            "numerator": "3",
+            "denominator": "200",
+            "decimal_display_only": 0.015
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "19",
+            "denominator": "200",
+            "decimal_display_only": 0.095
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "19",
+            "denominator": "200",
+            "decimal_display_only": 0.095
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_display_only": 0.0
+      },
+      "theorem_bound": {
+        "numerator": "19",
+        "denominator": "100",
+        "decimal_display_only": 0.19
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "19",
+        "denominator": "100",
+        "decimal_display_only": 0.19
+      }
+    },
+    {
+      "H": 2,
+      "L_profile": [
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        },
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "1519",
+              "denominator": "3000",
+              "decimal_display_only": 0.5063333333333333
+            },
+            {
+              "numerator": "557",
+              "denominator": "1000",
+              "decimal_display_only": 0.557
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "41",
+              "denominator": "75",
+              "decimal_display_only": 0.5466666666666666
+            },
+            {
+              "numerator": "31",
+              "denominator": "50",
+              "decimal_display_only": 0.62
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "127",
+              "denominator": "300",
+              "decimal_display_only": 0.42333333333333334
+            },
+            {
+              "numerator": "47",
+              "denominator": "100",
+              "decimal_display_only": 0.47
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "63",
+            "denominator": "1000",
+            "decimal_display_only": 0.063
+          },
+          "error_to_policy": {
+            "numerator": "87",
+            "denominator": "1000",
+            "decimal_display_only": 0.087
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "151",
+            "denominator": "1000",
+            "decimal_display_only": 0.151
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "119",
+            "denominator": "1000",
+            "decimal_display_only": 0.119
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "11",
+            "denominator": "300",
+            "decimal_display_only": 0.03666666666666667
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "109",
+              "denominator": "300",
+              "decimal_display_only": 0.36333333333333334
+            },
+            {
+              "numerator": "37",
+              "denominator": "100",
+              "decimal_display_only": 0.37
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1",
+              "denominator": "3",
+              "decimal_display_only": 0.3333333333333333
+            },
+            {
+              "numerator": "7",
+              "denominator": "15",
+              "decimal_display_only": 0.4666666666666667
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "1",
+              "denominator": "3",
+              "decimal_display_only": 0.3333333333333333
+            },
+            {
+              "numerator": "3",
+              "denominator": "10",
+              "decimal_display_only": 0.3
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "29",
+            "denominator": "300",
+            "decimal_display_only": 0.09666666666666666
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "100",
+            "decimal_display_only": 0.07
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "1",
+            "denominator": "6",
+            "decimal_display_only": 0.16666666666666666
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "13",
+            "denominator": "100",
+            "decimal_display_only": 0.13
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "3",
+        "denominator": "20",
+        "decimal_display_only": 0.15
+      },
+      "theorem_bound": {
+        "numerator": "213",
+        "denominator": "500",
+        "decimal_display_only": 0.426
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "213",
+        "denominator": "500",
+        "decimal_display_only": 0.426
+      }
+    },
+    {
+      "H": 4,
+      "L_profile": [
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        },
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        },
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        },
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "22607",
+              "denominator": "15000",
+              "decimal_display_only": 1.5071333333333334
+            },
+            {
+              "numerator": "7789",
+              "denominator": "5000",
+              "decimal_display_only": 1.5578
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "11417",
+              "denominator": "7500",
+              "decimal_display_only": 1.5222666666666667
+            },
+            {
+              "numerator": "7861",
+              "denominator": "5000",
+              "decimal_display_only": 1.5722
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "343",
+              "denominator": "300",
+              "decimal_display_only": 1.1433333333333333
+            },
+            {
+              "numerator": "119",
+              "denominator": "100",
+              "decimal_display_only": 1.19
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "227",
+            "denominator": "15000",
+            "decimal_display_only": 0.015133333333333334
+          },
+          "error_to_policy": {
+            "numerator": "1839",
+            "denominator": "5000",
+            "decimal_display_only": 0.3678
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "79",
+            "denominator": "1000",
+            "decimal_display_only": 0.079
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "1999",
+            "denominator": "5000",
+            "decimal_display_only": 0.3998
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "449",
+              "denominator": "375",
+              "decimal_display_only": 1.1973333333333334
+            },
+            {
+              "numerator": "301",
+              "denominator": "250",
+              "decimal_display_only": 1.204
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "889",
+              "denominator": "750",
+              "decimal_display_only": 1.1853333333333333
+            },
+            {
+              "numerator": "1861",
+              "denominator": "1500",
+              "decimal_display_only": 1.2406666666666666
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "14",
+              "denominator": "15",
+              "decimal_display_only": 0.9333333333333333
+            },
+            {
+              "numerator": "9",
+              "denominator": "10",
+              "decimal_display_only": 0.9
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "11",
+            "denominator": "300",
+            "decimal_display_only": 0.03666666666666667
+          },
+          "error_to_policy": {
+            "numerator": "38",
+            "denominator": "125",
+            "decimal_display_only": 0.304
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "119",
+            "denominator": "1250",
+            "decimal_display_only": 0.0952
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "389",
+            "denominator": "1250",
+            "decimal_display_only": 0.3112
+          }
+        },
+        {
+          "step": 2,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "3",
+            "denominator": "40",
+            "decimal_display_only": 0.075
+          },
+          "critic_residual_zeta": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "831",
+              "denominator": "1000",
+              "decimal_display_only": 0.831
+            },
+            {
+              "numerator": "2677",
+              "denominator": "3000",
+              "decimal_display_only": 0.8923333333333333
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "21",
+              "denominator": "25",
+              "decimal_display_only": 0.84
+            },
+            {
+              "numerator": "137",
+              "denominator": "150",
+              "decimal_display_only": 0.9133333333333333
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "63",
+              "denominator": "100",
+              "decimal_display_only": 0.63
+            },
+            {
+              "numerator": "211",
+              "denominator": "300",
+              "decimal_display_only": 0.7033333333333334
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "21",
+            "denominator": "1000",
+            "decimal_display_only": 0.021
+          },
+          "error_to_policy": {
+            "numerator": "201",
+            "denominator": "1000",
+            "decimal_display_only": 0.201
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "217",
+            "denominator": "1000",
+            "decimal_display_only": 0.217
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "273",
+            "denominator": "1000",
+            "decimal_display_only": 0.273
+          }
+        },
+        {
+          "step": 3,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "25",
+            "decimal_display_only": 0.04
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "1",
+            "denominator": "300",
+            "decimal_display_only": 0.0033333333333333335
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "79",
+              "denominator": "150",
+              "decimal_display_only": 0.5266666666666666
+            },
+            {
+              "numerator": "38",
+              "denominator": "75",
+              "decimal_display_only": 0.5066666666666667
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "7",
+              "denominator": "15",
+              "decimal_display_only": 0.4666666666666667
+            },
+            {
+              "numerator": "3",
+              "denominator": "5",
+              "decimal_display_only": 0.6
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "7",
+              "denominator": "15",
+              "decimal_display_only": 0.4666666666666667
+            },
+            {
+              "numerator": "11",
+              "denominator": "30",
+              "decimal_display_only": 0.36666666666666664
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "7",
+            "denominator": "75",
+            "decimal_display_only": 0.09333333333333334
+          },
+          "error_to_policy": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "61",
+            "denominator": "300",
+            "decimal_display_only": 0.20333333333333334
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "1",
+            "denominator": "5",
+            "decimal_display_only": 0.2
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "1911",
+        "denominator": "5000",
+        "decimal_display_only": 0.3822
+      },
+      "theorem_bound": {
+        "numerator": "15467",
+        "denominator": "12500",
+        "decimal_display_only": 1.23736
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "15467",
+        "denominator": "12500",
+        "decimal_display_only": 1.23736
+      }
+    },
+    {
+      "H": 3,
+      "L_profile": [
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        {
+          "numerator": "6",
+          "denominator": "5",
+          "decimal_display_only": 1.2
+        },
+        {
+          "numerator": "7",
+          "denominator": "10",
+          "decimal_display_only": 0.7
+        }
+      ],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [
+        {
+          "step": 0,
+          "L": {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "40",
+            "decimal_display_only": 0.025
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "100",
+            "decimal_display_only": 0.01
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "439",
+              "denominator": "1200",
+              "decimal_display_only": 0.36583333333333334
+            },
+            {
+              "numerator": "497",
+              "denominator": "1200",
+              "decimal_display_only": 0.4141666666666667
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "1757",
+              "denominator": "4800",
+              "decimal_display_only": 0.36604166666666665
+            },
+            {
+              "numerator": "3907",
+              "denominator": "9600",
+              "decimal_display_only": 0.40697916666666667
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "319",
+              "denominator": "1200",
+              "decimal_display_only": 0.2658333333333333
+            },
+            {
+              "numerator": "389",
+              "denominator": "1200",
+              "decimal_display_only": 0.32416666666666666
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "23",
+            "denominator": "3200",
+            "decimal_display_only": 0.0071875
+          },
+          "error_to_policy": {
+            "numerator": "1",
+            "denominator": "10",
+            "decimal_display_only": 0.1
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "119",
+            "denominator": "2400",
+            "decimal_display_only": 0.04958333333333333
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "23",
+            "denominator": "200",
+            "decimal_display_only": 0.115
+          }
+        },
+        {
+          "step": 1,
+          "L": {
+            "numerator": "6",
+            "denominator": "5",
+            "decimal_display_only": 1.2
+          },
+          "local_value_error_b": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "critic_residual_zeta": {
+            "numerator": "1",
+            "denominator": "50",
+            "decimal_display_only": 0.02
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "79",
+            "denominator": "6000",
+            "decimal_display_only": 0.013166666666666667
+          },
+          "chosen_actions": [
+            1,
+            0
+          ],
+          "critic": [
+            {
+              "numerator": "89",
+              "denominator": "150",
+              "decimal_display_only": 0.5933333333333334
+            },
+            {
+              "numerator": "3",
+              "denominator": "5",
+              "decimal_display_only": 0.6
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "341",
+              "denominator": "600",
+              "decimal_display_only": 0.5683333333333334
+            },
+            {
+              "numerator": "151",
+              "denominator": "240",
+              "decimal_display_only": 0.6291666666666667
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "71",
+              "denominator": "150",
+              "decimal_display_only": 0.47333333333333333
+            },
+            {
+              "numerator": "11",
+              "denominator": "25",
+              "decimal_display_only": 0.44
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "7",
+            "denominator": "240",
+            "decimal_display_only": 0.029166666666666667
+          },
+          "error_to_policy": {
+            "numerator": "4",
+            "denominator": "25",
+            "decimal_display_only": 0.16
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "757",
+            "denominator": "6000",
+            "decimal_display_only": 0.12616666666666668
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "217",
+            "denominator": "1000",
+            "decimal_display_only": 0.217
+          }
+        },
+        {
+          "step": 2,
+          "L": {
+            "numerator": "7",
+            "denominator": "10",
+            "decimal_display_only": 0.7
+          },
+          "local_value_error_b": {
+            "numerator": "3",
+            "denominator": "40",
+            "decimal_display_only": 0.075
+          },
+          "critic_residual_zeta": {
+            "numerator": "3",
+            "denominator": "100",
+            "decimal_display_only": 0.03
+          },
+          "requested_epsilon": {
+            "numerator": "1",
+            "denominator": "20",
+            "decimal_display_only": 0.05
+          },
+          "actual_greedy_epsilon": {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          "chosen_actions": [
+            0,
+            1
+          ],
+          "critic": [
+            {
+              "numerator": "337",
+              "denominator": "1200",
+              "decimal_display_only": 0.2808333333333333
+            },
+            {
+              "numerator": "523",
+              "denominator": "1200",
+              "decimal_display_only": 0.43583333333333335
+            }
+          ],
+          "optimal_value": [
+            {
+              "numerator": "19",
+              "denominator": "60",
+              "decimal_display_only": 0.31666666666666665
+            },
+            {
+              "numerator": "49",
+              "denominator": "120",
+              "decimal_display_only": 0.4083333333333333
+            }
+          ],
+          "executed_policy_value": [
+            {
+              "numerator": "19",
+              "denominator": "120",
+              "decimal_display_only": 0.15833333333333333
+            },
+            {
+              "numerator": "49",
+              "denominator": "120",
+              "decimal_display_only": 0.4083333333333333
+            }
+          ],
+          "error_to_optimal": {
+            "numerator": "43",
+            "denominator": "1200",
+            "decimal_display_only": 0.035833333333333335
+          },
+          "error_to_policy": {
+            "numerator": "49",
+            "denominator": "400",
+            "decimal_display_only": 0.1225
+          },
+          "optimal_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          },
+          "policy_recurrence_rhs": {
+            "numerator": "7",
+            "denominator": "50",
+            "decimal_display_only": 0.14
+          }
+        }
+      ],
+      "true_policy_regret_sup": {
+        "numerator": "481",
+        "denominator": "4800",
+        "decimal_display_only": 0.10020833333333333
+      },
+      "theorem_bound": {
+        "numerator": "151",
+        "denominator": "480",
+        "decimal_display_only": 0.3145833333333333
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "151",
+        "denominator": "480",
+        "decimal_display_only": 0.3145833333333333
+      }
+    },
+    {
+      "H": 0,
+      "L_profile": [],
+      "terminal_error": {
+        "numerator": "1",
+        "denominator": "20",
+        "decimal_display_only": 0.05
+      },
+      "rows": [],
+      "true_policy_regret_sup": {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_display_only": 0.0
+      },
+      "theorem_bound": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      },
+      "two_recurrences_bound_sum": {
+        "numerator": "1",
+        "denominator": "10",
+        "decimal_display_only": 0.1
+      }
+    }
+  ],
+  "sharpness_interfaces": {
+    "value_sampling_or_model_error": {
+      "true_Q": [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        }
+      ],
+      "estimated_Q": [
+        {
+          "numerator": "1",
+          "denominator": "4",
+          "decimal_display_only": 0.25
+        },
+        {
+          "numerator": "1",
+          "denominator": "4",
+          "decimal_display_only": 0.25
+        }
+      ],
+      "tie_break_action": 0,
+      "b": {
+        "numerator": "1",
+        "denominator": "4",
+        "decimal_display_only": 0.25
+      },
+      "regret": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      },
+      "bound_2b": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      }
+    },
+    "critic_residual_at_next_step": {
+      "true_child_values": [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        }
+      ],
+      "critic_child_values": [
+        {
+          "numerator": "1",
+          "denominator": "4",
+          "decimal_display_only": 0.25
+        },
+        {
+          "numerator": "1",
+          "denominator": "4",
+          "decimal_display_only": 0.25
+        }
+      ],
+      "L0": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "zeta1": {
+        "numerator": "1",
+        "denominator": "4",
+        "decimal_display_only": 0.25
+      },
+      "regret": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      },
+      "bound_2L0zeta1": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      }
+    },
+    "terminal_value_error": {
+      "terminal_true": [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        }
+      ],
+      "terminal_approximation": [
+        {
+          "numerator": "1",
+          "denominator": "4",
+          "decimal_display_only": 0.25
+        },
+        {
+          "numerator": "1",
+          "denominator": "4",
+          "decimal_display_only": 0.25
+        }
+      ],
+      "L0": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "terminal_delta": {
+        "numerator": "1",
+        "denominator": "4",
+        "decimal_display_only": 0.25
+      },
+      "regret": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      },
+      "bound_2L0delta": {
+        "numerator": "1",
+        "denominator": "2",
+        "decimal_display_only": 0.5
+      }
+    },
+    "action_optimization": {
+      "true_Q": [
+        {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        {
+          "numerator": "1",
+          "denominator": "3",
+          "decimal_display_only": 0.3333333333333333
+        }
+      ],
+      "chosen_action": 0,
+      "epsilon": {
+        "numerator": "1",
+        "denominator": "3",
+        "decimal_display_only": 0.3333333333333333
+      },
+      "regret": {
+        "numerator": "1",
+        "denominator": "3",
+        "decimal_display_only": 0.3333333333333333
+      },
+      "bound_epsilon": {
+        "numerator": "1",
+        "denominator": "3",
+        "decimal_display_only": 0.3333333333333333
+      }
+    }
+  },
+  "Ustat_bounded_differences": [
+    {
+      "degree": 1,
+      "M": 4,
+      "r": {
+        "numerator": "1",
+        "denominator": "3",
+        "decimal_display_only": 0.3333333333333333
+      },
+      "eta": {
+        "numerator": "7",
+        "denominator": "10",
+        "decimal_display_only": 0.7
+      },
+      "A_d": {
+        "numerator": "1",
+        "denominator": "1",
+        "decimal_display_only": 1.0
+      },
+      "replacement_bound": {
+        "numerator": "5",
+        "denominator": "21",
+        "decimal_display_only": 0.23809523809523808
+      },
+      "maximum_over_all_cube_vertices": {
+        "numerator": "5",
+        "denominator": "21",
+        "decimal_display_only": 0.23809523809523808
+      },
+      "fixed_law_expectation_c0_omitted": {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_display_only": 0.0
+      },
+      "replacement_comparisons": 64
+    },
+    {
+      "degree": 2,
+      "M": 4,
+      "r": {
+        "numerator": "1",
+        "denominator": "3",
+        "decimal_display_only": 0.3333333333333333
+      },
+      "eta": {
+        "numerator": "7",
+        "denominator": "10",
+        "decimal_display_only": 0.7
+      },
+      "A_d": {
+        "numerator": "4",
+        "denominator": "3",
+        "decimal_display_only": 1.3333333333333333
+      },
+      "replacement_bound": {
+        "numerator": "20",
+        "denominator": "63",
+        "decimal_display_only": 0.31746031746031744
+      },
+      "maximum_over_all_cube_vertices": {
+        "numerator": "20",
+        "denominator": "63",
+        "decimal_display_only": 0.31746031746031744
+      },
+      "fixed_law_expectation_c0_omitted": {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_display_only": 0.0
+      },
+      "replacement_comparisons": 64
+    },
+    {
+      "degree": 3,
+      "M": 4,
+      "r": {
+        "numerator": "1",
+        "denominator": "3",
+        "decimal_display_only": 0.3333333333333333
+      },
+      "eta": {
+        "numerator": "7",
+        "denominator": "10",
+        "decimal_display_only": 0.7
+      },
+      "A_d": {
+        "numerator": "13",
+        "denominator": "9",
+        "decimal_display_only": 1.4444444444444444
+      },
+      "replacement_bound": {
+        "numerator": "65",
+        "denominator": "189",
+        "decimal_display_only": 0.3439153439153439
+      },
+      "maximum_over_all_cube_vertices": {
+        "numerator": "65",
+        "denominator": "189",
+        "decimal_display_only": 0.3439153439153439
+      },
+      "fixed_law_expectation_c0_omitted": {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_display_only": 0.0
+      },
+      "replacement_comparisons": 64
+    },
+    {
+      "degree": 4,
+      "M": 4,
+      "r": {
+        "numerator": "1",
+        "denominator": "3",
+        "decimal_display_only": 0.3333333333333333
+      },
+      "eta": {
+        "numerator": "7",
+        "denominator": "10",
+        "decimal_display_only": 0.7
+      },
+      "A_d": {
+        "numerator": "40",
+        "denominator": "27",
+        "decimal_display_only": 1.4814814814814814
+      },
+      "replacement_bound": {
+        "numerator": "200",
+        "denominator": "567",
+        "decimal_display_only": 0.3527336860670194
+      },
+      "maximum_over_all_cube_vertices": {
+        "numerator": "200",
+        "denominator": "567",
+        "decimal_display_only": 0.3527336860670194
+      },
+      "fixed_law_expectation_c0_omitted": {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_display_only": 0.0
+      },
+      "replacement_comparisons": 64
+    }
+  ],
+  "adaptive_same_batch_critic": {
+    "worlds": [
+      {
+        "training": [
+          {
+            "numerator": "-1",
+            "denominator": "1",
+            "decimal_display_only": -1.0
+          },
+          {
+            "numerator": "-1",
+            "denominator": "1",
+            "decimal_display_only": -1.0
+          }
+        ],
+        "fitted_sign": {
+          "numerator": "-1",
+          "denominator": "1",
+          "decimal_display_only": -1.0
+        },
+        "reused_estimate": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "conditional_fresh_target": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "conditional_independent_estimate_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      },
+      {
+        "training": [
+          {
+            "numerator": "-1",
+            "denominator": "1",
+            "decimal_display_only": -1.0
+          },
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          }
+        ],
+        "fitted_sign": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "reused_estimate": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "conditional_fresh_target": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "conditional_independent_estimate_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      },
+      {
+        "training": [
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          {
+            "numerator": "-1",
+            "denominator": "1",
+            "decimal_display_only": -1.0
+          }
+        ],
+        "fitted_sign": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "reused_estimate": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "conditional_fresh_target": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "conditional_independent_estimate_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      },
+      {
+        "training": [
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          },
+          {
+            "numerator": "1",
+            "denominator": "1",
+            "decimal_display_only": 1.0
+          }
+        ],
+        "fitted_sign": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "reused_estimate": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "conditional_fresh_target": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "conditional_independent_estimate_mean": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      }
+    ],
+    "expected_reused_estimate": {
+      "numerator": "1",
+      "denominator": "2",
+      "decimal_display_only": 0.5
+    },
+    "expected_independent_estimate": {
+      "numerator": "0",
+      "denominator": "1",
+      "decimal_display_only": 0.0
+    },
+    "scope": "eta=0; data-selected critic; value bias, not a nonzero policy-regret claim"
+  },
+  "unbiased_actions_greedy_selection": {
+    "worlds": [
+      {
+        "noise": {
+          "numerator": "-1",
+          "denominator": "1",
+          "decimal_display_only": -1.0
+        },
+        "estimate": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "-3",
+            "denominator": "2",
+            "decimal_display_only": -1.5
+          }
+        ],
+        "selected_action": 0,
+        "true_regret": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        }
+      },
+      {
+        "noise": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "estimate": [
+          {
+            "numerator": "0",
+            "denominator": "1",
+            "decimal_display_only": 0.0
+          },
+          {
+            "numerator": "1",
+            "denominator": "2",
+            "decimal_display_only": 0.5
+          }
+        ],
+        "selected_action": 1,
+        "true_regret": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        }
+      }
+    ],
+    "true_Q": [
+      {
+        "numerator": "0",
+        "denominator": "1",
+        "decimal_display_only": 0.0
+      },
+      {
+        "numerator": "-1",
+        "denominator": "2",
+        "decimal_display_only": -0.5
+      }
+    ],
+    "expected_estimate_Q1": {
+      "numerator": "-1",
+      "denominator": "2",
+      "decimal_display_only": -0.5
+    },
+    "expected_greedy_regret": {
+      "numerator": "1",
+      "denominator": "4",
+      "decimal_display_only": 0.25
+    },
+    "expected_empirical_max": {
+      "numerator": "1",
+      "denominator": "4",
+      "decimal_display_only": 0.25
+    },
+    "empirical_optimization_error": {
+      "numerator": "0",
+      "denominator": "1",
+      "decimal_display_only": 0.0
+    }
+  },
+  "zero_gradient_nonoptimal_action": {
+    "function": "2*a^4-a^2 on [-1,1]",
+    "critical_points_and_endpoints": [
+      {
+        "a": {
+          "numerator": "-1",
+          "denominator": "1",
+          "decimal_display_only": -1.0
+        },
+        "Q": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "gradient": {
+          "numerator": "-6",
+          "denominator": "1",
+          "decimal_display_only": -6.0
+        },
+        "hessian": {
+          "numerator": "22",
+          "denominator": "1",
+          "decimal_display_only": 22.0
+        }
+      },
+      {
+        "a": {
+          "numerator": "-1",
+          "denominator": "2",
+          "decimal_display_only": -0.5
+        },
+        "Q": {
+          "numerator": "-1",
+          "denominator": "8",
+          "decimal_display_only": -0.125
+        },
+        "gradient": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "hessian": {
+          "numerator": "4",
+          "denominator": "1",
+          "decimal_display_only": 4.0
+        }
+      },
+      {
+        "a": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "Q": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "gradient": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "hessian": {
+          "numerator": "-2",
+          "denominator": "1",
+          "decimal_display_only": -2.0
+        }
+      },
+      {
+        "a": {
+          "numerator": "1",
+          "denominator": "2",
+          "decimal_display_only": 0.5
+        },
+        "Q": {
+          "numerator": "-1",
+          "denominator": "8",
+          "decimal_display_only": -0.125
+        },
+        "gradient": {
+          "numerator": "0",
+          "denominator": "1",
+          "decimal_display_only": 0.0
+        },
+        "hessian": {
+          "numerator": "4",
+          "denominator": "1",
+          "decimal_display_only": 4.0
+        }
+      },
+      {
+        "a": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "Q": {
+          "numerator": "1",
+          "denominator": "1",
+          "decimal_display_only": 1.0
+        },
+        "gradient": {
+          "numerator": "6",
+          "denominator": "1",
+          "decimal_display_only": 6.0
+        },
+        "hessian": {
+          "numerator": "22",
+          "denominator": "1",
+          "decimal_display_only": 22.0
+        }
+      }
+    ],
+    "chosen_a": {
+      "numerator": "0",
+      "denominator": "1",
+      "decimal_display_only": 0.0
+    },
+    "gradient_estimation_MSE": {
+      "numerator": "0",
+      "denominator": "1",
+      "decimal_display_only": 0.0
+    },
+    "true_control_regret": {
+      "numerator": "1",
+      "denominator": "1",
+      "decimal_display_only": 1.0
+    }
+  },
+  "CE_critic_domain_failure": {
+    "eta": "1",
+    "bounds": [
+      "0",
+      "1"
+    ],
+    "degree": 1,
+    "all_rewards": "0",
+    "true_CE": "0",
+    "polynomial_Ustat_value": "-0.08223166421828728313408185715335162257006923164020615915111532118188218567990178",
+    "sign_proof": "f(t)=t-logcosh(t)-tanh(t); f(0)=0, f'(t)=r*(r-1)<0",
+    "decimal_precision": 80,
+    "scope": "deterministic endpoint; no stochastic draws"
+  },
+  "scope": "exact finite algebra and Decimal endpoint display; not a learned control or modality experiment",
+  "ledger": {
+    "random_draws": 0,
+    "model_forward_calls": 0,
+    "training_updates": 0,
+    "reset_law_calls": 0,
+    "scientific_trials": 0
+  },
+  "elapsed_seconds_before_output_write": 0.021116449002875015
+}

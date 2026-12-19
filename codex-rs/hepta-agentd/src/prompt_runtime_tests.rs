@@ -812,3 +812,83 @@ fn owner_remains_send_sync_with_fault_injection() {
     fn assert_send_sync<T: Send + Sync>() {}
     assert_send_sync::<super::AgentdPromptRuntimeOwner>();
 }
+
+#[test]
+fn clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen() {
+    for outcome in [
+        PromptRuntimeTerminalOutcomeV1::NotDispatched,
+        PromptRuntimeTerminalOutcomeV1::Delivered,
+    ] {
+        let temporary = tempfile::tempdir().unwrap_or_else(|error| panic!("tempdir: {error}"));
+        let root = temporary.path().join("prompt-runtime");
+        let value = attachment();
+        let request_digest = digest("provider-request-cleanup");
+        let before_reopen = {
+            let owner = AgentdPromptRuntimeOwner::open_state_dir(&root)
+                .unwrap_or_else(|error| panic!("open owner: {error}"));
+            stage_raw(&owner, "thread:one", "turn:one", value.clone());
+            assert_eq!(owner.clear_turn("thread:one", "turn:one"), Ok(true));
+            stage_raw(&owner, "thread:one", "turn:one", value.clone());
+            owner
+                .record_dispatch(dispatch(
+                    &value,
+                    "thread:one",
+                    "turn:one",
+                    "attempt:cleanup",
+                    "request:cleanup",
+                    request_digest,
+                ))
+                .unwrap_or_else(|error| panic!("dispatch: {error}"));
+            let pending = owner.state.lock().unwrap_or_else(PoisonError::into_inner).clone();
+            assert_eq!(
+                owner.clear_turn("thread:one", "turn:one"),
+                Err(AgentdPromptRuntimeError::IndeterminatePending)
+            );
+            assert_eq!(*owner.state.lock().unwrap_or_else(PoisonError::into_inner), pending);
+
+            let mut terminal = delivered_terminal(
+                &value,
+                "attempt:cleanup",
+                "request:cleanup",
+                request_digest,
+                10,
+            );
+            terminal.outcome = outcome;
+            terminal.end_turn = Some(false);
+            if outcome == PromptRuntimeTerminalOutcomeV1::NotDispatched {
+                terminal.end_turn = None;
+                terminal.delivery_observation = None;
+                terminal.terminal_reason_code = Some("cancelled_before_send".to_owned());
+            }
+            owner.record(terminal).unwrap_or_else(|error| panic!("terminal: {error}"));
+            let before = owner.state.lock().unwrap_or_else(PoisonError::into_inner).clone();
+            assert_eq!(
+                owner.clear_turn("thread:one", "turn:one"),
+                Err(AgentdPromptRuntimeError::StageConflict)
+            );
+            assert_eq!(*owner.state.lock().unwrap_or_else(PoisonError::into_inner), before);
+            before
+        };
+        let reopened = AgentdPromptRuntimeOwner::open_state_dir(&root)
+            .unwrap_or_else(|error| panic!("reopen owner: {error}"));
+        assert_eq!(
+            *reopened.state.lock().unwrap_or_else(PoisonError::into_inner),
+            before_reopen
+        );
+        assert_eq!(
+            reopened.prepare(PromptRuntimePrepareRequest {
+                thread_id: "thread:one".to_owned(),
+                turn_id: "turn:one".to_owned(),
+                model_context_window: Some(4096),
+            }).unwrap_or_else(|error| panic!("retry prepare: {error}")),
+            Some(value.clone())
+        );
+        reopened.record_dispatch(dispatch(
+            &value, "thread:one", "turn:one", "attempt:final", "request:final", request_digest,
+        )).unwrap_or_else(|error| panic!("final dispatch: {error}"));
+        reopened.record(delivered_terminal(
+            &value, "attempt:final", "request:final", request_digest, 11,
+        )).unwrap_or_else(|error| panic!("final terminal: {error}"));
+        assert_eq!(reopened.clear_turn("thread:one", "turn:one"), Ok(false));
+    }
+}

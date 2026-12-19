@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.local_policy_switch_global_ndu.independent_review.v1",
+  "reviewer": "repo_audit",
+  "decision": "PASS_STATIC",
+  "document": {
+    "path": "/tmp/hepta-ndu-20261217-checkout/experiments/multimodal_output_portfolio/control/continuation_20261217/LOCAL_POLICY_SWITCH_GLOBAL_NDU_ZH.md",
+    "git_blob": "c268834fd0ff8c61260dbb7e1b2330cbf3486b06",
+    "sha256": "dfcb621fb540b6bb0e556bdf78a4f2e74cf5f80f6b175f4eb3386a033ffe9265",
+    "bytes": 8460,
+    "lines": 123
+  },
+  "read_scope": "Full 123-line initial document bdc4acb0fc705e605687b3172709ca8bfd125c87 and full final text; exact comparison leaves only lines 7 and 115 changed.",
+  "exact_final_delta": [
+    {
+      "line": 7,
+      "before": "考虑有限 horizon H、完整信息状态 S、固定 eta>0、gamma=1、非负逻辑成本。剩余预算 b 包含尚未支付的 decoder，所有策略使用同一合法动作集合、环境转移及终端 scorer。STOP 和 forced-terminal 之后进入吸收状态，后续步骤成本0。初始预算为 B，终止时未花费预算为 b_tau，质量为 Q。",
+      "after": "考虑有限 horizon H、完整信息状态 S、固定 eta>0、gamma=1、非负逻辑成本。剩余预算 b 包含尚未支付的 decoder，所有策略使用同一合法动作集合、环境转移及终端 scorer。STOP 和 forced-terminal 之后进入吸收状态，后续步骤成本0。初始预算为 B，终止时未花费预算为 b_tau，质量为 Q。假设下述共同终端 W 在相关策略下严格为正且可积；基线 continuation 在替换策略可达状态上采用同一模型给定的有限版本，相关望远镜项可积。当前有界质量、有限预算的 teacher 自动满足这些条件。"
+    },
+    {
+      "line": 115,
+      "before": "若 nu 与 p 都属于同一赔率集合，则该混合也在集合内，因为每项约束 p_i<=R*p_j 都是线性的。若(2)成立，该混合仍满足局部改进条件。基线抽样不能复用一个被拒绝整数的有偏剩余位。上述为均匀输入假设下的数学映射，不是对某个 PRNG 的物理随机性或现有 F64 sampler 的证明。",
+      "after": "若 nu 与 p 都属于同一赔率集合，则该混合也在集合内，因为每项约束 p_i<=R*p_j 都是线性的。若(2)对 nu 成立，混合的真实 Delta=(1-r)Delta_nu<=0；这不保证混合再次通过保守区间式(2)。例如 p=(1/2,1/2)、nu=(3/4,1/4)、L=(1,3)、U=(1,5)，原式两侧均为2，混合的U端却为2+r。基线抽样不能复用一个被拒绝整数的有偏剩余位。上述为均匀输入假设下的数学映射，不是对某个 PRNG 的物理随机性或现有 F64 sampler 的证明。"
+    }
+  ],
+  "checks": [
+    {
+      "topic": "Budget potential",
+      "finding": "With the same fixed initial budget B, same exact price rho and terminal unspent b_tau after decoder accounting, exp(-eta R)=exp(eta rho B)W. Therefore maximizing CE is exactly minimizing Y. Init and later fees are represented by actual budget decrements; no second exponential fee factor is added."
+    },
+    {
+      "topic": "Policy difference",
+      "finding": "For a common finite history/state model and terminal W, the baseline value is evaluated at replacement-policy states. Conditional increments telescope under p', so Y0(p')-Y0(p)=E_p' sum Delta. Absorbing states contribute zero. The added integrability/finite-version assumptions rule out undefined infinity subtraction or an arbitrary conditional value on a baseline-null state."
+    },
+    {
+      "topic": "Approximate improvement",
+      "finding": "If every relevant Delta<=epsilon_k and baseline root Y>=m>0, log(Y0(p')/Y0(p))/eta <= log1p(sum epsilon_k/m)/eta. This is conditional on uniform reachable-state coverage, not a training-sample guarantee."
+    },
+    {
+      "topic": "Interval gate",
+      "finding": "sum nu U <= sum p L implies sum nu q <= sum p q for the same q^p. Outside the authenticated coverage region the strategy stays at p. Arithmetic/odds/quantization error must be included before testing the inequality."
+    },
+    {
+      "topic": "Actual terminal TT boundary",
+      "finding": "Reuses the separately source-grounded terminal review b3b66d171f00468659e98db02ec9eeae34901351: after TT the before-policy budget is 6 including decoder reserve 2; after policy fee 1, T/A/I/STOP are legal and every selected branch terminates. A terminal-only override therefore leaves earlier policy and continuation unchanged. Updating shared 85 parameters would not have this restriction."
+    },
+    {
+      "topic": "Local finite-logit representation",
+      "finding": "Rlo=20085/1000<exp(3) yields logits +/-log(Rlo)/2 and finite raw +/-atanh(log(Rlo)/3). This establishes a per-state representation, not one shared affine 85-parameter representation on every state."
+    },
+    {
+      "topic": "Logit projection span",
+      "finding": "On the same legal support, normalizer cancellation gives each probability ratio in [exp(-d),exp(d)]. Multiplication across the finite action history gives the trajectory ratio in exp(+/-sum d_k). Positive integrable common payoff then gives the claimed absolute CE loss bounds; forced terminal branches have ratio 1."
+    },
+    {
+      "topic": "Unsigned sampler",
+      "finding": "For N=2^64 and positive integer D<=100425, threshold t=((UMAX mod D)+1) mod D equals N mod D without representing N in u64. U>=t has length divisible by D, giving exact integer-weight residues. The alternative U<M construction has the same law, but not the same seed-to-action map."
+    },
+    {
+      "topic": "Independent fallback",
+      "finding": "A fresh independent baseline draw produces (1-r)nu+r p. The odds inequalities are linear and hence preserve the shared odds polytope. Its true Delta=(1-r)Delta_nu remains nonpositive. The added p=(1/2,1/2), nu=(3/4,1/4), L=(1,3), U=(1,5) counterexample correctly shows the mixed distribution need not itself pass the conservative interval gate."
+    },
+    {
+      "topic": "Actual cost and model scope",
+      "finding": "Critic, selector, sampling and fallback work must fit the already verified policy-fee envelope or be explicitly added to budget and q. The proof concerns the common ideal-real finite entropic model and conditional input law; it does not certify F64 sampler bias, a PRNG IID claim, new controller execution, shared85 optimality or natural-media quality."
+    }
+  ],
+  "source_map_scope": {
+    "new_actor_execution": false,
+    "prior_terminal_source_review": "b3b66d171f00468659e98db02ec9eeae34901351",
+    "actor": "39a098712a83959c9484a92588299a60b7d1aa37",
+    "collector": "ab1ab98344b197e59ffae591afb2c5a2ec3bfba3",
+    "frozen_round_plan": "d8ea2c973d72c2362a78d46c56ec4dc8f3cc894c",
+    "note": "The actor/collector sources were fully read in that prior review; this task did not import or replay them."
+  },
+  "blockers": [],
+  "execution": {
+    "AST": false,
+    "import": false,
+    "RNG": false,
+    "actor": false,
+    "LP": false,
+    "CDF": false,
+    "native": false,
+    "H": false,
+    "refs": false,
+    "readonly_local_text_hash_and_JS_diff": true
+  }
+}

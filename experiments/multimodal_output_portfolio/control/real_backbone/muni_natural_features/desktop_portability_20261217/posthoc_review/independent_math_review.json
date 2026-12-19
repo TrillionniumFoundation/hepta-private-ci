@@ -1,0 +1,98 @@
+{
+  "schema": "natural36_npz_reader_mathematical_static_review_v1",
+  "reviewer": "control_theory",
+  "verdict": "PASS_STATIC_NO_REMAINING_MATHEMATICAL_OR_SCOPE_BLOCKER",
+  "candidate": {
+    "git_blob": "5e9f9ccbbee2dc100ec78d2f60cfb9adf5417731",
+    "bytes": 26741,
+    "lines": 462
+  },
+  "protocol_git_blob": "c450dfb5ba1b7e163ef2d1f7982118c8746e027e",
+  "resource_review_git_blob": "0dd99c6b6e0f1bdc6756d26f2e76eb35fb150ed2",
+  "read_scope": [
+    {
+      "git_blob": "5e9f9ccbbee2dc100ec78d2f60cfb9adf5417731",
+      "scope": "Complete reader source; this review concentrates on arrays/same/summary/analysis, original fields, metric and cost correspondence. It does not replace the separate resource review."
+    },
+    {
+      "git_blob": "36fc044ea3ea6d67d102711dc7765f2ae5571c6c",
+      "scope": "Complete frozen quality_metrics.py."
+    },
+    {
+      "git_blob": "cd8c8fd0e6c9705c3bda62476b7cb953a37ecd40",
+      "scope": "Original run_quality.py generation/output/baseline/pair/cost/publication sections used to establish array and JSON correspondence; no import or rerun."
+    },
+    {
+      "git_blob": "1b61738753f7738f0b7c263694757be2267faa2f",
+      "scope": "Original tensor_sha, LinearMeter instrumentation/report and ClipMeter report definitions relevant to saved hashes and operation counts."
+    },
+    {
+      "git_blob": "962107653e30439a7a1bf80d42f8d40699bc3da1",
+      "scope": "Original result JSON read, including all 36 plan records, five baselines, paired summaries and cost/runtime metadata."
+    },
+    {
+      "git_blob": "b47526826e25e68866a5b747c8be127f6a8199e1",
+      "scope": "Original artifact manifest read. No NPZ payload opened or recomputed during this review."
+    }
+  ],
+  "findings": [
+    {
+      "id": "M1",
+      "status": "pass_static",
+      "detail": "The 36 fixed generated plans and five saved baselines give exactly 41 metric groups. Frozen evaluate is reapplied to saved generated standardized features with the saved target/gallery/statistics; all 15 output fields and summaries are compared. This is explicit reuse of the original metric implementation, not a second independent metric formula."
+    },
+    {
+      "id": "M2",
+      "status": "pass_static",
+      "detail": "The exact ordered 3 seeds x 2 posterior modes x 2 context modes x 3 step counts is preserved. All original seeds and negative comparisons are retained; the reader does not select a best seed, choose a new objective or execute a model."
+    },
+    {
+      "id": "M3",
+      "status": "pass_static",
+      "detail": "The 18 matched/cyclic pairs use identical seed/posterior/step identifiers and the original difference directions. The 30 image-level summaries reproduce the original three-seed stacking and mean. Undefined cosines keep the frozen boolean masks and NaN handling; no epsilon normalization or changed denominator is introduced."
+    },
+    {
+      "id": "M4",
+      "status": "pass_static",
+      "detail": "Exact NPZ key sets, shapes and dtypes agree with the producer: 14 input arrays, 615 feature/metric arrays, 12 noise/state arrays and 138 pair/summary arrays. Existing-only byte identities and the exact 11-file namespace bind the recorded source inputs."
+    },
+    {
+      "id": "M5",
+      "status": "pass_static",
+      "detail": "Saved CPU contiguous F32 context/noise bytes and uint8 generator-state bytes match the original tensor_sha framing; the original framing did not hash shapes/dtypes, so those are checked separately. Cyclic context indexing, initial-noise/zero/identity baselines and the saved mean context are checked without redrawing RNG."
+    },
+    {
+      "id": "M6",
+      "status": "pass_static",
+      "detail": "Recorded flow trace grouping enforces 2*steps calls per plan, one conditional and one unconditional call per step, and the original conditional context identity. The 792 batch / 6336 sample flow totals, layer MAC sums, 36 per-plan costs, encoder/CLIP coverage and gallery cost are consistently accounted for. These are source-defined dense operation counts, not hardware performance measurements."
+    },
+    {
+      "id": "M7",
+      "status": "pass_static",
+      "detail": "Float rtol=atol=1e-12 is expressly a posthoc engineering reproduction tolerance. Integer ranks, boolean masks and identifiers remain exact. The candidate does not infer an ideal-law numerical error bound, IID population guarantee, significance test or acceptance decision from these checks."
+    },
+    {
+      "id": "M8",
+      "status": "pass_static",
+      "detail": "The reader's success fields distinguish artifact integrity, frozen metric reproduction and external runtime evidence. It explicitly sets independent_metric_implementation=false and does not independently parse the authoritative original job terminal status."
+    }
+  ],
+  "limitations": [
+    "This review has not opened any NPZ payload, run the reader, imported NumPy/Torch or recomputed any feature metric.",
+    "The future reader verifies metrics of saved generated features; it does not reproduce the CLIP/MUNI forward passes, image preprocessing, posterior draw or sampler trajectory.",
+    "Saved target/gallery/features and producer weight-freeze flags retain their stated provenance limits; hashing them is not a fresh checkpoint or semantic-validity proof.",
+    "The sampled posterior context use is checked through saved hashes and pairing, not by recomputing its Torch distributional transformation.",
+    "Array tolerance agreement would not convert the descriptive eight-image pilot into a held-out population quality or general multimodal-training claim."
+  ],
+  "execution": {
+    "python_ast": false,
+    "imports": false,
+    "npz_payload_read": false,
+    "new_metric_computation": false,
+    "new_model_calls": 0,
+    "new_rng_calls": 0,
+    "training_steps": 0,
+    "H_calls": 0,
+    "ref_mutations": 0
+  }
+}

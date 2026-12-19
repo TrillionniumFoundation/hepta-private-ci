@@ -1,0 +1,107 @@
+{
+  "schema": "kaggle-version1-primary-source-evidence-v2",
+  "public_sources": [
+    {
+      "name": "kaggle_cli",
+      "repository": "Kaggle/kaggle-cli",
+      "commit": "f411c226afcb8864fbf9a813b21f011ffffb0d4d",
+      "path": "src/kaggle/api/kaggle_api_extended.py",
+      "scope": "model_instance_get, model_instance_files, model_instance_version_files, model_instance_versions_list, model_instances_list; full bytes retrieved, not whole-file semantic audit",
+      "bytes": 507856,
+      "sha256": "c2b27b95d41613dc6741f64df4cb40a018fa07b82cbcf23d3e913237759280ab",
+      "url": "https://github.com/Kaggle/kaggle-cli/blob/f411c226afcb8864fbf9a813b21f011ffffb0d4d/src/kaggle/api/kaggle_api_extended.py"
+    },
+    {
+      "name": "kaggle_sdk_types",
+      "repository": "Kaggle/kaggle-sdk-python",
+      "commit": "0d773843bd91f26f34d1f61636ce4dec2f5a98c6",
+      "path": "kagglesdk/models/types/model_api_service.py",
+      "scope": "ApiGetModelRequest, ApiGetModelInstanceRequest, ApiListModelInstanceVersionsRequest, ApiListModelInstanceVersionFilesRequest/Response, ApiModelFile; full bytes retrieved, selected classes inspected",
+      "bytes": 123200,
+      "sha256": "1c4117e2ca56bb7743f7cf091121c72ef3df5015050bd79a21f91c17862b69f3",
+      "url": "https://github.com/Kaggle/kaggle-sdk-python/blob/0d773843bd91f26f34d1f61636ce4dec2f5a98c6/kagglesdk/models/types/model_api_service.py"
+    },
+    {
+      "name": "sentence_transformers_package",
+      "repository": "huggingface/sentence-transformers",
+      "commit": "b0bf39968ba461c34b29372144794eff1be06f6d",
+      "tag": "v6.1.0",
+      "path": "pyproject.toml",
+      "scope": "full file read",
+      "bytes": 4859,
+      "sha256": "b39dea25e66c3f3485bf801c8d5298bc7d1d477874e2c5aff3d20cf72022b89d",
+      "url": "https://github.com/huggingface/sentence-transformers/blob/b0bf39968ba461c34b29372144794eff1be06f6d/pyproject.toml"
+    },
+    {
+      "name": "transformers_package",
+      "repository": "huggingface/transformers",
+      "commit": "c4c4605f961877852b89b97478536bb3a26b6fd1",
+      "tag": "v5.19.0",
+      "path": "setup.py",
+      "scope": "dependency table, optional-dependency groups, supported Python declaration",
+      "bytes": 13019,
+      "sha256": "2acb325e88410037e3e5ca2c7926a3d1dbfbf35625102c766bd8686275b1b22a",
+      "url": "https://github.com/huggingface/transformers/blob/c4c4605f961877852b89b97478536bb3a26b6fd1/setup.py"
+    },
+    {
+      "name": "transformers_embedding_doc",
+      "repository": "huggingface/transformers",
+      "tag": "v5.19.0",
+      "tag_resolves_to": "c4c4605f961877852b89b97478536bb3a26b6fd1",
+      "path": "docs/source/en/model_doc/embedding_gemma2.md",
+      "scope": "overview, dependency recommendation, separate/composed modality examples, input ordering, mean pooling and normalization; no execution",
+      "bytes": 29362,
+      "sha256": "fe1be13cdd33c269b10f28d9c04a546dafbab004889bf5199f0e4d15ab3ed5fd",
+      "url": "https://github.com/huggingface/transformers/blob/v5.19.0/docs/source/en/model_doc/embedding_gemma2.md"
+    },
+    {
+      "name": "transformers_processor",
+      "repository": "huggingface/transformers",
+      "tag": "v5.19.0",
+      "tag_resolves_to": "c4c4605f961877852b89b97478536bb3a26b6fd1",
+      "path": "src/transformers/models/embedding_gemma2/processing_embedding_gemma2.py",
+      "scope": "imports and EmbeddingGemma2Processor construction, vision requirement and audio cap fields; no execution",
+      "bytes": 20321,
+      "sha256": "6bc770072c6c1df02c3cde4f79c65720c84e1d7f76ca4092baa0dbd217151b52",
+      "url": "https://github.com/huggingface/transformers/blob/v5.19.0/src/transformers/models/embedding_gemma2/processing_embedding_gemma2.py"
+    },
+    {
+      "name": "kagglehub_readme",
+      "repository": "Kaggle/kagglehub",
+      "commit": "03c1f544fb5e87019f5d77e4fc129455aa573278",
+      "path": "README.md",
+      "scope": "lines 1-14 Kaggle shared-cache Input semantics; full bytes retrieved, not whole-file audit",
+      "bytes": 26231,
+      "sha256": "fd82f2c5522be2502e7b251e59f7918cc1633dfff0276f3a1effb11cb22b1a3b",
+      "url": "https://github.com/Kaggle/kagglehub/blob/03c1f544fb5e87019f5d77e4fc129455aa573278/README.md"
+    },
+    {
+      "name": "kaggle_sdk_http",
+      "repository": "Kaggle/kaggle-sdk-python",
+      "commit": "0d773843bd91f26f34d1f61636ce4dec2f5a98c6",
+      "path": "kagglesdk/kaggle_http_client.py",
+      "scope": "_prepare_request and _get_request_url: actual SDK POST transport, distinct from request endpoint() labels",
+      "bytes": 9264,
+      "sha256": "80e93a26faa3e861bf5a3f41177d730ef3d0795769f152bce62f3d8098c7347a",
+      "url": "https://github.com/Kaggle/kaggle-sdk-python/blob/0d773843bd91f26f34d1f61636ce4dec2f5a98c6/kagglesdk/kaggle_http_client.py"
+    }
+  ],
+  "installed_manifest": "INSTALLED_CHAIN_READS.json",
+  "installed_source_scope": "../encoder_resource_routes_v1/SOURCE_SCOPE.json",
+  "retrieval_scope": "Full source bytes retrieved and hashed where stated; semantic reads are limited to each listed scope. No library import, model loading or provider execution.",
+  "root_hf_metadata_reference_only": {
+    "repository": "google/embeddinggemma-2",
+    "revision": "f9972ac22e696a105c482202646979e33e4b5a1e",
+    "root_metadata_asset_count": 15,
+    "root_metadata_total_asset_bytes": 1525810627,
+    "advertised_weight_bytes": 1488915288,
+    "advertised_weight_lfs_sha256": "197a32965d4b1105faf060417baa899e193fb73cd401f42ec9295234d5553d79",
+    "root_metadata_parameter_count": 744371512,
+    "root_metadata_parameter_dtype": "BF16",
+    "locally_read_weight_sha256": null,
+    "kaggle_identity_transfer_admitted": false
+  },
+  "direct_public_retrieval_observations": "PUBLIC_LOOKUP_OBSERVATIONS.json",
+  "actual_ordinary_dispatch_source_closed": true,
+  "live_model_assets_or_mount_verified": false
+}

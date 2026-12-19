@@ -1,0 +1,99 @@
+{
+  "schema": "hepta.ndu-mainline-mapping.independent-review.v1",
+  "reviewer": "/root/repo_audit",
+  "reviewed_initial_full_text": {
+    "git_blob": "b5589f6d05aeb8652881f2b529a5dd4b976e7633",
+    "bytes": 18350,
+    "sha256": "780569f6939aca1ad16b4e1718b980ddab3cf5693e0fcca57c9bdf453cff901d"
+  },
+  "reviewed_final": {
+    "git_blob": "dd355e72db96adb67da6a912e02f1417903e31c5",
+    "bytes": 18852,
+    "sha256": "49316ae3c4f19020507ac5e84f27d8a7675dcc8fe8383d4d723b38a24ee687fc",
+    "line_count": 241
+  },
+  "result": "No blocking mathematical or scope defect remains after the two precise documentation corrections.",
+  "review_method": "Complete initial document read, exact ordered-line comparison and reading of the history/terminal changes, then exact two-phrase source-scope correction with inverse equality to e56333. Mathematical derivations reviewed analytically; no source execution or experiment.",
+  "final_changes": [
+    {
+      "kind": "removed",
+      "line": 60,
+      "text": "逐步净收益/费用在下一决策前应已观察并记账；若隐藏的过去费用与未来结果相关，普通预测belief或观测history不自动成为指数目标的充分信息状态，需要另建risk-weighted information state。终端质量可以到终止才揭示，不应提前泄漏给策略。"
+    },
+    {
+      "kind": "added",
+      "line": 60,
+      "text": "逐步净收益/费用在下一决策前应已观察并记账，才可直接使用后文的普通未来收益CE递推。完整可观测history可以作为未压缩控制状态；但当隐藏的过去费用与未来结果相关时，仅保留普通预测posterior/未来kernel会丢掉隐藏累计费用的指数权重及其相关性。需要从history构造正确的risk-weighted filter，或保留相应联合分布与控制算子。终端质量可以到终止才揭示，不应提前泄漏给策略。"
+    },
+    {
+      "kind": "added",
+      "line": 115,
+      "text": "这里V_H=G_J限定于terminal已完成decoder且费用已计入；若horizon仍需随机FINISH/decoder，边界必须使用同一terminal kernel产生的有效G_stop。"
+    }
+  ],
+  "findings": [
+    {
+      "topic": "Scalar HJB and stopping direction",
+      "result": "With dU=-f dt+Z dW, the Markov continuation equation V_t+L^a V+f=0 and reward-maximizing obstacle max(G_stop-V,V_t+sup_a[L^a V+f])=0 have the stated signs. The note explicitly conditions them on a scalar objective, sufficient state, appropriate drivers, DPP/regularity/comparison, and separate reset/jump conditions."
+    },
+    {
+      "topic": "Terminal decoder and information state",
+      "result": "The revised text permits the complete observable history as an uncompressed control state. It locates the actual problem in discarding the correlation of hidden accumulated exponential cost weights with future outcomes, and allows the risk-weighted filter or equivalent joint law. V_H=G_J is now restricted to a completed decoder with accounted fees; otherwise the same terminal kernel supplies G_stop."
+    },
+    {
+      "topic": "Entropic action randomization and tower",
+      "result": "For fixed eta and the correct joint reward/next-state law, the controlled backup is a supremum over the declared feasible p of the logarithm of the p-mixture of partitions. It reduces to a max over deterministic actions only when those actions are admissible. The same-eta conditional tower and observed reward translation are correct; discounted targets and general generators retain their separate requirements. Shared85 does not inherit statewise pasting."
+    },
+    {
+      "topic": "Local quadratic configuration",
+      "result": "For gamma>0 and positive-definite covariance, the simplex problem is strictly concave and has a unique optimum. The interior formula and equality multiplier are correct. Boundary cases require KKT/active-set treatment, equivalently covariance-metric projection, rather than coordinate clipping and renormalization. The note correctly limits this to the actual quadratic Hamiltonian."
+    },
+    {
+      "topic": "Full-objective gradient",
+      "result": "Differentiating the common-support partition yields tilted E[dR-(1/eta)dlogp] with the stated signs. Path derivatives and law scores must use a consistent coordinate convention. In the fixed-environment policy-only case, pre-action baselines pair with each local score under the original law. No unjustified baseline subtraction under the tilted law or unbiased same-batch ratio claim is made."
+    },
+    {
+      "topic": "Implementation mapping and units",
+      "result": "The document distinguishes BSDE noise sensitivity, the positive entropic partition, Q32 evaluation, f64 covariance regression, and the u64 selector's outward-quantized partition inputs. It preserves missing encoder/kernel/decoder wiring, decoder randomness, raw-media gaps and the difference between native cohort verification and production adoption."
+    }
+  ],
+  "provenance_scope": {
+    "root_new_source_reading": "The six fixed mathematical-module/specification blobs are attributed to the author's full-source review. PAPER_TRACEABILITY coverage is limited to the three NDU entries and their source_lock fields; unrelated paper entries are not claimed as fully read. This independent review does not repeat all six source files.",
+    "independently_available_prior_mainline_review": {
+      "frozen_main": "8e49e8b6d8ce994d898e19e336b2aa9c6884374c",
+      "audit_json": "56beb24610350a14a2ec8f6321d7e3d9ac24527d",
+      "audit_note": "3af64b26d58b07fcb70a6768c9fc0eb344c3322b",
+      "use": "The new note is consistent with the already reviewed Cell/encoder/owner/artifact call-chain boundaries and the observed absence of net hepta-ndu changes in that audited comparison."
+    },
+    "source_locks": "Publisher-abstract locks are explicitly not described as verification of full-paper theorems.",
+    "external_references": "Bibliographic links are retained as the author's primary-source references; no new full-paper or website audit was performed in this document review.",
+    "runtime_claims": "No new native, training, natural-model or full-media result is inferred from this note. Separate actual receipts and pending gates retain their own identities."
+  },
+  "operations": {
+    "full_document_static_read": true,
+    "JavaScript_exact_line_diff_and_SHA256": true,
+    "AST": 0,
+    "imports": 0,
+    "model_or_training_runs": 0,
+    "RNG_calls": 0,
+    "H_calls": 0,
+    "ref_updates": 0
+  },
+  "blocking_findings": [],
+  "previous_review_git_blob": "f11010edf441781d781d4f139303e219efb1555f",
+  "final_source_scope_correction": {
+    "base_git_blob": "e56333f4d5d6228ada502fa84b0b2534d06d198c",
+    "edits": [
+      {
+        "old_text": "新增全文读取 7 个文件：recursive、conditional_moments、covariance、coefficient_profile、evaluator、NDU_FBSDE_SPEC 与 PAPER_TRACEABILITY。",
+        "new_text": "新增全文读取 6 个文件：recursive、conditional_moments、covariance、coefficient_profile、evaluator 与 NDU_FBSDE_SPEC；另核读 PAPER_TRACEABILITY 中三个 NDU 相关条目及其 source_lock。"
+      },
+      {
+        "old_text": "本页新增源码结论来自上表固定blob的全文静审；连续时间公式、局部KKT和梯度恒等式是条件化推导。",
+        "new_text": "本页新增源码结论来自表中六个固定blob的全文静审，以及 PAPER_TRACEABILITY 中三个 NDU 相关条目与 source_lock 的核读；连续时间公式、局部KKT和梯度恒等式是条件化推导。"
+      }
+    ],
+    "reverse_byte_exact": true,
+    "math_or_algorithm_changed": false
+  }
+}

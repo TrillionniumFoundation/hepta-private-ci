@@ -1,0 +1,36 @@
+{
+  "status": "passed",
+  "groups": [
+    "normalization_and_stopped_drift",
+    "fixed_observation_and_broadcast",
+    "state_paths_and_broadcast_vjp",
+    "domain_and_boundary_rejections"
+  ],
+  "profiles": 3,
+  "fd_count": 48,
+  "vjp_path_count": 10,
+  "rejections": 21,
+  "model_calls": 0,
+  "random_draws": 0,
+  "max_integral_error": 1.4432899320127035e-15,
+  "max_fixed_score_difference": 2.4591058078726746e-9,
+  "max_vjp_path_difference": 5.7645832551855847e-11,
+  "hit_next_gap_rows": [
+    {
+      "kind": "next_gap_path",
+      "hit": true,
+      "step": 0.00001,
+      "analytic": -0.8580048117291486,
+      "finite_difference": -0.8580048116879623,
+      "incorrect_hit_detach_prediction": 1
+    },
+    {
+      "kind": "next_gap_path",
+      "hit": true,
+      "step": 0.000005,
+      "analytic": -0.8580048117291486,
+      "finite_difference": -0.8580048116879623,
+      "incorrect_hit_detach_prediction": 1
+    }
+  ]
+}

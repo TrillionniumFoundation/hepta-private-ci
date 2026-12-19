@@ -1,0 +1,24 @@
+{
+  "previous_source_blob": "00c38d913aff9cf39e6936eda758a31853380fae",
+  "replacements": [
+    {
+      "before": "        need(TASK.resolve() == TASK and TASK.is_dir() and Path(__file__).absolute() == TASK/\"verify_prefixes.py\",\n             \"CANONICAL_NEW_TASK\")",
+      "after": "        need(TASK.resolve() == TASK and TASK.parent.is_dir() and Path(__file__).absolute() == TASK.parent/\"ndu-fixed-input-prefix-verify-20261218-v1.py\",\n             \"CANONICAL_NEW_TASK_AND_FLAT_SOURCE\")"
+    },
+    {
+      "before": "        R[\"source\"], R[\"plan\"] = identity(source_raw), identity(raw)\n        R[\"resources\"] = resource_state(plan)\n        os.umask(0o077)",
+      "after": "        R[\"source\"], R[\"plan\"] = identity(source_raw), identity(raw)\n        os.umask(0o077)\n        TASK.mkdir(mode=0o700, exist_ok=True)\n        need(TASK.resolve() == TASK and TASK.is_dir(), \"CANONICAL_CREATED_TASK\")\n        R[\"resources\"] = resource_state(plan)"
+    }
+  ],
+  "plan_unchanged": true,
+  "only_source_placement_and_new_parent_creation": true,
+  "verification_process_started": false,
+  "old_directory_job_id": "1a28a7f6cc3-774e-61cd",
+  "old_directory_job_terminal": "unknown",
+  "source": {
+    "bytes": 14150,
+    "sha256": "07ccb597c01a489e4e72a5563d0d46d37e6b302e620231c326bdcf3ce11031df",
+    "git_blob": "fab5d10da45bc458e50031f3ff1cdae2b91c3bee",
+    "lines": 269
+  }
+}

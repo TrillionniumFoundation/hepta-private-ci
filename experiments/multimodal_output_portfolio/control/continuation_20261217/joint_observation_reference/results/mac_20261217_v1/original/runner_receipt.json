@@ -1,0 +1,137 @@
+{
+  "actual_child_limits": {
+    "as_inherited": [
+      9223372036854775807,
+      9223372036854775807
+    ],
+    "clock_scope": "child-local start plus remaining duration",
+    "core": [
+      0,
+      0
+    ],
+    "cpu": [
+      5,
+      6
+    ],
+    "isolated": 1,
+    "nice": 15,
+    "optimize": 0,
+    "platform": "macOS-26.6.2-arm64-arm-64bit",
+    "python": "3.9.6 (default, Nov 10 2026, 20:15:48) \n[Clang 21.0.0 (clang-2100.5.3.3)]",
+    "remaining_seconds": 8.0,
+    "rss_scope": "observed peak only; no hard RSS or affinity claim",
+    "schema": "hepta.joint-observation-child-start.v1"
+  },
+  "child_elapsed_observed_seconds": 0.147740458,
+  "child_launches_with_pid": 1,
+  "child_pid": 19688,
+  "child_relative_duration_seconds": 8.0,
+  "child_returncode": 0,
+  "child_usage": {
+    "cpu_seconds": 0.127834,
+    "peak_rss_bytes": 23592960
+  },
+  "cleanup_elapsed_seconds": 4.165999999999892e-06,
+  "command_without_source_bytes": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-I",
+    "-B",
+    "-c",
+    "<pinned same-byte launcher>",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/run_01/source_snapshot/bounded_runner.py",
+    "65535669c67f6951e54d06dac968318400c0cbdd",
+    "--child",
+    "--source-root",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/run_01/source_snapshot",
+    "--output",
+    "/Users/qianqi/HeptaRuntimeTasks/ndu-joint-observation-reference-20261217-v1/run_01",
+    "--remaining-seconds",
+    "8.0"
+  ],
+  "group_absent": true,
+  "groups": [
+    "G1_existing_fixture_and_joint_mass",
+    "G2_joint_pairing_and_frozen_operators",
+    "G3_necessary_contract_rejections"
+  ],
+  "inventory": {
+    "bytes": 1903,
+    "git_blob": "34ac14c3be99580300677423f4ecad4cb0681b4d",
+    "sha256": "8b827a051e2edeb68c051011c42cc8e17af826f927483f880fe03cec55af6562"
+  },
+  "launch_attempts": 1,
+  "limits": {
+    "child_cpu": [
+      5,
+      6
+    ],
+    "child_duration_max_seconds": 8,
+    "cleanup_seconds": 2.0,
+    "input_plus_output_bytes": 2097152,
+    "parent_plus_child_peak_rss_bytes": 268435456,
+    "parent_wall_seconds": 10.0
+  },
+  "parent_elapsed_before_receipt_seconds": 0.15908070800000002,
+  "parent_plus_child_peak_rss_bytes": 44449792,
+  "parent_usage": {
+    "cpu_seconds": 0.088539,
+    "peak_rss_bytes": 20856832
+  },
+  "passed": true,
+  "reaped": true,
+  "resource_observation_stage": "after source verification/inventory, before final receipt",
+  "resource_scope": "Mac peak-RSS observation, no hard RSS/affinity guarantee",
+  "schema": "hepta.joint-observation-runner.v1",
+  "source_after": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 6794,
+      "git_blob": "5c4a0f12173beb74824a47f71fcac0da33d10149",
+      "sha256": "2ff1b433a113ca8795a30096eecfa667dc1cc53415a4470aaa70cf2952372c37"
+    },
+    "bounded_runner.py": {
+      "bytes": 16535,
+      "git_blob": "65535669c67f6951e54d06dac968318400c0cbdd",
+      "sha256": "a46072b5e595c6edb153efb59b9ae10e708736e4008252fa008e27597b26f4e7"
+    },
+    "joint_observation_reference.py": {
+      "bytes": 10721,
+      "git_blob": "9995843bae0263dca2ed302b2681c467df689867",
+      "sha256": "4fb042eb615dfa69fd4e5babb390ea69b2b79b57c54144e120aeb875450eb18d"
+    },
+    "verify_joint_observation.py": {
+      "bytes": 14067,
+      "git_blob": "7a65852076344a496ae8316e6037603d7d4a93bd",
+      "sha256": "b52d8c858568a94d584b9f7362df76e8e159bbed96ed81390a6631f2fb1c0331"
+    }
+  },
+  "source_before": {
+    "PROTOCOL_ZH.md": {
+      "bytes": 6794,
+      "git_blob": "5c4a0f12173beb74824a47f71fcac0da33d10149",
+      "sha256": "2ff1b433a113ca8795a30096eecfa667dc1cc53415a4470aaa70cf2952372c37"
+    },
+    "bounded_runner.py": {
+      "bytes": 16535,
+      "git_blob": "65535669c67f6951e54d06dac968318400c0cbdd",
+      "sha256": "a46072b5e595c6edb153efb59b9ae10e708736e4008252fa008e27597b26f4e7"
+    },
+    "joint_observation_reference.py": {
+      "bytes": 10721,
+      "git_blob": "9995843bae0263dca2ed302b2681c467df689867",
+      "sha256": "4fb042eb615dfa69fd4e5babb390ea69b2b79b57c54144e120aeb875450eb18d"
+    },
+    "verify_joint_observation.py": {
+      "bytes": 14067,
+      "git_blob": "7a65852076344a496ae8316e6037603d7d4a93bd",
+      "sha256": "b52d8c858568a94d584b9f7362df76e8e159bbed96ed81390a6631f2fb1c0331"
+    }
+  },
+  "stderr_bytes": 0,
+  "stdout_bytes": 100,
+  "timed_out": false,
+  "verification": {
+    "bytes": 10420,
+    "git_blob": "3dfbc92175854cf4c0daf85ff1677d3378b7f9c8",
+    "sha256": "00c23d46e3d381bb675598130cd209ad4b17b747c912c401b7271d27ae5ba631"
+  }
+}

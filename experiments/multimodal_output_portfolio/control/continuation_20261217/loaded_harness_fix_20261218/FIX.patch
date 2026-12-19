@@ -1,0 +1,73 @@
+--- a/codex-rs/hepta-bellman-operator/src/loaded_tests.rs
++++ b/codex-rs/hepta-bellman-operator/src/loaded_tests.rs
+@@ -185,7 +185,16 @@
+             .value
+             .raw();
+         assert_eq!(actual, expected);
+-        println!("tabular-observation:{}:{actual}", std::process::id());
++        let observation_path = std::env::var_os("HEPTA_TEST_TABULAR_OBSERVATION")
++            .expect("observation path");
++        let mut observation = OpenOptions::new()
++            .write(true)
++            .create_new(true)
++            .open(observation_path)
++            .expect("create-only observation");
++        writeln!(observation, "{}:{actual}", std::process::id())
++            .expect("write observation");
++        observation.sync_all().expect("sync observation");
+     } else {
+         actual_fit_serializes_and_predicts_with_no_mutable_loaded_surface();
+     }
+@@ -221,8 +230,11 @@
+     }
+     // Select the same immutable predecessor file for rollback; no fitting or
+     // rewriting occurs between these three independent process launches.
+-    for (index, generation, target) in [(0, 1, 1), (1, 2, 7), (0, 1, 1)] {
++    for (sequence, (index, generation, target)) in
++        [(0, 1, 1), (1, 2, 7), (0, 1, 1)].into_iter().enumerate()
++    {
+         let (path, payload_digest) = &persisted[index];
++        let observation_path = root.join(format!("observation-{sequence}"));
+         let output = Command::new(std::env::current_exe().expect("executable"))
+             .args([
+                 "--exact",
+@@ -233,6 +245,7 @@
+             .env("HEPTA_TEST_TABULAR_GENERATION", generation.to_string())
+             .env("HEPTA_TEST_TABULAR_VALUE", target.to_string())
+             .env("HEPTA_TEST_TABULAR_PIN", payload_digest.to_string())
++            .env("HEPTA_TEST_TABULAR_OBSERVATION", &observation_path)
+             .output()
+             .expect("new process");
+         assert!(
+@@ -240,17 +253,20 @@
+             "{}",
+             String::from_utf8_lossy(&output.stderr)
+         );
+-        let stdout = String::from_utf8(output.stdout).expect("output");
+-        let observed = stdout
+-            .lines()
+-            .find(|line| line.starts_with("tabular-observation:"))
+-            .expect("observed prediction");
+-        let pid: u32 = observed
+-            .split(':')
+-            .nth(1)
+-            .expect("pid")
+-            .parse()
+-            .expect("pid integer");
++        // libtest may prefix uncaptured stdout with its progress display.
++        // The create-only fixture file is the child-to-parent data protocol.
++        let observation = fs::read_to_string(&observation_path).expect("observed prediction");
++        let (pid, actual) = observation
++            .trim_end()
++            .split_once(':')
++            .expect("observation fields");
++        let pid: u32 = pid.parse().expect("pid integer");
++        let actual: i64 = actual.parse().expect("prediction integer");
++        assert_eq!(actual, target);
++        assert_eq!(
++            Digest32::of_bytes(&fs::read(path).expect("retained payload")),
++            *payload_digest
++        );
+         assert_ne!(pid, std::process::id());
+         assert!(pids.insert(pid));
+     }

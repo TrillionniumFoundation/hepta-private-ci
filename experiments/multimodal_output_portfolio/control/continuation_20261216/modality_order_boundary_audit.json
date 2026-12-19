@@ -1,0 +1,528 @@
+{
+  "schema": "hepta.modality-order-boundary-audit.v1",
+  "refs": {
+    "main": "ce719c539b3b2e59be459aae7286c18f57cb0709",
+    "pr8570": "08daaebdab960fba807e12c682fa2494bae788ce",
+    "pr8583": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc"
+  },
+  "status": "No existing unmapped mask-crossing callsite found in the inspected integration boundaries. This is a scoped source audit, not a whole-repository proof of absence.",
+  "source_mutations": 0,
+  "scientific_executions": 0,
+  "runtime_or_auth_observations_during_this_audit": 0,
+  "new_tests_executed": 0,
+  "finding_class": "future integration requirement; no reproduced current defect",
+  "representations": [
+    {
+      "owner": "MP1 research executable",
+      "definition": "ModalityV1 enum and 4-element slot arrays",
+      "order": [
+        "text",
+        "audio",
+        "image",
+        "video"
+      ],
+      "numeric_bitmask_contract": false,
+      "details": "Enum ordinal is used for count, latent, decoder-cost, and refinement-cost array indexing. EMITTED TSV requires named labels in this order. No conversion to generation-rollout masks occurs in the inspected module."
+    },
+    {
+      "owner": "FeedbackGenerationSessionV1",
+      "definition": "4-element output Digest32 array",
+      "order": [
+        "text",
+        "audio",
+        "image",
+        "video"
+      ],
+      "numeric_bitmask_contract": false,
+      "details": "The positional output hash contract is documented by confirm_emission. Its state contains portfolio_index and one latent digest, not a required-modality mask."
+    },
+    {
+      "owner": "generation-rollout.v1",
+      "definition": "required and candidate modality bitmasks",
+      "bits": {
+        "text": 1,
+        "image": 2,
+        "audio": 4,
+        "video": 8
+      },
+      "details": "Versioned ASCII TSV parser checks 0..15 and at least two required bits; candidate mask unequal to required becomes a hard violation. It consumes already summarized joint utility/risk/work evidence, not MP1 slot arrays or feedback output hashes."
+    },
+    {
+      "owner": "PR8583 finite synthetic control",
+      "definition": "internal four-bit completion/quality state",
+      "numeric_bitmask_contract": true,
+      "details": "State transitions set action-index bits and optional neighboring interference. These bits index its own quality table. They are not passed to generation-rollout fulfillment masks."
+    },
+    {
+      "owner": "PR8570 recursive neural observations",
+      "definition": "visible_modality integer array",
+      "numeric_bitmask_contract": false,
+      "details": "The inspected run_recursive_neural.py uses np.arange(n)//8 and mask==m to select exactly one observed template slot. Its values are indices 0..3, not a bitmask."
+    }
+  ],
+  "concrete_boundary_checks": [
+    {
+      "scope": "main",
+      "evidence": "MP1 types are pub(crate) modules included by bin/ndu-modality-portfolio.rs; they are not exported by hepta-ndu lib.rs. generation_rollout is a separate library module. No import edge connects them."
+    },
+    {
+      "scope": "main",
+      "evidence": "Repository code search for evaluate_generation_rollout_v1 returns its definition, lib re-export and generation_rollout_tests.rs; search for the version header returns only parser and tests. Search is not treated as an exhaustive global proof."
+    },
+    {
+      "scope": "main",
+      "evidence": "Rollout tests explicitly use mask=3 with completed joint text-image evidence, which matches its TIAV bit contract."
+    },
+    {
+      "scope": "main",
+      "evidence": "MP1 parser matches action strings by name and rejects EMITTED label sequence different from text/audio/image/video. Existing protocol tests include an invalid duplicate audio label replacement and expect InvalidOutputs; no new test was executed here."
+    },
+    {
+      "scope": "pr8570",
+      "evidence": "generation_rollout.rs is absent at the pinned ref (404) and its lib.rs has no rollout module/export. MP1 core/protocol and feedback core blobs are identical to main."
+    },
+    {
+      "scope": "pr8583",
+      "evidence": "MP1 core/protocol, feedback core and rollout core blobs are identical to main. New generation_control.rs operates on whole-bundle utility/state indices, with no modality mask."
+    },
+    {
+      "scope": "pr8583",
+      "evidence": "tests/generation_control_feedback.rs maps solver Emit/Refine(0) explicitly to feedback actions and seals hashes in text/audio/image/video order. It does not call generation_rollout or construct a required-modality mask."
+    },
+    {
+      "scope": "research bridges",
+      "evidence": "54 source files were fetched from complete scoped Git trees and scanned for direct MP1/feedback/generation-rollout bridge identifiers. All fetched successfully; none contained such a bridge. Actual bit operations were inspected separately and belong to local synthetic quality states or generic HIA action-feasibility fixtures."
+    }
+  ],
+  "branch_core_identity": {
+    "mp1_core": "a2413234dc0a53a63b200120699e0f002a4ae126",
+    "mp1_protocol": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+    "feedback_core": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+    "rollout_main_and_pr8583": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+    "pr8570_lib": "d92e9dceb3aa0d92880aedec4530bdbd8f6a0009",
+    "pr8570_rollout_path_absent": true
+  },
+  "inspected_core_sources": [
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "git_blob": "a2413234dc0a53a63b200120699e0f002a4ae126",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "git_blob": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "git_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "git_blob": "1be2be0b3df960012025d8f7871afa2631d977c9",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout.rs",
+      "git_blob": "abf18e6da5af97fe5960c1a73e278a465f2dcd9d",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_rollout_tests.rs",
+      "git_blob": "3573a3563a4d01de6092816b9402c446bb48f23c",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "git_blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git_blob": "77b4d9f9e90c3753cfcc231222f067044e41d8fd",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "git_blob": "3fc51623d313ef41292e631a7a2849a205249270",
+      "ref": "ce719c539b3b2e59be459aae7286c18f57cb0709"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_control.rs",
+      "git_blob": "9dfa8e1b24e0073e4094dc7187ff454bf9a87099",
+      "ref": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/generation_control_tests.rs",
+      "git_blob": "0dd854f5dfc42801ec708e8af4203127bfa44a68",
+      "ref": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/tests/generation_control_feedback.rs",
+      "git_blob": "1d136c0f306879bca3107591786ad364a71d90e2",
+      "ref": "8c87ca2bb688ae98e62c6e4bdc77b698c5a0f7cc"
+    }
+  ],
+  "future_connection_requirements": {
+    "mapping": "Construct rollout bits from explicit modality names or a dedicated typed boundary. Do not shift MP1 enum ordinals or reinterpret a feedback output-array index as a rollout bit.",
+    "named_mapping": {
+      "text": 1,
+      "audio": 4,
+      "image": 2,
+      "video": 8
+    },
+    "minimum_boundary_regressions": [
+      "text+audio must encode 5; text+image must encode 3.",
+      "audio+video must encode 12; image+video must encode 10.",
+      "Unknown or duplicate modality names must be rejected at the boundary.",
+      "All-four case 15 alone is insufficient to expose an audio/image swap.",
+      "Cross-scope hash and model/source bindings must remain unchanged by any future representation adapter."
+    ],
+    "changes_applied": false,
+    "reason_no_adapter_patch": "No current caller crosses these representations. Adding an unused adapter would not repair an observed failure. Wire and validate one at the actual integration callsite when that connection is implemented."
+  },
+  "scanned_source_manifest": [
+    {
+      "subtree": "p8570_control",
+      "path": "finite_benchmark.py",
+      "git_blob": "28eacffd7005dd67fb19de0cc0ddaf02f4fb8774",
+      "source_tree_bytes": 4553
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "finite_control.py",
+      "git_blob": "1bd4f5db28ad0526a7d7df58fa5ced946a535932",
+      "source_tree_bytes": 9067
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "hia/check_native.py",
+      "git_blob": "642e2c6c75bee4e61e0e56325e1b58fc530996b4",
+      "source_tree_bytes": 1565
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "hia/query_guard_reference.py",
+      "git_blob": "72e0bdb385363868f8b636e790795efb7c51ad16",
+      "source_tree_bytes": 2462
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "hia/reference.py",
+      "git_blob": "87d1562193bc8a08a91efa08ee29141f9159a1e7",
+      "source_tree_bytes": 4170
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "hia/test_reference.py",
+      "git_blob": "30daec63690027b496e09606a4db2a91c8fb43ed",
+      "source_tree_bytes": 1821
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/critic_specialization/run_specialization.py",
+      "git_blob": "e76acdac27a76e565bc75119ed0aaf37df6b37fe",
+      "source_tree_bytes": 23645
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/decoder_affine/cpu/run_decoder_affine_cpu.py",
+      "git_blob": "806c4432aab237449af8763c76b3ec807b0420c9",
+      "source_tree_bytes": 27020
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/decoder_affine/run_decoder_affine.py",
+      "git_blob": "1db2d3e6c8f89126cfeafd2a37821f84b8969fb7",
+      "source_tree_bytes": 26642
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/factor_probe/run_factor_probe.py",
+      "git_blob": "fccf0cdc4547af78ba68f19344083bd016ac67be",
+      "source_tree_bytes": 41017
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/generator_repair/run_generator_repair.py",
+      "git_blob": "aed1e8c4103917bb2fa70508e1c74ba8096cd305",
+      "source_tree_bytes": 47643
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/input_semantics/run_input_semantics.py",
+      "git_blob": "166c2e03402fc992804b08b86a53a038dbba6872",
+      "source_tree_bytes": 25482
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/intervention/run_intervention.py",
+      "git_blob": "d384af8805ee4ed3eac5d32a05041927600bed22",
+      "source_tree_bytes": 10415
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/lazy_decoder/run_lazy_decoder.py",
+      "git_blob": "b0b1d8b0f68b97fb57007b58cb8d78c2c55d3ccd",
+      "source_tree_bytes": 29567
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/lazy_decoder/verify_ledger.py",
+      "git_blob": "d1537574a6df5e102099a95516a538b8aba8058d",
+      "source_tree_bytes": 4085
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/recursive/run_recursive_neural.py",
+      "git_blob": "2675f91d7e9cf509da3decd331459923f1e56a45",
+      "source_tree_bytes": 15824
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/refit_causal_controller.py",
+      "git_blob": "e74d42367716777e235245ff84cbde1f68a4edff",
+      "source_tree_bytes": 21152
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/run_neural_portfolio.py",
+      "git_blob": "c40eaff83cd2b9a83f28fa1ddec386145819872c",
+      "source_tree_bytes": 19981
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/run_residual_refinement.py",
+      "git_blob": "241da891659fee807aebc7081dbcbd1d11265f8c",
+      "source_tree_bytes": 22642
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/step_projection/run_cpu_preflight.py",
+      "git_blob": "aac6d349fe2447b2808859be1d3793690f08d7f2",
+      "source_tree_bytes": 3871
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/step_projection/run_generator_step_projection.py",
+      "git_blob": "9002f5e822f51b359392649a680084c98b699365",
+      "source_tree_bytes": 27393
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/v2/ridge_controller.py",
+      "git_blob": "aa5732881de2ac1562ab32b07bcfbbe11496b865",
+      "source_tree_bytes": 5053
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/v2/run_control_v2.py",
+      "git_blob": "362b42c08024f48048e3ae1377799ea4b4544cba",
+      "source_tree_bytes": 25575
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "neural/validate_hia_decisions.py",
+      "git_blob": "d13f9dc4617a765ac93772acf4cf9413e19c6584",
+      "source_tree_bytes": 4766
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "portfolio_qp.py",
+      "git_blob": "347465ed8b4f5a3805b43e9c6b2c6f33139c41a8",
+      "source_tree_bytes": 6067
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_flow_cursor/flow_cursor.py",
+      "git_blob": "faceec813acfad406076d0a061b5ed4cf5843104",
+      "source_tree_bytes": 9664
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_flow_cursor/hia_flow_budget.py",
+      "git_blob": "618590f3db5d63b7b76aa7d7544a65279cd7d4bb",
+      "source_tree_bytes": 2341
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_flow_cursor/upstream/core.py",
+      "git_blob": "b673cb78e8c74f16de1de37cadb8ce0de7a5b045",
+      "source_tree_bytes": 6698
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_flow_cursor/upstream/flow.py",
+      "git_blob": "1a159225ca2c8322f024a24d00e5d55afc52e662",
+      "source_tree_bytes": 28851
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_flow_cursor/upstream/ops.py",
+      "git_blob": "176e72f4be47ff3f0e1bbaccae19192f581eded0",
+      "source_tree_bytes": 3667
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_flow_cursor/verify_cursor.py",
+      "git_blob": "86336e80a5c4949a9767ca3e5b01363fcb09a82b",
+      "source_tree_bytes": 13558
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_flow_cursor/verify_hia_budget.py",
+      "git_blob": "2a5fd72541b9c2c516cdae8a7a732795dc549575",
+      "source_tree_bytes": 6322
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "real_backbone/muni_pretrained/verify_pretrained_cursor.py",
+      "git_blob": "6f52b0bb93940d8990310f19e291b89c883ac5d4",
+      "source_tree_bytes": 13215
+    },
+    {
+      "subtree": "p8570_control",
+      "path": "validate_hia_bridge.py",
+      "git_blob": "fed2e6a6b042ead61a387929ed34761225109203",
+      "source_tree_bytes": 5200
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "constrained_generation.py",
+      "git_blob": "f1ac4c5686aaa9e4407560b8d07ca87c82d922d1",
+      "source_tree_bytes": 23567
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "cost_frontier.py",
+      "git_blob": "7d0a8824180f87aa8c5877000b8a5db3cc33dd2f",
+      "source_tree_bytes": 17974
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "differential_control.py",
+      "git_blob": "7555a897509c8be5090fa674420dadf5220c9944",
+      "source_tree_bytes": 6424
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "hia_reserve/compare_rust.py",
+      "git_blob": "324f3cf53e2338a1c706a97fe54c83722be14f43",
+      "source_tree_bytes": 3905
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "hia_reserve/prepare.py",
+      "git_blob": "62826143308226011e6e476cf0e73e43d9bf0e4e",
+      "source_tree_bytes": 5640
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "hia_reserve/reference.py",
+      "git_blob": "eb939c1759b68798bf88fa2ba25926a09c841d05",
+      "source_tree_bytes": 1039
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "hia_reserve/reserve.hia",
+      "git_blob": "7610af8a37a8d3ef8add71c5f373612a1f8e17bb",
+      "source_tree_bytes": 7451
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "learned_control.py",
+      "git_blob": "cf09fd43ba36b13927afc4714bf9dccc92555db3",
+      "source_tree_bytes": 19513
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "native_control.rs",
+      "git_blob": "257a97fe098b84bd07d903b48645a18475a49ca7",
+      "source_tree_bytes": 5078
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "ndu_moment_gradient.py",
+      "git_blob": "7ee7c2944a73b68ed92eec2295309200eed295f7",
+      "source_tree_bytes": 11941
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "plot_summary.py",
+      "git_blob": "900981ff6c2337a7bcd285bbce4aa64d5b9b9db1",
+      "source_tree_bytes": 4575
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "policy_risk_budget.py",
+      "git_blob": "52ee431dbac27d4ad4a8cb09d02260b5c4882de8",
+      "source_tree_bytes": 17333
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "quality_feasibility.py",
+      "git_blob": "2aeeb27b14fdfd66b620e7f0a33392cad832fe7c",
+      "source_tree_bytes": 15360
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "reference_control.py",
+      "git_blob": "15045140dd11aaa1e04eb3d4e62026202121485b",
+      "source_tree_bytes": 18527
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "replay_saved.py",
+      "git_blob": "246df9145fd50c4f46b04a6f6e1a8e90710e744c",
+      "source_tree_bytes": 2769
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "result_archives.py",
+      "git_blob": "a1940d20b5f4652ba5c4238bcb9273a541d01c6f",
+      "source_tree_bytes": 3607
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "risk_recursive_control.py",
+      "git_blob": "082f644402746b9575c167a4d421f602b5d2f36c",
+      "source_tree_bytes": 19941
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "robust_pool_control.py",
+      "git_blob": "0e92be0627b5dea5166be54e48050fe014117004",
+      "source_tree_bytes": 17000
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "test_reference_control.py",
+      "git_blob": "d157a4a7a1ff2e7028e28e2c6be6ff73e606deb7",
+      "source_tree_bytes": 8347
+    },
+    {
+      "subtree": "p8583_control_20261214",
+      "path": "transition_robustness.py",
+      "git_blob": "13509dcd8fe395c6248b7dc546ba799582d5d74a",
+      "source_tree_bytes": 18274
+    }
+  ],
+  "scan_scope": {
+    "pr8570_control_tree": "c801416ec4d37c8ced8953f384877fad342821c5",
+    "pr8570_control_tree_nodes": 1514,
+    "pr8570_control_tree_truncated": false,
+    "pr8570_execution_and_bridge_sources_scanned": 34,
+    "pr8583_control_20261214_tree": "3bd8d9a0a96d6695d769375985689d2539f5b104",
+    "pr8583_control_20261214_tree_nodes": 113,
+    "pr8583_control_20261214_tree_truncated": false,
+    "pr8583_source_files_scanned": 20,
+    "main_tree_inventory_blob": "ab92a94aa129459b45d45fc3e88a5a2851f5bbdc",
+    "main_tree_inventory_is_metadata_not_line_review": true
+  },
+  "limitations": [
+    "The audit does not establish end-to-end MP1/feedback-to-rollout integration; the inspected sources leave those contracts separate.",
+    "External consumers, uncommitted files and later branch revisions were not inspected.",
+    "No scientific result, training gain, cloud collection or runtime release is inferred from this source audit."
+  ]
+}

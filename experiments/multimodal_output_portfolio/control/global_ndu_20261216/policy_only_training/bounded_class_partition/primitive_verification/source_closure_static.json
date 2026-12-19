@@ -1,0 +1,97 @@
+{
+  "schema": "hepta.strict-intervals.source-closure-js-review.v1",
+  "status": "source_only_not_executed",
+  "run_manifest": {
+    "bytes": 6683,
+    "sha256": "e673415fd5782dc0efe6a5b66b7f447c14b47d5ca6270d4b1c00bf49cbd4df4e",
+    "git_blob": "f93ba2ecb48aba8b7fea3554b3376001d2646650"
+  },
+  "bundle": {
+    "bytes": 74251,
+    "sha256": "57ac9af4e40ddb838c0b16294a101fe67800e88d4cdccd1f4eca0f1eee724966",
+    "git_blob": "9ff8e3debc2dc4557d8c689ea034492aeb10b4e7"
+  },
+  "bootstrap": {
+    "bytes": 3681,
+    "sha256": "e7adc55d261e0ceba360a1d1faa911671c25e7ed8fdac9c636c66014c76f3225",
+    "git_blob": "fac68235e231aba92a651a58dafd073c0745165a"
+  },
+  "verified": {
+    "run_exact_source_count": 8,
+    "bundle_exact_source_count": 6,
+    "all_utf8_bytes_sha256_git_blob_recomputed": true,
+    "all_RUN_pins_equal_bundle_sources_or_outer_source": true,
+    "argv_supervisor_sha_matches": true,
+    "bootstrap_bundle_bytes_and_sha_match": true,
+    "unchanged_prior_supervisor_helpers": [
+      "need",
+      "identity",
+      "read",
+      "write",
+      "json_bytes",
+      "publish",
+      "alive",
+      "observe",
+      "child_limits"
+    ],
+    "expected_source_aggregate_bytes": 146900,
+    "retained_stage_upper_bound_bytes": 208755
+  },
+  "prospective_source_only": {
+    "python_ast": false,
+    "python_import": false,
+    "cases_executed": 0,
+    "h_called": false,
+    "ref_updated": false,
+    "ci_triggered": false
+  },
+  "fixed_counts": {
+    "groups": 5,
+    "basic_operations": 16,
+    "scalars": 8,
+    "hostile_contexts": 1,
+    "transcendental_checks": 11,
+    "cdf_checks": 34,
+    "positive_reference_calls": 14,
+    "reference_decimal_precision": 160,
+    "bbp_terms": 160,
+    "continued_fraction_ratio_levels": 427520,
+    "lp_vertex_cases": 4,
+    "noncohort_physical_rows": 1,
+    "row_cdf_calls": 83,
+    "domain_rejections": 16,
+    "full_coarse_profile_executed": false,
+    "actual_training_artifacts": false,
+    "models": false,
+    "explicit_rng": false,
+    "statistical_acceptance": false,
+    "original_trial_modified": false
+  },
+  "resource_profile": {
+    "host": "mac",
+    "executable": "/usr/bin/python3",
+    "python_version": "3.9.6",
+    "isolated": 1,
+    "optimize": 0,
+    "dont_write_bytecode": true,
+    "parent_wall_seconds": 60,
+    "child_cpu_soft_seconds": 45,
+    "child_cpu_hard_seconds": 46,
+    "cleanup_seconds": 2,
+    "nice": 15,
+    "core_limit": 0,
+    "rss_observation_reject_bytes": 268435456,
+    "hard_rss_limit": false,
+    "address_space_override": false,
+    "affinity_enforcement": false,
+    "source_stdin_cap_bytes": 1048576,
+    "total_retained_task_cap_bytes": 16777216,
+    "outer_process_timeout_seconds": 90,
+    "failure_or_unknown_must_not_auto_retry": true
+  },
+  "review_refs": {
+    "numeric_static": "43bd90cfeb341c56f45146e9aca0070e9c9a65e5",
+    "primitive_row_static": "501c319fabda85562cb959afebd833ca3666614f"
+  },
+  "note": "JavaScript text/JSON/hash consistency only; no Python syntax or runtime claim. The 789 prior gate result is not reused as this gate's result."
+}

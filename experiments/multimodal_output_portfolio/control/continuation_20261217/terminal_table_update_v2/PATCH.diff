@@ -1,0 +1,985 @@
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -77,6 +77,9 @@
+ pub use shared_terminal_cell::SharedTerminalCellError;
+ pub use shared_terminal_cell::SharedTerminalModelV1;
+ pub use shared_terminal_cell::SharedTerminalTrainingAttemptV1;
++pub use shared_terminal_cell::TerminalTableUpdateBindingV2;
++pub use shared_terminal_cell::TerminalTableUpdateCandidateV2;
++pub use shared_terminal_cell::terminal_table_full_mean_scope_v2;
+ pub use shared_terminal_publication::SharedTerminalPublicationErrorV1;
+ pub use shared_terminal_runtime::NativeTerminalAppendIntentV1;
+ pub use shared_terminal_runtime::NativeTerminalBoundaryV1;
+@@ -105,6 +108,9 @@
+ pub use shared_terminal_runtime::SharedTerminalRuntimeReplyV1;
+ pub use shared_terminal_runtime::SharedTerminalRuntimeRequestV1;
+ pub use shared_terminal_runtime::SignedNativeTerminalOutcomeV1;
++pub use shared_terminal_runtime::TerminalTableUpdateAttemptV2;
++pub use shared_terminal_runtime::TerminalTableUpdateErrorV2;
++pub use shared_terminal_runtime::TerminalTableUpdateRequestV2;
+ pub use shared_terminal_runtime::decode_native_terminal_capture_payload_v1;
+ pub use shared_terminal_runtime::native_terminal_capture_payload_v1;
+ pub use shared_terminal_runtime::native_terminal_outcome_relation_payload_v1;
+--- a/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_cell.rs
+@@ -42,6 +42,12 @@
+ mod bound_training;
+ #[path = "shared_terminal_observed_training.rs"]
+ mod observed_training;
++#[path = "shared_terminal_table_update.rs"]
++mod table_update;
++pub(crate) use table_update::TerminalTableBaseV2;
++pub use table_update::TerminalTableUpdateBindingV2;
++pub use table_update::TerminalTableUpdateCandidateV2;
++pub use table_update::terminal_table_full_mean_scope_v2;
+ pub use observed_training::SharedTerminalTrainingAttemptV1;
+ use crate::shared_terminal_publication::LoadedPublishedTerminalV1;
+ use crate::shared_terminal_publication::PreparedTerminalPublicationV1;
+--- a/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs
+@@ -47,7 +47,7 @@
+         self.maximum_reported_process_peak_bytes
+     }
+ 
+-    fn admit(
++    pub(super) fn admit(
+         self,
+         before: &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
+         after: &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
+@@ -99,7 +99,7 @@
+     pub fn raw_status(&self) -> &[u8] { &self.raw_status }
+     pub fn status_digest(&self) -> Digest32 { self.status_digest }
+ 
+-    fn observe() -> Result<Self, ProcessMemoryObservationErrorV2> {
++    pub(super) fn observe() -> Result<Self, ProcessMemoryObservationErrorV2> {
+         if !cfg!(target_os = "linux") {
+             return Err(ProcessMemoryObservationErrorV2::UnsupportedPlatform);
+         }
+@@ -157,6 +157,16 @@
+ }
+ 
+ impl SharedTerminalProcessWorkV2 {
++    pub(super) fn finish(
++        budget: SharedTerminalProcessBudgetV2,
++        before: Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
++        after: Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2>,
++        started: Instant,
++    ) -> Self {
++        let memory_admission = budget.admit(&before, &after);
++        Self { budget, before, after, memory_admission, observed_elapsed: started.elapsed() }
++    }
++
+     pub fn basis(&self) -> &'static str { "linux-proc-self-status-reported-process-hwm.v2" }
+     pub fn budget(&self) -> SharedTerminalProcessBudgetV2 { self.budget }
+     pub fn before(&self) -> &Result<ProcessMemorySampleV2, ProcessMemoryObservationErrorV2> { &self.before }
+--- a/codex-rs/hepta-agentd/src/shared_terminal_publication.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_publication.rs
+@@ -232,6 +232,18 @@
+ }
+ 
+ impl LoadedPublishedTerminalV1 {
++    pub(crate) fn require_current_for_update(
++        &mut self, current: VerifiedCurrentRegistryViewV1, now: u64,
++    ) -> Result<Digest32, SharedTerminalPublicationErrorV1> {
++        let mut cache = self.cache.take().ok_or(PinnedCandidateLoadError::Unavailable)?;
++        if current.trust_digest() != self.trust_digest
++            || validate_artifact_manifest_v2(self.manifest.manifest.clone(), now)? != self.manifest
++        { return Err(SharedTerminalPublicationErrorV1::Binding("current update base")); }
++        cache.with_current(current, |_| ())?;
++        self.cache = Some(cache);
++        Ok(self.manifest.manifest_digest)
++    }
++
+     pub(crate) fn close(&mut self) {
+         self.cache = None;
+     }
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+@@ -30,6 +30,11 @@
+ mod observed;
+ #[path = "shared_terminal_process_memory.rs"]
+ mod process_memory;
++#[path = "shared_terminal_table_update_runtime.rs"]
++mod table_update;
++pub use table_update::TerminalTableUpdateAttemptV2;
++pub use table_update::TerminalTableUpdateErrorV2;
++pub use table_update::TerminalTableUpdateRequestV2;
+ pub use process_memory::ProcessMemoryObservationErrorV2;
+ pub use process_memory::ProcessMemoryRefusalV2;
+ pub use process_memory::ProcessMemorySampleV2;
+@@ -401,6 +406,12 @@
+             Request::TrainBoundProcessObservedV2(request) => {
+                 self.train_bound_process_observed_v2(*request, state, cancellation).await
+             }
++            Request::TrainTerminalTableV2(request) => {
++                self.train_terminal_table_update_v2(*request, state, cancellation).await
++            }
++            Request::PublishTerminalTableV2 { candidate, request } => {
++                self.publish_terminal_table_update_v2(*candidate, *request, state, cancellation).await?
++            }
+             Request::Publish { candidate, request } => Reply::Publication(Box::new(
+                 self.replay
+                     .publish_with_ledger_check(
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
+@@ -67,6 +67,10 @@
+ 
+     pub(crate) fn admission_changed_reply(reply: Reply) -> Error {
+         let recovery = match reply {
++            Reply::TerminalTableUpdateV2(mut attempt) => {
++                attempt.reject_after_admission_change();
++                return Error::TerminalTableAdmissionChangedV2(attempt);
++            }
+             Reply::ProcessTrainingAttemptV2(mut attempt) => {
+                 attempt.reject_after_admission_change();
+                 return Error::ProcessTrainingAdmissionChangedV2(attempt);
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+@@ -35,6 +35,9 @@
+ use crate::SharedTerminalProcessTrainingAttemptV2;
+ use crate::SharedTerminalProcessTrainingRequestV2;
+ use crate::SignedDecisionReplayBindingV1;
++use crate::TerminalTableUpdateAttemptV2;
++use crate::TerminalTableUpdateCandidateV2;
++use crate::TerminalTableUpdateRequestV2;
+ 
+ /// Native typed values, not a public wire protocol. Signatures and open files
+ /// must be supplied by the already authorized owner composition.
+@@ -95,6 +98,11 @@
+     },
+     /// Linux reported-process memory basis; V1 working bytes remain unobserved.
+     TrainBoundProcessObservedV2(Box<SharedTerminalProcessTrainingRequestV2>),
++    TrainTerminalTableV2(Box<TerminalTableUpdateRequestV2>),
++    PublishTerminalTableV2 {
++        candidate: Box<TerminalTableUpdateCandidateV2>,
++        request: Box<LearningArtifactPublishRequestV1>,
++    },
+     Publish {
+         candidate: Box<SharedTerminalCandidateV1>,
+         request: Box<LearningArtifactPublishRequestV1>,
+@@ -131,6 +139,7 @@
+     Candidate(Box<SharedTerminalCandidateV1>),
+     TrainingAttempt(Box<SharedTerminalTrainingAttemptV1>),
+     ProcessTrainingAttemptV2(Box<SharedTerminalProcessTrainingAttemptV2>),
++    TerminalTableUpdateV2(Box<TerminalTableUpdateAttemptV2>),
+     Publication(Box<PublishedSharedTerminalCandidateV1>),
+     Loaded(SharedTerminalRuntimeModelV1),
+     Prediction(TabularOperatorPredictionV1),
+@@ -175,6 +184,12 @@
+     ObservedTrainingAdmissionChanged(Box<SharedTerminalTrainingAttemptV1>),
+     #[error("agentd admission changed after process-observed training; no candidate is returned")]
+     ProcessTrainingAdmissionChangedV2(Box<SharedTerminalProcessTrainingAttemptV2>),
++    #[error("agentd admission changed after terminal table update")]
++    TerminalTableAdmissionChangedV2(Box<TerminalTableUpdateAttemptV2>),
++    #[error("terminal table publication already acknowledged; current operation failed: {source}")]
++    TerminalTablePublicationAcknowledgedV2 {
++        receipt: Box<ArtifactPublicationReceiptV1>, source: Box<SharedTerminalRuntimeErrorV1>,
++    },
+     #[error("agentd admission changed after terminal operation")]
+     AdmissionChanged {
+         recovery: Option<Box<SharedTerminalRuntimeRecoveryV1>>,
+@@ -185,6 +200,8 @@
+     pub fn recovery(&self) -> Option<SharedTerminalRuntimeRecoveryV1> {
+         match self {
+             Self::AdmissionChanged { recovery } => recovery.as_deref().cloned(),
++            Self::TerminalTablePublicationAcknowledgedV2 { receipt, .. } =>
++                Some(SharedTerminalRuntimeRecoveryV1::PublicationAcknowledged((**receipt).clone())),
+             Self::Cell(error) => error
+                 .acknowledged_publication_receipt()
+                 .cloned()
+@@ -199,6 +216,7 @@
+             ),
+             Self::ObservedTrainingAdmissionChanged(_)
+             | Self::ProcessTrainingAdmissionChangedV2(_)
++            | Self::TerminalTableAdmissionChangedV2(_)
+             | Self::CaptureRefused(_)
+             | Self::Busy
+             | Self::ModelCapacity
+@@ -283,6 +301,10 @@
+         {
+             return Err(SharedTerminalRuntimeErrorV1::Binding("process-observed training bounds"));
+         }
++        if let SharedTerminalRuntimeRequestV1::TrainTerminalTableV2(request) = &request
++            && (!(1..=4096).contains(&request.source_bindings.len())
++                || !(1..=128).contains(&request.profile.action_ids.len()))
++        { return Err(SharedTerminalRuntimeErrorV1::Binding("terminal update request bounds")); }
+         let (response, receive) = oneshot::channel();
+         self.sender
+             .try_send(Command { request, response })
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs
+@@ -105,6 +105,10 @@
+ 
+ impl Fixture {
+     pub async fn new(mode: WitnessMode) -> Self {
++        Self::new_with_parameter_scope(mode, "native.terminal".into()).await
++    }
++
++    pub async fn new_with_parameter_scope(mode: WitnessMode, parameter_scope: String) -> Self {
+         let root = tempfile::tempdir().expect("temporary root");
+         let canonical = root.path().canonicalize().expect("canonical root");
+         let fleet_path = canonical.join("fleet");
+@@ -180,7 +184,7 @@
+                 agent_id.clone(),
+                 codex_hepta_memory::workspace_binding_digest(&identity.workspace),
+             ),
+-            "native.terminal".into(),
++            parameter_scope,
+             agent_id,
+         )
+         .expect("Replay host");
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs
+@@ -51,10 +51,13 @@
+ mod observed;
+ #[path = "shared_terminal_runtime_process_memory_tests.rs"]
+ mod process_memory;
++#[path = "shared_terminal_table_update_tests.rs"]
++mod table_update;
+ 
+ #[tokio::test]
+ async fn native_original_sink_to_bound_training_publication_load_and_current_use() {
+-    let mut fixture = Fixture::new(WitnessMode::Writable).await;
++    let scope = crate::terminal_table_full_mean_scope_v2(&id("native-qualified-state"), &[id("read"), id("abstain")]).unwrap();
++    let mut fixture = Fixture::new_with_parameter_scope(WitnessMode::Writable, scope.clone()).await;
+     fixture.state.mark_app_server_ready().expect("ready");
+     let task = fixture.start();
+     let access = CognitiveAccess::agent_private(fixture.source.owner_agent_id().clone());
+@@ -101,7 +104,7 @@
+             codex_hepta_memory::workspace_binding_digest(&fixture.identity.workspace),
+         ),
+         purpose: SharedExperiencePurposeV1::Replay {
+-            parameter_scope: "native.terminal".into(),
++            parameter_scope: scope,
+             artifact_consumer: fixture.identity.agent_id.clone(),
+         },
+         expires_at_unix_seconds: seconds + 3_600,
+@@ -321,6 +324,7 @@
+         prediction.authority,
+         codex_hepta_types::AuthorityPosture::DENY_ALL
+     );
++    let update_retry = table_update::exercise(&fixture, &model, &profile, &bindings, &request).await;
+     let mut other = Fixture::new(WitnessMode::Writable).await;
+     other.state.mark_app_server_ready().expect("other ready");
+     let other_task = other.start();
+@@ -369,6 +373,13 @@
+             .await,
+         Err(Error::Binding("model is not resident"))
+     ));
++    if let Some((request, acknowledged)) = update_retry {
++        let error = fixture.handle.call(request).await.err().expect("revoked V2 retry");
++        let Some(Recovery::PublicationAcknowledged(receipt)) = error.recovery() else {
++            panic!("V2 preflight preserves the exact historical ACK")
++        };
++        assert_eq!(receipt, acknowledged);
++    }
+     let error = fixture
+         .handle
+         .call(Request::Publish {
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_table_update.rs
+@@ -0,0 +1,276 @@
++//! Narrow owner-derived full-mean table updates. No SparseConfig or NDU credit.
++//! A Replay grant must opt into the exact canonical full-table parameter scope.
++
++use codex_hepta_bellman_operator::TabularOperatorArtifactV1;
++use codex_hepta_bellman_operator::TerminalCellFitWorkV1;
++use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_learning_artifacts::LearningArtifactOwnerService;
++use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_learning_ledger::DatasetFreezePlanV2;
++use codex_hepta_learning_ledger::LedgerWriter;
++use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::Generation;
++use codex_hepta_types::StableId;
++
++use super::AgentdSharedReplayHostV1;
++use super::PublishedSharedTerminalModelV1;
++use super::SharedTerminalCandidateV1;
++use super::SharedTerminalCellError as Error;
++use crate::SharedTerminalProcessWorkV2;
++use crate::SharedTerminalRuntimeModelV1;
++use crate::shared_terminal_clock::SharedTerminalClockV1;
++use crate::shared_terminal_publication::SharedTerminalPublicationErrorV1;
++
++/// Pure-data naming for the Memory owner's explicit grant. Computing a name
++/// grants nothing; the actual source and its signed relations are revalidated.
++pub fn terminal_table_full_mean_scope_v2(
++    sensor: &StableId, actions: &[StableId],
++) -> Result<String, Error> {
++    if !(1..=128).contains(&actions.len()) { return Err(Error::Binding("table action bounds")); }
++    let mut actions = actions.to_vec();
++    actions.sort();
++    if actions.windows(2).any(|pair| pair[0] == pair[1]) {
++        return Err(Error::Binding("table duplicate action"));
++    }
++    let mut bytes = b"hepta.terminal-table.full-mean-mask.v2\0".to_vec();
++    for id in std::iter::once(sensor).chain(actions.iter()) {
++        bytes.extend_from_slice(&(id.as_str().len() as u64).to_be_bytes());
++        bytes.extend_from_slice(id.as_str().as_bytes());
++    }
++    Ok(format!("terminal-table.full-mean.v2:{}", Digest32::of_bytes(&bytes)))
++}
++
++#[derive(Clone)]
++pub(crate) struct TerminalTableBaseV2 {
++    candidate: SharedTerminalCandidateV1,
++    manifest_digest: Digest32,
++}
++
++impl TerminalTableBaseV2 {
++    pub(crate) fn policy_id(&self) -> &Sha256Digest { self.candidate.source.policy_id() }
++
++    pub(crate) fn require_profile(&self, profile: &TerminalCellProfileV1) -> Result<(), Error> {
++        let old = &self.candidate.artifact;
++        let first = old.cells.first().ok_or(Error::Binding("empty base table"))?;
++        let actions: Vec<_> = old.cells.iter().map(|cell| cell.action_id.clone()).collect();
++        let expected_scope = terminal_table_full_mean_scope_v2(&first.sensor_id, &actions)?;
++        let SharedExperiencePurposeV1::Replay { parameter_scope, .. } = self.candidate.source.purpose()
++            else { return Err(Error::Binding("table Replay purpose")); };
++        let mut requested_actions = profile.action_ids.clone();
++        requested_actions.sort();
++        if parameter_scope != &expected_scope
++            || old.cells.iter().any(|cell| cell.sensor_id != first.sensor_id)
++            || requested_actions != actions
++            || profile.sensor_id != first.sensor_id
++            || profile.objective_digest != old.objective_digest
++            || profile.run_snapshot_digest != old.sensor_core_digest
++            || profile.producer_id != old.producer_id
++            || profile.artifact_id == old.artifact_id
++            || old.generation.get().checked_add(1) != Some(profile.generation.get())
++        {
++            return Err(Error::Binding("owner table scope or next generation"));
++        }
++        Ok(())
++    }
++
++    pub(crate) fn same_current_base(&self, current: &Self) -> bool {
++        self.manifest_digest == current.manifest_digest
++            && self.candidate.artifact == current.candidate.artifact
++            && self.candidate.source_use_digest() == current.candidate.source_use_digest()
++    }
++}
++
++/// Owner-derived metadata, not a signature or permission token. The mask names
++/// all mean_target cells; diagnostics, sample counts and evidence are not weights.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct TerminalTableUpdateBindingV2 {
++    base_artifact_id: StableId,
++    base_artifact_digest: Digest32,
++    base_manifest_digest: Digest32,
++    from_generation: Generation,
++    candidate_generation: Generation,
++    dataset: DatasetSnapshotReceiptV3,
++    freeze_plan: DatasetFreezePlanV2,
++    freeze_evidence: SignedLearningEvidenceV1,
++    full_mean_mask: Vec<(StableId, StableId)>,
++    changed_means: Vec<(StableId, StableId)>,
++    supervision_digest: Digest32,
++    digest: Digest32,
++}
++
++impl TerminalTableUpdateBindingV2 {
++    pub fn base_artifact_id(&self) -> &StableId { &self.base_artifact_id }
++    pub fn base_artifact_digest(&self) -> Digest32 { self.base_artifact_digest }
++    pub fn base_manifest_digest(&self) -> Digest32 { self.base_manifest_digest }
++    pub fn from_generation(&self) -> Generation { self.from_generation }
++    pub fn candidate_generation(&self) -> Generation { self.candidate_generation }
++    pub fn dataset(&self) -> &DatasetSnapshotReceiptV3 { &self.dataset }
++    pub fn freeze_evidence(&self) -> &SignedLearningEvidenceV1 { &self.freeze_evidence }
++    pub(crate) fn revalidate_freeze(&self, owner: &LedgerWriter, now: u64) -> Result<(), Error> {
++        if owner.freeze_dataset(self.freeze_plan.clone(), &self.freeze_evidence, now)? != self.dataset {
++            return Err(Error::Binding("owner update signed freeze changed"));
++        }
++        Ok(())
++    }
++    pub fn full_mean_mask(&self) -> &[(StableId, StableId)] { &self.full_mean_mask }
++    pub fn changed_means(&self) -> &[(StableId, StableId)] { &self.changed_means }
++    pub fn supervision_digest(&self) -> Digest32 { self.supervision_digest }
++    pub fn digest(&self) -> Digest32 { self.digest }
++}
++
++#[derive(Clone)]
++pub struct TerminalTableUpdateCandidateV2 {
++    candidate: SharedTerminalCandidateV1,
++    base: TerminalTableBaseV2,
++    base_handle: SharedTerminalRuntimeModelV1,
++    binding: TerminalTableUpdateBindingV2,
++}
++
++impl std::fmt::Debug for TerminalTableUpdateCandidateV2 {
++    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
++        f.debug_struct("TerminalTableUpdateCandidateV2")
++            .field("binding", &self.binding).field("artifact", &self.candidate.artifact).finish()
++    }
++}
++
++impl TerminalTableUpdateCandidateV2 {
++    pub fn artifact(&self) -> &TabularOperatorArtifactV1 { &self.candidate.artifact }
++    pub fn binding(&self) -> &TerminalTableUpdateBindingV2 { &self.binding }
++    pub fn source_use_digest(&self) -> Digest32 { self.candidate.source_use_digest() }
++    pub(crate) fn base_handle(&self) -> &SharedTerminalRuntimeModelV1 { &self.base_handle }
++    pub(crate) fn matches_base(&self, current: &TerminalTableBaseV2) -> bool {
++        self.base.same_current_base(current)
++    }
++
++    pub(crate) fn from_owner_fit(
++        base: TerminalTableBaseV2,
++        base_handle: SharedTerminalRuntimeModelV1,
++        candidate: SharedTerminalCandidateV1,
++        fit_work: &TerminalCellFitWorkV1,
++        fit_process: &SharedTerminalProcessWorkV2,
++        update_process: &SharedTerminalProcessWorkV2,
++        freeze: (DatasetFreezePlanV2, SignedLearningEvidenceV1),
++    ) -> Result<Self, Error> {
++        let (freeze_plan, freeze_evidence) = freeze;
++        let old = &base.candidate.artifact;
++        let new = &candidate.artifact;
++        let previous = &base.candidate.dataset.snapshot;
++        let dataset = &candidate.dataset;
++        let completed = fit_work.completed_sample_units()
++            .checked_add(fit_work.completed_cell_units());
++        if old.cells.len() != new.cells.len()
++            || old.training_profile_digest != new.training_profile_digest
++            || old.objective_digest != new.objective_digest
++            || old.sensor_core_digest != new.sensor_core_digest
++            || old.producer_id != new.producer_id
++            || old.artifact_id == new.artifact_id
++            || old.generation.get().checked_add(1) != Some(new.generation.get())
++            || old.authority != AuthorityPosture::DENY_ALL
++            || new.authority != AuthorityPosture::DENY_ALL
++            || base.candidate.source != candidate.source
++            || dataset.snapshot.eligible_frontier < previous.eligible_frontier
++            || dataset.snapshot.outcome_watermark < previous.outcome_watermark
++            || fit_work.artifact_id() != &new.artifact_id
++            || fit_work.dataset_digest() != new.dataset_digest
++            || fit_work.generation() != new.generation
++            || completed.is_none() || completed != fit_work.required_units()
++            || fit_work.completed_cell_units() != new.cells.len() as u64
++        { return Err(Error::Binding("owner update identity or completed work")); }
++        let mut full_mean_mask = Vec::new();
++        let mut changed_means = Vec::new();
++        let mut supervision = b"hepta.terminal-table.owner-mean-supervision.v2\0".to_vec();
++        supervision.extend_from_slice(new.training_profile_digest.as_array());
++        supervision.extend_from_slice(new.dataset_digest.as_array());
++        let mut samples = 0_u64;
++        for (old, new) in old.cells.iter().zip(&new.cells) {
++            if old.sensor_id != new.sensor_id || old.action_id != new.action_id {
++                return Err(Error::Binding("owner update cell mask"));
++            }
++            let key = (new.sensor_id.clone(), new.action_id.clone());
++            if old.mean_target != new.mean_target { changed_means.push(key.clone()); }
++            full_mean_mask.push(key);
++            samples = samples.checked_add(u64::from(new.sample_count))
++                .ok_or(Error::Binding("owner update sample count"))?;
++            supervision.extend_from_slice(&new.sample_count.to_be_bytes());
++            supervision.extend_from_slice(new.evidence_digest.as_array());
++        }
++        if samples != fit_work.completed_sample_units() {
++            return Err(Error::Binding("owner update sample work"));
++        }
++        let supervision_digest = Digest32::of_bytes(&supervision);
++        let mut bytes = b"hepta.terminal-table.owner-update-binding.v2\0".to_vec();
++        for digest in [
++            base.manifest_digest, old.artifact_digest, old.dataset_digest,
++            new.artifact_digest, new.dataset_digest, candidate.source_use_digest(),
++            dataset.snapshot.ledger_head_digest, dataset.correction_cut_digest,
++            dataset.revocation_cut_digest, dataset.inclusion_policy_digest, supervision_digest,
++        ] { bytes.extend_from_slice(digest.as_array()); }
++        for value in [
++            old.generation.get(), new.generation.get(),
++            previous.eligible_frontier, previous.outcome_watermark,
++            dataset.snapshot.eligible_frontier, dataset.snapshot.outcome_watermark,
++            fit_work.completed_sample_units(), fit_work.completed_cell_units(),
++        ] { bytes.extend_from_slice(&value.to_be_bytes()); }
++        bytes.extend_from_slice(&fit_work.elapsed().as_nanos().to_be_bytes());
++        for work in [fit_process, update_process] {
++            work.memory_admission().map_err(|_| Error::Binding("owner update process admission"))?;
++            bytes.extend_from_slice(&work.budget().maximum_reported_process_peak_bytes().to_be_bytes());
++            bytes.extend_from_slice(&work.observed_elapsed().as_nanos().to_be_bytes());
++            for sample in [work.before(), work.after()] {
++                bytes.extend_from_slice(sample.as_ref()
++                    .map_err(|_| Error::Binding("owner update process observation"))?
++                    .status_digest().as_array());
++            }
++        }
++        bytes.extend_from_slice(Digest32::of_bytes(&freeze_evidence.signing_bytes()).as_array());
++        bytes.extend_from_slice(&freeze_evidence.signature);
++        let binding = TerminalTableUpdateBindingV2 {
++            base_artifact_id: old.artifact_id.clone(), base_artifact_digest: old.artifact_digest,
++            base_manifest_digest: base.manifest_digest, from_generation: old.generation,
++            candidate_generation: new.generation, dataset: dataset.clone(), full_mean_mask,
++            changed_means, supervision_digest, freeze_plan, freeze_evidence,
++            digest: Digest32::of_bytes(&bytes),
++        };
++        Ok(Self { candidate, base, base_handle, binding })
++    }
++
++    /// Only the native owner can extract the candidate, after requiring this
++    /// update's actual base and binding in the separately authorized publication.
++    pub(crate) fn into_bound_publication(
++        self, request: &LearningArtifactPublishRequestV1,
++    ) -> Result<SharedTerminalCandidateV1, Error> {
++        let value = &request.admission.validated_manifest.manifest;
++        if value.predecessor_ids != [self.binding.base_artifact_id.clone()]
++            || value.rollback_predecessor.as_ref() != Some(&self.binding.base_artifact_id)
++            || !value.lineage_digests.contains(&self.binding.digest)
++            || !value.lineage_digests.contains(&self.binding.base_manifest_digest)
++        { return Err(Error::Binding("owner update publication lineage")); }
++        Ok(self.candidate)
++    }
++}
++
++impl AgentdSharedReplayHostV1 {
++    pub(crate) async fn current_terminal_update_base<F>(
++        &self, model: &mut PublishedSharedTerminalModelV1,
++        owner: &LearningArtifactOwnerService, clock: SharedTerminalClockV1,
++        mut check_ledger: F,
++    ) -> Result<TerminalTableBaseV2, Error>
++    where F: FnMut(&SharedTerminalCandidateV1, u64) -> Result<(), Error>,
++    {
++        let result = async {
++            self.revalidate_with_ledger_check(&model.candidate, clock, &mut check_ledger).await?;
++            let now = clock.now()?;
++            let current = owner.current_registry_view(now)
++                .map_err(SharedTerminalPublicationErrorV1::from)?;
++            let manifest_digest = model.loaded.require_current_for_update(current, now)?;
++            Ok(TerminalTableBaseV2 { candidate: model.candidate.clone(), manifest_digest })
++        }.await;
++        if result.is_err() { model.loaded.close(); }
++        result
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs
+@@ -0,0 +1,260 @@
++//! Native owner-derived update of one explicit terminal mean table.
++//! Public requests carry existing owner evidence, never a precomputed candidate.
++
++use std::sync::Arc;
++use std::time::Instant;
++
++use codex_hepta_bellman_operator::TerminalCellFitWorkV1;
++use codex_hepta_bellman_operator::TerminalCellProfileV1;
++use codex_hepta_bellman_operator::WorkControlV1;
++use codex_hepta_learning_artifacts::LearningArtifactPublishRequestV1;
++use codex_hepta_learning_ledger::DatasetFreezePlanV2;
++use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
++use tokio_util::sync::CancellationToken;
++
++use super::ResidentValue;
++use super::SharedTerminalRuntimeOwnerV1;
++use super::process_memory::ProcessMemorySampleV2;
++use crate::AgentdState;
++use crate::ProcessMemoryRefusalV2;
++use crate::SharedTerminalCandidateV1;
++use crate::SharedTerminalCellError;
++use crate::SharedTerminalProcessBudgetV2;
++use crate::SharedTerminalProcessTrainingErrorV2;
++use crate::SharedTerminalProcessTrainingRequestV2;
++use crate::SharedTerminalProcessWorkV2;
++use crate::SharedTerminalRuntimeErrorV1 as RuntimeError;
++use crate::SharedTerminalRuntimeModelV1;
++use crate::SharedTerminalRuntimeReplyV1 as Reply;
++use crate::SharedTerminalTrainingAttemptV1;
++use crate::SignedDecisionReplayBindingV1;
++use crate::TerminalTableUpdateCandidateV2;
++use crate::shared_terminal_cell::TerminalTableBaseV2;
++use crate::shared_terminal_clock::SharedTerminalClockV1;
++
++/// The Evaluator signature binds the real freeze snapshot inside the writer.
++/// The base is an actual resident model handle, not an artifact/permission claim.
++pub struct TerminalTableUpdateRequestV2 {
++    pub base: SharedTerminalRuntimeModelV1,
++    pub dataset_plan: DatasetFreezePlanV2,
++    pub dataset_evidence: Box<SignedLearningEvidenceV1>,
++    pub profile: TerminalCellProfileV1,
++    pub source_bindings: Vec<SignedDecisionReplayBindingV1>,
++    pub control: WorkControlV1,
++    pub process_budget: SharedTerminalProcessBudgetV2,
++}
++
++#[derive(Debug, thiserror::Error)]
++pub enum TerminalTableUpdateErrorV2 {
++    #[error("terminal update binding or owner source: {0}")]
++    Binding(#[from] SharedTerminalCellError),
++    #[error("original native runtime failure: {0}")]
++    Runtime(Box<RuntimeError>),
++    #[error("original process-observed fit failure: {0}")]
++    Process(#[from] SharedTerminalProcessTrainingErrorV2),
++    #[error("reported process memory refused: {0:?}")]
++    Memory(ProcessMemoryRefusalV2),
++    #[error("native admission changed after table update")]
++    AdmissionChanged,
++}
++impl From<RuntimeError> for TerminalTableUpdateErrorV2 {
++    fn from(value: RuntimeError) -> Self { Self::Runtime(Box::new(value)) }
++}
++
++/// Ordinary failures preserve any completed fit and both observation windows.
++/// Metadata and a successful proposal grant no selection/effect authority.
++#[derive(Debug)]
++pub struct TerminalTableUpdateAttemptV2 {
++    outcome: Result<TerminalTableUpdateCandidateV2, TerminalTableUpdateErrorV2>,
++    fit_work: Option<TerminalCellFitWorkV1>,
++    fit_process_work: Option<SharedTerminalProcessWorkV2>,
++    update_process_work: SharedTerminalProcessWorkV2,
++}
++impl TerminalTableUpdateAttemptV2 {
++    pub fn outcome(&self) -> Result<&TerminalTableUpdateCandidateV2, &TerminalTableUpdateErrorV2> {
++        self.outcome.as_ref()
++    }
++    pub fn fit_work(&self) -> Option<&TerminalCellFitWorkV1> { self.fit_work.as_ref() }
++    pub fn fit_process_work(&self) -> Option<&SharedTerminalProcessWorkV2> { self.fit_process_work.as_ref() }
++    pub fn update_process_work(&self) -> &SharedTerminalProcessWorkV2 { &self.update_process_work }
++    pub fn into_parts(self) -> (
++        Result<TerminalTableUpdateCandidateV2, TerminalTableUpdateErrorV2>,
++        Option<TerminalCellFitWorkV1>, Option<SharedTerminalProcessWorkV2>, SharedTerminalProcessWorkV2,
++    ) { (self.outcome, self.fit_work, self.fit_process_work, self.update_process_work) }
++    pub(super) fn reject_after_admission_change(&mut self) {
++        if self.outcome.is_ok() { self.outcome = Err(TerminalTableUpdateErrorV2::AdmissionChanged); }
++    }
++}
++
++impl SharedTerminalRuntimeOwnerV1 {
++    pub(super) async fn train_terminal_table_update_v2(
++        &mut self, request: TerminalTableUpdateRequestV2,
++        state: &AgentdState, cancellation: &CancellationToken,
++    ) -> Reply {
++        let started = Instant::now();
++        let before = ProcessMemorySampleV2::observe();
++        let budget = request.process_budget;
++        let control = request.control.clone();
++        let handle = request.base.clone();
++        let freeze_plan = request.dataset_plan.clone();
++        let freeze_evidence = (*request.dataset_evidence).clone();
++        let mut fit_work = None;
++        let mut fit_process = None;
++        let mut outcome = match budget.admit(&before, &before) {
++            Err(error) => Err(TerminalTableUpdateErrorV2::Memory(error)),
++            Ok(()) => self.prepare_terminal_table_update_v2(
++                request, state, cancellation, &mut fit_work, &mut fit_process,
++            ).await,
++        };
++        let after = ProcessMemorySampleV2::observe();
++        if outcome.is_ok() {
++            let check = fit_work.as_ref().and_then(TerminalCellFitWorkV1::required_units)
++                .ok_or(SharedTerminalCellError::Binding("missing update work"))
++                .and_then(|units| control.checkpoint(units).map_err(SharedTerminalTrainingAttemptV1::control_error));
++            if let Err(error) = check { outcome = Err(error.into()); }
++        }
++        let update_process_work = SharedTerminalProcessWorkV2::finish(budget, before, after, started);
++        if outcome.is_ok() && let Err(error) = update_process_work.memory_admission() {
++            outcome = Err(TerminalTableUpdateErrorV2::Memory(error));
++        }
++        let mut outcome = outcome.and_then(|(base, candidate)| {
++            let work = fit_work.as_ref().ok_or(SharedTerminalCellError::Binding("missing update fit work"))?;
++            let process = fit_process.as_ref().ok_or(SharedTerminalCellError::Binding("missing update fit process"))?;
++            Ok(TerminalTableUpdateCandidateV2::from_owner_fit(
++                base, handle, candidate, work, process, &update_process_work, (freeze_plan, freeze_evidence),
++            )?)
++        });
++        if outcome.is_ok() && let Err(error) = control.checkpoint(
++            fit_work.as_ref().and_then(TerminalCellFitWorkV1::required_units).unwrap_or(u64::MAX),
++        ) { outcome = Err(SharedTerminalTrainingAttemptV1::control_error(error).into()); }
++        Reply::TerminalTableUpdateV2(Box::new(TerminalTableUpdateAttemptV2 {
++            outcome, fit_work, fit_process_work: fit_process, update_process_work,
++        }))
++    }
++
++    async fn prepare_terminal_table_update_v2(
++        &mut self, request: TerminalTableUpdateRequestV2,
++        state: &AgentdState, cancellation: &CancellationToken,
++        fit_work: &mut Option<TerminalCellFitWorkV1>,
++        fit_process: &mut Option<SharedTerminalProcessWorkV2>,
++    ) -> Result<(TerminalTableBaseV2, SharedTerminalCandidateV1), TerminalTableUpdateErrorV2> {
++        let TerminalTableUpdateRequestV2 {
++            base: handle, dataset_plan, dataset_evidence, profile,
++            source_bindings, control, process_budget,
++        } = request;
++        control.checkpoint(0).map_err(SharedTerminalTrainingAttemptV1::control_error)?;
++        let mut resident = self.take_model(&handle)?;
++        let ResidentValue::Terminal(terminal) = &mut resident.model else {
++            return Err(RuntimeError::Binding("update model family").into());
++        };
++        let clock = SharedTerminalClockV1::NativeMilliseconds;
++        let learning = Arc::clone(&self.learning);
++        let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
++            learning.with_writer(|writer| {
++                Self::require_admission(state, cancellation)
++                    .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
++                candidate.revalidate_ledger(writer, clock.now()?)
++            }).map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
++        };
++        let base = self.replay.current_terminal_update_base(
++            terminal, &self.artifacts, clock, &mut check_ledger,
++        ).await?;
++        base.require_profile(&profile)?;
++        let dataset = learning.with_writer(|writer| -> Result<_, RuntimeError> {
++            Self::require_admission(state, cancellation)?;
++            control.checkpoint(0).map_err(SharedTerminalTrainingAttemptV1::control_error)?;
++            Ok(writer.freeze_dataset(dataset_plan.clone(), &dataset_evidence, clock.now()?)?)
++        }).map_err(RuntimeError::from)??;
++        let reply = self.train_bound_process_observed_v2(SharedTerminalProcessTrainingRequestV2 {
++            policy_id: base.policy_id().clone(), dataset: Box::new(dataset), profile, source_bindings,
++            control: control.clone(), process_budget,
++        }, state, cancellation).await;
++        let Reply::ProcessTrainingAttemptV2(attempt) = reply else {
++            return Err(RuntimeError::Binding("update fit reply family").into());
++        };
++        let (outcome, work, process) = attempt.into_parts();
++        *fit_work = work;
++        *fit_process = Some(process);
++        let candidate = outcome?;
++        learning.with_writer(|writer| -> Result<(), RuntimeError> {
++            Self::require_admission(state, cancellation)?;
++            if writer.freeze_dataset(dataset_plan, &dataset_evidence, clock.now()?)?
++                != *candidate.dataset_receipt()
++            { return Err(SharedTerminalCellError::Binding("post-fit signed freeze changed").into()); }
++            Ok(())
++        }).map_err(RuntimeError::from)??;
++        let current = self.replay.current_terminal_update_base(
++            terminal, &self.artifacts, clock, &mut check_ledger,
++        ).await?;
++        if !base.same_current_base(&current) {
++            return Err(SharedTerminalCellError::Binding("update base changed").into());
++        }
++        self.replay.revalidate_with_ledger_check(&candidate, clock, &mut check_ledger).await?;
++        Self::require_admission(state, cancellation)?;
++        self.models.push(resident);
++        Ok((base, candidate))
++    }
++
++    pub(super) async fn publish_terminal_table_update_v2(
++        &mut self, candidate: TerminalTableUpdateCandidateV2,
++        request: LearningArtifactPublishRequestV1,
++        state: &AgentdState, cancellation: &CancellationToken,
++    ) -> Result<Reply, RuntimeError> {
++        let bound = candidate.clone().into_bound_publication(&request)?;
++        let prepared = crate::shared_terminal_publication::PreparedTerminalPublicationV1::prepare(
++            bound.artifact(), bound.source_use_digest(), request.clone(),
++        ).map_err(SharedTerminalCellError::from)?;
++        let result = async {
++            let binding = candidate.binding().clone();
++            let mut resident = self.take_model(candidate.base_handle())?;
++            let ResidentValue::Terminal(terminal) = &mut resident.model else {
++                return Err(RuntimeError::Binding("update publication model family"));
++            };
++            let clock = SharedTerminalClockV1::NativeMilliseconds;
++            let learning = Arc::clone(&self.learning);
++            let mut check_ledger = |candidate: &SharedTerminalCandidateV1, _| {
++                learning.with_writer(|writer| {
++                    Self::require_admission(state, cancellation)
++                        .map_err(|_| SharedTerminalCellError::Binding("native owner admission"))?;
++                    let now = clock.now()?;
++                    binding.revalidate_freeze(writer, now)?;
++                    candidate.revalidate_ledger(writer, now)
++                }).map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
++            };
++            let base = self.replay.current_terminal_update_base(
++                terminal, &self.artifacts, clock, &mut check_ledger,
++            ).await?;
++            if !candidate.matches_base(&base) {
++                return Err(SharedTerminalCellError::Binding("update publication base changed").into());
++            }
++            let candidate = candidate.into_bound_publication(&request)?;
++            let publication = self.replay.publish_with_ledger_check(
++                candidate, &mut self.artifacts, request, clock, &mut check_ledger,
++            ).await?;
++            // A post-ACK failure is a durable publication fact, not a fresh approval.
++            let recheck = self.replay.current_terminal_update_base(
++                terminal, &self.artifacts, clock, &mut check_ledger,
++            ).await.and_then(|current| {
++                if base.same_current_base(&current) { Ok(()) }
++                else { Err(SharedTerminalCellError::Binding("published update base changed")) }
++            });
++            if let Err(source) = recheck {
++                return Err(SharedTerminalCellError::PublicationAcknowledgedSourceUnavailable {
++                    receipt: Box::new(publication.receipt().clone()), source: Box::new(source),
++                }.into());
++            }
++            self.models.push(resident);
++            Ok(Reply::Publication(Box::new(publication)))
++        }.await;
++        match result {
++            Err(source) if source.recovery().is_none() =>
++                match prepared.acknowledged_receipt(&self.artifacts).map_err(SharedTerminalCellError::from)? {
++                    Some(receipt) => Err(RuntimeError::TerminalTablePublicationAcknowledgedV2 {
++                        receipt: Box::new(receipt), source: Box::new(source),
++                    }),
++                    None => Err(source),
++                },
++            result => result,
++        }
++    }
++}
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs
+@@ -0,0 +1,162 @@
++//! Real signed owner, resident base, re-freeze and durable publication checks.
++use super::*;
++use codex_hepta_bellman_operator::WorkControlV1;
++use crate::ProcessMemoryRefusalV2;
++use crate::SharedTerminalProcessBudgetV2;
++use crate::TerminalTableUpdateCandidateV2;
++use crate::TerminalTableUpdateErrorV2;
++use crate::TerminalTableUpdateRequestV2;
++
++pub(super) async fn exercise(
++    fixture: &Fixture, model: &crate::SharedTerminalRuntimeModelV1,
++    profile: &TerminalCellProfileV1, bindings: &[SignedDecisionReplayBindingV1],
++    parent: &artifacts::LearningArtifactPublishRequestV1,
++) -> Option<(Request, artifacts::ArtifactPublicationReceiptV1)> {
++    let snapshot = fixture.learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap();
++    let plan = DatasetFreezePlanV2 {
++        snapshot_id: id("native-frozen-dataset"), objective_digest: digest("native-objective"),
++        inclusion_policy_digest: digest("native-qualified-terminal-episodes"),
++    };
++    let evidence = fixture.signing.sign(LearningEvidenceRoleV1::Evaluator,
++        &dataset_freeze_signing_payload_v2(&snapshot, &plan).unwrap());
++    let mut next = profile.clone();
++    next.artifact_id = id("native-owner-update");
++    next.generation = Generation::new(2).unwrap();
++    let request = |base, role, profile| {
++        let evidence = if role == LearningEvidenceRoleV1::Evaluator { evidence.clone() }
++            else { fixture.signing.sign(role, &dataset_freeze_signing_payload_v2(&snapshot, &plan).unwrap()) };
++        Request::TrainTerminalTableV2(Box::new(TerminalTableUpdateRequestV2 {
++            base, dataset_plan: plan.clone(), dataset_evidence: Box::new(evidence),
++            profile, source_bindings: bindings.to_vec(),
++            control: WorkControlV1::new(60_000, 4).unwrap().0,
++            process_budget: SharedTerminalProcessBudgetV2::new(u64::MAX).unwrap(),
++        }))
++    };
++    let Reply::TerminalTableUpdateV2(attempt) = fixture.handle.call(
++        request(model.clone(), LearningEvidenceRoleV1::Evaluator, next.clone()),
++    ).await.expect("owner update dispatch") else { panic!("update reply") };
++    if !cfg!(target_os = "linux") {
++        assert!(matches!(attempt.outcome(), Err(TerminalTableUpdateErrorV2::Memory(ProcessMemoryRefusalV2::Unobserved))));
++        assert!(attempt.fit_work().is_none());
++        return None;
++    }
++    let proposal = attempt.outcome().expect("actual private owner update");
++    assert_eq!(proposal.binding().base_artifact_id(), &profile.artifact_id);
++    assert_eq!(proposal.binding().from_generation(), profile.generation);
++    assert_eq!(proposal.binding().candidate_generation(), next.generation);
++    assert_eq!(proposal.binding().freeze_evidence(), &evidence);
++    assert_eq!(proposal.binding().full_mean_mask(),
++        &[(profile.sensor_id.clone(), id("abstain")), (profile.sensor_id.clone(), id("read"))]);
++    assert!(proposal.binding().changed_means().is_empty(), "same data is not improvement");
++    let work = attempt.fit_work().unwrap();
++    assert_eq!((work.completed_sample_units(), work.completed_cell_units()), (2, 2));
++    assert_eq!(attempt.update_process_work().memory_admission(), Ok(()));
++    assert_eq!(attempt.fit_process_work().unwrap().memory_admission(), Ok(()));
++    let retained_work = work.clone();
++    let retained_process = attempt.update_process_work().clone();
++    let candidate = proposal.clone();
++    let Error::TerminalTableAdmissionChangedV2(refused) =
++        crate::shared_terminal_runtime::SharedTerminalRuntimeOwnerV1::admission_changed_reply(
++            Reply::TerminalTableUpdateV2(attempt),
++        ) else { panic!("admission refusal preserves work") };
++    assert!(matches!(refused.outcome(), Err(TerminalTableUpdateErrorV2::AdmissionChanged)));
++    assert_eq!(refused.fit_work(), Some(&retained_work));
++    assert_eq!(refused.update_process_work(), &retained_process);
++    let now = crate::authbus_ingress::now_ms().unwrap();
++    let publish = publication_request(&candidate, parent, now);
++    assert!(publish.admission.validated_manifest.manifest.lineage_digests.contains(&candidate.binding().digest()));
++    let Reply::Publication(published) = fixture.handle.call(Request::PublishTerminalTableV2 {
++        candidate: Box::new(candidate.clone()), request: Box::new(publish.clone()),
++    }).await.expect("actual child publication") else { panic!("publication reply") };
++    let retry_ack = published.receipt().clone();
++    let root = fixture.root.path().join("artifacts");
++    let registry_file = std::fs::read_dir(root.join("registries")).unwrap()
++        .map(|entry| entry.unwrap().path()).find(|path| path.file_name().unwrap().to_string_lossy()
++            .starts_with(&format!("{}-", published.receipt().registry_head_digest))).unwrap();
++    let payload = root.join("payloads").join(format!("{}-{}.bin", candidate.artifact().artifact_id,
++        Digest32::of_bytes(&encode_tabular_payload_v1(candidate.artifact()).unwrap())));
++    let Reply::Loaded(child) = fixture.handle.call(Request::Load {
++        publication: published, snapshot: File::open(registry_file).unwrap(), payload: File::open(payload).unwrap(),
++    }).await.expect("load exact published child") else { panic!("child load") };
++    let Reply::Prediction(value) = fixture.handle.call(Request::Predict {
++        model: child.clone(), sensor: profile.sensor_id.clone(), action: id("read"),
++    }).await.expect("child current use") else { panic!("prediction") };
++    assert_eq!(value.value, FixedQ32::ONE);
++    assert_eq!(value.authority, codex_hepta_types::AuthorityPosture::DENY_ALL);
++    // Use a valid next-generation profile for this child; only the wrong role is changed.
++    next.artifact_id = id("native-owner-update-rejected");
++    next.generation = Generation::new(3).unwrap();
++    let Reply::TerminalTableUpdateV2(rejected) = fixture.handle.call(request(
++        child, LearningEvidenceRoleV1::Generator, next.clone(),
++    )).await.expect("wrong-role attempt retained") else { panic!("attempt") };
++    assert!(matches!(rejected.outcome(), Err(TerminalTableUpdateErrorV2::Runtime(error))
++        if matches!(error.as_ref(), Error::Ledger(_))));
++    assert!(rejected.fit_work().is_none());
++    assert_eq!(fixture.learning.with_writer(|writer| writer.snapshot()).unwrap().unwrap(), snapshot);
++    Some((Request::PublishTerminalTableV2 {
++        candidate: Box::new(candidate), request: Box::new(publish),
++    }, retry_ack))
++}
++
++fn publication_request(
++    candidate: &TerminalTableUpdateCandidateV2,
++    previous: &artifacts::LearningArtifactPublishRequestV1, now: u64,
++) -> artifacts::LearningArtifactPublishRequestV1 {
++    let withdrawals = artifacts::DatasetWithdrawalRegistry::new_scoped(artifacts::DatasetWithdrawalScopeV1 {
++        authority_domain_id: id("native-dataset-authority"), registry_id: id("native-withdrawals"),
++        scope_id: id("native-scope"),
++    });
++    let mut registry = artifacts::ArtifactRegistry::new();
++    let register = |registry: &mut artifacts::ArtifactRegistry, operation: &codex_hepta_types::StableId,
++        admission: &artifacts::WithdrawalBoundArtifactAdmissionV3| {
++        let preview = artifacts::ArtifactPublicationTransactionV1::begin(
++            operation.clone(), admission.clone(), &withdrawals, registry, registry.snapshot().head_digest, now,
++        ).unwrap();
++        let value = &admission.validated_manifest.manifest;
++        registry.append(artifacts::ArtifactEvent::Register {
++            event_id: id(&format!("artifact-publication:{}", preview.intent().intent_digest)),
++            manifest: artifacts::ArtifactManifest {
++                artifact_id: value.artifact_id.clone(), kind: value.kind, generation: value.generation,
++                predecessor_id: value.predecessor_ids.first().cloned(), content_digest: value.bytes_digest,
++                objective_digest: value.objective_class_digest, support_digest: admission.validated_manifest.manifest_digest,
++                producer_id: value.producer_id.clone(), compatibility_digest: value.compatibility_digest,
++                encoded_size_bytes: value.encoded_size_bytes,
++            },
++        }).unwrap();
++    };
++    register(&mut registry, &previous.operation_id, &previous.admission);
++    assert_eq!(registry.snapshot().head_digest, previous.signed_current_head.witness.head_digest);
++    let predecessor = registry.snapshot().head_digest;
++    let artifact = candidate.artifact();
++    let payload = encode_tabular_payload_v1(artifact).unwrap();
++    let mut value = previous.admission.validated_manifest.manifest.clone();
++    value.artifact_id = artifact.artifact_id.clone();
++    value.generation = artifact.generation;
++    value.source_dataset_digests = vec![artifact.dataset_digest];
++    value.lineage_digests = vec![artifact.artifact_digest, artifact.sensor_core_digest,
++        artifact.training_profile_digest, candidate.source_use_digest(), candidate.binding().digest(),
++        candidate.binding().base_manifest_digest()];
++    value.predecessor_ids = vec![candidate.binding().base_artifact_id().clone()];
++    value.rollback_predecessor = Some(candidate.binding().base_artifact_id().clone());
++    value.bytes_digest = Digest32::of_bytes(&payload);
++    value.encoded_size_bytes = payload.len() as u64;
++    value.created_at = now;
++    value.expires_at = now + 10_000;
++    let admission = artifacts::admit_manifest_at_withdrawal_head_v3(
++        &withdrawals, withdrawals.head_digest(), value, now,
++    ).unwrap();
++    let operation_id = id("native-publish-terminal-update");
++    register(&mut registry, &operation_id, &admission);
++    let key = SigningKey::from_bytes(&[9; 32]);
++    let mut head = previous.signed_current_head.clone();
++    head.witness.generation = Generation::new(2).unwrap();
++    head.witness.head_digest = registry.snapshot().head_digest;
++    head.witness.predecessor_head_digest = predecessor;
++    head.witness.issued_at = now;
++    head.witness.expires_at = now + 10_000;
++    head.signature = key.sign(&head.signing_bytes()).to_bytes();
++    artifacts::LearningArtifactPublishRequestV1 {
++        operation_id, admission, payload, signed_current_head: head,
++        expected_registry_predecessor_head: predecessor, now,
++    }
++}

@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.policy-only-single-round.v1",
+  "complete": true,
+  "synthetic_training_round_complete": true,
+  "counts": {
+    "train": 512,
+    "incumbent": 1024,
+    "candidate": 1024,
+    "static_stop": 16,
+    "updates": 1
+  },
+  "accepted": false,
+  "acceptance_reason": "no_certified_paired_numeric_error_bound",
+  "natural_media": false,
+  "global_optimum_claimed": false,
+  "summaries": {
+    "incumbent": {
+      "worlds": 1024,
+      "quality_mean": 0.7591493298882879,
+      "cost_mean": 0.10687500000000001,
+      "return_mean": 0.6522743298882876,
+      "utility_mean": 0.5209133912527438,
+      "partition_mean": 0.6353606261230793,
+      "CE_plugin_descriptive_only": 0.6479464659111015,
+      "policy_calls": 2070,
+      "actual_reference_calls": {
+        "cached_encoder_calls": 1024,
+        "policy_calls": 2070,
+        "physical_parameter_calls": 1628,
+        "reset_sample_calls": 1628,
+        "reset_log_density_calls": 1628,
+        "state_update_calls": 1628,
+        "decoder_calls": 1024,
+        "scalar_head_outputs": 4096
+      }
+    },
+    "candidate": {
+      "worlds": 1024,
+      "quality_mean": 0.7597908184215111,
+      "cost_mean": 0.10690429687500003,
+      "return_mean": 0.6528865215465108,
+      "utility_mean": 0.5213081062490933,
+      "partition_mean": 0.6350843256256348,
+      "CE_plugin_descriptive_only": 0.6485678466360659,
+      "policy_calls": 2100,
+      "actual_reference_calls": {
+        "cached_encoder_calls": 1024,
+        "policy_calls": 2100,
+        "physical_parameter_calls": 1652,
+        "reset_sample_calls": 1652,
+        "reset_log_density_calls": 1652,
+        "state_update_calls": 1652,
+        "decoder_calls": 1024,
+        "scalar_head_outputs": 4096
+      }
+    },
+    "static_stop": {
+      "worlds": 16,
+      "quality_mean": 0.7953921243924478,
+      "cost_mean": 0.04,
+      "return_mean": 0.7553921243924477,
+      "utility_mean": 0.5866760644788783,
+      "partition_mean": 0.5893267548647853,
+      "CE_plugin_descriptive_only": 0.7553921243924477,
+      "policy_calls": 0,
+      "actual_reference_calls": {
+        "cached_encoder_calls": 16,
+        "policy_calls": 0,
+        "physical_parameter_calls": 0,
+        "reset_sample_calls": 0,
+        "reset_log_density_calls": 0,
+        "state_update_calls": 0,
+        "decoder_calls": 16,
+        "scalar_head_outputs": 64
+      }
+    }
+  },
+  "comparisons": {
+    "incumbent": {
+      "utility_gain_mean": 0.0003947149963494965,
+      "one_sided_delta": 0.025,
+      "hoeffding_radius": 0.08322631697966373,
+      "statistical_lower_without_numeric_bound": -0.08283160198331424,
+      "paired_numeric_error_bound": null,
+      "accepted": false
+    },
+    "static_stop": {
+      "utility_gain_mean": -0.06536795822978506,
+      "one_sided_delta": 0.025,
+      "hoeffding_radius": 0.08322631697966373,
+      "statistical_lower_without_numeric_bound": -0.1485942752094488,
+      "paired_numeric_error_bound": null,
+      "accepted": false
+    }
+  }
+}

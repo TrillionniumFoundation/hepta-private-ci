@@ -1,0 +1,84 @@
+{
+  "schema": "finite-risk-filter.delivery.v1",
+  "status": "frozen_not_executed_independent_review_requested",
+  "source_files": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_eta_risk_filter/finite_risk_filter.py",
+      "blob": "8cd799671b7d25d0e8a6ba2268e5c275e5c4af05",
+      "lines": 217,
+      "bytes": 8189,
+      "sha256": "728c42a91722a1af91a3e1b38b8791bb8ff2e23f9b12960f5047f9b03af364c6"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_eta_risk_filter/verify_finite_risk_filter.py",
+      "blob": "3b40b9e3b2db7d6689861437a15b8a86057377e6",
+      "lines": 385,
+      "bytes": 18756,
+      "sha256": "fa07c63a9600037bca59fefe0f1f1349a01560045d8df07b5ee9ca993657aa7c"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_eta_risk_filter/CONTRACT_AND_CHECK_PLAN_ZH.md",
+      "blob": "1daa4b1b456578d0fd4d17051f0253f56f88b35d",
+      "lines": 112,
+      "bytes": 8586,
+      "sha256": "31e899fc135eee8a23698e53ff8033ae0bf49ce1f41108ba924bc6d892c6390e"
+    }
+  ],
+  "total_bytes": 35531,
+  "total_lines": 714,
+  "exact_git_readback": true,
+  "local_materialization_by_this_agent": false,
+  "theory_blob": "f1c8589028a296b8593b0430174042c6c0fb8d7c",
+  "execution": {
+    "owner": "root",
+    "candidate_execution_count": 0,
+    "argv": ["python3","-I","-B","verify_finite_risk_filter.py","--core","finite_risk_filter.py","--out","run_01","--expected-core-sha256","728c42a91722a1af91a3e1b38b8791bb8ff2e23f9b12960f5047f9b03af364c6","--expected-source-sha256","fa07c63a9600037bca59fefe0f1f1349a01560045d8df07b5ee9ca993657aa7c"],
+    "cwd": "materialized source root; run_01 absent",
+    "limits": {
+      "cpu_soft_seconds": 5,
+      "cpu_hard_seconds": 6,
+      "wall_seconds": 10,
+      "cpu_affinity_count": 1,
+      "address_space_bytes": 134217728,
+      "file_size_bytes": 2097152
+    },
+    "work_limit": 250000,
+    "path_bytes_cap": 1835008,
+    "report_bytes_cap": 262144,
+    "total_child_output_cap": 2097152,
+    "groups": 6,
+    "main_policies": 128,
+    "oracle_policies": 134,
+    "original_paths": 16402,
+    "filter_evaluations": 265,
+    "successful_root_dpp": 8,
+    "expected_failed_root_dpp": 2,
+    "expected_total_rejections": 23
+  },
+  "authority": {
+    "candidate_accepted": false,
+    "production_authority": false,
+    "new_physical_samples": 0,
+    "training_updates": 0
+  },
+  "tree_elements": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_eta_risk_filter/finite_risk_filter.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "8cd799671b7d25d0e8a6ba2268e5c275e5c4af05"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_eta_risk_filter/verify_finite_risk_filter.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "3b40b9e3b2db7d6689861437a15b8a86057377e6"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/fixed_eta_risk_filter/CONTRACT_AND_CHECK_PLAN_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "1daa4b1b456578d0fd4d17051f0253f56f88b35d"
+    }
+  ]
+}

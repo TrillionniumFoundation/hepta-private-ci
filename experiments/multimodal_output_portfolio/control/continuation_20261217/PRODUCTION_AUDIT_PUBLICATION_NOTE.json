@@ -1,0 +1,17 @@
+{
+  "schema": "publication-path-clarification-v1",
+  "reviewed_original_sha256": "54c927c315fa2a0ae7fb6b99b9e6b7ffc96a96be712f8ae7635ca7852cadc492",
+  "published_sha256": "12670f058155d479178e6729ba3410c9451cdd2451cbc855922493a10898083c",
+  "changes": [
+    {
+      "original": "比较原文、旧调用点原文及本轮搜索结果保存在 `production_wiring_1c9b/`。[C]",
+      "published": "比较原文、旧调用点原文及本轮搜索结果保存在本地审计工作区 `production_wiring_1c9b/`。[C]"
+    },
+    {
+      "original": "[C] 比较及原调用点：`production_wiring_1c9b/baseline/`；新搜索：`production_wiring_1c9b/discovery/`。所有源码完整字节在 `production_wiring_1c9b/sources/`，Git SHA1逐件独立核对；其中partial文件仍只按清单所列范围计入审阅。",
+      "published": "[C] 比较、调用点及完整源码副本保存在本地 `/workspace/hepta-ndu-research/publication_queue/repo_audit_v2/production_wiring_1c9b/`；清单中的 `source_copy` 是该工作区路径，不是研究分支内的副本。远端可复核来源是本页固定 main、逐件仓库路径与 Git blob；不重复提交25份既有Rust来源。Git SHA1逐件独立核对；partial文件仍只按清单范围计入审阅。"
+    }
+  ],
+  "semantic_audit_findings_changed": false,
+  "reason": "Clarify that source_copy paths are local audit copies; canonical fixed Git sources are already retained in the repository. Peer review references the original audit bytes; exact original is reconstructed by the two reverse replacements."
+}

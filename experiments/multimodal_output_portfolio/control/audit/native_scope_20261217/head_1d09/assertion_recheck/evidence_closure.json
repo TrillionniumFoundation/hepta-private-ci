@@ -1,0 +1,47 @@
+{
+  "schema": "hepta-native-assertion-evidence-closure-v1",
+  "original_verifier_git_blob": "410b546caca8de4ddf43bf5249bb0e07198d5007",
+  "original_run_limitation": "Original invocation had no -O flag but did not record inherited PYTHONOPTIMIZE or sys.flags.optimize. Do not retroactively assert that every original assertion executed.",
+  "prospective_plan_git_blob": "ca6bfcfbaaa5cbad23f6d59b10730b57a110b5bd",
+  "prospective_runner_git_blob": "b60b7a0640dc324419e1f977d25414eb18dd8025",
+  "executed_runner_git_blob": "cdb321990999cc441d61e79d10265473641bd3fc",
+  "runner_delta": {
+    "only_one_extra_final_LF": true,
+    "source_logic_unchanged": true,
+    "frozen_bytes": 5779,
+    "executed_bytes": 5780,
+    "frozen_sha256": "b2d8e3fa5fa730ff0e246a8c90c890c6681608711c46e6e7583088ff17b3d612",
+    "executed_sha256": "86d4ed7ecd6e7d8b701cfe5182b51484bde5ca38c9b1b968fc4ce2ca315ae473",
+    "note": "apply_patch materialization added one final newline. This exact executed source is retained separately; it is not falsely labeled byte-identical to the prospective runner."
+  },
+  "actual_receipt_git_blob": "4cc08b028c969e6ec222181329b9847f14749d8c",
+  "stdout_git_blob": "bbd92da6a4e6ec96b1a1cd5ad3aecc5d11561698",
+  "stderr_git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+  "actual_launch_observation_git_blob": "bd090b2a3003646cfde02b653237f3d13389e7a6",
+  "assertion_guard": {
+    "optimize": 0,
+    "isolated": 1,
+    "ignore_environment": 1,
+    "explicit_nonassert_checks": true
+  },
+  "passed": true,
+  "wall_seconds": 0.668115589000081,
+  "source_and_four_ZIP_pins_match": true,
+  "outputs_exactly_match_original_archive": {
+    "native_verification.json": {
+      "exists": true,
+      "sha256": "34c476a856035a4bf99cd43904258a42aa91bd7d03f34de5a13495c634c59e52",
+      "expected_sha256": "34c476a856035a4bf99cd43904258a42aa91bd7d03f34de5a13495c634c59e52"
+    },
+    "passed_test_identities.json.gz": {
+      "exists": true,
+      "sha256": "1143f7c0c663df84ce133d2c22b6177de7afe5928450839f278cec586b9796a3",
+      "expected_sha256": "1143f7c0c663df84ce133d2c22b6177de7afe5928450839f278cec586b9796a3"
+    }
+  },
+  "downloads": 0,
+  "CI_workloads_reexecuted": 0,
+  "scientific_runs": 0,
+  "retries": 0,
+  "conclusion": "The previously archived native identity and verification bytes are now reproduced by the unchanged original verifier with assertions explicitly enabled in a bounded isolated child. This closes the assertion-activation evidence gap without rerunning CI or science."
+}

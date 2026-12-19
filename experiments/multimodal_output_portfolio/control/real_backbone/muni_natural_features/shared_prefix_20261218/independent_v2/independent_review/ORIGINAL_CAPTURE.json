@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.prefix-v2.original-capture.v1",
+  "original_reader_run_repeated": false,
+  "all_originals_fully_recovered": true,
+  "source_blob": "a1d165a2b408d009912c35a6fc024b3e034c5030",
+  "records": [
+    {
+      "name": "run_01/verification.json",
+      "bytes": 284567,
+      "sha256": "af851f1a860872f65b1b504627307a8f825c8fbe92659f7ac8134c0be0b1715d",
+      "git_blob": "9fa74d6fcc94d895824b628a470e7b9a34ed505f"
+    },
+    {
+      "name": "ACTUAL_INVOCATION.json",
+      "bytes": 1028,
+      "sha256": "cb3af1a567c70760ce40cc3e177666f7189792c44fbfa01f0d2f093d0802e3ad",
+      "git_blob": "6fceef8d904e19c255a024d99c60e6a9455e8847"
+    },
+    {
+      "name": "READER_STDOUT.original.log",
+      "bytes": 239,
+      "sha256": "07887933a4654a096c7e6ad52b11843437486eb5e5509dc221020bc1ef9a3b95",
+      "git_blob": "ce7ed1919119b5a929faea75229156b1ebbf1f4e"
+    },
+    {
+      "name": "READER_STDERR.original.log",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    }
+  ],
+  "reproduction": "Read ../results/ORIGINAL_RESULTS.zip; materialize the eleven ORIGINAL_MATERIALIZATION.json blobs by their exact git_content_sha1 from the repository, retaining each basename; run verify_prefix_originals.py with --bundle, --old, --old-pins, and a new --out directory. No model or third-party Python package is needed."
+}
