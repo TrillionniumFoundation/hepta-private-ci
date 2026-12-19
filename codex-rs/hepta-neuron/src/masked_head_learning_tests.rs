@@ -84,9 +84,12 @@ fn actual_ridge_updates_two_observed_rows_and_preserves_every_other_parameter() 
         digest, /*input_width*/ 1, /*action_width*/ 3, weights, bias, Q24));
     assert_eq!(fit.candidate, expected);
     assert_eq!(fit.actions, vec![
-        MaskedHeadActionFitV1 { action_id: id("a"), sample_count: 2, residual_l1: Some(0), parameter_error_bound_q24: Some(0) },
-        MaskedHeadActionFitV1 { action_id: id("b"), sample_count: 2, residual_l1: Some(0), parameter_error_bound_q24: Some(0) },
-        MaskedHeadActionFitV1 { action_id: id("abstain"), sample_count: 0, residual_l1: None, parameter_error_bound_q24: None },
+        MaskedHeadActionFitV1 { action_id: id("a"), sample_count: 2, residual_l1: Some(0), parameter_error_bound_q24: Some(0),
+            parameter_error_method: Some(MaskedHeadParameterErrorMethodV1::ResidualL1) },
+        MaskedHeadActionFitV1 { action_id: id("b"), sample_count: 2, residual_l1: Some(0), parameter_error_bound_q24: Some(0),
+            parameter_error_method: Some(MaskedHeadParameterErrorMethodV1::ResidualL1) },
+        MaskedHeadActionFitV1 { action_id: id("abstain"), sample_count: 0, residual_l1: None, parameter_error_bound_q24: None,
+            parameter_error_method: None },
     ]);
     assert!(!fit.authority.grants_any());
 }

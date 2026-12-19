@@ -157,6 +157,7 @@ pub use head_learning_contract::HeadLearningErrorV1;
 pub use head_learning_contract::HeadStatisticsV1;
 pub use head_learning_contract::HeadTrainingRowV1;
 pub use masked_head_learning::MaskedHeadActionFitV1;
+pub use masked_head_learning::MaskedHeadParameterErrorMethodV1;
 pub use masked_head_learning::MaskedHeadLearningErrorV1;
 pub use masked_head_learning::MaskedHeadRidgeConfigV1;
 pub use masked_head_learning::MaskedHeadRidgeFitV1;
