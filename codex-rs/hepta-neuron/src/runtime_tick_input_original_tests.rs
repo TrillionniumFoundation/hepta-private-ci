@@ -70,7 +70,7 @@ fn actual_runtime_tick_refuses_invalid_input_before_model_and_commit() {
         config,
         witness.clone(),
     ));
-    let before = checked(fs::read(fixture.0.join("journal")));
+    let before = checked(runtime.journal.snapshot_bytes());
     let before_anchor = checked(runtime.current_anchor());
     let before_witness = checked(witness.current());
     let before_cas = witness.cas_calls.load(Ordering::SeqCst);
@@ -80,7 +80,7 @@ fn actual_runtime_tick_refuses_invalid_input_before_model_and_commit() {
         let expected = crate::runtime_types::tick_input_original::validate_tick_input(&value);
         assert_eq!(runtime.tick(&mut model, value).map(|_| ()), expected);
         assert_eq!(model.calls, 0);
-        assert_eq!(checked(fs::read(fixture.0.join("journal"))), before);
+        assert_eq!(checked(runtime.journal.snapshot_bytes()), before);
         assert_eq!(checked(runtime.current_anchor()), before_anchor);
         assert_eq!(checked(witness.current()), before_witness);
         assert_eq!(witness.cas_calls.load(Ordering::SeqCst), before_cas);

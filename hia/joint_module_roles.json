@@ -2485,7 +2485,7 @@
       "production_link_sites": [
         "codex-rs/utils/hia-native/build.rs"
       ],
-      "production_entry": "The complete existing Prompt Optimizer validate_request function remains at the start of optimize_with_factor_graph_constraints, after any original outer graph admission. The existing configured Agentd ObjectiveStart canonical composition reaches AgentdOwnerPortsV1::build_prompt_portfolio through canonical_continuation, then calls optimize. The host must already supply its runner and invocation provider; this module installs neither. The independent factor-graph entry remains a library/test caller. Candidate count, selection limit, budget and the two exact empty-digest errors retain their original priority. Sorting, candidate checks, portfolio algorithms, receipts, currentness, writers and resource budgets remain with their existing Rust owners.",
+      "production_entry": "The existing Prompt Optimizer validate_request admission runs before candidate framing or selection, after any original outer graph admission. The hia-native selection caller invokes it through native_portfolio_selection::execute_public; the default Rust constraints implementation retains its original call. The existing configured Agentd ObjectiveStart canonical composition reaches AgentdOwnerPortsV1::build_prompt_portfolio through canonical_continuation, then calls optimize. The host supplies its runner and invocation provider. Candidate count, selection limit, budget and both empty-digest errors retain their original priority. The separate prompt_portfolio_selection module handles the opt-in pure selection computation. Receipt assembly, currentness, durable writers and the enclosing resource budget retain their existing owners.",
       "consumer_packages": [
         {
           "package": "codex-hepta-prompt-optimizer",
@@ -2510,6 +2510,42 @@
       "abi_contract": "hia/prompt_request_admission.buffer_contract.json",
       "source_sha256": "582151bc504e543ffc2fde2d4530129093921c7bccca11fca86c1c3b2ce96c4f",
       "source_git_blob": "00fddc900fd5000edb481713a3ad995a2737b054"
+    },
+    {
+      "module": "prompt_portfolio_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_portfolio_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing optimize and optimize_with_factor_graph public entries route the original pure portfolio selection into HIA under hia-native after their unchanged outer admission. HIA performs stable signed-gain/cost/full-identifier ordering, candidate validation, conflict and substitute lookup, selection, checked gain accumulation, cost and marginal-budget accounting. The configured Agentd request reaches optimize through its existing owner port; factor-graph selection remains an independent library/test entry. Typed Rust transport serializes bounded frames and reconstructs the unchanged receipt digest. The existing complete-call Agentd budget still encloses serialization, all pages, selection and receipt assembly. Default Rust remains an independent reference; no persistence or writer authority is introduced.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "link_feature": "prompt-portfolio-selection"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-portfolio-selection"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_portfolio_selection_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "feea324da4e46b22af16614e10872a248b11800a",
+      "abi_contract": "hia/prompt_portfolio_selection.buffer_contract.json",
+      "source_sha256": "2b5ae4bdd9af4d7e872e42e27bbdd7b520805f149c4d3bcee68039c822819034",
+      "source_git_blob": "2c221aa0781af99bee7ad6277560c39a2fe910b2"
     }
   ],
   "platform_components": [

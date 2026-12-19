@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "prompt-portfolio-selection",
     feature = "prompt-request-admission",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
@@ -360,3 +361,8 @@ pub use ndu_recursive::ndu_recursive;
 mod prompt_request_admission;
 #[cfg(feature = "prompt-request-admission")]
 pub use prompt_request_admission::prompt_request_admission;
+
+#[cfg(feature = "prompt-portfolio-selection")]
+mod prompt_portfolio_selection;
+#[cfg(feature = "prompt-portfolio-selection")]
+pub use prompt_portfolio_selection::prompt_portfolio_selection;
