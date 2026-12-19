@@ -30,7 +30,7 @@ CURRENT_ENV = "CODEX_TEST_CURRENT_CODEX"
 RELEASED_ENV = "CODEX_TEST_RELEASED_CODEX"
 LOCK = "hia/exec_server_releases.json"
 FIXTURE = "codex-rs/exec-server/tests/relay/version_skew.rs"
-FIXTURE_SHA256 = "c77c1d7b0fdef8b91cb2fe822006829ad33a7facbcfb3057b40bdea9c942e71b"
+FIXTURE_SHA256 = "2935b62481d6958de7613dede407d79611ba27f3175d518aa50b9e763ee74683"
 PROTOCOL = "codex-rs/exec-server-protocol/src/lib.rs"
 PACKAGES = {"codex-cli": "cli", PACKAGE: "exec-server",
             "codex-utils-hia-native": "utils/hia-native"}
