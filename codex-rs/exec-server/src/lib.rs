@@ -148,6 +148,8 @@ pub use protocol::EnvironmentStatusKind;
 pub use protocol::ExecClosedNotification;
 pub use protocol::ExecEnvPolicy;
 pub use protocol::ExecExitedNotification;
+pub use protocol::ExecIndeterminateReason;
+pub use protocol::ExecIndeterminateStatus;
 pub use protocol::ExecOutputDeltaNotification;
 pub use protocol::ExecOutputStream;
 pub use protocol::ExecParams;

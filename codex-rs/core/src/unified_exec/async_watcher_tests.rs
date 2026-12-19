@@ -488,3 +488,54 @@ async fn streaming_output_bounds_invalid_bytes_and_keeps_the_full_transcript() {
         expected_transcript
     );
 }
+
+#[tokio::test]
+async fn lost_native_exit_observer_emits_failure_without_a_known_process_exit() -> anyhow::Result<()>
+{
+    let StreamingOutputHarness {
+        process,
+        stdout_tx,
+        exit_tx,
+        transcript,
+        context,
+        rx_event,
+    } = streaming_output_harness().await?;
+    #[allow(deprecated)]
+    let cwd = context.step_context.turn.cwd.clone().into();
+    spawn_exit_watcher(
+        Arc::clone(&process),
+        Arc::clone(&context.session),
+        Arc::clone(&context.step_context.turn),
+        context.call_id.clone(),
+        vec!["unknown-exit".to_string()],
+        cwd,
+        /*process_id*/ 123,
+        /*plugin_attribution*/ None,
+        transcript,
+        Instant::now(),
+        /*network_denial_monitor*/ None,
+        /*plugin_metrics_sidecar*/ None,
+    );
+    drop(exit_tx);
+    drop(stdout_tx);
+    let item = tokio::time::timeout(Duration::from_secs(/*secs*/ 5), async {
+        loop {
+            if let EventMsg::ItemCompleted(completed) = rx_event.recv().await?.msg
+                && let TurnItem::CommandExecution(item) = completed.item
+            {
+                break anyhow::Ok(item);
+            }
+        }
+    })
+    .await??;
+    assert_eq!(item.status, CommandExecutionStatus::Failed);
+    assert_eq!(item.exit_code, None);
+    assert!(
+        item.aggregated_output
+            .as_deref()
+            .is_some_and(|text| text.contains("unconfirmed"))
+    );
+    assert!(!process.has_exited());
+    assert_eq!(process.exit_code(), None);
+    Ok(())
+}

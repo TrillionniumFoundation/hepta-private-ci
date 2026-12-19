@@ -75,6 +75,8 @@ pub(crate) enum ToolEventStage<'a> {
 
 pub(crate) enum ToolEventFailure<'a> {
     Output(ExecToolCallOutput),
+    /// The operation failed without native exit evidence. Keep the item exit code absent.
+    UnconfirmedProcess(ExecToolCallOutput),
     Message(String),
     Rejected {
         message: String,
@@ -298,6 +300,20 @@ impl ToolEmitter {
             }
             (
                 Self::ApplyPatch { changes, .. },
+                ToolEventStage::Failure(ToolEventFailure::UnconfirmedProcess(output)),
+            ) => {
+                emit_patch_end(
+                    ctx,
+                    changes.clone(),
+                    output.stdout.text.clone(),
+                    output.stderr.text.clone(),
+                    PatchApplyStatus::Failed,
+                    TurnDiffTrackerUpdate::Invalidate,
+                )
+                .await;
+            }
+            (
+                Self::ApplyPatch { changes, .. },
                 ToolEventStage::Failure(ToolEventFailure::Message(message)),
             ) => {
                 emit_patch_end(
@@ -496,7 +512,7 @@ struct ExecCommandResult {
     stdout: String,
     stderr: String,
     aggregated_output: String,
-    exit_code: i32,
+    exit_code: Option<i32>,
     duration: Duration,
     formatted_output: String,
     status: ExecCommandStatus,
@@ -517,7 +533,7 @@ async fn emit_exec_stage(
                 stdout: output.stdout.text.clone(),
                 stderr: output.stderr.text.clone(),
                 aggregated_output: output.aggregated_output.text.clone(),
-                exit_code: output.exit_code,
+                exit_code: Some(output.exit_code),
                 duration: output.duration,
                 formatted_output: format_exec_output_str(
                     &output,
@@ -531,13 +547,28 @@ async fn emit_exec_stage(
             };
             emit_exec_end(ctx, exec_input, exec_result).await;
         }
+        ToolEventStage::Failure(ToolEventFailure::UnconfirmedProcess(output)) => {
+            let exec_result = ExecCommandResult {
+                stdout: output.stdout.text.clone(),
+                stderr: output.stderr.text.clone(),
+                aggregated_output: output.aggregated_output.text.clone(),
+                exit_code: None,
+                duration: output.duration,
+                formatted_output: codex_utils_output_truncation::formatted_truncate_text(
+                    &output.aggregated_output.text,
+                    ctx.turn.model_info.truncation_policy.into(),
+                ),
+                status: ExecCommandStatus::Failed,
+            };
+            emit_exec_end(ctx, exec_input, exec_result).await;
+        }
         ToolEventStage::Failure(ToolEventFailure::Message(message)) => {
             let text = message.to_string();
             let exec_result = ExecCommandResult {
                 stdout: String::new(),
                 stderr: text.clone(),
                 aggregated_output: text.clone(),
-                exit_code: -1,
+                exit_code: Some(-1),
                 duration: Duration::ZERO,
                 formatted_output: text,
                 status: ExecCommandStatus::Failed,
@@ -550,7 +581,7 @@ async fn emit_exec_stage(
                 stdout: String::new(),
                 stderr: text.clone(),
                 aggregated_output: text.clone(),
-                exit_code: -1,
+                exit_code: Some(-1),
                 duration: Duration::ZERO,
                 formatted_output: text,
                 status: ExecCommandStatus::Declined,
@@ -583,7 +614,7 @@ async fn emit_exec_end(
                 stdout: Some(exec_result.stdout),
                 stderr: Some(exec_result.stderr),
                 aggregated_output: Some(exec_result.aggregated_output),
-                exit_code: Some(exec_result.exit_code),
+                exit_code: exec_result.exit_code,
                 duration: Some(exec_result.duration),
                 formatted_output: Some(exec_result.formatted_output),
             }),

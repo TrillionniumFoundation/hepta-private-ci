@@ -25,6 +25,7 @@ pub const EXEC_SIGNAL_METHOD: &str = "process/signal";
 pub const EXEC_TERMINATE_METHOD: &str = "process/terminate";
 pub const EXEC_OUTPUT_DELTA_METHOD: &str = "process/output";
 pub const EXEC_EXITED_METHOD: &str = "process/exited";
+pub const EXEC_INDETERMINATE_METHOD: &str = "process/indeterminate";
 pub const EXEC_CLOSED_METHOD: &str = "process/closed";
 pub const ENVIRONMENT_INFO_METHOD: &str = "environment/info";
 pub const ENVIRONMENT_STATUS_METHOD: &str = "environment/status";
@@ -81,6 +82,11 @@ pub struct InitializeParams {
     pub client_name: String,
     #[serde(default)]
     pub resume_session_id: Option<String>,
+    /// The client understands sequenced indeterminate exit observations and
+    /// retains process ownership until a real exit code is observed.
+    /// Omitted by older clients; required before process access or session resume.
+    #[serde(default)]
+    pub process_exit_observation_v1: bool,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -91,6 +97,10 @@ pub struct InitializeResponse {
     // TODO: Make this required once all supported exec-server versions return environmentInfo.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub environment_info: Option<EnvironmentInfo>,
+    /// Confirms this connection's process-exit observation contract. A missing
+    /// or false acknowledgement does not authorize process start or resume.
+    #[serde(default)]
+    pub process_exit_observation_v1: bool,
 }
 
 /// Information about an execution/filesystem environment.
@@ -335,9 +345,55 @@ pub struct ReadResponse {
     pub exit_code: Option<i32>,
     pub closed: bool,
     pub failure: Option<String>,
+    /// A sequenced loss of exit observation. This is never an exit or output EOF.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub indeterminate: Option<ExecIndeterminateStatus>,
     /// Whether the executor classified the process failure as a sandbox denial.
     #[serde(default)]
     pub sandbox_denied: bool,
+}
+
+impl ReadResponse {
+    /// Check exit evidence independently of output pagination. An indeterminate
+    /// event may follow the page cursor, but cannot also certify a known exit.
+    pub fn validate_exit_observation(&self) -> Result<(), &'static str> {
+        if self.exited != self.exit_code.is_some() {
+            return Err("process exit status is missing or contradicts exited");
+        }
+        if self.closed && !self.exited {
+            return Err("process output close has no observed exit");
+        }
+        if let Some(status) = self.indeterminate {
+            if status.seq == 0 {
+                return Err("indeterminate process event has sequence zero");
+            }
+            if self.exited || self.closed {
+                return Err("indeterminate process observation conflicts with terminal evidence");
+            }
+        }
+        Ok(())
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum ExecIndeterminateReason {
+    ExitObservationLost,
+}
+
+impl ExecIndeterminateReason {
+    pub fn message(self) -> &'static str {
+        match self {
+            Self::ExitObservationLost => "process exit observation was lost; exit is unconfirmed",
+        }
+    }
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub struct ExecIndeterminateStatus {
+    pub seq: u64,
+    pub reason: ExecIndeterminateReason,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
@@ -828,6 +884,14 @@ pub struct ExecExitedNotification {
 
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "camelCase")]
+pub struct ExecIndeterminateNotification {
+    pub process_id: ProcessId,
+    pub seq: u64,
+    pub reason: ExecIndeterminateReason,
+}
+
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "camelCase")]
 pub struct ExecClosedNotification {
     pub process_id: ProcessId,
     pub seq: u64,
@@ -857,6 +921,10 @@ mod base64_bytes {
             .map_err(serde::de::Error::custom)
     }
 }
+
+#[cfg(test)]
+#[path = "process_exit_observation_tests.rs"]
+mod process_exit_observation_tests;
 
 #[cfg(test)]
 mod tests {

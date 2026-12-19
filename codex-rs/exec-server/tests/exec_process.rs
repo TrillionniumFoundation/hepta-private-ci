@@ -914,6 +914,9 @@ async fn collect_process_output_from_events(
                 drop(session);
                 return Ok((stdout, stderr, exit_code, true));
             }
+            ExecProcessEvent::Indeterminate { reason, .. } => {
+                anyhow::bail!("unexpected unconfirmed process exit: {}", reason.message());
+            }
             ExecProcessEvent::Failed(message) => {
                 anyhow::bail!("process failed before closed state: {message}");
             }
@@ -937,6 +940,9 @@ async fn collect_process_event_snapshots(
                 ProcessEventSnapshot::Exited { seq, exit_code }
             }
             ExecProcessEvent::Closed { seq } => ProcessEventSnapshot::Closed { seq },
+            ExecProcessEvent::Indeterminate { reason, .. } => {
+                anyhow::bail!("unexpected unconfirmed process exit: {}", reason.message());
+            }
             ExecProcessEvent::Failed(message) => {
                 anyhow::bail!("process failed before closed state: {message}");
             }
@@ -1635,6 +1641,9 @@ async fn remote_exec_process_recovers_after_transport_disconnect() -> Result<()>
                 assert!(saw_exit, "closed must be delivered after exit");
                 assert_eq!(seq, last_seq + 1);
                 break;
+            }
+            ExecProcessEvent::Indeterminate { reason, .. } => {
+                anyhow::bail!("unexpected unconfirmed process exit: {}", reason.message());
             }
             ExecProcessEvent::Failed(message) => {
                 anyhow::bail!("process recovery failed: {message}");
