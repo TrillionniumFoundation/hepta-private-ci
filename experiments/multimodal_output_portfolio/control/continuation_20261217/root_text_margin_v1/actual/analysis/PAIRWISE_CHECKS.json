@@ -1,0 +1,425 @@
+{
+  "schema": "hepta.ndu.margin.final-arm-direction.review.v1",
+  "scope": "Pure immutable text and exact rational predicates only; no scientific rerun, no full 490-file reception.",
+  "verification": {
+    "bytes": 139501,
+    "sha256": "8876f449035d623ee17cbbd35b25f7d2e311761f2939c4dfbeb1eca6a063d4a9",
+    "git_blob": "4f4b994e092cda150e04506b45777e75d07d5be9"
+  },
+  "worker_git": "f68d986eab4690f0190275914694321b2f8c6361",
+  "tree_git": "a7a224d1490d709f61f760cd1213bbcb05403793",
+  "source_ranges": {
+    "worker": [
+      377,
+      395,
+      410,
+      413
+    ],
+    "tree": [
+      209,
+      214
+    ]
+  },
+  "direction": "ordered[a][b] = improvement(old=final_eval[b],new=final_eval[a]); lower=CE_a.lower-CE_b.upper.",
+  "checks_count": 60,
+  "checks": [
+    {
+      "name": "verification exact Git identity",
+      "passed": true
+    },
+    {
+      "name": "worker exact identity and report SHA",
+      "passed": true
+    },
+    {
+      "name": "tree exact identity and report SHA",
+      "passed": true
+    },
+    {
+      "name": "four outer arms",
+      "passed": true
+    },
+    {
+      "name": "joint_gated exactly three other arms",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/factorized_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/factorized_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/factorized_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/factorized_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/joint_ungated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/joint_ungated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/joint_ungated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/joint_ungated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/static_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/static_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/static_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "joint_gated/static_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated exactly three other arms",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_ungated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_ungated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_ungated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/joint_ungated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/static_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/static_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/static_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "factorized_gated/static_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated exactly three other arms",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/joint_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/joint_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/joint_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/joint_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/factorized_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/factorized_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/factorized_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/factorized_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/static_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/static_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/static_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "joint_ungated/static_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "static_gated exactly three other arms",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "static_gated/factorized_gated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "static_gated/factorized_gated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "static_gated/factorized_gated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "static_gated/factorized_gated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_ungated rational field shape",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_ungated exact 2^-32 margin",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_ungated exact strict comparison",
+      "passed": true
+    },
+    {
+      "name": "static_gated/joint_ungated reported unquantized lower subtraction",
+      "passed": true
+    },
+    {
+      "name": "full_neural_global_optimality_established remains false",
+      "passed": true
+    },
+    {
+      "name": "natural_population_improvement_established remains false",
+      "passed": true
+    },
+    {
+      "name": "deployment_accepted remains false",
+      "passed": true
+    },
+    {
+      "name": "provenance_authority_created_here remains false",
+      "passed": true
+    }
+  ],
+  "rows": [
+    {
+      "new_arm": "joint_gated",
+      "old_arm": "factorized_gated",
+      "strictly_accepted": false,
+      "quantized_ce_difference_lower": [
+        "-7910267643188762637326622451861382569100924025025",
+        "784637716923335095479473677900958302012794430558004314112"
+      ],
+      "unquantized_ce_difference_lower": [
+        "-8092955347855125502102083055950917946557915592897",
+        "784637716923335095479473677900958302012794430558004314112"
+      ]
+    },
+    {
+      "new_arm": "joint_gated",
+      "old_arm": "joint_ungated",
+      "strictly_accepted": false,
+      "quantized_ce_difference_lower": [
+        "-316624132456976770883907126088010288187771290744855",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "unquantized_ce_difference_lower": [
+        "-317354883275642222343008968504368429697599257016343",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ]
+    },
+    {
+      "new_arm": "joint_gated",
+      "old_arm": "static_gated",
+      "strictly_accepted": false,
+      "quantized_ce_difference_lower": [
+        "-219",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "unquantized_ce_difference_lower": [
+        "-730750818665451459101842416358141509827966271707",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ]
+    },
+    {
+      "new_arm": "factorized_gated",
+      "old_arm": "joint_gated",
+      "strictly_accepted": true,
+      "quantized_ce_difference_lower": [
+        "15820535286377525274653244903722765138201848049831",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "unquantized_ce_difference_lower": [
+        "15455159877044799545102323695543694383287864914087",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ]
+    },
+    {
+      "new_arm": "factorized_gated",
+      "old_arm": "joint_ungated",
+      "strictly_accepted": false,
+      "quantized_ce_difference_lower": [
+        "-142491530942110860167300318140282378955683797322487",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "unquantized_ce_difference_lower": [
+        "-142856906351443585896851239348461449710597780458231",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ]
+    },
+    {
+      "new_arm": "factorized_gated",
+      "old_arm": "static_gated",
+      "strictly_accepted": true,
+      "quantized_ce_difference_lower": [
+        "15820535286377525274653244903722765138201848049831",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "unquantized_ce_difference_lower": [
+        "15455159877044799545102323695543694383287864914087",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ]
+    },
+    {
+      "new_arm": "joint_ungated",
+      "old_arm": "joint_gated",
+      "strictly_accepted": true,
+      "quantized_ce_difference_lower": [
+        "158312066228488385441953563044005144093885645372209",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "unquantized_ce_difference_lower": [
+        "157946690819155659712402641835826073338971662236465",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ]
+    },
+    {
+      "new_arm": "joint_ungated",
+      "old_arm": "factorized_gated",
+      "strictly_accepted": true,
+      "quantized_ce_difference_lower": [
+        "284983061884221720334600636280564757911367594644537",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "unquantized_ce_difference_lower": [
+        "284252311065556268875498793864206616401539628373049",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ]
+    },
+    {
+      "new_arm": "joint_ungated",
+      "old_arm": "static_gated",
+      "strictly_accepted": true,
+      "quantized_ce_difference_lower": [
+        "158312066228488385441953563044005144093885645372209",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "unquantized_ce_difference_lower": [
+        "157946690819155659712402641835826073338971662236465",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ]
+    },
+    {
+      "new_arm": "static_gated",
+      "old_arm": "joint_gated",
+      "strictly_accepted": false,
+      "quantized_ce_difference_lower": [
+        "-219",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "unquantized_ce_difference_lower": [
+        "-730750818665451459101842416358141509827966271707",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ]
+    },
+    {
+      "new_arm": "static_gated",
+      "old_arm": "factorized_gated",
+      "strictly_accepted": false,
+      "quantized_ce_difference_lower": [
+        "-7910267643188762637326622451861382569100924025025",
+        "784637716923335095479473677900958302012794430558004314112"
+      ],
+      "unquantized_ce_difference_lower": [
+        "-8092955347855125502102083055950917946557915592897",
+        "784637716923335095479473677900958302012794430558004314112"
+      ]
+    },
+    {
+      "new_arm": "static_gated",
+      "old_arm": "joint_ungated",
+      "strictly_accepted": false,
+      "quantized_ce_difference_lower": [
+        "-316624132456976770883907126088010288187771290744855",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "unquantized_ce_difference_lower": [
+        "-317354883275642222343008968504368429697599257016343",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ]
+    }
+  ]
+}
