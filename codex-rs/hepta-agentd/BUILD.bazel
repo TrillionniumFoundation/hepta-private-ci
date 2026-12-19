@@ -26,13 +26,21 @@ _HOS2_NOTES_FIXTURES = [
     "tests/fixtures/notes-document-observation-v1.json",
 ]
 
+_ORIGINAL_TEST_COMPILE_INPUTS = [
+    "tests/fixtures/android-bound-text-v1.json",
+    "tests/support/neuron_generation.rs",
+    "//codex-rs/hepta-neuron:tests/support/joint_synthetic.rs",
+    "//codex-rs/hepta-neuron:tests/fixtures/joint-synthetic-v1.json",
+]
+
 codex_rust_crate(
     name = "hepta-agentd",
-    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
     crate_name = "codex_hepta_agentd",
     extra_binaries_non_windows = [
         "//codex-rs/cli:codex",
         "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
+        "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
     ],
     integration_compile_data_extra = [
         "src/dev_memory_owner_protocol.rs",
@@ -47,7 +55,10 @@ codex_rust_crate(
         "//scripts/memory_cell_native:native_tick_interop.py",
     ],
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
-    unit_test_extra_binaries = ["//codex-rs/cli:codex"],
+    unit_test_extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
+    ],
     windows_unit_test_namespaces = ["prompt_runtime::tests::"],
 )
 
@@ -64,7 +75,7 @@ rust_library(
     name = "hepta-agentd-cognitive-write-qualification-lib",
     testonly = True,
     srcs = glob(["src/**/*.rs"]),
-    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES,
+    compile_data = _HCSN_PEN_FIXTURES + _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     crate_name = "codex_hepta_agentd",
     crate_root = "src/lib.rs",
@@ -96,7 +107,7 @@ rust_binary(
 
 rust_test(
     name = "hepta-agentd-cognitive-write-qualification-test-bin",
-    compile_data = _HOS2_NOTES_FIXTURES,
+    compile_data = _HOS2_NOTES_FIXTURES + _ORIGINAL_TEST_COMPILE_INPUTS,
     crate = ":hepta-agentd-cognitive-write-qualification-lib",
     crate_features = _COGNITIVE_WRITE_QUALIFICATION_FEATURES,
     data = [
