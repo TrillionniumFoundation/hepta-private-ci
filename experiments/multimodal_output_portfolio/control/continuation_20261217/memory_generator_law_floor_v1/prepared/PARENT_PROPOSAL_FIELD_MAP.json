@@ -1,0 +1,220 @@
+{
+  "schema": "hepta.memory-generator.parent-proposal-map.v1",
+  "scope": "Exact data-field and source-block mapping for parent author; not a new algorithm or executable parent",
+  "worker": "97481871a5e3907985dc8bc9cbfa88364450a4d8",
+  "model": "fc39ac08d7fadf8fcb9d11e5c3ab8cb710e2ca7c",
+  "old_parent": "d5e2b22a524939f665ccfe1ec7e9b078cfe78dba",
+  "reusable_parent_function": {
+    "name": "inspect_root_repairs",
+    "source_start_line": 183,
+    "source_end_line": 407,
+    "identity": {
+      "bytes": 17128,
+      "sha256": "a443144481e210f8e7806412c6ac7f148babaa7d5f5531a4720091ffdf576606",
+      "git_blob": "13cdbd8cf0065916f41e37f1f2c6c6f612a38bb4",
+      "lines": 225
+    },
+    "reuse_boundary": "row schema, fixed counts/order, probes and margins, wavefront prefixes, stages, complete/fallback outcomes can be retained; old arm/round/file wrapper and old aggregate verification fields need the explicit adaptations below"
+  },
+  "gradient_blocks": [
+    {
+      "name": "adapter_w",
+      "shape": [
+        4,
+        4,
+        768
+      ],
+      "words": 12288,
+      "gradient_bytes": 49152
+    },
+    {
+      "name": "adapter_b",
+      "shape": [
+        4,
+        4
+      ],
+      "words": 16,
+      "gradient_bytes": 64
+    },
+    {
+      "name": "flow1_w",
+      "shape": [
+        32,
+        44
+      ],
+      "words": 1408,
+      "gradient_bytes": 5632
+    },
+    {
+      "name": "flow1_b",
+      "shape": [
+        32
+      ],
+      "words": 32,
+      "gradient_bytes": 128
+    },
+    {
+      "name": "flow2_w",
+      "shape": [
+        16,
+        32
+      ],
+      "words": 512,
+      "gradient_bytes": 2048
+    },
+    {
+      "name": "flow2_b",
+      "shape": [
+        16
+      ],
+      "words": 16,
+      "gradient_bytes": 64
+    },
+    {
+      "name": "head0_w",
+      "shape": [
+        16448,
+        16
+      ],
+      "words": 263168,
+      "gradient_bytes": 1052672
+    },
+    {
+      "name": "head0_b",
+      "shape": [
+        16448
+      ],
+      "words": 16448,
+      "gradient_bytes": 65792
+    },
+    {
+      "name": "head1_w",
+      "shape": [
+        3072,
+        16
+      ],
+      "words": 49152,
+      "gradient_bytes": 196608
+    },
+    {
+      "name": "head1_b",
+      "shape": [
+        3072
+      ],
+      "words": 3072,
+      "gradient_bytes": 12288
+    },
+    {
+      "name": "head2_w",
+      "shape": [
+        16000,
+        16
+      ],
+      "words": 256000,
+      "gradient_bytes": 1024000
+    },
+    {
+      "name": "head2_b",
+      "shape": [
+        16000
+      ],
+      "words": 16000,
+      "gradient_bytes": 64000
+    },
+    {
+      "name": "head3_w",
+      "shape": [
+        12288,
+        16
+      ],
+      "words": 196608,
+      "gradient_bytes": 786432
+    },
+    {
+      "name": "head3_b",
+      "shape": [
+        12288
+      ],
+      "words": 12288,
+      "gradient_bytes": 49152
+    }
+  ],
+  "total_generator_words": 827008,
+  "total_gradient_bytes": 3308032,
+  "frozen_policy_words": 115,
+  "policy_byte_range": [
+    57088,
+    57548
+  ],
+  "policy_sha256": "dc100bc72193e2615e83e28b01e9ea1767b5ca745df17eab45087453cc52965d",
+  "proposal_fixed_fields": {
+    "objective": "continuous-soft-policy-joint",
+    "generator_step_schema": "fixed-policy-generator-soft-step.v1",
+    "generator_parameters": 827008,
+    "frozen_policy_parameters": 115,
+    "gradient_block_count": 14,
+    "gradient_scope": "14 generator blocks; fixed policy derivatives through h retained",
+    "policy_bytes_unchanged": true,
+    "policy_probabilities_and_count_law_frozen": false,
+    "surrogate_text_route": "text-initial-memory-v1",
+    "surrogate_initial_memory_detached": false,
+    "step": "1/8",
+    "global_norm_cap": "1/1",
+    "parameter_clip": [
+      "-4",
+      "4"
+    ],
+    "soft_step_metadata_scope": "pre-repair candidate only",
+    "nominal_soft_step_and_new_edit_radius": [
+      "1/8",
+      "8"
+    ],
+    "total_proposal_norm_certified": false,
+    "full_gradient_arrays_saved": false,
+    "actual_serialized_objective_gradient_claimed": false,
+    "self_normalized_ratio_gradient": false
+  },
+  "float_fields": {
+    "encoding": "16 lowercase hexadecimal big-endian binary64 words",
+    "surrogate_value_f64_bits": "finite scalar loss point",
+    "gradient_l2_f64_bits": "finite >=0 norm of all 14 blocks; actual source sum double squares then sqrt",
+    "scale_f64_bits": "exact recorded Python binary64 result of (1/8)/max(1,norm)",
+    "parent_can_check_finite_and_scale_relation": true,
+    "parent_can_recompute_norm_from_hashes": false
+  },
+  "gradient_hash_fields": {
+    "gradient_blocks": "exact ordered name/bytes list plus 64-hex SHA per full contiguous F32LE block",
+    "gradient_commitment_sha256": "64 hex; source SHA256 over name ASCII + NUL + raw gradient block, in the exact 14-block order; individual block hashes do not reconstruct this commitment"
+  },
+  "adaptations": [
+    "Use exactly raw_files['proposal.json'] and raw_files['decision.json']; no ARMS/ROUNDS loops.",
+    "Use constant POLICY_SHA above instead of POLICY_INPUTS['selected_policy']['sha256'].",
+    "Bind candidate_checkpoint_sha256 to decision['candidate_checkpoint_sha256'] (old Q1 uses proposed_checkpoint_sha256). Old checkpoint binds decision['old_checkpoint_sha256']; additionally check full 3 cp identities and unchanged 460 policy bytes.",
+    "Require proposal's two memory-route fields in addition to the original generator-only fields.",
+    "verification['proposal_work'] must equal proposal['root_text_repair'] completely. New worker has no old per-field proposal_solver_* aggregates; parent may derive its own summary from the one repair row.",
+    "Require verification.proposal_calls==1 and proposal_returned==true on completed success; interrupted/exception prefixes do not imply a returned finite proposal.",
+    "Root id/length fields remain the original 8 train ids and lengths (10,14,13,9,24,21,13,11); root target hashes may be linked directly to the admitted bank train targets or fresh baseline targets_sha256[0], never supplied to actor.",
+    "Do not reuse old Q1 CE-and-B commit predicate: this new protocol is strict CE AND 32 exact own-law floors; historical B and CE-and-B remain separately false."
+  ],
+  "repair_outcomes": {
+    "same_definition_as_M281": true,
+    "finite_fallbacks": [
+      "solver_cpu_budget",
+      "solver_wall_budget",
+      "nonfinite_generation",
+      "dual_reconstruction_drift",
+      "F32 parameter box; no post-certificate clamp",
+      "combined exact F32 head edit exceeds radius",
+      "actual F32 legal margin or decoded target mismatch"
+    ],
+    "successful_solver_stops": [
+      "completed_fixed_sweeps",
+      "stationary_complete_sweep"
+    ],
+    "fallback": "unchanged soft candidate",
+    "outer_exception_boundary": "Nonfinite surrogate/gradients, source/byte guards or shared main deadline may raise instead of returning a finite fallback; no completed scientific result then.",
+    "receipt_scope": "F64 diagnostics are point observations; hashes alone do not replay private features, logits, soft checkpoint or multipliers. Applied repair R8 is relative to soft center, not incumbent total."
+  },
+  "validation_gradient_layout_note": "Validation files are 3,308,544 B each: 3,308,032 generator-gradient bytes plus 512 bytes for 8×16 initial-tensor gradients. They are prior validation evidence, not an automatic claim of this new proposal's gradients.",
+  "source_execution": false
+}
