@@ -1017,3 +1017,41 @@ F32WordCell adapter 的实际 A 验证绑定 ad3fbbbf 与原 just fmt 补丁 cae
 原 Mac supervisor 的确切 request 未启用 engine_scratch_protocol，相关清理路径只针对 Linux 原 job 的 engine-scratch；该路径不能解释此 Mac 任务 target 丢失，原因仍未知。Kaggle 的早先三项检查返回 HTTP_ERROR，后续只读 evaluate 管理记录仍未取得确定的原历史结果；没有据此派发科学或原生任务。当前 Rust 执行路径需在符合原工具和测试约束的环境中完成，不把 provider 可用等同于完整四包可运行。
 
 本轮 workspace 执行器曾离线，M1 沿已保存的完整源码读取记录和 Git 原始 blob 完成逐字核对与发布。执行器恢复后，两份数学原稿、source/root reviews、旧数值 reader 的失败与成功结果及原发布回执均已按先前 SHA 原样读取，没有从摘要重造。上一固定 9c 报告与完整证据包已实际替换 Library 原文件为第 5 / 第 4 版，原 IDs 不变，保存后的文件属性和 SHA 已核对。当前增量在独立目录组装，按明确文件清单与新的 Git 身份核验，再更新同一 Library 文件；上传完成只按实际回执记录。
+
+## 12. 后续原生终局读取与整数系数增量
+
+本节增量在固定6b06a04b报告之后形成；前文各工程门与自然试验继续按其原固定时点理解。自然E64与后继训练的新原件正在独立验收，随后更新完整进度。
+
+### 12.1 当前真实终局读取已发布和格式化
+
+新增接口直接读取真实Ledger、Memory和run owner：完整当前frontier必须已被witness确认，精确record/episode的Outcome仍在活动集合，原Decision、Outcome和relation三份签名各自仍有效，来源版本、单位、成熟时刻和独立角色保持原规则。所有I/O完成后才取实际最终时钟。历史ACK始终保留其历史含义；返回对象私有构造、不可反序列化、DENY_ALL并带检查时刻，读取不追加、不修复witness。
+
+语义实现8dd48951以f24a18f8为父，12文件599+/1−；三方已审，七个已有文件的逆向差分逐字还原父版。九项真实owner回归定义涵盖更正/冷重开、Outcome或Decision撤销、未确认尾段、缺失效用、Memory变化、三个单独过期签名及入队边界，尚未编译执行。
+
+原formatter作业1a28d2ce55c-774e-7af6实际完成just fmt和just fmt --check，均exit0。47件原件、12份前后像与完整patch应用结果独立核验；八份确切格式化后像已推20b8dbcb8daf7a9dcbc134212bfde3085855e1eb，[PR #8653](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8653)。当前总差分1088+/74−包含机械排版，不扩大原语义验证声明。依据为[源审阅](native_current_terminal_stage1_source_review.json)、[独立peer](native_current_terminal_stage1_code_peer.json)、[根审阅](native_current_terminal_stage1_root_source_review.json)和[格式化发布回执](NATIVE_CURRENT_TERMINAL_FORMATTER_PUBLICATION_RECEIPT.json)。下次固定原生门必须包含learning-ledger；同次执行的时长/耐久捕获组合正在另行实现。
+
+### 12.2 有界整数系数核与完整数值原件
+
+已实现纯整数参考核：
+\[
+t=n/10^9,\quad D=e^{-\delta t},\quad H=\int_0^t e^{-\delta s}\,ds,\quad B=cH.
+\]
+输入为整数纳秒及精确Q32参数，声明域\(0\le t\le600,\ 0\le\delta\le8,\ |c|\le8\)，超域返回错误。最少缩放\(k\le14\)使\(\delta t/2^k\le1/2\)，有向Q56奇偶Taylor区间随后按\(D'=D^2,\ H'=H(1+D)\)倍增。每轮使用同一旧D/H；有符号floor/ceil和最近偶数Q32输出均明确。完整声明域的中间值严格小于\(2^{123}\)，可移植为checked i128。
+
+独立200位Decimal reader实际完成1,120输入、224时间/率组合、4,480单步目标误差检查、12项非法输入及六项有符号ties-even，全部通过。最大122bit和观测区间宽度只描述这些输入；全域字宽结论来自单独证明。0.226382秒仅是本地数学检查耗时，未读取实际设备时钟、执行训练或HIA。
+
+若continuation本身为精确Q32且绝对值不超过M，单步未投影误差至多
+\[
+\epsilon_B+M\epsilon_D+2^{-33};
+\]
+若continuation另有近似误差，还需加实际非负\(\widehat D\epsilon_{\rm cont}\)。B可到±4800，因此真实adapter仍须遵守旧递归instant/terminal/bounds；没有放宽原±8标签域。HIA当前u64接口也不能直接承载128位中间乘积。
+
+[源码](affine_integer_reference/affine_q56_reference.py)、[独立reader](affine_integer_reference/verify_affine_q56_reference.py)、[完整推导](affine_integer_reference/AFFINE_Q56_INTEGER_BOUNDS_ZH.md)、[独立peer](affine_q56_integer_independent_peer.json)与[原始数值包](runtime_evidence/AFFINE_Q56_ORIGINAL_NUMERIC_RUN.zip)一同保留。包内全部1,120向量及执行时原稿不改；后来仅澄清continuation条件和严格字宽表述，[三行说明与差量](affine_integer_reference/AFFINE_Q56_PROOF_CLARIFICATION.json)明确代码与数值未重跑。Rust移植正在按现有fixed/recursive原接口独立实施。
+
+### 12.3 PyAV修正和原E64版本分开核验
+
+旧canonical assembly_v2的一行side_data修正及manifest已推[PR #8654](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8654)，提交27025a1e，以完整切片保留次序及重复类型；三文件、逆向差分和远端原字核验通过。它与独立v11实际使用.values()的来源不同，不能借v11成功宣称该切片源已执行。
+
+本任务一次单媒体诊断曾launch_unknown，现已正常retire_unobserved且禁止未来启动；历史是否执行仍未知，没有全机quiescence或效果回滚结论，也没有重放请求。详见[发布回执](PYAV19_SOURCE_REPAIR_PUBLICATION_RECEIPT.json)、[原源与未知派发归档](runtime_evidence/NATURAL16_PYAV19_SOURCE_AND_UNKNOWN_DISPATCH_V2.zip)及[正常退役原件](NATURAL16_PYAV19_RETIRE_UNOBSERVED.original.json)。
+
+研究3f02的原E result和接收契约已由根全文核验：64forward、16packets、294项清单加result共295件/2,767,770字节，accepted=false为该编码阶段契约的设计值，训练/自然质量/组合收益字段均false。[根原件检查](UPSTREAM_E64_ORIGINAL_RESULT_ROOT_REVIEW.json)只证明此次列明的结构检查。后续d583已公开全部bank及训练后继记录，本任务继续按新原件更新，绝不把旧P4失败当成所有后来P/E的状态。

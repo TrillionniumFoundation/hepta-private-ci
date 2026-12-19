@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.native-current-terminal.formatter.static-peer.v1",
+  "status": "static_peer_passed_no_required_change",
+  "base_commit": "f24a18f814175fd2b8ce8a3f7b8047d7ef00c5fe",
+  "source_commit": "8dd489514f7bd33a4824a82089e199cc2b898234",
+  "source_tree": "3d557a6dcc2cdaab78e9a4835b4b18fd7b5dd8f8",
+  "controller": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/run_current_terminal_formatter.py",
+    "bytes": 12902,
+    "sha256": "3846cff1b8d7b14dd32f9d62ae914615d533a54e33e173ef823ea7801fc550ae"
+  },
+  "scope_delta": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/controller_scope_delta.patch",
+    "bytes": 5180,
+    "sha256": "616b9e5a396000f69a5904c967b85a304b770f18349195285bc95dcc7c60ce85"
+  },
+  "bootstrap": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/bootstrap_stdin.py",
+    "bytes": 1310,
+    "sha256": "0036a6bf156153a8dd0b56deda1e44c2f9f13a61c5d78053b14d7dd508b95f8c"
+  },
+  "inputs": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/INPUTS.json",
+    "bytes": 257602,
+    "sha256": "a505717b3710e9ad033820a0eb5f80217837111c2fca24fe73be21586ee0e206"
+  },
+  "input_zip": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/CURRENT_TERMINAL_FORMAT_INPUT.zip",
+    "bytes": 60476,
+    "sha256": "816cd86159182d20ab958cd3f0b81129c92516dcd1c75b6af02a5f06ed38335f"
+  },
+  "author_review": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/AUTHOR_SOURCE_REVIEW.json",
+    "bytes": 9731,
+    "sha256": "6365bee0f83a1a45debe0e5ad4acc15a33d4dcef05d076040d999de322e8d443"
+  },
+  "published_source_readback": {
+    "path": "/tmp/ndu-1786-delivery/native_current_terminal_formatter_v1/PUBLISHED_SOURCE_READBACK.json",
+    "bytes": 3149,
+    "sha256": "9ddb111e2ac4e74ed368f53823d5734d9a1323fa69694c9271a7df9135875794"
+  },
+  "checks": [
+    "Actual full controller diff against successful M1 controller exactly equals the declared scope patch; both new Python files parse without execution.",
+    "Only source/base/tree identities, 12 selected paths, ledger Cargo support replacing neuron, 20-file count, and exact author-manifest checks change. Original formatter command, PATH resolution, tools/config identities, failure/finally collection are unchanged.",
+    "All 20 embedded file byte counts/SHA256/Git blob identities recomputed; all 12 candidate files match independently frozen author/source peer.",
+    "Seven common support files byte-match original successful M1 inputs; sole new ledger Cargo manifest independently fetched at exact f24 and matches embedded SHA/blob.",
+    "Original scoped formatter derives exact per-file cwd for agentd and learning-ledger; edition 2024 and imports_granularity=Item,skip_children=true flags remain asserted before calling original just fmt then just fmt --check.",
+    "Bootstrap limits encoded input, pins exact 60476-byte archive SHA, three member set/CRC and full member hashes, creates one independent task directory/files without overwrite, fsyncs and execs exact controller once.",
+    "Input ZIP CRC and three extracted-member byte equality checked without running bootstrap/controller.",
+    "Runtime-provided fixed-commit source readback lists same 12 hashes/blobs; no movable ref or old local partial source is used."
+  ],
+  "counts": {
+    "selected": 12,
+    "support": 8,
+    "embedded_files": 20
+  },
+  "boundary": {
+    "only_runtime_agent_may_dispatch": true,
+    "peer_started_job": false,
+    "formatter_executed_by_peer": false,
+    "native_build_or_test": false,
+    "science": false,
+    "automatic_install": false,
+    "source_changed_by_peer": false,
+    "old_A_target_touched_by_peer": false
+  },
+  "previous_formatter_jobs": "Peer has no running or uncertain formatter; prior N v2 and M1 v1 were completed and collected.",
+  "new_support_pin": {
+    "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+    "git_blob": "ffa6b061fda885aabe867895814c98ff1b3f4092",
+    "sha256": "e9add29beae221f63e59695052a59655a2c376753005f55d65d2c516636fbf46"
+  }
+}
