@@ -149,8 +149,11 @@ impl AgentdSharedReplayHostV1 {
         })??;
         require_same_source(&source, self.read_source(policy_id).await?)?;
         learning.with_writer(|writer| -> Result<(), Error> {
+            let read_at = current_time(&source)?;
+            let records = writer.read_dataset_records(dataset, read_at)?;
+            // Use one fresh time after the final owner read for both the
+            // retained Memory window and every original signed relation.
             let now = current_time(&source)?;
-            let records = writer.read_dataset_records(dataset, now)?;
             let current = verify_decision_replay_bindings_v1(&source, source.consumer(),
                 dataset, &records, writer.verifier(), bindings, now)
                 .map_err(SharedTerminalCellError::from)?;
