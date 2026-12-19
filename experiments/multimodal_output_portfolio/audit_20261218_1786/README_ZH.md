@@ -476,6 +476,20 @@ N=1 时令 α=||x||²/λ、r0=xᵀp−y，问题只剩严格单调标量方程 z
 
 对任意实数 θ 和 dual 可行 v，参数误差不超过 sqrt(2[J(θ)−D(v)]/λ)；实际计算须使用严格的 primal 上界与 dual 下界。分布式节点可合并向量 Σx_iv_i 及局部共轭项，但必须先合并向量再计算平方范数，保留跨节点内积。完整推导见 [CE_FIXED_FEATURE_DUAL_EDIT_ZH.md](CE_FIXED_FEATURE_DUAL_EDIT_ZH.md)，经独立同行复核；没有新增拟合或加速测量。学习 encoder、decoder、forward law 或参数依赖 bootstrap target 时，仍须处理它们各自的训练与递归估计。
 
+### 5.10 多样本 critic 的统计误差还依赖什么
+
+完整来源记录解决了数据身份，有限样本泛化还需要抽样条件。固定 encoder、prior、行为与 target law、风险率 η 和 ridge λ 后，假设每个动作 a 有 n_a≥1 个独立同分布 episode；总体支持满足 |x_j|≤b_aj、R_a²=Σ_j b_aj²，并在正则总体最优点 θ_a^λ 上有 |xᵀθ_a^λ−Y|≤B_a。令 cη(B)=(exp(ηB)−1)/η，η=0 时取 B。把 Hoeffding 只用于这个与本批样本无关的总体最优点，再利用经验目标的 λ 强凸性，可得
+
+\[
+\|\widehat\theta_a-\theta_a^\lambda\|_2
+\le \frac{c_\eta(B_a)R_a}{\lambda_a}
+\sqrt{\frac{2\log(2d_a/\delta_a)}{n_a}}
+\]
+
+以至少 1−Σ_aδ_a 的条件概率同时成立。动作集合与置信预算应预先固定，或仅依赖所条件化的动作分配序列/计数；n_a=0 的动作不在结论内。这条证明无需覆盖整个参数域。它比较同一正则总体 critic，表示误差、ridge 偏差、标签/特征误差和部署数值误差仍有各自来源；已针对实际 Q24 参数验证的误差界不能重复加一次参数舍入。
+
+完整推导还给出总体目标的 Hessian 路径界，以及表示、正则与统计/数值误差的风险上界，见 [CE_FINITE_SAMPLE_REGULARIZED_CRITIC_ZH.md](CE_FINITE_SAMPLE_REGULARIZED_CRITIC_ZH.md)。两次独立数学复核通过，没有新增拟合或采样。K 的签名、唯一 episode ID 和当前来源检查本身不证明 iid、逐状态动作覆盖或全局 NDU 改善。
+
 ## 6. 本轮代码修改与验证
 
 ### 6.1 修复原始坐标被重复白化变换
@@ -601,7 +615,7 @@ fit 前后重新检查 owner 当前来源，分别保存数值结果、后检查
 
 ### 6.13 主线新驻留量修复与当前集成来源
 
-[PR #8641](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8641) 发布 d1e19908696c216ed5ef5582af746630ab9e1690，在 F 上集成主线 14454→45f4 的完整四文件树差量。两位审阅者分别从三个精确 Git tree 重新合并，四项均无冲突且候选字节一致。text、single feature、batch 和 shared 观测保留已加载内存下限；共享 V3 先规范化再计算摘要。现有 gated CPU F32 用例已返回 handle 的实际驻留量，源级判断其预期不变。此提交只声明这四文件修复的集成，不声明整个 main 祖先已合并。G 以 H 为父包含该修复；当前最终 J 继续继承 I/G，四包原生门将验证其实际组合。
+[PR #8641](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8641) 发布 d1e19908696c216ed5ef5582af746630ab9e1690，在 F 上集成主线 14454→45f4 的完整四文件树差量。两位审阅者分别从三个精确 Git tree 重新合并，四项均无冲突且候选字节一致。text、single feature、batch 和 shared 观测保留已加载内存下限；共享 V3 先规范化再计算摘要。现有 gated CPU F32 用例已返回 handle 的实际驻留量，源级判断其预期不变。此提交只声明这四文件修复的集成，不声明整个 main 祖先已合并。G 以 H 为父包含该修复；当前最终 K 继续继承 J/I/G，四包原生门将验证其实际组合。
 
 ### 6.14 从单条 Decision 到完整训练批次
 
@@ -609,7 +623,7 @@ fit 前后重新检查 owner 当前来源，分别保存数值结果、后检查
 
 [PR #8644](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8644) 已发布 J 提交 397c25864d2a8ec44657b0e8f7e09fb77a0c18a0：一个保留的 Cell owner/definition、多个 Decision、逐项原签署 binding 指定的 Memory policy，以及原始完整 Dataset receipt。六文件增加 711 行、删除 12 行；先核完整键集，再解析并去重来源，使用一次原 witnessed Cell history 读取。历史材料与完整序列化 Memory/grant 材料分别限 1 MiB，最多 64 条 Decision、4096 条 dataset records。所有 Memory await 和最后 Ledger I/O 之后取同一实际时间，核原 source、dataset producer 与 Generator 时窗。
 
-七项测试源码使用真实 Cell/witness 文件、Memory、Ledger 和签名，覆盖不同来源与冷重开、共享来源及旧摘要、缺失/替换/签名错配、更正与实际 grant revision/撤回、原有效期端点和两类容量。容量测试已按实际 Ledger 上限修正：32 个 Decision 与 32 个 Outcome，合法候选集合下的历史材料保守下界为 1,118,696 字节。root 和独立 peer 全文审阅通过，旧公开类型/构造/payload 与成功摘要聚合字节也已精确比较；原生门仍待执行。此阶段产出完整合法来源集合，多行 terminal 数值冻结与采用继续单独实现。
+七项测试源码使用真实 Cell/witness 文件、Memory、Ledger 和签名，覆盖不同来源与冷重开、共享来源及旧摘要、缺失/替换/签名错配、更正与实际 grant revision/撤回、原有效期端点和两类容量。容量测试已按实际 Ledger 上限修正：32 个 Decision 与 32 个 Outcome，合法候选集合下的历史材料保守下界为 1,118,696 字节。root 和独立 peer 全文审阅通过，旧公开类型/构造/payload 与成功摘要聚合字节也已精确比较；原生门仍待执行。J 阶段产出完整合法来源集合；多行 terminal 数值冻结随后由 §6.16 的 K 实现，采用仍需独立接线。
 
 后续共同训练还须独立核对 feature/action/prior、behavior/run/units/delay 与每个 episode 的唯一当前 Terminal Outcome。来源集合合法本身不产生共同训练 scope。更正后的 Outcome 仍使用原 Decision sample ID，不能作为第二个样本累计；不同 ID 也不自动证明统计独立。
 
@@ -619,7 +633,15 @@ fit 前后重新检查 owner 当前来源，分别保存数值结果、后检查
 
 [PR #8643](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8643) 已发布 I 提交 ab53b0f22becd70f1f8098d5fbaab6b093384f9d，两文件增加 9 行、删除 2 行。旧 D 的独立 observation 和 E 的 freeze 在最后一次 Ledger 读取前取时间；较慢读取可能使之后的校验仍沿用旧时刻。现在先完成原 owner 读取，再取实际 authbus 时间，以该时刻校验原 Memory、完整 dataset producer 与 Generator 关系。E 的 Outcome 时间和 frozen_at 同样采用读取后的时刻；revalidate 及 fit 前后检查随之修正。
 
-两轮独立调用与摘要审查确认：原 API、签名域、关系摘要、数值公式、量化和历史 receipt 保持原定义，F 仍保留自己的最后检查。该修复不把顺序观测称为跨 owner 原子撤回快照。原生格式化、测试与 fix 尚未执行；A 的运行源没有改变，下一固定四包门已准备为继承该修复的 J。
+两轮独立调用与摘要审查确认：原 API、签名域、关系摘要、数值公式、量化和历史 receipt 保持原定义，F 仍保留自己的最后检查。该修复不把顺序观测称为跨 owner 原子撤回快照。原生格式化、测试与 fix 尚未执行；A 的运行源没有改变，下一固定四包门已准备为继承该修复的 K。
+
+### 6.16 完整来源到多样本终局 critic 拟合
+
+[PR #8645](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8645) 已发布 K 提交 ed46971f1e801163c826a292248b16f5324362d1，五文件增加 559 行。K 从 J 的完整 owner 来源集合派生所有数值行，逐项核对原 mean-head scope、feature/encoder/action 顺序契约、behavior/run、单位与 delay；每条 Decision 都必须有唯一当前 Terminal Outcome。任一待定、删失、缺失、歧义或越界标签都会拒绝整个批次。
+
+私有 Arc 保留完整来源与历史一次；修订后的标签沿用原 Decision sample ID。拟合前后重新读取当前来源，复用原 masked ridge 的逐动作归一化、N=0 行和辅助行保留，并分别保存数值结果与拟合后来源校验结果。重核比较原历史项，允许无关的合法 Cell 尾部推进。原 F 的单行发布域和 ABI 保持不变，多行发布正在独立接线。
+
+七项回归源码覆盖真实两 Decision/两 Memory/完整 Dataset、两种预先批准的 action 行顺序、整批拒绝、数值失败留存、更正、第二源撤回、有效期端点及实际 late-abstain。N=2 用例独立核对设计矩阵行 (1,1/2,1)、(−1,1/2,1)，标签 (1,2)，λ=1、prior=0 的解 (−1/4,1/3,2/3)，并核对完整 payload 与辅助行。两次独立源码复核及 diff 检查通过；这些是待运行的测试源码，未记作已执行测试。
 
 ## 7. 已有研究结果怎样影响当前决策
 
@@ -671,7 +693,7 @@ HIA 对该方向有实际用途，优先落点是明确、可界定的小型控�
 | 正确的 NDU 条件矩与坐标 | 本轮两项源码修复、回归用例、独立有理算术 | 见本轮原生执行记录 |
 | 有限联合动态控制 | solver 已移植，路径预算与真实 owner 测试已补 | 接实际生成器、正确状态映射与实测成本 |
 | 资源时钟与共同因子 | 本轮解析模型与固定采样诊断 | 自然模型的条件 joint law 识别和校准 |
-| 完整训练批次 | 已定位单条 observation 与全 objective dataset 的接线差异；多来源 cohort 源码已发布 | 共同 scope、多样本 terminal 标签/拟合与修订来源，固定源原生门 |
+| 完整训练批次 | 多来源 cohort、共同 scope、全批终局标签和 masked 拟合源码已发布；修订与撤回路径已补 | 固定源原生门、多行参数发布/冷加载与后续独立评价 |
 | 递归 critic | 既有凸目标、普通 Colab 原件；已证明均值矩不足以恢复 CE | 当前候选的合法指数评估、真实联合 transition/冻结 continuation、总体误差 |
 | 四媒体联合学习机制 | 有限 codec、两个共享参数的实际正结果 | 可学习的多模态神经 decoder 与 encoder |
 | 自然任务 | 真实特征实验存在；自然联合 decoder 训练仍为设计 | 冻结来源分离的配对数据、完整输出、评价与同预算对照 |
@@ -723,7 +745,8 @@ NDU 本身的具体定义另以仓库论文来源和固定原始 TeX 为准；�
 | [#8642](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8642) | 单样本精确 ridge 与直接舍入误差界 | 3,669 个精确算术输入、六项新增原生测试源码、两次代码审阅，原生待执行 |
 | [#8643](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8643) | 来源 observation 与终局冻结在最后 Ledger 读取后取实际时间 | 两文件小修、独立调用/摘要审阅，原生待执行 |
 | [#8644](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8644) | 完整多 Decision、多 Memory 来源的 Cell cohort | 七项真实 owner 测试源码、两次独立审阅、旧摘要逐字兼容，原生待执行 |
+| [#8645](https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8645) | 全批终局标签、稳定样本身份与多行 masked critic fit | 七项真实 owner 用例源码、独立 N=2 解与两次审阅，原生待执行 |
 
-#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加，#8637 再叠加于 #8635，#8638 叠加于 #8637，#8639 叠加于 #8638，#8640 叠加于 #8639，#8641、#8642、#8643 与 #8644 再依次叠加。上述源码均已发布；研究证据按 #8631 的固定审计提交保存，当前报告与同次 evidence bundle 的索引给出精确版本。前五个 PR 非 draft，后十二个待原生门；截至 2026-12-18 23:15 America/New_York 的状态复核，#8628 的 v8-canary success，blocking-ci 为 in_progress，architecture convergence 此次返回 queued；blocking-ci 的三个 native shard 已 success，剩余 shard 0 正在执行原生测试。G 的三个工作流仍 queued。这些观察没有通过结论，PR 尚未合入受保护 main。GitHub mergeable 字段会暂态变化，不能把单次 false 当成实际冲突；旧时点的 mergeable 结果不作为当前门状态。
+#8628 叠加在 #8627 上；#8629–#8631 以 main 为基线。#8632 以受控生成分支为基线，#8633–#8635 依次叠加，#8637 再叠加于 #8635，#8638 叠加于 #8637，#8639 叠加于 #8638，#8640 叠加于 #8639，#8641、#8642、#8643、#8644 与 #8645 再依次叠加。上述源码均已发布；研究证据按 #8631 的固定审计提交保存，当前报告与同次 evidence bundle 的索引给出精确版本。前五个 PR 非 draft，后十三个待原生门；截至 2026-12-18 23:37 America/New_York 的状态复核，#8628 的 v8-canary success，blocking-ci 的四个 native shard 均 success；最终 CI required 汇总仍 queued，整个 blocking-ci 与 architecture convergence 此次也返回 queued。J 的三个工作流仍 queued。分片通过不等于最终 required gate 已通过，PR 尚未合入受保护 main。GitHub mergeable 字段会暂态变化，不能把单次 false 当成实际冲突；旧时点的 mergeable 结果不作为当前门状态。
 
-F32WordCell 的 concrete execute/readback adapter、历史 feature 读取和 masked 数值求解已进入可审阅源码。adapter 当前实际编译字节是 ad3fbbbf 加已归档 just fmt 补丁（SHA256 caef828234975abe0623803f8cb4579648a59b780782bcd6ae46a16f3a7f90d0）。A 的首次测试执行得到 563 passed、1 failed、1 skipped；新增的 9 个 core 和 6 个 host 用例已逐一匹配原始 PASS 行。唯一失败是既有 app-server fixture 在隔离 target 找不到同源码 codex 二进制，fix 尚未开始。补建 CLI 的首次尝试又因私有 Cargo registry 下 proc-macro2-1.0.106 的工作目录缺失而以 101 退出：rustc 1.96.0 本体存在，版本探测成功，不能把该 ENOENT 误判为需要更换编译器。该负结果归档 116 个 manifest 文件已逐项核对。当前按同一源码、锁文件及工具链正常恢复依赖并继续原 CLI 构建。此前私有 target 后来消失的原因仍未知；原 fixture 路径、缺少 CLI 和本次依赖工作目录缺失分别记录，没有将它们归因为同一个已证明故障。该次完整负结果的 93 个归档文件已逐项核对 manifest，原始测试日志 SHA256 为 121bf3c20fc71cc6783709da6daf873a1ab8d6af0077d30e56439e47f8d69af7；15 个新增用例通过不等于整个门通过。包含 history、masked learner、payload、来源、终局监督及真实参数发布的新集成候选已前进到 J 397c2586，包含 F 参数发布、H 驻留修复、G 精确单样本求解、I 读取后时钟修正和 J 完整 cohort 来源，需绑定其实际格式化结果。最终整合门直接覆盖 J 及其祖先；A 与最终整合候选各自记录，未执行的 B/C/D/E/F/H/G/I 不计独立门。Agentd 启动、生产模型加载、参数发布采用和完整 CellUpdate 仍在继续。工程结果按源级完成、原生门和真实任务收益分别记录。
+F32WordCell 的 concrete execute/readback adapter、历史 feature 读取和 masked 数值求解已进入可审阅源码。adapter 当前实际编译字节是 ad3fbbbf 加已归档 just fmt 补丁（SHA256 caef828234975abe0623803f8cb4579648a59b780782bcd6ae46a16f3a7f90d0）。A 的首次测试执行得到 563 passed、1 failed、1 skipped；新增的 9 个 core 和 6 个 host 用例已逐一匹配原始 PASS 行。唯一失败是既有 app-server fixture 在隔离 target 找不到同源码 codex 二进制，fix 尚未开始。补建 CLI 的首次尝试又因私有 Cargo registry 下 proc-macro2-1.0.106 的工作目录缺失而以 101 退出：rustc 1.96.0 本体存在，版本探测成功，不能把该 ENOENT 误判为需要更换编译器。该负结果归档 116 个 manifest 文件已逐项核对。随后在同一源码、锁文件及工具链下正常恢复依赖；原作业已实际进入本仓包编译，尚无 CLI 构建结束或整包新测试结果。此前私有 target 后来消失的原因仍未知；原 fixture 路径、缺少 CLI 和本次依赖工作目录缺失分别记录，没有将它们归因为同一个已证明故障。该次完整负结果的 93 个归档文件已逐项核对 manifest，原始测试日志 SHA256 为 121bf3c20fc71cc6783709da6daf873a1ab8d6af0077d30e56439e47f8d69af7；15 个新增用例通过不等于整个门通过。包含 history、masked learner、payload、来源、终局监督及真实参数发布的新集成候选已前进到 K ed46971f，包含 F 参数发布、H 驻留修复、G 精确单样本求解、I 读取后时钟修正、J 完整 cohort 来源和 K 多行终局拟合，需绑定其实际格式化结果。最终整合门直接覆盖 K 及其祖先；A 与最终整合候选各自记录，未执行的 B/C/D/E/F/H/G/I/J 不计独立门。Agentd 启动、生产模型加载、参数发布采用和完整 CellUpdate 仍在继续。工程结果按源级完成、原生门和真实任务收益分别记录。

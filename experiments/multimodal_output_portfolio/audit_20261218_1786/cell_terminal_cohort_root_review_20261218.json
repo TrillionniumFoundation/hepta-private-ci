@@ -1,0 +1,100 @@
+{
+  "schema": "hepta.ndu.cell-terminal-cohort-root-review.v1",
+  "baseline_commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+  "baseline_tree": "f374de9c1354b3aba6443896b6b07446985ac995",
+  "reviewer": "root",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "bytes": 13730,
+      "sha256": "5d6b5b93ec5f28e940a8d52c41ee06eb495d23857fa25867801b04d35cd2975d",
+      "git_blob_sha": "d848058451618587186dfebde9193da9e331ab7b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_tests.rs",
+      "bytes": 15311,
+      "sha256": "5c8122113a49eb05857e1047bb3375465584fdc921d5ed244dc5f30e6292a428",
+      "git_blob_sha": "88927d95604d1fb0d45a26dfdb9458b217d9ced6"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_test_support.rs",
+      "bytes": 8487,
+      "sha256": "0732770f28bd2c15d9df11813a296e0fbcd8c29b1d85f20a96add071601b614f",
+      "git_blob_sha": "8c8c6b80596835d8dff8c4d02de3231d233e6b0b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "bytes": 17765,
+      "sha256": "469b1fb0ce2910b17ae78b1f38b7aa769c643dbe877de1031a36024217f05356",
+      "git_blob_sha": "59d1ccf551691720242f53ad64a792f6fb228887"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 18902,
+      "sha256": "c8b01858ded968f9e5455790963b3f1f33d08b1d0d6123c67ee9eb047d251f0a",
+      "git_blob_sha": "e940a56ca3c09e7b0ab1509da5ce3f2c0a476ecd"
+    }
+  ],
+  "status": "source_review_passed_native_pending",
+  "source_checks": [
+    "Complete original J owner cohort; each source must retain the exact original selected-mean profile, behavior/run/encoder/features and candidate ID set.",
+    "Actual final Ledger read precedes fresh wall clock and complete original source/relation validation; no I/O follows that final timestamp in the bounded freezer.",
+    "Every Decision joins its one active Outcome; all pending, censored, missing, ambiguous, wrong units/delay/time and out-of-domain Q32 values reject the entire cohort.",
+    "Original Ledger already rejects a second authenticated Decision for the same episode (ledger.rs original checks near lines 481); K unique-episode check preserves that existing domain.",
+    "Original Decision event digest names a sample across Dataset/Outcome revisions; Q32 to Q24 uses the original checked ties-to-even conversion.",
+    "Private Arc retains one full source/history object; borrowed rows/outcomes expose no new grant; no clone of all original history per row.",
+    "Revalidation compares full stable records, bindings, rows, source and historical admission entries and rejects backward time; legitimate current Cell tail advancement is allowed.",
+    "Prior/contract checked before fit; original per-action normalized masked solver reused, N0 and auxiliary prior rows unchanged; both numerical result and later source result retained.",
+    "F singleton publication ABI and source domains unchanged; this K source alone has no cohort publication or activation."
+  ],
+  "test_source_review": {
+    "test_functions": 7,
+    "actual_source_and_ledger_fixtures": true,
+    "two_action_orders_exercised": true,
+    "independent_n2_real_oracle": {
+      "design": [
+        [
+          1,
+          0.5,
+          1
+        ],
+        [
+          -1,
+          0.5,
+          1
+        ]
+      ],
+      "labels": [
+        1,
+        2
+      ],
+      "ridge": 1,
+      "prior": [
+        0,
+        0,
+        0
+      ],
+      "coefficients": [
+        "-1/4",
+        "1/3",
+        "2/3"
+      ],
+      "q24_nearest": [
+        -4194304,
+        5592405,
+        11184811
+      ]
+    },
+    "original_clock_windows_checked_without_sleep_or_resigning": true,
+    "correction_revocation_and_legitimate_tail_source_cases": true,
+    "late_abstain_keeps_actual_choice_cost_and_declared_propensity": true,
+    "dynamic_postfit_revocation_race_execution_claimed": false
+  },
+  "validation": {
+    "git_diff_check": true,
+    "rust_compilation": false,
+    "native_test_execution": false,
+    "formatter_execution": false,
+    "new_scientific_fitting": false
+  }
+}

@@ -41,6 +41,7 @@ def main():
         "ndu_scope_counterexamples_zh.md": "NDU_SCOPE_COUNTEREXAMPLES_ZH.md",
         "nonzero_ce_cohort_contract_zh.md": "NONZERO_CE_COHORT_CONTRACT_ZH.md",
         "ce_fixed_feature_dual_edit_zh.md": "CE_FIXED_FEATURE_DUAL_EDIT_ZH.md",
+        "ce_finite_sample_regularized_critic_zh.md": "CE_FINITE_SAMPLE_REGULARIZED_CRITIC_ZH.md",
         "cell_critic_control_and_heldout_integration_review_20261218.md": "CELL_CRITIC_CONTROL_AND_HELDOUT_REVIEW_ZH.md",
     }.items():
         add(root / "ndu-audit-evidence" / source, target)

@@ -51,7 +51,7 @@
       "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
       "base": "main",
       "latest_scientific_source_commit": "d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9",
-      "previous_audit_checkpoint_commit": "43b565deabb161cc85c3e47d7bd216ea2661fbff"
+      "previous_audit_checkpoint_commit": "17af1384679fa1db4857a5804d09f16e3350c987"
     },
     {
       "number": 8632,
@@ -172,6 +172,16 @@
       "purpose": "Current complete-dataset Cell Decision cohort with keyed original Memory relations and bounded shared history",
       "native_gate": "pending",
       "draft_at_publication": true
+    },
+    {
+      "number": 8645,
+      "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8645",
+      "published_source_commit": "ed46971f1e801163c826a292248b16f5324362d1",
+      "branch": "research/ndu-cell-terminal-cohort-20261218-1786",
+      "base": "research/ndu-cell-cohort-source-20261218-1786",
+      "purpose": "Complete owner-derived multi-row terminal labels and masked selected-action mean fit with pre/postfit checks",
+      "native_gate": "pending",
+      "draft_at_publication": true
     }
   ],
   "completed_new_native_gate": {
@@ -231,7 +241,7 @@
       "codex-hepta-infer-worker-host",
       "codex-hepta-neuron"
     ],
-    "state": "First test execution: 563 passed, 1 failed, 1 skipped. Same-source CLI build then exited 101 because its private dependency crate cwd was absent while rustc itself existed. A new normal locked-Cargo restore/build is running on the same source/lock/toolchain; no test or fix success is claimed.",
+    "state": "First test execution: 563 passed, 1 failed, 1 skipped. Same-source CLI build then exited 101 because its private dependency crate cwd was absent while rustc itself existed. A new normal locked-Cargo restore/build is running on the same source/lock/toolchain; no test or fix success is claimed. The original recovery job has since entered compilation of repository packages; completion and subsequent test/fix remain unobserved.",
     "original_missing_cli_evidence": {
       "archive": "NATIVE_AD3F_MISSING_CLI_GATE_DELIVERY.zip",
       "sha256": "96fc8b103fada8cf28b0555c0dbbe8f534794fdaef401e6ea6800a6795f7c692",
@@ -270,8 +280,8 @@
     "stderr_sha256": "af6a083cb2be4acf71a54ee3770d345d1c4bd57bb8cde67d3b9e7d941a67f823"
   },
   "integrated_candidate_next": {
-    "source_commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
-    "tree": "f374de9c1354b3aba6443896b6b07446985ac995",
+    "source_commit": "ed46971f1e801163c826a292248b16f5324362d1",
+    "tree": "8c2a152985b7b71aaec2440d4e840cb2e3c54fe3",
     "supersedes_unexecuted_candidates": [
       "f9f91976e15bb6af025e7192cab313d1747ae842",
       "c5980584ac67f2196539859da9d4329ad6492d0b",
@@ -280,7 +290,8 @@
       "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
       "d1e19908696c216ed5ef5582af746630ab9e1690",
       "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
-      "ab53b0f22becd70f1f8098d5fbaab6b093384f9d"
+      "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
+      "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0"
     ],
     "packages": [
       "codex-hepta-infer-core",
@@ -288,7 +299,7 @@
       "codex-hepta-neuron",
       "codex-hepta-agentd"
     ],
-    "status": "J published after I; same A job continues, final four-package gate has not started; no intermediate B/C/D/E/F/H/G/I gate executed."
+    "status": "K published after J; same A job continues compiling, final four-package gate has not started; no intermediate B/C/D/E/F/H/G/I/J gate executed."
   },
   "hia_resource_kernel": {
     "source_sha256": "ef21a35ae8597fe114f60933a0feecdda1e49aad0ba8d3f833519b2aefce3059",
@@ -342,7 +353,7 @@
     "source_review_sha256": "fb91bbd6fc32a529483dd86c563c7b8e1e75b6094b4e447e59621ce18d703eec",
     "root_review_sha256": "9788a7a6928051685eef9f6c92225f642b07fa4619d3a6d3f4c4724a4be971f2",
     "fixed_source_files_verified": 11,
-    "source_implementation": "J complete-dataset observer published at 397c25864d2a8ec44657b0e8f7e09fb77a0c18a0; multi-row terminal numeric freezer not yet implemented",
+    "source_implementation": "J complete source observer and K multi-row selected-mean terminal fit published; nonzero-risk CE and multi-row publication remain separate work.",
     "new_fit_sampling_or_rust_execution": false
   },
   "critic_control_integration_review": {
@@ -351,11 +362,12 @@
     "production_adoption_implemented": false
   },
   "latest_workflow_observation": {
-    "observed_by_utc": "2026-12-19 04:15:35 UTC",
-    "source_record": "workflow_status_20261218T2315.json",
-    "jobs_record": "ndu_blocking_ci_jobs_20261218T2315.json",
+    "observed_by_utc": "2026-12-19 04:37:54 UTC",
+    "source_record": "workflow_status_20261218T2337.json",
+    "jobs_record": "ndu_blocking_ci_jobs_20261218T2337.json",
+    "four_ndu_native_shards_succeeded": true,
     "ndu_blocking_ci_complete": false,
-    "G_gate_complete": false
+    "J_gate_complete": false
   },
   "cell_final_clock_fix": {
     "commit": "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
@@ -379,5 +391,29 @@
     "independent_source_author_and_two_peers": true,
     "solver_fit_sampling_or_speedup_measured": false,
     "scope": "Frozen-feature per-action empirical proper CE with unit weights, positive ridge, and unconstrained real parameters"
+  },
+  "terminal_cohort_implementation": {
+    "commit": "ed46971f1e801163c826a292248b16f5324362d1",
+    "tree": "8c2a152985b7b71aaec2440d4e840cb2e3c54fe3",
+    "pull_request": 8645,
+    "source_files": 5,
+    "additions": 559,
+    "test_source_functions": 7,
+    "native_gate_completed": false,
+    "eta": 0,
+    "unit_weights": true,
+    "multi_row_publication": false,
+    "reviews": {
+      "cell_terminal_cohort_source_review_20261218.json": "98e682e57432025594f08b8030cac616e4bf59dd9da8512ed465cd1cd22454f2",
+      "cell_terminal_cohort_root_review_20261218.json": "28b27e1df6414d02b2fb99d4efdb63505bcb906dae07d3698ed5a7e75078754f",
+      "cell_terminal_cohort_K_source_peer_review.json": "7a017f299cc5bb867f690e7eebc3abb6bdece03c4d22e55bfd9f8cdfb9aa71d5"
+    }
+  },
+  "finite_sample_regularized_critic": {
+    "source_file": "ce_finite_sample_regularized_critic_zh.md",
+    "source_sha256": "514591afebeaa081157c6973386676143bf574161027af9634815a1d4e47ae12",
+    "root_review_sha256": "67e78c4c0d3fd24156e6551b20c9c46882032b1743bbafecbf4e891a12dd84fb",
+    "new_fitting_or_sampling": false,
+    "actual_K_iid_or_coverage_established": false
   }
 }
