@@ -1,0 +1,51 @@
+{
+  "schema": "hcsn.terminal-square.independent-audit-controller.v1",
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-B",
+    "/dev/shm/hcsn-b963-terminal-independent-review-v1/verify_terminal_arrays.py",
+    "/dev/shm/hcsn-b963-terminal-square-v1",
+    "/dev/shm/hcsn-b963-terminal-independent-review-v1/results_v1",
+    "--archive",
+    "/dev/shm/hcsn-b963-root-stage-v1/terminal_square_original_results_v1.tar.gz"
+  ],
+  "python": "3.12.16",
+  "exit_code": 0,
+  "timed_out": false,
+  "launch_exception": null,
+  "wall_seconds": 7.055813645001763,
+  "child_user_seconds": 6.820519,
+  "child_system_seconds": 0.18983,
+  "child_maxrss_bytes_linux": 40747008,
+  "requested_thread_environment": {
+    "OPENBLAS_NUM_THREADS": "1",
+    "OMP_NUM_THREADS": "1",
+    "MKL_NUM_THREADS": "1",
+    "NUMEXPR_NUM_THREADS": "1",
+    "BLIS_NUM_THREADS": "1",
+    "VECLIB_MAXIMUM_THREADS": "1"
+  },
+  "limits": {
+    "address_space_bytes": 1073741824,
+    "cpu_seconds": 90,
+    "wall_timeout_seconds": 120
+  },
+  "source_before": {
+    "verify_terminal_arrays.py": "c6abfd36b5ab19f1a29e70a331a43d967a6da3e7f83cfbb3fd499f93d885a167",
+    "run_audit_once.py": "685c8d511429a28317fb6c0d28f963ec2a9d8850e749b012dc8312613d143dae",
+    "protocol.json": "9355119b9d544d40aa43844e94ffa5061da851fa96ec0ba9932dbcde25186f16",
+    "STATIC_PREPARATION.json": "231b250eaf9b12440c78773f9c5ea6d3398e48e2ce794979f765e3d30527020d"
+  },
+  "source_after": {
+    "verify_terminal_arrays.py": "c6abfd36b5ab19f1a29e70a331a43d967a6da3e7f83cfbb3fd499f93d885a167",
+    "run_audit_once.py": "685c8d511429a28317fb6c0d28f963ec2a9d8850e749b012dc8312613d143dae",
+    "protocol.json": "9355119b9d544d40aa43844e94ffa5061da851fa96ec0ba9932dbcde25186f16",
+    "STATIC_PREPARATION.json": "231b250eaf9b12440c78773f9c5ea6d3398e48e2ce794979f765e3d30527020d"
+  },
+  "source_identities_unchanged": true,
+  "source_freeze_sha256": "6e05b102f66db818cc41956e6e4fd99d3cff4a75106c4dd752c16927bf13e0eb",
+  "stdout_bytes": 128,
+  "stderr_bytes": 0,
+  "summary_exists": true,
+  "scope": "One independent read-only audit, not a producer replay. Limits are ceilings, not elapsed measurements. Native thread/affinity settings are not verified."
+}
