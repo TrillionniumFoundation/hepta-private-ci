@@ -1,0 +1,152 @@
+{
+  "schema": "hepta.independent-mask-regression-review-package.v1",
+  "purpose": "Separate normal execution of the original seven-tree mask fixture; does not extend the V2 single-tree exporter process.",
+  "artifacts": {
+    "runner": {
+      "name": "run_mask_regressions.py",
+      "bytes": 14178,
+      "sha256": "5b9fefc67aedaacaf7a8c113d78ba8339102c3edd98d53e93ef9ae1d870c215b",
+      "git_blob": "b39263a2f118491ca3432e936eea64d992b4df60"
+    },
+    "plan": {
+      "name": "RUN_BOUND.json",
+      "bytes": 4481,
+      "sha256": "d6f2ad7713dd2ba28f87cd00846516d80901581aadf9a53bb297af734c40be27",
+      "git_blob": "ac8f2885d051b57ca055a3859350641fd5346f7a"
+    },
+    "process": {
+      "name": "PROCESS.json",
+      "bytes": 855,
+      "sha256": "8718d9c9de7dcb1809cf3a66eb849f9e2bdcc0b70906b070d88362992dea0fe4",
+      "git_blob": "f9cfb36b76a49ab8a1a1fadd8380e8af6577ae52"
+    },
+    "protocol": {
+      "name": "MASK_REGRESSION_PROTOCOL_ZH.md",
+      "bytes": 5152,
+      "sha256": "102209d949b72359bf5a6d382238f3f49a06b90ec5d783af783daf92bbf2fb4e",
+      "git_blob": "89698a5dbf65541aac8794e42f02ea0f739acff3"
+    },
+    "source_closure": {
+      "name": "SOURCE_CLOSURE.json",
+      "bytes": 3342,
+      "sha256": "3daee1ad0003873322982cb7eaadf0d4a107366f914fbff2a8e324b012e29560",
+      "git_blob": "1d51ce4ac4dc7eaf45fd2f26575c8763a0a7091b"
+    },
+    "capacity": {
+      "name": "CAPACITY.json",
+      "bytes": 1450,
+      "sha256": "8d47aa54c856587b64ed8703e8ca654357c4ecd25f48406db4356714bd899e66",
+      "git_blob": "a88ebf0f262e75d52984f1c82555f6dc392e416c"
+    },
+    "create": {
+      "name": "CREATE.json",
+      "bytes": 62673,
+      "sha256": "1c8b2892c31927214eaff6c8c82a1cffedf985975de812bca535d165e4eb3b1a",
+      "git_blob": "4adf6c79845821bd28155e6b1223291e1abe47c1"
+    },
+    "text_checks": {
+      "name": "STATIC_TEXT_CHECKS.json",
+      "bytes": 14332,
+      "sha256": "0a33c866df921dcf43d776ea2f9f42c3519e61c50a485832f652ca9f6329fe01",
+      "git_blob": "fa787c40901d55e60830e93455d4ccc6d24aeca1"
+    }
+  },
+  "reused_sources": [
+    {
+      "name": "neural_media_codecs",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_codecs.py",
+      "identity": {
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      }
+    },
+    {
+      "name": "neural_media_model",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_model.py",
+      "identity": {
+        "bytes": 25092,
+        "sha256": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+        "git_blob": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+      }
+    },
+    {
+      "name": "mask_legacy_tree",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_tree.py",
+      "identity": {
+        "bytes": 18204,
+        "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+        "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793"
+      }
+    },
+    {
+      "name": "independent_mask_tree",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-independent-mask-regression-20261218-v1/independent_mask_tree.py",
+      "identity": {
+        "bytes": 19951,
+        "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+        "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2"
+      }
+    },
+    {
+      "name": "independent_mask_tree_tests",
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-independent-mask-regression-20261218-v1/independent_mask_tree_tests.py",
+      "identity": {
+        "bytes": 6702,
+        "sha256": "571269603e916433b8bc803dc71bc70109948792cff7c380d0bcb605e8b26bf6",
+        "git_blob": "be27b009e295701a2de08c59b3c66a54096434a8"
+      }
+    }
+  ],
+  "prior_mask_peer": "fab19238e5a0cc82d5dda5d94cf353b31283a12a",
+  "scope": {
+    "new_runner_lines": 292,
+    "old_tests_unchanged": true,
+    "trees": 7,
+    "head_and_decode_calls": 532,
+    "policy_calls": 63,
+    "advance_calls": 56,
+    "fixture_evaluate_tree_calls": 3,
+    "fixture_payload_scores": 228,
+    "fixture_terminal_scores": 219,
+    "cohort_or_bank_reads": 0,
+    "initializer_rng_calls": 0,
+    "training_calls": 0,
+    "encoder_forwards": 0
+  },
+  "resources": {
+    "outer_seconds": 60,
+    "memory_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "explicit_input_unique_bytes": 8117116,
+    "input_cap_bytes": 16777216,
+    "normal_outputs": 13,
+    "max_outputs": 16,
+    "normal_output_cap_sum": 770048,
+    "business_output_cap": 1048576,
+    "actual_rss": null,
+    "actual_elapsed": null
+  },
+  "normal_staging": {
+    "new_files": 4,
+    "raw_bytes": 45312,
+    "root_create_by_ROOT": true,
+    "create_only": true,
+    "old_science_sources_read_only": true
+  },
+  "review_status": {
+    "author_text_checks": 103,
+    "author_all_passed": true,
+    "independent_runner_peer_pending": true,
+    "no_ast_or_candidate_execution": true,
+    "no_h_or_ref_changes": true
+  },
+  "current_result": {
+    "executed": false,
+    "job_id": null,
+    "passed": null
+  },
+  "retention": "Complete source/plan/runtime/test result/counters/RNG bytes and final original-file manifest. Live 532 payloads are not separately retained, and normal H logs/termination must be received independently.",
+  "trust_boundary": "ROOT owns all H writes/processes and Git ref changes; this package itself performs none."
+}

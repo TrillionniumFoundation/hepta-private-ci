@@ -1,0 +1,118 @@
+{
+  "schema": "hepta.independent-mask-regression-plan.v1",
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-independent-mask-regression-20261218-v1",
+  "python": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+    "resolved_file": {
+      "bytes": 8014048,
+      "sha256": "665275d9e92ca17f6d04903b20c235ff1071d121c0a920ce1e08b6f234c7091a"
+    }
+  },
+  "runtime_lock": {
+    "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v3/evidence/runtime_lock.json",
+    "identity": {
+      "bytes": 2971,
+      "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623"
+    }
+  },
+  "sources": {
+    "neural_media_codecs": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_codecs.py",
+      "identity": {
+        "bytes": 11489,
+        "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+        "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+      }
+    },
+    "neural_media_model": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_model.py",
+      "identity": {
+        "bytes": 25092,
+        "sha256": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+        "git_blob": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+      }
+    },
+    "mask_legacy_tree": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-inequality-20261218-v1/sources/neural_media_tree.py",
+      "identity": {
+        "bytes": 18204,
+        "sha256": "8b367e7df7915728b9d5291aadf00daf8a49062934ce06b7baf2605d762bdda9",
+        "git_blob": "a7a224d1490d709f61f760cd1213bbcb05403793"
+      }
+    },
+    "independent_mask_tree": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-independent-mask-regression-20261218-v1/independent_mask_tree.py",
+      "identity": {
+        "bytes": 19951,
+        "sha256": "cb32f41cf59ad81287dddb14f09e885c40b9c0ea67459930cfec3888c2f7dfd4",
+        "git_blob": "cd472046eb84b70b31dc956e13eb642cf0cfffc2"
+      }
+    },
+    "independent_mask_tree_tests": {
+      "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-independent-mask-regression-20261218-v1/independent_mask_tree_tests.py",
+      "identity": {
+        "bytes": 6702,
+        "sha256": "571269603e916433b8bc803dc71bc70109948792cff7c380d0bcb605e8b26bf6",
+        "git_blob": "be27b009e295701a2de08c59b3c66a54096434a8"
+      }
+    }
+  },
+  "expected_calls": {
+    "model_construction": 1,
+    "initial": 7,
+    "head": 532,
+    "policy": 63,
+    "advance": 56,
+    "initialized": 0,
+    "emit": 532,
+    "decode": 532,
+    "quality": 228,
+    "joint_quality": 219,
+    "fixture_evaluate_tree": 3
+  },
+  "expected_tree_count": 7,
+  "expected_structural_cases": 5,
+  "invalid_mask_inputs": 8,
+  "resources": {
+    "outer_seconds": 60,
+    "cooperative_seconds": 50,
+    "signal_deadline_seconds": 55,
+    "publication_deadline_seconds": 58,
+    "cpu_soft_seconds": 50,
+    "cpu_hard_seconds": 51,
+    "memory_bytes": 1073741824,
+    "cpus": 1,
+    "nice": 15,
+    "input_unique_bytes": 16777216,
+    "output_bytes": 1048576,
+    "output_paths": 16,
+    "normal_success_files": 13,
+    "per_output_bytes": 65536,
+    "final_reserved_bytes": 98304,
+    "as_limit": "inherited; never increased"
+  },
+  "scope": {
+    "separate_from_single_tree_exporter": true,
+    "fixed_fixture_words": true,
+    "initializer_rng_calls": 0,
+    "encoder_forwards": 0,
+    "training_calls": 0,
+    "training_bank_or_checkpoint_reads": 0,
+    "cohort_evaluation_reads": 0,
+    "fixture_scoring_calls": 3,
+    "fixture_payload_scores": 228,
+    "fixture_terminal_scores": 219,
+    "actual_modality_conversion_assertion": "fixed synthetic video feature changes text bytes from y to x; no natural quality or population inference",
+    "source_unchanged": true,
+    "payload_retention": "Complete source/plan/runtime/result/counters/RNG original bytes; 532 payloads generated/decoded live, not individually archived."
+  },
+  "trust_boundary": "ROOT normal process/source admission supplies provenance. Exact byte pins and version checks do not certify the whole installation, current cgroup, producer authority, or an encoder/decoder product.",
+  "actual": {
+    "executed": false,
+    "job_id": null,
+    "passed": null,
+    "elapsed_seconds": null,
+    "peak_rss_bytes": null,
+    "artifact_manifest_sha256": null
+  }
+}
