@@ -21,6 +21,7 @@ use std::ffi::c_void;
 use std::fs::File;
 use std::os::windows::io::AsRawHandle;
 use std::os::windows::io::FromRawHandle;
+use std::os::windows::io::OwnedHandle;
 use std::path::Path;
 use std::ptr;
 use std::sync::mpsc;
@@ -307,6 +308,20 @@ fn connect_pipe_with_timeout(
     result
 }
 
+fn create_runner_pipes(
+    pipe_in_name: &str,
+    pipe_out_name: &str,
+    sandbox_username: &str,
+) -> std::io::Result<(OwnedHandle, OwnedHandle)> {
+    let pipe_in = create_named_pipe(pipe_in_name, PIPE_ACCESS_OUTBOUND, sandbox_username)?;
+    // create_named_pipe returns a new, valid server HANDLE owned by this call.
+    let pipe_in = unsafe { OwnedHandle::from_raw_handle(pipe_in as _) };
+    let pipe_out = create_named_pipe(pipe_out_name, PIPE_ACCESS_INBOUND, sandbox_username)?;
+    // The first owner is already live if this second creation fails.
+    let pipe_out = unsafe { OwnedHandle::from_raw_handle(pipe_out as _) };
+    Ok((pipe_in, pipe_out))
+}
+
 pub(crate) fn spawn_runner_transport(
     codex_home: &Path,
     cwd: &Path,
@@ -315,10 +330,8 @@ pub(crate) fn spawn_runner_transport(
     spawn_request: SpawnRequest,
 ) -> Result<RunnerTransport> {
     let (pipe_in_name, pipe_out_name) = pipe_pair();
-    let h_pipe_in =
-        create_named_pipe(&pipe_in_name, PIPE_ACCESS_OUTBOUND, &sandbox_creds.username)?;
-    let h_pipe_out =
-        create_named_pipe(&pipe_out_name, PIPE_ACCESS_INBOUND, &sandbox_creds.username)?;
+    let (h_pipe_in, h_pipe_out) =
+        create_runner_pipes(&pipe_in_name, &pipe_out_name, &sandbox_creds.username)?;
 
     let runner_exe = find_runner_exe(codex_home, log_dir);
     let runner_cmdline = runner_exe
@@ -368,17 +381,23 @@ pub(crate) fn spawn_runner_transport(
     }
     if spawn_res == 0 {
         let err = unsafe { GetLastError() };
-        unsafe {
-            CloseHandle(h_pipe_in);
-            CloseHandle(h_pipe_out);
-        }
+        drop(h_pipe_in);
+        drop(h_pipe_out);
         return Err(RunnerLogonError { code: err }.into());
     }
     let expected_runner_pid = pi.dwProcessId;
 
     let connect_result = (|| -> Result<()> {
-        connect_pipe_with_timeout(h_pipe_in, expected_runner_pid, "pipe-in")?;
-        connect_pipe_with_timeout(h_pipe_out, expected_runner_pid, "pipe-out")?;
+        connect_pipe_with_timeout(
+            h_pipe_in.as_raw_handle() as HANDLE,
+            expected_runner_pid,
+            "pipe-in",
+        )?;
+        connect_pipe_with_timeout(
+            h_pipe_out.as_raw_handle() as HANDLE,
+            expected_runner_pid,
+            "pipe-out",
+        )?;
         Ok(())
     })();
 
@@ -397,17 +416,17 @@ pub(crate) fn spawn_runner_transport(
                 let _ = TerminateProcess(pi.hProcess, 1);
                 CloseHandle(pi.hProcess);
             }
-            CloseHandle(h_pipe_in);
-            CloseHandle(h_pipe_out);
         }
+        drop(h_pipe_in);
+        drop(h_pipe_out);
         return Err(err);
     }
 
     let mut transport = RunnerTransport {
-        // Once the pipe connect phase succeeds we can transfer the raw HANDLEs into `File`s.
-        // From here on, the `RunnerTransport` owns closing the pipes on every success/error path.
-        pipe_write: unsafe { File::from_raw_handle(h_pipe_in as _) },
-        pipe_read: unsafe { File::from_raw_handle(h_pipe_out as _) },
+        // Move the same pipe owners into Files without adopting either HANDLE again.
+        // From here on, the RunnerTransport closes them on every success/error path.
+        pipe_write: File::from(h_pipe_in),
+        pipe_read: File::from(h_pipe_out),
     };
     let startup_result = (|| -> Result<()> {
         // Keep the runner process HANDLE alive until the *entire* startup handshake finishes.
@@ -553,3 +572,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "runner_client_pipe_ownership_tests.rs"]
+mod pipe_ownership_tests;
