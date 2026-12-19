@@ -91,6 +91,50 @@
         {
           "path": "hia/tests/ndu_pareto_consumer_oracle.py",
           "symbol": "compare_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_matches_all_operators_across_signed_extremes"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_categories_candidate_ids_and_support_order"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_request_error_order_across_candidate_sort"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_metadata_error_precedence"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_chunks_the_full_original_contribution_budget"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_errors_after_a_chunk_boundary"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_keeps_empty_and_sparse_contribution_behavior"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_malformed_replies_without_fallback"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_impossible_domain_errors_and_unchanged_mutations"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_public_candidate_limit_follows_numerical_errors"
+        },
+        {
+          "path": "hia/tests/test_ndu_aggregation_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "evaluate_candidates",
@@ -119,11 +163,23 @@
         {
           "path": "hia/ndu_scalarization.hepta",
           "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native.rs",
+          "symbol": "group_contributions"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+          "symbol": "ndu_aggregation"
+        },
+        {
+          "path": "hia/ndu_aggregation.hepta",
+          "symbol": "f0"
         }
       ],
       "sourcePathExists": true,
       "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
-      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, aggregation, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback."
+      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback. HIA also executes the complete bounded Sum/Maximum/Minimum/RequireEqual contribution aggregation. Typed contribution normalization, axis validation, duplicate-organ errors and support digest order remain unchanged. Global update ordinals retain the original first arithmetic or conflict error across independent candidate batches; chunk resume uses only previously accepted native state under the existing 1 MiB bridge bound. There is no numerical fallback and no persistent writer change."
     },
     {
       "operation": "evaluate_candidates_with_policy",
@@ -224,6 +280,50 @@
         {
           "path": "codex-rs/hepta-control-plane/src/planner_weight_tests.rs",
           "symbol": "pareto_incomparability_and_exact_scalarization_tie_stay_slow_path"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_matches_all_operators_across_signed_extremes"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_categories_candidate_ids_and_support_order"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_request_error_order_across_candidate_sort"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_metadata_error_precedence"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_chunks_the_full_original_contribution_budget"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_preserves_errors_after_a_chunk_boundary"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_keeps_empty_and_sparse_contribution_behavior"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_malformed_replies_without_fallback"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_rejects_impossible_domain_errors_and_unchanged_mutations"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native_tests.rs",
+          "symbol": "aggregation_native_public_candidate_limit_follows_numerical_errors"
+        },
+        {
+          "path": "hia/tests/test_ndu_aggregation_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "evaluate_candidates_with_policy",
@@ -252,11 +352,23 @@
         {
           "path": "hia/ndu_scalarization.hepta",
           "symbol": "f0"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/aggregation_native.rs",
+          "symbol": "group_contributions"
+        },
+        {
+          "path": "codex-rs/utils/hia-native/src/ndu_aggregation.rs",
+          "symbol": "ndu_aggregation"
+        },
+        {
+          "path": "hia/ndu_aggregation.hepta",
+          "symbol": "f0"
         }
       ],
       "sourcePathExists": true,
       "sourceBlob": "46a48c6af42436276b746faee3dc231fa8c1841a",
-      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, aggregation, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback."
+      "sourceSemantics": "The original owner retains identifier normalization, contribution preflight, required-organ and feasibility checks, receipt construction and digests. Opt-in HIA executes the full signed tolerant Pareto frontier and, when the active profile requests scalarization, the complete frontier scoring and winner selection. The scalarization kernel validates weights in original order, uses signed Q32 nearest ties to even and checked accumulation, and preserves original error precedence. A valid domain error updates only fully completed candidates; existing scores on the failing candidate and its successors remain unchanged. Invalid ABI replies return NativeBoundary before any candidate mutation. The public evaluator keeps the original receipt, tie, abstention and typed-error semantics and has no fallback. HIA also executes the complete bounded Sum/Maximum/Minimum/RequireEqual contribution aggregation. Typed contribution normalization, axis validation, duplicate-organ errors and support digest order remain unchanged. Global update ordinals retain the original first arithmetic or conflict error across independent candidate batches; chunk resume uses only previously accepted native state under the existing 1 MiB bridge bound. There is no numerical fallback and no persistent writer change."
     },
     {
       "operation": "canonical_evaluation_policy_digest",
