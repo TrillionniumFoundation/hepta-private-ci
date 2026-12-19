@@ -16,6 +16,33 @@ pub enum FeedbackActionV1 {
     Refine,
 }
 
+/// Caller-observed output eligibility; this owner does not validate media.
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FeedbackCompletionV1 {
+    Incomplete,
+    Emittable,
+}
+
+#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+pub enum FeedbackCompletionError {
+    Owner(FeedbackGenerationError),
+    NoFeasibleRefinement,
+}
+
+impl From<FeedbackGenerationError> for FeedbackCompletionError {
+    fn from(error: FeedbackGenerationError) -> Self {
+        Self::Owner(error)
+    }
+}
+
+impl fmt::Display for FeedbackCompletionError {
+    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
+        write!(output, "{self:?}")
+    }
+}
+
+impl Error for FeedbackCompletionError {}
+
 #[derive(Clone, Copy, Debug, PartialEq)]
 pub struct FeedbackActionValueV1 {
     pub action: FeedbackActionV1,
@@ -141,48 +168,82 @@ impl FeedbackGenerationSessionV1 {
         snapshot: FeedbackSnapshotV1,
         actions: &[FeedbackActionValueV1],
     ) -> Result<FeedbackDecisionV1, FeedbackGenerationError> {
+        self.choose_with_completion(snapshot, FeedbackCompletionV1::Emittable, actions)
+            .map_err(|error| match error {
+                FeedbackCompletionError::Owner(error) => error,
+                FeedbackCompletionError::NoFeasibleRefinement => {
+                    FeedbackGenerationError::InvalidTable
+                }
+            })
+    }
+
+    /// Completion-aware entry for the fixed-cost, single-refinement profile.
+    /// An incomplete state accepts only Refine, including negative continuation
+    /// values; a missing legal Emit is not an attractive zero-valued action.
+    /// The solver/caller must establish future pathwise feasibility. This owner
+    /// checks the local depth/budget and reserves its fixed emission cost; it
+    /// cannot represent variable emission costs or authenticate completion.
+    pub fn choose_with_completion(
+        &mut self,
+        snapshot: FeedbackSnapshotV1,
+        completion: FeedbackCompletionV1,
+        actions: &[FeedbackActionValueV1],
+    ) -> Result<FeedbackDecisionV1, FeedbackCompletionError> {
         match self.phase {
-            FeedbackPhaseV1::Sealed => return Err(FeedbackGenerationError::Sealed),
+            FeedbackPhaseV1::Sealed => return Err(FeedbackGenerationError::Sealed.into()),
             FeedbackPhaseV1::AwaitOutputs | FeedbackPhaseV1::AwaitRefinement => {
-                return Err(FeedbackGenerationError::PendingExecution);
+                return Err(FeedbackGenerationError::PendingExecution.into());
             }
             FeedbackPhaseV1::Ready => {}
         }
         if snapshot != self.snapshot {
-            return Err(FeedbackGenerationError::SnapshotMismatch);
+            return Err(FeedbackGenerationError::SnapshotMismatch.into());
         }
         if actions.is_empty() || actions.len() > 2 {
-            return Err(FeedbackGenerationError::InvalidTable);
+            return Err(FeedbackGenerationError::InvalidTable.into());
         }
         let mut emit = None;
         let mut refine = None;
         for candidate in actions {
             if !candidate.value.is_finite() {
-                return Err(FeedbackGenerationError::NonFiniteValue);
+                return Err(FeedbackGenerationError::NonFiniteValue.into());
             }
             let (entry, cost) = match candidate.action {
                 FeedbackActionV1::Emit => (&mut emit, self.config.emit_macs),
                 FeedbackActionV1::Refine => (&mut refine, self.config.refine_macs),
             };
             if candidate.cost_macs != cost {
-                return Err(FeedbackGenerationError::CostMismatch);
+                return Err(FeedbackGenerationError::CostMismatch.into());
             }
             if entry.replace(*candidate).is_some() {
-                return Err(FeedbackGenerationError::InvalidTable);
+                return Err(FeedbackGenerationError::InvalidTable.into());
             }
         }
-        let mut selected = emit.ok_or(FeedbackGenerationError::InvalidTable)?;
-        if let Some(candidate) = refine
-            && snapshot.depth < self.config.max_refinements
-            && self
-                .config
-                .refine_macs
-                .checked_add(self.config.emit_macs)
-                .is_some_and(|cost| cost <= self.remaining_macs)
-            && candidate.value > selected.value + 1e-12
-        {
-            selected = candidate;
-        }
+        let can_refine = snapshot.depth < self.config.max_refinements
+            && self.config.refine_macs.checked_add(self.config.emit_macs)
+                .is_some_and(|cost| cost <= self.remaining_macs);
+        let selected = match completion {
+            FeedbackCompletionV1::Emittable => {
+                let mut selected = emit.ok_or(FeedbackGenerationError::InvalidTable)?;
+                if let Some(candidate) = refine
+                    && can_refine
+                    && candidate.value > selected.value + 1e-12
+                {
+                    selected = candidate;
+                }
+                selected
+            },
+            FeedbackCompletionV1::Incomplete => {
+                if emit.is_some() {
+                    return Err(FeedbackGenerationError::InvalidTable.into());
+                }
+                let selected = refine.ok_or(FeedbackGenerationError::InvalidTable)?;
+                if !can_refine {
+                    return Err(FeedbackCompletionError::NoFeasibleRefinement);
+                }
+                selected
+            },
+        };
         self.remaining_macs -= selected.cost_macs;
         self.snapshot.version += 1;
         self.phase = match selected.action {

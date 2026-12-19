@@ -67,6 +67,8 @@ pub use evaluator::evaluate_candidates_with_policy;
 pub use evaluator::legacy_evaluation_policy;
 pub use feedback_generation::FeedbackActionV1;
 pub use feedback_generation::FeedbackActionValueV1;
+pub use feedback_generation::FeedbackCompletionError;
+pub use feedback_generation::FeedbackCompletionV1;
 pub use feedback_generation::FeedbackDecisionV1;
 pub use feedback_generation::FeedbackGenerationConfigV1;
 pub use feedback_generation::FeedbackGenerationError;
