@@ -1,0 +1,395 @@
+{
+  "schema": "hepta.f32-word-cell.implementation-source-read.v1",
+  "reading_baseline": "e23b6bf48499702960fa1cb75beec870cd175b85",
+  "application_preimage_observed_at": "3ff65987452f9772bb83a8f45b98141830a956a8",
+  "prior_design": "669995294be6d94f4b714ebd487db5bd0bf2218b",
+  "prior_ledger": "464df2a599a8f1d545f6080281908ca682990cc7",
+  "scope": "Implementation evidence only, not incremental whole-repository coverage. Rereads are not new-path claims.",
+  "files": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "lines": 322,
+      "retrieval": "immutable_blob",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          322
+        ]
+      ],
+      "note": "Root instructions; relevant nested AGENTS were normal404.",
+      "prior_ledger_464df2_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "bytes": 11657,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "git_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "lines": 311,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          311
+        ]
+      ],
+      "note": "prepare/enter/private phases/decide/commit",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_types.rs",
+      "bytes": 12226,
+      "sha256": "04e0d7e973103f79275d1b552f60394b697c45402a9c3452d029a934090961c6",
+      "git_blob": "712fe850d16abeea3dc859827e0082bf3343c780",
+      "lines": 376,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          376
+        ]
+      ],
+      "note": "actual owner/encoding interface and private fields",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_owner.rs",
+      "bytes": 14980,
+      "sha256": "e0e6d804ef3e728fbdfeaec6b921b461f1ebe8769e16a44ef4517c2d4e6b3851",
+      "git_blob": "71b69648a67b768e62dd9321e9ec14a43c4651a2",
+      "lines": 411,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          411
+        ]
+      ],
+      "note": "state/pending/replay/frontier/CAS",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "bytes": 8124,
+      "sha256": "07db14f3ce1fe981d46a81aee03012517070f4b4934487d41560cfe2969d87df",
+      "git_blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "lines": 224,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          224
+        ]
+      ],
+      "note": "bounded definition/candidates and semantic request",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "bytes": 10643,
+      "sha256": "a5d7bdff12681240ee31469681190a6bfefbb469a68d8a1c3885d1d589db59c2",
+      "git_blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "lines": 248,
+      "retrieval": "immutable_blob",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          248
+        ]
+      ],
+      "note": "actual clock/pending/readback; immutable source in prior ledger",
+      "prior_ledger_464df2_blob": "6a3eca4f35dfe570c514836b5faf94dbc6fb665a",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal.rs",
+      "bytes": 16731,
+      "sha256": "2ec78b909762b3a0ae359e846bbead879b41a4a4ce4996b0a76eb376e1f0aca1",
+      "git_blob": "2807a61ca0345820f3ff1f3a43f1812129d2d4e7",
+      "lines": 478,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          478
+        ]
+      ],
+      "note": "file/witness admission, queue/commit/reopen; sampled commit time precedes fsync",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_test_support.rs",
+      "bytes": 8570,
+      "sha256": "b787eaaa84b12c835675200472364632fd254d0b472a97254320f28f8dcc0a4d",
+      "git_blob": "c80938fd9c5d3cef972cb1d44ed56b8da99b3926",
+      "lines": 286,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          286
+        ]
+      ],
+      "note": "existing deterministic control fixture",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+      "bytes": 24075,
+      "sha256": "fe28496fd0bcfdde65b4e335a3e9fa2889854d70bca551a0bb9ac784b99f1cd2",
+      "git_blob": "1569fcf1b369f4f3ca1b5811927d6d0551c4a9c1",
+      "lines": 785,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "partial",
+      "read_line_ranges": [
+        [
+          1,
+          185
+        ]
+      ],
+      "note": "existing file/witness fixture, not full test-file review",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_evidence.rs",
+      "bytes": 6678,
+      "sha256": "1a1c52415b2722f23fcfaa893b3da53182d5c253101c4878188df1b6349787b2",
+      "git_blob": "de7c0f047710bf11de08c7b8a83d2b700667d682",
+      "lines": 167,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          167
+        ]
+      ],
+      "note": "diagnostic head+runtime binding; not arbitrary CellReceipt-to-NDU",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_stem.rs",
+      "bytes": 9617,
+      "sha256": "06ef889418e3b3302424b6fcd379e90b6af3c8a309c747ed5d5dfff2e02a1501",
+      "git_blob": "d17d1b8b9fd56cafa92a47bb0c7244530103f4ed",
+      "lines": 264,
+      "retrieval": "immutable_blob",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          264
+        ]
+      ],
+      "note": "applied numeric stage/private result",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs",
+      "bytes": 7763,
+      "sha256": "7032ec2b37fb1ec02f9ca8fb28dd24da8d0f1c6599871cf1106d0fc846a606a7",
+      "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+      "lines": 172,
+      "retrieval": "immutable_blob",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          172
+        ]
+      ],
+      "note": "applied numeric stage test source; not executed",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "bytes": 17236,
+      "sha256": "e847487fbee8800a3c2253405b088eb6af702cdad8396523dc0e46b5eeac2f6e",
+      "git_blob": "6bc636e122500197b1ce7e5107aa70d43f231bf4",
+      "lines": 459,
+      "retrieval": "immutable_blob",
+      "semantic_read": "partial",
+      "read_line_ranges": [
+        [
+          1,
+          76
+        ],
+        [
+          120,
+          180
+        ]
+      ],
+      "note": "full bytes for exact insertions; partial semantic read",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3",
+      "lines": 23,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          23
+        ]
+      ],
+      "note": "existing pretty_assertions; no dependency change",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/inference_control.rs",
+      "bytes": 5438,
+      "sha256": "9034e220b6481a4051cfecb65de88bdfa55c39f3755ad4f1b57906ce521125d5",
+      "git_blob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "lines": 128,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          128
+        ]
+      ],
+      "note": "control receipt adapter; source authority external",
+      "prior_ledger_464df2_blob": "4a18bed8ebb8299de2e23001f89924a14a6ecf03",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/shared_encoder.rs",
+      "bytes": 10276,
+      "sha256": "7b83939d1df31021d0a5fc040a0f44d807cc860afc644bbd2300de363b8d4624",
+      "git_blob": "29d818857df1f4f72353a828664d04797efdc62c",
+      "lines": 343,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          343
+        ]
+      ],
+      "note": "current Q24 driver/result, no raw F32 retained here",
+      "prior_ledger_464df2_blob": "29d818857df1f4f72353a828664d04797efdc62c",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/neuron_runtime.rs",
+      "bytes": 2221,
+      "sha256": "d97993fc823d4167a4d2f1b9e89187a0b8b33915008c857d98f3d66639ef4342",
+      "git_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "lines": 70,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          70
+        ]
+      ],
+      "note": "named owner owns inference port; construction not daemon activation",
+      "prior_ledger_464df2_blob": "58b196367826f87b9a0c65f7d24fd229b8d47413",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "bytes": 37606,
+      "sha256": "7ac74f62a7a8d99de66ec5840a2dfcdc6730677f70a1fbf400a9937eacde273a",
+      "git_blob": "ddbf4323e9854f54b23316ea242599d04d35ca79",
+      "lines": 1024,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          1024
+        ]
+      ],
+      "note": "granted worker Q24 and cfg(test) batch",
+      "prior_ledger_464df2_blob": "ddbf4323e9854f54b23316ea242599d04d35ca79",
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/neuron_observation.rs",
+      "bytes": 1989,
+      "sha256": "a48760b4f120fd0fed5625a3a5aff0e1ad045af633ddb153edb3df9a7b55fc2a",
+      "git_blob": "219b550851dbcdd239498a89af268b749d00471d",
+      "lines": 54,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          54
+        ]
+      ],
+      "note": "advisory CellEvidence conversion, no auth",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/group.rs",
+      "bytes": 19485,
+      "sha256": "e2bc6e2415d43b3dc15cd6e898e158dd7dfa8149ef1e0dd121614d552d5b73a8",
+      "git_blob": "5557036931785474c250d74253cac1226d8104fe",
+      "lines": 540,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "partial",
+      "read_line_ranges": [
+        [
+          1,
+          370
+        ]
+      ],
+      "note": "advisory group rule/budget; not general NDU",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/cell_circuit_route.rs",
+      "bytes": 10511,
+      "sha256": "2006fc82c39ab3c3c0359b5eb96217630d3b06698c4a9cb5705056f2e8d2befe",
+      "git_blob": "fb5986c9de97e1a3f2b24b7363a44b9e8cd76d3e",
+      "lines": 297,
+      "retrieval": "fixed_e23_file",
+      "semantic_read": "full",
+      "read_line_ranges": [
+        [
+          1,
+          297
+        ]
+      ],
+      "note": "head/route path distinct from native Cell",
+      "prior_ledger_464df2_blob": null,
+      "executed": false
+    }
+  ],
+  "complementary_peer": "control independently reread shared_encoder29d818/shared_feature_snapshot7edb51/worker stem591df9; no raw F32 owned result exists in those three interfaces only.",
+  "candidate_ast_import_execution": false,
+  "whole_repository_semantic_completion": false
+}

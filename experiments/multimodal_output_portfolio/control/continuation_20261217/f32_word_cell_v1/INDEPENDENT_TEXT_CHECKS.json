@@ -1,0 +1,106 @@
+{
+  "schema": "hepta.control-theory.cell-f32-static-text-review.v1",
+  "kind": "pure_text_identity_and_diff_only",
+  "candidate_execution": false,
+  "checks": [
+    {
+      "check": "lib_forward_exact",
+      "ok": true
+    },
+    {
+      "check": "lib_reverse_exact",
+      "ok": true
+    },
+    {
+      "check": "codex-rs/hepta-neuron/src/f32_word_cell.rs",
+      "ok": true,
+      "actual": {
+        "bytes": 12110,
+        "sha256": "af0a12965226c17d762baec36a4c4ff58f3b8bde9c2b9d8c198ba702426b9c3a",
+        "lines": 302
+      }
+    },
+    {
+      "check": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "ok": true,
+      "actual": {
+        "bytes": 12892,
+        "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288",
+        "lines": 279
+      }
+    },
+    {
+      "check": "codex-rs/hepta-neuron/src/lib.rs",
+      "ok": true,
+      "actual": {
+        "bytes": 17386,
+        "sha256": "48d79d58464ff3775e7a4969c640e39527ef108ac101cb5a88bc2a075c7cf993",
+        "lines": 463
+      }
+    },
+    {
+      "check": "contract_identity",
+      "ok": true,
+      "actual": {
+        "bytes": 6837,
+        "sha256": "c6a98b05d3c514221a1688a4e5659a602f1d1750ade579809d09b7a9b08bbc26"
+      }
+    }
+  ],
+  "patch_checks": [
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell.rs",
+      "from_new_patch_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "from_new_patch_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "patch_rebuild_exact": true,
+      "added": 4
+    }
+  ],
+  "counts": {
+    "new_production": 302,
+    "new_tests": 279,
+    "lib_insertions": 4,
+    "rust_added": 585,
+    "rust_removed": 0,
+    "final_three_source_bytes": 42388
+  },
+  "final_subject_manifest": "b9cd17aedcf4e39a10169366d17aeee6a2836f3f",
+  "final_comment_changes": [
+    {
+      "key": "core",
+      "before": "24b3377c3a3c3fbb6918b800063b64772781e4a4",
+      "after": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "bytes": 12143,
+      "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8"
+    },
+    {
+      "key": "contract",
+      "before": "2f32a5a57ada967b6c36ae5c607ed28764c30c2a",
+      "after": "81daac9649a1604e06d01987f39d16ba8ae5ba29",
+      "forward_exact": true,
+      "reverse_exact": true,
+      "bytes": 7146,
+      "sha256": "52366a6343057cf135383042d2d7f5042ec7952baa61832674f620aa88d6071d"
+    }
+  ],
+  "final_patch_new_files_exact": true,
+  "lib_same_as_prior_checked": true,
+  "final_counts": {
+    "new_production": 302,
+    "new_tests": 279,
+    "lib_insertions": 4,
+    "rust_added": 585,
+    "rust_removed": 0,
+    "final_three_source_bytes": 42421,
+    "contract_lines": 59
+  },
+  "candidate_executed": false
+}

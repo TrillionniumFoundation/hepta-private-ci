@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.f32-word-cell.exact-source-delta.v1",
+  "baseline": "e23b6bf48499702960fa1cb75beec870cd175b85",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell.rs",
+      "key": "core",
+      "preimage": null,
+      "bytes": 12143,
+      "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8",
+      "git_blob": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+      "lines": 302
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "key": "tests",
+      "preimage": null,
+      "bytes": 12892,
+      "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288",
+      "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+      "lines": 279
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "key": "lib",
+      "preimage": {
+        "bytes": 17236,
+        "sha256": "e847487fbee8800a3c2253405b088eb6af702cdad8396523dc0e46b5eeac2f6e",
+        "git_blob": "6bc636e122500197b1ce7e5107aa70d43f231bf4",
+        "lines": 459
+      },
+      "bytes": 17386,
+      "sha256": "48d79d58464ff3775e7a4969c640e39527ef108ac101cb5a88bc2a075c7cf993",
+      "git_blob": "9acbe47c3ecc5cfb84fca996335505c2a46dacca",
+      "lines": 463
+    }
+  ],
+  "replacements": [
+    {
+      "before": "mod f32_word_stem;\n",
+      "after": "mod f32_word_cell;\nmod f32_word_stem;\n"
+    },
+    {
+      "before": "pub use f32_word_stem::F32WordKindV1;\n",
+      "after": "pub use f32_word_cell::F32WordCellInputV1;\npub use f32_word_cell::F32WordCellProfileV1;\npub use f32_word_cell::F32WordCellStateV1;\npub use f32_word_stem::F32WordKindV1;\n"
+    }
+  ],
+  "scope": "New two modules and four inserted lib.rs lines only. Both lib replacement preimages contain one unchanged anchor line.",
+  "diff_lines": {
+    "additions": 585,
+    "deletions": 0,
+    "net_added": 585
+  },
+  "new_non_test_module_lines": 302,
+  "old_owner_or_authority_files_modified": false,
+  "ast_import_execution": false
+}
