@@ -1,0 +1,22 @@
+{
+  "schema": "hepta.route-a-interface-recovery-clarification.v1",
+  "old_doc_git": "0025143e8243e0df6bf67e213315809f2e4b782c",
+  "new_doc_git": "56e658c099d1307d481301f0e3ef4cdeb8ff1811",
+  "edits": [
+    {
+      "before": "新BoundCellHeadFrameV1仅crate内从真实PreparedCellStepV1或完整原pending admission request构造，对外只读。",
+      "after": "新BoundCellHeadFrameV1仅crate内从真实PreparedCellStepV1构造，对外只读；不公开接受自由admission struct的替代构造器。"
+    },
+    {
+      "before": "pending恢复必须逐项等原semantic input/model request/profile；不能以最新checkpoint重解释旧请求。",
+      "after": "恢复沿原recover_cell_inference，用owner返回的pending.snapshot及原input重建Prepared，全等核原model request/deadline后才取frame；不能以最新checkpoint重解释旧请求。\n恢复frame只验证原scalar返回的绑定，不重新执行head；原bundle缺失时仍unknown，不能补算后冒称原执行结果。"
+    },
+    {
+      "before": "2. 新route_a_frame_v1.rs：有界profile、实际checkpoint encoder、由Prepared/原pending构造私有head frame。",
+      "after": "2. 新route_a_frame_v1.rs：有界profile、实际checkpoint encoder、由新鲜或原恢复路径全等核后的Prepared构造私有head frame。"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "product_source_changed": false
+}

@@ -1,0 +1,25 @@
+{
+  "schema": "hepta.route-a-design.role-width.delta.v1",
+  "before": {
+    "git_blob": "56e658c099d1307d481301f0e3ef4cdeb8ff1811",
+    "bytes": 18279,
+    "sha256": "1251348359d2ef4d699bba7a7993fa5df0adc346bfdfb36ca3036cfbcfba6333"
+  },
+  "after": {
+    "git_blob": "97851c1d527cc25126e6ff1b241f7ee5ccd9965c",
+    "bytes": 18532,
+    "sha256": "e7d281f6b9a825221e33bc148d566fef2d91c99a3feeb905c6036fae920a548d"
+  },
+  "replacements": [
+    {
+      "before": "- 新enter方法调用原enter_cell_step；不能调用仍要求旧digest/width的F32WordCellInputV1::execute。",
+      "after": "- 新enter方法调用原enter_cell_step；不能调用仍要求旧digest/width的F32WordCellInputV1::execute。首次执行前也必须明确核profile.n==definition.native.width==definition.runtime.state_width；checkpoint=None不豁免。"
+    },
+    {
+      "before": "- drive-head与scalar-head是两个角色，在新bundle明确参数与用途；不能因字段都叫head_digest就强认同一模型。",
+      "after": "- drive-head与scalar-head是两个角色，在实际dispatch前由冻结bundle固定预期scalar-head身份与用途；不能只在返回中附caller选择的摘要，不能把runtime.head_digest的drive角色混用，也不构造encoder与head摘要循环。"
+    }
+  ],
+  "changed_formulas": false,
+  "product_source_changed": false
+}

@@ -1,0 +1,312 @@
+{
+  "schema": "hepta.route-a-interface.static-review-checks.v1",
+  "status": "PASS_STATIC_INTERFACE_DESIGN_ONLY_IMPLEMENTATION_PENDING",
+  "source_ref": "7ff9f589df37f749516012f453e64ed727470555",
+  "reviewer": "repo_audit_v2",
+  "actual_source_full_read": [
+    {
+      "key": "f32_cell",
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell.rs",
+      "bytes": 12143,
+      "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8",
+      "git_blob": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+      "lines": 302,
+      "full_read": true,
+      "author_tuple_equal": true
+    },
+    {
+      "key": "cell",
+      "path": "codex-rs/hepta-neuron/src/cell.rs",
+      "bytes": 11657,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea",
+      "git_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "lines": 311,
+      "full_read": true,
+      "author_tuple_equal": true
+    },
+    {
+      "key": "cell_head",
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "bytes": 11391,
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7",
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "lines": 362,
+      "full_read": true,
+      "author_tuple_equal": true
+    },
+    {
+      "key": "cell_inference",
+      "path": "codex-rs/hepta-neuron/src/cell_inference.rs",
+      "bytes": 12188,
+      "sha256": "1eabb302e9146be21b903fcb65226698c09f690c5a8419d64de093cca0eeeb28",
+      "git_blob": "a4dc3d0947cd6ea1101ce6cf2d37df3d28d64f8a",
+      "lines": 291,
+      "full_read": true,
+      "author_tuple_equal": true
+    },
+    {
+      "key": "cell_binding",
+      "path": "codex-rs/hepta-neuron/src/cell_binding.rs",
+      "bytes": 8124,
+      "sha256": "07db14f3ce1fe981d46a81aee03012517070f4b4934487d41560cfe2969d87df",
+      "git_blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "lines": 224,
+      "full_read": true,
+      "author_tuple_equal": true
+    },
+    {
+      "key": "sparse",
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "bytes": 18921,
+      "sha256": "c6784f36825e0376d7e6a105ec47ba88de3d42fc0c757d568d245f99d408042d",
+      "git_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "lines": 551,
+      "full_read": true,
+      "author_tuple_equal": true
+    },
+    {
+      "key": "f32_cell_tests",
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "bytes": 12892,
+      "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288",
+      "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+      "lines": 279,
+      "full_read": true,
+      "author_tuple_equal": true
+    },
+    {
+      "key": "cell_test_support",
+      "path": "codex-rs/hepta-neuron/src/cell_test_support.rs",
+      "bytes": 8570,
+      "sha256": "b787eaaa84b12c835675200472364632fd254d0b472a97254320f28f8dcc0a4d",
+      "git_blob": "c80938fd9c5d3cef972cb1d44ed56b8da99b3926",
+      "lines": 286,
+      "full_read": true,
+      "author_tuple_equal": true
+    }
+  ],
+  "actual_source_total_bytes": 95886,
+  "actual_source_total_lines": 2606,
+  "author_21_file_ledger_not_adopted_as_independent_full_semantic_read": true,
+  "manually_checked_design_facts": {
+    "dimension": "D_base+5*n+9",
+    "example_base_dimension": 43,
+    "example_sparse_width": 5,
+    "example_dimension": 77,
+    "max_sparse_width_for_example": 92,
+    "first_rejected_sparse_width": 93,
+    "vector_order": [
+      "temporal",
+      "activation",
+      "activity",
+      "threshold",
+      "eligibility"
+    ],
+    "u64_limb_widths": [
+      16,
+      24,
+      24
+    ],
+    "u32_limb_widths": [
+      8,
+      24
+    ],
+    "none_suffix_all_zero": true,
+    "some_presence_q24": "2^24",
+    "first_scalar_expected": "Q/2+90",
+    "second_scalar_expected": "3*Q/2+90",
+    "difference": "Q",
+    "parameter_count_head": 390,
+    "parameter_bytes_head": 3120,
+    "parameter_count_projector": 12304,
+    "parameter_bytes_projector": 98432,
+    "raw_parameter_bytes_total": 101552
+  },
+  "scope": {
+    "source_candidate_written": false,
+    "code_compiled": false,
+    "test_executed": false,
+    "model_forward": false,
+    "owner_authority_granted": false,
+    "end_to_end_four_modality_closed": false
+  },
+  "pending_conditions": [],
+  "final_document": {
+    "bytes": 18532,
+    "sha256": "e7d281f6b9a825221e33bc148d566fef2d91c99a3feeb905c6036fae920a548d",
+    "git_blob": "97851c1d527cc25126e6ff1b241f7ee5ccd9965c"
+  },
+  "interface": {
+    "bytes": 5173,
+    "sha256": "38be2ba697bf3a6b64684f753e9192481c275a51bace4f6cb4149821bad3513f",
+    "git_blob": "5d872a921b7be463f7cd61b5bb69a56c7d1badcf"
+  },
+  "author_source_ledger": {
+    "bytes": 11871,
+    "sha256": "2099f1a09938f26ef3a0e3a7fec9b232c6ffb53f89db4ef46dead50b97c9bd8a",
+    "git_blob": "571ad2fc5d578b71eafc5bc3e4c17b5088d4c0f2"
+  },
+  "recovery_clarification_delta": {
+    "bytes": 1426,
+    "sha256": "852f5395dd9c7a35bab92db3bfe57befdc19490cb27ce6a6ac51c6c8bc092ac3",
+    "git_blob": "a12b780f302ff4494b6aa52407d78d4d11dfc23a"
+  },
+  "final_role_width_delta": {
+    "bytes": 1357,
+    "sha256": "aaf7e7579a15f48e87fd8e42ae62947f7ccf5aeb1d7dd979e68966c4536b8c63",
+    "git_blob": "2b1a43e6c0d740e40c4a12ae487ac3abb08ff850"
+  },
+  "checks": [
+    {
+      "name": "raw actual source identity f32_cell",
+      "passed": true,
+      "git_blob": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+      "bytes": 12143,
+      "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8"
+    },
+    {
+      "name": "raw actual source identity cell",
+      "passed": true,
+      "git_blob": "2ed26e46ec0628a227982d1a57d6879074138361",
+      "bytes": 11657,
+      "sha256": "6054b63cc1e7387ce171881eab753db0b9c893f4075b982443d1d78bd00454ea"
+    },
+    {
+      "name": "raw actual source identity cell_head",
+      "passed": true,
+      "git_blob": "43e2259fd71a000c953cad69b85f024e506de1e3",
+      "bytes": 11391,
+      "sha256": "1c1f81c3dcf8e9839b1f45223272304816dc4e3625e46e68ba491f01f959a4e7"
+    },
+    {
+      "name": "raw actual source identity cell_inference",
+      "passed": true,
+      "git_blob": "a4dc3d0947cd6ea1101ce6cf2d37df3d28d64f8a",
+      "bytes": 12188,
+      "sha256": "1eabb302e9146be21b903fcb65226698c09f690c5a8419d64de093cca0eeeb28"
+    },
+    {
+      "name": "raw actual source identity cell_binding",
+      "passed": true,
+      "git_blob": "669e52b01affd89b954d8ed099f8b097cf8ea488",
+      "bytes": 8124,
+      "sha256": "07db14f3ce1fe981d46a81aee03012517070f4b4934487d41560cfe2969d87df"
+    },
+    {
+      "name": "raw actual source identity sparse",
+      "passed": true,
+      "git_blob": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+      "bytes": 18921,
+      "sha256": "c6784f36825e0376d7e6a105ec47ba88de3d42fc0c757d568d245f99d408042d"
+    },
+    {
+      "name": "raw actual source identity f32_cell_tests",
+      "passed": true,
+      "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+      "bytes": 12892,
+      "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288"
+    },
+    {
+      "name": "raw actual source identity cell_test_support",
+      "passed": true,
+      "git_blob": "c80938fd9c5d3cef972cb1d44ed56b8da99b3926",
+      "bytes": 8570,
+      "sha256": "b787eaaa84b12c835675200472364632fd254d0b472a97254320f28f8dcc0a4d"
+    },
+    {
+      "name": "recovery forward unique 0",
+      "passed": true
+    },
+    {
+      "name": "recovery forward unique 1",
+      "passed": true
+    },
+    {
+      "name": "recovery forward unique 2",
+      "passed": true
+    },
+    {
+      "name": "recovery forward exact",
+      "passed": true
+    },
+    {
+      "name": "recovery reverse unique 0",
+      "passed": true
+    },
+    {
+      "name": "recovery reverse unique 1",
+      "passed": true
+    },
+    {
+      "name": "recovery reverse unique 2",
+      "passed": true
+    },
+    {
+      "name": "recovery reverse exact",
+      "passed": true
+    },
+    {
+      "name": "final forward unique 0",
+      "passed": true,
+      "occurrences": 1
+    },
+    {
+      "name": "final forward unique 1",
+      "passed": true,
+      "occurrences": 1
+    },
+    {
+      "name": "final forward exact",
+      "passed": true
+    },
+    {
+      "name": "final reverse unique 0",
+      "passed": true,
+      "occurrences": 1
+    },
+    {
+      "name": "final reverse unique 1",
+      "passed": true,
+      "occurrences": 1
+    },
+    {
+      "name": "final reverse exact",
+      "passed": true
+    },
+    {
+      "name": "original identity matches delta",
+      "passed": true
+    },
+    {
+      "name": "final raw identity matches delta",
+      "passed": true
+    },
+    {
+      "name": "final same 209 lines",
+      "passed": true
+    },
+    {
+      "name": "interface original fixed identity",
+      "passed": true
+    },
+    {
+      "name": "interface stays design only",
+      "passed": true
+    },
+    {
+      "name": "actual head weights and worker bundle remain absent",
+      "passed": true
+    },
+    {
+      "name": "interface records no source/candidate execution",
+      "passed": true
+    }
+  ],
+  "check_count": 29,
+  "checks_passed": true,
+  "closed_conditions": [
+    "profile.n == definition.native.width == definition.runtime.state_width before first execution, including None.",
+    "Expected scalar-head role/identity fixed before dispatch in the frozen bundle, separate from drive; no circular encoder/head identity."
+  ],
+  "mathematical_expectations_in_this_record_are_hand_reviewed_not_an_executed_scientific_check": true
+}

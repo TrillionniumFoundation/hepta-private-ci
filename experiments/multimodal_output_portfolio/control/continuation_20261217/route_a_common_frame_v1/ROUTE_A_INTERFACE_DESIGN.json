@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.route-a-common-frame-interface-design.v1",
+  "state": "DESIGN_ONLY_NO_PRODUCT_SOURCE_OR_EXECUTION",
+  "fixed_source_ref": "7ff9f589df37f749516012f453e64ed727470555",
+  "proof": "0d4f2045212a49917e93d2b99a413f212f383826",
+  "existing_f32_word_cell": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+  "existing_scalar_head": "43e2259fd71a000c953cad69b85f024e506de1e3",
+  "existing_sparse": "1eec6d5e67f94876f723ca91bf37b13986aa5f5a",
+  "profile": {
+    "identity_domain": "new_required_not_existing_f32_word_cell_v1",
+    "base_layout": "existing F32WordCellProfileV1 exact raw Q24 values",
+    "base_dimension": "20+9+K+sum(2+ceil(byte_capacity_j/3))",
+    "checkpoint_source": "actual CellEncodingRequestV1.checkpoint after existing owner frontier validation",
+    "suffix": [
+      {
+        "name": "presence",
+        "type": "Q24_raw",
+        "count": 1,
+        "none": 0,
+        "present": "2^24"
+      },
+      {
+        "name": "temporal",
+        "type": "i64_Q24",
+        "count": "n"
+      },
+      {
+        "name": "activation",
+        "type": "i64_Q24",
+        "count": "n"
+      },
+      {
+        "name": "activity",
+        "type": "i64_Q24",
+        "count": "n"
+      },
+      {
+        "name": "threshold",
+        "type": "i64_Q24",
+        "count": "n"
+      },
+      {
+        "name": "eligibility",
+        "type": "i64_Q24",
+        "count": "n"
+      },
+      {
+        "name": "sequence",
+        "type": "u64",
+        "encoding": "big-endian 24-bit limbs [16,24,24]",
+        "count": 3
+      },
+      {
+        "name": "monotonic_micros",
+        "type": "u64",
+        "encoding": "big-endian 24-bit limbs [16,24,24]",
+        "count": 3
+      },
+      {
+        "name": "projection_count",
+        "type": "u32",
+        "encoding": "big-endian 24-bit limbs [8,24]",
+        "count": 2
+      }
+    ],
+    "checkpoint_none": "all suffix raw values zero",
+    "total_dimension": "D_base+5*n+9",
+    "max_dimension": 512,
+    "over_limit": "reject without truncation",
+    "head_action_width_max": 16,
+    "checkpoint_numeric_state_alone_proves_information_sufficiency": false
+  },
+  "proposed_interfaces": [
+    {
+      "symbol": "SparseCheckpoint::numeric_view_v1",
+      "location": "codex-rs/hepta-neuron/src/sparse.rs",
+      "purpose": "read-only actual vector and scalar view; no new constructor/authority"
+    },
+    {
+      "symbol": "RouteAFrameProfileV1",
+      "location": "new route_a_frame_v1.rs",
+      "purpose": "freeze base+n+state layout+new identities"
+    },
+    {
+      "symbol": "RouteAInputV1 / CellInputEncoderV1",
+      "location": "new route_a_frame_v1.rs",
+      "purpose": "reuse actual base values and append owned checkpoint"
+    },
+    {
+      "symbol": "BoundCellHeadFrameV1",
+      "location": "new route_a_frame_v1.rs",
+      "purpose": "crate-private construction only from Prepared; recovery first follows original pending.snapshot+input reconstruction and exact original request/deadline comparison"
+    },
+    {
+      "symbol": "CellHeadV1::evaluate_bound_cell",
+      "location": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "purpose": "reuse checked Q24 row kernel, distinct bound output identity"
+    },
+    {
+      "symbol": "same-request native value bundle",
+      "location": "separate real control/owner consumer increment required",
+      "purpose": "retain actual original feature result, scalar result, cost and readback"
+    }
+  ],
+  "semantic_test": {
+    "name": "route_a_head_consumes_owned_state_and_replays_without_redispatch",
+    "existing_fixture": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+    "base_width": 43,
+    "sparse_width": 5,
+    "common_width": 77,
+    "candidates": 3,
+    "byte_capacities": [
+      3,
+      4,
+      5
+    ],
+    "head_parameter_count": 390,
+    "projector_parameter_count": 12304,
+    "head_big_endian_i64_bytes": 3120,
+    "projector_big_endian_i64_bytes": 98432,
+    "first_expected_raw_value": "Q/2+90",
+    "second_expected_raw_value": "3Q/2+90",
+    "reason_for_change": "actual prior temporal[0] becomes Q; remaining stays 90",
+    "lifecycle": [
+      "durable journal reopen",
+      "old operation exact replay with no new control/head call",
+      "changed prefix conflict",
+      "dispatch deadline rejection",
+      "post-control error retains original result"
+    ],
+    "executed": false
+  },
+  "remaining_production_obligations": {
+    "authenticated_word_producer": "not established by these numeric types",
+    "actual_common_head_weights": null,
+    "candidate_source": null,
+    "actual_training": null,
+    "actual_worker_bundle_consumer": null,
+    "actual_media_decoder_port": null,
+    "group_adapter_for_new_bundle": null,
+    "prepared_encoder_cost": null,
+    "shared_producer_cost_allocation": null,
+    "complete_policy_law_choice": null,
+    "global_error_terms": null,
+    "recovery_scalar_result": "read original bound bundle only; absent result stays unknown, never rerun/recompute as original output"
+  },
+  "frozen_research_sources_modified": false,
+  "actions": {
+    "AST": 0,
+    "compile": 0,
+    "test": 0,
+    "model_forward": 0,
+    "science": 0,
+    "H": 0,
+    "ref_mutation": 0
+  }
+}
