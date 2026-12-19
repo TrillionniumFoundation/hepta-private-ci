@@ -31,8 +31,10 @@ mod export;
 pub use export::CellWitnessedCheckpointV1;
 #[path = "cell_journal_history.rs"]
 mod history;
+pub use history::CellHistoricalAdmissionV1;
 pub use history::CellHistoricalCheckpointQueryV1;
 pub use history::CellHistoricalCheckpointV1;
+pub use history::CellWitnessedAdmissionHistoryV1;
 pub use history::CellWitnessedHistoryV1;
 
 const MAGIC: &[u8; 8] = b"HPTACJ03";
