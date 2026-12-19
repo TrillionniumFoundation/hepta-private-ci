@@ -1,0 +1,141 @@
+{
+  "schema": "hepta.route-a-ci-postprocess.semantic-static-checks.v1",
+  "source": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+  "run_id": 50461949445,
+  "scope": "Full raw patch semantic reading; complete ZIP/CRC/JUnit/source snapshot reconstruction is the independent runtime peer scope, not repeated here.",
+  "patches": [
+    {
+      "name": "after_fix",
+      "bytes": 2069,
+      "sha256": "781220768107a0d7af31215edb6a2034476ef3a17318f5667ff45fccc7da39c0",
+      "git_blob": "c484fe0d83f5f820f1357be57c9d2337770a39b2"
+    },
+    {
+      "name": "after_fmt",
+      "bytes": 60941,
+      "sha256": "8e5528c24a98d7d91ee30aaa950a0bb9e8893748b7b5b6b148cd39947814bb99",
+      "git_blob": "872546f47e528819a72bc134042792235999eb0a"
+    }
+  ],
+  "changes": [
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "after_path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "before": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+      "after": "caf4aefdb37a3e5ae97985f5b08c982b67c679b6",
+      "mode": "100644",
+      "hunks": 11,
+      "added": 224,
+      "removed": 74
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "after_path": "codex-rs/hepta-neuron/src/lib.rs",
+      "before": "6b6902411dd92f707027400c1625b92fdb492111",
+      "after": "1d20bb3d86f09d67164b92cec7c121a48b303ab0",
+      "mode": "100644",
+      "hunks": 2,
+      "added": 5,
+      "removed": 5
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+      "after_path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+      "before": "e0ce0da2edb7f385d6e94136c7ac3279c68b79c5",
+      "after": "cfe20ae581f7eef1533b01986d00d49fd986af82",
+      "mode": "100644",
+      "hunks": 9,
+      "added": 158,
+      "removed": 53
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+      "after_path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+      "before": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+      "after": "d3bf5a1cff001e15f04aea1e7d458d392e2031fe",
+      "mode": "100644",
+      "hunks": 9,
+      "added": 278,
+      "removed": 81
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "after_path": "codex-rs/hepta-neuron/src/sparse.rs",
+      "before": "5a60abac95dddd91b167081ff31b5947bc7ecb00",
+      "after": "54a07ea7431e20f4d0cc0e573b434d04a375fdd0",
+      "mode": "100644",
+      "hunks": 1,
+      "added": 18,
+      "removed": 6
+    }
+  ],
+  "checks": [
+    {
+      "id": "exact-fix.0",
+      "ok": true,
+      "old": "    let mut changed = state.clone();\n    changed.generated_prefix = Some(vec![0]);",
+      "new": "    let mut changed = state;\n    changed.generated_prefix = Some(vec![0]);"
+    },
+    {
+      "id": "exact-fix.1",
+      "ok": true,
+      "old": "    changed = state.clone();\n    changed.generated_prefix = Some(vec![0; 6]);",
+      "new": "    changed = state;\n    changed.generated_prefix = Some(vec![0; 6]);"
+    },
+    {
+      "id": "exact-fix.2",
+      "ok": true,
+      "old": "    assert_eq!(F32WordCellProfileV1::new(profile.stem.clone(), [0; 3], vec![id(\"a\"), id(\"a\")]),",
+      "new": "    assert_eq!(F32WordCellProfileV1::new(profile.stem, [0; 3], vec![id(\"a\"), id(\"a\")]),"
+    },
+    {
+      "id": "fix-after-image-git-from-exact-text",
+      "ok": true,
+      "computed": {
+        "bytes": 12868,
+        "sha256": "d4472ab026bff68da85777bb3e765408d3d4c3e03849aca65eb4f858779e8a0d",
+        "git_blob": "4441ab418c233b4503d36daa25713eaa7f83d05d"
+      }
+    },
+    {
+      "id": "fmt-five-paths",
+      "ok": true
+    },
+    {
+      "id": "fix-only-one-path-three-hunks",
+      "ok": true
+    }
+  ],
+  "all_passed": true,
+  "reviewed_primary_types": [
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell.rs",
+      "bytes": 12143,
+      "sha256": "464cdf7a6832e3d93cf4cd3fca67d440c2d603c42cde03f4b3711fe2696a9ba8",
+      "git_blob": "f7ce561a45552df8f075f8ecb0a55ed13b734f96",
+      "read": "state/profile definitions and bind ranges 1-150; specific field types and ownership checked"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_stem.rs",
+      "bytes": 9617,
+      "sha256": "06ef889418e3b3302424b6fcd379e90b6af3c8a309c747ed5d5dfff2e02a1501",
+      "git_blob": "d17d1b8b9fd56cafa92a47bb0c7244530103f4ed",
+      "read": "profile definition and derive, fields and project signature 1-130"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+      "bytes": 12892,
+      "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288",
+      "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+      "read": "full two affected test bodies and neighboring reuse around 171-255"
+    }
+  ],
+  "interpretation": {
+    "after_fix": "Three last-use clone removals in tests; not formatting-only. Allocation/reference-count/drop timing can differ, but these tests do not observe those counts or reuse the moved original.",
+    "after_fmt_relative_to_after_fix": "Only layout, equivalent imports/reexports ordering/splitting and trailing punctuation in reviewed diff; no observed numerical, authority, ordering or assertion change.",
+    "final_patch_relative_to_source": "Formatting plus three test clone removals; do not label the entire final patch as purely formatting."
+  },
+  "candidate_ast_or_execution": false,
+  "postprocessed_content_tested": false,
+  "whole_zip_or_junit_independently_parsed_in_this_review": false
+}

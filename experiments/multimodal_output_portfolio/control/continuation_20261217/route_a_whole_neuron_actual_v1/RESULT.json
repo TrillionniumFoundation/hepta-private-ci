@@ -1,0 +1,2663 @@
+{
+  "H_called_by_receiver": false,
+  "aggregate_reaped_cpu_seconds": 68.09677500000001,
+  "archive": {
+    "bytes": 17797414,
+    "git_blob": "01d1c19d2041e1c2fdb45a29a56396dfbc042bc2",
+    "sha256": "64864f042bab06a2af9321aa799b2e572fbc2cb625cdf08d5cf46db726fd295a"
+  },
+  "archive_members": 1856,
+  "artifact_id": 17299893785,
+  "base": "d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a",
+  "candidate_or_science_executed_by_receiver": false,
+  "check_count": 8357,
+  "check_counts_by_group": {
+    "archive": 5,
+    "archive_member": 3712,
+    "binding": 2,
+    "command": 278,
+    "commands": 9,
+    "engineering": 2,
+    "junit": 10,
+    "junit_case": 320,
+    "manifest": 1851,
+    "outer": 4,
+    "patch_after_fix": 4,
+    "patch_after_fmt": 16,
+    "patch_after_test": 1,
+    "patch_before_test": 1,
+    "patch_final": 16,
+    "pins": 285,
+    "receipt": 3,
+    "required": 53,
+    "required_source": 26,
+    "snapshot": 58,
+    "snapshot_file": 1410,
+    "test_log": 4,
+    "trees": 287
+  },
+  "commands": [
+    {
+      "argv": [
+        "/opt/hostedtoolcache/Python/3.12.16/x64/bin/python3",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.00432896614074707,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "python",
+      "pgid": 2528,
+      "pid": 2528,
+      "start_unix": 1797668086.950088,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/00_python.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 15,
+        "git_blob": "9882f9fa90a3dd138ea29e145f5ee39290d16f97",
+        "path": "logs/00_python.stdout",
+        "sha256": "9d0ae83e540febd225949f3df4aba97c7a9f79fcf745d6c835780f52a57b50cf"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.002135038375854492,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just",
+      "pgid": 2529,
+      "pid": 2529,
+      "start_unix": 1797668086.9555442,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/01_just.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 12,
+        "git_blob": "ed47f0841ee2955f1cbf9b1647695870567c694b",
+        "path": "logs/01_just.stdout",
+        "sha256": "4e91345369534015fde1a3e2fed862ad938bcfda47b993eb02536f7b3f095b87"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/rustc",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.01625990867614746,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "rustc",
+      "pgid": 2530,
+      "pid": 2530,
+      "start_unix": 1797668086.9585187,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/02_rustc.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "git_blob": "631651bfdbb443b7b66335ade839d0f06fb7b178",
+        "path": "logs/02_rustc.stdout",
+        "sha256": "7aaf71af0cccdebda4e70ae5216dcf348bccfeb5cc30d148247005558cec03ad"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/cargo",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.008245706558227539,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "cargo",
+      "pgid": 2536,
+      "pid": 2536,
+      "start_unix": 1797668086.975781,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/03_cargo.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 36,
+        "git_blob": "fb70db83bf0766d865826728657e48541633faf4",
+        "path": "logs/03_cargo.stdout",
+        "sha256": "b6ef6807dd96d18b833474ad68e7a23a29e562a29c67afa71a59fb9a73df0068"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/cargo",
+        "nextest",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.01631331443786621,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "nextest",
+      "pgid": 2541,
+      "pid": 2541,
+      "start_unix": 1797668086.9849515,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/04_nextest.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 171,
+        "git_blob": "7b5205f9fc2b63aa67e85ac4d1069f682cb3ff37",
+        "path": "logs/04_nextest.stdout",
+        "sha256": "37ea9a38f5f0e0e11223a8fdb3e4669ee447f6403bc153723e33f807f77d02eb"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/cargo",
+        "clippy",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03267049789428711,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "clippy",
+      "pgid": 2546,
+      "pid": 2546,
+      "start_unix": 1797668087.0023258,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/05_clippy.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 38,
+        "git_blob": "ecb408920d080b39111237311fd5baf1b5e1e10d",
+        "path": "logs/05_clippy.stdout",
+        "sha256": "bbad497025b736fef6248108743f7d93b5421664e5d3c86c44119cad8d381ad9"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/rustfmt",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.01634955406188965,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "rustfmt",
+      "pgid": 2555,
+      "pid": 2555,
+      "start_unix": 1797668087.0363014,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/06_rustfmt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 45,
+        "git_blob": "eeeb14b2eb3d343081b6e39af98f16eee9672331",
+        "path": "logs/06_rustfmt.stdout",
+        "sha256": "58e77f09cbe97eb2d0ab9174e5523494d03814f2879c8e187ed66370320abc7c"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--version"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.0020797252655029297,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "git",
+      "pgid": 2560,
+      "pid": 2560,
+      "start_unix": 1797668087.0536551,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/07_git.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 19,
+        "git_blob": "eeec1d5a23b1d1fbff5fc0b5e16d084870c8ad1c",
+        "path": "logs/07_git.stdout",
+        "sha256": "0eff67955296e123526d7f9b9146fff8d8dc8d6dbf4f49ba5f838923d2b4af71"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/engineering",
+      "elapsed_seconds": 0.002063751220703125,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "event_head",
+      "pgid": 2561,
+      "pid": 2561,
+      "start_unix": 1797668087.0565484,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/08_event_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "dfc40202039b064af1b3d1b81905a9ceaf5c9afc",
+        "path": "logs/08_event_head.stdout",
+        "sha256": "cec1161b1b8acde20c439903ec4a431214f4fa03aa8bd7cb0d45bef0dd3709b5"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.0018880367279052734,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "source_head",
+      "pgid": 2562,
+      "pid": 2562,
+      "start_unix": 1797668087.0594366,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/09_source_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "94bf80b796e1ac9927374b992a02b1762d969f15",
+        "path": "logs/09_source_head.stdout",
+        "sha256": "e461c9a3a233fc5a55f0c473cc8c4e53556a4a725d8c78a879958a0f0e70a277"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.0019805431365966797,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "source_tree",
+      "pgid": 2563,
+      "pid": 2563,
+      "start_unix": 1797668087.0621564,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/10_source_tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "30b9689e275f8b0111b1c9172635798af2ddfc1c",
+        "path": "logs/10_source_tree.stdout",
+        "sha256": "f0dc1f4837ec0a9a75b1c578d83e9313a485bd34732c2bc63355f1d43a133cc7"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "merge-base",
+        "--is-ancestor",
+        "d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.002040863037109375,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "base_ancestor",
+      "pgid": 2564,
+      "pid": 2564,
+      "start_unix": 1797668087.0703857,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/11_base_ancestor.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/11_base_ancestor.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-list",
+        "--count",
+        "d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a..HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.0029573440551757812,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "base_distance",
+      "pgid": 2565,
+      "pid": 2565,
+      "start_unix": 1797668087.0731695,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/12_base_distance.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2,
+        "git_blob": "d00491fd7e5bb6fa28c517a0bb32b8b506539d4d",
+        "path": "logs/12_base_distance.stdout",
+        "sha256": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "sparse-checkout",
+        "list"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.002225160598754883,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "sparse_scope",
+      "pgid": 2566,
+      "pid": 2566,
+      "start_unix": 1797668087.0769937,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/13_sparse_scope.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 29,
+        "git_blob": "ead0c4765d4c3335c6354c0b2c94368e60f2cca8",
+        "path": "logs/13_sparse_scope.stdout",
+        "sha256": "b7e00e1fcd269e227222f78c3eddb2fe9ff76794a67dfc8c8d6e0cba5712d2d9"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-tree",
+        "-r",
+        "-l",
+        "-z",
+        "HEAD",
+        "--",
+        ".cargo",
+        "codex-rs",
+        "docs",
+        "scripts",
+        "AGENTS.md",
+        "justfile"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.016286849975585938,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "complete_source_tree",
+      "pgid": 2567,
+      "pid": 2567,
+      "start_unix": 1797668087.0808294,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/14_complete_source_tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 1314825,
+        "git_blob": "0cc46356a68b4169e7c25d9c8ade66c573297483",
+        "path": "logs/14_complete_source_tree.stdout",
+        "sha256": "399e94f74cd7a9c88c8b78883a8dde4072e17829aea476cf0940dac2e2016705"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-tree",
+        "-z",
+        "HEAD",
+        "--",
+        ".cargo/config.toml",
+        "AGENTS.md",
+        "codex-rs/.cargo/config.toml",
+        "codex-rs/.config/nextest.toml",
+        "codex-rs/Cargo.lock",
+        "codex-rs/Cargo.toml",
+        "codex-rs/cli/Cargo.toml",
+        "codex-rs/cli/build.rs",
+        "codex-rs/hepta-agentd/Cargo.toml",
+        "codex-rs/hepta-agentd/src/config.rs",
+        "codex-rs/hepta-agentd/src/intelligence_numeric_facts.rs",
+        "codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+        "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+        "codex-rs/hepta-agentd/src/intuition_policy.rs",
+        "codex-rs/hepta-agentd/src/lib.rs",
+        "codex-rs/hepta-agentd/src/native_terminal_owners_test_support.rs",
+        "codex-rs/hepta-agentd/src/prompt_runtime.rs",
+        "codex-rs/hepta-agentd/src/prompt_runtime_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_lifecycle_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_management.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_native_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_rollover_native_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_store.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_attempt_store_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_bound_training.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_cell.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_clock.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_legacy_attempt_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_legacy_settlement.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_process_memory.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_process_memory_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_publication.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_observed_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_process_memory_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_runtime_training_tests.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_table_update.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_table_update_runtime.rs",
+        "codex-rs/hepta-agentd/src/shared_terminal_table_update_tests.rs",
+        "codex-rs/hepta-bellman-operator/Cargo.toml",
+        "codex-rs/hepta-bellman-operator/src/joint_entropic.rs",
+        "codex-rs/hepta-bellman-operator/src/joint_entropic_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/joint_world_model.rs",
+        "codex-rs/hepta-bellman-operator/src/joint_world_model_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/learned.rs",
+        "codex-rs/hepta-bellman-operator/src/learned_progress.rs",
+        "codex-rs/hepta-bellman-operator/src/learned_strict.rs",
+        "codex-rs/hepta-bellman-operator/src/lib.rs",
+        "codex-rs/hepta-bellman-operator/src/loaded_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_controlled.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_controlled_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_joint.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_joint_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_numeric.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_numeric_tests.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_observed.rs",
+        "codex-rs/hepta-bellman-operator/src/owner_terminal_observed_tests.rs",
+        "codex-rs/hepta-cognitive-types/Cargo.toml",
+        "codex-rs/hepta-contracts/Cargo.toml",
+        "codex-rs/hepta-fleet/src/module_catalog.rs",
+        "codex-rs/hepta-infer-core/Cargo.toml",
+        "codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs",
+        "codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs",
+        "codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_durable_learning.rs",
+        "codex-rs/hepta-infer-worker-host/src/native_terminal_learning.rs",
+        "codex-rs/hepta-intuition/Cargo.toml",
+        "codex-rs/hepta-learning-ledger/Cargo.toml",
+        "codex-rs/hepta-learning-ledger/src/dataset_currentness_tests.rs",
+        "codex-rs/hepta-learning-ledger/src/model.rs",
+        "codex-rs/hepta-learning-ledger/src/production.rs",
+        "codex-rs/hepta-memory-retrieval/Cargo.toml",
+        "codex-rs/hepta-ndu/Cargo.toml",
+        "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+        "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+        "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+        "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "codex-rs/hepta-ndu/src/conditional_moments.rs",
+        "codex-rs/hepta-ndu/src/covariance.rs",
+        "codex-rs/hepta-ndu/src/covariance_profile.rs",
+        "codex-rs/hepta-ndu/src/covariance_tests.rs",
+        "codex-rs/hepta-ndu/src/error.rs",
+        "codex-rs/hepta-ndu/src/evaluation_digest.rs",
+        "codex-rs/hepta-ndu/src/evaluator.rs",
+        "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "codex-rs/hepta-ndu/src/feedback_generation.rs",
+        "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+        "codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+        "codex-rs/hepta-ndu/src/fixed.rs",
+        "codex-rs/hepta-ndu/src/fixed_tests.rs",
+        "codex-rs/hepta-ndu/src/group.rs",
+        "codex-rs/hepta-ndu/src/group_tests.rs",
+        "codex-rs/hepta-ndu/src/hardening.rs",
+        "codex-rs/hepta-ndu/src/information_action.rs",
+        "codex-rs/hepta-ndu/src/information_action_tests.rs",
+        "codex-rs/hepta-ndu/src/lib.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+        "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+        "codex-rs/hepta-ndu/src/model.rs",
+        "codex-rs/hepta-ndu/src/owner.rs",
+        "codex-rs/hepta-ndu/src/owner_tests.rs",
+        "codex-rs/hepta-ndu/src/preference.rs",
+        "codex-rs/hepta-ndu/src/preference_tests.rs",
+        "codex-rs/hepta-ndu/src/projection_journal.rs",
+        "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+        "codex-rs/hepta-ndu/src/projection_store.rs",
+        "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+        "codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+        "codex-rs/hepta-ndu/src/protocol.rs",
+        "codex-rs/hepta-ndu/src/protocol_tests.rs",
+        "codex-rs/hepta-ndu/src/recursive.rs",
+        "codex-rs/hepta-ndu/src/recursive_tests.rs",
+        "codex-rs/hepta-ndu/src/scoring.rs",
+        "codex-rs/hepta-ndu/src/scoring_tests.rs",
+        "codex-rs/hepta-ndu/src/shadow_system2.rs",
+        "codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+        "codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+        "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+        "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+        "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "codex-rs/hepta-ndu/src/z_conversion.rs",
+        "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+        "codex-rs/hepta-neuron/BUILD.bazel",
+        "codex-rs/hepta-neuron/Cargo.toml",
+        "codex-rs/hepta-neuron/examples/head_contract_merge.rs",
+        "codex-rs/hepta-neuron/examples/memory_cell_read.rs",
+        "codex-rs/hepta-neuron/examples/native_task_head.rs",
+        "codex-rs/hepta-neuron/examples/native_task_head_pool.rs",
+        "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1-rows.bin",
+        "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.bin",
+        "codex-rs/hepta-neuron/fixtures/hcsn-pen-phase-v1.md",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/MANIFEST.json",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/README.md",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/TRAINED_EXPORT.json",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/development_inputs.bin",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge.hcsnq",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge192.golden.part1",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/edge192.golden.part2",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/holdout16.golden",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/holdout64.golden",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/teacher.hcsnq",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.golden",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.hcsnq",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_anchored_folded.torch_logits.bin",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.golden",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.hcsnq",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/trained_raw.torch_logits.bin",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/training.golden",
+        "codex-rs/hepta-neuron/fixtures/hcsn_qvi/zero128.golden",
+        "codex-rs/hepta-neuron/src/cell.rs",
+        "codex-rs/hepta-neuron/src/cell_batch.rs",
+        "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_batch_scope_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_binding.rs",
+        "codex-rs/hepta-neuron/src/cell_evidence.rs",
+        "codex-rs/hepta-neuron/src/cell_evidence_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_head.rs",
+        "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_inference.rs",
+        "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_inference_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_codec.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_export.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_export_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_history.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_history_capacity_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_history_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_owner.rs",
+        "codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_preflight_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_queue_cost_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_representation_journal_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_split.rs",
+        "codex-rs/hepta-neuron/src/cell_split_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_test_support.rs",
+        "codex-rs/hepta-neuron/src/cell_tests.rs",
+        "codex-rs/hepta-neuron/src/cell_types.rs",
+        "codex-rs/hepta-neuron/src/cell_update.rs",
+        "codex-rs/hepta-neuron/src/continuous_time.rs",
+        "codex-rs/hepta-neuron/src/continuous_time_tests.rs",
+        "codex-rs/hepta-neuron/src/deletion.rs",
+        "codex-rs/hepta-neuron/src/deletion_tests.rs",
+        "codex-rs/hepta-neuron/src/f32_word_cell.rs",
+        "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+        "codex-rs/hepta-neuron/src/f32_word_stem.rs",
+        "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs",
+        "codex-rs/hepta-neuron/src/hcsn_pen_phase.rs",
+        "codex-rs/hepta-neuron/src/hcsn_qvi.rs",
+        "codex-rs/hepta-neuron/src/hcsn_shadow_readout.rs",
+        "codex-rs/hepta-neuron/src/head_learning_contract.rs",
+        "codex-rs/hepta-neuron/src/head_learning_contract_tests.rs",
+        "codex-rs/hepta-neuron/src/inference_control.rs",
+        "codex-rs/hepta-neuron/src/inference_control_tests.rs",
+        "codex-rs/hepta-neuron/src/journal.rs",
+        "codex-rs/hepta-neuron/src/journal_anchor_tests.rs",
+        "codex-rs/hepta-neuron/src/journal_bootstrap.rs",
+        "codex-rs/hepta-neuron/src/journal_lock.rs",
+        "codex-rs/hepta-neuron/src/journal_segment_tests.rs",
+        "codex-rs/hepta-neuron/src/journal_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "codex-rs/hepta-neuron/src/lib_tests.rs",
+        "codex-rs/hepta-neuron/src/memory_model.rs",
+        "codex-rs/hepta-neuron/src/memory_model_tests.rs",
+        "codex-rs/hepta-neuron/src/metrics.rs",
+        "codex-rs/hepta-neuron/src/metrics_tests.rs",
+        "codex-rs/hepta-neuron/src/multimodal_stem.rs",
+        "codex-rs/hepta-neuron/src/multimodal_stem_tests.rs",
+        "codex-rs/hepta-neuron/src/plasticity.rs",
+        "codex-rs/hepta-neuron/src/plasticity/real_time_credit.rs",
+        "codex-rs/hepta-neuron/src/plasticity/real_time_credit_tests.rs",
+        "codex-rs/hepta-neuron/src/plasticity/temporal_credit.rs",
+        "codex-rs/hepta-neuron/src/plasticity/temporal_credit_tests.rs",
+        "codex-rs/hepta-neuron/src/plasticity_tests.rs",
+        "codex-rs/hepta-neuron/src/population_v2.rs",
+        "codex-rs/hepta-neuron/src/population_v2_tests.rs",
+        "codex-rs/hepta-neuron/src/protocol.rs",
+        "codex-rs/hepta-neuron/src/protocol_tests.rs",
+        "codex-rs/hepta-neuron/src/qualification.rs",
+        "codex-rs/hepta-neuron/src/qualification_tests.rs",
+        "codex-rs/hepta-neuron/src/route_a_cell.rs",
+        "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+        "codex-rs/hepta-neuron/src/runtime.rs",
+        "codex-rs/hepta-neuron/src/runtime_binding.rs",
+        "codex-rs/hepta-neuron/src/runtime_binding_tests.rs",
+        "codex-rs/hepta-neuron/src/runtime_bound.rs",
+        "codex-rs/hepta-neuron/src/runtime_bound_tests.rs",
+        "codex-rs/hepta-neuron/src/runtime_export_tests.rs",
+        "codex-rs/hepta-neuron/src/runtime_output.rs",
+        "codex-rs/hepta-neuron/src/runtime_prepared.rs",
+        "codex-rs/hepta-neuron/src/runtime_prepared_tests.rs",
+        "codex-rs/hepta-neuron/src/runtime_tests.rs",
+        "codex-rs/hepta-neuron/src/runtime_types.rs",
+        "codex-rs/hepta-neuron/src/shared_encoder.rs",
+        "codex-rs/hepta-neuron/src/shared_encoder_tests.rs",
+        "codex-rs/hepta-neuron/src/sparse.rs",
+        "codex-rs/hepta-neuron/src/sparse_body_scope_tests.rs",
+        "codex-rs/hepta-neuron/src/sparse_tests.rs",
+        "codex-rs/hepta-neuron/src/task_head_native.rs",
+        "codex-rs/hepta-neuron/src/task_head_native_tests.rs",
+        "codex-rs/hepta-neuron/src/weight_edit.rs",
+        "codex-rs/hepta-neuron/src/weight_edit_tests.rs",
+        "codex-rs/hepta-neuron/src/witness.rs",
+        "codex-rs/hepta-neuron/src/witness_tests.rs",
+        "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-artifact.json",
+        "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-contract.json",
+        "codex-rs/hepta-neuron/tests/fixtures/hcsn-readout-rows.json",
+        "codex-rs/hepta-neuron/tests/hcsn_pen_phase.rs",
+        "codex-rs/hepta-neuron/tests/hcsn_qvi_golden.rs",
+        "codex-rs/hepta-neuron/tests/hcsn_qvi_trained_predictions.rs",
+        "codex-rs/hepta-neuron/tests/hcsn_shadow_readout.rs",
+        "codex-rs/hepta-neuron/tests/plasticity_allocation_probe.rs",
+        "codex-rs/hepta-types/Cargo.toml",
+        "codex-rs/rust-toolchain.toml",
+        "codex-rs/rustfmt.toml",
+        "codex-rs/utils/build-identity/src/lib.rs",
+        "codex-rs/utils/cargo-bin/src/lib.rs",
+        "docs/modules/MODULES.json",
+        "justfile",
+        "scripts/format.py",
+        "scripts/just-shell.py",
+        "scripts/pyproject.toml",
+        "scripts/run-nextest.py"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.004465818405151367,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "source_pinned_tree",
+      "pgid": 2568,
+      "pid": 2568,
+      "start_unix": 1797668087.1014297,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/15_source_pinned_tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 28684,
+        "git_blob": "e7c9f624f3819b05e2a4d254bcacc111ca1a0ef6",
+        "path": "logs/15_source_pinned_tree.stdout",
+        "sha256": "d3f2515a902996de9ed062829fd4f33c5a8a676f71b6eedc87fc905b9ac60700"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-tree",
+        "-z",
+        "HEAD",
+        "--",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/run_route_a_neuron_ci.py",
+        ".github/workflows/ndu-route-a-neuron-engineering-v1.yml",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/RUN_ACTIONS.json"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/engineering",
+      "elapsed_seconds": 0.002065896987915039,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "engineering_pinned_tree",
+      "pgid": 2569,
+      "pid": 2569,
+      "start_unix": 1797668087.1071944,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/16_engineering_pinned_tree.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 449,
+        "git_blob": "65e7d5a7da98a25a9dd5f95962e9d8383803069e",
+        "path": "logs/16_engineering_pinned_tree.stdout",
+        "sha256": "8df95c9dc19af85989ac3cc1bc37730b981554b2a74575d1b637bc6af8e0db92"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.004353046417236328,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "full_tree_diff",
+      "pgid": 2570,
+      "pid": 2570,
+      "start_unix": 1797668087.1307113,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/17_full_tree_diff.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 782,
+        "git_blob": "770bc963327d3d336c0e8731b736b459e3469618",
+        "path": "logs/17_full_tree_diff.stdout",
+        "sha256": "2ba16fa62c46e27dd5527b49a8bb092bef80492d9024893d4c71c2bbbe68de71"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.002011537551879883,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "before_test_head",
+      "pgid": 2571,
+      "pid": 2571,
+      "start_unix": 1797668087.1360745,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/18_before_test_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "94bf80b796e1ac9927374b992a02b1762d969f15",
+        "path": "logs/18_before_test_head.stdout",
+        "sha256": "e461c9a3a233fc5a55f0c473cc8c4e53556a4a725d8c78a879958a0f0e70a277"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--binary",
+        "--full-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-renames",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.2651059627532959,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "before_test_patch",
+      "pgid": 2572,
+      "pid": 2572,
+      "start_unix": 1797668087.138988,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/19_before_test_patch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/19_before_test_patch.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.26525449752807617,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "before_test_status",
+      "pgid": 2573,
+      "pid": 2573,
+      "start_unix": 1797668087.4157739,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/20_before_test_status.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/20_before_test_status.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03261518478393555,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "before_test_names",
+      "pgid": 2574,
+      "pid": 2574,
+      "start_unix": 1797668087.6927288,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/21_before_test_names.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/21_before_test_names.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03262019157409668,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "before_test_untracked",
+      "pgid": 2575,
+      "pid": 2575,
+      "start_unix": 1797668087.726613,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/22_before_test_untracked.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/22_before_test_untracked.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-neuron",
+        "--success-output",
+        "immediate"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 50.98765826225281,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_test",
+      "pgid": 2576,
+      "pid": 2576,
+      "start_unix": 1797668087.9837098,
+      "state": "completed",
+      "stderr": {
+        "bytes": 128594,
+        "git_blob": "ab96387ccc2f5bcb7f7dd6c01cb94511bee5fe69",
+        "path": "logs/23_just_test.stderr",
+        "sha256": "5a6d4e0c7d78ab5b41a87d85eb28237e5585e1dbabc5a1dd5f4af73077c82719"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/23_just_test.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 1800
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.002022266387939453,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_test_head",
+      "pgid": 5511,
+      "pid": 5511,
+      "start_unix": 1797668138.973021,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/24_after_test_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "94bf80b796e1ac9927374b992a02b1762d969f15",
+        "path": "logs/24_after_test_head.stdout",
+        "sha256": "e461c9a3a233fc5a55f0c473cc8c4e53556a4a725d8c78a879958a0f0e70a277"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--binary",
+        "--full-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-renames",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03217911720275879,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_test_patch",
+      "pgid": 5512,
+      "pid": 5512,
+      "start_unix": 1797668138.9758332,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/25_after_test_patch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/25_after_test_patch.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.04874992370605469,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_test_status",
+      "pgid": 5513,
+      "pid": 5513,
+      "start_unix": 1797668139.00901,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/26_after_test_status.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/26_after_test_status.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03240823745727539,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_test_names",
+      "pgid": 5514,
+      "pid": 5514,
+      "start_unix": 1797668139.0587804,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/27_after_test_names.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/27_after_test_names.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.038866519927978516,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_test_untracked",
+      "pgid": 5515,
+      "pid": 5515,
+      "start_unix": 1797668139.0921278,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/28_after_test_untracked.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/28_after_test_untracked.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fix",
+        "-p",
+        "codex-hepta-neuron"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 17.56150245666504,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_fix",
+      "pgid": 5516,
+      "pid": 5516,
+      "start_unix": 1797668139.4293132,
+      "state": "completed",
+      "stderr": {
+        "bytes": 1547,
+        "git_blob": "1060706f9934b08177608344c924f5e3cce00af5",
+        "path": "logs/29_just_fix.stderr",
+        "sha256": "f65d6736d3ac4491cb7ae1b92683f389f540c6344945262d4fb012e304201dc2"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/29_just_fix.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 600
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.0022940635681152344,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fix_head",
+      "pgid": 5752,
+      "pid": 5752,
+      "start_unix": 1797668156.998472,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/30_after_fix_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "94bf80b796e1ac9927374b992a02b1762d969f15",
+        "path": "logs/30_after_fix_head.stdout",
+        "sha256": "e461c9a3a233fc5a55f0c473cc8c4e53556a4a725d8c78a879958a0f0e70a277"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--binary",
+        "--full-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-renames",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.0323023796081543,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fix_patch",
+      "pgid": 5753,
+      "pid": 5753,
+      "start_unix": 1797668157.0016005,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/31_after_fix_patch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 2069,
+        "git_blob": "c484fe0d83f5f820f1357be57c9d2337770a39b2",
+        "path": "logs/31_after_fix_patch.stdout",
+        "sha256": "781220768107a0d7af31215edb6a2034476ef3a17318f5667ff45fccc7da39c0"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.06447458267211914,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fix_status",
+      "pgid": 5754,
+      "pid": 5754,
+      "start_unix": 1797668157.0348206,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/32_after_fix_status.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 52,
+        "git_blob": "03dbb933332c5011b7b307959b7981f3e93c1d8d",
+        "path": "logs/32_after_fix_status.stdout",
+        "sha256": "1c7851b684ca3044dfa74ced2652599a4c48f6b057b6124cb187969593e5ead2"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.033186912536621094,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fix_names",
+      "pgid": 5755,
+      "pid": 5755,
+      "start_unix": 1797668157.1003263,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/33_after_fix_names.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 49,
+        "git_blob": "7a4220a78b6fee3ba639e8bb599da1cca0a76936",
+        "path": "logs/33_after_fix_names.stdout",
+        "sha256": "b73bc516a6bb544112c35a13ae731518846a8a4d0355d201cf86f693964cc3f0"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03249931335449219,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fix_untracked",
+      "pgid": 5756,
+      "pid": 5756,
+      "start_unix": 1797668157.134531,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/34_after_fix_untracked.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/34_after_fix_untracked.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/home/runner/.cargo/bin/just",
+        "fmt",
+        "--base",
+        "d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+      "elapsed_seconds": 0.31507205963134766,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "just_fmt",
+      "pgid": 5757,
+      "pid": 5757,
+      "start_unix": 1797668157.5005605,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/35_just_fmt.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/35_just_fmt.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 120
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.002273082733154297,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fmt_head",
+      "pgid": 5795,
+      "pid": 5795,
+      "start_unix": 1797668157.816854,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/36_after_fmt_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "94bf80b796e1ac9927374b992a02b1762d969f15",
+        "path": "logs/36_after_fmt_head.stdout",
+        "sha256": "e461c9a3a233fc5a55f0c473cc8c4e53556a4a725d8c78a879958a0f0e70a277"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--binary",
+        "--full-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-renames",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03258180618286133,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fmt_patch",
+      "pgid": 5796,
+      "pid": 5796,
+      "start_unix": 1797668157.8370733,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/37_after_fmt_patch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 60941,
+        "git_blob": "872546f47e528819a72bc134042792235999eb0a",
+        "path": "logs/37_after_fmt_patch.stdout",
+        "sha256": "8e5528c24a98d7d91ee30aaa950a0bb9e8893748b7b5b6b148cd39947814bb99"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.06465959548950195,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fmt_status",
+      "pgid": 5797,
+      "pid": 5797,
+      "start_unix": 1797668157.8708842,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/38_after_fmt_status.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 223,
+        "git_blob": "3b5b33877e56af696af2dd9391c8a03b18cee36f",
+        "path": "logs/38_after_fmt_status.stdout",
+        "sha256": "820e7e924a5ecc273e34c988f17febd6c8ada386920387dff9f5ecc7cab57924"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03243064880371094,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fmt_names",
+      "pgid": 5798,
+      "pid": 5798,
+      "start_unix": 1797668157.9366434,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/39_after_fmt_names.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 208,
+        "git_blob": "e839e39a901d9c54c73ee7e159160b16ebcc31d1",
+        "path": "logs/39_after_fmt_names.stdout",
+        "sha256": "1bf6f0f751f3ad1a600dd4f8a6f9d2a15fa3cf2d523581d466b84311053b6053"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03247570991516113,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "after_fmt_untracked",
+      "pgid": 5799,
+      "pid": 5799,
+      "start_unix": 1797668157.9701033,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/40_after_fmt_untracked.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/40_after_fmt_untracked.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.0021245479583740234,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "final_head",
+      "pgid": 5800,
+      "pid": 5800,
+      "start_unix": 1797668158.2733765,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/41_final_head.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 41,
+        "git_blob": "94bf80b796e1ac9927374b992a02b1762d969f15",
+        "path": "logs/41_final_head.stdout",
+        "sha256": "e461c9a3a233fc5a55f0c473cc8c4e53556a4a725d8c78a879958a0f0e70a277"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--binary",
+        "--full-index",
+        "--no-ext-diff",
+        "--no-textconv",
+        "--no-renames",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.03220963478088379,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "final_patch",
+      "pgid": 5801,
+      "pid": 5801,
+      "start_unix": 1797668158.2763073,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/42_final_patch.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 60941,
+        "git_blob": "872546f47e528819a72bc134042792235999eb0a",
+        "path": "logs/42_final_patch.stdout",
+        "sha256": "8e5528c24a98d7d91ee30aaa950a0bb9e8893748b7b5b6b148cd39947814bb99"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "status",
+        "--porcelain=v1",
+        "-z",
+        "--untracked-files=all"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.06450009346008301,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "final_status",
+      "pgid": 5802,
+      "pid": 5802,
+      "start_unix": 1797668158.3096557,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/43_final_status.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 223,
+        "git_blob": "3b5b33877e56af696af2dd9391c8a03b18cee36f",
+        "path": "logs/43_final_status.stdout",
+        "sha256": "820e7e924a5ecc273e34c988f17febd6c8ada386920387dff9f5ecc7cab57924"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "diff",
+        "--name-only",
+        "--no-renames",
+        "-z",
+        "HEAD",
+        "--"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.032392024993896484,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "final_names",
+      "pgid": 5803,
+      "pid": 5803,
+      "start_unix": 1797668158.375249,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/44_final_names.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 208,
+        "git_blob": "e839e39a901d9c54c73ee7e159160b16ebcc31d1",
+        "path": "logs/44_final_names.stdout",
+        "sha256": "1bf6f0f751f3ad1a600dd4f8a6f9d2a15fa3cf2d523581d466b84311053b6053"
+      },
+      "timeout_seconds": 30
+    },
+    {
+      "argv": [
+        "/usr/bin/git",
+        "--no-pager",
+        "-c",
+        "gc.auto=0",
+        "-c",
+        "maintenance.auto=false",
+        "ls-files",
+        "--others",
+        "--exclude-standard",
+        "-z"
+      ],
+      "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source",
+      "elapsed_seconds": 0.032392263412475586,
+      "exit_code": 0,
+      "group_absent": true,
+      "label": "final_untracked",
+      "pgid": 5804,
+      "pid": 5804,
+      "start_unix": 1797668158.4085994,
+      "state": "completed",
+      "stderr": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/45_final_untracked.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "logs/45_final_untracked.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "timeout_seconds": 30
+    }
+  ],
+  "event": "9da74f18f48a94dda269aa84523d6ff32e26a1fe",
+  "expanded_bytes": 41098841,
+  "failed_checks": [],
+  "final_patch_requires_review": true,
+  "full_neuron_subtree": {
+    "files": 134,
+    "rust_files": 105,
+    "selected_pinned_files": 131,
+    "tree_identified_unpinned_markdown": [
+      "EXECUTION.md",
+      "JOURNAL.md",
+      "RECOVERY_ANCHOR.md"
+    ]
+  },
+  "indexed_members": 1850,
+  "job_id": 155703320437,
+  "junit": {
+    "by_binary": {
+      "codex-hepta-neuron": 301,
+      "codex-hepta-neuron::hcsn_pen_phase": 4,
+      "codex-hepta-neuron::hcsn_qvi_golden": 4,
+      "codex-hepta-neuron::hcsn_qvi_trained_predictions": 1,
+      "codex-hepta-neuron::hcsn_shadow_readout": 7,
+      "codex-hepta-neuron::plasticity_allocation_probe": 3
+    },
+    "cases": 320,
+    "failed_or_retried_status_lines": [],
+    "identity": {
+      "bytes": 63883,
+      "git_blob": "84cdfa1cb12539042489dc0a6c08c732af80f80b",
+      "sha256": "087663cd95cf708a521d378c32d114f6e943ff336d22f4a4957354ae1eb229ee"
+    },
+    "required": [
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_stem::tests::exact_word_rounding_keeps_halfway_even_signs_and_boundaries",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:26.128+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_word_stem::tests::exact_word_rounding_keeps_halfway_even_signs_and_boundaries",
+        "source_bindings": [
+          {
+            "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+            "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_stem::tests::invalid_words_reject_before_any_rounding_or_clamping",
+          "time": "0.010",
+          "timestamp": "2026-12-19T08:15:26.142+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_word_stem::tests::invalid_words_reject_before_any_rounding_or_clamping",
+        "source_bindings": [
+          {
+            "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+            "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_stem::tests::actual_stem_truncates_negative_dot_product_and_omits_missing_bias",
+          "time": "0.013",
+          "timestamp": "2026-12-19T08:15:26.097+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_word_stem::tests::actual_stem_truncates_negative_dot_product_and_omits_missing_bias",
+        "source_bindings": [
+          {
+            "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+            "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_stem::tests::original_words_kind_and_declared_identities_survive_equal_quantization",
+          "time": "0.014",
+          "timestamp": "2026-12-19T08:15:26.153+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_word_stem::tests::original_words_kind_and_declared_identities_survive_equal_quantization",
+        "source_bindings": [
+          {
+            "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+            "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_stem::tests::changed_frozen_projector_changes_binding_even_when_slot_is_missing",
+          "time": "0.018",
+          "timestamp": "2026-12-19T08:15:26.110+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_word_stem::tests::changed_frozen_projector_changes_binding_even_when_slot_is_missing",
+        "source_bindings": [
+          {
+            "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+            "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_stem::tests::wrong_slot_empty_identity_shape_and_all_missing_never_make_output",
+          "time": "0.010",
+          "timestamp": "2026-12-19T08:15:26.167+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_word_stem::tests::wrong_slot_empty_identity_shape_and_all_missing_never_make_output",
+        "source_bindings": [
+          {
+            "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+            "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_stem::tests::existing_stem_output_range_failure_is_preserved",
+          "time": "0.011",
+          "timestamp": "2026-12-19T08:15:26.132+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_word_stem::tests::existing_stem_output_range_failure_is_preserved",
+        "source_bindings": [
+          {
+            "git_blob": "fdfc6e2c70cd0266d686ba631c23965cfc16d216",
+            "path": "codex-rs/hepta-neuron/src/f32_word_stem_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_cell::tests::f32_cell_owner_consumes_state_mask_and_replays_without_dispatch",
+          "time": "0.025",
+          "timestamp": "2026-12-19T08:15:26.071+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_cell_owner_consumes_state_mask_and_replays_without_dispatch",
+        "source_bindings": [
+          {
+            "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+            "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_cell::tests::f32_cell_indeterminate_dispatch_keeps_pending_and_reads_only_original",
+          "time": "0.037",
+          "timestamp": "2026-12-19T08:15:26.021+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_cell_indeterminate_dispatch_keeps_pending_and_reads_only_original",
+        "source_bindings": [
+          {
+            "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+            "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_cell::tests::f32_cell_bytes_and_wide_clock_values_are_real_features_not_only_digests",
+          "time": "0.012",
+          "timestamp": "2026-12-19T08:15:25.998+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_cell_bytes_and_wide_clock_values_are_real_features_not_only_digests",
+        "source_bindings": [
+          {
+            "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+            "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_cell::tests::f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input",
+          "time": "0.011",
+          "timestamp": "2026-12-19T08:15:26.010+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input",
+        "source_bindings": [
+          {
+            "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+            "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "f32_word_cell::tests::f32_cell_old_layout_and_changed_owner_frontier_never_dispatch",
+          "time": "0.013",
+          "timestamp": "2026-12-19T08:15:26.058+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "f32_cell_old_layout_and_changed_owner_frontier_never_dispatch",
+        "source_bindings": [
+          {
+            "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+            "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "cell_journal::tests::post_control_error::post_control_owner_failures_preserve_both_results_without_resolving_missing_cost",
+          "time": "0.026",
+          "timestamp": "2026-12-19T08:15:25.854+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "post_control_owner_failures_preserve_both_results_without_resolving_missing_cost",
+        "source_bindings": [
+          {
+            "git_blob": "97acf098ebd5398a859dbfd5dd49846e0813c34f",
+            "path": "codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "cell_journal::tests::post_control_error::later_batch_owner_failure_keeps_the_complete_original_return_without_redispatch",
+          "time": "0.025",
+          "timestamp": "2026-12-19T08:15:25.829+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "later_batch_owner_failure_keeps_the_complete_original_return_without_redispatch",
+        "source_bindings": [
+          {
+            "git_blob": "97acf098ebd5398a859dbfd5dd49846e0813c34f",
+            "path": "codex-rs/hepta-neuron/src/cell_post_control_error_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack",
+          "time": "0.035",
+          "timestamp": "2026-12-19T08:15:25.659+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack",
+        "source_bindings": [
+          {
+            "git_blob": "d9b117d6af3a9ad95856fddd50b6533d78e218df",
+            "path": "codex-rs/hepta-neuron/src/cell_inference_clock_journal_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack",
+          "time": "0.060",
+          "timestamp": "2026-12-19T08:15:23.954+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack",
+        "source_bindings": [
+          {
+            "git_blob": "daf4a051561bba21b1c1c8abd5192af9f59ea479",
+            "path": "codex-rs/hepta-neuron/src/cell_batch_cost_recovery_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "route_a_cell::tests::route_a_head_consumes_owned_state_and_replays_without_redispatch",
+          "time": "0.025",
+          "timestamp": "2026-12-19T08:15:27.686+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "route_a_cell::tests::route_a_head_consumes_owned_state_and_replays_without_redispatch",
+        "source_bindings": [
+          {
+            "git_blob": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+            "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "route_a_cell::tests::route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero",
+          "time": "0.035",
+          "timestamp": "2026-12-19T08:15:27.711+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "route_a_cell::tests::route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero",
+        "source_bindings": [
+          {
+            "git_blob": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+            "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:23.789+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact",
+        "source_bindings": [
+          {
+            "git_blob": "a2b43bd976247aed846924d00aab0d5090d033d1",
+            "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "cell_head::tests::head_definition_is_digest_and_shape_bound",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:23.793+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "cell_head::tests::head_definition_is_digest_and_shape_bound",
+        "source_bindings": [
+          {
+            "git_blob": "a2b43bd976247aed846924d00aab0d5090d033d1",
+            "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "cell_head::tests::binding_generation_cell_and_width_fences_fail_closed",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:23.785+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "cell_head::tests::binding_generation_cell_and_width_fences_fail_closed",
+        "source_bindings": [
+          {
+            "git_blob": "a2b43bd976247aed846924d00aab0d5090d033d1",
+            "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:28.379+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable",
+        "source_bindings": [
+          {
+            "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+            "path": "codex-rs/hepta-neuron/src/sparse_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "sparse::tests::saturation_and_eligibility_l1_projection_are_counted",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:28.364+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "sparse::tests::saturation_and_eligibility_l1_projection_are_counted",
+        "source_bindings": [
+          {
+            "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+            "path": "codex-rs/hepta-neuron/src/sparse_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "sparse::tests::clock_regression_is_rejected",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:28.158+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "sparse::tests::clock_regression_is_rejected",
+        "source_bindings": [
+          {
+            "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+            "path": "codex-rs/hepta-neuron/src/sparse_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "sparse::tests::damaged_checkpoint_is_rejected",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:28.162+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "sparse::tests::damaged_checkpoint_is_rejected",
+        "source_bindings": [
+          {
+            "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+            "path": "codex-rs/hepta-neuron/src/sparse_tests.rs"
+          }
+        ]
+      },
+      {
+        "actual": {
+          "classname": "codex-hepta-neuron",
+          "name": "sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest",
+          "time": "0.004",
+          "timestamp": "2026-12-19T08:15:28.375+00:00"
+        },
+        "binary": "codex-hepta-neuron",
+        "required": "sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest",
+        "source_bindings": [
+          {
+            "git_blob": "2724f18dcffc795cf234d272453cd960ae6ad12d",
+            "path": "codex-rs/hepta-neuron/src/sparse_tests.rs"
+          }
+        ]
+      }
+    ],
+    "warning_lines": [
+      "warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph",
+      "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata",
+      "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata",
+      "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata",
+      "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata",
+      "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata",
+      "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata",
+      "warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata"
+    ]
+  },
+  "passed_checks": 8357,
+  "patch_reconstruction": {
+    "after_fix": [
+      {
+        "added_lines": 3,
+        "after": {
+          "bytes": 12868,
+          "git_blob": "4441ab418c233b4503d36daa25713eaa7f83d05d",
+          "sha256": "d4472ab026bff68da85777bb3e765408d3d4c3e03849aca65eb4f858779e8a0d"
+        },
+        "before": {
+          "bytes": 12892,
+          "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+          "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288"
+        },
+        "deleted_lines": 3,
+        "hunks": 3,
+        "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+      }
+    ],
+    "after_fmt": [
+      {
+        "added_lines": 224,
+        "after": {
+          "bytes": 14427,
+          "git_blob": "caf4aefdb37a3e5ae97985f5b08c982b67c679b6",
+          "sha256": "04aae5a12692be228346dff31600481350a2f2fccb5f30d38b97e21866526ff5"
+        },
+        "before": {
+          "bytes": 12892,
+          "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+          "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288"
+        },
+        "deleted_lines": 74,
+        "hunks": 11,
+        "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+      },
+      {
+        "added_lines": 5,
+        "after": {
+          "bytes": 17621,
+          "git_blob": "1d20bb3d86f09d67164b92cec7c121a48b303ab0",
+          "sha256": "a4cb6a167b98f69a6a8675c0703bc80050274a247ac782c7778e460fbd973107"
+        },
+        "before": {
+          "bytes": 17621,
+          "git_blob": "6b6902411dd92f707027400c1625b92fdb492111",
+          "sha256": "c22f0ee1f9a4b66a0a7fab45c4528ce273259470ce61b025d229e5eb0431b878"
+        },
+        "deleted_lines": 5,
+        "hunks": 2,
+        "path": "codex-rs/hepta-neuron/src/lib.rs"
+      },
+      {
+        "added_lines": 158,
+        "after": {
+          "bytes": 15536,
+          "git_blob": "cfe20ae581f7eef1533b01986d00d49fd986af82",
+          "sha256": "53019dc04109f1889de6f977019fd9a8d1c9ce5813587b883063b57ce35c3cf7"
+        },
+        "before": {
+          "bytes": 14380,
+          "git_blob": "e0ce0da2edb7f385d6e94136c7ac3279c68b79c5",
+          "sha256": "22c43f3dd9a827be5d60a2149b1552424245adea62d512fda010644d9119630c"
+        },
+        "deleted_lines": 53,
+        "hunks": 9,
+        "path": "codex-rs/hepta-neuron/src/route_a_cell.rs"
+      },
+      {
+        "added_lines": 278,
+        "after": {
+          "bytes": 15634,
+          "git_blob": "d3bf5a1cff001e15f04aea1e7d458d392e2031fe",
+          "sha256": "f86e69e6a3aa30a4370bef6b37e0a02be1a78bb888de61539434e0d597cfff99"
+        },
+        "before": {
+          "bytes": 13681,
+          "git_blob": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+          "sha256": "1d9d9b7ba112fdf1565183c51920ddb91dc4b7dca0d8f9522213806dda5d4598"
+        },
+        "deleted_lines": 81,
+        "hunks": 9,
+        "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs"
+      },
+      {
+        "added_lines": 18,
+        "after": {
+          "bytes": 20315,
+          "git_blob": "54a07ea7431e20f4d0cc0e573b434d04a375fdd0",
+          "sha256": "7a7134d84471e7beda32f8f520b51f2eec39313be34c7c868fbd72b5940d4db3"
+        },
+        "before": {
+          "bytes": 20154,
+          "git_blob": "5a60abac95dddd91b167081ff31b5947bc7ecb00",
+          "sha256": "265ea590a1c4b319a79d36fa224ed1710a93ef9cdcfec786f8407a5e91ee6cb5"
+        },
+        "deleted_lines": 6,
+        "hunks": 1,
+        "path": "codex-rs/hepta-neuron/src/sparse.rs"
+      }
+    ],
+    "after_test": [],
+    "before_test": [],
+    "final": [
+      {
+        "added_lines": 224,
+        "after": {
+          "bytes": 14427,
+          "git_blob": "caf4aefdb37a3e5ae97985f5b08c982b67c679b6",
+          "sha256": "04aae5a12692be228346dff31600481350a2f2fccb5f30d38b97e21866526ff5"
+        },
+        "before": {
+          "bytes": 12892,
+          "git_blob": "d9f46f38dccd78bffe7b373dfddd95df846bba09",
+          "sha256": "8f73d54c99d0c2bbeb35486f097e0ae699539f8ea76612bf7936700093dc3288"
+        },
+        "deleted_lines": 74,
+        "hunks": 11,
+        "path": "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+      },
+      {
+        "added_lines": 5,
+        "after": {
+          "bytes": 17621,
+          "git_blob": "1d20bb3d86f09d67164b92cec7c121a48b303ab0",
+          "sha256": "a4cb6a167b98f69a6a8675c0703bc80050274a247ac782c7778e460fbd973107"
+        },
+        "before": {
+          "bytes": 17621,
+          "git_blob": "6b6902411dd92f707027400c1625b92fdb492111",
+          "sha256": "c22f0ee1f9a4b66a0a7fab45c4528ce273259470ce61b025d229e5eb0431b878"
+        },
+        "deleted_lines": 5,
+        "hunks": 2,
+        "path": "codex-rs/hepta-neuron/src/lib.rs"
+      },
+      {
+        "added_lines": 158,
+        "after": {
+          "bytes": 15536,
+          "git_blob": "cfe20ae581f7eef1533b01986d00d49fd986af82",
+          "sha256": "53019dc04109f1889de6f977019fd9a8d1c9ce5813587b883063b57ce35c3cf7"
+        },
+        "before": {
+          "bytes": 14380,
+          "git_blob": "e0ce0da2edb7f385d6e94136c7ac3279c68b79c5",
+          "sha256": "22c43f3dd9a827be5d60a2149b1552424245adea62d512fda010644d9119630c"
+        },
+        "deleted_lines": 53,
+        "hunks": 9,
+        "path": "codex-rs/hepta-neuron/src/route_a_cell.rs"
+      },
+      {
+        "added_lines": 278,
+        "after": {
+          "bytes": 15634,
+          "git_blob": "d3bf5a1cff001e15f04aea1e7d458d392e2031fe",
+          "sha256": "f86e69e6a3aa30a4370bef6b37e0a02be1a78bb888de61539434e0d597cfff99"
+        },
+        "before": {
+          "bytes": 13681,
+          "git_blob": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+          "sha256": "1d9d9b7ba112fdf1565183c51920ddb91dc4b7dca0d8f9522213806dda5d4598"
+        },
+        "deleted_lines": 81,
+        "hunks": 9,
+        "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs"
+      },
+      {
+        "added_lines": 18,
+        "after": {
+          "bytes": 20315,
+          "git_blob": "54a07ea7431e20f4d0cc0e573b434d04a375fdd0",
+          "sha256": "7a7134d84471e7beda32f8f520b51f2eec39313be34c7c868fbd72b5940d4db3"
+        },
+        "before": {
+          "bytes": 20154,
+          "git_blob": "5a60abac95dddd91b167081ff31b5947bc7ecb00",
+          "sha256": "265ea590a1c4b319a79d36fa224ed1710a93ef9cdcfec786f8407a5e91ee6cb5"
+        },
+        "deleted_lines": 6,
+        "hunks": 1,
+        "path": "codex-rs/hepta-neuron/src/sparse.rs"
+      }
+    ]
+  },
+  "postprocessed_content_tested": false,
+  "pre_publication_elapsed_seconds": 71.962066159,
+  "refs_mutated": false,
+  "run_id": 50461949445,
+  "schema": "hepta.route_a.ci.independent_archive_reception.v1",
+  "snapshots": {
+    "after_fix": {
+      "changed": [
+        "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs"
+      ],
+      "file_bytes": 6187309,
+      "patch": {
+        "bytes": 2069,
+        "git_blob": "c484fe0d83f5f820f1357be57c9d2337770a39b2",
+        "sha256": "781220768107a0d7af31215edb6a2034476ef3a17318f5667ff45fccc7da39c0"
+      },
+      "worktree_clean": false
+    },
+    "after_fmt": {
+      "changed": [
+        "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "codex-rs/hepta-neuron/src/route_a_cell.rs",
+        "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+        "codex-rs/hepta-neuron/src/sparse.rs"
+      ],
+      "file_bytes": 6192138,
+      "patch": {
+        "bytes": 60941,
+        "git_blob": "872546f47e528819a72bc134042792235999eb0a",
+        "sha256": "8e5528c24a98d7d91ee30aaa950a0bb9e8893748b7b5b6b148cd39947814bb99"
+      },
+      "worktree_clean": false
+    },
+    "after_test": {
+      "changed": [],
+      "file_bytes": 6187333,
+      "patch": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "worktree_clean": true
+    },
+    "before_test": {
+      "changed": [],
+      "file_bytes": 6187333,
+      "patch": {
+        "bytes": 0,
+        "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "worktree_clean": true
+    },
+    "final": {
+      "changed": [
+        "codex-rs/hepta-neuron/src/f32_word_cell_tests.rs",
+        "codex-rs/hepta-neuron/src/lib.rs",
+        "codex-rs/hepta-neuron/src/route_a_cell.rs",
+        "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+        "codex-rs/hepta-neuron/src/sparse.rs"
+      ],
+      "file_bytes": 6192138,
+      "patch": {
+        "bytes": 60941,
+        "git_blob": "872546f47e528819a72bc134042792235999eb0a",
+        "sha256": "8e5528c24a98d7d91ee30aaa950a0bb9e8893748b7b5b6b148cd39947814bb99"
+      },
+      "worktree_clean": false
+    }
+  },
+  "source_bytes": 6187333,
+  "source_commit": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+  "source_pins": 282,
+  "source_tree": "38f952f06ba1013f982650f7ca23da8ef94f9914",
+  "tests_apply_to_original_source_only": true,
+  "usage": {
+    "reaped_children": {
+      "maxrss_bytes": 641667072,
+      "system_cpu_seconds": 9.937962,
+      "user_cpu_seconds": 57.378143
+    },
+    "self": {
+      "maxrss_bytes": 27140096,
+      "system_cpu_seconds": 0.307855,
+      "user_cpu_seconds": 0.472815
+    }
+  }
+}

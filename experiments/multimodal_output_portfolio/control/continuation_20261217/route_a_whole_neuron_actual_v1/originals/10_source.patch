@@ -1,0 +1,1454 @@
+diff --git a/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs b/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs
+index d9f46f38dccd78bffe7b373dfddd95df846bba09..caf4aefdb37a3e5ae97985f5b08c982b67c679b6 100644
+--- a/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs
++++ b/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs
+@@ -12,26 +12,36 @@ use codex_hepta_types::Generation;
+ use pretty_assertions::assert_eq;
+ 
+ use super::*;
+-use crate::cell_test_support::{checked, d, definition, feature_receipt, id, input};
++use crate::cell_test_support::checked;
++use crate::cell_test_support::d;
++use crate::cell_test_support::definition;
++use crate::cell_test_support::feature_receipt;
++use crate::cell_test_support::id;
++use crate::cell_test_support::input;
+ use crate::*;
+ 
+ static NEXT: AtomicU64 = AtomicU64::new(0);
+ 
+ fn stem() -> F32WordStemProfileV1 {
+     let generation = checked(Generation::new(1));
+-    let projectors = ["text", "image", "audio", "video"].into_iter().map(|name| {
+-        let modality = id(name);
+-        let mut weights = vec![0; 4 * 768];
+-        weights[0] = Q;
+-        let bias = vec![0; 4];
+-        let digest = canonical_modality_projector_digest_v1(
+-            &modality, generation, 768, 4, &weights, &bias,
+-        );
+-        checked(ModalityProjectorV1::new(modality, generation, digest, 768, 4, weights, bias))
+-    }).collect();
+-    checked(F32WordStemProfileV1::new(checked(MultimodalStemProjectionV1::new(
+-        generation, projectors,
+-    ))))
++    let projectors = ["text", "image", "audio", "video"]
++        .into_iter()
++        .map(|name| {
++            let modality = id(name);
++            let mut weights = vec![0; 4 * 768];
++            weights[0] = Q;
++            let bias = vec![0; 4];
++            let digest = canonical_modality_projector_digest_v1(
++                &modality, generation, 768, 4, &weights, &bias,
++            );
++            checked(ModalityProjectorV1::new(
++                modality, generation, digest, 768, 4, weights, bias,
++            ))
++        })
++        .collect();
++    checked(F32WordStemProfileV1::new(checked(
++        MultimodalStemProjectionV1::new(generation, projectors),
++    )))
+ }
+ 
+ fn projected(stem: &F32WordStemProfileV1, word: u32) -> F32WordStemOutputV1 {
+@@ -39,19 +49,33 @@ fn projected(stem: &F32WordStemProfileV1, word: u32) -> F32WordStemOutputV1 {
+     words[0] = word;
+     checked(stem.project(&[
+         F32WordSlotV1::Present {
+-            modality_id: id("text"), kind: F32WordKindV1::Raw,
+-            source_digest: d("fixture raw input"), producer_digest: d("fixture declared producer"),
++            modality_id: id("text"),
++            kind: F32WordKindV1::Raw,
++            source_digest: d("fixture raw input"),
++            producer_digest: d("fixture declared producer"),
+             words: Arc::new(words),
+         },
+-        F32WordSlotV1::Missing, F32WordSlotV1::Missing, F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
+     ]))
+ }
+ 
+-fn fixture() -> (F32WordCellProfileV1, CellDefinitionV1, CellStepInputV1, F32WordCellStateV1) {
++fn fixture() -> (
++    F32WordCellProfileV1,
++    CellDefinitionV1,
++    CellStepInputV1,
++    F32WordCellStateV1,
++) {
+     let mut definition = definition();
+     let profile = checked(F32WordCellProfileV1::new(
+-        stem(), [3, 4, 5],
+-        definition.candidates.iter().map(|c| c.candidate_id.clone()).collect(),
++        stem(),
++        [3, 4, 5],
++        definition
++            .candidates
++            .iter()
++            .map(|c| c.candidate_id.clone())
++            .collect(),
+     ));
+     // This is a deterministic feature-control fixture, not a trained production head.
+     definition.runtime.encoder_digest = profile.encoder_digest();
+@@ -63,8 +87,10 @@ fn fixture() -> (F32WordCellProfileV1, CellDefinitionV1, CellStepInputV1, F32Wor
+     request.observation.clear();
+     request.candidates[1].allowed = false;
+     let state = F32WordCellStateV1 {
+-        remaining_micros: 90, decoder: Some(vec![1, 2, 3]),
+-        context: None, generated_prefix: Some(vec![]),
++        remaining_micros: 90,
++        decoder: Some(vec![1, 2, 3]),
++        context: None,
++        generated_prefix: Some(vec![]),
+     };
+     (profile, definition, request, state)
+ }
+@@ -74,25 +100,48 @@ struct Journal(PathBuf);
+ impl Journal {
+     fn new() -> Self {
+         let number = NEXT.fetch_add(1, Ordering::Relaxed);
+-        let path = std::env::temp_dir().join(format!("hepta-f32-cell-{}-{number}", std::process::id()));
++        let path =
++            std::env::temp_dir().join(format!("hepta-f32-cell-{}-{number}", std::process::id()));
+         checked(fs::create_dir(&path));
+         Self(path)
+     }
+ 
+     fn file(&self, name: &str) -> File {
+-        checked(OpenOptions::new().read(true).write(true).create(true).truncate(false).open(self.0.join(name)))
++        checked(
++            OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create(true)
++                .truncate(false)
++                .open(self.0.join(name)),
++        )
+     }
+ 
+-    fn open(&self, definition: &CellDefinitionV1, request: &CellStepInputV1) -> CellOwnerJournalV1<FileAnchorWitnessStore> {
++    fn open(
++        &self,
++        definition: &CellDefinitionV1,
++        request: &CellStepInputV1,
++    ) -> CellOwnerJournalV1<FileAnchorWitnessStore> {
+         let witness = checked(FileAnchorWitnessStore::open(
+             self.file("witness"),
+-            JournalScope { scope_digest: d("f32 fixture journal"), objective_digest: d("f32 fixture owner") },
+-            definition.runtime.generation, 64,
++            JournalScope {
++                scope_digest: d("f32 fixture journal"),
++                objective_digest: d("f32 fixture owner"),
++            },
++            definition.runtime.generation,
++            64,
+         ));
+-        checked(CellOwnerJournalV1::open(self.file("journal"), witness, vec![CellJournalPartitionV1 {
+-            scope: request.scope.clone(), definition: definition.clone(),
+-            source_frontier: request.source_frontier, writer_epoch: 1,
+-        }], 64))
++        checked(CellOwnerJournalV1::open(
++            self.file("journal"),
++            witness,
++            vec![CellJournalPartitionV1 {
++                scope: request.scope.clone(),
++                definition: definition.clone(),
++                source_frontier: request.source_frontier,
++                writer_epoch: 1,
++            }],
++            64,
++        ))
+     }
+ }
+ 
+@@ -112,17 +161,27 @@ struct Control {
+ }
+ 
+ impl NeuronInferenceControlPort for Control {
+-    fn execute_feature(&mut self, request: &NeuronFeatureRequestV1) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
++    fn execute_feature(
++        &mut self,
++        request: &NeuronFeatureRequestV1,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         self.calls += 1;
+         self.request = Some(request.clone());
+         let receipt = feature_receipt(request, 20);
+         self.receipt = Some(receipt.clone());
+-        if self.fail { Err(NeuronModelError::Indeterminate) } else { Ok(receipt) }
++        if self.fail {
++            Err(NeuronModelError::Indeterminate)
++        } else {
++            Ok(receipt)
++        }
+     }
+ }
+ 
+ impl CellInferenceReadbackPortV1 for Control {
+-    fn read_feature(&mut self, request: &NeuronFeatureRequestV1) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError> {
++    fn read_feature(
++        &mut self,
++        request: &NeuronFeatureRequestV1,
++    ) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError> {
+         self.reads += 1;
+         assert_eq!(Some(request), self.request.as_ref());
+         Ok(self.receipt.clone())
+@@ -131,7 +190,10 @@ impl CellInferenceReadbackPortV1 for Control {
+ 
+ fn clock() -> impl FnMut() -> u64 {
+     let mut times = [10, 11, 14, 15, 16].into_iter();
+-    move || match times.next() { Some(time) => time, None => panic!("unexpected clock sample") }
++    move || match times.next() {
++        Some(time) => time,
++        None => panic!("unexpected clock sample"),
++    }
+ }
+ 
+ #[test]
+@@ -141,8 +203,7 @@ fn f32_cell_owner_consumes_state_mask_and_replays_without_dispatch() {
+     let bound = checked(profile.bind(&source, &request, &state));
+     let mut expected = vec![Q, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, Q, Q, Q];
+     expected.extend_from_slice(&[
+-        0, 0, 10, 0, 0, 100, 0, 0, 90, Q, 0, Q,
+-        Q, 3, 0x010203, 0, 0, 0, 0, Q, 0, 0, 0,
++        0, 0, 10, 0, 0, 100, 0, 0, 90, Q, 0, Q, Q, 3, 0x010203, 0, 0, 0, 0, Q, 0, 0, 0,
+     ]);
+     assert_eq!(bound.feature_vector_q24(), expected);
+     assert_eq!(bound.authority(), AuthorityPosture::DENY_ALL);
+@@ -155,16 +216,23 @@ fn f32_cell_owner_consumes_state_mask_and_replays_without_dispatch() {
+     let actual = control.request.as_ref().expect("actual feature request");
+     assert_eq!(actual.feature_vector_q24, expected);
+     assert_eq!(actual.encoder_digest, profile.encoder_digest());
+-    assert_eq!(receipt.semantic_request_digest, checked(canonical_cell_step_request_digest_v1(
+-        &definition, bound.step_input(),
+-    )));
++    assert_eq!(
++        receipt.semantic_request_digest,
++        checked(canonical_cell_step_request_digest_v1(
++            &definition,
++            bound.step_input(),
++        ))
++    );
+     assert_eq!(receipt.cost.queue_age_micros, 6); // Three host + three control micros.
+     assert_eq!(receipt.cost.truncated_input_bytes, 0);
+     assert_eq!(checked(owner.pending_inference(&request.scope)), None);
+     drop(owner);
+     let before = checked(fs::read(journal.0.join("journal")));
+     let mut reopened = journal.open(&definition, &request);
+-    assert_eq!(checked(bound.execute(&definition, &mut reopened, &mut control, || 20)), receipt);
++    assert_eq!(
++        checked(bound.execute(&definition, &mut reopened, &mut control, || 20)),
++        receipt
++    );
+     assert_eq!(control.calls, 1);
+     assert_eq!(checked(fs::read(journal.0.join("journal"))), before);
+ }
+@@ -176,50 +244,96 @@ fn f32_cell_indeterminate_dispatch_keeps_pending_and_reads_only_original() {
+     let bound = checked(profile.bind(&source, &request, &state));
+     let journal = Journal::new();
+     let mut owner = journal.open(&definition, &request);
+-    let mut control = Control { fail: true, ..Control::default() };
+-    assert_eq!(bound.execute(&definition, &mut owner, &mut control, clock()),
+-        Err(CellExecutionError::Backend(NeuronModelError::Indeterminate)));
++    let mut control = Control {
++        fail: true,
++        ..Control::default()
++    };
++    assert_eq!(
++        bound.execute(&definition, &mut owner, &mut control, clock()),
++        Err(CellExecutionError::Backend(NeuronModelError::Indeterminate))
++    );
+     let pending = checked(owner.pending_inference(&request.scope)).expect("durable pending");
+     assert_eq!(pending.host_queue_age_micros, Some(3));
+-    assert_eq!(pending.model_request.feature_vector_q24, bound.feature_vector_q24());
+-    assert_eq!(bound.execute(&definition, &mut owner, &mut control, || 20), Err(CellExecutionError::InferencePending));
++    assert_eq!(
++        pending.model_request.feature_vector_q24,
++        bound.feature_vector_q24()
++    );
++    assert_eq!(
++        bound.execute(&definition, &mut owner, &mut control, || 20),
++        Err(CellExecutionError::InferencePending)
++    );
+     assert_eq!(control.calls, 1);
+-    let mut changed = state.clone();
++    let mut changed = state;
+     changed.generated_prefix = Some(vec![0]);
+     let different = checked(profile.bind(&source, &request, &changed));
+-    assert!(matches!(different.recover(&definition, &owner, &mut control, 20), Err(CellExecutionError::OperationConflict)));
++    assert!(matches!(
++        different.recover(&definition, &owner, &mut control, 20),
++        Err(CellExecutionError::OperationConflict)
++    ));
+     assert_eq!(control.reads, 0);
+     drop(owner);
+     let mut reopened = journal.open(&definition, &request);
+-    assert_eq!(checked(reopened.pending_inference(&request.scope)), Some(pending));
++    assert_eq!(
++        checked(reopened.pending_inference(&request.scope)),
++        Some(pending)
++    );
+     let inferred = checked(bound.recover(&definition, &reopened, &mut control, 120));
+     let proposal = checked(decide_cell(inferred, 121));
+     let receipt = checked(commit_cell_step(&mut reopened, proposal, 122));
+     assert_eq!((control.calls, control.reads), (1, 1));
+     assert!(receipt.deadline_exceeded);
+     assert_eq!(receipt.selected_candidate, id("abstain"));
+-    assert_eq!((receipt.cost.model_latency_micros, receipt.cost.queue_age_micros), (20, 6));
++    assert_eq!(
++        (
++            receipt.cost.model_latency_micros,
++            receipt.cost.queue_age_micros
++        ),
++        (20, 6)
++    );
+ }
+ 
+ #[test]
+ fn f32_cell_bytes_and_wide_clock_values_are_real_features_not_only_digests() {
+     let (profile, _, mut request, state) = fixture();
+     let source = projected(&profile.stem, 0);
+-    let variants: Vec<_> = [None, Some(vec![]), Some(vec![0])].into_iter().map(|context| {
+-        let mut changed = state.clone();
+-        changed.context = context;
+-        checked(profile.bind(&source, &request, &changed))
+-    }).collect();
+-    assert_eq!(variants.iter().map(|x| x.feature_vector_q24().to_vec()).collect::<BTreeSet<_>>().len(), 3);
+-    assert_eq!(variants.iter().map(|x| x.step_input().observation.clone()).collect::<BTreeSet<_>>().len(), 3);
++    let variants: Vec<_> = [None, Some(vec![]), Some(vec![0])]
++        .into_iter()
++        .map(|context| {
++            let mut changed = state.clone();
++            changed.context = context;
++            checked(profile.bind(&source, &request, &changed))
++        })
++        .collect();
++    assert_eq!(
++        variants
++            .iter()
++            .map(|x| x.feature_vector_q24().to_vec())
++            .collect::<BTreeSet<_>>()
++            .len(),
++        3
++    );
++    assert_eq!(
++        variants
++            .iter()
++            .map(|x| x.step_input().observation.clone())
++            .collect::<BTreeSet<_>>()
++            .len(),
++        3
++    );
+     request.monotonic_micros = 0x0102_0304_0506_0708;
+     request.deadline_micros = request.monotonic_micros + 90;
+     let wide = checked(profile.bind(&source, &request, &state));
+-    assert_eq!(&wide.feature_vector_q24()[20..23], &[0x0102, 0x030405, 0x060708]);
++    assert_eq!(
++        &wide.feature_vector_q24()[20..23],
++        &[0x0102, 0x030405, 0x060708]
++    );
+     let negative_zero = projected(&profile.stem, 0x8000_0000);
+     let other = checked(profile.bind(&negative_zero, &request, &state));
+     assert_eq!(other.feature_vector_q24(), wide.feature_vector_q24());
+-    assert_ne!(other.step_input().observation, wide.step_input().observation);
++    assert_ne!(
++        other.step_input().observation,
++        wide.step_input().observation
++    );
+ }
+ 
+ #[test]
+@@ -228,30 +342,57 @@ fn f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input() {
+     let source = projected(&profile.stem, 0);
+     let mut changed = state.clone();
+     changed.remaining_micros = 89;
+-    assert_eq!(profile.bind(&source, &request, &changed), Err(CellExecutionError::InvalidInput));
++    assert_eq!(
++        profile.bind(&source, &request, &changed),
++        Err(CellExecutionError::InvalidInput)
++    );
+     for deadline in [9, 10] {
+         let mut invalid = request.clone();
+         invalid.deadline_micros = deadline;
+-        assert_eq!(profile.bind(&source, &invalid, &state), Err(CellExecutionError::DeadlineExceeded));
++        assert_eq!(
++            profile.bind(&source, &invalid, &state),
++            Err(CellExecutionError::DeadlineExceeded)
++        );
+     }
+     let mut invalid = request.clone();
+     invalid.candidates.swap(0, 1);
+-    assert_eq!(profile.bind(&source, &invalid, &state), Err(CellExecutionError::IncompleteCandidates));
++    assert_eq!(
++        profile.bind(&source, &invalid, &state),
++        Err(CellExecutionError::IncompleteCandidates)
++    );
+     invalid = request.clone();
+     invalid.observation = b"existing input must not disappear".to_vec();
+     let original = invalid.clone();
+-    assert_eq!(profile.bind(&source, &invalid, &state), Err(CellExecutionError::EncodingMismatch));
++    assert_eq!(
++        profile.bind(&source, &invalid, &state),
++        Err(CellExecutionError::EncodingMismatch)
++    );
+     assert_eq!(invalid, original);
+-    changed = state.clone();
++    changed = state;
+     changed.generated_prefix = Some(vec![0; 6]);
+-    assert_eq!(profile.bind(&source, &request, &changed), Err(CellExecutionError::CapacityExceeded));
+-    let ids: Vec<_> = request.candidates.iter().map(|x| x.candidate_id.clone()).collect();
+-    let maximum = checked(F32WordCellProfileV1::new(profile.stem.clone(), [1422, 0, 0], ids.clone()));
++    assert_eq!(
++        profile.bind(&source, &request, &changed),
++        Err(CellExecutionError::CapacityExceeded)
++    );
++    let ids: Vec<_> = request
++        .candidates
++        .iter()
++        .map(|x| x.candidate_id.clone())
++        .collect();
++    let maximum = checked(F32WordCellProfileV1::new(
++        profile.stem.clone(),
++        [1422, 0, 0],
++        ids.clone(),
++    ));
+     assert_eq!(maximum.feature_width(), 512);
+-    assert_eq!(F32WordCellProfileV1::new(profile.stem.clone(), [1423, 0, 0], ids),
+-        Err(CellExecutionError::CapacityExceeded));
+-    assert_eq!(F32WordCellProfileV1::new(profile.stem.clone(), [0; 3], vec![id("a"), id("a")]),
+-        Err(CellExecutionError::InvalidDefinition));
++    assert_eq!(
++        F32WordCellProfileV1::new(profile.stem.clone(), [1423, 0, 0], ids),
++        Err(CellExecutionError::CapacityExceeded)
++    );
++    assert_eq!(
++        F32WordCellProfileV1::new(profile.stem, [0; 3], vec![id("a"), id("a")]),
++        Err(CellExecutionError::InvalidDefinition)
++    );
+ }
+ 
+ #[test]
+@@ -265,15 +406,24 @@ fn f32_cell_old_layout_and_changed_owner_frontier_never_dispatch() {
+     for width in [16, 20] {
+         let mut old = definition.clone();
+         old.runtime.input_feature_dimension = width;
+-        assert_eq!(bound.execute(&old, &mut owner, &mut control, || 10), Err(CellExecutionError::IncompatibleBundle));
++        assert_eq!(
++            bound.execute(&old, &mut owner, &mut control, || 10),
++            Err(CellExecutionError::IncompatibleBundle)
++        );
+     }
+     let mut old = definition.clone();
+     old.runtime.encoder_digest = source.profile().digest();
+-    assert_eq!(bound.execute(&old, &mut owner, &mut control, || 10), Err(CellExecutionError::IncompatibleBundle));
++    assert_eq!(
++        bound.execute(&old, &mut owner, &mut control, || 10),
++        Err(CellExecutionError::IncompatibleBundle)
++    );
+     let mut stale = request.clone();
+     stale.source_frontier = d("different frontier");
+     let mismatched = checked(profile.bind(&source, &stale, &state));
+-    assert_eq!(mismatched.execute(&definition, &mut owner, &mut control, || 10), Err(CellExecutionError::StaleSource));
++    assert_eq!(
++        mismatched.execute(&definition, &mut owner, &mut control, || 10),
++        Err(CellExecutionError::StaleSource)
++    );
+     assert_eq!(control.calls, 0);
+     assert_eq!(checked(owner.pending_inference(&request.scope)), None);
+ }
+diff --git a/codex-rs/hepta-neuron/src/lib.rs b/codex-rs/hepta-neuron/src/lib.rs
+index 6b6902411dd92f707027400c1625b92fdb492111..1d20bb3d86f09d67164b92cec7c121a48b303ab0 100644
+--- a/codex-rs/hepta-neuron/src/lib.rs
++++ b/codex-rs/hepta-neuron/src/lib.rs
+@@ -128,13 +128,13 @@ pub use deletion::DeletionRebuildError;
+ pub use deletion::NeuronDeletionRebuildPlanV1;
+ pub use deletion::NeuronDeletionRebuildReceiptV1;
+ pub use deletion::validate_deletion_rebuild;
++pub use f32_word_cell::F32WordCellInputV1;
++pub use f32_word_cell::F32WordCellProfileV1;
++pub use f32_word_cell::F32WordCellStateV1;
+ pub use f32_word_stem::F32_WORD_Q24_PROFILE_V1;
+ pub use f32_word_stem::F32_WORD_STEM_FEATURE_WIDTH_V1;
+ pub use f32_word_stem::F32_WORD_STEM_INPUT_WIDTH_V1;
+ pub use f32_word_stem::F32_WORD_STEM_SLOTS_V1;
+-pub use f32_word_cell::F32WordCellInputV1;
+-pub use f32_word_cell::F32WordCellProfileV1;
+-pub use f32_word_cell::F32WordCellStateV1;
+ pub use f32_word_stem::F32WordKindV1;
+ pub use f32_word_stem::F32WordSlotV1;
+ pub use f32_word_stem::F32WordStemErrorV1;
+@@ -232,13 +232,13 @@ pub use qualification::QualificationError;
+ pub use qualification::ablate_eligibility_history;
+ pub use qualification::ablate_parameter_groups;
+ pub use qualification::ablate_sparse_config;
++pub use qualification::requires_external_replay_ablation;
++pub use qualification::summarize_resource_samples;
+ pub use route_a_cell::RouteACellAttemptV1;
+ pub use route_a_cell::RouteACellBundleV1;
+ pub use route_a_cell::RouteACellInputV1;
+ pub use route_a_cell::RouteAFrameProfileV1;
+ pub use route_a_cell::RouteAHeadObservationV1;
+-pub use qualification::requires_external_replay_ablation;
+-pub use qualification::summarize_resource_samples;
+ pub use runtime::NeuronRuntime;
+ pub use runtime_binding::NeuronRuntimeBindingErrorV2;
+ pub use runtime_binding::NeuronRuntimeBindingV2;
+diff --git a/codex-rs/hepta-neuron/src/route_a_cell.rs b/codex-rs/hepta-neuron/src/route_a_cell.rs
+index e0ce0da2edb7f385d6e94136c7ac3279c68b79c5..cfe20ae581f7eef1533b01986d00d49fd986af82 100644
+--- a/codex-rs/hepta-neuron/src/route_a_cell.rs
++++ b/codex-rs/hepta-neuron/src/route_a_cell.rs
+@@ -55,11 +55,20 @@ impl RouteAFrameProfileV1 {
+             b"hepta.route-a.frame.v1;base;presence;temporal;activation;activity;threshold;eligibility;u64be24x2;u32be24",
+             base.encoder_digest().as_array(), &(state_width as u32).to_be_bytes(),
+         ]);
+-        Ok(Self { base, state_width, width, digest })
++        Ok(Self {
++            base,
++            state_width,
++            width,
++            digest,
++        })
+     }
+ 
+-    pub fn encoder_digest(&self) -> Digest32 { self.digest }
+-    pub fn feature_width(&self) -> usize { self.width }
++    pub fn encoder_digest(&self) -> Digest32 {
++        self.digest
++    }
++    pub fn feature_width(&self) -> usize {
++        self.width
++    }
+     pub fn state_schema_digest(&self) -> Digest32 {
+         Digest32::of_parts(&[b"hepta.route-a.state.v1", self.digest.as_array()])
+     }
+@@ -76,7 +85,9 @@ pub struct RouteACellBundleV1 {
+ 
+ impl RouteACellBundleV1 {
+     pub fn new(
+-        profile: RouteAFrameProfileV1, mut definition: CellDefinitionV1, head: CellHeadV1,
++        profile: RouteAFrameProfileV1,
++        mut definition: CellDefinitionV1,
++        head: CellHeadV1,
+     ) -> Result<Self, CellExecutionError> {
+         if definition.native.width != profile.state_width
+             || definition.runtime.state_width != profile.state_width
+@@ -95,27 +106,42 @@ impl RouteACellBundleV1 {
+         let drive_definition = definition.semantic_digest()?;
+         definition.bundle_digest = Digest32::of_parts(&[
+             b"hepta.route-a.drive-and-scalar.bundle.v1",
+-            drive_definition.as_array(), head.head_digest().as_array(),
++            drive_definition.as_array(),
++            head.head_digest().as_array(),
+         ]);
+         definition.semantic_digest()?;
+-        Ok(Self { profile, definition, head })
++        Ok(Self {
++            profile,
++            definition,
++            head,
++        })
+     }
+ 
+-    pub fn definition(&self) -> &CellDefinitionV1 { &self.definition }
++    pub fn definition(&self) -> &CellDefinitionV1 {
++        &self.definition
++    }
+ 
+     pub fn bind(
+-        &self, stem: &F32WordStemOutputV1, template: &CellStepInputV1,
++        &self,
++        stem: &F32WordStemOutputV1,
++        template: &CellStepInputV1,
+         state: &F32WordCellStateV1,
+     ) -> Result<RouteACellInputV1, CellExecutionError> {
+         if stem.profile().projection().generation() != self.definition.runtime.generation
+             || template.candidates.len() != self.definition.candidates.len()
+-            || template.candidates.iter().zip(&self.definition.candidates)
++            || template
++                .candidates
++                .iter()
++                .zip(&self.definition.candidates)
+                 .any(|(mask, candidate)| mask.candidate_id != candidate.candidate_id)
+         {
+             return Err(CellExecutionError::IncompatibleBundle);
+         }
+         let base = self.profile.base.bind(stem, template, state)?;
+-        Ok(RouteACellInputV1 { bundle: self.clone(), base })
++        Ok(RouteACellInputV1 {
++            bundle: self.clone(),
++            base,
++        })
+     }
+ }
+ 
+@@ -126,92 +152,136 @@ pub struct RouteACellInputV1 {
+ }
+ 
+ impl RouteACellInputV1 {
+-    pub fn original(&self) -> &F32WordCellInputV1 { &self.base }
++    pub fn original(&self) -> &F32WordCellInputV1 {
++        &self.base
++    }
+ 
+     /// Actual enter -> durable admission -> head/control -> decide -> commit.
+     /// Replay returns only the original decision, never a recomputed scalar.
+     pub fn execute(
+-        &self, owner: &mut impl CellStateOwnerV1, control: &mut impl NeuronInferenceControlPort,
++        &self,
++        owner: &mut impl CellStateOwnerV1,
++        control: &mut impl NeuronInferenceControlPort,
+         mut clock_micros: impl FnMut() -> u64,
+     ) -> RouteACellAttemptV1 {
+         let entry = crate::enter_cell_step(
+-            &self.bundle.definition, owner, &RouteAEncoder(self),
+-            self.base.step_input().clone(), clock_micros(),
++            &self.bundle.definition,
++            owner,
++            &RouteAEncoder(self),
++            self.base.step_input().clone(),
++            clock_micros(),
+         );
+         let prepared = match entry {
+             Ok(CellStepEntryV1::Replayed(receipt)) => {
+-                return RouteACellAttemptV1 { result: Ok(*receipt), observation: None, replayed: true };
++                return RouteACellAttemptV1 {
++                    result: Ok(*receipt),
++                    observation: None,
++                    replayed: true,
++                };
+             }
+             Err(error) => {
+-                return RouteACellAttemptV1 { result: Err(error), observation: None, replayed: false };
++                return RouteACellAttemptV1 {
++                    result: Err(error),
++                    observation: None,
++                    replayed: false,
++                };
+             }
+             Ok(CellStepEntryV1::Ready(prepared)) => *prepared,
+         };
+         let expected = feature_request(&prepared.model_request);
+         let mut adapter = BoundHeadControl {
+-            bundle: &self.bundle, expected, control, observation: None,
++            bundle: &self.bundle,
++            expected,
++            control,
++            observation: None,
+         };
+         let result = crate::infer_cell_with_clock(prepared, owner, &mut adapter, &mut clock_micros)
+             .and_then(|inferred| crate::decide_cell(inferred, clock_micros()))
+             .and_then(|proposal| crate::commit_cell_step(owner, proposal, clock_micros()));
+-        RouteACellAttemptV1 { result, observation: adapter.observation, replayed: false }
++        RouteACellAttemptV1 {
++            result,
++            observation: adapter.observation,
++            replayed: false,
++        }
+     }
+ 
+     /// Read the same pending native request using a retained original scalar.
+     /// No scalar is recomputed. Loss of this transient observation is unresolved;
+     /// a durable scalar store is a separate host obligation, not synthesized here.
+     pub fn recover(
+-        &self, owner: &mut impl CellStateOwnerV1, readback: &mut impl CellInferenceReadbackPortV1,
+-        original: &RouteAHeadObservationV1, mut clock_micros: impl FnMut() -> u64,
++        &self,
++        owner: &mut impl CellStateOwnerV1,
++        readback: &mut impl CellInferenceReadbackPortV1,
++        original: &RouteAHeadObservationV1,
++        mut clock_micros: impl FnMut() -> u64,
+     ) -> RouteACellAttemptV1 {
+         let mut matched = false;
+         let result = (|| {
+-            let pending = owner.pending_inference(&self.base.step_input().scope)?
++            let pending = owner
++                .pending_inference(&self.base.step_input().scope)?
+                 .ok_or(CellExecutionError::InferenceNotAdmitted)?;
+             if original.bundle_digest != self.bundle.definition.bundle_digest
+                 || original.request.as_ref() != &feature_request(&pending.model_request)
+-                || original.scalar.is_err() || original.native.is_none()
++                || original.scalar.is_err()
++                || original.native.is_none()
+             {
+                 return Err(CellExecutionError::ModelBindingMismatch);
+             }
+             matched = true;
+             let inferred = crate::recover_cell_inference(
+-                &self.bundle.definition, owner, &RouteAEncoder(self),
+-                self.base.step_input().clone(), readback, clock_micros(),
++                &self.bundle.definition,
++                owner,
++                &RouteAEncoder(self),
++                self.base.step_input().clone(),
++                readback,
++                clock_micros(),
+             )?;
+             let proposal = crate::decide_cell(inferred, clock_micros())?;
+             crate::commit_cell_step(owner, proposal, clock_micros())
+         })();
+         RouteACellAttemptV1 {
+-            result, observation: matched.then(|| original.clone()), replayed: false,
++            result,
++            observation: matched.then(|| original.clone()),
++            replayed: false,
+         }
+     }
+ }
+ 
+ fn feature_request(r: &NeuronModelRequestV1) -> NeuronFeatureRequestV1 {
+     NeuronFeatureRequestV1 {
+-        request_id: r.request_id.clone(), generation: r.generation, model_id: r.model_id.clone(),
+-        encoder_digest: r.encoder_digest, head_digest: r.head_digest,
+-        weights_digest: r.weights_digest, input_digest: r.input_digest,
+-        feature_vector_q24: r.feature_vector_q24.clone(), expected_output_width: r.expected_output_width,
++        request_id: r.request_id.clone(),
++        generation: r.generation,
++        model_id: r.model_id.clone(),
++        encoder_digest: r.encoder_digest,
++        head_digest: r.head_digest,
++        weights_digest: r.weights_digest,
++        input_digest: r.input_digest,
++        feature_vector_q24: r.feature_vector_q24.clone(),
++        expected_output_width: r.expected_output_width,
+     }
+ }
+ 
+ struct RouteAEncoder<'a>(&'a RouteACellInputV1);
+ 
+ impl CellInputEncoderV1 for RouteAEncoder<'_> {
+-    fn encode(&self, request: &CellEncodingRequestV1<'_>) -> Result<CellEncodedInputV1, CellExecutionError> {
++    fn encode(
++        &self,
++        request: &CellEncodingRequestV1<'_>,
++    ) -> Result<CellEncodedInputV1, CellExecutionError> {
+         let bound = self.0;
+         let profile = &bound.bundle.profile;
+         let input = bound.base.step_input();
+-        if request.scope != &input.scope || request.source_frontier != input.source_frontier
+-            || request.encoder_digest != profile.digest || request.observation != input.observation.as_slice()
++        if request.scope != &input.scope
++            || request.source_frontier != input.source_frontier
++            || request.encoder_digest != profile.digest
++            || request.observation != input.observation.as_slice()
+         {
+             return Err(CellExecutionError::EncodingMismatch);
+         }
+         let mut features = bound.base.feature_vector_q24().to_vec();
+         match request.checkpoint {
+-            Some(checkpoint) => checkpoint.append_route_a_state(&mut features, profile.state_width)
++            Some(checkpoint) => checkpoint
++                .append_route_a_state(&mut features, profile.state_width)
+                 .map_err(|_| CellExecutionError::StateTransitionRejected)?,
+             None => features.resize(profile.width, 0),
+         }
+@@ -219,8 +289,10 @@ impl CellInputEncoderV1 for RouteAEncoder<'_> {
+             return Err(CellExecutionError::EncodingMismatch);
+         }
+         Ok(CellEncodedInputV1 {
+-            encoder_digest: profile.digest, feature_vector_q24: features,
+-            consumed_bytes: request.observation.len(), truncated_bytes: 0,
++            encoder_digest: profile.digest,
++            feature_vector_q24: features,
++            consumed_bytes: request.observation.len(),
++            truncated_bytes: 0,
+         })
+     }
+ }
+@@ -237,16 +309,26 @@ pub struct RouteAHeadObservationV1 {
+ }
+ 
+ impl RouteAHeadObservationV1 {
+-    pub fn bundle_digest(&self) -> Digest32 { self.bundle_digest }
+-    pub fn request(&self) -> &NeuronFeatureRequestV1 { &self.request }
+-    pub fn scalar(&self) -> &Result<CellHeadOutputV1, CellHeadError> { &self.scalar }
++    pub fn bundle_digest(&self) -> Digest32 {
++        self.bundle_digest
++    }
++    pub fn request(&self) -> &NeuronFeatureRequestV1 {
++        &self.request
++    }
++    pub fn scalar(&self) -> &Result<CellHeadOutputV1, CellHeadError> {
++        &self.scalar
++    }
+     /// Monotonic elapsed time for scalar arithmetic and binding only; not CPU or RSS.
+-    pub fn scalar_elapsed(&self) -> Duration { self.scalar_elapsed }
++    pub fn scalar_elapsed(&self) -> Duration {
++        self.scalar_elapsed
++    }
+     /// None here means scalar rejection prevented this adapter's native call.
+     pub fn native(&self) -> Option<&Result<NeuronFeatureReceiptV1, NeuronModelError>> {
+         self.native.as_deref()
+     }
+-    pub const fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++    pub const fn authority(&self) -> AuthorityPosture {
++        AuthorityPosture::DENY_ALL
++    }
+ }
+ 
+ /// The Cell result and scalar observation survive separately; recover retains its
+@@ -259,9 +341,15 @@ pub struct RouteACellAttemptV1 {
+ }
+ 
+ impl RouteACellAttemptV1 {
+-    pub fn result(&self) -> &Result<CellDecisionReceiptV1, CellExecutionError> { &self.result }
+-    pub fn observation(&self) -> Option<&RouteAHeadObservationV1> { self.observation.as_ref() }
+-    pub fn replayed(&self) -> bool { self.replayed }
++    pub fn result(&self) -> &Result<CellDecisionReceiptV1, CellExecutionError> {
++        &self.result
++    }
++    pub fn observation(&self) -> Option<&RouteAHeadObservationV1> {
++        self.observation.as_ref()
++    }
++    pub fn replayed(&self) -> bool {
++        self.replayed
++    }
+ }
+ 
+ struct BoundHeadControl<'a, P> {
+@@ -273,13 +361,14 @@ struct BoundHeadControl<'a, P> {
+ 
+ impl<P: NeuronInferenceControlPort> NeuronInferenceControlPort for BoundHeadControl<'_, P> {
+     fn execute_feature(
+-        &mut self, request: &NeuronFeatureRequestV1,
++        &mut self,
++        request: &NeuronFeatureRequestV1,
+     ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         if self.observation.is_some() || request != &self.expected {
+             return Err(NeuronModelError::Rejected);
+         }
+-        let request_digest = neuron_feature_request_digest_v1(request)
+-            .map_err(|_| NeuronModelError::Rejected)?;
++        let request_digest =
++            neuron_feature_request_digest_v1(request).map_err(|_| NeuronModelError::Rejected)?;
+         let started = Instant::now();
+         let head = &self.bundle.head;
+         let scalar = (|| {
+@@ -292,26 +381,42 @@ impl<P: NeuronInferenceControlPort> NeuronInferenceControlPort for BoundHeadCont
+             let abstain = uncertainty_q24 > head.abstain_threshold_q24();
+             let mut digest = Digest32Builder::default();
+             digest.update(b"hepta.route-a.same-request.scalar.v1");
+-            for value in [self.bundle.definition.bundle_digest, request_digest, head.head_digest()] {
++            for value in [
++                self.bundle.definition.bundle_digest,
++                request_digest,
++                head.head_digest(),
++            ] {
+                 digest.update(value.as_array());
+             }
+-            for value in &scores { digest.update(&value.to_be_bytes()); }
++            for value in &scores {
++                digest.update(&value.to_be_bytes());
++            }
+             digest.update(&[u8::from(abstain)]);
+             Ok(CellHeadOutputV1 {
+-                cell_id: head.cell_id().clone(), head_digest: head.head_digest(),
++                cell_id: head.cell_id().clone(),
++                head_digest: head.head_digest(),
+                 action_digest: digest.finish(),
+                 action_logits_q24: Arc::from(scores[..head.action_width()].to_vec()),
+-                value_q24, uncertainty_q24, abstain,
++                value_q24,
++                uncertainty_q24,
++                abstain,
+             })
+         })();
+         let scalar_elapsed = started.elapsed();
+         // The real control still checks its native deadline after this scalar work.
+         // Its returned receipt/error is never rewritten to include unmeasured costs.
+-        let native = if scalar.is_ok() { Some(self.control.execute_feature(request)) } else { None };
++        let native = if scalar.is_ok() {
++            Some(self.control.execute_feature(request))
++        } else {
++            None
++        };
+         let result = native.clone().unwrap_or(Err(NeuronModelError::Rejected));
+         self.observation = Some(RouteAHeadObservationV1 {
+-            bundle_digest: self.bundle.definition.bundle_digest, request: Arc::new(request.clone()),
+-            scalar, scalar_elapsed, native: native.map(Arc::new),
++            bundle_digest: self.bundle.definition.bundle_digest,
++            request: Arc::new(request.clone()),
++            scalar,
++            scalar_elapsed,
++            native: native.map(Arc::new),
+         });
+         result
+     }
+diff --git a/codex-rs/hepta-neuron/src/route_a_cell_tests.rs b/codex-rs/hepta-neuron/src/route_a_cell_tests.rs
+index ca4e4bb442b9f3dd0727a357312afa060488d208..d3bf5a1cff001e15f04aea1e7d458d392e2031fe 100644
+--- a/codex-rs/hepta-neuron/src/route_a_cell_tests.rs
++++ b/codex-rs/hepta-neuron/src/route_a_cell_tests.rs
+@@ -3,40 +3,61 @@ use std::fs::File;
+ use std::fs::OpenOptions;
+ use std::path::PathBuf;
+ use std::sync::Arc;
+-use std::sync::atomic::{AtomicU64, Ordering};
++use std::sync::atomic::AtomicU64;
++use std::sync::atomic::Ordering;
+ 
+ use codex_hepta_types::Generation;
+ use codex_hepta_types::StableId;
+ use pretty_assertions::assert_eq;
+ 
+ use super::*;
+-use crate::cell_test_support::{checked, d, definition, feature_receipt, id, input};
++use crate::cell_test_support::checked;
++use crate::cell_test_support::d;
++use crate::cell_test_support::definition;
++use crate::cell_test_support::feature_receipt;
++use crate::cell_test_support::id;
++use crate::cell_test_support::input;
+ use crate::*;
+ 
+ const Q: i64 = 1 << 24;
+ static NEXT: AtomicU64 = AtomicU64::new(0);
+ 
+-fn fixture() -> (RouteACellBundleV1, F32WordStemOutputV1, CellStepInputV1, F32WordCellStateV1) {
++fn fixture() -> (
++    RouteACellBundleV1,
++    F32WordStemOutputV1,
++    CellStepInputV1,
++    F32WordCellStateV1,
++) {
+     let generation = checked(Generation::new(/*value*/ 1));
+-    let projectors = ["text", "image", "audio", "video"].into_iter().map(|name| {
+-        let modality = id(name);
+-        let mut weights = vec![0; 4 * 768];
+-        weights[0] = Q;
+-        let bias = vec![0; 4];
+-        let digest = canonical_modality_projector_digest_v1(
+-            &modality, generation, /*input_width*/ 768, /*output_width*/ 4, &weights, &bias,
+-        );
+-        checked(ModalityProjectorV1::new(
+-            modality, generation, digest, /*input_width*/ 768, /*output_width*/ 4, weights, bias,
+-        ))
+-    }).collect();
+-    let stem = checked(F32WordStemProfileV1::new(checked(MultimodalStemProjectionV1::new(
+-        generation, projectors,
+-    ))));
++    let projectors = ["text", "image", "audio", "video"]
++        .into_iter()
++        .map(|name| {
++            let modality = id(name);
++            let mut weights = vec![0; 4 * 768];
++            weights[0] = Q;
++            let bias = vec![0; 4];
++            let digest = canonical_modality_projector_digest_v1(
++                &modality, generation, /*input_width*/ 768, /*output_width*/ 4, &weights,
++                &bias,
++            );
++            checked(ModalityProjectorV1::new(
++                modality, generation, digest, /*input_width*/ 768, /*output_width*/ 4,
++                weights, bias,
++            ))
++        })
++        .collect();
++    let stem = checked(F32WordStemProfileV1::new(checked(
++        MultimodalStemProjectionV1::new(generation, projectors),
++    )));
+     let mut definition = definition();
+     let base = checked(F32WordCellProfileV1::new(
+-        stem.clone(), [3, 4, 5],
+-        definition.candidates.iter().map(|c| c.candidate_id.clone()).collect(),
++        stem.clone(),
++        [3, 4, 5],
++        definition
++            .candidates
++            .iter()
++            .map(|c| c.candidate_id.clone())
++            .collect(),
+     ));
+     let profile = checked(RouteAFrameProfileV1::new(base, /*state_width*/ 5));
+     definition.runtime.encoder_digest = profile.encoder_digest();
+@@ -50,39 +71,67 @@ fn fixture() -> (RouteACellBundleV1, F32WordStemOutputV1, CellStepInputV1, F32Wo
+     }
+     let bias = vec![0, 0, 0, 0, Q / 4];
+     let digest = canonical_cell_head_digest_v1(
+-        &definition.cell_id, generation, profile.encoder_digest(), width, /*action_width*/ 3,
+-        &weights, &bias, /*abstain_threshold_q24*/ Q,
++        &definition.cell_id,
++        generation,
++        profile.encoder_digest(),
++        width,
++        /*action_width*/ 3,
++        &weights,
++        &bias,
++        /*abstain_threshold_q24*/ Q,
+     );
+     let head = checked(CellHeadV1::new(
+-        definition.cell_id.clone(), generation, profile.encoder_digest(), digest, width,
+-        /*action_width*/ 3, weights, bias, /*abstain_threshold_q24*/ Q,
++        definition.cell_id.clone(),
++        generation,
++        profile.encoder_digest(),
++        digest,
++        width,
++        /*action_width*/ 3,
++        weights,
++        bias,
++        /*abstain_threshold_q24*/ Q,
+     ));
+     let mut wrong_width = definition.clone();
+     wrong_width.native.width = 6;
+-    assert_eq!(RouteACellBundleV1::new(profile.clone(), wrong_width, head.clone()),
+-        Err(CellExecutionError::IncompatibleBundle));
++    assert_eq!(
++        RouteACellBundleV1::new(profile.clone(), wrong_width, head.clone()),
++        Err(CellExecutionError::IncompatibleBundle)
++    );
+     let mut wrong_role = definition.clone();
+     wrong_role.runtime.encoder_digest = d("old encoder");
+-    assert_eq!(RouteACellBundleV1::new(profile.clone(), wrong_role, head.clone()),
+-        Err(CellExecutionError::IncompatibleBundle));
++    assert_eq!(
++        RouteACellBundleV1::new(profile.clone(), wrong_role, head.clone()),
++        Err(CellExecutionError::IncompatibleBundle)
++    );
+     let bundle = checked(RouteACellBundleV1::new(profile, definition, head));
+     let mut words = [0; 768];
+     words[0] = 0x3f80_0000;
+     let source = checked(stem.project(&[
+         F32WordSlotV1::Present {
+-            modality_id: id("text"), kind: F32WordKindV1::Raw,
+-            source_digest: d("fixture raw bytes"), producer_digest: d("declared fixture producer"),
++            modality_id: id("text"),
++            kind: F32WordKindV1::Raw,
++            source_digest: d("fixture raw bytes"),
++            producer_digest: d("declared fixture producer"),
+             words: Arc::new(words),
+         },
+-        F32WordSlotV1::Missing, F32WordSlotV1::Missing, F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
++        F32WordSlotV1::Missing,
+     ]));
+     let mut request = input("route-a");
+     request.observation.clear();
+     request.candidates[1].allowed = false;
+-    (bundle, source, request, F32WordCellStateV1 {
+-        remaining_micros: 90, decoder: Some(vec![1, 2, 3]),
+-        context: None, generated_prefix: Some(vec![]),
+-    })
++    (
++        bundle,
++        source,
++        request,
++        F32WordCellStateV1 {
++            remaining_micros: 90,
++            decoder: Some(vec![1, 2, 3]),
++            context: None,
++            generated_prefix: Some(vec![]),
++        },
++    )
+ }
+ 
+ struct Journal(PathBuf);
+@@ -90,27 +139,52 @@ struct Journal(PathBuf);
+ impl Journal {
+     fn new() -> Self {
+         let number = NEXT.fetch_add(1, Ordering::Relaxed);
+-        let path = std::env::temp_dir().join(format!("hepta-route-a-{}-{number}", std::process::id()));
++        let path =
++            std::env::temp_dir().join(format!("hepta-route-a-{}-{number}", std::process::id()));
+         checked(fs::create_dir(&path));
+         Self(path)
+     }
+     fn file(&self, name: &str) -> File {
+-        checked(OpenOptions::new().read(true).write(true).create(true).truncate(false).open(self.0.join(name)))
++        checked(
++            OpenOptions::new()
++                .read(true)
++                .write(true)
++                .create(true)
++                .truncate(false)
++                .open(self.0.join(name)),
++        )
+     }
+-    fn open(&self, definition: &CellDefinitionV1, input: &CellStepInputV1) -> CellOwnerJournalV1<FileAnchorWitnessStore> {
++    fn open(
++        &self,
++        definition: &CellDefinitionV1,
++        input: &CellStepInputV1,
++    ) -> CellOwnerJournalV1<FileAnchorWitnessStore> {
+         let witness = checked(FileAnchorWitnessStore::open(
+             self.file("witness"),
+-            JournalScope { scope_digest: d("route-a journal"), objective_digest: d("route-a owner") },
+-            definition.runtime.generation, /*max_records*/ 64,
++            JournalScope {
++                scope_digest: d("route-a journal"),
++                objective_digest: d("route-a owner"),
++            },
++            definition.runtime.generation,
++            /*max_records*/ 64,
+         ));
+-        checked(CellOwnerJournalV1::open(self.file("journal"), witness, vec![CellJournalPartitionV1 {
+-            scope: input.scope.clone(), definition: definition.clone(),
+-            source_frontier: input.source_frontier, writer_epoch: 1,
+-        }], /*max_records*/ 64))
++        checked(CellOwnerJournalV1::open(
++            self.file("journal"),
++            witness,
++            vec![CellJournalPartitionV1 {
++                scope: input.scope.clone(),
++                definition: definition.clone(),
++                source_frontier: input.source_frontier,
++                writer_epoch: 1,
++            }],
++            /*max_records*/ 64,
++        ))
+     }
+ }
+ impl Drop for Journal {
+-    fn drop(&mut self) { let _ = fs::remove_dir_all(&self.0); }
++    fn drop(&mut self) {
++        let _ = fs::remove_dir_all(&self.0);
++    }
+ }
+ 
+ #[derive(Default)]
+@@ -122,16 +196,26 @@ struct Control {
+     indeterminate: bool,
+ }
+ impl NeuronInferenceControlPort for Control {
+-    fn execute_feature(&mut self, request: &NeuronFeatureRequestV1) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
++    fn execute_feature(
++        &mut self,
++        request: &NeuronFeatureRequestV1,
++    ) -> Result<NeuronFeatureReceiptV1, NeuronModelError> {
+         self.calls += 1;
+         self.request = Some(request.clone());
+         let receipt = feature_receipt(request, /*latency*/ 20);
+         self.receipt = Some(receipt.clone());
+-        if self.indeterminate { Err(NeuronModelError::Indeterminate) } else { Ok(receipt) }
++        if self.indeterminate {
++            Err(NeuronModelError::Indeterminate)
++        } else {
++            Ok(receipt)
++        }
+     }
+ }
+ impl CellInferenceReadbackPortV1 for Control {
+-    fn read_feature(&mut self, request: &NeuronFeatureRequestV1) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError> {
++    fn read_feature(
++        &mut self,
++        request: &NeuronFeatureRequestV1,
++    ) -> Result<Option<NeuronFeatureReceiptV1>, NeuronModelError> {
+         self.reads += 1;
+         assert_eq!(Some(request), self.request.as_ref());
+         Ok(self.receipt.clone())
+@@ -150,18 +234,27 @@ fn route_a_head_consumes_owned_state_and_replays_without_redispatch() {
+     let mut owner = journal.open(bundle.definition(), &request);
+     let mut control = Control::default();
+     let first = bound.execute(&mut owner, &mut control, clock([10, 11, 14, 15, 16]));
+-    let receipt = first.result().as_ref().expect("committed first decision").clone();
++    let receipt = first
++        .result()
++        .as_ref()
++        .expect("committed first decision")
++        .clone();
+     let observation = first.observation().expect("actual scalar work");
+     let mut expected = vec![Q, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, Q, Q, Q];
+     expected.extend_from_slice(&[
+-        0, 0, 10, 0, 0, 100, 0, 0, 90, Q, 0, Q,
+-        Q, 3, 0x010203, 0, 0, 0, 0, Q, 0, 0, 0,
++        0, 0, 10, 0, 0, 100, 0, 0, 90, Q, 0, Q, Q, 3, 0x010203, 0, 0, 0, 0, Q, 0, 0, 0,
+     ]);
+     expected.resize(77, 0);
+     assert_eq!(observation.request().feature_vector_q24, expected);
+     assert_eq!(Some(observation.request()), control.request.as_ref());
+-    assert_eq!(observation.scalar().as_ref().expect("head").value_q24, Q / 2 + 90);
+-    assert_eq!(observation.native(), Some(&Ok(control.receipt.clone().expect("native receipt"))));
++    assert_eq!(
++        observation.scalar().as_ref().expect("head").value_q24,
++        Q / 2 + 90
++    );
++    assert_eq!(
++        observation.native(),
++        Some(&Ok(control.receipt.clone().expect("native receipt")))
++    );
+     assert_eq!(observation.authority(), AuthorityPosture::DENY_ALL);
+     assert_eq!(receipt.cost.queue_age_micros, 6);
+     drop(owner);
+@@ -173,67 +266,135 @@ fn route_a_head_consumes_owned_state_and_replays_without_redispatch() {
+     assert_eq!(checked(fs::read(journal.0.join("journal"))), before);
+     let mut changed = state.clone();
+     changed.generated_prefix = Some(vec![0]);
+-    let conflict = checked(bundle.bind(&source, &request, &changed))
+-        .execute(&mut owner, &mut control, || 20);
+-    assert_eq!(conflict.result(), &Err(CellExecutionError::OperationConflict));
++    let conflict =
++        checked(bundle.bind(&source, &request, &changed)).execute(&mut owner, &mut control, || 20);
++    assert_eq!(
++        conflict.result(),
++        &Err(CellExecutionError::OperationConflict)
++    );
+     assert_eq!(control.calls, 1);
+     let mut next = request.clone();
+     next.operation_id = id("second");
+     next.monotonic_micros = 20;
+     next.deadline_micros = 110;
+-    let second = checked(bundle.bind(&source, &next, &state))
+-        .execute(&mut owner, &mut control, clock([20, 21, 24, 25, 26]));
++    let second = checked(bundle.bind(&source, &next, &state)).execute(
++        &mut owner,
++        &mut control,
++        clock([20, 21, 24, 25, 26]),
++    );
+     assert!(second.result().is_ok());
+     let observed = second.observation().expect("second actual scalar");
+     expected.truncate(43);
+     expected[22] = 20;
+     expected[25] = 110;
+     expected.extend_from_slice(&[
+-        Q, Q, Q / 2, 0, 0, 0, Q, 0, 0, 0, 0, Q, 0, 0, 0, 0,
+-        7 * Q / 64, -Q / 64, -Q / 64, -Q / 64, -Q / 64,
+-        Q, 0, 0, 0, 0, 0, 0, 1, 0, 0, 10, 0, 0,
++        Q,
++        Q,
++        Q / 2,
++        0,
++        0,
++        0,
++        Q,
++        0,
++        0,
++        0,
++        0,
++        Q,
++        0,
++        0,
++        0,
++        0,
++        7 * Q / 64,
++        -Q / 64,
++        -Q / 64,
++        -Q / 64,
++        -Q / 64,
++        Q,
++        0,
++        0,
++        0,
++        0,
++        0,
++        0,
++        1,
++        0,
++        0,
++        10,
++        0,
++        0,
+     ]);
+     assert_eq!(observed.request().feature_vector_q24, expected);
+     assert_eq!(Some(observed.request()), control.request.as_ref());
+-    assert_eq!(observed.scalar().as_ref().expect("head").value_q24, 3 * Q / 2 + 90);
++    assert_eq!(
++        observed.scalar().as_ref().expect("head").value_q24,
++        3 * Q / 2 + 90
++    );
+     next.operation_id = id("expired-after-admission");
+     next.monotonic_micros = 30;
+     next.deadline_micros = 120;
+-    let expired = checked(bundle.bind(&source, &next, &state))
+-        .execute(&mut owner, &mut control, clock([30, 31, 121]));
++    let expired = checked(bundle.bind(&source, &next, &state)).execute(
++        &mut owner,
++        &mut control,
++        clock([30, 31, 121]),
++    );
+     assert_eq!(expired.result(), &Err(CellExecutionError::DeadlineExceeded));
+     assert!(expired.observation().is_none());
+     assert_eq!(control.calls, 2);
+-    assert_eq!(checked(owner.pending_inference(&request.scope)).expect("pending").host_queue_age_micros, None);
++    assert_eq!(
++        checked(owner.pending_inference(&request.scope))
++            .expect("pending")
++            .host_queue_age_micros,
++        None
++    );
+ }
+ 
+ struct RejectQueue(CellOwnerJournalV1<FileAnchorWitnessStore>);
+ 
+ impl CellStateOwnerV1 for RejectQueue {
+-    fn admit_inference(&mut self, value: CellInferenceAdmissionV1) -> Result<(), CellExecutionError> {
++    fn admit_inference(
++        &mut self,
++        value: CellInferenceAdmissionV1,
++    ) -> Result<(), CellExecutionError> {
+         self.0.admit_inference(value)
+     }
+-    fn pending_inference(&self, scope: &CellScopeV1) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
++    fn pending_inference(
++        &self,
++        scope: &CellScopeV1,
++    ) -> Result<Option<CellInferenceAdmissionV1>, CellExecutionError> {
+         self.0.pending_inference(scope)
+     }
+     fn record_host_queue_age(
+-        &mut self, _: &CellScopeV1, _: &StableId, _: Digest32, _: u64,
++        &mut self,
++        _: &CellScopeV1,
++        _: &StableId,
++        _: Digest32,
++        _: u64,
+     ) -> Result<(), CellExecutionError> {
+         Err(CellExecutionError::OwnerUnavailable)
+     }
+     fn lookup(
+-        &self, scope: &CellScopeV1, operation: &StableId, digest: Digest32,
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        digest: Digest32,
+     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
+         self.0.lookup(scope, operation, digest)
+     }
+     fn snapshot(&self, scope: &CellScopeV1) -> Result<CellOwnerSnapshotV1, CellExecutionError> {
+         self.0.snapshot(scope)
+     }
+-    fn commit(&mut self, proposal: CellStateProposalV1, now: u64) -> Result<CellDecisionReceiptV1, CellExecutionError> {
++    fn commit(
++        &mut self,
++        proposal: CellStateProposalV1,
++        now: u64,
++    ) -> Result<CellDecisionReceiptV1, CellExecutionError> {
+         self.0.commit(proposal, now)
+     }
+     fn reconcile(
+-        &self, scope: &CellScopeV1, operation: &StableId, digest: Digest32,
++        &self,
++        scope: &CellScopeV1,
++        operation: &StableId,
++        digest: Digest32,
+     ) -> Result<Option<CellDecisionReceiptV1>, CellExecutionError> {
+         self.0.reconcile(scope, operation, digest)
+     }
+@@ -245,12 +406,21 @@ fn route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero()
+     let bound = checked(bundle.bind(&source, &request, &state));
+     let journal = Journal::new();
+     let mut owner = journal.open(bundle.definition(), &request);
+-    let mut control = Control { indeterminate: true, ..Control::default() };
++    let mut control = Control {
++        indeterminate: true,
++        ..Control::default()
++    };
+     let failed = bound.execute(&mut owner, &mut control, clock([10, 11, 14]));
+-    assert_eq!(failed.result(), &Err(CellExecutionError::Backend(NeuronModelError::Indeterminate)));
++    assert_eq!(
++        failed.result(),
++        &Err(CellExecutionError::Backend(NeuronModelError::Indeterminate))
++    );
+     let original = failed.observation().expect("original work").clone();
+     assert!(original.scalar().is_ok());
+-    assert_eq!(original.native(), Some(&Err(NeuronModelError::Indeterminate)));
++    assert_eq!(
++        original.native(),
++        Some(&Err(NeuronModelError::Indeterminate))
++    );
+     drop(owner);
+     let mut owner = journal.open(bundle.definition(), &request);
+     let held = bound.execute(&mut owner, &mut control, || 20);
+@@ -258,9 +428,18 @@ fn route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero()
+     assert!(held.observation().is_none());
+     let recovered = bound.recover(&mut owner, &mut control, &original, clock([120, 121, 122]));
+     assert_eq!(recovered.observation(), Some(&original));
+-    let receipt = recovered.result().as_ref().expect("read original native receipt");
++    let receipt = recovered
++        .result()
++        .as_ref()
++        .expect("read original native receipt");
+     assert_eq!(receipt.selected_candidate, id("abstain"));
+-    assert_eq!((receipt.cost.model_latency_micros, receipt.cost.queue_age_micros), (20, 6));
++    assert_eq!(
++        (
++            receipt.cost.model_latency_micros,
++            receipt.cost.queue_age_micros
++        ),
++        (20, 6)
++    );
+     assert_eq!((control.calls, control.reads), (1, 1));
+     let mut next = request.clone();
+     next.operation_id = id("queue-write-fails");
+@@ -270,20 +449,38 @@ fn route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero()
+     let mut owner = RejectQueue(owner);
+     control.indeterminate = false;
+     let failed = bound.execute(&mut owner, &mut control, clock([130, 131, 134]));
+-    let original = failed.observation().expect("work precedes owner failure").clone();
++    let original = failed
++        .observation()
++        .expect("work precedes owner failure")
++        .clone();
+     match failed.result() {
+-        Err(CellExecutionError::OwnerAfterControl { owner_error, returned, .. }) => {
++        Err(CellExecutionError::OwnerAfterControl {
++            owner_error,
++            returned,
++            ..
++        }) => {
+             assert_eq!(owner_error.as_ref(), &CellExecutionError::OwnerUnavailable);
+-            assert_eq!(returned.as_ref(), &Ok(vec![control.receipt.clone().expect("original native")]));
++            assert_eq!(
++                returned.as_ref(),
++                &Ok(vec![control.receipt.clone().expect("original native")])
++            );
+         }
+         other => panic!("expected preserved owner failure, got {other:?}"),
+     }
+-    assert_eq!(original.native(), Some(&Ok(control.receipt.clone().expect("native"))));
++    assert_eq!(
++        original.native(),
++        Some(&Ok(control.receipt.clone().expect("native")))
++    );
+     drop(owner);
+     let mut owner = journal.open(bundle.definition(), &request);
+     let held = bound.recover(&mut owner, &mut control, &original, || 230);
+     assert_eq!(held.result(), &Err(CellExecutionError::UnmeasuredQueueCost));
+     assert_eq!(held.observation(), Some(&original));
+     assert_eq!((control.calls, control.reads), (2, 1));
+-    assert_eq!(checked(owner.pending_inference(&request.scope)).expect("held pending").host_queue_age_micros, None);
++    assert_eq!(
++        checked(owner.pending_inference(&request.scope))
++            .expect("held pending")
++            .host_queue_age_micros,
++        None
++    );
+ }
+diff --git a/codex-rs/hepta-neuron/src/sparse.rs b/codex-rs/hepta-neuron/src/sparse.rs
+index 5a60abac95dddd91b167081ff31b5947bc7ecb00..54a07ea7431e20f4d0cc0e573b434d04a375fdd0 100644
+--- a/codex-rs/hepta-neuron/src/sparse.rs
++++ b/codex-rs/hepta-neuron/src/sparse.rs
+@@ -251,15 +251,27 @@ impl SparseCheckpoint {
+ 
+     /// Append actual owned state for the Route A encoder; no checkpoint factory.
+     pub(crate) fn append_route_a_state(
+-        &self, features: &mut Vec<i64>, width: usize,
++        &self,
++        features: &mut Vec<i64>,
++        width: usize,
+     ) -> Result<(), SparseError> {
+-        let vectors = [&self.temporal, &self.activation, &self.activity,
+-            &self.threshold, &self.eligibility];
++        let vectors = [
++            &self.temporal,
++            &self.activation,
++            &self.activity,
++            &self.threshold,
++            &self.eligibility,
++        ];
+         if self.calculate_digest() != self.digest
+-            || vectors.iter().any(|v| v.len() != width
+-                || v.iter().any(|x| !(-H..=H).contains(x)))
++            || vectors
++                .iter()
++                .any(|v| v.len() != width || v.iter().any(|x| !(-H..=H).contains(x)))
+             || self.activity.iter().any(|x| !(0..=Q).contains(x))
+-            || self.eligibility.iter().map(|x| i128::from(*x).abs()).sum::<i128>()
++            || self
++                .eligibility
++                .iter()
++                .map(|x| i128::from(*x).abs())
++                .sum::<i128>()
+                 > i128::from(ELIGIBILITY_L1)
+         {
+             return Err(SparseError::InvalidCheckpoint);

@@ -1,0 +1,2979 @@
+RUST_MIN_STACK=8388608 NEXTEST_PROFILE=local python3 ../scripts/run-nextest.py "$@"
+    Updating git repository `https://github.com/openai-oss-forks/tungstenite-rs`
+    Updating git repository `https://github.com/openai-oss-forks/crossterm`
+    Updating git repository `https://github.com/openai-oss-forks/tokio-tungstenite`
+    Updating crates.io index
+    Updating git repository `https://github.com/dzbarsky/rules_rust`
+    Updating git repository `https://github.com/helix-editor/nucleo.git`
+warning: patch `imbl v6.1.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/third_party/imbl-6.1.0)` was not used in the crate graph
+help: Check that the patched package version and available features are compatible
+      with the dependency requirements. If the patch has a different version from
+      what is locked in the Cargo.lock file, run `cargo update` to use the new
+      version. This may also occur with an optional dependency that is not enabled.
+ Downloading crates ...
+  Downloaded cpufeatures v0.2.17
+  Downloaded diff v0.1.13
+  Downloaded block-buffer v0.10.4
+  Downloaded generic-array v0.14.7
+  Downloaded itoa v1.0.17
+  Downloaded crypto-common v0.1.7
+  Downloaded digest v0.10.7
+  Downloaded cfg-if v1.0.4
+  Downloaded version_check v0.9.5
+  Downloaded sha2 v0.10.9
+  Downloaded zmij v1.0.19
+  Downloaded unicode-ident v1.0.22
+  Downloaded yansi v1.0.1
+  Downloaded serde_core v1.0.229
+  Downloaded typenum v1.20.0
+  Downloaded serde v1.0.229
+  Downloaded memchr v2.8.1
+  Downloaded serde_json v1.0.157
+  Downloaded pretty_assertions v1.4.1
+  Downloaded serde_derive v1.0.229
+  Downloaded proc-macro2 v1.0.106
+  Downloaded quote v1.0.45
+  Downloaded syn v3.0.3
+   Compiling version_check v0.9.5
+   Compiling generic-array v0.14.7
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#generic-array@0.14.7` which wasn't produced by cargo metadata
+   Compiling proc-macro2 v1.0.106
+   Compiling typenum v1.20.0
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#proc-macro2@1.0.106` which wasn't produced by cargo metadata
+   Compiling quote v1.0.45
+   Compiling unicode-ident v1.0.22
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#quote@1.0.45` which wasn't produced by cargo metadata
+   Compiling serde_core v1.0.229
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_core@1.0.229` which wasn't produced by cargo metadata
+   Compiling block-buffer v0.10.4
+   Compiling crypto-common v0.1.7
+   Compiling zmij v1.0.19
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#zmij@1.0.19` which wasn't produced by cargo metadata
+   Compiling digest v0.10.7
+   Compiling syn v3.0.3
+   Compiling cpufeatures v0.2.17
+   Compiling serde_json v1.0.157
+   Compiling serde v1.0.229
+   Compiling cfg-if v1.0.4
+   Compiling sha2 v0.10.9
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde@1.0.229` which wasn't produced by cargo metadata
+warning: warning: saw package ID `registry+https://github.com/rust-lang/crates.io-index#serde_json@1.0.157` which wasn't produced by cargo metadata
+   Compiling serde_derive v1.0.229
+   Compiling itoa v1.0.17
+   Compiling memchr v2.8.1
+   Compiling codex-hepta-types v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-types)
+   Compiling codex-hepta-infer-core v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-infer-core)
+   Compiling diff v0.1.13
+   Compiling yansi v1.0.1
+   Compiling pretty_assertions v1.4.1
+   Compiling codex-hepta-neuron v0.0.0 (/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs/hepta-neuron)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 35.25s
+────────────
+ Nextest run ID 59237976-5a87-4870-9ce5-305743cdc4be with nextest profile: local
+    Starting 320 tests across 6 binaries
+        PASS [   0.005s] (  1/320) codex-hepta-neuron cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple
+  stdout ───
+
+    running 1 test
+    test cell::tests::a_request_valid_receipt_must_still_match_the_entire_frozen_runtime_tuple ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (  2/320) codex-hepta-neuron cell::tests::actual_over_budget_inference_is_recorded_and_abstains
+  stdout ───
+
+    running 1 test
+    test cell::tests::actual_over_budget_inference_is_recorded_and_abstains ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (  3/320) codex-hepta-neuron cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission
+  stdout ───
+
+    running 1 test
+    test cell::tests::batch_dispatch_rechecks_queue_age_and_rejects_clock_rollback_after_admission ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (  4/320) codex-hepta-neuron cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch
+  stdout ───
+
+    running 1 test
+    test cell::tests::batch_error_retains_each_admission_and_does_not_repeat_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (  5/320) codex-hepta-neuron cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell
+  stdout ───
+
+    running 1 test
+    test cell::tests::batch_routing_digest_cannot_relabel_a_receipt_for_another_cell ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (  6/320) codex-hepta-neuron cell::tests::batch_scope::one_prepared_transition_per_scope_preserves_independent_batch_and_next_state
+  stdout ───
+
+    running 1 test
+    test cell::tests::batch_scope::one_prepared_transition_per_scope_preserves_independent_batch_and_next_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (  7/320) codex-hepta-neuron cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced
+  stdout ───
+
+    running 1 test
+    test cell::tests::competing_prepared_writers_and_frontier_reset_are_fenced ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (  8/320) codex-hepta-neuron cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win
+  stdout ───
+
+    running 1 test
+    test cell::tests::complete_mask_is_checked_and_masked_maximum_cannot_win ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (  9/320) codex-hepta-neuron cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary
+  stdout ───
+
+    running 1 test
+    test cell::tests::complete_native_path_commits_policy_and_state_only_at_owner_boundary ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 10/320) codex-hepta-neuron cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch
+  stdout ───
+
+    running 1 test
+    test cell::tests::deadlines_and_changed_bundle_reject_before_backend_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 11/320) codex-hepta-neuron cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation
+  stdout ───
+
+    running 1 test
+    test cell::tests::entry_replays_before_encoding_and_new_snapshot_cannot_reidentify_an_operation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 12/320) codex-hepta-neuron cell::tests::incomplete_microbatch_cannot_publish_any_state
+  stdout ───
+
+    running 1 test
+    test cell::tests::incomplete_microbatch_cannot_publish_any_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 13/320) codex-hepta-neuron cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request
+  stdout ───
+
+    running 1 test
+    test cell::tests::inference_control_rejects_receipts_from_a_different_source_or_request ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 14/320) codex-hepta-neuron cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision
+  stdout ───
+
+    running 1 test
+    test cell::tests::shared_inference_ids_are_partitioned_but_do_not_change_with_owner_revision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 15/320) codex-hepta-neuron cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests
+  stdout ───
+
+    running 1 test
+    test cell::tests::shared_microbatch_matches_reordered_outputs_to_isolated_requests ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 16/320) codex-hepta-neuron cell::tests::state_and_exact_operation_identity_are_partitioned_by_run
+  stdout ───
+
+    running 1 test
+    test cell::tests::state_and_exact_operation_identity_are_partitioned_by_run ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 17/320) codex-hepta-neuron cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference
+  stdout ───
+
+    running 1 test
+    test cell::tests::uncertain_commit_reconciles_exact_persisted_decision_without_new_inference ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 18/320) codex-hepta-neuron cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state
+  stdout ───
+
+    running 1 test
+    test cell::tests::updates_are_next_generation_bounded_candidates_and_do_not_mutate_live_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 19/320) codex-hepta-neuron cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence
+  stdout ───
+
+    running 1 test
+    test cell_evidence::tests::binds_head_and_runtime_receipts_into_replayable_evidence ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 20/320) codex-hepta-neuron cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity
+  stdout ───
+
+    running 1 test
+    test cell_evidence::tests::evidence_fences_authority_calibration_and_receipt_integrity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 21/320) codex-hepta-neuron cell_evidence::tests::evidence_fences_cell_and_head_binding
+  stdout ───
+
+    running 1 test
+    test cell_evidence::tests::evidence_fences_cell_and_head_binding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 22/320) codex-hepta-neuron cell_head::tests::binding_generation_cell_and_width_fences_fail_closed
+  stdout ───
+
+    running 1 test
+    test cell_head::tests::binding_generation_cell_and_width_fences_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 23/320) codex-hepta-neuron cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact
+  stdout ───
+
+    running 1 test
+    test cell_head::tests::each_cell_gets_private_head_outputs_from_one_shared_feature_artifact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 24/320) codex-hepta-neuron cell_head::tests::head_definition_is_digest_and_shape_bound
+  stdout ───
+
+    running 1 test
+    test cell_head::tests::head_definition_is_digest_and_shape_bound ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] ( 25/320) codex-hepta-neuron cell_inference::tests::any_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::any_backend_error_retains_admission_and_duplicate_prepared_work_cannot_execute ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 26/320) codex-hepta-neuron cell_inference::tests::crossing_deadline_after_decision_also_forces_abstention_at_commit
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::crossing_deadline_after_decision_also_forces_abstention_at_commit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 27/320) codex-hepta-neuron cell_inference::tests::late_recovery_preserves_usage_and_settles_pending_as_abstention
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::late_recovery_preserves_usage_and_settles_pending_as_abstention ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] ( 28/320) codex-hepta-neuron cell_inference::tests::missing_and_unsuccessful_readbacks_never_release_the_pending_request
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::missing_and_unsuccessful_readbacks_never_release_the_pending_request ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.006s] ( 29/320) codex-hepta-neuron cell_inference::tests::native_stage_clocks_cannot_move_before_admission_or_decision
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::native_stage_clocks_cannot_move_before_admission_or_decision ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 30/320) codex-hepta-neuron cell_inference::tests::output_lost_before_commit_is_recovered_by_reading_the_original_request_only
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::output_lost_before_commit_is_recovered_by_reading_the_original_request_only ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 31/320) codex-hepta-neuron cell_inference::tests::receipt_capacity_is_checked_before_spending_compute
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::receipt_capacity_is_checked_before_spending_compute ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 32/320) codex-hepta-neuron cell_inference::tests::timed_inference_borrows_original_features_and_preserves_queue_accounting
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::timed_inference_borrows_original_features_and_preserves_queue_accounting ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] ( 33/320) codex-hepta-neuron cell_inference::tests::timed_view_failure_preserves_measured_admission_for_read_only_recovery
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::timed_view_failure_preserves_measured_admission_for_read_only_recovery ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] ( 34/320) codex-hepta-neuron cell_inference::tests::timed_view_rejects_expired_queue_and_backward_clocks_before_contact
+  stdout ───
+
+    running 1 test
+    test cell_inference::tests::timed_view_rejects_expired_queue_and_backward_clocks_before_contact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.051s] ( 35/320) codex-hepta-neuron cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::acknowledged_rollback_is_rejected_before_any_tail_repair ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.05s
+
+
+        PASS [   0.007s] ( 36/320) codex-hepta-neuron cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::admission_reserves_room_for_its_eventual_atomic_state_commit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.038s] ( 37/320) codex-hepta-neuron cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::batch_admission_sync_crossing_deadline_never_dispatches_and_reopens_pending ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.060s] ( 38/320) codex-hepta-neuron cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::batch_cost_recovery::batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.05s
+
+
+        PASS [   0.009s] ( 39/320) codex-hepta-neuron cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::batch_dispatch_filters_expired_members_and_counts_durable_admission_queue_time ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 40/320) codex-hepta-neuron cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::export::current_export_keeps_shared_frame_and_partition_identities_across_cold_recovery ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.016s] ( 41/320) codex-hepta-neuron cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::export::current_witness_is_observed_and_failures_never_repair_or_mutate_the_owner ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.043s] ( 42/320) codex-hepta-neuron cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::export::historical_receipts_cannot_replace_current_state_before_or_after_a_frontier_reset ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.04s
+
+
+        PASS [   0.034s] ( 43/320) codex-hepta-neuron cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::export::scope_and_operation_keys_cannot_substitute_evidence_or_mutate_retained_values ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.009s] ( 44/320) codex-hepta-neuron cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::export::uncertain_commit_requires_explicit_recovery_before_exporting_the_original_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   1.414s] ( 45/320) codex-hepta-neuron cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::history::capacity::real_wide_history_exceeds_material_budget_without_poisoning_the_owner ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 1.41s
+
+
+        PASS [   0.009s] ( 46/320) codex-hepta-neuron cell_journal::tests::history::changed_independent_witness_rejects_history_without_advancing_or_repairing_it
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::history::changed_independent_witness_rejects_history_without_advancing_or_repairing_it ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.036s] ( 47/320) codex-hepta-neuron cell_journal::tests::history::corrupt_or_incomplete_suffix_is_never_repaired_and_fences_later_append
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::history::corrupt_or_incomplete_suffix_is_never_repaired_and_fences_later_append ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.018s] ( 48/320) codex-hepta-neuron cell_journal::tests::history::historical_batch_preserves_exact_states_across_partitions_reset_pending_and_reopen
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::history::historical_batch_preserves_exact_states_across_partitions_reset_pending_and_reopen ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.015s] ( 49/320) codex-hepta-neuron cell_journal::tests::history::invalid_history_queries_do_not_poison_or_replace_exact_commit_identity
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::history::invalid_history_queries_do_not_poison_or_replace_exact_commit_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.008s] ( 50/320) codex-hepta-neuron cell_journal::tests::history::unavailable_final_witness_fences_without_a_recovery_cas
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::history::unavailable_final_witness_fences_without_a_recovery_cas ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] ( 51/320) codex-hepta-neuron cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::incomplete_unacknowledged_tail_is_trimmed_after_witness_validation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.013s] ( 52/320) codex-hepta-neuron cell_journal::tests::inference_clock::single_admission_sync_rechecks_deadline_clock_and_queue_before_contact
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::inference_clock::single_admission_sync_rechecks_deadline_clock_and_queue_before_contact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.035s] ( 53/320) codex-hepta-neuron cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::inference_clock::single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.008s] ( 54/320) codex-hepta-neuron cell_journal::tests::inference_clock::single_uncertain_admission_never_contacts_native_or_invents_queue_cost
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::inference_clock::single_uncertain_admission_never_contacts_native_or_invents_queue_cost ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] ( 55/320) codex-hepta-neuron cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::journal_lock_excludes_a_second_owner_before_it_reads_or_repairs ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] ( 56/320) codex-hepta-neuron cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::lost_witness_ack_fences_new_work_until_original_log_is_read_back ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.075s] ( 57/320) codex-hepta-neuron cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::mismatched_admission_cannot_write_unreplayable_history ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.07s
+
+
+        PASS [   0.010s] ( 58/320) codex-hepta-neuron cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::pending_dispatch_survives_reopen_and_recovery_only_reads_original_model_result ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.026s] ( 59/320) codex-hepta-neuron cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::persisted_frontier_fence_resets_state_and_rejects_prepared_writer ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.025s] ( 60/320) codex-hepta-neuron cell_journal::tests::post_control_error::later_batch_owner_failure_keeps_the_complete_original_return_without_redispatch
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::post_control_error::later_batch_owner_failure_keeps_the_complete_original_return_without_redispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.026s] ( 61/320) codex-hepta-neuron cell_journal::tests::post_control_error::post_control_owner_failures_preserve_both_results_without_resolving_missing_cost
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::post_control_error::post_control_owner_failures_preserve_both_results_without_resolving_missing_cost ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.021s] ( 62/320) codex-hepta-neuron cell_journal::tests::queue_cost::legacy_committed_history_replays_but_all_unmeasured_pending_history_holds
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::queue_cost::legacy_committed_history_replays_but_all_unmeasured_pending_history_holds ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.012s] ( 63/320) codex-hepta-neuron cell_journal::tests::queue_cost::unmeasured_admission_reserves_measurement_and_commit_and_measurement_is_bound
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::queue_cost::unmeasured_admission_reserves_measurement_and_commit_and_measurement_is_bound ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.011s] ( 64/320) codex-hepta-neuron cell_journal::tests::representation::committed_representation_recovers_exact_original_channels_without_inference
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::representation::committed_representation_recovers_exact_original_channels_without_inference ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.011s] ( 65/320) codex-hepta-neuron cell_journal::tests::representation::representation_substitution_is_rejected_before_any_commit_bytes
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::representation::representation_substitution_is_rejected_before_any_commit_bytes ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.010s] ( 66/320) codex-hepta-neuron cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::shared_file_recovers_independent_checkpoints_and_exact_policy_receipts ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.007s] ( 67/320) codex-hepta-neuron cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact
+  stdout ───
+
+    running 1 test
+    test cell_journal::tests::uncertain_admission_never_dispatches_and_recovery_does_not_assume_no_contact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 68/320) codex-hepta-neuron continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::coarse_batch_uses_one_real_anchor_and_commits_only_its_final_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 69/320) codex-hepta-neuron continuous_time::tests::elapsed_time_is_computed_as_integer_before_conversion_to_seconds
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::elapsed_time_is_computed_as_integer_before_conversion_to_seconds ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 70/320) codex-hepta-neuron continuous_time::tests::exhausted_sequence_is_rejected_before_backend_execution
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::exhausted_sequence_is_rejected_before_backend_execution ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 71/320) codex-hepta-neuron continuous_time::tests::identities_and_prediction_horizon_cannot_silently_reuse_old_state
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::identities_and_prediction_horizon_cannot_silently_reuse_old_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 72/320) codex-hepta-neuron continuous_time::tests::invalid_clock_intervals_never_advance_checkpoint
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::invalid_clock_intervals_never_advance_checkpoint ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 73/320) codex-hepta-neuron continuous_time::tests::invalid_profile_and_empty_backend_state_are_not_admitted
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::invalid_profile_and_empty_backend_state_are_not_admitted ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 74/320) codex-hepta-neuron continuous_time::tests::population_age_admits_non_grid_intervals_and_preserves_event_budget
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::population_age_admits_non_grid_intervals_and_preserves_event_budget ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 75/320) codex-hepta-neuron continuous_time::tests::population_plan_preserves_the_fixed_refractory_grid_and_bounds_work
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::population_plan_preserves_the_fixed_refractory_grid_and_bounds_work ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 76/320) codex-hepta-neuron continuous_time::tests::resumed_plan_matches_uninterrupted_plan_and_uses_last_committed_timestamp
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::resumed_plan_matches_uninterrupted_plan_and_uses_last_committed_timestamp ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 77/320) codex-hepta-neuron continuous_time::tests::tampered_plan_checkpoint_and_unsupported_schema_are_rejected
+  stdout ───
+
+    running 1 test
+    test continuous_time::tests::tampered_plan_checkpoint_and_unsupported_schema_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 78/320) codex-hepta-neuron deletion::tests::deletion_rebuild_is_fresh_generation_and_never_reuses_state
+  stdout ───
+
+    running 1 test
+    test deletion::tests::deletion_rebuild_is_fresh_generation_and_never_reuses_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 79/320) codex-hepta-neuron deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion
+  stdout ───
+
+    running 1 test
+    test deletion::tests::deletion_rebuild_rejects_skipped_generation_and_missing_deletion ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.012s] ( 80/320) codex-hepta-neuron f32_word_cell::tests::f32_cell_bytes_and_wide_clock_values_are_real_features_not_only_digests
+  stdout ───
+
+    running 1 test
+    test f32_word_cell::tests::f32_cell_bytes_and_wide_clock_values_are_real_features_not_only_digests ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.011s] ( 81/320) codex-hepta-neuron f32_word_cell::tests::f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input
+  stdout ───
+
+    running 1 test
+    test f32_word_cell::tests::f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.037s] ( 82/320) codex-hepta-neuron f32_word_cell::tests::f32_cell_indeterminate_dispatch_keeps_pending_and_reads_only_original
+  stdout ───
+
+    running 1 test
+    test f32_word_cell::tests::f32_cell_indeterminate_dispatch_keeps_pending_and_reads_only_original ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.013s] ( 83/320) codex-hepta-neuron f32_word_cell::tests::f32_cell_old_layout_and_changed_owner_frontier_never_dispatch
+  stdout ───
+
+    running 1 test
+    test f32_word_cell::tests::f32_cell_old_layout_and_changed_owner_frontier_never_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.025s] ( 84/320) codex-hepta-neuron f32_word_cell::tests::f32_cell_owner_consumes_state_mask_and_replays_without_dispatch
+  stdout ───
+
+    running 1 test
+    test f32_word_cell::tests::f32_cell_owner_consumes_state_mask_and_replays_without_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.013s] ( 85/320) codex-hepta-neuron f32_word_stem::tests::actual_stem_truncates_negative_dot_product_and_omits_missing_bias
+  stdout ───
+
+    running 1 test
+    test f32_word_stem::tests::actual_stem_truncates_negative_dot_product_and_omits_missing_bias ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.018s] ( 86/320) codex-hepta-neuron f32_word_stem::tests::changed_frozen_projector_changes_binding_even_when_slot_is_missing
+  stdout ───
+
+    running 1 test
+    test f32_word_stem::tests::changed_frozen_projector_changes_binding_even_when_slot_is_missing ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.004s] ( 87/320) codex-hepta-neuron f32_word_stem::tests::exact_word_rounding_keeps_halfway_even_signs_and_boundaries
+  stdout ───
+
+    running 1 test
+    test f32_word_stem::tests::exact_word_rounding_keeps_halfway_even_signs_and_boundaries ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] ( 88/320) codex-hepta-neuron f32_word_stem::tests::existing_stem_output_range_failure_is_preserved
+  stdout ───
+
+    running 1 test
+    test f32_word_stem::tests::existing_stem_output_range_failure_is_preserved ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.010s] ( 89/320) codex-hepta-neuron f32_word_stem::tests::invalid_words_reject_before_any_rounding_or_clamping
+  stdout ───
+
+    running 1 test
+    test f32_word_stem::tests::invalid_words_reject_before_any_rounding_or_clamping ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.014s] ( 90/320) codex-hepta-neuron f32_word_stem::tests::original_words_kind_and_declared_identities_survive_equal_quantization
+  stdout ───
+
+    running 1 test
+    test f32_word_stem::tests::original_words_kind_and_declared_identities_survive_equal_quantization ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.010s] ( 91/320) codex-hepta-neuron f32_word_stem::tests::wrong_slot_empty_identity_shape_and_all_missing_never_make_output
+  stdout ───
+
+    running 1 test
+    test f32_word_stem::tests::wrong_slot_empty_identity_shape_and_all_missing_never_make_output ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.004s] ( 92/320) codex-hepta-neuron head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values
+  stdout ───
+
+    running 1 test
+    test head_learning_contract::tests::bounded_rows_reject_duplicates_and_out_of_range_values ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 93/320) codex-hepta-neuron head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected
+  stdout ───
+
+    running 1 test
+    test head_learning_contract::tests::duplicate_unknown_partial_and_out_of_range_actions_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 94/320) codex-hepta-neuron head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked
+  stdout ───
+
+    running 1 test
+    test head_learning_contract::tests::legacy_head_digest_and_bytes_are_unchanged_and_binding_is_checked ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 95/320) codex-hepta-neuron head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed
+  stdout ───
+
+    running 1 test
+    test head_learning_contract::tests::semantic_pins_cannot_be_permuted_or_silently_changed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 96/320) codex-hepta-neuron head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized
+  stdout ───
+
+    running 1 test
+    test head_learning_contract::tests::swapped_actions_fail_exact_merge_but_explicit_permutation_equals_centralized ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 97/320) codex-hepta-neuron inference_control::tests::corrupted_or_indeterminate_control_receipt_fails_closed
+  stdout ───
+
+    running 1 test
+    test inference_control::tests::corrupted_or_indeterminate_control_receipt_fails_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 98/320) codex-hepta-neuron inference_control::tests::inference_control_receipt_maps_to_exact_local_runtime_evidence
+  stdout ───
+
+    running 1 test
+    test inference_control::tests::inference_control_receipt_maps_to_exact_local_runtime_evidence ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] ( 99/320) codex-hepta-neuron inference_control::tests::opt_in_borrowed_control_receives_original_feature_buffer
+  stdout ───
+
+    running 1 test
+    test inference_control::tests::opt_in_borrowed_control_receives_original_feature_buffer ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (100/320) codex-hepta-neuron inference_control::tests::opted_in_borrowed_backend_still_rejects_tampered_receipt
+  stdout ───
+
+    running 1 test
+    test inference_control::tests::opted_in_borrowed_backend_still_rejects_tampered_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (101/320) codex-hepta-neuron journal::anchor_tests::anchored_reopen_preserves_the_exact_receipt_and_all_bytes
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::anchored_reopen_preserves_the_exact_receipt_and_all_bytes ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (102/320) codex-hepta-neuron journal::anchor_tests::earlier_anchor_accepts_later_complete_frames_and_repairs_only_the_tail
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::earlier_anchor_accepts_later_complete_frames_and_repairs_only_the_tail ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (103/320) codex-hepta-neuron journal::anchor_tests::empty_replacement_is_not_initialized_when_history_was_acknowledged
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::empty_replacement_is_not_initialized_when_history_was_acknowledged ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.240s] (104/320) codex-hepta-neuron journal::anchor_tests::every_partial_acknowledged_frame_is_preserved_as_failure_evidence
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::every_partial_acknowledged_frame_is_preserved_as_failure_evidence ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.24s
+
+
+        PASS [   0.008s] (105/320) codex-hepta-neuron journal::anchor_tests::exact_chain_leaves_incomplete_predecessor_untouched
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::exact_chain_leaves_incomplete_predecessor_untouched ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (106/320) codex-hepta-neuron journal::anchor_tests::exact_chain_repairs_only_the_active_tail_after_verification
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::exact_chain_repairs_only_the_active_tail_after_verification ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.006s] (107/320) codex-hepta-neuron journal::anchor_tests::fully_rehashed_alternate_history_cannot_satisfy_the_trusted_anchor
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::fully_rehashed_alternate_history_cannot_satisfy_the_trusted_anchor ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (108/320) codex-hepta-neuron journal::anchor_tests::lost_complete_acknowledged_frame_is_rejected_without_repair
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::lost_complete_acknowledged_frame_is_rejected_without_repair ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.023s] (109/320) codex-hepta-neuron journal::anchor_tests::malformed_anchor_rejects_before_file_mutation
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::malformed_anchor_rejects_before_file_mutation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.006s] (110/320) codex-hepta-neuron journal::anchor_tests::matching_anchor_does_not_hide_corruption_in_a_later_full_frame
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::matching_anchor_does_not_hide_corruption_in_a_later_full_frame ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (111/320) codex-hepta-neuron journal::anchor_tests::wrong_anchor_does_not_truncate_an_unacknowledged_tail
+  stdout ───
+
+    running 1 test
+    test journal::anchor_tests::wrong_anchor_does_not_truncate_an_unacknowledged_tail ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.020s] (112/320) codex-hepta-neuron journal::segment_tests::missing_acknowledged_successor_frame_is_rejected_without_repair
+  stdout ───
+
+    running 1 test
+    test journal::segment_tests::missing_acknowledged_successor_frame_is_rejected_without_repair ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.015s] (113/320) codex-hepta-neuron journal::segment_tests::plasticity_anchor_queries_preserve_global_sequence_across_rollover
+  stdout ───
+
+    running 1 test
+    test journal::segment_tests::plasticity_anchor_queries_preserve_global_sequence_across_rollover ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.028s] (114/320) codex-hepta-neuron journal::segment_tests::successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix
+  stdout ───
+
+    running 1 test
+    test journal::segment_tests::successor_reopen_requires_exact_predecessor_seed_and_acknowledged_suffix ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.028s] (115/320) codex-hepta-neuron journal::segment_tests::successor_segment_preserves_state_and_allows_exact_retry
+  stdout ───
+
+    running 1 test
+    test journal::segment_tests::successor_segment_preserves_state_and_allows_exact_retry ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.005s] (116/320) codex-hepta-neuron journal::tests::changed_retry_and_stale_compare_and_swap_do_not_mutate_file
+  stdout ───
+
+    running 1 test
+    test journal::tests::changed_retry_and_stale_compare_and_swap_do_not_mutate_file ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (117/320) codex-hepta-neuron journal::tests::child_process_commit_and_exit
+  stdout ───
+
+    running 1 test
+    test journal::tests::child_process_commit_and_exit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (118/320) codex-hepta-neuron journal::tests::committed_checkpoint_and_receipt_survive_reopen
+  stdout ───
+
+    running 1 test
+    test journal::tests::committed_checkpoint_and_receipt_survive_reopen ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (119/320) codex-hepta-neuron journal::tests::complete_corruption_is_rejected_without_truncation
+  stdout ───
+
+    running 1 test
+    test journal::tests::complete_corruption_is_rejected_without_truncation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (120/320) codex-hepta-neuron journal::tests::complete_unacknowledged_frame_is_reconciled_on_reopen
+  stdout ───
+
+    running 1 test
+    test journal::tests::complete_unacknowledged_frame_is_reconciled_on_reopen ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (121/320) codex-hepta-neuron journal::tests::equal_retry_after_later_commit_does_not_append
+  stdout ───
+
+    running 1 test
+    test journal::tests::equal_retry_after_later_commit_does_not_append ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.712s] (122/320) codex-hepta-neuron journal::tests::every_partial_frame_boundary_recovers_only_the_predecessor
+  stdout ───
+
+    running 1 test
+    test journal::tests::every_partial_frame_boundary_recovers_only_the_predecessor ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.71s
+
+
+        PASS [   0.006s] (123/320) codex-hepta-neuron journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists
+  stdout ───
+
+    running 1 test
+    test journal::tests::failed_recovery_releases_acquired_lock_before_journal_exists ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (124/320) codex-hepta-neuron journal::tests::incomplete_header_and_excess_file_size_are_not_repaired
+  stdout ───
+
+    running 1 test
+    test journal::tests::incomplete_header_and_excess_file_size_are_not_repaired ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (125/320) codex-hepta-neuron journal::tests::independent_writer_is_fenced_and_lock_releases_on_drop
+  stdout ───
+
+    running 1 test
+    test journal::tests::independent_writer_is_fenced_and_lock_releases_on_drop ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (126/320) codex-hepta-neuron journal::tests::invalid_tick_and_record_cap_do_not_append
+  stdout ───
+
+    running 1 test
+    test journal::tests::invalid_tick_and_record_cap_do_not_append ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (127/320) codex-hepta-neuron journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive
+  stdout ───
+
+    running 1 test
+    test journal::tests::owner_drop_releases_lock_with_a_transient_duplicate_alive ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (128/320) codex-hepta-neuron journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame
+  stdout ───
+
+    running 1 test
+    test journal::tests::process_exit_without_destructors_releases_lock_and_keeps_committed_frame ... 
+    running 1 test
+    test journal::tests::child_process_commit_and_exit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (129/320) codex-hepta-neuron journal::tests::valid_frame_checksum_cannot_hide_invalid_checkpoint_chain
+  stdout ───
+
+    running 1 test
+    test journal::tests::valid_frame_checksum_cannot_hide_invalid_checkpoint_chain ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (130/320) codex-hepta-neuron journal::tests::write_error_requires_reopen_and_reconciliation
+  stdout ───
+
+    running 1 test
+    test journal::tests::write_error_requires_reopen_and_reconciliation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (131/320) codex-hepta-neuron journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal
+  stdout ───
+
+    running 1 test
+    test journal::tests::wrong_generation_and_scope_do_not_reinitialize_journal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (132/320) codex-hepta-neuron memory_model::tests::actual_memory_port_commits_and_recovers_with_durable_independent_witness
+  stdout ───
+
+    running 1 test
+    test memory_model::tests::actual_memory_port_commits_and_recovers_with_durable_independent_witness ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (133/320) codex-hepta-neuron memory_model::tests::exact_integer_bits_and_negative_half_rounding
+  stdout ───
+
+    running 1 test
+    test memory_model::tests::exact_integer_bits_and_negative_half_rounding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (134/320) codex-hepta-neuron memory_model::tests::malformed_shapes_trailing_payload_and_out_of_range_features_are_rejected
+  stdout ───
+
+    running 1 test
+    test memory_model::tests::malformed_shapes_trailing_payload_and_out_of_range_features_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (135/320) codex-hepta-neuron memory_model::tests::manifest_and_tensor_drift_do_not_bind_to_selected_model
+  stdout ───
+
+    running 1 test
+    test memory_model::tests::manifest_and_tensor_drift_do_not_bind_to_selected_model ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (136/320) codex-hepta-neuron metrics::tests::dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt
+  stdout ───
+
+    running 1 test
+    test metrics::tests::dispatch_intent_survives_reopen_and_accepts_one_matching_terminal_receipt ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (137/320) codex-hepta-neuron metrics::tests::group_commit_and_reopen_preserve_sequence_chain
+  stdout ───
+
+    running 1 test
+    test metrics::tests::group_commit_and_reopen_preserve_sequence_chain ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (138/320) codex-hepta-neuron metrics::tests::partial_tail_is_recovered_but_complete_corruption_is_not
+  stdout ───
+
+    running 1 test
+    test metrics::tests::partial_tail_is_recovered_but_complete_corruption_is_not ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] (139/320) codex-hepta-neuron metrics::tests::positioned_empty_file_initializes_a_recoverable_metrics_ledger
+  stdout ───
+
+    running 1 test
+    test metrics::tests::positioned_empty_file_initializes_a_recoverable_metrics_ledger ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.004s] (140/320) codex-hepta-neuron metrics::tests::scope_mismatch_and_competing_writer_fail_closed
+  stdout ───
+
+    running 1 test
+    test metrics::tests::scope_mismatch_and_competing_writer_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (141/320) codex-hepta-neuron multimodal_stem::tests::duplicate_and_unknown_modalities_are_rejected
+  stdout ───
+
+    running 1 test
+    test multimodal_stem::tests::duplicate_and_unknown_modalities_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (142/320) codex-hepta-neuron multimodal_stem::tests::ordered_projection_appends_missing_mask_and_provenance
+  stdout ───
+
+    running 1 test
+    test multimodal_stem::tests::ordered_projection_appends_missing_mask_and_provenance ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (143/320) codex-hepta-neuron multimodal_stem::tests::projector_digest_and_manifest_order_are_bound
+  stdout ───
+
+    running 1 test
+    test multimodal_stem::tests::projector_digest_and_manifest_order_are_bound ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (144/320) codex-hepta-neuron multimodal_stem::tests::provenance_and_shape_fences_fail_closed
+  stdout ───
+
+    running 1 test
+    test multimodal_stem::tests::provenance_and_shape_fences_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (145/320) codex-hepta-neuron multimodal_stem::tests::source_digest_is_independent_of_present_input_order
+  stdout ───
+
+    running 1 test
+    test multimodal_stem::tests::source_digest_is_independent_of_present_input_order ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (146/320) codex-hepta-neuron plasticity::real_time_credit::tests::future_payload_is_excluded_but_foreign_boot_cannot_claim_future
+  stdout ───
+
+    running 1 test
+    test plasticity::real_time_credit::tests::future_payload_is_excluded_but_foreign_boot_cannot_claim_future ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (147/320) codex-hepta-neuron plasticity::real_time_credit::tests::independent_clocks_and_proportional_time_units
+  stdout ───
+
+    running 1 test
+    test plasticity::real_time_credit::tests::independent_clocks_and_proportional_time_units ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (148/320) codex-hepta-neuron plasticity::real_time_credit::tests::integer_exp_matches_independent_decimal90_round_half_even_vectors
+  stdout ───
+
+    running 1 test
+    test plasticity::real_time_credit::tests::integer_exp_matches_independent_decimal90_round_half_even_vectors ... REAL_TIME_Q24 dt_us=0 tau_us=1 actual=16777216 decimal90=16777216
+    REAL_TIME_Q24 dt_us=1 tau_us=1 actual=6171993 decimal90=6171993
+    REAL_TIME_Q24 dt_us=1 tau_us=1000000 actual=16777199 decimal90=16777199
+    REAL_TIME_Q24 dt_us=1 tau_us=1000000000 actual=16777216 decimal90=16777216
+    REAL_TIME_Q24 dt_us=1000000000 tau_us=1000000000 actual=6171993 decimal90=6171993
+    REAL_TIME_Q24 dt_us=100 tau_us=200 actual=10175896 decimal90=10175896
+    REAL_TIME_Q24 dt_us=17328679 tau_us=1000000 actual=1 decimal90=1
+    REAL_TIME_Q24 dt_us=17328680 tau_us=1000000 actual=0 decimal90=0
+    REAL_TIME_Q24 dt_us=18446744073709551615 tau_us=1 actual=0 decimal90=0
+    REAL_TIME_Q24 dt_us=18446744073709551615 tau_us=18446744073709551615 actual=6171993 decimal90=6171993
+    REAL_TIME_Q24 dt_us=18446744073709551615 tau_us=9223372036854775807 actual=2270549 decimal90=2270549
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (149/320) codex-hepta-neuron plasticity::real_time_credit::tests::real_time_credit_reuses_native_routing_and_clip_order
+  stdout ───
+
+    running 1 test
+    test plasticity::real_time_credit::tests::real_time_credit_reuses_native_routing_and_clip_order ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (150/320) codex-hepta-neuron plasticity::real_time_credit::tests::terminal_outcomes_and_full_integer_ranges_are_checked
+  stdout ───
+
+    running 1 test
+    test plasticity::real_time_credit::tests::terminal_outcomes_and_full_integer_ranges_are_checked ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (151/320) codex-hepta-neuron plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::drift_in_model_owner_generation_source_or_checkpoint_fails_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (152/320) codex-hepta-neuron plasticity::temporal_credit::tests::duplicate_actions_targets_and_receipts_are_refused
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::duplicate_actions_targets_and_receipts_are_refused ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (153/320) codex-hepta-neuron plasticity::temporal_credit::tests::expired_but_available_feedback_counts_as_observed_without_training_credit
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::expired_but_available_feedback_counts_as_observed_without_training_credit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (154/320) codex-hepta-neuron plasticity::temporal_credit::tests::expired_lag_cannot_train
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::expired_lag_cannot_train ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (155/320) codex-hepta-neuron plasticity::temporal_credit::tests::feedback_order_and_group_order_do_not_affect_digest
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::feedback_order_and_group_order_do_not_affect_digest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (156/320) codex-hepta-neuron plasticity::temporal_credit::tests::feedback_preceding_action_is_always_rejected
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::feedback_preceding_action_is_always_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (157/320) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_evaluation_labels_are_never_eligible_for_training
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::frozen_evaluation_labels_are_never_eligible_for_training ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (158/320) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_matches_visible_reference_and_canonical_order
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::frozen_native_prefix_matches_visible_reference_and_canonical_order ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (159/320) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_no_feedback_is_explicitly_unobserved_and_deny_all
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::frozen_native_prefix_no_feedback_is_explicitly_unobserved_and_deny_all ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (160/320) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_preserves_owner_drift_and_eval_split_refusal
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::frozen_native_prefix_preserves_owner_drift_and_eval_split_refusal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (161/320) codex-hepta-neuron plasticity::temporal_credit::tests::frozen_native_prefix_rejects_post_cutoff_receipts_before_returning_candidate
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::frozen_native_prefix_rejects_post_cutoff_receipts_before_returning_candidate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (162/320) codex-hepta-neuron plasticity::temporal_credit::tests::future_labels_neither_observe_past_actions_nor_change_frozen_training_digest
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::future_labels_neither_observe_past_actions_nor_change_frozen_training_digest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (163/320) codex-hepta-neuron plasticity::temporal_credit::tests::global_trust_region_is_enforced_after_timed_update
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::global_trust_region_is_enforced_after_timed_update ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (164/320) codex-hepta-neuron plasticity::temporal_credit::tests::input_traces_are_not_mutated_by_shadow_qualification
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::input_traces_are_not_mutated_by_shadow_qualification ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (165/320) codex-hepta-neuron plasticity::temporal_credit::tests::invalid_group_projection_and_modulator_are_rejected
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::invalid_group_projection_and_modulator_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (166/320) codex-hepta-neuron plasticity::temporal_credit::tests::no_feedback_is_an_explicit_missing_outcome_not_an_implicit_success
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::no_feedback_is_an_explicit_missing_outcome_not_an_implicit_success ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (167/320) codex-hepta-neuron plasticity::temporal_credit::tests::partly_missing_feedback_is_counted_not_imputed
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::partly_missing_feedback_is_counted_not_imputed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (168/320) codex-hepta-neuron plasticity::temporal_credit::tests::q24_time_aligned_credit_has_exact_lag_three_and_shuffled_control
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::q24_time_aligned_credit_has_exact_lag_three_and_shuffled_control ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (169/320) codex-hepta-neuron plasticity::temporal_credit::tests::scalar_projection_is_declared_different_from_matched_shuffled_control
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::scalar_projection_is_declared_different_from_matched_shuffled_control ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (170/320) codex-hepta-neuron plasticity::temporal_credit::tests::stale_action_and_unknown_feedback_are_rejected
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::stale_action_and_unknown_feedback_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (171/320) codex-hepta-neuron plasticity::temporal_credit::tests::withheld_future_does_not_change_numerical_candidate
+  stdout ───
+
+    running 1 test
+    test plasticity::temporal_credit::tests::withheld_future_does_not_change_numerical_candidate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (172/320) codex-hepta-neuron plasticity::tests::explicit_group_mapping_applies_positive_and_negative_modulation
+  stdout ───
+
+    running 1 test
+    test plasticity::tests::explicit_group_mapping_applies_positive_and_negative_modulation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (173/320) codex-hepta-neuron plasticity::tests::global_l1_trust_region_projects_without_changing_inputs
+  stdout ───
+
+    running 1 test
+    test plasticity::tests::global_l1_trust_region_projects_without_changing_inputs ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (174/320) codex-hepta-neuron plasticity::tests::implicit_broadcast_and_overweight_rows_are_rejected
+  stdout ───
+
+    running 1 test
+    test plasticity::tests::implicit_broadcast_and_overweight_rows_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (175/320) codex-hepta-neuron plasticity::tests::zero_modulator_produces_zero_candidate_delta
+  stdout ───
+
+    running 1 test
+    test plasticity::tests::zero_modulator_produces_zero_candidate_delta ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (176/320) codex-hepta-neuron population_v2::tests::a_projection_cannot_be_reinterpreted_as_inhibition_on_resume
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::a_projection_cannot_be_reinterpreted_as_inhibition_on_resume ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (177/320) codex-hepta-neuron population_v2::tests::cell_split_supports_distinct_temporal_and_activation_partitions
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::cell_split_supports_distinct_temporal_and_activation_partitions ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (178/320) codex-hepta-neuron population_v2::tests::distinct_temporal_and_activation_dimensions_use_population_then_global_competition
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::distinct_temporal_and_activation_dimensions_use_population_then_global_competition ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (179/320) codex-hepta-neuron population_v2::tests::edge_order_does_not_change_parameter_identity_or_execution
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::edge_order_does_not_change_parameter_identity_or_execution ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (180/320) codex-hepta-neuron population_v2::tests::every_activation_requires_a_registered_temporal_projection
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::every_activation_requires_a_registered_temporal_projection ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (181/320) codex-hepta-neuron population_v2::tests::population_partition_must_be_complete_and_non_overlapping
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::population_partition_must_be_complete_and_non_overlapping ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (182/320) codex-hepta-neuron population_v2::tests::population_profile_is_deterministic_and_supports_recurrent_successors
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::population_profile_is_deterministic_and_supports_recurrent_successors ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (183/320) codex-hepta-neuron population_v2::tests::projection_and_inhibition_parameters_have_distinct_identities
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::projection_and_inhibition_parameters_have_distinct_identities ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (184/320) codex-hepta-neuron population_v2::tests::unframed_v2_checkpoint_requires_explicit_migration
+  stdout ───
+
+    running 1 test
+    test population_v2::tests::unframed_v2_checkpoint_requires_explicit_migration ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (185/320) codex-hepta-neuron protocol::tests::canonical_runtime_config_roundtrip_rejects_unknown_fields
+  stdout ───
+
+    running 1 test
+    test protocol::tests::canonical_runtime_config_roundtrip_rejects_unknown_fields ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (186/320) codex-hepta-neuron protocol::tests::canonical_signal_roundtrip_rejects_unknown_fields
+  stdout ───
+
+    running 1 test
+    test protocol::tests::canonical_signal_roundtrip_rejects_unknown_fields ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (187/320) codex-hepta-neuron protocol::tests::canonical_tick_input_roundtrip_rejects_unknown_fields
+  stdout ───
+
+    running 1 test
+    test protocol::tests::canonical_tick_input_roundtrip_rejects_unknown_fields ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (188/320) codex-hepta-neuron protocol::tests::canonical_tick_receipt_projects_only_registered_resource_fields
+  stdout ───
+
+    running 1 test
+    test protocol::tests::canonical_tick_receipt_projects_only_registered_resource_fields ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (189/320) codex-hepta-neuron protocol::tests::checkpoint_is_derived_from_committed_state_and_roundtrips
+  stdout ───
+
+    running 1 test
+    test protocol::tests::checkpoint_is_derived_from_committed_state_and_roundtrips ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (190/320) codex-hepta-neuron protocol::tests::checkpoint_projection_rejects_another_valid_runtime_binding
+  stdout ───
+
+    running 1 test
+    test protocol::tests::checkpoint_projection_rejects_another_valid_runtime_binding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (191/320) codex-hepta-neuron protocol::tests::checkpoint_publication_rejects_forged_owner_summary
+  stdout ───
+
+    running 1 test
+    test protocol::tests::checkpoint_publication_rejects_forged_owner_summary ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (192/320) codex-hepta-neuron qualification::tests::config_ablations_remove_only_the_named_mechanism
+  stdout ───
+
+    running 1 test
+    test qualification::tests::config_ablations_remove_only_the_named_mechanism ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (193/320) codex-hepta-neuron qualification::tests::eligibility_and_modulator_ablations_are_explicit_and_deterministic
+  stdout ───
+
+    running 1 test
+    test qualification::tests::eligibility_and_modulator_ablations_are_explicit_and_deterministic ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (194/320) codex-hepta-neuron qualification::tests::resource_summary_is_invariant_under_permutations_of_tied_samples
+  stdout ───
+
+    running 1 test
+    test qualification::tests::resource_summary_is_invariant_under_permutations_of_tied_samples ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (195/320) codex-hepta-neuron qualification::tests::resource_summary_rejects_mixed_host_profiles
+  stdout ───
+
+    running 1 test
+    test qualification::tests::resource_summary_rejects_mixed_host_profiles ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (196/320) codex-hepta-neuron qualification::tests::supplied_resource_samples_have_deterministic_percentiles_without_claiming_authority
+  stdout ───
+
+    running 1 test
+    test qualification::tests::supplied_resource_samples_have_deterministic_percentiles_without_claiming_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.025s] (197/320) codex-hepta-neuron route_a_cell::tests::route_a_head_consumes_owned_state_and_replays_without_redispatch
+  stdout ───
+
+    running 1 test
+    test route_a_cell::tests::route_a_head_consumes_owned_state_and_replays_without_redispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.035s] (198/320) codex-hepta-neuron route_a_cell::tests::route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero
+  stdout ───
+
+    running 1 test
+    test route_a_cell::tests::route_a_retains_head_work_and_native_errors_without_redispatch_or_cost_zero ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.009s] (199/320) codex-hepta-neuron runtime::tests::binding_tests::binding_record_rejects_valid_changes_across_the_full_runtime_tuple
+  stdout ───
+
+    running 1 test
+    test runtime::tests::binding_tests::binding_record_rejects_valid_changes_across_the_full_runtime_tuple ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (200/320) codex-hepta-neuron runtime::tests::binding_tests::bootstrap_resumes_only_an_identified_matching_binding_prefix
+  stdout ───
+
+    running 1 test
+    test runtime::tests::binding_tests::bootstrap_resumes_only_an_identified_matching_binding_prefix ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (201/320) codex-hepta-neuron runtime::tests::binding_tests::independent_binding_record_reopens_without_changing_bytes_or_native_identity
+  stdout ───
+
+    running 1 test
+    test runtime::tests::binding_tests::independent_binding_record_reopens_without_changing_bytes_or_native_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.036s] (202/320) codex-hepta-neuron runtime::tests::binding_tests::recovery_never_repairs_missing_unknown_or_corrupt_binding_records
+  stdout ───
+
+    running 1 test
+    test runtime::tests::binding_tests::recovery_never_repairs_missing_unknown_or_corrupt_binding_records ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.006s] (203/320) codex-hepta-neuron runtime::tests::bound_tests::bootstrap_holds_the_empty_journal_lock_before_binding_record_publication
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::bootstrap_holds_the_empty_journal_lock_before_binding_record_publication ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (204/320) codex-hepta-neuron runtime::tests::bound_tests::bound_bootstrap_resumes_identified_record_only_while_journal_and_witness_are_empty
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::bound_bootstrap_resumes_identified_record_only_while_journal_and_witness_are_empty ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.011s] (205/320) codex-hepta-neuron runtime::tests::bound_tests::bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::bound_first_commit_reconciliation_uses_independent_intent_without_reexecuting_model ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.012s] (206/320) codex-hepta-neuron runtime::tests::bound_tests::bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::bound_rollover_and_cold_chain_recovery_retain_the_same_runtime_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.009s] (207/320) codex-hepta-neuron runtime::tests::bound_tests::cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_record
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::cold_bound_recovery_rejects_encoder_changes_even_with_a_valid_replacement_record ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.007s] (208/320) codex-hepta-neuron runtime::tests::bound_tests::legacy_journal_cannot_be_upgraded_by_bootstrap_or_a_fresh_binding_sidecar
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::legacy_journal_cannot_be_upgraded_by_bootstrap_or_a_fresh_binding_sidecar ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (209/320) codex-hepta-neuron runtime::tests::bound_tests::missing_binding_on_cold_recovery_never_creates_a_replacement
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::missing_binding_on_cold_recovery_never_creates_a_replacement ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.010s] (210/320) codex-hepta-neuron runtime::tests::bound_tests::witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindings
+  stdout ───
+
+    running 1 test
+    test runtime::tests::bound_tests::witnessed_native_identity_rejects_replaced_kernel_generation_and_width_bindings ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.006s] (211/320) codex-hepta-neuron runtime::tests::canonical_runtime_commits_model_bound_calibrated_signal_and_recovers
+  stdout ───
+
+    running 1 test
+    test runtime::tests::canonical_runtime_commits_model_bound_calibrated_signal_and_recovers ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (212/320) codex-hepta-neuron runtime::tests::collapse_or_ood_forces_abstention_without_granting_authority
+  stdout ───
+
+    running 1 test
+    test runtime::tests::collapse_or_ood_forces_abstention_without_granting_authority ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (213/320) codex-hepta-neuron runtime::tests::deletion_rebuild_starts_fresh_successor_generation_without_old_state
+  stdout ───
+
+    running 1 test
+    test runtime::tests::deletion_rebuild_starts_fresh_successor_generation_without_old_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (214/320) codex-hepta-neuron runtime::tests::expired_calibration_advances_state_but_forces_fail_closed_abstention
+  stdout ───
+
+    running 1 test
+    test runtime::tests::expired_calibration_advances_state_but_forces_fail_closed_abstention ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (215/320) codex-hepta-neuron runtime::tests::export_tests::a_previous_valid_tick_cannot_publish_the_current_state
+  stdout ───
+
+    running 1 test
+    test runtime::tests::export_tests::a_previous_valid_tick_cannot_publish_the_current_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (216/320) codex-hepta-neuron runtime::tests::export_tests::canonical_export_rejects_a_forged_nonzero_predecessor
+  stdout ───
+
+    running 1 test
+    test runtime::tests::export_tests::canonical_export_rejects_a_forged_nonzero_predecessor ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (217/320) codex-hepta-neuron runtime::tests::export_tests::changed_or_unavailable_witness_blocks_canonical_export
+  stdout ───
+
+    running 1 test
+    test runtime::tests::export_tests::changed_or_unavailable_witness_blocks_canonical_export ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (218/320) codex-hepta-neuron runtime::tests::export_tests::legacy_recovery_cannot_publish_relabelled_canonical_state
+  stdout ───
+
+    running 1 test
+    test runtime::tests::export_tests::legacy_recovery_cannot_publish_relabelled_canonical_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (219/320) codex-hepta-neuron runtime::tests::export_tests::pending_witness_blocks_export_until_original_tick_reconciles
+  stdout ───
+
+    running 1 test
+    test runtime::tests::export_tests::pending_witness_blocks_export_until_original_tick_reconciles ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (220/320) codex-hepta-neuron runtime::tests::export_tests::saturation_summary_is_retained_across_rollover_and_cold_recovery
+  stdout ───
+
+    running 1 test
+    test runtime::tests::export_tests::saturation_summary_is_retained_across_rollover_and_cold_recovery ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (221/320) codex-hepta-neuron runtime::tests::full_neuron_journal_never_invokes_model_again
+  stdout ───
+
+    running 1 test
+    test runtime::tests::full_neuron_journal_never_invokes_model_again ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (222/320) codex-hepta-neuron runtime::tests::interrupted_first_publication_requires_the_independent_exact_anchor
+  stdout ───
+
+    running 1 test
+    test runtime::tests::interrupted_first_publication_requires_the_independent_exact_anchor ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (223/320) codex-hepta-neuron runtime::tests::invalid_successor_sequence_or_clock_never_reaches_model_port
+  stdout ───
+
+    running 1 test
+    test runtime::tests::invalid_successor_sequence_or_clock_never_reaches_model_port ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (224/320) codex-hepta-neuron runtime::tests::model_identity_drift_rejects_before_checkpoint_mutation
+  stdout ───
+
+    running 1 test
+    test runtime::tests::model_identity_drift_rejects_before_checkpoint_mutation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (225/320) codex-hepta-neuron runtime::tests::prepared_tests::bad_model_receipt_or_changed_witness_cannot_publish_preparation
+  stdout ───
+
+    running 1 test
+    test runtime::tests::prepared_tests::bad_model_receipt_or_changed_witness_cannot_publish_preparation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (226/320) codex-hepta-neuron runtime::tests::prepared_tests::dropped_preparation_does_not_publish
+  stdout ───
+
+    running 1 test
+    test runtime::tests::prepared_tests::dropped_preparation_does_not_publish ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (227/320) codex-hepta-neuron runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat
+  stdout ───
+
+    running 1 test
+    test runtime::tests::prepared_tests::explicit_pending_reconciliation_rejects_changed_input_anchor_and_repeat ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (228/320) codex-hepta-neuron runtime::tests::prepared_tests::foreign_owner_and_competing_preparation_cannot_advance_state
+  stdout ───
+
+    running 1 test
+    test runtime::tests::prepared_tests::foreign_owner_and_competing_preparation_cannot_advance_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (229/320) codex-hepta-neuron runtime::tests::prepared_tests::invalid_request_or_witness_is_rejected_before_inference
+  stdout ───
+
+    running 1 test
+    test runtime::tests::prepared_tests::invalid_request_or_witness_is_rejected_before_inference ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (230/320) codex-hepta-neuron runtime::tests::prepared_tests::prepare_has_no_durable_effect_and_commit_matches_actual_model_preview
+  stdout ───
+
+    running 1 test
+    test runtime::tests::prepared_tests::prepare_has_no_durable_effect_and_commit_matches_actual_model_preview ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (231/320) codex-hepta-neuron runtime::tests::prepared_tests::witness_after_commit_retains_existing_exact_input_reconciliation
+  stdout ───
+
+    running 1 test
+    test runtime::tests::prepared_tests::witness_after_commit_retains_existing_exact_input_reconciliation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.008s] (232/320) codex-hepta-neuron runtime::tests::runtime_rollover_and_chain_recovery_preserve_latest_witness
+  stdout ───
+
+    running 1 test
+    test runtime::tests::runtime_rollover_and_chain_recovery_preserve_latest_witness ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.025s] (233/320) codex-hepta-neuron runtime::tests::witness_failure_after_commit_reconciles_without_reinvoking_model
+  stdout ───
+
+    running 1 test
+    test runtime::tests::witness_failure_after_commit_reconciles_without_reinvoking_model ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.006s] (234/320) codex-hepta-neuron runtime::tests::witness_preflight_drift_never_invokes_model_or_writes_journal
+  stdout ───
+
+    running 1 test
+    test runtime::tests::witness_preflight_drift_never_invokes_model_or_writes_journal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.019s] (235/320) codex-hepta-neuron runtime::tests::witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick
+  stdout ───
+
+    running 1 test
+    test runtime::tests::witness_preflight_partial_cold_chain_never_reexecutes_an_acknowledged_tick ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.02s
+
+
+        PASS [   0.009s] (236/320) codex-hepta-neuron runtime::tests::witness_preflight_unavailable_never_invokes_model_or_writes_journal
+  stdout ───
+
+    running 1 test
+    test runtime::tests::witness_preflight_unavailable_never_invokes_model_or_writes_journal ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (237/320) codex-hepta-neuron runtime::tests::wrong_journal_context_or_body_never_reaches_model_port
+  stdout ───
+
+    running 1 test
+    test runtime::tests::wrong_journal_context_or_body_never_reaches_model_port ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (238/320) codex-hepta-neuron shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing
+  stdout ───
+
+    running 1 test
+    test shared_encoder::tests::duplicate_cells_and_bad_output_are_rejected_before_sharing ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (239/320) codex-hepta-neuron shared_encoder::tests::generation_and_digest_fences_fail_closed
+  stdout ───
+
+    running 1 test
+    test shared_encoder::tests::generation_and_digest_fences_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (240/320) codex-hepta-neuron shared_encoder::tests::one_forward_is_shared_by_all_cells
+  stdout ───
+
+    running 1 test
+    test shared_encoder::tests::one_forward_is_shared_by_all_cells ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (241/320) codex-hepta-neuron shared_encoder::tests::stale_driver_request_or_generation_cannot_be_shared
+  stdout ───
+
+    running 1 test
+    test shared_encoder::tests::stale_driver_request_or_generation_cannot_be_shared ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (242/320) codex-hepta-neuron sparse::body_scope_tests::reopened_checkpoint_retains_body_scope_and_rejects_before_write
+  stdout ───
+
+    running 1 test
+    test sparse::body_scope_tests::reopened_checkpoint_retains_body_scope_and_rejects_before_write ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (243/320) codex-hepta-neuron sparse::body_scope_tests::successor_rejects_body_scope_drift
+  stdout ───
+
+    running 1 test
+    test sparse::body_scope_tests::successor_rejects_body_scope_drift ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (244/320) codex-hepta-neuron sparse::cell_preflight_tests::cell_preflight_preserves_legal_successor_readback_and_exact_replay
+  stdout ───
+
+    running 1 test
+    test sparse::cell_preflight_tests::cell_preflight_preserves_legal_successor_readback_and_exact_replay ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (245/320) codex-hepta-neuron sparse::cell_preflight_tests::cell_preflight_rejects_incompatible_or_exhausted_checkpoint_before_encoding
+  stdout ───
+
+    running 1 test
+    test sparse::cell_preflight_tests::cell_preflight_rejects_incompatible_or_exhausted_checkpoint_before_encoding ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.008s] (246/320) codex-hepta-neuron sparse::cell_preflight_tests::cell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch
+  stdout ───
+
+    running 1 test
+    test sparse::cell_preflight_tests::cell_preflight_rejects_stale_time_and_objective_before_encoding_or_dispatch ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (247/320) codex-hepta-neuron sparse::cell_split_tests::candidate_generation_must_be_the_exact_successor
+  stdout ───
+
+    running 1 test
+    test sparse::cell_split_tests::candidate_generation_must_be_the_exact_successor ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (248/320) codex-hepta-neuron sparse::cell_split_tests::exact_partition_projects_every_state_vector_and_binds_parent
+  stdout ───
+
+    running 1 test
+    test sparse::cell_split_tests::exact_partition_projects_every_state_vector_and_binds_parent ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (249/320) codex-hepta-neuron sparse::cell_split_tests::invalid_parent_checkpoint_is_rejected_and_child_digest_is_detectable
+  stdout ───
+
+    running 1 test
+    test sparse::cell_split_tests::invalid_parent_checkpoint_is_rejected_and_child_digest_is_detectable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (250/320) codex-hepta-neuron sparse::cell_split_tests::overlap_and_gap_are_rejected_before_projection
+  stdout ───
+
+    running 1 test
+    test sparse::cell_split_tests::overlap_and_gap_are_rejected_before_projection ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (251/320) codex-hepta-neuron sparse::tests::cell_split_projects_all_state_vectors_and_binds_child_context
+  stdout ───
+
+    running 1 test
+    test sparse::tests::cell_split_projects_all_state_vectors_and_binds_child_context ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (252/320) codex-hepta-neuron sparse::tests::cell_split_rejects_duplicate_identity_scope_and_corrupt_parent_checkpoint
+  stdout ───
+
+    running 1 test
+    test sparse::tests::cell_split_rejects_duplicate_identity_scope_and_corrupt_parent_checkpoint ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (253/320) codex-hepta-neuron sparse::tests::cell_split_rejects_overlapping_or_incomplete_state_partitions
+  stdout ───
+
+    running 1 test
+    test sparse::tests::cell_split_rejects_overlapping_or_incomplete_state_partitions ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (254/320) codex-hepta-neuron sparse::tests::changed_config_is_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::changed_config_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (255/320) codex-hepta-neuron sparse::tests::changed_scope_or_objective_is_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::changed_scope_or_objective_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (256/320) codex-hepta-neuron sparse::tests::clock_regression_is_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::clock_regression_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (257/320) codex-hepta-neuron sparse::tests::damaged_checkpoint_is_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::damaged_checkpoint_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (258/320) codex-hepta-neuron sparse::tests::duplicate_edges_and_row_norm_overflow_are_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::duplicate_edges_and_row_norm_overflow_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (259/320) codex-hepta-neuron sparse::tests::edge_order_does_not_change_config_or_output
+  stdout ───
+
+    running 1 test
+    test sparse::tests::edge_order_does_not_change_config_or_output ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (260/320) codex-hepta-neuron sparse::tests::invalid_dimensions_and_extreme_top_k_fail_without_overflow
+  stdout ───
+
+    running 1 test
+    test sparse::tests::invalid_dimensions_and_extreme_top_k_fail_without_overflow ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (261/320) codex-hepta-neuron sparse::tests::invalid_inhibition_is_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::invalid_inhibition_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (262/320) codex-hepta-neuron sparse::tests::lateral_inhibition_changes_winner
+  stdout ───
+
+    running 1 test
+    test sparse::tests::lateral_inhibition_changes_winner ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.167s] (263/320) codex-hepta-neuron sparse::tests::long_replay_remains_bounded_and_immutable
+  stdout ───
+
+    running 1 test
+    test sparse::tests::long_replay_remains_bounded_and_immutable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.16s
+
+
+        PASS [   0.004s] (264/320) codex-hepta-neuron sparse::tests::missing_digest_invalid_width_and_unbounded_input_are_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::missing_digest_invalid_width_and_unbounded_input_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (265/320) codex-hepta-neuron sparse::tests::production_sparse_width_and_top_k_ratio_are_exact_at_split_boundaries
+  stdout ───
+
+    running 1 test
+    test sparse::tests::production_sparse_width_and_top_k_ratio_are_exact_at_split_boundaries ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (266/320) codex-hepta-neuron sparse::tests::replay_or_skipped_sequence_is_rejected
+  stdout ───
+
+    running 1 test
+    test sparse::tests::replay_or_skipped_sequence_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (267/320) codex-hepta-neuron sparse::tests::saturation_and_eligibility_l1_projection_are_counted
+  stdout ───
+
+    running 1 test
+    test sparse::tests::saturation_and_eligibility_l1_projection_are_counted ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (268/320) codex-hepta-neuron sparse::tests::signed_multiply_rounds_half_to_even
+  stdout ───
+
+    running 1 test
+    test sparse::tests::signed_multiply_rounds_half_to_even ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (269/320) codex-hepta-neuron sparse::tests::silent_input_has_zero_activation_with_nonnegative_thresholds
+  stdout ───
+
+    running 1 test
+    test sparse::tests::silent_input_has_zero_activation_with_nonnegative_thresholds ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (270/320) codex-hepta-neuron sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest
+  stdout ───
+
+    running 1 test
+    test sparse::tests::supplied_numeric_values_are_bound_not_just_caller_digest ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (271/320) codex-hepta-neuron sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable
+  stdout ───
+
+    running 1 test
+    test sparse::tests::tick_is_replay_deterministic_and_inputs_are_immutable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (272/320) codex-hepta-neuron sparse::tests::ticks_advance_sequence_without_changing_artifact_generation
+  stdout ───
+
+    running 1 test
+    test sparse::tests::ticks_advance_sequence_without_changing_artifact_generation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (273/320) codex-hepta-neuron sparse::tests::tie_uses_canonical_unit_and_homeostasis_is_exact
+  stdout ───
+
+    running 1 test
+    test sparse::tests::tie_uses_canonical_unit_and_homeostasis_is_exact ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.006s] (274/320) codex-hepta-neuron task_head_native::tests::bounded_metadata_rejects_oversized_dimensions_before_tensor_allocation
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::bounded_metadata_rejects_oversized_dimensions_before_tensor_allocation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (275/320) codex-hepta-neuron task_head_native::tests::erf_branches_match_high_precision_values_and_preserve_odd_symmetry
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::erf_branches_match_high_precision_values_and_preserve_odd_symmetry ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (276/320) codex-hepta-neuron task_head_native::tests::exact_identity_and_revocation_epoch_are_required_at_use
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::exact_identity_and_revocation_epoch_are_required_at_use ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (277/320) codex-hepta-neuron task_head_native::tests::invalid_identity_encodings_and_duplicate_keys_are_not_admitted
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::invalid_identity_encodings_and_duplicate_keys_are_not_admitted ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (278/320) codex-hepta-neuron task_head_native::tests::manifest_pin_payload_hash_and_exact_shape_are_independent_fences
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::manifest_pin_payload_hash_and_exact_shape_are_independent_fences ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (279/320) codex-hepta-neuron task_head_native::tests::missing_required_modalities_return_no_prediction_before_arithmetic
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::missing_required_modalities_return_no_prediction_before_arithmetic ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (280/320) codex-hepta-neuron task_head_native::tests::nonfinite_parameters_inputs_and_finite_overflow_fail_closed
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::nonfinite_parameters_inputs_and_finite_overflow_fail_closed ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (281/320) codex-hepta-neuron task_head_native::tests::nonzero_gate_gelu_residual_and_temperature_match_independent_torch_values
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::nonzero_gate_gelu_residual_and_temperature_match_independent_torch_values ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (282/320) codex-hepta-neuron task_head_native::tests::unknown_fields_and_contract_relaxations_are_rejected
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::unknown_fields_and_contract_relaxations_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.016s] (283/320) codex-hepta-neuron task_head_native::tests::width_3073_uses_the_final_feature_in_the_learned_nonlinear_path
+  stdout ───
+
+    running 1 test
+    test task_head_native::tests::width_3073_uses_the_final_feature_in_the_learned_nonlinear_path ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.01s
+
+
+        PASS [   0.004s] (284/320) codex-hepta-neuron tests::generation_must_advance
+  stdout ───
+
+    running 1 test
+    test tests::generation_must_advance ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (285/320) codex-hepta-neuron tests::model_drift_is_rejected
+  stdout ───
+
+    running 1 test
+    test tests::model_drift_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (286/320) codex-hepta-neuron tests::step_is_deterministic_and_authority_free
+  stdout ───
+
+    running 1 test
+    test tests::step_is_deterministic_and_authority_free ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (287/320) codex-hepta-neuron tests::width_drift_is_rejected
+  stdout ───
+
+    running 1 test
+    test tests::width_drift_is_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (288/320) codex-hepta-neuron weight_edit::tests::a_tiny_nonzero_edit_cannot_pass_a_zero_radius
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::a_tiny_nonzero_edit_cannot_pass_a_zero_radius ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (289/320) codex-hepta-neuron weight_edit::tests::a_zero_edit_retains_negative_zero_parameter_words
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::a_zero_edit_retains_negative_zero_parameter_words ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (290/320) codex-hepta-neuron weight_edit::tests::an_absolute_native_output_does_not_trigger_an_fma_rounding_edit
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::an_absolute_native_output_does_not_trigger_an_fma_rounding_edit ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (291/320) codex-hepta-neuron weight_edit::tests::conflicting_identical_features_are_unreachable
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::conflicting_identical_features_are_unreachable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (292/320) codex-hepta-neuron weight_edit::tests::empty_evidence_nonfinite_values_and_excessive_edits_are_rejected
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::empty_evidence_nonfinite_values_and_excessive_edits_are_rejected ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (293/320) codex-hepta-neuron weight_edit::tests::first_hit_and_ever_hit_require_a_compatible_declared_decoder
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::first_hit_and_ever_hit_require_a_compatible_declared_decoder ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (294/320) codex-hepta-neuron weight_edit::tests::jointly_edits_belief_and_continuation_preserving_a_second_input
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::jointly_edits_belief_and_continuation_preserving_a_second_input ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (295/320) codex-hepta-neuron weight_edit::tests::large_finite_features_use_a_scaled_norm
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::large_finite_features_use_a_scaled_norm ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (296/320) codex-hepta-neuron weight_edit::tests::near_rank_failure_is_not_reported_as_a_mathematical_impossibility
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::near_rank_failure_is_not_reported_as_a_mathematical_impossibility ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (297/320) codex-hepta-neuron weight_edit::tests::rank_one_edit_has_the_analytic_minimum_norm_and_duplicate_rows_are_harmless
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::rank_one_edit_has_the_analytic_minimum_norm_and_duplicate_rows_are_harmless ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (298/320) codex-hepta-neuron weight_edit::tests::source_binding_includes_decoder_temperature_and_encoder_state
+  stdout ───
+
+    running 1 test
+    test weight_edit::tests::source_binding_includes_decoder_temperature_and_encoder_state ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.038s] (299/320) codex-hepta-neuron witness::tests::witness_capacity_and_independent_writer_are_bounded
+  stdout ───
+
+    running 1 test
+    test witness::tests::witness_capacity_and_independent_writer_are_bounded ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.03s
+
+
+        PASS [   0.005s] (300/320) codex-hepta-neuron witness::tests::witness_history_survives_reopen_and_fences_stale_cas
+  stdout ───
+
+    running 1 test
+    test witness::tests::witness_history_survives_reopen_and_fences_stale_cas ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (301/320) codex-hepta-neuron witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history
+  stdout ───
+
+    running 1 test
+    test witness::tests::wrong_scope_generation_and_corruption_never_reinitialize_history ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 300 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (302/320) codex-hepta-neuron::hcsn_pen_phase constant_drive_matches_independent_analytic_hit_and_reset_solution
+  stdout ───
+
+    running 1 test
+    test constant_drive_matches_independent_analytic_hit_and_reset_solution ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (303/320) codex-hepta-neuron::hcsn_pen_phase evaluates_real_raw_traces_against_frozen_scalar_outputs
+  stdout ───
+
+    running 1 test
+    test evaluates_real_raw_traces_against_frozen_scalar_outputs ... frozen raw rows=8 scalar max_logit_abs=0
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (304/320) codex-hepta-neuron::hcsn_pen_phase rejects_bad_raw_coordinates_and_finite_arithmetic_overflow
+  stdout ───
+
+    running 1 test
+    test rejects_bad_raw_coordinates_and_finite_arithmetic_overflow ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.009s] (305/320) codex-hepta-neuron::hcsn_pen_phase rejects_mismatched_identity_layout_and_invalid_model_fields
+  stdout ───
+
+    running 1 test
+    test rejects_mismatched_identity_layout_and_invalid_model_fields ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.01s
+
+
+        PASS [   0.049s] (306/320) codex-hepta-neuron::hcsn_qvi_golden exact_full_law_golden_parity
+  stdout ───
+
+    running 1 test
+    test exact_full_law_golden_parity ... HCSN_NATIVE_PARITY {"cases":7,"steps":704,"max_errors":[5.551115123125783e-17, 1.1657341758564144e-15, 7.105427357601002e-15, 1.6653345369377348e-16, 2.0816681711721685e-16, 1.6653345369377348e-16, 1.3877787807814457e-17, 1.2924697071141057e-26, 1.3877787807814457e-17, 3.3306690738754696e-16, 8.881784197001252e-15, 4.440892098500626e-16],"tolerance":2e-11}
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.05s
+
+
+        PASS [   0.004s] (307/320) codex-hepta-neuron::hcsn_qvi_golden lower_law_does_not_cross_layers_and_rejected_steps_do_not_mutate
+  stdout ───
+
+    running 1 test
+    test lower_law_does_not_cross_layers_and_rejected_steps_do_not_mutate ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (308/320) codex-hepta-neuron::hcsn_qvi_golden reset_uses_new_frame_and_age_is_full_fifo
+  stdout ───
+
+    running 1 test
+    test reset_uses_new_frame_and_age_is_full_fifo ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (309/320) codex-hepta-neuron::hcsn_qvi_golden typed_decoder_rejects_wrong_versions_layout_and_nonfinite_weights
+  stdout ───
+
+    running 1 test
+    test typed_decoder_rejects_wrong_versions_layout_and_nonfinite_weights ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 3 filtered out; finished in 0.00s
+
+
+        PASS [  10.246s] (310/320) codex-hepta-neuron::hcsn_qvi_trained_predictions frozen_actual_training_predictions_are_measured_after_native_export
+  stdout ───
+
+    running 1 test
+    test frozen_actual_training_predictions_are_measured_after_native_export ... HCSN_TRAINED_PARITY {"model":"trained_raw","examples":1495,"max_logit_error":0.000020798746762640263,"rms_logit_error":0.000003003749288207244,"argmax_disagreements":0,"native_correct":1135,"torch_correct":1135,"maximum_mass_error":0.0000000000000033306690738754696,"seconds":5.1248358960000004,"precision":"native-f64-versus-retained-torch-f32"}
+    HCSN_TRAINED_PARITY {"model":"trained_anchored_folded","examples":1495,"max_logit_error":0.0001210438408669745,"rms_logit_error":0.000023288104643926707,"argmax_disagreements":0,"native_correct":1357,"torch_correct":1357,"maximum_mass_error":0.0000000000000033306690738754696,"seconds":5.117058509,"precision":"native-f64-versus-retained-torch-f32"}
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.24s
+
+
+        PASS [   0.006s] (311/320) codex-hepta-neuron::hcsn_shadow_readout rejects_bad_or_absent_pins
+  stdout ───
+
+    running 1 test
+    test rejects_bad_or_absent_pins ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.007s] (312/320) codex-hepta-neuron::hcsn_shadow_readout rejects_changes_to_feature_source_or_training_identity
+  stdout ───
+
+    running 1 test
+    test rejects_changes_to_feature_source_or_training_identity ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.011s] (313/320) codex-hepta-neuron::hcsn_shadow_readout rejects_mutated_artifact_even_with_independently_replaced_artifact_pin
+  stdout ───
+
+    running 1 test
+    test rejects_mutated_artifact_even_with_independently_replaced_artifact_pin ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.01s
+
+
+        PASS [   0.006s] (314/320) codex-hepta-neuron::hcsn_shadow_readout rejects_stale_request_digest_and_rehashed_column_permutation
+  stdout ───
+
+    running 1 test
+    test rejects_stale_request_digest_and_rehashed_column_permutation ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (315/320) codex-hepta-neuron::hcsn_shadow_readout rejects_wrong_row_origin_nonfinite_input_and_overflow
+  stdout ───
+
+    running 1 test
+    test rejects_wrong_row_origin_nonfinite_input_and_overflow ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (316/320) codex-hepta-neuron::hcsn_shadow_readout scores_48_real_frozen_rows_against_cold_pytorch
+  stdout ───
+
+    running 1 test
+    test scores_48_real_frozen_rows_against_cold_pytorch ... held=48 max_abs_py=2.22044604925031308e-16 rust_mse=0.04361951209877474 base_mse=0.02664195492682316
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.005s] (317/320) codex-hepta-neuron::hcsn_shadow_readout shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable
+  stdout ───
+
+    running 1 test
+    test shared_graph_digest_does_not_make_physical_and_legacy_rows_interchangeable ... ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 6 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (318/320) codex-hepta-neuron::plasticity_allocation_probe oversized_eligibility_projection_is_rejected_without_copying_payload
+  stdout ───
+
+    running 1 test
+    test oversized_eligibility_projection_is_rejected_without_copying_payload ... HEPTA_ALLOCATION_PROBE {"case":"eligibility_projection","largest_request":368,"limit_bytes":16384,"payload_bytes":32768,"refusal_matches":true,"requested_bytes":684,"schema":"hepta.plasticity.allocation-probe.v1","within_budget":true}
+    HEPTA_ALLOCATION_PROBE {"case":"eligibility_projection","largest_request":368,"limit_bytes":16384,"payload_bytes":65536,"refusal_matches":true,"requested_bytes":684,"schema":"hepta.plasticity.allocation-probe.v1","within_budget":true}
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (319/320) codex-hepta-neuron::plasticity_allocation_probe oversized_feedback_is_rejected_without_copying_payload
+  stdout ───
+
+    running 1 test
+    test oversized_feedback_is_rejected_without_copying_payload ... HEPTA_ALLOCATION_PROBE {"case":"feedback","largest_request":368,"limit_bytes":16384,"payload_bytes":32768,"refusal_matches":true,"requested_bytes":699,"schema":"hepta.plasticity.allocation-probe.v1","within_budget":true}
+    HEPTA_ALLOCATION_PROBE {"case":"feedback","largest_request":368,"limit_bytes":16384,"payload_bytes":65536,"refusal_matches":true,"requested_bytes":699,"schema":"hepta.plasticity.allocation-probe.v1","within_budget":true}
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+        PASS [   0.004s] (320/320) codex-hepta-neuron::plasticity_allocation_probe oversized_modulator_projection_is_rejected_without_copying_payload
+  stdout ───
+
+    running 1 test
+    test oversized_modulator_projection_is_rejected_without_copying_payload ... HEPTA_ALLOCATION_PROBE {"case":"modulator_projection","largest_request":368,"limit_bytes":16384,"payload_bytes":32768,"refusal_matches":true,"requested_bytes":703,"schema":"hepta.plasticity.allocation-probe.v1","within_budget":true}
+    HEPTA_ALLOCATION_PROBE {"case":"modulator_projection","largest_request":368,"limit_bytes":16384,"payload_bytes":65536,"refusal_matches":true,"requested_bytes":703,"schema":"hepta.plasticity.allocation-probe.v1","within_budget":true}
+    ok
+
+    test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 2 filtered out; finished in 0.00s
+
+
+────────────
+     Summary [  15.269s] 320 tests run: 320 passed, 0 skipped

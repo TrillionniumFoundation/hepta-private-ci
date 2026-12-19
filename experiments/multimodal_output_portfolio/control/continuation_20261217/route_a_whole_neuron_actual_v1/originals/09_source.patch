@@ -1,0 +1,31 @@
+diff --git a/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs b/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs
+index d9f46f38dccd78bffe7b373dfddd95df846bba09..4441ab418c233b4503d36daa25713eaa7f83d05d 100644
+--- a/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs
++++ b/codex-rs/hepta-neuron/src/f32_word_cell_tests.rs
+@@ -184,7 +184,7 @@ fn f32_cell_indeterminate_dispatch_keeps_pending_and_reads_only_original() {
+     assert_eq!(pending.model_request.feature_vector_q24, bound.feature_vector_q24());
+     assert_eq!(bound.execute(&definition, &mut owner, &mut control, || 20), Err(CellExecutionError::InferencePending));
+     assert_eq!(control.calls, 1);
+-    let mut changed = state.clone();
++    let mut changed = state;
+     changed.generated_prefix = Some(vec![0]);
+     let different = checked(profile.bind(&source, &request, &changed));
+     assert!(matches!(different.recover(&definition, &owner, &mut control, 20), Err(CellExecutionError::OperationConflict)));
+@@ -242,7 +242,7 @@ fn f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input() {
+     let original = invalid.clone();
+     assert_eq!(profile.bind(&source, &invalid, &state), Err(CellExecutionError::EncodingMismatch));
+     assert_eq!(invalid, original);
+-    changed = state.clone();
++    changed = state;
+     changed.generated_prefix = Some(vec![0; 6]);
+     assert_eq!(profile.bind(&source, &request, &changed), Err(CellExecutionError::CapacityExceeded));
+     let ids: Vec<_> = request.candidates.iter().map(|x| x.candidate_id.clone()).collect();
+@@ -250,7 +250,7 @@ fn f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input() {
+     assert_eq!(maximum.feature_width(), 512);
+     assert_eq!(F32WordCellProfileV1::new(profile.stem.clone(), [1423, 0, 0], ids),
+         Err(CellExecutionError::CapacityExceeded));
+-    assert_eq!(F32WordCellProfileV1::new(profile.stem.clone(), [0; 3], vec![id("a"), id("a")]),
++    assert_eq!(F32WordCellProfileV1::new(profile.stem, [0; 3], vec![id("a"), id("a")]),
+         Err(CellExecutionError::InvalidDefinition));
+ }
+ 
