@@ -1,0 +1,149 @@
+{
+  "schema": "hcsn.population.raw-audit.public-summary.v1",
+  "passed": true,
+  "producer_source_commit": "a81e04679d50d65596a04d66ac1c8c38380a68b6",
+  "original_results_commit": "5a0f8cbc69ecbe0f2c8563e00fb2686ef8b75e97",
+  "review_source_commit": "b9c8464be03abaf7c75ed4c430b95e05105119a3",
+  "review_freeze_sha256": "102e1a2dee6a3e9c32c092bd64b5f8a2e5c8d4306bfbec2f15f568b64f5a2bda",
+  "original_files_checked_before_after": 376,
+  "original_npz_decoded": 149,
+  "original_identities_unchanged": true,
+  "original_gates_reconstructed": 185,
+  "independent_checks": 1308,
+  "checks_total": 1493,
+  "checks_failed": 0,
+  "exceptions": [],
+  "counts_from_original_artifact_pairs": {
+    "forward": 41,
+    "reverse": 4,
+    "step": 9,
+    "checked": 3,
+    "features": 3,
+    "coefficients": 3,
+    "generator": 3,
+    "linear_solve": 6
+  },
+  "metrics": {
+    "local_transport": {
+      "records": 36,
+      "elements": 66974,
+      "max_absolute_error": 1.5687647856382832e-16,
+      "worst_check": "varying_input_short_queue/fd_0_0_plus/local_transport"
+    },
+    "coefficient_fields": {
+      "records": 234,
+      "elements": 213976,
+      "max_absolute_error": 2.988142311856383e-15,
+      "worst_check": "varying_input_long_queue/fd_1_2_minus/rates/down"
+    },
+    "feature_fields": {
+      "records": 117,
+      "elements": 1032,
+      "max_absolute_error": 9.262936763282904e-17,
+      "worst_check": "constant_grid_16/features/risk"
+    },
+    "mp80_adjoint": {
+      "records": 28,
+      "elements": 12044,
+      "max_absolute_error": 7.771561172376096e-16,
+      "worst_check": "varying_input_long_queue/mass_adjoint/independent_active_adjoint"
+    },
+    "mp80_linear_residual": {
+      "records": 6,
+      "elements": 112,
+      "max_absolute_error": 4.618527782440651e-14,
+      "worst_check": "constant_grid_32/mp80_mean_residual"
+    },
+    "fd_original": {
+      "records": 16,
+      "elements": 16,
+      "max_absolute_error": 7.234031667792309e-12,
+      "worst_check": "varying_input_short_queue_fd_1_2"
+    },
+    "all_forward_mass_change": {
+      "records": 36,
+      "elements": 3850,
+      "max_absolute_error": 1.1102230246251565e-15,
+      "worst_check": "varying_input_long_queue/fd_0_2_minus/conserved_mass"
+    },
+    "base_mass_change": {
+      "records": 2,
+      "elements": 226,
+      "max_absolute_error": 7.771561172376096e-16,
+      "worst_check": "varying_input_long_queue_mass"
+    }
+  },
+  "audit_cost": {
+    "wall_seconds": 14.30510859300557,
+    "child_user_seconds": 13.821827,
+    "child_system_seconds": 0.230154,
+    "child_maxrss_bytes_linux": 48828416,
+    "child_affinity_cpu": 0,
+    "thread_scope": "Six environment requests and child single-CPU affinity; native thread getter not queried."
+  },
+  "audit_before_summary_seconds": 14.064021459002106,
+  "raw_review_sha256": "771359c881c4c5629ebbb02cccbd0578aa1082bb1fc28888ae5f7a179ca0f86a",
+  "raw_archive": {
+    "bytes": 467717,
+    "sha256": "3e420d9ccf59749a03e10b767376ff5294bbfc5298b233a4ca578c60a1bde8a1",
+    "git_blob": "7279ab4a60ec97a00767cf4891d142924467583b",
+    "members": 28
+  },
+  "producer_imports": 0,
+  "producer_calls": 0,
+  "new_linear_solves": 0,
+  "known_static_range_limits": [
+    "Original sigmoid*(1-sigmoid) prematurely loses representable positive-tail derivatives; scaling can amplify the error. Fixed moderate panel does not qualify the whole accepted domain.",
+    "Original variance>0 check does not exclude D=variance/2 underflow to zero. Requires separate revision and fixed extreme-point qualification, without modifying original bytes.",
+    "Reset-sum input tolerance differs from exact unit-mass theorem; original panel uses exactly representable one-hot reset."
+  ],
+  "constant_grid_observations": [
+    {
+      "nodes": 8,
+      "spacing": 0.125,
+      "step": 0.00390625,
+      "queue_length": 16,
+      "refractory": 0.0625,
+      "finite_mean_at_reset": 0.904892546867856,
+      "continuum_mean_at_reset": 0.9414901778260607,
+      "mean_error": 0.036597630958204674,
+      "stationary_rate": 1.033706537473043,
+      "continuum_rate": 0.9960256804158177,
+      "top_generator": 0.3125,
+      "top_continuum_generator": 0.25,
+      "linear_solves": 2
+    },
+    {
+      "nodes": 16,
+      "spacing": 0.0625,
+      "step": 0.0009765625,
+      "queue_length": 64,
+      "refractory": 0.0625,
+      "finite_mean_at_reset": 0.9224307431505924,
+      "continuum_mean_at_reset": 0.9414901778260607,
+      "mean_error": 0.019059434675468334,
+      "stationary_rate": 1.0152998136713696,
+      "continuum_rate": 0.9960256804158177,
+      "top_generator": 0.28125,
+      "top_continuum_generator": 0.25,
+      "linear_solves": 2,
+      "observed_mean_order": 0.9412449349357378
+    },
+    {
+      "nodes": 32,
+      "spacing": 0.03125,
+      "step": 0.000244140625,
+      "queue_length": 256,
+      "refractory": 0.0625,
+      "finite_mean_at_reset": 0.9317975528488288,
+      "continuum_mean_at_reset": 0.9414901778260607,
+      "mean_error": 0.00969262497723189,
+      "stationary_rate": 1.0057351515497879,
+      "continuum_rate": 0.9960256804158177,
+      "top_generator": 0.265625,
+      "top_continuum_generator": 0.25,
+      "linear_solves": 2,
+      "observed_mean_order": 0.9755459905079602
+    }
+  ]
+}
