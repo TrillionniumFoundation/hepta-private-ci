@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "supervisor-restart",
     feature = "memory-candidate-admission",
     feature = "artifact-lifecycle",
     feature = "ledger-validation",
