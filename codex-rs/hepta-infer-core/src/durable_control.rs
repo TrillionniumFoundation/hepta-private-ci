@@ -9,9 +9,30 @@ use std::fs::{self};
 use std::io::BufRead;
 use std::io::BufReader;
 use std::io::Read;
+use std::io::Seek;
 use std::io::Write;
 use std::path::Path;
 use std::path::PathBuf;
+
+use serde::Deserialize;
+use serde::Serialize;
+
+#[path = "journal_checkpoint_frame.rs"]
+mod checkpoint_frame;
+#[path = "generation_control.rs"]
+pub mod generation;
+#[path = "generation_journal_maintenance.rs"]
+mod generation_maintenance;
+#[cfg(feature = "qualification-owned-file-read")]
+#[path = "durable_control_observation.rs"]
+mod observation;
+#[cfg(target_os = "linux")]
+#[path = "durable_control_file.rs"]
+mod owned_file;
+use generation_maintenance::push_image_line;
+use generation_maintenance::replay_legacy_checkpoint;
+
+const LEGACY_CHECKPOINT_PREFIX: &str = "legacy-checkpoint-v1|";
 
 #[path = "native_capture_journal.rs"]
 pub mod capture;
@@ -25,7 +46,8 @@ const MAX_JOURNAL_BYTES: u64 = 64 * 1024 * 1024;
 const MAX_JOURNAL_LINE_BYTES: usize = 8 * 1024 * 1024;
 const MAX_TOKENS: u32 = 1_000_000;
 
-#[derive(Clone, Copy, Debug, Eq, PartialEq)]
+#[derive(Clone, Copy, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(rename_all = "snake_case")]
 pub enum RequestState {
     Pending,
     Reserved,
@@ -73,7 +95,8 @@ impl RequestState {
     }
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct InferenceRequest {
     pub request_id: String,
     pub principal_id: String,
@@ -84,7 +107,8 @@ pub struct InferenceRequest {
     pub semantic_digest: String,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Reservation {
     pub reservation_id: String,
     pub quota_units: u64,
@@ -93,14 +117,16 @@ pub struct Reservation {
     pub valid_until_ms: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct Assignment {
     pub worker_id: String,
     pub worker_generation: u64,
     pub assignment_digest: String,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct TerminalObservation {
     pub request_id: String,
     pub reservation_id: String,
@@ -115,7 +141,8 @@ pub struct TerminalObservation {
     pub usage_units: u64,
 }
 
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Deserialize, Eq, PartialEq, Serialize)]
+#[serde(deny_unknown_fields)]
 pub struct RequestRecord {
     pub request: InferenceRequest,
     pub revision: u64,
@@ -134,6 +161,27 @@ pub struct ControlReceipt {
     pub state: RequestState,
     pub idempotent: bool,
     pub terminal_observed: bool,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JournalCompactionReceipt {
+    pub before_bytes: u64,
+    pub after_bytes: u64,
+    pub legacy_records: usize,
+    pub native_records: usize,
+    pub generation_records: usize,
+    pub reserved_headroom_bytes: u64,
+}
+
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct JournalCapacityStatus {
+    pub journal_bytes: u64,
+    pub maximum_journal_bytes: u64,
+    pub reserved_headroom_bytes: u64,
+    pub admissible_bytes: u64,
+    pub legacy_records: usize,
+    pub native_records: usize,
+    pub generation_records: usize,
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -175,8 +223,11 @@ impl From<std::io::Error> for Error {
 pub struct DurableInferenceControl {
     path: PathBuf,
     file: File,
+    // An owned descriptor's diagnostic label grants no directory-entry replacement.
+    owns_path: bool,
     records: BTreeMap<String, RequestRecord>,
     native: native::NativeJournal,
+    generation: generation::GenerationJournal,
     capture: capture::NativeCaptureJournal,
     material: material::NativeTurnMaterialJournal,
     capacity: usize,
@@ -210,18 +261,55 @@ impl DurableInferenceControl {
             options.mode(0o600);
         }
         let file = options.open(&path)?;
+        let control = Self::replay_file(file, &path, capacity, /*owns_path*/ true)?;
+        #[cfg(unix)]
+        {
+            let parent = path
+                .parent()
+                .filter(|parent| !parent.as_os_str().is_empty())
+                .unwrap_or_else(|| Path::new("."));
+            File::open(parent)?.sync_all()?;
+        }
+        Ok(control)
+    }
+
+    /// Replay an already opened, host-selected Linux read/append file. The path
+    /// is diagnostic only: replay, locking and append-sync use this descriptor.
+    /// The caller must not retain a writer or change its shared descriptor flags.
+    #[cfg(target_os = "linux")]
+    pub fn open_file(file: File, path: impl AsRef<Path>, capacity: usize) -> Result<Self, Error> {
+        owned_file::validate_read_append(&file)?;
+        Self::replay_file(file, path, capacity, /*owns_path*/ false)
+    }
+
+    fn replay_file(
+        mut file: File,
+        path: impl AsRef<Path>,
+        capacity: usize,
+        owns_path: bool,
+    ) -> Result<Self, Error> {
+        if capacity == 0 || capacity > MAX_RECORDS {
+            return Err(Error::CapacityExceeded);
+        }
+        if !file.metadata()?.is_file() {
+            return Err(Error::CorruptJournal("journal is not a regular file"));
+        }
+        let path = path.as_ref().to_path_buf();
         // Lock before replay: two owners must never admit from the same stale cut.
         file.try_lock().map_err(|error| match error {
             std::fs::TryLockError::WouldBlock => Error::WriterUnavailable,
             std::fs::TryLockError::Error(error) => Error::from(error),
         })?;
+        file.rewind()?;
         let mut records = BTreeMap::new();
         let mut native = native::NativeJournal::default();
+        let mut generation = generation::GenerationJournal::default();
         let mut capture = capture::NativeCaptureJournal::default();
         let mut material = material::NativeTurnMaterialJournal::default();
         let mut reader = BufReader::new(file.try_clone()?);
         let mut journal_bytes = 0_u64;
         let mut line = Vec::new();
+        let mut checkpoint_frame = checkpoint_frame::CheckpointFrame::default();
         loop {
             line.clear();
             // Bound actual reads and allocation, including files whose metadata
@@ -246,7 +334,16 @@ impl DurableInferenceControl {
             if line.is_empty() {
                 continue;
             }
-            if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
+            if checkpoint_frame.observe(line, capacity)? {
+                continue;
+            }
+            if let Some(json) = line.strip_prefix(LEGACY_CHECKPOINT_PREFIX) {
+                replay_legacy_checkpoint(&mut records, json)?;
+            } else if let Some(json) = line.strip_prefix(generation::CHECKPOINT_PREFIX) {
+                generation.replay_checkpoint(json)?;
+            } else if let Some(json) = line.strip_prefix(generation::JOURNAL_PREFIX) {
+                generation.replay(json)?;
+            } else if let Some(json) = line.strip_prefix(native::JOURNAL_PREFIX) {
                 native.replay(json)?;
             } else if let Some(json) = line.strip_prefix(capture::JOURNAL_PREFIX) {
                 capture.replay(json, &native.records)?;
@@ -255,27 +352,54 @@ impl DurableInferenceControl {
             } else {
                 apply_event(&mut records, &decode_event(line)?, /*replay*/ true)?;
             }
-            if records.len() + native.records.len() > capacity
+            if records.len() + native.records.len() + generation.records.len() > capacity
                 || capture.records.len() > capacity
                 || material.records.len() > capacity
-                || records.keys().any(|id| native.records.contains_key(id))
+                || records.keys().any(|id| {
+                    native.records.contains_key(id) || generation.records.contains_key(id)
+                })
+                || native
+                    .records
+                    .keys()
+                    .any(|id| generation.records.contains_key(id))
+            {
+                return Err(Error::CapacityExceeded);
+            }
+            let generation_reserved = generation.reserved_bytes()?;
+            let reserved = capture
+                .pending_response_bytes()
+                .checked_add(material.pending_completion_bytes())
+                .and_then(|bytes| bytes.checked_add(generation_reserved))
+                .ok_or(Error::ArithmeticOverflow)?;
+            if journal_bytes
+                .checked_add(reserved)
+                .ok_or(Error::ArithmeticOverflow)?
+                > MAX_JOURNAL_BYTES
             {
                 return Err(Error::CapacityExceeded);
             }
         }
-        #[cfg(unix)]
+        checkpoint_frame.finish()?;
+        let generation_reserved = generation.reserved_bytes()?;
+        let reserved = capture
+            .pending_response_bytes()
+            .checked_add(material.pending_completion_bytes())
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .ok_or(Error::ArithmeticOverflow)?;
+        if journal_bytes
+            .checked_add(reserved)
+            .ok_or(Error::ArithmeticOverflow)?
+            > MAX_JOURNAL_BYTES
         {
-            let parent = path
-                .parent()
-                .filter(|parent| !parent.as_os_str().is_empty())
-                .unwrap_or_else(|| Path::new("."));
-            File::open(parent)?.sync_all()?;
+            return Err(Error::CapacityExceeded);
         }
         Ok(Self {
             path,
             file,
+            owns_path,
             records,
             native,
+            generation,
             capture,
             material,
             capacity,
@@ -296,10 +420,14 @@ impl DurableInferenceControl {
             }
             return Err(Error::Conflict);
         }
-        if self.native.records.contains_key(&request.request_id) {
+        if self.native.records.contains_key(&request.request_id)
+            || self.generation.records.contains_key(&request.request_id)
+        {
             return Err(Error::Conflict);
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len() + self.native.records.len() + self.generation.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
         let event = Event::Submit(request);
@@ -490,6 +618,33 @@ impl DurableInferenceControl {
         pending_response_bytes: u64,
         pending_material_bytes: u64,
     ) -> Result<(), Error> {
+        self.append_with_all_budgets(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            self.generation.reserved_bytes()?,
+        )
+    }
+
+    fn required_append_bytes(
+        &self,
+        next_bytes: u64,
+        generation_reserved: u64,
+    ) -> Result<u64, Error> {
+        let native_reserved = self.native.required_headroom_bytes()?;
+        next_bytes
+            .checked_add(self.capture.pending_response_bytes())
+            .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
+            .and_then(|bytes| bytes.checked_add(native_reserved))
+            .ok_or(Error::ArithmeticOverflow)
+    }
+
+    fn ensure_append_capacity(
+        &self,
+        encoded: &str,
+        generation_reserved: u64,
+    ) -> Result<u64, Error> {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
@@ -497,11 +652,79 @@ impl DurableInferenceControl {
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
-        let required_bytes = next_bytes
-            .checked_add(pending_response_bytes)
-            .and_then(|bytes| bytes.checked_add(pending_material_bytes))
+        if encoded.len() > MAX_JOURNAL_LINE_BYTES
+            || self.required_append_bytes(next_bytes, generation_reserved)? > MAX_JOURNAL_BYTES
+        {
+            return Err(Error::CapacityExceeded);
+        }
+        Ok(next_bytes)
+    }
+
+    fn append_with_generation_reserve(
+        &mut self,
+        encoded: &str,
+        generation_reserved: u64,
+    ) -> Result<(), Error> {
+        self.append_with_all_budgets(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            generation_reserved,
+        )
+    }
+
+    fn append_with_all_budgets(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        generation_reserved: u64,
+    ) -> Result<(), Error> {
+        self.append_with_liability_budgets(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            self.native.required_headroom_bytes()?,
+        )
+    }
+
+    fn append_with_native_reserve(
+        &mut self,
+        encoded: &str,
+        native_reserved: u64,
+    ) -> Result<(), Error> {
+        self.append_with_liability_budgets(
+            encoded,
+            self.capture.pending_response_bytes(),
+            self.material.pending_completion_bytes(),
+            self.generation.reserved_bytes()?,
+            native_reserved,
+        )
+    }
+
+    fn append_with_liability_budgets(
+        &mut self,
+        encoded: &str,
+        pending_response_bytes: u64,
+        pending_material_bytes: u64,
+        generation_reserved: u64,
+        native_reserved: u64,
+    ) -> Result<(), Error> {
+        if self.poisoned {
+            return Err(Error::WriterUnavailable);
+        }
+        let next_bytes = self
+            .journal_bytes
+            .checked_add(encoded.len() as u64)
             .ok_or(Error::ArithmeticOverflow)?;
-        if encoded.len() > MAX_JOURNAL_LINE_BYTES || required_bytes > MAX_JOURNAL_BYTES {
+        if !self.append_fits_with_liabilities(
+            encoded,
+            pending_response_bytes,
+            pending_material_bytes,
+            generation_reserved,
+            native_reserved,
+        )? {
             return Err(Error::CapacityExceeded);
         }
         let persisted = self
@@ -937,3 +1160,7 @@ mod tests;
 #[cfg(test)]
 #[path = "durable_history_tests.rs"]
 mod history_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "durable_control_file_tests.rs"]
+mod owned_file_tests;

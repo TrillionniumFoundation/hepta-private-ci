@@ -134,11 +134,13 @@ impl DurableInferenceControl {
         let encoded = encode(&event)?;
         // Keep the original native dispatch/output headroom, and leave space
         // for the bounded response before asking the external Observer.
+        let generation_reserved = self.generation.reserved_bytes()?;
         let reserved = self
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .and_then(|bytes| bytes.checked_add(self.capture.pending_response_bytes()))
             .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|bytes| bytes.checked_add(generation_reserved))
             .and_then(|bytes| bytes.checked_add(RESPONSE_RESERVE_BYTES))
             .and_then(|bytes| bytes.checked_add(2 * super::MAX_JOURNAL_LINE_BYTES as u64))
             .ok_or(Error::ArithmeticOverflow)?;

@@ -21,6 +21,7 @@ impl DurableInferenceControl {
             .maximum_in_flight
             .is_some_and(|limit| limit != maximum_in_flight)
             || self.records.contains_key(&request.request_id)
+            || self.generation.records.contains_key(&request.request_id)
         {
             return Err(Error::Conflict);
         }
@@ -31,7 +32,9 @@ impl DurableInferenceControl {
                 Err(Error::Conflict)
             };
         }
-        if self.records.len() + self.native.records.len() >= self.capacity {
+        if self.records.len() + self.native.records.len() + self.generation.records.len()
+            >= self.capacity
+        {
             return Err(Error::CapacityExceeded);
         }
         self.ensure_native_dispatch_space()?;
@@ -109,7 +112,8 @@ impl DurableInferenceControl {
         request_id: &str,
         dispatch: NativeDispatch,
     ) -> Result<NativeRunRecord, Error> {
-        self.ensure_native_dispatch_space()?;
+        // This already-admitted identity owns its dispatch and terminal bytes.
+        // Consume that liability instead of forcing maintenance at a full WAL.
         self.commit_native(
             request_id,
             Event::Dispatch {

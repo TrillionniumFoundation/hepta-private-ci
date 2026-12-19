@@ -6,6 +6,7 @@
 //! be reviewed independently while compiling as this single module.
 
 include!("native_control_v2_types.rs");
+include!("native_liability.rs");
 include!("native_control_v2_control_a.rs");
 include!("native_control_v2_control_b.rs");
 include!("native_control_v2_control_c.rs");

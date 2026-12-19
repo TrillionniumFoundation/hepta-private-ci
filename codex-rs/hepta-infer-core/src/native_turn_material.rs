@@ -131,11 +131,13 @@ impl DurableInferenceControl {
         }
         let event = Event::Input { input };
         let encoded = encode(&event)?;
+        let generation_reserved = self.generation.reserved_bytes()?;
         let required = self
             .journal_bytes
             .checked_add(encoded.len() as u64)
             .and_then(|n| n.checked_add(self.capture.pending_response_bytes()))
             .and_then(|n| n.checked_add(self.material.pending_completion_bytes()))
+            .and_then(|n| n.checked_add(generation_reserved))
             .and_then(|n| n.checked_add(COMPLETION_RESERVE))
             .and_then(|n| n.checked_add(2 * super::MAX_JOURNAL_LINE_BYTES as u64))
             .ok_or(Error::ArithmeticOverflow)?;

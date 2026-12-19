@@ -682,3 +682,6 @@ fn typed_digest_material_round_trips_real_journal_and_rejects_noncanonical_wire(
     }
     std::fs::remove_file(path).unwrap();
 }
+
+#[path = "generation_optional_budget_tests.rs"]
+mod generation_budget_tests;

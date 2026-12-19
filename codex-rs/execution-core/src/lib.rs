@@ -8,6 +8,7 @@
 #![forbid(unsafe_code)]
 
 mod journal;
+mod native_loop;
 pub mod ports;
 mod record;
 pub mod shadow_loop;
@@ -19,6 +20,11 @@ pub use shadow_loop::ShadowStepCommitVerifier;
 pub use journal::EffectReceiptVerifier;
 pub use journal::ExecutionJournal;
 pub use journal::ExecutionVerifier;
+pub use native_loop::NativeExternalKindV1;
+pub use native_loop::NativeExternalObservationV1;
+pub use native_loop::NativeLoopCursorV1;
+pub use native_loop::NativeLoopObserver;
+pub use native_loop::NativeLoopPhaseV1;
 pub use ports::AgentLoopPort;
 pub use ports::AgentStepDisposition;
 pub use ports::AgentStepObservationV1;

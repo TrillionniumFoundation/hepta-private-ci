@@ -1,4 +1,6 @@
 use super::*;
+use pretty_assertions::assert_eq;
+use pretty_assertions::assert_ne;
 
 fn id(value: &str) -> StableId {
     StableId::new(value).expect("valid test id")
@@ -287,4 +289,54 @@ fn typed_split_binds_to_generic_runtime_delta() {
         )
         .expect("runtime candidate");
     candidate.validate().expect("validated runtime candidate");
+}
+
+#[test]
+fn copy_transform_requires_matching_schema_and_no_mapping() {
+    let mut value = split();
+    value.state.recurrent = transform(/*seed*/ 120, CellStateTransformKindV1::Copy);
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::StateSchemaMismatch(
+            "recurrent state"
+        ))
+    );
+    value.state.recurrent.target_schema_digest = value.state.recurrent.source_schema_digest;
+    value.validate_plan().expect("same-schema copy");
+    value.state.recurrent.mapping_digest = digest(/*seed*/ 200);
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::UnexpectedTransformDigest(
+            "recurrent state"
+        ))
+    );
+}
+
+#[test]
+fn shared_cell_adapters_require_one_digest() {
+    let mut value = split();
+    value.validate_plan().expect("distinct mutable adapters");
+    value.inheritance.cell_adapter_mode = CellBundleModeV1::SharedImmutable;
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::InheritanceModeMismatch(
+            "cell adapter"
+        ))
+    );
+    value.inheritance.children[1].cell_adapter_digest =
+        value.inheritance.children[0].cell_adapter_digest;
+    value.validate_plan().expect("shared adapter identity");
+}
+
+#[test]
+fn shared_heads_require_one_digest() {
+    let mut value = split();
+    value.validate_plan().expect("distinct mutable heads");
+    value.inheritance.head_mode = CellBundleModeV1::SharedImmutable;
+    assert_eq!(
+        value.validate_plan(),
+        Err(CellSplitContractErrorV1::InheritanceModeMismatch("head"))
+    );
+    value.inheritance.children[1].head_digest = value.inheritance.children[0].head_digest;
+    value.validate_plan().expect("shared head identity");
 }

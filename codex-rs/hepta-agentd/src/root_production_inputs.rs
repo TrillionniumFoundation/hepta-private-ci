@@ -34,6 +34,17 @@ use crate::HostAuthorityPublicBootstrapV1;
 use crate::HostAuthorityPublicConsumerV1;
 use crate::authority_host_config::HostAuthorityRegistration;
 
+#[path = "root_generation_publication_connection.rs"]
+mod publication_connection;
+pub(crate) use publication_connection::OriginalQ24SuccessorSession;
+pub(crate) use publication_connection::OriginalRootBEvaluationConnectionV1;
+pub use publication_connection::RootGenerationPublicationConnectionV1;
+pub(crate) use publication_connection::RootGenerationPublicationSlot;
+#[path = "root_historical_task_connection.rs"]
+mod historical_connection;
+pub(crate) use historical_connection::RootHistoricalTaskReadConnectionV1;
+use historical_connection::RootHistoricalTaskReadSlot;
+
 #[path = "root_consumer_custody.rs"]
 mod consumer_custody;
 
@@ -47,6 +58,27 @@ pub struct AgentdRootProductionInputs {
     pub notes: FinalUseAuthority,
     pub grants: Arc<AgentdUnixFinalUseGrantProvider>,
     pub bootstrap: HostAuthorityPublicBootstrapV1,
+    pub(crate) publication_connection: RootGenerationPublicationSlot,
+    pub(crate) historical_read_connection: RootHistoricalTaskReadSlot,
+}
+
+impl AgentdRootProductionInputs {
+    /// Take the sole original publication connection before this owner moves
+    /// into the runtime. Failed validation consumes it; there is no renewal.
+    pub fn take_generation_publication_connection(
+        &mut self,
+    ) -> Result<RootGenerationPublicationConnectionV1, AgentdError> {
+        RootGenerationPublicationSlot::take_original_connection(&mut self.publication_connection)
+    }
+
+    pub(crate) fn take_historical_task_read_connection(
+        &mut self,
+    ) -> Result<RootHistoricalTaskReadConnectionV1, AgentdError> {
+        RootHistoricalTaskReadSlot::take_original_connection(
+            &mut self.historical_read_connection,
+            &self.session,
+        )
+    }
 }
 
 /// Bootstrap only from the trusted launcher's original sealed descriptor and
@@ -241,6 +273,12 @@ async fn receive_retaining_writer_before(
         .map_err(AgentdError::GenerationFenced)?;
     remaining(end)?;
     require_original_consumer_session(&session, &bundle, expected, end)?;
+    let publication_connection =
+        RootGenerationPublicationSlot::capture_after_original_receive(&session, &bundle, expected)?;
+    let historical_read_connection = RootHistoricalTaskReadSlot::capture_after_original_receive(
+        &session, &bundle, expected, end,
+    )?;
+    remaining(end)?;
     Ok(AgentdRootProductionInputs {
         session,
         checkpoint,
@@ -248,12 +286,14 @@ async fn receive_retaining_writer_before(
         notes,
         grants,
         bootstrap: bundle,
+        publication_connection,
+        historical_read_connection,
     })
 }
 
-// Preserve the final original consumer admission of the five-lane receiver.
-// Publication and historical-read capabilities are independent protocols and
-// are not manufactured by this Notes/Calculator composition.
+// Preserve the final original consumer admission before capturing the
+// independent read-only connection slots. This check creates no FinalUse
+// owner, issuer, grant, or replacement session.
 fn require_original_consumer_session(
     session: &AgentdRootAuthoritySession,
     original: &HostAuthorityPublicBootstrapV1,

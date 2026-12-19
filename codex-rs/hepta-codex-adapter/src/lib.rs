@@ -775,3 +775,6 @@ mod deadline_digest_tests;
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+mod execution_core;
+pub use execution_core::canonical_codex_intent_v1;

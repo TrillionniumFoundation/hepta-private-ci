@@ -51,6 +51,9 @@ mod objective_current;
 
 pub(crate) use objective_current::CurrentObjectiveReadV1;
 
+#[path = "state_neuron_generation.rs"]
+pub(crate) mod neuron_generation;
+
 pub(crate) struct AgentdState {
     physical_runtime: std::sync::OnceLock<intelligence_physical::PhysicalRuntimeBindingV1>,
     pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
@@ -82,6 +85,7 @@ pub(crate) struct AgentdState {
     plasticity_runtime: std::sync::OnceLock<
         crate::plasticity_learning_producer::AgentdLearningPlasticityProducerV1,
     >,
+    neuron_generation: Mutex<Option<Arc<neuron_generation::NeuronGenerationProjection>>>,
     identity: AgentdIdentity,
     registry: FleetRegistry,
     generation_reads: Arc<tokio::sync::Semaphore>,
@@ -247,6 +251,7 @@ impl AgentdState {
             cognitive_retrieval_context: std::sync::OnceLock::new(),
             cognitive_retrieval_learning: std::sync::OnceLock::new(),
             plasticity_runtime: std::sync::OnceLock::new(),
+            neuron_generation: Mutex::new(None),
             intuition_policy: std::sync::OnceLock::new(),
             intuition_serving_profile,
             runtime: Mutex::new(RuntimeState {
@@ -620,6 +625,11 @@ impl AgentdState {
                 drained.map_err(run_error)?;
             }
         }
+        let draining = runtime.lifecycle == AgentLifecycle::Draining;
+        drop(runtime);
+        if draining {
+            self.close_neuron_generation_admission()?;
+        }
         Ok(GenerationObservationOutcome::Applied)
     }
 
@@ -699,6 +709,7 @@ impl AgentdState {
             .map_err(poisoned_state)?
             .push(AgentdEventKind::Draining);
         drop(runtime);
+        self.close_neuron_generation_admission()?;
         let mut runs = self.runs.lock().map_err(poisoned_state)?;
         let drained = runs.begin_drain(unix_now_ms()?, "agentd_shutdown");
         self.observe_intelligence_runs(&runs);
@@ -737,6 +748,7 @@ impl AgentdState {
         automation_blockers: u32,
     ) -> Result<DrainSnapshot, AgentdError> {
         self.refresh_generation()?;
+        let generation_blockers = self.neuron_generation_drain_blockers()?;
         let runtime = self.runtime.lock().map_err(poisoned_state)?;
         let running_turns = u32::try_from(self.app_server_drain.running_turns()).map_err(|_| {
             AgentdError::Protocol("running assistant turn count exceeds u32".to_string())
@@ -750,7 +762,8 @@ impl AgentdState {
                 && !runtime.fenced
                 && self.app_server_drain.drained()
                 && running_turns == 0
-                && automation_blockers == 0,
+                && automation_blockers == 0
+                && generation_blockers == 0,
             lifecycle: runtime.lifecycle,
             fenced: runtime.fenced,
         })

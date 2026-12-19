@@ -780,7 +780,9 @@ fn reject_durable_path(path: &Path) -> Result<(), ControlOwnerErrorV1> {
 fn encode_durable_control(
     owner: &InMemoryControlRoleOwnerV1,
 ) -> Result<Vec<u8>, ControlOwnerErrorV1> {
-    if owner.records.len() > DURABLE_CONTROL_MAX_RECORDS_V1 {
+    if owner.records.len() > DURABLE_CONTROL_MAX_RECORDS_V1
+        || owner.active_generations.len() > DURABLE_CONTROL_MAX_RECORDS_V1
+    {
         return Err(ControlOwnerErrorV1::InvalidDurableSnapshot);
     }
     let mut bytes = Vec::with_capacity(128 + owner.records.len() * 512);
@@ -1535,3 +1537,7 @@ mod snapshot_read_tests;
 #[cfg(test)]
 #[path = "control_receipt_tag_tests.rs"]
 mod receipt_tag_tests;
+
+#[cfg(test)]
+#[path = "control_snapshot_bound_tests.rs"]
+mod snapshot_bound_tests;

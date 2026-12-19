@@ -6,8 +6,11 @@ mod authbus;
 mod capabilities;
 mod evidence;
 pub mod frozen_credit;
+mod generation;
 mod memory_cell;
 mod objective_history;
+mod q24_completed_history;
+mod q24_terminal_acceptance;
 pub use authbus::AuthBusObjectiveBody;
 pub use authbus::AuthBusObjectiveIngress;
 pub use authbus::AuthBusTextBody;
@@ -31,6 +34,19 @@ pub use evidence::KernelEvidenceResult;
 pub use evidence::KernelEvidenceVerifyV1;
 pub use evidence::MAX_KERNEL_EVIDENCE_ENVELOPE_BYTES;
 pub use evidence::MAX_KERNEL_EVIDENCE_REQUIRED_ROLES;
+pub use generation::AGENTD_GENERATION_CONTROL_CAPABILITY;
+pub use generation::GenerationControlRequestV1;
+pub use generation::GenerationControlResponseV1;
+pub use generation::GenerationCostSummaryV1;
+pub use generation::GenerationCostTotalV1;
+pub use generation::GenerationDispositionV1;
+pub use generation::GenerationOutputReferenceV1;
+pub use generation::GenerationPendingV1;
+pub use generation::GenerationReceiptV1;
+pub use generation::GenerationStatusV1;
+pub use generation::GenerationStepV1;
+pub use generation::MAX_GENERATION_CONTROL_INPUT_BYTES;
+pub use generation::MAX_GENERATION_OUTPUT_PAGE_BYTES;
 pub use memory_cell::MemoryCellReadIngress;
 pub use memory_cell::MemoryCellReadSnapshot;
 pub use memory_cell::MemoryCellReadState;
@@ -41,6 +57,9 @@ pub use objective_history::ObjectiveAdmissionQuery;
 pub use objective_history::ObjectiveAdmissionUnknownReason;
 pub use objective_history::ObjectiveJournalAnchor;
 pub use objective_history::ObjectivePublicationOutcome;
+pub use q24_completed_history::AGENTD_Q24_COMPLETED_HISTORY_CAPABILITY;
+pub use q24_completed_history::OriginalQ24CompletedHistoryDataV1;
+pub use q24_terminal_acceptance::OriginalQ24TerminalAcceptanceDataV1;
 
 use std::path::PathBuf;
 
@@ -591,6 +610,11 @@ pub enum AgentdMethod {
         invocation_id: String,
     },
     Capabilities,
+    Generation {
+        request: Box<GenerationControlRequestV1>,
+    },
+    OriginalQ24CompletedHistory {},
+    OriginalQ24TerminalAcceptance {},
     Health,
     Lifecycle,
     Readiness,
@@ -806,6 +830,13 @@ pub struct AgentdResponse {
 pub enum AgentdPayload {
     MemoryCellRead(crate::MemoryCellReadSnapshot),
     Capabilities(AgentdCapabilitySet),
+    Generation(GenerationControlResponseV1),
+    OriginalQ24CompletedHistory {
+        data: Option<OriginalQ24CompletedHistoryDataV1>,
+    },
+    OriginalQ24TerminalAcceptance {
+        data: Option<OriginalQ24TerminalAcceptanceDataV1>,
+    },
     Health(HealthSnapshot),
     Lifecycle(LifecycleSnapshot),
     Readiness(ReadinessSnapshot),

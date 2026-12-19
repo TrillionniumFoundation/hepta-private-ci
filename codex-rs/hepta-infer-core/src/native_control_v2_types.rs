@@ -352,6 +352,11 @@ enum Event {
         #[serde(default, skip_serializing_if = "Option::is_none")]
         protected_output: Option<ProtectedOutput>,
     },
+    RefineUsage {
+        request_id: String,
+        expected_revision: u64,
+        observed_output_tokens: u64,
+    },
     Reconcile {
         request_id: String,
         output: NativeRunOutput,

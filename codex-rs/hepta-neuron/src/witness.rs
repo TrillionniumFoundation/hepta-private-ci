@@ -31,6 +31,8 @@ use crate::WitnessStoreError;
 mod observer;
 #[cfg(target_os = "linux")]
 pub use observer::read_original_file as observe_original_file_anchor_v1;
+#[cfg(target_os = "linux")]
+pub(crate) use observer::read_original_file;
 
 const MAGIC: &[u8; 8] = b"HPTNWA01";
 const HEADER: usize = 112;
@@ -159,6 +161,36 @@ impl FileAnchorWitnessStore {
 }
 
 impl AnchorWitnessStore for FileAnchorWitnessStore {
+    #[cfg(any(test, feature = "qualification-owned-file-read"))]
+    fn qualification_file_bytes(&mut self, max_bytes: usize) -> Result<Vec<u8>, WitnessStoreError> {
+        if self.poisoned.load(Ordering::Acquire) {
+            return Err(WitnessStoreError::Poisoned);
+        }
+        let bytes = (|| {
+            let file = self
+                .file
+                .get_mut()
+                .map_err(|_| WitnessStoreError::Indeterminate)?;
+            crate::journal_lock::qualification_file_bytes(file, max_bytes).map_err(|error| {
+                match error {
+                    crate::journal_lock::QualificationFileReadError::InvalidLimit => {
+                        WitnessStoreError::InvalidLimit
+                    }
+                    crate::journal_lock::QualificationFileReadError::Capacity => {
+                        WitnessStoreError::Capacity
+                    }
+                    crate::journal_lock::QualificationFileReadError::Io(error) => {
+                        WitnessStoreError::from(error)
+                    }
+                }
+            })
+        })();
+        if bytes.is_err() {
+            self.poisoned.store(true, Ordering::Release);
+        }
+        bytes
+    }
+
     fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
         if self.poisoned.load(Ordering::Acquire) {
             return Err(WitnessStoreError::Poisoned);

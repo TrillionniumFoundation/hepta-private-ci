@@ -7,7 +7,10 @@ impl AgentdConfig {
         config: crate::AgentdNotesObjectiveConfig,
     ) -> Result<Self, AgentdError> {
         config.validate()?;
-        if self.notes_objective.is_some() || self.desktop_objective.is_some() {
+        if self.notes_objective.is_some()
+            || self.desktop_objective.is_some()
+            || self.neuron_generation_bootstrap.is_some()
+        {
             return Err(AgentdError::Invalid(
                 "Notes Objective adapter already configured".into(),
             ));
@@ -30,7 +33,10 @@ impl AgentdConfig {
         config: crate::AgentdDesktopObjectiveConfig,
     ) -> Result<Self, AgentdError> {
         config.validate()?;
-        if self.notes_objective.is_some() || self.desktop_objective.is_some() {
+        if self.notes_objective.is_some()
+            || self.desktop_objective.is_some()
+            || self.neuron_generation_bootstrap.is_some()
+        {
             return Err(AgentdError::Invalid(
                 "finite Objective profile already configured".into(),
             ));
@@ -211,6 +217,7 @@ impl AgentdConfig {
             || self.cognitive_retrieval_context.is_some()
             || self.cognitive_retrieval_learning.is_some()
             || self.plasticity_bootstrap.is_some()
+            || self.neuron_generation_bootstrap.is_some()
             || self.intuition_policy_host.is_some()
             || self.intelligence_product_runner.is_some()
             || self.intelligence_invocation_provider.is_some()

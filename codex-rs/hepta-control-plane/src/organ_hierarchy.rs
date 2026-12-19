@@ -78,6 +78,8 @@ pub struct CnsRouteV1 {
 }
 
 /// Canonical digest of the concrete CNS route identity used by the binding.
+/// This binds route identity only; host admission and target input-port ABI
+/// checks remain separate owner responsibilities.
 pub fn cns_route_digest_v1(route: &CnsRouteV1) -> Digest32 {
     let mut bytes = b"hepta.cns.cell-route.v1\0".to_vec();
     append_id(&mut bytes, &route.cns);
@@ -426,3 +428,7 @@ impl CnsOrganHostV1 {
 #[cfg(test)]
 #[path = "organ_hierarchy_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "cns_route_digest_tests.rs"]
+mod route_digest_tests;

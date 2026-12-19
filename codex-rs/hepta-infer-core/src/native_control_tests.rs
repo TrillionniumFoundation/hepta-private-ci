@@ -6,6 +6,9 @@ use std::time::UNIX_EPOCH;
 #[path = "native_turn_material_tests.rs"]
 mod material_tests;
 
+#[path = "native_maintenance_tests.rs"]
+mod maintenance;
+
 fn path(label: &str) -> PathBuf {
     let nonce = SystemTime::now()
         .duration_since(UNIX_EPOCH)

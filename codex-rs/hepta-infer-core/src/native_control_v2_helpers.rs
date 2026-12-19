@@ -304,6 +304,12 @@ fn validate_checkpoint_record(record: &NativeRunRecord) -> Result<(), Error> {
         }
         NativeReservationState::Released => {}
     }
+    if let Some(output) = &record.observation
+        && record.turn_id.as_deref()
+            != (!output.turn_id.is_empty()).then_some(output.turn_id.as_str())
+    {
+        return Err(Error::CorruptJournal("native checkpoint observation turn"));
+    }
     if record.retirement.is_some() && record.state != NativeReservationState::Released {
         return Err(Error::CorruptJournal("native checkpoint retirement state"));
     }
@@ -381,7 +387,7 @@ fn read_native_private_file(path: &Path, maximum_bytes: u64) -> Result<Vec<u8>, 
 
 // Preserve the original cursor while inspecting the locked owner descriptor.
 // The same type, private-mode and byte bounds apply to pathname and owner reads.
-fn read_native_private_handle(
+pub(super) fn read_native_private_handle(
     file: &mut std::fs::File,
     maximum_bytes: u64,
 ) -> Result<Vec<u8>, Error> {

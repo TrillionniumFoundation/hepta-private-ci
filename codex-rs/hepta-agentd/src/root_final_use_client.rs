@@ -6,6 +6,14 @@ use codex_hepta_contracts::HostAuthorityPeerPolicy;
 use codex_hepta_contracts::HostIssuerPeer;
 use std::os::fd::OwnedFd;
 
+#[path = "root_model_version_issuer.rs"]
+mod model_version;
+pub(crate) use model_version::OriginalRootModelVersionIssuerV1;
+
+#[path = "root_retained_version_issuer.rs"]
+mod retained_version;
+pub(crate) use retained_version::OriginalRootRetainedVersionIssuerV1;
+
 impl AgentdUnixFinalUseGrantProvider {
     /// Transfer an already connected UID-0 issuer lane and the launcher's
     /// pre-held pidfd for that exact Root process. There is no PID discovery,
@@ -49,7 +57,11 @@ impl AgentdUnixFinalUseGrantProvider {
             AgentdFinalUseIssuerPeer { uid, pid: root_pid },
             timeout,
         )?;
-        provider.protected_root = Some(ProtectedRootIssuer { channel, end });
+        provider.protected_root = Some(ProtectedRootIssuer {
+            channel,
+            end,
+            original_uid: uid,
+        });
         Ok(provider)
     }
 }

@@ -143,17 +143,63 @@ pub use root_authority_session::AgentdRootAuthoritySession;
 #[cfg(target_os = "linux")]
 pub use root_observation_stream::AgentdRootAuthorityPeer;
 #[cfg(target_os = "linux")]
+pub use root_production_handoff::RootGenerationInitialHandoffV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootGenerationPublicationHandoffV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootHistoricalTaskReadHandoffV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootIndependentBEvaluationHandoffV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootIndependentBSourceHandoffV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootLearningHandoffV1;
+#[cfg(target_os = "linux")]
 pub use root_production_handoff::RootProductionWriterDescriptor;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::RootQ24ModelFactoryHandoffV1;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_generation_initial_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_generation_publication_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_historical_task_read_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_independent_b_evaluation_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_independent_b_source_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_learning_handoff;
 #[cfg(target_os = "linux")]
 pub use root_production_handoff::receive_root_production_handoff;
 #[cfg(target_os = "linux")]
 pub use root_production_handoff::receive_root_production_writer_handoff;
 #[cfg(target_os = "linux")]
+pub use root_production_handoff::receive_root_q24_model_factory_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_generation_initial_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_generation_publication_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_historical_task_read_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_independent_b_evaluation_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_independent_b_source_handoff;
+#[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_learning_handoff;
+#[cfg(target_os = "linux")]
 pub use root_production_handoff::send_root_production_handoff;
 #[cfg(target_os = "linux")]
 pub use root_production_handoff::send_root_production_writer_handoff;
 #[cfg(target_os = "linux")]
+pub use root_production_handoff::send_root_q24_model_factory_handoff;
+#[cfg(target_os = "linux")]
 pub use root_production_inputs::AgentdRootProductionInputs;
+#[cfg(target_os = "linux")]
+pub(crate) use root_production_inputs::OriginalRootBEvaluationConnectionV1;
+#[cfg(target_os = "linux")]
+pub use root_production_inputs::RootGenerationPublicationConnectionV1;
 #[cfg(target_os = "linux")]
 pub use root_production_inputs::receive_root_production_inputs;
 #[cfg(target_os = "linux")]
@@ -242,6 +288,36 @@ mod native_memory_test_support;
 mod native_memory_tick_binding;
 mod native_memory_tick_owner;
 mod native_memory_types;
+mod neuron_generation;
+#[cfg(unix)]
+mod neuron_generation_current;
+mod neuron_generation_episode;
+#[cfg(unix)]
+mod neuron_generation_initial;
+#[cfg(unix)]
+mod neuron_generation_initial_bootstrap;
+#[cfg(unix)]
+mod neuron_generation_initial_forward;
+mod neuron_generation_process_bootstrap;
+#[cfg(target_os = "linux")]
+mod neuron_generation_receipt_owner;
+mod neuron_generation_runtime;
+mod neuron_generation_service;
+#[cfg(all(test, target_os = "linux"))]
+#[path = "../tests/support/neuron_generation.rs"]
+mod neuron_generation_test_support;
+#[cfg(unix)]
+mod neuron_generation_update;
+#[cfg(unix)]
+mod neuron_generation_update_bootstrap;
+#[cfg(unix)]
+mod neuron_generation_update_cold;
+#[cfg(unix)]
+mod neuron_generation_update_forward;
+#[cfg(unix)]
+mod neuron_generation_update_live;
+#[cfg(unix)]
+mod neuron_generation_update_selection;
 mod neuron_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
@@ -545,6 +621,102 @@ pub use native_memory_types::NativeMemoryError;
 pub use native_memory_types::NativeMemoryExecutionV1;
 pub use native_memory_types::NativeMemoryModelConfigV1;
 pub use native_memory_types::NativeMemoryPinsV1;
+pub use neuron_generation::AgentdNeuronGenerationOwnerV2;
+#[cfg(unix)]
+pub use neuron_generation_current::NeuronGenerationCurrentOwnerV1;
+#[cfg(unix)]
+pub use neuron_generation_current::NeuronGenerationInitialReadbackV1;
+#[cfg(unix)]
+pub use neuron_generation_current::NeuronGenerationPredecessorCompletionV1;
+#[cfg(unix)]
+pub use neuron_generation_current::NeuronGenerationUpdatePublicationV1;
+#[cfg(unix)]
+pub use neuron_generation_current::NeuronGenerationUpdateReadbackV1;
+#[cfg(unix)]
+pub use neuron_generation_current::PreparedNeuronGenerationInitialV1;
+#[cfg(unix)]
+pub use neuron_generation_current::PreparedNeuronGenerationUpdateV1;
+#[cfg(unix)]
+pub use neuron_generation_current::PublishedNeuronGenerationInitialV1;
+#[cfg(unix)]
+pub use neuron_generation_current::PublishedNeuronGenerationUpdateV1;
+pub use neuron_generation_episode::append_neuron_generation_outcome_credit_v1;
+pub use neuron_generation_episode::append_neuron_generation_outcome_v1;
+#[cfg(unix)]
+pub use neuron_generation_initial::PreparedAgentdGenerationInitialV1;
+#[cfg(unix)]
+pub use neuron_generation_initial::prepare_agentd_generation_initial_v1;
+#[cfg(unix)]
+pub use neuron_generation_initial::recover_agentd_generation_initial_v1;
+#[cfg(unix)]
+pub use neuron_generation_initial_bootstrap::AgentdGenerationInitialRuntimeV1;
+#[cfg(unix)]
+pub use neuron_generation_initial_bootstrap::ReadyAgentdGenerationInitialV1;
+#[cfg(unix)]
+pub use neuron_generation_initial_forward::prepare_agentd_generation_initial_forward_recovery_v1;
+pub use neuron_generation_process_bootstrap::load_neuron_generation_process_bootstrap_v1;
+pub use neuron_generation_process_bootstrap::neuron_generation_process_identity_digest_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_generation_receipt_owner::OriginalGenerationLearningReceiptConfigV1;
+#[cfg(target_os = "linux")]
+pub use neuron_generation_receipt_owner::OriginalGenerationLearningReceiptOwnerV1;
+#[cfg(target_os = "linux")]
+pub use neuron_generation_receipt_owner::OriginalGenerationLearningReceiptSourcesV1;
+#[cfg(target_os = "linux")]
+pub use neuron_generation_receipt_owner::OriginalGenerationLearningRoleV1;
+#[cfg(unix)]
+pub use neuron_generation_runtime::AgentdGenerationLearningUseReadbackV1;
+#[cfg(unix)]
+pub use neuron_generation_runtime::NeuronGenerationLearningReadErrorV1;
+pub use neuron_generation_runtime::NeuronGenerationRuntimeBootstrapV2;
+pub use neuron_generation_runtime::NeuronGenerationRuntimeHandleV2;
+pub use neuron_generation_runtime::neuron_generation_channel_v2;
+#[cfg(unix)]
+pub use neuron_generation_update::AgentdGenerationUpdateRecoveryV1;
+#[cfg(unix)]
+pub use neuron_generation_update::AgentdGenerationUpdateRequestV1;
+#[cfg(unix)]
+pub use neuron_generation_update::AgentdGenerationUpdateTargetV1;
+#[cfg(unix)]
+pub use neuron_generation_update::PreparedAgentdGenerationUpdateV1;
+#[cfg(unix)]
+pub use neuron_generation_update::prepare_agentd_generation_drained_update_v1;
+#[cfg(unix)]
+pub use neuron_generation_update::prepare_agentd_generation_same_model_task_v1;
+#[cfg(unix)]
+pub use neuron_generation_update::prepare_agentd_generation_update_v1;
+#[cfg(unix)]
+pub use neuron_generation_update::recover_agentd_generation_update_v1;
+#[cfg(unix)]
+pub use neuron_generation_update_bootstrap::AgentdGenerationUpdateRuntimeOptionsV1;
+#[cfg(unix)]
+pub use neuron_generation_update_bootstrap::AgentdGenerationUpdateRuntimeV1;
+#[cfg(unix)]
+pub use neuron_generation_update_bootstrap::ReadyAgentdGenerationUpdateV1;
+#[cfg(unix)]
+pub use neuron_generation_update_bootstrap::learning_retained_task_operation_id_v1;
+#[cfg(unix)]
+pub use neuron_generation_update_bootstrap::learning_updated_task_operation_id_v1;
+#[cfg(unix)]
+pub use neuron_generation_update_cold::AgentdGenerationUpdatePredecessorFilesV1;
+#[cfg(unix)]
+pub use neuron_generation_update_cold::prepare_agentd_generation_cold_drained_update_v1;
+#[cfg(unix)]
+pub use neuron_generation_update_cold::prepare_agentd_generation_cold_same_model_task_v1;
+#[cfg(unix)]
+pub use neuron_generation_update_cold::prepare_agentd_generation_cold_update_v1;
+#[cfg(unix)]
+pub use neuron_generation_update_forward::AgentdGenerationForwardRecoveryV1;
+#[cfg(unix)]
+pub use neuron_generation_update_forward::prepare_agentd_generation_forward_recovery_v1;
+#[cfg(unix)]
+pub use neuron_generation_update_live::AgentdGenerationUpdateAuthoritiesV1;
+#[cfg(unix)]
+pub use neuron_generation_update_selection::AgentdGenerationSelectionFilesV1;
+#[cfg(unix)]
+pub use neuron_generation_update_selection::AgentdGenerationSelectionObservationV1;
+#[cfg(unix)]
+pub use neuron_generation_update_selection::AgentdSelectedGenerationV1;
 pub use neuron_runtime::AgentdNeuronOwner;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
@@ -1017,3 +1189,1349 @@ pub use notes_thread_tool::original_notes_thread_tools;
 pub use objective_runtime::authbus_objective_claims;
 pub use state::AgentdDesktopObjectiveConfig;
 pub use state::AgentdNotesObjectiveConfig;
+
+#[cfg(target_os = "linux")]
+mod root_independent_b_candidate_notice;
+#[cfg(target_os = "linux")]
+mod root_independent_b_publication_data;
+#[cfg(target_os = "linux")]
+pub use root_independent_b_publication_data::OriginalRootBPublicationDataV2;
+#[cfg(target_os = "linux")]
+mod root_independent_b_notice;
+#[cfg(target_os = "linux")]
+mod root_independent_b_source_finalized;
+#[cfg(target_os = "linux")]
+mod root_independent_b_source_ready;
+#[cfg(target_os = "linux")]
+pub use root_independent_b_candidate_notice::OriginalRootBCandidateDataV1;
+#[cfg(target_os = "linux")]
+mod root_independent_b_protocol;
+#[cfg(target_os = "linux")]
+mod root_independent_b_source_client;
+#[cfg(target_os = "linux")]
+mod root_independent_b_source_protocol;
+#[cfg(target_os = "linux")]
+pub use root_independent_b_source_client::OriginalBSourceIngressStatusV1;
+#[cfg(target_os = "linux")]
+pub use root_independent_b_source_client::OriginalBSourceSignedDataV1;
+#[cfg(target_os = "linux")]
+pub use root_independent_b_source_client::submit_original_root_b_source;
+#[cfg(target_os = "linux")]
+pub use root_independent_b_source_client::submit_original_root_b_source_with_candidate;
+#[cfg(target_os = "linux")]
+mod root_independent_b_source_cli;
+#[cfg(target_os = "linux")]
+pub use root_independent_b_source_cli::run_original_independent_b_source_cli;
+#[cfg(target_os = "linux")]
+mod root_independent_b_client;
+#[cfg(target_os = "linux")]
+pub(crate) use root_independent_b_client::OriginalRootIndependentBEvaluationClientV1;
+#[cfg(target_os = "linux")]
+pub(crate) use root_independent_b_client::OriginalRootIndependentBEvaluationReadbackV1;
+#[cfg(target_os = "linux")]
+mod root_historical_learning_trust_data;
+#[cfg(target_os = "linux")]
+mod root_historical_task_read_client;
+#[cfg(target_os = "linux")]
+pub(crate) use root_historical_task_read_client::completed_history as root_completed_learning_history;
+#[cfg(target_os = "linux")]
+mod root_historical_task_read_protocol;
+#[cfg(target_os = "linux")]
+pub use root_historical_task_read_protocol::RootHistoricalTaskReadOfferV1;
+#[cfg(target_os = "linux")]
+mod root_historical_ledger_data;
+#[cfg(target_os = "linux")]
+mod root_initial_learning_trust_data;
+
+#[cfg(target_os = "linux")]
+mod root_production_learning_inputs;
+#[cfg(target_os = "linux")]
+mod root_production_q24_model_inputs;
+#[cfg(target_os = "linux")]
+pub use root_production_learning_inputs::AgentdRootLearningInputsV1;
+#[cfg(target_os = "linux")]
+mod root_generation_initial_client;
+#[cfg(target_os = "linux")]
+mod root_generation_initial_inputs;
+#[cfg(target_os = "linux")]
+mod root_generation_initial_prepare;
+#[cfg(target_os = "linux")]
+pub use root_generation_initial_inputs::OriginalRootGenerationInitialV1;
+#[cfg(target_os = "linux")]
+mod root_generation_current_client;
+#[cfg(target_os = "linux")]
+mod root_generation_publication_inputs;
+#[cfg(target_os = "linux")]
+pub(crate) use root_generation_initial_client::OriginalRootInitialLearningTrustV1;
+
+mod shadow_execution;
+pub use shadow_execution::ShadowExecutionCandidateV1;
+pub use shadow_execution::propose_native_shadow_execution_v1;
+pub use shadow_execution::propose_shadow_execution_v1;
+
+mod learning_iteration;
+
+#[cfg(target_os = "linux")]
+mod learning_iteration_evidence_client;
+
+#[cfg(target_os = "linux")]
+mod learning_iteration_generation_evidence;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::AuthenticatedCellLearningEvaluationV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::CellLearningEvaluationReadbackErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::CellLearningEvaluationReadbackRequestV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::LearningIterationEvidenceClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::LearningIterationEvidencePeerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24CandidateReadbackClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24CandidateReadbackErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24CandidateStageOwnersV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24CandidateStageStreamsV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24DatasetCommandReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialCommandOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialEvidenceErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialEvidenceOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialEvidenceRoleV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialSourceConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24MaterialSourceErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24ModelCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24ModelCommandConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24ModelCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24ModelCommandHostV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24ModelCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use learning_iteration_evidence_client::OriginalCellQ24ModelReadCompletionV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use learning_iteration_evidence_client::OriginalCellQ24ModelReadV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24NoUpdatePeerStreamV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24NoUpdateStageOwnersV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24NoUpdateStageStreamsV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24NoUpdateTaskStreamV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24RemoteMaterialClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingBootstrapConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingBootstrapConfigV2;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingBootstrapCustodyV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingBootstrapErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingBootstrapOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingCommandConnectionErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingCommandConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingCommandContextV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingCommandOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCellQ24TrainingReadbackConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitSelectionCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitSelectionCommandContextV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitSelectionCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitSelectionCommandOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitSelectionCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitSelectionReadbackConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitNextUseCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitNextUseCommandContextV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitNextUseCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitNextUseCommandOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitNextUseCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::read_cell_learning_evaluation_v1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_generation_evidence::AuthenticatedGenerationLearningStageV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_generation_evidence::GenerationLearningStageReadV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_generation_evidence::GenerationLearningStageReadbackErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_generation_evidence::GenerationLearningStageReadbackRequestV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_generation_evidence::read_generation_learning_stage_v1;
+
+mod learning_iteration_auth;
+
+#[cfg(unix)]
+mod learning_iteration_checkpoint;
+
+mod learning_iteration_ports;
+
+mod learning_iteration_proposal;
+
+#[cfg(all(test, unix))]
+mod learning_iteration_research_external;
+
+#[cfg(all(test, unix))]
+mod learning_iteration_research_external_material;
+
+mod learning_iteration_stage_router;
+
+pub use learning_iteration::CircuitLearningDeliveryRegistryV1;
+
+pub use learning_iteration::LearningIterationHandleV1;
+
+pub use learning_iteration::LearningIterationRuntimeBootstrapV1;
+
+pub use learning_iteration::LearningIterationRuntimeErrorV1;
+
+pub use learning_iteration::learning_iteration_channel_scoped_v2;
+
+pub use learning_iteration::learning_iteration_channel_v1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::AgentdLearningCheckpointClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::HOST_AUTHORITY_LEARNING_BOOTSTRAP_V1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::HOST_AUTHORITY_LEARNING_BOOTSTRAP_V2;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::HostAuthorityLearningBootstrapV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::HostAuthorityLearningProfileV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_checkpoint::HostAuthorityLearningScopeV2;
+
+#[cfg(unix)]
+pub use learning_iteration_checkpoint::LearningIterationCheckpointErrorV1;
+
+#[cfg(unix)]
+pub use learning_iteration_checkpoint::LearningIterationCheckpointOwnerV1;
+
+#[cfg(unix)]
+pub use learning_iteration_checkpoint::LearningIterationCheckpointRecordV1;
+
+pub use learning_iteration_ports::LearningIterationOwnerFutureV1;
+
+pub use learning_iteration_ports::LearningIterationOwnerPortsV1;
+
+pub use learning_iteration_ports::LearningIterationProposalPayloadV1;
+
+pub use learning_iteration_ports::LearningIterationStageOwnerPortsV1;
+
+pub use learning_iteration_ports::PreparedLearningIterationProposalV1;
+
+pub use learning_iteration_stage_router::LearningIterationOriginalStagePortsV1;
+
+pub use learning_iteration_stage_router::LearningIterationStageRouterV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitCandidateNextUseCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitCandidateNextUseCommandContextV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitCandidateNextUseCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitCandidateNextUseCommandOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitCandidateNextUseCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitModelSelectionCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitModelSelectionCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitModelSelectionCommandOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use learning_iteration_evidence_client::OriginalCircuitModelSelectionCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_learning_delivery::AgentdRootResidentDeliveryV3;
+
+#[cfg(target_os = "linux")]
+pub use circuit_learning_delivery::AgentdRootResidentEnrollmentV3;
+
+mod cell_composed_q24;
+
+mod cell_q24_dataset;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_task_ledger;
+
+mod circuit_cell;
+
+mod circuit_learning_delivery;
+
+#[cfg(target_os = "linux")]
+mod circuit_q24_successor;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_successor::OriginalQ24InstalledSuccessorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_successor::OriginalQ24PreparedSuccessorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_successor::OriginalQ24SuccessorExecutionInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_successor::OriginalQ24SuccessorHandoffV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_successor::OriginalQ24SuccessorPreparedUncertain;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_learning_stage_owners;
+
+mod cell_q24_material_receipt_owner;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_stage_owners::OriginalCellQ24LearningStageOwnersV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_stage_owners::OriginalCellQ24ModelDispatchV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_stage_owners::OriginalCellQ24TrainingMaterialV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_stage_owners::OriginalCellQ24TrainingReadbackV1;
+
+#[cfg(target_os = "linux")]
+mod circuit_model_selection_receipt_owner;
+
+#[cfg(target_os = "linux")]
+mod circuit_next_use_receipt_owner;
+
+#[cfg(target_os = "linux")]
+mod learning_owner_command_channel;
+
+mod learning_owner_journal;
+
+mod neuron_cell_evaluation;
+
+pub use cell_composed_q24::CellQ24DatasetErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::CellQ24DatasetFreezePreparationV1;
+
+pub use cell_composed_q24::CellQ24DatasetProjectionV1;
+
+pub use cell_composed_q24::CellQ24DatasetTaskV1;
+
+pub use cell_composed_q24::CellQ24FeatureEncoderV1;
+
+pub use cell_composed_q24::CellQ24FeatureWorkerV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::CellQ24FrozenDatasetV1;
+
+pub use cell_composed_q24::CellQ24GenerationWorkerV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::CellQ24LearningPreparationConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::CellQ24LearningPreparationErrorV1;
+
+pub use cell_composed_q24::CellQ24ModelFilesV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::CellQ24PreparedLearningFactsV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::CellQ24PreparedLearningV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::CellQ24PreparedTrainingMaterialV1;
+
+pub use cell_composed_q24::CellQ24PrivateHeadV1;
+
+pub use cell_composed_q24::CellQ24SgdRuleV1;
+
+pub use cell_composed_q24::CellQ24SingleHeadTrainingPlanV1;
+
+pub use cell_composed_q24::CellQ24TrainedCandidateV1;
+
+pub use cell_composed_q24::CellQ24TrainingBatchV1;
+
+pub use cell_composed_q24::CellQ24TrainingErrorV1;
+
+pub use cell_composed_q24::CellQ24TrainingMetricsV1;
+
+pub use cell_composed_q24::CellQ24TrainingObservationV2;
+
+pub use cell_composed_q24::CellQ24TrainingOutcomeV1;
+
+pub use cell_composed_q24::CellQ24TrainingOwnerErrorV1;
+
+pub use cell_composed_q24::CellQ24TrainingOwnerV1;
+
+pub use cell_composed_q24::CellQ24TrainingPlanErrorV1;
+
+pub use cell_composed_q24::CellQ24TrainingSampleV1;
+
+pub use cell_composed_q24::LoadedCellQ24ModelV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::OriginalCellQ24CandidateMaterialErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::OriginalCellQ24CandidateMaterialV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::OriginalCellQ24DatasetFreezeErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::OriginalCellQ24DatasetFreezeOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_composed_q24::OriginalCellQ24DatasetFreezeSigningConfigV1;
+
+pub use cell_composed_q24::cell_q24_dataset_run_snapshot_digest_v1;
+
+pub use cell_composed_q24::cell_q24_single_head_update_rule_v1;
+
+pub(crate) use cell_composed_q24::project_original_q24_dataset_v1;
+
+pub use cell_q24_dataset::CellQ24DatasetErrorV1 as OriginalCellQ24DatasetErrorV1;
+
+pub use cell_q24_dataset::CellQ24DatasetReaderV1;
+
+pub use cell_q24_dataset::CellQ24DatasetRuleV1;
+
+pub use cell_q24_dataset::OriginalCellQ24DatasetV1;
+
+pub use cell_q24_material_receipt_owner::OriginalCellQ24MaterialCompletionV1;
+
+pub use cell_q24_material_receipt_owner::OriginalCellQ24MaterialReceiptConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_material_receipt_owner::OriginalCellQ24MaterialReceiptConfigV2;
+
+pub use cell_q24_material_receipt_owner::OriginalCellQ24MaterialReceiptErrorV1;
+
+pub use cell_q24_material_receipt_owner::OriginalCellQ24MaterialReceiptFilesV1;
+
+pub use cell_q24_material_receipt_owner::OriginalCellQ24MaterialReceiptOwnersV1;
+
+pub use cell_q24_material_receipt_owner::OriginalCellQ24MaterialReceiptSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24RetainedLearningReadyV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24RetainedLearningSourceV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24TaskDatasetFreezeInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24TaskLearningReadyV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24TaskLedgerConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24TaskLedgerErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24TaskLedgerInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24TaskLedgerProducerV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_task_ledger::OriginalCellQ24TaskLedgerStatusV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_model_selection_receipt_owner::OriginalCircuitModelSelectionEvaluationSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_model_selection_receipt_owner::OriginalCircuitModelSelectionReceiptConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_model_selection_receipt_owner::OriginalCircuitModelSelectionReceiptErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_model_selection_receipt_owner::OriginalCircuitModelSelectionReceiptOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_model_selection_receipt_owner::OriginalCircuitModelSelectionReceiptSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_next_use_receipt_owner::OriginalCircuitNextUseReceiptConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_next_use_receipt_owner::OriginalCircuitNextUseReceiptErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_next_use_receipt_owner::OriginalCircuitNextUseReceiptOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_next_use_receipt_owner::OriginalCircuitNextUseReceiptSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_next_use_receipt_owner::OriginalCircuitNextUseRemoteSourcesV1;
+
+pub use learning_owner_journal::LearningOriginalOwnerErrorV1;
+
+pub use circuit_cell::AgentdCircuitCellOwnerV1;
+
+pub use circuit_cell::CircuitCellErrorV1;
+
+pub use circuit_cell::CircuitCellExecutionV1;
+
+pub use circuit_cell::CircuitCellTimeV1;
+
+pub use circuit_learning_delivery::deliver_circuit_learning_v1;
+
+pub use circuit_learning_delivery::reconcile_circuit_learning_v1;
+
+pub use neuron_cell_evaluation::CellComparisonContractV1;
+
+pub use neuron_cell_evaluation::CellCostCoverageV1;
+
+pub use neuron_cell_evaluation::CellEvaluationArmRecordV1;
+
+pub use neuron_cell_evaluation::CellEvaluationCostScopeV1;
+
+pub use neuron_cell_evaluation::CellEvaluationErrorV1;
+
+pub use neuron_cell_evaluation::CellEvaluationJournalsV1;
+
+pub use neuron_cell_evaluation::CellEvaluationPlanV1;
+
+pub use neuron_cell_evaluation::CellEvaluationQualificationRequestV1;
+
+pub use neuron_cell_evaluation::CellEvaluationQualificationV1;
+
+pub use neuron_cell_evaluation::CellEvaluationReceiptV1;
+
+pub use neuron_cell_evaluation::CellEvaluationRecordV1;
+
+pub use neuron_cell_evaluation::CellEvaluationRegistrationV1;
+
+pub use neuron_cell_evaluation::CellEvaluationRunnerV1;
+
+pub use neuron_cell_evaluation::CellParameterCapacityV1;
+
+pub use neuron_cell_evaluation::CellRequiredCostMetricV1;
+
+pub use neuron_cell_evaluation::CellSelectiveUpdateV1;
+
+pub use neuron_cell_evaluation::CellTrainingBudgetV1;
+
+pub use neuron_cell_evaluation::CellTrainingObservationV1;
+
+pub use neuron_cell_evaluation::freeze_cell_evaluation_plan_v1;
+
+pub use neuron_cell_evaluation::freeze_cell_learning_evaluation_plan_v1;
+
+pub use neuron_cell_evaluation::freeze_paired_cell_learning_evaluation_plan_v1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation::freeze_paired_cell_learning_evaluation_plan_v2;
+
+mod circuit_cell_binding;
+
+mod circuit_cell_causal;
+
+mod circuit_cell_dispatch;
+
+mod circuit_cell_output;
+
+mod circuit_cell_ports;
+
+mod circuit_cell_representation_encoder;
+
+mod circuit_credit;
+
+#[cfg(target_os = "linux")]
+mod circuit_feature_current;
+
+#[cfg(target_os = "linux")]
+mod circuit_on_policy_evaluation;
+
+#[cfg(target_os = "linux")]
+mod circuit_original_evaluation_provider;
+
+#[cfg(target_os = "linux")]
+mod circuit_q24_task_profile;
+
+mod circuit_task;
+
+mod circuit_task_learning;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_evaluation_handoff;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_evaluation_stage;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_generation_handoff;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_learning_owner_error;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_learning_owner_inputs;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_local_decision_owner;
+
+mod cell_q24_model_material;
+
+mod cell_q24_model_proposal;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_publication_driver;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_source_receipt_owner;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_evaluation_handoff::OriginalCellQ24EvaluationInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_evaluation_stage::OriginalCellQ24EvaluationStageV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_evaluation_stage::OriginalCellQ24EvaluationTimingV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_generation_handoff::OriginalCellQ24GenerationHandoffV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_generation_handoff::OriginalGenerationLearningSigningFilesV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_owner_inputs::OriginalCellQ24LearningInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_owner_inputs::OriginalCellQ24LearningOpenV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_owner_inputs::OriginalCellQ24LocalDecisionFilesV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_owner_inputs::OriginalCellQ24SourceInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_owner_inputs::OriginalCellQ24TrainingFilesV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_learning_owner_inputs::OriginalCellQ24TrainingInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_local_decision_owner::CellQ24LocalPolicyV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_local_decision_owner::OriginalCellQ24LocalDecisionConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_local_decision_owner::OriginalCellQ24LocalDecisionOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24FeatureRecoveryV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24FeatureTargetV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24PreparedPublicationV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24PublicationDriverV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24PublicationErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24SelectionDriverV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24SelectionInputsV1;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_dataset_identity;
+
+mod cell_q24_training_receipt_owner;
+
+mod cell_q24_training_snapshot_readback;
+
+#[cfg(target_os = "linux")]
+mod cell_q24_training_source;
+
+#[cfg(target_os = "linux")]
+mod circuit_selection_receipt_owner;
+
+mod learning_owner_evidence;
+
+#[cfg(target_os = "linux")]
+pub(crate) use cell_q24_dataset_identity::original_q24_dataset_freeze_execution_key_v1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use cell_q24_dataset_identity::original_q24_dataset_preparation_identity_v1;
+
+mod neuron_cell_evaluation_execution_store;
+
+mod neuron_cell_evaluation_owner;
+
+#[cfg(target_os = "linux")]
+mod neuron_cell_evaluation_qualification_owner;
+
+#[cfg(target_os = "linux")]
+mod neuron_cell_evaluation_receipt_owner;
+
+#[cfg(target_os = "linux")]
+mod neuron_cell_evaluation_training_source;
+
+mod neuron_cell_learning_evaluation;
+
+pub use cell_q24_model_proposal::CellQ24ModelProposalErrorV1;
+
+pub use cell_q24_model_proposal::CellQ24ModelProposalInputsV1;
+
+pub use cell_q24_model_proposal::CellQ24ModelProposalOwnerV1;
+
+pub use cell_q24_model_proposal::CellQ24ModelProposalReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_source_receipt_owner::OriginalCellQ24SourceCompletionV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_source_receipt_owner::OriginalCellQ24SourceFilesV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_source_receipt_owner::OriginalCellQ24SourceJournalV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_source_receipt_owner::OriginalCellQ24SourceReceiptErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_source_receipt_owner::OriginalCellQ24SourceReceiptOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_source_receipt_owner::OriginalCellQ24SourceSigningConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_source_receipt_owner::OriginalCellQ24SourceStageV1;
+
+pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingCompletionV1;
+
+pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingReceiptErrorV1;
+
+pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingReceiptOwnerV1;
+
+pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingSigningConfigV1;
+
+pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingStageErrorV1;
+
+pub use cell_q24_training_receipt_owner::OriginalCellQ24TrainingStageV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_receipt_owner::SourceBoundCellQ24TrainingStageV1;
+
+pub use cell_q24_training_snapshot_readback::OriginalCellQ24TrainingReadbackErrorV1;
+
+pub use cell_q24_training_snapshot_readback::read_cell_q24_training_snapshot_v1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_source::OriginalCellQ24RemoteTrainingSourceOwnersV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_source::OriginalCellQ24TrainingSourceConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_source::OriginalCellQ24TrainingSourceErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_source::OriginalCellQ24TrainingSourceOwnersV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_source::OriginalCellQ24TrainingSourceV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_source::capture_original_cell_q24_training_source_v1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_training_source::capture_original_remote_cell_q24_training_source_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_task_profile::AgentdQ24CircuitTaskRuntimeV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_task_profile::AgentdQ24LearningTaskRuntimeV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_task_profile::CircuitQ24TaskFilesV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_task_profile::CircuitQ24TaskOpenModeV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_task_profile::CircuitQ24TaskProfileV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_task_profile::CircuitQ24TaskRuntimeV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_q24_task_profile::circuit_q24_task_channel_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_selection_receipt_owner::OriginalCircuitSelectionReceiptConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_selection_receipt_owner::OriginalCircuitSelectionReceiptErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_selection_receipt_owner::OriginalCircuitSelectionReceiptOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_selection_receipt_owner::OriginalCircuitSelectionReceiptSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_selection_receipt_owner::OriginalCircuitSelectionRemoteSourcesV1;
+
+pub use circuit_task_learning::CircuitTaskLearningPendingV1;
+
+pub use circuit_task_learning::CircuitTaskLearningReadinessV1;
+
+pub use neuron_cell_evaluation_execution_store::OriginalCellEvaluationExecutionStoreErrorV1;
+
+pub use neuron_cell_evaluation_execution_store::OriginalCellEvaluationExecutionStoreV1;
+
+pub use neuron_cell_evaluation_owner::OriginalCellEvaluationExecutionOwnerV1;
+
+pub use neuron_cell_evaluation_owner::OriginalCellEvaluationSigningConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelMemberOwnersV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelMemberReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelRegistrationV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationPanelTaskV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationQualificationConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationQualificationErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationQualificationOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationQualificationSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_receipt_owner::OriginalCellEvaluationReceiptConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_receipt_owner::OriginalCellEvaluationReceiptErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_receipt_owner::OriginalCellEvaluationReceiptOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_receipt_owner::OriginalCellEvaluationReceiptSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_training_source::OriginalCellEvaluationTrainerV1;
+
+pub use circuit_cell_binding::CircuitCellBindingV1;
+
+pub use circuit_cell_binding::CircuitCellRegistryV1;
+
+pub use circuit_cell_binding::CircuitCellRouteV1;
+
+pub use circuit_cell_binding::circuit_cell_operation_id_v1;
+
+pub use circuit_cell_binding::circuit_cell_route_policy_digest_v1;
+
+pub use circuit_cell_binding::circuit_cell_scope_digest_v1;
+
+pub use circuit_cell_causal::CircuitCellCausalRecordV1;
+
+pub use circuit_cell_output::circuit_cell_output_schema_v1;
+
+pub use circuit_cell_ports::CircuitCellActionPortV1;
+
+pub use circuit_cell_ports::CircuitCellPortsV2;
+
+pub use circuit_cell_ports::circuit_cell_output_schema_v2;
+
+pub use circuit_cell_ports::decode_circuit_cell_ports_v2;
+
+pub use circuit_cell_representation_encoder::CircuitCellRepresentationEncoderV1;
+
+pub use circuit_credit::CircuitCreditErrorV1;
+
+pub use circuit_credit::CircuitCreditSupportV1;
+
+pub use circuit_credit::CircuitCreditTargetV1;
+
+pub use circuit_credit::circuit_learning_run_id_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::CircuitFeaturePredecessorFilesV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_feature_current::OriginalCircuitCompletionReadinessClientV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitFeatureIngressV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitFeatureLearningSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitLearningReadClientV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitLearningReadContextV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitLearningReadErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitLearningReadOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitLearningReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelPublicationContextV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelPublicationErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelPublicationInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelPublicationPredecessorsV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelPublicationRecoveryV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelPublicationSelectionV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelPublicationV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedArtifactCheckpointV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedPublicationContextV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedPublicationErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedPublicationInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedPublicationRecoveryV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedPublicationSelectionV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedPublicationTaskV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedTaskInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedVersionClientV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedVersionErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedVersionHostV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedVersionPublicationV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedVersionReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitRetainedVersionRecoveryV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_feature_current::OriginalHistoricalCircuitFeatureSourcesV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_feature_current::OriginalSuccessorRecoveryModeV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::PreparedOriginalCircuitModelPublicationV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::PreparedOriginalCircuitRetainedPublicationV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::PublishedCircuitCellOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::PublishedCircuitFeatureCompletionV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::PublishedCircuitFeatureControlV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::PublishedCircuitFeatureTaskV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::circuit_feature_task_digest_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::prepare_original_circuit_model_publication_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::prepare_original_circuit_retained_publication_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::recover_original_circuit_model_publication_v1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::recover_original_circuit_retained_publication_v1;
+
+pub use circuit_task::CircuitTaskErrorV1;
+
+pub use circuit_task::CircuitTaskHandleV1;
+
+pub use circuit_task::CircuitTaskInputModeV1;
+
+pub use circuit_task::CircuitTaskInputProviderV1;
+
+pub use circuit_task::CircuitTaskReceiptV1;
+
+pub use circuit_task::CircuitTaskRequestV1;
+
+pub use circuit_task::CircuitTaskRuntimeBootstrapV1;
+
+pub use circuit_task::CircuitTaskSourceInputV1;
+
+pub use circuit_task::CircuitTaskSourcePublicationV1;
+
+pub use circuit_task::CircuitTaskSourceReadbackV1;
+
+pub use circuit_task::DurableCircuitTaskSourceV1;
+
+pub use circuit_task::HistoricalCircuitTaskSourceObservationV1;
+
+pub use circuit_task::HistoricalCircuitTaskSourceV1;
+
+pub use circuit_task::circuit_task_channel_v1;
+
+pub use neuron_cell_learning_evaluation::CellLearningEvaluationErrorV1;
+
+pub use neuron_cell_learning_evaluation::prepare_cell_learning_evaluation_v1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24ArtifactPublicationDriverV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24PublishedArtifactForRootV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24RootPublicationDriverV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24SelectedArtifactForRootV1;
+
+#[cfg(target_os = "linux")]
+pub use cell_q24_publication_driver::OriginalCellQ24RetainedArtifactForRootV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationCohortConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationCohortCurrentV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationCohortReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationCohortRuleV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationCohortV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationEpisodeV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationProviderErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationSourceOwnersV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationSourceV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitEvaluationTargetV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_original_evaluation_provider::OriginalCircuitFinalHoldoutProviderV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationCommandClientV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationCommandConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationCommandErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationCommandReceiptV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationHostV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationModelMaterialClientV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationModelMaterialConnectionV1;
+
+#[cfg(target_os = "linux")]
+pub use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationModelMaterialV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use neuron_cell_evaluation_qualification_owner::OriginalCellEvaluationModelReadV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_feature_current::OriginalCircuitCandidateCompletionReadinessClientV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitCandidateLearningReadClientV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitCandidateLearningReadContextV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitCandidateLearningReadErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitCandidateLearningReadOwnerV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitCandidateLearningReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelArtifactCheckpointV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelTaskInputsV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelVersionClientV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelVersionErrorV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelVersionHostV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelVersionPublicationV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelVersionReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_feature_current::OriginalCircuitModelVersionRecoveryV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use circuit_on_policy_evaluation::OriginalCellEvaluationCohortCurrentV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCellEvaluationCohortCustodyV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyAdmissionV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyCohortConfigV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyCohortConfigV2;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyCohortCurrentV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyCohortReadbackV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyCohortRuleV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyCohortV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyComparisonPolicyV2;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyEvaluationPolicyInputV2;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyEvaluationPolicyV2;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyFinalHoldoutProviderV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyHistoryV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyPairV1;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyPanelPolicyV2;
+
+#[cfg(target_os = "linux")]
+pub use circuit_on_policy_evaluation::OriginalCircuitOnPolicyProtocolV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use final_use_issuer::OriginalRootModelVersionIssuerV1;
+
+#[cfg(target_os = "linux")]
+pub(crate) use final_use_issuer::OriginalRootRetainedVersionIssuerV1;

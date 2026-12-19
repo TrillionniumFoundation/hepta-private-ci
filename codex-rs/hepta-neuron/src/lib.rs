@@ -29,6 +29,7 @@ mod cell_edge_objective;
 mod cell_edge_selection;
 mod cell_edge_selection_types;
 mod cell_evidence;
+mod cell_generation_types;
 mod cell_head;
 mod cell_head_artifact;
 mod cell_head_box;
@@ -43,6 +44,7 @@ mod cell_owner;
 mod cell_readout;
 mod cell_readout_learner;
 mod cell_readout_model;
+mod cell_task_cost;
 #[cfg(test)]
 mod cell_test_support;
 mod cell_types;
@@ -156,6 +158,19 @@ pub use cell_evidence::CellEvidenceError;
 pub use cell_evidence::CellEvidenceV1;
 pub use cell_evidence::bind_cell_evidence_v1;
 pub use cell_evidence::canonical_cell_evidence_digest_v1;
+pub use cell_generation_types::CellBackendManifestV2;
+pub use cell_generation_types::CellEvolutionBindingV2;
+pub use cell_generation_types::CellGenerationControlPortV2;
+pub use cell_generation_types::CellGenerationDispositionV2;
+pub use cell_generation_types::CellGenerationErrorV2;
+pub use cell_generation_types::CellGenerationIntentV2;
+pub use cell_generation_types::CellGenerationProposalV2;
+pub use cell_generation_types::CellGenerationReceiptV2;
+pub use cell_generation_types::CellGenerationRequestV2;
+pub use cell_generation_types::CellGenerationScopeV2;
+pub use cell_generation_types::CellLearningBindingV2;
+pub use cell_generation_types::CellOutputChunkV2;
+pub use cell_generation_types::CellRuntimeSnapshotV2;
 pub use cell_head::CellHeadColumnShardV1;
 pub use cell_head::CellHeadError;
 pub use cell_head::CellHeadFeatureSliceV1;
@@ -242,6 +257,17 @@ pub use cell_readout_model::CellReadoutHostObservationV1;
 pub use cell_readout_model::CellReadoutHostObserverV1;
 pub use cell_readout_model::CellReadoutModelPortV1;
 pub use cell_readout_model::cell_readout_reconstruction_manifest_v1;
+pub use cell_task_cost::CellCostAccountingV2;
+pub use cell_task_cost::CellCostEntryV2;
+pub use cell_task_cost::CellCostMetricsV2;
+pub use cell_task_cost::CellCostOutcomeV2;
+pub use cell_task_cost::CellCostRecordV2;
+pub use cell_task_cost::CellCostStageV2;
+pub use cell_task_cost::CellCostTotalV2;
+pub use cell_task_cost::CellTaskCostErrorV2;
+pub use cell_task_cost::CellTaskCostIdentityV2;
+pub use cell_task_cost::CellTaskCostSummaryV2;
+pub use cell_task_cost::CellTaskCostV2;
 pub use cell_types::CellCandidateKindV1;
 pub use cell_types::CellCandidateMaskV1;
 pub use cell_types::CellCandidateV1;
@@ -669,3 +695,43 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) {
 #[cfg(test)]
 #[path = "lib_tests.rs"]
 mod tests;
+
+mod shadow_candidates;
+pub use shadow_candidates::ShadowCellCandidateErrorV1;
+pub use shadow_candidates::ShadowCellCandidateKindV1;
+pub use shadow_candidates::ShadowCellCandidatePayloadsV1;
+pub use shadow_candidates::ShadowCellCandidateSetV1;
+pub use shadow_candidates::ShadowCellCandidateV1;
+pub use shadow_candidates::propose_shadow_cell_candidates_v1;
+
+mod cell_generation_control;
+mod cell_generation_current;
+mod cell_generation_journal;
+mod cell_generation_observation;
+mod cell_generation_state;
+
+pub use cell_generation_control::CellGenerationWorkerV2;
+pub use cell_generation_control::ControlledCellGenerationConfigV2;
+pub use cell_generation_control::ControlledCellGenerationPortV2;
+pub use cell_generation_current::CellGenerationCurrentV1;
+pub use cell_generation_current::CellGenerationOpenModeV1;
+pub use cell_generation_current::CellGenerationOwnerBindingV1;
+pub use cell_generation_current::CellGenerationPreparedCheckpointV1;
+pub use cell_generation_journal::CellGenerationExpectedContextV1;
+#[cfg(target_os = "linux")]
+pub use cell_generation_journal::CellGenerationJournalObservedV1;
+#[cfg(target_os = "linux")]
+pub use cell_generation_journal::CellGenerationJournalObserverV1;
+pub use cell_generation_journal::CellGenerationJournalV2;
+#[cfg(target_os = "linux")]
+pub use cell_generation_journal::CellGenerationObserverConfigV1;
+#[cfg(target_os = "linux")]
+pub use cell_generation_journal::CellGenerationUnpublishedObserverV1;
+pub use cell_generation_observation::CellGenerationObservationV1;
+pub use cell_generation_state::CellGenerationConfigV2;
+#[cfg(target_os = "linux")]
+pub use cell_journal::CellOriginalJournalFilesV1;
+#[cfg(target_os = "linux")]
+pub use cell_journal::CellOriginalJournalObservationV1;
+#[cfg(target_os = "linux")]
+pub use cell_journal::observe_original_guarded_cell_v1;

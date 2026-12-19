@@ -56,11 +56,7 @@ impl DurableInferenceControl {
     fn ensure_native_dispatch_space(&mut self) -> Result<(), Error> {
         // Pending capture responses and material completions retain their
         // original headroom before admitting another external execution.
-        let committed_and_reserved = self
-            .journal_bytes
-            .checked_add(self.capture.pending_response_bytes())
-            .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
-            .ok_or(Error::ArithmeticOverflow)?;
+        let committed_and_reserved = self.native_admission_wal_bytes()?;
         let limit = super::MAX_JOURNAL_BYTES - COMPACTION_HEADROOM_BYTES;
         if committed_and_reserved > limit {
             // A native-only checkpoint cannot represent the earlier native
@@ -71,11 +67,7 @@ impl DurableInferenceControl {
             }
             self.compact_native_journal()?;
         }
-        let committed_and_reserved = self
-            .journal_bytes
-            .checked_add(self.capture.pending_response_bytes())
-            .and_then(|bytes| bytes.checked_add(self.material.pending_completion_bytes()))
-            .ok_or(Error::ArithmeticOverflow)?;
+        let committed_and_reserved = self.native_admission_wal_bytes()?;
         if committed_and_reserved > limit {
             return Err(Error::CapacityExceeded);
         }
@@ -101,9 +93,40 @@ impl DurableInferenceControl {
         {
             return Ok(previous.clone());
         }
-        let json =
-            serde_json::to_string(&event).map_err(|_| Error::CorruptJournal("native encode"))?;
-        self.append(&format!("{JOURNAL_PREFIX}{json}\n"))?;
+        // Stage and validate the complete modern observation before selecting
+        // the bounded usage-only encoding. No authority or output field changes.
+        let persisted_event = if matches!(&event, Event::Observe { .. }) {
+            self.native
+                .records
+                .get(request_id)
+                .and_then(|previous| native_usage_refinement(previous, &updated))
+                .unwrap_or(event)
+        } else {
+            event
+        };
+        let json = serde_json::to_string(&persisted_event)
+            .map_err(|_| Error::CorruptJournal("native encode"))?;
+        let encoded = format!("{JOURNAL_PREFIX}{json}\n");
+        let reserved = next.required_headroom_bytes()?;
+        if !self.native_append_fits(&encoded, reserved)? {
+            // Keep current content-addressed maintenance. Never use the
+            // diagnostic-only path or discard capture/material history.
+            if !self.owns_path
+                || !self.capture.records.is_empty()
+                || !self.material.records.is_empty()
+                || encoded.len() > super::MAX_JOURNAL_LINE_BYTES
+                || self.native_append_minimum(&encoded, reserved)? > super::MAX_JOURNAL_BYTES
+            {
+                return Err(Error::CapacityExceeded);
+            }
+            self.compact_native_journal()?;
+            // Maintenance changes only checkpoint lineage, not the staged
+            // request transition. Do not restore the predecessor's lineage.
+            next.checkpoint_generation = self.native.checkpoint_generation;
+            next.archive_chain_digest = self.native.archive_chain_digest.clone();
+            next.checkpoint_digest = self.native.checkpoint_digest.clone();
+        }
+        self.append_with_native_reserve(&encoded, reserved)?;
         self.native = next;
         Ok(updated)
     }
@@ -224,9 +247,11 @@ impl DurableInferenceControl {
         let reference_json = serde_json::to_string(&reference)
             .map_err(|_| Error::CorruptJournal("native checkpoint reference encode"))?;
         let mut next_active = legacy_journal_lines(&current_bytes)?;
-        next_active.extend_from_slice(JOURNAL_PREFIX.as_bytes());
-        next_active.extend_from_slice(reference_json.as_bytes());
-        next_active.push(b'\n');
+        let reference_line = format!("{JOURNAL_PREFIX}{reference_json}\n");
+        super::checkpoint_frame::append_native_reference(
+            &mut next_active,
+            reference_line.as_bytes(),
+        )?;
         if next_active.len() as u64 > super::MAX_JOURNAL_BYTES {
             return Err(Error::CapacityExceeded);
         }
@@ -250,6 +275,10 @@ impl DurableInferenceControl {
         failpoint.hit(NativeMaintenanceStage::AfterGenerationSync)?;
 
         fs::rename(&temp_path, &self.path)?;
+        // The replacement is already locked. Retain that exact named inode
+        // before any fallible post-rename step, including parent persistence.
+        // A poisoned owner must not leave a second writer able to enter.
+        self.file = replacement;
         failpoint
             .hit(NativeMaintenanceStage::AfterGenerationRename)
             .inspect_err(|_| {
@@ -264,7 +293,6 @@ impl DurableInferenceControl {
 
         let mut next = NativeJournal::default();
         next.apply(reference)?;
-        self.file = replacement;
         self.native = next;
         self.journal_bytes = next_active.len() as u64;
 

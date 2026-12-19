@@ -337,6 +337,11 @@ impl DurableInferenceControl {
         if self.poisoned {
             return Err(Error::WriterUnavailable);
         }
+        if !self.owns_path {
+            return Err(Error::InvalidIdentity(
+                "descriptor-only journal has no compaction path",
+            ));
+        }
         // Capture and turn material authenticate native state at earlier
         // journal cuts. A native-only checkpoint cannot preserve those cuts.
         // Refuse before opening or creating any maintenance artifact.

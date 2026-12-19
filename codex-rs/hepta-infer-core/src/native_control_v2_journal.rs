@@ -80,6 +80,7 @@ impl NativeJournal {
             | Event::Stop { request_id, .. }
             | Event::AbortBeforeEffect { request_id, .. }
             | Event::Observe { request_id, .. }
+            | Event::RefineUsage { request_id, .. }
             | Event::Reconcile { request_id, .. }
             | Event::Retire { request_id, .. } => request_id,
         };
@@ -199,6 +200,39 @@ impl NativeJournal {
                 }
                 apply_observation(record, output)?;
                 record.protected_output = protected_output;
+            }
+            Event::RefineUsage {
+                expected_revision,
+                observed_output_tokens,
+                ..
+            } => {
+                if record.revision != expected_revision {
+                    return Err(Error::StaleRevision);
+                }
+                if record.state != NativeReservationState::Released {
+                    return Err(Error::InvalidTransition);
+                }
+                if record
+                    .execution_binding
+                    .as_ref()
+                    .is_some_and(|binding| observed_output_tokens > binding.maximum_output_tokens)
+                {
+                    return Err(Error::AssignmentMismatch);
+                }
+                let observation = record
+                    .observation
+                    .as_mut()
+                    .ok_or(Error::TerminalObservationMissing)?;
+                if !observation.terminal_observed {
+                    return Err(Error::TerminalObservationMissing);
+                }
+                if observation
+                    .observed_output_tokens
+                    .is_some_and(|previous| observed_output_tokens < previous)
+                {
+                    return Err(Error::Conflict);
+                }
+                observation.observed_output_tokens = Some(observed_output_tokens);
             }
             Event::Reconcile { output, audit, .. } => {
                 if !matches!(

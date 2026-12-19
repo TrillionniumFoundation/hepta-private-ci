@@ -79,6 +79,7 @@ pub async fn run_with_shutdown(
     let production_operations = config.take_production_operations();
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let neuron_generation = config.take_neuron_generation_bootstrap();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -147,6 +148,9 @@ pub async fn run_with_shutdown(
         registry,
         EVENT_CAPACITY,
     )?);
+    if let Some(bootstrap) = &neuron_generation {
+        bootstrap.attach(&state)?;
+    }
     state
         .cognitive_retrieval_mode
         .set(retrieval_mode)
@@ -511,6 +515,14 @@ pub async fn run_with_shutdown(
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }
+        if let Some(bootstrap) = neuron_generation {
+            crate::neuron_generation_service::spawn_neuron_generation_service(
+                &mut tasks,
+                bootstrap,
+                Arc::clone(&state),
+                cancellation.clone(),
+            )?;
+        }
         spawn_automation_service(
             &mut tasks,
             automation_store,
@@ -751,12 +763,12 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
     Ok(())
 }
 
-async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
+pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     state.mark_draining()?;
     let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;
     loop {
         state.expire_run_deadlines()?;
-        if state.active_run_count()? == 0 {
+        if state.active_run_count()? == 0 && state.neuron_generation_drain_blockers()? == 0 {
             return Ok(());
         }
         if Instant::now() >= drain_deadline {
@@ -768,7 +780,7 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     state.mark_unresolved_runs_indeterminate("shutdown_drain_timeout")?;
     let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;
     loop {
-        if state.unresolved_run_count()? == 0 {
+        if state.unresolved_run_count()? == 0 && state.neuron_generation_drain_blockers()? == 0 {
             return Ok(());
         }
         if Instant::now() >= reconcile_deadline {
@@ -778,17 +790,18 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     }
 
     let unresolved = state.unresolved_run_count()?;
-    if unresolved == 0 {
+    let generation_blockers = state.neuron_generation_drain_blockers()?;
+    if unresolved == 0 && generation_blockers == 0 {
         Ok(())
     } else {
         Err(AgentdError::Protocol(format!(
-            "agentd shutdown left {unresolved} indeterminate run(s); owner recovery is required"
+            "agentd shutdown left {unresolved} indeterminate run(s) and {generation_blockers} generation service blocker(s); owner recovery is required"
         )))
     }
 }
 
 #[cfg(unix)]
-async fn shutdown_signal() -> Result<(), AgentdError> {
+pub(crate) async fn shutdown_signal() -> Result<(), AgentdError> {
     let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
     let mut interrupt = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
     tokio::select! {
@@ -803,7 +816,7 @@ async fn shutdown_signal() -> Result<(), AgentdError> {
 }
 
 #[cfg(not(unix))]
-async fn shutdown_signal() -> Result<(), AgentdError> {
+pub(crate) async fn shutdown_signal() -> Result<(), AgentdError> {
     tokio::signal::ctrl_c().await.map_err(Into::into)
 }
 
