@@ -9,6 +9,9 @@ use crate::CellHeadRidgePlanV1;
 use crate::select_cell_edge;
 use pretty_assertions::assert_eq;
 
+#[path = "cell_edge_frozen_panel_tests.rs"]
+mod frozen_panel;
+
 fn models(calls: &Arc<AtomicUsize>, upstream_weight: i64) -> (CellHeadV1, Vec<u8>) {
     let owner = base(calls);
     let encoder = owner.encoder_digest();
