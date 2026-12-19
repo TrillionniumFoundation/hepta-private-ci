@@ -75,6 +75,7 @@ impl Error for NativeAbiError {}
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
     feature = "ndu-preference",
+    feature = "ndu-aggregation",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
     feature = "memory-cell-q12"
@@ -218,3 +219,8 @@ pub use neuron_sparse::neuron_sparse;
 mod memory_cell_q12;
 #[cfg(feature = "memory-cell-q12")]
 pub use memory_cell_q12::memory_cell_q12;
+
+#[cfg(feature = "ndu-aggregation")]
+mod ndu_aggregation;
+#[cfg(feature = "ndu-aggregation")]
+pub use ndu_aggregation::ndu_aggregation;
