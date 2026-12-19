@@ -47,6 +47,8 @@ use crate::AgentdClient;
 use crate::AgentdControlServer;
 use crate::AgentdIdentity;
 use crate::AgentdState;
+use crate::app_runtime::AppServerModelToolProfile;
+use crate::app_runtime::AppServerSocket;
 use crate::app_runtime::run_app_server;
 
 pub type TestResult<T> = Result<T, Box<dyn StdError + Send + Sync>>;
@@ -163,6 +165,8 @@ impl CognitiveTestHost {
             CognitiveRuntime::Available(Arc::clone(&store)),
             Arc::clone(&state),
             /*production_writer_host*/ None,
+            AppServerSocket::Bind,
+            AppServerModelToolProfile::Standard,
         ));
 
         let deadline = Instant::now() + READY_TIMEOUT;

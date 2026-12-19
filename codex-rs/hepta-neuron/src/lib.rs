@@ -15,6 +15,13 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
 
+pub use codex_hepta_infer_core::NeuronFeatureObservationV1;
+pub use codex_hepta_infer_core::NeuronFeatureReceiptV1;
+pub use codex_hepta_infer_core::NeuronFeatureRequestV1;
+pub use codex_hepta_infer_core::NeuronFeatureTerminalStatusV1;
+pub use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
+pub use codex_hepta_infer_core::durable_control::DurableInferenceControl;
+
 mod barrier_event;
 mod cell;
 mod cell_action_head;
@@ -38,6 +45,14 @@ mod cell_head_ridge;
 mod cell_head_ridge_solver;
 mod cell_head_update;
 mod cell_inference;
+#[cfg(target_os = "linux")]
+mod cell_joint_generation;
+#[cfg(target_os = "linux")]
+mod cell_joint_observed;
+#[cfg(target_os = "linux")]
+mod cell_joint_process;
+#[cfg(target_os = "linux")]
+mod cell_joint_protocol;
 mod cell_journal;
 mod cell_journal_codec;
 mod cell_owner;
@@ -52,6 +67,7 @@ mod cell_update;
 mod continuous_time;
 mod deletion;
 mod diagonal_ssm_shadow;
+mod feature_control;
 mod gated_sparse_v3;
 mod hcsn_native24_compact;
 mod hcsn_native24_cyclic;
@@ -238,6 +254,28 @@ pub use cell_inference::CellInferenceReadbackPortV1;
 pub use cell_inference::infer_cell;
 pub use cell_inference::infer_cell_with_clock;
 pub use cell_inference::recover_cell_inference;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessConfigV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessFilesV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_generation::JointGenerationProcessWorkerV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationCommandV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationDeliveryContractV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_observed::JointGenerationInputV2;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationActionV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationCommandV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationInputV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationModalityV1;
+#[cfg(target_os = "linux")]
+pub use cell_joint_protocol::JointGenerationSamplerV1;
 pub use cell_journal::CellHistoricalCheckpointQueryV1;
 pub use cell_journal::CellHistoricalCheckpointV1;
 pub use cell_journal::CellJournalPartitionV1;
@@ -315,6 +353,8 @@ pub use diagonal_ssm_shadow::DiagonalSsmErrorV1;
 pub use diagonal_ssm_shadow::DiagonalSsmReceiptV1;
 pub use diagonal_ssm_shadow::diagonal_ssm_tick_v1;
 pub use diagonal_ssm_shadow::replay_diagonal_ssm_v1;
+pub use feature_control::ControlledNeuronFeaturePortV1;
+pub use feature_control::NeuronFeatureWorkerV1;
 pub use gated_sparse_v3::GatedSparseCheckpointV3;
 pub use gated_sparse_v3::GatedSparseConfigV3;
 pub use gated_sparse_v3::GatedSparseErrorV3;
