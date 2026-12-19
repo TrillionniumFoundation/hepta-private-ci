@@ -1,0 +1,64 @@
+{
+  "schema": "hepta.common-clock-independent-verification.v1",
+  "attempt": 2,
+  "method": "stdlib_exact_fraction_polynomial_optima_explicit_matrix_and_interval_recalculation_no_resampling",
+  "numerical_or_exact_comparisons": 58,
+  "integrity_verified": true,
+  "reported_values_consistent": true,
+  "archive_sha256": "3850277eb4531015230c5a47a5a9c174b24511838f17738488909ba7eadf8eef",
+  "source_sha256": "896df468af140f2b319a0986246c1c7658ea49c9e99b4aa02144411d3366f01e",
+  "protocol_sha256": "7724ea8a7b667f4cdc4a4966669b25b6262c9b82de2adccf903cb082aafc46b1",
+  "result_sha256": "5be658f6f066397b38b5002484bf758b8247482df89042987621cefa40ae5851",
+  "all_realized_checks_pass": true,
+  "all_six_variance_intervals_cover_truth": true,
+  "residuals": {
+    "simultaneous": {
+      "estimated_contrast": -0.9999500209897416,
+      "truth": -1,
+      "interval": [
+        -1.023916702983693,
+        -0.9766415796805863
+      ],
+      "covers_truth": true,
+      "rejects_affine_covariance": true
+    },
+    "switching": {
+      "estimated_contrast": 0.0008761452940773129,
+      "truth": 0,
+      "interval": [
+        -0.04398998749848837,
+        0.04574285482994633
+      ],
+      "covers_truth": true,
+      "rejects_affine_covariance": false
+    }
+  },
+  "constant_control_optimization": {
+    "simultaneous": {
+      "weight_fraction": "457/860",
+      "value_fraction": "70389/344000",
+      "wrong_clock_loss_fraction": "81/215",
+      "wrong_clock_loss": 0.3767441860465116
+    },
+    "switching": {
+      "weight_fraction": "19/20",
+      "value_fraction": "-2137/8000",
+      "wrong_clock_loss_fraction": "243/9245",
+      "wrong_clock_loss": 0.026284478096268254
+    }
+  },
+  "covariance_difference_exact": [
+    [
+      "1109/2000",
+      "-827/10000"
+    ],
+    [
+      "-827/10000",
+      "169/2000"
+    ]
+  ],
+  "covariance_difference_determinant_exact": "1000399/25000000",
+  "scope": "synthetic_gaussian_model_diagnostic",
+  "model_training_performed": false,
+  "natural_media_calibration": false
+}
