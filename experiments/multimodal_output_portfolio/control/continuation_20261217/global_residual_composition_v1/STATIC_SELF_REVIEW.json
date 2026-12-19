@@ -1,0 +1,125 @@
+{
+  "schema": "hepta.control-theory.global-residual-composition.self-review.v1",
+  "status": "Authored proof and static interface mapping, not experimental evidence or independent peer.",
+  "draft_before": {
+    "blob": "7300e3ffc7b3e6abada115dfce07b54a7994c7eb",
+    "bytes": 17507,
+    "sha256": "580ec52e5635bfebdae8dd21ea72a84c3b1182de5649249542ca4cb7eeab9e21",
+    "lines": 209
+  },
+  "proof": {
+    "blob": "ede6eb63fba6fe03c3bdd53f271d8b64962bb329",
+    "bytes": 17513,
+    "sha256": "0cfcb3772d2d35c7caed46aff0edc93e82a5909e5e1b20fc11dcac54fb022beb",
+    "lines": 209
+  },
+  "interface": {
+    "blob": "e4f5f1b5e9f8a70fe171cd6c45f3faa9a4843894",
+    "bytes": 9001,
+    "sha256": "9a2f9e448872f50fad7937356c34e73b87666ad1ec27cf80c107328306f45044",
+    "lines": 83
+  },
+  "exact_changes": [
+    {
+      "before": "**命题一。** 设确定的非负 α⁺,α⁻∈L²([t,T]) 及有限 β⁺,β⁻ 满足：",
+      "after": "**命题一。** 设确定的非负 α⁺,α⁻∈L²([t,T]) 及有限非负 β⁺,β⁻ 满足：",
+      "reason": "Barrier g(u±E) uses E≥0; nonnegative terminal-error envelopes are now explicit, with no formula change."
+    }
+  ],
+  "forward_reverse_exact": true,
+  "source_field_checks": [
+    {
+      "name": "Fraction decimal string pairs",
+      "passed": true
+    },
+    {
+      "name": "actual q and interval",
+      "passed": true
+    },
+    {
+      "name": "gap checked tolerance",
+      "passed": true
+    },
+    {
+      "name": "full coverage state",
+      "passed": true
+    },
+    {
+      "name": "no gradient/global claim",
+      "passed": true
+    },
+    {
+      "name": "source originals",
+      "passed": true
+    },
+    {
+      "name": "candidate before reference",
+      "passed": true
+    },
+    {
+      "name": "passed separate tolerance",
+      "passed": true
+    },
+    {
+      "name": "manifest exclusions",
+      "passed": true
+    },
+    {
+      "name": "prefinal cost",
+      "passed": true
+    },
+    {
+      "name": "argv count only",
+      "passed": true
+    },
+    {
+      "name": "combined<=500",
+      "passed": true
+    }
+  ],
+  "manual_mathematical_review": [
+    {
+      "item": "Barrier comparison",
+      "reason": "Explicit E>=0, E'=-LyE-alpha; upper residual<=0, lower residual>=0, legal bounded random stops and actual typed payment."
+    },
+    {
+      "item": "Model error",
+      "reason": "Drift/covariance Frobenius dual bound plus Lz common-coordinate diffusion error; value loss does not bound derivatives."
+    },
+    {
+      "item": "Interval composition",
+      "reason": "Saved feasible q supplies L; U covers comparison domain; midpoint plus halfwidth gives factor2 critic/eval and factor1 local gap."
+    },
+    {
+      "item": "Reset",
+      "reason": "Finite backward propagation: at most J Lipschitz multipliers and elapsed exponential exp(Ly(T-t))."
+    },
+    {
+      "item": "Finite-tree bridge",
+      "reason": "Monotone recursion on fixed critic, explicit consistency/local-selection errors and separate strategy-class gap."
+    },
+    {
+      "item": "STOP counterexample",
+      "reason": "Exact endpoint law misses interior hit; retain either operator error or stop-class gap."
+    },
+    {
+      "item": "Statistics",
+      "reason": "Initial simultaneous coverage with innovation law preserved, not post-selected deployment trajectories."
+    }
+  ],
+  "coverage_not_supplied": [
+    "actual neural critic derivatives",
+    "uniform model/operator errors",
+    "sufficient-state bridge",
+    "all stopping/failure payoffs",
+    "source-to-coefficient producer",
+    "outward exp/integral aggregator",
+    "continuous policy-class approximation error"
+  ],
+  "executed_new_algorithm": false,
+  "candidate_AST_import": false,
+  "solver_oracle_RNG": false,
+  "H_calls": false,
+  "ref_changes": false,
+  "actual_Colab_v2_result_prefilled": false
+}
