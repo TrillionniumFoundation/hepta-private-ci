@@ -36,6 +36,51 @@ use support::id;
 use support::learning;
 
 #[tokio::test]
+async fn native_source_memory_preserves_a_complete_reloadable_fleet() {
+    let fixture = Fixture::new(WitnessMode::Writable).await;
+    let fleet = codex_hepta_paths::HeptaFleetRoot::parse(fixture.identity.fleet_root.clone())
+        .expect("original Fleet root");
+    let reopened = codex_hepta_fleet::FleetRegistry::open_existing(fleet)
+        .expect("all registered owners remain complete after opening Memory");
+    let snapshot = reopened.load().expect("reload the whole Fleet");
+    assert_eq!(
+        snapshot,
+        fixture.registry.load().expect("same durable registry")
+    );
+    assert_eq!(snapshot.agents.len(), 2);
+    let source = snapshot
+        .agent(fixture.source.owner_agent_id())
+        .expect("Memory source has a registered owner");
+    let consumer = snapshot
+        .agent(&fixture.identity.agent_id)
+        .expect("consumer remains registered");
+    assert_eq!(
+        source,
+        &reopened
+            .load_agent(fixture.source.owner_agent_id())
+            .expect("source manifest and lifecycle survive reload")
+    );
+    assert_eq!(
+        fixture.source.path().parent(),
+        Some(source.layout.cognitive_root())
+    );
+    assert_eq!(&consumer.layout, &fixture.identity.layout);
+    assert_eq!(consumer.lifecycle.lifecycle, AgentLifecycle::Running);
+    assert_eq!(source.lifecycle.lifecycle, AgentLifecycle::Stopped);
+    assert_ne!(source.manifest.agent_id, consumer.manifest.agent_id);
+    assert!(!source
+        .manifest
+        .workspace
+        .as_path()
+        .starts_with(consumer.manifest.workspace.as_path()));
+    assert!(!consumer
+        .manifest
+        .workspace
+        .as_path()
+        .starts_with(source.manifest.workspace.as_path()));
+}
+
+#[tokio::test]
 async fn native_reads_the_existing_product_sink_and_appends_ms_signed_outcome() {
     let mut fixture = Fixture::new(WitnessMode::Writable).await;
     fixture.state.mark_app_server_ready().expect("ready");
