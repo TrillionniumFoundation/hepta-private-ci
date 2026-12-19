@@ -1,0 +1,39 @@
+{
+  "schema": "hcsn.har.torch-qualification.v1",
+  "status": "draft-not-authorized-to-run",
+  "data_dependency": "none; no public-task labels or examples",
+  "source_manifest": "QUALIFICATION_SOURCE_MANIFEST.json",
+  "seed": 20261218,
+  "box": {"x": [0.05, 1.0], "sigma": [0.15, 0.8], "refractory": [0.1, 0.35], "kappa": [0.1, 2.0]},
+  "horizon": 0.5,
+  "reset_margin": 0.17,
+  "panel": {
+    "all_corners": true,
+    "uniform_random_count": 128,
+    "cutoff_refractory": [0.1, 0.125, 0.16666666666666666, 0.25],
+    "cutoff_offsets": [-0.000001, -0.000000001, 0.0, 0.000000001, 0.000001],
+    "cutoff_x_sigma_kappa": [[0.05, 0.15, 0.1], [0.2, 0.475, 1.05], [1.0, 0.8, 2.0]],
+    "logit_saturation_values": [-80.0, -20.0, 0.0, 20.0, 80.0]
+  },
+  "tolerances": {
+    "float64_values": {"absolute": 2e-12, "relative": 2e-10},
+    "float64_jacobian": {"absolute": 2e-10, "relative": 2e-9},
+    "float32_values": {"absolute": 2e-6, "relative": 5e-4},
+    "float32_jacobian": {"absolute": 3e-5, "relative": 0.002},
+    "domain_absolute": 2e-6
+  },
+  "dtype_devices": [["float64", "cpu"], ["float32", "cpu"], ["float32", "cuda"]],
+  "cuda_required_for_training_gate": true,
+  "classifier_gate": {
+    "all_four_models": true,
+    "synthetic_batch_size": 8,
+    "synthetic_inputs": "sin(arange(8*128*9)/31), reshaped (8,128,9)",
+    "synthetic_labels": "arange(8) modulo 6",
+    "dtype_devices": [["float32", "cpu"], ["float32", "cuda"]],
+    "checks": ["logits shape 8 by 6", "finite logits/loss/all parameter gradients", "declared parameter counts", "identical initial flat projection, LayerNorm and readout tensors"],
+    "transformer_attention_backend": "explicit SDPA MATH; implementation-specific speed scope"
+  },
+  "durability": "atomically save raw arrays and progress summary after every case; capture case exceptions; preserve earlier results",
+  "raw_outputs": "parameter panels, all values and full 4 by 4 analytic/autograd Jacobians",
+  "failure_policy": "Record failures without changing tolerances or rerunning a modified protocol under the same identity."
+}
