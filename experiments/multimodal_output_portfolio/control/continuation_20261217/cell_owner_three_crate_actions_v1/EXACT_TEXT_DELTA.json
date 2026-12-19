@@ -1,0 +1,170 @@
+{
+  "schema": "hepta.cell-owner-three-crate.exact-text-delta.v1",
+  "source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+  "helper": {
+    "before": {
+      "bytes": 28103,
+      "sha256": "0c040f325af428b876462b755bdad9fa0d9661ef6cb045ab37d82ab80d689d12",
+      "git_blob": "ca80ea27fd3693aa8f841cddb34772fc38263a9d",
+      "lines": 387
+    },
+    "after": {
+      "bytes": 32204,
+      "sha256": "54657eb59411f0575bb061b8398a0c28e74ff509aec173f733d33a9aa9723645",
+      "git_blob": "e11d72d5447950ad7dad3da0b8320a403085fbe6",
+      "lines": 437
+    },
+    "replacements": [
+      {
+        "before": "\"\"\"Fixed-source codex build -> whole Agentd tests -> scoped fix -> format.\"\"\"",
+        "after": "\"\"\"Fixed-source CLI build -> whole Neuron/NDU/Agentd tests -> scoped fix -> format.\"\"\""
+      },
+      {
+        "before": "SOURCE = \"ca42f670e3e2501363d22f952df578a314290b14\"",
+        "after": "SOURCE = \"3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183\""
+      },
+      {
+        "before": "TREE = \"7ce64db75d0180d7a24c036e37cf5c96f3d30d17\"",
+        "after": "TREE = \"a423ae90eff68fb5be8a2b07a9a3fa9bc75b09ea\""
+      },
+      {
+        "before": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_rollover_actions_v3\"",
+        "after": "GATE = \"experiments/multimodal_output_portfolio/control/continuation_20261217/cell_owner_three_crate_actions_v1\""
+      },
+      {
+        "before": "WORKFLOW = \".github/workflows/ndu-terminal-attempt-rollover-engineering-v3.yml\"",
+        "after": "WORKFLOW = \".github/workflows/ndu-cell-owner-three-crate-engineering-v1.yml\""
+      },
+      {
+        "before": "CRATES = (\"codex-rs/hepta-agentd/\",)",
+        "after": "CRATES = (\"codex-rs/hepta-neuron/\", \"codex-rs/hepta-ndu/\", \"codex-rs/hepta-agentd/\")"
+      },
+      {
+        "before": "AGENTD_REQUIRED = (\n    \"native_original_sink_to_bound_training_publication_load_and_current_use\",\n    \"reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation\",\n    \"status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields\",\n    \"final_is_read_back_without_a_new_fit_or_write\",\n    \"started_without_final_remains_unknown_and_consumes_no_automatic_retry\",\n    \"partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted\",\n    \"missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store\",\n    \"completed_unwitnessed_final_is_read_only_and_never_claims_ack\",\n    \"eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity\",\n    \"native_terminal_attempt_success_cancel_partial_and_read_only_recovery\",\n    \"native_config_attaches_durable_training_storage_without_an_extra_opt_in\",\n    \"native_config_recovers_attempt_history_and_rejects_missing_history_after_running\",\n    \"v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery\",\n    \"v2_header_cannot_be_downgraded_to_a_v1_witness_scope\",\n    \"clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen\",\n    \"v3_roll_is_explicit_retains_old_ids_and_recovers_held\",\n    \"v3_does_not_upgrade_explicit_read_only_or_old_versions\",\n    \"v3_pending_unwitnessed_or_partial_never_resumes_or_acknowledges\",\n    \"v3_retained_bytes_and_stale_checkpoint_are_checked_before_resume\",\n    \"v3_unwitnessed_boundary_is_preserved_and_never_replayed_as_success\",\n    \"v3_sixteen_segments_keep_global_id_and_witness_caps\",\n    \"v3_byte_reservation_can_reject_before_the_segment_count_cap\",\n    \"native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results\",\n)\nPIN_COUNT = 86\nCHANGED_RUST_COUNT = 28\nSOURCE_BASE_DISTANCE = 16",
+        "after": "REQUIRED = {\n    \"codex-hepta-agentd\": (\n        \"native_original_sink_to_bound_training_publication_load_and_current_use\",\n        \"reported_process_budget_counts_old_peak_and_rejects_missing_or_regressed_observation\",\n        \"status_parser_refuses_ambiguous_units_identity_overflow_and_missing_fields\",\n        \"final_is_read_back_without_a_new_fit_or_write\",\n        \"started_without_final_remains_unknown_and_consumes_no_automatic_retry\",\n        \"partial_suffix_is_preserved_and_does_not_prove_an_absent_attempt_unexecuted\",\n        \"missing_witnessed_history_or_wrong_owner_never_becomes_a_new_store\",\n        \"completed_unwitnessed_final_is_read_only_and_never_claims_ack\",\n        \"eight_attempts_reserve_a_final_record_and_fail_closed_at_capacity\",\n        \"native_terminal_attempt_success_cancel_partial_and_read_only_recovery\",\n        \"native_config_attaches_durable_training_storage_without_an_extra_opt_in\",\n        \"native_config_recovers_attempt_history_and_rejects_missing_history_after_running\",\n        \"v2_sixteen_attempts_preserve_caps_and_read_only_versioned_recovery\",\n        \"v2_header_cannot_be_downgraded_to_a_v1_witness_scope\",\n        \"clear_turn_preserves_pending_nonfinal_and_final_history_across_reopen\",\n        \"v3_roll_is_explicit_retains_old_ids_and_recovers_held\",\n        \"v3_does_not_upgrade_explicit_read_only_or_old_versions\",\n        \"v3_pending_unwitnessed_or_partial_never_resumes_or_acknowledges\",\n        \"v3_retained_bytes_and_stale_checkpoint_are_checked_before_resume\",\n        \"v3_unwitnessed_boundary_is_preserved_and_never_replayed_as_success\",\n        \"v3_sixteen_segments_keep_global_id_and_witness_caps\",\n        \"v3_byte_reservation_can_reject_before_the_segment_count_cap\",\n        \"native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results\",\n    ),\n    \"codex-hepta-ndu\": (\n        \"evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape\",\n        \"owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store\",\n    ),\n    \"codex-hepta-neuron\": (\n        \"f32_word_stem::tests::exact_word_rounding_keeps_halfway_even_signs_and_boundaries\",\n        \"f32_word_stem::tests::invalid_words_reject_before_any_rounding_or_clamping\",\n        \"f32_word_stem::tests::actual_stem_truncates_negative_dot_product_and_omits_missing_bias\",\n        \"f32_word_stem::tests::original_words_kind_and_declared_identities_survive_equal_quantization\",\n        \"f32_word_stem::tests::changed_frozen_projector_changes_binding_even_when_slot_is_missing\",\n        \"f32_word_stem::tests::wrong_slot_empty_identity_shape_and_all_missing_never_make_output\",\n        \"f32_word_stem::tests::existing_stem_output_range_failure_is_preserved\",\n        \"f32_cell_owner_consumes_state_mask_and_replays_without_dispatch\",\n        \"f32_cell_indeterminate_dispatch_keeps_pending_and_reads_only_original\",\n        \"f32_cell_bytes_and_wide_clock_values_are_real_features_not_only_digests\",\n        \"f32_cell_deadline_mask_and_byte_limits_reject_without_discarding_input\",\n        \"f32_cell_old_layout_and_changed_owner_frontier_never_dispatch\",\n        \"post_control_owner_failures_preserve_both_results_without_resolving_missing_cost\",\n        \"later_batch_owner_failure_keeps_the_complete_original_return_without_redispatch\",\n        \"single_queue_cost_and_policy_survive_errors_and_lost_measurement_ack\",\n        \"batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack\",\n    ),\n}\nPIN_COUNT = 275\nCHANGED_RUST_COUNT = 64\nSOURCE_BASE_DISTANCE = 33\nALL_CHANGED_COUNT = 715\nARCHIVED_RUST_COUNT = 18\nSNAPSHOT_PATH_LIMIT = 320"
+      },
+      {
+        "before": "\"schema\": \"hepta.terminal-attempt-rollover.actions.v3\"",
+        "after": "\"schema\": \"hepta.cell-owner-three-crate.actions.v1\""
+      },
+      {
+        "before": "    def snapshot(stage):\n",
+        "after": "    def archives_absent():\n        for pin in cfg[\"unmaterialized_archived_rust\"]:\n            name = pin[\"path\"]\n            need(name.startswith(\"experiments/multimodal_output_portfolio/control/continuation_20261217/\") and name.endswith(\".rs\")\n                 and not Path(name).is_absolute() and \"..\" not in Path(name).parts, \"fixed archive Rust path\")\n            path = source / name\n            need(not path.exists() and not path.is_symlink(), \"archived Rust stays outside sparse worktree: \" + name)\n\n    def snapshot(stage):\n"
+      },
+      {
+        "before": "need(len(names) <= 160, \"bounded complete source snapshot\")",
+        "after": "need(len(names) <= SNAPSHOT_PATH_LIMIT, \"bounded complete source snapshot\")"
+      },
+      {
+        "before": "        agentd = [c for c in cases if c.get(\"classname\") == \"codex-hepta-agentd\"]\n        need(agentd, \"actual whole Agentd unit results; count is observed, not assumed\")\n        selected = {}\n        binary = \"codex-hepta-agentd\"\n        for name in AGENTD_REQUIRED:\n            matches = [c for c in cases if c.get(\"classname\") == binary and c.get(\"name\", \"\").split(\"::\")[-1] == name]\n            need(len(matches) == 1, \"unique required test \" + binary + \"::\" + name)\n            selected[binary + \"::\" + name] = dict(matches[0].attrib)",
+        "after": "        selected = {}\n        for binary, names in REQUIRED.items():\n            need(any(c.get(\"classname\") == binary for c in cases), \"actual whole selected crate unit results: \" + binary)\n            for name in names:\n                matches = [c for c in cases if c.get(\"classname\") == binary and c.get(\"name\", \"\").split(\"::\")[-1] == name.split(\"::\")[-1]]\n                need(len(matches) == 1, \"unique required test \" + binary + \"::\" + name)\n                selected[binary + \"::\" + name] = dict(matches[0].attrib)"
+      },
+      {
+        "before": "cfg[\"schema\"] == \"hepta.terminal-attempt-rollover.actions.run.v3\"",
+        "after": "cfg[\"schema\"] == \"hepta.cell-owner-three-crate.actions.run.v1\""
+      },
+      {
+        "before": "        need(len(cfg[\"pins\"]) == PIN_COUNT and len({p[\"path\"] for p in cfg[\"pins\"]}) == PIN_COUNT and len(set(cfg[\"changed_rust\"])) == CHANGED_RUST_COUNT, \"fixed unique original pins and exact Rust changes\")",
+        "after": "        need(len(cfg[\"pins\"]) == PIN_COUNT and len({p[\"path\"] for p in cfg[\"pins\"]}) == PIN_COUNT and len(set(cfg[\"changed_rust\"])) == CHANGED_RUST_COUNT, \"fixed unique original pins and exact Rust changes\")\n        need(cfg[\"required_tests\"] == {k: list(v) for k, v in REQUIRED.items()}, \"fixed complete required test bindings\")\n        need(len(cfg[\"all_changed_paths\"]) == len(set(cfg[\"all_changed_paths\"])) == ALL_CHANGED_COUNT, \"complete fixed source/base changed paths\")\n        archived = cfg[\"unmaterialized_archived_rust\"]\n        need(len(archived) == len({p[\"path\"] for p in archived}) == ARCHIVED_RUST_COUNT, \"unique exact archived Rust catalog\")\n        archive_names = {p[\"path\"] for p in archived}\n        materialized = set(cfg[\"materialized_changed_rust\"])\n        need(materialized.isdisjoint(archive_names) and materialized | archive_names == set(cfg[\"changed_rust\"]) and len(materialized) == 46\n             and materialized <= {p[\"path\"] for p in cfg[\"pins\"]}, \"all active changed Rust is pinned\")\n        archives_absent()"
+      },
+      {
+        "before": "{GATE + \"/run_terminal_attempt_rollover_ci.py\", WORKFLOW}",
+        "after": "{GATE + \"/run_cell_owner_three_crate_ci.py\", WORKFLOW}"
+      },
+      {
+        "before": "engineering / GATE / \"run_terminal_attempt_rollover_ci.py\"",
+        "after": "engineering / GATE / \"run_cell_owner_three_crate_ci.py\""
+      },
+      {
+        "before": "        diff = git(\"full_tree_diff\", [\"diff\", \"--name-only\", \"--no-renames\", \"-z\", BASE, \"HEAD\", \"--\"]).read_bytes()",
+        "after": "        archive_tree = git(\"unmaterialized_archived_rust_tree\", [\"ls-tree\", \"-z\", \"HEAD\", \"--\", *[p[\"path\"] for p in archived]]).read_bytes()\n        archive_found = {v.split(b\"\\t\", 1)[1].decode(): tuple(x.decode() for x in v.split(b\"\\t\", 1)[0].split()) for v in archive_tree.split(b\"\\0\") if v}\n        need(archive_found == {p[\"path\"]: (p[\"mode\"], \"blob\", p[\"git_blob\"]) for p in archived}, \"all nonmaterialized archive modes and identities belong to fixed source\")\n        report[\"unmaterialized_archived_rust\"] = archived\n        report[\"snapshot_path_limit\"] = SNAPSHOT_PATH_LIMIT\n        diff = git(\"full_tree_diff\", [\"diff\", \"--name-only\", \"--no-renames\", \"-z\", BASE, \"HEAD\", \"--\"]).read_bytes()"
+      },
+      {
+        "before": "        need({p for p in changed if p.endswith(\".rs\")} == set(cfg[\"changed_rust\"]), \"exact bound changed crate Rust sources\")",
+        "after": "        need(len(changed) == ALL_CHANGED_COUNT and set(changed) == set(cfg[\"all_changed_paths\"]), \"complete source/base NUL path set\")\n        need({p for p in changed if p.endswith(\".rs\")} == set(cfg[\"changed_rust\"]), \"exact active and archived changed Rust sources\")"
+      },
+      {
+        "before": "[tools[\"just\"], \"test\", \"--locked\", \"-p\", \"codex-hepta-agentd\", \"--success-output\", \"immediate\"]",
+        "after": "[tools[\"just\"], \"test\", \"--locked\", \"-p\", \"codex-hepta-neuron\", \"-p\", \"codex-hepta-ndu\", \"-p\", \"codex-hepta-agentd\", \"--success-output\", \"immediate\"]"
+      },
+      {
+        "before": "\"tests preserved the fixed whole Agentd source\"",
+        "after": "\"tests preserved the fixed whole Neuron/NDU/Agentd source\""
+      },
+      {
+        "before": "[tools[\"just\"], \"fix\", \"-p\", \"codex-hepta-agentd\"]",
+        "after": "[tools[\"just\"], \"fix\", \"-p\", \"codex-hepta-neuron\", \"-p\", \"codex-hepta-ndu\", \"-p\", \"codex-hepta-agentd\"]"
+      },
+      {
+        "before": "\"fix changes limited to the declared Agentd crate Rust sources\"",
+        "after": "\"fix changes limited to the three declared crate Rust sources\""
+      },
+      {
+        "before": "\"format changes limited to the declared Agentd crate Rust sources\"",
+        "after": "\"format changes limited to the three declared crate Rust sources\""
+      },
+      {
+        "before": "        report[\"snapshots\"][stage] = result\n        return result",
+        "after": "        report[\"snapshots\"][stage] = result\n        archives_absent()\n        return result"
+      }
+    ]
+  },
+  "workflow": {
+    "before": {
+      "bytes": 4795,
+      "sha256": "7e8c454db1bffa7dc693d0d39c05ec91f77c1baf135b92433532cf5041eef8e3",
+      "git_blob": "36f7a7a6936ad0fc2d4a8d66979cc1bd79bdd3c5",
+      "lines": 114
+    },
+    "after": {
+      "bytes": 4781,
+      "sha256": "afbf9a41553ab4a1363f737ce9325f4c1fb553a6f6e39b533bd2bd2d020b3625",
+      "git_blob": "b62250af29ee10668b439f1b24a42dcafe8ccc16",
+      "lines": 114
+    },
+    "replacements": [
+      {
+        "before": "name: NDU terminal attempt rollover V3 whole Agentd CLI test fix and format",
+        "after": "name: NDU Cell owner whole Neuron NDU Agentd CLI test fix and format"
+      },
+      {
+        "before": "terminal_attempt_rollover_actions_v3",
+        "after": "cell_owner_three_crate_actions_v1",
+        "count": 3
+      },
+      {
+        "before": "ndu-terminal-attempt-rollover-engineering",
+        "after": "ndu-cell-owner-three-crate-engineering",
+        "count": 5
+      },
+      {
+        "before": "engineering-20261218-v3",
+        "after": "engineering-20261218-v1",
+        "count": 1
+      },
+      {
+        "before": "engineering-v3",
+        "after": "engineering-v1",
+        "count": 4
+      },
+      {
+        "before": "  whole-agentd:",
+        "after": "  whole-neuron-ndu-agentd:"
+      },
+      {
+        "before": "ca42f670e3e2501363d22f952df578a314290b14",
+        "after": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+        "count": 2
+      },
+      {
+        "before": "Build the fixed CLI and run the whole Agentd crate then scoped fix and format",
+        "after": "Build the fixed CLI and test whole Neuron NDU Agentd crates then scoped fix and format"
+      },
+      {
+        "before": "run_terminal_attempt_rollover_ci.py",
+        "after": "run_cell_owner_three_crate_ci.py"
+      }
+    ]
+  },
+  "scope": "Both complete sequences independently reversed byte for byte; no candidate parsing or execution."
+}
