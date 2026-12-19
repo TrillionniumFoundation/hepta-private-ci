@@ -28,3 +28,11 @@ python3 -B qualification/rust-consolidation/historical-diagnostics/5675d4bad5bcb
 ```
 
 This preserves and exercises the historical harness contracts. It does not replace the repository's required checks, prove native SDK or Wine success, or establish that the source branches have been merged and retired.
+
+
+## Additional source-bound diagnostics
+
+- 7d321397fda8b06afda8f29d7ef71520995d5f12/ preserves the original native Exec authorized-read collector and its historical input manifest. Source and native capability guards remain intact.
+- d4f5f05055a5094e090945d99900658d7b4370df/ preserves the complete later configured V8 closure-classifier change and exact formatter import. All four original classifier contract tests pass; they exercise label parsing only. This separate directory leaves the earlier archive unchanged.
+
+Each additional directory has its own source/path/blob manifest and execution-scope notes. The original six-experiment manifest.json remains an immutable record of its earlier review.
