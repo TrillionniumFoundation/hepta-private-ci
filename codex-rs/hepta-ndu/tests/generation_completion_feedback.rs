@@ -18,7 +18,10 @@ use codex_hepta_ndu::solve_generation_completion_v1;
 use codex_hepta_types::Digest32;
 use pretty_assertions::assert_eq;
 
-fn session(max_refinements: u16, budget_macs: u64) -> FeedbackGenerationSessionV1 {
+fn session(
+    max_refinements: u16,
+    budget_macs: u64,
+) -> Result<FeedbackGenerationSessionV1, FeedbackGenerationError> {
     FeedbackGenerationSessionV1::new(FeedbackGenerationConfigV1 {
         session_id: 7,
         budget_macs,
@@ -28,11 +31,11 @@ fn session(max_refinements: u16, budget_macs: u64) -> FeedbackGenerationSessionV
         portfolio_index: 0,
         latent_digest: Digest32::of_bytes(b"initial latent"),
     })
-    .unwrap()
 }
 
 #[test]
-fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback() {
+fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback()
+-> Result<(), Box<dyn std::error::Error>> {
     let mut model = GenerationCompletionModelV1 {
         states: vec![],
         budget_units: 4,
@@ -59,12 +62,11 @@ fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback() {
             },
         });
     }
-    let solution = solve_generation_completion_v1(model).unwrap();
-    let mut owner = session(/*max_refinements*/ 2, /*budget_macs*/ 4);
+    let solution = solve_generation_completion_v1(model)?;
+    let mut owner = session(/*max_refinements*/ 2, /*budget_macs*/ 4)?;
     for state in 0..3 {
         let actions: Vec<_> = solution
-            .action_values(2 - state as u16, owner.remaining_macs() as u32, state)
-            .unwrap()
+            .action_values(2 - state as u16, owner.remaining_macs() as u32, state)?
             .into_iter()
             .map(|entry| FeedbackActionValueV1 {
                 action: match entry.action {
@@ -82,8 +84,7 @@ fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback() {
             FeedbackCompletionV1::Emittable
         };
         let decision = owner
-            .choose_with_completion(owner.snapshot(), completion, &actions)
-            .unwrap();
+            .choose_with_completion(owner.snapshot(), completion, &actions)?;
         assert!(decision.value < 0.0);
         assert_eq!(owner.output_digests(), None);
         if state < 2 {
@@ -98,15 +99,14 @@ fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback() {
                 latent_digest: Digest32::of_bytes(&[state as u8 + 1]),
                 ..owner.snapshot()
             };
-            owner.confirm_refinement(next).unwrap();
+            owner.confirm_refinement(next)?;
         } else {
             assert_eq!(decision.action, FeedbackActionV1::Emit);
             assert_eq!(owner.phase(), FeedbackPhaseV1::AwaitOutputs);
             let media: [&[u8]; 4] = [b"text", b"wave", b"jpeg", b"mpeg"];
             let outputs = media.map(Digest32::of_bytes);
             owner
-                .confirm_emission(/*session_id*/ 7, decision.version, outputs)
-                .unwrap();
+                .confirm_emission(/*session_id*/ 7, decision.version, outputs)?;
             assert_eq!(owner.output_digests(), Some(outputs));
         }
     }
@@ -114,11 +114,13 @@ fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback() {
         (owner.phase(), owner.remaining_macs()),
         (FeedbackPhaseV1::Sealed, 0)
     );
+    Ok(())
 }
 
 #[test]
-fn invalid_emission_and_legacy_refine_only_reject_without_spending() {
-    let mut owner = session(/*max_refinements*/ 2, /*budget_macs*/ 4);
+fn invalid_emission_and_legacy_refine_only_reject_without_spending()
+-> Result<(), Box<dyn std::error::Error>> {
+    let mut owner = session(/*max_refinements*/ 2, /*budget_macs*/ 4)?;
     let before = (
         owner.snapshot(),
         owner.phase(),
@@ -154,12 +156,14 @@ fn invalid_emission_and_legacy_refine_only_reject_without_spending() {
         ),
         before
     );
+    Ok(())
 }
 
 #[test]
-fn incomplete_budget_or_depth_exhaustion_never_becomes_emission() {
+fn incomplete_budget_or_depth_exhaustion_never_becomes_emission()
+-> Result<(), Box<dyn std::error::Error>> {
     for (depth, budget) in [(0, 4), (2, 2)] {
-        let mut owner = session(depth, budget);
+        let mut owner = session(depth, budget)?;
         let before = (
             owner.snapshot(),
             owner.phase(),
@@ -189,4 +193,5 @@ fn incomplete_budget_or_depth_exhaustion_never_becomes_emission() {
             before
         );
     }
+    Ok(())
 }
