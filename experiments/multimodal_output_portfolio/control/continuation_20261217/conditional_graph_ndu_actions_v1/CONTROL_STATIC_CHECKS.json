@@ -1,0 +1,1525 @@
+{
+  "schema": "hepta.conditional-graph-ndu.independent-peer-checks.v1",
+  "reviewer": "control_theory",
+  "author_package": "f4bed6b2f23acb1f7c302c634017c957d460f466",
+  "source_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+  "source_tree": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+  "format_base": "94cbc4dc385117568aa7c613319955f79719b5c9",
+  "history_base": "218d0d500b3f8aac28a0495dbfd792be188e4ef4",
+  "check_count": 208,
+  "all_passed": true,
+  "scope": {
+    "full_gate_files": [
+      "helper412",
+      "workflow114",
+      "protocol65",
+      "RUN all fields",
+      "EXACT_DELTA19+8+17",
+      "normal formatter",
+      "justfile"
+    ],
+    "fresh_fixed_ref_files": 12,
+    "all72_byte_identities_re_fetched_by_this_peer": false,
+    "inherited_old_tuples": 69,
+    "current_ndu_tree_rust_paths": 56,
+    "trees_rehashed": 5,
+    "tree_entries": 284,
+    "required_definition_bindings": 26,
+    "all_repo_semantic_fullread": false,
+    "source_semantics_inherited_peers": [
+      "508791647bf99d5e568d92272dad7e044dc3d9d8",
+      "e098e11786d714f0689fc88d952f436c12ccf688"
+    ],
+    "candidate_execution": false,
+    "ast": false,
+    "h": false,
+    "ref": false
+  },
+  "checker_history": [
+    {
+      "action": "pure text function-slice checker",
+      "error": "definition",
+      "cause": "checker first version required top-level def; candidate has nested helper defs",
+      "resolved": "exact original byte-length slices from normal line definition matched all 16 identities and before/after bytes",
+      "candidate_executed": false
+    }
+  ],
+  "checks": [
+    {
+      "label": "helper before identity",
+      "passed": true,
+      "detail": {
+        "bytes": 26613,
+        "sha256": "c208dd983bfbd7d833e56bcc0008ffee894840221debd78bd85ceb848d5bb90c",
+        "git_blob": "dbc33ed8e9cf9785dddc4e90d844c2ca3a539c45"
+      }
+    },
+    {
+      "label": "helper after identity",
+      "passed": true,
+      "detail": {
+        "bytes": 30335,
+        "sha256": "9103af45edcd0e0dd658a8b9770492c81ab79f9fc9990b4d89ade18874ee78ac",
+        "git_blob": "9f99d29940395224e2d6dd4ce6b3af348c76cdd9"
+      }
+    },
+    {
+      "label": "helper forward doc",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward source",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward tree",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward distinct format and history bases",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward gate",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward workflow",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward five permitted files and two comparison sets",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward 26 exact required leaves",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward receipt schema",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward history in receipt",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward RUN schema",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward 72 source pins five allowlisted Rust",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward five source identity wording",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward 26 plus exact separate history metadata",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward engineering helper name",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward actual helper name",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward direct formatter scope and full historical source facts",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward fix scope wording",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper forward fmt scope wording",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper full forward replay",
+      "passed": true,
+      "detail": {
+        "replacements": 19
+      }
+    },
+    {
+      "label": "helper reverse fmt scope wording",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse fix scope wording",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse direct formatter scope and full historical source facts",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse actual helper name",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse engineering helper name",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse 26 plus exact separate history metadata",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse five source identity wording",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse 72 source pins five allowlisted Rust",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse RUN schema",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse history in receipt",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse receipt schema",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse 26 exact required leaves",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse five permitted files and two comparison sets",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse workflow",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse gate",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse distinct format and history bases",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse tree",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse source",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper reverse doc",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "helper full reverse replay",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "workflow before identity",
+      "passed": true,
+      "detail": {
+        "bytes": 4662,
+        "sha256": "5d5e0ea45ee89a234dc8a14adbaeb2e7688eb798c4e923fdf1f33df246bbf7a2",
+        "git_blob": "0a007590990152a30dafc26149444d60699a0a24"
+      }
+    },
+    {
+      "label": "workflow after identity",
+      "passed": true,
+      "detail": {
+        "bytes": 4751,
+        "sha256": "93fc1d7873d420812bdaae16676f589f2015911d245dcd32e3b2244ab17e39c8",
+        "git_blob": "a154cd34c808cae05ea297dad371f1435e93bfd4"
+      }
+    },
+    {
+      "label": "workflow forward independent name",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow forward gate directory",
+      "passed": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "label": "workflow forward concurrency",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow forward output",
+      "passed": true,
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "label": "workflow forward fixed source",
+      "passed": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "label": "workflow forward format parent",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow forward helper",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow forward history fact in outer metadata",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow full forward replay",
+      "passed": true,
+      "detail": {
+        "replacements": 8
+      }
+    },
+    {
+      "label": "workflow reverse history fact in outer metadata",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow reverse helper",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow reverse format parent",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow reverse fixed source",
+      "passed": true,
+      "detail": {
+        "count": 2
+      }
+    },
+    {
+      "label": "workflow reverse output",
+      "passed": true,
+      "detail": {
+        "count": 4
+      }
+    },
+    {
+      "label": "workflow reverse concurrency",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow reverse gate directory",
+      "passed": true,
+      "detail": {
+        "count": 3
+      }
+    },
+    {
+      "label": "workflow reverse independent name",
+      "passed": true,
+      "detail": {
+        "count": 1
+      }
+    },
+    {
+      "label": "workflow full reverse replay",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field source_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field source_tree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field base_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field changed_rust",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field required_tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field engineering_sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field all_changed_paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field reviewed_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field required_test_source_bindings",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field history_base_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field format_rust_pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field history_other_rust",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field history_changed_rust",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field all_history_changed_paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN old field format_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN full forward",
+      "passed": true,
+      "detail": {
+        "fields": 17
+      }
+    },
+    {
+      "label": "RUN new field format_scope",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field all_history_changed_paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field history_changed_rust",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field history_other_rust",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field format_rust_pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field history_base_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field required_test_source_bindings",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field reviewed_contract",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field all_changed_paths",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field engineering_sources",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field required_tests",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field changed_rust",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field pins",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field base_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field source_tree",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field source_commit",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN new field schema",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "RUN full reverse",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "tree root",
+      "passed": true,
+      "detail": {
+        "sha": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+        "entries": 56
+      }
+    },
+    {
+      "label": "tree codex-rs",
+      "passed": true,
+      "detail": {
+        "sha": "a00a6cce7d4d5f7fffadfc93ebe851a2bb3a9517",
+        "entries": 166
+      }
+    },
+    {
+      "label": "tree parent link codex-rs",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "tree codex-rs/hepta-ndu",
+      "passed": true,
+      "detail": {
+        "sha": "4335006e8b7b38ab5b80754d90b726f05a66b433",
+        "entries": 5
+      }
+    },
+    {
+      "label": "tree parent link codex-rs/hepta-ndu",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "tree codex-rs/hepta-ndu/src",
+      "passed": true,
+      "detail": {
+        "sha": "cf2e72550a8140afaa1e95a9f2111445c301bfa6",
+        "entries": 52
+      }
+    },
+    {
+      "label": "tree parent link codex-rs/hepta-ndu/src",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "tree codex-rs/hepta-ndu/src/bin",
+      "passed": true,
+      "detail": {
+        "sha": "11b3cbe624af89ab16f6804f96da8c233d0dd37a",
+        "entries": 5
+      }
+    },
+    {
+      "label": "tree parent link codex-rs/hepta-ndu/src/bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "tree entry total",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "source commit tree and sole parent",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "complete NDU Rust 56 paths and identities",
+      "passed": true,
+      "detail": {
+        "count": 56
+      }
+    },
+    {
+      "label": "no nested AGENTS on NDU ancestry",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "72 pins 1071136 bytes",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "69 old tuples unchanged plus lib and conditional2",
+      "passed": true,
+      "detail": {
+        "same": 69,
+        "changed": [
+          "codex-rs/hepta-ndu/src/lib.rs"
+        ],
+        "added": [
+          "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+          "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs"
+        ]
+      }
+    },
+    {
+      "label": "required old19 preserved and new7 unique",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "one whole NDU package",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "normal_format_compare actual metadata and exact paths",
+      "passed": true,
+      "detail": {
+        "ahead": 1,
+        "behind": 0,
+        "paths": 13
+      }
+    },
+    {
+      "label": "normal_format_compare exact Rust set",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "normal_history_compare actual metadata and exact paths",
+      "passed": true,
+      "detail": {
+        "ahead": 4,
+        "behind": 0,
+        "paths": 62
+      }
+    },
+    {
+      "label": "normal_history_compare exact Rust set",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "historical ten strict five+five partition",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "snapshot original budget unchanged",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "unchanged raw function need",
+      "passed": true,
+      "detail": {
+        "bytes": 71,
+        "sha256": "4b3a697e0d6c229d054eb933137631f3eec63797433cf8a40cb5f41231911d04",
+        "git_blob": "ffcd19bc3796c23d452983055ce3283ced0f526c"
+      }
+    },
+    {
+      "label": "unchanged raw function identity",
+      "passed": true,
+      "detail": {
+        "bytes": 191,
+        "sha256": "50767022e0d786d3317a3b0f84de8850cce6b3ad562d78a28526157805a2f8f5",
+        "git_blob": "b3e4f102f2b58ecd94cf72da107927b00c02f5b9"
+      }
+    },
+    {
+      "label": "unchanged raw function identity_file",
+      "passed": true,
+      "detail": {
+        "bytes": 492,
+        "sha256": "0241c09d3dbbd2c1db5b74f511af7d9055ba91311dc3558a1050ac9cd6f7bd67",
+        "git_blob": "1b6e03a30e31ea913bcee79712b904dcb8fce468"
+      }
+    },
+    {
+      "label": "unchanged raw function protected_lines",
+      "passed": true,
+      "detail": {
+        "bytes": 221,
+        "sha256": "5f111e56edbfb2ae830d8a99029eca13727940523db0a939215777a9191e7b66",
+        "git_blob": "4e6b836de3f0d21b7da7908f77b84319012d8d5f"
+      }
+    },
+    {
+      "label": "unchanged raw function owned",
+      "passed": true,
+      "detail": {
+        "bytes": 515,
+        "sha256": "54f6b1309aff5048fe7e1d1f06596721f0f022971a918d4c4f9c70bc96a325d9",
+        "git_blob": "1eb19dd34cee99b4304a531b3325542fd718fcfb"
+      }
+    },
+    {
+      "label": "unchanged raw function save",
+      "passed": true,
+      "detail": {
+        "bytes": 320,
+        "sha256": "89e8af542808fdfc5aa5f594d453e14a837b3a2acbfc2a4c4bd0b542954c68d7",
+        "git_blob": "a012aa66f144c72be9d2fda5cd47a5a88a2badd1"
+      }
+    },
+    {
+      "label": "unchanged raw function save_json",
+      "passed": true,
+      "detail": {
+        "bytes": 130,
+        "sha256": "3d8ceb3dd72bc7e0f2cd38f6338a4160ff8786df5cc18a3c2c782c4b71dd93c2",
+        "git_blob": "033f848e999970663b413ccd59f8de3b460cc3a2"
+      }
+    },
+    {
+      "label": "unchanged raw function absent",
+      "passed": true,
+      "detail": {
+        "bytes": 149,
+        "sha256": "c226819c1ba727fb6a38ad08a37fa02819e121e8032c5966a95d2533e8f2200c",
+        "git_blob": "6ea60c559486438677d6f5a2d1228103925a589f"
+      }
+    },
+    {
+      "label": "unchanged raw function cleanup",
+      "passed": true,
+      "detail": {
+        "bytes": 874,
+        "sha256": "b59de55fea927cd020715d654dab37f1692696352710e5e6ee49cc8aed7e6823",
+        "git_blob": "ab8e36b9f9ebfa4cbf4ac0da368d474848ae41da"
+      }
+    },
+    {
+      "label": "unchanged raw function run",
+      "passed": true,
+      "detail": {
+        "bytes": 2358,
+        "sha256": "a9ca09947f744b1cf218402398098b0daaa145021c4ae28527efec2e88ef35dd",
+        "git_blob": "f4b930ee0d29f5f00c8c4f7bfcb22e1f6d14a7a6"
+      }
+    },
+    {
+      "label": "unchanged raw function git",
+      "passed": true,
+      "detail": {
+        "bytes": 206,
+        "sha256": "544e16cfb68b209c61a82828fff75753988002868b843ec5e8bd8d04e8f57d15",
+        "git_blob": "0712c8682c77f8da1df1c3628607c73b4a67411a"
+      }
+    },
+    {
+      "label": "unchanged raw function text",
+      "passed": true,
+      "detail": {
+        "bytes": 59,
+        "sha256": "ba61a2f1c7d0abb4e1bab04174ff69449d1f19959b38e10dad26d81fc1155d4e",
+        "git_blob": "f3c298541c8f4734b62f26077a552b9389c90a03"
+      }
+    },
+    {
+      "label": "unchanged raw function snapshot",
+      "passed": true,
+      "detail": {
+        "bytes": 2881,
+        "sha256": "0b68c2a2cd0b4f45c6d24b8c73c2302f3026dfd36edac49091437338a3acf364",
+        "git_blob": "dfe86400d7ffdcde36fd95357ce7d278ce00fc9b"
+      }
+    },
+    {
+      "label": "unchanged raw function retain_junit_original",
+      "passed": true,
+      "detail": {
+        "bytes": 771,
+        "sha256": "1d534ec1eb00694dcaed5d87429ddaad2046651012d7dfcb67e2e8c74a04d3d2",
+        "git_blob": "2ddf098275916c736dd3c6af057e517ce79f06e7"
+      }
+    },
+    {
+      "label": "unchanged raw function retain_junit",
+      "passed": true,
+      "detail": {
+        "bytes": 1021,
+        "sha256": "0e6e146b7d053ae04d471dab1ccb8df898698a09dfd1c7e27ca9741650f5a190",
+        "git_blob": "baa5c2ad926e41982c9c5e74714b5c2076aa6efc"
+      }
+    },
+    {
+      "label": "unchanged raw function interrupted",
+      "passed": true,
+      "detail": {
+        "bytes": 93,
+        "sha256": "d5c127c73f7cbc7c4c27d3d543bf5a17f77f09b5be26016e9ebf5affa001f8bb",
+        "git_blob": "0ed8151f76757ff8aa6588753cd968c2fb73726c"
+      }
+    },
+    {
+      "label": "complete package object helper",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/run_conditional_graph_ndu_ci.py",
+        "bytes": 30335,
+        "sha256": "9103af45edcd0e0dd658a8b9770492c81ab79f9fc9990b4d89ade18874ee78ac",
+        "git_blob": "9f99d29940395224e2d6dd4ce6b3af348c76cdd9"
+      }
+    },
+    {
+      "label": "complete package object workflow",
+      "passed": true,
+      "detail": {
+        "path": ".github/workflows/ndu-conditional-graph-engineering-v1.yml",
+        "bytes": 4751,
+        "sha256": "93fc1d7873d420812bdaae16676f589f2015911d245dcd32e3b2244ab17e39c8",
+        "git_blob": "a154cd34c808cae05ea297dad371f1435e93bfd4"
+      }
+    },
+    {
+      "label": "complete package object run",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/RUN_ACTIONS.json",
+        "bytes": 40016,
+        "sha256": "0d879eea55eba6de30e44c3801ef282a0f26493816f96d22d1588a7986fd987f",
+        "git_blob": "b248fe405c18052e767f52f89da66708664a00f2"
+      }
+    },
+    {
+      "label": "complete package object protocol",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/PROTOCOL_ZH.md",
+        "bytes": 8328,
+        "sha256": "490720897592c77f9f0df15c79f0d3396fd536a17e77dbd703ce55827c2138ba",
+        "git_blob": "945621dc454fffb81a56d51eeebf431dc2422afa"
+      }
+    },
+    {
+      "label": "complete package object delta",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/EXACT_DELTA.json",
+        "bytes": 96963,
+        "sha256": "0bc820382dc9d8369491190b9f1223fc36bd1f913c8ee8eb4a6866bcee6aa190",
+        "git_blob": "a299c9d16e170dd4f51fc3445bac7439f75af3a0"
+      }
+    },
+    {
+      "label": "complete package object binding",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/SOURCE_BINDING.json",
+        "bytes": 165777,
+        "sha256": "5892c90982714d7f70d3536b123a4845d1e083c3d81a44ed13821b3dd1dd93c8",
+        "git_blob": "de540a74e078ab29e7991d9add0bc78f43e43afb"
+      }
+    },
+    {
+      "label": "complete package object resources",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/RESOURCE_RECONCILIATION.json",
+        "bytes": 1963,
+        "sha256": "069bf4180f514828d09d70f0c95ce084731ef48135380785606aa037ba03087c",
+        "git_blob": "37789b50ca385a53ba6e4c6e289b0680fb51f61a"
+      }
+    },
+    {
+      "label": "complete package object checks",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/STATIC_CHECKS.json",
+        "bytes": 44984,
+        "sha256": "b02bdd2a37074ba5cdecb1d0902796bd4c85007d4d47edf86c313bcc5673a9eb",
+        "git_blob": "7f529e106c30a89d4660d11294d7438cc8676489"
+      }
+    },
+    {
+      "label": "complete package object history_compare",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/NORMAL_HISTORY_COMPARE.json",
+        "bytes": 642825,
+        "sha256": "f705f294d79cdfe715a75cd648415203ea0aba0b84e88a29d2803592ac999f6e",
+        "git_blob": "a0255a5821b4b8f5eb92fa4da5d22c1a0b851a71"
+      }
+    },
+    {
+      "label": "complete package object format_compare",
+      "passed": true,
+      "detail": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/NORMAL_FORMAT_COMPARE.json",
+        "bytes": 103184,
+        "sha256": "d5298a0e58fcc1c61f8f631df198c7a63e8e55df19f5335acf6d37b01020340b",
+        "git_blob": "6d627a275d14c2f4373173f7cd90195995f5c2e3"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 9189,
+        "sha256": "47965e89f1416881271a9bd74c4b4f1f795e52ff120e3b9e7161ccfa32ea80a2",
+        "git_blob": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 9148,
+        "sha256": "a4e1c47561776187f765903f074a93733e4bfe4388d2df6ed5b3ee6412518818",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 9189,
+        "sha256": "5e1c7dc5a064be7ff2cfd9bab153183c18805b89a9ec10d1767132703c0272e5",
+        "git_blob": "a09e111514a3b89ebaba020ae746512853215b7a"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 12792,
+        "sha256": "6d10ec8f9d4a58f7a86e0456ac74c71c1430cc20aa40f5dce980080c2a328e56",
+        "git_blob": "8ce4645bcec18e2477d9ebba5a8018023bc47d44"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 12304,
+        "sha256": "2e5f5a0c2a0edcc3878b6956be4ec738342425c18d85d04020bbce98dde29d5e",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/Cargo.toml",
+      "passed": true,
+      "detail": {
+        "bytes": 470,
+        "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+        "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity justfile",
+      "passed": true,
+      "detail": {
+        "bytes": 7838,
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity scripts/format.py",
+      "passed": true,
+      "detail": {
+        "bytes": 18117,
+        "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+        "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 15074,
+        "sha256": "646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423",
+        "git_blob": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/owner_tests.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 10468,
+        "sha256": "5770f2b51a2750799179f20b03db8bab63fd7c46eac8f15e53d11c798cd38434",
+        "git_blob": "8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 8598,
+        "sha256": "ac8c692b78b283424494b4e17cd42410b6078c99631ea7868c69e881a834d666",
+        "git_blob": "6faa47601f833b8a93227847410c22cafb70b776"
+      }
+    },
+    {
+      "label": "normal fixed-ref identity codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "passed": true,
+      "detail": {
+        "bytes": 14658,
+        "sha256": "417a02d09cb58194ae57c036d96d64d36e94aef3bedb0cfa186cf0b8c820d812",
+        "git_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81"
+      }
+    },
+    {
+      "label": "normal required leaf evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "git_blob": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+        "git_blob": "8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "git_blob": "6faa47601f833b8a93227847410c22cafb70b776",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "git_blob": "6faa47601f833b8a93227847410c22cafb70b776",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::maximize_legal_controls_but_integrate_chance",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::mask_and_order_do_not_allow_illegal_policies",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::exact_dag_sharing_memoizes_one_descendant",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::rejects_malformed_chance_even_for_zero_probability_missing_target",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::rejects_cycle_even_through_ignored_branch",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::malformed_illegal_actions_are_rejected_before_scoring",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::reject_missing_root_broken_edges_and_node_limit",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::receipts_are_deterministic_data_only_and_bind_policy_revision",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::cached_unreachable_branches_still_count_towards_the_depth_limit",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::legal_menu_at_declared_limit_keeps_existing_value_and_digest",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::legal_menu_above_declared_limit_is_rejected_before_shape_walk",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf sngr_graph_shadow::tests::bounded_legal_menu_preserves_root_name_and_cost_error_precedence",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf information_action::tests::original_graph_solver_agrees_on_fee_placement",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+        "git_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf three_profiles_have_distinct_analytic_values_and_linear_y_shift",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf right_end_fees_are_inside_discount_and_unknown_never_becomes_zero",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf fixed_profile_two_step_backup_matches_the_same_flat_law",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf request_bytes_and_profile_are_bound_without_promoting_authority",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "normal required leaf entropic_anchor_uses_positive_mass_at_the_full_numeric_boundary",
+      "passed": true,
+      "detail": {
+        "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "definitions": 1
+      }
+    },
+    {
+      "label": "format author full compare and fresh normal compare agree",
+      "passed": true,
+      "detail": {
+        "paths": 13,
+        "raw_patch_semantic_review": false
+      }
+    },
+    {
+      "label": "history author full compare and fresh normal compare agree",
+      "passed": true,
+      "detail": {
+        "paths": 62,
+        "raw_patch_semantic_review": false
+      }
+    },
+    {
+      "label": "engineering helper/workflow exact pin cycle-free",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "label": "ordinary whole NDU test",
+      "passed": true,
+      "detail": "One package; no selected-test filter; 26 required leaves are evidence gates, not the total test count."
+    },
+    {
+      "label": "real just recipes",
+      "passed": true,
+      "detail": "Uses existing test/fix/fmt entry points."
+    },
+    {
+      "label": "formatter base plus working tree",
+      "passed": true,
+      "detail": "Full-text reviewed changed_paths: resolved exact base diff includes local edits, plus untracked."
+    },
+    {
+      "label": "formatter supported arguments",
+      "passed": true,
+      "detail": "Full CLI parser has no explicit file list; no invented argument is used."
+    },
+    {
+      "label": "formatter nonrecursive Rust",
+      "passed": true,
+      "detail": "Per-file normal rustfmt retains crate edition/toolchain context and does not recursively format module children."
+    },
+    {
+      "label": "postfix guard precedes formatter",
+      "passed": true,
+      "detail": "Only five allowlisted NDU sources may be locally dirty before normal --base formatting."
+    },
+    {
+      "label": "final scope and protected source guard",
+      "passed": true,
+      "detail": "Five historical other-crate entries remain identity facts; no write permission."
+    },
+    {
+      "label": "source post-test unchanged",
+      "passed": true,
+      "detail": "Post-test full status and pinned identities checked before postprocessing."
+    },
+    {
+      "label": "required JUnit semantics",
+      "passed": true,
+      "detail": "Unique last-name match; complete original class/name retained; no assumption configuration skips are zero."
+    },
+    {
+      "label": "shared deadline",
+      "passed": true,
+      "detail": "New history Git checks consume the original 2040-second shared window."
+    },
+    {
+      "label": "process group failure semantics",
+      "passed": true,
+      "detail": "Unknown cleanup stops subsequent commands; timeout remains a failure."
+    },
+    {
+      "label": "no reused JUnit",
+      "passed": true,
+      "detail": "Clean initial source plus no prior report; old events provide no success here."
+    },
+    {
+      "label": "JUnit failure preservation",
+      "passed": true,
+      "detail": "8 MiB is successful parse admission; complete failure JUnit can be larger."
+    },
+    {
+      "label": "snapshot caps preserved",
+      "passed": true,
+      "detail": "Pins plus every dirty/untracked path are retained or truthfully rejected by existing bounds."
+    },
+    {
+      "label": "publication semantics",
+      "passed": true,
+      "detail": "Changes after passing tests need their own review and validation; no tested-postimage claim."
+    },
+    {
+      "label": "ordinary immutable event",
+      "passed": true,
+      "detail": "New independent push event, no rerun, no overwrite of old artifacts."
+    },
+    {
+      "label": "workflow source and bases",
+      "passed": true,
+      "detail": "Actual 1/4-commit ancestry is available within depth64; engineering and product checkouts separate."
+    },
+    {
+      "label": "all resource limits unchanged",
+      "passed": true,
+      "detail": "Job45/gate36 minutes; build/test1 threads, no aggregate physical hard CPU/RSS claim."
+    },
+    {
+      "label": "artifact size not snapshot subtotal",
+      "passed": true,
+      "detail": "6,426,816 is six copies of fixed source bytes only; logs, JUnit, metadata, changes add bytes."
+    },
+    {
+      "label": "unexecuted output state",
+      "passed": true,
+      "detail": "This peer uses no AST/import/compiler/test/H or ref mutation."
+    }
+  ]
+}

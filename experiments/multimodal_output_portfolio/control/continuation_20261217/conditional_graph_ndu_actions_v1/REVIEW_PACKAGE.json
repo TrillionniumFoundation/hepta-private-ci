@@ -1,0 +1,266 @@
+{
+  "schema": "hepta.conditional-graph-ndu.engineering.review-package.v1",
+  "status": "static_candidate_unexecuted",
+  "source": {
+    "commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+    "tree": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+    "actual_parent": "94cbc4dc385117568aa7c613319955f79719b5c9"
+  },
+  "format_base": "94cbc4dc385117568aa7c613319955f79719b5c9",
+  "complete_menu_history_base": "218d0d500b3f8aac28a0495dbfd792be188e4ef4",
+  "baseline": {
+    "package": "97b41ed25fdfc282e92948dcaf4cf42378be6f98",
+    "helper": "dbc33ed8e9cf9785dddc4e90d844c2ca3a539c45",
+    "workflow": "0a007590990152a30dafc26149444d60699a0a24",
+    "run": "459e4200eeda338e46015008fdb1d380eccdf30b",
+    "menu_peer": "1c525f4f824fa8994cb19e0d6c025bde26757e39",
+    "menu_only_event_dispatched": false
+  },
+  "scope": {
+    "packages": [
+      "codex-hepta-ndu"
+    ],
+    "filter": null,
+    "required_old": 19,
+    "required_new": 7,
+    "required_total": 26,
+    "actual_case_count": null,
+    "source_pins": 72,
+    "source_bytes": 1071136,
+    "ndu_rust_complete_pin_count": 56,
+    "format_compare": {
+      "ahead": 1,
+      "paths": 13,
+      "rust": 3
+    },
+    "history_compare": {
+      "ahead": 4,
+      "paths": 62,
+      "rust": 10
+    },
+    "permitted_fix_fmt_rust": 5,
+    "historical_other_crate_rust_not_permitted": 5,
+    "source_plus_five_unchanged_snapshots_bytes": 6426816
+  },
+  "exact_changes": {
+    "helper_unique_replacements": 19,
+    "workflow_replacement_groups": 8,
+    "run_field_changes": 17,
+    "unchanged_auxiliary_functions": 16
+  },
+  "verification": {
+    "checks": 214,
+    "all_passed": true,
+    "normal_full_fixed_ref_source_reads": 72,
+    "normal_trees_rehashed": 5,
+    "normal_tree_entries": 284,
+    "normal_new_path_404": 3,
+    "candidate_execution": false,
+    "ast": false,
+    "h": false,
+    "ref": false,
+    "independent_peer": null
+  },
+  "format_decision": {
+    "actual_command": [
+      "just",
+      "fmt",
+      "--base",
+      "94cbc4dc385117568aa7c613319955f79719b5c9"
+    ],
+    "actual_script_git": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+    "reason": "actual formatter has no explicit path option; direct parent selects conditional3 plus already allowlisted local fix changes",
+    "menu2_tested": true,
+    "menu2_unmodified_not_claimed_reformatted": true,
+    "history_other5_readonly": true
+  },
+  "limits": {
+    "schema": "hepta.conditional-graph-ndu.actions.resources.v1",
+    "source_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+    "format_base": "94cbc4dc385117568aa7c613319955f79719b5c9",
+    "history_base": "218d0d500b3f8aac28a0495dbfd792be188e4ef4",
+    "baseline_menu_gate_package": "97b41ed25fdfc282e92948dcaf4cf42378be6f98",
+    "baseline_menu_gate_dispatched": false,
+    "job_minutes": 45,
+    "gate_minutes": 36,
+    "toolchain_setup_minutes": 5,
+    "workflow_metadata_minutes": 1,
+    "command_limits": {
+      "command_deadline": 2040,
+      "test": 1200,
+      "fix": 600,
+      "fmt": 120,
+      "short": 30,
+      "cleanup": 2,
+      "final_capture": 90
+    },
+    "shared_normal_commands_window_seconds": 2040,
+    "command_admission_reserve_seconds": 5,
+    "extra_history_git_commands": 4,
+    "extra_history_time_budget_seconds": 0,
+    "total_nominal_command_and_final_capture_seconds": 2130,
+    "outer_gate_seconds": 2160,
+    "file_publication_and_scheduling_remain_inside_outer_gate": true,
+    "guaranteed_completion": false,
+    "cpu_hard_limit_added": false,
+    "memory_hard_limit_added": false,
+    "build_jobs": 1,
+    "nextest_threads": 1,
+    "rust_test_threads": 1,
+    "snapshot_max_paths": 160,
+    "snapshot_single_file_max_bytes": 8388608,
+    "snapshot_total_max_bytes": 67108864,
+    "source_pin_count": 72,
+    "source_bytes": 1071136,
+    "ndu_rust_count": 56,
+    "total_source_plus_five_unchanged_snapshots_bytes": 6426816,
+    "snapshot_byte_sum_is_artifact_size": false,
+    "complete_artifact_size": null,
+    "success_junit_parse_max_bytes": 8388608,
+    "failure_original_junit_complete_copy": true,
+    "whole_packages": [
+      "codex-hepta-ndu"
+    ],
+    "test_filter": null,
+    "required_count": 26,
+    "whole_case_count": null,
+    "actual_execution": null,
+    "postprocessed_content_tested": false,
+    "no_cli_prebuild": {
+      "scope": "current frozen whole-NDU source/Cargo/just",
+      "lexical_full_rust_files": 56,
+      "only_process_id_occurrences": 4,
+      "global_no_dependency_claim": false
+    }
+  },
+  "artifacts": {
+    "helper": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/run_conditional_graph_ndu_ci.py",
+      "bytes": 30335,
+      "sha256": "9103af45edcd0e0dd658a8b9770492c81ab79f9fc9990b4d89ade18874ee78ac",
+      "git_blob": "9f99d29940395224e2d6dd4ce6b3af348c76cdd9"
+    },
+    "workflow": {
+      "path": ".github/workflows/ndu-conditional-graph-engineering-v1.yml",
+      "bytes": 4751,
+      "sha256": "93fc1d7873d420812bdaae16676f589f2015911d245dcd32e3b2244ab17e39c8",
+      "git_blob": "a154cd34c808cae05ea297dad371f1435e93bfd4"
+    },
+    "run": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/RUN_ACTIONS.json",
+      "bytes": 40016,
+      "sha256": "0d879eea55eba6de30e44c3801ef282a0f26493816f96d22d1588a7986fd987f",
+      "git_blob": "b248fe405c18052e767f52f89da66708664a00f2"
+    },
+    "protocol": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/PROTOCOL_ZH.md",
+      "bytes": 8328,
+      "sha256": "490720897592c77f9f0df15c79f0d3396fd536a17e77dbd703ce55827c2138ba",
+      "git_blob": "945621dc454fffb81a56d51eeebf431dc2422afa"
+    },
+    "delta": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/EXACT_DELTA.json",
+      "bytes": 96963,
+      "sha256": "0bc820382dc9d8369491190b9f1223fc36bd1f913c8ee8eb4a6866bcee6aa190",
+      "git_blob": "a299c9d16e170dd4f51fc3445bac7439f75af3a0"
+    },
+    "binding": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/SOURCE_BINDING.json",
+      "bytes": 165777,
+      "sha256": "5892c90982714d7f70d3536b123a4845d1e083c3d81a44ed13821b3dd1dd93c8",
+      "git_blob": "de540a74e078ab29e7991d9add0bc78f43e43afb"
+    },
+    "resources": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/RESOURCE_RECONCILIATION.json",
+      "bytes": 1963,
+      "sha256": "069bf4180f514828d09d70f0c95ce084731ef48135380785606aa037ba03087c",
+      "git_blob": "37789b50ca385a53ba6e4c6e289b0680fb51f61a"
+    },
+    "checks": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/STATIC_CHECKS.json",
+      "bytes": 44984,
+      "sha256": "b02bdd2a37074ba5cdecb1d0902796bd4c85007d4d47edf86c313bcc5673a9eb",
+      "git_blob": "7f529e106c30a89d4660d11294d7438cc8676489"
+    },
+    "history_compare": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/NORMAL_HISTORY_COMPARE.json",
+      "bytes": 642825,
+      "sha256": "f705f294d79cdfe715a75cd648415203ea0aba0b84e88a29d2803592ac999f6e",
+      "git_blob": "a0255a5821b4b8f5eb92fa4da5d22c1a0b851a71"
+    },
+    "format_compare": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/NORMAL_FORMAT_COMPARE.json",
+      "bytes": 103184,
+      "sha256": "d5298a0e58fcc1c61f8f631df198c7a63e8e55df19f5335acf6d37b01020340b",
+      "git_blob": "6d627a275d14c2f4373173f7cd90195995f5c2e3"
+    }
+  },
+  "tree_entries": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/run_conditional_graph_ndu_ci.py",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "9f99d29940395224e2d6dd4ce6b3af348c76cdd9"
+    },
+    {
+      "path": ".github/workflows/ndu-conditional-graph-engineering-v1.yml",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a154cd34c808cae05ea297dad371f1435e93bfd4"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/RUN_ACTIONS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "b248fe405c18052e767f52f89da66708664a00f2"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/PROTOCOL_ZH.md",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "945621dc454fffb81a56d51eeebf431dc2422afa"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/EXACT_DELTA.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a299c9d16e170dd4f51fc3445bac7439f75af3a0"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/SOURCE_BINDING.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "de540a74e078ab29e7991d9add0bc78f43e43afb"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/RESOURCE_RECONCILIATION.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "37789b50ca385a53ba6e4c6e289b0680fb51f61a"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/STATIC_CHECKS.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "7f529e106c30a89d4660d11294d7438cc8676489"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/NORMAL_HISTORY_COMPARE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "a0255a5821b4b8f5eb92fa4da5d22c1a0b851a71"
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/NORMAL_FORMAT_COMPARE.json",
+      "mode": "100644",
+      "type": "blob",
+      "sha": "6d627a275d14c2f4373173f7cd90195995f5c2e3"
+    }
+  ],
+  "root_only": {
+    "publish_new_push_event": true,
+    "source_or_old_events_changed": false,
+    "rerun": false,
+    "dispatch_done": false
+  }
+}

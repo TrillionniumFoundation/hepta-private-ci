@@ -1,0 +1,3923 @@
+{
+  "schema": "hepta.conditional-graph-ndu.source-binding.v1",
+  "scope": "normal Git bytes/trees/compare; no candidate AST/import/execution",
+  "source_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+  "source_tree": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+  "format_base": "94cbc4dc385117568aa7c613319955f79719b5c9",
+  "history_base": "218d0d500b3f8aac28a0495dbfd792be188e4ef4",
+  "normal_commit_original": {
+    "identity": {
+      "bytes": 1308,
+      "sha256": "c095e0a37a7c3f7cc5260de0ec0591217f798fbfc28c53a37fc7a4ff8a95bee6",
+      "git_blob": "c63fba10654e79876c2c5c79dc82b98961f07916"
+    },
+    "content": {
+      "sha": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+      "node_id": "C_kwDOTrgxoNoAKDZhNmU5YzBkNTU2OWFmODZmNWI3ODQyMTUwYWYwZTYzOWQwZDBiZTA",
+      "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+      "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+      "author": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-19T13:15:37Z"
+      },
+      "committer": {
+        "name": "Qian QI",
+        "email": "102159240+ProfHepta@users.noreply.github.com",
+        "date": "2026-12-19T13:15:37Z"
+      },
+      "tree": {
+        "sha": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e2cf765eabc74b729d04d6237c49f58df36fb4f4"
+      },
+      "message": "feat(ndu): add explicit conditional expectation, entropic and linear-y operators",
+      "parents": [
+        {
+          "sha": "94cbc4dc385117568aa7c613319955f79719b5c9",
+          "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/commits/94cbc4dc385117568aa7c613319955f79719b5c9",
+          "html_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/commit/94cbc4dc385117568aa7c613319955f79719b5c9"
+        }
+      ],
+      "verification": {
+        "verified": false,
+        "reason": "unsigned",
+        "signature": null,
+        "payload": null,
+        "verified_at": null
+      }
+    }
+  },
+  "normal_compare_originals": {
+    "history_compare": {
+      "bytes": 642825,
+      "sha256": "f705f294d79cdfe715a75cd648415203ea0aba0b84e88a29d2803592ac999f6e",
+      "git_blob": "a0255a5821b4b8f5eb92fa4da5d22c1a0b851a71"
+    },
+    "format_compare": {
+      "bytes": 103184,
+      "sha256": "d5298a0e58fcc1c61f8f631df198c7a63e8e55df19f5335acf6d37b01020340b",
+      "git_blob": "6d627a275d14c2f4373173f7cd90195995f5c2e3"
+    }
+  },
+  "direct_compare": {
+    "base": "94cbc4dc385117568aa7c613319955f79719b5c9",
+    "head": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+    "ahead_by": 1,
+    "behind_by": 0,
+    "total_commits": 1,
+    "paths": [
+      {
+        "filename": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+        "sha": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+        "status": "added",
+        "additions": 231,
+        "deletions": 0
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "sha": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/lib.rs",
+        "sha": "a09e111514a3b89ebaba020ae746512853215b7a",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/CONTRACT_ZH.md",
+        "sha": "d2334cc468f5231ae430d9b05ea95d2efc4564e0",
+        "status": "added",
+        "additions": 59,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/EXACT_DELTA.json",
+        "sha": "7b4dafd3dcef5df6af9f62209d9b261e0894783a",
+        "status": "added",
+        "additions": 75,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/INDEPENDENT_CHECKS.json",
+        "sha": "502e7f7fae8f9f65f9951fe2729f2f78a0dcd455",
+        "status": "added",
+        "additions": 137,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/INDEPENDENT_DELIVERY.json",
+        "sha": "5e8f017d84d7ce18dcff7e08ba276b37f0abb485",
+        "status": "added",
+        "additions": 38,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/INDEPENDENT_PEER_ZH.md",
+        "sha": "e098e11786d714f0689fc88d952f436c12ccf688",
+        "status": "added",
+        "additions": 45,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/PATCH.diff",
+        "sha": "d7c981111f66dc5ff337f69dd82a25ac724cb5fe",
+        "status": "added",
+        "additions": 494,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/REVIEW_PACKAGE.json",
+        "sha": "b5468c73d0f8daca0ee902bf36b6fc270bebea87",
+        "status": "added",
+        "additions": 150,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/ROOT_APPLICATION_ZH.md",
+        "sha": "0f497a09ab2cdd46f93667761f24a7f147af14e6",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/SOURCE_COVERAGE.json",
+        "sha": "ab69b8ea4b342e4fa2d518e4a5d9e8169bd91341",
+        "status": "added",
+        "additions": 115,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/STATIC_CHECKS.json",
+        "sha": "c70016f594d874ef26d379bc3a17dcc974b2d7fe",
+        "status": "added",
+        "additions": 122,
+        "deletions": 0
+      }
+    ]
+  },
+  "historical_compare": {
+    "base": "218d0d500b3f8aac28a0495dbfd792be188e4ef4",
+    "head": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+    "ahead_by": 4,
+    "behind_by": 0,
+    "total_commits": 4,
+    "paths": [
+      {
+        "filename": "codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs",
+        "sha": "a72df5f1b64fb929693c05148a69a391a838df71",
+        "status": "modified",
+        "additions": 26,
+        "deletions": 7
+      },
+      {
+        "filename": "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs",
+        "sha": "9fedee3347fd61f6f03832eda335e236c453052d",
+        "status": "modified",
+        "additions": 16,
+        "deletions": 4
+      },
+      {
+        "filename": "codex-rs/hepta-intelligence/src/lib.rs",
+        "sha": "6372c11131f5de8371f3bb98a346e21eadd3f506",
+        "status": "modified",
+        "additions": 12,
+        "deletions": 6
+      },
+      {
+        "filename": "codex-rs/hepta-intelligence/src/route_a_group.rs",
+        "sha": "dcd6e94911e6275b803269ad381d4dc615b03dce",
+        "status": "modified",
+        "additions": 438,
+        "deletions": 151
+      },
+      {
+        "filename": "codex-rs/hepta-intelligence/src/route_a_group_tests.rs",
+        "sha": "7521e598794b073a78ddff10058be8bcc276c942",
+        "status": "modified",
+        "additions": 381,
+        "deletions": 122
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+        "sha": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+        "status": "added",
+        "additions": 231,
+        "deletions": 0
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+        "sha": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+        "status": "added",
+        "additions": 224,
+        "deletions": 0
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/lib.rs",
+        "sha": "a09e111514a3b89ebaba020ae746512853215b7a",
+        "status": "modified",
+        "additions": 7,
+        "deletions": 0
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+        "sha": "8ce4645bcec18e2477d9ebba5a8018023bc47d44",
+        "status": "modified",
+        "additions": 5,
+        "deletions": 1
+      },
+      {
+        "filename": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+        "sha": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "status": "modified",
+        "additions": 79,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/CURRENT_STATUS_20261214_ZH.md",
+        "sha": "e32222ab70508e1aef8a43511d53a4e8dfd7cccb",
+        "status": "modified",
+        "additions": 42,
+        "deletions": 40
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/CONTRACT_ZH.md",
+        "sha": "d2334cc468f5231ae430d9b05ea95d2efc4564e0",
+        "status": "added",
+        "additions": 59,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/EXACT_DELTA.json",
+        "sha": "7b4dafd3dcef5df6af9f62209d9b261e0894783a",
+        "status": "added",
+        "additions": 75,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/INDEPENDENT_CHECKS.json",
+        "sha": "502e7f7fae8f9f65f9951fe2729f2f78a0dcd455",
+        "status": "added",
+        "additions": 137,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/INDEPENDENT_DELIVERY.json",
+        "sha": "5e8f017d84d7ce18dcff7e08ba276b37f0abb485",
+        "status": "added",
+        "additions": 38,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/INDEPENDENT_PEER_ZH.md",
+        "sha": "e098e11786d714f0689fc88d952f436c12ccf688",
+        "status": "added",
+        "additions": 45,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/PATCH.diff",
+        "sha": "d7c981111f66dc5ff337f69dd82a25ac724cb5fe",
+        "status": "added",
+        "additions": 494,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/REVIEW_PACKAGE.json",
+        "sha": "b5468c73d0f8daca0ee902bf36b6fc270bebea87",
+        "status": "added",
+        "additions": 150,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/ROOT_APPLICATION_ZH.md",
+        "sha": "0f497a09ab2cdd46f93667761f24a7f147af14e6",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/SOURCE_COVERAGE.json",
+        "sha": "ab69b8ea4b342e4fa2d518e4a5d9e8169bd91341",
+        "status": "added",
+        "additions": 115,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_operator_shadow_v1/STATIC_CHECKS.json",
+        "sha": "c70016f594d874ef26d379bc3a17dcc974b2d7fe",
+        "status": "added",
+        "additions": 122,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/ACTUAL_RESULT_ZH.md",
+        "sha": "c17846d1a83131994fe68dc30e9bb67684f318cd",
+        "status": "added",
+        "additions": 24,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/ROOT_APPLICATION.json",
+        "sha": "87b100999f0e463fd0515652972bd5769cfaf2cb",
+        "status": "added",
+        "additions": 94,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/ROOT_RECEPTION.json",
+        "sha": "c1e3e0e5508f45f08b61e29dc5083f7f9990a836",
+        "status": "added",
+        "additions": 461,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/ndu_four_crate_originals_50474887641.zip",
+        "sha": "3e4c81c413c8cde4a3d4058f9b6fcd35fd8f38ea",
+        "status": "added",
+        "additions": 0,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/postprocess_review/ACTUAL_RECEIPT_EXTRACT.json",
+        "sha": "3274091e867d99e1a2827798074cfa4305c9be48",
+        "status": "added",
+        "additions": 480,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/postprocess_review/AFTER_FIX.patch",
+        "sha": "98322a46427cb0f38e9b8bf7cfcbf7ca32d08400",
+        "status": "added",
+        "additions": 13,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/postprocess_review/DELIVERY.json",
+        "sha": "1fd76eae0e3a082599521e9631e311bcb3fba410",
+        "status": "added",
+        "additions": 188,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/postprocess_review/FINAL.patch",
+        "sha": "2fdeec76f20b33a3234863471a59bc902d045c0b",
+        "status": "added",
+        "additions": 1567,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/postprocess_review/INDEPENDENT_CHECKS.json",
+        "sha": "777e0c4f6acffbe8a444d6a2f460033dee783401",
+        "status": "added",
+        "additions": 473,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/four_crate_actions_50474887641/postprocess_review/POSTPROCESS_REVIEW_ZH.md",
+        "sha": "5d8c719ff2104a7d40b4ceb15f40699f9033d646",
+        "status": "added",
+        "additions": 53,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/CONTRACT_ZH.md",
+        "sha": "64e5b74ae0465dd6eaccdf8302ab13d216d34339",
+        "status": "added",
+        "additions": 56,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/DELIVERY.json",
+        "sha": "cdb4317150e5f6e8c8231939cc9c706212d7a938",
+        "status": "added",
+        "additions": 199,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/EXACT_DELTA.json",
+        "sha": "ea755cd41aee81523abcef1b928f39b235972857",
+        "status": "added",
+        "additions": 75,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/GOLDEN_FRAMING.json",
+        "sha": "572204940946810b6662f25ef27ef8470dab7347",
+        "status": "added",
+        "additions": 1093,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/IMPLEMENTATION_REVIEW_ZH.md",
+        "sha": "cb375ca3531ef254ed445ef9aab03934b399fa34",
+        "status": "added",
+        "additions": 70,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/NORMAL_GIT_OBSERVATIONS.json",
+        "sha": "3ecd86775e9f41b7992a6024c3449a112953837a",
+        "status": "added",
+        "additions": 2073,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/READ_LEDGER.json",
+        "sha": "e44dfaa00bf3c6581d2a8d41811684a2b25b32cf",
+        "status": "added",
+        "additions": 813,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/ROOT_APPLICATION_CHECKS.json",
+        "sha": "ced5e68bbcbe3e36bb3edf87a6a476ec93cc30a2",
+        "status": "added",
+        "additions": 23,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/SOURCE.patch",
+        "sha": "b5b29f467a85d4537a5c96c08106008c02102521",
+        "status": "added",
+        "additions": 118,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/SOURCE_MANIFEST.json",
+        "sha": "799de28e92bc7e04606b770e7496df3314931faf",
+        "status": "added",
+        "additions": 172,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/SOURCE_REVIEW_PACKAGE.json",
+        "sha": "7c18f001b1ee28437453e06af3a79ff3f531eed7",
+        "status": "added",
+        "additions": 148,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/STATIC_TEXT_CHECKS.json",
+        "sha": "ce22403d6321ba30cc48d14e246ddbb4fbdaac76",
+        "status": "added",
+        "additions": 466,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/peer/DELIVERY.json",
+        "sha": "f34dd2f519119d3136813a91af5d8d670750eb3d",
+        "status": "added",
+        "additions": 50,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/peer/INDEPENDENT_CHECKS.json",
+        "sha": "ff808dffbf3ad4b3630995011e6a397b1d5d2d5a",
+        "status": "added",
+        "additions": 254,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1/peer/LEGAL_MENU_CAP_PEER_ZH.md",
+        "sha": "508791647bf99d5e568d92272dad7e044dc3d9d8",
+        "status": "added",
+        "additions": 38,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md",
+        "sha": "41d17556884abf11329fcc3568ebe04a56f9bf42",
+        "status": "added",
+        "additions": 49,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/actual/native/materialization_read.json",
+        "sha": "4adf159c1ae7265869e35a4bf4a00cef167f62c8",
+        "status": "added",
+        "additions": 20,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/actual/native/materialization_start.json",
+        "sha": "c0fd727c3d5bd28976ab6a20b65116dffc22c76a",
+        "status": "added",
+        "additions": 39,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/actual/native/materialization_terminal.json",
+        "sha": "4a87932b68fe33a1261407438aff0b8346a775ac",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/actual/native/materializer_source_create.json",
+        "sha": "1f91787a6f758da4aeb49c3b9bf8c26da8b42c1b",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/actual/native/mkdir_start.json",
+        "sha": "6f26aadb13d45d34349b07186e879e5e77b7814a",
+        "status": "added",
+        "additions": 34,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/actual/native/mkdir_terminal.json",
+        "sha": "4923d8482c8d9533943ff048921069d48a530900",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/actual/native/training_start.json",
+        "sha": "78e3754d847682baa837bc497e3b62610aaf2977",
+        "status": "added",
+        "additions": 41,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/microtest_actual/ACTUAL_RESULT_ZH.md",
+        "sha": "f9307ec04df004674b2716d8a9bc556726d5af8a",
+        "status": "added",
+        "additions": 9,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/microtest_actual/PROCESS.json",
+        "sha": "61c31d19db939f7693592af6adf9962a89659cbe",
+        "status": "added",
+        "additions": 17,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/microtest_actual/native/read.json",
+        "sha": "616d483b98fefff9c7857139db470df9a93e446e",
+        "status": "added",
+        "additions": 20,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/microtest_actual/native/source_create.json",
+        "sha": "4680f05b4d9d43eb78e15da523868169c4e3d312",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/microtest_actual/native/start.json",
+        "sha": "cbd92c6cc61f5be879ecd2f8d9b23d90cba6406b",
+        "status": "added",
+        "additions": 36,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/microtest_actual/native/terminal.json",
+        "sha": "ad5a397642895371197073dd799fd73bafead0c8",
+        "status": "added",
+        "additions": 37,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/microtest_actual/stdout.json",
+        "sha": "707a82db86c6cb21e5433aa7eef9d85e52db1f68",
+        "status": "added",
+        "additions": 1,
+        "deletions": 0
+      },
+      {
+        "filename": "experiments/multimodal_output_portfolio/control/continuation_20261217/three_root_hildreth_v1/root_static_delta_checks.json",
+        "sha": "c963e8fe05979ec9ae8563879f6d03bf572de365",
+        "status": "added",
+        "additions": 166,
+        "deletions": 0
+      }
+    ]
+  },
+  "normal_complete_trees": [
+    {
+      "path": "",
+      "raw": {
+        "sha": "e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e2cf765eabc74b729d04d6237c49f58df36fb4f4",
+        "tree": [
+          {
+            "path": ".bazelignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "42da641f9d7e45ea9ecaa0f2eba0f783ffca596d",
+            "size": 309,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/42da641f9d7e45ea9ecaa0f2eba0f783ffca596d"
+          },
+          {
+            "path": ".bazelrc",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "76b74a6c1ca269b69337182629d0820c46180407",
+            "size": 14846,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/76b74a6c1ca269b69337182629d0820c46180407"
+          },
+          {
+            "path": ".bazelversion",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f7ee06693c17a06e2a0f51ef7eb2a61866e77b8e",
+            "size": 6,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/f7ee06693c17a06e2a0f51ef7eb2a61866e77b8e"
+          },
+          {
+            "path": ".cargo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2bda429a2fe745dd75b8c2d00789c8b9174ac39b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/2bda429a2fe745dd75b8c2d00789c8b9174ac39b"
+          },
+          {
+            "path": ".codespellignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0da447f000de188776a33e770c2d2d77b37f97ee",
+            "size": 69,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/0da447f000de188776a33e770c2d2d77b37f97ee"
+          },
+          {
+            "path": ".codespellrc",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a5ead6554ef995d6561ec33f8c064f4473b72462",
+            "size": 461,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a5ead6554ef995d6561ec33f8c064f4473b72462"
+          },
+          {
+            "path": ".codex",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4197dacb9c16ffc115bdd8fd6e1d0d5aaf3930ee",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4197dacb9c16ffc115bdd8fd6e1d0d5aaf3930ee"
+          },
+          {
+            "path": ".devcontainer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1a56aab0d0be75484ff210f326d0512817a3a119",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1a56aab0d0be75484ff210f326d0512817a3a119"
+          },
+          {
+            "path": ".g1",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "67598d14cb17933af7bc6eac148f54b4fc54ce59",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/67598d14cb17933af7bc6eac148f54b4fc54ce59"
+          },
+          {
+            "path": ".gitattributes",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9b498b705ee9ce6eff401a2f3ce9325a7436d73f",
+            "size": 766,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/9b498b705ee9ce6eff401a2f3ce9325a7436d73f"
+          },
+          {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a39cfde0c0736ac5df2f2509152b7f8496dbeca3",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a39cfde0c0736ac5df2f2509152b7f8496dbeca3"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "dbcd8633154a13966c231033a6c07ad8be169c73",
+            "size": 931,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/dbcd8633154a13966c231033a6c07ad8be169c73"
+          },
+          {
+            "path": ".markdownlint-cli2.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15b472c61cb73bf14f6c327266e479229f555eca",
+            "size": 78,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/15b472c61cb73bf14f6c327266e479229f555eca"
+          },
+          {
+            "path": ".npmrc",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4153fe87bb5f08b63514128adf30f1643ef3f1fc",
+            "size": 104,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4153fe87bb5f08b63514128adf30f1643ef3f1fc"
+          },
+          {
+            "path": ".prettierignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "538bdc7f1658482073bb2cee8f2cd82f8c1bb13c",
+            "size": 192,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/538bdc7f1658482073bb2cee8f2cd82f8c1bb13c"
+          },
+          {
+            "path": ".prettierrc.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4c58c583e5fa327928190f625a1095a9c4d9e72f",
+            "size": 170,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4c58c583e5fa327928190f625a1095a9c4d9e72f"
+          },
+          {
+            "path": ".vscode",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b26f3b4bbfa530719068fbf14ad6ea3a4b502b33",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b26f3b4bbfa530719068fbf14ad6ea3a4b502b33"
+          },
+          {
+            "path": ".worktreeinclude",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "74824b01f957d689559c85d750538ac39b36b0ed",
+            "size": 13,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/74824b01f957d689559c85d750538ac39b36b0ed"
+          },
+          {
+            "path": "AGENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+            "size": 22519,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+          },
+          {
+            "path": "BUILD.bazel",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1f9970fdbd25413e7a4e9a98519ba44a735158d4",
+            "size": 3007,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1f9970fdbd25413e7a4e9a98519ba44a735158d4"
+          },
+          {
+            "path": "CALLERS.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cc2340027f23c131b29406af6456dceb8d0af191",
+            "size": 29066,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/cc2340027f23c131b29406af6456dceb8d0af191"
+          },
+          {
+            "path": "CHANGELOG.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2eb564c560a4c85507169a26637f6bce59f7e1fb",
+            "size": 93,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/2eb564c560a4c85507169a26637f6bce59f7e1fb"
+          },
+          {
+            "path": "LICENSE",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4606e72e042564097e8780d66c1d4dcb611869bd",
+            "size": 10926,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4606e72e042564097e8780d66c1d4dcb611869bd"
+          },
+          {
+            "path": "MODULE.bazel",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3a58f4bb2bf370113a6e44b1c77b79b9df07e617",
+            "size": 25355,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/3a58f4bb2bf370113a6e44b1c77b79b9df07e617"
+          },
+          {
+            "path": "MODULE.bazel.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f936f3864e540dd8e6b80fe80274bfd77b31a08a",
+            "size": 1750757,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/f936f3864e540dd8e6b80fe80274bfd77b31a08a"
+          },
+          {
+            "path": "NOTICE",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2805899d56d0332d175cfc613c67d45d6f006db7",
+            "size": 242,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/2805899d56d0332d175cfc613c67d45d6f006db7"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "55aa156e954222c27203ada1261e994c6258aca8",
+            "size": 521,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/55aa156e954222c27203ada1261e994c6258aca8"
+          },
+          {
+            "path": "SECURITY.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "29a9b903df5da8e789d685efe8012fa4edd775e5",
+            "size": 923,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/29a9b903df5da8e789d685efe8012fa4edd775e5"
+          },
+          {
+            "path": "announcement_tip.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "79c0daea761e0f634960dd39e2dff6bdbfd02f63",
+            "size": 999,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/79c0daea761e0f634960dd39e2dff6bdbfd02f63"
+          },
+          {
+            "path": "apps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "11c36a7504c37ce3880b642029c602b106e679ed",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/11c36a7504c37ce3880b642029c602b106e679ed"
+          },
+          {
+            "path": "bazel",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c4262709a459882ae72992dbb2c1f2a27135f340",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c4262709a459882ae72992dbb2c1f2a27135f340"
+          },
+          {
+            "path": "codex-cli",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8a51d813d1387f192cc66bb9feade5e12675a3f7",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8a51d813d1387f192cc66bb9feade5e12675a3f7"
+          },
+          {
+            "path": "codex-rs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a00a6cce7d4d5f7fffadfc93ebe851a2bb3a9517",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a00a6cce7d4d5f7fffadfc93ebe851a2bb3a9517"
+          },
+          {
+            "path": "defs.bzl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2192bc6d945bf42bf02393d4d196ab0817760226",
+            "size": 35262,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/2192bc6d945bf42bf02393d4d196ab0817760226"
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3b4d7e8ad94d1dc65f393b15474147a9dc66d762",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/3b4d7e8ad94d1dc65f393b15474147a9dc66d762"
+          },
+          {
+            "path": "evidence",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7a9c8c0fa166b51e31f61265497e0f78ca221e0e",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/7a9c8c0fa166b51e31f61265497e0f78ca221e0e"
+          },
+          {
+            "path": "experiments",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c535029d0123e5a2d2ca3a8f2ffedce63974c211",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c535029d0123e5a2d2ca3a8f2ffedce63974c211"
+          },
+          {
+            "path": "external",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6717a894bfc52f7908d89aedeb0003e8eb660eec",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6717a894bfc52f7908d89aedeb0003e8eb660eec"
+          },
+          {
+            "path": "flake.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3b96f5c60d1c9c0ce6475400ee3c82d0a45f14d1",
+            "size": 1108,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/3b96f5c60d1c9c0ce6475400ee3c82d0a45f14d1"
+          },
+          {
+            "path": "flake.nix",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "15be783c92c968861745f31130512d30fe8a5bfa",
+            "size": 2679,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/15be783c92c968861745f31130512d30fe8a5bfa"
+          },
+          {
+            "path": "justfile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+            "size": 7838,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a215a76cf407ace9715bca39c20497014e7dd4dc"
+          },
+          {
+            "path": "package.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "094648fa0f7dbd6727bc98b5e5da77b705f2a3bb",
+            "size": 2282,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/094648fa0f7dbd6727bc98b5e5da77b705f2a3bb"
+          },
+          {
+            "path": "patches",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "08ff7efbbd7a5c35fe4c106440c5a9f96a8ffb25",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/08ff7efbbd7a5c35fe4c106440c5a9f96a8ffb25"
+          },
+          {
+            "path": "pnpm-lock.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9b1d5560beae7ce36e710c685f82c7a20d4fb0f7",
+            "size": 183892,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/9b1d5560beae7ce36e710c685f82c7a20d4fb0f7"
+          },
+          {
+            "path": "pnpm-workspace.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "57d886ab83cd9e2599d9dd61043e2268747c0381",
+            "size": 648,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/57d886ab83cd9e2599d9dd61043e2268747c0381"
+          },
+          {
+            "path": "qa",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "28aec51d3e5a63138d14f69bb71934551a3598f6",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/28aec51d3e5a63138d14f69bb71934551a3598f6"
+          },
+          {
+            "path": "qualification",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "204bfdf275d5f7bf417311d8727bd068e6547eb1",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/204bfdf275d5f7bf417311d8727bd068e6547eb1"
+          },
+          {
+            "path": "rbe.bzl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "57e301ac776d9c7196e9c854bc6e27ce2718d886",
+            "size": 1488,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/57e301ac776d9c7196e9c854bc6e27ce2718d886"
+          },
+          {
+            "path": "research",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "941f00d5e58ab70c03efd035d01fecb62c368498",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/941f00d5e58ab70c03efd035d01fecb62c368498"
+          },
+          {
+            "path": "scratch",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "65b649147864de2851b5a9e4ddfaa3bc93e0fb77",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/65b649147864de2851b5a9e4ddfaa3bc93e0fb77"
+          },
+          {
+            "path": "scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3006ab1907ba897df39717b306f21e0f3a0deb43",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/3006ab1907ba897df39717b306f21e0f3a0deb43"
+          },
+          {
+            "path": "sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1223faac72358649775b3fc7c8ec69ec1852c2fc",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1223faac72358649775b3fc7c8ec69ec1852c2fc"
+          },
+          {
+            "path": "third_party",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "97b01860fa11309451cc85cdbf523988d2295f73",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/97b01860fa11309451cc85cdbf523988d2295f73"
+          },
+          {
+            "path": "tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "925ba16b97a7e6456e87223d2f8360967d516a85",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/925ba16b97a7e6456e87223d2f8360967d516a85"
+          },
+          {
+            "path": "workspace_root_test_launcher.bat.tpl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "fa18c301dd22ca9023ba2f59801a8119dfbf8a69",
+            "size": 7627,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/fa18c301dd22ca9023ba2f59801a8119dfbf8a69"
+          },
+          {
+            "path": "workspace_root_test_launcher.sh.tpl",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3426243e669ff37134646b629aec3ecf05dee5bf",
+            "size": 5299,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/3426243e669ff37134646b629aec3ecf05dee5bf"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "path": "codex-rs",
+      "raw": {
+        "sha": "a00a6cce7d4d5f7fffadfc93ebe851a2bb3a9517",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a00a6cce7d4d5f7fffadfc93ebe851a2bb3a9517",
+        "tree": [
+          {
+            "path": ".cargo",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a3f7c485d1e6fd65ea0faf8bd03ea66a491ca67a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a3f7c485d1e6fd65ea0faf8bd03ea66a491ca67a"
+          },
+          {
+            "path": ".config",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "73de22b750c45359648b9340626f119b1c752c4b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/73de22b750c45359648b9340626f119b1c752c4b"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e31566047d77bd755153c04904b048fe87835b59",
+            "size": 223,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e31566047d77bd755153c04904b048fe87835b59"
+          },
+          {
+            "path": "BUILD.bazel",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1e03df292e6d6040d6e1271bcdad521331f47aec",
+            "size": 442,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1e03df292e6d6040d6e1271bcdad521331f47aec"
+          },
+          {
+            "path": "Cargo.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f6e76802cbc4c30923a7324a28086d9860588155",
+            "size": 419825,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/f6e76802cbc4c30923a7324a28086d9860588155"
+          },
+          {
+            "path": "Cargo.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8",
+            "size": 23519,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8c2ae94040d29393836bb4866c9f1dc79e277f51",
+            "size": 84,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/8c2ae94040d29393836bb4866c9f1dc79e277f51"
+          },
+          {
+            "path": "agent-graph-store",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e1993a6260a67d840c5fdd2fb51fe38afa4d3a61",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e1993a6260a67d840c5fdd2fb51fe38afa4d3a61"
+          },
+          {
+            "path": "agent-identity",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5cb2173175cc54fb8ed810026274973a864ae0c4",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5cb2173175cc54fb8ed810026274973a864ae0c4"
+          },
+          {
+            "path": "analytics",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "238dd0b3b44fde5c20a5427c757c3c05b47ada74",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/238dd0b3b44fde5c20a5427c757c3c05b47ada74"
+          },
+          {
+            "path": "ansi-escape",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6c4f9490a1d668be40c1631bd45604ab0deae69e",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6c4f9490a1d668be40c1631bd45604ab0deae69e"
+          },
+          {
+            "path": "app-server-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7d1bf65a3cb0e15cddb5fb560fa756d6017c5cc3",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/7d1bf65a3cb0e15cddb5fb560fa756d6017c5cc3"
+          },
+          {
+            "path": "app-server-daemon",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2f9d33c34f94ce7f71b225d8badb761585aba822",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/2f9d33c34f94ce7f71b225d8badb761585aba822"
+          },
+          {
+            "path": "app-server-protocol-noop-macros",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "75505bab28c7b8654cd087740016dc1ed4061609",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/75505bab28c7b8654cd087740016dc1ed4061609"
+          },
+          {
+            "path": "app-server-protocol",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "53263376e27d01c4c5e7b4c5ce489349e45663ac",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/53263376e27d01c4c5e7b4c5ce489349e45663ac"
+          },
+          {
+            "path": "app-server-test-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "44f87f77e57b09a547693975e807079ec23ab766",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/44f87f77e57b09a547693975e807079ec23ab766"
+          },
+          {
+            "path": "app-server-transport",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6fabed23a499252806a39252a000a0fdd876555b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6fabed23a499252806a39252a000a0fdd876555b"
+          },
+          {
+            "path": "app-server",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "94ea8739b31f3515ac733059bfbed1bddf4b6259",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/94ea8739b31f3515ac733059bfbed1bddf4b6259"
+          },
+          {
+            "path": "apply-patch",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6f50fddf77ce0de3905976f1a4b53d106f545c16",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6f50fddf77ce0de3905976f1a4b53d106f545c16"
+          },
+          {
+            "path": "arg0",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7d10dc2504e676703f7fb10c592075f4e7b6459d",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/7d10dc2504e676703f7fb10c592075f4e7b6459d"
+          },
+          {
+            "path": "async-utils",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "25fa7fd6f93386426bf3d9877d1c6e3eeb0fd432",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/25fa7fd6f93386426bf3d9877d1c6e3eeb0fd432"
+          },
+          {
+            "path": "aws-auth",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f221adf3663d3b275c03a7edbde3e87d4c2e898b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/f221adf3663d3b275c03a7edbde3e87d4c2e898b"
+          },
+          {
+            "path": "backend-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "99831a88097fca098ad2b2e071aeed46a8866062",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/99831a88097fca098ad2b2e071aeed46a8866062"
+          },
+          {
+            "path": "build-info",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0f28c04bc962307eda64d6749b42ef9199657484",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0f28c04bc962307eda64d6749b42ef9199657484"
+          },
+          {
+            "path": "bwrap",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ab234a6c85309044a7b11ecad64989900d340d15",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ab234a6c85309044a7b11ecad64989900d340d15"
+          },
+          {
+            "path": "chatgpt",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "09378aed3dabfef5afb4fb65f0aafaeae89b78d1",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/09378aed3dabfef5afb4fb65f0aafaeae89b78d1"
+          },
+          {
+            "path": "cli",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9804615e01547f8fa67c36481c8ba4835b031ed6",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/9804615e01547f8fa67c36481c8ba4835b031ed6"
+          },
+          {
+            "path": "clippy.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f16a05180ad8d17b97f449f0a9d204071f951bfe",
+            "size": 2754,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/f16a05180ad8d17b97f449f0a9d204071f951bfe"
+          },
+          {
+            "path": "cloud-config",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8f526f90146bf8f29eaca4b6194e2646678cb758",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8f526f90146bf8f29eaca4b6194e2646678cb758"
+          },
+          {
+            "path": "cloud-tasks-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2c7758234785a493a510f3c7072d3a9c86fec1b8",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/2c7758234785a493a510f3c7072d3a9c86fec1b8"
+          },
+          {
+            "path": "cloud-tasks-mock-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "39d4ad42e05a7c904f8e7fa83889ecb77ce9cc43",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/39d4ad42e05a7c904f8e7fa83889ecb77ce9cc43"
+          },
+          {
+            "path": "cloud-tasks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90c8a0ce9074b7cf0fe5be93c0f10d7bc66ca881",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/90c8a0ce9074b7cf0fe5be93c0f10d7bc66ca881"
+          },
+          {
+            "path": "code-mode-host",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c699dc430bda7440452da186fba34230feee6f11",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c699dc430bda7440452da186fba34230feee6f11"
+          },
+          {
+            "path": "code-mode-protocol",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8cd79bf76d096e5205be1ea1fc667c18ec227eb0",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8cd79bf76d096e5205be1ea1fc667c18ec227eb0"
+          },
+          {
+            "path": "code-mode-runtime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8abcc39770ffe1018903fe5115f06d5fffcd5d76",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8abcc39770ffe1018903fe5115f06d5fffcd5d76"
+          },
+          {
+            "path": "code-mode",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "aaaf3938741ecdc869e21bab7652da9369440562",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/aaaf3938741ecdc869e21bab7652da9369440562"
+          },
+          {
+            "path": "codex-api",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5eab1321e68743bcaafb232dd8d07053676eeafb",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5eab1321e68743bcaafb232dd8d07053676eeafb"
+          },
+          {
+            "path": "codex-app-server",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bee4d8d5805720d44f32f764d22cd7c47bb793f8",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/bee4d8d5805720d44f32f764d22cd7c47bb793f8"
+          },
+          {
+            "path": "codex-backend-openapi-models",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e455d3a300a30dc384ded01a56d5738eacd6eaec",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e455d3a300a30dc384ded01a56d5738eacd6eaec"
+          },
+          {
+            "path": "codex-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b80d1e808989ae84c372442f2ce2675bd2c02330",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b80d1e808989ae84c372442f2ce2675bd2c02330"
+          },
+          {
+            "path": "codex-experimental-api-macros",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9583d15fcbb5aa9eb9557c572790cb9f41bf4b84",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/9583d15fcbb5aa9eb9557c572790cb9f41bf4b84"
+          },
+          {
+            "path": "codex-home",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "918d4cfdc3e8fee38306ab0de90331b56fb49c7c",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/918d4cfdc3e8fee38306ab0de90331b56fb49c7c"
+          },
+          {
+            "path": "codex-mcp",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bf1f4ae5c1168b64cd8c5336aad17d97d7a71209",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/bf1f4ae5c1168b64cd8c5336aad17d97d7a71209"
+          },
+          {
+            "path": "collaboration-mode-templates",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4843fc3affb71a6af30eb7d95356064450efd41d",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4843fc3affb71a6af30eb7d95356064450efd41d"
+          },
+          {
+            "path": "config.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "cbee27c7c1e09142df288b96f0cc16b602088a4c",
+            "size": 351,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/cbee27c7c1e09142df288b96f0cc16b602088a4c"
+          },
+          {
+            "path": "config",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1dd730f2d65ea76349f2a0ba44b9de772331dd08",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1dd730f2d65ea76349f2a0ba44b9de772331dd08"
+          },
+          {
+            "path": "connectors",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ed47fba4e263b42bc456ae1597e9b48e31294f74",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ed47fba4e263b42bc456ae1597e9b48e31294f74"
+          },
+          {
+            "path": "context-fragments",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9d876ce38eda55b62e32ceb812dfe5fe9aa9ba2b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/9d876ce38eda55b62e32ceb812dfe5fe9aa9ba2b"
+          },
+          {
+            "path": "core-api",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5ccfe306293ac87fcbb5f5142c2f66236bd133cc",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5ccfe306293ac87fcbb5f5142c2f66236bd133cc"
+          },
+          {
+            "path": "core-plugins",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cf37114470bbcdfe4918d515499d964fb288834f",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/cf37114470bbcdfe4918d515499d964fb288834f"
+          },
+          {
+            "path": "core",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fed0257c34e50cbf9d1b66decadb654cbdcbcb11",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/fed0257c34e50cbf9d1b66decadb654cbdcbcb11"
+          },
+          {
+            "path": "default.nix",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "47268bab421607ab5049892575c52c3cca24d888",
+            "size": 3186,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/47268bab421607ab5049892575c52c3cca24d888"
+          },
+          {
+            "path": "deny.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "77c98c1343d14e2963de9278c31d2e1b5f183f26",
+            "size": 17130,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/77c98c1343d14e2963de9278c31d2e1b5f183f26"
+          },
+          {
+            "path": "diagnostics",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9a6d113d5b3e54689b4272670906ab0d76c5f5e9",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/9a6d113d5b3e54689b4272670906ab0d76c5f5e9"
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e70f334502e5a1623362f5395c687f1fa4cff562",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e70f334502e5a1623362f5395c687f1fa4cff562"
+          },
+          {
+            "path": "exec-server-protocol",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a5af6fd366438f28f7663e034441ab21430bf8fd",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a5af6fd366438f28f7663e034441ab21430bf8fd"
+          },
+          {
+            "path": "exec-server",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d66ac9957a53974a37a2cd55193f810f9887a399",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/d66ac9957a53974a37a2cd55193f810f9887a399"
+          },
+          {
+            "path": "exec",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d683b1bc8ab34f30ad04eb520cce4724d866d659",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/d683b1bc8ab34f30ad04eb520cce4724d866d659"
+          },
+          {
+            "path": "execpolicy",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "72f75052da4cd91e0d5c32062db4879af37bc3e5",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/72f75052da4cd91e0d5c32062db4879af37bc3e5"
+          },
+          {
+            "path": "ext",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d43694ce0f4a119e31052926d9f13bdcf628620",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0d43694ce0f4a119e31052926d9f13bdcf628620"
+          },
+          {
+            "path": "external-agent-migration",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0fc12cc214eb5f7ab2f840d966c591dde1c9d253",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0fc12cc214eb5f7ab2f840d966c591dde1c9d253"
+          },
+          {
+            "path": "features",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "40f39c06d20fd6a3683180fb31b6a736755dc419",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/40f39c06d20fd6a3683180fb31b6a736755dc419"
+          },
+          {
+            "path": "feedback",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "45d99000155ba358026d6082a04cd9c432772b7b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/45d99000155ba358026d6082a04cd9c432772b7b"
+          },
+          {
+            "path": "file-search",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b1797de2ba1f23f7a584b85e881e4c3d49fcf643",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b1797de2ba1f23f7a584b85e881e4c3d49fcf643"
+          },
+          {
+            "path": "file-system",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "db50b0e712ffa91a469fbd63041675915345e7e4",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/db50b0e712ffa91a469fbd63041675915345e7e4"
+          },
+          {
+            "path": "file-watcher",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "09cfbaae13641bc0585ba4ac2f833d6b1927fee7",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/09cfbaae13641bc0585ba4ac2f833d6b1927fee7"
+          },
+          {
+            "path": "git-utils",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8f77215ca21e757ed0434302be2a1f50f84d15ea",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8f77215ca21e757ed0434302be2a1f50f84d15ea"
+          },
+          {
+            "path": "hepta-agent-protocol",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "401599914a0c47e26a37356176c7acfc898d49bd",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/401599914a0c47e26a37356176c7acfc898d49bd"
+          },
+          {
+            "path": "hepta-agentd",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b6481fd6be329d4032b655b8ef2e5daeb08688ed",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b6481fd6be329d4032b655b8ef2e5daeb08688ed"
+          },
+          {
+            "path": "hepta-authbus-p1-3-qualification",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2e2db5ff683d919e0226c0b1af6998e00ff1bb9c",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/2e2db5ff683d919e0226c0b1af6998e00ff1bb9c"
+          },
+          {
+            "path": "hepta-authbus",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f280551a59c4fcfe1116ac546a8553382adad83d",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/f280551a59c4fcfe1116ac546a8553382adad83d"
+          },
+          {
+            "path": "hepta-automation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "910e377e54d75b4e293b3ef4ea527dc6b650c131",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/910e377e54d75b4e293b3ef4ea527dc6b650c131"
+          },
+          {
+            "path": "hepta-bao-adapter",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6fa7df2ca02b032a46a828f0272f085987aa5a45",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6fa7df2ca02b032a46a828f0272f085987aa5a45"
+          },
+          {
+            "path": "hepta-bellman-operator",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e18bd045311c0498888c717201e1a97dc3e39552",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e18bd045311c0498888c717201e1a97dc3e39552"
+          },
+          {
+            "path": "hepta-codex-adapter",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1d1910c1b98dc1141aa71ea65d03d7408cd6b98d",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1d1910c1b98dc1141aa71ea65d03d7408cd6b98d"
+          },
+          {
+            "path": "hepta-cognitive-read",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0923ca8a7a2e76d2cdb045b20412cd8464703588",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0923ca8a7a2e76d2cdb045b20412cd8464703588"
+          },
+          {
+            "path": "hepta-cognitive-store",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b321d1157ea310845ed7642e2692ef829ee3e0f8",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b321d1157ea310845ed7642e2692ef829ee3e0f8"
+          },
+          {
+            "path": "hepta-cognitive-types",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "875e808f7efcf2a577d2375b5194f6dfe4aaceae",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/875e808f7efcf2a577d2375b5194f6dfe4aaceae"
+          },
+          {
+            "path": "hepta-compact-engine",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1b1653741d845ce9db0ffa914a5b664944f68c4a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1b1653741d845ce9db0ffa914a5b664944f68c4a"
+          },
+          {
+            "path": "hepta-compiled-use",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "371b3bf37b675d77c1bb190bfb3ccc9132568ba7",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/371b3bf37b675d77c1bb190bfb3ccc9132568ba7"
+          },
+          {
+            "path": "hepta-context-compiler",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e214f4be6e1268dcc22a4b6532a7595b4d4e05c8",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e214f4be6e1268dcc22a4b6532a7595b4d4e05c8"
+          },
+          {
+            "path": "hepta-contracts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "90886c74c21e738f6e4173b1507c287922debf48",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/90886c74c21e738f6e4173b1507c287922debf48"
+          },
+          {
+            "path": "hepta-control-plane",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ab105b9af6762097833cfaaa9560757e3a5927c8",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ab105b9af6762097833cfaaa9560757e3a5927c8"
+          },
+          {
+            "path": "hepta-evidence",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "81d712c0fa6b89ccc84d99c3ee34bc31fb25a977",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/81d712c0fa6b89ccc84d99c3ee34bc31fb25a977"
+          },
+          {
+            "path": "hepta-fleet",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cb219d14fb02432be3ffa437edf3f6d57de2170c",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/cb219d14fb02432be3ffa437edf3f6d57de2170c"
+          },
+          {
+            "path": "hepta-infer-core",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5e0dea03718158075a24080277a0fc18120d4bfe",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5e0dea03718158075a24080277a0fc18120d4bfe"
+          },
+          {
+            "path": "hepta-infer-worker-host",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "21a566da39e709093d5247b3b20abe6ee6751d2b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/21a566da39e709093d5247b3b20abe6ee6751d2b"
+          },
+          {
+            "path": "hepta-inferd",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "803e2f4c6efc0dafbea8ea0beff338270b0d1b1b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/803e2f4c6efc0dafbea8ea0beff338270b0d1b1b"
+          },
+          {
+            "path": "hepta-intelligence-eval",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bb774876e0cb7a3c2acda57eaacca9c042d75787",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/bb774876e0cb7a3c2acda57eaacca9c042d75787"
+          },
+          {
+            "path": "hepta-intelligence",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1a7a36a6febaeb7daf3a6b9a5cb2f6eea5ff94e5",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1a7a36a6febaeb7daf3a6b9a5cb2f6eea5ff94e5"
+          },
+          {
+            "path": "hepta-intuition",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e591d1b1d255f562b7f89751cdb966cce62c9bf5",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e591d1b1d255f562b7f89751cdb966cce62c9bf5"
+          },
+          {
+            "path": "hepta-kg",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5809ac7ca1dd993e1b2601bf5ce8c34cd1b22ffd",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5809ac7ca1dd993e1b2601bf5ce8c34cd1b22ffd"
+          },
+          {
+            "path": "hepta-learning-artifacts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5468514d79680b9b53d023be0e183a7fdb4c4592",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5468514d79680b9b53d023be0e183a7fdb4c4592"
+          },
+          {
+            "path": "hepta-learning-ledger",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0d4b722c13195493f6ab48f34206516689178c79",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0d4b722c13195493f6ab48f34206516689178c79"
+          },
+          {
+            "path": "hepta-matrix-protocol",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ed660c7bf6f8b7bbafe2db773103551de1e55403",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ed660c7bf6f8b7bbafe2db773103551de1e55403"
+          },
+          {
+            "path": "hepta-matrix-sdk",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3e554a757becb2a4184c8cbe32ba3a82bcc61458",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/3e554a757becb2a4184c8cbe32ba3a82bcc61458"
+          },
+          {
+            "path": "hepta-matrix-store",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13c32f0b6459f1526e7683c8eccfba5caac46f98",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/13c32f0b6459f1526e7683c8eccfba5caac46f98"
+          },
+          {
+            "path": "hepta-matrixd",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7ea238d4d07b850b1a070b7a9dfbafb70518a50a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/7ea238d4d07b850b1a070b7a9dfbafb70518a50a"
+          },
+          {
+            "path": "hepta-memory-federation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0dbad90233ad86eb46cca05bcbeb630fe8f78a9f",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0dbad90233ad86eb46cca05bcbeb630fe8f78a9f"
+          },
+          {
+            "path": "hepta-memory-retrieval",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0e958658b6d64f228274a7bba8a0e14e4a46e5b2",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/0e958658b6d64f228274a7bba8a0e14e4a46e5b2"
+          },
+          {
+            "path": "hepta-memory",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9f5fbb5d97ccfeb36a93ac71fe14d106b261fad1",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/9f5fbb5d97ccfeb36a93ac71fe14d106b261fad1"
+          },
+          {
+            "path": "hepta-native-gateway",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f5d63e8f6114b565b040a09a530af2153173c284",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/f5d63e8f6114b565b040a09a530af2153173c284"
+          },
+          {
+            "path": "hepta-ndu",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4335006e8b7b38ab5b80754d90b726f05a66b433",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4335006e8b7b38ab5b80754d90b726f05a66b433"
+          },
+          {
+            "path": "hepta-neuron",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a484f42592a74664a10195e9f29fd44e49018b2a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a484f42592a74664a10195e9f29fd44e49018b2a"
+          },
+          {
+            "path": "hepta-objective",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "970822134cca0cfe4dee8d4932b925313eb5b078",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/970822134cca0cfe4dee8d4932b925313eb5b078"
+          },
+          {
+            "path": "hepta-operations",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2c5d6fca7e11642518b511369ad0a47b6578053f",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/2c5d6fca7e11642518b511369ad0a47b6578053f"
+          },
+          {
+            "path": "hepta-operator-acceptance",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e056797fcc4505134fe94ca2205451eec7c09c70",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e056797fcc4505134fe94ca2205451eec7c09c70"
+          },
+          {
+            "path": "hepta-paths",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b4e38001e7b68dd047c59d59b02b0b716ecda633",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b4e38001e7b68dd047c59d59b02b0b716ecda633"
+          },
+          {
+            "path": "hepta-plasticity",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ef802b37b812618faa59f2e690659f916fbef7d2",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ef802b37b812618faa59f2e690659f916fbef7d2"
+          },
+          {
+            "path": "hepta-prompt-optimizer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "fea5ce3778724831719b36b4537397c812669ccf",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/fea5ce3778724831719b36b4537397c812669ccf"
+          },
+          {
+            "path": "hepta-prompt-registry",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "49f9888b9ffef3a960a6d684f2857e6cc972fe16",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/49f9888b9ffef3a960a6d684f2857e6cc972fe16"
+          },
+          {
+            "path": "hepta-runtime",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6006a601a61ec75d9d4f9789a9a33e79606d97ea",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6006a601a61ec75d9d4f9789a9a33e79606d97ea"
+          },
+          {
+            "path": "hepta-shadow-qualification",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "87498f124dd0f6ce7581ce1850abbea3ea557238",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/87498f124dd0f6ce7581ce1850abbea3ea557238"
+          },
+          {
+            "path": "hepta-supervisor",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dcfb028bdea5f236c6207873465c71f6fd48efbf",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/dcfb028bdea5f236c6207873465c71f6fd48efbf"
+          },
+          {
+            "path": "hepta-types",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cd49963da777d8d87848b6a144d412d9dc460010",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/cd49963da777d8d87848b6a144d412d9dc460010"
+          },
+          {
+            "path": "hepta-wire",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8f4d99779dc72206859b1ac4390547b555e5c5a4",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8f4d99779dc72206859b1ac4390547b555e5c5a4"
+          },
+          {
+            "path": "history",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ebc0850e42eccd19dfbd5811671bba73c5e7d39f",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ebc0850e42eccd19dfbd5811671bba73c5e7d39f"
+          },
+          {
+            "path": "hooks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "905b896d4be916625f09b040c20303f8cf735fc9",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/905b896d4be916625f09b040c20303f8cf735fc9"
+          },
+          {
+            "path": "http-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1a6d0b69d5d83facdc242cd2c945bbad50ee49d0",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/1a6d0b69d5d83facdc242cd2c945bbad50ee49d0"
+          },
+          {
+            "path": "install-context",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a235954172a620de210a1c5cbafc967971cf32c0",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a235954172a620de210a1c5cbafc967971cf32c0"
+          },
+          {
+            "path": "keyring-store",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "787b4b12d7de590150c9024430df3f8aa5b2183c",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/787b4b12d7de590150c9024430df3f8aa5b2183c"
+          },
+          {
+            "path": "linux-sandbox",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6881a62aaf4b29a40a35ceb111cb11843a5caacd",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/6881a62aaf4b29a40a35ceb111cb11843a5caacd"
+          },
+          {
+            "path": "lmstudio",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ec5349741d8fd97ebf69b265e4fe7eed00923821",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ec5349741d8fd97ebf69b265e4fe7eed00923821"
+          },
+          {
+            "path": "login",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "021c340dd2c0de40a9c8df1b4cce9ba9c296c7aa",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/021c340dd2c0de40a9c8df1b4cce9ba9c296c7aa"
+          },
+          {
+            "path": "mcp-server",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b1e54f14dc174e43fcb7b19182731974707adc46",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b1e54f14dc174e43fcb7b19182731974707adc46"
+          },
+          {
+            "path": "memories",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "698111c1b80efad4b4dbe81484865c39cf470b9b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/698111c1b80efad4b4dbe81484865c39cf470b9b"
+          },
+          {
+            "path": "message-history",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b1423d7fd919f87cb1450f4c39fcf269462a2171",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b1423d7fd919f87cb1450f4c39fcf269462a2171"
+          },
+          {
+            "path": "model-provider-info",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5fbf6f478d15f0dfbddd403e1c5d9783035cadd1",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5fbf6f478d15f0dfbddd403e1c5d9783035cadd1"
+          },
+          {
+            "path": "model-provider",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d15e7434aa57cc0ee74f4091b46499a7ff984a0a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/d15e7434aa57cc0ee74f4091b46499a7ff984a0a"
+          },
+          {
+            "path": "models-manager",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5fa52bc46391df1d3ccca3d87227b91361503fd9",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/5fa52bc46391df1d3ccca3d87227b91361503fd9"
+          },
+          {
+            "path": "network-proxy",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3ca53ef5d9cdb0069f7deaeafcd718faca55329a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/3ca53ef5d9cdb0069f7deaeafcd718faca55329a"
+          },
+          {
+            "path": "ollama",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "09eb0d2b90fdca3e06ef32a6e48838625bbac279",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/09eb0d2b90fdca3e06ef32a6e48838625bbac279"
+          },
+          {
+            "path": "otel",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c24ae366aa6ad5383bc45991f909c3f4f2e69f4b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c24ae366aa6ad5383bc45991f909c3f4f2e69f4b"
+          },
+          {
+            "path": "plugin",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d9046a9526b3e2dcdfec3d72fb38c3756fbfe6df",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/d9046a9526b3e2dcdfec3d72fb38c3756fbfe6df"
+          },
+          {
+            "path": "process-hardening",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "187985068065cee9fb60bdeda11954d559ffbbdf",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/187985068065cee9fb60bdeda11954d559ffbbdf"
+          },
+          {
+            "path": "prompts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2fb6ec027bd0880c60f50794587878d673746987",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/2fb6ec027bd0880c60f50794587878d673746987"
+          },
+          {
+            "path": "protocol",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "83c09fd2f6411583ad5d53ca26d89841309eaf34",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/83c09fd2f6411583ad5d53ca26d89841309eaf34"
+          },
+          {
+            "path": "response-debug-context",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "40904048de6565327bbcc368b810f2b45c426598",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/40904048de6565327bbcc368b810f2b45c426598"
+          },
+          {
+            "path": "responses-api-proxy",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9f6da5450333a4ea3af5af8bb2e1fe2b96cce1a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e9f6da5450333a4ea3af5af8bb2e1fe2b96cce1a"
+          },
+          {
+            "path": "rmcp-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8d6a994f338007294b9428f65fed8893d53e0239",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8d6a994f338007294b9428f65fed8893d53e0239"
+          },
+          {
+            "path": "rollout-trace",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c091587c62895c30956d02b805e7067303d432ec",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c091587c62895c30956d02b805e7067303d432ec"
+          },
+          {
+            "path": "rollout",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8f5e5b9d94ae342a4c5b5d03a08268373233631d",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8f5e5b9d94ae342a4c5b5d03a08268373233631d"
+          },
+          {
+            "path": "rust-toolchain.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "917d2492264a35bc9c0feaef41878d8825870866",
+            "size": 78,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/917d2492264a35bc9c0feaef41878d8825870866"
+          },
+          {
+            "path": "rustfmt.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f9686f9732d3d48311c41c4fd06b40781928b8ec",
+            "size": 164,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/f9686f9732d3d48311c41c4fd06b40781928b8ec"
+          },
+          {
+            "path": "sandboxing",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "42d76bb1524bd24c8319ad3439e7cc38dce1e6c2",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/42d76bb1524bd24c8319ad3439e7cc38dce1e6c2"
+          },
+          {
+            "path": "scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7996c8fc471ff0de6dfe9538c3257fef942ae4b3",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/7996c8fc471ff0de6dfe9538c3257fef942ae4b3"
+          },
+          {
+            "path": "secrets",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d47329a93539c4a9ba1fc917e2282223ae2d4e29",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/d47329a93539c4a9ba1fc917e2282223ae2d4e29"
+          },
+          {
+            "path": "shell-command",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b762f8d102fd04bfc74fb9f62f7abd472b5332fb",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b762f8d102fd04bfc74fb9f62f7abd472b5332fb"
+          },
+          {
+            "path": "shell-escalation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a9e12549c599900d8f03a9ae7e196189ad4938ff",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a9e12549c599900d8f03a9ae7e196189ad4938ff"
+          },
+          {
+            "path": "skills",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "608b2c925d39d830f7c21d3bc9e312944cf6809c",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/608b2c925d39d830f7c21d3bc9e312944cf6809c"
+          },
+          {
+            "path": "state",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c30d01fecefcad79e5c796675798ba007396b505",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c30d01fecefcad79e5c796675798ba007396b505"
+          },
+          {
+            "path": "stdio-to-uds",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "39203fb18acaeb921d75c59b768bccdb1034439e",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/39203fb18acaeb921d75c59b768bccdb1034439e"
+          },
+          {
+            "path": "terminal-detection",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4f3b0938200ab6a3e2809ec86181951e80054d12",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4f3b0938200ab6a3e2809ec86181951e80054d12"
+          },
+          {
+            "path": "test-binary-support",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c6a6295f53c032ccb2a3a3d576c704dc6ba609c8",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c6a6295f53c032ccb2a3a3d576c704dc6ba609c8"
+          },
+          {
+            "path": "third_party",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e404dcfffb0452719c79cebfc650d60fdb46a1b0",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/e404dcfffb0452719c79cebfc650d60fdb46a1b0"
+          },
+          {
+            "path": "thread-manager-sample",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7a1d277ce5090d5d6d353abfd7d473f15ca07897",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/7a1d277ce5090d5d6d353abfd7d473f15ca07897"
+          },
+          {
+            "path": "thread-store",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a14340b7cdac9f7301b75cc8447b1acb7a9186e3",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/a14340b7cdac9f7301b75cc8447b1acb7a9186e3"
+          },
+          {
+            "path": "tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3f091fcba915643522e420f406ba43ebe639af04",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/3f091fcba915643522e420f406ba43ebe639af04"
+          },
+          {
+            "path": "tui",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b54c8a5e2b0a5c93c38b25960c5403f825f42f70",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b54c8a5e2b0a5c93c38b25960c5403f825f42f70"
+          },
+          {
+            "path": "uds",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b2cffcc7f5d673e9d7efa81f8d7663bc64a035b0",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/b2cffcc7f5d673e9d7efa81f8d7663bc64a035b0"
+          },
+          {
+            "path": "utils",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c17c3c631a83886db43bd0486c90c88ee98cbac9",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/c17c3c631a83886db43bd0486c90c88ee98cbac9"
+          },
+          {
+            "path": "v8-poc",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "32be1b76ed7e64cd0d2496e9ad0573a17651903e",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/32be1b76ed7e64cd0d2496e9ad0573a17651903e"
+          },
+          {
+            "path": "vendor",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8d1c23a90e8e2a4f6daa21e743fbd5744242270a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/8d1c23a90e8e2a4f6daa21e743fbd5744242270a"
+          },
+          {
+            "path": "websocket-client",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "bfdc3f2b7a840faa3375b2ae8ec7c0576316ce8b",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/bfdc3f2b7a840faa3375b2ae8ec7c0576316ce8b"
+          },
+          {
+            "path": "windows-sandbox-rs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cdbe933c409d827830f970287fad25d853f4fb50",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/cdbe933c409d827830f970287fad25d853f4fb50"
+          },
+          {
+            "path": "workload-identity",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ab4d5f4069a3c8c5d80e77ba5cec52a3dadd40aa",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/ab4d5f4069a3c8c5d80e77ba5cec52a3dadd40aa"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu",
+      "raw": {
+        "sha": "4335006e8b7b38ab5b80754d90b726f05a66b433",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/4335006e8b7b38ab5b80754d90b726f05a66b433",
+        "tree": [
+          {
+            "path": "BUILD.bazel",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "61062234fe806ebb92fef76eb2f0d598295eed35",
+            "size": 121,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/61062234fe806ebb92fef76eb2f0d598295eed35"
+          },
+          {
+            "path": "COVARIANCE_REGRESSION.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7bcf8d6c5982da82db202d13e71ab753ced918e2",
+            "size": 4364,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/7bcf8d6c5982da82db202d13e71ab753ced918e2"
+          },
+          {
+            "path": "Cargo.toml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+            "size": 470,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/d92d388b0c5bd29552ed0b2719551af973b5cfc4"
+          },
+          {
+            "path": "RECURSIVE_UTILITY.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7d706fac79df55512ce6af6af6012c05e6d99a3b",
+            "size": 2544,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/7d706fac79df55512ce6af6af6012c05e6d99a3b"
+          },
+          {
+            "path": "src",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cf2e72550a8140afaa1e95a9f2111445c301bfa6",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/cf2e72550a8140afaa1e95a9f2111445c301bfa6"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src",
+      "raw": {
+        "sha": "cf2e72550a8140afaa1e95a9f2111445c301bfa6",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/cf2e72550a8140afaa1e95a9f2111445c301bfa6",
+        "tree": [
+          {
+            "path": "bin",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "11b3cbe624af89ab16f6804f96da8c233d0dd37a",
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/11b3cbe624af89ab16f6804f96da8c233d0dd37a"
+          },
+          {
+            "path": "coefficient_profile.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8bd0abef9adf60d42a0b03606479f965b0462aec",
+            "size": 8118,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/8bd0abef9adf60d42a0b03606479f965b0462aec"
+          },
+          {
+            "path": "coefficient_profile_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6faa47601f833b8a93227847410c22cafb70b776",
+            "size": 8598,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/6faa47601f833b8a93227847410c22cafb70b776"
+          },
+          {
+            "path": "conditional_moments.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b0ab72d328508013f07aa915e7ab258924d43d7e",
+            "size": 4962,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/b0ab72d328508013f07aa915e7ab258924d43d7e"
+          },
+          {
+            "path": "conditional_operator_shadow.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+            "size": 9189,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd"
+          },
+          {
+            "path": "conditional_operator_shadow_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+            "size": 9148,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/56f25f3df67743b0baa1d5d2a7509da335a226d6"
+          },
+          {
+            "path": "covariance.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "985df3333fc8b7664ac867c53a9f7111e6dd999f",
+            "size": 8695,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/985df3333fc8b7664ac867c53a9f7111e6dd999f"
+          },
+          {
+            "path": "covariance_profile.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a",
+            "size": 3483,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4c288a14e6f1763515a325d9d7bf21deb7a0c12a"
+          },
+          {
+            "path": "covariance_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb",
+            "size": 10932,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a0288c9c1f732b51b0f8594c15679cf7d2e532cb"
+          },
+          {
+            "path": "error.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4bbfd280d1e686cc153e528caac6bbc95df9531f",
+            "size": 9607,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4bbfd280d1e686cc153e528caac6bbc95df9531f"
+          },
+          {
+            "path": "evaluation_digest.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ac945746587aa1afa97957ed2f4d44ce3270204c",
+            "size": 5383,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/ac945746587aa1afa97957ed2f4d44ce3270204c"
+          },
+          {
+            "path": "evaluator.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "12cb16fb406350fc9a91024855d170af7dcd690e",
+            "size": 26688,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/12cb16fb406350fc9a91024855d170af7dcd690e"
+          },
+          {
+            "path": "evaluator_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9",
+            "size": 15074,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a01f8dda01ff5e7992a666065dc37aa3851f9ca9"
+          },
+          {
+            "path": "feedback_generation.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "bcd8beeacbada65810c9d2addbf37dcac64e1449",
+            "size": 8175,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/bcd8beeacbada65810c9d2addbf37dcac64e1449"
+          },
+          {
+            "path": "feedback_generation_protocol.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1be2be0b3df960012025d8f7871afa2631d977c9",
+            "size": 6028,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1be2be0b3df960012025d8f7871afa2631d977c9"
+          },
+          {
+            "path": "feedback_generation_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6a6d653afb660d48dd4e89dee78c326c66486bdf",
+            "size": 7936,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/6a6d653afb660d48dd4e89dee78c326c66486bdf"
+          },
+          {
+            "path": "fixed.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a",
+            "size": 935,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a"
+          },
+          {
+            "path": "fixed_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a4e660d61a95ce55718f257cdd7b586a8c166797",
+            "size": 814,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a4e660d61a95ce55718f257cdd7b586a8c166797"
+          },
+          {
+            "path": "group.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5557036931785474c250d74253cac1226d8104fe",
+            "size": 19485,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/5557036931785474c250d74253cac1226d8104fe"
+          },
+          {
+            "path": "group_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091",
+            "size": 16851,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/46fd76801fb62cd1a3e286ee7ece7e5f54b0e091"
+          },
+          {
+            "path": "hardening.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e5363eb2691586eaa34233625e8144a0ebef275e",
+            "size": 51608,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e5363eb2691586eaa34233625e8144a0ebef275e"
+          },
+          {
+            "path": "information_action.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+            "size": 17267,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a2fff133e3a1ef65b6a353a8700a6e0f3a90c553"
+          },
+          {
+            "path": "information_action_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+            "size": 14658,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/6a8b11b6ed2cf71e2a2429e403693034c98d4b81"
+          },
+          {
+            "path": "lib.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a09e111514a3b89ebaba020ae746512853215b7a",
+            "size": 9189,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a09e111514a3b89ebaba020ae746512853215b7a"
+          },
+          {
+            "path": "modality_portfolio.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a2413234dc0a53a63b200120699e0f002a4ae126",
+            "size": 9455,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/a2413234dc0a53a63b200120699e0f002a4ae126"
+          },
+          {
+            "path": "modality_portfolio_protocol.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0d89ce9470f767dfe45441e0326c16b062f799fb",
+            "size": 7842,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/0d89ce9470f767dfe45441e0326c16b062f799fb"
+          },
+          {
+            "path": "modality_portfolio_protocol_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "3fc51623d313ef41292e631a7a2849a205249270",
+            "size": 7187,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/3fc51623d313ef41292e631a7a2849a205249270"
+          },
+          {
+            "path": "modality_portfolio_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b106714aca75459fa1be694c174dca7b829f4d83",
+            "size": 6869,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/b106714aca75459fa1be694c174dca7b829f4d83"
+          },
+          {
+            "path": "model.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "aa09d1b00bd62f484f95a464f1523edb009fa9a2",
+            "size": 5862,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/aa09d1b00bd62f484f95a464f1523edb009fa9a2"
+          },
+          {
+            "path": "owner.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1796ecb3ab677f69d9e1cfaa2917b290fd24a7aa",
+            "size": 13088,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/1796ecb3ab677f69d9e1cfaa2917b290fd24a7aa"
+          },
+          {
+            "path": "owner_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72",
+            "size": 10468,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72"
+          },
+          {
+            "path": "preference.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2",
+            "size": 15865,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e26a97ba4b9063bc85e5daa491a917b7fcc608b2"
+          },
+          {
+            "path": "preference_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "c6eb235e319f531fae6f5aa6c592d07a95e791fe",
+            "size": 9494,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/c6eb235e319f531fae6f5aa6c592d07a95e791fe"
+          },
+          {
+            "path": "projection_journal.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4e71c9bb2a127d356994ac1bb82740bd8489e59f",
+            "size": 18144,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4e71c9bb2a127d356994ac1bb82740bd8489e59f"
+          },
+          {
+            "path": "projection_journal_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7f5bd279f4f3553947bc29b13132e1798453081c",
+            "size": 8527,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/7f5bd279f4f3553947bc29b13132e1798453081c"
+          },
+          {
+            "path": "projection_store.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e",
+            "size": 14110,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/4fb64e91b45e3653b77a59f6f5ed3e2650929b0e"
+          },
+          {
+            "path": "projection_store_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "105341840e6d7e8b82df0b240868df650bb5499e",
+            "size": 11330,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/105341840e6d7e8b82df0b240868df650bb5499e"
+          },
+          {
+            "path": "projection_store_unsupported_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "08ed68e418632da9a50ebac1b2ceff9bce5c847d",
+            "size": 501,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/08ed68e418632da9a50ebac1b2ceff9bce5c847d"
+          },
+          {
+            "path": "protocol.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d00981d06b3cc5242cd8220109b240dd8d32a090",
+            "size": 7838,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/d00981d06b3cc5242cd8220109b240dd8d32a090"
+          },
+          {
+            "path": "protocol_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "86bdb3d959a1600b020943bd9d3350fc85492582",
+            "size": 2967,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/86bdb3d959a1600b020943bd9d3350fc85492582"
+          },
+          {
+            "path": "recursive.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+            "size": 5219,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d"
+          },
+          {
+            "path": "recursive_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18",
+            "size": 6118,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e16311c89ed05083a4d477d8fe8f88ecd4a3ac18"
+          },
+          {
+            "path": "scoring.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0d7be0b8a5731013cbe8bc0265889e652e35f2fd",
+            "size": 5794,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/0d7be0b8a5731013cbe8bc0265889e652e35f2fd"
+          },
+          {
+            "path": "scoring_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "663121b9069a581b9c9429ef66f68862e7a6a450",
+            "size": 7633,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/663121b9069a581b9c9429ef66f68862e7a6a450"
+          },
+          {
+            "path": "shadow_system2.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "745b6943c1b649d05848df60306d61fcf1aff540",
+            "size": 14096,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/745b6943c1b649d05848df60306d61fcf1aff540"
+          },
+          {
+            "path": "shadow_system2_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "610959d2f83986ec036d667aad1da814437a15f6",
+            "size": 6522,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/610959d2f83986ec036d667aad1da814437a15f6"
+          },
+          {
+            "path": "sngr_affine_shadow.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "10100ae1139fa19d983398f7e0354be80de91335",
+            "size": 9217,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/10100ae1139fa19d983398f7e0354be80de91335"
+          },
+          {
+            "path": "sngr_affine_shadow_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "0b84ac0eac2871d9fc404200479271de01f90241",
+            "size": 7795,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/0b84ac0eac2871d9fc404200479271de01f90241"
+          },
+          {
+            "path": "sngr_graph_shadow.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8ce4645bcec18e2477d9ebba5a8018023bc47d44",
+            "size": 12792,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/8ce4645bcec18e2477d9ebba5a8018023bc47d44"
+          },
+          {
+            "path": "sngr_graph_shadow_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+            "size": 12304,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/881b4ee9b5203ee2971e54c70dbe0fc3994a6249"
+          },
+          {
+            "path": "z_conversion.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6",
+            "size": 12441,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
+          },
+          {
+            "path": "z_conversion_tests.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "69664c267c19eb7c0204367a949e45e66b033f1b",
+            "size": 5835,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/69664c267c19eb7c0204367a949e45e66b033f1b"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/bin",
+      "raw": {
+        "sha": "11b3cbe624af89ab16f6804f96da8c233d0dd37a",
+        "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/trees/11b3cbe624af89ab16f6804f96da8c233d0dd37a",
+        "tree": [
+          {
+            "path": "ndu-feedback-generation.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "e1999faac139dee3d3ca8a44a218250fe7a767e9",
+            "size": 218,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/e1999faac139dee3d3ca8a44a218250fe7a767e9"
+          },
+          {
+            "path": "ndu-group-control.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "5131aa8155846acaa848fadbb985afeddaf9216a",
+            "size": 8744,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/5131aa8155846acaa848fadbb985afeddaf9216a"
+          },
+          {
+            "path": "ndu-group-replay.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2a4eb100ac0b362735e20f1afac3dbea98be55b2",
+            "size": 4915,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/2a4eb100ac0b362735e20f1afac3dbea98be55b2"
+          },
+          {
+            "path": "ndu-modality-portfolio.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "84c474e0f398d33b3a99d194059fa2b73adb45fc",
+            "size": 348,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/84c474e0f398d33b3a99d194059fa2b73adb45fc"
+          },
+          {
+            "path": "ndu-named-host-qualification.rs",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "78e07d7096c91ce87e5723e35d34a119d0b3d622",
+            "size": 15672,
+            "url": "https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/78e07d7096c91ce87e5723e35d34a119d0b3d622"
+          }
+        ],
+        "truncated": false
+      }
+    }
+  ],
+  "tree_entry_count": 284,
+  "full_source_reads": [
+    {
+      "status": "fulfilled",
+      "path": ".cargo/config.toml",
+      "pin": {
+        "bytes": 347,
+        "sha256": "8364f355b9f7065cfa78a617029eeac9523e5fc5a462b91e898613645b3a892a",
+        "git_blob": "997a73ad9294548674ff7c9dd8f2b0fb8e38c00f"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "AGENTS.md",
+      "pin": {
+        "bytes": 22519,
+        "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+        "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/.cargo/config.toml",
+      "pin": {
+        "bytes": 634,
+        "sha256": "b8ae1cea341beb2d4a3c8fb81f97a96f4aee1fd53f769c57f140dfe949806a80",
+        "git_blob": "8a6f2c11ee7afbb11f7033ef3390fb1c57b4cd44"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/.config/nextest.toml",
+      "pin": {
+        "bytes": 5681,
+        "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+        "git_blob": "b4d157a15341bce7a32d6a1eb7003787d3ede138"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/Cargo.lock",
+      "pin": {
+        "bytes": 419825,
+        "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a",
+        "git_blob": "f6e76802cbc4c30923a7324a28086d9860588155"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/Cargo.toml",
+      "pin": {
+        "bytes": 23519,
+        "sha256": "cb63197f0a3515da3b36c5ff5985b0ab6cea7a4ac3fa93f84082d3883354981d",
+        "git_blob": "7dce4790c11fdbfdf8ab858e47c93ab71f06c9f8"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-contracts/Cargo.toml",
+      "pin": {
+        "bytes": 1230,
+        "sha256": "0006076597a8a537fae338d01c01ed7f8171c41eda91c4129d375a80954dbd86",
+        "git_blob": "957e84031c6b995778935d59144dfec6422f31e3"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "pin": {
+        "bytes": 470,
+        "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+        "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "pin": {
+        "bytes": 218,
+        "sha256": "206117e7ab1f6c721aae9d14950f0036d6ca3e30e86844bd5b5feb430a3df1e1",
+        "git_blob": "e1999faac139dee3d3ca8a44a218250fe7a767e9"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "pin": {
+        "bytes": 8744,
+        "sha256": "8cc8cf199cba3004c52aa156138f4b3d9c85b025b0b6d29b078d145940a674e7",
+        "git_blob": "5131aa8155846acaa848fadbb985afeddaf9216a"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "pin": {
+        "bytes": 4915,
+        "sha256": "4936dd8d2cda927500d43b3280a799faddb8feb34c6c63d06a3be48f6d7877bd",
+        "git_blob": "2a4eb100ac0b362735e20f1afac3dbea98be55b2"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "pin": {
+        "bytes": 348,
+        "sha256": "251ea20883d47ac46249d69a94674c23bfbdf0970077d464b9f6a52f1a0c0f92",
+        "git_blob": "84c474e0f398d33b3a99d194059fa2b73adb45fc"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "pin": {
+        "bytes": 15672,
+        "sha256": "a02565788d40d30c287a39b880091a0dcf4bd71f28d9984b4bf7265ae297782e",
+        "git_blob": "78e07d7096c91ce87e5723e35d34a119d0b3d622"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "pin": {
+        "bytes": 8598,
+        "sha256": "ac8c692b78b283424494b4e17cd42410b6078c99631ea7868c69e881a834d666",
+        "git_blob": "6faa47601f833b8a93227847410c22cafb70b776"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "pin": {
+        "bytes": 8118,
+        "sha256": "b69c0ef93a5de180d0dd3cb4ffb00255debda44e00667cff6faf4ba73be317a8",
+        "git_blob": "8bd0abef9adf60d42a0b03606479f965b0462aec"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "pin": {
+        "bytes": 4962,
+        "sha256": "ce48afe1ce6bfc0e5cea2f0fe7c93c1a8bba55c2918a5ff6c75bc05638fa734a",
+        "git_blob": "b0ab72d328508013f07aa915e7ab258924d43d7e"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "pin": {
+        "bytes": 3483,
+        "sha256": "ca81bae981a10f60c61c98b4b8a4324f26e88130fde8f1ac4da04188b48fa6fe",
+        "git_blob": "4c288a14e6f1763515a325d9d7bf21deb7a0c12a"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "pin": {
+        "bytes": 10932,
+        "sha256": "b4eb83f3a3acd7e9de165fc864355e6f1a2cde3abeaee0a8618fe6833249386a",
+        "git_blob": "a0288c9c1f732b51b0f8594c15679cf7d2e532cb"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/covariance.rs",
+      "pin": {
+        "bytes": 8695,
+        "sha256": "0a21f79764ffa6d6d7f4ed5f16fb092b7f4f189145ed7e6fd0c1e11fa32eb150",
+        "git_blob": "985df3333fc8b7664ac867c53a9f7111e6dd999f"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/error.rs",
+      "pin": {
+        "bytes": 9607,
+        "sha256": "9d5f4518d2506bfad811a8d7196d6ccc024a2f9174f1e1acc682883b2ac424e7",
+        "git_blob": "4bbfd280d1e686cc153e528caac6bbc95df9531f"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "pin": {
+        "bytes": 5383,
+        "sha256": "9c22395f12e5882be7107a5ac21fd6356a7165ea825373819007e020db065d10",
+        "git_blob": "ac945746587aa1afa97957ed2f4d44ce3270204c"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "pin": {
+        "bytes": 15074,
+        "sha256": "646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423",
+        "git_blob": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/evaluator.rs",
+      "pin": {
+        "bytes": 26688,
+        "sha256": "8f11482b8ce7a73fb1f960aff89758c40e0816fbd1778826cd73a6ee3dce0f6e",
+        "git_blob": "12cb16fb406350fc9a91024855d170af7dcd690e"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "pin": {
+        "bytes": 6028,
+        "sha256": "40ef09bcc845c94b5be0112d8af0fbdbf1049aa7392603c9cc6c521f94b025b0",
+        "git_blob": "1be2be0b3df960012025d8f7871afa2631d977c9"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "pin": {
+        "bytes": 7936,
+        "sha256": "3ae374998d29f2ec876b1506ea764f5a66f28eaccfdeb656cce62bc75938f376",
+        "git_blob": "6a6d653afb660d48dd4e89dee78c326c66486bdf"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "pin": {
+        "bytes": 8175,
+        "sha256": "520f53dcbf8abf015602f0eaeb2835b5a300787b815716e33ba340e8c4fa5e47",
+        "git_blob": "bcd8beeacbada65810c9d2addbf37dcac64e1449"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "pin": {
+        "bytes": 814,
+        "sha256": "29bbe1e29961b908ef334ea067d71607c20c38c989e2a4724b730f87f25a6324",
+        "git_blob": "a4e660d61a95ce55718f257cdd7b586a8c166797"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/fixed.rs",
+      "pin": {
+        "bytes": 935,
+        "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2",
+        "git_blob": "eb6b1fe339c7ebdfc2d647cebebd899e7a0a507a"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/group_tests.rs",
+      "pin": {
+        "bytes": 16851,
+        "sha256": "a973f960b439e0f04f566e825917ae50873fdc299376395a5dca5120947b97f8",
+        "git_blob": "46fd76801fb62cd1a3e286ee7ece7e5f54b0e091"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/group.rs",
+      "pin": {
+        "bytes": 19485,
+        "sha256": "e2bc6e2415d43b3dc15cd6e898e158dd7dfa8149ef1e0dd121614d552d5b73a8",
+        "git_blob": "5557036931785474c250d74253cac1226d8104fe"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/hardening.rs",
+      "pin": {
+        "bytes": 51608,
+        "sha256": "62abcf39a352642400381acb89127b67d416f5f5e97371fdc55ee052700a0ead",
+        "git_blob": "e5363eb2691586eaa34233625e8144a0ebef275e"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "pin": {
+        "bytes": 14658,
+        "sha256": "417a02d09cb58194ae57c036d96d64d36e94aef3bedb0cfa186cf0b8c820d812",
+        "git_blob": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/information_action.rs",
+      "pin": {
+        "bytes": 17267,
+        "sha256": "d6dbc8dbdd11af470781903e7cd92dacd6722d0a613ce9fac0fd000f87fe97a2",
+        "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "pin": {
+        "bytes": 9189,
+        "sha256": "5e1c7dc5a064be7ff2cfd9bab153183c18805b89a9ec10d1767132703c0272e5",
+        "git_blob": "a09e111514a3b89ebaba020ae746512853215b7a"
+      },
+      "read_kind": "earlier_this_exact_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "pin": {
+        "bytes": 7187,
+        "sha256": "85ad8a0f421c5472bc5fec382e2b533e7ed4c3e1ae14971bffca65cfa2f33765",
+        "git_blob": "3fc51623d313ef41292e631a7a2849a205249270"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "pin": {
+        "bytes": 7842,
+        "sha256": "48506cff5ee50ee36d24f765ee3a766a22001c27252ba50d347480c6121c3819",
+        "git_blob": "0d89ce9470f767dfe45441e0326c16b062f799fb"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "pin": {
+        "bytes": 6869,
+        "sha256": "09ddb545190eb3ea70205d75bfaf7c9d134cec53923a04a81bea5d559fcbf2d0",
+        "git_blob": "b106714aca75459fa1be694c174dca7b829f4d83"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "pin": {
+        "bytes": 9455,
+        "sha256": "4cd4df2a91c6a488ac8d8d400aa9f796ddbecc8c90413210320a51980890d63d",
+        "git_blob": "a2413234dc0a53a63b200120699e0f002a4ae126"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/model.rs",
+      "pin": {
+        "bytes": 5862,
+        "sha256": "591fffc141af50e5a4e7a184484603545c0208f2f075277b5ce204244f333cd8",
+        "git_blob": "aa09d1b00bd62f484f95a464f1523edb009fa9a2"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+      "pin": {
+        "bytes": 10468,
+        "sha256": "5770f2b51a2750799179f20b03db8bab63fd7c46eac8f15e53d11c798cd38434",
+        "git_blob": "8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/owner.rs",
+      "pin": {
+        "bytes": 13088,
+        "sha256": "9cf51bf615f920702b9b64cbca13cded199b8f75c0af85de9dec0f14c3c1749b",
+        "git_blob": "1796ecb3ab677f69d9e1cfaa2917b290fd24a7aa"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/preference_tests.rs",
+      "pin": {
+        "bytes": 9494,
+        "sha256": "18371e5cd93b3cda3309cd60eb2eb891f95f1c15d95f090ed288f8ba201899a0",
+        "git_blob": "c6eb235e319f531fae6f5aa6c592d07a95e791fe"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/preference.rs",
+      "pin": {
+        "bytes": 15865,
+        "sha256": "aef065bbf686589e1e5542d57da5495c9fa3e150281e4499f66b523eb8dd9839",
+        "git_blob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "pin": {
+        "bytes": 8527,
+        "sha256": "f1da233e96d0bf7c865cc2e85e73426179b5432ef17e0bb5e59e682b6d87e4fa",
+        "git_blob": "7f5bd279f4f3553947bc29b13132e1798453081c"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/projection_journal.rs",
+      "pin": {
+        "bytes": 18144,
+        "sha256": "4a7f0a7d9dba3679c1a204af34970dde4c73d93caeff18ac632c18185cb1d8bf",
+        "git_blob": "4e71c9bb2a127d356994ac1bb82740bd8489e59f"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "pin": {
+        "bytes": 11330,
+        "sha256": "88d09c3a68ea6bc38bea6e8a3539fd1a43352508f0b4e8ea774782f90a731b1f",
+        "git_blob": "105341840e6d7e8b82df0b240868df650bb5499e"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "pin": {
+        "bytes": 501,
+        "sha256": "4c39e468fe42050c321e0f12fc5a5e808714da095cea2cc1cbe3a779e42efedf",
+        "git_blob": "08ed68e418632da9a50ebac1b2ceff9bce5c847d"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/projection_store.rs",
+      "pin": {
+        "bytes": 14110,
+        "sha256": "a23c6b23ebaaeaeb8079d7405c69f7bf29637ecb23b9d04210cfa8614863d705",
+        "git_blob": "4fb64e91b45e3653b77a59f6f5ed3e2650929b0e"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "pin": {
+        "bytes": 2967,
+        "sha256": "27732009c02a1fc444072d3c0ddcca366a735b2c7a793e36f32661964038907d",
+        "git_blob": "86bdb3d959a1600b020943bd9d3350fc85492582"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/protocol.rs",
+      "pin": {
+        "bytes": 7838,
+        "sha256": "1f31b30168967d321583f25f6c4d39052b9474776f3856494e774908a11b08e4",
+        "git_blob": "d00981d06b3cc5242cd8220109b240dd8d32a090"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "pin": {
+        "bytes": 6118,
+        "sha256": "485d0ffd50141e69e656d584270a626a562c876e9e1d52e22f98be8a1df73187",
+        "git_blob": "e16311c89ed05083a4d477d8fe8f88ecd4a3ac18"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "pin": {
+        "bytes": 5219,
+        "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+        "git_blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "pin": {
+        "bytes": 7633,
+        "sha256": "8ef7a48bd1ed0cb0de30d95104d40db38ca5bf1f44aa0e56f417742afd9d291b",
+        "git_blob": "663121b9069a581b9c9429ef66f68862e7a6a450"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/scoring.rs",
+      "pin": {
+        "bytes": 5794,
+        "sha256": "1f9b8ce4cbb2fa40b362dc07918306a83c6e79ef87e6de5f0ec65b48f1c66f25",
+        "git_blob": "0d7be0b8a5731013cbe8bc0265889e652e35f2fd"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "pin": {
+        "bytes": 6522,
+        "sha256": "1f0784beb1ebbede3f8a300a656c6e1c5a8cd18c3e5f5318b413588a9e192bbd",
+        "git_blob": "610959d2f83986ec036d667aad1da814437a15f6"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "pin": {
+        "bytes": 14096,
+        "sha256": "1bf80e85606b35b64209f9ddb6d370237806bc64556586da12c4199336a0c48e",
+        "git_blob": "745b6943c1b649d05848df60306d61fcf1aff540"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "pin": {
+        "bytes": 7795,
+        "sha256": "861b2333a39d29105f9eaf7a13bd0f1376d2266011c9f6e7ac0926a3284c4cf9",
+        "git_blob": "0b84ac0eac2871d9fc404200479271de01f90241"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "pin": {
+        "bytes": 9217,
+        "sha256": "6c8d224e5d18efd2ee53a903c068708285c5775dc716143f2ca973cedf31e57b",
+        "git_blob": "10100ae1139fa19d983398f7e0354be80de91335"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "pin": {
+        "bytes": 12304,
+        "sha256": "2e5f5a0c2a0edcc3878b6956be4ec738342425c18d85d04020bbce98dde29d5e",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249"
+      },
+      "read_kind": "earlier_this_exact_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "pin": {
+        "bytes": 12792,
+        "sha256": "6d10ec8f9d4a58f7a86e0456ac74c71c1430cc20aa40f5dce980080c2a328e56",
+        "git_blob": "8ce4645bcec18e2477d9ebba5a8018023bc47d44"
+      },
+      "read_kind": "earlier_this_exact_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "pin": {
+        "bytes": 5835,
+        "sha256": "e7b016e37ffa4fcf9e7760f21eb5e680a48457b286c1b82ba3e1b248076dbc65",
+        "git_blob": "69664c267c19eb7c0204367a949e45e66b033f1b"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/z_conversion.rs",
+      "pin": {
+        "bytes": 12441,
+        "sha256": "634634d71ec56da240fb89449705d6334cb3b78fa62a694969f6cc6872a450b1",
+        "git_blob": "23e9ef7089e59b5e7fdeafd1a8a8d26751deebc6"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "pin": {
+        "bytes": 268,
+        "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0",
+        "git_blob": "753e54835f933be4bf647417b2fb4c90a5e55181"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/rust-toolchain.toml",
+      "pin": {
+        "bytes": 78,
+        "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+        "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/rustfmt.toml",
+      "pin": {
+        "bytes": 164,
+        "sha256": "384d5d8a1366a86cd6fc01aecde2b0a5806a9e77073ff53abd97b4f6cad94d1c",
+        "git_blob": "f9686f9732d3d48311c41c4fd06b40781928b8ec"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "justfile",
+      "pin": {
+        "bytes": 7838,
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+      },
+      "read_kind": "earlier_this_exact_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "scripts/format.py",
+      "pin": {
+        "bytes": 18117,
+        "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+        "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "scripts/just-shell.py",
+      "pin": {
+        "bytes": 2030,
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+        "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "scripts/pyproject.toml",
+      "pin": {
+        "bytes": 177,
+        "sha256": "0b6799e50e7d0e58834615ccd885e23a78acd7b89f43f37b315cdb355cd05fc0",
+        "git_blob": "4340b6b78e83971e0032a7c90852f02791d3acbf"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "scripts/run-nextest.py",
+      "pin": {
+        "bytes": 10206,
+        "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+        "git_blob": "1ed63abe84267b320cbfb0123a70aac5507f4595"
+      },
+      "read_kind": "normal_fixed_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "pin": {
+        "bytes": 9189,
+        "sha256": "47965e89f1416881271a9bd74c4b4f1f795e52ff120e3b9e7161ccfa32ea80a2",
+        "git_blob": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd"
+      },
+      "read_kind": "earlier_this_exact_ref_full_file"
+    },
+    {
+      "status": "fulfilled",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "pin": {
+        "bytes": 9148,
+        "sha256": "a4e1c47561776187f765903f074a93733e4bfe4388d2df6ed5b3ee6412518818",
+        "git_blob": "56f25f3df67743b0baa1d5d2a7509da335a226d6"
+      },
+      "read_kind": "earlier_this_exact_ref_full_file"
+    }
+  ],
+  "source_pin_count": 72,
+  "source_bytes": 1071136,
+  "pin_delta": {
+    "baseline_run": {
+      "bytes": 27285,
+      "sha256": "caf5dc2dba4c628c815832fa0b8f3a99d7c97e8fdfdb20197fc335b5de483b46",
+      "git_blob": "459e4200eeda338e46015008fdb1d380eccdf30b"
+    },
+    "same_count": 69,
+    "modified_paths": [
+      "codex-rs/hepta-ndu/src/lib.rs"
+    ],
+    "added_paths": [
+      "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+      "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs"
+    ],
+    "removed_paths": []
+  },
+  "ndu_rust_full_tree_paths": [
+    "codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+    "codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+    "codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+    "codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+    "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+    "codex-rs/hepta-ndu/src/conditional_moments.rs",
+    "codex-rs/hepta-ndu/src/covariance_profile.rs",
+    "codex-rs/hepta-ndu/src/covariance_tests.rs",
+    "codex-rs/hepta-ndu/src/covariance.rs",
+    "codex-rs/hepta-ndu/src/error.rs",
+    "codex-rs/hepta-ndu/src/evaluation_digest.rs",
+    "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+    "codex-rs/hepta-ndu/src/evaluator.rs",
+    "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+    "codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+    "codex-rs/hepta-ndu/src/feedback_generation.rs",
+    "codex-rs/hepta-ndu/src/fixed_tests.rs",
+    "codex-rs/hepta-ndu/src/fixed.rs",
+    "codex-rs/hepta-ndu/src/group_tests.rs",
+    "codex-rs/hepta-ndu/src/group.rs",
+    "codex-rs/hepta-ndu/src/hardening.rs",
+    "codex-rs/hepta-ndu/src/information_action_tests.rs",
+    "codex-rs/hepta-ndu/src/information_action.rs",
+    "codex-rs/hepta-ndu/src/lib.rs",
+    "codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+    "codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+    "codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+    "codex-rs/hepta-ndu/src/modality_portfolio.rs",
+    "codex-rs/hepta-ndu/src/model.rs",
+    "codex-rs/hepta-ndu/src/owner_tests.rs",
+    "codex-rs/hepta-ndu/src/owner.rs",
+    "codex-rs/hepta-ndu/src/preference_tests.rs",
+    "codex-rs/hepta-ndu/src/preference.rs",
+    "codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_journal.rs",
+    "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+    "codex-rs/hepta-ndu/src/projection_store.rs",
+    "codex-rs/hepta-ndu/src/protocol_tests.rs",
+    "codex-rs/hepta-ndu/src/protocol.rs",
+    "codex-rs/hepta-ndu/src/recursive_tests.rs",
+    "codex-rs/hepta-ndu/src/recursive.rs",
+    "codex-rs/hepta-ndu/src/scoring_tests.rs",
+    "codex-rs/hepta-ndu/src/scoring.rs",
+    "codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+    "codex-rs/hepta-ndu/src/shadow_system2.rs",
+    "codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+    "codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+    "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+    "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+    "codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+    "codex-rs/hepta-ndu/src/z_conversion.rs",
+    "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs",
+    "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs"
+  ],
+  "source_semantic_scope": {
+    "fresh_full_byte_identity_all72": true,
+    "ndu56_process_entry_lexical_search": true,
+    "lexical_hits": [
+      {
+        "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+        "line": 124,
+        "text": "        std::env::temp_dir().join(format!(\"hepta-ndu-named-host-{}\", std::process::id()));"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+        "line": 127,
+        "text": "        std::process::id()"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+        "line": 83,
+        "text": "            std::env::temp_dir().join(format!(\"hepta-ndu-{label}-{}-{nonce}\", std::process::id()));"
+      },
+      {
+        "path": "codex-rs/hepta-ndu/src/projection_store_tests.rs",
+        "line": 326,
+        "text": "        std::process::id(),"
+      }
+    ],
+    "all56_semantic_review_claimed": false,
+    "actual_formatter_full_text_review": true,
+    "actual_justfile_relevant_recipe_review": true,
+    "conditional_sources_prior_full_review": "e098e11786d714f0689fc88d952f436c12ccf688",
+    "menu_sources_prior_full_review": "508791647bf99d5e568d92272dad7e044dc3d9d8"
+  },
+  "normal_formatting_contract": {
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    "formatter": {
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    "argv": [
+      "just",
+      "fmt",
+      "--base",
+      "94cbc4dc385117568aa7c613319955f79719b5c9"
+    ],
+    "rust_skip_children": true,
+    "explicit_path_option": false,
+    "base_paths3": {
+      "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+      "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "codex-rs/hepta-ndu/src/lib.rs": "a09e111514a3b89ebaba020ae746512853215b7a"
+    },
+    "permitted_postprocess5": {
+      "codex-rs/hepta-ndu/src/conditional_operator_shadow.rs": "aeb063abbdab7e4bfeb51215eed30a59a0cf9ccd",
+      "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "codex-rs/hepta-ndu/src/lib.rs": "a09e111514a3b89ebaba020ae746512853215b7a",
+      "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs": "8ce4645bcec18e2477d9ebba5a8018023bc47d44",
+      "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249"
+    },
+    "historical_other5_not_write_permission": {
+      "codex-rs/hepta-agentd/src/shared_terminal_observed_training.rs": "a72df5f1b64fb929693c05148a69a391a838df71",
+      "codex-rs/hepta-infer-core/src/native_capture_journal_tests.rs": "9fedee3347fd61f6f03832eda335e236c453052d",
+      "codex-rs/hepta-intelligence/src/lib.rs": "6372c11131f5de8371f3bb98a346e21eadd3f506",
+      "codex-rs/hepta-intelligence/src/route_a_group.rs": "dcd6e94911e6275b803269ad381d4dc615b03dce",
+      "codex-rs/hepta-intelligence/src/route_a_group_tests.rs": "7521e598794b073a78ddff10058be8bcc276c942"
+    }
+  },
+  "required_test_source_bindings": [
+    {
+      "test": "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+      "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "source_git": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+      "path": "codex-rs/hepta-ndu/src/owner_tests.rs",
+      "source_git": "8d676c8f96d9b90c271b0aa3a5fdf5742f32ce72",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "source_git": "6faa47601f833b8a93227847410c22cafb70b776",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion",
+      "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "source_git": "6faa47601f833b8a93227847410c22cafb70b776",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::maximize_legal_controls_but_integrate_chance",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::mask_and_order_do_not_allow_illegal_policies",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::tie_breaks_by_name_even_when_edge_order_reverses",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::exact_dag_sharing_memoizes_one_descendant",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::rejects_malformed_chance_even_for_zero_probability_missing_target",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::rejects_cycle_even_through_ignored_branch",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::malformed_illegal_actions_are_rejected_before_scoring",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::reject_missing_root_broken_edges_and_node_limit",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::receipts_are_deterministic_data_only_and_bind_policy_revision",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::value_graph_depth_is_explicitly_bounded",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::cached_unreachable_branches_still_count_towards_the_depth_limit",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::legal_menu_at_declared_limit_keeps_existing_value_and_digest",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::legal_menu_above_declared_limit_is_rejected_before_shape_walk",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "sngr_graph_shadow::tests::bounded_legal_menu_preserves_root_name_and_cost_error_precedence",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "source_git": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "information_action::tests::original_graph_solver_agrees_on_fee_placement",
+      "path": "codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "source_git": "6a8b11b6ed2cf71e2a2429e403693034c98d4b81",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "three_profiles_have_distinct_analytic_values_and_linear_y_shift",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "source_git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "right_end_fees_are_inside_discount_and_unknown_never_becomes_zero",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "source_git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "fixed_profile_two_step_backup_matches_the_same_flat_law",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "source_git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "conditional_law_is_not_renormalized_and_shape_checks_bound_the_walk",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "source_git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "request_bytes_and_profile_are_bound_without_promoting_authority",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "source_git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "invalid_profile_nonfinite_payoff_and_negative_fee_are_rejected",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "source_git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "definition_occurrences": 1
+    },
+    {
+      "test": "entropic_anchor_uses_positive_mass_at_the_full_numeric_boundary",
+      "path": "codex-rs/hepta-ndu/src/conditional_operator_shadow_tests.rs",
+      "source_git": "56f25f3df67743b0baa1d5d2a7509da335a226d6",
+      "definition_occurrences": 1
+    }
+  ],
+  "normal_new_engineering_paths": [
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/run_conditional_graph_ndu_ci.py",
+      "ref": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "Not Found",
+              "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/conditional_graph_ndu_actions_v1/RUN_ACTIONS.json",
+      "ref": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "Not Found",
+              "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "path": ".github/workflows/ndu-conditional-graph-engineering-v1.yml",
+      "ref": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}"
+            }
+          ],
+          "structuredContent": {
+            "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+            "error_code": "NOT_FOUND",
+            "error_data": {
+              "message": "Not Found",
+              "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+              "status": "404"
+            }
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "rules": {
+    "root": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "ancestor_trees_confirm_no_nested": [
+      "codex-rs/AGENTS.md",
+      "codex-rs/hepta-ndu/AGENTS.md",
+      "codex-rs/hepta-ndu/src/AGENTS.md"
+    ]
+  },
+  "retained_limits": {
+    "schema": "hepta.conditional-graph-ndu.actions.resources.v1",
+    "source_commit": "6a6e9c0d5569af86f5b7842150af0e639d0d0be0",
+    "format_base": "94cbc4dc385117568aa7c613319955f79719b5c9",
+    "history_base": "218d0d500b3f8aac28a0495dbfd792be188e4ef4",
+    "baseline_menu_gate_package": "97b41ed25fdfc282e92948dcaf4cf42378be6f98",
+    "baseline_menu_gate_dispatched": false,
+    "job_minutes": 45,
+    "gate_minutes": 36,
+    "toolchain_setup_minutes": 5,
+    "workflow_metadata_minutes": 1,
+    "command_limits": {
+      "command_deadline": 2040,
+      "test": 1200,
+      "fix": 600,
+      "fmt": 120,
+      "short": 30,
+      "cleanup": 2,
+      "final_capture": 90
+    },
+    "shared_normal_commands_window_seconds": 2040,
+    "command_admission_reserve_seconds": 5,
+    "extra_history_git_commands": 4,
+    "extra_history_time_budget_seconds": 0,
+    "total_nominal_command_and_final_capture_seconds": 2130,
+    "outer_gate_seconds": 2160,
+    "file_publication_and_scheduling_remain_inside_outer_gate": true,
+    "guaranteed_completion": false,
+    "cpu_hard_limit_added": false,
+    "memory_hard_limit_added": false,
+    "build_jobs": 1,
+    "nextest_threads": 1,
+    "rust_test_threads": 1,
+    "snapshot_max_paths": 160,
+    "snapshot_single_file_max_bytes": 8388608,
+    "snapshot_total_max_bytes": 67108864,
+    "source_pin_count": 72,
+    "source_bytes": 1071136,
+    "ndu_rust_count": 56,
+    "total_source_plus_five_unchanged_snapshots_bytes": 6426816,
+    "snapshot_byte_sum_is_artifact_size": false,
+    "complete_artifact_size": null,
+    "success_junit_parse_max_bytes": 8388608,
+    "failure_original_junit_complete_copy": true,
+    "whole_packages": [
+      "codex-hepta-ndu"
+    ],
+    "test_filter": null,
+    "required_count": 26,
+    "whole_case_count": null,
+    "actual_execution": null,
+    "postprocessed_content_tested": false,
+    "no_cli_prebuild": {
+      "scope": "current frozen whole-NDU source/Cargo/just",
+      "lexical_full_rust_files": 56,
+      "only_process_id_occurrences": 4,
+      "global_no_dependency_claim": false
+    }
+  },
+  "actual_run": null,
+  "actual_whole_case_count": null,
+  "new_postprocessed_test_claim": false
+}
