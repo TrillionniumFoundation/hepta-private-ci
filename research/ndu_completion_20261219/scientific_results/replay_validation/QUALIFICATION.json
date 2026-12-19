@@ -1,0 +1,105 @@
+{
+  "schema": "hepta.ndu.offline-replay-qualification.v1",
+  "passed": true,
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "fresh_library_archive_count": 3,
+  "library_readback": {
+    "schema": "hepta.ndu.replay.library-readback.v1",
+    "fresh_library_materializations": 3,
+    "all_archive_bytes_match_bundle_index": true,
+    "all_library_id_xattrs_verified": true,
+    "files": [
+      {
+        "file_name": "ndu_persistent_s32_17c28d0_noncheckpoint_originals.tar.gz",
+        "library_file_id": "libfile_fde3_f-acf63b9146e081919d437f1451eea2f2_8da960a3c0b48191a74898256d846263",
+        "file_id": "file_00000000a6648212ba3483d856cfb326",
+        "bytes": 3589333,
+        "sha256": "0b0e4f1e8fc980c2e13f4e3c512cda7a4b48a62d5d05e19fa377aadee55ef994",
+        "local_path": "/workspace/scratch/ec2b5fce1984/ndu_replay_library_ec2b/ndu_persistent_s32_17c28d0_noncheckpoint_originals.tar.gz",
+        "xattrs": {
+          "user.library-file-id": "libfile_fde3_f-acf63b9146e081919d437f1451eea2f2_8da960a3c0b48191a74898256d846263"
+        }
+      },
+      {
+        "file_name": "ndu_pure_supervised_6c429d1_noncheckpoint_originals.tar.gz",
+        "library_file_id": "libfile_fde3_f-77a63bc13a0081919c6fb1943e7e4da4_8da960a3c0b48191a74898256d846263",
+        "file_id": "file_00000000c2c88212b56a98ac0cc75ac2",
+        "bytes": 1801746,
+        "sha256": "30993b5503b178c45819703abccf6cf925ddc695f72c7ea832928aa79c598a36",
+        "local_path": "/workspace/scratch/ec2b5fce1984/ndu_replay_library_ec2b/ndu_pure_supervised_6c429d1_noncheckpoint_originals.tar.gz",
+        "xattrs": {
+          "user.library-file-id": "libfile_fde3_f-77a63bc13a0081919c6fb1943e7e4da4_8da960a3c0b48191a74898256d846263"
+        }
+      },
+      {
+        "file_name": "ndu_paired_audit_targets_20261219.tar.gz",
+        "library_file_id": "libfile_fde3_f-b631bab436988191989f96a9bd34d2d0_8da960a3c0b48191a74898256d846263",
+        "file_id": "file_00000000fcf88212b97e10cfba1e6040",
+        "bytes": 322570,
+        "sha256": "8e4ffedac4f5363e96063dacbc4403d90dec787b3ab78739fc08e6ad091164b1",
+        "local_path": "/workspace/scratch/ec2b5fce1984/ndu_replay_library_ec2b/ndu_paired_audit_targets_20261219.tar.gz",
+        "xattrs": {
+          "user.library-file-id": "libfile_fde3_f-b631bab436988191989f96a9bd34d2d0_8da960a3c0b48191a74898256d846263"
+        }
+      }
+    ]
+  },
+  "process": {
+    "command": [
+      "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+      "-I",
+      "-B",
+      "/tmp/hepta-ndu-ec2b5fce/research/ndu_completion_20261219/scientific_results/replay.py",
+      "--s32-archive",
+      "/workspace/scratch/ec2b5fce1984/ndu_replay_library_ec2b/ndu_persistent_s32_17c28d0_noncheckpoint_originals.tar.gz",
+      "--pure-archive",
+      "/workspace/scratch/ec2b5fce1984/ndu_replay_library_ec2b/ndu_pure_supervised_6c429d1_noncheckpoint_originals.tar.gz",
+      "--targets-archive",
+      "/workspace/scratch/ec2b5fce1984/ndu_replay_library_ec2b/ndu_paired_audit_targets_20261219.tar.gz",
+      "--output",
+      "/tmp/ndu-offline-replay-ec2b/run_01"
+    ],
+    "exit_code": 0,
+    "elapsed_seconds": 5.537924841002678,
+    "fresh_library_inputs": true,
+    "science_or_model_execution": false,
+    "full_replay_attempts": 1
+  },
+  "replay_elapsed_seconds": 5.4776934789988445,
+  "checks": 194866,
+  "failures": 0,
+  "all_three_review_artifacts_byte_identical": true,
+  "audit_artifacts": {
+    "audit_results.json": {
+      "bytes": 902858,
+      "sha256": "46cb3af5e8de4ba7081cb209c5345be4fc3caace7b874595d4cc77c10ee52a61",
+      "exactly_matches_published": true
+    },
+    "AUDIT_ZH.md": {
+      "bytes": 9207,
+      "sha256": "955abac12f3ff651a598bf0f5dbef77368de003d0b7ece0e37c9e2ccef4282e9",
+      "exactly_matches_published": true
+    },
+    "ARTIFACT_SHA256.json": {
+      "bytes": 386,
+      "sha256": "1c91c2b03ed8c431427fcb68292edcad15f9789aad29257014d3dbf39e4b2698",
+      "exactly_matches_published": true
+    }
+  },
+  "new_repository_files": {
+    "replay.py": {
+      "bytes": 11809,
+      "sha256": "d3a3d403fc6b33ffe3395596e2961d7121210f228ba0110683c6fab303cd27f7"
+    },
+    "README.md": {
+      "bytes": 7519,
+      "sha256": "c1d439277e82930b9ae8d909c0d9abe915804d3cef550397f6112bd3e3f52304"
+    }
+  },
+  "frozen_source_and_scientific_original_files_unchanged": 34,
+  "scientific_models_run": false,
+  "training_or_inference_repeated": false,
+  "read_only_peer_review": "repo_audit: no material extraction/path/byte/side-effect defect found",
+  "final_numeric_review": "theory approved final independent audit 108c3b898... and results 46cb3af5... before completion",
+  "output_directory": "/tmp/ndu-offline-replay-ec2b/run_01"
+}

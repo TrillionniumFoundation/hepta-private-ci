@@ -56,6 +56,11 @@ The separate native verification request asked for encoding_check and lowering_r
 
 Therefore encoding_check and independent native lowering_refinement are unconfirmed, not proved and not refuted. The discovered refinement profile is limited to an unsigned scalar acyclic single-function shared ELF model, and even a future successful result would leave checker/solver soundness, complete hardware ISA correspondence, real caller/loader validity, external resource exhaustion and side channels open.
 
+Root repeated read-only observation of the same original x230 job before final
+publication. The retained job directory was still missing; see
+evidence/native-verify-final-observation.json. No replacement execution was
+launched, and UNKNOWN remains the appropriate status.
+
 ## Operational scope
 
 The normal administrator-installed profiles were used without changes. effective_config discovery reported host capability flags; those were not treated as execution permission. All HIA actions used published retained artifact/profile identities. We did not call evaluate, adopt, rollback, change selected generations, modify runtime authorization, or load the emitted artifact.

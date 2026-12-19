@@ -1,0 +1,1338 @@
+{
+  "ce_decimal_values_are_outward_rounded_bounds": false,
+  "decomposition_scope": "Only the linear expected reward difference between the final ungated arms on the fixed eight-context dyadic law. This is not a causal or additive decomposition of entropic CE.",
+  "experiments_changed": false,
+  "logical_fee_is_actual_training_cost": false,
+  "neural_calls": 0,
+  "new_training": false,
+  "paired_ungated_s32_minus_pure": {
+    "fee_saving_fraction_of_expected_reward_difference": {
+      "decimal": 0.9999495972481639,
+      "fraction": [
+        "1187436319488000000",
+        "1187496172562891963"
+      ]
+    },
+    "metrics": {
+      "expected_depth": {
+        "decimal": -0.16015625,
+        "fraction": [
+          "-41",
+          "256"
+        ]
+      },
+      "expected_fee": {
+        "decimal": -0.010986328125,
+        "fraction": [
+          "-45",
+          "4096"
+        ]
+      },
+      "expected_quality": {
+        "decimal": 5.537690815595351e-07,
+        "fraction": [
+          "59853074891963",
+          "108083092547174400000"
+        ]
+      },
+      "expected_reward": {
+        "decimal": 0.01098688189408156,
+        "fraction": [
+          "1187496172562891963",
+          "108083092547174400000"
+        ]
+      },
+      "uniform_path_joint_quality": {
+        "decimal": 3.2033758860406145e-07,
+        "fraction": [
+          "2468246716979",
+          "7705142339788800000"
+        ]
+      }
+    },
+    "quality_fraction_of_expected_reward_difference": {
+      "decimal": 5.0402751836063766e-05,
+      "fraction": [
+        "59853074891963",
+        "1187496172562891963"
+      ]
+    }
+  },
+  "population_confidence_interval": false,
+  "pure_source_commit": "6c429d1bea22302e8fff67c7bb746d171682f005",
+  "s32_source_commit": "17c28d0dfea78ba8ad9a327ebbb569a525043a19",
+  "schema": "hepta.ndu.paired-cost-posthoc-review.v1",
+  "strict_ce_intervals_source": "The original interval.json files and independent review.",
+  "trials": {
+    "pure_supervised": {
+      "arms": {
+        "supervised_gated": {
+          "eval_final": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3542594618859586,
+                "fraction": [
+                  "12763152734910755089",
+                  "36027697515724800000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.0932731337609586,
+                "fraction": [
+                  "3360416249483555089",
+                  "36027697515724800000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.35425906059044965,
+                "fraction": [
+                  "5459232974018558927",
+                  "15410284679577600000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "supervised_gated/eval_final/tree_00.json": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+              "supervised_gated/eval_final/tree_01.json": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+              "supervised_gated/eval_final/tree_02.json": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+              "supervised_gated/eval_final/tree_03.json": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+              "supervised_gated/eval_final/tree_04.json": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+              "supervised_gated/eval_final/tree_05.json": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+              "supervised_gated/eval_final/tree_06.json": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+              "supervised_gated/eval_final/tree_07.json": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.09173544516394620740775020246161076032949737364459908168066826863909713"
+          },
+          "eval_initial": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3542594618859586,
+                "fraction": [
+                  "12763152734910755089",
+                  "36027697515724800000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.0932731337609586,
+                "fraction": [
+                  "3360416249483555089",
+                  "36027697515724800000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.35425906059044965,
+                "fraction": [
+                  "5459232974018558927",
+                  "15410284679577600000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "supervised_gated/eval_initial/tree_00.json": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+              "supervised_gated/eval_initial/tree_01.json": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+              "supervised_gated/eval_initial/tree_02.json": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+              "supervised_gated/eval_initial/tree_03.json": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+              "supervised_gated/eval_initial/tree_04.json": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+              "supervised_gated/eval_initial/tree_05.json": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+              "supervised_gated/eval_initial/tree_06.json": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+              "supervised_gated/eval_initial/tree_07.json": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.09173544516394620740775020246161076032949737364459908168066826863909713"
+          }
+        },
+        "supervised_ungated": {
+          "eval_final": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3943507532245551,
+                "fraction": [
+                  "77203824810448802101799",
+                  "195774508300448563200000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.1333644250995551,
+                "fraction": [
+                  "26109354748637397301799",
+                  "195774508300448563200000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.39434959025528626,
+                "fraction": [
+                  "33022632366456904757227",
+                  "83739486948824678400000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "supervised_ungated/eval_final/tree_00.json": "1c073667602730c31ad5ae73deb3046b16904b7b8f27181cc52d44c295dbd684",
+              "supervised_ungated/eval_final/tree_01.json": "2c0ffb8eb9e3b9931c2a19a4e924495bc2f9fcabc18d36dfb2cf8788380db386",
+              "supervised_ungated/eval_final/tree_02.json": "714baf58c40bc1a461fcd460a2b868dbc3803c4da2f198be19a3fc2aa2bbae92",
+              "supervised_ungated/eval_final/tree_03.json": "493e095cd5578afbb2af8d79e9c2366379cea32e46b61ef5eca5539337b84f05",
+              "supervised_ungated/eval_final/tree_04.json": "9bd504b8ec045e3598a73b7044aa9252ab18ca8fa97fbb2939bbe8801b578092",
+              "supervised_ungated/eval_final/tree_05.json": "b7963fcdd9d050727feab2b90e69b442e236991b561f9d5c8c9d85a563861ddb",
+              "supervised_ungated/eval_final/tree_06.json": "ab170a02cdcfe2e0c140ef12b77e05edfb0d0c8a6061972d113287e7536aa08e",
+              "supervised_ungated/eval_final/tree_07.json": "5bbbfbdb85651ff68e349e62a187ff37baff86e3fe73724244380c91f2e35b43"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.1318236311035484604299008044065383359554669427109860173613508831125803"
+          },
+          "eval_initial": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3542594618859586,
+                "fraction": [
+                  "12763152734910755089",
+                  "36027697515724800000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.0932731337609586,
+                "fraction": [
+                  "3360416249483555089",
+                  "36027697515724800000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.35425906059044965,
+                "fraction": [
+                  "5459232974018558927",
+                  "15410284679577600000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "supervised_ungated/eval_initial/tree_00.json": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+              "supervised_ungated/eval_initial/tree_01.json": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+              "supervised_ungated/eval_initial/tree_02.json": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+              "supervised_ungated/eval_initial/tree_03.json": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+              "supervised_ungated/eval_initial/tree_04.json": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+              "supervised_ungated/eval_initial/tree_05.json": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+              "supervised_ungated/eval_initial/tree_06.json": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+              "supervised_ungated/eval_initial/tree_07.json": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.09173544516394620740775020246161076032949737364459908168066826863909713"
+          }
+        }
+      },
+      "verification_sha256": "2d49775d78c4303349a2f9cf9299a89048aa2364faf568e85bc54a0732ccf85c"
+    },
+    "s32": {
+      "arms": {
+        "factorized_gated": {
+          "eval_final": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.3125,
+                "fraction": [
+                  "21",
+                  "16"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.25,
+                "fraction": [
+                  "1",
+                  "4"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.39434122512347775,
+                "fraction": [
+                  "100132243127296168963",
+                  "253922838262579200000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.14434122512347772,
+                "fraction": [
+                  "36651533561651368963",
+                  "253922838262579200000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.3943405328312638,
+                "fraction": [
+                  "33021873902416185358213",
+                  "83739486948824678400000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 9.356745435002225e-05,
+                  "fraction": [
+                    "84278078044",
+                    "900720006004737"
+                  ]
+                },
+                {
+                  "decimal": 9.357041348878134e-05,
+                  "fraction": [
+                    "210701855359",
+                    "2251799981457410"
+                  ]
+                },
+                {
+                  "decimal": 9.357929090292319e-05,
+                  "fraction": [
+                    "8",
+                    "85489"
+                  ]
+                },
+                {
+                  "decimal": 9.356143060270568e-05,
+                  "fraction": [
+                    "84272648567",
+                    "900719965739418"
+                  ]
+                },
+                {
+                  "decimal": 0.00037425755896780555,
+                  "fraction": [
+                    "25116",
+                    "67108865"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  3,
+                  3,
+                  3,
+                  3,
+                  4
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 18
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "factorized_gated/eval_final/tree_00.json": "e7bc51e2937ddc1f54faebed7dd1473da61dc32be78a93b3bf5e745c80ac44a9",
+              "factorized_gated/eval_final/tree_01.json": "6879e1461d39436cc14d29ad8ac0ba97a69a77e17029f4e9715da81d126bb0d5",
+              "factorized_gated/eval_final/tree_02.json": "24864b05f132ceca7496d1de0a7099f3ca4e046013755ebbddfa49071e90fdac",
+              "factorized_gated/eval_final/tree_03.json": "44f34f847f54706e8f93b8937c90bb861beae351880274084428c29f57f0aee5",
+              "factorized_gated/eval_final/tree_04.json": "d9c16328802c4a59b8f7c1aafe29c9e34fc994b88ef672630f21ba5a13e6f879",
+              "factorized_gated/eval_final/tree_05.json": "c4ab5bad45ade5816cffb0ca97d74cd4ba10f30444c8b74a57e87eb71cec40df",
+              "factorized_gated/eval_final/tree_06.json": "50063d6f6c56929a0450b0b43daa83efb602ceb5948b49e10e6d2d0c590d1c35",
+              "factorized_gated/eval_final/tree_07.json": "2ef47c02cc0e5e1f2dfe7e5a4b70a6bd52b6de7bfc2060cca14e06729d1b7d42"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.1425623564598849286796999687414360217906079683662314217081518718250493"
+          },
+          "eval_initial": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3542594618859586,
+                "fraction": [
+                  "12763152734910755089",
+                  "36027697515724800000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.0932731337609586,
+                "fraction": [
+                  "3360416249483555089",
+                  "36027697515724800000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.35425906059044965,
+                "fraction": [
+                  "5459232974018558927",
+                  "15410284679577600000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "factorized_gated/eval_initial/tree_00.json": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+              "factorized_gated/eval_initial/tree_01.json": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+              "factorized_gated/eval_initial/tree_02.json": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+              "factorized_gated/eval_initial/tree_03.json": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+              "factorized_gated/eval_initial/tree_04.json": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+              "factorized_gated/eval_initial/tree_05.json": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+              "factorized_gated/eval_initial/tree_06.json": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+              "factorized_gated/eval_initial/tree_07.json": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.09173544516394620740775020246161076032949737364459908168066826863909713"
+          }
+        },
+        "joint_gated": {
+          "eval_final": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.3125,
+                "fraction": [
+                  "21",
+                  "16"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.25,
+                "fraction": [
+                  "1",
+                  "4"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.39434120154325675,
+                "fraction": [
+                  "38600977417369588495141",
+                  "97887254150224281600000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.14434120154325675,
+                "fraction": [
+                  "14129163879813518095141",
+                  "97887254150224281600000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.3943405117109113,
+                "fraction": [
+                  "33021872133808699922851",
+                  "83739486948824678400000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.00011876238998741978,
+                  "fraction": [
+                    "534858279203",
+                    "4503599828697084"
+                  ]
+                },
+                {
+                  "decimal": 0.00011876521001732304,
+                  "fraction": [
+                    "89145155278",
+                    "750599904340651"
+                  ]
+                },
+                {
+                  "decimal": 0.00011875030885657328,
+                  "fraction": [
+                    "534803822809",
+                    "4503599426043906"
+                  ]
+                },
+                {
+                  "decimal": 0.00011876225648466135,
+                  "fraction": [
+                    "7970",
+                    "67108863"
+                  ]
+                },
+                {
+                  "decimal": 0.0004750192236158136,
+                  "fraction": [
+                    "10626",
+                    "22369621"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  3,
+                  3,
+                  3,
+                  3,
+                  4
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 19
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "joint_gated/eval_final/tree_00.json": "2598d85d99e3f23f2abde40b10c051109f98fc9907d9cabc5d597bc4e30a0cc0",
+              "joint_gated/eval_final/tree_01.json": "836e85229c920a23d840e3db33596bf77e26039436a596858ac1353de6d2b3a6",
+              "joint_gated/eval_final/tree_02.json": "ab06604093ab5122a6664fb1f17be2a952a07163e2036cc397e488eb5e45c0f3",
+              "joint_gated/eval_final/tree_03.json": "04d18462fedb858cf7c5dac77fbe227e162a5708c8b48fc748b8b25a90d9b793",
+              "joint_gated/eval_final/tree_04.json": "33401d4b46d495ffce3a3c7d4aeec7146e87e7f08a0af5ffa405a5fc081c885a",
+              "joint_gated/eval_final/tree_05.json": "3299a401a0e8b5dce920b3da531bc2b927cac37666996b867708aad4d4b915e5",
+              "joint_gated/eval_final/tree_06.json": "2fcdda5e6fee957aedd409652f538a6b1fc6120ffb71f0534a223c49116f07f2",
+              "joint_gated/eval_final/tree_07.json": "bbe8d8c4f1fe4942f0a9cdc721ae18d01d4955d68c7fab2b0725f7950696d938"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.1425623329434372894558283333551964644964382769705721384643020274339323"
+          },
+          "eval_initial": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3542594618859586,
+                "fraction": [
+                  "12763152734910755089",
+                  "36027697515724800000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.0932731337609586,
+                "fraction": [
+                  "3360416249483555089",
+                  "36027697515724800000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.35425906059044965,
+                "fraction": [
+                  "5459232974018558927",
+                  "15410284679577600000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "joint_gated/eval_initial/tree_00.json": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+              "joint_gated/eval_initial/tree_01.json": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+              "joint_gated/eval_initial/tree_02.json": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+              "joint_gated/eval_initial/tree_03.json": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+              "joint_gated/eval_initial/tree_04.json": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+              "joint_gated/eval_initial/tree_05.json": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+              "joint_gated/eval_initial/tree_06.json": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+              "joint_gated/eval_initial/tree_07.json": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.09173544516394620740775020246161076032949737364459908168066826863909713"
+          }
+        },
+        "joint_ungated": {
+          "eval_final": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.3125,
+                "fraction": [
+                  "21",
+                  "16"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.25,
+                "fraction": [
+                  "1",
+                  "4"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.39435130699363663,
+                "fraction": [
+                  "231611799672955369232339",
+                  "587323524901345689600000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.14435130699363663,
+                "fraction": [
+                  "84780918447618946832339",
+                  "587323524901345689600000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.3943499105928749,
+                "fraction": [
+                  "33022659191362224884999",
+                  "83739486948824678400000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0005277240602467552,
+                  "fraction": [
+                    "792219211059",
+                    "1501199719202818"
+                  ]
+                },
+                {
+                  "decimal": 0.000527750996661384,
+                  "fraction": [
+                    "2376778979408",
+                    "4503599224717317"
+                  ]
+                },
+                {
+                  "decimal": 0.0005277452646889145,
+                  "fraction": [
+                    "792251078578",
+                    "1501199786311681"
+                  ]
+                },
+                {
+                  "decimal": 0.000527745264691579,
+                  "fraction": [
+                    "792251078582",
+                    "1501199786311681"
+                  ]
+                },
+                {
+                  "decimal": 0.002110951256391526,
+                  "fraction": [
+                    "256942668244",
+                    "121718901592839"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  3,
+                  3,
+                  3,
+                  3,
+                  4
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 27
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "joint_ungated/eval_final/tree_00.json": "82c3bf22140d98af2be0cf9e3e3c6ceb00624658d626a7ad45678f898b14f636",
+              "joint_ungated/eval_final/tree_01.json": "ef55bc0dd38a41b97276aba7f7cd4da63c8b4179beb36fac54713d5e1f03eae3",
+              "joint_ungated/eval_final/tree_02.json": "792806668007b5b1c0dd691dea65fd87be8ad1ce4bdc6452f1ae1d5cb518c795",
+              "joint_ungated/eval_final/tree_03.json": "95f844cd506b5ebd902bcdbe7454d97b8fe0db284aab7a762fc877bc7241d543",
+              "joint_ungated/eval_final/tree_04.json": "2ee59a44ae16a7f1006c0347d14c71029a05261bb73e8130054e1563d46899cc",
+              "joint_ungated/eval_final/tree_05.json": "40a1984a9a879bf6e758797c601f771240b44245c15ea71d2fb857d8cc838458",
+              "joint_ungated/eval_final/tree_06.json": "4c89c3429ba8e05cab40043fbde4ce8da96a8f23172fea7c248cb23eeb95b654",
+              "joint_ungated/eval_final/tree_07.json": "d499524f758bb67ca6d1c2410d1ad73d6360353d0b844ff0c546d3873f487b39"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.1425724189148412090565765653632434985390025258398649324201243811393350"
+          },
+          "eval_initial": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3542594618859586,
+                "fraction": [
+                  "12763152734910755089",
+                  "36027697515724800000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.0932731337609586,
+                "fraction": [
+                  "3360416249483555089",
+                  "36027697515724800000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.35425906059044965,
+                "fraction": [
+                  "5459232974018558927",
+                  "15410284679577600000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "joint_ungated/eval_initial/tree_00.json": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+              "joint_ungated/eval_initial/tree_01.json": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+              "joint_ungated/eval_initial/tree_02.json": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+              "joint_ungated/eval_initial/tree_03.json": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+              "joint_ungated/eval_initial/tree_04.json": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+              "joint_ungated/eval_initial/tree_05.json": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+              "joint_ungated/eval_initial/tree_06.json": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+              "joint_ungated/eval_initial/tree_07.json": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.09173544516394620740775020246161076032949737364459908168066826863909713"
+          }
+        },
+        "static_gated": {
+          "eval_final": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.3125,
+                "fraction": [
+                  "21",
+                  "16"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.25,
+                "fraction": [
+                  "1",
+                  "4"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.39434120154311547,
+                "fraction": [
+                  "38600977417355759834581",
+                  "97887254150224281600000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.14434120154311547,
+                "fraction": [
+                  "14129163879799689434581",
+                  "97887254150224281600000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.39434051171069107,
+                "fraction": [
+                  "33021872133790261708771",
+                  "83739486948824678400000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.00011876238998741978,
+                  "fraction": [
+                    "534858279203",
+                    "4503599828697084"
+                  ]
+                },
+                {
+                  "decimal": 0.00011876521001732304,
+                  "fraction": [
+                    "89145155278",
+                    "750599904340651"
+                  ]
+                },
+                {
+                  "decimal": 0.00011875030885657328,
+                  "fraction": [
+                    "534803822809",
+                    "4503599426043906"
+                  ]
+                },
+                {
+                  "decimal": 0.00011876225648466135,
+                  "fraction": [
+                    "7970",
+                    "67108863"
+                  ]
+                },
+                {
+                  "decimal": 0.0004750192236158136,
+                  "fraction": [
+                    "10626",
+                    "22369621"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  3,
+                  3,
+                  3,
+                  3,
+                  4
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 19
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "static_gated/eval_final/tree_00.json": "e64e63fd9d36ca7c21416d6672638f216a035f516903e95e0859d3d05e8dfcd1",
+              "static_gated/eval_final/tree_01.json": "19f8a176391b7a8e40532edfcf1d95d66bdbf34518720a8b204d6c444b8e5028",
+              "static_gated/eval_final/tree_02.json": "adb7f30f851603b9399023a9c70913fc1fc94504b4e4c446f12ab2ebdcc851ac",
+              "static_gated/eval_final/tree_03.json": "b2d4bf6f5813ed92d20bef6ca3a591aa9fcf232fce89fee154163308dac3586d",
+              "static_gated/eval_final/tree_04.json": "4ced85d78011e6385a41f60d8fbf300729094872c5a50288e571c9007fa45073",
+              "static_gated/eval_final/tree_05.json": "17594e01f8a9572964ca957accda29980abbda211237d8275e7040a122fc8946",
+              "static_gated/eval_final/tree_06.json": "b84fd653a73cf9f89f55a18d90922a93ce7e1643b9d801cd26cff1327c1bcf07",
+              "static_gated/eval_final/tree_07.json": "ffd25f62f93da1479366ab8c501cea8bbb13b69d8eb2bab15fc7320faa2d1cad"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.1425623329432887796724152947857205192314900443767841431801507875915187"
+          },
+          "eval_initial": {
+            "contexts": 8,
+            "leaf_mass": 8192,
+            "metrics": {
+              "expected_depth": {
+                "decimal": 1.47265625,
+                "fraction": [
+                  "377",
+                  "256"
+                ]
+              },
+              "expected_fee": {
+                "decimal": 0.260986328125,
+                "fraction": [
+                  "1069",
+                  "4096"
+                ]
+              },
+              "expected_quality": {
+                "decimal": 0.3542594618859586,
+                "fraction": [
+                  "12763152734910755089",
+                  "36027697515724800000"
+                ]
+              },
+              "expected_reward": {
+                "decimal": 0.0932731337609586,
+                "fraction": [
+                  "3360416249483555089",
+                  "36027697515724800000"
+                ]
+              },
+              "uniform_path_joint_quality": {
+                "decimal": 0.35425906059044965,
+                "fraction": [
+                  "5459232974018558927",
+                  "15410284679577600000"
+                ]
+              }
+            },
+            "policy_diagnostics": {
+              "continuous_range_by_action": [
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                },
+                {
+                  "decimal": 0.0,
+                  "fraction": [
+                    "0",
+                    "1"
+                  ]
+                }
+              ],
+              "integer_count_patterns": [
+                [
+                  4,
+                  3,
+                  3,
+                  3,
+                  3
+                ]
+              ],
+              "recorded_nodes": 72,
+              "unchanged_integer_patterns_do_not_imply_identical_continuous_actor": true,
+              "unique_continuous_probability_vectors": 1
+            },
+            "rho": 1,
+            "source_tree_sha256": {
+              "static_gated/eval_initial/tree_00.json": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+              "static_gated/eval_initial/tree_01.json": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+              "static_gated/eval_initial/tree_02.json": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+              "static_gated/eval_initial/tree_03.json": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+              "static_gated/eval_initial/tree_04.json": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+              "static_gated/eval_initial/tree_05.json": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+              "static_gated/eval_initial/tree_06.json": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+              "static_gated/eval_initial/tree_07.json": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536"
+            },
+            "unquantized_ce_decimal_70_digit_context": "0.09173544516394620740775020246161076032949737364459908168066826863909713"
+          }
+        }
+      },
+      "verification_sha256": "eba32ca2691330e7f348c5d3e518f3ea4f750dd1d453b081a07472d66f540666"
+    }
+  }
+}
