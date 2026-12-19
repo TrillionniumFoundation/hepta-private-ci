@@ -1,0 +1,311 @@
+{
+  "schema": "hepta.three-root-linear-diagnostic.budget.v1",
+  "input_raw_bytes_cap": 262144,
+  "exact_input_raw_bytes": 8854,
+  "unique_file_bytes_cap": 16777216,
+  "exact_unique_file_bytes_including_diagnostic_source": 15119783,
+  "initial_input_path_count": 30,
+  "success_postcheck_path_count": 30,
+  "recheck_bytes": 15119783,
+  "max_complete_input_io_bytes": 30239566,
+  "stdin_additional_bytes": 8854,
+  "output_total_cap": 8388608,
+  "per_file_cap": 4194304,
+  "result_cap": 262144,
+  "file_count_cap": 48,
+  "success_expected_files": 33,
+  "full_success_output_upper_bytes": 7708505,
+  "output_headroom_bytes": 680103,
+  "full_linear_binary_bytes": 6506388,
+  "output_files": [
+    {
+      "name": "diagnostic_source.original.py",
+      "cap": 38338,
+      "exact": true
+    },
+    {
+      "name": "input.original.json",
+      "cap": 8854,
+      "exact": true
+    },
+    {
+      "name": "run_plan.original",
+      "cap": 5965,
+      "exact": true
+    },
+    {
+      "name": "parent.original",
+      "cap": 10851,
+      "exact": true
+    },
+    {
+      "name": "manifest.original",
+      "cap": 73171,
+      "exact": true
+    },
+    {
+      "name": "verification.original",
+      "cap": 139059,
+      "exact": true
+    },
+    {
+      "name": "proposal.original",
+      "cap": 19754,
+      "exact": true
+    },
+    {
+      "name": "decision.original",
+      "cap": 1839,
+      "exact": true
+    },
+    {
+      "name": "model.original",
+      "cap": 25092,
+      "exact": true
+    },
+    {
+      "name": "codec.original",
+      "cap": 11489,
+      "exact": true
+    },
+    {
+      "name": "bank_manifest.original",
+      "cap": 61803,
+      "exact": true
+    },
+    {
+      "name": "runtime_lock.original",
+      "cap": 2971,
+      "exact": true
+    },
+    {
+      "name": "train_bank_inputs.bin",
+      "cap": 98419,
+      "exact": true
+    },
+    {
+      "name": "train_inputs.json",
+      "cap": 16384,
+      "exact": false
+    },
+    {
+      "name": "initial_public_roots.f32le",
+      "cap": 512,
+      "exact": true,
+      "shape": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "initial_features_Z.f32le",
+      "cap": 1632,
+      "exact": true,
+      "shape": [
+        24,
+        17
+      ]
+    },
+    {
+      "name": "initial_head25_parameters.f32le",
+      "cap": 436900,
+      "exact": true,
+      "shape": [
+        25,
+        257,
+        17
+      ]
+    },
+    {
+      "name": "soft_public_roots.f32le",
+      "cap": 512,
+      "exact": true,
+      "shape": [
+        8,
+        16
+      ]
+    },
+    {
+      "name": "soft_features_Z.f32le",
+      "cap": 1632,
+      "exact": true,
+      "shape": [
+        24,
+        17
+      ]
+    },
+    {
+      "name": "soft_head25_parameters.f32le",
+      "cap": 436900,
+      "exact": true,
+      "shape": [
+        25,
+        257,
+        17
+      ]
+    },
+    {
+      "name": "constraints.json",
+      "cap": 16384,
+      "exact": false
+    },
+    {
+      "name": "initial_logits25.f32le",
+      "cap": 616800,
+      "exact": true,
+      "shape": [
+        24,
+        25,
+        257
+      ]
+    },
+    {
+      "name": "soft_logits25.f32le",
+      "cap": 616800,
+      "exact": true,
+      "shape": [
+        24,
+        25,
+        257
+      ]
+    },
+    {
+      "name": "geometry.json",
+      "cap": 65536,
+      "exact": false
+    },
+    {
+      "name": "reconstruction.json",
+      "cap": 16384,
+      "exact": false
+    },
+    {
+      "name": "generated_head25_parameters.f64le",
+      "cap": 873800,
+      "exact": true,
+      "shape": [
+        25,
+        257,
+        17
+      ]
+    },
+    {
+      "name": "reconstructed_trial_head25_parameters.f32le",
+      "cap": 436900,
+      "exact": true,
+      "shape": [
+        25,
+        257,
+        17
+      ]
+    },
+    {
+      "name": "reconstructed_trial_logits25.f32le",
+      "cap": 616800,
+      "exact": true,
+      "shape": [
+        24,
+        25,
+        257
+      ]
+    },
+    {
+      "name": "generated_logits25.f64le",
+      "cap": 1233600,
+      "exact": true,
+      "shape": [
+        24,
+        25,
+        257
+      ]
+    },
+    {
+      "name": "cast_parameters_logits25.f64le",
+      "cap": 1233600,
+      "exact": true,
+      "shape": [
+        24,
+        25,
+        257
+      ]
+    },
+    {
+      "name": "precision.json",
+      "cap": 262144,
+      "exact": false
+    },
+    {
+      "name": "actual_probes.json",
+      "cap": 65536,
+      "exact": false
+    },
+    {
+      "name": "RESULT.json",
+      "cap": 262144,
+      "exact": false
+    }
+  ],
+  "scientific_scope": {
+    "loaded_full_small_checkpoints": 2,
+    "small_checkpoint_bytes": 3308492,
+    "train_packets": 8,
+    "views_each": 3,
+    "features_old_and_soft": 2,
+    "parameters_first_slots": 25,
+    "reconstruction_calls": 1,
+    "sweeps_cap": 64,
+    "solver_groups_cap": 23616,
+    "solver_competitor_scan_cap": 4225728,
+    "solver_cpu_seconds": 4,
+    "solver_wall_seconds": 8,
+    "initial_calls": 16,
+    "private_features": 48,
+    "full_f32_text_heads": 72,
+    "actual_text_decodes": 72,
+    "f64_matrix_vector_calls": 48,
+    "svd_calls": 52,
+    "svd_matrix_shape_max": [
+      24,
+      17
+    ],
+    "target_groups_compared": 369,
+    "parameter_word_norm_comparisons": 109225,
+    "autograd_calls": 0,
+    "training_rounds": 0,
+    "policy_or_tree_calls": 0,
+    "encoder_forwards": 0,
+    "evaluation_payload_reads": 0,
+    "new_optimization_algorithms": 0
+  },
+  "limits": {
+    "normal_H_seconds": 60,
+    "shared_work_seconds": 50,
+    "absolute_publication_seconds": 58,
+    "cpu_soft_seconds": 55,
+    "cpu_hard_seconds": 56,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15,
+    "rlimit_as": "unchanged",
+    "inherited_rlimits": "only tighten",
+    "source_dependencies_unchanged": true,
+    "local_solver_budget": "unchanged 4 CPU / 8 wall within 50-second work window",
+    "time_and_memory_fit_guaranteed": false
+  },
+  "reception": {
+    "complete_original_reconstruction_requires_all_files": true,
+    "all_raw_tensor_word_bytes_preserved": true,
+    "f64_original_words_previously_saved": false,
+    "full_64_slot_parameter_tail_in_external_original_checkpoints": true,
+    "full_greedy_replay_from_25_slot_logits_requires_saved_eos_within_prefix": true,
+    "old_1MiB_file_exporter_compatible": false,
+    "reason": "two F64 logit files are each 1233600 bytes; use native bounded reads or separately reviewed data collector, not a silently enlarged old exporter"
+  },
+  "failure": {
+    "fresh_output_prefix_retained": true,
+    "no_retry": true,
+    "hard_kill_may_prevent_result": true,
+    "publication_readback_may_fail_after_result_bytes_exist": true,
+    "raw_directory_bytes_include_result": true
+  }
+}

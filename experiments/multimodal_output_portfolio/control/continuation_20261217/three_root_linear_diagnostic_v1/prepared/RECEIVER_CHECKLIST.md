@@ -1,0 +1,16 @@
+# Pure-data receiver checklist
+- Bind normal terminal success to this exact PROCESS/source/stdin; a disk RESULT claiming complete is insufficient.
+- Preserve every H transport error and each native read's complete raw response/version.
+- Verify all RESULT completed_files plus RESULT itself; success expects 33 files, total <=8 MiB, each <=4 MiB. RESULT excludes its own SHA from its completed_files map.
+- Check original source, input, ten copied metadata bodies against the prepared Git/SHA/size pins.
+- Check train_bank_inputs.bin offsets and exact original embeddings/targets; indices are 08..15 only and vectors retain text/image/audio/video ordering.
+- Parse raw tensors as explicit little-endian F32 or F64, C-order shapes in BUDGET. All values must be finite. Preserve signed-zero words when hashing.
+- The initial/soft head25 files are loaded-original parameter slices. The trial file is a reconstruction, authenticated only to the matched historical F32 commitments.
+- Recheck the full source model/codec pins and historical proposal row ordering. Confirm original before/after 24 rows equal diagnostic soft/reconstructed rows.
+- Independently compute exact F32 margin integers for all 369 groups from saved F32 logits and legal menus. Preserve target/rival ties by smallest token.
+- Independently compute the combined squared norm from the two saved F32 parameter files; compare 109225 words to bound 64*2^298 and original proposal's exact integer.
+- Full Z and full first25 parameter matrices permit an independent linear replay. F64 point arrays/rank estimates are diagnostic observations, not source-independent exact-real proofs.
+- Check the generated/cast/actual arrays are different declared stages. A future comparison may establish a F64 residual already exists, or quantify casting/kernel differences; do not preassign the cause.
+- Greedy UTF-8 replay from the 25 exported slots is complete only where EOS is observed within the prefix. Original all64 head hashes do not reconstruct unexported suffix logits.
+- Require actual all_original_inputs_postchecked and stable observed versions. This is not an atomic 30-file snapshot or a future lease.
+- Failed/mismatched/incomplete outputs remain failures. Do not use partial arrays to fill absent historical trial words or change any training acceptance.

@@ -1,0 +1,38 @@
+{
+  "schema": "exact-text-replacements.v1",
+  "base": {
+    "bytes": 38125,
+    "sha256": "2d873920e258723472c20ae78135ab87f46ad6de118f041149f8a8dc74311bf1",
+    "git_blob": "f5b21449035b8071acb480b8569187ab44ea6900",
+    "lines": 722
+  },
+  "result": {
+    "bytes": 38338,
+    "sha256": "28058690430286611d50f2b0b96bfd681a3d635bfccb45656a31c985d7227968",
+    "git_blob": "d2db303fbf2bdc110d13a2f47b3bf86eaf6720da",
+    "lines": 725
+  },
+  "replacements": [
+    {
+      "before": "\"rank_or_condition_proves_inequality_infeasibility\": False,",
+      "after": "\"rank_or_condition_proves_inequality_infeasibility\": False,\n    \"external_H_memory_max_requested\": 1073741824,\n    \"cgroup_memory_limit_revalidated_inside_this_script\": False,"
+    },
+    {
+      "before": "TORCH.tensor(values, dtype=TORCH.float32).reshape(shape)",
+      "after": "TORCH.tensor(values, dtype=TORCH.float32, device=\"cpu\").reshape(shape)"
+    },
+    {
+      "before": "torch.tensor(values, dtype=torch.float32).reshape(4, 768)",
+      "after": "torch.tensor(values, dtype=torch.float32, device=\"cpu\").reshape(4, 768)"
+    },
+    {
+      "before": "torch.ones(4, dtype=torch.float32)",
+      "after": "torch.ones(4, dtype=torch.float32, device=\"cpu\")"
+    },
+    {
+      "before": "R[\"affinity_after\"] = sorted(os.sched_getaffinity(0))",
+      "after": "R[\"affinity_after\"] = sorted(os.sched_getaffinity(0))\n        R[\"nice\"] = os.getpriority(os.PRIO_PROCESS, 0)"
+    }
+  ],
+  "candidate_executed": false
+}

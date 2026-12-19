@@ -1,0 +1,1156 @@
+{
+  "schema": "hepta.three-root-linear-diagnostic.independent-static-checks.v1",
+  "reviewer": "repo_audit_v2",
+  "package_git": "39aba789249c26e47653709344cf09df62c2314b",
+  "source": {
+    "bytes": 38338,
+    "sha256": "28058690430286611d50f2b0b96bfd681a3d635bfccb45656a31c985d7227968",
+    "git_blob": "d2db303fbf2bdc110d13a2f47b3bf86eaf6720da"
+  },
+  "scope": "Pure text, JSON, exact hash/base64 replay and integer size counts. Candidate/import/AST/Torch/solver/H/ref not executed.",
+  "checks": [
+    {
+      "name": "package:linear_diagnostic.py",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "linear_diagnostic.py",
+          "bytes": 38338,
+          "sha256": "28058690430286611d50f2b0b96bfd681a3d635bfccb45656a31c985d7227968",
+          "git_blob": "d2db303fbf2bdc110d13a2f47b3bf86eaf6720da",
+          "lines": 725
+        },
+        "observed": {
+          "bytes": 38338,
+          "sha256": "28058690430286611d50f2b0b96bfd681a3d635bfccb45656a31c985d7227968",
+          "git_blob": "d2db303fbf2bdc110d13a2f47b3bf86eaf6720da"
+        }
+      }
+    },
+    {
+      "name": "package:INPUT.json",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "INPUT.json",
+          "bytes": 8854,
+          "sha256": "8ad9858842022390889c36f416ace090098b2d664f3b8c8946013228d6adb286",
+          "git_blob": "7352830b2ac722618beb082ad4c3447a38b5e3d0",
+          "lines": 249
+        },
+        "observed": {
+          "bytes": 8854,
+          "sha256": "8ad9858842022390889c36f416ace090098b2d664f3b8c8946013228d6adb286",
+          "git_blob": "7352830b2ac722618beb082ad4c3447a38b5e3d0"
+        }
+      }
+    },
+    {
+      "name": "package:PROCESS.json",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "PROCESS.json",
+          "bytes": 10324,
+          "sha256": "a710994cdf5a628f80047bcbe3e8bf872143cfdd1c21cd4141b26be5572b7ff6",
+          "git_blob": "37f34182c7e7e14ae51a4737b2e547a355c32852",
+          "lines": 21
+        },
+        "observed": {
+          "bytes": 10324,
+          "sha256": "a710994cdf5a628f80047bcbe3e8bf872143cfdd1c21cd4141b26be5572b7ff6",
+          "git_blob": "37f34182c7e7e14ae51a4737b2e547a355c32852"
+        }
+      }
+    },
+    {
+      "name": "package:CREATE.json",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "CREATE.json",
+          "bytes": 51290,
+          "sha256": "26835f1a6c990da6c8add5d351bd0faa9a4cbe63c56b5edcf3ec48485385d352",
+          "git_blob": "254800ddcade1611f21e3ddb582f3751a23f6f8a",
+          "lines": 6
+        },
+        "observed": {
+          "bytes": 51290,
+          "sha256": "26835f1a6c990da6c8add5d351bd0faa9a4cbe63c56b5edcf3ec48485385d352",
+          "git_blob": "254800ddcade1611f21e3ddb582f3751a23f6f8a"
+        }
+      }
+    },
+    {
+      "name": "package:BUDGET.json",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "BUDGET.json",
+          "bytes": 6698,
+          "sha256": "dfba7dfc8bb558c0ae4aa0d85ad289b6bd77b0064ce0b082d631687fe707ec46",
+          "git_blob": "17778da8eb8ff0ef604f954b1f1725a67d2a178a",
+          "lines": 311
+        },
+        "observed": {
+          "bytes": 6698,
+          "sha256": "dfba7dfc8bb558c0ae4aa0d85ad289b6bd77b0064ce0b082d631687fe707ec46",
+          "git_blob": "17778da8eb8ff0ef604f954b1f1725a67d2a178a"
+        }
+      }
+    },
+    {
+      "name": "package:SOURCE_CLOSURE.json",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "SOURCE_CLOSURE.json",
+          "bytes": 6675,
+          "sha256": "bf0a5cf0a2b59e39e6496876f955833f9af7b3e15851d19df39acfda52d92ecd",
+          "git_blob": "ca69319a87b1caffd6bee2ed2550a4429f867ceb",
+          "lines": 160
+        },
+        "observed": {
+          "bytes": 6675,
+          "sha256": "bf0a5cf0a2b59e39e6496876f955833f9af7b3e15851d19df39acfda52d92ecd",
+          "git_blob": "ca69319a87b1caffd6bee2ed2550a4429f867ceb"
+        }
+      }
+    },
+    {
+      "name": "package:CONTRACT.md",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "CONTRACT.md",
+          "bytes": 8142,
+          "sha256": "cd820b591262896021b7095b887805e351931f0475e59f740df61104d3be877b",
+          "git_blob": "026db6f71d36dce13035a30d7b3e5b60d9caead4",
+          "lines": 31
+        },
+        "observed": {
+          "bytes": 8142,
+          "sha256": "cd820b591262896021b7095b887805e351931f0475e59f740df61104d3be877b",
+          "git_blob": "026db6f71d36dce13035a30d7b3e5b60d9caead4"
+        }
+      }
+    },
+    {
+      "name": "package:LINEAR_GEOMETRY_NOTES.md",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "LINEAR_GEOMETRY_NOTES.md",
+          "bytes": 2391,
+          "sha256": "49640312123b6fb511f9f02c6369d938a5baa3b6d67c02b7c899b046ba6ae331",
+          "git_blob": "2853ad062da111f681be9793a44f9a009c68e5cf",
+          "lines": 13
+        },
+        "observed": {
+          "bytes": 2391,
+          "sha256": "49640312123b6fb511f9f02c6369d938a5baa3b6d67c02b7c899b046ba6ae331",
+          "git_blob": "2853ad062da111f681be9793a44f9a009c68e5cf"
+        }
+      }
+    },
+    {
+      "name": "package:RECEIVER_CHECKLIST.md",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "RECEIVER_CHECKLIST.md",
+          "bytes": 2321,
+          "sha256": "e5ea377f4da7b8a7caf7ec57f6591dae580be576a775c3c73548f12a3af205fd",
+          "git_blob": "46870ed19cc3b652dc3a14a234b0c448ec423189",
+          "lines": 16
+        },
+        "observed": {
+          "bytes": 2321,
+          "sha256": "e5ea377f4da7b8a7caf7ec57f6591dae580be576a775c3c73548f12a3af205fd",
+          "git_blob": "46870ed19cc3b652dc3a14a234b0c448ec423189"
+        }
+      }
+    },
+    {
+      "name": "package:DRAFT_TO_FINAL_EXACT_DELTA.json",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "DRAFT_TO_FINAL_EXACT_DELTA.json",
+          "bytes": 1503,
+          "sha256": "306f0a9bcfa6e4d8153dd64da3e6d8dc95955e147919f96d64dca28efc426d7f",
+          "git_blob": "da3d59140496d0742401a5e0dfb69cf36af63758",
+          "lines": 38
+        },
+        "observed": {
+          "bytes": 1503,
+          "sha256": "306f0a9bcfa6e4d8153dd64da3e6d8dc95955e147919f96d64dca28efc426d7f",
+          "git_blob": "da3d59140496d0742401a5e0dfb69cf36af63758"
+        }
+      }
+    },
+    {
+      "name": "package:STATIC_CHECKS.json",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "name": "STATIC_CHECKS.json",
+          "bytes": 6604,
+          "sha256": "734d66db42d5089dc0e78fcc92178381076482388721f9972cc6c7e9c435cae0",
+          "git_blob": "904732c075af8d70ed9301194ff2d6a4719ac3ca",
+          "lines": 298
+        },
+        "observed": {
+          "bytes": 6604,
+          "sha256": "734d66db42d5089dc0e78fcc92178381076482388721f9972cc6c7e9c435cae0",
+          "git_blob": "904732c075af8d70ed9301194ff2d6a4719ac3ca"
+        }
+      }
+    },
+    {
+      "name": "draft_original",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 38125,
+          "sha256": "2d873920e258723472c20ae78135ab87f46ad6de118f041149f8a8dc74311bf1",
+          "git_blob": "f5b21449035b8071acb480b8569187ab44ea6900",
+          "lines": 722
+        },
+        "observed": {
+          "bytes": 38125,
+          "sha256": "2d873920e258723472c20ae78135ab87f46ad6de118f041149f8a8dc74311bf1",
+          "git_blob": "f5b21449035b8071acb480b8569187ab44ea6900"
+        }
+      }
+    },
+    {
+      "name": "delta_forward_unique:0",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_forward_unique:1",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_forward_unique:2",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_forward_unique:3",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_forward_unique:4",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_forward_complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "delta_reverse_unique:4",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_reverse_unique:3",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_reverse_unique:2",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_reverse_unique:1",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_reverse_unique:0",
+      "passed": true,
+      "detail": {
+        "occurrences": 1
+      }
+    },
+    {
+      "name": "delta_reverse_complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "CREATE_source_exact",
+      "passed": true,
+      "detail": {
+        "bytes": 38338
+      }
+    },
+    {
+      "name": "CREATE_create_only",
+      "passed": true,
+      "detail": {
+        "observed": "absent",
+        "required": "absent",
+        "reason": "normal binary-write create-only sentinel; null is not the required sentinel"
+      }
+    },
+    {
+      "name": "CREATE_source_path",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PROCESS_exact_stdin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PROCESS_source_SHA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PROCESS_INPUT_SHA",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PROCESS_flags",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PROCESS_interpreter",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "PROCESS_limit:timeout_seconds",
+      "passed": true,
+      "detail": {
+        "observed": 60,
+        "expected": 60
+      }
+    },
+    {
+      "name": "PROCESS_limit:memory_max_bytes",
+      "passed": true,
+      "detail": {
+        "observed": 1073741824,
+        "expected": 1073741824
+      }
+    },
+    {
+      "name": "PROCESS_limit:cpu_quota_percent",
+      "passed": true,
+      "detail": {
+        "observed": 100,
+        "expected": 100
+      }
+    },
+    {
+      "name": "PROCESS_limit:nice",
+      "passed": true,
+      "detail": {
+        "observed": 15,
+        "expected": 15
+      }
+    },
+    {
+      "name": "closure_source",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "closure_original_files",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "closure_definition:model",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "closure_definition:codec",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_original:run_plan",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 5965,
+          "sha256": "0666641f57b33dedd3368e3a21510f6f37e9dacda47225517de533c753b61b45",
+          "git_blob": "7c3e585730a8bbeffd5f1e0ce4bb0b3873482b7b"
+        },
+        "observed": {
+          "bytes": 5965,
+          "sha256": "0666641f57b33dedd3368e3a21510f6f37e9dacda47225517de533c753b61b45",
+          "git_blob": "7c3e585730a8bbeffd5f1e0ce4bb0b3873482b7b"
+        }
+      }
+    },
+    {
+      "name": "actual_original:parent",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 10851,
+          "sha256": "9a3d8383031c1b5f384965f336bfca98cd6bf307f53342d98855cf963c86dc36",
+          "git_blob": "186569a65e1c6eb1fbda13bdada44bcaef9b7085"
+        },
+        "observed": {
+          "bytes": 10851,
+          "sha256": "9a3d8383031c1b5f384965f336bfca98cd6bf307f53342d98855cf963c86dc36",
+          "git_blob": "186569a65e1c6eb1fbda13bdada44bcaef9b7085"
+        }
+      }
+    },
+    {
+      "name": "actual_original:manifest",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 73171,
+          "sha256": "6c97e35aa1a45a60d07989235391c9d995475adb1b3164cbd6812609997c5d22",
+          "git_blob": "f26844f45d3bb71e25e04693b90642c4b47cf8ca"
+        },
+        "observed": {
+          "bytes": 73171,
+          "sha256": "6c97e35aa1a45a60d07989235391c9d995475adb1b3164cbd6812609997c5d22",
+          "git_blob": "f26844f45d3bb71e25e04693b90642c4b47cf8ca"
+        }
+      }
+    },
+    {
+      "name": "actual_original:verification",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 139059,
+          "sha256": "113a9f9c58b49903ea1818943c0bdd4ef01cb810d15b9b3753a4e4d100050955",
+          "git_blob": "dfdbfe174cc44b538fa16e047dca0415e67734e9"
+        },
+        "observed": {
+          "bytes": 139059,
+          "sha256": "113a9f9c58b49903ea1818943c0bdd4ef01cb810d15b9b3753a4e4d100050955",
+          "git_blob": "dfdbfe174cc44b538fa16e047dca0415e67734e9"
+        }
+      }
+    },
+    {
+      "name": "actual_original:proposal",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 19754,
+          "sha256": "1e104f797ca812e9aa7446b9b31f46c4e7390b7c4e7a6e6c1e9c96ed8a2757fe",
+          "git_blob": "98140fd9982e0a8be2658f9455e50b796772a026"
+        },
+        "observed": {
+          "bytes": 19754,
+          "sha256": "1e104f797ca812e9aa7446b9b31f46c4e7390b7c4e7a6e6c1e9c96ed8a2757fe",
+          "git_blob": "98140fd9982e0a8be2658f9455e50b796772a026"
+        }
+      }
+    },
+    {
+      "name": "actual_original:decision",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 1839,
+          "sha256": "922c834084f6ca76315601930e34aeb13c7f2a6791a956276b379b2949c4e630",
+          "git_blob": "71d7454161ce4f09792fdee396d2643a32dac796"
+        },
+        "observed": {
+          "bytes": 1839,
+          "sha256": "922c834084f6ca76315601930e34aeb13c7f2a6791a956276b379b2949c4e630",
+          "git_blob": "71d7454161ce4f09792fdee396d2643a32dac796"
+        }
+      }
+    },
+    {
+      "name": "actual_original:model",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 25092,
+          "sha256": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+          "git_blob": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+        },
+        "observed": {
+          "bytes": 25092,
+          "sha256": "739e5586cc18e4747626c7cb633cfc8bc723a3d8440392215d7af8ce6ecbb288",
+          "git_blob": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7"
+        }
+      }
+    },
+    {
+      "name": "actual_original:codec",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 11489,
+          "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+          "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+        },
+        "observed": {
+          "bytes": 11489,
+          "sha256": "628752ca394611eaa66ceaaf615e0a2ba61605734c5545368aead03af2353b36",
+          "git_blob": "1e6ede5207f0a41ab642e5d551460e025e1b5f97"
+        }
+      }
+    },
+    {
+      "name": "actual_original:bank_manifest",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 61803,
+          "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+          "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431"
+        },
+        "observed": {
+          "bytes": 61803,
+          "sha256": "909d479dfe4b72615bbafa36ea5973dda1266cf816abdca74e978b0226fa644c",
+          "git_blob": "1c61fff70a9bb4362400984fae84118aee0fa431"
+        }
+      }
+    },
+    {
+      "name": "actual_original:runtime_lock",
+      "passed": true,
+      "detail": {
+        "expected": {
+          "bytes": 2971,
+          "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+          "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc"
+        },
+        "observed": {
+          "bytes": 2971,
+          "sha256": "d42873ef856eb4d4d3f338895f590e834944a0db43547caa62407efc1078f623",
+          "git_blob": "2e57ba51cea8f9188b8099881d92517a9f99a4bc"
+        }
+      }
+    },
+    {
+      "name": "train_bank:8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:8",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_bank:9",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:9",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_bank:10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:10",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_bank:11",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:11",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_bank:12",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:12",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_bank:13",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:13",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_bank:14",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:14",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_bank:15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "original_train_root:15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_indices_fixed_08_to_15",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_parent_complete",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_parent_plan",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_parent_verification",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "manifest_binding:initial_checkpoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "manifest_binding:soft_checkpoint",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "manifest_binding:proposal",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "manifest_binding:decision",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "proposal_pair_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "proposal_soft_fallback",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "decision_pair_binding",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "actual_decision_verification_round",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "recorded_24_before_after",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "old_local_solver_caps",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input_30_paths",
+      "passed": true,
+      "detail": {
+        "count": 30
+      }
+    },
+    {
+      "name": "input_exact_total",
+      "passed": true,
+      "detail": {
+        "bytes": 15119783
+      }
+    },
+    {
+      "name": "input_under_cap",
+      "passed": true,
+      "detail": {
+        "bytes": 15119783,
+        "cap": 16777216
+      }
+    },
+    {
+      "name": "input_success_recheck",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "input_stdin_additional",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "train_binary_exact",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_unique_33",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:diagnostic_source.original.py",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:input.original.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:run_plan.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:parent.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:manifest.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:verification.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:proposal.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:decision.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:model.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:codec.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:bank_manifest.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:runtime_lock.original",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:train_bank_inputs.bin",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:train_inputs.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:initial_public_roots.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:initial_public_roots.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          8,
+          16
+        ],
+        "bytes": 512
+      }
+    },
+    {
+      "name": "output_per_file:initial_features_Z.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:initial_features_Z.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          24,
+          17
+        ],
+        "bytes": 1632
+      }
+    },
+    {
+      "name": "output_per_file:initial_head25_parameters.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:initial_head25_parameters.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          25,
+          257,
+          17
+        ],
+        "bytes": 436900
+      }
+    },
+    {
+      "name": "output_per_file:soft_public_roots.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:soft_public_roots.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          8,
+          16
+        ],
+        "bytes": 512
+      }
+    },
+    {
+      "name": "output_per_file:soft_features_Z.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:soft_features_Z.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          24,
+          17
+        ],
+        "bytes": 1632
+      }
+    },
+    {
+      "name": "output_per_file:soft_head25_parameters.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:soft_head25_parameters.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          25,
+          257,
+          17
+        ],
+        "bytes": 436900
+      }
+    },
+    {
+      "name": "output_per_file:constraints.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:initial_logits25.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:initial_logits25.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          24,
+          25,
+          257
+        ],
+        "bytes": 616800
+      }
+    },
+    {
+      "name": "output_per_file:soft_logits25.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:soft_logits25.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          24,
+          25,
+          257
+        ],
+        "bytes": 616800
+      }
+    },
+    {
+      "name": "output_per_file:geometry.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:reconstruction.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:generated_head25_parameters.f64le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:generated_head25_parameters.f64le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          25,
+          257,
+          17
+        ],
+        "bytes": 873800
+      }
+    },
+    {
+      "name": "output_per_file:reconstructed_trial_head25_parameters.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:reconstructed_trial_head25_parameters.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          25,
+          257,
+          17
+        ],
+        "bytes": 436900
+      }
+    },
+    {
+      "name": "output_per_file:reconstructed_trial_logits25.f32le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:reconstructed_trial_logits25.f32le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          24,
+          25,
+          257
+        ],
+        "bytes": 616800
+      }
+    },
+    {
+      "name": "output_per_file:generated_logits25.f64le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:generated_logits25.f64le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          24,
+          25,
+          257
+        ],
+        "bytes": 1233600
+      }
+    },
+    {
+      "name": "output_per_file:cast_parameters_logits25.f64le",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "tensor_shape:cast_parameters_logits25.f64le",
+      "passed": true,
+      "detail": {
+        "shape": [
+          24,
+          25,
+          257
+        ],
+        "bytes": 1233600
+      }
+    },
+    {
+      "name": "output_per_file:precision.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:actual_probes.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_per_file:RESULT.json",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_upper_sum",
+      "passed": true,
+      "detail": {
+        "bytes": 7708505
+      }
+    },
+    {
+      "name": "output_headroom",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_tensor_sum",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_count_capacity",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "output_RESULT_in_total",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "two_F64_larger_than_old_1MiB",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "groups_formula",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "F32_norm_word_formula",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "solver_groups_64_sweeps",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "scan_bound_from_recorded_legal_counts",
+      "passed": true,
+      "detail": null
+    },
+    {
+      "name": "new_results_not_preclaimed",
+      "passed": true,
+      "detail": null
+    }
+  ],
+  "summary": {
+    "total": 144,
+    "passed": 144,
+    "failed": 0
+  },
+  "actual_new_execution": null,
+  "limitations": [
+    "No fresh checkpoint/bank payload/Torch native bytes read here",
+    "No current H resource observation",
+    "No reconstruction, numerical rank, runtime or RSS feasibility result",
+    "Input JSON wide observed statistics are not converted into JS numbers for identity comparison"
+  ],
+  "reader_corrections": [
+    {
+      "initial_failed_predicate": {
+        "name": "CREATE_create_only",
+        "passed": false,
+        "detail": {
+          "observed": "absent"
+        }
+      },
+      "correction": "Reviewer initially compared the explicit create-only sentinel with null. Actual CREATE says expected_version=absent, the intended create-only contract. Candidate unchanged."
+    }
+  ]
+}
