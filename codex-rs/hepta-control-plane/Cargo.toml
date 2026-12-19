@@ -17,7 +17,6 @@ workspace = true
 codex-hepta-ndu = { path = "../hepta-ndu" }
 codex-hepta-types = { path = "../hepta-types" }
 ed25519-dalek = { workspace = true }
-libc = { workspace = true }
 
 [dev-dependencies]
 codex-hepta-contracts = { workspace = true }
@@ -25,6 +24,12 @@ codex-hepta-operations = { workspace = true }
 pretty_assertions = { workspace = true }
 tempfile = { workspace = true }
 tokio = { workspace = true, features = ["macros", "rt-multi-thread", "time"] }
+
+[target.'cfg(unix)'.dependencies]
+rustix = { workspace = true, features = ["fs"] }
+
+[target.'cfg(target_vendor = "apple")'.dependencies]
+libc = { workspace = true }
 
 [target.'cfg(windows)'.dependencies]
 codex-utils-path = { workspace = true }
