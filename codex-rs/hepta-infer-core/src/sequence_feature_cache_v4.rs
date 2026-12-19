@@ -112,7 +112,11 @@ impl SequenceFeatureCacheV4 {
             return Err(SequenceFeatureErrorV3::Expired.into());
         }
         self.reclaim_retired();
-        if self.snapshots.get(&key).is_some_and(|old| now_ms >= old.expires_at_ms) {
+        if self
+            .snapshots
+            .get(&key)
+            .is_some_and(|old| now_ms >= old.expires_at_ms)
+        {
             self.purge_expired(now_ms);
         }
         if let Some(old) = self.snapshots.get(&key) {
@@ -128,7 +132,9 @@ impl SequenceFeatureCacheV4 {
         if self.full(snapshot.payload_bytes) {
             return Err(SequenceFeatureErrorV3::CapacityExceeded.into());
         }
-        self.resident_bytes = self.resident_bytes.checked_add(snapshot.payload_bytes)
+        self.resident_bytes = self
+            .resident_bytes
+            .checked_add(snapshot.payload_bytes)
             .ok_or(SequenceFeatureErrorV3::Overflow)?;
         let item = Arc::new(snapshot);
         self.snapshots.insert(key, Arc::clone(&item));
@@ -201,18 +207,28 @@ impl SequenceFeatureCacheV4 {
 
     fn full(&self, extra: usize) -> bool {
         self.snapshots.len() + self.retired.len() >= self.maximum_entries
-            || self.resident_bytes.checked_add(extra).is_none_or(|n| n > self.maximum_bytes)
+            || self
+                .resident_bytes
+                .checked_add(extra)
+                .is_none_or(|n| n > self.maximum_bytes)
     }
 
-    fn check_scope(&self, identity: &FeatureSequenceIdentityV3) -> Result<(), SequenceCacheErrorV4> {
+    fn check_scope(
+        &self,
+        identity: &FeatureSequenceIdentityV3,
+    ) -> Result<(), SequenceCacheErrorV4> {
         if self.sealed {
             return Err(SequenceCacheErrorV4::FenceCapacityExceeded);
         }
         let base = &identity.base;
-        if self.fences.get(&(base.principal_id.clone(), base.purpose_id.clone())).is_some_and(|f| {
-            base.authority_epoch < f.minimum_epoch
-                || f.generation.is_some_and(|g| g != base.generation)
-        }) {
+        if self
+            .fences
+            .get(&(base.principal_id.clone(), base.purpose_id.clone()))
+            .is_some_and(|f| {
+                base.authority_epoch < f.minimum_epoch
+                    || f.generation.is_some_and(|g| g != base.generation)
+            })
+        {
             return Err(SequenceCacheErrorV4::Fenced);
         }
         Ok(())

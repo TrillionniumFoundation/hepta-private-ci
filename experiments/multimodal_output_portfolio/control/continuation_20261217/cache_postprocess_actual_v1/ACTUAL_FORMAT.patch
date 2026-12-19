@@ -1,0 +1,383 @@
+diff --git a/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs b/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs
+index 24f306931f843c53ea4e2eb1694c735c7f30b2ba..cb4338a7112950054bee14671dbcfcf65f7878a8 100644
+--- a/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs
++++ b/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4.rs
+@@ -112,7 +112,11 @@ impl SequenceFeatureCacheV4 {
+             return Err(SequenceFeatureErrorV3::Expired.into());
+         }
+         self.reclaim_retired();
+-        if self.snapshots.get(&key).is_some_and(|old| now_ms >= old.expires_at_ms) {
++        if self
++            .snapshots
++            .get(&key)
++            .is_some_and(|old| now_ms >= old.expires_at_ms)
++        {
+             self.purge_expired(now_ms);
+         }
+         if let Some(old) = self.snapshots.get(&key) {
+@@ -128,7 +132,9 @@ impl SequenceFeatureCacheV4 {
+         if self.full(snapshot.payload_bytes) {
+             return Err(SequenceFeatureErrorV3::CapacityExceeded.into());
+         }
+-        self.resident_bytes = self.resident_bytes.checked_add(snapshot.payload_bytes)
++        self.resident_bytes = self
++            .resident_bytes
++            .checked_add(snapshot.payload_bytes)
+             .ok_or(SequenceFeatureErrorV3::Overflow)?;
+         let item = Arc::new(snapshot);
+         self.snapshots.insert(key, Arc::clone(&item));
+@@ -201,18 +207,28 @@ impl SequenceFeatureCacheV4 {
+ 
+     fn full(&self, extra: usize) -> bool {
+         self.snapshots.len() + self.retired.len() >= self.maximum_entries
+-            || self.resident_bytes.checked_add(extra).is_none_or(|n| n > self.maximum_bytes)
++            || self
++                .resident_bytes
++                .checked_add(extra)
++                .is_none_or(|n| n > self.maximum_bytes)
+     }
+ 
+-    fn check_scope(&self, identity: &FeatureSequenceIdentityV3) -> Result<(), SequenceCacheErrorV4> {
++    fn check_scope(
++        &self,
++        identity: &FeatureSequenceIdentityV3,
++    ) -> Result<(), SequenceCacheErrorV4> {
+         if self.sealed {
+             return Err(SequenceCacheErrorV4::FenceCapacityExceeded);
+         }
+         let base = &identity.base;
+-        if self.fences.get(&(base.principal_id.clone(), base.purpose_id.clone())).is_some_and(|f| {
+-            base.authority_epoch < f.minimum_epoch
+-                || f.generation.is_some_and(|g| g != base.generation)
+-        }) {
++        if self
++            .fences
++            .get(&(base.principal_id.clone(), base.purpose_id.clone()))
++            .is_some_and(|f| {
++                base.authority_epoch < f.minimum_epoch
++                    || f.generation.is_some_and(|g| g != base.generation)
++            })
++        {
+             return Err(SequenceCacheErrorV4::Fenced);
+         }
+         Ok(())
+diff --git a/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs b/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs
+index fa1d07aa4075e62f3f1143a78d998f4e1c93bf38..75a282420a8fc9307df651a7fb29a828d7641d88 100644
+--- a/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs
++++ b/codex-rs/hepta-infer-core/src/sequence_feature_cache_v4_tests.rs
+@@ -1,6 +1,6 @@
++use super::super::FeatureModalityV3;
+ use super::*;
+ use crate::shared_feature_v2::SharedFeatureIdentityV2;
+-use super::super::FeatureModalityV3;
+ 
+ fn identity(principal: &str) -> FeatureSequenceIdentityV3 {
+     let pin = Digest32::of_bytes(b"synthetic cache fixture");
+@@ -25,11 +25,21 @@ fn identity(principal: &str) -> FeatureSequenceIdentityV3 {
+     }
+ }
+ 
+-fn sample(id: FeatureSequenceIdentityV3, expires_at_ms: u64, value: i64) -> ImmutableFeatureSequenceV3 {
++fn sample(
++    id: FeatureSequenceIdentityV3,
++    expires_at_ms: u64,
++    value: i64,
++) -> ImmutableFeatureSequenceV3 {
+     ImmutableFeatureSequenceV3::build(
+-        id, expires_at_ms, 1, 1, Arc::from([value]), Arc::from([1_u8]),
++        id,
++        expires_at_ms,
++        1,
++        1,
++        Arc::from([value]),
++        Arc::from([1_u8]),
+         Arc::from([FeatureCoordinatesV3::default()]),
+-    ).expect("bounded sequence")
++    )
++    .expect("bounded sequence")
+ }
+ 
+ #[test]
+@@ -40,17 +50,27 @@ fn revoked_borrow_and_owned_clone_keep_capacity_until_payloads_drop() {
+     let mut cache = SequenceFeatureCacheV4::new(1, bytes).expect("cache");
+     let borrowed = cache.insert(1, item).expect("insert");
+     let detached_clone = borrowed.as_ref().clone();
+-    assert_eq!(cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 2), Ok(1));
+-    assert_eq!(cache.get(2, &id, borrowed.content_digest()), Err(SequenceCacheErrorV4::Fenced));
++    assert_eq!(
++        cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 2),
++        Ok(1)
++    );
++    assert_eq!(
++        cache.get(2, &id, borrowed.content_digest()),
++        Err(SequenceCacheErrorV4::Fenced)
++    );
+     drop(borrowed);
+     assert_eq!((cache.len(), cache.resident_payload_bytes()), (0, bytes));
+     let mut fresh = id;
+     fresh.base.authority_epoch = 2;
+-    assert_eq!(cache.insert(2, sample(fresh.clone(), 100, 2)),
+-        Err(SequenceFeatureErrorV3::CapacityExceeded.into()));
++    assert_eq!(
++        cache.insert(2, sample(fresh.clone(), 100, 2)),
++        Err(SequenceFeatureErrorV3::CapacityExceeded.into())
++    );
+     drop(detached_clone);
+     let expected = sample(fresh, 100, 2);
+-    let inserted = cache.insert(2, expected.clone()).expect("reclaim retired loan");
++    let inserted = cache
++        .insert(2, expected.clone())
++        .expect("reclaim retired loan");
+     assert_eq!(inserted.as_ref(), &expected);
+     assert_eq!((cache.len(), cache.resident_payload_bytes()), (1, bytes));
+ }
+@@ -62,17 +82,26 @@ fn expiry_replacement_charges_old_borrow_and_preserves_expected_hash() {
+     let bytes = old.payload_bytes();
+     let mut cache = SequenceFeatureCacheV4::new(2, 2 * bytes).expect("cache");
+     let borrowed = cache.insert(1, old.clone()).expect("old");
+-    let current = cache.insert(3, sample(id.clone(), 100, 2)).expect("replacement");
++    let current = cache
++        .insert(3, sample(id.clone(), 100, 2))
++        .expect("replacement");
+     assert_eq!(borrowed.as_ref(), &old);
+     assert_eq!(cache.resident_payload_bytes(), 2 * bytes);
+-    assert_eq!(cache.get(3, &id, borrowed.content_digest()),
+-        Err(SequenceFeatureErrorV3::ContentMismatch.into()));
+-    assert_eq!(cache.get(3, &id, current.content_digest()), Ok(Some(Arc::clone(&current))));
++    assert_eq!(
++        cache.get(3, &id, borrowed.content_digest()),
++        Err(SequenceFeatureErrorV3::ContentMismatch.into())
++    );
++    assert_eq!(
++        cache.get(3, &id, current.content_digest()),
++        Ok(Some(Arc::clone(&current)))
++    );
+     drop(borrowed);
+     drop(old);
+     cache.purge_expired(3);
+     assert_eq!(cache.resident_payload_bytes(), bytes);
+-    let hit = cache.insert(4, current.as_ref().clone()).expect("same immutable entry");
++    let hit = cache
++        .insert(4, current.as_ref().clone())
++        .expect("same immutable entry");
+     assert!(Arc::ptr_eq(&hit, &current));
+     assert_eq!(cache.resident_payload_bytes(), bytes);
+ }
+@@ -83,22 +112,45 @@ fn empty_cache_fences_persist_and_never_roll_back_or_admit_future_generation() {
+     let principal = id.base.principal_id.clone();
+     let purpose = id.base.purpose_id.clone();
+     let mut cache = SequenceFeatureCacheV4::new(2, 128).expect("cache");
+-    cache.revoke_before_epoch(&principal, &purpose, 3).expect("epoch");
+-    cache.revoke_before_epoch(&principal, &purpose, 2).expect("no rollback");
++    cache
++        .revoke_before_epoch(&principal, &purpose, 3)
++        .expect("epoch");
++    cache
++        .revoke_before_epoch(&principal, &purpose, 2)
++        .expect("no rollback");
+     id.base.authority_epoch = 2;
+-    assert_eq!(cache.insert(1, sample(id.clone(), 100, 1)), Err(SequenceCacheErrorV4::Fenced));
++    assert_eq!(
++        cache.insert(1, sample(id.clone(), 100, 1)),
++        Err(SequenceCacheErrorV4::Fenced)
++    );
+     id.base.authority_epoch = 3;
+-    cache.advance_generation(&principal, &purpose, Generation::new(5).expect("five")).expect("generation");
++    cache
++        .advance_generation(&principal, &purpose, Generation::new(5).expect("five"))
++        .expect("generation");
+     for generation in [1, 4, 6] {
+         id.base.generation = Generation::new(generation).expect("generation");
+-        assert_eq!(cache.insert(1, sample(id.clone(), 100, 1)), Err(SequenceCacheErrorV4::Fenced));
++        assert_eq!(
++            cache.insert(1, sample(id.clone(), 100, 1)),
++            Err(SequenceCacheErrorV4::Fenced)
++        );
+     }
+-    cache.advance_generation(&principal, &purpose, Generation::new(6).expect("six")).expect("advance");
+-    cache.advance_generation(&principal, &purpose, Generation::new(5).expect("five")).expect("no rollback");
++    cache
++        .advance_generation(&principal, &purpose, Generation::new(6).expect("six"))
++        .expect("advance");
++    cache
++        .advance_generation(&principal, &purpose, Generation::new(5).expect("five"))
++        .expect("no rollback");
+     id.base.generation = Generation::new(6).expect("six");
+-    let current = cache.insert(1, sample(id.clone(), 100, 1)).expect("selected generation");
+-    assert_eq!(cache.get(1, &id, current.content_digest()), Ok(Some(current)));
+-    cache.insert(1, sample(identity("b"), 100, 1)).expect("other principal unaffected");
++    let current = cache
++        .insert(1, sample(id.clone(), 100, 1))
++        .expect("selected generation");
++    assert_eq!(
++        cache.get(1, &id, current.content_digest()),
++        Ok(Some(current))
++    );
++    cache
++        .insert(1, sample(identity("b"), 100, 1))
++        .expect("other principal unaffected");
+ }
+ 
+ #[test]
+@@ -109,15 +161,25 @@ fn fence_capacity_seals_reuse_and_keeps_outstanding_loan_charge() {
+     let loan = cache.insert(1, sample(id.clone(), 100, 1)).expect("loan");
+     let hash = loan.content_digest();
+     let bytes = loan.payload_bytes();
+-    cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 1).expect("first fence");
+-    assert_eq!(cache.revoke_before_epoch(&other.base.principal_id, &other.base.purpose_id, 2),
+-        Err(SequenceCacheErrorV4::FenceCapacityExceeded));
++    cache
++        .revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 1)
++        .expect("first fence");
++    assert_eq!(
++        cache.revoke_before_epoch(&other.base.principal_id, &other.base.purpose_id, 2),
++        Err(SequenceCacheErrorV4::FenceCapacityExceeded)
++    );
+     assert_eq!((cache.len(), cache.resident_payload_bytes()), (0, bytes));
+-    assert_eq!(cache.get(1, &id, hash), Err(SequenceCacheErrorV4::FenceCapacityExceeded));
++    assert_eq!(
++        cache.get(1, &id, hash),
++        Err(SequenceCacheErrorV4::FenceCapacityExceeded)
++    );
+     drop(loan);
+     cache.purge_expired(1);
+     assert_eq!(cache.resident_payload_bytes(), 0);
+-    assert_eq!(cache.insert(1, sample(id, 100, 1)), Err(SequenceCacheErrorV4::FenceCapacityExceeded));
++    assert_eq!(
++        cache.insert(1, sample(id, 100, 1)),
++        Err(SequenceCacheErrorV4::FenceCapacityExceeded)
++    );
+ }
+ 
+ #[test]
+@@ -125,18 +187,28 @@ fn a_separately_borrowed_mask_keeps_the_retired_entry_charged() {
+     let id = identity("a");
+     let mask: Arc<[u8]> = Arc::from([1_u8]);
+     let item = ImmutableFeatureSequenceV3::build(
+-        id.clone(), 3, 1, 1, Arc::from([1_i64]), Arc::clone(&mask),
++        id.clone(),
++        3,
++        1,
++        1,
++        Arc::from([1_i64]),
++        Arc::clone(&mask),
+         Arc::from([FeatureCoordinatesV3::default()]),
+-    ).expect("bounded sequence");
++    )
++    .expect("bounded sequence");
+     let bytes = item.payload_bytes();
+     let mut cache = SequenceFeatureCacheV4::new(1, bytes).expect("cache");
+     let loan = cache.insert(1, item).expect("insert");
+     cache.purge_expired(3);
+     drop(loan);
+-    assert_eq!(cache.insert(3, sample(id.clone(), 100, 2)),
+-        Err(SequenceFeatureErrorV3::CapacityExceeded.into()));
++    assert_eq!(
++        cache.insert(3, sample(id.clone(), 100, 2)),
++        Err(SequenceFeatureErrorV3::CapacityExceeded.into())
++    );
+     assert_eq!(cache.resident_payload_bytes(), bytes);
+     drop(mask);
+-    cache.insert(3, sample(id, 100, 2)).expect("last payload loan dropped");
++    cache
++        .insert(3, sample(id, 100, 2))
++        .expect("last payload loan dropped");
+     assert_eq!(cache.resident_payload_bytes(), bytes);
+ }
+diff --git a/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs b/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs
+index cfa4eb239dae885daa679ec279c6d1267e68873f..22a99b8095aa763ede9b35f251e3c2a0d0678c66 100644
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_cache_v4.rs
+@@ -1,29 +1,35 @@
+ //! Revalidate cache scope and content immediately before the existing V3 Reader.
+ //! The caller still supplies owner-admitted identity, source and FinalUse.
+ //! This numeric path never creates authorization or production completion.
+-use std::sync::Arc;
+-use codex_hepta_infer_core::sequence_feature_v3::SequenceCacheErrorV4;
+-use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureCacheV4;
+-use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureErrorV3;
+ use super::SequenceBatchObservationV3;
+ use super::SequenceCellHeadV3;
+ use super::SequenceReadErrorV3;
+ use super::SequenceReadFenceV3;
+ use super::evaluate_sequence_heads_v3;
++use codex_hepta_infer_core::sequence_feature_v3::SequenceCacheErrorV4;
++use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureCacheV4;
++use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureErrorV3;
++use std::sync::Arc;
+ 
+ pub fn evaluate_cached_sequence_heads_v4(
+     cache: &SequenceFeatureCacheV4,
+     fence: &SequenceReadFenceV3,
+     heads: &[Arc<SequenceCellHeadV3>],
+ ) -> Result<SequenceBatchObservationV3, SequenceReadErrorV3> {
+-    let snapshot = cache.get(
+-        fence.now_ms, &fence.expected_identity, fence.expected_content_digest,
+-    ).map_err(|error| match error {
+-        SequenceCacheErrorV4::Fenced => SequenceReadErrorV3::StaleFeature,
+-        SequenceCacheErrorV4::FenceCapacityExceeded => SequenceReadErrorV3::BudgetExceeded,
+-        SequenceCacheErrorV4::Feature(SequenceFeatureErrorV3::ContentMismatch) =>
+-            SequenceReadErrorV3::ContentMismatch,
+-        SequenceCacheErrorV4::Feature(_) => SequenceReadErrorV3::InvalidFeatureIdentity,
+-    })?.ok_or(SequenceReadErrorV3::StaleFeature)?;
++    let snapshot = cache
++        .get(
++            fence.now_ms,
++            &fence.expected_identity,
++            fence.expected_content_digest,
++        )
++        .map_err(|error| match error {
++            SequenceCacheErrorV4::Fenced => SequenceReadErrorV3::StaleFeature,
++            SequenceCacheErrorV4::FenceCapacityExceeded => SequenceReadErrorV3::BudgetExceeded,
++            SequenceCacheErrorV4::Feature(SequenceFeatureErrorV3::ContentMismatch) => {
++                SequenceReadErrorV3::ContentMismatch
++            }
++            SequenceCacheErrorV4::Feature(_) => SequenceReadErrorV3::InvalidFeatureIdentity,
++        })?
++        .ok_or(SequenceReadErrorV3::StaleFeature)?;
+     evaluate_sequence_heads_v3(fence, &snapshot, heads)
+ }
+diff --git a/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs b/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs
+index f28c3fb7ae9ec8773025ecae5ccfc52996fbce47..cc2ceb442eb417869b3eab352dc34a7879d78c2d 100644
+--- a/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs
++++ b/codex-rs/hepta-infer-worker-host/src/model_worker_sequence_v3_tests.rs
+@@ -403,20 +403,32 @@ fn same_feature_bytes_with_extended_expiry_cannot_reuse_prior_result_receipt() {
+ 
+ #[test]
+ fn cached_sequence_read_revalidates_epoch_and_preserves_the_whole_observation() {
+-    use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureCacheV4;
+     use super::super::evaluate_cached_sequence_heads_v4;
++    use codex_hepta_infer_core::sequence_feature_v3::SequenceFeatureCacheV4;
+     let id = identity(FeatureModalityV3::Text);
+     let sequence = two_rows(id.clone());
+-    let heads = [head(&id, "cell:cached", SequenceAttentionPolicyV3::Causal, vec![Q24, 0])];
++    let heads = [head(
++        &id,
++        "cell:cached",
++        SequenceAttentionPolicyV3::Causal,
++        vec![Q24, 0],
++    )];
+     let mut cache = SequenceFeatureCacheV4::new(2, 2 * sequence.payload_bytes()).expect("cache");
+-    let loan = cache.insert(1, sequence.as_ref().clone()).expect("cached sequence");
++    let loan = cache
++        .insert(1, sequence.as_ref().clone())
++        .expect("cached sequence");
+     let request = fence(&sequence);
+     let direct = evaluate_sequence_heads_v3(&request, &sequence, &heads).expect("direct reader");
+-    let cached = evaluate_cached_sequence_heads_v4(&cache, &request, &heads).expect("cached reader");
++    let cached =
++        evaluate_cached_sequence_heads_v4(&cache, &request, &heads).expect("cached reader");
+     assert_eq!(cached, direct);
+-    cache.revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 4).expect("new epoch");
+-    assert_eq!(evaluate_cached_sequence_heads_v4(&cache, &request, &heads),
+-        Err(SequenceReadErrorV3::StaleFeature));
++    cache
++        .revoke_before_epoch(&id.base.principal_id, &id.base.purpose_id, 4)
++        .expect("new epoch");
++    assert_eq!(
++        evaluate_cached_sequence_heads_v4(&cache, &request, &heads),
++        Err(SequenceReadErrorV3::StaleFeature)
++    );
+     assert_eq!(loan.as_ref(), sequence.as_ref());
+     assert_eq!(cache.resident_payload_bytes(), sequence.payload_bytes());
+ }
