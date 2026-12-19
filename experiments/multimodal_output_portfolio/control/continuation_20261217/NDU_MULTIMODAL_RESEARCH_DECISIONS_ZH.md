@@ -1,6 +1,6 @@
 # NDU 多模态 output portfolio：研究判断与实现决策
 
-本页连接仓库审计、条件推导与实际实验。最新覆盖一般递归NDU误差与真实策略损失、生产训练入口的显式attempt迁移、当前HIA实现及真实工程/输入回执；见第19节。第11–18节保留各自时点的历史状态与全部失败、负结果及未知历史。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
+本页连接仓库审计、条件推导与实际实验。最新覆盖编码的决策充分性、实际F32/Cell接线、时钟和费用边界、原工程失败修复及输入恢复；见第20节。第11–19节保留各自时点的历史状态与全部失败、负结果及未知历史。当前状态见 [CURRENT_STATUS](../CURRENT_STATUS_20261214_ZH.md)，关闭条件见 [BLOCKER_ACCEPTANCE](BLOCKER_ACCEPTANCE_ZH.md)。
 
 ## 1. 判断
 
@@ -589,3 +589,74 @@ ROOT分别做202和167项字节/差分/前像核，独立同行已读实际代�
 phase13的完整正常终态与回执已经独立接收，32小原件之外的53件保持明确未收。新recovery11的原请求正常同key管理复核返回reused=true、retried_launch=false、状态不可用；后续固定health为SSH timeout，没有将其视作未执行或零成本，也没有改账户、凭据或传输路径。14显式后继绑定已封存原unknown历史，当前只完成源码审阅；15完整失败集合仍须读真实原回执。
 
 下一实际科学步骤仍是满足typed原件准入后的完整视频assembly、正常P/E、64-bank、冻结训练与在线质量/成本比较；已证明的有限控制与当前数学条件不能替这些实际步骤宣布收益。
+
+## 20. 本轮：编码充分性、实际 Cell 接线与工程修复
+
+### 20.1 动态组合的数学对象
+
+目标仍是学习共同任务下的多模态生成控制器。encoder形成初始状态后，控制器继续观察真实生成状态、剩余预算、已生成前缀、decoder状态、合法动作和反馈，选择计算、生成、停止与最终输出。整条路径使用同一目标与联合动态；逐轮任意重设风险系数或把四个模态分别最优后相加，不构成所求的全局最优。
+
+一般递归NDU采用共同创新下的受控forward/backward：
+\[
+dX_t=b(t,X_t,a_t)dt+\sigma(t,X_t,a_t)dW_t,\qquad
+dY_t=-g(t,X_t,Y_t,Z_t,a_t)dt+Z_t\,dW_t,\quad Y_T=G(X_T).
+\]
+在既定可解性、比较、适应性与验证条件下，动作Hamiltonian为
+\[
+H=b\cdot p+\tfrac12\operatorname{tr}(\sigma\sigma^\top M)
+  +g(t,x,y,\sigma^\top p,a).
+\]
+动作改变扩散时，不能漏掉经Z=σᵀp进入driver的项。STOP/reset须有自己的边界与跳转语义，一次worker返回不自动成为任务终值。[一般推导](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/051a882d35226ae4ac8fff761a7729cf34faa8e5)与[模型误差到策略损失](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3715dd2a5141750d542feabbdd003e03c36310b8)分别保存条件和证明。
+
+Merton结构用于共同预算、联合风险和反馈资源配置，并在满足二次结构的局部子问题中提供解析形式。实际同时执行多个生成过程的份额、随机抽取一个动作的概率、合成已生成内容的权重是不同变量，成本与风险公式不能混用。跨模态一致性与交互质量必须留在联合动态和终端目标中。
+
+### 20.2 编码充分性与实际数值误差
+
+[b397c1c的321行推导](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/b397c1c1f60bd84a6c7f71be5e40c4847e4354fe)要求编码保持完整决策算子：同一编码纤维应有相容的合法动作、终值与联合reward/下一状态/创新/成本作用。相同均值、相同next-state边际或高cosine都不能替代这个条件。
+
+有限时域算子误差满足e_t≤ε_t+L_t e_{t+1}，在同策略类和全局离散选择等条件下给2e_0+δ_opt损失界；神经共享参数的表示缺口另外记账。联合边际相同而风险不同、forward同分布而g_z方向不同、Gaussian Euler权重失去单调性的反例继续保留。
+
+[7b34b68的205行推导](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7b34b68349dbfc167581f166f1772cc92c842468)固定实际数值消费者：原F32到Q24误差≤q/2，原stem还存在向零截断；一行相对同一存储参数的误差小于q+(q/2)‖w‖₁。改变时间单位必须同步变换b、σ、Z、g。随机费用须沿真实联合路径进入风险目标，不能任意先取期望再从非线性效用中扣除。
+
+### 20.3 已应用到实际 Cell 的数值通道
+
+[925d28b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/925d28ba8460d035da489a6ea8a583b942d1a0a7)把原IEEE F32词和真实冻结projector接到Q24 stem。[843c1a7](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/843c1a7a592d7a612f7f903666ffc9a3bb44d9dc)接入既有bind→enter→infer_with_clock→decide→commit。features包含20个stem值、三个u64的精确分段、完整mask，以及有界decoder/context/prefix的presence、长度和实际字节。None、empty、zero区分，超界拒绝，已有template observation不被丢弃。
+
+同一向量实际进入control request，私有对象保完整原词与profile。三Rust合计+585/−0：生产302行、五项fixture279行、lib四行。正常Git前像、两新路径404和patch重建都已核。**新源码尚未编译测试**；fixture的确定时间不当成模型实测。[完整合同与应用审阅](f32_word_cell_v1/)保持真实producer、相应head训练/校准和effect接线边界。
+
+本轮另保存[有限输入与时钟证明](f32_word_cell_v1/F32_CELL_INPUT_DISTINGUISHABILITY_AND_CLOCK_ZH.md)。给定profile，时钟/mask/optional字节辅助块可逆；量化仍可能合并不同F32值，后续head也可能合并不同features。精确u64分段在进位处不保持微秒邻近的平滑几何，不能直接把head输入权重范数当时间Lipschitz常数。
+
+观测余量D−t₀在排队后不自动刷新，原owner仍检查真实clock。若另有共同合法动作集、真实分数对时间/余量统一Lipschitz和估计误差e，则等待δ后的局部分数损失≤2[e+(L_t+L_b)δ]；这些常数尚未实测。commit采样时未过期不保证fsync/ACK或后来媒体动作仍有预算，effect owner须重新准入。
+
+### 20.4 实际工程结果与具体修复
+
+| 固定事件 | 实际原结果 | 本轮推进与适用范围 |
+| --- | --- | --- |
+| 50386516568，source8c4bc46 | 391最终JUnit通过；fix约600.055秒超时；fmt未开始 | 491成员完整CRC；数据reader的binary分类比较错误已窄修，V3实际9613检查通过。原CI仍failure、旧reader失败保留 |
+| 50395766805，sourcef6c3430 | fix/fmt均0，没有test | 316原件/34针/40命令数据检查6815项通过；888d8aa应用四真实fmt后像，未新增测试通过主张 |
+| 50387340004，source4989800 | 136项通过、46命令均0 | 完整548成员/2,280,878B ZIP已归档；两fmt后像应用；显式ignored增长测试未跑 |
+| 50398509641，sourceaeea160 | CLI build0；test在no-run编译阶段101，fix/fmt未开始 | 原stderr定位Sha256Digest无Display；b891865仅调用公开.as_str()，保原workspace/scope算法；新源仍待工程门 |
+| 50406283311、50410430082 | 最近正常API均completed/failure | 保旧Prompt/V3固定源码与结果，新修复不追溯改变旧运行 |
+| 50417917466，source925d28b | 最近正常API queued | 不覆盖后来的843c Cell、888缓存格式及b891修复 |
+
+原件数据验收与产品测试分别记录。Mac只处理固定来源字节/ZIP/XML；三个ZIP和完整大报告的ROOT分页接收遇SSH期限错误，已收前缀不称完整归档。原身份、完整小结与错误继续保留。
+
+### 20.5 输入和实际训练的剩余距离
+
+完整模型及first12真实四模态forward验证环境、资产和原始768维输出，没有证明最终生成策略已学好。旧natural36的质量与区间未通过结果继续保留，不删除不利结果来制造胜出。
+
+R15/R14/R17/R11四项1MiB恢复分别完成1/2/3/5canonical；第19段两部分和第20段第一部分也有权威成功终态。所有旧失败、部分写入及未知成本与成功新段分账。20/2启动unknown后正式future-fence禁止未来原启动，但历史与当前quiescence没有被证明；18的1MiB恢复尚无权威终态。
+
+统一v6 parser/assembler/P准备范围为173个EPIC canonical、21替换、17context、708part；加入20/2新后继后需重核闭包。交叉审发现shim的05目录与P的06目录不符，修一行后再审。原准备包显式列121,418B加载依赖，不能只列entry隐藏被加载代码。
+
+后续必须依次取得剩余canonical、16整视频publisher MD5、真实P输出/资源范围、E完整64-bank、固定训练与在线源码的真实运行。P的4MiB/152文件、证据1MiB、E的8MiB/295文件及时间范围要对实际产物成立，不能把预算当已证明的完成条件。保全部前向、候选、checkpoint、费用、质量与失败，不用延长实验时长替代方法改进。
+
+### 20.6 训练、推理和HIA决策
+
+训练须分别解决表示、联合动态/critic及真实反馈策略。encoder/decoder可先冻结作可辨别对照，再验证联合更新的额外收益。直接权重编辑是候选更新算子，要在同一端到端目标、费用与失败/回滚规则下和梯度方法比较；Merton类比或FBSDE边界条件没有自动提供全局解，也未证明全面替代BP的时间优势。
+
+推理在每个真实owner边界保持同一输入、模型/目标身份、动作合法集、预算和联合创新，执行一次动作后以原事实更新状态。未知或失败forward不能标missing，未知费用不填零，worker终态不自动成为任务terminal。原Cell queue写失败可遮住control结果的路径正在窄修，原pending约束保持，诊断资料不能自动提交决策。
+
+HIA可承载明确的整数数值、低层状态与资源执行边界，已完成有限native控制参照。固定a4a871审阅也确认原生浮点/张量/AD/GPU四模态训练仍需实现。语言能力与控制理论分别验收，整数机器码执行不等于全模态训练完成。
+
+总体建模方向可行；充分状态、联合风险、真实费用和动作/停止边界已形成可检验条件。自然全模态训练收益、一般NDU求解误差、共享参数全局最优与完整生产链仍须由实际实现和实验闭合。

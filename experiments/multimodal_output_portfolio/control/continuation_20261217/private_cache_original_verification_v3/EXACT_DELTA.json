@@ -1,0 +1,32 @@
+{
+  "schema": "hepta.private-cache.receipt-class-map-fix.v3",
+  "before_blob": "62f14a58a575db3bcda0317bed2649d6f46a8003",
+  "before_sha256": "d41f716a7338435400a25b3c1059ed29a7b1e6c9c4b03445e9bcfcd21c889082",
+  "after_bytes": 39820,
+  "after_lines": 477,
+  "after_sha256": "4fb6b58113e1a102675b3629b7f7fa2e79f33183d0f909692ab9c36bd5c176ec",
+  "replacements": [
+    {
+      "before": "        check(report[\"junit\"][\"classes\"] == {\"codex-hepta-bellman-operator\":68,\"codex-hepta-agentd\":323} and\n              matches(body(\"junit.xml\"),receipt[\"junit\"]) and receipt[\"junit\"][\"observed_testcases\"] == 391 and\n              {k:v[\"attributes\"] for k,v in report[\"junit\"][\"required\"].items()} == receipt[\"junit\"][\"required_tests\"],\n              \"391 actual cases, exact 17 required and receipt\")",
+      "after": "        check(report[\"junit\"][\"classes\"] == receipt[\"junit\"][\"observed_by_binary\"],\n              \"complete original JUnit binary class counts match receipt\")\n        family_counts = collections.Counter()\n        for binary, count in report[\"junit\"][\"classes\"].items():\n            family_counts[binary.split(\"::\",1)[0]] += count\n        check(dict(family_counts) == {\"codex-hepta-bellman-operator\":68,\"codex-hepta-agentd\":323},\n              \"391 actual cases in exact Bellman 68 and Agentd 323 families\")\n        check(matches(body(\"junit.xml\"),receipt[\"junit\"]) and receipt[\"junit\"][\"observed_testcases\"] == 391,\n              \"complete original JUnit bytes and actual 391 count match receipt\")\n        check({k:v[\"attributes\"] for k,v in report[\"junit\"][\"required\"].items()} == receipt[\"junit\"][\"required_tests\"],\n              \"exact 17 original required testcase attribute dictionaries match receipt\")"
+    },
+    {
+      "before": "    target = ROOT/\"INDEPENDENT_VERIFICATION_V2.json\"",
+      "after": "    target = ROOT/\"INDEPENDENT_VERIFICATION_V3.json\""
+    }
+  ],
+  "reverse_exact": true,
+  "receipt_blob": "13141b32e78d8afeb6232c25001bb4879fdf9559",
+  "diagnosis": {
+    "complete_class_count": 24,
+    "family_counts": {
+      "codex-hepta-agentd": 323,
+      "codex-hepta-bellman-operator": 68
+    },
+    "flat_required_count": 17,
+    "all_required_flat": true,
+    "v2_two_key_class_equality_would_fail": true
+  },
+  "no_candidate_execution": true,
+  "after_blob": "3db88243ebbdc8558717b1826c63532b15a7f7ef"
+}
