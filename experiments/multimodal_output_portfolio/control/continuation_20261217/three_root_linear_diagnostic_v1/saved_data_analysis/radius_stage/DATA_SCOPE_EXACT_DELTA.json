@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.data-only-analysis.scope-clarification.v1",
+  "purpose": "Separate all saved logits, all257 tokens in active target groups, and legal tokens; reproduce original F64 point rows; no change to bounds.",
+  "before": {
+    "bytes": 16823,
+    "sha256": "20a2019de1d296d89576346a6c1db4a87975d080f33dffef9474e0f6a4934a41",
+    "git_blob": "514d54df1eabe4afe863c4af57015b0cc1a8c2bc",
+    "lines": 376
+  },
+  "after": {
+    "bytes": 18417,
+    "sha256": "11726d6572630d81829181dadbe8cff8b5c6543d2af9a74a4a25588e372e9aeb",
+    "git_blob": "81e3eda98598c53666a9c925d1c407c522a0104b",
+    "lines": 398
+  },
+  "changes": [
+    [
+      "runtime_geometry_analysis_v1",
+      "runtime_geometry_analysis_v2"
+    ],
+    [
+      "legal_errors={name:(0,0) for name in ERRORS}",
+      "legal_errors={name:(0,0) for name in ERRORS}\nactive_errors={name:(0,0) for name in ERRORS}\nDGF=struct.unpack(\"<154200d\",read(\"generated_logits25.f64le\"))\nDCF=struct.unpack(\"<154200d\",read(\"cast_parameters_logits25.f64le\"))\nAF=struct.unpack(\"<154200f\",read(\"reconstructed_trial_logits25.f32le\"))\npoint_threshold_disagreements=[]"
+    ],
+    [
+      "    prior=prrows[(p,v)]",
+      "    for name,(left,right) in ERRORS.items():\n        full_best=max((abs(stage[left][index(p,v,r)]-stage[right][index(p,v,r)]),index(p,v,r)) for r in range(257))\n        if full_best[0]>active_errors[name][0]:\n            active_errors[name]=full_best\n    prior=prrows[(p,v)]"
+    ],
+    [
+      "    groups.append({\"slot\":p,\"view\":v,\"target\":t,\"rivals\":rivals,",
+      "    parameter_point=max(abs(DGF[index(p,v,r)]-DCF[index(p,v,r)]) for r in range(257))\n    kernel_point=max(abs(DCF[index(p,v,r)]-AF[index(p,v,r)]) for r in range(257))\n    assert struct.pack(\">d\",parameter_point).hex()==prior[9]\n    assert struct.pack(\">d\",kernel_point).hex()==prior[10]\n    assert struct.pack(\">d\",DGF[index(p,v,t)]-DGF[index(p,v,prior[3])]).hex()==prior[4]\n    assert struct.pack(\">d\",DCF[index(p,v,t)]-DCF[index(p,v,prior[5])]).hex()==prior[6]\n    if (margins[\"generated_exact_affine\"]>=2*gamma)!=(margins[\"saved_generated_F64_point\"]>=2*gamma):\n        point_threshold_disagreements.append({\"slot\":p,\"view\":v,\"target\":t,\n          \"exact_gap\":rat(Fraction(margins[\"generated_exact_affine\"])*power(E)),\n          \"point_gap\":rat(Fraction(margins[\"saved_generated_F64_point\"])*power(E))})\n    groups.append({\"slot\":p,\"view\":v,\"target\":t,\"rivals\":rivals,"
+    ],
+    [
+      "    \"constraint_legal_logits_error_maxima\":{name:error_record(*x) for name,x in legal_errors.items()},",
+      "    \"constraint_legal_logits_error_maxima\":{name:error_record(*x) for name,x in legal_errors.items()},\n    \"active_group_all257_logits_error_maxima\":{name:error_record(*x) for name,x in active_errors.items()},\n    \"saved_precision_rows_point_fields_reproduced\":369,\n    \"generated_exact_vs_saved_point_2gamma_disagreements\":point_threshold_disagreements,"
+    ]
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "actual_source_note": "Both executed local files include one extra final LF relative to their construction strings. This delta binds the actually executed data-only source bytes."
+}

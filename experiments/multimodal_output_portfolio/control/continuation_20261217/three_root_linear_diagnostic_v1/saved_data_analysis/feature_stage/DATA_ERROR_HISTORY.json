@@ -1,0 +1,33 @@
+{
+  "schema": "hepta.data-only-review-correction.v1",
+  "original_source": {
+    "bytes": 7438,
+    "sha256": "6f629a7ce0c23bd5e9fe55bd94f0cbe881919a3506e75300470eff514d410c4c",
+    "git_blob": "92e743084440be85e720e564898b53cd7ce398b9",
+    "lines": 35
+  },
+  "final_source": {
+    "bytes": 7462,
+    "sha256": "45d466965394fbddc801004a41cf05a2ec8e31a339e37fe2fb707b0f2552674e",
+    "git_blob": "485b6ede2275c062fd1383dd9c9db55aee51fd0b",
+    "lines": 35
+  },
+  "error": {
+    "phase": "author's data-only check, no candidate/model/H",
+    "error": "TypeError: b.push is not a function",
+    "cause": "Existing pure hash helper takes an ordinary Array, not Uint8Array.",
+    "changes": [
+      [
+        "H.sha1(all)",
+        "H.sha1(Array.from(all))"
+      ],
+      [
+        "H.sha256(bytes)",
+        "H.sha256(Array.from(bytes))"
+      ]
+    ]
+  },
+  "new_model_or_candidate_execution": false,
+  "forward_exact": true,
+  "reverse_exact": true
+}

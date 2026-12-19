@@ -1,0 +1,85 @@
+{
+  "schema": "hepta.linear-diagnostic.saved-feature-analysis-delivery.v1",
+  "raw_wrapper": {
+    "bytes": 5195,
+    "sha256": "4fe550e2a326bd370c891ac3cb566fa679f1cfac1a1ed3af62085235782cdc07",
+    "git_blob": "c854403d3ebc3ababdc241ab970466cb220be45c",
+    "lines": 23
+  },
+  "actual_result": "9fa2e4ed87b379502d815369f813d50a82c400bd",
+  "prior_json_analysis": "46da1965c92f44181f4f77e32289fea9195fe0ea",
+  "files": [
+    {
+      "role": "report",
+      "bytes": 7011,
+      "sha256": "dd37aa310fe0bece3077be2c8ddbb529c6cc4906dcbdc40cf25d931716bed4a0",
+      "git_blob": "52fbed834ce3855ab50ac01528695546a4d861ff",
+      "lines": 51
+    },
+    {
+      "role": "exact_feature_data",
+      "bytes": 832777,
+      "sha256": "ee1f20eae18116a7e5c6796ece0efca38d9fd58fac100d9bb16bde0cf77a27b4",
+      "git_blob": "74d02449607aceb4764eca5c17688911c1345e24",
+      "lines": 28460
+    },
+    {
+      "role": "coupling_data",
+      "bytes": 632033,
+      "sha256": "82a8ef4d273f26a8c86109f70764d91bc6524bb6fea954d97876e833485ebb23",
+      "git_blob": "27ceff14ce6896622662b3a9da04a4ddc2fc17d1",
+      "lines": 28417
+    },
+    {
+      "role": "feature_check_source",
+      "bytes": 7462,
+      "sha256": "45d466965394fbddc801004a41cf05a2ec8e31a339e37fe2fb707b0f2552674e",
+      "git_blob": "485b6ede2275c062fd1383dd9c9db55aee51fd0b",
+      "lines": 35
+    },
+    {
+      "role": "coupling_check_source",
+      "bytes": 3930,
+      "sha256": "1843fe3a2f32b46f274189375dd4a7b573f4a4590dbe50e6cbcebd74a956a587",
+      "git_blob": "5c7041f4fee3caba4baae2274957eddd8802bc31",
+      "lines": 23
+    },
+    {
+      "role": "initial_data_source",
+      "bytes": 7438,
+      "sha256": "6f629a7ce0c23bd5e9fe55bd94f0cbe881919a3506e75300470eff514d410c4c",
+      "git_blob": "92e743084440be85e720e564898b53cd7ce398b9",
+      "lines": 35
+    },
+    {
+      "role": "data_error_history",
+      "bytes": 951,
+      "sha256": "c0d838a70ed04697e166515f52fd62d90e43b215bd11687b6003f74cf91b681b",
+      "git_blob": "16a14af5e057718c122f7c002002c0198fa5e818",
+      "lines": 33
+    }
+  ],
+  "all_git_readback_exact": true,
+  "checks": {
+    "feature": 1745,
+    "coupling": 6948
+  },
+  "findings": {
+    "exact_saved_matrix_rank_initial": 17,
+    "exact_saved_matrix_rank_soft": 17,
+    "soft_bias_squared_fraction_min": 0.9682413886066248,
+    "soft_bias_squared_fraction_max": 0.9954218863725621,
+    "feature_cosine_exact_open_interval": [
+      "95/100",
+      "9999/10000"
+    ],
+    "opposed_targets_pair_groups": 2826,
+    "box_necessary_pairs_all_pass": true
+  },
+  "model_calls": 0,
+  "optimization_calls": 0,
+  "H_calls": 0,
+  "AST": false,
+  "ref_changes": false,
+  "full_parameter_reception_pending": true
+}
