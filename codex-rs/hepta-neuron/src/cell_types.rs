@@ -214,6 +214,12 @@ impl PreparedCellStepV1 {
     pub fn model_request_id(&self) -> &StableId {
         &self.model_request.request_id
     }
+
+    /// Read the exact frozen request for host control/reservation binding.
+    /// This grants no dispatch authority and does not recompute the input digest.
+    pub fn model_request(&self) -> &NeuronModelRequestV1 {
+        &self.model_request
+    }
 }
 
 #[derive(Debug)]

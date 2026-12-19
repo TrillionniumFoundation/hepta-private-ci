@@ -21,6 +21,13 @@ const MAX_TOKENS: u32 = 1_000_000;
 const MAX_NEURON_FEATURES: usize = 512;
 const Q24_STATE_LIMIT: i64 = 8 * (1_i64 << 24);
 
+#[path = "neuron_feature_control.rs"]
+mod neuron_feature_control;
+pub use neuron_feature_control::NeuronFeatureControlContextV1;
+pub use neuron_feature_control::NeuronFeatureControlPortV1;
+pub use neuron_feature_control::NeuronFeatureControlReadbackV1;
+pub use neuron_feature_control::NeuronFeatureControlTimeV1;
+
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ModelManifest {
     pub model_id: String,
