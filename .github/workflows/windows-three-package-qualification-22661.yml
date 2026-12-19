@@ -1,0 +1,182 @@
+name: Windows three-package qualification 22661
+
+on:
+  push:
+    branches: [integration/rust-windows-capture-owner-22661-v1]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: windows-three-package-22661-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  QUALIFICATION_SOURCE: 3b70b9583d1ec0684521d555806b9a6adb821816
+  CARGO_INCREMENTAL: "0"
+  CARGO_NET_GIT_FETCH_WITH_CLI: "true"
+  RUST_BACKTRACE: "1"
+  RUST_MIN_STACK: "8388608"
+
+jobs:
+  build:
+    name: Original gates and archive (${{ matrix.arch }})
+    timeout-minutes: 90
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+          - arch: arm64
+            runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    env:
+      QUALIFICATION_TARGET: ${{ matrix.target }}
+      QUALIFICATION_ARCH: ${{ matrix.arch }}
+    steps:
+      - name: Enable original Windows long paths
+        shell: pwsh
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Bind wrapper and check out the exact source
+        shell: pwsh
+        run: |
+          $q = Join-Path $env:RUNNER_TEMP 'windows-three-package-22661'
+          New-Item -ItemType Directory -Path $q -ErrorAction Stop | Out-Null
+          @'
+          import os
+          from pathlib import Path
+          import subprocess
+          q = Path(os.environ["RUNNER_TEMP"]) / "windows-three-package-22661"
+          for name in ("run.py", "roster.py"):
+              source = "qualification/rust-windows-three-package-22661/" + name
+              raw = subprocess.check_output(["git", "show", "HEAD:" + source])
+              with (q / name).open("xb") as stream:
+                  stream.write(raw)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python "$q/run.py" checkout
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: ./.github/actions/setup-ci
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          targets: ${{ matrix.target }}
+          components: clippy,rustfmt
+      - uses: ./.github/actions/setup-msvc-env
+        with:
+          target: ${{ matrix.target }}
+      - name: Restore original Cargo download cache
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        with:
+          path: |
+            ~/.cargo/registry/index/
+            ~/.cargo/registry/cache/
+            ~/.cargo/git/db/
+          key: cargo-home-${{ matrix.runner }}-${{ matrix.target }}-ci-test-${{ hashFiles('codex-rs/Cargo.lock') }}-${{ hashFiles('codex-rs/rust-toolchain.toml') }}
+          restore-keys: |
+            cargo-home-${{ matrix.runner }}-${{ matrix.target }}-ci-test-
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.111
+      - uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: ${{ matrix.target }}
+      - name: Original format, normal, strict, complete archive and helpers
+        shell: pwsh
+        run: |
+          python "$env:RUNNER_TEMP/windows-three-package-22661/run.py" build
+          exit $LASTEXITCODE
+      - name: Upload exact build payload
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: windows-three-package-build-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/windows-three-package-22661/build/
+          if-no-files-found: error
+          retention-days: 1
+      - name: Retain original build evidence
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: windows-three-package-build-evidence-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/windows-three-package-22661/evidence/
+          if-no-files-found: error
+          retention-days: 7
+
+  native:
+    name: Whole default native tests (${{ matrix.arch }})
+    needs: build
+    if: ${{ always() && !cancelled() }}
+    timeout-minutes: 60
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - arch: x64
+            runner: windows-latest
+            target: x86_64-pc-windows-msvc
+          - arch: arm64
+            runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+    env:
+      QUALIFICATION_TARGET: ${{ matrix.target }}
+      QUALIFICATION_ARCH: ${{ matrix.arch }}
+      NEXTEST_STATUS_LEVEL: leak
+    steps:
+      - name: Enable original Windows long paths
+        shell: pwsh
+        run: git config --global core.longpaths true
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          fetch-depth: 8
+          persist-credentials: false
+      - name: Bind wrapper and check out the exact source
+        shell: pwsh
+        run: |
+          $q = Join-Path $env:RUNNER_TEMP 'windows-three-package-22661'
+          New-Item -ItemType Directory -Path $q -ErrorAction Stop | Out-Null
+          @'
+          import os
+          from pathlib import Path
+          import subprocess
+          q = Path(os.environ["RUNNER_TEMP"]) / "windows-three-package-22661"
+          for name in ("run.py", "roster.py"):
+              source = "qualification/rust-windows-three-package-22661/" + name
+              raw = subprocess.check_output(["git", "show", "HEAD:" + source])
+              with (q / name).open("xb") as stream:
+                  stream.write(raw)
+          '@ | python -
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          python "$q/run.py" checkout
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+      - uses: ./.github/actions/setup-ci
+      - uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          targets: ${{ matrix.target }}
+      - uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.111
+      - uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: windows-three-package-build-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/windows-three-package-22661/build/
+      - name: Bind full default roster and execute every active test once
+        shell: pwsh
+        run: |
+          python "$env:RUNNER_TEMP/windows-three-package-22661/run.py" native
+          exit $LASTEXITCODE
+      - name: Retain complete roster, JUnit, logs and source bindings
+        if: always()
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f
+        with:
+          name: windows-three-package-native-${{ matrix.arch }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/windows-three-package-22661/evidence/
+          if-no-files-found: error
+          retention-days: 7
