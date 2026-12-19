@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.affine.saved-tree-fixture.style-correction.delivery.v1",
+  "reason": "ROOT identified applicable argument_comment_lint rule after the numeric peer. That original peer did not catch the seven omitted numeric argument comments and remains historical.",
+  "base_review_package": "efe890ffb2f20f78591fa1ac7dc405f6dc8db272",
+  "previous_candidate": "26c070e32de16920f925885c1e9db7178e2b32c7",
+  "candidate": {
+    "git_blob": "d46dbf15278330df6e77e51725106a6a51cc8109",
+    "bytes": 18753,
+    "sha256": "745a47d2234d963a4b9ae9bc49787bf0f39c51a5fa0f15af849d3bcf478914a6",
+    "lines": 490
+  },
+  "exact_delta": {
+    "git_blob": "5c4fdf102add931aaf6c0bc2a178a243f97e858a",
+    "bytes": 1883,
+    "sha256": "63da6b7eab38934f25e2e0a1b249e2bdefeff748ff94f0f905a728545ddd6986"
+  },
+  "patch_from_unchanged_424_line_base": {
+    "git_blob": "a2be69f3e6aa288fb07aed6f5618174870f5b178",
+    "bytes": 3220,
+    "sha256": "62f36bd792458f4c38ad17e9925f9c9812f96fab8f6711248e48574a0267c815"
+  },
+  "checks": {
+    "git_blob": "7ef638c7ecb6238ed680618a435c1849ae223ccf",
+    "bytes": 2001,
+    "sha256": "acdc397e136149044e8da471ff1ce9d0d4e6157a36c23b9f1d688eb6082e77bb"
+  },
+  "rule": {
+    "actual_fixed_ref": "b889f76b87b32d1c1eb54622ad3952f77552381b",
+    "AGENTS_git": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "definition_git": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+    "signature": "pub const fn from_raw(raw: i64) -> Self"
+  },
+  "changes": "Only seven /*raw*/ comments in the appended 66-line test; no enum comment, unchanged old 424 lines, numbers, assertions, domains, budget and gate.",
+  "numeric_peer_preserved": "f311516634c382d448de72e3979930858e6ba0f0",
+  "independent_delta_reviewer": "repo_audit_v2 pending",
+  "candidate_execution": false,
+  "AST": false,
+  "H": false,
+  "ref": false
+}

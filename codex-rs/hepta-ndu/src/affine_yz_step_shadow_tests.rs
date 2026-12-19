@@ -422,3 +422,69 @@ fn affine_yz_bounded_history_identity_and_deny_all_are_preserved() {
         Err(E::MissingIdentity)
     );
 }
+
+#[test]
+fn affine_yz_saved_multimodal_tree_step_matches_fraction_reference() {
+    // Saved train_initial/tree_00, profile 3, node 1, action 0; numeric replay only.
+    // Fixture Git: ad257a203710731b422a64b3d0a70ceaff65a77f.
+    // Independent Fraction JSONL line 114 SHA256:
+    // cd48ceed62f0944f00114dae7ac9472d7f54e63167fa551632f788fa94854d7e.
+    let mut input = request();
+    input.history_bytes =
+        b"saved H2 step: train_initial/tree_00/profile_3/node_1/action_0".to_vec();
+    input.context.information_state_digest = Digest32::of_bytes(&input.history_bytes);
+    input.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(15_625);
+    input.beta_q16 = 65_536;
+    input.kappa_q16 = vec![16_384];
+    input.running_utility_rate = FixedQ32::ZERO;
+    input.new_left_fee = InformationCostObservationV1::Measured(FixedQ32::ZERO);
+    input.atoms = [
+        (-8_192, 1_568_222_288, 1_568_222_289),
+        (8_192, 1_759_961_899, 1_759_961_900),
+    ]
+    .into_iter()
+    .enumerate()
+    .map(|(index, (innovation, lower, upper))| AffineYzAtomShadowV1 {
+        atom_id: digest(&format!("saved-tree-atom-{index}")),
+        probability_q16: 32_768,
+        innovation_q16: vec![innovation],
+        continuation: AffineYzIntervalQ32ShadowV1 {
+            lower: FixedQ32::from_raw(lower),
+            upper: FixedQ32::from_raw(upper),
+        },
+        right_fee: InformationCostObservationV1::Measured(FixedQ32::from_raw(/*raw*/ 268_435_456)),
+    })
+    .collect();
+    let result = evaluate_affine_yz_step_shadow_v1(&input).unwrap();
+    assert_eq!(
+        (result.value, result.mean_net, result.z),
+        (
+            AffineYzIntervalQ32ShadowV1 {
+                lower: FixedQ32::from_raw(/*raw*/ 1_377_134_837),
+                upper: FixedQ32::from_raw(/*raw*/ 1_377_134_839),
+            },
+            AffineYzIntervalQ32ShadowV1 {
+                lower: FixedQ32::from_raw(/*raw*/ 1_395_656_637),
+                upper: FixedQ32::from_raw(/*raw*/ 1_395_656_639),
+            },
+            vec![AffineYzIntervalQ32ShadowV1 {
+                lower: FixedQ32::from_raw(/*raw*/ 766_958_440),
+                upper: FixedQ32::from_raw(/*raw*/ 766_958_448),
+            }]
+        )
+    );
+    assert_eq!(result.orthogonal_remainder.len(), 2);
+    for remainder in &result.orthogonal_remainder {
+        assert!(remainder.lower <= FixedQ32::ZERO && remainder.upper >= FixedQ32::ZERO);
+    }
+    assert_eq!(
+        (
+            result.continuous_model_error_upper,
+            result.continuous_discretization_error_upper,
+            result.critic_error_upper,
+            result.owner_evidence_error_upper,
+            result.authority
+        ),
+        (None, None, None, None, AuthorityPosture::DENY_ALL)
+    );
+}

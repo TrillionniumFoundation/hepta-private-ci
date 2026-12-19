@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.affine.saved-tree-fixture.argument-comment-delta.v1",
+  "before": "26c070e32de16920f925885c1e9db7178e2b32c7",
+  "after": {
+    "git_blob": "d46dbf15278330df6e77e51725106a6a51cc8109",
+    "bytes": 18753,
+    "sha256": "745a47d2234d963a4b9ae9bc49787bf0f39c51a5fa0f15af849d3bcf478914a6",
+    "lines": 490
+  },
+  "exact_changes": [
+    {
+      "old": "FixedQ32::from_raw(268_435_456)",
+      "new": "FixedQ32::from_raw(/*raw*/ 268_435_456)",
+      "count": 1
+    },
+    {
+      "old": "FixedQ32::from_raw(1_377_134_837)",
+      "new": "FixedQ32::from_raw(/*raw*/ 1_377_134_837)",
+      "count": 1
+    },
+    {
+      "old": "FixedQ32::from_raw(1_377_134_839)",
+      "new": "FixedQ32::from_raw(/*raw*/ 1_377_134_839)",
+      "count": 1
+    },
+    {
+      "old": "FixedQ32::from_raw(1_395_656_637)",
+      "new": "FixedQ32::from_raw(/*raw*/ 1_395_656_637)",
+      "count": 1
+    },
+    {
+      "old": "FixedQ32::from_raw(1_395_656_639)",
+      "new": "FixedQ32::from_raw(/*raw*/ 1_395_656_639)",
+      "count": 1
+    },
+    {
+      "old": "FixedQ32::from_raw(766_958_440)",
+      "new": "FixedQ32::from_raw(/*raw*/ 766_958_440)",
+      "count": 1
+    },
+    {
+      "old": "FixedQ32::from_raw(766_958_448)",
+      "new": "FixedQ32::from_raw(/*raw*/ 766_958_448)",
+      "count": 1
+    }
+  ],
+  "scope": "only the new 66-line test; original 424 lines unchanged",
+  "callee": {
+    "file": "codex-rs/hepta-types/src/fixed.rs",
+    "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+    "line": 19,
+    "signature": "pub const fn from_raw(raw: i64) -> Self"
+  },
+  "rule": {
+    "path": "AGENTS.md",
+    "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+    "numeric_literal_comment": "/*param_name*/ must match actual callee parameter"
+  },
+  "unchanged_enum_constructor": "KnownAtLeftMicros(15_625) has no named positional parameter",
+  "execution": false
+}
