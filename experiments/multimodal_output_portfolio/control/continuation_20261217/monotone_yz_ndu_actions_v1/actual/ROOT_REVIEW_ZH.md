@@ -1,0 +1,11 @@
+# ROOT：NDU实际工程门与两处格式后像
+
+完整实际工程门绑定source f7d7d2317c8745c24d57e3c294e0e71ae20f0935，event37c88bda64ea5dc626319b04a66fd0c7a13462fb，run50550082816/job155977007081。正常平台终态success、原receipt、JUnit及全部633成员均已取回；测试数186来自逐case原件，47必需叶含新增9叶恰好一次成功。
+
+ROOT完整审读原8个diff hunk，并以两份前像逐行核上下文、正向生成全文、反向恢复全文；407项精确文本与快照身份比较通过。core唯一hunk合并profile_digest赋值换行；tests七hunk只重新排版及补一个数组尾逗号。已读的断言数值、分支、调用、错误类别、费用处理及authority声明不变。当前研究HEAD dbc6afd4的正常Git前像也全文相同。
+
+在此之外，本地独立程序读取正常下载完整ZIP，以原manifest逐项核626成员的三种身份、所有633成员完整CRC、78针、50命令及stdout/stderr、5×76快照、外层上下文和步骤、完整JUnit、原日志分块和八hunk正反应用，3,411项保存数据检查全部通过。该计数不与186个工程测试混加，也不代表全仓语义覆盖。
+
+最终后像core f9d10d723ffdb29c597144fb7dd410d9edad1923、tests dc3e44e431ce06fe01ec5efc13e1a454fcc5c183与原after_fmt/final快照严格相同。本提交应用这两个后像；lib不变。fmt前工程结果不会改称fmt后重测，postprocessed_content_tested=false保持。没有重跑工程测试，没有新模型、科学候选或生产owner授权。
+
+原包、receipt、JUnit和可复核脚本在同目录保全。全域递归闭合、连续NDU到当前算子的误差界、critic/费用模型真实性及owner接入仍按各自原义评估。

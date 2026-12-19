@@ -188,8 +188,7 @@ pub fn evaluate_monotone_yz_step_shadow_v1(
         hi.checked_sub(left).ok_or(E::Arithmetic)?,
     )?;
     let iterations = lower_iterations + upper_iterations;
-    let profile_digest =
-        Digest32::of_bytes(b"hepta.ndu.monotone-yz.implicit.q16-q32.outward.v1\0");
+    let profile_digest = Digest32::of_bytes(b"hepta.ndu.monotone-yz.implicit.q16-q32.outward.v1\0");
     let mut bytes = b"hepta.ndu.monotone-yz.request.shadow.v1\0".to_vec();
     bytes.extend_from_slice(profile_digest.as_array());
     bytes.extend_from_slice(rhs.input_digest.as_array());

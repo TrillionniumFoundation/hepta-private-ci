@@ -1,0 +1,151 @@
+{
+  "schema": "hepta.shared-audio-projection-control-math-peer-checks.v1",
+  "paper": {
+    "bytes": 16097,
+    "sha256": "0ed120338c6fae561008208704504910c0013ccc0efcb3b8397ca5ac0cf84757",
+    "git_blob": "1fa0c964a78f0f518d371ab0a2d70eabc64155d3",
+    "lines": 335
+  },
+  "checks": [
+    {
+      "id": "K",
+      "passed": true,
+      "detail": "68717379600000"
+    },
+    {
+      "id": "covariance_uniform_bound",
+      "passed": true,
+      "detail": "1099478073600"
+    },
+    {
+      "id": "mean_lipschitz",
+      "passed": true,
+      "detail": "Cov/(4K) <= 1/250"
+    },
+    {
+      "id": "projection_lipschitz",
+      "passed": true,
+      "detail": "Cov/(8K) <= 1/500"
+    },
+    {
+      "id": "diameter",
+      "passed": true,
+      "detail": "2048 sqrt(64)"
+    },
+    {
+      "id": "zero_start_radius",
+      "passed": true,
+      "detail": "1024 sqrt(64)"
+    },
+    {
+      "id": "four_oracles_fraction",
+      "passed": true,
+      "detail": "64/244140625"
+    },
+    {
+      "id": "six_oracles_fraction",
+      "passed": true,
+      "detail": "4/3814697265625"
+    },
+    {
+      "id": "uniform_error_geometric",
+      "passed": true,
+      "detail": "1/(1-1/500)=500/499"
+    },
+    {
+      "id": "coordinate_error_to_norm",
+      "passed": true,
+      "detail": "eta <= 8 epsilon"
+    },
+    {
+      "id": "rounding_before",
+      "passed": true,
+      "detail": "h(3/5)=-3/200"
+    },
+    {
+      "id": "rounding_after",
+      "passed": true,
+      "detail": "h(1)=5/8"
+    },
+    {
+      "id": "pair_curvature",
+      "passed": true,
+      "detail": "Common quadratic -||d||²/(4K) yields Hessian constant -I/(2K), Taylor coefficient 1/(4K).",
+      "method": "manual_derivation"
+    },
+    {
+      "id": "derivatives",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "Differentiated normalized alpha: Dm=-Cov/(4K), grad J=(m-2d)/(4K)."
+    },
+    {
+      "id": "projected_optimality",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "Projection variational inequality equals concave first-order optimality using m/2-d=2K grad J."
+    },
+    {
+      "id": "strong_duality",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "Closed convex upward epigraph; limiting projection normal has b>0 because every phi_c(0)<0; lambda=a/b finite."
+    },
+    {
+      "id": "multiplier_sign",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "L=J-lambda phi with phi<=0 gives upper dual, complementary lambda phi=0 at primal optimum."
+    },
+    {
+      "id": "interval_dual_bound",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "Strong-concave Taylor coefficient (1+Lambda)/(4K); scalar maximal quadratic is convex in gradient, so both endpoints suffice."
+    },
+    {
+      "id": "same_point_reuse",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "w_s at z differs from alpha numerator by the same positive exp(||z||²/(4K)); no new exp only at identical z."
+    },
+    {
+      "id": "feasibility_qualification",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "Approximate projection/clip distance alone does not prove C membership; B and all eight floors must be certified."
+    },
+    {
+      "id": "scope",
+      "method": "manual_derivation",
+      "passed": true,
+      "detail": "Continuous real fixed-law/fixed-branch result only; no integer/bias/backend feasibility, performance or acceptance inferred."
+    },
+    {
+      "id": "unique_delta_forward",
+      "passed": true,
+      "detail": "1fa0c964a78f0f518d371ab0a2d70eabc64155d3"
+    },
+    {
+      "id": "unique_delta_reverse",
+      "passed": true,
+      "detail": "e3982ee815c97944e0cec17a54a6e38dc1d2018d"
+    }
+  ],
+  "counts": {
+    "exact_arithmetic_or_text": 14,
+    "manual_derivations": 9,
+    "total": 23
+  },
+  "actual_projection": null,
+  "actual_lambda": null,
+  "model_solver_exp_log_calls": 0,
+  "H_CI_ref_changes": 0,
+  "original_paper": {
+    "bytes": 15973,
+    "sha256": "7e4371af74c3fd08a4ec7f10ef891bf92ee16356daa9fb9a514d5ab347eeb2ea",
+    "git_blob": "e3982ee815c97944e0cec17a54a6e38dc1d2018d",
+    "lines": 335
+  },
+  "exact_delta": "6bbc6390c103ac8c98f2e1841b5103e8d601a525"
+}

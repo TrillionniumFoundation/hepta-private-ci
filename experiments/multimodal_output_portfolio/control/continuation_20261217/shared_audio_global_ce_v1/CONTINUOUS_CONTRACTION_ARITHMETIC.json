@@ -1,0 +1,69 @@
+{
+  "schema": "shared-audio-contraction-pure-arithmetic.v1",
+  "source_calls": 0,
+  "model_calls": 0,
+  "projection_calls": 0,
+  "exponential_calls": 0,
+  "constants": {
+    "p": "64",
+    "n": "16000",
+    "R": "65535",
+    "K": "68717379600000"
+  },
+  "bounds": {
+    "covariance_bound": "1099478073600",
+    "mean_lipschitz": {
+      "numerator": "1",
+      "denominator": "250"
+    },
+    "T_lipschitz": {
+      "numerator": "1",
+      "denominator": "500"
+    },
+    "diameter": 16384,
+    "zero_start_radius": 8192,
+    "iteration4": {
+      "numerator": "64",
+      "denominator": "244140625"
+    },
+    "iteration6": {
+      "numerator": "4",
+      "denominator": "3814697265625"
+    },
+    "uniform_error_amplification": {
+      "numerator": "500",
+      "denominator": "499"
+    }
+  },
+  "rounding_counterexample": {
+    "d": [
+      "3",
+      "5"
+    ],
+    "mu": [
+      "0",
+      "1"
+    ],
+    "s": [
+      "3",
+      "8"
+    ],
+    "h_before": {
+      "numerator": "-3",
+      "denominator": "200"
+    },
+    "nearest_integer": 1,
+    "h_after": {
+      "numerator": "5",
+      "denominator": "8"
+    },
+    "actual_input_claimed": false
+  },
+  "scope": "Exact integer/rational arithmetic for the theorem constants and one abstract rounding counterexample only; no actual mean, projection, multiplier, data rescoring or scientific candidate.",
+  "proof": {
+    "bytes": 15973,
+    "sha256": "7e4371af74c3fd08a4ec7f10ef891bf92ee16356daa9fb9a514d5ab347eeb2ea",
+    "git_blob": "e3982ee815c97944e0cec17a54a6e38dc1d2018d",
+    "lines": 335
+  }
+}

@@ -137,7 +137,8 @@ fn monotone_yz_gamma_zero_keeps_two_stage_enclosure_not_false_equality() {
     assert_eq!(
         (direct.value, result.right_hand_side, result.value),
         (
-            point(/*raw*/ 1), bounds(/*lower*/ 1, /*upper*/ 2),
+            point(/*raw*/ 1),
+            bounds(/*lower*/ 1, /*upper*/ 2),
             bounds(/*lower*/ 0, /*upper*/ 2)
         )
     );
@@ -186,10 +187,17 @@ fn monotone_yz_joint_z_and_two_level_values_use_actual_continuations() {
     input.affine.atoms[1].continuation = point(Q32 / 4);
     let first = evaluate_monotone_yz_step_shadow_v1(&input).unwrap();
     assert_eq!(
-        (first.value, first.mean_net, first.z, first.orthogonal_remainder),
         (
-            point(Q32 / 4), point(3 * Q32 / 8),
-            vec![point(Q32 / 8)], vec![point(/*raw*/ 0); 2]
+            first.value,
+            first.mean_net,
+            first.z,
+            first.orthogonal_remainder
+        ),
+        (
+            point(Q32 / 4),
+            point(3 * Q32 / 8),
+            vec![point(Q32 / 8)],
+            vec![point(/*raw*/ 0); 2]
         )
     );
     let mut second = request(/*raw*/ 0);
@@ -235,9 +243,16 @@ fn monotone_yz_three_atoms_keep_nonzero_orthogonal_remainder() {
     input.affine.atoms.push(middle);
     let result = evaluate_monotone_yz_step_shadow_v1(&input).unwrap();
     assert_eq!(
-        (result.mean_net, result.value, result.z, result.orthogonal_remainder),
         (
-            point(9 * Q32 / 32), point(Q32 / 4), vec![point(/*raw*/ 0)],
+            result.mean_net,
+            result.value,
+            result.z,
+            result.orthogonal_remainder
+        ),
+        (
+            point(9 * Q32 / 32),
+            point(Q32 / 4),
+            vec![point(/*raw*/ 0)],
             vec![point(Q32 / 2), point(Q32 / 2), point(-Q32 / 2)]
         )
     );
@@ -263,10 +278,16 @@ fn monotone_yz_rejects_original_parameters_before_normalization() {
     }
     let mut beta = request(/*raw*/ 0);
     beta.affine.beta_q16 = 16 * 65_536 + 1;
-    assert_eq!(evaluate_monotone_yz_step_shadow_v1(&beta), Err(E::NumericDomain));
+    assert_eq!(
+        evaluate_monotone_yz_step_shadow_v1(&beta),
+        Err(E::NumericDomain)
+    );
     let mut gamma = request(/*raw*/ 0);
     gamma.gamma_q16 = 65_537;
-    assert_eq!(evaluate_monotone_yz_step_shadow_v1(&gamma), Err(E::NumericDomain));
+    assert_eq!(
+        evaluate_monotone_yz_step_shadow_v1(&gamma),
+        Err(E::NumericDomain)
+    );
 }
 
 #[test]
@@ -275,7 +296,10 @@ fn monotone_yz_bounds_clone_inputs_and_retains_affine_rejections() {
     let mut empty = original.clone();
     empty.affine.atoms.clear();
     let mut atoms = original.clone();
-    atoms.affine.atoms.resize(/*new_len*/ 129, original.affine.atoms[0].clone());
+    atoms
+        .affine
+        .atoms
+        .resize(/*new_len*/ 129, original.affine.atoms[0].clone());
     let mut dimensions = original.clone();
     dimensions.affine.kappa_q16 = vec![0; 5];
     let mut history = original.clone();
@@ -292,17 +316,29 @@ fn monotone_yz_bounds_clone_inputs_and_retains_affine_rejections() {
         Err(E::RandomDurationUnsupported)
     );
     duration.affine.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(0);
-    assert_eq!(evaluate_monotone_yz_step_shadow_v1(&duration), Err(E::Duration));
+    assert_eq!(
+        evaluate_monotone_yz_step_shadow_v1(&duration),
+        Err(E::Duration)
+    );
     duration.affine.duration = AffineYzDurationShadowV1::KnownAtLeftMicros(500_000);
-    assert_eq!(evaluate_monotone_yz_step_shadow_v1(&duration), Err(E::CovarianceMoment));
-    for fee in [InformationCostObservationV1::Pending, InformationCostObservationV1::Unknown] {
+    assert_eq!(
+        evaluate_monotone_yz_step_shadow_v1(&duration),
+        Err(E::CovarianceMoment)
+    );
+    for fee in [
+        InformationCostObservationV1::Pending,
+        InformationCostObservationV1::Unknown,
+    ] {
         let mut zero = original.affine.atoms[0].clone();
         zero.atom_id = Digest32::of_bytes(b"zero-mass unsettled row");
         zero.probability_q16 = 0;
         zero.right_fee = fee;
         let mut input = original.clone();
         input.affine.atoms.push(zero);
-        assert_eq!(evaluate_monotone_yz_step_shadow_v1(&input), Err(E::UnknownFee));
+        assert_eq!(
+            evaluate_monotone_yz_step_shadow_v1(&input),
+            Err(E::UnknownFee)
+        );
     }
 }
 
@@ -315,13 +351,20 @@ fn monotone_yz_original_beta_gamma_and_left_fee_bind_new_identity() {
     let mut gamma = original.clone();
     gamma.gamma_q16 += 1;
     let mut left = original.clone();
-    left.affine.new_left_fee =
-        InformationCostObservationV1::Measured(FixedQ32::from_raw(Q32 / 8));
+    left.affine.new_left_fee = InformationCostObservationV1::Measured(FixedQ32::from_raw(Q32 / 8));
     for input in [beta, gamma, left] {
         let after = evaluate_monotone_yz_step_shadow_v1(&input).unwrap();
         assert_eq!(
-            (after.rhs_input_digest, after.rhs_evidence_digest, after.profile_digest),
-            (before.rhs_input_digest, before.rhs_evidence_digest, before.profile_digest)
+            (
+                after.rhs_input_digest,
+                after.rhs_evidence_digest,
+                after.profile_digest
+            ),
+            (
+                before.rhs_input_digest,
+                before.rhs_evidence_digest,
+                before.profile_digest
+            )
         );
         assert_ne!(after.input_digest, before.input_digest);
         assert_ne!(after.evidence_digest, before.evidence_digest);

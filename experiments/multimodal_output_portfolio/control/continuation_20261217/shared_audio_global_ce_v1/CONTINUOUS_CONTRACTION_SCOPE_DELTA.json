@@ -1,0 +1,18 @@
+{
+  "schema": "exact-single-text-replacement.v1",
+  "old": {
+    "bytes": 15973,
+    "sha256": "7e4371af74c3fd08a4ec7f10ef891bf92ee16356daa9fb9a514d5ab347eeb2ea",
+    "git_blob": "e3982ee815c97944e0cec17a54a6e38dc1d2018d",
+    "lines": 335
+  },
+  "new": {
+    "bytes": 16097,
+    "sha256": "0ed120338c6fae561008208704504910c0013ccc0efcb3b8397ca5ac0cf84757",
+    "git_blob": "1fa0c964a78f0f518d371ab0a2d70eabc64155d3",
+    "lines": 335
+  },
+  "before": "只有C投影版本或另行通过八floor检查的点，才是原问题的可行primal。",
+  "after": "近似clip的δ误差本身不保证输出仍在B；只有显式确认z∈B且八个h_c(z)≤0（即z∈C）的点，才是原问题的可行primal。§5的C投影近似也已把输出可行性作为单独条件。",
+  "reason": "Explicitly preserve the box under an approximate clip implementation; delta alone certifies distance, not feasibility. No formula or scientific source changed."
+}
