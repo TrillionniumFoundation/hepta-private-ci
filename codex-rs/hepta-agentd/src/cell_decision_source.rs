@@ -141,6 +141,17 @@ impl Manifest {
         owner: &mut CellOwnerJournalV1<W>,
         definition: &CellDefinitionV1,
     ) -> Result<(Self, CellHistoricalAdmissionV1), CellDecisionSourceErrorV1> {
+        let (manifest, query) = Self::parse(source, definition)?;
+        let mut history = owner.witnessed_admission_history(&[query])?;
+        let row = history.admissions.remove(0);
+        manifest.require_history(history.journal_header_digest, &row)?;
+        Ok((manifest, row))
+    }
+
+    pub(crate) fn parse(
+        source: &SharedExperienceUseV1,
+        definition: &CellDefinitionV1,
+    ) -> Result<(Self, CellHistoricalCheckpointQueryV1), CellDecisionSourceErrorV1> {
         let content = &source.memory().content;
         if content.len() > MAX_MANIFEST_BYTES {
             return Err(CellDecisionSourceErrorV1::Binding("manifest byte bound"));
@@ -173,15 +184,21 @@ impl Manifest {
         {
             return Err(CellDecisionSourceErrorV1::Binding("manifest semantic input"));
         }
-        let mut history = owner.witnessed_admission_history(&[query])?;
-        let row = history.admissions.remove(0);
-        if history.journal_header_digest != digest(&manifest.header)?
-            || row.checkpoint.partition_snapshot.definition_digest != digest(&manifest.definition)?
-            || request_digest(&row.admission_at_commit.model_request) != digest(&manifest.request)?
+        Ok((manifest, query))
+    }
+
+    pub(crate) fn require_history(
+        &self,
+        journal_header_digest: Digest32,
+        row: &CellHistoricalAdmissionV1,
+    ) -> Result<(), CellDecisionSourceErrorV1> {
+        if journal_header_digest != digest(&self.header)?
+            || row.checkpoint.partition_snapshot.definition_digest != digest(&self.definition)?
+            || request_digest(&row.admission_at_commit.model_request) != digest(&self.request)?
         {
             return Err(CellDecisionSourceErrorV1::Binding("manifest Cell history"));
         }
-        Ok((manifest, row))
+        Ok(())
     }
 
     pub(crate) fn require_decision(
