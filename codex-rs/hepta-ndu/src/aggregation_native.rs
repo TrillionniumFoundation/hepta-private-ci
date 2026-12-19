@@ -92,13 +92,12 @@ fn group_with(
 
     let mut earliest_failure: Option<(usize, NduError)> = None;
     for plan in plans.values_mut() {
-        if let Some(failure) = execute_candidate(plan, &mut invoke)? {
-            if earliest_failure
+        if let Some(failure) = execute_candidate(plan, &mut invoke)?
+            && earliest_failure
                 .as_ref()
                 .is_none_or(|first| failure.0 < first.0)
-            {
-                earliest_failure = Some(failure);
-            }
+        {
+            earliest_failure = Some(failure);
         }
     }
     if let Some((_, error)) = earliest_failure {
