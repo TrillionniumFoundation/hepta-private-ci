@@ -38,6 +38,8 @@ pub use desktop_objective::AgentdDesktopObjectiveConfig;
 #[path = "notes_organ_state.rs"]
 mod notes_organ;
 
+#[path = "state_circuit_task.rs"]
+mod circuit_task;
 #[path = "state_control.rs"]
 mod control;
 #[path = "state_current_objective.rs"]
@@ -57,6 +59,10 @@ pub(crate) struct AgentdState {
     pub(crate) dev_native_record_host:
         std::sync::OnceLock<Arc<crate::dev_native_record_host::DevNativeRecordHostV1>>,
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
+    pub(crate) circuit_task: std::sync::OnceLock<crate::CircuitTaskHandleV1>,
+    pub(crate) circuit_task_invocation:
+        std::sync::OnceLock<Arc<dyn crate::AgentdCircuitTaskInvocationProviderV1>>,
+    circuit_task_admissions: Arc<std::sync::atomic::AtomicUsize>,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     pub(crate) intelligence_invocation:
@@ -230,6 +236,9 @@ impl AgentdState {
             dev_native_record_host: std::sync::OnceLock::new(),
             context_plans: crate::cognitive_context::ContextPlanningHostV1::default(),
             authbus: std::sync::OnceLock::new(),
+            circuit_task: std::sync::OnceLock::new(),
+            circuit_task_invocation: std::sync::OnceLock::new(),
+            circuit_task_admissions: Arc::new(std::sync::atomic::AtomicUsize::new(/*v*/ 0)),
             intelligence_product: std::sync::OnceLock::new(),
             intelligence_invocation: std::sync::OnceLock::new(),
             evidence: std::sync::OnceLock::new(),
@@ -901,7 +910,10 @@ impl AgentdState {
             .map_err(run_error)
     }
 
-    fn require_current_run_start(&self, record: &RunStartRecordV1) -> Result<u64, AgentdError> {
+    pub(crate) fn require_current_run_start(
+        &self,
+        record: &RunStartRecordV1,
+    ) -> Result<u64, AgentdError> {
         crate::authbus_ingress::require_objective_ready(self)?;
         let now_ms = crate::authbus_ingress::now_ms()?;
         let current_generation = self

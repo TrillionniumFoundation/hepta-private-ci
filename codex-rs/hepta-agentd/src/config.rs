@@ -13,6 +13,8 @@ use codex_hepta_paths::HeptaFleetRoot;
 
 use crate::AgentdError;
 
+#[path = "config_circuit_task.rs"]
+mod circuit_task;
 #[path = "config_desktop.rs"]
 mod desktop;
 
@@ -128,6 +130,9 @@ pub struct AgentdConfig {
     plasticity_bootstrap: Option<crate::PlasticityRuntimeBootstrapV1>,
     shared_terminal_bootstrap: Option<crate::SharedTerminalRuntimeBootstrapV1>,
     cell_evidence_bootstrap: Option<crate::AgentdCellEvidenceBootstrapV1>,
+    circuit_task_bootstrap: Option<crate::CircuitTaskRuntimeBootstrapV1>,
+    circuit_task_invocation:
+        Option<std::sync::Arc<dyn crate::AgentdCircuitTaskInvocationProviderV1>>,
     intuition_policy_host: Option<std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>>,
     intelligence_product_runner: Option<std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>>,
     intelligence_invocation_provider:
@@ -295,6 +300,8 @@ impl AgentdConfig {
             plasticity_bootstrap: None,
             shared_terminal_bootstrap: None,
             cell_evidence_bootstrap: None,
+            circuit_task_bootstrap: None,
+            circuit_task_invocation: None,
             intuition_policy_host: None,
             intelligence_product_runner: None,
             intelligence_invocation_provider: None,
@@ -739,6 +746,7 @@ impl AgentdConfig {
         mut self,
         host: std::sync::Arc<crate::AgentdIntuitionPolicyHostV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         host.require_identity(&self.identity.agent_id, self.identity.spawn_generation)
             .map_err(|error| AgentdError::Invalid(error.to_string()))?;
         if self.intuition_policy_host.is_some() {
@@ -762,6 +770,7 @@ impl AgentdConfig {
         mut self,
         runner: std::sync::Arc<crate::AgentdIntelligenceProductRunnerV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.intelligence_product_runner.is_some() {
             return Err(AgentdError::Invalid(
                 "intelligence product runner already configured".to_string(),
@@ -784,6 +793,7 @@ impl AgentdConfig {
         mut self,
         provider: std::sync::Arc<dyn crate::AgentdIntelligenceInvocationProviderV1>,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.intelligence_invocation_provider.is_some() {
             return Err(AgentdError::Invalid(
                 "intelligence invocation provider already configured".to_string(),
@@ -826,6 +836,7 @@ impl AgentdConfig {
         mut self,
         config: crate::AgentdNotesObjectiveConfig,
     ) -> Result<Self, AgentdError> {
+        self.require_no_circuit_task_profile()?;
         config.validate()?;
         if self.notes_objective.is_some() || self.desktop_objective.is_some() {
             return Err(AgentdError::Invalid(
@@ -838,6 +849,7 @@ impl AgentdConfig {
 
     #[cfg(target_os = "linux")]
     pub(crate) fn require_finite_notes_profile(&self) -> Result<(), AgentdError> {
+        self.require_no_circuit_task_profile()?;
         if self.production_writer_host.is_none()
             || self.notes_objective.is_none()
             || self.desktop_objective.is_some()

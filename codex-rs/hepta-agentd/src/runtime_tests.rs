@@ -145,6 +145,13 @@ async fn attach_runtime_prerequisites(fixture: &RuntimeFixture) {
 async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observation() {
     let fixture = runtime_fixture();
     attach_runtime_prerequisites(&fixture).await;
+    let automation = AutomationStore::open(&fixture.identity.layout)
+        .await
+        .expect("original automation drain owner");
+    fixture
+        .state
+        .attach_automation_store(automation.clone())
+        .expect("attach automation drain owner");
     fixture
         .registry
         .compare_and_transition(
@@ -275,6 +282,7 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     reconciler.await.expect("reconciler task");
     assert_eq!(fixture.state.active_run_count().expect("active runs"), 0);
     assert_eq!(dispatched.phase, crate::AgentRunPhase::Dispatched);
+    automation.close().await;
 }
 
 #[tokio::test]
@@ -1138,3 +1146,7 @@ async fn generation_monitor_honors_host_cancellation_during_readiness_probe()
     result?;
     Ok(())
 }
+
+#[cfg(target_os = "linux")]
+#[path = "circuit_task_ingress_tests.rs"]
+mod circuit_task_ingress;

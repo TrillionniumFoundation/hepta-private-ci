@@ -18,6 +18,11 @@ use crate::CircuitCellExecutionV1;
 
 #[path = "circuit_task_driver.rs"]
 mod driver;
+#[path = "circuit_task_runtime.rs"]
+mod runtime;
+pub use runtime::CircuitTaskHandleV1;
+pub use runtime::CircuitTaskRuntimeBootstrapV1;
+pub use runtime::circuit_task_channel_v1;
 #[path = "circuit_task_source.rs"]
 mod source;
 
