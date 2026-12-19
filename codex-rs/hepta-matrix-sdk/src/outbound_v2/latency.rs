@@ -81,8 +81,8 @@ mod tests {
     #[test]
     fn buckets_are_cumulative_bounded_and_merge_saturates() {
         let mut histogram = LatencyHistogram::default();
-        histogram.observe_ms(5);
-        histogram.observe_ms(251);
+        histogram.observe_ms(/*milliseconds*/ 5);
+        histogram.observe_ms(/*milliseconds*/ 251);
         assert_eq!(histogram.count, 2);
         assert_eq!(histogram.sum_ms, 256);
         assert_eq!(histogram.max_ms, 251);

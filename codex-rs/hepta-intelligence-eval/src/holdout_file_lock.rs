@@ -27,6 +27,17 @@ impl HoldoutFileLock {
         })
     }
 
+    pub(crate) fn belongs_to_current_process(&self) -> bool {
+        #[cfg(unix)]
+        {
+            self.lease.belongs_to_current_process()
+        }
+        #[cfg(not(unix))]
+        {
+            true
+        }
+    }
+
     pub(crate) fn check_process(&self) -> io::Result<()> {
         #[cfg(unix)]
         self.lease.check_process()?;
@@ -56,3 +67,7 @@ impl Drop for HoldoutFileLock {
         let _ = self.file.unlock();
     }
 }
+
+#[cfg(all(test, unix))]
+#[path = "holdout_file_lock_tests.rs"]
+mod tests;

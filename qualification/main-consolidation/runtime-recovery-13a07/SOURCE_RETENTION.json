@@ -1,0 +1,1495 @@
+{
+  "schema": "main-consolidation-original-source-retention/v1",
+  "status": "PROPOSED_SOURCE_ONLY_NOT_EXECUTED",
+  "source_base": "28b519d8ffcb33df8b95caa28b6a6cab2680a65b",
+  "source_base_tree": "c6e0cd86c31d62eebdca334ebfc1b82f185e562e",
+  "original_tip": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+  "intended_ordered_true_parents": [
+    "28b519d8ffcb33df8b95caa28b6a6cab2680a65b",
+    "13a07a0c668b175df4debddd49fe2b733d6e9371"
+  ],
+  "original_nodes": [
+    {
+      "commit": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "tree": "3c5258f34ed9e83da9d565ccca8d631c740bbf73",
+      "parents": [
+        "6266d72e58cdcbe41e3b79792db6f56aa757c604"
+      ],
+      "subject": "Select qualification ledger for the historical Agentd fixture"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "tree": "621d13df4ae79d7e4122b21c91e3c3126ff2fc33",
+      "parents": [
+        "0a0c308b51b39e833ba65cd88cf1075a3f802b39"
+      ],
+      "subject": "Repair Hepta test helpers and SQLite fixture setup"
+    },
+    {
+      "commit": "cfdcaa697a82838d8f0ea8892f8299bced4a8106",
+      "tree": "64d25bdab3dc17a323af8999f6e16ec9d0e5a7b5",
+      "parents": [
+        "172e70bd43e9d54c9a298bc6ada7aea9a8287aae"
+      ],
+      "subject": "Convert String parse errors before adding evidence context"
+    },
+    {
+      "commit": "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d",
+      "tree": "54db274d21a7bb236c9f22c9399bb18c1f0140d7",
+      "parents": [
+        "cfdcaa697a82838d8f0ea8892f8299bced4a8106"
+      ],
+      "subject": "Give blocking CI scope checkout ten minutes"
+    },
+    {
+      "commit": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "tree": "a3901ba83520fe2d2ff4aa414eeb241b19c460ae",
+      "parents": [
+        "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d"
+      ],
+      "subject": "Keep Windows native CI toolchains and features coherent"
+    },
+    {
+      "commit": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "tree": "507cef800222b6cd1a600110e88980ebb4ae65ea",
+      "parents": [
+        "5019f54fd262b80a0763faef5ff237973076b1a6"
+      ],
+      "subject": "Qualify Windows directory flush APIs in one bounded CI scope"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "tree": "40e41f8a39b4cd0f0b582e8fec0ea7e7a72ec692",
+      "parents": [
+        "7a66d6a6da981baa4ed861e454a6d640f82e311b"
+      ],
+      "subject": "Align native fixtures with durable runtime contracts"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "tree": "21f189375bcb324a4dedce1f9df3930d20846894",
+      "parents": [
+        "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5"
+      ],
+      "subject": "Repair durable recovery events and planned store handoffs"
+    }
+  ],
+  "all_original_path_versions": [
+    {
+      "commit": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "parent": "6266d72e58cdcbe41e3b79792db6f56aa757c604",
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "9492a351a24c98a5195b4aa493b4e950839231e1",
+      "after_blob": "2118d079df7f28eb14044e07afe9e96809f1e961",
+      "status": "M"
+    },
+    {
+      "commit": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "parent": "6266d72e58cdcbe41e3b79792db6f56aa757c604",
+      "path": "defs.bzl",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "3b1f8f54c975404fcfc596d5fcac15546ad703aa",
+      "after_blob": "c4320dca40e50150fac1533ca0536bdb67e81687",
+      "status": "M"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "parent": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "691f54836f2114bebcd58acd0af50961349d52ae",
+      "after_blob": "11d38e27adb4f0d5f0208632e24105ec8c9d7259",
+      "status": "M"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "parent": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "a3e546830527f214c08b6a367c0f708b26a3e9d2",
+      "after_blob": "e16012528b047d64851cfbf85b7ebc8365b0e4db",
+      "status": "M"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "parent": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "path": "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "8b7a329216db2cd56d3c104214414dc0ffc61c47",
+      "after_blob": "6d481ef26a1df0b85d3157b517e7af4af3df25d8",
+      "status": "M"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "parent": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "b2a68028afd8cc636b7b6a5a324f17ebf92d6bcc",
+      "after_blob": "f793676db6dc5da26a11539181fe13e1f8db9468",
+      "status": "M"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "parent": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "55e117dafe84709451a638bb8f6bafa41c38bd5a",
+      "after_blob": "d0be099f183beb98f04322f12642dfb6052a0272",
+      "status": "M"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "parent": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "a4fc6bb49263bd7b03f4d92810ed182ec32355f9",
+      "after_blob": "df0b607fff5590d5c8702c598da60ec89306cf71",
+      "status": "M"
+    },
+    {
+      "commit": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "parent": "0a0c308b51b39e833ba65cd88cf1075a3f802b39",
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "90fe5b7dd422e02587a5a812ea7a8ac5736dda02",
+      "after_blob": "0a331eddb42518316064871f6971e9b0b3bb96df",
+      "status": "M"
+    },
+    {
+      "commit": "cfdcaa697a82838d8f0ea8892f8299bced4a8106",
+      "parent": "172e70bd43e9d54c9a298bc6ada7aea9a8287aae",
+      "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "e16012528b047d64851cfbf85b7ebc8365b0e4db",
+      "after_blob": "6d2ffd978bb926f941dd17a66011060079f2fabd",
+      "status": "M"
+    },
+    {
+      "commit": "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d",
+      "parent": "cfdcaa697a82838d8f0ea8892f8299bced4a8106",
+      "path": ".github/workflows/blocking-ci.yml",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "950849763e6cc2c3a0459af3fd746f68bce9e086",
+      "after_blob": "6b9a112b638f95e72ea7abdda49edaa6946de572",
+      "status": "M"
+    },
+    {
+      "commit": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "parent": "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d",
+      "path": ".github/scripts/run_bazel_with_buildbuddy.py",
+      "before_mode": "100755",
+      "after_mode": "100755",
+      "before_blob": "2e5cfff384e8aff462e5e48fc5ddc6fc6ba5f6b3",
+      "after_blob": "342adf230156f2d03101bbf7f3312ea3c7b6dc56",
+      "status": "M"
+    },
+    {
+      "commit": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "parent": "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d",
+      "path": ".github/scripts/test_run_bazel_native_msvc_toolchain.py",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "57206e3d14d068d141a13e2350cd88799a9655eb",
+      "after_blob": "d6d15b750da11879ce7f8d2b2fc948edf4662396",
+      "status": "M"
+    },
+    {
+      "commit": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "parent": "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d",
+      "path": "codex-rs/hepta-fleet/src/registry_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "d462cc845a448c802d32e56ab2de00ee3249ee11",
+      "after_blob": "4d5377c086c63f41d68535d9b6130fa330b3672b",
+      "status": "M"
+    },
+    {
+      "commit": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "parent": "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d",
+      "path": "codex-rs/v8-poc/BUILD.bazel",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "2eb9c48d5a7fcf8a44e2740d71378ed6e2d494d0",
+      "after_blob": "883cdc939290316c5342d68f76f22270fce1a349",
+      "status": "M"
+    },
+    {
+      "commit": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "parent": "e04f624d5fd8f9bdb92b375d994ee8d8e0195d7d",
+      "path": "scripts/list-bazel-clippy-targets.sh",
+      "before_mode": "100755",
+      "after_mode": "100755",
+      "before_blob": "d12a256d00673350b1a10fd8070f7001840e65c4",
+      "after_blob": "45508a96693f7c4bda634deac515120936bac6b9",
+      "status": "M"
+    },
+    {
+      "commit": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "parent": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "path": ".github/scripts/windows_directory_flush_probe.py",
+      "before_mode": "000000",
+      "after_mode": "100644",
+      "before_blob": "0000000000000000000000000000000000000000",
+      "after_blob": "06b4447c81bf3cb683c7ebb4b2ed86498970378c",
+      "status": "A"
+    },
+    {
+      "commit": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "parent": "5019f54fd262b80a0763faef5ff237973076b1a6",
+      "path": ".github/workflows/repo-checks.yml",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "72bd28da471f893a556c2acb689e52a28d73ff99",
+      "after_blob": "b67ef06dc8a9c8362345ed764e7505b536850c3a",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "2118d079df7f28eb14044e07afe9e96809f1e961",
+      "after_blob": "25bcda4480ed5d8a6d5b83b7c4eaf90c9e89aedc",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-automation/tests/automation.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "2d465dd4fb81e2d81ac32a7a7515386889d533aa",
+      "after_blob": "72845e3f6e3b28cac4b738cce0478c258718a1cf",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "73055702902c901cf0937ea0bff35b19bb83052c",
+      "after_blob": "aaffed93a4b4ecca8494e8f2c3bbecbe58960943",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "e96da1855228f1bb27c3aec7431631e5018e89ac",
+      "after_blob": "1abec7e57d9fb2dab8c51fddb4927939189e5996",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "803989e30f19c8f6cce78cde09434925f4f0a522",
+      "after_blob": "4df1be84f64967c35eb6c29dca9822829edfd0d3",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "1e247f40bb8156357cf6d6274891d09e8b88570e",
+      "after_blob": "24b40ae8bb3d16c1fafbf1837bc1a7da9b4e4f6a",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "b5462745d335c2115144ddc161d242b3205fdc06",
+      "after_blob": "4373abad74b9ee121d01b4cc606c1d390997fcc1",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-operator-acceptance/src/g5_trust_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "ef8caf25e9c9679634661af972bad7a66a1603c7",
+      "after_blob": "1e8fd75f62e03196e667cd7460fa30939c8efcf1",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-operator-acceptance/src/test_support.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "e05dd139d3c5a90d6b8a45a6f0f1268f62941856",
+      "after_blob": "88449099458ce242e379d76f9f0e1e8fde64c65a",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-operator-acceptance/src/trust_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "09cdef8a43fa7513c732440013910a5e80e7b8a1",
+      "after_blob": "f306cb8caa1419c2b2a068d1d52476dfb1d4159b",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-prompt-optimizer/src/canonical_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "100a37fd11a9d73285423e9954d9cbdd02afa280",
+      "after_blob": "89a0d0c09ab25272992666eb21bb5ff184f025c4",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-prompt-registry/src/durable.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "3664b6c697a2af1f38befe00d899d3ed4754e5ee",
+      "after_blob": "5da89138c59e6b8da1c51f17b21377570ac7a846",
+      "status": "M"
+    },
+    {
+      "commit": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "parent": "7a66d6a6da981baa4ed861e454a6d640f82e311b",
+      "path": "codex-rs/hepta-prompt-registry/src/durable_non_unix_boundary_tests.rs",
+      "before_mode": "000000",
+      "after_mode": "100644",
+      "before_blob": "0000000000000000000000000000000000000000",
+      "after_blob": "3f30233c03f32305cdc58e574395078806b427db",
+      "status": "A"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "4ca370fcc2760aa21f9abd3582cbf34532083fe8",
+      "after_blob": "5bea2dcfed2ad728d48dc9bc6c162bff3453d6da",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "b04217a0de797501c61262b20b8c52d2bd1b1822",
+      "after_blob": "51bd316ce54e5c611008faeff7162648cc99654f",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "72eaa499826321a2564614706a38d91dff149b72",
+      "after_blob": "ab5f44d193f606dad097f919b42f19d22eb3b76b",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "eed817dcac736beded62ad83c2cbb908936370e4",
+      "after_blob": "c6d4734a82fe992e5b6c76c1d55d314e1d2ca55f",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "f33f7ea8141a65a8efbd1ee14fcae49833da6252",
+      "after_blob": "c81b65fe7714e826f6faf7a0e582c159ab8dd25a",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "520a02e30b25d5a2b20694e5d2e18039b1efb148",
+      "after_blob": "4b5a90dbc87312c5b2754dd266d074aab45c3f0d",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "eefe955d392c6a2e0d0ecabfdd4c9a67df0502ab",
+      "after_blob": "b6da13ea23cebfc8ace97618a37d3442431ed43a",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "e9e079316e42b20a09c259217ec9ff68e03d6ae4",
+      "after_blob": "78bf3a750b5ec03146819a9b65842392498946e3",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "fe819a589a0e575849186de8b839793670dd1c99",
+      "after_blob": "5c79a2102be4ed27253c11feb61fbe107f908ca2",
+      "status": "M"
+    },
+    {
+      "commit": "13a07a0c668b175df4debddd49fe2b733d6e9371",
+      "parent": "0e0fa3fecc12d4f0954b728ef5848c65b0e16ad5",
+      "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+      "before_mode": "100644",
+      "after_mode": "100644",
+      "before_blob": "a880558016f4b937b9db3dadf98124339dc05e59",
+      "after_blob": "b2efdbd2bef8850f9c89d96e3d5a6eba6377607e",
+      "status": "M"
+    }
+  ],
+  "path_dispositions": [
+    {
+      "path": ".github/scripts/run_bazel_with_buildbuddy.py",
+      "original_tip": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "342adf230156f2d03101bbf7f3312ea3c7b6dc56"
+      },
+      "current": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "59bef438ed735d2152c7b4c9673617a352aacfe0"
+      },
+      "proposed_head_entry": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "59bef438ed735d2152c7b4c9673617a352aacfe0"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Keep Windows native MSVC target selection and avoid requesting cross-platform toolchains for a native invocation.",
+        "current": "The current wrapper retains native platform handling and adds explicit RBE/remote-executor exclusions, split --config parsing, and current local/native cache policy. Its current .bazelrc bindings were read. Preserve the current full wrapper; the older wrapper is not a current CI execution receipt.",
+        "boundary": "No wrapper, build or network command was executed."
+      }
+    },
+    {
+      "path": ".github/scripts/test_run_bazel_native_msvc_toolchain.py",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d6d15b750da11879ce7f8d2b2fc948edf4662396"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "338328c6bd26acb1b75379e27fbec20216a79254"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "338328c6bd26acb1b75379e27fbec20216a79254"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Exercise native MSVC versus cross-target wrapper classification.",
+        "current": "Current controls include the old platform-selection purpose and later executor/config cases. Retain the current expanded source and the exact historical controls in their original commits.",
+        "boundary": "Control-source comparison only; no Python unittest execution or toolchain qualification."
+      }
+    },
+    {
+      "path": ".github/scripts/windows_directory_flush_probe.py",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "06b4447c81bf3cb683c7ebb4b2ed86498970378c"
+      },
+      "current": null,
+      "proposed_head_entry": null,
+      "disposition": {
+        "action": "retain_original_history_only",
+        "original": "A narrowly gated, one-attempt Windows directory-flush measurement over fixed candidate roots, with bounded workers and explicit API evidence.",
+        "current": "No current path or workflow consumer exists in the reviewed .github/scripts scope. Do not reintroduce its old opt-in route. The independent peer read all 28,323 bytes and both workflow versions, verifying original native blobs.",
+        "boundary": "Success requires at least one qualified root, not all three. Output limiting occurs after capture; JSON flush is not fsync or a durable ACK. No probe was run; the newer native-path tests do not prove an equivalent measurement."
+      }
+    },
+    {
+      "path": ".github/workflows/blocking-ci.yml",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6b9a112b638f95e72ea7abdda49edaa6946de572"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "add2351a15a507748aa64915249e8eeb691125b0"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "add2351a15a507748aa64915249e8eeb691125b0"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Extend the historical scope-checkout step deadline to ten minutes.",
+        "current": "The current workflow instead uses its current five-minute scoped-head path, shallow exact inputs and current shard/budget arrangements. Preserve the current workflow and guards; the old ten-minute setting is a historical CI policy, not missing Rust behavior.",
+        "boundary": "No historical workflow was activated or current timeout/checker weakened; operational sufficiency of the current timeout is not asserted."
+      }
+    },
+    {
+      "path": ".github/workflows/repo-checks.yml",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b67ef06dc8a9c8362345ed764e7505b536850c3a"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9d077d0a285109c4705121e5f3006d150273c841"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9d077d0a285109c4705121e5f3006d150273c841"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Temporarily admit the single-branch Windows directory-flush probe on an opened PR and first attempt.",
+        "current": "Current workflow blob 9d077d0a285109c4705121e5f3006d150273c841 has removed that one-off probe. Preserve the current native-path CI route and the original workflow in genuine history.",
+        "boundary": "The independent peer found no current original filename/opt-in references; this is not proof that native-path tests repeat the original physical API experiment."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "25bcda4480ed5d8a6d5b83b7c4eaf90c9e89aedc"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f7b7d78ee5cd2e5b1c7e6b533d8b2eeb8626f301"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f7b7d78ee5cd2e5b1c7e6b533d8b2eeb8626f301"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Two historical versions selected qualification-ledger support for the old plasticity fixture and then aligned native feature/fixture support.",
+        "current": "The current BUILD keeps current production and qualification feature separation, required examples and data fixtures. The current plasticity fixture uses the actual signed and witnessed ledger path; restoring the old append_qualification override would regress that boundary.",
+        "boundary": "Both historical BUILD versions remain individually indexed. No new feature, dependency or Bazel execution is proposed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/automation_effect_host.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "11d38e27adb4f0d5f0208632e24105ec8c9d7259"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5416e84cd280a08afe0ce69bb20963add6726a82"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5416e84cd280a08afe0ce69bb20963add6726a82"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Make filesystem/path fixtures and fallible helper conversions compile under the then-current owner contracts.",
+        "current": "Current code retains canonical local fixture paths and replaces ad hoc helper errors with contextual fallible handling. Production has bounded no-follow reads with identity checks, serialized revocation-head refresh, persisted provider identity matching and action/goal checks. Preserve these stronger current authority and effect boundaries.",
+        "boundary": "Settled local absence can be reconciled without inventing a new live provider acknowledgement. No authority is supplied by a pathname/digest or a test fixture; no external effect path was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/cognitive_store_product_writer.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5bea2dcfed2ad728d48dc9bc6c162bff3453d6da"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "002e47f32581896c41431163e390c1cdc9937649"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "002e47f32581896c41431163e390c1cdc9937649"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Explicitly close SQLite before cold reopen and align the product writer fixture with recovered store ownership.",
+        "current": "Current fixture drops predecessor handles, awaits the consuming store close, then reopens under the exact acquired cut; it also checks stale pre-acquisition rejection without changing the image. Do not re-add the older non-consuming close helper.",
+        "boundary": "Current close shuts the shared pool; the OS ownership guard lives until all Arc-owning store clones are dropped. Cold-reopen behavior was reviewed, not rerun."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/kernel_evidence_product.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6d2ffd978bb926f941dd17a66011060079f2fabd"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "20e30718f6ec5e4d05bd23966cb9636583d82d83"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "20e30718f6ec5e4d05bd23966cb9636583d82d83"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Two versions fixed Result/String helper conversion and canonical filesystem fixture handling.",
+        "current": "Current fixture retains canonical paths and explicit fallible errors, together with later evidence/head and owner assertions. Both original versions are preserved in the 41-version index; no older helper replaces the current source.",
+        "boundary": "Static fixture review does not qualify the real kernel/evidence runtime."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/plasticity_process_e2e.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6d481ef26a1df0b85d3157b517e7af4af3df25d8"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d6088f6f500167cb59eea1d61a52f32a53c021af"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d6088f6f500167cb59eea1d61a52f32a53c021af"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Select the historical qualification-only ledger writer for the process fixture.",
+        "current": "The current fixture composes the actual LedgerWriter, scoped signer/trust and signed/witnessed append/readback. It no longer needs the raw qualification append override; restoring it would bypass the current fixture's real ledger contract.",
+        "boundary": "Do not transfer old fixture passes or enable qualification-only writers in production dependency wiring."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-automation/src/migration_convergence_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f793676db6dc5da26a11539181fe13e1f8db9468"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "38e6848a1db05baf7a5c92e82a19b5dff3a13852"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "38e6848a1db05baf7a5c92e82a19b5dff3a13852"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Repair the SQLite v1 migration fixture before exercising upgrade convergence.",
+        "current": "Current fixture uses Migrator.run_to(1) to create a real version-one database, then applies the full migrator. The old direct rewinding of migration tables is not restored. Current additional isolation/schema assertions stay intact.",
+        "boundary": "No migration or historical failure control was run."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-automation/tests/automation.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "72845e3f6e3b28cac4b738cce0478c258718a1cf"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "52c58c655338ff99fe0f79d51a592e4e2502e509"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "52c58c655338ff99fe0f79d51a592e4e2502e509"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Repair temporary-database creation and helper error propagation in the automation control suite.",
+        "current": "Current tests use independent temporary database ownership and the current migration/circuit schema. Keep all current assertions and the explicit fallible helpers; the old version remains accessible through the original commit.",
+        "boundary": "A source-compatible fixture comparison is not execution qualification."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-evidence/src/authbus_outbox_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "aaffed93a4b4ecca8494e8f2c3bbecbe58960943"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6ffaf9dfa3dac32dd6dde7f7c81a947bf1cc28dc"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "6ffaf9dfa3dac32dd6dde7f7c81a947bf1cc28dc"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Correct capacity-test setup and retirement/maintenance fixture ordering.",
+        "current": "Current controls explicitly check global and per-issuer peak/active capacity and retire the fixture issuer through the owner API before maintenance. Their stronger current accounting is retained; source is not claimed byte-equivalent to the old helper flow.",
+        "boundary": "No old capacity/refusal control was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/authority_port.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d0be099f183beb98f04322f12642dfb6052a0272"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "73990a4ddee7762c811a5b6681b2b150be24b408"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "73990a4ddee7762c811a5b6681b2b150be24b408"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Canonicalize temporary Fleet paths and align fallible authority-port fixtures.",
+        "current": "Current production additionally retains fresh final-clock validation and witness-bound authority behavior. The canonical private fixture correction remains present without replacing those current checks.",
+        "boundary": "No authority-port operation or signing fixture was executed; a fixture does not issue production authority."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4d5377c086c63f41d68535d9b6130fa330b3672b"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e00f8da44f59d977fbe8c534497d3760b58c2712"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e00f8da44f59d977fbe8c534497d3760b58c2712"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Use canonical paths in registry fixtures for current platform filesystem semantics.",
+        "current": "Current source preserves canonical binding checks and includes the newer Windows private-owner control source. Preserve current exact assertions and explicit ownership semantics.",
+        "boundary": "Windows source controls are retained but not treated as a new Windows runtime qualification."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1abec7e57d9fb2dab8c51fddb4927939189e5996"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b65ff82e68d1a025011c419d395dbf5b54597af0"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b65ff82e68d1a025011c419d395dbf5b54597af0"
+      },
+      "disposition": {
+        "action": "retain_current_with_explicit_control_difference",
+        "original": "Normalize whitespace and assert the exact typed TurnStart helper body including the EnteredUseToken parameter.",
+        "current": "The current test instead checks dispatch/revalidation/abort/final-entry/send ordering and confines the physical request to the helper. The actual current send_authorized_turn_start body still matches the old whitespace-normalized body and consumes EnteredUseToken. Current budget, reconciliation and fixture checks remain.",
+        "boundary": "The test implementation itself is different, so the old exact-body assertion is retained only in genuine history. The empty earlier grep used a mismatched pattern and is not evidence of caller absence; the actual helper and call site were read."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_delivery.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4df1be84f64967c35eb6c29dca9822829edfd0d3"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1a19ce51253e5f3a7bdfe0b4573d6b1f7d4d54a8"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Gate Unix-only durable registry fixtures while the original non-Unix backend refused opening.",
+        "current": "Current code has the supported Windows owner backend and all-platform fixture registration. Token admission now uses the actual exact-tokenizer contract and the current payload framing/bounds; do not restore the old metadata-only tokenizer substitute or blanket Unix cfg.",
+        "boundary": "No tokenizer, model or prompt delivery was run."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/src/prompt_pipeline.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "24b40ae8bb3d16c1fafbf1837bc1a7da9b4e4f6a"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f1c0ef930d9b95c16ee0c17d54df18e53b414c41"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Align prompt pipeline controls and helper tokenization with the historical durable registry platform boundary.",
+        "current": "Current pipeline validates the actual token count over the stored/framed payload and current admission snapshot, including newer boundary cases. Preserve all current production and control source; the old Unix-only restrictions are superseded by the real Windows backend.",
+        "boundary": "No model or pipeline fixture was executed, and current support is not inferred merely from test registration."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_schema_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "df0b607fff5590d5c8702c598da60ec89306cf71"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "48f7c2f044958768620bfb5fea988445f9bfbb57"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "48f7c2f044958768620bfb5fea988445f9bfbb57"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Keep SQLite schema expectations aligned with the then-current migration set.",
+        "current": "Current controls cover migrations 1 through 17, deterministic ordered schema aggregation and newer append-only shared-experience objects. The original migration-15 snapshot must not replace this current schema contract.",
+        "boundary": "No old/current database migration or schema control was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "51bd316ce54e5c611008faeff7162648cc99654f"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f246bcc9df6cf2beeeace5f0f332d68018e75c71"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f246bcc9df6cf2beeeace5f0f332d68018e75c71"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Add an awaited store-pool close operation for planned handoff before cold reopen.",
+        "current": "The current close operation is implemented on CognitiveStore in cognitive_store.rs as a consuming async close, and the store owns an Arc-backed lifetime OS guard. Keep the current recovery module, bootstrap/replay and platform safeguards; do not duplicate the old close(&self) API.",
+        "boundary": "Closing the shared pool does not prove that every clone's OS guard has been dropped; callers must release predecessor clones."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_recovery_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ab5f44d193f606dad097f919b42f19d22eb3b76b"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "84ee6ca6a969a751be9ed5fe5a10e4ba28a4cf20"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "84ee6ca6a969a751be9ed5fe5a10e4ba28a4cf20"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Close the previous pool and release its owner before the recovery test reopens it.",
+        "current": "Current tests explicitly await pool closure and drop the original store at the handoff, alongside current bootstrap and journal validation controls. Preserve those new controls and current ownership ordering.",
+        "boundary": "The historical failure/recovery cases remain source only and were not replayed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4373abad74b9ee121d01b4cc606c1d390997fcc1"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "df0d3a320baaf3ca4be0409ec1991821149e3f80"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "df0d3a320baaf3ca4be0409ec1991821149e3f80"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Repair planned store reopen and explicit cleanup in the memory test suite.",
+        "current": "Current tests preserve the explicit close/drop ordering and include the present descriptor/ownership and platform boundaries. Keep current whole-file bytes and retain the original fixture versions through their original history.",
+        "boundary": "No broad Memory suite or negative filesystem control was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/production_writer.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "0a331eddb42518316064871f6971e9b0b3bb96df"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f7100168b6f722e173858a10082d9a4e0dc090e7"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f7100168b6f722e173858a10082d9a4e0dc090e7"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Make writer helper result types and logical-time conversions fallible instead of incorrectly adding context to String errors.",
+        "current": "Current helpers retain fallible conversions. Production additionally uses prepared cognitive query/readback markers in the transaction, a bounded fair reconciliation cursor and exact terminal-receipt journal/generation binding. These current protocols must not be replaced with the older file.",
+        "boundary": "Only actual changed functions/callers and the full historical/current differences were reviewed; no durability, fault, or model execution claim follows."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/g5_trust_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1e8fd75f62e03196e667cd7460fa30939c8efcf1"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b5bb67dac362f6595e8cb0d5ece6fe79c0684e74"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b5bb67dac362f6595e8cb0d5ece6fe79c0684e74"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Use an inexpensive structurally valid SSH envelope in a fixture whose purpose was policy/acceptance gating.",
+        "current": "Current controls retain stronger revocation/canonical policy checks and separate normal-ready state from authority. Unix helpers use real SSH identity/signing; the unsupported platform path remains explicit. Preserve current controls rather than restoring a fixture that could blur actual signature verification.",
+        "boundary": "No SSH signing command, external host or acceptance control was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/test_support.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "88449099458ce242e379d76f9f0e1e8fde64c65a"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e99e176e8944610ff46484704814789688054a72"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e99e176e8944610ff46484704814789688054a72"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Provide the historical trust-fixture SSH identity/envelope without assuming the old subprocess behavior.",
+        "current": "Current test_ssh_identity has a real Unix ssh-keygen/signature path and a deterministic non-Unix structurally valid envelope used only at the explicit unsupported-descriptor boundary. It is not a fake successful verifier.",
+        "boundary": "The helper was only read; no process or signing material was created."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/src/trust_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "f306cb8caa1419c2b2a068d1d52476dfb1d4159b"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2a4db951d6fd762bb39357a38191e87d90fcda1f"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2a4db951d6fd762bb39357a38191e87d90fcda1f"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Align trust tests with the revised fixture identity contract.",
+        "current": "Current source checks current signature/descriptor and policy boundaries, including the explicit non-Unix refusal surface. Preserve those current checks and the original differing test version in history.",
+        "boundary": "No historical refusal/signature control was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/src/canonical_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "89a0d0c09ab25272992666eb21bb5ff184f025c4"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "050aa6cb7a12daf7649c1a628a3d9fdf6b77bb4e"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "050aa6cb7a12daf7649c1a628a3d9fdf6b77bb4e"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Temporarily restrict durable canonical prompt controls to Unix while the old backend rejected all non-Unix platforms.",
+        "current": "Current source admits the supported Windows backend and retains the actual current canonical prompt contracts. The old blanket restriction would suppress real current platform controls, so retain current registration and test bytes.",
+        "boundary": "No optimizer/model or canonical prompt control was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/durable.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5da89138c59e6b8da1c51f17b21377570ac7a846"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9d44661321232c2b63f8fa89b6c722b4221008ea"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "9d44661321232c2b63f8fa89b6c722b4221008ea"
+      },
+      "disposition": {
+        "action": "retain_current_with_explicit_platform_supersession",
+        "original": "Fail closed before creating/mutating state on every non-Unix platform and register two explicit refusal controls.",
+        "current": "Current Unix descriptor backend and Windows private-handle backend are distinct implementations. Only all(not(unix),not(windows)) still rejects in prepare_directory before filesystem writes. Current V3 immutable payload extents, clone/commit and ambiguous-sync poison/reopen behavior remain.",
+        "boundary": "Do not treat the old all-non-Unix denial as current Windows equivalence. The remaining unsupported-platform static refusal was checked without executing it."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/src/durable_non_unix_boundary_tests.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "3f30233c03f32305cdc58e574395078806b427db"
+      },
+      "current": null,
+      "proposed_head_entry": null,
+      "disposition": {
+        "action": "retain_original_history_only",
+        "original": "Two full controls require new stores to remain absent and existing owner bytes to remain unchanged when the old non-Unix backend rejects opening.",
+        "current": "The current path is absent because Windows now has a supported owner backend. The current other-platform branch rejects before writes, but these old controls are not presently registered there. Preserve both original bodies and their original cfg through the true parent history.",
+        "boundary": "Do not claim the old controls currently run or that Windows implements their rejection semantics. No new negative fixture is added or run."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/daemon.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c6d4734a82fe992e5b6c76c1d55d314e1d2ca55f"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "74c262bfe3bfcb73dc4f7b3ebcf280d0d2a937dd"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "74c262bfe3bfcb73dc4f7b3ebcf280d0d2a937dd"
+      },
+      "disposition": {
+        "action": "retain_current_with_explicit_abort_contract_difference",
+        "original": "Keep the signed generation quarantined after a legacy unsigned abort directive, with a matching control assertion.",
+        "current": "Current recovery permits a conservative exact-digest Abort only under the owner-established clean startup cut; it cannot select a release or establish success. Independently signed recovery still goes through the production-authority feature, pinned verifier, locked control-fence check and owner method. Preserve current whole-file bytes.",
+        "boundary": "The original negative abort assertion is intentionally not claimed equivalent. The inherited recovery RPC error wrapper can report after separate durable writes; documentation now requires readback but this group proposes no handler rewrite."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/src/tick.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c81b65fe7714e826f6faf7a0e582c159ab8dd25a"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "35005b90de9ede4792b9efcedc398ae1f0a3dfc9"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "35005b90de9ede4792b9efcedc398ae1f0a3dfc9"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Emit automatic restart queue/exhaustion events when a durable restart claim is made or rejected.",
+        "current": "Current source retains those event variants and now preserves observed exit/removal witnesses across fallible cleanup, avoiding duplicate polling/signalling. Claim reuse and exact typed exhaustion remain bound to the actual restart owner.",
+        "boundary": "Event placement/control source may differ; no process-driver or failure-path control was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/paired_process_product.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "4b5a90dbc87312c5b2754dd266d074aab45c3f0d"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "538881886eb46aa5e5a6a2346329eba7fc698f14"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "538881886eb46aa5e5a6a2346329eba7fc698f14"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Use a bounded Unix-domain-socket fixture directory and make a disconnected/partial probe fail without killing the actual controlled child.",
+        "current": "Current fixture uses the Darwin short /tmp boundary and only uses another caller temporary root when the actual socket path fits, canonicalizes real runfiles binaries, and retains generation-bound drain/admission closure assertions.",
+        "boundary": "No child process, signal, socket or product lifecycle fixture was executed."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b6da13ea23cebfc8ace97618a37d3442431ed43a"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c90d009b7bbdb9ba6d754ac55f12489c5b7c288b"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c90d009b7bbdb9ba6d754ac55f12489c5b7c288b"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Check scheduling, automatic event publication, backoff and exhausted state using a controlled driver.",
+        "current": "Current source retains the actual automatic queue/exhaustion events and stronger typed error assertions in the current driver model. Preserve the current full test file and historical exact assertions separately.",
+        "boundary": "No retry, timer, signal or exhaustion fixture was run."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/restart_budget_recovery.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "78bf3a750b5ec03146819a9b65842392498946e3"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e8e468b6198fb575abaea1519d0b9c9c38eb058b"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e8e468b6198fb575abaea1519d0b9c9c38eb058b"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Recover consumed durable restart attempts and require the exhausted recovery state instead of accidentally obtaining a new budget.",
+        "current": "Current recover logic reconstructs the main journal before fresh claims, reuses pending claims before window expiry, preserves attempts after adoption and handles completed nonpending records. The current file's adopted-child and durable exhausted-state checks stay intact.",
+        "boundary": "Static controlled-driver reasoning is not a SIGKILL/power-loss/process-adoption qualification."
+      }
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/tests/signed_intent_recovery.rs",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5c79a2102be4ed27253c11feb61fbe107f908ca2"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ad2074e83cc8761787749684a3e1c3d9fed81ff1"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "ad2074e83cc8761787749684a3e1c3d9fed81ff1"
+      },
+      "disposition": {
+        "action": "retain_current_with_explicit_control_difference",
+        "original": "exact_digest_unsigned_abort_keeps_signed_intent_quarantined expects an exact unsigned directive to leave the old owner recovery-required.",
+        "current": "Current exact_digest_abort_terminalizes_unresolved_intent expects conservative abort under the clean cut, and stale_abort_directive_cannot_terminalize_another_intent binds the no-cross-intent rule. Retain the current suite, while the original contrary assertion remains exact in genuine history.",
+        "boundary": "These controls establish different source contracts. No original or current signed-intent negative control was executed, and history retention is not current assertion coverage."
+      }
+    },
+    {
+      "path": "codex-rs/v8-poc/BUILD.bazel",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "883cdc939290316c5342d68f76f22270fce1a349"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e7d9c59c5feab97aa004c4e04c5a109834826791"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "e7d9c59c5feab97aa004c4e04c5a109834826791"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Enable the sandbox feature consistently for the native Windows CI build.",
+        "current": "Current BUILD already enables the sandbox feature for the relevant current target. Preserve current target/dependency settings; do not infer execution support from the feature's presence alone.",
+        "boundary": "No V8 sandbox, model or build/test command was run."
+      }
+    },
+    {
+      "path": "defs.bzl",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "c4320dca40e50150fac1533ca0536bdb67e81687"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "16094f6da0f9c62d5b03138037dcddee928fbc07"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "16094f6da0f9c62d5b03138037dcddee928fbc07"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Give the old generated Agentd fixture target its qualification-ledger dependency.",
+        "current": "The current macro uses the present generated-label override mapping and current feature/runfiles/Windows handling. Combined with the real signed ledger fixture, restoring the earlier path-based override would undo current wiring.",
+        "boundary": "No Bazel lock, rule, allowlist or target selector change is proposed."
+      }
+    },
+    {
+      "path": "docs/modules/runtime.supervisor/RECOVERY_AND_QUALIFICATION.md",
+      "original_tip": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b2efdbd2bef8850f9c89d96e3d5a6eba6377607e"
+      },
+      "current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a49ff846dd44715a7478b40e1564a4b9d1039612"
+      },
+      "proposed_head_entry": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "71da698192608f4c990e5a653f6005a0041614f2"
+      },
+      "disposition": {
+        "action": "propose_minimal_current_documentation_patch",
+        "original": "Describe the old unsigned-abort refusal and independently signed recovery ceremony.",
+        "current": "Keep current restart policy, conservative Abort and qualification limitations. Correct the actual omission of the still-wired independent Ed25519 recovery RPC and describe the stricter pre-adoption clean startup cut/publication order. The 6-edit proposal does not alter Rust or any control.",
+        "boundary": "The old document cannot be restored wholesale because it denies current conservative Abort. New text is an implementation runbook, not production admission/deployment or completed external-effects evidence."
+      }
+    },
+    {
+      "path": "scripts/list-bazel-clippy-targets.sh",
+      "original_tip": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "45508a96693f7c4bda634deac515120936bac6b9"
+      },
+      "current": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "07c048813a73b4eb4835a7a81bac7e79dddb51e4"
+      },
+      "proposed_head_entry": {
+        "mode": "100755",
+        "type": "blob",
+        "oid": "07c048813a73b4eb4835a7a81bac7e79dddb51e4"
+      },
+      "disposition": {
+        "action": "retain_current",
+        "original": "Avoid Windows-cross-incompatible test binaries while retaining native target qualification.",
+        "current": "Current selector retains the native/cross distinction, test-bin-only cross exclusions and current manual/product platform filtering. Preserve its exact current rules; do not broaden an exclusion or disable a gate.",
+        "boundary": "The selector and all historical Clippy/CI commands were only read, never executed."
+      }
+    }
+  ],
+  "guard_inputs": [
+    {
+      "bytes": 207492,
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/hia711-adbb-independent-static-v1/external-current-inputs-v1/current-root-approved-hia-scope-v1.json",
+      "sha256": "d397a48f265f6f8c7151f1a4cf9e91e9f785f9275bdb041bf6e54c8b6840ecae"
+    },
+    {
+      "bytes": 775197,
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/hia711-adbb-independent-static-v1/dynamic-current7230-content-gate-v1/complete-current-ref-content-classification.jsonl.gz",
+      "sha256": "374900e98cd8442b4161c026ea9d54c74358e9a28ed4ee90649a25c99341099d"
+    },
+    {
+      "bytes": 894741,
+      "path": "/Users/qianqi/hepta-private-ci-audit-7e588/hia711-adbb-independent-static-v1/expanded287-classification-v1/current-ref-exclusion-input.json",
+      "sha256": "16b597e0f7eeccbe6c59c57cf0f204470da427db01f69c606c8a299f3e22d802"
+    }
+  ],
+  "guard_counts": [
+    784,
+    101,
+    1213,
+    1825
+  ],
+  "new_intersections": {
+    "actual": [],
+    "pending": [],
+    "preserved": [],
+    "conservative": []
+  },
+  "critical_findings": [
+    {
+      "id": "memory-close-owner",
+      "finding": "The planned-handoff correction is already active through CognitiveStore::close(self), awaited pool closure and lifetime OS guard ownership. Guard release still depends on dropping all clones.",
+      "action": "Keep current production and fixture bytes; retain historical close(&self) in the true source parent only."
+    },
+    {
+      "id": "signed-abort-contract",
+      "finding": "The original exact unsigned-abort rejection and current clean-cut conservative Abort are different contracts. Current Abort neither selects a release nor proves successful effects.",
+      "action": "Keep current implementation and controls; explicitly retain the original contrary control in original history. Do not report assertion equivalence."
+    },
+    {
+      "id": "signed-recovery-doc-gap",
+      "finding": "Independent signed ResolveProductionRecovery remains implemented and wired, but the current runbook says only Abort exists.",
+      "action": "Apply the exact one-document, four-edit proposal after root review; existing Rust verifier/admission code is unchanged."
+    },
+    {
+      "id": "signed-recovery-write-readback",
+      "finding": "The recovery owner publishes transaction, intent and control revision separately. Its existing daemon wrapper can return an error after a durable write.",
+      "action": "Document fresh readback, preserve source and the inherited error behavior; do not claim atomic writes or safety from an error label."
+    },
+    {
+      "id": "unsupported-platform-control",
+      "finding": "Windows now has a real private-handle durable backend; the original blanket non-Unix refusal and its two controls are not current Windows semantics.",
+      "action": "Keep current Unix/Windows owners and the remaining unsupported-platform pre-write refusal. The old two control bodies remain only in true original history and are not claimed current coverage."
+    },
+    {
+      "id": "turnstart-entered-use",
+      "finding": "The actual current typed send helper still consumes EnteredUseToken and matches the original normalized helper body. The current test checks order/containment instead of the original exact full-body assertion.",
+      "action": "Retain current stronger production/control set and the differing old assertion; no model or fixture execution."
+    },
+    {
+      "id": "oneoff-windows-probe",
+      "finding": "The old one-off Windows probe has no current filename/opt-in consumer. Its successful process exit would mean at least one candidate root qualified, not all roots or fsync-backed durable evidence.",
+      "action": "Keep original script/workflow only through true parent history; do not activate them or claim current native tests reproduce the experiment."
+    },
+    {
+      "id": "ci-policy",
+      "finding": "Current CI uses changed scope checkout/budget/routing and explicit native/cross distinctions.",
+      "action": "Keep current workflows, selectors, macro mapping and all checkers. Old timeouts and fixture-only writer overrides are historical choices, not missing current Rust functionality."
+    }
+  ],
+  "limitations": [
+    "Snapshot ref coverage is frozen; it is not a fresh remote head or consumer census.",
+    "Four zero intersections refer to the exact eight new original commits. The current baseline is not claimed globally free of prior protected ancestry.",
+    "All source versions stay addressable through original commit/tree/path/blob identities; keeping them in history does not claim the older controls execute at HEAD.",
+    "Native source integrity and finite static reasoning do not establish physical process, filesystem, hardware, provider, model or fleet behavior.",
+    "An earlier read call used an unsupported max_bytes parameter and returned INVALID_ARGUMENT. The proposal job was already authoritative exit 0; a corrected limit read retrieved its complete actual output. No producer or source program was rerun."
+  ],
+  "execution": {
+    "old_or_current_controls_run": false,
+    "models_run": false,
+    "workflow_activated": false,
+    "source_history_is_not_runtime_qualification": true
+  }
+}

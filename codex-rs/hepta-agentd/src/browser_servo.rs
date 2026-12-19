@@ -457,7 +457,7 @@ fn receive_frame<T: BrowserServoTransport>(
 
 fn canonical_json(value: &Value) -> Result<String, BrowserServoError> {
     let mut output = String::new();
-    write_canonical(value, 0, &mut output)?;
+    write_canonical(value, /*depth*/ 0, &mut output)?;
     if output.len() > MAX_FRAME_BYTES {
         return Err(BrowserServoError::Protocol(
             "canonical Browser JSON exceeds byte limit".into(),
@@ -1000,7 +1000,7 @@ mod tests {
         harness
             .inbound
             .send(inbound_frame(
-                1,
+                /*sequence*/ 1,
                 "authority_challenge",
                 "browser.agentd.1",
                 json!({
@@ -1045,7 +1045,7 @@ mod tests {
         harness
             .inbound
             .send(inbound_frame(
-                2,
+                /*sequence*/ 2,
                 "dispatch_boundary",
                 "browser.agentd.1",
                 json!({
@@ -1065,7 +1065,7 @@ mod tests {
         harness
             .inbound
             .send(inbound_frame(
-                3,
+                /*sequence*/ 3,
                 "response",
                 "browser.agentd.1",
                 json!({
@@ -1094,7 +1094,7 @@ mod tests {
         harness
             .inbound
             .send(inbound_frame(
-                1,
+                /*sequence*/ 1,
                 "authority_challenge",
                 "browser.agentd.1",
                 json!({
@@ -1130,7 +1130,7 @@ mod tests {
         harness
             .inbound
             .send(inbound_frame(
-                1,
+                /*sequence*/ 1,
                 "response",
                 "browser.agentd.1",
                 json!({"ok":true,"result":{"origin":"https://example.com"}}),

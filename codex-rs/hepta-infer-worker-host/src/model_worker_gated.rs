@@ -25,6 +25,8 @@ use super::NeuronFeatureRequest;
 use super::NeuronSharedFeatureBatchDriverV2;
 use super::SharedNeuronFeatureRequestV2;
 use super::WorkerRequest;
+use super::dynamic_gate::DynamicGateArtifactV3;
+use super::dynamic_gate::DynamicGateCandidateV3;
 use super::validate_manifest;
 
 const Q24: i64 = 1 << 24;
@@ -64,6 +66,7 @@ struct GatedHeadArtifactV2 {
 pub struct GatedHeadCpuDriverV2 {
     selected_manifest: ModelManifest,
     heads: BTreeMap<String, GatedHeadArtifactV2>,
+    dynamic_heads: BTreeMap<String, DynamicGateArtifactV3>,
     registered_cells: BTreeSet<String>,
     loaded: bool,
     sealed: bool,
@@ -77,6 +80,7 @@ impl GatedHeadCpuDriverV2 {
         Ok(Self {
             selected_manifest,
             heads: BTreeMap::new(),
+            dynamic_heads: BTreeMap::new(),
             registered_cells: BTreeSet::new(),
             loaded: false,
             sealed: false,
@@ -91,7 +95,7 @@ impl GatedHeadCpuDriverV2 {
         if self.sealed {
             return Err(Error::ActiveRequests);
         }
-        if self.heads.len() >= MAX_REGISTERED_HEADS {
+        if self.heads.len() + self.dynamic_heads.len() >= MAX_REGISTERED_HEADS {
             return Err(Error::ModelCapacity);
         }
         validate_candidate(&candidate)?;
@@ -111,7 +115,7 @@ impl GatedHeadCpuDriverV2 {
             return Err(Error::ModelCapacity);
         }
         let head_digest = candidate_digest(&candidate);
-        if self.heads.contains_key(&head_digest) {
+        if self.heads.contains_key(&head_digest) || self.dynamic_heads.contains_key(&head_digest) {
             return Err(Error::ModelAlreadyLoaded);
         }
         self.registered_cells
@@ -125,6 +129,43 @@ impl GatedHeadCpuDriverV2 {
         );
         self.tensor_bytes = next_bytes;
         Ok(head_digest)
+    }
+
+    /// Register a frozen dynamic gate before loading seals the catalog.
+    pub fn register_dynamic_head(
+        &mut self,
+        candidate: DynamicGateCandidateV3,
+    ) -> Result<String, Error> {
+        if self.sealed {
+            return Err(Error::ActiveRequests);
+        }
+        if self.heads.len() + self.dynamic_heads.len() >= MAX_REGISTERED_HEADS {
+            return Err(Error::ModelCapacity);
+        }
+        let head = DynamicGateArtifactV3::new(candidate)?;
+        if self
+            .registered_cells
+            .contains(&head.candidate.cell_identity)
+        {
+            return Err(Error::ModelAlreadyLoaded);
+        }
+        let bytes = head.tensor_bytes()?;
+        let total = self
+            .tensor_bytes
+            .checked_add(bytes)
+            .ok_or(Error::ArithmeticOverflow)?;
+        if total > MAX_TENSOR_BYTES {
+            return Err(Error::ModelCapacity);
+        }
+        let digest = head.digest().to_string();
+        if self.heads.contains_key(&digest) || self.dynamic_heads.contains_key(&digest) {
+            return Err(Error::ModelAlreadyLoaded);
+        }
+        self.registered_cells
+            .insert(head.candidate.cell_identity.clone());
+        self.dynamic_heads.insert(digest.clone(), head);
+        self.tensor_bytes = total;
+        Ok(digest)
     }
 
     pub fn parameter_bytes(&self) -> usize {
@@ -156,6 +197,54 @@ impl GatedHeadCpuDriverV2 {
         Ok(catalog_digest_sorted(&digests))
     }
 
+    /// Dynamic kernels retain down-bias, low-rank, group-logit and gate buffers.
+    fn transient_bytes_for_head(
+        &self,
+        digest: &str,
+        input_width: usize,
+        output_width: usize,
+    ) -> Result<u64, Error> {
+        let base = transient_dimensions_bytes(input_width, output_width)?;
+        let Some(head) = self.dynamic_heads.get(digest) else {
+            return Ok(base);
+        };
+        let extra_values = head
+            .candidate
+            .rank
+            .checked_mul(/*rhs*/ 2)
+            .and_then(|ranks| {
+                head.candidate
+                    .groups
+                    .checked_mul(/*rhs*/ 2)
+                    .and_then(|groups| ranks.checked_add(groups))
+            })
+            .ok_or(Error::ArithmeticOverflow)?;
+        let extra_bytes = extra_values
+            .checked_mul(std::mem::size_of::<i64>())
+            .ok_or(Error::ArithmeticOverflow)?;
+        base.checked_add(u64::try_from(extra_bytes).map_err(|_| Error::ArithmeticOverflow)?)
+            .ok_or(Error::ArithmeticOverflow)
+    }
+
+    pub fn catalog_digest_for_dynamic(
+        candidates: &[DynamicGateCandidateV3],
+    ) -> Result<String, Error> {
+        if candidates.is_empty() || candidates.len() > MAX_REGISTERED_HEADS {
+            return Err(Error::ModelCapacity);
+        }
+        let mut digests = Vec::with_capacity(candidates.len());
+        let mut cells = BTreeSet::new();
+        for candidate in candidates {
+            let head = DynamicGateArtifactV3::new(candidate.clone())?;
+            if !cells.insert(candidate.cell_identity.as_str()) {
+                return Err(Error::ModelAlreadyLoaded);
+            }
+            digests.push(head.digest().to_string());
+        }
+        digests.sort();
+        Ok(catalog_digest_sorted(&digests))
+    }
+
     pub fn batch_calls(&self) -> usize {
         self.batch_calls
     }
@@ -175,7 +264,7 @@ impl GatedHeadCpuDriverV2 {
             &request.encoder_digest,
             &request.feature_vector_q24,
             request.expected_output_width,
-            None,
+            /*cell_id*/ None,
         )
     }
 
@@ -187,6 +276,12 @@ impl GatedHeadCpuDriverV2 {
         output_width: usize,
         cell_id: Option<&str>,
     ) -> Result<(Vec<i64>, Vec<i64>), Error> {
+        if let Some(head) = self.dynamic_heads.get(head_digest) {
+            // The legacy V1 request has no Cell identity. This remains a private
+            // reference path; neither Cell binding nor a digest grants authority.
+            let cell_id = cell_id.ok_or(Error::FeatureContract)?;
+            return head.compute(encoder_digest, cell_id, features_q24, output_width);
+        }
         let head = self.heads.get(head_digest).ok_or(Error::ModelNotLoaded)?;
         let candidate = &head.candidate;
         if head.head_digest != head_digest
@@ -226,11 +321,17 @@ impl ModelDriver for GatedHeadCpuDriverV2 {
         manifest: &ModelManifest,
         remaining_memory_bytes: u64,
     ) -> Result<DriverModelHandle, Error> {
-        let selected_catalog =
-            catalog_digest_sorted(&self.heads.keys().cloned().collect::<Vec<_>>());
+        let mut selected_digests = self
+            .heads
+            .keys()
+            .chain(self.dynamic_heads.keys())
+            .cloned()
+            .collect::<Vec<_>>();
+        selected_digests.sort();
+        let selected_catalog = catalog_digest_sorted(&selected_digests);
         if *manifest != self.selected_manifest
             || self.loaded
-            || self.heads.is_empty()
+            || (self.heads.is_empty() && self.dynamic_heads.is_empty())
             || selected_catalog != manifest.weights_digest
         {
             return Err(Error::ModelMismatch);
@@ -350,6 +451,7 @@ impl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {
         if requests.is_empty() || requests.len() > 32 {
             return Err(Error::RequestCapacity);
         }
+        super::shared_v2::validate_batch_partition_v2(requests)?;
         let next_batch_calls = self
             .batch_calls
             .checked_add(1)
@@ -377,7 +479,8 @@ impl NeuronSharedFeatureBatchDriverV2 for GatedHeadCpuDriverV2 {
                     drive_q24: drive,
                     prediction_q24: prediction,
                     observed_memory_bytes: handle.observed_memory_bytes,
-                    transient_allocation_bytes: transient_dimensions_bytes(
+                    transient_allocation_bytes: self.transient_bytes_for_head(
+                        &request.head_digest,
                         request.snapshot.features_q24.len(),
                         request.expected_output_width,
                     )?,
@@ -630,12 +733,20 @@ mod tests {
             maximum_memory_bytes: 1024,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(1, "worker.heads".into(), 3, grant, driver).expect("worker");
-        worker.load_model(1, selected.clone()).expect("load");
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.heads".into(),
+            /*generation*/ 3,
+            grant,
+            driver,
+        )
+        .expect("worker");
+        worker
+            .load_model(/*now_ms*/ 1, selected.clone())
+            .expect("load");
         let rows = worker
             .run_neuron_features_batch(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![
                     feature("req.a", ha, selected.weights_digest.clone()),
@@ -706,7 +817,7 @@ mod tests {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.decision"),
             scope_id: id("scope.decision"),
-            generation: Generation::new(1).expect("generation"),
+            generation: Generation::new(/*value*/ 1).expect("generation"),
             authority_epoch: 1,
             encoder_digest: encoder,
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -716,9 +827,15 @@ mod tests {
             source_frontier_digest: Digest32::of_bytes(b"frontier"),
             input_digest: Digest32::of_bytes(b"state plus ordered options"),
         };
-        let mut cache = SharedFeatureCacheV2::new(2, 256).expect("cache");
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 2, /*maximum_bytes*/ 256).expect("cache");
         let snapshot = cache
-            .insert(1, identity, 1000, Arc::from([Q24 / 2, Q24 / 4]))
+            .insert(
+                /*now_ms*/ 1,
+                identity,
+                /*expires_at_ms*/ 1000,
+                Arc::from([Q24 / 2, Q24 / 4]),
+            )
             .expect("feature");
         let valid = SharedNeuronFeatureRequestV2 {
             authorization: WorkerRequest {
@@ -752,6 +869,10 @@ mod tests {
             driver.run_shared_neuron_features_batch_v2(&handle, &vec![valid.clone(); 33]),
             Err(Error::RequestCapacity)
         ));
+        assert_eq!(
+            driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), valid.clone()]),
+            Err(Error::FeatureContract)
+        );
         assert!(matches!(
             driver.run_shared_neuron_features_batch_v2(&handle, &[valid.clone(), late_invalid]),
             Err(Error::FeatureOutputMismatch)
@@ -839,12 +960,13 @@ mod tests {
         let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
         let h_first = driver.register_head(first.clone()).expect("head a");
         let h_second = driver.register_head(second.clone()).expect("head b");
-        let mut cache = SharedFeatureCacheV2::new(2, 512).expect("cache");
+        let mut cache =
+            SharedFeatureCacheV2::new(/*maximum_entries*/ 2, /*maximum_bytes*/ 512).expect("cache");
         let identity = SharedFeatureIdentityV2 {
             principal_id: id("principal.a"),
             purpose_id: id("purpose.prediction"),
             scope_id: id("scope.prediction"),
-            generation: Generation::new(3).expect("generation"),
+            generation: Generation::new(/*value*/ 3).expect("generation"),
             authority_epoch: 2,
             encoder_digest: encoder,
             tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
@@ -855,7 +977,12 @@ mod tests {
             input_digest: Digest32::of_bytes(b"complete question and choices"),
         };
         let snapshot = cache
-            .insert(1, identity, 1000, std::sync::Arc::from([Q24 / 2, -Q24 / 4]))
+            .insert(
+                /*now_ms*/ 1,
+                identity,
+                /*expires_at_ms*/ 1000,
+                std::sync::Arc::from([Q24 / 2, -Q24 / 4]),
+            )
             .expect("snapshot");
 
         let mk = |cell: &str, token: &str, head_digest: String| {
@@ -913,15 +1040,24 @@ mod tests {
             maximum_memory_bytes: resident + 16,
             semantic_digest: "1".repeat(64),
         };
-        let mut bounded_worker =
-            InferenceWorker::new(1, "worker.bounded".into(), 3, bounded_grant, bounded_driver)
-                .expect("bounded worker");
+        let mut bounded_worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.bounded".into(),
+            /*generation*/ 3,
+            bounded_grant,
+            bounded_driver,
+        )
+        .expect("bounded worker");
         bounded_worker
-            .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
+            .load_model_for_batch(
+                /*now_ms*/ 1,
+                selected.clone(),
+                Digest32::of_bytes(b"normalizer"),
+            )
             .expect("bounded model load");
         assert_eq!(
             bounded_worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), b.clone()],
             ),
@@ -950,15 +1086,19 @@ mod tests {
             semantic_digest: "1".repeat(64),
         };
         let mut memory_worker = InferenceWorker::new(
-            1,
+            /*now_ms*/ 1,
             "worker.shared-memory".into(),
-            3,
+            /*generation*/ 3,
             memory_grant,
             memory_driver,
         )
         .expect("memory worker");
         memory_worker
-            .load_model_for_batch(1, selected.clone(), Digest32::of_bytes(b"normalizer"))
+            .load_model_for_batch(
+                /*now_ms*/ 1,
+                selected.clone(),
+                Digest32::of_bytes(b"normalizer"),
+            )
             .expect("memory model load");
         let mut duplicated = b.clone();
         let mut duplicate_snapshot = (*duplicated.snapshot).clone();
@@ -972,7 +1112,7 @@ mod tests {
         assert_eq!(
             memory_worker
                 .run_shared_neuron_features_batch_v2(
-                    100,
+                    /*now_ms*/ 100,
                     "model.gated",
                     vec![a.clone(), b.clone()],
                 )
@@ -983,7 +1123,7 @@ mod tests {
         assert_eq!(memory_worker.driver.batch_calls(), 1);
         assert_eq!(
             memory_worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), duplicated],
             ),
@@ -994,7 +1134,7 @@ mod tests {
         assert!(memory_worker.poisoned);
         assert_eq!(
             memory_worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), b.clone()],
             ),
@@ -1013,10 +1153,20 @@ mod tests {
             maximum_memory_bytes: 4096,
             semantic_digest: "1".repeat(64),
         };
-        let mut worker =
-            InferenceWorker::new(1, "worker.reference".into(), 3, grant, driver).expect("worker");
+        let mut worker = InferenceWorker::new(
+            /*now_ms*/ 1,
+            "worker.reference".into(),
+            /*generation*/ 3,
+            grant,
+            driver,
+        )
+        .expect("worker");
         worker
-            .load_model_for_batch(1, selected, Digest32::of_bytes(b"normalizer"))
+            .load_model_for_batch(
+                /*now_ms*/ 1,
+                selected,
+                Digest32::of_bytes(b"normalizer"),
+            )
             .expect("load");
         let mut aliased = b.clone();
         aliased.authorization.reservation_id = a.authorization.reservation_id.clone();
@@ -1026,7 +1176,7 @@ mod tests {
         aliased.authorization.lease_payload_digest = alias_digest;
         assert!(matches!(
             worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), aliased],
             ),
@@ -1046,7 +1196,11 @@ mod tests {
             mismatched.authorization.payload_digest = payload.clone();
             mismatched.authorization.lease_payload_digest = payload;
             assert_eq!(
-                worker.run_shared_neuron_features_batch_v2(100, "model.gated", vec![mismatched]),
+                worker.run_shared_neuron_features_batch_v2(
+                    /*now_ms*/ 100,
+                    "model.gated",
+                    vec![mismatched]
+                ),
                 Err(Error::FeatureContract)
             );
             assert_eq!(worker.driver.batch_calls(), 0);
@@ -1072,7 +1226,7 @@ mod tests {
             mixed.authorization.lease_payload_digest = mixed_digest;
             assert_eq!(
                 worker.run_shared_neuron_features_batch_v2(
-                    100,
+                    /*now_ms*/ 100,
                     "model.gated",
                     vec![a.clone(), mixed],
                 ),
@@ -1091,15 +1245,22 @@ mod tests {
         forged.authorization.payload_digest = forged_payload.clone();
         forged.authorization.lease_payload_digest = forged_payload;
         assert_eq!(
-            worker
-                .run_shared_neuron_features_batch_v2(100, "model.gated", vec![a.clone(), forged],),
+            worker.run_shared_neuron_features_batch_v2(
+                /*now_ms*/ 100,
+                "model.gated",
+                vec![a.clone(), forged],
+            ),
             Err(Error::FeatureContract)
         );
         assert_eq!(worker.driver.batch_calls(), 0);
         assert!(worker.active_requests.is_empty());
 
         let results = worker
-            .run_shared_neuron_features_batch_v2(100, "model.gated", vec![a.clone(), b.clone()])
+            .run_shared_neuron_features_batch_v2(
+                /*now_ms*/ 100,
+                "model.gated",
+                vec![a.clone(), b.clone()],
+            )
             .expect("batched references");
         assert_eq!(results.len(), 2);
         assert_eq!(results[0].drive_q24, vec![Q24 / 2]);
@@ -1127,7 +1288,7 @@ mod tests {
         wrong_head.authorization.lease_payload_digest = payload;
         assert_eq!(
             worker.run_shared_neuron_features_batch_v2(
-                100,
+                /*now_ms*/ 100,
                 "model.gated",
                 vec![a.clone(), wrong_head],
             ),
@@ -1140,7 +1301,7 @@ mod tests {
         assert!(worker.poisoned);
         assert!(worker.active_requests.is_empty());
         assert_eq!(
-            worker.run_shared_neuron_features_batch_v2(100, "model.gated", vec![a]),
+            worker.run_shared_neuron_features_batch_v2(/*now_ms*/ 100, "model.gated", vec![a]),
             Err(Error::IndeterminateLifecycle)
         );
         // A poisoned worker never starts another physical batch.
@@ -1160,7 +1321,7 @@ mod tests {
             &ha,
             "a".repeat(64).as_str(),
             &[Q24 / 2, Q24 / 4],
-            1,
+            /*output_width*/ 1,
             Some("cell.b"),
         );
         assert_eq!(mismatch, Err(Error::FeatureOutputMismatch));
@@ -1226,16 +1387,22 @@ mod tests {
                 maximum_memory_bytes: 16 * 1024 * 1024,
                 semantic_digest: "1".repeat(64),
             };
-            let mut worker = InferenceWorker::new(1, "worker.scale".into(), 3, grant, driver)
-                .expect("reference worker");
+            let mut worker = InferenceWorker::new(
+                /*now_ms*/ 1,
+                "worker.scale".into(),
+                /*generation*/ 3,
+                grant,
+                driver,
+            )
+            .expect("reference worker");
             worker
-                .load_model_for_batch(1, manifest.clone(), normalizer)
+                .load_model_for_batch(/*now_ms*/ 1, manifest.clone(), normalizer)
                 .expect("exact catalog");
             let identity = SharedFeatureIdentityV2 {
                 principal_id: id("principal.synthetic"),
                 purpose_id: id("purpose.prediction"),
                 scope_id: id("scope.prediction"),
-                generation: Generation::new(3).expect("generation"),
+                generation: Generation::new(/*value*/ 3).expect("generation"),
                 authority_epoch: 2,
                 encoder_digest: encoder,
                 tokenizer_digest: tokenizer,
@@ -1245,12 +1412,19 @@ mod tests {
                 source_frontier_digest: Digest32::of_bytes(b"source-frontier"),
                 input_digest: Digest32::of_bytes(b"synthetic feature input"),
             };
-            let mut cache = SharedFeatureCacheV2::new(1, 256).expect("feature cache");
+            let mut cache =
+                SharedFeatureCacheV2::new(/*maximum_entries*/ 1, /*maximum_bytes*/ 256)
+                    .expect("feature cache");
             let snapshot = cache
-                .insert(1, identity, 100_000, Arc::from([Q24 / 2, -Q24 / 4]))
+                .insert(
+                    /*now_ms*/ 1,
+                    identity,
+                    /*expires_at_ms*/ 100_000,
+                    Arc::from([Q24 / 2, -Q24 / 4]),
+                )
                 .expect("one physical feature pair");
             let mut latency_us = Vec::with_capacity(cells / 32);
-            for (batch_index, batch) in head_digests.chunks_exact(32).enumerate() {
+            for (batch_index, batch) in head_digests.as_chunks::<32>().0.iter().enumerate() {
                 let offset = batch_index * 32;
                 let requests = batch
                     .iter()
@@ -1289,7 +1463,11 @@ mod tests {
                     .collect();
                 let start = Instant::now();
                 let receipts = worker
-                    .run_shared_neuron_features_batch_v2(100, "model.gated", requests)
+                    .run_shared_neuron_features_batch_v2(
+                        /*now_ms*/ 100,
+                        "model.gated",
+                        requests,
+                    )
                     .expect("reference driver batch");
                 latency_us.push(start.elapsed().as_micros());
                 assert_eq!(receipts.len(), batch.len());
@@ -1349,6 +1527,74 @@ mod tests {
         let mut driver = GatedHeadCpuDriverV2::new(selected).expect("driver");
         driver.register_head(first).expect("first");
         assert_eq!(driver.register_head(second), Err(Error::ModelAlreadyLoaded));
+    }
+
+    #[test]
+    fn dynamic_head_seals_catalog_and_refuses_identityless_v1_use() {
+        let candidate = DynamicGateCandidateV3 {
+            cell_identity: "cell.dynamic".into(),
+            encoder_digest: "a".repeat(/*n*/ 64),
+            input_width: 2,
+            output_width: 1,
+            rank: 1,
+            groups: 2,
+            down_q24: vec![Q24, 0],
+            up_q24: vec![Q24, Q24],
+            gate_bias_q24: vec![0, 0],
+            cell_state_q24: vec![0, 0],
+            drive_weights_q24: vec![Q24, Q24],
+            prediction_weights_q24: vec![Q24, 0],
+            drive_bias_q24: vec![0],
+            prediction_bias_q24: vec![0],
+        };
+        let mut selected = manifest();
+        selected.weights_digest =
+            GatedHeadCpuDriverV2::catalog_digest_for_dynamic(std::slice::from_ref(&candidate))
+                .expect("catalog");
+        let mut driver = GatedHeadCpuDriverV2::new(selected.clone()).expect("driver");
+        let digest = driver
+            .register_dynamic_head(candidate.clone())
+            .expect("register");
+        assert_eq!(driver.parameter_bytes(), 14 * 8);
+        let handle = driver.load(&selected).expect("seal and load");
+        assert_eq!(
+            driver.compute_parts(
+                &digest,
+                &"a".repeat(/*n*/ 64),
+                &[Q24, Q24],
+                /*output_width*/ 1,
+                /*cell_id*/ None
+            ),
+            Err(Error::FeatureContract)
+        );
+        assert_eq!(
+            driver
+                .compute_parts(
+                    &digest,
+                    &"a".repeat(/*n*/ 64),
+                    &[Q24, Q24],
+                    /*output_width*/ 1,
+                    Some("cell.dynamic")
+                )
+                .expect("scoped dynamic gate")
+                .0,
+            vec![3 * Q24 / 2]
+        );
+        assert_eq!(
+            driver.compute_parts(
+                &digest,
+                &"a".repeat(/*n*/ 64),
+                &[Q24, Q24],
+                /*output_width*/ 1,
+                Some("cell.other")
+            ),
+            Err(Error::FeatureOutputMismatch)
+        );
+        assert_eq!(
+            driver.register_dynamic_head(candidate),
+            Err(Error::ActiveRequests)
+        );
+        assert!(driver.verify_loaded(&handle).is_ok());
     }
 
     #[test]

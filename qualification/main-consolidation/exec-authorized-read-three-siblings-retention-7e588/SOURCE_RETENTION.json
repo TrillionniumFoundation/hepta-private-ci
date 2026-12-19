@@ -1,0 +1,1948 @@
+{
+  "schema": "reviewed-rust-source-retention/v1",
+  "family": "a32-exec-authorized-read-three-siblings",
+  "base_commit": "bf054a1e9ed0ae70ae65919346b8169ab167514e",
+  "base_tree": "0f99b9dd855df9300944d714c3206be61d7e3d92",
+  "original_review_base": "c1bc287fc0ac118ebaf5c6e66aee8fd56b6e620c",
+  "original_common_parent": "a32d73f00cfc292ff1ed4ac5cef958ca9f238020",
+  "scope": {
+    "original_commits": 3,
+    "original_changed_paths_per_commit": 14,
+    "rust_paths": 10,
+    "diagnostic_paths": 4,
+    "unique_scoped_blobs": 40,
+    "source_version_bindings_before_exact_bf054_rebinding": 60
+  },
+  "original_commits": [
+    {
+      "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+      "tree": "705faa2e782bf1ba5275f82416ef66d14e238fd5",
+      "parents": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "raw_bytes": 574,
+      "raw_sha256": "8e45ec9b407bee8bc394afd0ff104423e045afa95a9164d58c3b772dce195eed",
+      "message": "ci(exec-server): qualify authorized-read source on macOS ARM v2\n\nDiagnostic-only branch: preserve the three original full Bazel owners and safe bootstrap. Import the five verified formatter postimages and distinguish dependency identity from UUID source filenames. No native qualification is inferred from this commit.",
+      "novel_relative_to_base": [
+        "400a3ce92a455599bb67af8cc2ebbec06384ce3d"
+      ],
+      "complete_original_ancestor_count": 33938,
+      "all_ancestor_guard_hits": {
+        "actual": [],
+        "pending": [],
+        "preserved": [],
+        "conservative": []
+      }
+    },
+    {
+      "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+      "tree": "2ee70cc8368d50774ce555fa371cbde08300e68e",
+      "parents": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "raw_bytes": 357,
+      "raw_sha256": "baa86bb3b3862abfd71cbc9bc7366623b2144e2ca6dbe35ddbfb85a2c5111129",
+      "message": "diagnostic(exec-server): qualify authorized reads on macOS ARM with reviewed sequential stderr parser",
+      "novel_relative_to_base": [
+        "6f0e91e1d2479d73ae28097e930e16c4ed331911"
+      ],
+      "complete_original_ancestor_count": 33938,
+      "all_ancestor_guard_hits": {
+        "actual": [],
+        "pending": [],
+        "preserved": [],
+        "conservative": []
+      }
+    },
+    {
+      "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+      "tree": "15ed17e840e0aee7d8f6fdf192561d950e3d7486",
+      "parents": [
+        "a32d73f00cfc292ff1ed4ac5cef958ca9f238020"
+      ],
+      "raw_bytes": 348,
+      "raw_sha256": "faf5cd7ceeb2e87fa781c26a233014d72dbac07253e39e2b46f09981143394c9",
+      "message": "diagnostic(a32): re-freeze exact Exec product and fix UUIDv8 classifier for native macOS ARM",
+      "novel_relative_to_base": [
+        "f808b370af071005fe7c8024e1896197f5c094bb"
+      ],
+      "complete_original_ancestor_count": 33938,
+      "all_ancestor_guard_hits": {
+        "actual": [],
+        "pending": [],
+        "preserved": [],
+        "conservative": []
+      }
+    }
+  ],
+  "selected_paths": [
+    {
+      "path": ".github/fixtures/a32-exec-authorized-read-native/source-manifest.json",
+      "parent": null,
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f1834ddfbb902caf880da4a36abbe082fe8765c6",
+            "bytes": 6742,
+            "sha256": "6a93a0d536c0803b8503b6fa6c5d4d52521da3632f68eb182ecbd07a47999eea"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "38b6d0e83fd5395cc949ede6a1594e9b6a33fac4",
+            "bytes": 6742,
+            "sha256": "92c945b708826a1de72e3e508e37886df79dd5fd4b8016d712a3f111f33eb8c4"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "adc4057de317531ab514f62419c62d2feecd0b9b",
+            "bytes": 6733,
+            "sha256": "c7230780dc85ac84a6b39a7c6a2ddee9289911f086f1be2284ed1f104fb8df94"
+          }
+        }
+      ],
+      "selected_current": null,
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Historical diagnostic",
+        "disposition": "Keep current absence; retain all three complete original versions through genuine ancestry.",
+        "detail": "These branch-bound formatter/native runner/workflow inputs are active programs, not a current source gate or runtime qualification. Do not restore or execute them as part of this proposal."
+      }
+    },
+    {
+      "path": ".github/scripts/a32_exec_authorized_read_format.py",
+      "parent": null,
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c17b569944bc158dcbce7fa529d47b103da2b99d",
+            "bytes": 18342,
+            "sha256": "266d391ef2a9f7ff7892307f2e278d558cf3f3263173e81ef99169ccb2b3b3cf"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c17b569944bc158dcbce7fa529d47b103da2b99d",
+            "bytes": 18342,
+            "sha256": "266d391ef2a9f7ff7892307f2e278d558cf3f3263173e81ef99169ccb2b3b3cf"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c17b569944bc158dcbce7fa529d47b103da2b99d",
+            "bytes": 18342,
+            "sha256": "266d391ef2a9f7ff7892307f2e278d558cf3f3263173e81ef99169ccb2b3b3cf"
+          }
+        }
+      ],
+      "selected_current": null,
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Historical diagnostic",
+        "disposition": "Keep current absence; retain all three complete original versions through genuine ancestry.",
+        "detail": "These branch-bound formatter/native runner/workflow inputs are active programs, not a current source gate or runtime qualification. Do not restore or execute them as part of this proposal."
+      }
+    },
+    {
+      "path": ".github/scripts/a32_exec_authorized_read_native.py",
+      "parent": null,
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "321e9d7c7fd3b3d2ab443dbc1be23597d4116b71",
+            "bytes": 34295,
+            "sha256": "bc6f02520d070490196474abdf5e71d9fbba56423271927067be2e072156ad18"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f0422e0b7d8c68400ffffa345afc98122caa96bd",
+            "bytes": 36443,
+            "sha256": "b03298f0be4d05da067f595b8b5662805de97928147a15317062b3c91e7ada14"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "2324e07850f883a47d31910eda36666a72c2f5fc",
+            "bytes": 34069,
+            "sha256": "8ef06c7921db254158aa8e4cdba6d284b7c382fbb0d59c4745d3add7350fd016"
+          }
+        }
+      ],
+      "selected_current": null,
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Historical diagnostic",
+        "disposition": "Keep current absence; retain all three complete original versions through genuine ancestry.",
+        "detail": "These branch-bound formatter/native runner/workflow inputs are active programs, not a current source gate or runtime qualification. Do not restore or execute them as part of this proposal."
+      }
+    },
+    {
+      "path": ".github/workflows/a32-exec-authorized-read-native.yml",
+      "parent": null,
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b280677216d07c8c8249913a108f1cfa324a87e5",
+            "bytes": 4622,
+            "sha256": "da01c29525e6fcbe490e05e241d82fa372d217458fd6fa09933c7722adeb5efc"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "ca9c9157f820153b5387898c7f380d9f99f0d067",
+            "bytes": 4622,
+            "sha256": "865dfd9312a450ed0c94a3b03d1714a72e6acb24d874b96931b8b4546dd25f01"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "da22616dd8df6470eb24a8f7f3090896ee1bb353",
+            "bytes": 4604,
+            "sha256": "3ca5e5a7012efec7eed142f52a3e3edf7b573b2dc0b514cc21a97fc02a1b5992"
+          }
+        }
+      ],
+      "selected_current": null,
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Historical diagnostic",
+        "disposition": "Keep current absence; retain all three complete original versions through genuine ancestry.",
+        "detail": "These branch-bound formatter/native runner/workflow inputs are active programs, not a current source gate or runtime qualification. Do not restore or execute them as part of this proposal."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/authorized_read_error.rs",
+      "parent": null,
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b4b51dc9a77b799585740ae6090902dc5b565de7",
+            "bytes": 3046,
+            "sha256": "bcaba3dee0612b8fc856a68bc75ff68cd1044443c26179b1ca53b528780e6d98"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b4b51dc9a77b799585740ae6090902dc5b565de7",
+            "bytes": 3046,
+            "sha256": "bcaba3dee0612b8fc856a68bc75ff68cd1044443c26179b1ca53b528780e6d98"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "b4b51dc9a77b799585740ae6090902dc5b565de7",
+            "bytes": 3046,
+            "sha256": "bcaba3dee0612b8fc856a68bc75ff68cd1044443c26179b1ca53b528780e6d98"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "b4b51dc9a77b799585740ae6090902dc5b565de7",
+        "bytes": 3046,
+        "sha256": "bcaba3dee0612b8fc856a68bc75ff68cd1044443c26179b1ca53b528780e6d98"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Production error classification",
+        "disposition": "Exact current file equals all three originals.",
+        "detail": "The newly introduced historical classifier is already registered and used in current source. Matching requires object length 3, method, version, recognized kind and matching numeric code. Retain current byte-for-byte."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+      "parent": null,
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c7187096e96213e9ffdfb61203afc8d9b51491ca",
+            "bytes": 2955,
+            "sha256": "31b6ac62377ba100ff5cc72bbc09681e3e395f4e60a8a5297f0cd8ebe5820313"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "c7187096e96213e9ffdfb61203afc8d9b51491ca",
+            "bytes": 2955,
+            "sha256": "31b6ac62377ba100ff5cc72bbc09681e3e395f4e60a8a5297f0cd8ebe5820313"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "9eba834eeb48afb14656bf48d6cd427c2fd1d93e",
+            "bytes": 2754,
+            "sha256": "562b7566c773bef94d82ed16e9eb9fbc4d7d3c26d9ee07d2a6ebb7fff083ff4f"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "652a8c5f9dac06e6d547ff16a45fc49b6d8eee16",
+        "bytes": 2591,
+        "sha256": "6d3e89548b2e173539a93e2b3dcc2427a127e56868168d94dda91ff56781d404"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Metadata control source",
+        "disposition": "Keep three current metadata tests; retain the fourth original Mac ARM capability requirement in original ancestry only.",
+        "detail": "400/6f first three complete test functions are byte-identical to current. f808 changes formatting of the malformed-data function. The original fourth test unconditionally asserts macOS+aarch64 and a true runtime capability. It belongs to the frozen Mac ARM diagnostic qualification and is not equivalent to a portable current test. Its two original assertions are preserved in the original blob, not claimed to run or be satisfied now."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/client.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "329cd5a34cb35652fc6314507e80bcfe42c9649c",
+        "bytes": 119478,
+        "sha256": "b0cc65afd9f8bcf4fa6dbab5fb8e857557297c52420803251396d2864b7a8b4a"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7aed890bc0e4622c77ca9b2a32a630d596a20832",
+            "bytes": 122471,
+            "sha256": "cbdf9174270b8ad181652fd9bf8d6da60245ae4c46a63a64befb4bc9222f0e30"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "7aed890bc0e4622c77ca9b2a32a630d596a20832",
+            "bytes": 122471,
+            "sha256": "cbdf9174270b8ad181652fd9bf8d6da60245ae4c46a63a64befb4bc9222f0e30"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "4417df29495880c89fbe299d560955d82383d2c1",
+            "bytes": 122225,
+            "sha256": "0c43690252574dbc2632071e7731f03fe777eb5ef5fb0a4ee80f8d32e90e441e"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8a8b6fffb3a7680cd2fa27556ec3eed38298e7ab",
+        "bytes": 127612,
+        "sha256": "9f1805282b823478b5d4dacbe56510932cce9c75b8dc755d6035612d9469a444"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Production RPC call and client controls",
+        "disposition": "Retain current production and all current controls.",
+        "detail": "Both new historical classification controls already exist. 400/6f have identical production handling to current; f808 differs in import placement and formatting. Current Windows initialization uses an existing cmd.exe batch fixture/read keepalive and a ten-second timeout rather than the old PowerShell/one-second fixture. Current also has discovery_replay_uses_the_replacement_connection, which proves replay targets the replacement connection; incoming would delete it. The two Unix process controls and helpers are exactly preserved across all five source versions."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/lib.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "8a2616a2001bcbb06b2b9bd1420c274c1c73cb81",
+        "bytes": 8844,
+        "sha256": "52b29e12c0c4584d327326ae2a6dee376542142b3534ee88607a6e2de23b4b92"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "096f712446110133d3b77fe7179c18434de04ff2",
+            "bytes": 8871,
+            "sha256": "09708562836a74a29104d51ee7acd839b241e8f5c46f1d6c7b3614f2fc55a5c0"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "096f712446110133d3b77fe7179c18434de04ff2",
+            "bytes": 8871,
+            "sha256": "09708562836a74a29104d51ee7acd839b241e8f5c46f1d6c7b3614f2fc55a5c0"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "096f712446110133d3b77fe7179c18434de04ff2",
+            "bytes": 8871,
+            "sha256": "09708562836a74a29104d51ee7acd839b241e8f5c46f1d6c7b3614f2fc55a5c0"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "096f712446110133d3b77fe7179c18434de04ff2",
+        "bytes": 8871,
+        "sha256": "09708562836a74a29104d51ee7acd839b241e8f5c46f1d6c7b3614f2fc55a5c0"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Module registration",
+        "disposition": "Exact current equals all three original postimages.",
+        "detail": "The private error module is already registered; original parent-to-tip registration delta is fully retained. No public visibility expansion is proposed."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/local_file_system_authorized_read_tests.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "1f61a8f4546c33275a3db712f95db1ae71d0d9a7",
+        "bytes": 13917,
+        "sha256": "cbbc67a65b73deffe5798e0f197ade1f9c3e01687a624c19b57cd6fffbb571fd"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "96bb01ad55e75e932f9b4dba5603f6ddc4d03101",
+            "bytes": 14235,
+            "sha256": "7c7934c1166f6a5d9b4e882392447ca277859872c38da4732714690549eedd3b"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "96bb01ad55e75e932f9b4dba5603f6ddc4d03101",
+            "bytes": 14235,
+            "sha256": "7c7934c1166f6a5d9b4e882392447ca277859872c38da4732714690549eedd3b"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "96bb01ad55e75e932f9b4dba5603f6ddc4d03101",
+            "bytes": 14235,
+            "sha256": "7c7934c1166f6a5d9b4e882392447ca277859872c38da4732714690549eedd3b"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "90eeca7bf027bd5f4dea393e64bb759199897f52",
+        "bytes": 14487,
+        "sha256": "199a6731800337dc0b40b4f6670f9428d20a2d937d150fc5ff3eb9515982a074"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Stable-handle policy and identity controls",
+        "disposition": "Keep all twelve current tests and the current canonical-root helper.",
+        "detail": "Eleven full test functions are exact across each original/current comparison. The deny-glob test additionally proves the same canonical target can be read before its deny rule is introduced, then keeps the original denial/no-secret behavior. Current helper canonicalizes its supplied root; donor would remove that current helper behavior. Historical replacement/ABA/hardlink controls are retained but not executed."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/remote_file_system.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a578c0548e8b7437979e749dbcfa4d3f6a263835",
+        "bytes": 22105,
+        "sha256": "b2a37a65c1ef55b76b2ef5f55bc573137a02eda095b8d359f157b5d46df1bbeb"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d2e06d780e1a291dcf036114e0f8ef1b63b56093",
+            "bytes": 24966,
+            "sha256": "3fd2f36072551c0e3c874a0070490c22b59af48834f51682cea0ada3cd621cf0"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "d2e06d780e1a291dcf036114e0f8ef1b63b56093",
+            "bytes": 24966,
+            "sha256": "3fd2f36072551c0e3c874a0070490c22b59af48834f51682cea0ada3cd621cf0"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "da7b3bbfcc1c303686a088b4540bbe548492ed8f",
+            "bytes": 24348,
+            "sha256": "7f26680bfa25105b0d3f0e5c84d5921a455b7e4779baa688f898813d4c5e1f67"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "d2e06d780e1a291dcf036114e0f8ef1b63b56093",
+        "bytes": 24966,
+        "sha256": "3fd2f36072551c0e3c874a0070490c22b59af48834f51682cea0ada3cd621cf0"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Production consumer and mapper controls",
+        "disposition": "Current is exact 400/6f postimage; retain it over f808 layout variant.",
+        "detail": "Preserves typed metadata, fixed redacted legacy errors, capability cache, encoded/decoded bounds, no generic fallback and no retry. Six test functions remain. f808 changes formatting in two mapper tests and method-call layout only; current import/format convention is retained."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/remote_file_system_path_uri_tests.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "31a558947344e36b9eb3cabcc024639c169f0d47",
+        "bytes": 33894,
+        "sha256": "b7c755fbe11fa0b6e4d41e68e40a66a2f6e2eb93438520a175cf35843e87a23c"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "134b5c85e8a7368946b97df04ed14827095099fb",
+            "bytes": 41891,
+            "sha256": "d36f301f99f4c2563b8c40e555313bd1814b6c536c9a7146a1296684d053174b"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "134b5c85e8a7368946b97df04ed14827095099fb",
+            "bytes": 41891,
+            "sha256": "d36f301f99f4c2563b8c40e555313bd1814b6c536c9a7146a1296684d053174b"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "5e558fa6bb21f9fcdb10c960e4942a4b1ddc0b11",
+            "bytes": 41717,
+            "sha256": "b8ec660a3ff6b1aa5e1ae4e29a983a71195c554546b6b7e09eb9d8a8e716acdd"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "80cd51ba2e4c535704f136fe9a64005edfe3bf66",
+        "bytes": 41989,
+        "sha256": "8064d93dacf61dfa163d7150043103a3cd94399d9f4e7ca1ad1869d94650e8e4"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Framed RPC, URI, capability and response controls",
+        "disposition": "Keep all thirteen current tests and helpers.",
+        "detail": "Seven complete functions differ from 400/6f only by current max_bytes parameter-name comments; six are exact. f808 also has formatting differences in the same controls. The original arrays of malformed/version/code/kind cases, fixed-kind/message assertions, zero-request unsupported checks and recording server rejection of fallback messages remain. No test is run."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/src/server/file_system_handler.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "30bb796a06eb7c9b5ebb68f5ace501ce8a15aedf",
+        "bytes": 16051,
+        "sha256": "e6e872f442cbb6e76151f96adaca2b04f99d5aade7fd2ae0b91b30b404b596c4"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cd54ebe251ceefc3368850ffb19b7a855fe0ef63",
+            "bytes": 17715,
+            "sha256": "48fc0c9c61afe0350fa7f8a80656059e6b91e04b3e9f6e8f828e65dd905b0ba6"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "cd54ebe251ceefc3368850ffb19b7a855fe0ef63",
+            "bytes": 17715,
+            "sha256": "48fc0c9c61afe0350fa7f8a80656059e6b91e04b3e9f6e8f828e65dd905b0ba6"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "f4ba6b28cf8726756fb24a8186d2e2d414561513",
+            "bytes": 17574,
+            "sha256": "a7f86c8778c27f0ea9a2745fa539be835e2d1a70c49f1daea5af401ad4f186bd"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "a4b7d79c46590d83d8e14c35b5658cf48b71b928",
+        "bytes": 17601,
+        "sha256": "09e3706e1ecee8073dbea67a2cfc4a0546372e63dbb3dd202fc5e69490aba8af"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Server authorized-read mapper",
+        "disposition": "Keep current implementation and both current tests.",
+        "detail": "Only authorized-read errors receive scoped metadata; generic filesystem error behavior stays unchanged. PermissionDenied and the authorized sentinel InvalidData map to recognized typed metadata; other kinds preserve generic mapping. 400/6f differ by the current local use import, method comment and local name; f808 adds formatting differences. This review read the concrete LocalFileSystem caller chain, not just the mapper tests."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "5ca50810629fa6debd6531e06866a197caf96a36",
+        "bytes": 4623,
+        "sha256": "3c9a365dab6cdb003fe843f58e41d2d6b1a2c1d7fd3bdb8de291a15210a7f0e9"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "57f54e2b68d12ba0a80002b4578a90a89ca4cd00",
+            "bytes": 4823,
+            "sha256": "ee1e7812a638ba74bab65ba29ab2045198f2aaf612914140477cdb7421e6bb2f"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "57f54e2b68d12ba0a80002b4578a90a89ca4cd00",
+            "bytes": 4823,
+            "sha256": "ee1e7812a638ba74bab65ba29ab2045198f2aaf612914140477cdb7421e6bb2f"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "57f54e2b68d12ba0a80002b4578a90a89ca4cd00",
+            "bytes": 4823,
+            "sha256": "ee1e7812a638ba74bab65ba29ab2045198f2aaf612914140477cdb7421e6bb2f"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "94fefd00775785318e48c2743a903d2a838b2fec",
+        "bytes": 5531,
+        "sha256": "3c5ed8309912e7eccb442df7c872c604f9daea8c3b85aee7f8a853749ecc6e16"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Product RPC integration source",
+        "disposition": "Retain current capability-dependent test and over-bound assertion.",
+        "detail": "Original requires capability=true unconditionally. Current asserts advertisement equals success of a valid request, checks the exact Unsupported response where unavailable, retains the exact policy denial/no-secret assertion where supported, and adds a real over-bound RPC denial assertion. Unix root canonicalization and non-Unix native path are explicit. This is a documented platform-contract difference, not an unchanged original assertion set or a runtime PASS."
+      }
+    },
+    {
+      "path": "codex-rs/exec-server/tests/file_system_unix.rs",
+      "parent": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "2ebd7e53986eb4cceaabaad4b8bc1b3f55ba1d64",
+        "bytes": 58996,
+        "sha256": "79651ba2e486920d21f7ca6c1342fb2d91df3c8e07e51cde45c341afd59223d1"
+      },
+      "originals": [
+        {
+          "commit": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "542dbbf52283b03a360a9bf915b5330d3675604f",
+            "bytes": 59109,
+            "sha256": "77eca15b11cc8eedb13b4573299735f67653926bad7a930e5b34c05dbc21b2c4"
+          }
+        },
+        {
+          "commit": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "542dbbf52283b03a360a9bf915b5330d3675604f",
+            "bytes": 59109,
+            "sha256": "77eca15b11cc8eedb13b4573299735f67653926bad7a930e5b34c05dbc21b2c4"
+          }
+        },
+        {
+          "commit": "f808b370af071005fe7c8024e1896197f5c094bb",
+          "binding": {
+            "mode": "100644",
+            "type": "blob",
+            "oid": "542dbbf52283b03a360a9bf915b5330d3675604f",
+            "bytes": 59109,
+            "sha256": "77eca15b11cc8eedb13b4573299735f67653926bad7a930e5b34c05dbc21b2c4"
+          }
+        }
+      ],
+      "selected_current": {
+        "mode": "100644",
+        "type": "blob",
+        "oid": "cf11b2fe10f1426b47ae8cf83e8e407b027137f4",
+        "bytes": 61164,
+        "sha256": "4deb9e1890925014348bcbd943865bcb3265f1239d4e1e0556961f9ced438339"
+      },
+      "current_c1_equals_bf054": true,
+      "review": {
+        "role": "Unix local/remote integration source",
+        "disposition": "Keep all thirty-four current test functions and their current platform branches.",
+        "detail": "Thirty-two complete functions are exact. Two bounded authorized-read controls retain all cases but distinguish a non-macOS remote endpoint's explicit Unsupported/no-fallback result from supported macOS remote typed errors and local stream behavior. Old unconditional remote success/InvalidData expectations are not adopted on unsupported endpoints. Original expectations remain recoverable from each true parent blob. No race/security control was executed."
+      }
+    }
+  ],
+  "decision": "Retain all ten exact current Rust files and the absence of all four historical diagnostic paths. Admit only the three original commits as genuine parents plus one inert retention record. No missing production capability requiring a new source edit was found in this bounded family.",
+  "coverage": {
+    "review_base": "c1bc287fc0ac118ebaf5c6e66aee8fd56b6e620c",
+    "final_rebound_base": "bf054a1e9ed0ae70ae65919346b8169ab167514e",
+    "method": "All ten current Rust files were read completely, together with every complete a32-to-original and current-to-original Rust diff, including all five f808-only variant diffs. Exact native forward and reverse replay closes every original/parent/current version. Four diagnostic paths and all ten unique diagnostic blobs were independently reviewed by retention_review and its full report was read by ci_audit. This is not a claim that each repeated full file was independently re-read linearly.",
+    "materialized_scope": "14 paths; 40 unique path blobs (30 Rust and 10 diagnostic), 60 non-absent commit/path version bindings across a32, c1 and three original tips. Context blobs are separate.",
+    "execution": "Only own data collectors and native Git/text proofs ran. No historical Python, diagnostic workflow, Rust program, test, formatter, model, race/security/fault fixture or compiler was executed.",
+    "qualification": "Static source/history acceptance only. No diagnostic PASS, Mac ARM capability availability, Windows behavior, native owner result or current CI qualification is inherited.",
+    "boundary": "Current source pins are exact across c1 and bf054. bf054 already contains the reviewed a32 ancestry, so each sibling contributes exactly one novel commit."
+  },
+  "production_chain": [
+    {
+      "step": "Registration",
+      "finding": "Current lib.rs registers private authorized_read_error and current client/remote/server modules. The error module registers its existing three tests. No new public API, dependency, manifest or lock is required by this family."
+    },
+    {
+      "step": "Server entry",
+      "finding": "FileSystemHandler::read_file_authorized rejects invalid bounds, then checks stable_handle_authorized_read_available before invoking LocalFileSystem. Unsupported platforms return the original explicit Unsupported error; the generic read method is not substituted."
+    },
+    {
+      "step": "Stable handle callee",
+      "finding": "The unchanged a32/current local_file_system.rs macOS override uses the existing kernel capability probe, regular-file open, unique device/inode and single-link identity, actual handle-derived path and policy/read-deny validation, then identity-checked secure reopen. All read/seek/open failures are redacted. Its only InvalidData return in this authorized method is the bounded-read sentinel branch; other access errors are reclassified before reaching the server mapper. Helpers and capability probe were read as source only."
+    },
+    {
+      "step": "Platform separation",
+      "finding": "Only macOS overrides the bounded authorized trait method; the server capability check prevents the non-macOS generic stream implementation from being used for this remote protocol. Local non-macOS trait behavior is distinct and remains unchanged. Capability is a runtime-probe result, not a compile-time promise."
+    },
+    {
+      "step": "Error metadata",
+      "finding": "AuthorizedReadFailure accepts exactly three metadata fields, exact authorized method, integer version 1, a recognized kind and matching legacy code. Human-readable peer text never chooses the classification. PermissionDenied and BoundExceeded use fixed messages."
+    },
+    {
+      "step": "Client propagation",
+      "finding": "The private classified client method calls the same authorized RPC and preserves typed metadata separately from the existing public ExecServerError. Closed transport remains Disconnected; unrecognized server metadata preserves the existing error-code route. No transport or filesystem retry is added by classification."
+    },
+    {
+      "step": "Remote consumer",
+      "finding": "RemoteFileSystem validates positive/nonoverflowing bounds before connection, requires cached explicit capability, preserves wire path/sandbox authority, uses the authorized RPC only, and checks encoded length, base64 validity and decoded length. Typed failures become fixed IO errors; legacy/malformed errors use existing redacted fallback rather than untrusted messages or a generic file read."
+    }
+  ],
+  "non_equivalences": [
+    "Original Mac ARM capability-required test is not restored to the portable current test module; original source and both assertions remain in ancestry, with no current capability qualification.",
+    "Original RPC and two Unix controls' unconditional supported-remote expectations are replaced in current source by explicit platform/capability contracts; those differences are recorded, not counted as literal assertion preservation.",
+    "Current Windows fixture is a real source/lifecycle adaptation, not byte-equivalent to the old PowerShell fixture; retain current.",
+    "Current adds a replacement-connection replay control and a positive pre-deny canonical read; retaining only donor source would lose them.",
+    "Three diagnostic variants differ: 6f strengthens stderr/parser success rules; f808 has five distinct Rust postimages and a distinct closure-label predicate. No three-way execution equivalence is claimed.",
+    "Historical diagnostic scripts remain absent from the selected tree. This does not assert a replacement current Mac ARM diagnostic receipt exists."
+  ],
+  "build_registration": {
+    "cargo": "Current Cargo.toml and original Cargo.toml were fully compared. The three sibling commits do not modify Cargo.toml/Cargo.lock. Current has its existing explicit fs-helper binary and Windows library-loader feature, without the old target-specific cargo-bin dev edge. Preserve current.",
+    "bazel": "Original and current BUILD explicitly give both unit and integration owners --test-threads=1. The actual defs macro and shell launcher propagate those args. Current packaged Windows helper/runfile declarations remain intact; none is restored from old raw executable naming.",
+    "no_claim": "No Cargo metadata, dependency resolver, Bazel analysis or test runner ran. Static module/glob/build-path registration is not execution qualification."
+  },
+  "control_accounting": {
+    "method": "Pure text lexical masking of nested comments/strings/chars, balanced full-function extraction, test attributes mapped to their next function; source programs are never imported/executed. This proves bytes only, not equivalence of changed bodies.",
+    "counts_are_function_definitions_not_executed_libtest_cases": true,
+    "totals": {
+      "400a3ce92a455599bb67af8cc2ebbec06384ce3d": {
+        "original_function_definitions": 91,
+        "selected_current_function_definitions": 91,
+        "whole_functions_byte_exact": 78,
+        "changed_or_absent_function_definitions": 13
+      },
+      "6f0e91e1d2479d73ae28097e930e16c4ed331911": {
+        "original_function_definitions": 91,
+        "selected_current_function_definitions": 91,
+        "whole_functions_byte_exact": 78,
+        "changed_or_absent_function_definitions": 13
+      },
+      "f808b370af071005fe7c8024e1896197f5c094bb": {
+        "original_function_definitions": 91,
+        "selected_current_function_definitions": 91,
+        "whole_functions_byte_exact": 72,
+        "changed_or_absent_function_definitions": 19
+      }
+    },
+    "complete_mapping": [
+      {
+        "path": "codex-rs/exec-server/src/authorized_read_error.rs",
+        "original_blob": "b4b51dc9a77b799585740ae6090902dc5b565de7",
+        "current_blob": "b4b51dc9a77b799585740ae6090902dc5b565de7",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [],
+        "nonexact_functions": [],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+        "original_blob": "c7187096e96213e9ffdfb61203afc8d9b51491ca",
+        "current_blob": "652a8c5f9dac06e6d547ff16a45fc49b6d8eee16",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911"
+        ],
+        "exact_function_names": [
+          "authorized_read_failure_metadata_roundtrips_without_remote_messages",
+          "absent_malformed_unknown_and_wrong_method_metadata_is_not_classified",
+          "recognized_metadata_requires_matching_legacy_error_code"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "diagnostic_macos_arm_stable_handle_capability_is_required",
+            "original": {
+              "bytes": 265,
+              "sha256": "7778655b19992070e321805d7b97fba6a8b314f4df0adfd4853c9d17fee2aaac",
+              "assertion_macro_count": 2,
+              "expect_count": 0
+            },
+            "selected_current": null,
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "original_platform_diagnostic_retained_only_in_history",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "The original function has two unconditional assertions requiring macOS+aarch64 and a successful runtime stable-handle capability probe. Current is portable and deliberately has no such function. No current capability PASS or replacement Mac ARM diagnostic receipt is claimed.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+        "original_blob": "9eba834eeb48afb14656bf48d6cd427c2fd1d93e",
+        "current_blob": "652a8c5f9dac06e6d547ff16a45fc49b6d8eee16",
+        "original_commits": [
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [
+          "authorized_read_failure_metadata_roundtrips_without_remote_messages",
+          "recognized_metadata_requires_matching_legacy_error_code"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "absent_malformed_unknown_and_wrong_method_metadata_is_not_classified",
+            "original": {
+              "bytes": 1341,
+              "sha256": "e9607b030f51da42570b7df75f5e235e19c0a59f1903813b06c3fd327051e415",
+              "assertion_macro_count": 1,
+              "expect_count": 0
+            },
+            "selected_current": {
+              "bytes": 1502,
+              "sha256": "6ec6697ed58a1eca1d2d3ed56831cac678e5a89a24dbdbf965a9fb068af41406",
+              "assertion_macro_count": 1,
+              "expect_count": 0
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "formatting_only_variant",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Complete original/current diff review found layout/import-format differences in the f808 variant, retaining the same case values, call arguments and assertions. The full original function is not byte-identical, so the exact-byte counter does not count it.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "diagnostic_macos_arm_stable_handle_capability_is_required",
+            "original": {
+              "bytes": 225,
+              "sha256": "d1a26ef8dba7d9280f74f2661db137b4c779b9078049778bd80172d2527220b6",
+              "assertion_macro_count": 2,
+              "expect_count": 0
+            },
+            "selected_current": null,
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "original_platform_diagnostic_retained_only_in_history",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "The original function has two unconditional assertions requiring macOS+aarch64 and a successful runtime stable-handle capability probe. Current is portable and deliberately has no such function. No current capability PASS or replacement Mac ARM diagnostic receipt is claimed.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/client.rs",
+        "original_blob": "7aed890bc0e4622c77ca9b2a32a630d596a20832",
+        "current_blob": "8a8b6fffb3a7680cd2fa27556ec3eed38298e7ab",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911"
+        ],
+        "exact_function_names": [
+          "authorized_read_call_preserves_only_recognized_metadata_and_transport_behavior",
+          "authorized_read_call_does_not_classify_old_or_unrecognized_peer_errors",
+          "process_start_propagates_caller_trace_context_across_background_task",
+          "connect_stdio_command_initializes_json_rpc_client",
+          "connect_for_transport_initializes_stdio_command",
+          "dropping_stdio_client_terminates_spawned_process",
+          "malformed_stdio_message_terminates_spawned_process",
+          "process_events_are_delivered_in_seq_order_when_notifications_are_reordered",
+          "transport_disconnect_fails_sessions_and_rejects_new_sessions",
+          "environment_info_is_cached",
+          "remote_websocket_client_resumes_session",
+          "session_write_retries_same_write_id_after_recovery",
+          "explicit_resume_drains_notifications_before_initialize_response",
+          "initial_connection_is_shared_by_all_waiters",
+          "terminal_stdio_startup_failure_is_remembered",
+          "retryable_startup_failure_does_not_burn_environment",
+          "failed_reconnect_does_not_burn_environment",
+          "wake_notifications_do_not_block_other_sessions"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "connect_stdio_command_initializes_json_rpc_client_on_windows",
+            "original": {
+              "bytes": 993,
+              "sha256": "bb7a2cd3edb0dc3a3ebdb3092ee689aebca2784b0f54e80eb36d17611510e93e",
+              "assertion_macro_count": 1,
+              "expect_count": 1
+            },
+            "selected_current": {
+              "bytes": 1585,
+              "sha256": "7447443ca32947cb43dfe911da0f403579c6fadc17e066473360f32a7168bce7",
+              "assertion_macro_count": 1,
+              "expect_count": 1
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_windows_lifecycle_fixture_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Current cmd.exe batch fixture keeps stdin/read lifecycle alive and uses its existing ten-second timeout. Original PowerShell/one-second fixture differs materially. Retain current implementation and assertion; do not call the old and current fixtures byte-equivalent or claim a Windows execution result.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": [
+          {
+            "name": "discovery_replay_uses_the_replacement_connection",
+            "binding": {
+              "start": 118751,
+              "end": 123279,
+              "line": 3119,
+              "bytes": 4528,
+              "sha256": "9b98d9c56538b25f06930e866fd5e2134cc7de93a6d7c9b9f1f910652dfccfeb",
+              "assertion_macro_count": 6,
+              "expect_count": 8
+            },
+            "disposition": "Retain the current complete replacement-connection replay control. Incoming source would remove it; no execution is claimed."
+          }
+        ]
+      },
+      {
+        "path": "codex-rs/exec-server/src/client.rs",
+        "original_blob": "4417df29495880c89fbe299d560955d82383d2c1",
+        "current_blob": "8a8b6fffb3a7680cd2fa27556ec3eed38298e7ab",
+        "original_commits": [
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [
+          "process_start_propagates_caller_trace_context_across_background_task",
+          "connect_stdio_command_initializes_json_rpc_client",
+          "connect_for_transport_initializes_stdio_command",
+          "dropping_stdio_client_terminates_spawned_process",
+          "malformed_stdio_message_terminates_spawned_process",
+          "process_events_are_delivered_in_seq_order_when_notifications_are_reordered",
+          "transport_disconnect_fails_sessions_and_rejects_new_sessions",
+          "environment_info_is_cached",
+          "remote_websocket_client_resumes_session",
+          "session_write_retries_same_write_id_after_recovery",
+          "explicit_resume_drains_notifications_before_initialize_response",
+          "initial_connection_is_shared_by_all_waiters",
+          "terminal_stdio_startup_failure_is_remembered",
+          "retryable_startup_failure_does_not_burn_environment",
+          "failed_reconnect_does_not_burn_environment",
+          "wake_notifications_do_not_block_other_sessions"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "authorized_read_call_preserves_only_recognized_metadata_and_transport_behavior",
+            "original": {
+              "bytes": 800,
+              "sha256": "cbc8ad69ac6b5469489d6b664dd531f95821a709ff8f3d708a0b7401a610d66a",
+              "assertion_macro_count": 4,
+              "expect_count": 2
+            },
+            "selected_current": {
+              "bytes": 850,
+              "sha256": "04ffa690588b98c42caef9b84edc4afd7c725061f684eceae1fadf56bb1537e7",
+              "assertion_macro_count": 4,
+              "expect_count": 2
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "formatting_only_variant",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Complete original/current diff review found layout/import-format differences in the f808 variant, retaining the same case values, call arguments and assertions. The full original function is not byte-identical, so the exact-byte counter does not count it.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_read_call_does_not_classify_old_or_unrecognized_peer_errors",
+            "original": {
+              "bytes": 1017,
+              "sha256": "724126e461e16b302639a7e35426a6502310988eb818dc42a154d55d2f720547",
+              "assertion_macro_count": 2,
+              "expect_count": 1
+            },
+            "selected_current": {
+              "bytes": 1156,
+              "sha256": "ab496837ac4a6750e4665a834322a0db6499b53cd317fef94a6107c89349a29c",
+              "assertion_macro_count": 2,
+              "expect_count": 1
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "formatting_only_variant",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Complete original/current diff review found layout/import-format differences in the f808 variant, retaining the same case values, call arguments and assertions. The full original function is not byte-identical, so the exact-byte counter does not count it.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "connect_stdio_command_initializes_json_rpc_client_on_windows",
+            "original": {
+              "bytes": 993,
+              "sha256": "bb7a2cd3edb0dc3a3ebdb3092ee689aebca2784b0f54e80eb36d17611510e93e",
+              "assertion_macro_count": 1,
+              "expect_count": 1
+            },
+            "selected_current": {
+              "bytes": 1585,
+              "sha256": "7447443ca32947cb43dfe911da0f403579c6fadc17e066473360f32a7168bce7",
+              "assertion_macro_count": 1,
+              "expect_count": 1
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_windows_lifecycle_fixture_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Current cmd.exe batch fixture keeps stdin/read lifecycle alive and uses its existing ten-second timeout. Original PowerShell/one-second fixture differs materially. Retain current implementation and assertion; do not call the old and current fixtures byte-equivalent or claim a Windows execution result.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": [
+          {
+            "name": "discovery_replay_uses_the_replacement_connection",
+            "binding": {
+              "start": 118751,
+              "end": 123279,
+              "line": 3119,
+              "bytes": 4528,
+              "sha256": "9b98d9c56538b25f06930e866fd5e2134cc7de93a6d7c9b9f1f910652dfccfeb",
+              "assertion_macro_count": 6,
+              "expect_count": 8
+            },
+            "disposition": "Retain the current complete replacement-connection replay control. Incoming source would remove it; no execution is claimed."
+          }
+        ]
+      },
+      {
+        "path": "codex-rs/exec-server/src/lib.rs",
+        "original_blob": "096f712446110133d3b77fe7179c18434de04ff2",
+        "current_blob": "096f712446110133d3b77fe7179c18434de04ff2",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [],
+        "nonexact_functions": [],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/local_file_system_authorized_read_tests.rs",
+        "original_blob": "96bb01ad55e75e932f9b4dba5603f6ddc4d03101",
+        "current_blob": "90eeca7bf027bd5f4dea393e64bb759199897f52",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [
+          "stable_handle_read_rejects_hardlink_provenance_ambiguity",
+          "stable_handle_read_authorizes_resolved_symlink_target",
+          "stable_handle_read_rejects_parent_symlink_replacement",
+          "stable_handle_read_rejects_parent_directory_decoy",
+          "stable_handle_read_rejects_file_path_identity_aba",
+          "stable_handle_read_is_bound_to_opened_inode_after_path_replacement",
+          "stable_handle_read_keeps_authorized_handle_after_later_hardlink",
+          "stable_handle_read_rejects_hardlink_added_before_reopen",
+          "stable_handle_read_redacts_missing_target_path",
+          "stable_handle_read_rejects_unlinked_initial_handle",
+          "stable_handle_bounded_read_never_returns_oversize_prefix"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "stable_handle_read_applies_deny_glob_to_resolved_target",
+            "original": {
+              "bytes": 1346,
+              "sha256": "490bf8004283eda88e7b42f28a04c2063e6dbc3924c54fcff0ff0ce722c20ec3",
+              "assertion_macro_count": 2,
+              "expect_count": 1
+            },
+            "selected_current": {
+              "bytes": 1497,
+              "sha256": "b246bb8281578ef47cf3a08e191455780da3bc2f3dacf236575e3f885bd96439",
+              "assertion_macro_count": 3,
+              "expect_count": 1
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_positive_and_canonical_root_control_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Current first proves a canonical target succeeds without the deny rule, then preserves the denial/no-secret expectation. Current canonical-root helper is retained. Incoming would remove this positive observation and helper behavior; original replacement/identity cases are kept as source, not executed.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/remote_file_system.rs",
+        "original_blob": "d2e06d780e1a291dcf036114e0f8ef1b63b56093",
+        "current_blob": "d2e06d780e1a291dcf036114e0f8ef1b63b56093",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911"
+        ],
+        "exact_function_names": [
+          "remote_sandbox_context_drops_unused_cwd",
+          "remote_sandbox_context_preserves_required_cwd",
+          "transport_errors_map_to_broken_pipe",
+          "typed_authorized_read_errors_preserve_fixed_kind_and_message",
+          "old_peer_or_unknown_metadata_uses_existing_redacted_error_fallback",
+          "authorized_read_transport_errors_are_fixed"
+        ],
+        "nonexact_functions": [],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/remote_file_system.rs",
+        "original_blob": "da7b3bbfcc1c303686a088b4540bbe548492ed8f",
+        "current_blob": "d2e06d780e1a291dcf036114e0f8ef1b63b56093",
+        "original_commits": [
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [
+          "remote_sandbox_context_drops_unused_cwd",
+          "remote_sandbox_context_preserves_required_cwd",
+          "transport_errors_map_to_broken_pipe",
+          "authorized_read_transport_errors_are_fixed"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "typed_authorized_read_errors_preserve_fixed_kind_and_message",
+            "original": {
+              "bytes": 841,
+              "sha256": "8696a562c887e24c81ef68646c88e67f0a9a15c219e9d73b922f96405c9651ee",
+              "assertion_macro_count": 2,
+              "expect_count": 0
+            },
+            "selected_current": {
+              "bytes": 1024,
+              "sha256": "18c114c3109ddf689938a17fd5d193f194fef2d890949f5700f184d18798d1fe",
+              "assertion_macro_count": 2,
+              "expect_count": 0
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "formatting_only_variant",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Complete original/current diff review found layout/import-format differences in the f808 variant, retaining the same case values, call arguments and assertions. The full original function is not byte-identical, so the exact-byte counter does not count it.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "old_peer_or_unknown_metadata_uses_existing_redacted_error_fallback",
+            "original": {
+              "bytes": 1053,
+              "sha256": "e2c600bb7e17c82a9e66d5feb629ce026a9c447ddf46a23399c5e3538b1f39d9",
+              "assertion_macro_count": 2,
+              "expect_count": 0
+            },
+            "selected_current": {
+              "bytes": 1488,
+              "sha256": "00f05933252110b62a7a35a7611bb8dcd477cbadb83b06622b532684328fc328",
+              "assertion_macro_count": 2,
+              "expect_count": 0
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "formatting_only_variant",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Complete original/current diff review found layout/import-format differences in the f808 variant, retaining the same case values, call arguments and assertions. The full original function is not byte-identical, so the exact-byte counter does not count it.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/remote_file_system_path_uri_tests.rs",
+        "original_blob": "134b5c85e8a7368946b97df04ed14827095099fb",
+        "current_blob": "80cd51ba2e4c535704f136fe9a64005edfe3bf66",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911"
+        ],
+        "exact_function_names": [
+          "remote_file_system_sends_path_and_sandbox_cwd_uris_without_native_conversion",
+          "authorized_read_rejects_invalid_bounds_before_connecting",
+          "concurrent_remote_metadata_requests_share_only_in_flight_results",
+          "concurrent_remote_metadata_errors_are_shared_but_retried",
+          "remote_metadata_starts_fresh_after_intervening_filesystem_mutation",
+          "remote_metadata_requests_do_not_cross_path_or_sandbox_boundaries"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "authorized_reads_use_cached_capability_and_preserve_wire_authority",
+            "original": {
+              "bytes": 1017,
+              "sha256": "f977efbaaf09f0e5b2f60500ed9383a1a4baf12fedd8a3fdc0134c968909b046",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 1031,
+              "sha256": "8f0905cc933a5cbba739a0920abef14d06d80118595e6b9dce016d3674dfb344",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_reads_reject_oversized_and_invalid_responses",
+            "original": {
+              "bytes": 1049,
+              "sha256": "ec8bd67b85087e3d85d2e270e84101198d99aa5db0404723434b39bd30c4f8d3",
+              "assertion_macro_count": 2,
+              "expect_count": 3
+            },
+            "selected_current": {
+              "bytes": 1063,
+              "sha256": "37b2eacefd8b941274e7e09892e85e2f57421fd5a3995f3d59793b1f9b2b458a",
+              "assertion_macro_count": 2,
+              "expect_count": 3
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_reads_fail_closed_for_legacy_or_disabled_capability",
+            "original": {
+              "bytes": 968,
+              "sha256": "ea20b9b2ab29b45087fe6f256e53e982fb7593e15ae116146b847f13f81e16bc",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 982,
+              "sha256": "1598024c3bea64e267cd8e10630cfce0ca55cdea65a3f6cd3723dd692f8e0f19",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_reads_fail_closed_for_explicit_false_capability_on_fresh_connection",
+            "original": {
+              "bytes": 944,
+              "sha256": "5500739f39570e6cd69f5235bc36392680478e53b59e9096167c5c386541eceb",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 958,
+              "sha256": "d5d53040780c63c1019270c7e7cb1f49528aa66670256bfb1a4fdbb9d834e844",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_read_redacts_all_remote_server_errors",
+            "original": {
+              "bytes": 1435,
+              "sha256": "48e12697e7040eb60b5ed72392a84cfc3070faf99fd1be1962b6bcb3af0e52d9",
+              "assertion_macro_count": 3,
+              "expect_count": 3
+            },
+            "selected_current": {
+              "bytes": 1449,
+              "sha256": "b7403b6d1fc7c31828a612fb3e90b33846c7d7c7359d215436e5f3d5725862c6",
+              "assertion_macro_count": 3,
+              "expect_count": 3
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_read_recognized_metadata_survives_framed_rpc_without_fallback",
+            "original": {
+              "bytes": 2140,
+              "sha256": "2f2e2679e80e8c8af0108be99c9ae84e0a2a6d0aa05866ab5cdf7546ff92e0a7",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 2154,
+              "sha256": "de292739d42b54040d9b5cf52d851ac8a66106be59ae21000fdb897c4330bcc2",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_read_unrecognized_metadata_keeps_legacy_errors_without_read_fallback",
+            "original": {
+              "bytes": 4862,
+              "sha256": "6aa92e68b16b10bf02867ce788a90707d0836dd1a64d07fb55b4278330ab447e",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 4876,
+              "sha256": "3dcaf22e0db7b648ff4964aa8f63ba465eaa4a9a08c7d9f112df369a13fb67d3",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/remote_file_system_path_uri_tests.rs",
+        "original_blob": "5e558fa6bb21f9fcdb10c960e4942a4b1ddc0b11",
+        "current_blob": "80cd51ba2e4c535704f136fe9a64005edfe3bf66",
+        "original_commits": [
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [
+          "remote_file_system_sends_path_and_sandbox_cwd_uris_without_native_conversion",
+          "authorized_read_rejects_invalid_bounds_before_connecting",
+          "concurrent_remote_metadata_requests_share_only_in_flight_results",
+          "concurrent_remote_metadata_errors_are_shared_but_retried",
+          "remote_metadata_starts_fresh_after_intervening_filesystem_mutation",
+          "remote_metadata_requests_do_not_cross_path_or_sandbox_boundaries"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "authorized_reads_use_cached_capability_and_preserve_wire_authority",
+            "original": {
+              "bytes": 1017,
+              "sha256": "f977efbaaf09f0e5b2f60500ed9383a1a4baf12fedd8a3fdc0134c968909b046",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 1031,
+              "sha256": "8f0905cc933a5cbba739a0920abef14d06d80118595e6b9dce016d3674dfb344",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_reads_reject_oversized_and_invalid_responses",
+            "original": {
+              "bytes": 1049,
+              "sha256": "ec8bd67b85087e3d85d2e270e84101198d99aa5db0404723434b39bd30c4f8d3",
+              "assertion_macro_count": 2,
+              "expect_count": 3
+            },
+            "selected_current": {
+              "bytes": 1063,
+              "sha256": "37b2eacefd8b941274e7e09892e85e2f57421fd5a3995f3d59793b1f9b2b458a",
+              "assertion_macro_count": 2,
+              "expect_count": 3
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_reads_fail_closed_for_legacy_or_disabled_capability",
+            "original": {
+              "bytes": 968,
+              "sha256": "ea20b9b2ab29b45087fe6f256e53e982fb7593e15ae116146b847f13f81e16bc",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 982,
+              "sha256": "1598024c3bea64e267cd8e10630cfce0ca55cdea65a3f6cd3723dd692f8e0f19",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_reads_fail_closed_for_explicit_false_capability_on_fresh_connection",
+            "original": {
+              "bytes": 944,
+              "sha256": "5500739f39570e6cd69f5235bc36392680478e53b59e9096167c5c386541eceb",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 958,
+              "sha256": "d5d53040780c63c1019270c7e7cb1f49528aa66670256bfb1a4fdbb9d834e844",
+              "assertion_macro_count": 3,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_read_redacts_all_remote_server_errors",
+            "original": {
+              "bytes": 1435,
+              "sha256": "48e12697e7040eb60b5ed72392a84cfc3070faf99fd1be1962b6bcb3af0e52d9",
+              "assertion_macro_count": 3,
+              "expect_count": 3
+            },
+            "selected_current": {
+              "bytes": 1449,
+              "sha256": "b7403b6d1fc7c31828a612fb3e90b33846c7d7c7359d215436e5f3d5725862c6",
+              "assertion_macro_count": 3,
+              "expect_count": 3
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_read_recognized_metadata_survives_framed_rpc_without_fallback",
+            "original": {
+              "bytes": 2122,
+              "sha256": "d90e259c81bbe4ed8e70f8e3d330e81f8c6419d92b17e12a0f142ba2456632ea",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 2154,
+              "sha256": "de292739d42b54040d9b5cf52d851ac8a66106be59ae21000fdb897c4330bcc2",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "authorized_read_unrecognized_metadata_keeps_legacy_errors_without_read_fallback",
+            "original": {
+              "bytes": 4706,
+              "sha256": "0848a17e2b1aa68a487ab38e1bf37e54cbc66871090ed34ac5735ea0659d56cb",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "selected_current": {
+              "bytes": 4876,
+              "sha256": "3dcaf22e0db7b648ff4964aa8f63ba465eaa4a9a08c7d9f112df369a13fb67d3",
+              "assertion_macro_count": 2,
+              "expect_count": 4
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_parameter_comments_and_layout_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "400/6f differ by current max_bytes parameter-name comments. f808 also differs in layout. Complete diffs preserve the original case values, fixed-kind/message expectations, zero-request unsupported checks and no-fallback assertions. Non-byte-equality is recorded separately from semantic review.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/server/file_system_handler.rs",
+        "original_blob": "cd54ebe251ceefc3368850ffb19b7a855fe0ef63",
+        "current_blob": "a4b7d79c46590d83d8e14c35b5658cf48b71b928",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911"
+        ],
+        "exact_function_names": [
+          "authorized_read_classification_does_not_change_generic_fs_errors",
+          "no_platform_sandbox_policies_do_not_require_configured_sandbox_helper"
+        ],
+        "nonexact_functions": [],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/src/server/file_system_handler.rs",
+        "original_blob": "f4ba6b28cf8726756fb24a8186d2e2d414561513",
+        "current_blob": "a4b7d79c46590d83d8e14c35b5658cf48b71b928",
+        "original_commits": [
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [
+          "no_platform_sandbox_policies_do_not_require_configured_sandbox_helper"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "authorized_read_classification_does_not_change_generic_fs_errors",
+            "original": {
+              "bytes": 1000,
+              "sha256": "fe11bf29d6896ba0b5e557b70b7ea8ab2c23c81ea51ebde21525e3ec5390153f",
+              "assertion_macro_count": 5,
+              "expect_count": 0
+            },
+            "selected_current": {
+              "bytes": 1141,
+              "sha256": "d5cd09e6fb43661192281eb99d73dc11e8d88560c77f93c06755d9484e031d35",
+              "assertion_macro_count": 5,
+              "expect_count": 0
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "formatting_only_variant",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Complete original/current diff review found layout/import-format differences in the f808 variant, retaining the same case values, call arguments and assertions. The full original function is not byte-identical, so the exact-byte counter does not count it.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+        "original_blob": "57f54e2b68d12ba0a80002b4578a90a89ca4cd00",
+        "current_blob": "94fefd00775785318e48c2743a903d2a838b2fec",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [],
+        "nonexact_functions": [
+          {
+            "name": "authorized_read_rpc_is_capability_gated_and_denies_outside_root",
+            "original": {
+              "bytes": 3176,
+              "sha256": "ce94061e951d44ccf8de113378dde01663f8d888f02820a6f201d5afa3daf92e",
+              "assertion_macro_count": 10,
+              "expect_count": 1
+            },
+            "selected_current": {
+              "bytes": 3884,
+              "sha256": "171f304aa154faebb0c4bc114116b208345e5f9f4cfbc4296e795ff20e109a37",
+              "assertion_macro_count": 11,
+              "expect_count": 2
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_explicit_platform_contract_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "The original unconditionally requires advertised capability=true. Current checks advertisement against a valid request's success, explicitly checks Unsupported when unavailable, retains exact policy-denial/redaction where supported, and adds over-bound RPC denial. The old unconditional assertion is retained in the original blob only, not asserted unchanged or currently satisfied.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      },
+      {
+        "path": "codex-rs/exec-server/tests/file_system_unix.rs",
+        "original_blob": "542dbbf52283b03a360a9bf915b5330d3675604f",
+        "current_blob": "cf11b2fe10f1426b47ae8cf83e8e407b027137f4",
+        "original_commits": [
+          "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+          "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+          "f808b370af071005fe7c8024e1896197f5c094bb"
+        ],
+        "exact_function_names": [
+          "file_system_canonicalize_resolves_directory_symlink",
+          "file_system_operations_can_reject_symlinks_in_any_path_component",
+          "file_system_no_follow_non_recursive_root_creation_fails",
+          "file_system_no_follow_metadata_preserves_linux_birthtime",
+          "file_system_no_follow_operations_support_search_only_ancestors",
+          "file_system_no_follow_write_rejects_fifo_without_blocking",
+          "file_system_no_follow_recursive_mkdir_handles_concurrent_creators",
+          "file_system_sandboxed_canonicalize_resolves_directory_symlink",
+          "sandboxed_file_system_helper_finds_bwrap_on_preserved_path",
+          "remote_read_file_materializes_environment_workspace_roots",
+          "remote_read_file_preserves_empty_workspace_roots",
+          "file_system_metadata_and_directory_listing_follow_symlinks",
+          "file_system_walk_handles_directory_symlinks",
+          "file_system_walk_reports_non_utf8_names",
+          "file_system_walk_prunes_hidden_directories_without_claiming_visible_aliases",
+          "file_system_sandboxed_write_rejects_unwritable_path",
+          "file_system_sandboxed_write_allows_explicit_alias_roots",
+          "file_system_sandboxed_read_rejects_symlink_escape",
+          "file_system_sandboxed_read_rejects_symlink_parent_dotdot_escape",
+          "file_system_read_stream_remains_bound_after_path_replacement",
+          "file_system_sandboxed_write_rejects_symlink_escape",
+          "file_system_sandboxed_write_preserves_existing_hard_link",
+          "file_system_create_directory_rejects_symlink_escape",
+          "file_system_read_directory_rejects_symlink_escape",
+          "file_system_copy_rejects_symlink_escape_destination",
+          "file_system_remove_removes_symlink_not_target",
+          "file_system_copy_preserves_symlink_source",
+          "file_system_remove_rejects_symlink_escape",
+          "file_system_copy_rejects_symlink_escape_source",
+          "file_system_copy_preserves_symlinks_in_recursive_copy",
+          "file_system_copy_ignores_unknown_special_files_in_recursive_copy",
+          "file_system_copy_rejects_standalone_fifo_source"
+        ],
+        "nonexact_functions": [
+          {
+            "name": "file_system_bounded_authorized_read_enforces_limit_without_prefix",
+            "original": {
+              "bytes": 1323,
+              "sha256": "c7fbdacbe85d9e5d1e2906f2831449eeccfe8100a3a8985d3f73e9cef0871885",
+              "assertion_macro_count": 3,
+              "expect_count": 1
+            },
+            "selected_current": {
+              "bytes": 1679,
+              "sha256": "746a9b318d49303e36361f5a98227f228968e1bfb5fd388ce64454d0675c672f",
+              "assertion_macro_count": 3,
+              "expect_count": 2
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_local_remote_platform_contract_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Current keeps each input case but distinguishes a non-macOS remote endpoint's explicit Unsupported/no-fallback response from supported macOS remote typed failures and local stream behavior. Old unconditional remote success/InvalidData expectations are not adopted on unsupported endpoints. This is a documented current contract difference with complete old functions retained in original history.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          },
+          {
+            "name": "file_system_bounded_authorized_read_rejects_symlink_and_parent_escape",
+            "original": {
+              "bytes": 1615,
+              "sha256": "658d77ff0a77674009b62339b928587582fce424a39ef7fd31bf578f00e7cc37",
+              "assertion_macro_count": 0,
+              "expect_count": 2
+            },
+            "selected_current": {
+              "bytes": 2668,
+              "sha256": "a5d70461224b0dfb9bab1d7a544166f4068471330d9af5dec34f3d7f9c9ee4bc",
+              "assertion_macro_count": 4,
+              "expect_count": 2
+            },
+            "exact_complete_function": false,
+            "disposition": {
+              "category": "current_local_remote_platform_contract_preserved",
+              "decision": "Preserve selected current function or explicit absence; retain original function in genuine original commit.",
+              "reason": "Current keeps each input case but distinguishes a non-macOS remote endpoint's explicit Unsupported/no-fallback response from supported macOS remote typed failures and local stream behavior. Old unconditional remote success/InvalidData expectations are not adopted on unsupported endpoints. This is a documented current contract difference with complete old functions retained in original history.",
+              "literal_original_function_preserved_in_selected_current": false
+            }
+          }
+        ],
+        "current_only_controls": []
+      }
+    ]
+  },
+  "diagnostic_variant_differences": {
+    "format": "All three share c17b569944bc158dcbce7fa529d47b103da2b99d exactly.",
+    "manifest_400_vs_6f": "Only branch name differs; ten Rust postimages, product tree and overlay declaration are identical.",
+    "manifest_f808_vs_400": "Branch, two tree fields, five candidate Rust postimages and overlay digest differ. Paths: authorized_read_error_tests.rs, client.rs, remote_file_system.rs, remote_file_system_path_uri_tests.rs and server/file_system_handler.rs. Three-way Rust equivalence is not claimed.",
+    "native_6f_vs_400": "Only test-log parsing and full-suite success predicate differ. Adds a narrowly bounded sequential stderr state machine for two named Unix controls. Also requires failed, ignored, measured and filtered counts all zero. The other two require suite success, zero filtered count and passing critical cases, allowing ignored/measured noncritical cases.",
+    "native_f808_vs_400": "Only dependency-label predicate and caller differ. Both intend to distinguish V8/full-CLI dependencies from unrelated source basenames. Label parsing, repository/package separators and rule/library-name coverage differ; the predicates are not equivalent general closure proofs.",
+    "workflows": "Only branch selector and matching job-ref condition differ."
+  },
+  "diagnostic_execution_boundary": "No original formatter, native runner, test owner or workflow was executed or activated. Historical source preservation is not a diagnostic PASS or proof that every old platform-specific assertion is met by current source.",
+  "frozen_guard_binding": {
+    "file": "exact-frozen-guard-sets.json",
+    "bytes": 256390,
+    "sha256": "100bdc5bcd546f45e150485b1debd6fdaa60b3bf1bc13ff18c26aa16daf9e221",
+    "scope": "Existing frozen four OID sets, not current branch-retirement census.",
+    "branch_retirement_authorized": false
+  },
+  "native_history_validation": {
+    "complete_commit_union_count": 59465,
+    "complete_object_union_count": 645239,
+    "missing_objects": 0,
+    "incremental_objects": 51,
+    "all_six_original_current_forward_reverse_replays_exact": true,
+    "normal_merges": [
+      {
+        "tip": "400a3ce92a455599bb67af8cc2ebbec06384ce3d",
+        "normal_exit": 1,
+        "normal_tree": "d955520879bfea7e6c52fb2f8d4cf86066b5b7e6",
+        "normal_changed_paths": [
+          ".github/fixtures/a32-exec-authorized-read-native/source-manifest.json",
+          ".github/scripts/a32_exec_authorized_read_format.py",
+          ".github/scripts/a32_exec_authorized_read_native.py",
+          ".github/workflows/a32-exec-authorized-read-native.yml",
+          "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+          "codex-rs/exec-server/src/remote_file_system_path_uri_tests.rs",
+          "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+          "codex-rs/exec-server/tests/file_system_unix.rs"
+        ],
+        "explicit_resolution": "Preserve all fourteen exact current selections; four diagnostic files remain absent.",
+        "resolved_tree": "0f99b9dd855df9300944d714c3206be61d7e3d92",
+        "all_current_tree_exact": true
+      },
+      {
+        "tip": "6f0e91e1d2479d73ae28097e930e16c4ed331911",
+        "normal_exit": 1,
+        "normal_tree": "4c53300402bcc72c90b986ef9996b950dc48331d",
+        "normal_changed_paths": [
+          ".github/fixtures/a32-exec-authorized-read-native/source-manifest.json",
+          ".github/scripts/a32_exec_authorized_read_format.py",
+          ".github/scripts/a32_exec_authorized_read_native.py",
+          ".github/workflows/a32-exec-authorized-read-native.yml",
+          "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+          "codex-rs/exec-server/src/remote_file_system_path_uri_tests.rs",
+          "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+          "codex-rs/exec-server/tests/file_system_unix.rs"
+        ],
+        "explicit_resolution": "Preserve all fourteen exact current selections; four diagnostic files remain absent.",
+        "resolved_tree": "0f99b9dd855df9300944d714c3206be61d7e3d92",
+        "all_current_tree_exact": true
+      },
+      {
+        "tip": "f808b370af071005fe7c8024e1896197f5c094bb",
+        "normal_exit": 1,
+        "normal_tree": "a8c2cf194076e3e0623a96946e0e291f537cc362",
+        "normal_changed_paths": [
+          ".github/fixtures/a32-exec-authorized-read-native/source-manifest.json",
+          ".github/scripts/a32_exec_authorized_read_format.py",
+          ".github/scripts/a32_exec_authorized_read_native.py",
+          ".github/workflows/a32-exec-authorized-read-native.yml",
+          "codex-rs/exec-server/src/authorized_read_error_tests.rs",
+          "codex-rs/exec-server/src/client.rs",
+          "codex-rs/exec-server/src/remote_file_system.rs",
+          "codex-rs/exec-server/src/remote_file_system_path_uri_tests.rs",
+          "codex-rs/exec-server/src/server/file_system_handler.rs",
+          "codex-rs/exec-server/tests/authorized_read_rpc.rs",
+          "codex-rs/exec-server/tests/file_system_unix.rs"
+        ],
+        "explicit_resolution": "Preserve all fourteen exact current selections; four diagnostic files remain absent.",
+        "resolved_tree": "0f99b9dd855df9300944d714c3206be61d7e3d92",
+        "all_current_tree_exact": true
+      }
+    ],
+    "complete_base_object_count": 645188,
+    "pack_objects": 55,
+    "already_base_reachable_extra_pack_blobs": [
+      {
+        "oid": "096f712446110133d3b77fe7179c18434de04ff2",
+        "type": "blob",
+        "bytes": 8871,
+        "in_complete_base_reachable_set": true,
+        "current_tree_paths": [
+          "codex-rs/exec-server/src/lib.rs"
+        ],
+        "is_new_candidate_object": false
+      },
+      {
+        "oid": "134b5c85e8a7368946b97df04ed14827095099fb",
+        "type": "blob",
+        "bytes": 41891,
+        "in_complete_base_reachable_set": true,
+        "current_tree_paths": [],
+        "is_new_candidate_object": false
+      },
+      {
+        "oid": "b4b51dc9a77b799585740ae6090902dc5b565de7",
+        "type": "blob",
+        "bytes": 3046,
+        "in_complete_base_reachable_set": true,
+        "current_tree_paths": [
+          "codex-rs/exec-server/src/authorized_read_error.rs"
+        ],
+        "is_new_candidate_object": false
+      },
+      {
+        "oid": "d2e06d780e1a291dcf036114e0f8ef1b63b56093",
+        "type": "blob",
+        "bytes": 24966,
+        "in_complete_base_reachable_set": true,
+        "current_tree_paths": [
+          "codex-rs/exec-server/src/remote_file_system.rs"
+        ],
+        "is_new_candidate_object": false
+      }
+    ],
+    "object_count_method": "Full reachable union set minus full base reachable set. The 55-object traversal pack includes four already-base-reachable blobs and remains a valid strict transport pack."
+  },
+  "qualification": {
+    "static_source_review_complete": true,
+    "product_source_changes": 0,
+    "product_or_historical_programs_executed": false,
+    "tests_executed": false,
+    "formatter_executed": false,
+    "runtime_qualification": false,
+    "ci_pass_inherited": false,
+    "future_publication_commit_and_tree": "Recorded separately after actual publication; excluded here to avoid a self-referential hash."
+  }
+}

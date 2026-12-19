@@ -28,6 +28,21 @@ use std::str::FromStr;
 use std::time::Duration;
 use std::time::Instant;
 
+#[path = "sqlite_owner_pool.rs"]
+mod owner_pool;
+
+#[cfg(windows)]
+#[path = "sqlite_private_windows.rs"]
+mod private_windows;
+
+#[cfg(test)]
+#[path = "sqlite_pool_tests.rs"]
+mod pool_tests;
+
+#[cfg(test)]
+#[path = "sqlite_lifetime_tests.rs"]
+mod lifetime_tests;
+
 fn durable_evidence_url_options(database_url: &str) -> Result<SqliteConnectOptions, Error> {
     Ok(SqliteConnectOptions::from_str(database_url)?
         .foreign_keys(true)
@@ -282,6 +297,24 @@ impl SqliteConfig {
             );
         }
         Ok(pool)
+    }
+
+    /// Open a single in-memory database for fixture-level migration checks.
+    ///
+    /// Keep foreign keys enabled and the original single-connection pool.
+    /// Enable recursive triggers to preserve the current append-only constraints.
+    /// This non-durable fixture pool must not hold production evidence.
+    pub async fn open_in_memory_test_pool() -> Result<SqlitePool, Error> {
+        SqlitePoolOptions::new()
+            .max_connections(/*max*/ 1)
+            .connect_with(
+                SqliteConnectOptions::new()
+                    .in_memory(/*in_memory*/ true)
+                    .foreign_keys(/*on*/ true)
+                    .pragma(/*key*/ "recursive_triggers", /*value*/ "ON")
+                    .log_statements(LevelFilter::Off),
+            )
+            .await
     }
 
     /// Open a writable Codex SQLite database, creating it if necessary.

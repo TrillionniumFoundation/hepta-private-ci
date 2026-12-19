@@ -32,9 +32,9 @@ fn correct_continuation_recovers_global_two_slice_solution() {
     );
     let receipt = solve_sngr_affine_shadow(&problem).expect("solvable affine fixture");
     assert!(receipt.accepted);
-    assert_close(receipt.initial_utility, 1.0);
-    assert_close(receipt.final_state, 2.0);
-    assert_close(receipt.slices[0].state_out, 1.5);
+    assert_close(receipt.initial_utility, /*expected*/ 1.0);
+    assert_close(receipt.final_state, /*expected*/ 2.0);
+    assert_close(receipt.slices[0].state_out, /*expected*/ 1.5);
     assert!(receipt.maximum_interface_residual < 1e-12);
     assert!(receipt.terminal_residual < 1e-12);
     assert_eq!(receipt.authority, AuthorityPosture::DENY_ALL);

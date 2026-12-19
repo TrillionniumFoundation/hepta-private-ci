@@ -14,6 +14,7 @@ use crate::NeuronModelPort;
 use crate::NeuronModelRequestV1;
 use crate::cell::CellPreparationModeV1;
 use crate::cell::prepare_from_snapshot;
+use crate::cell_binding::canonical_cell_step_request_digest_v1;
 use crate::cell_binding::semantic_request_digest;
 use crate::cell_types::*;
 use crate::runtime_types::validate_model_output;
@@ -23,6 +24,15 @@ use crate::runtime_types::validate_model_output;
 /// execute work. Missing/failed/indeterminate observations retain Cell pending
 /// state. No default implementation claims that absence proves no contact.
 pub trait CellInferenceReadbackPortV1 {
+    /// Bind the original pending Cell admission for readback only. Implementers
+    /// must neither issue another claim nor dispatch during this hook.
+    fn bind_cell_readback(
+        &mut self,
+        _admission: &CellInferenceAdmissionV1,
+    ) -> Result<(), NeuronModelError> {
+        Ok(())
+    }
+
     fn read_feature(
         &mut self,
         request: &NeuronFeatureRequestV1,
@@ -65,7 +75,11 @@ pub fn infer_cell(
     control: &mut impl NeuronInferenceControlPort,
     now_micros: u64,
 ) -> Result<InferredCellStepV1, CellExecutionError> {
-    owner.admit_inference(admission_for_step(&prepared, now_micros)?)?;
+    let admission = admission_for_step(&prepared, now_micros)?;
+    owner.admit_inference(admission.clone())?;
+    control
+        .bind_cell_inference(&admission)
+        .map_err(CellExecutionError::Backend)?;
     let output = InferenceControlModelPort::new(control)
         .execute(&prepared.model_request)
         .map_err(CellExecutionError::Backend)?;
@@ -111,7 +125,10 @@ pub fn infer_cell_with_clock(
     let admitted_at_micros = clock_micros();
     let mut admission = admission_for_step(&prepared, admitted_at_micros)?;
     admission.host_queue_age_micros = None;
-    owner.admit_inference(admission)?;
+    owner.admit_inference(admission.clone())?;
+    control
+        .bind_cell_inference(&admission)
+        .map_err(CellExecutionError::Backend)?;
     let dispatch_at_micros = clock_micros();
     let host_queue_age_micros = dispatch_at_micros
         .checked_sub(admitted_at_micros)
@@ -167,13 +184,13 @@ pub fn recover_cell_inference(
     readback: &mut impl CellInferenceReadbackPortV1,
     now_micros: u64,
 ) -> Result<InferredCellStepV1, CellExecutionError> {
+    let digest = canonical_cell_step_request_digest_v1(definition, &input)?;
     let pending = owner
         .pending_inference(&input.scope)?
         .ok_or(CellExecutionError::InferenceNotAdmitted)?;
     if now_micros < pending.admitted_at_micros {
         return Err(CellExecutionError::DeadlineExceeded);
     }
-    let digest = semantic_request_digest(definition.semantic_digest()?, &input);
     if pending.operation_id != input.operation_id || pending.semantic_request_digest != digest {
         return Err(CellExecutionError::OperationConflict);
     }
@@ -182,7 +199,7 @@ pub fn recover_cell_inference(
     }
     let prepared = prepare_from_snapshot(
         definition,
-        pending.snapshot,
+        pending.snapshot.clone(),
         encoder,
         input,
         now_micros,
@@ -197,6 +214,9 @@ pub fn recover_cell_inference(
         .host_queue_age_micros
         .ok_or(CellExecutionError::UnmeasuredQueueCost)?;
     let request = feature_request(&prepared.model_request);
+    readback
+        .bind_cell_readback(&pending)
+        .map_err(CellExecutionError::Backend)?;
     let receipt = readback
         .read_feature(&request)
         .map_err(CellExecutionError::Backend)?

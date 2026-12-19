@@ -21,7 +21,7 @@ fn cursor_to_anchor_normalizes_timestamp_format() {
 
     let expected_ts = codex_utils_time::Timestamp::parse_filename_timestamp(ts_str)
         .expect("ts should parse")
-        .with_nanosecond(0)
+        .with_nanosecond(/*nanoseconds*/ 0)
         .expect("nanosecond");
 
     assert_eq!(anchor.ts, expected_ts);

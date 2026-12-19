@@ -100,7 +100,7 @@ impl Fixture {
 fn definition() -> TaskFlowDefinition {
     TaskFlowDefinition::new(
         "authorized-effect",
-        1,
+        /*version*/ 1,
         "effect",
         vec![
             TaskFlowNodeSpec::effect("effect", "matrix.send", "matrix-send-v1"),
@@ -121,8 +121,8 @@ fn fence() -> TaskFlowFence {
     TaskFlowFence::new(
         AgentId::parse(AGENT_ID).expect("agent id"),
         "authorized-effect-owner",
-        1,
-        1,
+        /*owner_epoch*/ 1,
+        /*generation*/ 1,
         "authorized-effect-fence",
     )
     .expect("fence")
@@ -148,11 +148,10 @@ fn intent() -> AuthorizedEffectIntent {
 fn digest_bytes(digest: &Sha256Digest) -> [u8; 32] {
     let value = digest.as_str().as_bytes();
     assert_eq!(value.len(), 64);
-    let mut output = [0_u8; 32];
-    for (index, pair) in value.chunks_exact(2).enumerate() {
-        output[index] = (hex(pair[0]) << 4) | hex(pair[1]);
-    }
-    output
+    std::array::from_fn(|index| {
+        let offset = index * 2;
+        (hex(value[offset]) << 4) | hex(value[offset + 1])
+    })
 }
 
 fn hex(value: u8) -> u8 {
@@ -248,7 +247,7 @@ async fn prepared_effect_store_for(
     let owner = fence();
     let definition = definition();
     store
-        .register_taskflow_definition(&definition, &owner, 10)
+        .register_taskflow_definition(&definition, &owner, /*registered_at_ms*/ 10)
         .await
         .expect("register definition");
     store
@@ -258,12 +257,17 @@ async fn prepared_effect_store_for(
             definition.version,
             definition.definition_digest(),
             "thread-authorized-effect",
-            10,
+            /*created_at_ms*/ 10,
         )
         .await
         .expect("create run");
     let claimed = store
-        .claim_taskflow_run("authorized-effect-run", &owner, 20, 1_000)
+        .claim_taskflow_run(
+            "authorized-effect-run",
+            &owner,
+            /*now_ms*/ 20,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim run");
     let started = store
@@ -274,7 +278,7 @@ async fn prepared_effect_store_for(
                 owner.clone(),
                 claimed.revision,
                 TaskFlowTransition::Start,
-                21,
+                /*now_ms*/ 21,
             )
             .expect("start command"),
         )
@@ -292,7 +296,7 @@ async fn prepared_effect_store_for(
             &intent_digest,
             &effect.payload_digest,
             "authorized-effect-prepare",
-            22,
+            /*now_ms*/ 22,
         )
         .await
         .expect("prepare step");
@@ -305,7 +309,7 @@ async fn prepared_effect_store_for(
             &intent_digest,
             &effect.payload_digest,
             "authorized-effect-claim",
-            23,
+            /*now_ms*/ 23,
         )
         .await
         .expect("claim step");
@@ -571,7 +575,7 @@ async fn wire_payload_drift_rejects_before_dispatch_and_does_not_burn_grant() {
                 &signed,
                 &expected,
                 "authorized-effect-dispatch",
-                30,
+                /*now_ms*/ 30,
             )
             .await,
         Err(AuthorizedEffectError::BindingMismatch)
@@ -588,7 +592,7 @@ async fn wire_payload_drift_rejects_before_dispatch_and_does_not_burn_grant() {
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            31,
+            /*now_ms*/ 31,
         )
         .await
         .expect("same grant remains usable after local wire mismatch");
@@ -600,9 +604,12 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
     let fixture = Fixture::new();
     let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "async-wire-binding");
-    let logical_id = format!("taskflow:{}:{}", effect.run_id, effect.step_id);
-    let key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
-        .expect("provider effect key");
+    let key = ProviderEffectKey::for_taskflow_step(
+        &effect.destination_id,
+        &effect.run_id,
+        &effect.step_id,
+    )
+    .expect("provider effect key");
     let ack = ProviderEffectAck::new(
         key.clone(),
         effect.payload_digest.clone(),
@@ -627,7 +634,7 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
                 &signed,
                 &expected,
                 "authorized-effect-async-dispatch",
-                30,
+                /*now_ms*/ 30,
             )
             .await,
         Err(AuthorizedEffectError::BindingMismatch)
@@ -648,7 +655,7 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
             &signed,
             &expected,
             "authorized-effect-async-dispatch",
-            31,
+            /*now_ms*/ 31,
         )
         .await
         .expect("exact wire payload dispatch");
@@ -669,13 +676,16 @@ async fn async_provider_effect_binds_exact_wire_bytes_before_burning_grant() {
 }
 
 #[tokio::test]
-async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_absent() {
+async fn async_provider_unknown_is_quarantined_and_lookup_not_found_remains_unresolved() {
     let fixture = Fixture::new();
     let (store, owner, effect, expected) = prepared_effect_store(&fixture).await;
     let (authority, signed, _authority_dir) = final_use(expected.clone(), "async-unknown");
-    let logical_id = format!("taskflow:{}:{}", effect.run_id, effect.step_id);
-    let key = ProviderEffectKey::for_logical_effect(&effect.destination_id, &logical_id)
-        .expect("provider effect key");
+    let key = ProviderEffectKey::for_taskflow_step(
+        &effect.destination_id,
+        &effect.run_id,
+        &effect.step_id,
+    )
+    .expect("provider effect key");
     let adapter = RecordingProviderEffectAdapter::new(
         ProviderEffectDispatch::Unknown,
         ProviderEffectLookup::NotFound,
@@ -693,7 +703,7 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
             &signed,
             &expected,
             "authorized-effect-async-unknown",
-            30,
+            /*now_ms*/ 30,
         )
         .await
         .expect("unknown provider dispatch is durable");
@@ -712,15 +722,19 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     );
 
     let pending = store
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending provider effect");
     assert_eq!(pending.len(), 1);
     assert_eq!(pending[0].provider_effect_key.as_ref(), Some(&key));
     let mut different_provider = pending[0].clone();
     different_provider.provider_effect_key = Some(
-        ProviderEffectKey::for_logical_effect("provider/reconfigured", &logical_id)
-            .expect("distinct key"),
+        ProviderEffectKey::for_taskflow_step(
+            "provider/reconfigured",
+            &effect.run_id,
+            &effect.step_id,
+        )
+        .expect("distinct key"),
     );
     assert_eq!(
         driver.lookup(&different_provider).await,
@@ -728,7 +742,7 @@ async fn async_provider_unknown_is_quarantined_and_lookup_not_found_is_proven_ab
     );
     assert!(matches!(
         driver.lookup(&pending[0]).await,
-        AuthorizedProviderEffectLookup::ProvenAbsent { .. }
+        AuthorizedProviderEffectLookup::Unresolved
     ));
 }
 
@@ -752,7 +766,7 @@ async fn final_use_binding_drift_rejects_before_dispatch_and_does_not_burn_grant
                 &signed,
                 &wrong,
                 "authorized-effect-dispatch",
-                30,
+                /*now_ms*/ 30,
             )
             .await,
         Err(AuthorizedEffectError::BindingMismatch)
@@ -769,7 +783,7 @@ async fn final_use_binding_drift_rejects_before_dispatch_and_does_not_burn_grant
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            31,
+            /*now_ms*/ 31,
         )
         .await
         .expect("correct binding executes");
@@ -806,7 +820,7 @@ async fn successful_effect_is_at_most_once_for_one_durable_step_attempt() {
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            30,
+            /*now_ms*/ 30,
         )
         .await
         .expect("first dispatch");
@@ -823,7 +837,7 @@ async fn successful_effect_is_at_most_once_for_one_durable_step_attempt() {
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            31,
+            /*now_ms*/ 31,
         )
         .await;
     assert!(
@@ -861,7 +875,7 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
                 &crash_signed,
                 &crash_expected,
                 "authorized-effect-dispatch",
-                30,
+                /*now_ms*/ 30,
             )
             .await
     })
@@ -874,7 +888,7 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
         .await
         .expect("reopen after provider-contact crash");
     let pending = reopened
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending recovery scan");
     assert_eq!(pending.len(), 1);
@@ -894,7 +908,7 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            31,
+            /*now_ms*/ 31,
         )
         .await;
     assert!(matches!(
@@ -913,7 +927,7 @@ async fn crash_after_provider_contact_before_observation_requires_recovery_witho
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"recovered-after-crash"),
             }),
-            32,
+            /*observed_at_ms*/ 32,
         )
         .await
         .expect("provider-owned recovery");
@@ -941,7 +955,7 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            30,
+            /*now_ms*/ 30,
         )
         .await
         .expect("ambiguous dispatch");
@@ -966,7 +980,7 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
         .await
         .expect("reopen store");
     let pending = reopened
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending effects");
     assert_eq!(pending.len(), 1);
@@ -984,7 +998,7 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            31,
+            /*now_ms*/ 31,
         )
         .await;
     assert!(
@@ -1003,7 +1017,7 @@ async fn indeterminate_effect_reopens_without_redispatch_then_reconciles_termina
                 outcome: AuthorizedEffectOutcome::Succeeded,
                 receipt_digest: Sha256Digest::for_bytes(b"terminal-success"),
             }),
-            32,
+            /*observed_at_ms*/ 32,
         )
         .await
         .expect("terminal recovery");
@@ -1056,7 +1070,7 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
                 &signed,
                 &expected,
                 "authorized-effect-dispatch",
-                30,
+                /*now_ms*/ 30,
             )
             .await,
         Err(AuthorizedEffectError::Driver(
@@ -1102,7 +1116,12 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
         .expect("settled run");
     assert!(matches!(
         store
-            .claim_taskflow_run(&effect.run_id, &new_owner, 31, 1_000)
+            .claim_taskflow_run(
+                &effect.run_id,
+                &new_owner,
+                /*now_ms*/ 31,
+                /*lease_duration_ms*/ 1_000
+            )
             .await,
         Err(TaskFlowError::StaleFence)
     ));
@@ -1117,7 +1136,12 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
     );
     new_owner.generation += 1;
     store
-        .claim_taskflow_run(&effect.run_id, &new_owner, 32, 1_000)
+        .claim_taskflow_run(
+            &effect.run_id,
+            &new_owner,
+            /*now_ms*/ 32,
+            /*lease_duration_ms*/ 1_000,
+        )
         .await
         .expect("claim with the next owner epoch");
     assert_eq!(
@@ -1142,7 +1166,7 @@ async fn proven_pre_contact_failure_never_blindly_redispatches_same_attempt() {
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            33,
+            /*now_ms*/ 33,
         )
         .await;
     assert!(
@@ -1173,7 +1197,7 @@ async fn revocation_race_is_fenced_across_the_physical_provider_call() {
             &signed,
             &expected,
             "authorized-effect-dispatch",
-            30,
+            /*now_ms*/ 30,
         )
         .await
         .expect("dispatch under one final-use revocation fence");
@@ -1208,7 +1232,7 @@ async fn revocation_race_is_fenced_across_the_physical_provider_call() {
                 &signed,
                 &expected,
                 "authorized-effect-dispatch",
-                31,
+                /*now_ms*/ 31,
             )
             .await
             .is_err(),
@@ -1241,7 +1265,7 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
             &signed,
             &expected,
             "compensation-dispatch",
-            30,
+            /*now_ms*/ 30,
         )
         .await
         .expect("ambiguous compensation dispatch");
@@ -1257,7 +1281,7 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
         .await
         .expect("reopen after compensation crash");
     let pending = reopened
-        .pending_authorized_taskflow_effects(8)
+        .pending_authorized_taskflow_effects(/*limit*/ 8)
         .await
         .expect("pending compensation");
     assert_eq!(pending.len(), 1);
@@ -1274,7 +1298,7 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
                 outcome: AuthorizedEffectOutcome::Failed,
                 receipt_digest: Sha256Digest::for_bytes(b"compensation-terminal-failure"),
             }),
-            31,
+            /*observed_at_ms*/ 31,
         )
         .await
         .expect("reconcile compensation after crash");
@@ -1300,7 +1324,7 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
                 &signed,
                 &expected,
                 "compensation-dispatch",
-                32,
+                /*now_ms*/ 32,
             )
             .await
             .is_err(),
@@ -1308,3 +1332,6 @@ async fn compensation_crash_preserves_intent_identity_and_requires_reconciliatio
     );
     assert_eq!(must_not_dispatch.calls, 0);
 }
+
+#[path = "authorized_effect/live_admission.rs"]
+mod live_admission;

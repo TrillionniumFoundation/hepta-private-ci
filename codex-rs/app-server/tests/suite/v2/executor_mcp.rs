@@ -1019,7 +1019,7 @@ startup_timeout_sec = 10
                 credential.get("server_name") != Some(&json!(OAUTH_MCP_SERVER_NAME))
                     && credential.get("access_token") == Some(&json!(EXECUTOR_OAUTH_ACCESS_TOKEN))
             }),
-        "executor login must persist credentials separately from the host: {oauth_credentials}"
+        "executor login must persist credentials separately from the host"
     );
 
     let request_id = app_server

@@ -1,0 +1,38 @@
+{
+  "schema": "hcsn.strict-dual-classification.v1",
+  "seeds": [
+    85101,
+    85102,
+    85103
+  ],
+  "arms": [
+    "live",
+    "frozen",
+    "mlp"
+  ],
+  "epochs": 40,
+  "batch": 256,
+  "learning_rate": 0.01,
+  "substeps": 2,
+  "internal_dt": 0.025,
+  "selection": "Lowest validation cross entropy, checkpoints 0,5,...,40; first tie",
+  "train_count": 5999,
+  "validation_count": 1495,
+  "declared_test_count": 3498,
+  "source_sha256": {
+    "classifier.py": "568b7388f4bae3d5141db8d61df0df8cf7a622d5adfd2f25ba83337f2d63be7d",
+    "train_classifier.py": "44d612b89d3b62cc104c3972675075a4c7c846788a07e0325f7cbbf82760c58b",
+    "data/pendigits_u8.npz": "1991bb477163e1a68b3ac97ae905809751f256403e399661de077d186668ce05"
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "numpy": "2.1.3",
+    "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+    "processor": "x86_64",
+    "threads": {
+      "OPENBLAS_NUM_THREADS": "1",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1"
+    }
+  }
+}

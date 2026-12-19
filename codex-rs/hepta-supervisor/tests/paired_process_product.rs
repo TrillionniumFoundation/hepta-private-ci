@@ -91,7 +91,7 @@ fn two_real_pairs_restart_one_without_peer_pid_churn() -> Result<()> {
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(2)?;
+    let mut fixture = PairFleet::new(/*count*/ 2)?;
     fixture.start_all()?;
     fixture.wait_ready(Duration::from_secs(60))?;
     let target = fixture.agents[0].clone();
@@ -135,7 +135,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     let _pair_product_test_guard = PAIR_PRODUCT_TEST_LOCK
         .lock()
         .unwrap_or_else(std::sync::PoisonError::into_inner);
-    let mut fixture = PairFleet::new(5)?;
+    let mut fixture = PairFleet::new(/*count*/ 5)?;
     let started = Instant::now();
     fixture.warm_first_pair()?;
     eprintln!(
@@ -164,7 +164,7 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     drop(old);
     let (recovered, report) = Supervisor::recover(
         fixture.registry.clone(),
-        UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+        UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
         test_config(),
         Instant::now(),
     )?;
@@ -200,7 +200,56 @@ fn five_real_pairs_adopt_all_ten_children_and_isolate_one_matrix_crash() -> Resu
     for (agent_id, expected) in fixture.agents.iter().skip(1).zip(before.iter().skip(1)) {
         assert_eq!(fixture.pids(agent_id)?, *expected, "peer pair changed");
     }
+    #[cfg(target_os = "macos")]
+    let after: Vec<_> = fixture
+        .agents
+        .iter()
+        .map(|agent_id| fixture.pids(agent_id))
+        .collect::<Result<_>>()?;
     fixture.shutdown()?;
+    #[cfg(target_os = "macos")]
+    {
+        // All fixture children have exited and no more fixture process is
+        // spawned. Probe every original/replacement child, collecting all
+        // results before asserting so the old failing baseline is also reaped.
+        // This is a test-only wait observation, never a production PID fallback.
+        let mut pids: Vec<_> = before
+            .into_iter()
+            .chain(after)
+            .flat_map(|(agent, matrix)| [agent, matrix])
+            .collect();
+        pids.sort_unstable();
+        pids.dedup();
+        let observed: Vec<_> = pids
+            .iter()
+            .map(|pid| {
+                let pid = i32::try_from(*pid).expect("fixture PID fits pid_t");
+                let mut status = 0;
+                // SAFETY: this isolated test parent spawned these completed
+                // fixture lifetimes; WNOHANG cannot block or deliver a signal.
+                let waited = unsafe { libc::waitpid(pid, &mut status, libc::WNOHANG) };
+                let errno = (waited < 0)
+                    .then(|| std::io::Error::last_os_error().raw_os_error())
+                    .flatten();
+                (pid, waited, errno)
+            })
+            .collect();
+        let expected: Vec<_> = pids
+            .into_iter()
+            .map(|pid| {
+                (
+                    i32::try_from(pid).expect("fixture PID"),
+                    -1,
+                    Some(libc::ECHILD),
+                )
+            })
+            .collect();
+        pretty_assertions::assert_eq!(
+            observed,
+            expected,
+            "same-parent adoption must retain the original Child and reap every exited pair"
+        );
+    }
     Ok(())
 }
 
@@ -295,7 +344,7 @@ impl PairFleet {
         }
         let (supervisor, report) = Supervisor::recover(
             registry.clone(),
-            UnixProcessDriver::new(64).map_err(anyhow::Error::msg)?,
+            UnixProcessDriver::new(/*log_channel_capacity*/ 64).map_err(anyhow::Error::msg)?,
             test_config(),
             Instant::now(),
         )?;

@@ -1,0 +1,21 @@
+name: Retire queued native24 agentd validation
+
+on:
+  push:
+    branches: [research/native24-owner-adapter-20261210-local]
+    paths: [.github/workflows/pft-native24-agentd-retire.yml]
+
+permissions:
+  contents: read
+
+# This is the exact group of the one reviewed queued validation run.
+concurrency:
+  group: pft-native24-agentd-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  no-engineering-execution:
+    if: ${{ false }}
+    runs-on: ubuntu-24.04
+    steps:
+      - run: ":"

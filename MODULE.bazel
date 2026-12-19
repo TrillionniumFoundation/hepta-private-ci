@@ -19,6 +19,7 @@ single_version_override(
         "//patches:llvm_windows_mingw_compat.patch",
         "//patches:llvm_windows_msvc_header_parser.patch",
         "//patches:llvm_archive_current_owner.patch",
+        "//patches:llvm_musl_download_mirror.patch",
     ],
 )
 
@@ -296,7 +297,7 @@ toolchains.toolchain(
         "aarch64-pc-windows-msvc": ["-Ctarget-feature=+crt-static"],
         "x86_64-pc-windows-msvc": ["-Ctarget-feature=+crt-static"],
     },
-    version = "1.96.0",
+    version = "1.99.0",
 )
 use_repo(toolchains, "default_rust_toolchains")
 
@@ -356,6 +357,28 @@ crate.from_cargo(
 
 bazel_dep(name = "zstd", version = "1.5.7")
 
+# Keep the full Matrix store KDF practical in ordinary CI builds. Preserve
+# debug assertions and overflow checking when raising these crates' opt level.
+crate.annotation(
+    crate = "matrix-sdk-store-encryption",
+    repositories = ["crates"],
+    rustc_flags = [
+        "-Copt-level=3",
+        "-Cdebug-assertions=yes",
+        "-Coverflow-checks=yes",
+    ],
+    version = "0.19.1",
+)
+crate.annotation(
+    crate = "sha2",
+    repositories = ["crates"],
+    rustc_flags = [
+        "-Copt-level=3",
+        "-Cdebug-assertions=yes",
+        "-Coverflow-checks=yes",
+    ],
+    version = "0.11.0",
+)
 crate.annotation(
     # The Windows lint toolchain cannot reliably materialize blake3's native x86 assembly archives.
     crate = "blake3",

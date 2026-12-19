@@ -37,6 +37,7 @@ use tokio::io::BufReader;
 #[cfg(test)]
 use tokio::sync::Mutex;
 use tokio::sync::Semaphore;
+use tokio::task::JoinSet;
 use tokio::time::timeout;
 use tokio_util::sync::CancellationToken;
 
@@ -233,12 +234,14 @@ impl MatrixdControlState {
                     .acquire()
                     .await
                     .map_err(|_| MatrixdControlRequestError::CorruptState)?;
+                self.require_live_mutation()?;
                 let snapshot = self.store.control_snapshot().await?;
                 if snapshot.active_thread_id.as_deref() != Some(thread_id.as_str())
                     || snapshot.active_turn_id.as_deref() != Some(turn_id.as_str())
                 {
                     return Err(MatrixdControlRequestError::Conflict);
                 }
+                self.require_live_mutation()?;
                 self.transport.interrupt_turn(thread_id, turn_id).await?;
                 Ok(MatrixdPayload::Accepted)
             }
@@ -251,6 +254,7 @@ impl MatrixdControlState {
                     .acquire()
                     .await
                     .map_err(|_| MatrixdControlRequestError::CorruptState)?;
+                self.require_live_mutation()?;
                 let now_ms = system_time_ms()?;
                 let pending = self
                     .store
@@ -272,32 +276,34 @@ impl MatrixdControlState {
                     .await?;
                 let request_id = serde_json::from_str::<RequestId>(&record.request_id_json)
                     .map_err(|_| MatrixdControlRequestError::CorruptState)?;
+                // Store awaits and queued control requests must not freeze an
+                // observed lifecycle fence before the App Server effect.
+                self.require_live_mutation()?;
                 self.transport
                     .resolve_approval(request_id, record.request_kind, decision)
                     .await?;
-                let completion = self
-                    .store
-                    .complete_pending_approval_resolution(
-                        &approval_key,
-                        self.identity.fence.attached_agent_generation,
-                        &self.identity.fence.process_incarnation,
-                        decision,
-                        system_time_ms()?,
-                    )
-                    .await;
-                match completion {
-                    Ok(_) => {}
-                    Err(MatrixDurableError::Conflict)
-                        if self.store.pending_approval(&approval_key).await?.is_none() =>
-                    {
-                        // The authoritative `serverRequest/resolved` event may
-                        // win the race with this local completion after App
-                        // Server accepted the response. Absence is terminal in
-                        // that exact post-send window, not a failed resolve.
-                    }
-                    Err(error) => return Err(error.into()),
-                }
+                // Transport success acknowledges a local socket write, not
+                // App Server resolution. Preserve the exact decision until
+                // its authoritative serverRequest/resolved notification.
                 Ok(MatrixdPayload::Accepted)
+            }
+        }
+    }
+
+    fn require_live_mutation(&self) -> Result<(), MatrixdControlRequestError> {
+        Self::require_mutation_lifecycle(self.connections.health().lifecycle)
+    }
+
+    fn require_mutation_lifecycle(
+        lifecycle: MatrixdLifecycle,
+    ) -> Result<(), MatrixdControlRequestError> {
+        match lifecycle {
+            MatrixdLifecycle::Ready => Ok(()),
+            MatrixdLifecycle::Fenced | MatrixdLifecycle::Draining => {
+                Err(MatrixdControlRequestError::LifecycleFenced)
+            }
+            MatrixdLifecycle::Starting | MatrixdLifecycle::Syncing | MatrixdLifecycle::Degraded => {
+                Err(MatrixdControlRequestError::NotReady)
             }
         }
     }
@@ -332,7 +338,8 @@ impl MatrixdControlState {
 
 pub(crate) struct MatrixdControlServer {
     listener: UnixListener,
-    socket_path: PathBuf,
+    // Closing a listener does not establish ownership of its current pathname.
+    // The next startup checks liveness before reclaiming an abandoned socket.
     state: Arc<MatrixdControlState>,
     cancellation: CancellationToken,
     connections: Arc<Semaphore>,
@@ -349,7 +356,6 @@ impl MatrixdControlServer {
         set_owner_only(&socket_path).await?;
         Ok(Self {
             listener,
-            socket_path,
             state,
             cancellation,
             connections: Arc::new(Semaphore::new(CONNECTION_CAPACITY)),
@@ -357,9 +363,16 @@ impl MatrixdControlServer {
     }
 
     pub(crate) async fn run(mut self) -> Result<(), MatrixdControlError> {
+        let mut handlers = JoinSet::new();
         loop {
             let stream = tokio::select! {
-                _ = self.cancellation.cancelled() => return Ok(()),
+                biased;
+                _ = self.cancellation.cancelled() => {
+                    handlers.abort_all();
+                    while handlers.join_next().await.is_some() {}
+                    return Ok(());
+                },
+                Some(_) = handlers.join_next(), if !handlers.is_empty() => continue,
                 accepted = self.listener.accept() => accepted?,
             };
             let Ok(permit) = Arc::clone(&self.connections).try_acquire_owned() else {
@@ -367,23 +380,10 @@ impl MatrixdControlServer {
                 continue;
             };
             let state = Arc::clone(&self.state);
-            tokio::spawn(async move {
+            handlers.spawn(async move {
                 let _permit = permit;
                 let _ = timeout(IO_TIMEOUT, serve_connection(stream, state)).await;
             });
-        }
-    }
-}
-
-impl Drop for MatrixdControlServer {
-    fn drop(&mut self) {
-        if let Err(error) = std::fs::remove_file(&self.socket_path)
-            && error.kind() != ErrorKind::NotFound
-        {
-            eprintln!(
-                "failed to remove matrixd control socket {}: {error}",
-                self.socket_path.display()
-            );
         }
     }
 }
@@ -448,16 +448,25 @@ async fn prepare_socket(socket_path: &Path) -> Result<(), MatrixdControlError> {
         Err(error) => return Err(error.into()),
     }
     if codex_uds::is_stale_socket_path(socket_path).await? {
-        tokio::fs::remove_file(socket_path).await?;
-        Ok(())
+        match tokio::fs::remove_file(socket_path).await {
+            Ok(()) => Ok(()),
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+        }
     } else {
-        Err(MatrixdControlError::Io(std::io::Error::new(
-            ErrorKind::AlreadyExists,
-            format!(
-                "matrixd control socket path is not stale: {}",
-                socket_path.display()
-            ),
-        )))
+        // A vanished entry leaves the subsequent bind to decide ownership.
+        // Inspect the entry itself so a dangling link is not treated as absent.
+        match tokio::fs::symlink_metadata(socket_path).await {
+            Err(error) if error.kind() == ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.into()),
+            Ok(_) => Err(MatrixdControlError::Io(std::io::Error::new(
+                ErrorKind::AlreadyExists,
+                format!(
+                    "matrixd control socket path is not stale: {}",
+                    socket_path.display()
+                ),
+            ))),
+        }
     }
 }
 
@@ -494,6 +503,10 @@ enum MatrixdControlRequestError {
     AccessDenied,
     #[error("Matrix control request fence is stale")]
     StaleFence,
+    #[error("Matrix control lifecycle is fenced or draining")]
+    LifecycleFenced,
+    #[error("Matrix control dependencies are not ready")]
+    NotReady,
     #[error("Matrix approval decision is not available")]
     DecisionDenied,
     #[error("Matrix control request conflicts with current state")]
@@ -514,6 +527,8 @@ impl MatrixdControlRequestError {
             Self::InvalidRequest => "invalid_request",
             Self::AccessDenied => "access_denied",
             Self::StaleFence => "stale_fence",
+            Self::LifecycleFenced => "fenced",
+            Self::NotReady => "not_ready",
             Self::DecisionDenied => "decision_denied",
             Self::Conflict => "conflict",
             Self::CorruptState => "corrupt_state",
@@ -590,9 +605,9 @@ mod tests {
                     .reconcile_server_request_resolved(
                         &request_id_json,
                         "thread-1",
-                        7,
+                        /*attached_agent_generation*/ 7,
                         "matrixd-incarnation-1",
-                        12,
+                        /*resolved_at_ms*/ 12,
                     )
                     .await
                     .map_err(|error| MatrixBridgeError::Protocol(error.to_string()))?;
@@ -677,6 +692,8 @@ mod tests {
             MatrixDurableStore::open(&layout(temp, &agent_id()?)?, MatrixDurableConfig::default())
                 .await?;
         let connections = Arc::new(MatrixdConnectionState::default());
+        connections.set_agentd_connected(/*connected*/ true);
+        connections.set_matrix_sync_connected(/*connected*/ true);
         Ok((
             Arc::new(MatrixdControlState::new(
                 identity()?,
@@ -726,7 +743,7 @@ mod tests {
 
         state
             .store
-            .record_turn_started("thread-1", "turn-1", 10)
+            .record_turn_started("thread-1", "turn-1", /*recorded_at_ms*/ 10)
             .await?;
         for request_id in [2, 3] {
             let mut request = fenced_request(MatrixdMethod::CancelTurn {
@@ -779,10 +796,10 @@ mod tests {
             .store
             .begin_pending_approval_resolution(
                 "approval-1",
-                7,
+                /*attached_agent_generation*/ 7,
                 "matrixd-incarnation-1",
                 LocalApprovalDecision::Accept,
-                11,
+                /*resolving_at_ms*/ 11,
             )
             .await?;
 
@@ -813,7 +830,15 @@ mod tests {
                 LocalApprovalDecision::Accept,
             )]
         );
-        assert!(state.store.pending_approval("approval-1").await?.is_none());
+        assert_eq!(
+            state
+                .store
+                .pending_approval("approval-1")
+                .await?
+                .expect("persisted resolving decision")
+                .resolution_decision,
+            Some(LocalApprovalDecision::Accept)
+        );
         Ok(())
     }
 
@@ -843,6 +868,8 @@ mod tests {
             })
             .await?;
         let connections = Arc::new(MatrixdConnectionState::default());
+        connections.set_agentd_connected(/*connected*/ true);
+        connections.set_matrix_sync_connected(/*connected*/ true);
         let state = MatrixdControlState::new(
             identity()?,
             store.clone(),
@@ -885,8 +912,8 @@ mod tests {
             }
             builder.tempdir_in(socket_tmp.canonicalize()?)?
         } else {
-            // Keep the default fixture on the caller's private filesystem when
-            // it fits. Retain the short fallback for Darwin or a deep TMPDIR.
+            // Keep the fixture on the caller's private filesystem when the real
+            // socket fits. Retain the short root on Darwin and for long Linux TMPDIRs.
             #[cfg(target_os = "linux")]
             {
                 let candidate = builder.tempdir()?;
@@ -903,12 +930,19 @@ mod tests {
                     builder.tempdir_in("/tmp")?
                 }
             }
-            #[cfg(not(target_os = "linux"))]
-            builder.tempdir_in("/tmp")?
+            #[cfg(target_os = "macos")]
+            {
+                builder.tempdir_in("/tmp")?
+            }
+            #[cfg(not(any(target_os = "linux", target_os = "macos")))]
+            {
+                builder.tempdir()?
+            }
         };
         let socket = layout(&temp, &agent_id()?)?
             .matrixd_control_socket()
             .to_path_buf();
+        #[cfg(unix)]
         if socket_tmp.is_some() && socket.as_os_str().as_encoded_bytes().len() >= 104 {
             return Err(format!(
                 "test socket exceeds the portable Unix socket limit; select a shorter HEPTA_TEST_SOCKET_TMPDIR: {}",
@@ -918,6 +952,8 @@ mod tests {
         }
         let fake = Arc::new(FakeTransport::default());
         let (state, connections) = state(&temp, fake).await?;
+        connections.set_agentd_connected(/*connected*/ false);
+        connections.set_matrix_sync_connected(/*connected*/ false);
         let cancel = CancellationToken::new();
         let server =
             MatrixdControlServer::bind(socket.clone(), Arc::clone(&state), cancel.clone()).await?;
@@ -971,8 +1007,8 @@ mod tests {
             ));
         }
 
-        connections.set_agentd_connected(true);
-        connections.set_matrix_sync_connected(true);
+        connections.set_agentd_connected(/*connected*/ true);
+        connections.set_matrix_sync_connected(/*connected*/ true);
         assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Ready);
         connections.set_fenced();
         assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Fenced);
@@ -980,4 +1016,41 @@ mod tests {
         task.await??;
         Ok(())
     }
+
+    #[cfg(windows)]
+    #[tokio::test]
+    async fn windows_control_socket_refuses_unverified_peer_identity() -> TestResult {
+        let temp = TempDir::new()?;
+        let (state, connections) = state(&temp, Arc::new(FakeTransport::default())).await?;
+        connections.set_agentd_connected(false);
+        connections.set_matrix_sync_connected(false);
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Degraded);
+        let socket = temp.path().join("unverified-matrixd-peer");
+        let mut listener = UnixListener::bind(&socket).await?;
+
+        // Exercise an actual connected UDS stream. A Windows connection must
+        // be rejected before any request bytes are parsed or mutations run,
+        // not silently accepted in place of missing OS peer credentials.
+        let _client = UnixStream::connect(&socket).await?;
+        let accepted = listener.accept().await?;
+        let error = serve_connection(accepted, state)
+            .await
+            .expect_err("unverified Windows peer must fail closed");
+        assert!(matches!(
+            error,
+            MatrixdControlError::Io(ref io_error)
+                if io_error.kind() == ErrorKind::Unsupported
+        ));
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Degraded);
+        connections.set_agentd_connected(true);
+        connections.set_matrix_sync_connected(true);
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Ready);
+        connections.set_fenced();
+        assert_eq!(connections.health().lifecycle, MatrixdLifecycle::Fenced);
+        Ok(())
+    }
 }
+
+#[cfg(test)]
+#[path = "control_lifecycle_tests.rs"]
+mod lifecycle_tests;

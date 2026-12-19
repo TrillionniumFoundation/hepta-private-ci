@@ -1345,14 +1345,87 @@ fn read_extracted_backup_archive_git_sha_rejects_path_traversal_ref() {
 }
 
 #[test]
+fn curated_zip_rejects_duplicate_entry_without_overwriting_first_file() {
+    let cursor = std::io::Cursor::new(Vec::new());
+    let mut writer = ZipWriter::new(cursor);
+    let options = SimpleFileOptions::default();
+    writer.start_file("root/manifest.json", options).unwrap();
+    writer.write_all(b"original").unwrap();
+    // Zip versions may reject duplicate names during creation instead of
+    // leaving both entries for the extraction boundary to reject.
+    let duplicate_rejected = match writer.start_file("root/manifest.json", options) {
+        Ok(()) => {
+            writer.write_all(b"replacement").unwrap();
+            false
+        }
+        Err(zip::result::ZipError::InvalidArchive(error))
+            if error == "Duplicate filename" || error.starts_with("Duplicate filename: ") =>
+        {
+            true
+        }
+        Err(error) => panic!("unexpected duplicate ZIP admission result: {error}"),
+    };
+    // When the ZIP writer rejects a duplicate name, that writer is poisoned:
+    // finish() can return the same InvalidArchive error. Rebuild the original
+    // single-entry archive independently to exercise extraction without
+    // mistaking writer finalization for an extraction-boundary failure.
+    let zip = if duplicate_rejected {
+        let mut clean_writer = ZipWriter::new(std::io::Cursor::new(Vec::new()));
+        clean_writer
+            .start_file("root/manifest.json", options)
+            .unwrap();
+        clean_writer.write_all(b"original").unwrap();
+        clean_writer.finish().unwrap().into_inner()
+    } else {
+        writer.finish().unwrap().into_inner()
+    };
+    let dir = tempdir().unwrap();
+    let extracted = extract_zipball_to_dir(&zip, dir.path());
+    if duplicate_rejected {
+        extracted.expect("single-entry archive must extract");
+        assert_eq!(
+            std::fs::read(dir.path().join("manifest.json")).unwrap(),
+            b"original",
+        );
+    } else {
+        assert!(
+            extracted.is_err(),
+            "extraction must reject duplicate ZIP names"
+        );
+        // The current extractor rejects duplicate names before creating entries.
+        assert!(!dir.path().join("manifest.json").exists());
+    }
+}
+
+#[test]
 fn curated_archive_entry_types_must_match_files_and_directories() {
-    assert!(supported_zip_entry_type(None, false));
-    assert!(supported_zip_entry_type(Some(0o755), true));
-    assert!(supported_zip_entry_type(Some(0o100644), false));
-    assert!(supported_zip_entry_type(Some(0o040755), true));
-    assert!(!supported_zip_entry_type(Some(0o040755), false));
-    assert!(!supported_zip_entry_type(Some(0o100644), true));
-    assert!(!supported_zip_entry_type(Some(0o010644), false));
+    assert!(supported_zip_entry_type(
+        /*unix_mode*/ None, /*is_directory*/ false
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o755),
+        /*is_directory*/ true
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o100644),
+        /*is_directory*/ false
+    ));
+    assert!(supported_zip_entry_type(
+        Some(0o040755),
+        /*is_directory*/ true
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o040755),
+        /*is_directory*/ false
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o100644),
+        /*is_directory*/ true
+    ));
+    assert!(!supported_zip_entry_type(
+        Some(0o010644),
+        /*is_directory*/ false
+    ));
 }
 
 #[test]
@@ -1367,6 +1440,14 @@ fn curated_zip_extraction_rejects_symlink_entries() {
         )
         .expect("write symlink entry");
     let bytes = writer.finish().expect("finish archive").into_inner();
+    let mut archive = ZipArchive::new(std::io::Cursor::new(&bytes)).expect("open symlink archive");
+    assert!(
+        archive
+            .by_name("synthetic-repository/link")
+            .expect("symlink archive entry")
+            .is_symlink(),
+        "test fixture must encode a real symlink"
+    );
     let destination = tempdir().expect("staging directory");
 
     let failure =
@@ -1528,7 +1609,7 @@ fn extract_zipball_masks_special_permission_bits() {
     // unix_permissions() masks special bits before the archive is written.
     let options = SimpleFileOptions::default()
         .system(System::Unix)
-        .external_attributes(entry_mode << 16);
+        .external_attributes(/*external_perms*/ entry_mode << 16);
     writer
         .start_file("root/plugin", options)
         .expect("start executable entry");
@@ -1555,10 +1636,43 @@ fn extract_zipball_masks_special_permission_bits() {
     let destination = tempdir().expect("destination");
 
     extract_zipball_to_dir(&bytes, destination.path()).expect("extract archive");
-    let mode = std::fs::metadata(destination.path().join("plugin"))
-        .expect("plugin metadata")
-        .permissions()
-        .mode();
+    let extracted = destination.path().join("plugin");
+    let metadata = std::fs::symlink_metadata(&extracted).expect("plugin metadata");
+    assert!(
+        metadata.file_type().is_file(),
+        "extracted entry is a regular file"
+    );
+    assert_eq!(
+        std::fs::read(&extracted).expect("plugin content"),
+        b"plugin"
+    );
+    let mode = metadata.permissions().mode();
     assert_eq!(mode & 0o7000, 0, "SUID/SGID/sticky bits must be masked");
     assert_eq!(mode & 0o777, 0o755);
+}
+
+#[test]
+fn curated_repo_archive_fixtures_cover_stored_and_deflated_entries() {
+    for (bytes, expected_method) in [
+        (
+            curated_repo_zipball_bytes(TEST_CURATED_PLUGIN_SHA),
+            zip::CompressionMethod::Deflated,
+        ),
+        (
+            curated_repo_backup_archive_zip_bytes(TEST_CURATED_PLUGIN_SHA),
+            zip::CompressionMethod::Stored,
+        ),
+    ] {
+        let mut archive =
+            ZipArchive::new(std::io::Cursor::new(bytes)).expect("read archive fixture");
+        assert!(!archive.is_empty(), "archive fixture must contain entries");
+        for index in 0..archive.len() {
+            let entry = archive.by_index(index).expect("read fixture entry");
+            assert_eq!(
+                entry.compression(),
+                expected_method,
+                "fixture entry {index} must use its declared compression method",
+            );
+        }
+    }
 }

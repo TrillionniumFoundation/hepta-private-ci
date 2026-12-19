@@ -11,6 +11,20 @@ use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
 mod artifact_product_runner;
+mod cell_role_qualification_replay;
+mod cell_split_automation;
+mod cell_split_evaluation;
+mod cell_split_lifecycle;
+mod cell_split_planner;
+mod cell_split_resources;
+
+#[cfg(test)]
+#[path = "cell_split_lifecycle_tests.rs"]
+mod cell_split_lifecycle_tests;
+
+#[cfg(test)]
+#[path = "cell_split_ledger_owner_tests.rs"]
+mod cell_split_ledger_owner_tests;
 mod closure;
 mod durable_holdout;
 mod fenced_holdout;
@@ -35,7 +49,14 @@ pub use fenced_holdout_file::LockedFileCasErrorV1;
 pub use fenced_holdout_file::LockedFileFinalHoldoutCasStoreV1;
 mod ope;
 mod product_cohort;
+mod product_execution_file;
+mod product_execution_store;
+mod product_publication;
+mod product_qualification_use;
 mod product_runner;
+mod qualification_evidence_file;
+#[cfg(any(test, feature = "qualification-file-observation"))]
+mod qualification_file_observation;
 mod risk_budget;
 pub use risk_budget::BudgetedFinalHoldoutCasStoreV1;
 pub use risk_budget::FinalHoldoutRiskAnchorV1;
@@ -53,6 +74,50 @@ pub use artifact_product_runner::ProductArtifactIdentityV1;
 pub use artifact_product_runner::ProductArtifactPairV1;
 pub use artifact_product_runner::ProductArtifactPayloadV1;
 pub use artifact_product_runner::freeze_product_artifact_evaluation_plan_v1;
+pub use cell_role_qualification_replay::CELL_ROLE_QUALIFICATION_REPLAY_SCHEMA_V1;
+pub use cell_role_qualification_replay::CellRoleQualificationReplayV1;
+pub use cell_split_automation::CELL_SPLIT_TASKFLOW_ID_V1;
+pub use cell_split_automation::CellSplitAutomationErrorV1;
+pub use cell_split_automation::CellSplitAutomationExecutorV1;
+pub use cell_split_automation::CellSplitAutomationJournalOwnerV1;
+pub use cell_split_automation::CellSplitAutomationOutcomeV1;
+pub use cell_split_automation::CellSplitEffectObservationV1;
+pub use cell_split_automation::CellSplitEffectPhaseV1;
+pub use cell_split_automation::CellSplitEffectRequestV1;
+pub use cell_split_automation::CellSplitInMemoryJournalOwnerV1;
+pub use cell_split_automation::CellSplitLearningLedgerJournalOwnerV1;
+pub use cell_split_automation::CellSplitObservationStateV1;
+pub use cell_split_automation::CellSplitOwnerCompletionV1;
+pub use cell_split_automation::CellSplitProposalReceiptV1;
+pub use cell_split_automation::CellSplitProposalSignalV1;
+pub use cell_split_automation::CellSplitProposalSourceV1;
+pub use cell_split_automation::CellSplitProposalTriggerV1;
+pub use cell_split_automation::CellSplitRetirementReceiptV1;
+pub use cell_split_automation::CellSplitTaskFlowJournalOwnerV1;
+pub use cell_split_automation::run_cell_split_automation_v1;
+pub use cell_split_evaluation::CellSplitEvaluationErrorV1;
+pub use cell_split_evaluation::CellSplitEvaluationProfileV1;
+pub use cell_split_evaluation::CellSplitEvaluationRequestV1;
+pub use cell_split_evaluation::CellSplitLongHorizonEvaluationReceiptV1;
+pub use cell_split_evaluation::cell_split_bound_estimand_digest_v1;
+pub use cell_split_evaluation::cell_split_resource_observation_signing_payload_v2;
+pub use cell_split_evaluation::evaluate_cell_split_long_horizon_v1;
+pub use cell_split_lifecycle::CellSplitCanaryReceiptV1;
+pub use cell_split_lifecycle::CellSplitEvaluationDispositionV1;
+pub use cell_split_lifecycle::CellSplitLifecycleErrorV1;
+pub use cell_split_lifecycle::CellSplitLifecycleEventV1;
+pub use cell_split_lifecycle::CellSplitLifecycleJournalV1;
+pub use cell_split_lifecycle::CellSplitLifecycleStateV1;
+pub use cell_split_planner::CellSplitGovernedPlannerV1;
+pub use cell_split_planner::CellSplitPlannerContextV1;
+pub use cell_split_planner::CellSplitPlannerErrorV1;
+pub use cell_split_planner::CellSplitProposalPolicyV1;
+pub use cell_split_planner::CellSplitTelemetryObservationV1;
+pub use cell_split_planner::CellSplitTelemetrySourceV1;
+pub use cell_split_planner::cell_split_signal_from_telemetry_v1;
+pub use cell_split_planner::collect_cell_split_signal_v1;
+pub use cell_split_resources::CellSplitResourceEvidenceOriginV1;
+pub use cell_split_resources::CellSplitResourceReceiptV1;
 pub use closure::CrossFoldPartitionV1;
 pub use closure::CrossFoldPlanReceiptV1;
 pub use closure::CrossFoldPlanV1;
@@ -148,8 +213,40 @@ pub use ope::OpePlan;
 pub use ope::OpeRow;
 pub use ope::estimate_cluster_intervals;
 pub use ope::estimate_ope;
+pub use product_execution_file::LockedFileProductEvaluationExecutionErrorV1;
+pub use product_execution_file::LockedFileProductEvaluationExecutionStoreV1;
+pub use product_execution_file::ProductEvaluationExecutionAnchorV1;
+pub use product_execution_file::ReadOnlyProductEvaluationExecutionStoreV1;
+pub use product_execution_file::decode_original_product_evaluation_execution_image_v1;
+pub use product_execution_file::decode_original_product_evaluation_execution_records_v1;
+pub use product_execution_store::MAX_PRODUCT_EVALUATION_EXECUTION_BYTES_V1;
+pub use product_execution_store::ProductEvaluationExecutionClaimV1;
+pub use product_execution_store::ProductEvaluationExecutionKeyV1;
+pub use product_execution_store::ProductEvaluationExecutionStateV1;
+pub use product_execution_store::ProductEvaluationExecutionStoreErrorV1;
+pub use product_execution_store::ProductEvaluationExecutionStoreV1;
+pub use product_publication::LockedFileProductEvidenceSinkV1;
+pub use product_publication::ProductPublicationCheckpointV1;
+pub use product_publication::ProductPublicationLookupV1;
+pub use product_publication::ProductPublicationObservationV1;
+pub use product_publication::ProductPublicationStoreErrorV1;
+pub use product_qualification_use::revalidate_product_qualification_v1;
 pub use product_runner::FinalHoldoutProviderV1;
+pub use product_runner::OnPolicyArmBindingV1;
+pub use product_runner::OnPolicyArmProvenanceV1;
+pub use product_runner::OnPolicyEvaluationArmInputsV1;
+pub use product_runner::OnPolicyPairContractV1;
+pub use product_runner::OnPolicyPairingContractV1;
+pub use product_runner::OnPolicyTemporalComparisonInputsV1;
+pub use product_runner::OriginalFinalHoldoutConsumptionV1;
+pub use product_runner::OriginalProductQualificationCommitmentsV1;
+pub use product_runner::ProductComparisonModeV1;
 pub use product_runner::ProductEvaluationError;
+pub use product_runner::ProductEvaluationPolicyBindingsV2;
+pub use product_runner::ProductEvaluationPolicyCommitmentsV2;
+pub use product_runner::ProductEvaluationPolicyContextV2;
+pub use product_runner::ProductEvaluationPolicyInputV2;
+pub use product_runner::ProductEvaluationPolicyV2;
 pub use product_runner::ProductEvaluationRunnerV1;
 pub use product_runner::ProductEvidenceSinkErrorV1;
 pub use product_runner::ProductFrozenEvaluationPlanV1;
@@ -162,8 +259,19 @@ pub use product_runner::ProductQualificationReceiptV1;
 pub use product_runner::ProductTemporalEvaluationReceiptV1;
 pub use product_runner::ProductTimingEvidenceV1;
 pub use product_runner::TemporalComparisonInputsV1;
+pub use product_runner::execution::OriginalProductEvaluationExecutionEvidenceV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestationRequestV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestorV1;
+pub use product_runner::execution::ProductEvaluationExecutionErrorV1;
+pub use product_runner::execution::ProductEvaluationExecutionRequestV1;
+pub use product_runner::execution::product_evaluation_execution_key_v1;
+pub use product_runner::freeze_paired_on_policy_product_evaluation_plan_v1;
 pub use product_runner::freeze_product_evaluation_plan_v1;
+pub use qualification_evidence_file::FileProductQualificationEvidenceSinkV1;
+pub use qualification_evidence_file::ProductQualificationEvidenceRecordV1;
+pub use qualification_evidence_file::read_product_qualification_evidence_v1;
 pub use self_evolution_selection::PreparedSelfEvolutionSelectionV1;
+pub use self_evolution_selection::ProductSelfEvolutionSelectionBindingV1;
 pub use self_evolution_selection::SelfEvolutionSelectionError;
 pub use self_evolution_selection::SelfEvolutionSelectionPolicyV1;
 pub use self_evolution_selection::SelfEvolutionSelectionReceiptV1;
@@ -172,7 +280,9 @@ pub use self_evolution_selection::VerifiedSelfEvolutionRollbackV1;
 pub use self_evolution_selection::VerifiedSelfEvolutionSelectionV1;
 pub use self_evolution_selection::admit_self_evolution_rollback_v1;
 pub use self_evolution_selection::admit_self_evolution_selection_v1;
+pub use self_evolution_selection::prepare_self_evolution_product_selection_v1;
 pub use self_evolution_selection::prepare_self_evolution_selection_v1;
+pub use self_evolution_selection::product_candidate_binding_payload_v1;
 pub use self_evolution_selection::rollback_signing_payload_v1;
 pub use self_evolution_selection::selection_signing_payload_v1;
 pub use sequential::DepthSupport;
@@ -312,10 +422,11 @@ fn evaluate(mut request: EvaluationRequest) -> Result<EvaluationReceipt, Error> 
         }
     }
 
-    let disposition = if !failed_metrics.is_empty() {
-        Disposition::Ineligible
-    } else if insufficient {
+    // A partial comparison retains known failures but is not a complete negative.
+    let disposition = if insufficient {
         Disposition::InsufficientEvidence
+    } else if !failed_metrics.is_empty() {
+        Disposition::Ineligible
     } else {
         Disposition::EligibleForFurtherReview
     };
@@ -419,3 +530,15 @@ pub use memory_citation_gate::MemorySnapshotCensusV1;
 pub use memory_citation_gate::VerifiedMemoryCitationGateV1;
 pub use memory_citation_gate::memory_citation_census_payload_v1;
 pub use memory_citation_gate::verify_memory_citation_census_v1;
+
+mod structural_comparison;
+pub use structural_comparison::FrozenStructuralComparisonV1;
+pub use structural_comparison::SignedStructuralComparisonDecisionV1;
+pub use structural_comparison::SignedStructuralComparisonV1;
+pub use structural_comparison::StructuralComparisonDispositionV1;
+pub use structural_comparison::StructuralComparisonErrorV1;
+pub use structural_comparison::StructuralComparisonObservationV1;
+pub use structural_comparison::StructuralMutationKindV1;
+pub use structural_comparison::assess_signed_structural_comparison_v1;
+pub use structural_comparison::structural_comparison_plan_signing_payload_v1;
+pub use structural_comparison::structural_comparison_signing_payload_v1;

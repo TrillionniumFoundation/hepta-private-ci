@@ -32,6 +32,11 @@ impl SqliteConfig {
     /// satisfy the guard's fingerprint budget. The caller must authenticate the
     /// copy against an independent current-cut witness before it can become an
     /// authoritative writer.
+    ///
+    /// On Windows, destination names are created atomically under a retained
+    /// private directory. An error may leave a private, incomplete candidate;
+    /// it must never be activated or retried as a completed generation. No
+    /// path-based deletion is attempted after a partial write.
     pub fn materialize_identity_bound_recovery_copy(
         &self,
         guard: &ExistingSqliteRecoveryGuard,
@@ -75,7 +80,7 @@ impl SqliteConfig {
                 if !bytes.is_empty() {
                     object
                         .descriptor
-                        .read_exact_at(&mut bytes, 0)
+                        .read_exact_at(&mut bytes, /*offset*/ 0)
                         .map_err(super::indeterminate)?;
                 }
                 object.verify_copied_bytes(&bytes)?;
@@ -88,12 +93,16 @@ impl SqliteConfig {
                 match object {
                     RetainedOptionalObject::Absent(_) => Ok(None),
                     RetainedOptionalObject::Present(object) => {
-                        retained_bytes(object, MAX_SIDECAR_BYTES, true).map(Some)
+                        retained_bytes(object, MAX_SIDECAR_BYTES, /*allow_empty*/ true).map(Some)
                     }
                 }
             }
 
-            let database = retained_bytes(&guard.inner.database, MAX_DATABASE_BYTES, false)?;
+            let database = retained_bytes(
+                &guard.inner.database,
+                MAX_DATABASE_BYTES,
+                /*allow_empty*/ false,
+            )?;
             let wal = optional_bytes(&guard.inner.sidecars[0])?;
             // sidecars[1] is SHM and is intentionally not copied.
             let journal = optional_bytes(&guard.inner.sidecars[2])?;
@@ -158,7 +167,11 @@ impl SqliteConfig {
             }
             result
         }
-        #[cfg(not(unix))]
+        #[cfg(windows)]
+        {
+            super::windows::materialize(self, guard, target)
+        }
+        #[cfg(not(any(unix, windows)))]
         {
             let _ = (guard, target);
             Err(SqliteRecoveryError::Unavailable)
@@ -166,7 +179,7 @@ impl SqliteConfig {
     }
 
     #[cfg_attr(
-        unix,
+        any(unix, windows),
         expect(
             clippy::disallowed_methods,
             reason = "this is codex-state's retained-descriptor cold-image connection shim"
@@ -176,9 +189,10 @@ impl SqliteConfig {
         &self,
         guard: &ExistingSqliteRecoveryGuard,
     ) -> Result<SqlitePool, SqliteRecoveryError> {
-        #[cfg(unix)]
+        #[cfg(any(unix, windows))]
         {
             use super::RetainedOptionalObject;
+            #[cfg(unix)]
             use std::os::unix::fs::FileExt;
             use std::sync::Arc;
 
@@ -205,12 +219,18 @@ impl SqliteConfig {
             // an identity-only guard for bounded content qualification.
             guard.revalidate_for(self)?;
             let mut bytes = vec![0; size as usize];
+            #[cfg(unix)]
             guard
                 .inner
                 .database
                 .descriptor
-                .read_exact_at(&mut bytes, 0)
+                .read_exact_at(&mut bytes, /*offset*/ 0)
                 .map_err(super::indeterminate)?;
+            #[cfg(windows)]
+            guard
+                .inner
+                .database
+                .read_exact_at(&mut bytes, /*offset*/ 0)?;
             guard.inner.database.verify_copied_bytes(&bytes)?;
             guard.revalidate_for(self)?;
             if &bytes[..16] != b"SQLite format 3\0"
@@ -280,7 +300,7 @@ impl SqliteConfig {
             }
             Ok(pool)
         }
-        #[cfg(not(unix))]
+        #[cfg(not(any(unix, windows)))]
         {
             let _ = guard;
             Err(SqliteRecoveryError::Unavailable)

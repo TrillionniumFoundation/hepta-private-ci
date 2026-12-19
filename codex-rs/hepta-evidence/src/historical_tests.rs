@@ -50,7 +50,7 @@ fn governance_decision() -> GovernanceDecisionRecord {
         },
         PolicyPhase::Admission,
         GovernanceMode::Enforce,
-        PolicyStamp::new("hepta.historical.clean.v1", 1, b"allow"),
+        PolicyStamp::new("hepta.historical.clean.v1", /*revision*/ 1, b"allow"),
         GovernanceDecision::Allow,
     )
 }
@@ -106,8 +106,8 @@ async fn supported_families_project_exact_pending_and_terminal_records() {
     store
         .append_receipt(&GovernanceReceipt::new(
             governance,
-            None,
-            false,
+            /*authorization*/ None,
+            /*host_accepted*/ false,
             HandlerOutcome::Blocked,
         ))
         .await

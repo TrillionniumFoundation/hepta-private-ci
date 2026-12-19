@@ -80,6 +80,22 @@ class BlockingCiFanInTests(unittest.TestCase):
                 with self.assertRaisesRegex(ValueError, "did not succeed"):
                     check(needs, *scope)
 
+    def test_cognitive_schema_is_required_for_every_native_scope(self):
+        for native, full, windows_wal in VALID_SCOPES:
+            with self.subTest(native=native, full=full, windows_wal=windows_wal):
+                allowed = allowed_skipped(native, full, windows_wal)
+                if native == "false":
+                    self.assertIn("cognitive-schema", allowed)
+                    continue
+                self.assertNotIn("cognitive-schema", allowed)
+                needs = needs_with_skips(allowed)
+                check(needs, native, full, windows_wal)
+                for outcome in ("skipped", "failure", "cancelled"):
+                    with self.subTest(outcome=outcome):
+                        needs["cognitive-schema"]["result"] = outcome
+                        with self.assertRaisesRegex(ValueError, "did not succeed"):
+                            check(needs, native, full, windows_wal)
+
     def test_missing_or_extra_required_job_rejected(self):
         for native, full, windows_wal in VALID_SCOPES:
             required = needs_with_skips(allowed_skipped(native, full, windows_wal))

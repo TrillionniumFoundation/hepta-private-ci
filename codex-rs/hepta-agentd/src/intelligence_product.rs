@@ -33,6 +33,7 @@ use evaluation::AgentdEvaluationSessionV1;
 pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
+pub use evaluation::intelligence_evaluation_binding_payload_v2;
 
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
@@ -736,7 +737,7 @@ impl StdError for AgentdIntelligenceLedgerError {}
 
 #[cfg(test)]
 #[path = "intelligence_product_tests.rs"]
-mod tests;
+pub(crate) mod tests;
 
 #[cfg(test)]
 #[path = "intelligence_evaluation_tests.rs"]

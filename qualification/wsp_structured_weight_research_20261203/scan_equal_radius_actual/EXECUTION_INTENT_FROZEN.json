@@ -1,0 +1,186 @@
+{
+  "schema": "hepta.public-scan.local-fallback.execution-intent.v1",
+  "status": "FROZEN_BEFORE_FIRST_SCIENCE",
+  "recorded_UTC": "2026-12-03T01:35:38.891929+00:00",
+  "scientific_run_count_before_this": 0,
+  "original_provider_request_retained": "root-20a6-scan-equal-radius-20261203-v1",
+  "prior_provider_kernel": 149215144,
+  "prior_provider_version": 1,
+  "prior_cloud_receipt": {
+    "path": "/tmp/wsp-20a6-root-recovery/scan_equal_radius_cloud_v1/original_artifacts/CLOUD_OWNER_RECEIPT.json",
+    "bytes": 2620,
+    "sha256": "163a590b1bfa0e2750d4aad1d5333ede6d8b7ddd723578b45297cb4c11cafc36"
+  },
+  "prior_cost": {
+    "combined_CPU_seconds": 0.708304,
+    "wall_seconds": 32.56662095799999,
+    "scientific_forwards": 0,
+    "optimizer_steps": 0
+  },
+  "fallback_reason": "Fixed public HF GET failed with zero bytes; installed normal CreateOnly read_source limit is 2 MiB, no local byte attachment action. Reuse already authenticated exact public model bytes and same frozen science on existing CPU. No provider request repeated.",
+  "installed_source_evidence": [
+    {
+      "path": "/tmp/wsp-20a6-runtime/qualification/kaggle_installed_create_only_20261203/SOURCE_RECEIPT.json",
+      "bytes": 479,
+      "sha256": "bd330b50aae699e3b256c50a8ddeeb0c3a2da0b9e2541e8184c9aaa11faa8153"
+    },
+    {
+      "path": "/tmp/wsp-20a6-runtime/qualification/kaggle_installed_create_only_20261203/kaggle_create_only.py",
+      "bytes": 19000,
+      "sha256": "cf47a57c22447a2b018d9613dc4b52a6b7bfa30eb76a6a0f930a8d5a11f7d5d1"
+    },
+    {
+      "path": "/tmp/wsp-20a6-runtime/qualification/kaggle_installed_create_only_20261203/kaggle_jobs.py",
+      "bytes": 66760,
+      "sha256": "5d509f9dff6498aadae56527752f70aeede62388f67b5e43605ede88c5fb85ef"
+    }
+  ],
+  "scientific_algorithm_source_or_input_changes": 0,
+  "frozen_protocol": {
+    "path": "/tmp/wsp-20a6-literature-recovery/scan_equal_radius_v1/PROTOCOL_FROZEN.json",
+    "bytes": 14707,
+    "sha256": "8a954a44462b1c55b2a613ecc831d671000366ebe50c0f12b472c6e33239f642"
+  },
+  "all_source_and_input_pins_checked": [
+    {
+      "path": "projection.py",
+      "bytes": 6164,
+      "sha256": "541653859429180b7f49b4fa0d46b571ee9abd055303fb00c7513f041a910e0f"
+    },
+    {
+      "path": "compare.py",
+      "bytes": 29817,
+      "sha256": "8edd93bfd9c3553a27bf00cd77676309de1c5aa0760cdd1fc0aac1d519ed5f5a"
+    },
+    {
+      "path": "run_once.py",
+      "bytes": 7332,
+      "sha256": "5b173f6b2b1f65bcbca74268f92d778af08388caecf6a08998c6aa16106c330c"
+    },
+    {
+      "path": "prepare_public_bundle.py",
+      "bytes": 13706,
+      "sha256": "db98967666b37fd7721c13cd5e3824c7e3f380d9f64b05d1cbf3de64839f4763"
+    },
+    {
+      "path": "MATHEMATICAL_SPEC_ZH.md",
+      "bytes": 11495,
+      "sha256": "a227771dfae808c6e599fc7f936f2818b53f94fc3c04c491cea41d16186b25b7"
+    },
+    {
+      "path": "inputs/model.npz",
+      "bytes": 3234154,
+      "sha256": "f19aa83484a31a61c13843ef736b9f2451a233e1ee6c53e7c7955d19099b25bf",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/evidence.npz",
+      "bytes": 97430,
+      "sha256": "decf54ed4c76def059ae5c8482383476a34d86937a7e69db1fe74445f305e0eb",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/forward.py",
+      "bytes": 5919,
+      "sha256": "ea46799a4674ee314adccd652eb8417604347d4ec8fd4f4ca55ba70113a897f0",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/model_spec.json",
+      "bytes": 15796,
+      "sha256": "817c54f5c87ad2fa362c900eb9c8dc4b578e73fd3997ee0655858e478b72b559",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/train65.npz",
+      "bytes": 61850,
+      "sha256": "47025cfe1a1833d0770fe7225d2c5e2939610d18da2abbe1d73de9fa9de79c65",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/TRAIN65_LITERAL.json",
+      "bytes": 77548,
+      "sha256": "46582780a999d3d2adb460d6dd368777f62da2a78a6ff1a2cfa729c267b4874f",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/test_inputs.npz",
+      "bytes": 3483820,
+      "sha256": "fd9277ff50533d3a7496707874649aeb3abb80395996f2689d6b7f44045ce0a4",
+      "phase": "evaluate"
+    },
+    {
+      "path": "inputs/PRIOR_CANDIDATE_HEADS.npz",
+      "bytes": 21886,
+      "sha256": "8ad4eec1bd4ec5d566c1e0a35d0f47bbb505be7efe260b063a573154c4694305",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/PRIOR_CANDIDATE_COMMIT.json",
+      "bytes": 10702,
+      "sha256": "1758c9981396ae0c652becb0f2cae42613c715dded7a98eadad3b6bdf55f6689",
+      "phase": "fit"
+    },
+    {
+      "path": "inputs/PRIOR_PREDICTIONS.npz",
+      "bytes": 644665,
+      "sha256": "1c5baad5bdf7b4473343bb715967bbd0ed1ed3663e4cd0c06d5976655881490c",
+      "phase": "evaluate"
+    },
+    {
+      "path": "provenance/official_centroid_meanrow_floor.py",
+      "bytes": 6851,
+      "sha256": "b003c6b9e7a03a3d367633b600cb2ca8cac11cde428ea12b55bdc60362fc5320",
+      "phase": "fit"
+    },
+    {
+      "path": "provenance/official_scanrefs.py",
+      "bytes": 42017,
+      "sha256": "19e2f853584bdd97fba671d64165d9f367a6a81f5c0ee628c5578e8f133340e8",
+      "phase": "fit"
+    },
+    {
+      "path": "provenance/prior_recovery_source.py",
+      "bytes": 21568,
+      "sha256": "b5b5957c1723dfac5ad85ae7cbafea4f9c66ba036fbabcd821648015b5066148",
+      "phase": "fit"
+    },
+    {
+      "path": "provenance/prior_recovery_protocol.json",
+      "bytes": 7005,
+      "sha256": "b5bf0e731d69d208fd8171f138711b499e988d0ee48a6ed60243a015971fc9df",
+      "phase": "fit"
+    }
+  ],
+  "command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "/tmp/wsp-20a6-literature-recovery/scan_equal_radius_v1/run_once.py",
+    "--root",
+    "/tmp/wsp-20a6-literature-recovery/scan_equal_radius_v1",
+    "--out",
+    "/tmp/wsp-20a6-root-recovery/scan_equal_radius_local_fallback_v1/actual_v1"
+  ],
+  "budgets": {
+    "all_optimizer_cpu_seconds": 20,
+    "child_cpu_seconds": 60,
+    "child_wall_seconds": 120,
+    "watchdog_wall_seconds": 125,
+    "cpu_threads": 1,
+    "owner_cost": "full RUSAGE_SELF separately, final receipt serialization after explicit snapshot",
+    "acceptance": "exit0,RESULT complete,noFAILURE,waited full child CPU<=60,wall<=120,optimizer<=20",
+    "over_budget_result": "retain as over budget; never call within-budget success"
+  },
+  "expected_counts": {
+    "primary_heads": 19,
+    "optimizer_steps": 1200,
+    "official_forward_rows": 3633,
+    "new_Hepta_data": 0,
+    "new_cloud_submissions_by_this_code": 0
+  },
+  "automatic_retry": false,
+  "attempts_authorized": 1,
+  "new_cloud_calls_by_science": 0,
+  "private_Hepta_inputs": 0,
+  "old_public_test_is_fresh": false,
+  "production_eligible": false
+}

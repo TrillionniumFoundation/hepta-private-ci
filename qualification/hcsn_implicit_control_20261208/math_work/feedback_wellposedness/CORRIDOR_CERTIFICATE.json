@@ -1,0 +1,92 @@
+{
+  "schema": "hcsn.finite-corridor-feedback-certificate.v1",
+  "scope": "Algebraic sufficient proof-window bounds; no PDE simulation or training result",
+  "constants": {
+    "kappa": 0.9442719099991588,
+    "delta": 0.951229424500714,
+    "missing": 0.04877057549928599,
+    "call_scale": 2.2024075180444864,
+    "span": 0.4,
+    "maximum_wall_speed": 0.6000000000000001,
+    "minimum_reset_gap": 0.25,
+    "call_slope": 0.908097154415726,
+    "age_call_maximum": 0.15918080034163026,
+    "age_call_boundary_lipschitz": 0.908097154415726,
+    "age_call_time_lipschitz": 0.10295610577553198,
+    "risk_boundary_lipschitz": 9.68075422867404,
+    "age_risk_maximum": 1.0,
+    "age_risk_time_lipschitz": 0.5,
+    "crossing_A": 44.0,
+    "crossing_B": 8.0,
+    "positive_relative_drift": 0.10000000000000009,
+    "endpoint_contracts": [
+      {
+        "boundary": -0.45,
+        "gap": 0.65,
+        "call_at_reset": 0.32846340847287525,
+        "reset_value": -0.45350260277723,
+        "cost": 0.35058099140074483
+      },
+      {
+        "boundary": -0.05,
+        "gap": 0.25,
+        "call_at_reset": 0.05463461460320822,
+        "reset_value": 0.07266860335310306,
+        "cost": 0.051090524996948036
+      }
+    ],
+    "physical_length": 2.0,
+    "upper_reset_margin": 1.35,
+    "survival_A": 88.0,
+    "survival_B": 16.0,
+    "lower_to_upper_switch": 3.205325832449802,
+    "upper_to_lower_switch": 35.2,
+    "side_switch": 35.2,
+    "active_call_maximum": 1.0
+  },
+  "illustrative_finite_weight_bounds": [
+    {
+      "gain_call_bound": 0.6931471805599453,
+      "gain_risk_bound": 0.6931471805599453,
+      "maximum_link_absolute_row_sum": 2.0,
+      "contraction_coefficient": 0.47487037280278693,
+      "halvings": 5,
+      "duration": 0.0015625,
+      "call_integrated_lipschitz": 1.6388107692972884,
+      "risk_integrated_lipschitz": 2.9059346667399812,
+      "survival_integral": 1.4024110640673517,
+      "typed_lower_hit_integral": 1.4574110640673517,
+      "typed_lower_hit_double_integral": 0.0014680063167368247
+    },
+    {
+      "gain_call_bound": 2.0,
+      "gain_risk_bound": 2.0,
+      "maximum_link_absolute_row_sum": 4.0,
+      "contraction_coefficient": 0.4449871350684591,
+      "halvings": 8,
+      "duration": 0.0001953125,
+      "call_integrated_lipschitz": 0.5399575269022028,
+      "risk_integrated_lipschitz": 0.9413797983259945,
+      "survival_integral": 0.46440109549995795,
+      "typed_lower_hit_integral": 0.47127609549995797,
+      "typed_lower_hit_double_integral": 6.058079042968203e-05
+    },
+    {
+      "gain_call_bound": 10.0,
+      "gain_risk_bound": 10.0,
+      "maximum_link_absolute_row_sum": 20.0,
+      "contraction_coefficient": 0.37793423740444776,
+      "halvings": 13,
+      "duration": 6.103515625e-06,
+      "call_integrated_lipschitz": 0.0923147557117247,
+      "risk_integrated_lipschitz": 0.1595803674016571,
+      "survival_integral": 0.07959405087920948,
+      "typed_lower_hit_integral": 0.07980889462920948,
+      "typed_lower_hit_double_integral": 3.239782973142883e-07
+    }
+  ],
+  "source_sha256": {
+    "certificate.py": "0ab5ddcff148edfce5c6863dbf145c7eb9d80756d2207ceefc2b49c70bea3844",
+    "corridor_certificate.py": "7b6bcd202d68f5b7f62e2004df0e4c35852737c73897ed947420c68ff48b9581"
+  }
+}

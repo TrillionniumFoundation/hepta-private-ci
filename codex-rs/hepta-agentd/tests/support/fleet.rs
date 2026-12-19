@@ -63,7 +63,7 @@ impl FleetHarness {
         config.health_timeout = READY_TIMEOUT;
         config.drain_timeout = Duration::from_secs(2);
         config.stop_grace = Duration::from_secs(1);
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) =
             Supervisor::recover(registry.clone(), driver, config.clone(), Instant::now())?;
         ensure!(
@@ -110,7 +110,7 @@ impl FleetHarness {
         let manifest = AgentManifest::new(agent_id.clone(), binding, resources)?;
         let record = self.registry.register(manifest)?;
         self.agent_ids.push(agent_id.clone());
-        let driver = UnixProcessDriver::new(256)?;
+        let driver = UnixProcessDriver::new(/*log_channel_capacity*/ 256)?;
         let (supervisor, recovery) = Supervisor::recover(
             self.registry.clone(),
             driver,
@@ -134,6 +134,14 @@ impl FleetHarness {
     pub(crate) fn start(&mut self, agent: &AgentFixture) -> Result<()> {
         let binary = agentd_binary()?;
         let command = AgentCommand::new(binary, Vec::new())?;
+        self.start_command(agent, command)
+    }
+
+    pub(crate) fn start_command(
+        &mut self,
+        agent: &AgentFixture,
+        command: AgentCommand,
+    ) -> Result<()> {
         self.supervisor
             .start(&agent.agent_id, command, Instant::now())?;
         self.started = true;
@@ -361,7 +369,10 @@ impl FleetHarness {
     }
 }
 
-fn readiness_diagnostics(snapshot: Option<&AgentSupervisorSnapshot>, last_health: &str) -> String {
+pub(crate) fn readiness_diagnostics(
+    snapshot: Option<&AgentSupervisorSnapshot>,
+    last_health: &str,
+) -> String {
     let Some(snapshot) = snapshot else {
         return format!("supervisor snapshot missing; last_health={last_health}");
     };

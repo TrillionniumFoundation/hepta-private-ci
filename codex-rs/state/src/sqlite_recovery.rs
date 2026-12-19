@@ -26,11 +26,23 @@ mod image;
 #[path = "sqlite_recovery_content.rs"]
 mod content;
 
+#[cfg(windows)]
+#[path = "sqlite_recovery_windows.rs"]
+mod windows;
+#[cfg(windows)]
+use windows::RetainedObject;
+#[cfg(windows)]
+use windows::RetainedOptionalObject;
+#[cfg(windows)]
+use windows::content;
+#[cfg(all(test, windows))]
+use windows::descriptor_io;
+
 #[cfg(unix)]
 use std::ffi::CString;
 #[cfg(unix)]
 use std::ffi::OsStr;
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 use std::fs::File;
 #[cfg(unix)]
 use std::fs::Metadata;
@@ -88,12 +100,28 @@ pub struct ExistingSqliteRecoveryGuard {
 #[derive(Debug)]
 struct RecoveryGuardInner {
     database_path: PathBuf,
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     parent: RetainedObject,
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     database: RetainedObject,
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     sidecars: [RetainedOptionalObject; 3],
+    #[cfg(windows)]
+    ancestors: Vec<File>,
+}
+
+fn is_configured_home(parent: Option<&Path>, home: &Path) -> bool {
+    let Some(parent) = parent else {
+        return false;
+    };
+    #[cfg(windows)]
+    {
+        windows::same_directory_spelling(parent, home)
+    }
+    #[cfg(not(windows))]
+    {
+        parent == home
+    }
 }
 
 impl SqliteConfig {
@@ -104,13 +132,13 @@ impl SqliteConfig {
     /// in this fingerprint budget. Oversized sets retain identities only and
     /// cannot pass content verification; binding alone grants no access.
     ///
-    /// Descriptors are read-only and use `O_NOFOLLOW`; this operation never
+    /// Descriptors are read-only and reject redirected filesystem objects; this operation never
     /// creates, truncates, renames, chmods, checkpoints, or opens SQLite.
     pub fn bind_existing_recovery_database(
         &self,
         path: &Path,
     ) -> Result<ExistingSqliteRecoveryGuard, SqliteRecoveryError> {
-        if path.parent() != Some(self.home()) {
+        if !is_configured_home(path.parent(), self.home()) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         ExistingSqliteRecoveryGuard::bind(path)
@@ -193,7 +221,12 @@ impl ExistingSqliteRecoveryGuard {
         Ok(guard)
     }
 
-    #[cfg(not(unix))]
+    #[cfg(windows)]
+    fn bind(database_path: &Path) -> Result<Self, SqliteRecoveryError> {
+        windows::bind(database_path)
+    }
+
+    #[cfg(not(any(unix, windows)))]
     fn bind(database_path: &Path) -> Result<Self, SqliteRecoveryError> {
         let _ = database_path;
         Err(SqliteRecoveryError::Indeterminate)
@@ -210,15 +243,15 @@ impl ExistingSqliteRecoveryGuard {
     }
 
     fn revalidate_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
+        if !is_configured_home(self.inner.database_path.parent(), config.home()) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         self.revalidate()
     }
 
-    #[cfg(unix)]
+    #[cfg(any(unix, windows))]
     fn revalidate_metadata_for(&self, config: &SqliteConfig) -> Result<(), SqliteRecoveryError> {
-        if self.inner.database_path.parent() != Some(config.home()) {
+        if !is_configured_home(self.inner.database_path.parent(), config.home()) {
             return Err(SqliteRecoveryError::Indeterminate);
         }
         self.revalidate_metadata()
@@ -234,7 +267,12 @@ impl ExistingSqliteRecoveryGuard {
         Ok(())
     }
 
-    #[cfg(unix)]
+    #[cfg(windows)]
+    fn revalidate_metadata(&self) -> Result<(), SqliteRecoveryError> {
+        windows::revalidate(&self.inner)
+    }
+
+    #[cfg(any(unix, windows))]
     fn revalidate(&self) -> Result<(), SqliteRecoveryError> {
         self.revalidate_metadata()?;
         self.inner.database.revalidate_content()?;
@@ -246,7 +284,7 @@ impl ExistingSqliteRecoveryGuard {
         self.revalidate_metadata()
     }
 
-    #[cfg(not(unix))]
+    #[cfg(not(any(unix, windows)))]
     fn revalidate(&self) -> Result<(), SqliteRecoveryError> {
         Err(SqliteRecoveryError::Indeterminate)
     }
@@ -441,14 +479,14 @@ fn openat_read_only(parent: &File, file_name: &OsStr) -> Result<File, SqliteReco
     Ok(unsafe { File::from_raw_fd(descriptor) })
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn sqlite_sidecar_path(database_path: &Path, suffix: &str) -> PathBuf {
     let mut path = database_path.as_os_str().to_os_string();
     path.push(suffix);
     PathBuf::from(path)
 }
 
-#[cfg(unix)]
+#[cfg(any(unix, windows))]
 fn indeterminate(_: std::io::Error) -> SqliteRecoveryError {
     SqliteRecoveryError::Indeterminate
 }

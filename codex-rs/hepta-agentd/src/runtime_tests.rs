@@ -70,6 +70,9 @@ use codex_hepta_memory::LocalLeaseHeadDisposition;
 
 const AGENT_ID: &str = "018f4f72-5f8f-7cc1-8f55-df9fb3aa2c12";
 
+#[path = "cell_evidence_runtime_tests.rs"]
+mod cell_evidence;
+
 struct RuntimeFixture {
     _temp: tempfile::TempDir,
     state: Arc<AgentdState>,
@@ -95,7 +98,11 @@ fn runtime_fixture() -> RuntimeFixture {
         .expect("agent manifest");
     let record = registry.register(manifest).expect("register agent");
     registry
-        .compare_and_transition(&agent_id, 0, AgentLifecycle::Starting)
+        .compare_and_transition(
+            &agent_id,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )
         .expect("start generation");
     let identity = AgentdIdentity {
         agent_id,
@@ -138,9 +145,20 @@ async fn attach_runtime_prerequisites(fixture: &RuntimeFixture) {
 async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observation() {
     let fixture = runtime_fixture();
     attach_runtime_prerequisites(&fixture).await;
+    let automation = AutomationStore::open(&fixture.identity.layout)
+        .await
+        .expect("original automation drain owner");
+    fixture
+        .state
+        .attach_automation_store(automation.clone())
+        .expect("attach automation drain owner");
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -171,8 +189,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     let started = fixture
         .state
         .response(
-            20,
-            1,
+            /*request_id*/ 20,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunStart {
                 snapshot: snapshot.clone(),
             },
@@ -185,8 +203,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     let attached = fixture
         .state
         .response(
-            21,
-            1,
+            /*request_id*/ 21,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunAttachContext {
                 expected_revision: started.revision,
                 attachment: crate::AgentContextAttachment {
@@ -212,8 +230,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     let dispatched = fixture
         .state
         .response(
-            22,
-            1,
+            /*request_id*/ 22,
+            /*spawn_generation*/ 1,
             crate::AgentdMethod::RunMarkDispatched {
                 run_id: snapshot.run_id.clone(),
                 expected_revision: attached.revision,
@@ -231,8 +249,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
         tokio::time::sleep(Duration::from_millis(100)).await;
         let status = reconciliation_state
             .response(
-                23,
-                1,
+                /*request_id*/ 23,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunStatus {
                     run_id: run_id.clone(),
                 },
@@ -245,8 +263,8 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
         assert_eq!(run.phase, crate::AgentRunPhase::Cancelling);
         reconciliation_state
             .response(
-                24,
-                1,
+                /*request_id*/ 24,
+                /*spawn_generation*/ 1,
                 crate::AgentdMethod::RunObserveTerminal {
                     run_id,
                     expected_revision: run.revision,
@@ -264,6 +282,7 @@ async fn drain_runtime_keeps_control_reconciliation_live_until_terminal_observat
     reconciler.await.expect("reconciler task");
     assert_eq!(fixture.state.active_run_count().expect("active runs"), 0);
     assert_eq!(dispatched.phase, crate::AgentRunPhase::Dispatched);
+    automation.close().await;
 }
 
 #[tokio::test]
@@ -272,7 +291,11 @@ async fn duplicate_automation_attachment_does_not_replace_the_live_store() {
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -298,7 +321,11 @@ async fn duplicate_automation_attachment_does_not_replace_the_live_store() {
     first.close().await;
     let response = fixture
         .state
-        .response(1, 1, AgentdMethod::AutomationList { limit: 1 })
+        .response(
+            /*request_id*/ 1,
+            /*spawn_generation*/ 1,
+            AgentdMethod::AutomationList { limit: 1 },
+        )
         .await
         .expect("closed original store degrades to typed unavailable");
     assert!(matches!(
@@ -327,14 +354,19 @@ async fn unavailable_cognitive_store_degrades_without_leaking_open_error() {
 
 #[test]
 fn compatibility_retrieval_mode_does_not_require_hnmf_context() {
-    require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::Compatibility, false)
-        .expect("compatibility mode may run without an HNMF context");
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ false,
+    )
+    .expect("compatibility mode may run without an HNMF context");
 }
 
 #[test]
 fn compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile() {
-    let result =
-        require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::Compatibility, true);
+    let result = require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::Compatibility,
+        /*configured*/ true,
+    );
     assert!(matches!(
         result,
         Err(crate::AgentdError::Invalid(message))
@@ -344,15 +376,20 @@ fn compatibility_retrieval_mode_rejects_hnmf_context_without_explicit_profile() 
 
 #[test]
 fn hnmf_required_retrieval_mode_fails_closed_without_current_context() {
-    let result =
-        require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::HnmfRequired, false);
+    let result = require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::HnmfRequired,
+        /*configured*/ false,
+    );
     assert!(matches!(
         result,
         Err(crate::AgentdError::Invalid(message))
             if message.contains("HNMF-required retrieval profile")
     ));
-    require_cognitive_retrieval_context_for_mode(CognitiveRetrievalMode::HnmfRequired, true)
-        .expect("HNMF-required mode accepts an explicitly configured current context");
+    require_cognitive_retrieval_context_for_mode(
+        CognitiveRetrievalMode::HnmfRequired,
+        /*configured*/ true,
+    )
+    .expect("HNMF-required mode accepts an explicitly configured current context");
 }
 
 #[cfg(feature = "production-cognitive-write")]
@@ -397,6 +434,7 @@ async fn qualification_host_binds_one_local_turn_and_replays_exactly_once() {
         Arc::clone(&fixture.state),
         runtime,
         /*production_cognitive_mutation*/ None,
+        crate::app_runtime::AppServerModelToolProfile::Standard,
     )
     .expect("runtime options");
     assert!(
@@ -821,7 +859,11 @@ async fn automation_generation_change_during_open_remains_fail_closed() {
     let agent_id = fixture.identity.agent_id.clone();
     let result = open_automation_store_after_generation_fence(&fixture.state, move || async move {
         registry
-            .compare_and_transition(&agent_id, 1, AgentLifecycle::Failed)
+            .compare_and_transition(
+                &agent_id,
+                /*expected_generation*/ 1,
+                AgentLifecycle::Failed,
+            )
             .expect("concurrent generation change");
         Err(AutomationError::Unavailable)
     })
@@ -838,7 +880,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     attach_runtime_prerequisites(&fixture).await;
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -891,7 +937,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     );
     let unavailable = fixture
         .state
-        .response(1, 1, AgentdMethod::AutomationList { limit: 1 })
+        .response(
+            /*request_id*/ 1,
+            /*spawn_generation*/ 1,
+            AgentdMethod::AutomationList { limit: 1 },
+        )
         .await
         .expect("typed unavailable response");
     assert!(matches!(
@@ -900,7 +950,11 @@ async fn runtime_automation_store_failure_stops_only_the_scheduler_plane() {
     ));
     let health = fixture
         .state
-        .response(2, 1, AgentdMethod::Health)
+        .response(
+            /*request_id*/ 2,
+            /*spawn_generation*/ 1,
+            AgentdMethod::Health,
+        )
         .await
         .expect("health response");
     assert!(matches!(
@@ -921,7 +975,11 @@ async fn dispatch_uncertain_tick_stays_live_for_durable_reconciliation() {
     let fixture = runtime_fixture();
     fixture
         .registry
-        .compare_and_transition(&fixture.identity.agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            &fixture.identity.agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running generation");
     fixture.state.refresh_generation().expect("refresh running");
     fixture
@@ -992,19 +1050,35 @@ async fn stale_generation_is_fenced_before_cognitive_store_open() {
     let agent_id = &fixture.identity.agent_id;
     fixture
         .registry
-        .compare_and_transition(agent_id, 1, AgentLifecycle::Running)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 1,
+            AgentLifecycle::Running,
+        )
         .expect("running");
     fixture
         .registry
-        .compare_and_transition(agent_id, 2, AgentLifecycle::Draining)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 2,
+            AgentLifecycle::Draining,
+        )
         .expect("draining");
     fixture
         .registry
-        .compare_and_transition(agent_id, 3, AgentLifecycle::Stopped)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 3,
+            AgentLifecycle::Stopped,
+        )
         .expect("stopped");
     fixture
         .registry
-        .compare_and_transition(agent_id, 4, AgentLifecycle::Starting)
+        .compare_and_transition(
+            agent_id,
+            /*expected_generation*/ 4,
+            AgentLifecycle::Starting,
+        )
         .expect("new starting generation");
     let opened = Arc::new(AtomicBool::new(false));
     let opened_by_call = Arc::clone(&opened);
@@ -1040,7 +1114,11 @@ async fn generation_change_during_open_is_fenced_before_serving() {
         open_cognitive_runtime_after_generation_fence(&fixture.state, move || async move {
             opened_by_call.store(true, Ordering::SeqCst);
             registry
-                .compare_and_transition(&agent_id, 1, AgentLifecycle::Failed)
+                .compare_and_transition(
+                    &agent_id,
+                    /*expected_generation*/ 1,
+                    AgentLifecycle::Failed,
+                )
                 .expect("concurrent generation change");
             Err(CognitiveStoreError::Unavailable(
                 "simulated outage".to_string(),
@@ -1069,3 +1147,7 @@ async fn generation_monitor_honors_host_cancellation_during_readiness_probe()
     result?;
     Ok(())
 }
+
+#[cfg(target_os = "linux")]
+#[path = "circuit_task_ingress_tests.rs"]
+mod circuit_task_ingress;

@@ -139,6 +139,7 @@ pub struct MemoryCheckpointCoordinatorV2 {
     root_key_digest: Digest32,
     lease_token_digest: Digest32,
     lease_epoch: u64,
+    minimum_lease_expiry_unix_seconds: u64,
 }
 
 impl MemoryCheckpointCoordinatorV2 {
@@ -210,6 +211,7 @@ impl MemoryCheckpointCoordinatorV2 {
                 manifest_digest: inner.active_registry_digest(),
                 lease_token_digest,
                 lease_epoch,
+                minimum_expiry_unix_seconds: lease_expires_at_unix_seconds,
                 now_unix_seconds,
             },
         )
@@ -222,6 +224,7 @@ impl MemoryCheckpointCoordinatorV2 {
             root_key_digest,
             lease_token_digest,
             lease_epoch,
+            minimum_lease_expiry_unix_seconds: lease_expires_at_unix_seconds,
         };
         value.verify_fence(now_unix_seconds).await?;
         Ok(value)
@@ -346,6 +349,7 @@ impl MemoryCheckpointCoordinatorV2 {
         reserve_publication(
             &self.metadata,
             &context,
+            self.minimum_lease_expiry_unix_seconds,
             idempotency_key,
             publication,
             retain_source_until_unix_seconds,
@@ -518,6 +522,7 @@ impl MemoryCheckpointCoordinatorV2 {
             manifest_digest: self.active_registry_digest(),
             lease_token_digest: self.lease_token_digest,
             lease_epoch: self.lease_epoch,
+            minimum_expiry_unix_seconds: self.minimum_lease_expiry_unix_seconds,
             now_unix_seconds,
         }
     }
@@ -801,6 +806,7 @@ async fn acquire_fence_tx(
 async fn reserve_publication(
     pool: &SqlitePool,
     fence: &MutationFenceContextV1,
+    minimum_expiry_unix_seconds: u64,
     idempotency_key: &str,
     publication: &VerifiedCompactionPublicationV1,
     retain_source_until: u64,
@@ -823,6 +829,7 @@ async fn reserve_publication(
                 manifest_digest: manifest,
                 lease_token_digest: fence.lease_token_digest(),
                 lease_epoch: fence.lease_epoch(),
+                minimum_expiry_unix_seconds,
                 now_unix_seconds: now,
             },
         )

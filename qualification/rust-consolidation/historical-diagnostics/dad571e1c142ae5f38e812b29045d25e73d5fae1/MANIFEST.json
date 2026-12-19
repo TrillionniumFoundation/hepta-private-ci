@@ -1,0 +1,57 @@
+{
+  "active_retention": [],
+  "all_parent_patch_sha256": [
+    "02255b73d9778ef4869147d0cbf64ddf4c81d0db0e8fc2eafd7130cc67078751"
+  ],
+  "archive_behavior": {
+    "archive_file_mode": "100644",
+    "old_expected_pass_counts_are_current_results": false,
+    "old_workflow_executed_in_consolidation": false,
+    "original_file_bytes_preserved": true,
+    "original_modes_recorded": true,
+    "recognized_active_workflow": false
+  },
+  "classification": "historical fixed-source temporary Fleet syscall-phase diagnostic",
+  "original_commit_sha256": "b4c2f8180e16057f348a5a31cf17f3f2f2589c61ad49fb6aa32d4e82ae2c8402",
+  "original_parents": [
+    "bb200d54d420847ccfc892c039cbf54d3960a408"
+  ],
+  "preserved_original_files": [
+    {
+      "archive_mode": "100644",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/dad571e1c142ae5f38e812b29045d25e73d5fae1/.github/workflows/pon-baseline-repair-stage.yml",
+      "byte_identical": true,
+      "bytes": 6529,
+      "mode": "100644",
+      "oid": "a8527fa67d7c7e5114f56d456588391687f47d7c",
+      "path": ".github/workflows/pon-baseline-repair-stage.yml",
+      "sha256": "930980ff8ec1e4ddb99fb610e806e1ab4b30ef4af6afb483b5f4248d38135811"
+    }
+  ],
+  "schema": "rust-consolidation-inert-diagnostic-source/v1",
+  "source_commit": "dad571e1c142ae5f38e812b29045d25e73d5fae1",
+  "source_ref": "test/pon-fleet-baseline-diagnostic-20261010",
+  "source_review": {
+    "classification": "historical fixed-source temporary Fleet syscall-phase diagnostic",
+    "permissions": {
+      "bazel_environment": "deployment:false",
+      "buildbuddy_secret": "original placeholder reference, not accessed here",
+      "contents": "read"
+    },
+    "pins": {
+      "just": "1.51.0",
+      "parent": "bb200d54d420847ccfc892c039cbf54d3960a408",
+      "release_blob": "47d2d1304e6b9ab774dc82f01664a9e4982fa8bd",
+      "rust_toolchain": "1.96.0"
+    },
+    "qualification_boundary": "The temporary source instrumentation has not been applied or executed in this consolidation review. No current Rust change or Fleet test result is claimed; preserve the workflow as inert historical source.",
+    "ref": "test/pon-fleet-baseline-diagnostic-20261010",
+    "scope": "Old Linux GNU and macOS ARM64 Fleet target with 41 authored original tests; cfg(test) phase markers around twelve exact release operations, including copy, mode changes, fsync and rename.",
+    "source": "dad571e1c142ae5f38e812b29045d25e73d5fae1",
+    "summary": "The original commit changes only a diagnostic workflow. At runtime it would save old owner bytes, inject temporary begin/ok logging around the pinned release.rs operations, format that one diagnostic source, run the old full Fleet target through the existing Bazel wrapper and preserve all raw differences/failures. Its own scope explicitly disclaims delivery as a fix or final-source acceptance.",
+    "write_scope": "Temporary test-only source instrumentation, runner-local logs/original byte copies and Actions artifact upload. No delivery branch, deployment or acceptance update."
+  },
+  "unique_history": [
+    "dad571e1c142ae5f38e812b29045d25e73d5fae1"
+  ]
+}

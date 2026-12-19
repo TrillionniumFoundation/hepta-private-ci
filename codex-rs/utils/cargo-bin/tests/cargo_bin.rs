@@ -24,6 +24,7 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
         let name = if matches!(
             scenario.as_str(),
             "bazel-absent"
+                | "bazel-unrelated-declaration"
                 | "cargo-absent"
                 | "cargo-absent-manifest"
                 | "cargo-path-only"
@@ -37,7 +38,9 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
         let result = cargo_bin(name);
         match scenario.as_str() {
             "bazel-absent"
+            | "bazel-unrelated-declaration"
             | "bazel-undeclared-sibling"
+            | "bazel-undeclared-sibling-with-other-binary"
             | "cargo-absent"
             | "cargo-absent-manifest"
             | "cargo-path-only"
@@ -161,7 +164,9 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
 
         for scenario in [
             "bazel-absent",
+            "bazel-unrelated-declaration",
             "bazel-undeclared-sibling",
+            "bazel-undeclared-sibling-with-other-binary",
             "declared-primary",
             "declared-underscore",
             "invalid-primary",
@@ -201,12 +206,24 @@ fn cargo_bin_preserves_optional_bazel_lookup() -> Result<(), Box<dyn Error>> {
             }
             command.env(SCENARIO_ENV, scenario);
             match scenario {
-                "bazel-absent" | "bazel-undeclared-sibling" => {
+                "bazel-absent" | "bazel-unrelated-declaration" | "bazel-undeclared-sibling" => {
                     // Missing binary env must be decided before loading a
                     // manifest or probing an undeclared Cargo sibling.
                     command
                         .env("RUNFILES_MANIFEST_ONLY", "1")
                         .env("RUNFILES_MANIFEST_FILE", directory.join("absent-manifest"));
+                    if scenario == "bazel-unrelated-declaration" {
+                        command.env("CARGO_BIN_EXE_codex", "_main/codex-rs/cli/codex");
+                    }
+                }
+                "bazel-undeclared-sibling-with-other-binary" => {
+                    command
+                        .env("RUNFILES_MANIFEST_ONLY", "1")
+                        .env("RUNFILES_MANIFEST_FILE", &manifest)
+                        .env(
+                            "CARGO_BIN_EXE_codex-cargo-bin-unrelated-fixture",
+                            "_main/cargo-bin-fixture",
+                        );
                 }
                 "declared-primary" | "declared-underscore" | "invalid-primary" => {
                     if manifest_resolution {

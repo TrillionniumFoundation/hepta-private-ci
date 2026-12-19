@@ -67,6 +67,8 @@ fn complete_invocation_is_parsed_before_external_io() {
             request_id: "request-1".into(),
             maximum_in_flight: 2,
             context_query: None,
+            capture_record_path: None,
+            remember_dev_owner: false,
             final_use_authority_config: PathBuf::from("/authority.json"),
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
@@ -166,4 +168,82 @@ fn missing_required_arguments_and_invalid_flags_fail_during_parsing() {
     assert!(parse(arguments).is_err());
     assert!(parse(["--unknown".to_string(), "value".to_string()]).is_err());
     assert_eq!(parse(["--help".to_string()]).unwrap(), Invocation::Help);
+}
+
+#[test]
+fn native_record_options_are_explicit_and_parsed_before_external_io() {
+    for (capture, remember) in [(false, false), (true, false), (false, true), (true, true)] {
+        let mut arguments = required_arguments();
+        if capture {
+            arguments.extend([
+                "--capture-native-turn-record".to_string(),
+                ABSOLUTE_JOURNAL_PATH.to_string(),
+            ]);
+        }
+        if remember {
+            arguments.push("--remember-native-turn-with-dev-owner".to_string());
+        }
+        let Invocation::Run(options) = parse(arguments).unwrap() else {
+            panic!("complete native record options should parse");
+        };
+        assert_eq!(
+            options.capture_record_path,
+            capture.then(|| PathBuf::from(ABSOLUTE_JOURNAL_PATH))
+        );
+        assert_eq!(options.remember_dev_owner, remember);
+    }
+}
+
+#[test]
+fn duplicate_native_record_options_are_rejected_before_external_io() {
+    for (extra, message) in [
+        (
+            vec![
+                "--capture-native-turn-record",
+                ABSOLUTE_JOURNAL_PATH,
+                "--capture-native-turn-record",
+                ABSOLUTE_JOURNAL_PATH,
+            ],
+            "capture record destination must be supplied only once",
+        ),
+        (
+            vec![
+                "--remember-native-turn-with-dev-owner",
+                "--remember-native-turn-with-dev-owner",
+            ],
+            "dev-owner persistence must be selected only once",
+        ),
+    ] {
+        let mut arguments = required_arguments();
+        arguments.extend(extra.into_iter().map(str::to_string));
+        assert_eq!(parse(arguments).unwrap_err().to_string(), message);
+    }
+}
+
+#[test]
+fn native_record_options_cannot_inherit_context_or_partial_intelligence() {
+    for capture in [false, true] {
+        for (flag, value) in [
+            ("--context-query", "context"),
+            ("--intelligence-run-id", "run"),
+            ("--intelligence-revision", "1"),
+            ("--intelligence-context-digest", "context"),
+            ("--intelligence-envelope-digest", "envelope"),
+        ] {
+            let mut arguments = required_arguments();
+            if capture {
+                arguments.extend([
+                    "--capture-native-turn-record".to_string(),
+                    ABSOLUTE_JOURNAL_PATH.to_string(),
+                ]);
+            } else {
+                arguments.push("--remember-native-turn-with-dev-owner".to_string());
+            }
+            arguments.extend([flag.to_string(), value.to_string()]);
+            assert_eq!(
+                parse(arguments).unwrap_err().to_string(),
+                "native record export or persistence cannot inherit context or intelligence permission"
+            );
+        }
+    }
 }

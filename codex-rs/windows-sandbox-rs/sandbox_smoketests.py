@@ -156,20 +156,30 @@ class _TargetHandler(_QuietHandler):
         self.wfile.write(body)
 
 class _ProxyHandler(_QuietHandler):
+    upstream_port: int
+
     def do_GET(self):
-        parsed = urlsplit(self.path)
-        if not parsed.scheme or not parsed.hostname:
-            self.send_error(400, "absolute URL required")
+        try:
+            parsed = urlsplit(self.path)
+            requested_port = parsed.port
+        except ValueError:
+            self.send_error(400, "invalid absolute URL")
             return
-        if parsed.hostname not in ("127.0.0.1", "localhost"):
-            self.send_error(403, "only loopback hosts are allowed in smoke proxy")
+        if parsed.scheme != "http" or not parsed.hostname:
+            self.send_error(400, "absolute HTTP URL required")
+            return
+        if (
+            parsed.hostname not in ("127.0.0.1", "localhost")
+            or requested_port != self.upstream_port
+        ):
+            self.send_error(403, "only the fixture target is allowed in smoke proxy")
             return
         path = parsed.path or "/"
         if parsed.query:
             path = f"{path}?{parsed.query}"
         conn = None
         try:
-            conn = http.client.HTTPConnection(parsed.hostname, parsed.port or 80, timeout=2)
+            conn = http.client.HTTPConnection("127.0.0.1", self.upstream_port, timeout=2)
             conn.request("GET", path)
             upstream = conn.getresponse()
             body = upstream.read()
@@ -189,8 +199,12 @@ class _ProxyHandler(_QuietHandler):
 @contextlib.contextmanager
 def start_loopback_proxy_fixture():
     target = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _TargetHandler)
-    proxy = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _ProxyHandler)
     target_port = target.server_address[1]
+
+    class _FixtureProxyHandler(_ProxyHandler):
+        upstream_port = target_port
+
+    proxy = http.server.ThreadingHTTPServer(("127.0.0.1", 0), _FixtureProxyHandler)
     proxy_port = proxy.server_address[1]
     target_thread = threading.Thread(target=target.serve_forever, daemon=True)
     proxy_thread = threading.Thread(target=proxy.serve_forever, daemon=True)

@@ -35,21 +35,57 @@ impl FinalUseAuthority {
         self.claim_verified(&envelope.grant, input, Some(control))
     }
 
+    /// Read-only readiness check against this original owner's current issuer,
+    /// clock, revocation head and nonce state. It grants no capability and does
+    /// not reserve a nonce: callers still must claim and recheck at final entry.
+    /// Mandatory-control owners require their complete envelope and refuse this
+    /// grant-only query; it cannot replace approval or fresh pinned feed evidence.
+    pub fn check_unclaimed_grant(
+        &self,
+        signed: &SignedFinalUseGrant,
+        expected: &FinalUseBinding,
+    ) -> Result<(), FinalUseError> {
+        if self.0.control_profile.is_some() {
+            return Err(FinalUseError::ControlRequired);
+        }
+        self.verify_exact_grant(signed, expected)?;
+        let state = self
+            .0
+            .state
+            .lock()
+            .map_err(|_| FinalUseError::Unavailable)?;
+        let state = self.0.ensure_live_state(state)?;
+        self.0.validate_grant_live(
+            &signed.grant,
+            /*control*/ None,
+            &state.head,
+            self.now_unix_ms()?,
+        )?;
+        if state.used_nonces.contains(&signed.grant.nonce) {
+            return Err(FinalUseError::AlreadyClaimed);
+        }
+        if state.used_nonces.len() >= MAX_CLAIMS {
+            return Err(FinalUseError::CapacityExceeded);
+        }
+        Ok(())
+    }
+
     fn verify_exact_grant(
         &self,
         signed: &SignedFinalUseGrant,
         expected: &FinalUseBinding,
     ) -> Result<Vec<u8>, FinalUseError> {
+        if signed.grant.schema_version != self.0.profile.grant_schema() {
+            return Err(FinalUseError::InvalidGrant);
+        }
         let input = signed.grant.signing_bytes()?;
         if signed.grant.signer_id != self.0.signer_id || &signed.grant.binding != expected {
             return Err(FinalUseError::BindingMismatch);
         }
-        let signature = Signature::from_slice(&signed.signature)
-            .map_err(|_| FinalUseError::InvalidSignature)?;
         let verified = self.0.issuer_keys.iter().any(|candidate| {
             signed.grant.authority_epoch >= candidate.not_before_authority_epoch
                 && signed.grant.authority_epoch <= candidate.not_after_authority_epoch
-                && candidate.key.verify_strict(&input, &signature).is_ok()
+                && candidate.key.verify(&input, &signed.signature)
         });
         if !verified {
             return Err(FinalUseError::InvalidSignature);
@@ -63,14 +99,12 @@ impl FinalUseAuthority {
         input: Vec<u8>,
         control: Option<VerifiedControlV1>,
     ) -> Result<VerifiedUseToken, FinalUseError> {
-        let mut state = self
+        let state = self
             .0
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let mut state = self.0.ensure_live_state(state)?;
         if let Some(control) = &control {
             // Keep a newly authenticated, monotonic head even if that head
             // refuses this grant. Publication and claim share this state lock;

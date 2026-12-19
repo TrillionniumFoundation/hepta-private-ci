@@ -1,0 +1,42 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "53b52f2f430f15bff33a0c2731a806cf34cc27e7",
+  "source_ref": "test/hepta-musl-helper-exec2-ctor-20261104",
+  "original_parent": "a6d8ce20bf8f5b6991d2dc5ef7313812944db060",
+  "unique_history": [
+    "53b52f2f430f15bff33a0c2731a806cf34cc27e7"
+  ],
+  "review_base": "89d7f3dceb483f068eecc1badaa8e9296f5ff200",
+  "original_commit_raw_sha256": "1e001ea7e4a654ac90afed4b5acfa45b6fb6193bf42ffac82ed8fb173e5f4ef1",
+  "original_parent_patch_sha256": "885c9648dfd157bff8ba15e08251841739392f0c9cd1768db7f4e4a50786590a",
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pinned-musl-helper-exec2-ctor.yml",
+      "original_mode": "100644",
+      "original_git_blob": "31941fd1ee61d169117acfe6282af29401fd5bae",
+      "original_bytes": 71534,
+      "original_sha256": "7e50c27b09c9f8f53a884d58c49de4cfce8c3118b94f3b5ff71acf9a5ff549c1",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/53b52f2f430f15bff33a0c2731a806cf34cc27e7/.github/workflows/hepta-pinned-musl-helper-exec2-ctor.yml"
+    }
+  ],
+  "semantic_review": {
+    "previous_fully_reviewed_workflow": {
+      "retained_manifest": "qualification/rust-consolidation/historical-diagnostics/b88960bf89ee23f67cb5174a10048dce5a64a70e/MANIFEST.json",
+      "manifest_sha256": "dd74082e85f5c58e727a6a2c150bdad726e2bf68568ceb4391cc0e04a43c2e4b",
+      "source_commit": "b88960bf89ee23f67cb5174a10048dce5a64a70e",
+      "original_git_blob": "2a36e23f37cba6e684b2720e33b47e38afe6af3f",
+      "original_sha256": "75e8b1e97765a2b6b9b46c7cd7d3b48dc3fe2f70a32b0bd25a39ebb683b7cd70"
+    },
+    "complete_delta_bytes": 3666,
+    "complete_delta_sha256": "602ce64f233bc98d0e1c11a9c60bdc6a49baf71091b48f2027e3fdd01a9da541",
+    "changed_behavior": "Only the branch-specific concurrency name, expected source/merge/tree pins, checked workflow/ref names and artifact labels change. The configured helper ABI/runfile checks, original two Exec cases, GNU/musl matrix, deadlines, native accounting and evidence readers are byte-identical outside those reviewed hunks.",
+    "expected_head": "a6d8ce20bf8f5b6991d2dc5ef7313812944db060",
+    "expected_base": "3a81000aae08c658276958d678874aca4db5eedd",
+    "expected_merge": "3795641fafad34e3a3735bb74c2f1d2377b0b1f6",
+    "expected_tree": "1da8b039da9ccf72b2290af6af74dc6315a819b3"
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false
+}

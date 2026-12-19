@@ -1,0 +1,179 @@
+{
+  "eligible": 88,
+  "pairs": {
+    "A": {
+      "n": 240,
+      "correct": 240,
+      "agree": 240,
+      "majority": 240,
+      "strict": 240,
+      "wrong": 0,
+      "minimum": 0.9999340759013059,
+      "maximum": 0.9999950775074045
+    },
+    "B": {
+      "n": 240,
+      "correct": 233,
+      "agree": 238,
+      "majority": 233,
+      "strict": 138,
+      "wrong": 0,
+      "minimum": 0.45424187167493,
+      "maximum": 0.9376927285792174
+    },
+    "C": {
+      "n": 240,
+      "correct": 240,
+      "agree": 240,
+      "majority": 240,
+      "strict": 214,
+      "wrong": 0,
+      "minimum": 0.6032169920340446,
+      "maximum": 0.9712650565333061
+    },
+    "external": {
+      "n": 2,
+      "correct": 0,
+      "agree": 2,
+      "majority": 0,
+      "strict": 0,
+      "wrong": 0,
+      "minimum": 0.3578796540068107,
+      "maximum": 0.3578796540068107
+    }
+  },
+  "stream": {
+    "wide": true,
+    "seed": "0x03261224",
+    "rounds": 64,
+    "perRound": 5490,
+    "targets": 32,
+    "guard": 24,
+    "old": 40,
+    "additional": 5394,
+    "profiles": [
+      {
+        "minimum": 3,
+        "radial": true,
+        "dual": false,
+        "trials": [
+          {
+            "correct": 1792,
+            "refused": 256,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 0,
+            "negativeActionBySource": {},
+            "multiMatch": 0
+          },
+          {
+            "correct": 2048,
+            "refused": 0,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 0,
+            "negativeActionBySource": {},
+            "multiMatch": 0
+          }
+        ],
+        "maxClusters": 41,
+        "maxReady": 2
+      },
+      {
+        "minimum": 3,
+        "radial": true,
+        "dual": true,
+        "trials": [
+          {
+            "correct": 1919,
+            "refused": 129,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 64,
+            "negativeActionBySource": {
+              "natural": 64
+            },
+            "multiMatch": 0
+          },
+          {
+            "correct": 2048,
+            "refused": 0,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 128,
+            "negativeActionBySource": {
+              "natural": 128
+            },
+            "multiMatch": 0
+          }
+        ],
+        "maxClusters": 41,
+        "maxReady": 2
+      },
+      {
+        "minimum": 3,
+        "radial": true,
+        "dual": true,
+        "rule": "majority",
+        "trials": [
+          {
+            "correct": 1919,
+            "refused": 129,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 0,
+            "negativeActionBySource": {},
+            "multiMatch": 0
+          },
+          {
+            "correct": 2048,
+            "refused": 0,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 0,
+            "negativeActionBySource": {},
+            "multiMatch": 0
+          }
+        ],
+        "maxClusters": 41,
+        "maxReady": 2
+      },
+      {
+        "minimum": 3,
+        "radial": true,
+        "dual": true,
+        "rule": "strict",
+        "trials": [
+          {
+            "correct": 1882,
+            "refused": 166,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 0,
+            "negativeActionBySource": {},
+            "multiMatch": 0
+          },
+          {
+            "correct": 2048,
+            "refused": 0,
+            "wrong": 0,
+            "guard": 0,
+            "old": 0,
+            "additional": 0,
+            "negativeActionBySource": {},
+            "multiMatch": 0
+          }
+        ],
+        "maxClusters": 41,
+        "maxReady": 2
+      }
+    ]
+  }
+}

@@ -437,8 +437,8 @@ mod tests {
     fn v1() -> NeuralCircuitCandidateV1 {
         NeuralCircuitCandidateV1::new(
             "retrieval-control",
-            1,
-            None,
+            /*version*/ 1,
+            /*predecessor_digest*/ None,
             "observe",
             vec![
                 CircuitNodeV1::new("observe", CircuitNodeRoleV1::Observe),
@@ -478,7 +478,7 @@ mod tests {
         let current = v1();
         let successor = NeuralCircuitCandidateV1::new(
             current.circuit_id.clone(),
-            2,
+            /*version*/ 2,
             Some(current.circuit_digest.clone()),
             "observe",
             vec![
@@ -510,7 +510,7 @@ mod tests {
         let current = v1();
         let wrong = NeuralCircuitCandidateV1::new(
             current.circuit_id.clone(),
-            2,
+            /*version*/ 2,
             Some(digest("wrong-predecessor")),
             "observe",
             current.nodes.clone(),
@@ -525,7 +525,7 @@ mod tests {
 
         let widened = NeuralCircuitCandidateV1::new(
             current.circuit_id.clone(),
-            2,
+            /*version*/ 2,
             Some(current.circuit_digest.clone()),
             "observe",
             vec![
@@ -585,8 +585,8 @@ mod tests {
     fn circuit_reuses_taskflow_cycle_and_terminal_rejection() {
         let result = NeuralCircuitCandidateV1::new(
             "loop",
-            1,
-            None,
+            /*version*/ 1,
+            /*predecessor_digest*/ None,
             "a",
             vec![
                 CircuitNodeV1::new("a", CircuitNodeRoleV1::Decide),

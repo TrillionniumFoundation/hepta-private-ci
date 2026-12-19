@@ -28,9 +28,13 @@ fn history_revision(content: String) -> MemoryRevisionDraft {
 #[ignore = "qualification: bounded KG history/reopen/deletion probe"]
 async fn qualification_kg_history_reopen_no_resurrection() {
     let probe_started = Instant::now();
-    let corrections = configured_count("HEPTA_KG_HISTORY_CORRECTIONS", 128, 4096);
+    let corrections = configured_count(
+        "HEPTA_KG_HISTORY_CORRECTIONS",
+        /*default*/ 128,
+        /*maximum*/ 4096,
+    );
     let temp = TempDir::new().expect("history directory");
-    let owner = agent_id(186);
+    let owner = agent_id(/*suffix*/ 186);
     let owner_layout = layout(&temp, &owner);
     let access = CognitiveAccess::agent_private(owner);
     let initial_open_started = Instant::now();
@@ -50,7 +54,7 @@ async fn qualification_kg_history_reopen_no_resurrection() {
     let mut receipt = store
         .remember_with_kg(
             &access,
-            &history_source(0, initial),
+            &history_source(/*index*/ 0, initial),
             &MemoryDraft {
                 stable_key: "kg-history-memory".to_string(),
                 revision: history_revision(initial.to_string()),
@@ -88,7 +92,7 @@ async fn qualification_kg_history_reopen_no_resurrection() {
             let batch = store
                 .retrieve_memory_candidates(
                     &access,
-                    &RetrievalRequest::new("Benchmark Graph", 10_000),
+                    &RetrievalRequest::new("Benchmark Graph", /*now_unix_seconds*/ 10_000),
                 )
                 .await
                 .expect("history retrieval");
@@ -182,7 +186,10 @@ async fn qualification_kg_history_reopen_no_resurrection() {
             elapsed_ns(probe_started)
         );
         let batch = store
-            .retrieve_memory_candidates(&access, &RetrievalRequest::new("Benchmark Graph", 10_000))
+            .retrieve_memory_candidates(
+                &access,
+                &RetrievalRequest::new("Benchmark Graph", /*now_unix_seconds*/ 10_000),
+            )
             .await
             .expect("post-deletion query");
         assert!(
@@ -237,9 +244,9 @@ async fn qualification_kg_history_reopen_no_resurrection() {
         json!({
             "schema": "hepta.knowledge-graph-history.v1", "corrections": corrections,
             "finalGeneration": final_generation, "reopenSamples": reopen_ns.len(),
-            "correctionNs": { "p50": percentile_ns(&correction_ns, 50), "p95": percentile_ns(&correction_ns, 95), "p99": percentile_ns(&correction_ns, 99) },
-            "queryNs": { "p50": percentile_ns(&query_ns, 50), "p95": percentile_ns(&query_ns, 95), "p99": percentile_ns(&query_ns, 99) },
-            "reopenNs": { "p50": percentile_ns(&reopen_ns, 50), "p95": percentile_ns(&reopen_ns, 95), "p99": percentile_ns(&reopen_ns, 99) },
+            "correctionNs": { "p50": percentile_ns(&correction_ns, /*percentile*/ 50), "p95": percentile_ns(&correction_ns, /*percentile*/ 95), "p99": percentile_ns(&correction_ns, /*percentile*/ 99) },
+            "queryNs": { "p50": percentile_ns(&query_ns, /*percentile*/ 50), "p95": percentile_ns(&query_ns, /*percentile*/ 95), "p99": percentile_ns(&query_ns, /*percentile*/ 99) },
+            "reopenNs": { "p50": percentile_ns(&reopen_ns, /*percentile*/ 50), "p95": percentile_ns(&reopen_ns, /*percentile*/ 95), "p99": percentile_ns(&reopen_ns, /*percentile*/ 99) },
             "peakRssKiB": linux_peak_rss_kib(), "postDeletionReopens": 3,
             "deletedFactsResurrected": false, "activationGranted": false
         })

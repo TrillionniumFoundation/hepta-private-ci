@@ -137,7 +137,7 @@ impl AgentdCompactionCheckpointHostV1 {
             let timing = self
                 .timing
                 .lock()
-                .unwrap_or_else(|error| error.into_inner());
+                .unwrap_or_else(std::sync::PoisonError::into_inner);
             timing.0.clone()
         };
         summarize_timings(samples)
@@ -165,7 +165,7 @@ impl AgentdCompactionCheckpointHostV1 {
         let end_to_end = started.elapsed();
         self.timing
             .lock()
-            .unwrap_or_else(|error| error.into_inner())
+            .unwrap_or_else(std::sync::PoisonError::into_inner)
             .record(TimingSample {
                 queue_wait: queue_wait.unwrap_or(end_to_end),
                 end_to_end,
@@ -178,7 +178,7 @@ impl AgentdCompactionCheckpointHostV1 {
         lease_expires_at_unix_seconds: u64,
         now_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .renew_lease(lease_expires_at_unix_seconds, now_unix_seconds)
             .await
@@ -190,7 +190,7 @@ impl AgentdCompactionCheckpointHostV1 {
         manifest_bytes: &[u8],
         now_unix_seconds: u64,
     ) -> Result<Digest32, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         let mut successor = (*coordinator).clone();
         let digest = successor
             .install_successor_manifest(manifest_bytes, now_unix_seconds)
@@ -262,7 +262,7 @@ impl AgentdCompactionCheckpointHostV1 {
         reason_digest: Digest32,
         revoked_at_unix_seconds: u64,
     ) -> Result<Digest32, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .revoke_checkpoint(checkpoint_digest, reason_digest, revoked_at_unix_seconds)
             .await
@@ -274,7 +274,7 @@ impl AgentdCompactionCheckpointHostV1 {
         checkpoint_digest: Digest32,
         now_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .release_source_retention(checkpoint_digest, now_unix_seconds)
             .await
@@ -286,7 +286,7 @@ impl AgentdCompactionCheckpointHostV1 {
         now_unix_seconds: u64,
         claim_token: &str,
     ) -> Result<Option<DurableCompactionOutboxEventV1>, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .claim_next_outbox(now_unix_seconds, claim_token)
             .await
@@ -298,7 +298,7 @@ impl AgentdCompactionCheckpointHostV1 {
         event: &DurableCompactionOutboxEventV1,
         delivered_at_unix_seconds: u64,
     ) -> Result<(), AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .complete_outbox(event, delivered_at_unix_seconds)
             .await
@@ -306,7 +306,7 @@ impl AgentdCompactionCheckpointHostV1 {
     }
 
     pub async fn reconcile_startup(&self, now_unix_seconds: u64) -> Result<u64, AgentdError> {
-        let (_operation, coordinator) = self.checked_coordinator(None).await?;
+        let (_operation, coordinator) = self.checked_coordinator(/*timing*/ None).await?;
         coordinator
             .verify_integrity(now_unix_seconds)
             .await
@@ -343,7 +343,7 @@ fn latency_summary(mut values: Vec<Duration>) -> CompactEngineLatencySummaryV1 {
     values.sort_unstable();
     let [p50_micros, p95_micros, p99_micros, maximum_micros] =
         [50, 95, 99, 100].map(|percentile| {
-            let rank = (values.len() * percentile).div_ceil(100);
+            let rank = (values.len() * percentile).div_ceil(/*rhs*/ 100);
             u64::try_from(values[rank - 1].as_micros()).unwrap_or(u64::MAX)
         });
     CompactEngineLatencySummaryV1 {
@@ -355,38 +355,5 @@ fn latency_summary(mut values: Vec<Duration>) -> CompactEngineLatencySummaryV1 {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn rolling_timing_window_retains_only_recent_completed_operations() {
-        let mut window = TimingWindow(VecDeque::new());
-        let abandoned = TimingSample {
-            queue_wait: Duration::MAX,
-            end_to_end: Duration::MAX,
-            succeeded: false,
-        };
-        window.record(abandoned);
-        for index in 1..=MAX_TIMING_SAMPLES as u64 {
-            window.record(TimingSample {
-                queue_wait: Duration::from_micros(index),
-                end_to_end: Duration::from_micros(index * 2),
-                succeeded: index.is_multiple_of(2),
-            });
-        }
-        let summary = summarize_timings(window.0);
-        assert_eq!(summary.sample_count, 512);
-        assert_eq!(summary.successful_operations, 256);
-        assert_eq!(summary.failed_operations, 256);
-        assert_eq!(
-            summary.queue_wait,
-            CompactEngineLatencySummaryV1 {
-                p50_micros: 256,
-                p95_micros: 487,
-                p99_micros: 507,
-                maximum_micros: 512,
-            }
-        );
-        assert_eq!(summary.end_to_end.maximum_micros, 1024);
-    }
-}
+#[path = "compaction_checkpoint_host_tests.rs"]
+mod tests;

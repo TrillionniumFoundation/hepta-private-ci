@@ -181,6 +181,10 @@ async fn stored_candidates(
 ) {
     let directory = tempfile::tempdir().unwrap();
     let fleet = directory.path().join("fleet");
+    #[cfg(windows)]
+    let _fleet_directory =
+        codex_utils_path::open_private_state_directory(&fleet).expect("private fixture fleet root");
+    #[cfg(not(windows))]
     std::fs::create_dir(&fleet).unwrap();
     let fleet = std::fs::canonicalize(&fleet).unwrap();
     let owner = AgentId::parse("00000000-0000-4000-8000-000000000119").unwrap();

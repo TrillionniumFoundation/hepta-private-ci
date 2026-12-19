@@ -22,6 +22,10 @@ use super::codec;
 use super::codec::HEADER_BYTES;
 use super::codec::Header;
 
+#[cfg(windows)]
+#[path = "planner_store_windows.rs"]
+mod windows;
+
 pub(super) struct StoreFiles {
     pub root: PathBuf,
     active: Option<File>,
@@ -205,7 +209,6 @@ impl StoreFiles {
         let active = self.active.as_ref().ok_or(PlannerStoreError::Poisoned)?;
         active.set_len(u64::try_from(end).map_err(|_| PlannerStoreError::LimitExceeded)?)?;
         active.sync_all()?;
-        #[cfg(unix)]
         sync_directory(&self.root)?;
         Ok(Some(digest))
     }
@@ -264,6 +267,12 @@ pub(super) fn read_bounded(path: &Path, maximum: u64) -> Result<Vec<u8>, Planner
     Ok(bytes)
 }
 
+#[cfg(windows)]
+pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
+    windows::private_dir(path)
+}
+
+#[cfg(not(windows))]
 pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
     if !path.exists() {
         fs::create_dir_all(path)?;
@@ -272,7 +281,6 @@ pub(super) fn private_dir(path: &Path) -> Result<(), PlannerStoreError> {
             use std::os::unix::fs::PermissionsExt;
             fs::set_permissions(path, fs::Permissions::from_mode(0o700))?;
         }
-        #[cfg(unix)]
         if let Some(parent) = path.parent() {
             sync_directory(parent)?;
         }
@@ -333,6 +341,9 @@ fn atomic_replace(path: &Path, bytes: &[u8]) -> Result<(), PlannerStoreError> {
     if temporary.exists() {
         fs::remove_file(&temporary)?;
     }
+    #[cfg(windows)]
+    let mut file = windows::create_staging(&temporary)?;
+    #[cfg(not(windows))]
     let mut file = open_options().create_new(true).open(&temporary)?;
     file.write_all(bytes)?;
     file.sync_all()?;
@@ -349,15 +360,25 @@ fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStore
     Ok(())
 }
 
-#[cfg(unix)]
 fn sync_directory(path: &Path) -> Result<(), PlannerStoreError> {
-    File::open(path)?.sync_all()?;
+    #[cfg(windows)]
+    windows::sync_directory(path)?;
+    #[cfg(not(windows))]
+    {
+        let directory = File::open(path)?;
+        if !directory.metadata()?.is_dir() {
+            return Err(PlannerStoreError::Corrupt);
+        }
+        directory.sync_all()?;
+    }
     Ok(())
 }
 
 #[cfg(windows)]
 fn publish_replacement(temporary: &Path, path: &Path) -> Result<(), PlannerStoreError> {
-    codex_utils_path::replace_synced_file(temporary, path)?;
+    let parent = path.parent().ok_or(PlannerStoreError::Corrupt)?;
+    windows::replace(temporary, path)?;
+    sync_directory(parent)?;
     Ok(())
 }
 
@@ -369,3 +390,7 @@ fn publish_replacement(_temporary: &Path, _path: &Path) -> Result<(), PlannerSto
     )
     .into())
 }
+
+#[cfg(test)]
+#[path = "planner_store_fs_tests.rs"]
+mod tests;

@@ -98,12 +98,15 @@ impl AppServerModelDriver {
             principal_id: self.config.agent_id.to_string(),
             worker_generation: self.config.generation,
             model: self.config.model.clone(),
-            payload_digest: native_source_payload_digest(
-                &prompt,
-                &context_query,
-                &self.config.agentd_socket,
-                self.config.timeout.as_millis(),
-                intelligence,
+            payload_digest: bind_thread_history(
+                native_source_payload_digest(
+                    &prompt,
+                    &context_query,
+                    &self.config.agentd_socket,
+                    self.config.timeout.as_millis(),
+                    intelligence,
+                )?,
+                self.persistent_thread_history,
             )?,
         };
         let record = control.reserve_native(request, admission.maximum_in_flight)?;
@@ -197,6 +200,19 @@ impl AppServerModelDriver {
                 Err(error)
             }
         }
+    }
+}
+
+// Keep both existing default request domains byte-for-byte compatible.
+fn bind_thread_history(source_digest: String, persistent: bool) -> Result<String> {
+    if persistent {
+        Ok(digest(&serde_json::to_vec(&(
+            "hepta.native-persistent-thread-history.v1",
+            source_digest,
+            super::PERSISTENT_HISTORY_POLICY,
+        ))?))
+    } else {
+        Ok(source_digest)
     }
 }
 

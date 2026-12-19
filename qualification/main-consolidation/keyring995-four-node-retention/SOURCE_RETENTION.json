@@ -1,0 +1,465 @@
+{
+  "schema": "keyring995-original-source-retention/v1",
+  "original_tip": "4db6ca551a6464bcffd12936404d13c4cc471225",
+  "required_original_parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+  "commits": [
+    {
+      "sha": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parents": [
+        "2d586a74991ff0163b4e5368455f93406ae1ccad"
+      ],
+      "subject": "fix: migrate keyring backend and close exact-head UI blockers"
+    },
+    {
+      "sha": "d78028f6ba4e1d1d4c959482bb9ac47aeebd929f",
+      "parents": [
+        "995b68e2759f550c54ad70be4ea65236c61ab6a6"
+      ],
+      "subject": "fix: use keyring-core result type in OAuth store test"
+    },
+    {
+      "sha": "318c106a3d70e0b56c5edb084a4375363bd63645",
+      "parents": [
+        "d78028f6ba4e1d1d4c959482bb9ac47aeebd929f"
+      ],
+      "subject": "ci: expose generated Cargo.lock postimage in proposal logs"
+    },
+    {
+      "sha": "4db6ca551a6464bcffd12936404d13c4cc471225",
+      "parents": [
+        "318c106a3d70e0b56c5edb084a4375363bd63645"
+      ],
+      "subject": "fix(cargo): commit keyring 4.2 lock postimage"
+    }
+  ],
+  "reviewed_current_base": "9a9e86d39c70717756dd5d3b54b03952381164a3",
+  "composition_base": "832984f25f6d0b02364236222b4c89aca1f69f1c",
+  "original_versions": [
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": ".github/workflows/keyring-sync-lock-proposal.yml",
+      "side": "old",
+      "mode": "100644",
+      "oid": "5c088a5d0c162f59a34a2d3b495f8b3642edde1a",
+      "bytes": 2630,
+      "sha256": "f644bf3c2d5921ad08c603bdea88c775f24261251560bc624bab6b4c554a4d74"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": ".github/workflows/keyring-sync-lock-proposal.yml",
+      "side": "new",
+      "mode": "100644",
+      "oid": "bbd4028b43a02b922b88df147f99104dced5b325",
+      "bytes": 2630,
+      "sha256": "d93d3f15393b38d047710a8f11f476a0e39ae25509eb58ac1d56fae7f345bae6"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "apps/hepta-control-ui/e2e/robrix-product-status.spec.mjs",
+      "side": "old",
+      "mode": "100644",
+      "oid": "9bdecf67e30aa7293ea200d4840b7cf56d02ef08",
+      "bytes": 24614,
+      "sha256": "86c15aefdc52c09b1dc3f6afb58578c5cae74bce6febd813fafa14e0b569c975"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "apps/hepta-control-ui/e2e/robrix-product-status.spec.mjs",
+      "side": "new",
+      "mode": "100644",
+      "oid": "04cdffcf4192f7ed01210957ca6192107059e1d3",
+      "bytes": 24820,
+      "sha256": "7b5d2e09183f9f3ec2e5307d512fb907d7b22a86e099f2ec4ae5a11793c989fe"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/Cargo.toml",
+      "side": "old",
+      "mode": "100644",
+      "oid": "b9ecae8417df69b27626f0336365b710afa92b2d",
+      "bytes": 22100,
+      "sha256": "7128eca3a9542c9c359d79b9162ff73202c50da0dcab496a5490ea4fe7075db0"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/Cargo.toml",
+      "side": "new",
+      "mode": "100644",
+      "oid": "0edcff9d268e910d2f38641116e7a081116417a0",
+      "bytes": 22142,
+      "sha256": "6d29426b44fc9b072d3dde607d11236d3e127f9758fd03058f10b017e1f0ca13"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/ext/agent/BUILD.bazel",
+      "side": "old",
+      "mode": "100644",
+      "oid": "d5037c1afb160c2c6ced3b986f6128e4e3d5b0e4",
+      "bytes": 227,
+      "sha256": "449c7a16caabec2455dd89347eed8534c927b9c9ef8ba8f85937674c93aa783d"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/ext/agent/BUILD.bazel",
+      "side": "new",
+      "mode": "100644",
+      "oid": "e169f36ec0fa860f85a9a72d0bad924e68c2b064",
+      "bytes": 227,
+      "sha256": "1db9013fdfc61cd4652d57442568e6fc821b0a9ede72060301bd6509cc513969"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/ext/guardian-v2/BUILD.bazel",
+      "side": "old",
+      "mode": "100644",
+      "oid": "8b8c089964a9575e44036a40bd5c54280845adbc",
+      "bytes": 250,
+      "sha256": "af3d60a5356dd587c7c8ae3f9a7410068a2463b1d992933e4cee2e2d1f4b64c5"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/ext/guardian-v2/BUILD.bazel",
+      "side": "new",
+      "mode": "100644",
+      "oid": "897219bebc35a013ffe65d9f598cb0ea2785c808",
+      "bytes": 297,
+      "sha256": "385a1cc181027f21a0b8058cf79ecda99dc0910b744e3a384dfd9de4848d5958"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/ext/queue/BUILD.bazel",
+      "side": "old",
+      "mode": "100644",
+      "oid": "c06a17055f037e1dfac744c8a7e59ba051a5dd55",
+      "bytes": 433,
+      "sha256": "2352c8f65bf9c14914021709df98194e29d339041271edd2c43c3389bcb1210d"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/ext/queue/BUILD.bazel",
+      "side": "new",
+      "mode": "100644",
+      "oid": "b4c555f61fae523003343e7b0811e5a869882326",
+      "bytes": 433,
+      "sha256": "f2d0a7a35830d2d8646462ee5f02b41fccf05902c7554c92040e9097f2413be6"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/keyring-store/Cargo.toml",
+      "side": "old",
+      "mode": "100644",
+      "oid": "46956bd2079130aacd2720a5c26965767cb396e6",
+      "bytes": 963,
+      "sha256": "5ca75c25904491adb4f9e230288fe374dfa33241de55b90f5dce3c0eb4b2bc5e"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/keyring-store/Cargo.toml",
+      "side": "new",
+      "mode": "100644",
+      "oid": "a6bcd7cd92e64d5bc87b53a4c7d2a6f8cf8f3a65",
+      "bytes": 290,
+      "sha256": "ca9de7565b566f719d4061e21ff92dbd47b4deab0ac96fbc4bef9d8a106ed10d"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/keyring-store/src/lib.rs",
+      "side": "old",
+      "mode": "100644",
+      "oid": "ee91af11428476e84303b920cbf8dc186c2f7791",
+      "bytes": 7487,
+      "sha256": "8e345522aa87967a0ce36e6f58c09f5cbc2cd775fbccd7dd5fba2ab0e35b76ba"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/keyring-store/src/lib.rs",
+      "side": "new",
+      "mode": "100644",
+      "oid": "7ef5c1dba9831295132abd7cf1f73123400c3627",
+      "bytes": 9283,
+      "sha256": "11a18dacdbaad84ef89e77e13d2dd30ea0ff840b54fb310be60b374094f68ca1"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/memories/write/BUILD.bazel",
+      "side": "old",
+      "mode": "100644",
+      "oid": "cfd881166a223461ef6fc2c44a7c1b9c9c25703d",
+      "bytes": 237,
+      "sha256": "14497a66798e339cb76ac73fd01eac84092264ed550baf08154a6469b25d8733"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/memories/write/BUILD.bazel",
+      "side": "new",
+      "mode": "100644",
+      "oid": "42012f988a708cf438db646368f5cdc7525e9293",
+      "bytes": 284,
+      "sha256": "d992e3c212ba3f66fa674aeb1b124e52bc6ad32c0de856ba8bbf35866fbb8a75"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/Cargo.toml",
+      "side": "old",
+      "mode": "100644",
+      "oid": "551fdcfe17d0f0e93022024ad037eb9ae860cc49",
+      "bytes": 2989,
+      "sha256": "9ec2be95c6623fda1ae4a0b05cbbf502307e4b6c2deacf6a40447ae788020593"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/Cargo.toml",
+      "side": "new",
+      "mode": "100644",
+      "oid": "6772ebe10fb650cb35e5706b59360aeba92aba58",
+      "bytes": 2509,
+      "sha256": "d98ada5c3fed80ca62fbc76b0ae3fb646b4725f57f6deeb8fd4a6cf026dd9501"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/src/oauth.rs",
+      "side": "old",
+      "mode": "100644",
+      "oid": "6411551261d093220f77c7faa99d2d93dc16375d",
+      "bytes": 63054,
+      "sha256": "cd0a5428aab1d5f1255b1ecaab2c61a742770230e5d4df515c8cc41db3ce10e0"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/src/oauth.rs",
+      "side": "new",
+      "mode": "100644",
+      "oid": "712aa269f0707b41c0d9de9f3683a522dbf80a87",
+      "bytes": 63059,
+      "sha256": "35050d5e9e982a0fd4775dbc2d3df3546a82928503fc35a7ebcf48461adadc71"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/src/oauth/tests/persistor_tests.rs",
+      "side": "old",
+      "mode": "100644",
+      "oid": "b285fb6590a8f8963270c2257ef0fa0bf4384fd8",
+      "bytes": 20538,
+      "sha256": "d12dad9ec36ad66f1ae5be17d429200f1fc3947ecdec0c2fadb3e5154916527c"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/src/oauth/tests/persistor_tests.rs",
+      "side": "new",
+      "mode": "100644",
+      "oid": "393f423ddde6cabd60ca166921f37f7274d5f9c8",
+      "bytes": 20543,
+      "sha256": "a10a9ebc032d923880673e2012f5d597cf20c437445d500b454ee1a4ec6b7023"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/tests/streamable_http_oauth_store_pinning.rs",
+      "side": "old",
+      "mode": "100644",
+      "oid": "3846fe4f815e1babf2a66efb211cd1b8cf2d7240",
+      "bytes": 11771,
+      "sha256": "954a05fc248abccec59e7abe09b253e1d6e69ce36596bf3ec7cb9d54c7d2f600"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/rmcp-client/tests/streamable_http_oauth_store_pinning.rs",
+      "side": "new",
+      "mode": "100644",
+      "oid": "948d8a7c68db9da315f5f9bbb83d7ded62433214",
+      "bytes": 12152,
+      "sha256": "27f822be3713a20b91379cecb1dd6e22d4edf7ed738cac0bce8407620f9efeb3"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/tui/BUILD.bazel",
+      "side": "old",
+      "mode": "100644",
+      "oid": "0f64d39ae82569673bacfdf5a4961f480323fc34",
+      "bytes": 874,
+      "sha256": "d390853992378e7bd3a2c2fb23d57d3ff9d848d73a0bbb2773cc1320e36b7b4b"
+    },
+    {
+      "commit": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "parent": "2d586a74991ff0163b4e5368455f93406ae1ccad",
+      "path": "codex-rs/tui/BUILD.bazel",
+      "side": "new",
+      "mode": "100644",
+      "oid": "d096f85c9b35c829e6e4da71bd85f95150e14ee7",
+      "bytes": 874,
+      "sha256": "a5cdd74e045f1c7ff9636465cbe57453075b2b2876ae3c3934618ca0beeea39f"
+    },
+    {
+      "commit": "d78028f6ba4e1d1d4c959482bb9ac47aeebd929f",
+      "parent": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "path": "codex-rs/rmcp-client/tests/streamable_http_oauth_store_pinning.rs",
+      "side": "old",
+      "mode": "100644",
+      "oid": "948d8a7c68db9da315f5f9bbb83d7ded62433214",
+      "bytes": 12152,
+      "sha256": "27f822be3713a20b91379cecb1dd6e22d4edf7ed738cac0bce8407620f9efeb3"
+    },
+    {
+      "commit": "d78028f6ba4e1d1d4c959482bb9ac47aeebd929f",
+      "parent": "995b68e2759f550c54ad70be4ea65236c61ab6a6",
+      "path": "codex-rs/rmcp-client/tests/streamable_http_oauth_store_pinning.rs",
+      "side": "new",
+      "mode": "100644",
+      "oid": "86226282db6c2e7db3f4513de6675d875cce61f7",
+      "bytes": 12157,
+      "sha256": "97d81e8efc9111e0c2ffeedd00825f3de975223b0b21e072e8ce70765256d99f"
+    },
+    {
+      "commit": "318c106a3d70e0b56c5edb084a4375363bd63645",
+      "parent": "d78028f6ba4e1d1d4c959482bb9ac47aeebd929f",
+      "path": ".github/workflows/keyring-sync-lock-proposal.yml",
+      "side": "old",
+      "mode": "100644",
+      "oid": "bbd4028b43a02b922b88df147f99104dced5b325",
+      "bytes": 2630,
+      "sha256": "d93d3f15393b38d047710a8f11f476a0e39ae25509eb58ac1d56fae7f345bae6"
+    },
+    {
+      "commit": "318c106a3d70e0b56c5edb084a4375363bd63645",
+      "parent": "d78028f6ba4e1d1d4c959482bb9ac47aeebd929f",
+      "path": ".github/workflows/keyring-sync-lock-proposal.yml",
+      "side": "new",
+      "mode": "100644",
+      "oid": "c1924ad55d4e879b7b51d6ace1ae2c75db3f727f",
+      "bytes": 2989,
+      "sha256": "f11df05870c79a32d92f957a589100c5b5f279f75cdf4c5f210c13822bda3b03"
+    },
+    {
+      "commit": "4db6ca551a6464bcffd12936404d13c4cc471225",
+      "parent": "318c106a3d70e0b56c5edb084a4375363bd63645",
+      "path": "codex-rs/Cargo.lock",
+      "side": "old",
+      "mode": "100644",
+      "oid": "0b1c435e019755024db872e86572cbf05455bcfc",
+      "bytes": 417362,
+      "sha256": "93c4fe55eeeab11fee8543bfc774fd7d1605701a0fa2ad7780b572c6ab425297"
+    },
+    {
+      "commit": "4db6ca551a6464bcffd12936404d13c4cc471225",
+      "parent": "318c106a3d70e0b56c5edb084a4375363bd63645",
+      "path": "codex-rs/Cargo.lock",
+      "side": "new",
+      "mode": "100644",
+      "oid": "bef9ec6b8114cbe9e06ba8461d2afb720fb44abe",
+      "bytes": 419456,
+      "sha256": "1918d6c0f90f4f3da994c7de19a8f5383a93bdafac4aa4c11be8dafd0a8500e4"
+    }
+  ],
+  "dispositions": [
+    {
+      "path": ".github/workflows/keyring-sync-lock-proposal.yml",
+      "kind": "inactive_historical_workflow",
+      "reason": "All three original workflow blobs are retained by the real four-node history. Copy the final YAML byte-for-byte under qualification/main-consolidation with a .source extension; do not restore an active Actions workflow. The old workflow runs cargo update, installs/runs cargo-deny diagnostics with || true, requires a nonempty patch, and uploads an artifact. Those operations are not executed or inherited as current qualification."
+    },
+    {
+      "path": "apps/hepta-control-ui/e2e/robrix-product-status.spec.mjs",
+      "kind": "current_compatible_source_adaptation",
+      "reason": "Retain the full current six-case test, current request identity, 503 status, response.finished()==null requirement, SDK error, owner count, OCR state, cleanup and cancellation assertions. Add only a scheduled 5000 ms bound to the actual finished() promise. The old CDP predicate accepted loadingFinished OR loadingFailed and depended on absent apiWait/apiNetworkEvents helpers; do not restore those inherited diagnostics or treat the old predicate as equivalent to the current successful-completion assertion."
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "kind": "current_resolved_graph_preserved",
+      "reason": "All 62 changed original package tables were reviewed against the current 1531-package lock. Original 1514→1517 migration is represented in current keyring/core package identities, while current contains maintained local zbus/secret-service changes and unrelated dependency evolution. Preserve current lock bytes; do not restore the old 1517-package snapshot or claim a resolver/OS backend run."
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "kind": "already_current_keep_stronger",
+      "reason": "Current workspace already selects keyring 4.2 with default-features=false/features v1 and keyring-core 1.0. Preserve all current members, patches and other dependency selections. No manifest change or manual lock edit."
+    },
+    {
+      "path": "codex-rs/ext/agent/BUILD.bazel",
+      "kind": "prerequisite_and_formatter_cover",
+      "reason": "Original 995 changes only keyword ordering relative to the separately reviewed 2d prerequisite. Retain the root's current formatter output and unit/integration binary values; no own edit."
+    },
+    {
+      "path": "codex-rs/ext/guardian-v2/BUILD.bazel",
+      "kind": "original_declarative_integration_contract",
+      "reason": "Retain prerequisite unit_test_extra_binaries; add the original extra_binaries CLI declaration. Exact current tree has no tests/*.rs integration roots, so this declaration presently creates no integration-test target and is not an observed active-test repair. Existing src unit-test helper consumers belong to the prerequisite unit declaration."
+    },
+    {
+      "path": "codex-rs/ext/queue/BUILD.bazel",
+      "kind": "prerequisite_and_formatter_cover",
+      "reason": "Original 995 changes only keyword ordering relative to the separately reviewed 2d prerequisite. Retain current formatter output and all declared labels; no own edit."
+    },
+    {
+      "path": "codex-rs/keyring-store/Cargo.toml",
+      "kind": "exact_original_terminal_current",
+      "reason": "Current manifest is byte-for-byte the original terminal manifest, including direct keyring-core workspace dependency."
+    },
+    {
+      "path": "codex-rs/keyring-store/src/lib.rs",
+      "kind": "already_current_keep_stronger",
+      "reason": "All original synchronous core Entry operations, mock credential behavior and public KeyringStore signatures are retained. Current additionally converts the store_status borrowed error to the owned core error and formats the mock setter; preserve these actual current bytes. Default-store presence check and load/delete NoEntry distinctions are retained."
+    },
+    {
+      "path": "codex-rs/memories/write/BUILD.bazel",
+      "kind": "original_declarative_integration_contract",
+      "reason": "Retain prerequisite unit_test_extra_binaries; add the original extra_binaries CLI declaration. Exact current tree has no tests/*.rs integration roots; this is dormant integration configuration, not an active run qualification or a fix to the src unit tests."
+    },
+    {
+      "path": "codex-rs/rmcp-client/Cargo.toml",
+      "kind": "exact_original_terminal_current",
+      "reason": "Current manifest exactly retains original terminal removal of direct keyring3 platform feature tables and uses keyring-core. Existing Windows windows-sys table remains."
+    },
+    {
+      "path": "codex-rs/rmcp-client/src/oauth.rs",
+      "kind": "current_production_body_exact_keep_docs",
+      "reason": "From the module declarations onward, current production and control code equals the original terminal bytes. Only top documentation differs, correctly describing pinned mode/fallback and current keyring4/ZBus backend. Keep current docs; backend selection is not evidence of a live session bus or secret service."
+    },
+    {
+      "path": "codex-rs/rmcp-client/src/oauth/tests/persistor_tests.rs",
+      "kind": "exact_original_terminal_current",
+      "reason": "Current full file equals the original terminal blob. All original normal/failure/concurrency/cancellation controls remain unmodified and unexecuted."
+    },
+    {
+      "path": "codex-rs/rmcp-client/tests/streamable_http_oauth_store_pinning.rs",
+      "kind": "original_logic_current_format_only",
+      "reason": "The current complete body following imports equals the original terminal body. The d780 keyring_core::Result correction is retained. Current import normalization is preserved. Child process/global mock-store/provider-failure controls are not executed."
+    },
+    {
+      "path": "codex-rs/tui/BUILD.bazel",
+      "kind": "prerequisite_and_formatter_cover",
+      "reason": "Original 995 only reorders extra_binaries/unit_test_extra_binaries relative to 2d. Preserve root's current full BUILD and new formatter order, including unrelated current test configuration."
+    }
+  ],
+  "qualification": {
+    "executed_original_programs_or_controls": false,
+    "executed_os_keyring_backend": false,
+    "regenerated_lock": false,
+    "active_workflow_restored": false,
+    "runtime_pass_inherited": false
+  },
+  "scope": "Preserve the four true original commits and their source versions; does not approve any other unreviewed common ancestor. The separately reviewed 2d predecessor family must already be included.",
+  "source_adaptation": "Three source paths only: a bound around the existing strict UI finished-null assertion and two original dormant integration-test binary declarations. Current Rust owners, Cargo manifest and lock remain unchanged."
+}

@@ -38,11 +38,11 @@ fn request(candidates: Vec<PromptCandidate>) -> OptimizationRequest {
 
 #[test]
 fn illegal_and_unadmitted_candidates_are_never_selected() {
-    let mut illegal = candidate("illegal", 100, 1);
+    let mut illegal = candidate("illegal", /*gain*/ 100, /*cost*/ 1);
     illegal.legal = false;
-    let mut unadmitted = candidate("unadmitted", 90, 1);
+    let mut unadmitted = candidate("unadmitted", /*gain*/ 90, /*cost*/ 1);
     unadmitted.admitted = false;
-    let allowed = candidate("allowed", 10, 1);
+    let allowed = candidate("allowed", /*gain*/ 10, /*cost*/ 1);
     let Ok(receipt) = optimize(request(vec![illegal, unadmitted, allowed])) else {
         panic!("optimization must succeed");
     };
@@ -53,9 +53,9 @@ fn illegal_and_unadmitted_candidates_are_never_selected() {
 #[test]
 fn budget_and_selection_limits_are_enforced() {
     let value = request(vec![
-        candidate("a", 30, 7),
-        candidate("b", 20, 4),
-        candidate("c", 10, 3),
+        candidate("a", /*gain*/ 30, /*cost*/ 7),
+        candidate("b", /*gain*/ 20, /*cost*/ 4),
+        candidate("c", /*gain*/ 10, /*cost*/ 3),
     ]);
     let Ok(receipt) = optimize(value) else {
         panic!("optimization must succeed");
@@ -67,8 +67,8 @@ fn budget_and_selection_limits_are_enforced() {
 
 #[test]
 fn canonical_tie_breaking_uses_identifier_order() {
-    let left = candidate("b", 10, 1);
-    let right = candidate("a", 10, 1);
+    let left = candidate("b", /*gain*/ 10, /*cost*/ 1);
+    let right = candidate("a", /*gain*/ 10, /*cost*/ 1);
     let mut value = request(vec![left, right]);
     value.maximum_selected = 1;
     let Ok(receipt) = optimize(value) else {
@@ -79,7 +79,7 @@ fn canonical_tie_breaking_uses_identifier_order() {
 
 #[test]
 fn registry_snapshot_drift_is_rejected() {
-    let mut value = candidate("a", 10, 1);
+    let mut value = candidate("a", /*gain*/ 10, /*cost*/ 1);
     value.registry_digest = digest(b"other");
     assert_eq!(
         optimize(request(vec![value])),

@@ -241,3 +241,24 @@ The bootstrap source-location obligation for `ui.control` is implemented by work
 - `apps/hepta-control-ui`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. This receipt is source implementation evidence only. It grants no runtime, production-writer, model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. Reviewed Robrix source restoration boundary
+
+The original UI source commit
+`85c03628f108290a02ae1ee48a6b5711352cbc38` is a source-retention input. Its
+212 changed paths and original parent edge are reviewed separately from any
+new qualification run. The current compatibility core, authenticated-session
+ticket, shared chat transport, DOM application and canonical registry identities
+remain authoritative for their existing routes.
+
+The additional `rust/robrix-ui` renderer uses a separate `robrix_chat`
+presentation namespace. Optional gateway asset serving and owner-status reads
+do not implement the DOM application's authenticated session or mutation APIs,
+nor provide a production owner, signer or FinalUse proof. The existing
+no-bundle read-only root response is retained for current release consumers.
+
+Old workflow triggers and old browser/SDK results are not current qualification.
+Dependency resolution on current pins, generated-source closure, explicit CI
+selection, compilation and current source/merge acceptance remain pending.
+The source-reading and native path/blob proofs do not change the module's
+activation, authority, promotion or release status.

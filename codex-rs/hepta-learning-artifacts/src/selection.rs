@@ -34,6 +34,13 @@ use crate::PinnedCandidateSpec;
 use crate::RevalidatingCandidate;
 use crate::VerifiedCurrentRegistryViewV1;
 use crate::load_pinned_candidate;
+use crate::pinned::CurrentProvenanceRequirement;
+
+#[path = "initial_smollm_genesis.rs"]
+mod initial_smollm_genesis;
+#[path = "selected_initial_smollm.rs"]
+mod selected_initial_smollm;
+pub use selected_initial_smollm::SelectedInitialSmolLmMaterialV1;
 
 const MAX_TRUSTED_SELECTORS: usize = 32;
 
@@ -121,7 +128,7 @@ impl SignedArtifactSelectionV1 {
     }
 }
 
-#[derive(Debug)]
+#[derive(Clone, Debug)]
 pub struct VerifiedArtifactSelectionV1 {
     pin: PinnedCandidateSpec,
     selection_digest: Digest32,
@@ -131,7 +138,10 @@ pub struct VerifiedArtifactSelectionV1 {
     issued_at: u64,
     expires_at: u64,
     trust_digest: Digest32,
+    artifact_owner_trust_digest: Digest32,
+    provenance_requirement: CurrentProvenanceRequirement,
     authority: AuthorityPosture,
+    initial_window: selected_initial_smollm::InitialSelectionWindowV1,
 }
 
 impl VerifiedArtifactSelectionV1 {
@@ -207,6 +217,14 @@ impl ArtifactSelectionVerifierV1 {
                 return Err(ArtifactSelectionError::InvalidKey);
             }
             let selector_key_digest = Digest32::of_bytes(&selector.verifying_key);
+            if artifact_owner_trust
+                .writer_signers
+                .iter()
+                .chain(artifact_owner_trust.head_signers.iter())
+                .any(|owner| owner.signer_id == selector.selector_id)
+            {
+                return Err(ArtifactSelectionError::RoleCollision);
+            }
             if artifact_owner_trust
                 .writer_signers
                 .iter()
@@ -293,7 +311,7 @@ impl ArtifactSelectionVerifierV1 {
             .registry()
             .manifest(&signed.artifact_id)
             .ok_or(ArtifactSelectionError::ArtifactUnavailable)?;
-        if !current.registry().is_eligible(&signed.artifact_id) {
+        if !current.is_eligible(&signed.artifact_id) {
             return Err(ArtifactSelectionError::ArtifactUnavailable);
         }
         validate_manifest_binding(signed, manifest)?;
@@ -330,6 +348,13 @@ impl ArtifactSelectionVerifierV1 {
 
         let mut digest_bytes = signed.signing_bytes();
         digest_bytes.extend_from_slice(&signed.signature);
+        // A signed selection cannot extend the independently provisioned
+        // selector's validity or its known revocation frontier.
+        let expires_at = signed.expires_at.min(selector.expires_at).min(
+            selector
+                .revoked_at
+                .map_or(u64::MAX, |at| at.saturating_sub(/*rhs*/ 1)),
+        );
         Ok(VerifiedArtifactSelectionV1 {
             pin: PinnedCandidateSpec {
                 registry_receipt: current.receipt(),
@@ -340,9 +365,17 @@ impl ArtifactSelectionVerifierV1 {
             selector_credential_digest: signed.selector_credential_digest,
             authority_epoch: signed.authority_epoch,
             issued_at: signed.issued_at,
-            expires_at: signed.expires_at,
+            expires_at,
             trust_digest: self.trust_digest,
+            artifact_owner_trust_digest: self.artifact_owner_trust_digest,
+            provenance_requirement: current.provenance_requirement(&signed.artifact_id),
             authority: AuthorityPosture::DENY_ALL,
+            initial_window: selected_initial_smollm::InitialSelectionWindowV1 {
+                verified_at: now,
+                expires_at: signed.expires_at.min(selector.expires_at),
+                revoked_at: selector.revoked_at,
+                owner_trust_digest: self.artifact_owner_trust_digest,
+            },
         })
     }
 }
@@ -391,9 +424,15 @@ pub fn load_selected_candidate(
     payload_file: File,
     selection: VerifiedArtifactSelectionV1,
 ) -> Result<RevalidatingCandidate, ArtifactSelectionError> {
+    initial_smollm_genesis::validate_manifest(&selection.pin.manifest)?;
     let loaded = load_pinned_candidate(snapshot_file, payload_file, selection.pin)
         .map_err(ArtifactSelectionError::Load)?;
-    Ok(RevalidatingCandidate::new(loaded))
+    initial_smollm_genesis::validate_payload(&loaded)?;
+    Ok(RevalidatingCandidate::new_with_current_trust(
+        loaded,
+        selection.artifact_owner_trust_digest,
+        selection.provenance_requirement,
+    ))
 }
 
 fn validate_manifest_binding(
@@ -434,6 +473,7 @@ pub enum ArtifactSelectionError {
     CurrentHeadMismatch,
     ArtifactUnavailable,
     ManifestMismatch,
+    InitialGenesisMaterial,
     RoleCollision,
     Lifecycle(ArtifactLifecycleJournalError),
     Load(PinnedCandidateLoadError),
@@ -463,6 +503,7 @@ impl StdError for ArtifactSelectionError {
             | Self::CurrentHeadMismatch
             | Self::ArtifactUnavailable
             | Self::ManifestMismatch
+            | Self::InitialGenesisMaterial
             | Self::RoleCollision => None,
         }
     }
@@ -651,7 +692,7 @@ mod tests {
             &owner_trust,
         ));
         let signed = signed_selection(&key, selector.clone(), &manifest, &current);
-        let verified = must(verifier.verify(&signed, &current, 30));
+        let verified = must(verifier.verify(&signed, &current, /*now*/ 30));
         assert_eq!(verified.artifact_id(), &manifest.artifact_id);
         assert_eq!(verified.selector_id(), &selector);
         assert!(!verified.selection_digest().is_zero());
@@ -662,7 +703,7 @@ mod tests {
         drifted.registry_head_digest = digest("different-head");
         drifted.signature = key.sign(&drifted.signing_bytes()).to_bytes();
         assert!(matches!(
-            verifier.verify(&drifted, &current, 30),
+            verifier.verify(&drifted, &current, /*now*/ 30),
             Err(ArtifactSelectionError::CurrentHeadMismatch)
         ));
     }
@@ -681,7 +722,7 @@ mod tests {
         ));
         let signed = signed_selection(&key, producer, &manifest, &current);
         assert!(matches!(
-            verifier.verify(&signed, &current, 30),
+            verifier.verify(&signed, &current, /*now*/ 30),
             Err(ArtifactSelectionError::RoleCollision)
         ));
 
@@ -703,7 +744,7 @@ mod tests {
         ));
         let signed = signed_selection(&key, selector, &manifest, &current);
         assert!(matches!(
-            verifier.verify(&signed, &current, 30),
+            verifier.verify(&signed, &current, /*now*/ 30),
             Err(ArtifactSelectionError::SelectorRevoked)
         ));
     }
@@ -722,7 +763,7 @@ mod tests {
             &owner_trust,
         ));
         let signed = signed_selection(&key, id("selector"), &manifest, &current);
-        let verified = must(verifier.verify(&signed, &current, 30));
+        let verified = must(verifier.verify(&signed, &current, /*now*/ 30));
 
         let mut journal = ArtifactLifecycleJournalV2::new();
         let states = [
@@ -782,7 +823,7 @@ mod tests {
                     authority_epoch: 4,
                     occurred_at: 30,
                 },
-                30,
+                /*now*/ 30,
             ));
         }
 
@@ -793,7 +834,7 @@ mod tests {
             &producer,
             &verified,
             id("selection-event"),
-            30,
+            /*now*/ 30,
         ));
         assert_eq!(receipt.state, ArtifactLifecycleStateV1::Selected);
         let Some(last) = journal.records().last() else {
@@ -802,4 +843,131 @@ mod tests {
         assert_eq!(last.event.evidence_digest, verified.selection_digest());
         assert_eq!(last.actor.role, LifecycleActorRoleV2::Selector);
     }
+
+    #[test]
+    fn selector_cannot_reuse_owner_identity_with_a_different_key() {
+        let owner_key = SigningKey::from_bytes(&[13; 32]);
+        let selector_key = SigningKey::from_bytes(&[44; 32]);
+        assert!(matches!(
+            ArtifactSelectionVerifierV1::new(
+                trust(&selector_key, id("artifact-owner")),
+                &owner_trust(&owner_key),
+            ),
+            Err(ArtifactSelectionError::RoleCollision)
+        ));
+    }
+
+    #[test]
+    fn verified_selection_cannot_outlive_selector_validity_or_revocation() {
+        let owner_key = SigningKey::from_bytes(&[13; 32]);
+        let owner_trust = owner_trust(&owner_key);
+        let selector_key = SigningKey::from_bytes(&[45; 32]);
+        let manifest = manifest(id("producer"));
+        let current = current_view(&manifest, &owner_trust, &owner_key);
+        for (expires_at, revoked_at, rejected_at) in [(40, None, 41), (100, Some(40), 40)] {
+            let mut selector_trust = trust(&selector_key, id("selector"));
+            selector_trust.selectors[0].expires_at = expires_at;
+            selector_trust.selectors[0].revoked_at = revoked_at;
+            let verifier = must(ArtifactSelectionVerifierV1::new(
+                selector_trust,
+                &owner_trust,
+            ));
+            let signed = signed_selection(&selector_key, id("selector"), &manifest, &current);
+            let verified = must(verifier.verify(&signed, &current, /*now*/ 30));
+            let mut journal = ArtifactLifecycleJournalV2::new();
+            assert!(matches!(
+                record_verified_selection(
+                    &mut journal,
+                    Digest32::ZERO,
+                    &id("producer"),
+                    &verified,
+                    id("expired-selection-event"),
+                    rejected_at,
+                ),
+                Err(ArtifactSelectionError::SelectionContext)
+            ));
+            assert!(journal.records().is_empty());
+        }
+    }
+
+    #[test]
+    fn selected_load_keeps_owner_trust_and_full_provenance_for_first_use() {
+        use crate::CreateOnlyArtifactFile;
+        use crate::write_candidate_payload;
+        use crate::write_registry_snapshot;
+
+        for fault in ["owner-trust", "provenance"] {
+            let retained_directory = crate::test_support::artifact_test_dir();
+            let directory = retained_directory.path();
+            let owner_key = SigningKey::from_bytes(&[13; 32]);
+            let owner_trust = owner_trust(&owner_key);
+            let selector_key = SigningKey::from_bytes(&[46; 32]);
+            let manifest = manifest(id("producer"));
+            let mut registry = ArtifactRegistry::new();
+            must(registry.append(ArtifactEvent::Register {
+                event_id: id("register"),
+                manifest: manifest.clone(),
+            }));
+            let snapshot = directory.join("snapshot");
+            let payload = directory.join("payload");
+            let receipt = must(write_registry_snapshot(
+                must(CreateOnlyArtifactFile::create(&snapshot)),
+                &registry,
+                digest("binding"),
+            ));
+            must(write_candidate_payload(
+                must(CreateOnlyArtifactFile::create(&payload)),
+                &registry,
+                &manifest.artifact_id,
+                b"payload",
+            ));
+            let verifier = must(ArtifactSelectionVerifierV1::new(
+                trust(&selector_key, id("selector")),
+                &owner_trust,
+            ));
+            let mut current = VerifiedCurrentRegistryViewV1::new(
+                receipt,
+                registry.clone(),
+                digest("witness"),
+                verifier.artifact_owner_trust_digest,
+                current_view(&manifest, &owner_trust, &owner_key)
+                    .signed_head()
+                    .clone(),
+            );
+            current.bind_source_datasets(std::collections::BTreeMap::from([(
+                manifest.artifact_id.clone(),
+                std::collections::BTreeSet::from([digest("source-dataset")]),
+            )]));
+            let signed = signed_selection(&selector_key, id("selector"), &manifest, &current);
+            let selection = must(verifier.verify(&signed, &current, /*now*/ 30));
+            let mut consumer = must(load_selected_candidate(
+                must(File::open(&snapshot)),
+                must(File::open(&payload)),
+                selection,
+            ));
+            let foreign = VerifiedCurrentRegistryViewV1::new(
+                receipt,
+                registry.clone(),
+                digest("foreign-witness"),
+                match fault {
+                    "owner-trust" => digest("foreign-owner-trust"),
+                    "provenance" => verifier.artifact_owner_trust_digest,
+                    _ => unreachable!(),
+                },
+                current.signed_head().clone(),
+            );
+            assert!(matches!(
+                consumer.with_current(foreign, |_| panic!("different owner trust cannot consume")),
+                Err(PinnedCandidateLoadError::FrontierMismatch),
+            ));
+            assert!(matches!(
+                consumer.with_current(current, |_| ()),
+                Err(PinnedCandidateLoadError::Unavailable),
+            ));
+            must(std::fs::remove_dir_all(directory));
+        }
+    }
 }
+
+#[path = "selection_currentness.rs"]
+mod currentness;

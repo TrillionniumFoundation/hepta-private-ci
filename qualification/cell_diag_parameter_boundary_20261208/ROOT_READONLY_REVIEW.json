@@ -1,0 +1,67 @@
+{
+  "schema": "hepta.parameter-boundary.root-readonly-review.v1",
+  "passed": true,
+  "source_files_hashed": 15,
+  "output_files_hashed": 79,
+  "fd_pairs_reconstructed": 180,
+  "fd_sign_evaluations_reconstructed": 360,
+  "checks": [
+    {
+      "case": "analytic_kernel_switch",
+      "encoder_bias_identity_max_error": 2.7755575615628914e-17,
+      "replay_bptt_max_error": 0.0,
+      "changed_array_names": [
+        "p_Wx"
+      ],
+      "fd_pairs_reconstructed": 60
+    },
+    {
+      "case": "actual_readout_only_fit",
+      "encoder_bias_identity_max_error": 0.0,
+      "replay_bptt_max_error": 0.0,
+      "changed_array_names": [
+        "p_Wh",
+        "p_bh",
+        "p_by",
+        "m_Wh",
+        "m_bh",
+        "m_by",
+        "v_Wh",
+        "v_bh",
+        "v_by"
+      ],
+      "fd_pairs_reconstructed": 60
+    },
+    {
+      "case": "actual_full_fit",
+      "encoder_bias_identity_max_error": 2.7755575615628914e-17,
+      "replay_bptt_max_error": 1.3877787807814457e-17,
+      "changed_array_names": [
+        "p_Wx",
+        "p_bx",
+        "p_decay",
+        "p_Wh",
+        "p_bh",
+        "p_Wy",
+        "p_by",
+        "m_Wx",
+        "m_bx",
+        "m_decay",
+        "m_Wh",
+        "m_bh",
+        "m_Wy",
+        "m_by",
+        "v_Wx",
+        "v_bx",
+        "v_decay",
+        "v_Wh",
+        "v_bh",
+        "v_Wy",
+        "v_by"
+      ],
+      "fd_pairs_reconstructed": 60
+    }
+  ],
+  "new_source_model_calls": 0,
+  "scope": "Independent byte checks, closed-form analytic case, all encoder stale-minus-detached bias identities, and retained finite-difference sign journals. No model imports, construction, forward, loss, gradients, optimizer or new objective evaluation."
+}

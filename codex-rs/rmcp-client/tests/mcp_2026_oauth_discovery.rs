@@ -664,7 +664,7 @@ async fn interactive_oauth_rejects_untrusted_authorization_metadata() -> anyhow:
 
             assert!(
                 format!("{error:#}").contains(expected_error),
-                "unexpected authorization failure for {oauth_client_id:?}: {error:#}",
+                "unexpected authorization failure category",
             );
         }
 

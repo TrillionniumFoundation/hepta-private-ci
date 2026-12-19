@@ -1,0 +1,213 @@
+--- unexecuted-original-v1/qualify_once.py
++++ compatible-v2/qualify_once.py
+@@ -1,6 +1,7 @@
+ """Bounded one-shot build + eight synthetic methods; never an actual-data owner."""
+ import time
+ START = time.monotonic()
++import ctypes
+ import hashlib
+ import json
+ import math
+@@ -29,13 +30,14 @@
+           'build_wall_seconds': 40, 'qualification_CPU_seconds': 5,
+           'qualification_wall_seconds': 10, 'address_space_bytes_per_process': 2 << 30,
+           'file_bytes': 8 << 20, 'output_bytes': 32 << 20,
+-          'terminal_reserve_bytes': 1 << 20, 'minimum_free_bytes': 64 << 20}
+-SCIENTIFIC_KEY = 'hepta-ndu-q32-certificate-qualification-20261202-v1'
++          'terminal_reserve_bytes': 1 << 20, 'minimum_free_bytes': 2 << 30}
++SCIENTIFIC_KEY = 'hepta-ndu-q32-certificate-qualification-20261203-v2'
+ QUAL_STATUS = 'PASS_NEW_NDU_Q32_CERTIFICATE_QUALIFICATION'
+ ROOT = None
+ CHILD = None
+ STEPS = []
+ CHILD_HISTORY_COMPLETE = True
++OWNED_CHILD_ISOLATION_ESTABLISHED = False
+ 
+ 
+ def need(condition, message):
+@@ -165,22 +167,20 @@
+     return {'path': str(path), 'bytes': len(raw), 'sha256': sha(raw)}
+ 
+ 
+-def live_group(pgid):
+-    """Unknown process metadata is conservative: it never proves absence."""
+-    for item in Path('/proc').iterdir():
+-        if not item.name.isdecimal():
+-            continue
+-        try:
+-            text = (item / 'stat').read_text()
+-            rest = text[text.rindex(')') + 2:].split()
+-            state, group = rest[0], int(rest[2])
+-        except (FileNotFoundError, ProcessLookupError):
+-            continue
+-        except (OSError, ValueError, IndexError):
+-            return True
+-        if group == pgid and state not in ('Z', 'X'):
+-            return True
+-    return False
++def own_children():
++    """Only this process's task children, never host-wide process enumeration."""
++    found = set()
++    for path in Path('/proc/self/task').glob('*/children'):
++        found.update(int(value) for value in path.read_text().split())
++    return sorted(found)
++
++
++def establish_child_isolation():
++    global OWNED_CHILD_ISOLATION_ESTABLISHED
++    need(own_children() == [], 'fresh owner has no preexisting children')
++    libc = ctypes.CDLL(None, use_errno=True)
++    need(libc.prctl(36, 1, 0, 0, 0) == 0, 'establish owned child subreaper')
++    OWNED_CHILD_ISOLATION_ESTABLISHED = True
+ 
+ 
+ def stop_owned_child():
+@@ -188,17 +188,39 @@
+     if CHILD is None:
+         return {'needed': False, 'complete': CHILD_HISTORY_COMPLETE}
+     process = CHILD
+-    detail = {'needed': True, 'pid': process.pid, 'complete': False}
++    deadline = time.monotonic() + 5
++    detail = {'needed': True, 'pid': process.pid, 'complete': False,
++              'cleanup_scope': 'own successful Popen group and fresh-owner adopted children only',
++              'arbitrary_descendant_absence_attested': False, 'adopted_reaped': []}
+     try:
+-        if process.poll() is None or live_group(process.pid):
++        need(OWNED_CHILD_ISOLATION_ESTABLISHED, 'owned child isolation before cleanup')
++        if process.poll() is None or own_children():
+             try:
+                 os.killpg(process.pid, signal.SIGKILL)
+             except ProcessLookupError:
+                 pass
+-        process.wait(timeout=5)
++        process.wait(timeout=max(0.001, deadline-time.monotonic()))
+         detail['returncode'] = process.returncode
+-        detail['group_absent'] = not live_group(process.pid)
+-        detail['complete'] = detail['group_absent']
++        while True:
++            while True:
++                try:
++                    pid, status = os.waitpid(-1, os.WNOHANG)
++                except ChildProcessError:
++                    pid = 0
++                if not pid:
++                    break
++                detail['adopted_reaped'].append({'pid': pid, 'wait_status': status})
++            remaining = own_children()
++            if not remaining or time.monotonic() >= deadline:
++                detail['remaining_owned_children'] = remaining
++                break
++            for pid in remaining:
++                try:
++                    os.kill(pid, signal.SIGKILL)
++                except ProcessLookupError:
++                    pass
++            time.sleep(min(0.01, max(0., deadline-time.monotonic())))
++        detail['complete'] = process.returncode is not None and not detail['remaining_owned_children']
+     except BaseException as exc:
+         detail['error'] = type(exc).__name__ + ': ' + str(exc)
+     CHILD_HISTORY_COMPLETE &= detail['complete']
+@@ -217,6 +239,7 @@
+ 
+ def run(argv, label, wall, cpu, environment):
+     global CHILD
++    need(OWNED_CHILD_ISOLATION_ESTABLISHED, 'owned child admission before every launch')
+     budget()
+     before = usage()
+     record = {'label': label, 'argv': argv, 'attempted': False, 'reaped': False,
+@@ -233,8 +256,9 @@
+         record.update(returncode=process.returncode, reaped=True)
+         stdout.flush(); os.fsync(stdout.fileno())
+         stderr.flush(); os.fsync(stderr.fileno())
+-    record['group_absent'] = not live_group(process.pid)
+-    need(record['group_absent'], 'child group has runnable or unobservable member')
++    record['remaining_owned_children'] = own_children()
++    record['arbitrary_descendant_absence_attested'] = False
++    need(record['remaining_owned_children'] == [], 'unexpected adopted child after direct child exit')
+     CHILD = None
+     stdout = read(out_path, LIMITS['file_bytes'])
+     stderr = read(err_path, LIMITS['file_bytes'])
+@@ -271,7 +295,7 @@
+ 
+ def main():
+     global ROOT
+-    result = {'schema': 'hepta.ndu.q32-certificate.qualification-owner.v1', 'status': 'FAILED',
++    result = {'schema': 'hepta.ndu.q32-certificate.qualification-owner.v2', 'status': 'FAILED',
+               'scientific_key': SCIENTIFIC_KEY, 'steps': STEPS, 'builds_started': 0,
+               'qualifications_started': 0, 'new_actual_checkpoint_experiments': 0,
+               'new_actual_worlds': 0, 'new_NN': 0, 'new_DP': 0, 'new_solver': 0,
+@@ -289,7 +313,7 @@
+         protocol_path = Path(sys.argv[1])
+         protocol_raw = read(protocol_path, 2 << 20)
+         protocol = decoded(protocol_raw)
+-        need(protocol['schema'] == 'hepta.ndu.q32-certificate.qualification-protocol.v1'
++        need(protocol['schema'] == 'hepta.ndu.q32-certificate.qualification-protocol.v2'
+              and protocol['status'] == 'FROZEN_NEW_NDU_Q32_QUALIFICATION'
+              and protocol['scientific_key'] == SCIENTIFIC_KEY, 'frozen identity')
+         need(protocol['limits'] == LIMITS and
+@@ -318,28 +342,39 @@
+         target = Path(protocol['output_root'])
+         need(target.is_absolute() and target.parent.is_dir(), 'absolute owned output parent')
+         available = os.statvfs(target.parent)
++        result['storage_preflight'] = {'parent': str(target.parent), 'device': target.parent.stat().st_dev,
++            'free_bytes': available.f_bavail * available.f_frsize}
++        need(result['storage_preflight']['device'] == protocol['required_storage_st_dev'] == 66306, 'fixed ai395 work volume')
+         need(available.f_bavail * available.f_frsize >= LIMITS['minimum_free_bytes'], 'free-space admission')
+         target.mkdir(mode=0o700)
+         ROOT = target
+         for name in ('build_source', 'tmp'):
+             (ROOT / name).mkdir(mode=0o700)
+         reserve = ROOT / '.terminal-reserve'
+-        fd = os.open(reserve, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+-        try:
+-            os.posix_fallocate(fd, 0, LIMITS['terminal_reserve_bytes'])
+-            os.fsync(fd)
+-        finally:
+-            os.close(fd)
++        reserve_bytes = hashlib.shake_256(b'hepta.ndu.q32-certificate.reserve.v2').digest(LIMITS['terminal_reserve_bytes'])
++        with reserve.open('xb') as stream:
++            need(stream.write(reserve_bytes) == len(reserve_bytes), 'complete reserve write')
++            stream.flush()
++            os.fsync(stream.fileno())
++        need(read(reserve, LIMITS['terminal_reserve_bytes']) == reserve_bytes and
++             reserve.stat().st_blocks * 512 >= LIMITS['terminal_reserve_bytes'], 'physically allocated full reserve readback')
++        result['reserve_before_children'] = {'bytes': len(reserve_bytes), 'sha256': sha(reserve_bytes),
++            'allocated_bytes': reserve.stat().st_blocks * 512, 'fsync_and_readback': True}
+         fsync_dir(ROOT)
+         allowed_cpus = sorted(os.sched_getaffinity(0))
+         need(bool(allowed_cpus), 'CPU affinity domain')
+         os.sched_setaffinity(0, {allowed_cpus[0]})
+         need(os.sched_getaffinity(0) == {allowed_cpus[0]}, 'one CPU affinity')
+         result['affinity'] = [allowed_cpus[0]]
++        establish_child_isolation()
++        result['owned_child_isolation_established'] = OWNED_CHILD_ISOLATION_ESTABLISHED
++        result['arbitrary_descendant_absence_attested'] = False
+         result['protocol'] = {'path': str(protocol_path), 'bytes': len(protocol_raw), 'sha256': sha(protocol_raw)}
+         result['source_pins'] = sources
+         result['compiler'] = compiler
+         result['python'] = python
++        result['python_version'] = sys.version
++        need(sys.implementation.name == 'cpython' and sys.version_info[:3] == (3,14,4), 'bound metadata profile Python3.14.4')
+         for name in ('certificate.rs', 'qualification_cases.rs', 'main.rs'):
+             put('build_source/' + name, read(source_root / name, 2 << 20))
+         environment = {'PATH': '/usr/bin:/bin', 'LANG': 'C', 'LC_ALL': 'C',
+@@ -403,6 +438,8 @@
+     finally:
+         signal.setitimer(signal.ITIMER_REAL, 0)
+     result['observed_children_scope_complete'] = CHILD_HISTORY_COMPLETE
++    result['owned_child_isolation_established'] = OWNED_CHILD_ISOLATION_ESTABLISHED
++    result['arbitrary_descendant_absence_attested'] = False
+     result['builds_started'] = sum(1 for s in STEPS if s['label'] == 'build' and s['attempted'])
+     result['qualifications_started'] = sum(1 for s in STEPS if s['label'] == 'qualification' and s['attempted'])
+     result['cost_before_terminal_commit'] = usage()
+@@ -431,8 +468,8 @@
+             signal.setitimer(signal.ITIMER_REAL, 0)
+     final_cost = usage()
+     complete = result['status'] == QUAL_STATUS and result_pin is not None and terminal_error is None \
+-        and CHILD_HISTORY_COMPLETE and costs_within(final_cost, 30, 60)
+-    stdout = {'schema': 'hepta.ndu.q32-certificate.qualification-owner-terminal.v1',
++        and CHILD_HISTORY_COMPLETE and OWNED_CHILD_ISOLATION_ESTABLISHED and costs_within(final_cost, 30, 60)
++    stdout = {'schema': 'hepta.ndu.q32-certificate.qualification-owner-terminal.v2',
+               'status': QUAL_STATUS if complete else 'FAILED', 'scientific_key': SCIENTIFIC_KEY,
+               'result': result_pin, 'cost_after_result_durability': final_cost,
+               'observed_budget_pass': costs_within(final_cost, 30, 60),

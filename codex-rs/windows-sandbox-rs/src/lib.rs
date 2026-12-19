@@ -554,6 +554,9 @@ mod windows_impl {
         if !additional_deny_read_paths.is_empty() {
             anyhow::bail!("deny-read overrides require the elevated Windows sandbox backend");
         }
+        if !additional_deny_write_paths.is_empty() {
+            anyhow::bail!("deny-write overrides require the elevated Windows sandbox backend");
+        }
         let capability_roots =
             legacy_session_capability_roots(&permissions, &current_dir, &env_map, codex_home);
         let security = prepare_legacy_session_security(

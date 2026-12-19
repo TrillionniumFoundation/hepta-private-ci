@@ -3,7 +3,7 @@
 //! This module is read-only. It never terminalizes a transaction, changes a
 //! Fleet release state, kills a process, or manufactures authority. It turns
 //! durable ambiguity into bounded blocker classes and explicit operator work.
-//! The two records and caller observations are not an atomic snapshot; this
+//! The durable records and caller observations are not an atomic snapshot; this
 //! diagnostic is advisory and is never authority to act.
 
 use std::path::Path;
@@ -65,6 +65,10 @@ pub struct RecoveryDiagnostic {
     pub release_transaction_phase: Option<ReleaseTransactionPhase>,
     pub intent_sha256: Option<Sha256Digest>,
     pub release_transaction_sha256: Option<Sha256Digest>,
+    #[serde(default)]
+    pub process_exit_witness_phase: Option<String>,
+    #[serde(default)]
+    pub process_exit_witness_sha256: Option<Sha256Digest>,
     pub blockers: Vec<RecoveryBlockerDiagnostic>,
 }
 
@@ -79,8 +83,47 @@ pub fn diagnose_recovery(
         release_transaction_phase: None,
         intent_sha256: None,
         release_transaction_sha256: None,
+        process_exit_witness_phase: None,
+        process_exit_witness_sha256: None,
         blockers: Vec::new(),
     };
+
+    match crate::process_exit_witness::read(run_root) {
+        Ok(Some(witness)) => {
+            diagnostic.process_exit_witness_phase = Some(format!("{:?}", witness.phase));
+            diagnostic.process_exit_witness_sha256 = Some(witness.record_sha256.clone());
+            // An exact published lease with a caller-observed live owner is normal.
+            let recovery = match witness.phase {
+                crate::process_exit_witness::ProcessExitWitnessPhase::LeasePublished => {
+                    !context.live_process_present
+                }
+                crate::process_exit_witness::ProcessExitWitnessPhase::Completed
+                | crate::process_exit_witness::ProcessExitWitnessPhase::AbortedBeforeOwner => false,
+                crate::process_exit_witness::ProcessExitWitnessPhase::LaunchPrepared
+                | crate::process_exit_witness::ProcessExitWitnessPhase::OwnerBound
+                | crate::process_exit_witness::ProcessExitWitnessPhase::ExitObserved => true,
+            };
+            if recovery {
+                diagnostic.recovery_required = true;
+                push_blocker(
+                    &mut diagnostic,
+                    RecoveryBlockerKind::ProcessAmbiguity,
+                    "an exact launch or exit witness requires durable reconciliation",
+                    RecoveryOperatorAction::FenceExactProcessAndObserveExit,
+                );
+            }
+        }
+        Ok(None) => {}
+        Err(_) => {
+            diagnostic.recovery_required = true;
+            push_blocker(
+                &mut diagnostic,
+                RecoveryBlockerKind::DurabilityFailure,
+                "the process launch or exit witness cannot be read and validated",
+                RecoveryOperatorAction::PreserveBytesAndRepairDurableStorage,
+            );
+        }
+    }
 
     let intent = match read_signed_intent(run_root) {
         Ok(intent) => intent,
@@ -283,9 +326,9 @@ mod tests {
             H7H89ProductionTransition::Upgrade,
             "release-v1",
             "release-v2",
-            3,
-            7,
-            11,
+            /*expected_control_revision*/ 3,
+            /*expected_lifecycle_generation*/ 7,
+            /*authority_epoch*/ 11,
             SignedIntentStatus::RecoveryRequired,
         )
         .expect("intent");
@@ -295,10 +338,10 @@ mod tests {
             "release-v1",
             "release-v2",
             Some("release-v1".to_string()),
-            None,
-            None,
-            4,
-            7,
+            /*source_binding*/ None,
+            /*target_binding*/ None,
+            /*expected_release_state_generation*/ 4,
+            /*expected_lifecycle_generation*/ 7,
         )
         .expect("transaction")
         .with_authority(intent.grant_sha256.clone(), intent.authority_epoch)
@@ -369,10 +412,10 @@ mod tests {
             "release-v1",
             "release-v2",
             Some("release-v1".to_string()),
-            None,
-            None,
-            4,
-            7,
+            /*source_binding*/ None,
+            /*target_binding*/ None,
+            /*expected_release_state_generation*/ 4,
+            /*expected_lifecycle_generation*/ 7,
         )
         .expect("unsigned transaction")
         .with_phase(ReleaseTransactionPhase::RecoveryRequired)
@@ -391,3 +434,7 @@ mod tests {
         );
     }
 }
+
+#[cfg(test)]
+#[path = "process_exit_diagnostic_tests.rs"]
+mod process_exit_tests;

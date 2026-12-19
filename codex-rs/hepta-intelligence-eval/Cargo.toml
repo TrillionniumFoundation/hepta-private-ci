@@ -12,6 +12,8 @@ doctest = false
 
 [features]
 default = []
+# Explicit bounded reads through the execution owner's held file.
+qualification-file-observation = []
 # Explicit compatibility escape hatch for trusted in-process fixtures only.
 # Production and qualification consumers must use signed admission APIs.
 trusted-inprocess-eval = []
@@ -25,9 +27,17 @@ required-features = ["trusted-inprocess-eval"]
 workspace = true
 
 [dependencies]
+codex-hepta-automation = { path = "../hepta-automation" }
+codex-hepta-cell-roles = { path = "../hepta-cell-roles" }
+codex-hepta-contracts = { path = "../hepta-contracts" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-types = { path = "../hepta-types" }
+serde_json = { workspace = true }
 
 [dev-dependencies]
+codex-hepta-fleet = { path = "../hepta-fleet" }
+codex-hepta-paths = { path = "../hepta-paths" }
 ed25519-dalek = { workspace = true }
 pretty_assertions = { workspace = true }
+tempfile = { workspace = true }
+tokio = { workspace = true, features = ["macros", "rt-multi-thread"] }

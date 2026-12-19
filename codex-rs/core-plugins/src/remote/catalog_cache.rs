@@ -136,7 +136,14 @@ pub(crate) fn write_cached_directory_plugins(
     }) else {
         return;
     };
-    let _ = codex_utils_path::write_atomically(&cache_path, &contents);
+    if let Err(err) = codex_utils_path::write_atomically(&cache_path, &contents) {
+        warn!(
+            cache_path = %cache_path.display(),
+            error = %err,
+            raw_os_error = ?err.raw_os_error(),
+            "failed to write remote plugin catalog disk cache"
+        );
+    }
 }
 
 pub(crate) fn remove_cached_directory_plugins(

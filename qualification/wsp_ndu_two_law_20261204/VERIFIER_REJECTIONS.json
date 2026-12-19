@@ -1,0 +1,63 @@
+{
+  "checks": [
+    {
+      "control": "-O",
+      "entry": "verify.py",
+      "no_stdout_or_data_calculation": true,
+      "returncode": 1,
+      "stderr_ends_with": "RuntimeError: This verifier requires assertions; do not use -O or PYTHONOPTIMIZE."
+    },
+    {
+      "control": "PYTHONOPTIMIZE=1",
+      "entry": "verify.py",
+      "no_stdout_or_data_calculation": true,
+      "returncode": 1,
+      "stderr_ends_with": "RuntimeError: This verifier requires assertions; do not use -O or PYTHONOPTIMIZE."
+    },
+    {
+      "control": "-O",
+      "entry": "owner_check.py",
+      "no_stdout_or_data_calculation": true,
+      "returncode": 1,
+      "stderr_ends_with": "RuntimeError: This verifier requires assertions; do not use -O or PYTHONOPTIMIZE."
+    },
+    {
+      "control": "PYTHONOPTIMIZE=1",
+      "entry": "owner_check.py",
+      "no_stdout_or_data_calculation": true,
+      "returncode": 1,
+      "stderr_ends_with": "RuntimeError: This verifier requires assertions; do not use -O or PYTHONOPTIMIZE."
+    },
+    {
+      "control": "report_existing",
+      "entry": "verify.py",
+      "existing_files_unchanged": true,
+      "no_stdout_or_data_calculation": true,
+      "returncode": 1,
+      "stderr_ends_with": "FileExistsError: The report path must be new; existing files are never overwritten."
+    },
+    {
+      "control": "report_inside_package",
+      "entry": "verify.py",
+      "existing_files_unchanged": true,
+      "no_stdout_or_data_calculation": true,
+      "returncode": 1,
+      "stderr_ends_with": "ValueError: The report must be outside the publication package."
+    }
+  ],
+  "entry_guards": {
+    "owner_check.py": {
+      "first_executable_statement_is_debug_guard": true,
+      "sha256": "908f93886a041610e66225e0eb4c6bd220cc023acd9dad60ff0e2706192c52d9"
+    },
+    "verify.py": {
+      "first_executable_statement_is_debug_guard": true,
+      "sha256": "50a59c27f451102b9183289b221b1acf360c6f49cfb1798308af79cc5757feb4"
+    }
+  },
+  "native_calls": 0,
+  "schema": "hepta.ndu-public-verifier-rejections.v1",
+  "solver_calls": 0,
+  "status": "PASS",
+  "training_steps": 0
+}

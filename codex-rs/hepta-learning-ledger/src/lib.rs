@@ -12,17 +12,24 @@ mod ack_only_nonce;
 #[cfg(feature = "qualification-ack-only-recovery")]
 mod ack_only_recovery;
 mod causal_v2;
+mod cell_split;
 mod checkpoint;
 mod dataset_receipt_v3;
+mod dataset_records;
 mod durable;
 mod durable_codec;
 mod durable_lock;
 mod error;
+mod input_reservation;
+#[cfg(test)]
+#[path = "input_reservation_tests.rs"]
+mod input_reservation_tests;
 mod journal;
 mod ledger;
 mod model;
 mod production;
 mod protocol;
+mod reserved_decision;
 mod retrieval_assignment;
 mod run_start;
 mod segment_codec;
@@ -68,6 +75,9 @@ pub use causal_v2::freeze_dataset;
 pub use causal_v2::validate_authenticated_outcome;
 pub use causal_v2::validate_candidate_set_completeness;
 pub use causal_v2::verify_independent_roles;
+pub use cell_split::CellSplitLearningLedgerV1;
+pub use cell_split::CellSplitLifecycleAppendReceiptV1;
+pub use cell_split::CellSplitLifecycleRecordV1;
 pub use checkpoint::LedgerCheckpointError;
 pub use checkpoint::LedgerIndexCheckpointV1;
 pub use checkpoint::LedgerIndexEntryV1;
@@ -82,9 +92,21 @@ pub use dataset_receipt_v3::verify_dataset_snapshot_receipt_v3;
 pub use durable::DurableLedger;
 pub use durable::DurableLedgerError;
 pub use durable::LedgerAnchor;
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyCutV1;
+#[cfg(unix)]
+pub use durable::LedgerReadOnlyObservationV1;
 pub use durable::LedgerRecovery;
+#[cfg(unix)]
+pub use durable::ReadOnlyLedgerViewV1;
+#[cfg(unix)]
+pub use durable::decode_readonly_ledger_data_v1;
+#[cfg(unix)]
+pub use durable::encode_readonly_ledger_data_v1;
 pub use durable::inspect_ledger;
 pub use error::LedgerError;
+pub use input_reservation::AuthenticatedInputReservationRecordV1;
+pub use input_reservation::InputReservationContextV1;
 pub use journal::DurableLearningJournal;
 pub use ledger::LearningLedger;
 pub use model::AppendDisposition;
@@ -107,12 +129,20 @@ pub use model::PromptDeliveryObservation;
 pub use model::RetrievalAssignmentFact;
 pub use model::Revocation;
 pub use model::UnlearningLineageEventV1;
+pub use production::CommittedLearningAppendV1;
 pub use production::DatasetFreezePlanV2;
+pub use production::DatasetHistoryReplayBoundsV1;
+pub use production::FeedbackProjectionError;
+pub use production::FeedbackReplayProfileV1;
 pub use production::HistoricalAppendReceiptV1;
 pub use production::HistoricalAppendStateV1;
 pub use production::LedgerWriter;
 pub use production::ProductionDecisionV2;
 pub use production::ProductionLedgerError;
+pub use production::RetainedUnlearningLineageV1;
+pub use production::TerminalFeedbackProjectionV1;
+pub use production::TerminalFeedbackSampleV1;
+pub use production::UnlearningLineagePreviewV1;
 pub use production::UnlearningLineageReceiptV1;
 pub use production::UnlearningLineageRequestV1;
 pub use production::candidate_ids_digest_v2;
@@ -145,11 +175,27 @@ pub use protocol::encode_dataset_snapshot_v1;
 pub use protocol::encode_learning_decision_v1;
 pub use protocol::encode_learning_episode_v1;
 pub use protocol::encode_outcome_receipt_v1;
+
+// Authenticated reservations and the Decision profile that binds to them.
+pub use production::FreshAcknowledgedInputReservationV1;
+pub use production::InputReservationAppendOutcomeV1;
+pub use production::ProductionInputReservationV1;
+pub use production::ProductionReservedDecisionV3;
+pub use production::input_reservation_signing_payload_v1;
+pub use production::reserved_decision_signing_payload_v3;
+pub use reserved_decision::AuthenticatedDecisionRecordV3;
+pub use reserved_decision::DecisionReservationBindingV1;
+pub use reserved_decision::input_reservation_context_digest_v1;
+
 pub use retrieval_assignment::RetrievalAssignmentBridgeError;
 pub use retrieval_assignment::retrieval_assignment_event;
 pub use retrieval_assignment::retrieval_assignment_event_with_delivery;
 pub use retrieval_assignment::retrieval_assignment_event_with_delivery_policy;
 pub use run_start::DurableRunStartJournal;
+#[cfg(unix)]
+pub use run_start::OriginalRunStartPrefixV1;
+#[cfg(unix)]
+pub use run_start::ReadOnlyRunStartViewV1;
 pub use run_start::RunStartAdmissionBindingV1;
 pub use run_start::RunStartAnchor;
 pub use run_start::RunStartAppendDisposition;
@@ -158,10 +204,17 @@ pub use run_start::RunStartAuthenticationV1;
 pub use run_start::RunStartConflictRecordV1;
 pub use run_start::RunStartJournal;
 pub use run_start::RunStartObjectiveDispositionV1;
+pub use run_start::RunStartPublication;
+#[cfg(unix)]
+pub use run_start::RunStartReadOnlyFrameV1;
+#[cfg(unix)]
+pub use run_start::RunStartReadOnlyPublicationV1;
 pub use run_start::RunStartRecordV1;
 pub use run_start::RunStartRecovery;
 pub use run_start::RunStartSnapshotV1;
 pub use run_start::RunStartStoreError;
+#[cfg(unix)]
+pub use run_start::observe_original_run_start_prefix_v1;
 pub use segments::LedgerSegmentCheckpoint;
 pub use segments::LedgerSegmentLimits;
 pub use segments::MAX_LEDGER_SEGMENTS;
@@ -193,6 +246,10 @@ pub use trust_distribution::SignedLearningTrustDistributionV1;
 pub use trust_distribution::activate_learning_trust;
 pub use witness::LedgerWitnessFrontier;
 pub use witness::LedgerWitnessStore;
+
+#[cfg(test)]
+#[path = "cell_split_tests.rs"]
+mod cell_split_tests;
 
 #[cfg(test)]
 #[path = "shadow_tests.rs"]

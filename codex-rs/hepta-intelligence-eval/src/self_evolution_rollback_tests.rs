@@ -110,6 +110,8 @@ impl Fixture {
         let mut receipt = receipt();
         receipt.evaluation_trust_digest = verifier.trust_digest();
         let prepared = PreparedSelfEvolutionSelectionV1 {
+            product_qualification: None,
+            candidate_binding: None,
             receipt,
             generator,
             evaluator,
@@ -205,7 +207,7 @@ fn original_or_fresh_independent_evaluator_can_rollback() {
             .rollback(signer, /*now*/ 50)
             .unwrap_or_else(|error| panic!("independent rollback: {error:?}"));
         assert_eq!(rollback.evaluator_id(), &id(NAMES[signer]));
-        assert_eq!(rollback.rollback_generation(), generation(9));
+        assert_eq!(rollback.rollback_generation(), generation(/*value*/ 9));
         assert_eq!(
             rollback.selection().selection_digest(),
             fixture.selected.selection_digest()

@@ -13,7 +13,7 @@ use crate::NumericProfileDefinitionV1;
 use crate::NumericProfileV1;
 use crate::StableId;
 use crate::canonical_digest_v1;
-use crate::validate_id;
+use crate::identity::validate_id_profile_raw;
 
 pub const MAX_REGISTRY_ENTRIES_V1: usize = 256;
 pub const MAX_REGISTRY_DEFINITION_BYTES_V1: usize = 4_096;
@@ -61,7 +61,7 @@ impl RegistryDefinitionV1 {
         if version == 0 {
             return Err(RegistryError::InvalidVersion);
         }
-        validate_id(id.as_str(), kind.id_profile()).map_err(RegistryError::Identity)?;
+        validate_id_profile_raw(id.as_str(), kind.id_profile()).map_err(RegistryError::Identity)?;
         let definition = BoundedText::try_from_str(definition).map_err(RegistryError::Bounded)?;
         let type_id = StableId::new("platform.types:registry-definition-v1")
             .map_err(RegistryError::Identity)?;
@@ -120,6 +120,10 @@ impl RegistryDefinitionV1 {
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ContractRegistryV1 {
     entries: Vec<RegistryDefinitionV1>,
+    /// Immutable lookup projection sorted by `(kind, digest, canonical entry
+    /// index)`. It is derived only from already-validated registry content and
+    /// never caches freshness, authorization or final-use acceptance.
+    definition_digest_index: Vec<(RegistryKindV1, Digest32, usize)>,
     numeric_profiles: Vec<NumericProfileDefinitionV1>,
     registry_digest: Digest32,
 }
@@ -159,6 +163,13 @@ impl ContractRegistryV1 {
                 return Err(RegistryError::DuplicateDefinition);
             }
         }
+        let mut definition_digest_index = entries
+            .iter()
+            .enumerate()
+            .map(|(entry_index, entry)| (entry.kind, entry.digest, entry_index))
+            .collect::<Vec<_>>();
+        definition_digest_index.sort_unstable();
+
         numeric_profiles
             .sort_unstable_by_key(super::numeric_profile::NumericProfileDefinitionV1::profile);
         for pair in numeric_profiles.windows(2) {
@@ -167,8 +178,22 @@ impl ContractRegistryV1 {
             }
         }
         let registry_digest = compute_registry_digest(&entries, &numeric_profiles)?;
+        // Length limits alone do not bound retained caller allocations: a
+        // one-entry or empty input can still reserve an arbitrarily large Vec.
+        // Preserve within-bound allocations and normalize only excess capacity.
+        let entries = if entries.capacity() > MAX_REGISTRY_ENTRIES_V1 {
+            entries.into_boxed_slice().into_vec()
+        } else {
+            entries
+        };
+        let numeric_profiles = if numeric_profiles.capacity() > MAX_REGISTRY_ENTRIES_V1 {
+            numeric_profiles.into_boxed_slice().into_vec()
+        } else {
+            numeric_profiles
+        };
         Ok(Self {
             entries,
+            definition_digest_index,
             numeric_profiles,
             registry_digest,
         })
@@ -206,9 +231,16 @@ impl ContractRegistryV1 {
         kind: RegistryKindV1,
         digest: Digest32,
     ) -> Option<&RegistryDefinitionV1> {
-        self.entries
-            .iter()
-            .find(|entry| entry.kind == kind && entry.digest == digest)
+        let key = (kind, digest);
+        let index_position = self
+            .definition_digest_index
+            .partition_point(|(entry_kind, entry_digest, _)| (*entry_kind, *entry_digest) < key);
+        let (entry_kind, entry_digest, entry_index) =
+            *self.definition_digest_index.get(index_position)?;
+        if (entry_kind, entry_digest) != key {
+            return None;
+        }
+        self.entries.get(entry_index)
     }
 
     pub fn normalization_definition(&self, digest: Digest32) -> Option<&RegistryDefinitionV1> {

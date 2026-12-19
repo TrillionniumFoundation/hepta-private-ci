@@ -1,0 +1,1559 @@
+{
+  "status": "verified",
+  "run": 46647328591,
+  "job": 142641929021,
+  "artifact": 15487909347,
+  "original_zip": {
+    "bytes": 787968,
+    "sha256": "96c644e817d55b201541326ee49632fb81ffa47e91684d7c690e4fa50a9c5692",
+    "git_blob": "e73468909e8777eef4ab0855348027d66ba99e19"
+  },
+  "members": 270,
+  "manifest": 269,
+  "compared_sources": [
+    {
+      "path": ".bazelrc",
+      "bytes": 13589,
+      "sha256": "3dc5174e2b8a3c51aa88cbd0c9031e596f5c8a4fa90dac753ac6f39c1ad71db0",
+      "git_blob": "0ce81ff3d71d30aeedd7240ee001dd8166364ee2"
+    },
+    {
+      "path": ".bazelversion",
+      "bytes": 6,
+      "sha256": "cdecb300baad839a6f62791229f551a4fa33f3cbdca08e378dc976466354e778",
+      "git_blob": "f7ee06693c17a06e2a0f51ef7eb2a61866e77b8e"
+    },
+    {
+      "path": ".github/actions/setup-bazel-ci/action.yml",
+      "bytes": 5365,
+      "sha256": "cae76442a9a6d40f2c56c1fbed991fe667f3ca3eef07e5e9806370ecf91afb7d",
+      "git_blob": "ea3f3a6521b970484ac60d1cebf788092753555a"
+    },
+    {
+      "path": ".github/actions/setup-ci/action.yml",
+      "bytes": 4141,
+      "sha256": "6d29a131641a739983b3aea22c0febbf20d1d0ee21b356570f3763ddafced9ba",
+      "git_blob": "8abd2dbd5f09585734f8213011a9ed540a2ee88e"
+    },
+    {
+      "path": ".github/workflows/hepta-dev-memory-owner-lock.yml",
+      "bytes": 1975,
+      "sha256": "ee7097966b6c016dfb699c67ea971696ce4c5495a80f899e07c196a910195886",
+      "git_blob": "fc49f5785521f7a428267a90087dda32b401123c"
+    },
+    {
+      "path": "AGENTS.md",
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480",
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a"
+    },
+    {
+      "path": "MODULE.bazel",
+      "bytes": 24715,
+      "sha256": "873de8f99cbeef752c2fc0fcc95c6f409dea97e39d9f1409d5dda4ad0e21403a",
+      "git_blob": "ab9df2ebf379d088b4b3ea5aa489041f702c23e2"
+    },
+    {
+      "path": "MODULE.bazel.lock",
+      "bytes": 1758055,
+      "sha256": "e266be1d437792d5713608df41f10d2fa8e58ba5f85681c00cf0a097222e432c",
+      "git_blob": "14aa1e84d3f064cbfbec69b528b725740fe21b8c"
+    },
+    {
+      "path": "codex-rs/Cargo.lock",
+      "bytes": 423036,
+      "sha256": "7ee2682c0100c222eacf68fe2c1c16e8becc678f8c382f1af9ed9c105e9e7f47",
+      "git_blob": "033e87506eac4f8d85e197732106e2d231feaeb0"
+    },
+    {
+      "path": "codex-rs/Cargo.toml",
+      "bytes": 23390,
+      "sha256": "31c8a6618d71beb195f4b4186c1a65a96fc18c0b8be29bf8b502cc5e1260eb85",
+      "git_blob": "f51d0a8e3710e487fff8b9aa4512176c901e2c6b"
+    },
+    {
+      "path": "codex-rs/agent-graph-store/Cargo.toml",
+      "bytes": 713,
+      "sha256": "be00694a31ab9bc2545b512e4d4e122669cadd4534900db837d8af0c4cd58dc0",
+      "git_blob": "15d116823b73afa82021f3ca55a28ce25e9044aa"
+    },
+    {
+      "path": "codex-rs/agent-identity/Cargo.toml",
+      "bytes": 735,
+      "sha256": "6bd36108b0616d74d1f4994fbba7fb6677772c183ec89feda5273cb3e1c88748",
+      "git_blob": "6990d390d1c3563ce69ac9bfbf1ba6e006710aa0"
+    },
+    {
+      "path": "codex-rs/analytics/Cargo.toml",
+      "bytes": 884,
+      "sha256": "a019cd9deaefe8036bc8c7489db6f6e4c3ccd00841731719e0edbe870fb49955",
+      "git_blob": "8546427469212f824055765ffe79dd174aab3f7f"
+    },
+    {
+      "path": "codex-rs/ansi-escape/Cargo.toml",
+      "bytes": 354,
+      "sha256": "39fa775403ba399e193eb9e986dbc98bc519db77f20052fdf5668f7ae075a860",
+      "git_blob": "edb5b6e514cc2d36596a5dce7e9f6963cc2def8d"
+    },
+    {
+      "path": "codex-rs/app-server-client/Cargo.toml",
+      "bytes": 1192,
+      "sha256": "44769e3a813312d09298e8f297a99d6cf0fa608b9f4fb1009141fcd64c942200",
+      "git_blob": "cfe7a3d47f690470979c4386d5a89e640a4270d0"
+    },
+    {
+      "path": "codex-rs/app-server-daemon/Cargo.toml",
+      "bytes": 938,
+      "sha256": "6f0b22549eddaf7f15525eb8ed4b89b6ee125698a92b43e32bf837057e5544e7",
+      "git_blob": "fee57321978f8033232071940d85e5a1b8942b51"
+    },
+    {
+      "path": "codex-rs/app-server-protocol-noop-macros/Cargo.toml",
+      "bytes": 212,
+      "sha256": "86cca540f740f40a7dd58b1d2d62f518517b54c14915c0f3f2171df9223c0226",
+      "git_blob": "93a24b070beffa187ab27f331e35cdcefe21c4b8"
+    },
+    {
+      "path": "codex-rs/app-server-protocol/Cargo.toml",
+      "bytes": 1658,
+      "sha256": "addcb59f7f67216ac73eced24411a99d51ae7e03a916f33cbccaeaeaf39057bb",
+      "git_blob": "da3876496ae9b90bdf3cea620b5a2eac6324e239"
+    },
+    {
+      "path": "codex-rs/app-server-test-client/Cargo.toml",
+      "bytes": 847,
+      "sha256": "1929e157ff492633b4dd806ef5627e1c53ccf9241e72dd73944ff5f489483080",
+      "git_blob": "901afb70d00f16e004913c764337d92afc82808b"
+    },
+    {
+      "path": "codex-rs/app-server-transport/Cargo.toml",
+      "bytes": 1934,
+      "sha256": "e0f160a5ef3019a938bc10ccbeba0a13122fcd9bc389bac281351a876a195c47",
+      "git_blob": "66a894a56925e8dd11c4e16e8a1b893af052f6c6"
+    },
+    {
+      "path": "codex-rs/app-server/Cargo.toml",
+      "bytes": 4967,
+      "sha256": "81427c59f6eacf13fbe6aeb5912ca22d59df5f836d784df0cc133430eb65989a",
+      "git_blob": "a92fd4f858653c780ee6376cfc323ce852f7c7b4"
+    },
+    {
+      "path": "codex-rs/app-server/tests/common/Cargo.toml",
+      "bytes": 1196,
+      "sha256": "81815c4c7f2600675ae160a67380ea9c34faf39c6386003a37e4d3280a75779a",
+      "git_blob": "d7318db3173e47e68e0d83c84ae389c8dda80ac4"
+    },
+    {
+      "path": "codex-rs/apply-patch/Cargo.toml",
+      "bytes": 846,
+      "sha256": "388b18e13d8e3f8aa419e30385e33fe58748b2bd972df32eb66aa1484ab3d54a",
+      "git_blob": "8e1d7f651f47a76de2a6ed6226aa2ec1a55cf5d6"
+    },
+    {
+      "path": "codex-rs/arg0/Cargo.toml",
+      "bytes": 857,
+      "sha256": "e4202ff52d3d76027ccf9e0bf34361fb34f52a368ea2b6633abb03bab6398f4a",
+      "git_blob": "bb45db45521a60e80088f9032431d28ff4e717ed"
+    },
+    {
+      "path": "codex-rs/async-utils/Cargo.toml",
+      "bytes": 345,
+      "sha256": "719b0705bd3b6530c146da4b91d1decb08f12167d328053eea7884283de4e5f2",
+      "git_blob": "093bbe0972b4a4fce1f8a7ef87b3c1f04f5b9ca0"
+    },
+    {
+      "path": "codex-rs/aws-auth/Cargo.toml",
+      "bytes": 618,
+      "sha256": "ce128527d725beb04658974b8f1588baba2735779f24dcb0de8e0e8fa0d35ae8",
+      "git_blob": "6bb5a69ae9dbf82efcf6b637e30d521e19a8ecfe"
+    },
+    {
+      "path": "codex-rs/backend-client/Cargo.toml",
+      "bytes": 751,
+      "sha256": "7abd63982e59f75c5290acdccb94d2e55b6fa545c633ab9e477f4d968d7fb750",
+      "git_blob": "512d9606170bd8fcdc12c98d82dda43e47910a65"
+    },
+    {
+      "path": "codex-rs/build-info/Cargo.toml",
+      "bytes": 498,
+      "sha256": "7fbe94be99313b2a432050b7e67ff1934032a5efd7f75c666b5b2e9284b5a137",
+      "git_blob": "f9cc3d040fb872382d7801e7720f41447f62e1f9"
+    },
+    {
+      "path": "codex-rs/bwrap/Cargo.toml",
+      "bytes": 305,
+      "sha256": "5b524ac2c30f4029cae77721c026d3487a6628473b042d26f354ab6075ec4a7c",
+      "git_blob": "ed7010c8fdaea270f028ceb9a053e60c278d2b4c"
+    },
+    {
+      "path": "codex-rs/chatgpt/Cargo.toml",
+      "bytes": 836,
+      "sha256": "ed8da55f97753db776cbcc798e5deb68bc8da3089fa376004be29f0d8a579435",
+      "git_blob": "04b9cb7df6786401aa2c2cbad225cc40a26d277d"
+    },
+    {
+      "path": "codex-rs/cli/Cargo.toml",
+      "bytes": 4249,
+      "sha256": "51a56fff741e518c59fb57205e6ac7c95b1b596dc19529adc77eb86182ffaaea",
+      "git_blob": "d45ac40321acadbd50dd402641ad94e34fa5fc3f"
+    },
+    {
+      "path": "codex-rs/cloud-config/Cargo.toml",
+      "bytes": 1018,
+      "sha256": "dbdd0be906e6a1d2c31ac95fa6690000f042c7b587149090c0d7aa9ce75bbc91",
+      "git_blob": "45e85ae6d1fa8557d7c775889d3a35d4bcd1eec5"
+    },
+    {
+      "path": "codex-rs/cloud-tasks-client/Cargo.toml",
+      "bytes": 594,
+      "sha256": "9bcf18ba05db0213a8f29805f185905087735fa0e0a149968831048935443c3c",
+      "git_blob": "6d6d2b10d4f5bd5dc5e7c7b1694bca3e7f41b0f8"
+    },
+    {
+      "path": "codex-rs/cloud-tasks-mock-client/Cargo.toml",
+      "bytes": 379,
+      "sha256": "e396cb6b19a06dcc60bf886c9e398b1be80cec386c51d94ab80681e708062967",
+      "git_blob": "0e5735da09d822df8133ccb54ab90f92fd9d89df"
+    },
+    {
+      "path": "codex-rs/cloud-tasks/Cargo.toml",
+      "bytes": 1490,
+      "sha256": "874f87b66eb044c8f6d2a686ae2c0a4cd98f40022fca17c94fa8354ad17a952c",
+      "git_blob": "98c26e933c04f6f05538edbc11b6be4cc52de59f"
+    },
+    {
+      "path": "codex-rs/code-mode-host/Cargo.toml",
+      "bytes": 1256,
+      "sha256": "d2c65381ca88b25e30059524490a507c6b682a467148ee32414ce50b250a84c0",
+      "git_blob": "685397aadfa0a681dcad1b2f84f3b9ae8964186a"
+    },
+    {
+      "path": "codex-rs/code-mode-protocol/Cargo.toml",
+      "bytes": 1026,
+      "sha256": "2ac9af96867f5babb423d9865e1e1277329e6e1fb10a069d0cb9e380beef2b70",
+      "git_blob": "cad10b47ebf4e577d9d9278703424f266ba6cc71"
+    },
+    {
+      "path": "codex-rs/code-mode-runtime/Cargo.toml",
+      "bytes": 762,
+      "sha256": "8ed47545fe5902110ba01998f94b72b97b6d2df4ed1391f86dae97e01ba29c4c",
+      "git_blob": "e3708b657ebd5e05a289acffea1dccb2061db4fd"
+    },
+    {
+      "path": "codex-rs/code-mode/Cargo.toml",
+      "bytes": 1070,
+      "sha256": "95471937bdae80b80c9eef6e7bbf90cbc02d26d1a163db9dc2bfdf81a5cc60c9",
+      "git_blob": "0ef5079bebb7f523b4b5557ec07e46d3c5230465"
+    },
+    {
+      "path": "codex-rs/codex-api/Cargo.toml",
+      "bytes": 1335,
+      "sha256": "d34bf66724cb2169fa3a101403591ed8e14484e8e14a9d278e710317b3fd8dab",
+      "git_blob": "9d3ab9483ca3e19a9acaaecaf0f6b5448e579cef"
+    },
+    {
+      "path": "codex-rs/codex-backend-openapi-models/Cargo.toml",
+      "bytes": 588,
+      "sha256": "78de154eaf674dde2cfa4f3750f2a2c52b0072098b156658acedf4ccf8726610",
+      "git_blob": "518f43e06545f423bcd06bd36e1baee7bb71de45"
+    },
+    {
+      "path": "codex-rs/codex-client/Cargo.toml",
+      "bytes": 460,
+      "sha256": "8551b9182bd6c2c448710a887d4e82fdca2117663775ea08c4ff3baab184a333",
+      "git_blob": "bc67e383a83d13d9a841ef3017ff4fc58284d4c3"
+    },
+    {
+      "path": "codex-rs/codex-experimental-api-macros/Cargo.toml",
+      "bytes": 311,
+      "sha256": "b8fcf3a548dfb052195e49969073aa22d8a2e0948d46732598cbeaaf9826f10b",
+      "git_blob": "2e148a21d782b2ca20f5c81fc4ea896523d4d80d"
+    },
+    {
+      "path": "codex-rs/codex-home/Cargo.toml",
+      "bytes": 461,
+      "sha256": "b2f25e572ade8acec3345403624c26d77b032a6a954a57726561d5f08ba08cec",
+      "git_blob": "a8fa625dcfc1a38ebfc0bbdd18ec57ce7c1e625b"
+    },
+    {
+      "path": "codex-rs/codex-mcp/Cargo.toml",
+      "bytes": 1726,
+      "sha256": "c14b473064600e0886d20b034fb07ab0a5f71d7120c0e6e585f3b93f88aec0ad",
+      "git_blob": "6134f2126db203999727d05f61921836dfed06b7"
+    },
+    {
+      "path": "codex-rs/collaboration-mode-templates/Cargo.toml",
+      "bytes": 255,
+      "sha256": "52aa162c5ba6085b0eead685bd21a15043150789fcd08000465c95db0044fef4",
+      "git_blob": "2c17b1fd2ad989bda8a38e80dee1c5380f887c03"
+    },
+    {
+      "path": "codex-rs/config/Cargo.toml",
+      "bytes": 2304,
+      "sha256": "51fc171c46ddb1f5fec07edf13949b65fa427974efcb2ab54dcdc64bbb1e7814",
+      "git_blob": "37a1c32439b633761727924dc9e762ae0781658d"
+    },
+    {
+      "path": "codex-rs/connectors/Cargo.toml",
+      "bytes": 815,
+      "sha256": "20515657b4ab715652a6be25d3b2ff408f36d8b53e0d1dddc1ea014910f95ea0",
+      "git_blob": "ac3ce9241c2d6f4deb3ac09ced64087fd51b29b3"
+    },
+    {
+      "path": "codex-rs/context-fragments/Cargo.toml",
+      "bytes": 329,
+      "sha256": "db10276a50d5844fe1f4855d3a4baad50915ddb890c59fcb21e2529ee48da254",
+      "git_blob": "ca84916ce99b61eef9f5b02cf7dd102c399e5732"
+    },
+    {
+      "path": "codex-rs/core-api/Cargo.toml",
+      "bytes": 922,
+      "sha256": "64d89566ae6c63d3dbd6c655fe9f5277dd93765330611be3f05ebf09e15dd015",
+      "git_blob": "b82d5ee4802d68b29f574bc8ebee1334cf751caa"
+    },
+    {
+      "path": "codex-rs/core-plugins/Cargo.toml",
+      "bytes": 2236,
+      "sha256": "ee35d3a95e45179267c4aad28bd6fe92508a3888a95f3d79b63eabf80f040d85",
+      "git_blob": "3d69e9cfb8ea3916cdb7d6d9a0dfc53628ab588a"
+    },
+    {
+      "path": "codex-rs/core/Cargo.toml",
+      "bytes": 6201,
+      "sha256": "880ea8a23463e801f8c897d4cad2570f105714901e8a9b70facace76a92c29e6",
+      "git_blob": "5f798608844377944b5e5e5ac60642050ccedd24"
+    },
+    {
+      "path": "codex-rs/core/tests/common/Cargo.toml",
+      "bytes": 1677,
+      "sha256": "f96f988488fa3b982ae33ab11365b534a1d4d542d5b0cb1140eb3a43e3d4e5ef",
+      "git_blob": "a4851eb1d9ef3f9bc0d1535f84e937bfb82aaf93"
+    },
+    {
+      "path": "codex-rs/diagnostics/Cargo.toml",
+      "bytes": 313,
+      "sha256": "11974d3cc33cfe81cc15a3def4cdaace9eae05d4ac3b22af0af2e35e12ef6d66",
+      "git_blob": "2eb2125a102e121ed5a51d8dad3013c7cc258cf0"
+    },
+    {
+      "path": "codex-rs/exec-server-protocol/Cargo.toml",
+      "bytes": 677,
+      "sha256": "0ac3a4812639166ce28348c30f68efa1e220b0ca6a4211f74a26d7e905dd8819",
+      "git_blob": "9dac711e1a0f404be080113747997690e9cf4a49"
+    },
+    {
+      "path": "codex-rs/exec-server/Cargo.toml",
+      "bytes": 2800,
+      "sha256": "5edc2ea3115a510a4e865ef06c0f1a6737fecf7f4c596250d8d11999b7800747",
+      "git_blob": "f5afab943ad1b7944c106b164928a021df848329"
+    },
+    {
+      "path": "codex-rs/exec-server/tests/support/Cargo.toml",
+      "bytes": 301,
+      "sha256": "88a6c046b04ade54b2306298872765d65a94112bd03843bbf1b4c99672afb5b1",
+      "git_blob": "85ad347b6c5494746f3f017096c7c6a8f4392435"
+    },
+    {
+      "path": "codex-rs/exec/Cargo.toml",
+      "bytes": 2166,
+      "sha256": "ce0e0e870b5e9f42bc14fa80ba6d487bb8225823f0741f03c6986c7f8e29e242",
+      "git_blob": "9c3a236bf7c5d678bdf03aaa140fe40f2e7a807e"
+    },
+    {
+      "path": "codex-rs/execpolicy/Cargo.toml",
+      "bytes": 874,
+      "sha256": "a30850d1134be2b9a37a15d383d1cf7a3df72c81c3a4b970bcfac8bf15528e94",
+      "git_blob": "42040222336513132da0b6a274bcd3fc80589f99"
+    },
+    {
+      "path": "codex-rs/ext/agent/Cargo.toml",
+      "bytes": 520,
+      "sha256": "684fe7c7a41900dd8c394b6cee6d1fcfd206a44c661811f356c846dcc07d51db",
+      "git_blob": "6c3f10a43319a122e2da129e31ba34aa4f1df49a"
+    },
+    {
+      "path": "codex-rs/ext/connectors/Cargo.toml",
+      "bytes": 556,
+      "sha256": "d0dd96da7c42189b2e5a3c6976a54b565b02441bd2f4979652e3192b30b279a8",
+      "git_blob": "1aead727731475bc9590ac90efb37c2ae7adef64"
+    },
+    {
+      "path": "codex-rs/ext/extension-api/Cargo.toml",
+      "bytes": 739,
+      "sha256": "39f81dc7f64efedecb10f005525ec323943b249c00e87778825a4fdf260c9a51",
+      "git_blob": "c6eb90ec97d6fae953e8899edca318c492d5138c"
+    },
+    {
+      "path": "codex-rs/ext/git-attribution/Cargo.toml",
+      "bytes": 589,
+      "sha256": "15e8f2143ff99c657b40045c9b0609dd93f89b55cc37a95039b9aed89f5e6687",
+      "git_blob": "e96d0dbcd577bcc0645f3f6175bbe31429f87159"
+    },
+    {
+      "path": "codex-rs/ext/goal/Cargo.toml",
+      "bytes": 1073,
+      "sha256": "19114f6a056ca00d8f4adc8dc3be138157ff30e62fb04765096dd222713f4ba4",
+      "git_blob": "9611565427ae17a4de01e77734842b5547c0cf46"
+    },
+    {
+      "path": "codex-rs/ext/guardian-v2/Cargo.toml",
+      "bytes": 1007,
+      "sha256": "5386f64539248cc425f57d2ecb54e7c0435061281a495239dec6ca7c38a3b2e5",
+      "git_blob": "ebe48e99b3927ba3d4f407a21e662dbe93bdbce8"
+    },
+    {
+      "path": "codex-rs/ext/hepta-governance/Cargo.toml",
+      "bytes": 688,
+      "sha256": "2e988fe15f26215f82417e5544dfd6cc9dbe417a0a6e44d7a7b5865d722c753e",
+      "git_blob": "229991524ea3a5219054f2b36b87c7708a2d93a6"
+    },
+    {
+      "path": "codex-rs/ext/hepta-memory/Cargo.toml",
+      "bytes": 1194,
+      "sha256": "3dd4455a41eb56094d51512f5ca0a9cf00e304a455dc39dcb2a4ac94faba6251",
+      "git_blob": "b61d81f18a0a19d4606896ab7cfda23662876465"
+    },
+    {
+      "path": "codex-rs/ext/hepta-prompt/Cargo.toml",
+      "bytes": 535,
+      "sha256": "2ee120b0b61477eb5a7b71cda7355e0d61b74f904e8165f4dc52090616cefed2",
+      "git_blob": "152fea264155931b3994e98e3c754b8f79c57718"
+    },
+    {
+      "path": "codex-rs/ext/history-notes/Cargo.toml",
+      "bytes": 929,
+      "sha256": "2429546ab9f9aeb551465297ec7fbc9e12e6bea36c7720d68697ae9e2a7e9812",
+      "git_blob": "08fb92dd74557893eb7cf6fa989e798d72a92660"
+    },
+    {
+      "path": "codex-rs/ext/image-generation/Cargo.toml",
+      "bytes": 1111,
+      "sha256": "4fb2f0a257c85f38a8b0ccd9f15493e2af00ef66274bd960485356465c654177",
+      "git_blob": "ad10b2b0a640744ce3986a22990cc46aa24b89b3"
+    },
+    {
+      "path": "codex-rs/ext/items/Cargo.toml",
+      "bytes": 489,
+      "sha256": "bbb3630e5a2dd711a1ff6d118e095a062606afaa5ca970316d668114d45d7df5",
+      "git_blob": "4d58b29bc7004171361e4828e1dda712815ad8d1"
+    },
+    {
+      "path": "codex-rs/ext/mcp/Cargo.toml",
+      "bytes": 1099,
+      "sha256": "1949e4dd9feaed1c0e221a357933ce6ef016b9d80d8d30c01143c4531ed254e1",
+      "git_blob": "e639081358ca76910ed744f5abc426f60a65a74e"
+    },
+    {
+      "path": "codex-rs/ext/memories/Cargo.toml",
+      "bytes": 918,
+      "sha256": "0438581c45b559741c9d35860c5f1b8ae7750cfa30460846c29aba5312221112",
+      "git_blob": "e283140b15ef1547c642310138fc8b04c4ce7607"
+    },
+    {
+      "path": "codex-rs/ext/queue/Cargo.toml",
+      "bytes": 1019,
+      "sha256": "4d599238c901c3ec072bd166a2d5349f9e315299159567f0c72b991552475951",
+      "git_blob": "007cbbbde0e7cdd4c067d70e5b3d40f40f1d6187"
+    },
+    {
+      "path": "codex-rs/ext/skills/Cargo.toml",
+      "bytes": 1460,
+      "sha256": "4159f5f83864714f0b593247ea5322f3bc13bfc69b2e8d555bafef71d8a19847",
+      "git_blob": "571b032636a02631b70c9a919bf388f6944fb69d"
+    },
+    {
+      "path": "codex-rs/ext/web-search/Cargo.toml",
+      "bytes": 814,
+      "sha256": "968f6e7ac1222da951402687c4f884c745830f8f205c9222e3b13e5c570b3afb",
+      "git_blob": "84d5a8cad1ec4749e3cea6aa6a9a86eb7178523b"
+    },
+    {
+      "path": "codex-rs/external-agent-migration/Cargo.toml",
+      "bytes": 1329,
+      "sha256": "46f2f49b9f4cf6f4e84383769684a54799d126795f7ff210ce3e6c2690e3ff22",
+      "git_blob": "98151f4ffee2025195c3865c16c1c399e1c48e58"
+    },
+    {
+      "path": "codex-rs/features/Cargo.toml",
+      "bytes": 514,
+      "sha256": "0e4149f8c444e2ae175677bbb02784de1f1e999620cc963d8e34a3de47fb6b07",
+      "git_blob": "95be6c400dd0d22ca7304146714a2678164fb38b"
+    },
+    {
+      "path": "codex-rs/feedback/Cargo.toml",
+      "bytes": 633,
+      "sha256": "52cfe185b70dba9da35f57425fe0d62da4fb9b7bf970bed6c5935a1a404d94a2",
+      "git_blob": "8a01696952358c792d622afe675b609b8b315138"
+    },
+    {
+      "path": "codex-rs/file-search/Cargo.toml",
+      "bytes": 692,
+      "sha256": "ac012c6347e727e2a7a9cb927eec9fe4ece2c17a38474f7efa0563d3adbc98d4",
+      "git_blob": "e235898982f6eba908c5c0751eae91a5b25cdb1a"
+    },
+    {
+      "path": "codex-rs/file-system/Cargo.toml",
+      "bytes": 433,
+      "sha256": "158866b3e775b98e57d73003f46143c07fde852d70d8d2014aae41e5c94de8ab",
+      "git_blob": "382eacb43d3353b2046806f91ba0f976866c9282"
+    },
+    {
+      "path": "codex-rs/file-watcher/Cargo.toml",
+      "bytes": 529,
+      "sha256": "3c24cd510f342cdd5fb4bb3cc7d58f3b42083434f098c980e77dc9213ff0dc35",
+      "git_blob": "afb14fcde634f5478f4d6f981c52bf982b03b0f0"
+    },
+    {
+      "path": "codex-rs/git-utils/Cargo.toml",
+      "bytes": 1049,
+      "sha256": "81f95bd0674140f3fa29f831198158de7997ce48de017178d403010bb3434b93",
+      "git_blob": "9c7a3992e6ebfc66fa07d207c2285f35e3262a0c"
+    },
+    {
+      "path": "codex-rs/hepta-agent-protocol/Cargo.toml",
+      "bytes": 496,
+      "sha256": "145110b17fd655a247a6c6a309c8fc1d23c36703edfadf0928a069f120167461",
+      "git_blob": "ca7afd5c2905cdc02666b0cb20c1f6238a84dbba"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/BUILD.bazel",
+      "bytes": 5525,
+      "sha256": "8d5843e9ded1c0d7bbb8c42ea0fab8261b1ef7a9290ce9f531d623f4388e351e",
+      "git_blob": "9ee5f0d19a201f601b04ae7d69f0395541ce0eec"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "bytes": 4765,
+      "sha256": "fb46510a80a3e80cfa664e2291fdc2b17b45041efffd3832a83487082f949745",
+      "git_blob": "ec6a50e68e15ce829fba691dd68810be190c2050"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/bin/hepta-dev-memory-owner.rs",
+      "bytes": 983,
+      "sha256": "4a30a6448a4466ecc9fb2bad91a8a35169b16fb531be1b7b2aeee944a23df16a",
+      "git_blob": "afef7125906e39b2680d5ae28eaa1c58b395bb3a"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dev_memory_owner.rs",
+      "bytes": 2188,
+      "sha256": "2d65a40fde57a69800a49bb50e5fa30fd3010faa493f289c3e7881a4f5ccd535",
+      "git_blob": "7d0c18627775bf37e326cbc6f30eb635a1902c3e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dev_memory_owner_protocol.rs",
+      "bytes": 2618,
+      "sha256": "247862dc72bf7ae4d691f3dd075d71e03af5b3ebe07dbba4bf02f472e519ad3a",
+      "git_blob": "7338f7a85274e0bb770b3cf3a180812286001f87"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/dev_memory_owner_store.rs",
+      "bytes": 10574,
+      "sha256": "1ca12a0ca487aacf3fcb93a02ef68058d3a9164f6bc82989d6b95926216dfb30",
+      "git_blob": "26826b06d36a0c3efae471738c2276b3cb6a5c02"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 14439,
+      "sha256": "11950cfe356636dd1a555111d61fd773961a80a1440c1b587f27c59d4765110b",
+      "git_blob": "f7af920bd981ce35192fbc2c9fea5ca96a450af9"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/tests/dev_memory_current_owner.rs",
+      "bytes": 6337,
+      "sha256": "146855385a7fbb6af613fa7a8d8bcdf74be9c3a93a0340848c290ad74637b104",
+      "git_blob": "53319cf56b13af4bbb0821eeabaf5de3f23d4cc0"
+    },
+    {
+      "path": "codex-rs/hepta-authbus-p1-3-qualification/Cargo.toml",
+      "bytes": 382,
+      "sha256": "763db9e31af8e0228baa8e79bdfa14274e9de9fbfa8c4407a35b0042822fe1aa",
+      "git_blob": "49874f52adebb338f8fd7038ac84fb13d3be8157"
+    },
+    {
+      "path": "codex-rs/hepta-authbus/Cargo.toml",
+      "bytes": 724,
+      "sha256": "e9519193bdc938523023a66cd9776d78f1be7a13d493e3c1204765a1adc2a8a5",
+      "git_blob": "5b14273ea4ff6ff2e71dda151560ae6ba7f90dba"
+    },
+    {
+      "path": "codex-rs/hepta-automation/Cargo.toml",
+      "bytes": 1324,
+      "sha256": "e8e39e69d52921298a29ed75a12ae46790298fae8d031625c502258f0b12c78d",
+      "git_blob": "4a5f0fa0db6a0f27d685012c89f87d0406f2f41b"
+    },
+    {
+      "path": "codex-rs/hepta-bao-adapter/Cargo.toml",
+      "bytes": 1076,
+      "sha256": "5ca154dbb3e5b0f1f21df36b2e1984e9a57b8549d5f3c5a41b8605e51ee0d191",
+      "git_blob": "dd509b3676bc50d1172128051de59f489acb73d4"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/Cargo.toml",
+      "bytes": 435,
+      "sha256": "db68575b26afdda63239bde887d56830f2b46d74c93d4b7bdb567fe51efab352",
+      "git_blob": "5231fed894f15b6e5ba6255523709067ea656e3d"
+    },
+    {
+      "path": "codex-rs/hepta-codex-adapter/Cargo.toml",
+      "bytes": 956,
+      "sha256": "c5e3f802ced8e53653b22c2ab948f5164227c854cc4d32daea2981170e7aca9a",
+      "git_blob": "94cf142d68e68e6535b4605421926ba41e12484b"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-read/Cargo.toml",
+      "bytes": 374,
+      "sha256": "e39b386db178829e860d1080e17cfc1d00262e67c30a183af7c6eec77e744eaf",
+      "git_blob": "9804ca394a12c4bf31f01031853d7e52c73dbb75"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-store/Cargo.toml",
+      "bytes": 418,
+      "sha256": "ffb2f0dd544d9c91bb3414da88496abe139b149d81c38e622393dce10164033a",
+      "git_blob": "34598e61d6aaff043e048907b48967086d6ecc83"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/Cargo.toml",
+      "bytes": 394,
+      "sha256": "4a09011df2d5c04b461760a7650bdf48aafc15f1e096cc27e9392cbcad3ca54e",
+      "git_blob": "c836b15097ff4812e735e3feff1d552a87c2cae8"
+    },
+    {
+      "path": "codex-rs/hepta-cognitive-types/fuzz/Cargo.toml",
+      "bytes": 348,
+      "sha256": "16a3783471b8e0a3069a091d0d6e917807946bad3fba08551a73a80f7992359b",
+      "git_blob": "83047ff105ece6cf2aaa92324558729f37589a9c"
+    },
+    {
+      "path": "codex-rs/hepta-compact-engine/Cargo.toml",
+      "bytes": 374,
+      "sha256": "1071e44d09831bbfc6d23f3924159cb2bf3624502ce1e04f454ea8cd12e7c8ab",
+      "git_blob": "60bc6fb1ee73f31eac3a152db40be10b52b495e3"
+    },
+    {
+      "path": "codex-rs/hepta-compiled-use/Cargo.toml",
+      "bytes": 302,
+      "sha256": "696b4e139387c64626c86f2d1857b2ae1abc6a40d6714162d05e12b6a2a80fbc",
+      "git_blob": "1fb02e7f5fd528d932c29a374728028e35b0ce8a"
+    },
+    {
+      "path": "codex-rs/hepta-context-compiler/Cargo.toml",
+      "bytes": 498,
+      "sha256": "848d0613ee522fbf4059b6807c07ecd489e46fb81287c5c8382e08a80b51f19e",
+      "git_blob": "2ce0fb9520b8440a9b20a441d2c7bcbc4529dba0"
+    },
+    {
+      "path": "codex-rs/hepta-contracts/Cargo.toml",
+      "bytes": 946,
+      "sha256": "aea1dc99aee81bcabf8c8515f3ccfcdbe20cae9334720da298d2092dc9b9db92",
+      "git_blob": "8023be1ce2392a3bfe8f80ff7c8e82d964a9d17b"
+    },
+    {
+      "path": "codex-rs/hepta-control-plane/Cargo.toml",
+      "bytes": 648,
+      "sha256": "e79916aeeb2c9abad1194d8135d007615987932c5e1a82083fdb70b9ece7b4ea",
+      "git_blob": "37cd75393a4ef4164d96ba827a3531f37d668d15"
+    },
+    {
+      "path": "codex-rs/hepta-evidence/Cargo.toml",
+      "bytes": 786,
+      "sha256": "bf06b9f286e93bb5d61122d43ff3cb27314584e04a1d08c18c90663e2b1fa3e0",
+      "git_blob": "7d5a851797a8c8fdc9c14382418158f9c9789dad"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/Cargo.toml",
+      "bytes": 709,
+      "sha256": "c57700487a49fd26f26ef1bb0255bab6192ef0cc1d117fbcbd5650774ff000e1",
+      "git_blob": "139c0d4836edca041d2bdf6c56b63a5cbd035867"
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/Cargo.toml",
+      "bytes": 384,
+      "sha256": "7ca860f039344b7629db786ccb069d150ee87838ff8f1211e9a89935da00c16e",
+      "git_blob": "d89bf7c4764cdaaa4b040a447a295965ea0142c5"
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/Cargo.toml",
+      "bytes": 1540,
+      "sha256": "78923c383439e62800341a4e9a9eadbf2f800847318806c5f2f234737580f194",
+      "git_blob": "c4c0385094231ba0631774e3765020099c8d4235"
+    },
+    {
+      "path": "codex-rs/hepta-inferd/Cargo.toml",
+      "bytes": 290,
+      "sha256": "ff17e12e1ff8f4f34152292b2cdebde7dc968d39ca3e0f23b07c32b059db390d",
+      "git_blob": "4b7d6a9e0a775e3da69a873d3d92ff643662731a"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence-eval/Cargo.toml",
+      "bytes": 794,
+      "sha256": "33d7c803200e0c9432856841460304472ad1a8222005869fb3ee7ab064b129e6",
+      "git_blob": "c9096b1f1c77b27b7b94d7be86e4679212960295"
+    },
+    {
+      "path": "codex-rs/hepta-intelligence/Cargo.toml",
+      "bytes": 1486,
+      "sha256": "65121f9be6609bb7613d917348875b6b24b33c25545b4d895f6eeb7733dc3dc9",
+      "git_blob": "162205d6bc62834e1b04fed33dd67f5955f218d1"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/Cargo.toml",
+      "bytes": 574,
+      "sha256": "94a2f5a75ce15e63c6fd74a15d8bc8d267cd1f19fab5544641294865396af280",
+      "git_blob": "cfd484b6e5365dfe3bd2a257ddb1685f8739f191"
+    },
+    {
+      "path": "codex-rs/hepta-intuition/fuzz/Cargo.toml",
+      "bytes": 441,
+      "sha256": "3352edb5341193431ca3603a95e0bedc22e68b773e6ece931d07420720aa64e4",
+      "git_blob": "6aa79b742efddd1d37dda704db4e3f549bbdf2b9"
+    },
+    {
+      "path": "codex-rs/hepta-kg/Cargo.toml",
+      "bytes": 350,
+      "sha256": "adc5dbdef42503e8382a58adb93bc922a0190eea4265d3e7b8690162131dc117",
+      "git_blob": "892dbf28b9bc2ecdf0fe72c79eff19294140c198"
+    },
+    {
+      "path": "codex-rs/hepta-learning-artifacts/Cargo.toml",
+      "bytes": 412,
+      "sha256": "e66cea514a732f5ddab6ec5eb35a435f46f7becb8a49a4b5b736c89fc37a880a",
+      "git_blob": "725a63c9f2475ad632c7c189fd9ca271702a8899"
+    },
+    {
+      "path": "codex-rs/hepta-learning-ledger/Cargo.toml",
+      "bytes": 1024,
+      "sha256": "e9add29beae221f63e59695052a59655a2c376753005f55d65d2c516636fbf46",
+      "git_blob": "ffa6b061fda885aabe867895814c98ff1b3f4092"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-protocol/Cargo.toml",
+      "bytes": 471,
+      "sha256": "222313fd7dd9776deee936f6f2ee182a8a4403f92e713a061e0c8c12376b0311",
+      "git_blob": "8312e8b0a739d033976c0058a25e5850e3af66a9"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-sdk/Cargo.toml",
+      "bytes": 940,
+      "sha256": "3fc5039a6c72eab02e5f4c307a297e39e245c2275f2c73a4f60c6a582f401a52",
+      "git_blob": "f05dad723efd563e268c1fc28b33dd15b733cb53"
+    },
+    {
+      "path": "codex-rs/hepta-matrix-store/Cargo.toml",
+      "bytes": 799,
+      "sha256": "57e80cddbfcc1612225c97d13fb804609f54337e916886050674f95319c13261",
+      "git_blob": "211f8fb711d2c91d1421da930c067c28b61315b0"
+    },
+    {
+      "path": "codex-rs/hepta-matrixd/Cargo.toml",
+      "bytes": 2057,
+      "sha256": "4a3298465bf8b25c6b3ef3023bdeab84b0161205face92af6933f1d87fc44220",
+      "git_blob": "20eac464210e0554aeec2cb56f5eeda371abce4b"
+    },
+    {
+      "path": "codex-rs/hepta-memory-federation/Cargo.toml",
+      "bytes": 352,
+      "sha256": "dbe1c6b522131913d07cfc4f44ad519266b0d33c927678fb0ef0a45ddf043126",
+      "git_blob": "e8ecd9b1390b0476d43c538e791af104ca1ef3a3"
+    },
+    {
+      "path": "codex-rs/hepta-memory-retrieval/Cargo.toml",
+      "bytes": 378,
+      "sha256": "6c5ccf623d2abb5c57fd677b7b90a2e4b55b8471d4d5d1d9133c87773924debe",
+      "git_blob": "913ad075e730da2b3bbff7fcfa153c457141a944"
+    },
+    {
+      "path": "codex-rs/hepta-memory/Cargo.toml",
+      "bytes": 1399,
+      "sha256": "5ec9e7bd2a5757cc6241351e65d93cb35812d960ba4516343b4cd66dbbeb016c",
+      "git_blob": "6ba04f39f78e7d6295c9922d279e37e0492180f2"
+    },
+    {
+      "path": "codex-rs/hepta-native-gateway/Cargo.toml",
+      "bytes": 647,
+      "sha256": "c4add56bc4e66fcd4cf70e1322a6dac9aa5c6dd8f1c3929c22f43d6b5791ee06",
+      "git_blob": "ecad366f0c5bcedb8d37cb32250a0eb94b9ff4f0"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/Cargo.toml",
+      "bytes": 470,
+      "sha256": "92a89006826453d77ba4fc2dde8629d25d2bd4adad7dff80aba8e86a0b8f6ee7",
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4"
+    },
+    {
+      "path": "codex-rs/hepta-neuron/Cargo.toml",
+      "bytes": 495,
+      "sha256": "1ebe7dcf2b82b8143aa298059afff3ea17ee76f7c6140aae41d099bed5031c48",
+      "git_blob": "dbd650a75e7ebe47d2642bc653468355d42cd2e3"
+    },
+    {
+      "path": "codex-rs/hepta-objective/Cargo.toml",
+      "bytes": 633,
+      "sha256": "97b40602202a04523798200363de89b8648e8128643b44aaf811487dc5756d69",
+      "git_blob": "39085cf5d2edb3766cd1c17cd721d17389ed93cc"
+    },
+    {
+      "path": "codex-rs/hepta-operations/Cargo.toml",
+      "bytes": 616,
+      "sha256": "140c5b0d1b003dcb08d58d9ae2fe5069975b178ae79603f70ea2027f8b444533",
+      "git_blob": "af2e656fcacea8db6ea84d8bdc8715f3aa62e739"
+    },
+    {
+      "path": "codex-rs/hepta-operator-acceptance/Cargo.toml",
+      "bytes": 957,
+      "sha256": "b46dcffeb22cb75bf3952902d8c3b311ba8ce3f0319a801c9dbe5fc65ff519ae",
+      "git_blob": "91431654f02b5353de11fb7ca7cf9f5f39b4ee93"
+    },
+    {
+      "path": "codex-rs/hepta-paths/Cargo.toml",
+      "bytes": 376,
+      "sha256": "398afd967d82549d08ef22d5f81bf1bdd7ac19e059cebf6fc5658d7a3c9ad756",
+      "git_blob": "2c16f5b19d830d4370d9d1b294fd97eae6b8d1af"
+    },
+    {
+      "path": "codex-rs/hepta-plasticity/Cargo.toml",
+      "bytes": 298,
+      "sha256": "18c15cb8ba6c9a1be619230aa7bd275bb986fb7debd617b23ee8db37e7c9728e",
+      "git_blob": "07cb9e40d44990874991620f89af8c0078575de1"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-optimizer/Cargo.toml",
+      "bytes": 633,
+      "sha256": "03de8ae7396d32c9b5a1bfa15ddc12401062d3c7c53a15b5cb57dd75ce235fb3",
+      "git_blob": "f463e790c182452434287c7ccba68dd78a7c69ca"
+    },
+    {
+      "path": "codex-rs/hepta-prompt-registry/Cargo.toml",
+      "bytes": 677,
+      "sha256": "ef0f67376bcd0f2d14cd48473472929d31c4ba51457a57ccfc1ca206663fc8e0",
+      "git_blob": "6a22394b289e2af3a7a65d6be3473b6187af77a4"
+    },
+    {
+      "path": "codex-rs/hepta-runtime/Cargo.toml",
+      "bytes": 1108,
+      "sha256": "c5655f3621fa6bcf57b53bf4ca7b45a3515b14f0d4baa39683519c8c0576aa69",
+      "git_blob": "ce06a2fdecba8cd647b25e75d3b2f9f9ff42e78b"
+    },
+    {
+      "path": "codex-rs/hepta-shadow-qualification/Cargo.toml",
+      "bytes": 1427,
+      "sha256": "28a5e14e58e6473d8a41c86c2aa78cca5caa8e86504c5b96a1cbb8f3e7998ec0",
+      "git_blob": "91b8dfb7204a5244374b81ee3ce12b5d08af8e0d"
+    },
+    {
+      "path": "codex-rs/hepta-supervisor/Cargo.toml",
+      "bytes": 2755,
+      "sha256": "16c8f5bb4a0f8681198c35a14970f918a716f48d89d305d0dade7d0496df0a5c",
+      "git_blob": "3a5c9f790aca3e0ee660d69d6d8f592b28e76abc"
+    },
+    {
+      "path": "codex-rs/hepta-types/Cargo.toml",
+      "bytes": 268,
+      "sha256": "0df592ec8d8b63b9c8e7f9ca9f74feca802ffbd3b71dd0959c4127b4ad3109b0",
+      "git_blob": "753e54835f933be4bf647417b2fb4c90a5e55181"
+    },
+    {
+      "path": "codex-rs/hepta-wire/Cargo.toml",
+      "bytes": 279,
+      "sha256": "c478676c244af850025c7704f0862e570ce97d419702ac589ef4e5c1c24c2373",
+      "git_blob": "ab9372f8287d8596794c1ea63d49217b45fd6759"
+    },
+    {
+      "path": "codex-rs/hepta-wire/fuzz/Cargo.toml",
+      "bytes": 320,
+      "sha256": "c08ecf5686a0d18f4b37a83ea8f1277cc4083ba086d6c1d62d593268e77d364a",
+      "git_blob": "1afca1ef1eb80fe9eeb6e0c94eefa2f8069f6244"
+    },
+    {
+      "path": "codex-rs/history/Cargo.toml",
+      "bytes": 463,
+      "sha256": "1efeca5a9781224b2682eb98ce880f0d1ed9ee614ff2d9a906195458924c0a89",
+      "git_blob": "bd938d2c2ea45333b8f040f41399674a28e54644"
+    },
+    {
+      "path": "codex-rs/hooks/Cargo.toml",
+      "bytes": 1199,
+      "sha256": "f4c16ae6a7e4c0b67d0485338a52e9af247351fe7b3a8beea76d5241d041bc6d",
+      "git_blob": "98b6e71ccba59d819955789fc92e2c83bedc9de8"
+    },
+    {
+      "path": "codex-rs/http-client/Cargo.toml",
+      "bytes": 1402,
+      "sha256": "f3916be92b33343ee886930865b40be390da62981b5dc45977cda854a5a96d75",
+      "git_blob": "2d54ca7158900eda362091c71e8d1bd742459d4c"
+    },
+    {
+      "path": "codex-rs/install-context/Cargo.toml",
+      "bytes": 556,
+      "sha256": "f3889e33551bedcf564069d27568c5f1ea01e9e696cf122e4b8f99a7292fbff8",
+      "git_blob": "ee84ad2962acf57a698e399b38dbc0a03c51bd11"
+    },
+    {
+      "path": "codex-rs/keyring-store/Cargo.toml",
+      "bytes": 290,
+      "sha256": "ca9de7565b566f719d4061e21ff92dbd47b4deab0ac96fbc4bef9d8a106ed10d",
+      "git_blob": "a6bcd7cd92e64d5bc87b53a4c7d2a6f8cf8f3a65"
+    },
+    {
+      "path": "codex-rs/linux-sandbox/Cargo.toml",
+      "bytes": 1187,
+      "sha256": "7af47b8ac3dbc0cf590f9b4e50a51f4e214d6946aa6581991f267450a0ec31f6",
+      "git_blob": "0f7c68a152a75cfc2f0369dc098dcf2b996185f2"
+    },
+    {
+      "path": "codex-rs/lmstudio/Cargo.toml",
+      "bytes": 571,
+      "sha256": "f90889e3a31ae28b860e6a86da3d1fb9941f5b2232f82d42e178a777432cac48",
+      "git_blob": "e84bcfed51c3683e87ea7ae2e0a7809aade43a76"
+    },
+    {
+      "path": "codex-rs/login/Cargo.toml",
+      "bytes": 1656,
+      "sha256": "fbf0154d4e39510f45b4aeaae90cd05e69d24f27414db2c443cb0ab1539f397e",
+      "git_blob": "992348c1b20010ded31177c32d6ab8ebc5df6030"
+    },
+    {
+      "path": "codex-rs/mcp-server/Cargo.toml",
+      "bytes": 2027,
+      "sha256": "83270726f6d662991ce536df47a055b22f111dfe6e90fba013f0150bea2df850",
+      "git_blob": "e32d5c6c9cc8e569a49396e085191811835cfdb7"
+    },
+    {
+      "path": "codex-rs/mcp-server/tests/common/Cargo.toml",
+      "bytes": 769,
+      "sha256": "358c6c3f48f89eb28ef5602fe2b504b3bdacef24c79643d82e6f3967fff167a1",
+      "git_blob": "515aa01b5a4a098a6f49cad9d5e4ad3cbbe54f77"
+    },
+    {
+      "path": "codex-rs/memories/read/Cargo.toml",
+      "bytes": 419,
+      "sha256": "e51d8384f3a844f0687b9ea4864e19286b3fec7edfee69bd365cd02fd42886b5",
+      "git_blob": "2c0c5f2c954ceb8b986057bdd929badca4ecd64d"
+    },
+    {
+      "path": "codex-rs/memories/write/Cargo.toml",
+      "bytes": 1624,
+      "sha256": "0a30ab3f23a51da399cfd4c3743c3b7b1aec697af544086f104bb9dcdcdc639a",
+      "git_blob": "965d4f30e77a0d5bd1b808b09e1d881de0aa7c60"
+    },
+    {
+      "path": "codex-rs/message-history/Cargo.toml",
+      "bytes": 664,
+      "sha256": "adb2d2b3f7c7a6068b87deb69cb2dcd4afcbe45ad86e9b0a41bc4b5dce724722",
+      "git_blob": "176b9579097499b050e24823217eec93502c004b"
+    },
+    {
+      "path": "codex-rs/model-provider-info/Cargo.toml",
+      "bytes": 674,
+      "sha256": "0491e26d931688444482529ebbccaaca6e8ce118faea389384b763a1686c91ec",
+      "git_blob": "827dd8744b54ffcaa98673c0c262f5265b717ebf"
+    },
+    {
+      "path": "codex-rs/model-provider/Cargo.toml",
+      "bytes": 1300,
+      "sha256": "556120ae461f73fb59be6eb34c79dbffb97bed84d0c9366d2133c5d3d1924232",
+      "git_blob": "377dc7a5c258538df7c52e0f821169fbfc1fa09a"
+    },
+    {
+      "path": "codex-rs/models-manager/Cargo.toml",
+      "bytes": 929,
+      "sha256": "2a7bcf5975a26620e5fd70119d6b11167b0354e041ef63847511ff2f0d443c2e",
+      "git_blob": "24949b75531d609ce574014553137d40556385f1"
+    },
+    {
+      "path": "codex-rs/network-proxy/Cargo.toml",
+      "bytes": 2058,
+      "sha256": "417f300540722f34e07995466f7e898fcdc913cd5f63e35b2ad7d7d0db8810a2",
+      "git_blob": "4c3e99172b1c526eaf185b615eafc62ec8046e91"
+    },
+    {
+      "path": "codex-rs/ollama/Cargo.toml",
+      "bytes": 835,
+      "sha256": "4acd659c88671e6be1ce2be7b2920977c221461245b198c81c195197789ce2eb",
+      "git_blob": "29c0852092c0ebdb9846f50f91384e4720f15d71"
+    },
+    {
+      "path": "codex-rs/otel/Cargo.toml",
+      "bytes": 1937,
+      "sha256": "7c72e5bccc057f2b73995bd76a0261cf3d62460a9528afec931013cd6065de39",
+      "git_blob": "5e80d5465c007e7105dcb8379092bf3aa0143343"
+    },
+    {
+      "path": "codex-rs/plugin/Cargo.toml",
+      "bytes": 518,
+      "sha256": "4a2d548f9c31e70ef76fa62048d32e1449c76a3da050f05440460465e8953a9f",
+      "git_blob": "3e55f55c332a06a99a9f6415f2235c3d18cd4fb1"
+    },
+    {
+      "path": "codex-rs/process-hardening/Cargo.toml",
+      "bytes": 325,
+      "sha256": "93c8131ae5485a66d16cff10dd254bf56bd49fd33235399cd5f59ccf0d75396d",
+      "git_blob": "60a5729ff57a961dd9ccc145f8ae7171fe0b3176"
+    },
+    {
+      "path": "codex-rs/prompts/Cargo.toml",
+      "bytes": 564,
+      "sha256": "26596093e97c979bc466f7a85a22ccacc5980d3cb9a53ffee30b361346f5c857",
+      "git_blob": "6302d49e2ff3e1e67722a3fc891a7e6e90a72362"
+    },
+    {
+      "path": "codex-rs/protocol/Cargo.toml",
+      "bytes": 2121,
+      "sha256": "b3b60b9398760611d71752760fd0ad77c7de126023d278c6024af53d5419a492",
+      "git_blob": "4fc1bd4b8f69b271b97ca533c97e05ad9d1d8aee"
+    },
+    {
+      "path": "codex-rs/response-debug-context/Cargo.toml",
+      "bytes": 432,
+      "sha256": "a6075edb089d3c6ab4588c5cf17604e15827821d67320508344e0af5a9c49070",
+      "git_blob": "fcdb6c9630c4d04da55b9c64318e4c111afce441"
+    },
+    {
+      "path": "codex-rs/responses-api-proxy/Cargo.toml",
+      "bytes": 778,
+      "sha256": "b1d9acb9187527fd7dad5110f0a0e3755a728e8f79f67969304cd8777cfab305",
+      "git_blob": "05d638843f64eacad298a79011798f3a2ef924f7"
+    },
+    {
+      "path": "codex-rs/rmcp-client/Cargo.toml",
+      "bytes": 2509,
+      "sha256": "d98ada5c3fed80ca62fbc76b0ae3fb646b4725f57f6deeb8fd4a6cf026dd9501",
+      "git_blob": "6772ebe10fb650cb35e5706b59360aeba92aba58"
+    },
+    {
+      "path": "codex-rs/rollout-trace/Cargo.toml",
+      "bytes": 620,
+      "sha256": "1945dfdbca622a193f680d98cc0a733eec58510e9d3bc3a6efe0e3db153f4c62",
+      "git_blob": "b368c9acc5ffc3a0ba3a27ae7ea1ab48e38baa31"
+    },
+    {
+      "path": "codex-rs/rollout/Cargo.toml",
+      "bytes": 1232,
+      "sha256": "44303459b2520566977305cd0330201b806f12b70ff8a574278ffb5ef83d67a3",
+      "git_blob": "9bd5977d1ea638c3b17fdfec8bcf851ee70816c8"
+    },
+    {
+      "path": "codex-rs/rust-toolchain.toml",
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380",
+      "git_blob": "917d2492264a35bc9c0feaef41878d8825870866"
+    },
+    {
+      "path": "codex-rs/sandboxing/Cargo.toml",
+      "bytes": 1005,
+      "sha256": "f91095a07a37ee6c345d9e7f545c696845a7e4210a8f5b7d2093d2b54d72bef5",
+      "git_blob": "2c0885729b4ea05f0b597b37823f4758839ecb62"
+    },
+    {
+      "path": "codex-rs/secrets/Cargo.toml",
+      "bytes": 677,
+      "sha256": "99d0a0c6bb4972d0ee5336949870ce0b2bc4b05c22bfe34f47edfb3655602150",
+      "git_blob": "2a294ee39134e0a4d4160ed7b422d5fe3c2ba6da"
+    },
+    {
+      "path": "codex-rs/shell-command/Cargo.toml",
+      "bytes": 801,
+      "sha256": "6967abe322f82037b6c57f3e6bbe6425030c4ed0a388915527a59dea7317b856",
+      "git_blob": "999295ec314a37a523f65bd050e8b95453cc7c77"
+    },
+    {
+      "path": "codex-rs/shell-escalation/Cargo.toml",
+      "bytes": 976,
+      "sha256": "154cd9240a02ee6c9075d5ab9543ff98a54768babb91d00e190c590ad3237dc2",
+      "git_blob": "92ae8b033f3c38edb1609e6347084be6dd9fdc47"
+    },
+    {
+      "path": "codex-rs/skills/Cargo.toml",
+      "bytes": 688,
+      "sha256": "68403ab839b55f57c345a2cded3ba129e0661d399ab4f257be923cc798f684a2",
+      "git_blob": "0b2f1e622547ac47c84d948b3f676ea5907f28a9"
+    },
+    {
+      "path": "codex-rs/state/Cargo.toml",
+      "bytes": 1040,
+      "sha256": "f913c77f225fc167953b6a37bc0431b8997d5d925bc5019fb355efa4923a0256",
+      "git_blob": "54ebeca6b47e1163ac6d7438ee9b206932c7f88d"
+    },
+    {
+      "path": "codex-rs/stdio-to-uds/Cargo.toml",
+      "bytes": 609,
+      "sha256": "86bc7744cb3455915a0dca21bdf9b95b1f446c03eee70dccda8ade7497ee1510",
+      "git_blob": "6b5c037d755d4dc8006424aa836b29036cea8185"
+    },
+    {
+      "path": "codex-rs/terminal-detection/Cargo.toml",
+      "bytes": 330,
+      "sha256": "d6afc64a36ea33610d0fb4506f9b9fe809105ccde228bfa41c8ed24497dc4546",
+      "git_blob": "9b1bf3a51663289c68b61f566201df8d05e385cf"
+    },
+    {
+      "path": "codex-rs/test-binary-support/Cargo.toml",
+      "bytes": 280,
+      "sha256": "72707d0f0238886c11269f3a9bf28fab63107120c13477e4e34b798add3dc9c5",
+      "git_blob": "12d995b9720b942daf802ce30c2976b3f36e7371"
+    },
+    {
+      "path": "codex-rs/third_party/age-0.11.5-i18n/Cargo.toml",
+      "bytes": 4690,
+      "sha256": "23bb58d4ef41d4aef9db093b57e60b8adcfcc9debcdf5b0a31d3db987decf2e8",
+      "git_blob": "6c2d3b9060dfcf89c95330da0db9545a0f046c2d"
+    },
+    {
+      "path": "codex-rs/third_party/anymap2-compat/Cargo.toml",
+      "bytes": 247,
+      "sha256": "1bd24b0242dbeea0cb036dc2193cd8f86582d28d9dd80fd0e5bd4c656b892c09",
+      "git_blob": "b740f56ff6a142577a8d7a438228112c7e4dafba"
+    },
+    {
+      "path": "codex-rs/third_party/aws-config-1.12.0/Cargo.toml",
+      "bytes": 5025,
+      "sha256": "8632d6df9723cbe85b6adaa27ae248c8bfaa9c4ae9fe910a3f15c75da71f117e",
+      "git_blob": "78915636890e29124f2a1d243eb944f50a8ede25"
+    },
+    {
+      "path": "codex-rs/third_party/curve25519-dalek-4.1.3/Cargo.toml",
+      "bytes": 3267,
+      "sha256": "ef9a2ca89de6eb3e09adf27478df06d246f27ee025150241e847aff26d78129d",
+      "git_blob": "c3ea85df50f489bcb8ff28b468859d744da3c05b"
+    },
+    {
+      "path": "codex-rs/third_party/getrandom-0.2.17/Cargo.toml",
+      "bytes": 2823,
+      "sha256": "032d84ffe843860402ec2339ae4179be20fd6f432109e595a3fa83be54893ec7",
+      "git_blob": "626f9cfbe84942d78d22ea980e11a8239207a2ff"
+    },
+    {
+      "path": "codex-rs/third_party/i18n-config-0.4.8/Cargo.toml",
+      "bytes": 1572,
+      "sha256": "201849de91b6d10db6bed2c2b601e6a857bdfad91bb5e91b6be7f602cf2a3c98",
+      "git_blob": "a330662dd90714cb2b60db9867e0a11ff969fe67"
+    },
+    {
+      "path": "codex-rs/third_party/imbl-6.1.0/Cargo.toml",
+      "bytes": 2930,
+      "sha256": "76da4224b6e9f68b316f65d95555b0401cf9ffd5b5c195989e2bea7e10d83be3",
+      "git_blob": "5a3f10354681eb382046da6e29bc272803405610"
+    },
+    {
+      "path": "codex-rs/third_party/matrix-sdk-sqlite-0.18.0/Cargo.toml",
+      "bytes": 5259,
+      "sha256": "8de12a8cba677123d653a4f5100ffbb6c8bad27a0d176e08c300bb4c65e7292d",
+      "git_blob": "7088dc696477279578bcb853e43400dd196a1a26"
+    },
+    {
+      "path": "codex-rs/third_party/matrix-sdk-sqlite-0.19.1/Cargo.toml",
+      "bytes": 5564,
+      "sha256": "9b064d3430e4c42523a33bfcaeb93c2d3bd0e559ed14513dda61684d13a7de52",
+      "git_blob": "74c751715e37d7beb97d0a7db18dd23c389c0bee"
+    },
+    {
+      "path": "codex-rs/third_party/oauth2-5.0.0-time/Cargo.toml",
+      "bytes": 2790,
+      "sha256": "e6c3397ff59e2c733e685b56ff2f02ee99d56c5eff08bfb8b7b021236869757c",
+      "git_blob": "8c70a95a60a76f1fd86a8c2245e6cb0c1344013f"
+    },
+    {
+      "path": "codex-rs/third_party/pagable-0.4.2-postcard-std/Cargo.toml",
+      "bytes": 2852,
+      "sha256": "92ef931c964a3b69d2e218dd37e15d2057e4eef430a0771426e00b20bada50ca",
+      "git_blob": "e443c219b75321c8429a35ce073d828e2e40f98a"
+    },
+    {
+      "path": "codex-rs/third_party/rama-crypto-0.3.0-time-backport/Cargo.toml",
+      "bytes": 5305,
+      "sha256": "54065e1196e32ef7889af6467b500372cf7ddc055d1071a9d9d49961b0000551",
+      "git_blob": "c04010b81f331f4ec6a47bc8c61c909fd361d077"
+    },
+    {
+      "path": "codex-rs/third_party/rmcp-3.9.0-time/Cargo.toml",
+      "bytes": 19887,
+      "sha256": "833be809b2831fe21fd303960964f7215c579aed63144124b041dc7c33b8db8d",
+      "git_blob": "31a5a49fb34d864161f5bfbc8a3bd2e00ed263e0"
+    },
+    {
+      "path": "codex-rs/third_party/secret-service-6.0.0/Cargo.toml",
+      "bytes": 1682,
+      "sha256": "82aa41f0b9a992660d2ae9b930c6de604ffd2acb553670069e919f5d31ea89a1",
+      "git_blob": "950e947420d486b331a587beab0879337f46a22e"
+    },
+    {
+      "path": "codex-rs/third_party/serde-saphyr-2.0.0/Cargo.toml",
+      "bytes": 23164,
+      "sha256": "62648065b3e58b5e6bb7783220300f409c1a2ed03ebb81eff1ea1359d7380e9d",
+      "git_blob": "efbcbff18909ff03ee0a5a59ec4f44c54c02ec0d"
+    },
+    {
+      "path": "codex-rs/third_party/sqlx-sqlite-0.9.0/Cargo.toml",
+      "bytes": 3782,
+      "sha256": "91082489fd12ecabfb2e1722a0c547c65f081a5d1ea5683094dc7df41b497dd3",
+      "git_blob": "0473ba4659ced1b6b234c450a99117759eefb1a0"
+    },
+    {
+      "path": "codex-rs/third_party/starlark-0.14.2-blake3-backport/Cargo.toml",
+      "bytes": 3359,
+      "sha256": "a2262e73e477feab4cfb791b0c1ad64a38c5caffb0bf115e9b015ed39e33f3d6",
+      "git_blob": "71e032db4b3f1a0629944862b3541b2d99065a52"
+    },
+    {
+      "path": "codex-rs/third_party/zbus-secret-service-keyring-store-1.0.1/Cargo.toml",
+      "bytes": 2048,
+      "sha256": "2ea88a46cf735e638bb8bc89db26b38d75e1375ddbc03192a58b4faa9fd25992",
+      "git_blob": "fbb4cc4da7852f4310e60310d3608730f7b76836"
+    },
+    {
+      "path": "codex-rs/third_party/zip-9.1.3/Cargo.toml",
+      "bytes": 6344,
+      "sha256": "ecb707a9125e995ce36040e211c4b6321ced0d5365c621bbbc7fc76fd3f6d7b6",
+      "git_blob": "28a9b30288b98fb62018bf5eb7d786dbfdbe6e68"
+    },
+    {
+      "path": "codex-rs/thread-manager-sample/Cargo.toml",
+      "bytes": 524,
+      "sha256": "502a50a536c149f205579a25ba8175d0ba35a657810ff7a9a85dfb3af21dfd9a",
+      "git_blob": "9e857ad0bc7fa670089008eeddf7d593a4a6f45f"
+    },
+    {
+      "path": "codex-rs/thread-store/Cargo.toml",
+      "bytes": 1296,
+      "sha256": "d4ebe240e34160b1211f5062fefa3a8461fc615e890884fa04ef43cd1bc90618",
+      "git_blob": "5120b1b13d0d6d4d1f7b4d57f96c417d740a8a83"
+    },
+    {
+      "path": "codex-rs/tools/Cargo.toml",
+      "bytes": 1064,
+      "sha256": "3b15cd90e6cfb2184e09da47eee87c5a1cf893522dd7d99fb3e917974763a52f",
+      "git_blob": "e621bb830bb4d564c772f5e558c57919de8b32db"
+    },
+    {
+      "path": "codex-rs/tui/Cargo.toml",
+      "bytes": 5592,
+      "sha256": "0ed160f52d9e78e545afac841c0b8f71ee9795ebd7bcd5664ac14de5a1aefd9a",
+      "git_blob": "59d46df220b2fa10bb5c1674097ba1f1c34a0db4"
+    },
+    {
+      "path": "codex-rs/uds/Cargo.toml",
+      "bytes": 684,
+      "sha256": "4da6aa32dd7c36fd520c4e9787f1354cbf3421b669e88a8e1237a6cbc2381e13",
+      "git_blob": "66ba1d9d2d915dae795b2cda4eef7d2d4bd91539"
+    },
+    {
+      "path": "codex-rs/utils/absolute-path/Cargo.toml",
+      "bytes": 547,
+      "sha256": "ad98dc1a75333700db00f6bde0685ce7a3e0f5558b0520e7a09e9bbcc6576736",
+      "git_blob": "7c5b4840d15d81deed1d1ea30c0b269d399772bc"
+    },
+    {
+      "path": "codex-rs/utils/approval-presets/Cargo.toml",
+      "bytes": 239,
+      "sha256": "a8a1723c8fc4fef9815fa02f426b1bee8b1e16f43e9382b5fb878c9a603cdaff",
+      "git_blob": "6efd2c482b4386b505a15d96bf60504050633e61"
+    },
+    {
+      "path": "codex-rs/utils/audio/Cargo.toml",
+      "bytes": 486,
+      "sha256": "a8bd5661a23ac093df6f9a307dc9e440201e7bf7995044dbfc632869f62914c0",
+      "git_blob": "90540228a6bf5608329d2f2773225271229b9813"
+    },
+    {
+      "path": "codex-rs/utils/build-identity/Cargo.toml",
+      "bytes": 170,
+      "sha256": "de159bb2c3a33a554cc071e9e6426996b15afc7525c0747252e63b323f7d944a",
+      "git_blob": "d21f6b0fff86daef23570d5c583edbf18eeecafb"
+    },
+    {
+      "path": "codex-rs/utils/cache/Cargo.toml",
+      "bytes": 404,
+      "sha256": "79bf902f30726d663ca11ab7dad4bcd617de94b36baaeb33016d188ec06ebe89",
+      "git_blob": "3c120c032e8d595a7675f0474ab6d91b0b52a59e"
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/Cargo.toml",
+      "bytes": 293,
+      "sha256": "eecb409357a98472df8a81d9fd1a25902b967433f4df3403cf213f07e68f8786",
+      "git_blob": "a56e5758306799cc5962eaf57e8ad3a26b73033f"
+    },
+    {
+      "path": "codex-rs/utils/cli/Cargo.toml",
+      "bytes": 438,
+      "sha256": "144258eae359f1b20753dcedff9d8c60a5947e261cec4ad97514b1daf1b35ca8",
+      "git_blob": "9d330c5ce6badd0d15e6c401cd777fb3d13c8d08"
+    },
+    {
+      "path": "codex-rs/utils/elapsed/Cargo.toml",
+      "bytes": 163,
+      "sha256": "998e972175e47355bcc0f14b326e5c71955bd670a12ab3200890d9168855ff40",
+      "git_blob": "7ba5e6ae6614fddadaa1ba1e1f8299ffc251d78f"
+    },
+    {
+      "path": "codex-rs/utils/fuzzy-match/Cargo.toml",
+      "bytes": 167,
+      "sha256": "d233d52afa20bbf405df269a31a76aeb7fe45de5e6e6bcc872dd331668996fbb",
+      "git_blob": "704386e74f6924a016c30bfbaa6447b093f70be0"
+    },
+    {
+      "path": "codex-rs/utils/home-dir/Cargo.toml",
+      "bytes": 350,
+      "sha256": "9b81719e70c693dc156d90fb43a8d71b328e650ef566816b7bcc8014c4bd8e50",
+      "git_blob": "2d2de0230e38004d562b8ab5546888cd5da74851"
+    },
+    {
+      "path": "codex-rs/utils/image/Cargo.toml",
+      "bytes": 641,
+      "sha256": "1a84e5e2fb4251a62044be94b8e36db7a2143abe87d24a96b0f442e1b562142f",
+      "git_blob": "7ba28f49962a5ec0e35aad82ce2b93cfeffbfa09"
+    },
+    {
+      "path": "codex-rs/utils/json-to-toml/Cargo.toml",
+      "bytes": 307,
+      "sha256": "aa9e8d0262bbc8e021f32488083d6d003a83c2bca10186da2d2b17f764bb77f9",
+      "git_blob": "57a28696c8fc2148525480511551b256b35d8b02"
+    },
+    {
+      "path": "codex-rs/utils/oss/Cargo.toml",
+      "bytes": 332,
+      "sha256": "204e3ba8509541c37b2088dd6c8e596286f502a8990d2655e861c6babcac9b19",
+      "git_blob": "78cc0cb2f8ed60f3d4b8a3bb007b348d700024ac"
+    },
+    {
+      "path": "codex-rs/utils/output-truncation/Cargo.toml",
+      "bytes": 330,
+      "sha256": "f6687530aec9b4c6db64237ab845ffc9ea4a5156c9b5dd1557ae6b1c35e5cd31",
+      "git_blob": "17176c9f5643b3a4f1d5a678a25076094cb7441d"
+    },
+    {
+      "path": "codex-rs/utils/path-uri/Cargo.toml",
+      "bytes": 596,
+      "sha256": "d45031c71d6dbcf8c7770ce1feebabbc2f3224841c5eb770d9e2dc70d19d9d20",
+      "git_blob": "5bb6328139c7fe2f7759e7edf34be0de9e2f0371"
+    },
+    {
+      "path": "codex-rs/utils/path-utils/Cargo.toml",
+      "bytes": 815,
+      "sha256": "25c55c60149bab3770fc2640b9454b02a45cece8d461326bce0628f16a3a8f9d",
+      "git_blob": "c01f0b1ca3739eb11138bf489fd7050380f7db38"
+    },
+    {
+      "path": "codex-rs/utils/plugins/Cargo.toml",
+      "bytes": 609,
+      "sha256": "2aa0eb685dc9595b71c33740108080bea0f448e3439afee76c75e0701d275a28",
+      "git_blob": "1a4576d59d0fcf04a54236f57976e42683c266a6"
+    },
+    {
+      "path": "codex-rs/utils/pty/Cargo.toml",
+      "bytes": 860,
+      "sha256": "3333e26a50a65111ea1c961fa0eec59661196a88e1b2bf51ab647b8cc50ab08f",
+      "git_blob": "2a27ab72ea290862887abfc857c86efe6fad12c1"
+    },
+    {
+      "path": "codex-rs/utils/readiness/Cargo.toml",
+      "bytes": 435,
+      "sha256": "fae1bb2669768af1ef70d76bc3b124977110f1969c1a977ea65926cdbb0d5353",
+      "git_blob": "076651d5227baa047d95a42e9e8795c65dc0bc52"
+    },
+    {
+      "path": "codex-rs/utils/redacted-string/Cargo.toml",
+      "bytes": 284,
+      "sha256": "b4db650414f5dff6c4823eeb5e05be5adb9bbf6bfaf87c5763a475379528d81d",
+      "git_blob": "39f60d8eb109312fba4b052e69649b1c9382a1a4"
+    },
+    {
+      "path": "codex-rs/utils/rustls-provider/Cargo.toml",
+      "bytes": 230,
+      "sha256": "21fda73b6ea661f3626372e94b16bce766c5278e6c695c92fc490274d4582f33",
+      "git_blob": "af79eff69252fc01244e2ae721b5a263c1d2fc4c"
+    },
+    {
+      "path": "codex-rs/utils/sandbox-summary/Cargo.toml",
+      "bytes": 384,
+      "sha256": "7d2c0b41517e95ebe9015d4e7789b17bcd12e5c40c6d4db2de6fd4dec9aba074",
+      "git_blob": "ab6df005dac274f638a16c387779458950525728"
+    },
+    {
+      "path": "codex-rs/utils/sleep-inhibitor/Cargo.toml",
+      "bytes": 590,
+      "sha256": "6ff5b93c06e9721e935e5e7798de9c799e41139fdc042f50d1501bebff14235f",
+      "git_blob": "f2abb6df2110e7f3de215cb34a0cd627c0345649"
+    },
+    {
+      "path": "codex-rs/utils/stream-parser/Cargo.toml",
+      "bytes": 230,
+      "sha256": "d48dda6b4337f17002ae1698fa9a0aeb38df8fd6f35193980396f722afe09fe5",
+      "git_blob": "6eb5fb9a8747b95cb3dbd113f4ebfcda53b8fed5"
+    },
+    {
+      "path": "codex-rs/utils/string/Cargo.toml",
+      "bytes": 336,
+      "sha256": "3d4f0131321ca76f08410c8a3278d1d2373c8a43118fafa5add9bd8fbb8672ff",
+      "git_blob": "8710cffe4697ae4cce6e97d6bac35566db426672"
+    },
+    {
+      "path": "codex-rs/utils/template/Cargo.toml",
+      "bytes": 225,
+      "sha256": "5785b0365d1f99f5d719c8d6b16586fcaadedc373f4342c92aa28a52eb778368",
+      "git_blob": "f24caec190455f3ac685004fc1f6e474ee8f8ed9"
+    },
+    {
+      "path": "codex-rs/utils/time/Cargo.toml",
+      "bytes": 778,
+      "sha256": "45320d1615c9bd00ec4412ec2400412692b3f3acc2cc608bf7527622861b4aff",
+      "git_blob": "563113ed2358695a783fdde8a02c6e76be6b0e32"
+    },
+    {
+      "path": "codex-rs/utils/yaml/Cargo.toml",
+      "bytes": 418,
+      "sha256": "c8afe9db3266267d3a5e2448550a1c408026d8951b1d06733707c3c0cae182f2",
+      "git_blob": "6cbe0aee9a9d5fdfc9ec9231cf529480a871d120"
+    },
+    {
+      "path": "codex-rs/v8-poc/Cargo.toml",
+      "bytes": 348,
+      "sha256": "e98d307ee1683087debb02cf5fba46cc1a23177a25cd6b03f74f1539239312c9",
+      "git_blob": "9615ab977f9dfdb35467d1eadaf0bc6dfa641625"
+    },
+    {
+      "path": "codex-rs/websocket-client/Cargo.toml",
+      "bytes": 657,
+      "sha256": "7575122d37c47bbb011945d68541422dc0122ab7be1374c9bc9c78ec56a74231",
+      "git_blob": "19baf9842b591c6aba15d5253f124a737d0d1cdf"
+    },
+    {
+      "path": "codex-rs/windows-sandbox-rs/Cargo.toml",
+      "bytes": 2451,
+      "sha256": "0600dac21db1997840d754dc4adcb0e26d4fdf3b0a46eb05718839412eb1a5bc",
+      "git_blob": "5e2a2dd7892860fd35d8468fc4776120c40d902d"
+    },
+    {
+      "path": "codex-rs/workload-identity/Cargo.toml",
+      "bytes": 686,
+      "sha256": "347f3a72058b81058498c83529b69d01a1055384ce6021112038193853a0d0fb",
+      "git_blob": "b64177282accbb1975aa7adbe2411ace4da52662"
+    },
+    {
+      "path": "defs.bzl",
+      "bytes": 33905,
+      "sha256": "9109e486bd9e6382bcced2d27755934c9ae6428fc8461674e0135ec71003ff91",
+      "git_blob": "f88fdc99c133c4d4a28b1838d76897018eec2773"
+    },
+    {
+      "path": "justfile",
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "git_blob": "a215a76cf407ace9715bca39c20497014e7dd4dc"
+    },
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/README.md",
+      "bytes": 4632,
+      "sha256": "3c01fb3a132ac59e253b2a2c03d77a5f60e33e5bf47aeab7f90e2d55ecae4990",
+      "git_blob": "48ad3c6880101d66912d3825d3dea7959561bd6a"
+    },
+    {
+      "path": "qualification/dev-memory-owner-state-20261201-fadf/generate_lock.py",
+      "bytes": 7871,
+      "sha256": "65953c7fcb39a5d95fa83dd4ff7830ee4c7da878aee83d3361346169a0502311",
+      "git_blob": "71766ea47554f90f5037f1ce9a12536cf5ca7a9c"
+    },
+    {
+      "path": "scripts/check-module-bazel-lock.sh",
+      "bytes": 328,
+      "sha256": "a6c3842bb9c884ebd31dd79b99949e7c66b0f82a594dda87797013db572dc180",
+      "git_blob": "49ddaaef2bfc9a3c568bcd2ab3818cd968ccf6dd"
+    },
+    {
+      "path": "scripts/format.py",
+      "bytes": 18117,
+      "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+      "git_blob": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb"
+    },
+    {
+      "path": "scripts/just-shell.py",
+      "bytes": 2030,
+      "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+      "git_blob": "bb2db6ebc4312a301ee39d2793fde16289d046d8"
+    }
+  ],
+  "original_lock": "14aa1e84d3f064cbfbec69b528b725740fe21b8c",
+  "generated_lock": "14aa1e84d3f064cbfbec69b528b725740fe21b8c",
+  "lock_unchanged": true,
+  "commands": [
+    {
+      "argv": [
+        "just",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.0013110000000000344,
+      "exit_code": 0,
+      "name": "just-version",
+      "wall_seconds": 0.00148465500000583
+    },
+    {
+      "argv": [
+        "bazel",
+        "--version"
+      ],
+      "child_cpu_seconds": 0.24755000000000008,
+      "exit_code": 0,
+      "name": "bazel-version",
+      "wall_seconds": 0.5391980559999965
+    },
+    {
+      "argv": [
+        "just",
+        "fmt",
+        "--check",
+        "--base",
+        "a468dec1a7b91e39c82b82f989c292853ce87294"
+      ],
+      "child_cpu_seconds": 1.0894059999999999,
+      "exit_code": 0,
+      "name": "source-fmt",
+      "wall_seconds": 1.5192068059999997
+    },
+    {
+      "argv": [
+        "just",
+        "bazel-lock-update"
+      ],
+      "child_cpu_seconds": 0.621424,
+      "exit_code": 0,
+      "name": "bazel-lock-update",
+      "wall_seconds": 21.898186569000003
+    },
+    {
+      "argv": [
+        "just",
+        "bazel-lock-check"
+      ],
+      "child_cpu_seconds": 0.6891860000000003,
+      "exit_code": 0,
+      "name": "bazel-lock-check",
+      "wall_seconds": 15.279387194000009
+    },
+    {
+      "argv": [
+        "bazel",
+        "query",
+        "//codex-rs/hepta-agentd:hepta-dev-memory-owner",
+        "--output=label"
+      ],
+      "child_cpu_seconds": 0.02296100000000012,
+      "exit_code": 0,
+      "name": "new-binary-query",
+      "wall_seconds": 4.014784461000005
+    },
+    {
+      "argv": [
+        "git",
+        "diff",
+        "--check"
+      ],
+      "child_cpu_seconds": 0.032626000000000266,
+      "exit_code": 0,
+      "name": "diff-check",
+      "wall_seconds": 0.015394591000003288
+    }
+  ],
+  "reader": "a79b4ab31484f1d11f347b77a201b1df7209750e",
+  "original_tree": "234f74cc5374598c6531dfecf79cd7188bc822c0",
+  "normalized_git_tree_metadata_sha256": "266796ba5adc26d21fc68e4aa3b8805c80e1bc90e50a98f60bb836a03c1bb415",
+  "source_scope": "All raw SOURCE_BEFORE bytes matched the pinned full Git tree; no independent source blob download.",
+  "native_or_model_or_archive_code_execution": false
+}

@@ -1,0 +1,147 @@
+{
+  "active_qualification": {
+    "is_bazel_execution": false,
+    "is_dependency_or_old_workflow_qualification": false,
+    "observed_contexts": [
+      {
+        "bash": {
+          "bytes": 1290128,
+          "path": "/bin/bash",
+          "sha256": "16303dedab719ddb63efd9dd68092a0da37b397bfd4fcb856d5f1c86c5ee414b"
+        },
+        "cases": 8,
+        "exit": 0,
+        "kind": "apple-bash-3"
+      },
+      {
+        "bash": {
+          "bytes": 891808,
+          "path": "/opt/homebrew/Cellar/bash/5.3.9/bin/bash",
+          "sha256": "94d661f8e2d6922f16d5eeb918359750f70d5e9a99fd179d438eeb27bb6ca045"
+        },
+        "cases": 8,
+        "exit": 0,
+        "kind": "homebrew-bash-5"
+      }
+    ],
+    "original_controls_passed": 8,
+    "original_controls_skipped": 0,
+    "scope": "Real shell owner with a recording resolver fixture: argument, stream, status and no-retry contract only.",
+    "total_executed_cases": 16
+  },
+  "active_retention": [
+    {
+      "change_scope": "Direct exec plus an accessible-parent missing-resolver guard, qualified on Bash3.2 and Bash5.3 using actual paths containing spaces and equals signs; original test AST and assertions, with current mechanical formatting.",
+      "final_oid": "f4d2750658bbbcf1253e76edecb4eb3a1e8dfba2",
+      "mode": "100755",
+      "original_source_oid": "119a1187faf015c0cb8ea490abb1f3a731fc3203",
+      "path": "scripts/check-module-bazel-lock.sh",
+      "sha256": "ddf3db6af5ddd872d1d2cee81a87ed2069c4000306fe55ea5f1c45bc47aeeddc"
+    },
+    {
+      "change_scope": "Direct exec plus an accessible-parent missing-resolver guard, qualified on Bash3.2 and Bash5.3 using actual paths containing spaces and equals signs; original test AST and assertions, with current mechanical formatting.",
+      "final_oid": "16bbf498d7cfb73c75731fdd16abf2f35b9c008e",
+      "mode": "100644",
+      "original_source_oid": "ffaa2e7bf1b10f43de7ba3fb22386e2890b7d4b3",
+      "path": ".github/scripts/test_run_bazel_lock_check.py",
+      "sha256": "19af4e7c29a983b9b409d86fe38687b9dac836e635d86ab934b1bb835a98346f"
+    }
+  ],
+  "all_parent_patch_sha256": [
+    "736026dc28b5f9e8e695a1c96718b96b24fc2d6fa2fe264218793245c0b1453b"
+  ],
+  "archive_behavior": {
+    "archive_file_mode": "100644",
+    "old_expected_pass_counts_are_current_results": false,
+    "old_workflow_executed_in_consolidation": false,
+    "original_file_bytes_preserved": true,
+    "original_modes_recorded": true,
+    "recognized_active_workflow": false
+  },
+  "classification": "hybrid: current shell failure-preservation repair plus fixed-source historical preparation/publisher",
+  "original_commit_sha256": "ff302c038c1a813626abe18b7ecb974e304d114c3622d13932b2f72aff9b450c",
+  "original_parents": [
+    "106400a5ffc7ef969dbe0812c1cda869323b59e1"
+  ],
+  "preserved_original_files": [
+    {
+      "archive_mode": "100644",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/0872a3e514da0d9bd23b0daeccc82a43b4b7abdd/.github/scripts/test_run_bazel_lock_check.py",
+      "byte_identical": true,
+      "bytes": 3846,
+      "mode": "100644",
+      "oid": "ffaa2e7bf1b10f43de7ba3fb22386e2890b7d4b3",
+      "path": ".github/scripts/test_run_bazel_lock_check.py",
+      "sha256": "2aeea5e97a3af1fdc013eb7e3356c888bb4a8382676e2994f255d4b5179359ed"
+    },
+    {
+      "archive_mode": "100644",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/0872a3e514da0d9bd23b0daeccc82a43b4b7abdd/.github/workflows/pon-yaml-baseline-source.yml",
+      "byte_identical": true,
+      "bytes": 9591,
+      "mode": "100644",
+      "oid": "1fd418055d28af30f4a438733335ea61dd3c55fb",
+      "path": ".github/workflows/pon-yaml-baseline-source.yml",
+      "sha256": "a3d36153e8745a6a256602ffd77d16aa21e767593e875d21147d308efc050a27"
+    },
+    {
+      "archive_mode": "100644",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/0872a3e514da0d9bd23b0daeccc82a43b4b7abdd/scripts/check-module-bazel-lock.sh",
+      "byte_identical": true,
+      "bytes": 425,
+      "mode": "100755",
+      "oid": "119a1187faf015c0cb8ea490abb1f3a731fc3203",
+      "path": "scripts/check-module-bazel-lock.sh",
+      "sha256": "90ea32ca0eb21cf5fc5e70fb9761f6a9a99cb3c035237de1ad0088f820adc5ec"
+    }
+  ],
+  "schema": "rust-consolidation-inert-diagnostic-source/v1",
+  "source_commit": "0872a3e514da0d9bd23b0daeccc82a43b4b7abdd",
+  "source_ref": "ci/pon-yaml-baseline-source-20261012",
+  "source_review": {
+    "active_retention_adjustment": {
+      "minimal_repair": "Retain direct exec. If the resolver parent is a searchable directory and the resolver is neither an existing entry nor a symlink, print an execution-error diagnostic and return127. Other execution errors and normal resolver argv, streams and process handoff remain under direct exec.",
+      "normal_observed": "Eight original unmodified controls passed under Apple Bash3.2.57 and Homebrew Bash5.3.9 in an actual TMPDIR containing spaces and an equals sign;16 total case executions, zero failures/skips.",
+      "normal_report": {
+        "bytes": 13505,
+        "path": "/Users/qianqi/hepta-rust-merge-162565e3a68a/ci-next-five-current89d7-audit-v1/lock-wrapper-controls-direct-exec-v3/Direct_Exec_Lock_Wrapper_Original_Eight_Controls_Report_v3.json",
+        "sha256": "f43df1e503f141bd2f8dba0e52044eef257115710b7480ee159a446a74a21456"
+      },
+      "normal_tree": "bf2e893372e78377fb68ecbeb211f8d9b4120637",
+      "observed_original_result": "Six baseline failures; original425-byte source owner passed7/8 on Apple Bash3.2 and failed the unchanged missing-resolver127 assertion.",
+      "original_owner_oid": "119a1187faf015c0cb8ea490abb1f3a731fc3203",
+      "rejected_intermediate": "The env-based578-byte candidate passed original controls in the ordinary temporary path but was rejected after a physical diagnostic proved env misreads equals-sign paths as assignments. It is not the delivery candidate.",
+      "scope": "Recording-resolver shell controls only; no old workflow or Bazel execution.",
+      "tested_direct_exec_owner_bytes": 810,
+      "tested_direct_exec_owner_oid": "f4d2750658bbbcf1253e76edecb4eb3a1e8dfba2",
+      "tested_direct_exec_owner_sha256": "ddf3db6af5ddd872d1d2cee81a87ed2069c4000306fe55ea5f1c45bc47aeeddc"
+    },
+    "active_retention_required": [
+      "scripts/check-module-bazel-lock.sh",
+      ".github/scripts/test_run_bazel_lock_check.py"
+    ],
+    "classification": "hybrid: current shell failure-preservation repair plus fixed-source historical preparation/publisher",
+    "original_files_to_preserve": 3,
+    "permissions": {
+      "prepare_contents": "read",
+      "publish_contents": "write",
+      "top_level_contents": "read"
+    },
+    "pins": {
+      "cargo_deny_rust": "1.96.0",
+      "generated_branch": "fix/pon-yaml-baseline-generated-20261012",
+      "paired_chain": "715a/591d as described in the original commit message",
+      "source": "106400a5ffc7ef969dbe0812c1cda869323b59e1",
+      "uv": "0.11.3",
+      "yaml_serde": "=0.10.7"
+    },
+    "qualification_boundary": "Only the independently executed current shell controls may support the active two-path repair. They are recording-resolver unit tests, not a Bazel execution, dependency-security verdict, lock qualification or old workflow result. Original workflow and all three original file byte streams should remain archived; the active shell/test mapping must be recorded separately.",
+    "ref": "ci/pon-yaml-baseline-source-20261012",
+    "source": "0872a3e514da0d9bd23b0daeccc82a43b4b7abdd",
+    "summary": "The original source changes a real shell owner to exec the existing Bazel resolver, preserving its exact stdout/stderr and exit status without retry or lock rewriting. Eight original unittest controls use a recording resolver fixture and check success, actual drift, HTTP/integrity/configuration errors, interruption, keyword-bearing success and an absent resolver. Current89d7 retains the old error-relabeling shell and lacks these tests, so this source cannot be admitted as historical YAML only.",
+    "workflow_boundary": "The separate historical workflow is fixed to source106400. It would prepare a yaml_serde0.10.7/libyaml-rs migration, formatter repairs with Python AST checks, real Cargo/Bazel resolution and a full deny-policy check, then export a fixed-parent commit. Its separate write-permission job reconstructs the exact exported object and creates only the previously absent generated branch. None of those old preparation or publication steps has been executed here. Current89d7 no longer contains the workflow's exact serde_yaml = \"0.9\" workspace declaration, so that fixed-source replacement must not be applied blindly."
+  },
+  "unique_history": [
+    "0872a3e514da0d9bd23b0daeccc82a43b4b7abdd"
+  ]
+}

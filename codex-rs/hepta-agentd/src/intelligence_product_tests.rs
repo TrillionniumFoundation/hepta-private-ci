@@ -116,15 +116,15 @@ fn resource_axis(name: &str, class: ConstraintClass) -> ObjectiveResourceAxisPro
         constraint_id: id(&format!("resource.{name}.ceiling")),
         axis: id(&format!("resource.{name}")),
         class,
-        q32_per_source_unit: FixedQ32::from_raw(1),
+        q32_per_source_unit: FixedQ32::from_raw(/*raw*/ 1),
         evidence_source: id("objective.resource.profile"),
     }
 }
 
-fn objective_profile() -> ObjectiveAdmissionProfileV1 {
+pub(crate) fn objective_profile() -> ObjectiveAdmissionProfileV1 {
     ObjectiveAdmissionProfileV1 {
         profile_id: id("objective.profile.agentd.v1"),
-        profile_revision: revision(1),
+        profile_revision: revision(/*value*/ 1),
         expected_input_schema_digest: digest("schema-v1"),
         expected_normalization_profile_digest: digest("normalization-v1"),
         principal_scope_digest: digest("principal-scope"),
@@ -186,25 +186,25 @@ fn objective_profile() -> ObjectiveAdmissionProfileV1 {
             class: ConstraintClass::Principal,
             risk_constraint_id: id("risk.class"),
             risk_axis: id("risk.class.value"),
-            low_value: FixedQ32::from_raw(0),
-            medium_value: FixedQ32::from_raw(1),
-            high_value: FixedQ32::from_raw(2),
-            critical_value: FixedQ32::from_raw(3),
+            low_value: FixedQ32::from_raw(/*raw*/ 0),
+            medium_value: FixedQ32::from_raw(/*raw*/ 1),
+            high_value: FixedQ32::from_raw(/*raw*/ 2),
+            critical_value: FixedQ32::from_raw(/*raw*/ 3),
             rollback_constraint_id: id("risk.rollback"),
             rollback_axis: id("risk.rollback.value"),
-            rollback_none_value: FixedQ32::from_raw(0),
-            rollback_reversible_value: FixedQ32::from_raw(1),
-            rollback_compensatable_value: FixedQ32::from_raw(2),
-            rollback_irreversible_value: FixedQ32::from_raw(3),
+            rollback_none_value: FixedQ32::from_raw(/*raw*/ 0),
+            rollback_reversible_value: FixedQ32::from_raw(/*raw*/ 1),
+            rollback_compensatable_value: FixedQ32::from_raw(/*raw*/ 2),
+            rollback_irreversible_value: FixedQ32::from_raw(/*raw*/ 3),
             compensation_constraint_id: id("risk.compensation"),
             compensation_axis: id("risk.compensation.value"),
-            compensation_false_value: FixedQ32::from_raw(0),
-            compensation_true_value: FixedQ32::from_raw(1),
+            compensation_false_value: FixedQ32::from_raw(/*raw*/ 0),
+            compensation_true_value: FixedQ32::from_raw(/*raw*/ 1),
             abstention_constraint_id: id("risk.abstention"),
             abstention_axis: id("risk.abstention.value"),
             abstention_rules: vec![ObjectiveAbstentionRuleProfileV1 {
                 source_rule: "ask".to_string(),
-                value: FixedQ32::from_raw(1),
+                value: FixedQ32::from_raw(/*raw*/ 1),
             }],
         },
     }
@@ -291,7 +291,7 @@ fn objective_context(
     envelope: &ObjectiveSourceEnvelopeV1,
 ) -> ObjectiveAdmissionContextV1 {
     ObjectiveAdmissionContextV1 {
-        revision: revision(7),
+        revision: revision(/*value*/ 7),
         now_unix_micros: NOW_MICROS,
         selected_profile_digest: profile.digest().expect("profile digest"),
         source_authentication: ObjectiveSourceAuthenticationV1::Principal {
@@ -383,6 +383,23 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let profile = objective_profile();
     let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
+    fixture_from_objective_with_owners(profile, envelope, objective_context, owners)
+}
+
+fn fixture_from_objective(
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+) -> Fixture {
+    fixture_from_objective_with_owners(profile, envelope, objective_context, owner_bindings())
+}
+
+fn fixture_from_objective_with_owners(
+    profile: ObjectiveAdmissionProfileV1,
+    envelope: ObjectiveSourceEnvelopeV1,
+    objective_context: ObjectiveAdmissionContextV1,
+    owners: Vec<OwnerBindingV1>,
+) -> Fixture {
     let objective = admit_and_compile_objective_v1(&envelope, &profile, &objective_context)
         .expect("objective admission")
         .compile_result
@@ -402,12 +419,12 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     };
     let mut utility_contributions = ContributionSet {
         objective_digest,
-        generation: generation(7),
+        generation: generation(/*value*/ 7),
         contributions: vec![UtilityContribution {
             candidate_id: id("action.read"),
             organ_id: id("planner"),
             objective_digest,
-            generation: generation(7),
+            generation: generation(/*value*/ 7),
             feasibility: FeasibilityPosture::Feasible,
             utility: vec![AxisValue {
                 axis: id("quality.ratio"),
@@ -462,7 +479,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let neural_config = SparseConfig {
         model_digest,
         normalization_digest: digest("normalization"),
-        generation: generation(7),
+        generation: generation(/*value*/ 7),
         width: 5,
         top_k: 1,
         temporal_decay_q24: Q24 / 2,
@@ -486,7 +503,8 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
         drive_q24: vec![Q24, Q24 / 2, 0, 0, 0],
         prediction_q24: vec![0; 5],
     };
-    let (_, neural_receipt) = sparse_tick(&neural_config, &neural_tick, None).expect("neural tick");
+    let (_, neural_receipt) =
+        sparse_tick(&neural_config, &neural_tick, /*previous*/ None).expect("neural tick");
 
     let prompt_registry = digest("prompt-registry");
     let prompt_request = OptimizationRequest {
@@ -575,7 +593,7 @@ fn fixture_with_owners(owners: Vec<OwnerBindingV1>) -> Fixture {
     let snapshot = CanonicalIntelligenceSnapshotV1::admit(CanonicalSnapshotRequestV1 {
         objective_digest,
         authority_epoch: 11,
-        body_generation: generation(7),
+        body_generation: generation(/*value*/ 7),
         configuration_digest: digest("agentd-intelligence-config"),
         revocation_frontier_digest: digest("revocation-frontier"),
         owner_bindings: owners.clone(),
@@ -1054,12 +1072,17 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     };
     let mut record = crate::objective_runtime::test_run_start_record(
         fixture.request.run_id.as_str(),
-        1,
+        /*sequence*/ 1,
         RunStartObjectiveDispositionV1::Compiled,
     );
     record.snapshot.objective_digest = fixture.request.snapshot.objective_digest();
     record.snapshot.authority_epoch = fixture.request.snapshot.authority_epoch();
     record.snapshot.generation = running;
+    record.admission.deadline_unix_micros = wall_clock_ms()
+        .expect("current record clock")
+        .checked_add(/*rhs*/ 60_000)
+        .and_then(|deadline| deadline.checked_mul(/*rhs*/ 1_000))
+        .expect("bounded original record deadline");
     let fence = crate::state::objective_run_fence(&identity, running);
     record.snapshot.fence_digest = Digest32::from_str(&fence).expect("durable fence");
 
@@ -1098,4 +1121,50 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.context_attachment().generation, running);
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
+    let original = crate::AgentRunSnapshot {
+        run_id: record.snapshot.run_id.to_string(),
+        request_digest: record.admission.admitted_source_digest.to_string(),
+        objective_digest: record.snapshot.objective_digest.to_string(),
+        body_digest: record.runtime_body_digest.to_string(),
+        artifact_set_digest: record.snapshot.artifact_set_digest.to_string(),
+        authority_epoch: record.snapshot.authority_epoch,
+        generation: record.snapshot.generation,
+        fence_digest: record.snapshot.fence_digest.to_string(),
+        deadline_ms: record.admission.deadline_unix_micros.div_ceil(1_000),
+    };
+    pretty_assertions::assert_eq!(prepared.run_snapshot(), original);
+    pretty_assertions::assert_eq!(prepared.snapshot.body_generation().get(), running);
+    pretty_assertions::assert_ne!(
+        original.request_digest,
+        prepared.envelope.trace_digest.to_string()
+    );
+    pretty_assertions::assert_ne!(
+        original.artifact_set_digest,
+        prepared.envelope.snapshot_digest.to_string()
+    );
+    prepared
+        .require_original_run_start(&record)
+        .expect("complete original RunStart");
+    let mut mixed = prepared.clone();
+    mixed.context_attachment.artifact_set_digest = digest("replacement-artifacts").to_string();
+    assert!(mixed.require_original_run_start(&record).is_err());
+    let mut mixed = prepared.clone();
+    mixed.run_snapshot.generation = running.checked_add(/*rhs*/ 1).expect("next generation");
+    assert!(mixed.require_original_run_start(&record).is_err());
+    pretty_assertions::assert_eq!(
+        prepared.context_attachment(),
+        crate::AgentContextAttachment {
+            run_id: original.run_id,
+            request_digest: original.request_digest,
+            objective_digest: original.objective_digest,
+            body_digest: original.body_digest,
+            artifact_set_digest: original.artifact_set_digest,
+            authority_epoch: original.authority_epoch,
+            generation: original.generation,
+            fence_digest: original.fence_digest,
+            deadline_ms: original.deadline_ms,
+            context_digest: prepared.envelope.context_receipt_digest.to_string(),
+            compilation_receipt_digest: prepared.envelope.envelope_digest.to_string(),
+        }
+    );
 }

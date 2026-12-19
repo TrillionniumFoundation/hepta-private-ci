@@ -1,0 +1,153 @@
+name: Rust consolidation candidate evidence
+"on":
+  workflow_dispatch: {}
+permissions:
+  contents: read
+concurrency:
+  group: rust-consolidation-candidate-${{ github.ref }}
+  cancel-in-progress: false
+env:
+  EXPECTED_PRODUCT_SOURCE: 7a7415aeddbc5eb706c4380a068ddb6eee37b469
+  FORMAT_BASE: 7f467abbd6d64bf4c939010d2f0863499f3fd09c
+  CARGO_BUILD_JOBS: "2"
+  CARGO_INCREMENTAL: "0"
+  CARGO_PROFILE_DEV_DEBUG: "0"
+  CARGO_PROFILE_TEST_DEBUG: "0"
+  RUSTUP_TOOLCHAIN: 1.96.0
+  CARGO_TERM_COLOR: never
+  PYTHONDONTWRITEBYTECODE: "1"
+jobs:
+  linux_candidate:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    outputs:
+      candidate_ready: ${{ steps.finalize.outputs.candidate_ready }}
+      candidate_tree: ${{ steps.finalize.outputs.candidate_tree }}
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch only two fixed comparison snapshots
+        run: python3 scripts/hepta_ci_history.py --with-blobs --commit "$EXPECTED_PRODUCT_SOURCE" --commit "$FORMAT_BASE"
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Check existing hosted runner disk allowance
+        run: python3 .github/scripts/hepta_runner_disk.py --phase prepare --output "$RUNNER_TEMP/consolidation-linux/disk-prepare.json"
+      - name: Prepare existing Bazel and CI tooling
+        uses: ./.github/actions/prepare-bazel-ci
+        with:
+          target: x86_64-unknown-linux-gnu
+          cache-scope: rust-consolidation-candidate
+      - name: Install existing native prerequisites
+        run: "sudo apt-get update
+
+          sudo apt-get install -y --no-install-recommends build-essential pkg-config libcap-dev bubblewrap"
+      - name: Install pinned Rust
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+          components: clippy,rustfmt,rust-src
+      - name: Restore existing Cargo dependency cache
+        uses: actions/cache/restore@668228422ae6a00e4ad889ee87cd7109ec5666a7
+        continue-on-error: true
+        with:
+          path: "~/.cargo/registry/index/
+
+            ~/.cargo/registry/cache/
+
+            ~/.cargo/git/db/"
+          key: cargo-home-ubuntu-24.04-x86_64-unknown-linux-gnu-ci-test-${{ hashFiles('codex-rs/Cargo.lock') }}-${{ hashFiles('codex-rs/rust-toolchain.toml') }}
+          restore-keys: cargo-home-ubuntu-24.04-x86_64-unknown-linux-gnu-ci-test-
+      - name: Install original nextest and deny version
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.103,cargo-deny@0.19.0
+      - name: Install existing Python formatter
+        uses: astral-sh/setup-uv@08807647e7069bb48b6ef5acd8ec9567f424441b
+        with:
+          version: 0.11.3
+      - name: Prepare existing verified V8 inputs
+        uses: ./.github/actions/setup-rusty-v8
+        with:
+          target: x86_64-unknown-linux-gnu
+      - name: Generate and test the bound source candidate
+        run:
+          python3 .github/scripts/rust_consolidation_candidate.py linux --checkout "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/consolidation-linux" --expected-source "$EXPECTED_PRODUCT_SOURCE"
+          --format-base "$FORMAT_BASE"
+        timeout-minutes: 155
+      - name: Preserve source and partial command evidence
+        run:
+          python3 .github/scripts/rust_consolidation_candidate.py finalize --checkout "$GITHUB_WORKSPACE" --out "$RUNNER_TEMP/consolidation-linux" --expected-source "$EXPECTED_PRODUCT_SOURCE"
+          --format-base "$FORMAT_BASE"
+        id: finalize
+        if: always()
+        timeout-minutes: 8
+      - name: Upload linux evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rust-consolidation-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/consolidation-linux
+          if-no-files-found: error
+          retention-days: 14
+  windows_uds:
+    needs: linux_candidate
+    if: always() && needs.linux_candidate.outputs.candidate_ready == 'true'
+    runs-on: windows-latest
+    timeout-minutes: 60
+    steps:
+      - name: Preserve source bytes on Windows
+        run: "git config --global core.longpaths true
+
+          git config --global core.autocrlf false"
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Fetch fixed comparison snapshots
+        run: python scripts/hepta_ci_history.py --with-blobs --commit "$env:EXPECTED_PRODUCT_SOURCE" --commit "$env:FORMAT_BASE"
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Prepare existing Windows CI tools
+        uses: ./.github/actions/setup-ci
+      - name: Install pinned Rust
+        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489
+        with:
+          toolchain: 1.96.0
+      - name: Install original nextest
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: nextest@0.9.103
+      - name: Get this run exact generated candidate
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+        with:
+          name: rust-consolidation-linux-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/consolidation-linux-input
+      - name: Check candidate tree and run original UDS library tests
+        run:
+          python .github/scripts/rust_consolidation_candidate.py windows --checkout "$env:GITHUB_WORKSPACE" --out "$env:RUNNER_TEMP/consolidation-windows" --expected-source "$env:EXPECTED_PRODUCT_SOURCE"
+          --format-base "$env:FORMAT_BASE" --candidate "$env:RUNNER_TEMP/consolidation-linux-input"
+        shell: pwsh
+        timeout-minutes: 45
+      - name: Preserve Windows source and JUnit
+        run:
+          python .github/scripts/rust_consolidation_candidate.py finalize --checkout "$env:GITHUB_WORKSPACE" --out "$env:RUNNER_TEMP/consolidation-windows" --expected-source "$env:EXPECTED_PRODUCT_SOURCE"
+          --format-base "$env:FORMAT_BASE"
+        shell: pwsh
+        if: always()
+        timeout-minutes: 5
+      - name: Upload windows evidence
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rust-consolidation-windows-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/consolidation-windows
+          if-no-files-found: error
+          retention-days: 14

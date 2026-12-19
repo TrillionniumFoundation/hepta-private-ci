@@ -363,3 +363,35 @@ fn push_id(bytes: &mut Vec<u8>, id: &StableId) {
     bytes.extend_from_slice(&length.to_be_bytes());
     bytes.extend_from_slice(value);
 }
+
+/// Immutable receipt for one bounded archive segment of compact tombstones.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OperationArchiveSegment {
+    pub segment_digest: Digest32,
+    pub entry_count: u32,
+    pub retired_from_unix_ms: u64,
+    pub retired_through_unix_ms: u64,
+    pub created_at_unix_ms: u64,
+}
+
+pub(crate) fn standalone_semantic_digest(
+    scope_id: &StableId,
+    operation_id: &StableId,
+    expected_predecessor: Option<&StableId>,
+    destination: &StableId,
+    payload_digest: Digest32,
+) -> Digest32 {
+    let mut bytes = b"hepta.kernel.operations.intent.v1\0".to_vec();
+    push_id(&mut bytes, scope_id);
+    push_id(&mut bytes, operation_id);
+    match expected_predecessor {
+        Some(predecessor) => {
+            bytes.push(1);
+            push_id(&mut bytes, predecessor);
+        }
+        None => bytes.push(0),
+    }
+    push_id(&mut bytes, destination);
+    bytes.extend_from_slice(payload_digest.as_array());
+    Digest32::of_bytes(&bytes)
+}

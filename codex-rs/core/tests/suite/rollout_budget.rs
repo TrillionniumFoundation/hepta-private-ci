@@ -189,7 +189,12 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
     .to_string();
     mount_sse_once_match(
         &server,
-        |request: &wiremock::Request| wire_request_contains(request, ROOT_PROMPT),
+        |request: &wiremock::Request| {
+            !request.headers.contains_key("x-openai-subagent")
+                && wire_request_contains(request, ROOT_PROMPT)
+                && !wire_request_contains(request, SPAWN_CALL_ID)
+                && !wire_request_contains(request, FOLLOW_UP_PROMPT)
+        },
         sse(vec![
             ev_response_created("root-1"),
             ev_function_call_with_namespace(
@@ -202,31 +207,70 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
         ]),
     )
     .await;
+    let is_child_request = |request: &wiremock::Request| {
+        if !request.headers.contains_key("x-openai-subagent") {
+            return false;
+        }
+        request.body_json::<serde_json::Value>().is_ok_and(|body| {
+            body["input"].as_array().is_some_and(|items| {
+                items.iter().any(|item| {
+                    item["type"] == "agent_message"
+                        && item["content"].as_array().is_some_and(|content| {
+                            content
+                                .iter()
+                                .any(|part| part["encrypted_content"] == CHILD_PROMPT)
+                        })
+                })
+            })
+        })
+    };
     mount_sse_once_match(
         &server,
-        |request: &wiremock::Request| wire_request_contains(request, "\"type\":\"agent_message\""),
+        is_child_request,
         sse(vec![
             ev_response_created("child-1"),
+            ev_assistant_message("child-1-message", "child completed"),
             ev_completed_with_tokens("child-1", /*total_tokens*/ 30),
         ]),
     )
     .await;
+    // The parent can receive a child completion notice before issuing this
+    // request. Match the parent tool result, not the absence of agent messages.
+    let is_parent_continuation = |request: &wiremock::Request| {
+        if request.headers.contains_key("x-openai-subagent")
+            || wire_request_contains(request, FOLLOW_UP_PROMPT)
+        {
+            return false;
+        }
+        request.body_json::<serde_json::Value>().is_ok_and(|body| {
+            body["input"].as_array().is_some_and(|items| {
+                items.iter().any(|item| {
+                    item["type"] == "function_call_output" && item["call_id"] == SPAWN_CALL_ID
+                })
+            })
+        })
+    };
     mount_sse_once_match(
         &server,
-        |request: &wiremock::Request| {
-            wire_request_contains(request, SPAWN_CALL_ID)
-                && !wire_request_contains(request, "\"type\":\"agent_message\"")
-        },
+        is_parent_continuation,
         sse(vec![
             ev_response_created("root-2"),
+            ev_assistant_message("root-2-message", "parent completed"),
             ev_completed_with_tokens("root-2", /*total_tokens*/ 10),
         ]),
     )
     .await;
     let follow_up = mount_sse_once_match(
         &server,
-        |request: &wiremock::Request| wire_request_contains(request, FOLLOW_UP_PROMPT),
-        sse(vec![ev_response_created("root-3"), ev_completed("root-3")]),
+        |request: &wiremock::Request| {
+            !request.headers.contains_key("x-openai-subagent")
+                && wire_request_contains(request, FOLLOW_UP_PROMPT)
+        },
+        sse(vec![
+            ev_response_created("root-3"),
+            ev_assistant_message("root-3-message", "remaining budget reported"),
+            ev_completed("root-3"),
+        ]),
     )
     .await;
 
@@ -255,6 +299,29 @@ async fn subagent_usage_draws_from_the_shared_budget() -> Result<()> {
     .await;
     test.submit_turn(FOLLOW_UP_PROMPT).await?;
 
+    let received = server.received_requests().await.expect("request recording");
+    assert_eq!(
+        received
+            .iter()
+            .filter(|request| is_child_request(request))
+            .count(),
+        1,
+    );
+    assert_eq!(
+        received
+            .iter()
+            .filter(|request| is_parent_continuation(request))
+            .count(),
+        1,
+    );
+    assert_eq!(
+        received
+            .iter()
+            .filter(|request| wire_request_contains(request, FOLLOW_UP_PROMPT))
+            .count(),
+        1,
+        "the follow-up should not retry",
+    );
     let requests = follow_up
         .requests()
         .into_iter()

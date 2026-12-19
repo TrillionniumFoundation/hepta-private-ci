@@ -41,12 +41,13 @@ type RecordedRequests = Arc<Mutex<Vec<JSONRPCRequest>>>;
 type RecordingAppServer = (AppServerSession, RecordedRequests, JoinHandle<Result<()>>);
 
 #[derive(Clone, Copy, Debug, Eq, PartialEq)]
-enum HistoryCapabilities {
+pub(super) enum HistoryCapabilities {
     Current,
     LegacyOnly,
     LegacyOnlyUnsupportedVariant,
     LegacyDynamicToolsAndHistory,
     ForkHydrationFails,
+    ResumeFails,
 }
 
 /// Returns and resets `(thread/loaded/list, thread/read)` request counts.
@@ -80,14 +81,15 @@ pub(super) async fn start_recording_app_server(
 }
 
 /// Proxies a real app server while optionally rejecting modern pagination like an older server.
-async fn start_recording_app_server_with_history(
+pub(super) async fn start_recording_app_server_with_history(
     config: &Config,
     history_capabilities: HistoryCapabilities,
     mut blocked_thread_list: Option<(ThreadId, oneshot::Sender<()>, oneshot::Receiver<()>)>,
     failed_thread_name: Option<&'static str>,
 ) -> Result<RecordingAppServer> {
+    let mut config = config.clone();
     let state_db =
-        crate::init_state_db_for_app_server_target(config, &crate::AppServerTarget::Embedded)
+        crate::init_state_db_for_app_server_target(&mut config, &crate::AppServerTarget::Embedded)
             .await?;
     let embedded = crate::start_embedded_app_server(
         codex_arg0::Arg0DispatchPaths::default(),
@@ -167,7 +169,18 @@ async fn start_recording_app_server_with_history(
                             .is_some_and(|tools| {
                                 tools.iter().any(|tool| tool["type"] == "namespace")
                             });
-                    let response = if reject_dynamic_tools {
+                    let response = if history_capabilities == HistoryCapabilities::ResumeFails
+                        && request.method == "thread/resume"
+                    {
+                        JSONRPCMessage::Error(JSONRPCError {
+                            id: request_id,
+                            error: JSONRPCErrorError {
+                                code: -32603,
+                                data: None,
+                                message: "forced thread/resume failure".to_string(),
+                            },
+                        })
+                    } else if reject_dynamic_tools {
                         JSONRPCMessage::Error(JSONRPCError {
                             id: request_id,
                             error: JSONRPCErrorError {
@@ -303,7 +316,7 @@ async fn start_recording_app_server_with_history(
             app_server,
             crate::app_server_session::ThreadParamsMode::Embedded,
         )
-        .with_startup_config(config),
+        .with_startup_config(&config),
         requests,
         proxy,
     ))
@@ -384,7 +397,7 @@ fn spawn_approved_task_tool_call(
 
 #[tokio::test]
 async fn external_transport_registers_dynamic_tools_and_finds_task_mentions() -> Result<()> {
-    let (app, _codex_home) = make_history_test_app().await?;
+    let (mut app, _codex_home) = make_history_test_app().await?;
     let (mut app_server, requests, proxy) = start_recording_app_server(
         &app.config,
         /*blocked_thread_list*/ None,
@@ -428,7 +441,7 @@ async fn external_transport_registers_dynamic_tools_and_finds_task_mentions() ->
     app_server
         .thread_inject_items(target_id, vec![App::side_boundary_prompt_item()])
         .await?;
-    crate::init_state_db_for_app_server_target(&app.config, &crate::AppServerTarget::Embedded)
+    crate::init_state_db_for_app_server_target(&mut app.config, &crate::AppServerTarget::Embedded)
         .await?
         .expect("state database")
         .set_thread_preview_if_empty(target_id, "Review database migration")
@@ -849,7 +862,7 @@ async fn older_external_server_starts_without_unsupported_dynamic_tools_or_histo
 
     let starts = recorded_params(&requests, "thread/start");
     assert_eq!(starts.len(), 6);
-    for attempts in starts.chunks_exact(3) {
+    for attempts in starts.as_chunks::<3>().0 {
         assert_eq!(attempts[0]["dynamicTools"][0]["type"], "namespace");
         assert_eq!(attempts[0]["historyMode"], "paginated");
         assert_eq!(attempts[1]["dynamicTools"], serde_json::Value::Null);

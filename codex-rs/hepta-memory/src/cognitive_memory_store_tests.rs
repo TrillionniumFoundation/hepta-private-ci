@@ -17,7 +17,7 @@ use crate::cognitive_test_support::source;
 #[tokio::test]
 async fn memory_identity_survives_verified_revisions_and_tombstone() {
     let temp = TempDir::new().expect("temp dir");
-    let agent_id = agent_id(3);
+    let agent_id = agent_id(/*suffix*/ 3);
     let store = CognitiveStore::open(&layout(&temp, &agent_id))
         .await
         .expect("store");
@@ -74,7 +74,12 @@ async fn memory_identity_survives_verified_revisions_and_tombstone() {
     );
     corrected.valid_from_unix_seconds = 200;
     let second = store
-        .correct_memory(&access, &first.id.memory_id, 1, &corrected)
+        .correct_memory(
+            &access,
+            &first.id.memory_id,
+            /*expected_revision*/ 1,
+            &corrected,
+        )
         .await
         .expect("second revision");
     assert_eq!(second.id.memory_id, first.id.memory_id);
@@ -98,7 +103,12 @@ async fn memory_identity_survives_verified_revisions_and_tombstone() {
         citations: vec![citation],
     };
     let third = store
-        .forget_memory(&access, &first.id.memory_id, 2, &tombstone)
+        .forget_memory(
+            &access,
+            &first.id.memory_id,
+            /*expected_revision*/ 2,
+            &tombstone,
+        )
         .await
         .expect("tombstone revision");
     assert_eq!(third.id.memory_id, first.id.memory_id);
@@ -121,7 +131,12 @@ async fn memory_identity_survives_verified_revisions_and_tombstone() {
     );
 
     let stale = store
-        .correct_memory(&access, &first.id.memory_id, 1, &corrected)
+        .correct_memory(
+            &access,
+            &first.id.memory_id,
+            /*expected_revision*/ 1,
+            &corrected,
+        )
         .await
         .expect_err("stale revision must fail");
     assert!(matches!(stale, CognitiveStoreError::Conflict(_)));

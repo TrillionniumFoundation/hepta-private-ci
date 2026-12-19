@@ -24,3 +24,20 @@ pub(crate) async fn open_durable_pool(path: &Path) -> Result<SqlitePool, AuthBus
         .await
         .map_err(storage)
 }
+
+#[cfg(windows)]
+pub(crate) async fn open_owner_durable_pool(
+    path: &Path,
+) -> Result<SqlitePool, AuthBusAuthorityError> {
+    // The public owner creates a fresh private database or validates existing
+    // state. This constructor never creates, adopts or repairs a directory.
+    let _directory = crate::private_windows::private_parent(path).map_err(storage)?;
+    let parent = path
+        .parent()
+        .ok_or(AuthBusAuthorityError::UnsafeCheckpoint)?;
+    let home = AbsolutePathBuf::try_from(parent.to_owned()).map_err(storage)?;
+    SqliteConfig::from_sqlite_home(home)
+        .open_private_windows_durable_evidence_pool(path)
+        .await
+        .map_err(storage)
+}

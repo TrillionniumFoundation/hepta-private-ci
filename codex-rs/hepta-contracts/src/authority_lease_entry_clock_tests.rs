@@ -37,7 +37,7 @@ fn expires_while_waiting(boundary: Boundary) -> Result<(), Box<dyn std::error::E
     let registry = AuthorityLeaseRegistry::open_state_dir_with_clock(
         &directory.path().join("original-owner"),
         "entry-clock-owner".into(),
-        AuthorityLeaseFrontier::for_empty_epoch(1)?,
+        AuthorityLeaseFrontier::for_empty_epoch(/*authority_epoch*/ 1)?,
         clock.clone(),
     )?;
     let lease = AuthorityLease {

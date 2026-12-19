@@ -1,0 +1,94 @@
+{
+  "acceptance_boundary": "Completion and budget checks; conditional numerical proof outcomes are reported separately, including INCONCLUSIVE.",
+  "automatic_retry": false,
+  "child_launches": 1,
+  "child_maxrss_kib": 79228,
+  "combined_CPU_seconds_before_receipt": 3.121684,
+  "complete": true,
+  "complete_child_wall_seconds": 3.0618510380008956,
+  "cost_boundary": "Complete child wall from immediately before Popen through wait4 return, including startup/exit and polling delay. Owner wall starts at main entry and excludes interpreter/import startup; owner CPU includes full process through final verification. Final external receipt serialization/fsync/exit excluded. Wait4 CPU and complete child wall remain the acceptance clocks.",
+  "error": null,
+  "exit_code": 0,
+  "new_GELU_calls": 0,
+  "new_neural_graph_executions": 0,
+  "outer_watchdog_fired": false,
+  "output_manifest": [
+    {
+      "bytes": 1690420,
+      "name": "AFFINE.private.json",
+      "sha256": "f98b614fd23d4a794f5a1d3159d10f2a2094c5ce83bfd1d7da1c4e065a38c5bf"
+    },
+    {
+      "bytes": 2997075,
+      "name": "BOX_B1_E0.private.json",
+      "sha256": "7479eb245d0c9058f5d8d2dc7818b4da15f0d553d836f6ad15a69821b834d399"
+    },
+    {
+      "bytes": 2997088,
+      "name": "BOX_B1_E1.private.json",
+      "sha256": "37acc11a106564fb95a7feb59ab58cee0643bc2b95cba6e8e0dd75941bd4d717"
+    },
+    {
+      "bytes": 2997347,
+      "name": "BOX_B2_E0.private.json",
+      "sha256": "286dc030ea0ae2ad2371da9910d3cd9fc92aa8727a640301bce421c6a1a2ee64"
+    },
+    {
+      "bytes": 2997368,
+      "name": "BOX_B2_E1.private.json",
+      "sha256": "202ecf8ebd58f8af33833bde93402c2c2b97d2f4ace0d5bdd50b649b5391d20f"
+    },
+    {
+      "bytes": 778,
+      "name": "COMPLETE_COST.json",
+      "sha256": "6d473545b3e31615cb35af71530f23672ed74d3a33d4a750b7530c66af139441"
+    },
+    {
+      "bytes": 8942,
+      "name": "PARAMETER_ROUNDING.private.json",
+      "sha256": "2dbd60f4f9e782f6b7377a9c23419b4dd60a1effc53fe3c6184bbcd12de089cb"
+    },
+    {
+      "bytes": 593614,
+      "name": "RESULT.json",
+      "sha256": "85b9a5f6efaa8cebfa11aaf558f406138ae9eaa8faaeb561dbbcf22b50969f89"
+    }
+  ],
+  "owner_CPU_seconds_full_process_before_receipt": 0.08057199999999999,
+  "protocol_sha256": "1aade4173cad020714106c2bbe3de86cba87784308902aee58765d3cf60e2f76",
+  "reported_child_cost": {
+    "child_process_CPU_seconds_before_final_cost_receipt": 2.9877692029999996,
+    "maxrss_kib": 79228,
+    "scope": "External wait4 receipt accounts complete child lifetime including this cost write and exit.",
+    "wall_seconds_before_final_cost_receipt": 2.9882812590003596,
+    "work": {
+      "backward_calls": 0,
+      "exact_W1_input_multiplications": 8300544,
+      "exact_W1_reconstructions": 10752,
+      "exact_cube_unit_bounds": 21504,
+      "exact_hidden_unit_boxes": 43008,
+      "exact_row_family_bounds": 336,
+      "independent_original_group_crosschecks": 64512,
+      "new_GELU_calls": 0,
+      "new_backbone_calls": 0,
+      "new_candidate_parameters": 0,
+      "new_graph_DP": 0,
+      "new_neural_graph_executions": 0,
+      "new_worlds": 0,
+      "optimizer_steps": 0,
+      "reference_parameter_RNE32_additions": 128,
+      "reference_parameter_RNE32_products": 128,
+      "reference_parameter_midpoint_checks": 256
+    }
+  },
+  "result": {
+    "bytes": 593614,
+    "sha256": "85b9a5f6efaa8cebfa11aaf558f406138ae9eaa8faaeb561dbbcf22b50969f89"
+  },
+  "schema": "hepta.act.confidence-cube.owner.v1",
+  "source_sha256": "620b73f17eafed1b3b017c7f25c6799ce776c481005fda0830c26d84b26fbca6",
+  "status": "COMPLETE_WITHIN_BUDGET",
+  "waited_child_CPU_seconds": 3.041112,
+  "wall_seconds_before_receipt": 3.1014462860039202,
+  "within_budget": true
+}

@@ -433,6 +433,11 @@ impl AgentdAutomationEffectHost {
                 "automation effect wire payload digest mismatch".to_string(),
             ));
         }
+        if crate::automation_effect_payload::requires_action_skill_host(wire_payload) {
+            return Err(AgentdError::Invalid(
+                "action skill invocation requires a registered goal-checking host".to_string(),
+            ));
+        }
         Ok(())
     }
 
@@ -764,7 +769,7 @@ fn decode_hex_array<const N: usize>(value: &str, label: &str) -> Result<[u8; N],
         )));
     }
     let mut output = [0_u8; N];
-    for (index, pair) in value.as_bytes().chunks_exact(2).enumerate() {
+    for (index, pair) in value.as_bytes().as_chunks::<2>().0.iter().enumerate() {
         let high = hex_nibble(pair[0])
             .ok_or_else(|| AgentdError::Invalid(format!("{label} contains non-hex data")))?;
         let low = hex_nibble(pair[1])
@@ -884,7 +889,7 @@ mod tests {
     fn definition() -> anyhow::Result<TaskFlowDefinition> {
         TaskFlowDefinition::new(
             "agentd-product-effect",
-            1,
+            /*version*/ 1,
             "effect",
             vec![
                 TaskFlowNodeSpec::effect("effect", "provider.deliver", "provider-key-v1"),
@@ -927,8 +932,8 @@ mod tests {
         let fence = TaskFlowFence::new(
             fixture.identity.agent_id.clone(),
             "agentd-product-effect-owner",
-            1,
-            1,
+            /*owner_epoch*/ 1,
+            /*generation*/ 1,
             "agentd-product-effect-fence",
         )
         .context("fence")?;
@@ -951,7 +956,12 @@ mod tests {
             .context("create run")?;
         let claimed = fixture
             .store
-            .claim_taskflow_run(&intent.run_id, &fence, now_ms + 1, 60_000)
+            .claim_taskflow_run(
+                &intent.run_id,
+                &fence,
+                now_ms + 1,
+                /*lease_duration_ms*/ 60_000,
+            )
             .await
             .context("claim run")?;
         fixture
@@ -1056,14 +1066,17 @@ mod tests {
         let file = root.join("config.json");
         fs::write(&file, b"data")?;
         fs::set_permissions(&file, fs::Permissions::from_mode(0o600))?;
-        assert_eq!(super::read_protected_file(&file, 4, "config")?, b"data");
-        assert!(super::read_protected_file(&file, 3, "config").is_err());
-        assert!(super::read_protected_file(&root, 4, "config").is_err());
+        assert_eq!(
+            super::read_protected_file(&file, /*max_bytes*/ 4, "config")?,
+            b"data"
+        );
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 3, "config").is_err());
+        assert!(super::read_protected_file(&root, /*max_bytes*/ 4, "config").is_err());
         let link = root.join("link.json");
         std::os::unix::fs::symlink(&file, &link)?;
-        assert!(super::read_protected_file(&link, 4, "config").is_err());
+        assert!(super::read_protected_file(&link, /*max_bytes*/ 4, "config").is_err());
         fs::set_permissions(&file, fs::Permissions::from_mode(0o640))?;
-        assert!(super::read_protected_file(&file, 4, "config").is_err());
+        assert!(super::read_protected_file(&file, /*max_bytes*/ 4, "config").is_err());
         Ok(())
     }
 
@@ -1123,7 +1136,7 @@ mod tests {
         let statement = HttpProviderEffectContractAttestation::statement_for(
             "agentd-product-effect-contract",
             &contract_digest,
-            1,
+            /*authority_epoch*/ 1,
         );
         let contract_signature = contract_signer.sign(&statement).to_bytes();
         let revocations_file = fixture

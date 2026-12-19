@@ -1,7 +1,7 @@
 //! Product-facing causal ledger writer.
 //!
 //! This is the only typed writer intended for product composition. It owns the
-//! current signed-evidence verifier, admits only authenticated V2 facts, commits
+//! current signed-evidence verifier, admits only typed authenticated facts, commits
 //! one durable ledger event at a time, and advances an independently retained
 //! witness before acknowledging success. Legacy LearningLedger/DurableLedger
 //! APIs remain readable compatibility surfaces and qualification fixtures.
@@ -56,10 +56,44 @@ use crate::freeze_dataset_receipt_v3;
 use crate::validate_candidate_set_completeness;
 use crate::verify_dataset_snapshot_receipt_v3;
 
+#[path = "production_active_trust.rs"]
+mod active_trust;
+#[path = "production_unlearning.rs"]
+mod unlearning;
+pub use unlearning::RetainedUnlearningLineageV1;
+pub use unlearning::UnlearningLineagePreviewV1;
+
 #[path = "historical_append.rs"]
 mod historical_append;
 pub use historical_append::HistoricalAppendReceiptV1;
 pub use historical_append::HistoricalAppendStateV1;
+pub use historical_append::ProductionReservedDecisionV3;
+pub use historical_append::reserved_decision_signing_payload_v3;
+
+#[path = "input_reservation_writer.rs"]
+mod input_reservation_writer;
+pub use input_reservation_writer::FreshAcknowledgedInputReservationV1;
+pub use input_reservation_writer::InputReservationAppendOutcomeV1;
+pub use input_reservation_writer::ProductionInputReservationV1;
+pub use input_reservation_writer::input_reservation_signing_payload_v1;
+
+#[path = "feedback_projection.rs"]
+mod feedback_projection;
+pub use feedback_projection::FeedbackProjectionError;
+pub use feedback_projection::FeedbackReplayProfileV1;
+pub use feedback_projection::TerminalFeedbackProjectionV1;
+pub use feedback_projection::TerminalFeedbackSampleV1;
+
+#[path = "production_history.rs"]
+mod history;
+pub use history::DatasetHistoryReplayBoundsV1;
+
+#[path = "production_current.rs"]
+mod current;
+
+#[path = "production_reconciliation.rs"]
+mod reconciliation;
+pub use reconciliation::CommittedLearningAppendV1;
 
 const MAX_PRODUCTION_CANDIDATES: usize = 128;
 
@@ -250,6 +284,40 @@ impl LedgerWriter {
         self.trust.generation()
     }
 
+    /// Immutable host-authorized domain shared by this ledger and its witness.
+    /// It identifies a logical ledger, not a file path or its current head.
+    pub fn binding_digest(&self) -> Digest32 {
+        self.backend.binding()
+    }
+
+    /// Qualification-only physical bytes from the original locked durable
+    /// ledger and witness. The exclusive borrow serializes observation with
+    /// writes. Each file is bounded by `maximum_bytes` (at most 8 MiB), and its
+    /// cursor is restored. No handle is cloned, reopened, unlocked or synced;
+    /// read/restoration errors fail instead of substituting cached state.
+    #[cfg(feature = "qualification-legacy-write")]
+    pub fn qualification_file_bytes(
+        &mut self,
+        maximum_bytes: u64,
+    ) -> Result<[Vec<u8>; 2], ProductionLedgerError> {
+        let LedgerBackend::Durable(ledger) = &mut self.backend else {
+            return Err(ProductionLedgerError::UnsupportedBackend);
+        };
+        Ok([
+            ledger.qualification_file_bytes(maximum_bytes)?,
+            self.witness.qualification_file_bytes(maximum_bytes)?,
+        ])
+    }
+
+    /// Qualification-only failure at the existing witness write boundary.
+    /// The ledger still commits through its ordinary durable owner; the failed
+    /// witness stays poisoned and never manufactures an acknowledgement.
+    #[cfg(feature = "qualification-legacy-write")]
+    #[doc(hidden)]
+    pub fn qualification_fail_next_witness_write(&mut self) {
+        self.witness.qualification_fail_next_advance_write();
+    }
+
     pub fn snapshot(&self) -> Result<LedgerSnapshot, ProductionLedgerError> {
         self.backend.snapshot().map_err(Into::into)
     }
@@ -329,7 +397,7 @@ impl LedgerWriter {
         now: u64,
     ) -> Result<AppendReceipt, ProductionLedgerError> {
         let payload = decision_signing_payload_v2(&request)?;
-        let verified = self.trust.verifier().verify(
+        let verified = self.verify_current_evidence(
             LearningEvidenceRoleV1::Generator,
             evidence,
             &payload,
@@ -367,6 +435,22 @@ impl LedgerWriter {
         self.commit(expected_predecessor, event)
     }
 
+    /// Validate a real Observer outcome against the current original trust and
+    /// active durable Decision, without appending or granting a write token.
+    /// Historical Generator validity is established by that accepted record;
+    /// the new Observer still needs its current role, window and independence.
+    /// A subsequent append repeats these checks under the original writer.
+    pub fn validate_observed_outcome(
+        &self,
+        outcome: &AuthenticatedOutcomeV1,
+        evidence: &SignedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<(), ProductionLedgerError> {
+        let event = self.authenticated_outcome_event(outcome.clone(), evidence, now)?;
+        self.backend.core()?.prepare(event)?;
+        Ok(())
+    }
+
     pub fn append_outcome(
         &mut self,
         expected_predecessor: Digest32,
@@ -374,8 +458,18 @@ impl LedgerWriter {
         evidence: &SignedLearningEvidenceV1,
         now: u64,
     ) -> Result<AppendReceipt, ProductionLedgerError> {
+        let event = self.authenticated_outcome_event(outcome, evidence, now)?;
+        self.commit(expected_predecessor, event)
+    }
+
+    fn authenticated_outcome_event(
+        &self,
+        outcome: AuthenticatedOutcomeV1,
+        evidence: &SignedLearningEvidenceV1,
+        now: u64,
+    ) -> Result<LedgerEvent, ProductionLedgerError> {
         let payload = outcome_signing_payload_v2(&outcome);
-        let verified = self.trust.verifier().verify(
+        let verified = self.verify_current_evidence(
             LearningEvidenceRoleV1::Observer,
             evidence,
             &payload,
@@ -419,7 +513,7 @@ impl LedgerWriter {
             finalized_at: outcome.watermark.finalized_at,
             authentication_digest: signed_evidence_digest(evidence),
         });
-        self.commit(expected_predecessor, event)
+        Ok(event)
     }
 
     pub fn append_credit_batch(
@@ -434,7 +528,7 @@ impl LedgerWriter {
             .sort_by_key(|allocation| allocation.target_id.clone());
         let finalized = finalize_credit_batch(batch.clone(), now)?;
         let payload = credit_batch_signing_payload_v2(&batch, finalized.batch_digest);
-        let verified = self.trust.verifier().verify(
+        let verified = self.verify_current_evidence(
             LearningEvidenceRoleV1::CreditAllocator,
             evidence,
             &payload,
@@ -443,6 +537,10 @@ impl LedgerWriter {
         require_role(&verified, LearningEvidenceRoleV1::CreditAllocator)?;
         if verified.principal() != &batch.allocator {
             return Err(ProductionLedgerError::Binding("credit allocator"));
+        }
+        let decision = find_authenticated_decision(self.backend.core()?, &batch.episode_id)?;
+        if decision.objective_digest != self.trust.verifier().objective_digest() {
+            return Err(ProductionLedgerError::Binding("credit objective"));
         }
         let event = LedgerEvent::CreditBatchV2(CreditAllocationBatchRecordV2 {
             record_id: batch.batch_id.clone(),
@@ -471,78 +569,28 @@ impl LedgerWriter {
         self.commit(expected_predecessor, event)
     }
 
-    pub fn append_unlearning(
+    /// Append conserved, independently authenticated credit at this owner's
+    /// current head. Recovery of an already committed batch uses its original
+    /// predecessor; a new batch may follow unrelated intervening facts. The
+    /// existing append path still validates active Outcome and independent
+    /// roles for new credit, and exact historical identity for replay. Current
+    /// signatures and the durable witness are required in both cases.
+    pub fn append_credit_batch_current(
         &mut self,
-        expected_predecessor: Digest32,
-        request: UnlearningLineageRequestV1,
-        dataset: &DatasetSnapshotReceiptV3,
+        batch: CreditAllocationBatchV1,
         evidence: &SignedLearningEvidenceV1,
         now: u64,
-    ) -> Result<UnlearningLineageReceiptV1, ProductionLedgerError> {
-        // Unlearning may target an old frozen dataset after its original
-        // producer credential has expired. Verify immutable receipt integrity at
-        // the producer's authenticated point; current authority comes from the
-        // separately verified UnlearningAuthority evidence below.
-        verify_dataset_snapshot_receipt_v3(dataset, dataset.producer.authenticated_at)?;
-        if request.dataset_snapshot_id != dataset.snapshot.snapshot_id
-            || request.dataset_digest != dataset.snapshot.dataset_digest
-            || dataset.snapshot.objective_digest != self.trust.verifier().objective_digest()
-        {
-            return Err(ProductionLedgerError::Binding(
-                "unlearning dataset identity or objective",
-            ));
-        }
-
-        let snapshot = self.backend.snapshot()?;
-        let source = snapshot
-            .records()
-            .iter()
-            .find(|record| record.event.record_id() == &request.source_record_id)
-            .ok_or_else(|| {
-                ProductionLedgerError::Ledger(LedgerError::TargetNotFound(
-                    request.source_record_id.to_string(),
-                ))
-            })?;
-        if !dataset
-            .snapshot
-            .source_record_digests
-            .contains(&source.event_digest)
-        {
-            return Err(ProductionLedgerError::Binding(
-                "unlearning source not in dataset",
-            ));
-        }
-
-        let payload = unlearning_signing_payload_v1(&request);
-        let verified = self.trust.verifier().verify(
-            LearningEvidenceRoleV1::UnlearningAuthority,
-            evidence,
-            &payload,
-            now,
-        )?;
-        require_role(&verified, LearningEvidenceRoleV1::UnlearningAuthority)?;
-        let event = LedgerEvent::UnlearningLineageV1(UnlearningLineageEventV1 {
-            record_id: request.record_id,
-            lineage_id: request.lineage_id.clone(),
-            source_record_id: request.source_record_id.clone(),
-            source_event_digest: source.event_digest,
-            dataset_snapshot_id: request.dataset_snapshot_id.clone(),
-            dataset_digest: request.dataset_digest,
-            artifact_id: request.artifact_id.clone(),
-            authority_id: verified.principal().principal_id.clone(),
-            reason_digest: request.reason_digest,
-            authentication_digest: signed_evidence_digest(evidence),
-        });
-        let append = self.commit(expected_predecessor, event)?;
-        Ok(UnlearningLineageReceiptV1 {
-            lineage_id: request.lineage_id,
-            source_record_id: request.source_record_id,
-            source_event_digest: source.event_digest,
-            dataset_snapshot_id: request.dataset_snapshot_id,
-            dataset_digest: request.dataset_digest,
-            artifact_id: request.artifact_id,
-            append,
-        })
+    ) -> Result<AppendReceipt, ProductionLedgerError> {
+        let core = self.backend.core()?;
+        let predecessor = core.record_by_id(&batch.batch_id)?.map_or_else(
+            || {
+                core.records()
+                    .last()
+                    .map_or(Digest32::ZERO, |record| record.chain_digest)
+            },
+            |record| record.predecessor_chain_digest,
+        );
+        self.append_credit_batch(predecessor, batch, evidence, now)
     }
 
     /// Append the exact retrieval assignment emitted by the authoritative
@@ -593,10 +641,32 @@ impl LedgerWriter {
         receipt: &DatasetSnapshotReceiptV3,
         now: u64,
     ) -> Result<(), ProductionLedgerError> {
+        self.ensure_current_trust(now)?;
+        if receipt.snapshot.objective_digest != self.trust.verifier().objective_digest() {
+            return Err(ProductionLedgerError::Binding("dataset objective"));
+        }
         verify_dataset_snapshot_receipt_v3(receipt, now)?;
         let ledger = self.backend.core()?;
+        let witness = self.witness.frontier()?;
+        let frontier = receipt.snapshot.eligible_frontier;
+        let prefix = usize::try_from(frontier)
+            .ok()
+            .and_then(|sequence| sequence.checked_sub(/*rhs*/ 1))
+            .and_then(|index| ledger.records().get(index));
+        if frontier > witness.anchor.sequence
+            || prefix
+                .is_none_or(|record| record.chain_digest != receipt.snapshot.ledger_head_digest)
+        {
+            return Err(ProductionLedgerError::Binding(
+                "dataset unwitnessed or invalid prefix",
+            ));
+        }
+        LearningLedger::require_active_dataset_sources(ledger, receipt)?;
         for digest in &receipt.snapshot.source_record_digests {
-            if ledger.active_record_by_digest(digest)?.is_none() {
+            if ledger
+                .active_record_by_digest(digest)?
+                .is_none_or(|record| record.sequence.get() > frontier)
+            {
                 return Err(ProductionLedgerError::Binding(
                     "dataset source revoked, corrected or unavailable",
                 ));
@@ -621,18 +691,7 @@ impl LedgerWriter {
         }
         self.revalidate_dataset_snapshot(receipt, now)?;
         let ledger = self.backend.core()?;
-        let mut records = receipt
-            .snapshot
-            .source_record_digests
-            .iter()
-            .map(|digest| {
-                ledger
-                    .active_record_by_digest(digest)?
-                    .ok_or(ProductionLedgerError::Binding("dataset source unavailable"))
-            })
-            .collect::<Result<Vec<_>, ProductionLedgerError>>()?;
-        records.sort_unstable_by_key(|record| record.sequence);
-        Ok(records)
+        LearningLedger::resolve_active_dataset_records(ledger, receipt)
     }
 
     /// Build a dataset receipt from the current anchored ledger. Source records,
@@ -644,9 +703,15 @@ impl LedgerWriter {
         evidence: &SignedLearningEvidenceV1,
         now: u64,
     ) -> Result<DatasetSnapshotReceiptV3, ProductionLedgerError> {
+        if plan.objective_digest != self.trust.verifier().objective_digest() {
+            return Err(ProductionLedgerError::Binding("dataset objective"));
+        }
+        if self.backend.frontier()? != self.witness.frontier()? {
+            return Err(ProductionLedgerError::WitnessLag);
+        }
         let snapshot = self.backend.snapshot()?;
         let payload = dataset_freeze_signing_payload_v2(&snapshot, &plan)?;
-        let verified = self.trust.verifier().verify(
+        let verified = self.verify_current_evidence(
             LearningEvidenceRoleV1::Evaluator,
             evidence,
             &payload,
@@ -972,6 +1037,11 @@ fn derive_dataset(
     let active = ledger.active_records();
     let mut episodes = BTreeSet::new();
     for record in &active {
+        if let LedgerEvent::AuthenticatedDecisionV3(decision) = &record.event
+            && decision.decision.objective_digest == plan.objective_digest
+        {
+            return Err(LedgerError::ReservedDecisionProfileRequired.into());
+        }
         if let LedgerEvent::AuthenticatedDecisionV2(decision) = &record.event
             && decision.objective_digest == plan.objective_digest
         {

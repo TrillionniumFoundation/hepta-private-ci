@@ -1,0 +1,29 @@
+{
+  "science_rerun": false,
+  "archive_sha256": "c0ed86327153922186b9d15da9455a72893e34ec67cb11583584418190a3023d",
+  "retained_read_errors": [
+    {
+      "offset": 1376256,
+      "phase": "immutable_binary_read",
+      "response": {
+        "error_code": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "offset": 1376256,
+      "phase": "known_read_error_retry",
+      "response": {
+        "error_code": "INVALID_ARGUMENT"
+      }
+    },
+    {
+      "offset": 1671168,
+      "phase": "32KiB_immutable_read",
+      "response": {
+        "error_code": "INVALID_ARGUMENT"
+      }
+    }
+  ],
+  "note": "Read-only transfer observed intermittent INVALID_ARGUMENT. Same immutable version was fetched using bounded smaller chunks and individually verified before full archive SHA. No model or dataset capture rerun."
+}
+

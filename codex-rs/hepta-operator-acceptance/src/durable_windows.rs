@@ -28,11 +28,19 @@ pub(super) fn configure_open(options: &mut OpenOptions) {
 }
 
 pub(super) fn write_new(path: &Path, bytes: &[u8]) -> Result<(), AcceptanceError> {
+    write_new_with_snapshot(path, bytes).map(|_| ())
+}
+
+pub(super) fn write_new_with_snapshot(
+    path: &Path,
+    bytes: &[u8],
+) -> Result<std::fs::Metadata, AcceptanceError> {
     let parent = sidecar_parent(path)?;
     verify_secure_directory(parent, "sidecar directory")?;
     let parent_before = directory_identity(parent)?;
     let staging = parent.join(format!(".operator-write-{}.tmp", random_hex::<16>()?));
-    write_new_file(&staging, bytes)?;
+    let (file, snapshot) = write_new_file(&staging, bytes)?;
+    let windows_snapshot = FileSnapshot::capture(&file, "sidecar artifact")?;
     verify_directory(parent, parent_before)?;
     let result = publish(&staging, path, /*replace*/ false);
     if result.is_err() {
@@ -40,12 +48,13 @@ pub(super) fn write_new(path: &Path, bytes: &[u8]) -> Result<(), AcceptanceError
     }
     result?;
     verify_directory(parent, parent_before)?;
+    verify_unchanged(&file, path, &windows_snapshot, "sidecar artifact")?;
     if secure_read(path, bytes.len())? != bytes {
         return Err(invalid(
             "sidecar artifact differs after durable publication",
         ));
     }
-    Ok(())
+    Ok(snapshot)
 }
 
 // Windows does not flush directory entries through a normal directory open.

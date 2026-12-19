@@ -63,31 +63,31 @@ fn trust() -> LearningEvidenceTrustV1 {
             trusted(
                 "generator",
                 "generator-controller",
-                1,
+                /*seed*/ 1,
                 LearningEvidenceRoleV1::Generator,
             ),
             trusted(
                 "observer",
                 "observer-controller",
-                2,
+                /*seed*/ 2,
                 LearningEvidenceRoleV1::Observer,
             ),
             trusted(
                 "allocator",
                 "allocator-controller",
-                3,
+                /*seed*/ 3,
                 LearningEvidenceRoleV1::CreditAllocator,
             ),
             trusted(
                 "evaluator",
                 "evaluator-controller",
-                4,
+                /*seed*/ 4,
                 LearningEvidenceRoleV1::Evaluator,
             ),
             trusted(
                 "privacy-owner",
                 "privacy-controller",
-                5,
+                /*seed*/ 5,
                 LearningEvidenceRoleV1::UnlearningAuthority,
             ),
         ],
@@ -130,7 +130,7 @@ fn activated_trust() -> ActivatedLearningTrustV1 {
         signature: [0; 64],
     };
     signed.signature = root_key.sign(&signed.signing_bytes().unwrap()).to_bytes();
-    activate_learning_trust(&root, signed, None, 50).unwrap()
+    activate_learning_trust(&root, signed, /*previous*/ None, /*now*/ 50).unwrap()
 }
 
 fn seed(name: &str) -> u8 {
@@ -201,19 +201,21 @@ impl Fixture {
 
             const FILE_FLAG_BACKUP_SEMANTICS: u32 = 0x0200_0000;
             const FILE_FLAG_OPEN_REPARSE_POINT: u32 = 0x0020_0000;
-            OpenOptions::new()
+            let directory = OpenOptions::new()
                 .read(true)
                 .write(true)
                 .custom_flags(FILE_FLAG_BACKUP_SEMANTICS | FILE_FLAG_OPEN_REPARSE_POINT)
                 .open(&self.root)
-                .unwrap()
+                .unwrap();
+            assert!(directory.metadata().unwrap().is_dir());
+            directory
         }
         #[cfg(not(windows))]
         File::open(&self.root).unwrap()
     }
 
     pub(super) fn writer(&self) -> LedgerWriter {
-        self.writer_with_limit(64)
+        self.writer_with_limit(/*limit*/ 64)
     }
 
     pub(super) fn writer_with_limit(&self, limit: usize) -> LedgerWriter {

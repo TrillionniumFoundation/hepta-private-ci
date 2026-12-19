@@ -43,11 +43,13 @@ use crate::loader::load_and_merge_host_skill_roots;
 struct BlockingMetadataFileSystem {
     inner: Arc<dyn ExecutorFileSystem>,
     calls: Arc<BlockingMetadataCalls>,
+    first_probe: PathUri,
 }
 
 struct BlockingMetadataCalls {
     paths: Mutex<Vec<PathUri>>,
     started: Notify,
+    release_first: Semaphore,
     release: Semaphore,
 }
 
@@ -56,6 +58,7 @@ impl Default for BlockingMetadataCalls {
         Self {
             paths: Mutex::new(Vec::new()),
             started: Notify::new(),
+            release_first: Semaphore::new(/*permits*/ 0),
             release: Semaphore::new(0),
         }
     }
@@ -127,9 +130,12 @@ impl ExecutorFileSystem for BlockingMetadataFileSystem {
             .push(path.clone());
         self.calls.started.notify_one();
         Box::pin(async move {
-            self.calls
-                .release
-                .acquire()
+            let gate = if path == &self.first_probe {
+                &self.calls.release_first
+            } else {
+                &self.calls.release
+            };
+            gate.acquire()
                 .await
                 .expect("metadata release semaphore")
                 .forget();
@@ -439,6 +445,58 @@ async fn repo_ancestry_without_project_marker_does_not_walk_parents() {
 }
 
 #[tokio::test]
+async fn repo_ancestry_with_custom_session_marker_tracks_marker_creation() {
+    let temp_dir = TempDir::new().expect("temp dir");
+    let outer = absolute(temp_dir.path().join("outer"));
+    let cwd = outer.join("nested/inner");
+    fs::create_dir_all(outer.join(".agents/skills")).expect("create outer skills");
+    fs::create_dir_all(cwd.join(".agents/skills")).expect("create cwd skills");
+
+    // A host ancestor may itself be a checkout. Use an absent, fixture-owned
+    // marker so that this case actually exercises the missing-marker path.
+    let marker = format!(
+        ".missing-project-root-{}",
+        temp_dir
+            .path()
+            .file_name()
+            .expect("temporary root name")
+            .to_string_lossy()
+    );
+    for ancestor in cwd.ancestors() {
+        assert!(
+            !ancestor.join(&marker).as_path().exists(),
+            "fixture marker must be absent from every ancestor"
+        );
+    }
+    let marker_config = toml::Value::Table(toml::map::Map::from_iter([(
+        "project_root_markers".to_string(),
+        toml::Value::Array(vec![toml::Value::String(marker.clone())]),
+    )]));
+    let config_stack = stack(vec![ConfigLayerEntry::new(
+        ConfigLayerSource::SessionFlags,
+        marker_config,
+    )]);
+    let roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &config_stack, &cwd)
+        .await
+        .into_iter()
+        .map(|root| root.path)
+        .collect::<Vec<_>>();
+
+    assert_eq!(roots, vec![cwd.join(".agents/skills")]);
+
+    fs::write(outer.join(&marker), "owned fixture project root\n").expect("create fixture marker");
+    let marked_roots = repo_agents_skill_roots(Some(Arc::clone(&LOCAL_FS)), &config_stack, &cwd)
+        .await
+        .into_iter()
+        .map(|root| root.path)
+        .collect::<Vec<_>>();
+    assert_eq!(
+        marked_roots,
+        vec![outer.join(".agents/skills"), cwd.join(".agents/skills")]
+    );
+}
+
+#[tokio::test]
 async fn repo_ancestry_stops_at_project_root_and_preserves_root_to_cwd_order() {
     let temp_dir = TempDir::new().expect("temp dir");
     let outer = absolute(temp_dir.path().join("outer"));
@@ -567,6 +625,7 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
     let file_system: Arc<dyn ExecutorFileSystem> = Arc::new(BlockingMetadataFileSystem {
         inner: Arc::clone(&LOCAL_FS),
         calls: Arc::clone(&calls),
+        first_probe: expected_probes[0].clone(),
     });
 
     let assertions = async {
@@ -586,7 +645,9 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
             &expected_probes[..CONCURRENCY_LIMIT]
         );
 
-        calls.release.add_permits(/*n*/ 1);
+        // The ordered buffer can advance only when its first probe completes.
+        // Release that probe by identity, not by the order of semaphore waiters.
+        calls.release_first.add_permits(/*n*/ 1);
         tokio::time::timeout(std::time::Duration::from_secs(/*secs*/ 5), async {
             loop {
                 let started = calls.started.notified();
@@ -603,7 +664,7 @@ async fn repo_ancestry_limits_concurrent_probes_and_preserves_order() {
             expected_probes.as_slice()
         );
 
-        calls.release.add_permits(expected_probes.len());
+        calls.release.add_permits(expected_probes.len() - 1);
     };
     let config_stack = stack(Vec::new());
     let (roots, ()) = tokio::join!(

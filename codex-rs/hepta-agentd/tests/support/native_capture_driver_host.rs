@@ -1,7 +1,6 @@
 //! Public AgentdConfig/run composition; no private AgentdState test export.
 use std::fs::Permissions;
 use std::os::unix::fs::PermissionsExt;
-use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
 use std::time::Duration;
@@ -57,23 +56,26 @@ impl DriverHost {
         if socket_tmp.as_ref().is_some_and(|path| !path.is_absolute()) {
             return Err("HEPTA_TEST_SOCKET_TMPDIR must be an absolute directory".into());
         }
-        // On Linux, Bazel may put TMPDIR under writable scratch ancestors
-        // that the production Observer correctly rejects. The root-owned
-        // sticky system directory also keeps the Darwin socket path short.
-        #[cfg(any(target_os = "linux", target_os = "macos"))]
+        // An explicit short fixture directory can avoid a /tmp quota. Keep
+        // Bazel's existing private Linux root and all Observer ancestry checks.
+        #[cfg(target_os = "linux")]
         let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
             fixture.tempdir_in(socket_tmp)?
         } else {
-            // Keep the existing native-capture override when no common socket
-            // root was requested.
-            let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
-            #[cfg(target_os = "linux")]
-            let fixture_root =
-                fixture_root.or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"));
             fixture.tempdir_in(
-                fixture_root
-                    .as_deref()
-                    .map_or_else(|| Path::new("/tmp"), Path::new),
+                std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                    .or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"))
+                    .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
+            )?
+        };
+        // The root-owned sticky system directory keeps Darwin sockets short.
+        #[cfg(target_os = "macos")]
+        let root = if let Some(socket_tmp) = socket_tmp.as_deref() {
+            fixture.tempdir_in(socket_tmp)?
+        } else {
+            fixture.tempdir_in(
+                std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR")
+                    .map_or_else(|| PathBuf::from("/tmp"), PathBuf::from),
             )?
         };
         #[cfg(not(any(target_os = "linux", target_os = "macos")))]
@@ -117,11 +119,15 @@ impl DriverHost {
             WorkspaceBinding::new(&workspace, &fleet)?,
             ResourceBudget::local_default(),
         )?)?;
-        registry.compare_and_transition(&agent, 0, AgentLifecycle::Starting)?;
+        registry.compare_and_transition(
+            &agent,
+            /*expected_generation*/ 0,
+            AgentLifecycle::Starting,
+        )?;
         let config = AgentdConfig::load(
             fleet_path,
             agent.clone(),
-            1,
+            /*spawn_generation*/ 1,
             record.layout.home_root().to_path_buf(),
             record.layout.run_root().to_path_buf(),
             record.layout.home_root().to_path_buf(),
@@ -138,12 +144,12 @@ impl DriverHost {
         let signing = Arc::new(signing);
         let policy_host = Arc::new(AgentdIntuitionPolicyHostV1::new_product(
             agent.clone(),
-            1,
+            /*spawn_generation*/ 1,
             Arc::clone(&signing.verifier),
             AgentdIntuitionPolicyPinsV2 {
                 policy_profile_digest: digest("native-policy-profile"),
                 policy_digest: digest("native-policy"),
-                policy_generation: codex_hepta_intuition::PolicyGeneration::new(1)?,
+                policy_generation: codex_hepta_intuition::PolicyGeneration::new(/*value*/ 1)?,
                 objective_class_digest: digest("native-objective-class"),
                 model_artifact_digest: digest("native-model"),
                 scorer_contract_digest: digest("native-scorer"),
@@ -177,11 +183,11 @@ impl DriverHost {
         )?;
         let (bootstrap, handle) = SharedTerminalRuntimeBootstrapV1::new(
             agent.clone(),
-            1,
+            /*spawn_generation*/ 1,
             replay,
             learning,
             owners::artifact_owner(&canonical.join("artifacts"), now)?,
-            4,
+            /*capacity*/ 4,
         )?;
         let config = config
             .with_intuition_policy_host(policy_host)?
@@ -209,14 +215,20 @@ impl DriverHost {
         codex_utils_home_dir::set_process_codex_home_override(
             AbsolutePathBuf::from_absolute_path(identity.home_root.clone())?,
         )?;
-        let mut runtime = tokio::spawn(codex_hepta_agentd::run(
+        // Keep the real Agentd future on the fixture LocalSet; do not require
+        // the test harness to move it between executor threads on ARM.
+        let mut runtime = tokio::task::spawn_local(codex_hepta_agentd::run(
             config,
             Arg0DispatchPaths {
                 codex_self_exe: Some(executable),
                 ..Arg0DispatchPaths::default()
             },
         ));
-        let client = AgentdClient::new(identity.control_socket.clone(), agent.clone(), 1)?;
+        let client = AgentdClient::new(
+            identity.control_socket.clone(),
+            agent.clone(),
+            /*spawn_generation*/ 1,
+        )?;
         tokio::time::timeout(Duration::from_secs(10), async {
             let mut promoted = false;
             loop {
@@ -229,7 +241,11 @@ impl DriverHost {
                 }
                 if let Ok(health) = client.health().await {
                     if health.promotion_ready && !promoted {
-                        registry.compare_and_transition(&agent, 1, AgentLifecycle::Running)?;
+                        registry.compare_and_transition(
+                            &agent,
+                            /*expected_generation*/ 1,
+                            AgentLifecycle::Running,
+                        )?;
                         promoted = true;
                     }
                     if health.ready {
@@ -240,8 +256,12 @@ impl DriverHost {
             }
         })
         .await??;
-        let (authorizer, issuer) =
-            effect::start(&canonical.join("effect"), agent.clone().to_string(), 2).await?;
+        let (authorizer, issuer) = effect::start(
+            &canonical.join("effect"),
+            agent.clone().to_string(),
+            /*expected_claims*/ 2,
+        )
+        .await?;
         let driver = AppServerModelDriver::new(NativeWorkerConfig {
             agentd_socket: identity.control_socket.clone(),
             agent_id: agent,
@@ -382,7 +402,7 @@ async fn admit(
     let client = AgentdClient::new(
         identity.control_socket.clone(),
         identity.agent_id.clone(),
-        1,
+        /*spawn_generation*/ 1,
     )?;
     let admitted = client.run_start(run.clone()).await?;
     let attached = client
@@ -462,7 +482,7 @@ async fn seed_replay(
                 },
                 expires_at_unix_seconds: seconds + 3_600,
             },
-            0,
+            /*expected_revision*/ 0,
         )
         .await?;
     Ok(granted.policy_id().clone())

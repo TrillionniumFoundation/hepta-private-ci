@@ -1,0 +1,129 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "4ae7c9568e2435391c4e5f350a9d8557d891295f",
+  "source_tree": "b4453f102a90fac111f27a0ac5e1db3cbd6d6b49",
+  "source_refs": [
+    "diagnostic/pon-baseline-contract-readback-20261012"
+  ],
+  "original_execution_binding": {
+    "sha": "4ae7c9568e2435391c4e5f350a9d8557d891295f",
+    "kind": "fixed-source baseline diagnostics and formatter export",
+    "pins": {
+      "head": "961b879f7e9f38fc40b901ac32065abbb6d68990",
+      "failed_parent": "3ab51bb08d6c971fa6293da8b1b67a71246428bb"
+    },
+    "run_pins": [
+      38197133753
+    ],
+    "prior_job_pins": [
+      114643596649,
+      114643596633,
+      114643596369,
+      114643596094
+    ],
+    "write_scope": "Local diagnostics and formatter patch; artifact upload",
+    "summary": "Reads bounded failure logs for an old run and exports a formatter change from fixed source 961b879."
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/pon-contract-diagnostic.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/4ae7c9568e2435391c4e5f350a9d8557d891295f/.github/workflows/pon-contract-diagnostic.yml",
+      "mode": "100644",
+      "blob_oid": "d93e71359e3076bf47b8d808b4cf02bdec795789",
+      "bytes": 6756,
+      "sha256": "9a728fe9e048bda28fca51c90036cbda1d780614d76945ca4080fd5c8c1cf9c4"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "4ae7c9568e2435391c4e5f350a9d8557d891295f",
+      "parents": [
+        "5d222d669d3759671a67c968f9308b385dff5a90"
+      ],
+      "raw_bytes": 308,
+      "raw_sha256": "2496bdf457a349f7079daf86febde7ee40357d2888bd52c915a161c02c0e6935",
+      "raw_utf8": "tree b4453f102a90fac111f27a0ac5e1db3cbd6d6b49\nparent 5d222d669d3759671a67c968f9308b385dff5a90\nauthor Franksudoman <sunfocapital@gmail.com> 1791793130 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791793130 +0800\n\nci(pon): derive actual failed jobs and retain source plus bounded compiler diagnostics",
+      "parent_deltas": [
+        {
+          "parent": "5d222d669d3759671a67c968f9308b385dff5a90",
+          "paths": [
+            ".github/workflows/pon-contract-diagnostic.yml"
+          ],
+          "patch_bytes": 8689,
+          "patch_sha256": "097bc8881e6894fa4659f4371db7d9a8255060d6dfaa9aa3722c53b6f9189569"
+        }
+      ]
+    },
+    {
+      "sha": "5d222d669d3759671a67c968f9308b385dff5a90",
+      "parents": [
+        "961b879f7e9f38fc40b901ac32065abbb6d68990"
+      ],
+      "raw_bytes": 308,
+      "raw_sha256": "bada0d6d6d418a3928476a7528c907a873d77632cc67e26ae9c3ba48cee6c364",
+      "raw_utf8": "tree 50929b53ef9ad6ec5f5520dc29c92463a65a5fca\nparent 961b879f7e9f38fc40b901ac32065abbb6d68990\nauthor Franksudoman <sunfocapital@gmail.com> 1791792773 +0800\ncommitter Franksudoman <sunfocapital@gmail.com> 1791792773 +0800\n\nci(pon): retain bounded original baseline compiler diagnostics for exact source repair",
+      "parent_deltas": [
+        {
+          "parent": "961b879f7e9f38fc40b901ac32065abbb6d68990",
+          "paths": [
+            ".github/workflows/pon-contract-diagnostic.yml"
+          ],
+          "patch_bytes": 4110,
+          "patch_sha256": "e109d926e1d8fb4f69fe51f53fb1c0eb099f805981d751580bb943925ca0107c"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "a9f37eb002ea9c00435f08cd7df5aeb75a0aa955",
+    "tree": "54b137048e89aedcdb857d67b50b10335ad6d85b",
+    "original_source_audit_commit": "8d32185e7422832ab46be638109ba8de7e8d46e6"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": [
+          "100644",
+          "blob",
+          "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        ]
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": [
+          "100644",
+          "blob",
+          "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        ]
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": [
+          "100644",
+          "blob",
+          "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        ]
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": [
+          "100644",
+          "blob",
+          "aadb637de4d5e402213eba45815bfab08d771449"
+        ]
+      }
+    ]
+  }
+}

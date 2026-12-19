@@ -13,6 +13,7 @@ use crate::DestinationApplyReceipt;
 use crate::DestinationOperationIdentity;
 use crate::DurableOperationError;
 use crate::MAX_DURABLE_PENDING_OPERATIONS;
+use crate::schema_manifest::verify_destination_schema;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::StableId;
 
@@ -255,7 +256,62 @@ async fn verify_table(pool: &SqlitePool) -> Result<(), DurableOperationError> {
             quick.join("; ")
         )));
     }
-    Ok(())
+    let foreign_key_row = sqlx::query("PRAGMA foreign_key_check")
+        .fetch_optional(pool)
+        .await
+        .map_err(sqlx_error)?;
+    if foreign_key_row.is_some() {
+        return Err(DurableOperationError::Corrupt(
+            "destination foreign key check failed".to_owned(),
+        ));
+    }
+    verify_destination_schema(pool).await?;
+    verify_all_receipts(pool).await
+}
+
+async fn verify_all_receipts(pool: &SqlitePool) -> Result<(), DurableOperationError> {
+    // Keep one read snapshot for every page so concurrent appends cannot move
+    // the validation boundary while the store is being opened.
+    let mut tx = pool.begin().await.map_err(sqlx_error)?;
+    let mut first_page = true;
+    let mut destination = String::new();
+    let mut scope = String::new();
+    let mut operation = String::new();
+    loop {
+        let rows = sqlx::query(
+            "SELECT destination, scope_id, operation_id, semantic_digest, payload_digest,
+                    outcome_digest, applied_at_ms
+             FROM destination_operation_dedupe
+             WHERE ? OR destination > ?
+                OR (destination = ? AND scope_id > ?)
+                OR (destination = ? AND scope_id = ? AND operation_id > ?)
+             ORDER BY destination, scope_id, operation_id
+             LIMIT 256",
+        )
+        // The first page includes every key, including invalid empty IDs that
+        // a cursor initialized to empty strings would otherwise skip.
+        .bind(first_page)
+        .bind(&destination)
+        .bind(&destination)
+        .bind(&scope)
+        .bind(&destination)
+        .bind(&scope)
+        .bind(&operation)
+        .fetch_all(&mut *tx)
+        .await
+        .map_err(sqlx_error)?;
+        for row in &rows {
+            let receipt = decode_receipt(row)?;
+            destination = receipt.identity.destination.as_str().to_owned();
+            scope = receipt.identity.scope_id.as_str().to_owned();
+            operation = receipt.identity.operation_id.as_str().to_owned();
+        }
+        if rows.len() < 256 {
+            break;
+        }
+        first_page = false;
+    }
+    tx.commit().await.map_err(sqlx_error)
 }
 
 fn decode_receipt(

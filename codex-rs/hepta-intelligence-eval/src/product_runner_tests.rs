@@ -1,5 +1,10 @@
 use super::*;
 
+#[path = "product_execution_tests.rs"]
+mod execution_tests;
+#[path = "product_holdout_release_tests.rs"]
+mod original_release;
+
 use std::sync::Arc;
 use std::sync::Mutex;
 
@@ -22,6 +27,10 @@ use crate::MetricContractV1;
 use crate::OpeAction;
 use crate::OpePlan;
 use crate::TemporalFoldPlan;
+use crate::revalidate_product_qualification_v1;
+
+#[path = "product_publication_runner_tests.rs"]
+mod publication_tests;
 
 fn id(value: &str) -> StableId {
     match StableId::new(value) {
@@ -522,7 +531,7 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision() {
         &evidence,
         ProductTimingEvidenceV1::Qualification,
         &verifier,
-        50,
+        /*now*/ 50,
         &mut sink,
     ) {
         Ok(value) => value,
@@ -532,6 +541,48 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision() {
     assert_eq!(sink.persisted, vec![qualified.publication_digest]);
     assert!(!qualified.authority.grants_any());
     assert!(qualified.validate_integrity().is_ok());
+
+    // The existing entry retains V3 bytes. Original material is produced only
+    // through the explicit V4 entry, using the same actual estimator result,
+    // independent signatures and durable publication contract.
+    let stable_bytes = product_qualification_commitment_bytes(&qualified);
+    assert!(stable_bytes.starts_with(b"hepta.intelligence-eval.product-qualification.v3"));
+    assert_eq!(Digest32::of_bytes(&stable_bytes), qualified.evidence_digest);
+    let mut original_sink = Sink::default();
+    let original = runner
+        .qualify_original_and_persist(
+            &temporal,
+            &context,
+            &evidence,
+            ProductTimingEvidenceV1::Qualification,
+            &verifier,
+            /*now*/ 50,
+            &mut original_sink,
+        )
+        .expect("original V4 qualification through the same verifier");
+    assert_eq!(original.decision, qualified.decision);
+    assert_eq!(original.publication_digest, qualified.publication_digest);
+    assert_eq!(
+        original.temporal_execution_digest,
+        qualified.temporal_execution_digest
+    );
+    assert_eq!(original_sink.persisted, vec![original.publication_digest]);
+    assert!(original.validate_integrity().is_ok());
+    let original_bytes = product_qualification_commitment_bytes(&original);
+    assert!(original_bytes.starts_with(b"hepta.intelligence-eval.product-qualification.v4"));
+    assert_eq!(
+        Digest32::of_bytes(&original_bytes),
+        original.evidence_digest
+    );
+    assert_ne!(original.evidence_digest, qualified.evidence_digest);
+    let projected = runner
+        .original_qualification_commitments(
+            &temporal, &original, &context, &evidence, &verifier, /*now*/ 50,
+        )
+        .expect("readonly original preimages after ordinary signed qualification");
+    assert_eq!(projected.qualification(), original_bytes.as_slice());
+    assert_eq!(projected.authority(), AuthorityPosture::DENY_ALL);
+    assert_eq!(fixture.provider.release_count, 1);
 
     let mut changed_decision = qualified.clone();
     changed_decision.decision.decision.evaluation_id = id("substituted-evaluation");
@@ -558,6 +609,172 @@ fn product_runner_binds_estimator_receipts_and_persists_signed_decision() {
         .failed_metrics
         .push(id("substituted-metric"));
     assert!(changed_metrics.validate_integrity().is_err());
+
+    let revalidate = |receipt: &ProductQualificationReceiptV1,
+                      bundle: &IndependentEvaluationBundleV1,
+                      roles: &[MetricRoleContractV2],
+                      evidence: &SignedEvaluationEvidenceV1,
+                      now: u64| {
+        revalidate_product_qualification_v1(
+            receipt,
+            bundle.clone(),
+            roles.to_vec(),
+            evidence,
+            ProductTimingEvidenceV1::Qualification,
+            &verifier,
+            now,
+        )
+    };
+    assert_eq!(
+        revalidate(
+            &qualified,
+            &bundle,
+            &fixture.roles,
+            &evidence,
+            /*now*/ 50
+        )
+        .unwrap(),
+        qualified.decision
+    );
+
+    // A second, valid evaluator signature with the same disposition is still
+    // not the estimator evidence that this terminal publication qualified.
+    let mut changed_bundle = bundle.clone();
+    changed_bundle.metrics[0].candidate.upper =
+        FixedQ32::from_raw(changed_bundle.metrics[0].candidate.upper.raw() + 1);
+    let (_, changed_evidence, _) = signed_context(&changed_bundle, &fixture.roles);
+    let independently_signed = crate::decide_with_signed_evidence_v2(
+        changed_bundle.clone(),
+        fixture.roles.clone(),
+        &changed_evidence,
+        &verifier,
+        /*now*/ 50,
+    )
+    .unwrap();
+    assert_eq!(
+        independently_signed.decision.disposition,
+        qualified.decision.decision.disposition
+    );
+    assert!(matches!(
+        revalidate(
+            &qualified,
+            &changed_bundle,
+            &fixture.roles,
+            &changed_evidence,
+            /*now*/ 50
+        ),
+        Err(ProductEvaluationError::Binding(
+            "qualification use evidence"
+        ))
+    ));
+
+    // Reissuing the exact same metric payload changes authenticated evidence
+    // identity even when the entire inner decision remains equal.
+    let mut reissued = evidence.clone();
+    reissued.evaluator_bundle.evidence_id = id("reissued-evaluator-evidence");
+    reissued.evaluator_bundle.signature = SigningKey::from_bytes(&[42; 32])
+        .sign(&reissued.evaluator_bundle.signing_bytes())
+        .to_bytes();
+    let reissued_decision = crate::decide_with_signed_evidence_v2(
+        bundle.clone(),
+        fixture.roles.clone(),
+        &reissued,
+        &verifier,
+        /*now*/ 50,
+    )
+    .unwrap();
+    assert_eq!(reissued_decision.decision, qualified.decision.decision);
+    assert!(matches!(
+        revalidate(
+            &qualified,
+            &bundle,
+            &fixture.roles,
+            &reissued,
+            /*now*/ 50
+        ),
+        Err(ProductEvaluationError::Binding(
+            "qualification use evidence"
+        ))
+    ));
+
+    let mut changed_roles = fixture.roles.clone();
+    changed_roles[0].role = MetricRoleV2::PrimarySuperiority {
+        minimum_improvement: FixedQ32::from_raw(1),
+    };
+    let (_, changed_role_evidence, _) = signed_context(&bundle, &changed_roles);
+    assert!(
+        revalidate(
+            &qualified,
+            &bundle,
+            &changed_roles,
+            &changed_role_evidence,
+            /*now*/ 50,
+        )
+        .is_err()
+    );
+    assert!(
+        revalidate(
+            &qualified,
+            &bundle,
+            &fixture.roles,
+            &evidence,
+            /*now*/ 91
+        )
+        .is_err()
+    );
+    let mut changed_publication = qualified.clone();
+    changed_publication.publication_digest = digest("different-publication");
+    assert!(
+        revalidate(
+            &changed_publication,
+            &bundle,
+            &fixture.roles,
+            &evidence,
+            /*now*/ 50,
+        )
+        .is_err()
+    );
+    assert_eq!(sink.persisted, vec![qualified.publication_digest]);
+    assert_eq!(fixture.provider.release_count, 1);
+
+    let decision_mutations: [fn(&mut ProductQualificationReceiptV1); 9] = [
+        |receipt| receipt.decision.decision.evaluation_id = id("substituted-evaluation"),
+        |receipt| receipt.decision.decision.candidate_id = id("substituted-candidate"),
+        |receipt| receipt.decision.decision.baseline_id = id("substituted-baseline"),
+        |receipt| {
+            receipt.decision.decision.disposition = match receipt.decision.decision.disposition {
+                IndependentEvaluationDispositionV1::EligibleForIndependentSelection => {
+                    IndependentEvaluationDispositionV1::Ineligible
+                }
+                IndependentEvaluationDispositionV1::Ineligible
+                | IndependentEvaluationDispositionV1::InsufficientEvidence => {
+                    IndependentEvaluationDispositionV1::EligibleForIndependentSelection
+                }
+            };
+        },
+        |receipt| {
+            receipt.decision.decision.disposition = match receipt.decision.decision.disposition {
+                IndependentEvaluationDispositionV1::InsufficientEvidence => {
+                    IndependentEvaluationDispositionV1::Ineligible
+                }
+                IndependentEvaluationDispositionV1::EligibleForIndependentSelection
+                | IndependentEvaluationDispositionV1::Ineligible => {
+                    IndependentEvaluationDispositionV1::InsufficientEvidence
+                }
+            };
+        },
+        |receipt| receipt.decision.decision.failed_metrics = vec![id("substituted-failed-metric")],
+        |receipt| {
+            receipt.decision.decision.evidence_digest = digest("substituted-decision-evidence")
+        },
+        |receipt| receipt.decision.trust_digest = digest("substituted-trust"),
+        |receipt| receipt.decision.authentication_digest = digest("substituted-authentication"),
+    ];
+    for mutate in decision_mutations {
+        let mut changed = qualified.clone();
+        mutate(&mut changed);
+        assert!(changed.validate_integrity().is_err());
+    }
 
     let mut changed_generator = qualified;
     changed_generator.generator.principal_id = id("substituted-generator");
@@ -767,3 +984,74 @@ mod artifact_tests;
 
 #[path = "risk_budget_tests.rs"]
 mod risk_budget_tests;
+
+#[test]
+fn product_runner_rejects_changed_plans_before_consuming_or_releasing_holdout() {
+    let changes: [fn(&mut TemporalEvaluationPlan); 3] = [
+        |plan| plan.fold.training_watermark += 1,
+        |plan| plan.ope.outcome_watermark += 1,
+        |plan| plan.confidence.family_alpha_ppm += 1,
+    ];
+    for change in changes {
+        for change_candidate in [true, false] {
+            let mut fixture = fixture();
+            let frozen = match freeze_product_evaluation_plan_v1(
+                fixture.cross_fold.clone(),
+                fixture.roles.clone(),
+                fixture.sources.clone(),
+                &fixture.candidate_plan,
+                &fixture.baseline_plan,
+            ) {
+                Ok(value) => value,
+                Err(error) => panic!("freeze product plan: {error}"),
+            };
+            let owner = match FencedFinalHoldoutOwnerV1::initialize(
+                MemoryCas::default(),
+                digest("holdout-plan-integrity-binding"),
+                HoldoutWriterFenceV1 {
+                    owner_id: id("evaluation-owner"),
+                    generation: 1,
+                    lease_digest: digest("lease-1"),
+                },
+            ) {
+                Ok(value) => value,
+                Err(error) => panic!("fenced owner: {error}"),
+            };
+            let mut runner = ProductEvaluationRunnerV1::new(owner);
+            let original_anchor = runner.holdout_anchor();
+            let mut candidate = fixture.candidate_plan.clone();
+            let mut baseline = fixture.baseline_plan.clone();
+            change(if change_candidate {
+                &mut candidate
+            } else {
+                &mut baseline
+            });
+            let invalid = runner.evaluate_temporal_comparison(
+                &frozen,
+                &candidate,
+                &baseline,
+                &mut fixture.provider,
+            );
+            assert_eq!(
+                (runner.holdout_anchor(), fixture.provider.release_count),
+                (original_anchor, 0)
+            );
+            assert!(matches!(
+                invalid,
+                Err(ProductEvaluationError::Binding("temporal execution plan"))
+            ));
+
+            let valid = runner.evaluate_temporal_comparison(
+                &frozen,
+                &fixture.candidate_plan,
+                &fixture.baseline_plan,
+                &mut fixture.provider,
+            );
+            assert!(valid.is_ok(), "unchanged frozen plan: {valid:?}");
+            assert_eq!(fixture.provider.release_count, 1);
+        }
+    }
+}
+
+#[path = "product_final_window_original_tests.rs"]
+mod original_final_windows;

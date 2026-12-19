@@ -283,6 +283,31 @@ async fn dispatch_pass<
             break;
         };
         stats.claimed += 1;
+        if claim.record().attempts > config.max_attempts {
+            // A terminal observation may have committed before its outbox
+            // settlement. Recover that known result before parking uncertainty;
+            // preparation keeps the original identity checks and uses no grant.
+            let prepared = timed_sqlite(
+                stats,
+                store.prepare_outbox_dispatch(claim.record(), clock.now_ms()?),
+            )
+            .await
+            .map_err(store_error)?;
+            if prepared.state.is_terminal() {
+                close_observed_terminal(store, claim, &prepared, &clock, stats).await?;
+                continue;
+            }
+            // Recovery still mints an exact claim, but an exhausted earlier
+            // attempt must not consume another grant or enter the transport.
+            timed_sqlite(
+                stats,
+                store.park_exhausted_outbox_claim(claim, config.max_attempts, clock.now_ms()?),
+            )
+            .await
+            .map_err(store_error)?;
+            stats.indeterminate += 1;
+            continue;
+        }
         match admit_claim(store, transport, authorizer, claim, &clock, cancel, stats).await {
             Ok(Admission::AlreadyTerminal) => {}
             Ok(Admission::Entered(entered)) => {

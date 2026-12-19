@@ -13,7 +13,18 @@ concurrency:
 
 jobs:
   windows-crash-tail:
-    runs-on: windows-latest
+    name: Native Windows recovery — ${{ matrix.target }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            target: x86_64-pc-windows-msvc
+            nextest: 0.9.103
+          - runner: windows-11-arm
+            target: aarch64-pc-windows-msvc
+            nextest: 0.9.111
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 40
     defaults:
       run:
@@ -25,6 +36,12 @@ jobs:
       CARGO_PROFILE_TEST_DEBUG: "0"
       CARGO_PROFILE_DEV_DEBUG: "0"
     steps:
+      - name: Enable Git long paths before checkout (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        working-directory: ${{ runner.temp }}
+        run: git config --global core.longpaths true
+
       - name: Checkout exact candidate
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
         with:
@@ -34,15 +51,20 @@ jobs:
       - uses: ./.github/actions/setup-ci
 
       - name: Install pinned Rust toolchain
-        uses: dtolnay/rust-toolchain@d86e0fa8f147d6539442c26a61ebba8becc19489 # 1.96.0
+        uses: dtolnay/rust-toolchain@c45f46d541e3dc26a86abfd256b18729ac90892f # 1.99.0
         with:
           components: rustfmt
-          targets: x86_64-pc-windows-msvc
+          targets: ${{ matrix.target }}
+
+      - uses: ./.github/actions/setup-msvc-env
+        if: matrix.target == 'aarch64-pc-windows-msvc'
+        with:
+          target: ${{ matrix.target }}
 
       - name: Install pinned nextest
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532 # v2.62.49
         with:
-          tool: nextest@0.9.103
+          tool: nextest@${{ matrix.nextest }}
 
       - name: Verify immutable checkout and Cargo graph
         env:
@@ -54,9 +76,28 @@ jobs:
 
       - name: Run native Windows scope-lane WAL recovery
         run: >-
-          just test --locked --target x86_64-pc-windows-msvc
+          just test --locked --target ${{ matrix.target }}
           --lib -p codex-hepta-control-plane scope_lane_wal
           --test-threads 1 --retries 0 --no-tests fail
+
+      - name: Verify native private-state gate failure semantics
+        run: python ../.github/scripts/test_windows_private_state_gate.py
+
+      - name: Run native private-state, file-identity and TLS tests
+        id: private-state
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          HEPTA_NATIVE_WINDOWS_TARGET: ${{ matrix.target }}
+        run: python ../.github/scripts/run_windows_private_state.py
+
+      - name: Preserve native private-state qualification evidence
+        if: always() && steps.private-state.outputs.artifacts != ''
+        uses: actions/upload-artifact@bbbca2ddaa5d8feaa63e36b76fdaad77386f024f # v7.0.0
+        with:
+          name: windows-native-${{ matrix.target }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ steps.private-state.outputs.artifacts }}
+          if-no-files-found: error
+          retention-days: 14
 
       - name: Check control-plane source formatting
         run: cargo fmt --package codex-hepta-control-plane -- --check

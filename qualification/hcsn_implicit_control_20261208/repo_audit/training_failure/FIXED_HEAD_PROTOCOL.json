@@ -1,0 +1,11 @@
+{
+  "purpose": "Separate information present in fixed hidden features from failure of the original joint Adam updates. This is a diagnostic, not another candidate in the sealed classifier benchmark.",
+  "data_scope": "Original cloud fit/validation split only. Do not load the official test array.",
+  "fixed_feature_sets": ["initial live 85101", "initial frozen 85101", "initial live 85102", "initial frozen 85102", "selected epoch40 live 85101", "raw 16 coordinate baseline"],
+  "preprocessing": "Fit-only centering and column scaling with floor 1e-12, followed by full-rank SVD whitening. Discard singular directions below 1e-12 of the largest singular value. Apply the same affine map to validation.",
+  "objective": "Mean 10-class cross entropy plus 0.5 * 1e-4 * squared Frobenius norm of all head coefficients including the intercept.",
+  "optimizer": "L-BFGS-B from zero, analytic gradient, maximum 2000 iterations, gradient tolerance 1e-8, function tolerance 1e-13, max line searches 50.",
+  "selection": "No validation selection or tuning. Report the single terminal fit and its convergence status even if it fails.",
+  "timing": "Report feature extraction, whitening, and head fit separately. No comparison to full-network training speed is inferred.",
+  "outputs": "Diagnostic heads and preprocessing are stored separately from original checkpoints; no source or original parameter file is modified."
+}

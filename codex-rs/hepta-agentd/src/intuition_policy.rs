@@ -1031,7 +1031,7 @@ mod tests {
         );
         let host = AgentdIntuitionPolicyHostV1::new(
             agent_id.clone(),
-            7,
+            /*spawn_generation*/ 7,
             verifier,
             AgentdIntuitionPolicyPinsV1 {
                 model_artifact_digest: digest("model"),
@@ -1040,9 +1040,12 @@ mod tests {
             },
         )
         .expect("host");
-        assert!(host.require_identity(&agent_id, 7).is_ok());
+        assert!(
+            host.require_identity(&agent_id, /*spawn_generation*/ 7)
+                .is_ok()
+        );
         assert!(matches!(
-            host.require_identity(&agent_id, 8),
+            host.require_identity(&agent_id, /*spawn_generation*/ 8),
             Err(AgentdIntuitionPolicyError::GenerationFence)
         ));
         assert!(!host.is_product_ready());
@@ -1088,15 +1091,29 @@ mod tests {
 
     #[test]
     fn prepared_time_rejects_expiry_and_clock_rollback() {
-        assert!(validate_prepared_time(150, 200, 150).is_ok());
-        assert!(validate_prepared_time(150, 200, 199).is_ok());
+        assert!(
+            validate_prepared_time(
+                /*prepared_at*/ 150, /*qualification_expires_at*/ 200, /*now*/ 150
+            )
+            .is_ok()
+        );
+        assert!(
+            validate_prepared_time(
+                /*prepared_at*/ 150, /*qualification_expires_at*/ 200, /*now*/ 199
+            )
+            .is_ok()
+        );
         assert!(matches!(
-            validate_prepared_time(150, 200, 149),
+            validate_prepared_time(
+                /*prepared_at*/ 150, /*qualification_expires_at*/ 200, /*now*/ 149
+            ),
             Err(AgentdIntuitionPolicyError::PreparedClockReversed)
         ));
         for now in [200, 201, u64::MAX] {
             assert!(matches!(
-                validate_prepared_time(150, 200, now),
+                validate_prepared_time(
+                    /*prepared_at*/ 150, /*qualification_expires_at*/ 200, now
+                ),
                 Err(AgentdIntuitionPolicyError::PreparedEvidenceExpired)
             ));
         }
@@ -1133,7 +1150,7 @@ mod tests {
         let pins = AgentdIntuitionPolicyPinsV2 {
             policy_profile_digest: digest("profile"),
             policy_digest: digest("policy"),
-            policy_generation: PolicyGeneration::new(4).expect("generation"),
+            policy_generation: PolicyGeneration::new(/*value*/ 4).expect("generation"),
             objective_class_digest: digest("class"),
             model_artifact_digest: digest("model"),
             scorer_contract_digest: digest("scorer"),
@@ -1143,7 +1160,13 @@ mod tests {
             rng_owner_digest: Some(digest("rng")),
         };
         let binding = |value: &AgentdIntuitionPolicyPinsV2| {
-            product_host_binding_digest(&agent, 7, digest("trust"), value, digest("authentication"))
+            product_host_binding_digest(
+                &agent,
+                /*spawn_generation*/ 7,
+                digest("trust"),
+                value,
+                digest("authentication"),
+            )
         };
         let original = binding(&pins);
         for field in 0..11 {
@@ -1151,7 +1174,10 @@ mod tests {
             match field {
                 0 => changed.policy_profile_digest = digest("changed-profile"),
                 1 => changed.policy_digest = digest("changed-policy"),
-                2 => changed.policy_generation = PolicyGeneration::new(5).expect("generation"),
+                2 => {
+                    changed.policy_generation =
+                        PolicyGeneration::new(/*value*/ 5).expect("generation")
+                }
                 3 => changed.objective_class_digest = digest("changed-class"),
                 4 => changed.model_artifact_digest = digest("changed-model"),
                 5 => changed.scorer_contract_digest = digest("changed-scorer"),

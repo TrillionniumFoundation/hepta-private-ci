@@ -1,0 +1,54 @@
+{
+  "schema": "hepta-reviewed-historical-workflow-source-v1",
+  "source_head": "e5f847390bd1bc7b163493e611ed135581808da6",
+  "source_refs": [
+    "research/native24-owner-adapter-20261210-local"
+  ],
+  "source_tree": "f33c552ac551aee5b2c4fcdaea3da6106e062680",
+  "ordered_source_parents": [
+    "b99c3e6ba7eeb40144f1bbf1761e57d417408b8b"
+  ],
+  "reviewed_target": "ec89c1ec3069a6bd7fbe30f3c152b65e84173ad1",
+  "target_tree": "698b6c1038e44955dc12403cfff656cb6368b700",
+  "all_actual_bases": [
+    "b99c3e6ba7eeb40144f1bbf1761e57d417408b8b"
+  ],
+  "introduced_commits": [
+    "e5f847390bd1bc7b163493e611ed135581808da6"
+  ],
+  "original_path": ".github/workflows/pft-native24-agentd-retire.yml",
+  "original_state": [
+    "100644",
+    "blob",
+    "eff79117c3230c6c036a9554eedc835b519e9284"
+  ],
+  "retained_path": "qualification/main-consolidation/native24-retirement-e5f8/pft-native24-agentd-retire.yml.source",
+  "retained_state": [
+    "100644",
+    "blob",
+    "eff79117c3230c6c036a9554eedc835b519e9284"
+  ],
+  "source_bytes": 483,
+  "source_sha256": "203e0e7f87820169ce4a62164e76792e1b90695a13c8e51da817164fe0a4470c",
+  "original_scope": [
+    ".github/workflows/pft-native24-agentd-retire.yml"
+  ],
+  "manual_review": "The complete 24-line add-file donor diff and 483-byte source were read. This is a one-time branch-specific concurrency cancellation trigger: push only on research/native24-owner-adapter-20261210-local and only for its own workflow path, same pft-native24-agentd-${github.ref} group, cancel-in-progress true, contents read, and its only job has if false. It adds no Rust runtime or validation assertion.",
+  "disposition": "Retain the exact historical cancellation workflow under qualification with its source commit and original event/group boundaries. Do not restore it to active CI. The current original native24 research workflow was read in full and pinned: it uses the same branch/group, cancel-in-progress false and different path triggers, so this review does not substitute an inert cancellation record for native24 execution or claim to cancel a current run.",
+  "additional_evidence": "No historical cancellation, CI dispatch, native test or queued-run state is inferred or performed. The genuine source commit remains the source-history parent of a future normal merge.",
+  "supporting_current_states": [
+    {
+      "path": ".github/workflows/pft-native24-agentd.yml",
+      "state": [
+        "100644",
+        "blob",
+        "59ace4ec939251ade60b0334282dc30d578733cf"
+      ],
+      "bytes": 2998,
+      "sha256": "7b0b8dc584ea60567a3872f5e2b8ad8230f60b4f332ebfb9ca146226a8289d69"
+    }
+  ],
+  "external_source_metadata": null,
+  "active_runtime_or_execution_qualification_claimed": false,
+  "source_history_preservation_only": true
+}

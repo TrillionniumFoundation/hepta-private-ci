@@ -71,7 +71,8 @@ pub(crate) fn verified_fixture_current_view(
     let verifier = ArtifactOwnerVerifierV1::new(ArtifactOwnerTrustV1 {
         registry_id: registry_id.clone(),
         withdrawal_scope_digest: scope_digest,
-        minimum_registry_generation: Generation::new(1).map_err(|error| error.to_string())?,
+        minimum_registry_generation: Generation::new(/*value*/ 1)
+            .map_err(|error| error.to_string())?,
         genesis_predecessor_head_digest: Digest32::ZERO,
         minimum_authority_epoch: 1,
         writer_signers: vec![signer.clone()],

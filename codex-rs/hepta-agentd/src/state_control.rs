@@ -25,6 +25,7 @@ use crate::LifecycleSnapshot;
 use crate::SessionIngress;
 use crate::SessionTransport;
 use crate::cognitive_context::CognitiveContextError;
+use crate::dev_native_record_diagnostics::DevNativeRecordStage;
 
 use super::AgentdState;
 use super::poisoned_state;
@@ -40,6 +41,10 @@ const COGNITIVE_CONTROL_UNAVAILABLE_CODE: &str = "cognitive_control_unavailable"
 const COGNITIVE_CONTROL_UNAVAILABLE_MESSAGE: &str =
     "this Agent's private cognitive control storage is unavailable";
 const COGNITIVE_READ_UNAVAILABLE_CODE: &str = "cognitive_read_unavailable";
+
+#[path = "native_memory_control.rs"]
+mod native_memory_control;
+use native_memory_control::NativeMemoryOperation;
 
 impl AgentdState {
     pub(crate) async fn response(
@@ -77,6 +82,20 @@ impl AgentdState {
                 runtime.fenced,
             )
         };
+        // These original methods write through the raw Store. They cannot run
+        // beside the new current-cut owner without consuming its exact Pending.
+        #[cfg(unix)]
+        if self.dev_native_record_host.get().is_some()
+            && matches!(
+                &method,
+                crate::AgentdMethod::MemoryFederationGrant { .. }
+                    | crate::AgentdMethod::MemoryFederationRevoke { .. }
+            )
+        {
+            return Err(AgentdError::Protocol(
+                "federation mutation is unavailable with the dev native Memory owner".to_string(),
+            ));
+        }
         let automation = self.automation.lock().map_err(poisoned_state)?.clone();
         let cognitive = self.cognitive.lock().map_err(poisoned_state)?.clone();
         // Automation remains an explicitly optional plane and therefore does
@@ -84,36 +103,97 @@ impl AgentdState {
         // represented by critical_stores_ready, which is frozen only after
         // owner-local startup completes under the generation fence.
         let payload = match method {
+            crate::AgentdMethod::MemoryCellReadStart { request } => {
+                self.native_memory_control(NativeMemoryOperation::Start(request))
+                    .await?
+            }
+            crate::AgentdMethod::MemoryCellReadStatus { invocation_id } => {
+                self.native_memory_control(NativeMemoryOperation::Status(invocation_id))
+                    .await?
+            }
+            crate::AgentdMethod::DevNativeRecordRemember { record_json } => {
+                require_cognitive_control_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )
+                .map_err(|_| {
+                    AgentdError::Protocol(
+                        DevNativeRecordStage::BeforeBeginControlReady
+                            .public_stage_message()
+                            .to_string(),
+                    )
+                })?;
+                #[cfg(unix)]
+                {
+                    let host = self.dev_native_record_host.get().ok_or_else(|| {
+                        AgentdError::Protocol(
+                            DevNativeRecordStage::BeforeBeginHostConfigured
+                                .public_stage_message()
+                                .to_string(),
+                        )
+                    })?;
+                    return host
+                        .remember(self, request_id, record_json)
+                        .await
+                        .map_err(|stage| {
+                            AgentdError::Protocol(stage.public_stage_message().to_string())
+                        });
+                }
+                #[cfg(not(unix))]
+                {
+                    let _ = record_json;
+                    return Err(AgentdError::Protocol(
+                        "dev native record persistence requires Unix".to_string(),
+                    ));
+                }
+            }
             crate::AgentdMethod::Capabilities => {
                 let mut capabilities = vec![
                     crate::AgentdCapability::new(
                         crate::AGENTD_CAPABILITY_AUTOMATION_CALENDAR_V2,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 ];
+                capabilities.push(
+                    crate::AgentdCapability::new(
+                        crate::AGENTD_CAPABILITY_AUTOMATION_LIST_PAGE_V1,
+                        /*major*/ 1,
+                        /*minor*/ 0,
+                    )
+                    .map_err(AgentdError::Protocol)?,
+                );
                 if self.automation_effect_host().is_some() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_AUTOMATION_EXTERNAL_EFFECT,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.evidence.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("kernel.evidence", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "kernel.evidence",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 capabilities.push(
                     crate::AgentdCapability::new(
                         crate::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY,
-                        1,
-                        0,
+                        /*major*/ 1,
+                        /*minor*/ 0,
                     )
                     .map_err(AgentdError::Protocol)?,
                 );
@@ -127,16 +207,38 @@ impl AgentdState {
                 );
                 if self.objective_runtime.get().is_some() {
                     capabilities.push(
-                        crate::AgentdCapability::new("objective.start", 1, 0)
-                            .map_err(AgentdError::Protocol)?,
+                        crate::AgentdCapability::new(
+                            "objective.start",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            "objective.admission.read",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
+                    );
+                }
+                if self.native_memory_cell.get().is_some() {
+                    capabilities.push(
+                        crate::AgentdCapability::new(
+                            "memory.cell.native",
+                            /*major*/ 1,
+                            /*minor*/ 0,
+                        )
+                        .map_err(AgentdError::Protocol)?,
                     );
                 }
                 if self.canonical_intelligence_enabled() {
                     capabilities.push(
                         crate::AgentdCapability::new(
                             crate::AGENTD_CAPABILITY_CANONICAL_INTELLIGENCE_V1,
-                            1,
-                            0,
+                            /*major*/ 1,
+                            /*minor*/ 0,
                         )
                         .map_err(AgentdError::Protocol)?,
                     );
@@ -227,6 +329,15 @@ impl AgentdState {
                     },
                 }
             }
+            crate::AgentdMethod::ObjectiveAdmission { query } => {
+                let outcome = match self.objective_runtime.get() {
+                    Some(host) => host.admission_history(self.identity(), query),
+                    None => crate::ObjectiveAdmissionOutcome::Unknown {
+                        reason: crate::ObjectiveAdmissionUnknownReason::OwnerUnavailable,
+                    },
+                };
+                AgentdPayload::ObjectiveAdmission { outcome }
+            }
             crate::AgentdMethod::AuthBusText { request } => AgentdPayload::AuthBusTextStatus(
                 crate::authbus_ingress::submit(self, request).await?,
             ),
@@ -234,6 +345,13 @@ impl AgentdState {
                 AgentdPayload::AuthBusTextStatus(
                     crate::authbus_ingress::status(self, delivery_id).await?,
                 )
+            }
+            crate::AgentdMethod::AuthBusTextLookup { delivery_id } => {
+                let status = crate::authbus_ingress::lookup(self, &delivery_id).await?;
+                AgentdPayload::AuthBusTextLookup {
+                    delivery_id,
+                    status,
+                }
             }
             crate::AgentdMethod::KernelEvidenceAppend { request } => {
                 AgentdPayload::KernelEvidenceResult(
@@ -685,6 +803,35 @@ impl AgentdState {
                 };
                 AgentdPayload::AutomationEffectReconcile(snapshot)
             }
+            crate::AgentdMethod::AutomationListPageV1 { limit, after } => {
+                require_automation_ready(
+                    lifecycle,
+                    app_server_ready,
+                    critical_stores_ready,
+                    revocation_ready,
+                    required_ports_ready,
+                    admission_open,
+                    fenced,
+                )?;
+                if !(1..=256).contains(&limit) {
+                    return Err(AgentdError::Invalid(
+                        "automation list limit must be between 1 and 256".to_string(),
+                    ));
+                }
+                match automation {
+                    Some(store) => self.automation_result(
+                        store
+                            .list_task_page_v1(
+                                usize::from(limit),
+                                after,
+                                crate::MAX_AUTOMATION_LIST_PAGE_BYTES,
+                            )
+                            .await,
+                        AgentdPayload::AutomationTasksPageV1,
+                    )?,
+                    None => automation_unavailable(),
+                }
+            }
             crate::AgentdMethod::AutomationList { limit } => {
                 require_automation_ready(
                     lifecycle,
@@ -1109,7 +1256,7 @@ fn decode_effect_wire_hex(value: &str) -> Result<Vec<u8>, AgentdError> {
         ));
     }
     let mut output = Vec::with_capacity(value.len() / 2);
-    for pair in value.as_bytes().chunks_exact(2) {
+    for pair in value.as_bytes().as_chunks::<2>().0 {
         let high = control_hex_nibble(pair[0]).ok_or_else(|| {
             AgentdError::Invalid("automation effect wire payload contains non-hex data".to_string())
         })?;
@@ -1235,7 +1382,7 @@ fn require_run_admission_ready(
     }
 }
 
-fn require_run_reconciliation_ready(
+pub(super) fn require_run_reconciliation_ready(
     lifecycle: AgentLifecycle,
     fenced: bool,
 ) -> Result<(), AgentdError> {
@@ -1333,7 +1480,7 @@ fn wire_run_phase(value: crate::RunPhase) -> crate::AgentRunPhase {
     }
 }
 
-fn wire_run_receipt(value: crate::RunReceipt) -> crate::AgentRunReceipt {
+pub(super) fn wire_run_receipt(value: crate::RunReceipt) -> crate::AgentRunReceipt {
     crate::AgentRunReceipt {
         run_id: value.run_id,
         revision: value.revision,
@@ -1351,7 +1498,7 @@ fn wire_run_receipt(value: crate::RunReceipt) -> crate::AgentRunReceipt {
     }
 }
 
-fn wire_cancellation_disposition(
+pub(super) fn wire_cancellation_disposition(
     value: crate::CancellationDisposition,
 ) -> crate::AgentCancellationDisposition {
     match value {
@@ -1392,7 +1539,7 @@ fn require_automation_ready(
     }
 }
 
-fn now_ms() -> Result<u64, AgentdError> {
+pub(super) fn now_ms() -> Result<u64, AgentdError> {
     let millis = SystemTime::now()
         .duration_since(UNIX_EPOCH)
         .map_err(|_| AgentdError::Protocol("system clock precedes Unix epoch".to_string()))?

@@ -4,7 +4,25 @@ on:
   # Automatic pull-request and main-branch fan-out is owned by the two
   # aggregate checks. Deep qualifications remain reusable and manually runnable.
   workflow_call:
+    inputs:
+      rust_toolchain_locks:
+        description: Generate source-bound Rust compiler lock candidates only
+        type: boolean
+        default: false
+      update_cargo_workspace_lock:
+        description: Produce and retain a Cargo workspace lock candidate before Bazel diagnostics.
+        type: boolean
+        default: false
   workflow_dispatch:
+    inputs:
+      rust_toolchain_locks:
+        description: Generate source-bound Rust compiler lock candidates only
+        type: boolean
+        default: false
+      update_cargo_workspace_lock:
+        description: Produce and retain a Cargo workspace lock candidate before Bazel diagnostics.
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -15,6 +33,7 @@ concurrency:
 
 jobs:
   export-exact-source:
+    if: ${{ !inputs.rust_toolchain_locks }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -48,6 +67,7 @@ jobs:
           retention-days: 1
 
   rust-policy-diagnostics:
+    if: ${{ !inputs.rust_toolchain_locks }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -61,7 +81,9 @@ jobs:
       - uses: ./.github/actions/setup-ci-build
 
       - name: Install Rust toolchain
-        uses: dtolnay/rust-toolchain@e081816240890017053eacbb1bdf337761dc5582
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
+        with:
+          toolchain: "1.99.0"
 
       - name: Install cargo-shear
         uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
@@ -100,6 +122,7 @@ jobs:
           retention-days: 1
 
   bazel-lock-diagnostics:
+    if: ${{ !inputs.rust_toolchain_locks }}
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -115,6 +138,126 @@ jobs:
         with:
           target: x86_64-unknown-linux-gnu
           cache-scope: diagnostic-lock
+
+      - name: Install Rust for optional Cargo lock generation
+        if: ${{ inputs.update_cargo_workspace_lock }}
+        uses: dtolnay/rust-toolchain@7e38f4b43b4db5c8dd498af069a4f6196df1d067 # Explicit toolchain input
+        with:
+          toolchain: "1.99.0"
+
+      - name: Produce optional Cargo workspace lock candidate
+        if: ${{ inputs.update_cargo_workspace_lock }}
+        env:
+          EXPECTED_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+          RUSTUP_TOOLCHAIN: 1.99.0
+          CARGO_TERM_COLOR: never
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_SHA"
+          git diff --exit-code
+          git diff --cached --exit-code
+          output=.hepta-diagnostics/cargo-workspace-lock
+          mkdir -p "$output"
+          printf '%s\n' "$EXPECTED_SHA" > "$output/source-sha.txt"
+          git rev-parse 'HEAD^{tree}' > "$output/source-tree.txt"
+          cp codex-rs/Cargo.lock "$output/Cargo.lock.before"
+          set +e
+          (cd codex-rs && cargo update --workspace) > "$output/cargo-update.log" 2>&1
+          update_status=$?
+          printf '%s\n' "$update_status" > "$output/cargo-update.exit"
+          cp codex-rs/Cargo.lock "$output/Cargo.lock"
+          git diff --no-ext-diff --binary -- codex-rs/Cargo.lock > "$output/Cargo.lock.patch"
+          sha256sum "$output/Cargo.lock.before" "$output/Cargo.lock" "$output/Cargo.lock.patch" > "$output/SHA256SUMS"
+          python3 - <<'PY' > "$output/lock-validation.json" 2> "$output/lock-validation.stderr"
+          import collections
+          import hashlib
+          import json
+          import os
+          from pathlib import Path
+          import subprocess
+          import sys
+          import tomllib
+
+          output = Path(".hepta-diagnostics/cargo-workspace-lock")
+          before_bytes = (output / "Cargo.lock.before").read_bytes()
+          after_bytes = (output / "Cargo.lock").read_bytes()
+          before = tomllib.loads(before_bytes.decode("utf-8"))
+          after = tomllib.loads(after_bytes.decode("utf-8"))
+
+          def git(*args):
+              return subprocess.check_output(["git", *args])
+
+          def external_records(lock):
+              return collections.Counter(
+                  json.dumps(package, sort_keys=True, separators=(",", ":"))
+                  for package in lock.get("package", [])
+                  if package.get("source") is not None
+              )
+
+          def local_records(lock):
+              return [package for package in lock.get("package", [])
+                      if package.get("source") is None]
+
+          old_external = external_records(before)
+          new_external = external_records(after)
+          changed = git("diff", "--name-only", "--no-renames", "-z", "HEAD", "--").split(b"\0")
+          changed = [path.decode("utf-8") for path in changed if path]
+          staged = git("diff", "--cached", "--name-only", "-z").split(b"\0")
+          staged = [path.decode("utf-8") for path in staged if path]
+          untracked = git("ls-files", "--others", "--exclude-standard", "-z").split(b"\0")
+          untracked = [path.decode("utf-8") for path in untracked
+                       if path and not path.startswith(b".hepta-diagnostics/")]
+          head = git("rev-parse", "HEAD").decode().strip()
+          report = {
+              "expected_source_sha": os.environ["EXPECTED_SHA"],
+              "observed_source_sha": head,
+              "source_tree": git("rev-parse", "HEAD^{tree}").decode().strip(),
+              "cargo_update_exit": int((output / "cargo-update.exit").read_text()),
+              "before_sha256": hashlib.sha256(before_bytes).hexdigest(),
+              "after_sha256": hashlib.sha256(after_bytes).hexdigest(),
+              "before_package_count": len(before.get("package", [])),
+              "after_package_count": len(after.get("package", [])),
+              "external_records_unchanged": old_external == new_external,
+              "external_records_removed": list((old_external - new_external).elements()),
+              "external_records_added": list((new_external - old_external).elements()),
+              "local_records_before": local_records(before),
+              "local_records_after": local_records(after),
+              "changed_tracked_paths": changed,
+              "changed_index_paths": staged,
+              "unexpected_untracked_paths": untracked,
+              "lock_version_unchanged": before.get("version") == after.get("version"),
+              "scope": "Generated candidate only; no product build or test requested.",
+          }
+          report["accepted_for_bazel_diagnostic"] = (
+              head == os.environ["EXPECTED_SHA"]
+              and report["cargo_update_exit"] == 0
+              and report["external_records_unchanged"]
+              and report["lock_version_unchanged"]
+              and set(changed) <= {"codex-rs/Cargo.lock"}
+              and not staged
+              and not untracked
+          )
+          print(json.dumps(report, indent=2, sort_keys=True))
+          sys.exit(0 if report["accepted_for_bazel_diagnostic"] else 1)
+          PY
+          verification_status=$?
+          printf '%s\n' "$verification_status" > "$output/lock-validation.exit"
+          set -e
+          if [ "$update_status" -ne 0 ]; then
+            exit "$update_status"
+          fi
+          exit "$verification_status"
+
+      - name: Retain optional Cargo workspace lock candidate
+        if: ${{ always() && inputs.update_cargo_workspace_lock }}
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: hepta-cargo-workspace-lock-${{ github.event.pull_request.head.sha || github.sha }}
+          path: .hepta-diagnostics/cargo-workspace-lock
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 1
 
       - name: Generate exact Bazel lock candidate
         shell: bash
@@ -143,6 +286,7 @@ jobs:
           retention-days: 1
 
   python-sdk-diagnostics:
+    if: ${{ !inputs.rust_toolchain_locks }}
     runs-on: ubuntu-24.04
     timeout-minutes: 20
     steps:
@@ -187,6 +331,7 @@ jobs:
           retention-days: 1
 
   python-format-candidate:
+    if: ${{ !inputs.rust_toolchain_locks }}
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
@@ -231,3 +376,79 @@ jobs:
           include-hidden-files: true
           if-no-files-found: error
           retention-days: 1
+
+  rust-toolchain-locks:
+    if: inputs.rust_toolchain_locks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      NIX_CONFIG: experimental-features = nix-command flakes
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - uses: facebook/install-dotslash@1e4e7b3e07eaca387acb98f1d4720e0bee8dbb6a
+      - uses: bazel-contrib/setup-bazel@c5acdfb288317d0b5c0bbd7a396a3dc868bb0f86
+        with:
+          bazelisk-version: 1.28.1
+      - name: Reject dirty input source before lock generation
+        uses: ./.github/actions/check-clean-worktree
+      - name: Record exact input source
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+          mkdir -p "$RUNNER_TEMP/rust-toolchain-locks"
+          git rev-parse HEAD HEAD^{tree} > "$RUNNER_TEMP/rust-toolchain-locks/source.txt"
+          cp MODULE.bazel.lock "$RUNNER_TEMP/rust-toolchain-locks/MODULE.bazel.lock.before"
+          cp flake.lock "$RUNNER_TEMP/rust-toolchain-locks/flake.lock.before"
+      - name: Generate Bazel lock with the repository's pinned Bazel
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 .github/scripts/run_bazel_with_buildbuddy.py mod deps --lockfile_mode=update
+          python3 .github/scripts/run_bazel_with_buildbuddy.py mod deps --lockfile_mode=error
+      - name: Install official Nix without a daemon or credential configuration
+        shell: bash
+        run: |
+          set -euo pipefail
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 \
+            https://releases.nixos.org/nix/nix-2.35.2/install \
+            --output "$RUNNER_TEMP/nix-install"
+          sh "$RUNNER_TEMP/nix-install" --no-daemon --yes --no-channel-add
+          echo "$HOME/.nix-profile/bin" >> "$GITHUB_PATH"
+      - name: Refresh only the Rust overlay input and evaluate all Nix systems
+        shell: bash
+        run: |
+          set -euo pipefail
+          nix flake update rust-overlay
+          for system in x86_64-linux aarch64-linux x86_64-darwin aarch64-darwin; do
+            nix eval --no-write-lock-file --raw ".#packages.${system}.codex-rs.drvPath"
+            nix eval --no-write-lock-file --raw ".#devShells.${system}.default.drvPath"
+          done
+      - name: Verify official Rust archive hashes and bind generated artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          output="$RUNNER_TEMP/rust-toolchain-locks"
+          curl --proto '=https' --tlsv1.2 --fail --location --retry 3 \
+            https://static.rust-lang.org/dist/channel-rust-1.99.0.toml \
+            --output "$output/channel-rust-1.99.0.toml"
+          git diff --cached --exit-code
+          unexpected_untracked="$(git ls-files --others --exclude-standard)"
+          if [[ -n "$unexpected_untracked" ]]; then
+            printf '%s\n' "$unexpected_untracked" >&2
+            exit 1
+          fi
+          python3 .github/scripts/verify_rust_toolchain_locks.py "$output"
+          cp MODULE.bazel.lock flake.lock "$output/"
+          git diff --binary -- MODULE.bazel.lock flake.lock > "$output/generated-locks.patch"
+          (cd "$output" && sha256sum MODULE.bazel.lock flake.lock MODULE.bazel.lock.before flake.lock.before generated-locks.patch source.txt receipt.json channel-rust-1.99.0.toml > SHA256SUMS)
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: rust-toolchain-locks-${{ github.sha }}-${{ github.run_id }}
+          path: ${{ runner.temp }}/rust-toolchain-locks/
+          if-no-files-found: error
+          retention-days: 7

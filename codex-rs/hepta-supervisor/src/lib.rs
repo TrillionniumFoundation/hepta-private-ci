@@ -18,7 +18,10 @@ mod lock_telemetry;
 mod matrix;
 mod model;
 mod module_runtime;
+mod observation;
 mod process_deadline;
+mod process_exit_recovery;
+mod process_exit_witness;
 #[cfg(feature = "qualification")]
 mod qualification_faults;
 mod recovery;
@@ -112,6 +115,7 @@ pub use module_runtime::RuntimeModuleInitializationWitnessV1;
 pub use module_runtime::RuntimeModuleRetirementWitnessV1;
 pub use module_runtime::RuntimeModuleSupervisorErrorV1;
 pub use module_runtime::RuntimeModuleSupervisorV1;
+pub use observation::SupervisordObservationV1;
 pub use process_deadline::ProcessDeadlineOutcomeV1;
 pub use process_deadline::ProcessDeadlinePolicyErrorV1;
 pub use process_deadline::ProcessDeadlinePolicyV1;

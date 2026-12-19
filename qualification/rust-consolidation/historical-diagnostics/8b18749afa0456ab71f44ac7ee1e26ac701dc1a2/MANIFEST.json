@@ -1,0 +1,61 @@
+{
+  "active_retention": [],
+  "all_parent_patch_sha256": [
+    "8301891a9533883904dbe5aed39674b45e84a7325bb81a52ef7ea3958a8c6ff6"
+  ],
+  "archive_behavior": {
+    "archive_file_mode": "100644",
+    "old_expected_pass_counts_are_current_results": false,
+    "old_workflow_executed_in_consolidation": false,
+    "original_file_bytes_preserved": true,
+    "original_modes_recorded": true,
+    "recognized_active_workflow": false
+  },
+  "classification": "historical fixed-source Bazel and operator diagnostic",
+  "original_commit_sha256": "d54cc03cb19c9c6d955a47f5e888925d3cef0ad0477e8e643da78610521ee4cc",
+  "original_parents": [
+    "f28af9b7700a61fbbcdcc121521cb879297d5e31"
+  ],
+  "preserved_original_files": [
+    {
+      "archive_mode": "100644",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/8b18749afa0456ab71f44ac7ee1e26ac701dc1a2/.github/workflows/hepta-pinned-normal-bazel-operator.yml",
+      "byte_identical": true,
+      "bytes": 19627,
+      "mode": "100644",
+      "oid": "6a920ba997bbe596a220c2dfe44da986fe2c69cc",
+      "path": ".github/workflows/hepta-pinned-normal-bazel-operator.yml",
+      "sha256": "358ac2e3df4890e9abb5da4ac663e8e62655a13c8100707f9b2554e3712cd073"
+    }
+  ],
+  "schema": "rust-consolidation-inert-diagnostic-source/v1",
+  "source_commit": "8b18749afa0456ab71f44ac7ee1e26ac701dc1a2",
+  "source_ref": "test/hepta-normal-bazel-operator-20261103",
+  "source_review": {
+    "classification": "historical fixed-source Bazel and operator diagnostic",
+    "permissions": {
+      "actions": "read",
+      "contents": "read"
+    },
+    "pins": {
+      "base": "3a81000aae08c658276958d678874aca4db5eedd",
+      "bazel": "9.3.0",
+      "dependency_artifact": "13245890316",
+      "dependency_declaration": "dc69725d957c79d8737eb5fbedfe6f213252317a",
+      "dependency_run": "41664243615",
+      "dependency_workflow": "4a78bf9314197ef5a8ea97f67134fdac6795589f",
+      "head": "f28af9b7700a61fbbcdcc121521cb879297d5e31",
+      "prospective_merge": "a809cc504d56048cf73b8c042c5f9a40939c38e6",
+      "tested_tree": "0d2e7a13950b07b127e24d83ae984f0157dae22a"
+    },
+    "qualification_boundary": "The file is preserved outside the active workflow directory. No current native, pressure, business or required-check qualification is granted.",
+    "ref": "test/hepta-normal-bazel-operator-20261103",
+    "scope": "Robrix2 + normal IPC1 + complete operator25 = 28 native entries per pinned head/prospective-merge and GNU/musl cell.",
+    "source": "8b18749afa0456ab71f44ac7ee1e26ac701dc1a2",
+    "summary": "Branch-specific no-PR historical observation harness. It binds exact commit/tree/parent and bounded object availability, checks the fixed AWS-LC metadata and archive bytes, and runs three selected target scopes. Its authored reader checks one unsharded attempt, exact native case names/counts and one discovered ELF. These source assertions are not evidence that this review executed the workflow.",
+    "write_scope": "Runner-local Bazel outputs, downloaded fixed artifact and diagnostic files; Actions artifact upload. No source branch publication command."
+  },
+  "unique_history": [
+    "8b18749afa0456ab71f44ac7ee1e26ac701dc1a2"
+  ]
+}

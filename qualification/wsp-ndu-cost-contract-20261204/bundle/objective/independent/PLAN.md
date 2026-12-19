@@ -1,0 +1,11 @@
+# Independent greedy verification of a frozen cost-objective diagnostic
+
+The producer uses exact-rational simplex-box vertex enumeration with recursive Bellman caching. This verifier is independently written, imports neither diagnose.py nor verify_cost_only.py, and uses greedy remaining-mass allocation for simplex-box extrema followed by iterative descending-tick Bellman evaluation.
+
+Use the producer's sealed two response inputs and frozen complete result/table files. Check every graph identity, exact Q32 fee, complete all-seed context closure, every legal linear and clipped-NDU action interval, unique-action gap, objective mismatch, fixed-row alias, root upper-support set and lower-positive set. Verify every retained positive-support path. Do not run a model, native executable, optimizer, or new world generator.
+
+The algorithm was selected and communicated before the producer result summary arrived. Before this verifier source was frozen, root reported the following aggregate outcomes: root-certified mismatch counts 5/0 for stored law and 6/1 for reference law, no root cost aliases, and one reference OOD all-closure alias. This is therefore not a result-blind check. Full result tables have not been read before sealing. No algorithm, tolerance, scope or threshold is selected from those aggregate counts.
+
+Seal this plan and verifier before one full verification execution. Small deterministic tests can run first. Input pins: producer seal f9245ebec05330c59d43648732c77768058445bba4f0fa92ba15ee96e3957785; producer result 69d673edc94c64c2741971e90e9ad11a27860a5e4c5781791be2b51f5c26050d. Execute once with <=120 CPU seconds, <=150 wall seconds and <=1 GiB address space. Retain failure or unknown without changing the producer artifacts or silently repeating this verification.
+
+The positive-upper support set is only a conservative reachability superset. Positive-lower paths prove legal-policy reachability, potentially under different policies for different paths. The original native state already includes charges; added objective cost is a separate argument when scores are frozen. Any fixed-row obstruction is about uniform local optimality on its declared domain, not average root return or absence of a charges input.

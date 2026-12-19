@@ -1,0 +1,224 @@
+{
+  "actual_before_freeze": {
+    "DP": 0,
+    "NN": 0,
+    "builds": 0,
+    "compiler_metadata_calls": 0,
+    "gradients": 0,
+    "original_checkpoint_experiments": 0,
+    "original_world_evaluations": 0,
+    "qualification_runs": 0,
+    "solver": 0,
+    "verifier_calls": 0
+  },
+  "authority_pins": {
+    "fixed.rs": {
+      "bytes": 935,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/source_authority/fixed.rs",
+      "sha256": "f400db811f757422339f5800de2451a7250bc582726c70c617138461ea52ead2"
+    },
+    "recursive.rs": {
+      "bytes": 5219,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/source_authority/recursive.rs",
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb"
+    }
+  },
+  "checked_i128_overflow_calls": 3,
+  "compiler": {
+    "bytes": 644784,
+    "path": "/home/qq/.rustup/toolchains/1.95.0-x86_64-unknown-linux-gnu/bin/rustc",
+    "sha256": "bff349e72704ff70bc08a234a3847338e797065bbedde5e556808bc87b7bf7c6"
+  },
+  "created_UTC": "2026-12-03T06:07:15.980830+00:00",
+  "direct_RNE_helper_calls": 7,
+  "execution": {
+    "children": "Three intended direct children: compiler version, build, qualification. Fresh owner requires initially empty own children and establishes a child subreaper. No host-wide /proc enumeration. Unexpected adopted children fail normal acceptance; only owned child cleanup is allowed. No arbitrary escaped-descendant absence attestation.",
+    "compiler_selection": "Root must bind a real executable absolute rustc file by complete bytes/SHA before freeze; no rustup/rustc network installation. Exactly one --version --verbose metadata child, one rustc build and one --qualify child after source review. No cargo invocation.",
+    "cost_scope": "self+reaped-child CPU and monotonic wall; phase caps include parent orchestration within each measured phase. Final stdout cost follows result readback and directory fsync; stdout transmission/process exit are excluded and original complete outer PTY exit/cost is additionally required. Historical or unobserved work must never be filled with zero.",
+    "disk_scope": "8 MiB RLIMIT_FSIZE per file; complete owned output <=32 MiB checked at writes and phase boundaries, including the physical 1 MiB terminal reserve; transient compiler files also included when present, no instantaneous aggregate filesystem quota claim",
+    "failure_policy": "retain all logs, steps, failure result or stdout prefix; do not change key/repeat build/qualification or expand budget implicitly. A repaired source/identity requires explicit review.",
+    "memory_scope": "2 GiB RLIMIT_AS per process, not an aggregate cgroup guarantee",
+    "network": "owner and verifier contain no network APIs; compiler toolchain is independently pinned and used offline, no dependency downloads",
+    "one_cpu": "owner selects the minimum allowed CPU and children inherit; actual affinity is returned",
+    "outer": {
+      "CPUQuota_percent": 100,
+      "host": "ai395",
+      "idempotency_key": "root-20a6-ndu-q32-certificate-v2-qualify-once",
+      "memory_max_bytes": 3221225472,
+      "timeout_seconds": 70
+    },
+    "owner_argv": [
+      "/usr/bin/python3.14",
+      "-I",
+      "-B",
+      "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/source/qualify_once.py",
+      "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/PROTOCOL_FROZEN.json"
+    ],
+    "rustc_flags": [
+      "--edition=2021",
+      "-C",
+      "opt-level=2",
+      "-C",
+      "codegen-units=1",
+      "-C",
+      "overflow-checks=yes",
+      "-C",
+      "panic=abort"
+    ],
+    "success_gate": "exact counts and all source postchecks + complete original child exit/stdout + owner original exit0 and final observed budget PASS. A standalone inner RESULT is insufficient.",
+    "timeout": "Absolute60-second owner alarm, per-child timeout and checked total observedCPU/wall; on failure a single additional5-second total cleanup deadline applies only to owned descendants. A failure may exceed the successful wall envelope and is retained. No automatic retry."
+  },
+  "expected_accepted_calls": 11,
+  "expected_rejected_calls": 14,
+  "expected_verifier_calls": 25,
+  "freeze_allowed_fields": [
+    "status",
+    "reviews",
+    "frozen_utc",
+    "compiler complete executable identity",
+    "source/output roots and corresponding exact launcher on declared execution host",
+    "Python complete executable identity on declared execution host",
+    "authority absolute paths only with fixed bytes/SHA preserved"
+  ],
+  "frozen_utc": "2026-12-03T06:11:57.986622+00:00",
+  "limits": {
+    "CPU_seconds": 30,
+    "address_space_bytes_per_process": 2147483648,
+    "build_CPU_seconds": 20,
+    "build_wall_seconds": 40,
+    "file_bytes": 8388608,
+    "minimum_free_bytes": 2147483648,
+    "output_bytes": 33554432,
+    "qualification_CPU_seconds": 5,
+    "qualification_wall_seconds": 10,
+    "terminal_reserve_bytes": 1048576,
+    "wall_seconds": 60
+  },
+  "methods": [
+    "q32_nearest_even_and_signed_limits",
+    "dag_subsolution_and_actual_strict_root",
+    "dag_clip_plateau_and_wrong_value",
+    "ratio_reversal_and_positive_denominator",
+    "transient_reset_and_divergence",
+    "rate_resources_connectivity_and_positive_time",
+    "reference_binding_and_unbound_checkpoint",
+    "checked_arithmetic_and_invalid_graph"
+  ],
+  "original_unexecuted_packet": {
+    "draft_protocol": {
+      "bytes": 7264,
+      "sha256": "4e529eb17fd4522f892dc86d6e683fdb23c50861cd7e49718471dbfd07de06e8"
+    },
+    "not_relabelled_as_executed_or_passed": true,
+    "original_source_binding": {
+      "bytes": 3261,
+      "sha256": "2e77f82b836a13b4300f19e5238211aeb4618b2aab8132b7addda4dddbd9762a"
+    },
+    "owner": {
+      "bytes": 21680,
+      "sha256": "168082811cc75b235aacf564cca99aed288f72366c4b2d2be5f57cfc3f59e0fd"
+    }
+  },
+  "output_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/execution_v1",
+  "preexecution_observability_fix": {
+    "addendum": {
+      "bytes": 920,
+      "sha256": "b38fa662b6cd1ff2e9974141ca9cb00d22b421415a11ea24f5978d06ec722594"
+    },
+    "original_review_retained": true,
+    "original_unexecuted_protocol": {
+      "bytes": 9609,
+      "sha256": "f7bf771a798ebde26b58c4a48761743d1ef20b29e4c4b4d60f9ccae0bc7e0741"
+    }
+  },
+  "profile_identity_evidence": {
+    "actual_version_process_in_this_qualification": "Still zero; exactly one after freeze.",
+    "metadata_is_not_scientific_or_build_success": true,
+    "python_full_file_metadata_read_for_this_protocol": {
+      "bytes": 7477160,
+      "path": "/usr/bin/python3.14",
+      "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41",
+      "version": "66306:82182572:7477160:1787222518000000000:1791031877815904042"
+    },
+    "python_version_from_runtime_strict_build_owner": "1a23a7b4952-e37d-2b88",
+    "rustc_full_file_read_reused_from_runtime_format_job": "1a23a71dc5e-e37d-2ae2"
+  },
+  "proof": {
+    "bytes": 21138,
+    "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/source/PROOF_AND_API.md",
+    "sha256": "5511e3823738a15c15de23976b8ab284cc81b4d4c8c78f368bf7aa30dd60cace"
+  },
+  "python": {
+    "bytes": 7477160,
+    "path": "/usr/bin/python3.14",
+    "sha256": "52e0a13e60a981d8c4b6478be2ba5176f69da07948a056bf49cf6f077e30cb41"
+  },
+  "qualification_scope": {
+    "all_inputs": "fixed manufactured Rust literals; no file input for any law, world, checkpoint or numerical vector",
+    "model_authority": "UNBOUND or OwnerSuppliedIdentitiesOnly; never native/model verified",
+    "new_qualification_only": true,
+    "old_48_RN_controls_replayed": false,
+    "old_58_bias_controls_replayed": false,
+    "old_CAS_or_actual_model_qualification_inherited": false,
+    "profiles": [
+      "ClippedSingleSuccessorDagV1",
+      "ExactDyadicRatioV1",
+      "ExactDyadicTransientV1",
+      "ExactDyadicIrreducibleRateV1"
+    ],
+    "wellformed_acceptance_is_not_policy_certification": true
+  },
+  "required_storage_st_dev": 66306,
+  "resource_choice": {
+    "production_authorized": false,
+    "reason": "Small dependency-free Rust compilation and manufactured integer-verifier qualification on the already installed approved ai395 toolchain. Preferred Kaggle original request remains effect-unknown/query403 and the Colab allocation belongs to another owner; neither is retried/adopted."
+  },
+  "reviews": [
+    {
+      "bytes": 3669,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/reviews/ROOT_STATIC_REVIEW.json",
+      "sha256": "cce0a29f8ee181d4bee899e86a26bae9f0cfaf79144b674b8901b0cc102add46"
+    },
+    {
+      "bytes": 920,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/reviews/ROOT_INTERFACE_FIX_ADDENDUM.json",
+      "sha256": "b38fa662b6cd1ff2e9974141ca9cb00d22b421415a11ea24f5978d06ec722594"
+    },
+    {
+      "bytes": 9402,
+      "path": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/reviews/INDEPENDENT_PEER.json",
+      "sha256": "5c0265005385564b98e3f1c6bc32634808669bcef5221ee515d02da832155c12"
+    }
+  ],
+  "schema": "hepta.ndu.q32-certificate.qualification-protocol.v2",
+  "scientific_key": "hepta-ndu-q32-certificate-qualification-20261203-v2",
+  "source_pins": {
+    "Cargo.toml": {
+      "bytes": 329,
+      "sha256": "96d99d8a68ea8a5396368dd1e5458e5e96edf3d971f4ed9d2bb9c240622cb257"
+    },
+    "certificate.rs": {
+      "bytes": 38304,
+      "sha256": "c6c1cc94906ad4d14415883e648e8a10dbe6f6f4deedd7ac78934fabd48f7c31"
+    },
+    "lib.rs": {
+      "bytes": 120,
+      "sha256": "10638724c354e4f20d0ac46d671d00bdba86feb4e03b17445e2f2c5bac0ff13d"
+    },
+    "main.rs": {
+      "bytes": 3590,
+      "sha256": "94e929f420a60ac99f34764d9a44cffcfa9031f2ff42137c8f36a2083535e7bb"
+    },
+    "qualification_cases.rs": {
+      "bytes": 21040,
+      "sha256": "ee30de9b61d9165cab241198e5a3e78ac1aed2eeb96f2733e6f63a6ee71fe811"
+    },
+    "qualify_once.py": {
+      "bytes": 24613,
+      "sha256": "20f488718ffd4a5ebbf059baa54011f70f4db2168bf867dee665359c79318beb"
+    }
+  },
+  "source_revision": "All five Rust/Cargo source files byte-identical to the original unexecuted packet. New owner compatibility revision only; declared profile Python3.14.4 and pinned Rust1.95.0 on ai395.",
+  "source_root": "/home/qq/.local/state/hepta-compute/wsp-20a6-ndu-q32-certificate-v2/source",
+  "status": "FROZEN_NEW_NDU_Q32_QUALIFICATION"
+}

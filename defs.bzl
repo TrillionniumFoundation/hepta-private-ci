@@ -88,6 +88,12 @@ def _workspace_root_test_impl(ctx):
     }
     if ctx.attr.test_threads:
         env["RUST_TEST_THREADS"] = str(ctx.attr.test_threads)
+    if is_windows and ctx.attr.windows_required_test_namespaces:
+        for namespace in ctx.attr.windows_required_test_namespaces:
+            if not namespace.endswith("::") or "," in namespace or "\n" in namespace or "\r" in namespace:
+                fail("Required Windows test namespaces must be comma-free prefixes ending in ::")
+        env["CODEX_BAZEL_REQUIRED_TEST_NAMESPACES"] = ",".join(ctx.attr.windows_required_test_namespaces)
+        env["RUST_TEST_THREADS"] = "1"
 
     return [
         DefaultInfo(
@@ -161,6 +167,7 @@ workspace_root_test = rule(
             mandatory = True,
         ),
         "test_threads": attr.int(),
+        "windows_required_test_namespaces": attr.string_list(),
         "workspace_root_marker": attr.label(
             allow_single_file = True,
             mandatory = True,
@@ -204,6 +211,7 @@ def codex_rust_crate(
         unit_test_dependency_replacements = {},
         unit_test_deps_extra = [],
         unit_test_features = [],
+        windows_unit_test_namespaces = [],
         binary_test_target_compatible_with = [],
         integration_test_timeout = None,
         integration_test_timeout_overrides = {},
@@ -215,6 +223,7 @@ def codex_rust_crate(
         test_tags = [],
         test_threads = 0,
         unit_test_timeout = None,
+        unit_test_extra_binaries = [],
         extra_binaries = [],
         extra_binaries_non_windows = [],
         run_tests_with_wine_exec = False):
@@ -278,9 +287,14 @@ def codex_rust_crate(
             them Bazel's default three attempts.
         test_tags: Tags applied to unit + integration test targets.
             Typically used to disable the sandbox, but see https://bazel.build/reference/be/common-definitions#common.tags
+        windows_unit_test_namespaces: Nonempty namespace prefixes required in the full
+            Windows unit-test roster. Opted-in wrappers default to one test thread;
+            explicit libtest arguments retain their normal precedence.
         test_threads: Optional Rust test thread limit for sharded integration tests.
         unit_test_timeout: Optional Bazel timeout for the unit-test target
             generated from `src/**/*.rs`.
+        unit_test_extra_binaries: Additional binary labels to surface as
+            unit-test runfiles and `CARGO_BIN_EXE_*` environment variables.
         extra_binaries: Additional binary labels to surface as test data and
             `CARGO_BIN_EXE_*` environment variables. These are only needed for binaries from a different crate.
         extra_binaries_non_windows: Like `extra_binaries`, but omitted from
@@ -344,6 +358,11 @@ def codex_rust_crate(
         )
 
         maybe_deps += [name + "-build-script"]
+
+    unit_test_cargo_env_runfiles = {}
+    for binary_label in unit_test_extra_binaries:
+        binary = Label(binary_label).name
+        unit_test_cargo_env_runfiles[binary_label] = "CARGO_BIN_EXE_" + binary
 
     if lib_srcs:
         lib_rule = rust_proc_macro if proc_macro else rust_library
@@ -414,7 +433,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra + windows_test_data,
+            data = test_data_extra + windows_test_data + unit_test_extra_binaries,
             tags = test_tags + ["manual"],
         )
 
@@ -430,7 +449,9 @@ def codex_rust_crate(
         workspace_root_test(
             name = unit_test_name,
             env = test_env,
+            runfile_env = unit_test_cargo_env_runfiles,
             test_bin = ":" + unit_test_binary,
+            windows_required_test_namespaces = windows_unit_test_namespaces,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             tags = test_tags,
             **unit_test_kwargs
@@ -485,7 +506,7 @@ def codex_rust_crate(
                 "--remap-path-prefix=codex-rs=",
             ],
             rustc_env = rustc_env,
-            data = test_data_extra + windows_test_data,
+            data = test_data_extra + windows_test_data + unit_test_extra_binaries,
             tags = test_tags + ["manual"],
         )
 
@@ -501,6 +522,7 @@ def codex_rust_crate(
         workspace_root_test(
             name = binary_unit_test_name,
             env = test_env,
+            runfile_env = unit_test_cargo_env_runfiles,
             test_bin = ":" + binary_unit_test_binary,
             workspace_root_marker = "//codex-rs/utils/cargo-bin:repo_root.marker",
             target_compatible_with = binary_test_target_compatible_with,

@@ -1,5 +1,8 @@
 use super::*;
 use crate::CellParameterBundleOwnerV1;
+use crate::decode_cell_parameter_bundle_owner_snapshot_v1;
+use crate::decode_cell_parameter_bundle_wire_v1;
+use crate::encode_cell_parameter_bundle_wire_v1;
 
 use codex_hepta_types::Generation;
 use pretty_assertions::assert_eq;
@@ -59,14 +62,22 @@ fn manifest(
 
 fn genesis() -> CellParameterBundleV1 {
     let base = artifact("base");
-    let adapter = component("adapter-v1", CellComponentModeV1::Reinitialized, None);
-    let head = component("head-v1", CellComponentModeV1::Reinitialized, None);
+    let adapter = component(
+        "adapter-v1",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
+    let head = component(
+        "head-v1",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
     let mut bundle = CellParameterBundleV1 {
         bundle_id: id("bundle:cell:1"),
         identity: CellIdentityV1 {
             cell_id: id("cell:decision"),
             child_id: id("child:decision:1"),
-            generation: generation(1),
+            generation: generation(/*value*/ 1),
             scope_digest: digest("scope:decision"),
             lineage_digest: Digest32::ZERO,
         },
@@ -91,13 +102,17 @@ fn successor(parent: &CellParameterBundleV1) -> CellParameterBundleV1 {
         CellComponentModeV1::Cloned,
         Some(parent.adapter.artifact.content_digest),
     );
-    let head = component("head-v2", CellComponentModeV1::Reinitialized, None);
+    let head = component(
+        "head-v2",
+        CellComponentModeV1::Reinitialized,
+        /*source*/ None,
+    );
     let mut bundle = CellParameterBundleV1 {
         bundle_id: id("bundle:cell:2"),
         identity: CellIdentityV1 {
             cell_id: parent.identity.cell_id.clone(),
             child_id: id("child:decision:2"),
-            generation: generation(2),
+            generation: generation(/*value*/ 2),
             scope_digest: parent.identity.scope_digest,
             lineage_digest: Digest32::ZERO,
         },
@@ -204,7 +219,7 @@ fn digest_mismatch_and_missing_predecessor_fail_closed() {
     ));
 
     let mut missing = genesis();
-    missing.identity.generation = generation(2);
+    missing.identity.generation = generation(/*value*/ 2);
     missing.identity.lineage_digest = Digest32::ZERO;
     assert!(matches!(
         missing.seal(),
@@ -257,7 +272,7 @@ fn owner_cas_append_receipt_replay_and_predecessor_check() {
         parent_predecessor: Some(CellBundlePredecessorV1 {
             bundle_id: id("bundle:missing"),
             bundle_digest: digest("missing-bundle"),
-            generation: generation(1),
+            generation: generation(/*value*/ 1),
             lineage_digest: digest("missing-lineage"),
         }),
         ..child.clone()
@@ -309,7 +324,7 @@ fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
             .expect("rollback current")
             .identity
             .generation,
-        generation(3)
+        generation(/*value*/ 3)
     );
     assert_eq!(
         owner
@@ -319,6 +334,42 @@ fn rollback_is_a_new_generation_and_conflicts_fail_closed() {
         receipt.bundle_id
     );
     assert_eq!(first_receipt.sequence, 1);
+}
+
+#[test]
+fn bundle_wire_round_trip_rejects_unknown_fields_and_owner_receipt_drift() {
+    let bundle = genesis();
+    let encoded = encode_cell_parameter_bundle_wire_v1(&bundle).expect("wire");
+    assert_eq!(
+        decode_cell_parameter_bundle_wire_v1(&encoded).expect("decode"),
+        bundle
+    );
+
+    let mut unknown: serde_json::Value = serde_json::from_slice(&encoded).expect("json");
+    unknown["critical_unknown"] = serde_json::json!(true);
+    assert!(
+        decode_cell_parameter_bundle_wire_v1(&serde_json::to_vec(&unknown).expect("unknown wire"))
+            .is_err()
+    );
+
+    let mut owner = CellParameterBundleOwnerV1::new(bundle.identity.scope_digest).expect("owner");
+    let receipt = owner.append(Digest32::ZERO, bundle).expect("append");
+    let reopened =
+        CellParameterBundleOwnerV1::reopen_wire(&owner.snapshot_wire().expect("snapshot"))
+            .expect("reopen");
+    assert_eq!(reopened.records(), owner.records());
+    assert_eq!(reopened.head_digest(), owner.head_digest());
+    let mut snapshot: serde_json::Value =
+        serde_json::from_slice(&owner.snapshot_wire().expect("snapshot")).expect("json");
+    snapshot["receipts"][0]["head_digest"] =
+        serde_json::json!(Digest32::of_bytes(b"drift").to_string());
+    let drift = serde_json::to_vec(&snapshot).expect("drift wire");
+    assert!(decode_cell_parameter_bundle_owner_snapshot_v1(&drift).is_ok());
+    assert!(CellParameterBundleOwnerV1::reopen_wire(&drift).is_err());
+    assert_eq!(
+        owner.replay_receipt(&receipt).expect("receipt").head_digest,
+        receipt.head_digest
+    );
 }
 
 #[test]
@@ -392,7 +443,11 @@ fn rollback_cannot_claim_restoration_while_replacing_components_or_state() {
     let restored = reference.current().expect("restored bundle");
     let mutations: [fn(&mut CellParameterBundleV1); 6] = [
         |bundle| {
-            bundle.head = component("unqualified-head", CellComponentModeV1::Reinitialized, None)
+            bundle.head = component(
+                "unqualified-head",
+                CellComponentModeV1::Reinitialized,
+                /*source*/ None,
+            )
         },
         |bundle| bundle.head.artifact.compatibility_digest = digest("different-compatibility"),
         |bundle| bundle.adapter.component_id = id("different-adapter"),

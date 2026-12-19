@@ -199,6 +199,19 @@ pub struct SourceDraft {
     pub observed_at_unix_seconds: i64,
 }
 
+impl SourceDraft {
+    /// Predict the immutable source identity without reading or writing a store.
+    /// This calculation establishes neither persistence nor write authority.
+    pub fn expected_revision_id(&self, agent_id: &AgentId) -> SourceRevisionId {
+        SourceRevisionId::new(SourceEventId::for_event(
+            agent_id,
+            &self.scope,
+            self.kind,
+            &self.event_key,
+        ))
+    }
+}
+
 #[derive(Clone, Debug, Eq, Ord, PartialEq, PartialOrd, Serialize)]
 #[serde(transparent)]
 pub struct StableMemoryId(String);
@@ -299,6 +312,13 @@ impl MemoryLifecycleState {
 pub struct MemoryDraft {
     pub stable_key: String,
     pub revision: MemoryRevisionDraft,
+}
+
+impl MemoryDraft {
+    /// Predict the stable identity; no revision or capability is created.
+    pub fn expected_memory_id(&self, agent_id: &AgentId) -> StableMemoryId {
+        StableMemoryId::for_key(agent_id, &self.revision.scope, &self.stable_key)
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq, Serialize)]

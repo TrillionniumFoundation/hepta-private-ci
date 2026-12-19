@@ -1,5 +1,6 @@
 use anyhow::Context;
 use anyhow::Result;
+use anyhow::ensure;
 use codex_config::McpServerConfig;
 use codex_core::EnvironmentConfig;
 use codex_exec_server::CreateDirectoryOptions;
@@ -23,10 +24,14 @@ use core_test_support::skip_if_no_network;
 use core_test_support::submit_thread_settings;
 use core_test_support::test_codex::TestCodex;
 use core_test_support::test_codex::test_codex;
+use core_test_support::test_docker_container_name;
 use core_test_support::wait_for_mcp_server;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
+use std::net::IpAddr;
+use std::net::TcpListener as StdTcpListener;
+use std::process::Command;
 use std::sync::Arc;
 use std::time::Duration;
 use tokio::net::TcpListener;
@@ -256,6 +261,35 @@ async fn executor_stop_hook_rejects_mismatched_environment() -> Result<()> {
 
 async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
     let server = start_mock_server().await;
+    let node_repl_server = if let Some(container_name) = test_docker_container_name() {
+        // The MCP client runs inside the selected executor. A controller-loopback
+        // listener is therefore unreachable from the Docker bridge network.
+        // Bind the MCP fixture to its host-side gateway; the controller-only
+        // Responses fixture keeps its separate loopback listener.
+        let output = Command::new("docker")
+            .args([
+                "inspect",
+                "--format",
+                "{{range .NetworkSettings.Networks}}{{println .Gateway}}{{end}}",
+                &container_name,
+            ])
+            .output()
+            .context("inspect executor test container gateway")?;
+        ensure!(
+            output.status.success(),
+            "inspect executor test container gateway failed: {}",
+            String::from_utf8_lossy(&output.stderr).trim(),
+        );
+        let gateway: IpAddr = std::str::from_utf8(&output.stdout)?
+            .trim()
+            .parse()
+            .context("executor test container should have one bridge gateway")?;
+        let listener = StdTcpListener::bind((gateway, 0))
+            .context("bind executor hook fixture to the Docker bridge gateway")?;
+        MockServer::builder().listener(listener).start().await
+    } else {
+        MockServer::start().await
+    };
     let hook_called = Arc::new(Notify::new());
     let hook_called_for_server = Arc::clone(&hook_called);
     Mock::given(method("POST"))
@@ -286,10 +320,10 @@ async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
                 "result": result,
             }))
         })
-        .mount(&server)
+        .mount(&node_repl_server)
         .await;
 
-    let node_repl_url = format!("{}/node-repl", server.uri());
+    let node_repl_url = format!("{}/node-repl", node_repl_server.uri());
     let mut builder = test_codex().with_config(move |config| {
         config
             .features
@@ -366,7 +400,8 @@ async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
     .await;
 
     Ok(ExecutorStopHookFixture {
-        server,
+        _responses_server: server,
+        node_repl_server,
         test,
         responses,
         hook_called,
@@ -374,7 +409,8 @@ async fn executor_stop_hook_fixture() -> Result<ExecutorStopHookFixture> {
 }
 
 struct ExecutorStopHookFixture {
-    server: MockServer,
+    _responses_server: MockServer,
+    node_repl_server: MockServer,
     test: TestCodex,
     responses: ResponseMock,
     hook_called: Arc<Notify>,
@@ -427,7 +463,7 @@ impl ExecutorStopHookFixture {
 
     async fn calls(&self) -> Result<Vec<Value>> {
         Ok(self
-            .server
+            .node_repl_server
             .received_requests()
             .await
             .context("mock server should record requests")?

@@ -1,0 +1,54 @@
+{
+  "ACT_row_groups": {
+    "bytes": 747710,
+    "sha256": "70b3eda9dddf083f94c3cbe33e9788b7c6067b695d44308e0cf39ef52e9a5cac"
+  },
+  "checkpoint": {
+    "bytes": 643835514,
+    "sha256": "9d628fd971b700382ac6f65920a86f149777b2e748e0c955fb3b19695aa8f204",
+    "version_after": "66306:33440709:643835514:1791333288314559557:1791333288522579405",
+    "version_before": "66306:33440709:643835514:1791333288314559557:1791333288522579405"
+  },
+  "children_CPU_final": 0.0,
+  "children_CPU_initial": 0.0,
+  "cost_scope": "Whole self CPU includes imports and full scan; main-entry wall excludes startup; final bounded RESULT serialization/readback/fsync/stdout excluded. No foreign child or GPU is controlled.",
+  "header_sha256": "22ab94329063133fdd2944997b906bb6076d2cfd3e43eb05d7ea92187e9c3984",
+  "main_wall_seconds_through_snapshot": 10.197193041036371,
+  "max_RSS_kib": 45916,
+  "numpy_integer_histogram_profile": {
+    "multiarray_extension": {
+      "bytes": 10452801,
+      "sha256": "f724ff69449f58bc6be713ca5a9cfa5298369fabd05acf53420118321f4e3dd8"
+    },
+    "package": "/home/alex/.local/share/heptatrader/laya-runtime/venvs/20261021-rocm714-torch213-transformers5202/lib/python3.14/site-packages/numpy",
+    "version": "2.4.1"
+  },
+  "own_CPU_seconds_through_snapshot": 2.562843,
+  "protocol": {
+    "bytes": 2781,
+    "sha256": "ae04a8b1798aaa1df1a2fdaeea55fc5d996dcade69b8d9f7a13a4bf43ab54eae"
+  },
+  "schema": "hepta.laya.actual-base.streaming-integer-weight-audit.v1",
+  "scope_limits": [
+    "Original base weights only; current small trained adapter has its separate prior complete audit.",
+    "Exact raw-parameter statistics are not activation attribution, prediction quality or economic gain.",
+    "A matching published hash is identity evidence, not a vendor signature."
+  ],
+  "source": {
+    "bytes": 14855,
+    "sha256": "fe6a9548f86453cbffed9b173b8ea6e9732941df6f01f2490a5a107a5fd1ecc9"
+  },
+  "status": "COMPLETE_ALL170_TENSORS",
+  "successful_cost_gate_passed": true,
+  "total_parameters": 321908998,
+  "work": {
+    "F16_integer_histogram_chunks": 744,
+    "GPU_calls": 0,
+    "actual_tensor_bytes_streamed": 643818002,
+    "model_forwards": 0,
+    "tensor_count": 170,
+    "torch_imports": 0,
+    "training_steps": 0,
+    "weight_writes": 0
+  }
+}

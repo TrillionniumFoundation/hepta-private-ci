@@ -20,7 +20,7 @@ fn evaluates_real_raw_traces_against_frozen_scalar_outputs() -> Result<(), Box<d
     assert_eq!(Digest32::of_bytes(ROWS), expected);
     let model = model()?;
     let mut maximum = 0.0_f32;
-    for row in ROWS[12..].chunks_exact(61) {
+    for row in ROWS[12..].as_chunks::<61>().0 {
         let index = u16::from_le_bytes([row[0], row[1]]);
         let prediction = model.predict(&row[2..18])?;
         assert_eq!(

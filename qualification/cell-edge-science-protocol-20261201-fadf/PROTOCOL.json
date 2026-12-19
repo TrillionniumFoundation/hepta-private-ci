@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.cell-edge-comparison.preflight.v1",
+  "state": "blocked_pre_registration",
+  "scope": "Fixed numerical Cell structure selection on a newly admitted offline task cohort",
+  "subject": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "commit": "e6325ee1040e3ada1a5424e502e4b840edb8b941",
+    "tree": "2045f52b8fd614991829767b5d3aaf5d37d6ced7",
+    "native_evidence_pr": 7820
+  },
+  "scientific_execution_authorized_by_this_file": false,
+  "forbidden_reuse": {
+    "source_sha256": [
+      "09f66e6debdee2cd2b5ae59e0d6abbb73fc2b0e0185d2e1957e9ebb51e23aa22",
+      "a7229c5b6dc2a0fd6c4c872cd3577f3e5b893f44f5f1fe4336e6a9d692997dd3"
+    ],
+    "consumed_final_archive_sha256": "87ca4efaa71e1285c924369deea242a02640d13158a6e7f162374f5859e5ac8d",
+    "consumed_final_archive_bytes": 1166904,
+    "consumed_final_archive_manifest_members": 51,
+    "consumed_source_commit": "30d4f13e517ffad9e72efd46b8f63c6517e74250",
+    "final_owner_namespace": "UNKNOWN",
+    "final_owner_receipt_digest": "UNKNOWN",
+    "whole_corpus_exclusion": "All earlier optical-digits assets, derivatives, reindexed rows and predictions are excluded from this new cohort.",
+    "prior_retention_failure": "The existing 61-regression failure remains a failure; no new protocol reopens or relaxes it."
+  },
+  "comparison_arms": [
+    {
+      "id": "selector",
+      "role": "candidate",
+      "recipe": "Original Direct versus one ReLU edge; exact Q72 objective and Direct tie rule",
+      "fits_per_setting": 2
+    },
+    {
+      "id": "flat_full",
+      "role": "feature_matched_active_equivalence",
+      "recipe": "Same full z, actual upstream artifact, zero-extended prior, original fitter and integer head",
+      "fits_per_setting": 1
+    },
+    {
+      "id": "flat_mask_matched",
+      "role": "full_method_equivalence",
+      "recipe": "Same two feature masks, plan, price, rejected-output semantics and tie rule as selector",
+      "fits_per_setting": 2
+    },
+    {
+      "id": "ensemble",
+      "role": "capacity_fair_comparator",
+      "recipe": "Must be separately frozen with every expert, combiner and trained/frozen parameter counted",
+      "fits_per_setting": null
+    },
+    {
+      "id": "direct",
+      "role": "capacity_different_diagnostic",
+      "recipe": "Original h only; not the equivalent nonlinear comparator",
+      "fits_per_setting": 1
+    }
+  ],
+  "equivalence": {
+    "base": "h = the actual shared encoder output",
+    "extended": "z = concatenate(h, ReLU(actual upstream Q24 action logits))",
+    "columns": "Same order, dimensions, scale and Q24 values; numerical hashes identify bytes and never serve as semantic features.",
+    "prior": "Same previous coefficients and bias; zero appended columns; frozen uncertainty and abstention.",
+    "numerical": "Original F64 solver, condition/residual/delta refusals and Q24 rounding; original all-output validation and integer division.",
+    "required": "Active selector versus flat_full coefficients/predictions/refusal outcomes match; selector versus flat_mask_matched choices also match.",
+    "interpretation": "Parity controls cannot establish a new predictive function family or strict quality superiority over their mathematical equivalent."
+  },
+  "objective": {
+    "aggregate": "SUM task squared error + lambda * SUM parent parameter drift + price * N * edge work",
+    "units": "Q48 squared errors; lambda and price are exact Q24; final comparison is checked Q72.",
+    "edge_work": "d*(u+2) + u + u*(a+2); operation proxy, not CPU or total training cost",
+    "lambda_and_price_schedule": null,
+    "lambda_with_n_rule": null,
+    "duplicate_and_cluster_weighting": null,
+    "task_target_mapping_and_units": null
+  },
+  "allocation": {
+    "unit_of_analysis": null,
+    "parent_and_upstream_training": null,
+    "adaptation_training": null,
+    "candidate_selection": null,
+    "old_task_retention": null,
+    "one_time_final": null,
+    "disjointness": "Freeze source/task/episode/principal lineage groups before labels; row-ID changes do not make new data.",
+    "preprocessing": "Fit normalization, feature construction and any centers from admitted training only.",
+    "final_release": "An independent owner consumes the new frozen plan once; unchanged original final remains consumed."
+  },
+  "accounting": {
+    "all_fit_attempts": true,
+    "failed_and_unselected_attempts": true,
+    "upstream_and_parent_training": true,
+    "source_and_executable_custody": true,
+    "cold_and_warm_separate": true,
+    "cpu_wall_peak_rss_separate": true,
+    "successful_selector_base_encoder_forwards": "4*N per lambda setting before any external selection/retention/final evaluation",
+    "nesting": "Whole run contains attempts, attempts contain fits and encoder calls; never sum nested elapsed intervals.",
+    "sharing": "Report physical shared work once and allocated per-arm cost separately; no free precomputed nonlinear features.",
+    "amortization": "Report total training/acquisition cost and incremental cost separately; inference amortization needs a frozen decision-count horizon."
+  },
+  "required_bindings": {
+    "dataset_and_license": null,
+    "task_group_manifest": null,
+    "semantic_or_structured_encoder": null,
+    "actual_parent_and_upstream_artifacts": null,
+    "feature_matched_flat_native_controls": null,
+    "capacity_fair_ensemble_recipe": null,
+    "native_task_and_paired_cost_evaluator": null,
+    "primary_metric_thresholds_and_multiplicity": null,
+    "independent_new_final_owner": null,
+    "full_cost_and_failure_retention_runner": null
+  },
+  "eligibility": {
+    "admitted_natural_user_trajectory_datasets": 0,
+    "admitted_external_benchmark_datasets": 0,
+    "training_runs": 0,
+    "final_reads": 0,
+    "reasons": [
+      "No reviewed dataset-to-task-to-label binding exists for this new cohort.",
+      "No qualified semantic/structured feature adapter and task evaluator are bound.",
+      "Equivalent flat native controls and the complete fair ensemble recipe are not yet qualified.",
+      "Prices, split groups, sample counts, primary gates and a new final owner are not frozen."
+    ]
+  },
+  "interpretation": {
+    "native_mechanism_qualified": true,
+    "natural_trajectory_learning_demonstrated": false,
+    "autonomous_organization_demonstrated": false,
+    "foundation_model_demonstrated": false,
+    "production_adoption_authority": "DENY_ALL"
+  },
+  "source_limits": {
+    "maximum_feature_width": 64,
+    "maximum_rows_per_fit": 256,
+    "maximum_action_width": 16
+  },
+  "new_protocol_maximum_distinct_training_rows_across_all_stages": 256
+}

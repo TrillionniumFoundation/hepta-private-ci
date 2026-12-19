@@ -1,0 +1,247 @@
+{
+  "checks": 19629,
+  "conditional_collision_upper": "5958978048753664/3067006423925053527125",
+  "entropy_calls": 0,
+  "full_graph_checks_recorded_by_original_runner": 6506668,
+  "full_graph_replay_performed_by_this_script": false,
+  "known_excluded": 17140,
+  "lost_history_fully_excluded": false,
+  "model_calls": 0,
+  "optimizer_calls": 0,
+  "status": "PASS_COMPACT_DRAW_AND_STATISTICS_AUDIT",
+  "summary": {
+    "iid": {
+      "contrasts": [
+        {
+          "baseline": "original",
+          "candidate": "safe_q79",
+          "mean": [
+            0.007876006526745935,
+            0.007876006528154591
+          ],
+          "population_95_simultaneous": [
+            -0.793107139761254,
+            0.8088591528161546
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            33,
+            8,
+            86,
+            1
+          ]
+        },
+        {
+          "baseline": "original",
+          "candidate": "fista",
+          "mean": [
+            0.004707025720235747,
+            0.004707025721333204
+          ],
+          "population_95_simultaneous": [
+            -0.7962761205677642,
+            0.8056901720093332
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            28,
+            7,
+            91,
+            2
+          ]
+        },
+        {
+          "baseline": "original",
+          "candidate": "adam",
+          "mean": [
+            0.004360856679778464,
+            0.004360856681120211
+          ],
+          "population_95_simultaneous": [
+            -0.7966222896082216,
+            0.8053440029691202
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            25,
+            14,
+            86,
+            3
+          ]
+        },
+        {
+          "baseline": "fista",
+          "candidate": "safe_q79",
+          "mean": [
+            0.003168980805412731,
+            0.0031689808079188434
+          ],
+          "population_95_simultaneous": [
+            -0.7978141654825873,
+            0.8041521270959189
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            13,
+            9,
+            80,
+            26
+          ]
+        },
+        {
+          "baseline": "adam",
+          "candidate": "safe_q79",
+          "mean": [
+            0.0035151498456257235,
+            0.0035151498483761267
+          ],
+          "population_95_simultaneous": [
+            -0.7974679964423743,
+            0.8044982961363761
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            26,
+            17,
+            71,
+            14
+          ]
+        }
+      ],
+      "models": {
+        "adam": {
+          "all_state_retention": false,
+          "changed_actions": 2588,
+          "negative_states": 547,
+          "unresolved_states": 97
+        },
+        "fista": {
+          "all_state_retention": false,
+          "changed_actions": 2346,
+          "negative_states": 456,
+          "unresolved_states": 84
+        },
+        "safe_q79": {
+          "all_state_retention": false,
+          "changed_actions": 2360,
+          "negative_states": 456,
+          "unresolved_states": 84
+        }
+      },
+      "states": 57375,
+      "worlds": 128
+    },
+    "ood": {
+      "contrasts": [
+        {
+          "baseline": "original",
+          "candidate": "safe_q79",
+          "mean": [
+            -0.006006596622900644,
+            -0.006006596622009954
+          ],
+          "population_95_simultaneous": [
+            -0.9861086804409006,
+            0.97409548719599
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            14,
+            12,
+            102,
+            0
+          ]
+        },
+        {
+          "baseline": "original",
+          "candidate": "fista",
+          "mean": [
+            0.0013018328009961066,
+            0.001301832801820502
+          ],
+          "population_95_simultaneous": [
+            -0.9788002510170039,
+            0.9814039166198205
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            14,
+            10,
+            104,
+            0
+          ]
+        },
+        {
+          "baseline": "original",
+          "candidate": "adam",
+          "mean": [
+            0.00192227370220683,
+            0.0019222737033395252
+          ],
+          "population_95_simultaneous": [
+            -0.9781798101157931,
+            0.9820243575213395
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            21,
+            12,
+            95,
+            0
+          ]
+        },
+        {
+          "baseline": "fista",
+          "candidate": "safe_q79",
+          "mean": [
+            -0.007308429424721146,
+            -0.007308429423006061
+          ],
+          "population_95_simultaneous": [
+            -0.9874105132427211,
+            0.972793654394994
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            1,
+            7,
+            101,
+            19
+          ]
+        },
+        {
+          "baseline": "adam",
+          "candidate": "safe_q79",
+          "mean": [
+            -0.00792887032624017,
+            -0.007928870324216785
+          ],
+          "population_95_simultaneous": [
+            -0.9880309541442401,
+            0.9721732134937832
+          ],
+          "roots_positive_negative_zero_unresolved": [
+            7,
+            16,
+            91,
+            14
+          ]
+        }
+      ],
+      "models": {
+        "adam": {
+          "all_state_retention": false,
+          "changed_actions": 1795,
+          "negative_states": 1023,
+          "unresolved_states": 26
+        },
+        "fista": {
+          "all_state_retention": false,
+          "changed_actions": 1305,
+          "negative_states": 526,
+          "unresolved_states": 18
+        },
+        "safe_q79": {
+          "all_state_retention": false,
+          "changed_actions": 1047,
+          "negative_states": 507,
+          "unresolved_states": 40
+        }
+      },
+      "states": 60281,
+      "worlds": 128
+    }
+  },
+  "wall_seconds": 0.1806505679996917
+}

@@ -98,14 +98,14 @@ impl FeatureCacheV1 {
             encoder_digest: snapshot.encoder_digest(),
             input_digest: snapshot.input_digest(),
         };
-        // One generation, scope, encoder and input must have exactly one
-        // immutable feature value.  Replacing it silently would let different
-        // cells consume conflicting representations under the same binding.
+        // One scope, encoder and input must have exactly one immutable snapshot.
+        // A changed generation requires explicit invalidation of this key before
+        // replacement; otherwise cells could consume conflicting representations.
         if let Some(existing) = self.entries.get(&key) {
             if existing.generation().get() > snapshot.generation().get() {
                 return Err(CellWorkerError::StaleFeatureGeneration);
             }
-            if existing.generation() == snapshot.generation() && existing != &snapshot {
+            if existing != &snapshot {
                 return Err(CellWorkerError::FeatureSnapshotConflict);
             }
         } else if self.entries.len() >= MAX_INDEX_ENTRIES {
@@ -207,6 +207,9 @@ pub struct CompatibleModelKeyV1 {
 #[derive(Clone, Debug, Default, Eq, PartialEq)]
 pub struct CompatibleModelIndexV1 {
     entries: BTreeMap<CompatibleModelKeyV1, BTreeSet<StableId>>,
+    // Each live cell is bound to exactly one compatible model/encoder shape.
+    // Explicit retirement is required before re-registering a different key.
+    cell_bindings: BTreeMap<StableId, CompatibleModelKeyV1>,
     entry_count: usize,
 }
 
@@ -219,18 +222,25 @@ impl CompatibleModelIndexV1 {
         if key.model_digest.is_zero() || key.encoder_digest.is_zero() || key.output_width == 0 {
             return Err(CellWorkerError::InvalidModelKey);
         }
-        let already_registered = self
-            .entries
-            .get(&key)
-            .is_some_and(|cells| cells.contains(&cell_id));
-        if !already_registered && self.entry_count >= MAX_INDEX_ENTRIES {
+        if let Some(existing_key) = self.cell_bindings.get(&cell_id) {
+            if existing_key != &key {
+                return Err(CellWorkerError::CellModelConflict);
+            }
+            // Re-registering the identical identity is idempotent and does not
+            // consume additional capacity.
+            return Ok(());
+        }
+        if self.entry_count >= MAX_INDEX_ENTRIES {
             return Err(CellWorkerError::IndexCapacity);
         }
-        if self.entries.entry(key).or_default().insert(cell_id) {
-            // Keep registration O(log N): scanning all sets on every insert
-            // made the model's "second index" O(N^2) for large cell fleets.
-            self.entry_count += 1;
-        }
+        self.entries
+            .entry(key.clone())
+            .or_default()
+            .insert(cell_id.clone());
+        self.cell_bindings.insert(cell_id, key);
+        // Keep registration O(log N): scanning all sets on every insert
+        // made the model's "second index" O(N^2) for large cell fleets.
+        self.entry_count += 1;
         Ok(())
     }
 
@@ -246,6 +256,9 @@ impl CompatibleModelIndexV1 {
     /// cell must not remain discoverable after a generation-fenced cutover.
     /// Idempotent retries cannot decrement the capacity accounting twice.
     pub fn unregister(&mut self, key: &CompatibleModelKeyV1, cell_id: &StableId) -> bool {
+        if self.cell_bindings.get(cell_id) != Some(key) {
+            return false;
+        }
         let Some(cells) = self.entries.get_mut(key) else {
             return false;
         };
@@ -253,6 +266,7 @@ impl CompatibleModelIndexV1 {
             return false;
         }
         let empty = cells.is_empty();
+        self.cell_bindings.remove(cell_id);
         self.entry_count -= 1;
         if empty {
             self.entries.remove(key);
@@ -272,6 +286,8 @@ impl CompatibleModelIndexV1 {
                 true
             }
         });
+        self.cell_bindings
+            .retain(|_, key| key.model_digest != model_digest);
         self.entry_count -= removed;
         removed
     }
@@ -285,7 +301,16 @@ pub struct SharedWorkerBatchV1 {
 
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct GroupCommitMetricsV1 {
+    /// Batches removed from the queue; not terminal execution or durable commit.
+    pub groups_drained: u64,
+    /// Activations removed from the queue; not verified worker completions.
+    pub activations_drained: u64,
+    /// Original preparation API spelling for the same dequeued scheduling count.
+    pub groups_prepared: u64,
+    pub activations_prepared: u64,
+    /// Must remain zero until an independently observed commit is wired.
     pub groups_committed: u64,
+    /// Must remain zero until an independently observed commit is wired.
     pub activations_committed: u64,
     pub dropped_requests: u64,
 }
@@ -310,6 +335,10 @@ impl SharedWorkerPoolV1 {
             queue: FairCellQueueV1::new(maximum_queue).map_err(CellWorkerError::Queue)?,
             maximum_batch,
             metrics: GroupCommitMetricsV1 {
+                groups_drained: 0,
+                activations_drained: 0,
+                groups_prepared: 0,
+                activations_prepared: 0,
                 groups_committed: 0,
                 activations_committed: 0,
                 dropped_requests: 0,
@@ -329,11 +358,15 @@ impl SharedWorkerPoolV1 {
         let requests = self.queue.drain_batch_same_generation(self.maximum_batch);
         let group_digest = digest_batch(&requests);
         if !requests.is_empty() {
-            self.metrics.groups_committed = self.metrics.groups_committed.saturating_add(1);
-            self.metrics.activations_committed = self
+            // Dequeue is not a terminal tool result or a persisted group commit.
+            // Never count a batch as committed before independent worker evidence.
+            self.metrics.groups_drained = self.metrics.groups_drained.saturating_add(1);
+            self.metrics.activations_drained = self
                 .metrics
-                .activations_committed
+                .activations_drained
                 .saturating_add(requests.len() as u64);
+            self.metrics.groups_prepared = self.metrics.groups_drained;
+            self.metrics.activations_prepared = self.metrics.activations_drained;
         }
         SharedWorkerBatchV1 {
             requests,
@@ -370,6 +403,7 @@ pub enum CellWorkerError {
     FeatureSnapshotConflict,
     StaleFeatureGeneration,
     InvalidModelKey,
+    CellModelConflict,
     ZeroBatchSize,
     Queue(CellBatchError),
 }

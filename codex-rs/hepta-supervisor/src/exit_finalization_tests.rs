@@ -194,6 +194,27 @@ fn exact_exit_survives_cleanup_failure_without_repolling_or_resignalling() -> Re
         assert!(slot.observed_exit.is_some());
         assert!(!slot.runtime.as_ref().expect("retained owner").healthy);
         assert_eq!(registry.load()?.agents[&agent].lifecycle, active);
+        let exhausted_budget_bytes = if matches!(cut, CleanupCut::RestartBudgetExhausted) {
+            let bytes = std::fs::read(run_root.join("supervisor-restart-budget.json"))?;
+            // The durable claim is already consumed even while exit cleanup
+            // is retryable. Keep that outcome on the retained runtime owner.
+            assert_eq!(
+                (
+                    slot.restart_exhausted,
+                    slot.restart_attempt,
+                    slot.restart_pending,
+                    slot.restart_not_before,
+                ),
+                (true, config.restart_max_attempts, false, None)
+            );
+            assert!(matches!(
+                slot.observed_exit_restart_fault.as_ref(),
+                Some(SupervisorError::RestartBudgetExhausted(failed)) if failed == &agent
+            ));
+            Some(bytes)
+        } else {
+            None
+        };
 
         // New ordinary controls cannot mutate the terminal owner's lifecycle,
         // restart journal or process. Kill still retains its companion path.
@@ -270,6 +291,17 @@ fn exact_exit_survives_cleanup_failure_without_repolling_or_resignalling() -> Re
         // A delivered restart-budget fault is not silently lost at cleanup,
         // and it is not reported repeatedly after the owner retires.
         supervisor.tick_slot(&agent, &mut slot, now)?;
+        if let Some(bytes) = exhausted_budget_bytes {
+            assert!(slot.restart_exhausted);
+            assert_eq!(
+                std::fs::read(run_root.join("supervisor-restart-budget.json"))?,
+                bytes
+            );
+            assert_eq!(
+                crate::restart_journal::read_main_restart_budget(run_root)?,
+                budget
+            );
+        }
         let calls = calls.lock().expect("calls");
         assert_eq!((calls.polls, calls.signals, calls.drops), (1, 0, 1));
     }

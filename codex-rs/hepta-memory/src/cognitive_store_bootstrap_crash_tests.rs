@@ -52,7 +52,7 @@ async fn recovered_generation_abrupt_exit_recovers_exact_cut() {
 }
 
 async fn exercise_crash(generation: Generation, test_name: &str) {
-    let owner = agent_id(198);
+    let owner = agent_id(/*suffix*/ 198);
     if let Some(root) = std::env::var_os(CHILD_ROOT) {
         let root = PathBuf::from(root);
         let phase = std::env::var(CHILD_PHASE).expect("child phase");
@@ -187,7 +187,10 @@ async fn exercise_crash(generation: Generation, test_name: &str) {
         None => TempDir::new().expect("parent temp directory"),
     };
     let _layout = layout(&temp, &owner);
-    let root = temp.path().to_path_buf();
+    let root = temp
+        .path()
+        .canonicalize()
+        .expect("canonical parent temp directory");
     // Opt-in qualification evidence survives both success and assertion failure.
     let _cleanup = if evidence_root.is_some() {
         let _ = temp.keep();

@@ -366,7 +366,7 @@ fn capture_issuer_process_identity(pid: u32) -> Result<IssuerProcessSnapshot> {
     )?));
     let boot_id_sha256 = sha256_bytes(&canonical_proc_text(read_bounded(
         Path::new("/proc/sys/kernel/random/boot_id"),
-        256,
+        /*maximum*/ 256,
     )?));
     let final_stat =
         String::from_utf8(read_bounded(&proc_root.join("stat"), MAX_PROC_TEXT_BYTES)?)?;

@@ -1,0 +1,89 @@
+{
+  "kind": "independent numerical verification of the frozen original-price bridge",
+  "dense_exponential_comparison": [
+    {
+      "active_time": 0.3,
+      "max_active_probability_error": 5.689893001203927e-16,
+      "max_row_mass_error": 5.995204332975845e-15,
+      "minimum_probability": -4.674077116931163e-16
+    },
+    {
+      "active_time": 1.0,
+      "max_active_probability_error": 3.7470027081099033e-16,
+      "max_row_mass_error": 5.329070518200751e-15,
+      "minimum_probability": 0.0
+    },
+    {
+      "active_time": 3.0,
+      "max_active_probability_error": 2.220446049250313e-16,
+      "max_row_mass_error": 7.549516567451064e-15,
+      "minimum_probability": 0.0
+    },
+    {
+      "active_time": 6.0,
+      "max_active_probability_error": 5.0306980803327406e-17,
+      "max_row_mass_error": 9.325873406851315e-15,
+      "minimum_probability": 0.0
+    }
+  ],
+  "dense_sparse_mean_error": 1.0658141036401503e-14,
+  "dense_sparse_second_moment_error": 1.3500311979441904e-13,
+  "original_equity_ode_checks": [
+    {
+      "margin": 0.03,
+      "absolute_original_equity_ode_residual": 4.832023670076069e-11
+    },
+    {
+      "margin": 0.1,
+      "absolute_original_equity_ode_residual": 4.4273390509275146e-11
+    },
+    {
+      "margin": 0.2,
+      "absolute_original_equity_ode_residual": 3.563592476663047e-11
+    },
+    {
+      "margin": 0.4,
+      "absolute_original_equity_ode_residual": 1.4391765557064673e-11
+    },
+    {
+      "margin": 0.65,
+      "absolute_original_equity_ode_residual": 2.6451757451084745e-12
+    },
+    {
+      "margin": 1.0,
+      "absolute_original_equity_ode_residual": 2.9609786844631003e-12
+    }
+  ],
+  "ctmc_interior_drift_error": 3.5083047578154947e-14,
+  "ctmc_interior_effective_variance_range": [
+    0.00800273398264402,
+    0.012223708012717438
+  ],
+  "target_diffusion_variance": 0.008,
+  "rate_preserving_direction": {
+    "weights_difference": [
+      0.20464197003794105,
+      -0.5,
+      0.29535802996205895
+    ],
+    "simplex_sum_residual": 0.0,
+    "mean_residual": 1.7392951883466818e-16,
+    "second_moment_change": 2.6648049059805663,
+    "fano_change_from_linear_identity": 0.17519483315844012,
+    "fano_identity_error": 2.7755575615628914e-17,
+    "price_reward_change_from_linear_identity": [
+      0.03906165246530084,
+      -0.002579808982065804
+    ],
+    "reward_identity_error": 9.71445146547012e-17
+  },
+  "checks": {
+    "dense_sparse_transitions": true,
+    "dense_sparse_cycle_moments": true,
+    "original_equity_ode": true,
+    "ctmc_drift_consistency": true,
+    "rate_preserving_fano_identity": true,
+    "rate_preserving_price_identity": true
+  },
+  "all_checks_pass": true
+}

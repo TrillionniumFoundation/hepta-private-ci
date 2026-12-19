@@ -10,6 +10,7 @@ import sys
 import unittest
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from typing import Optional
 
 
 SCRIPTS = Path(__file__).resolve().parent
@@ -159,10 +160,26 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                 )
 
     def run_wrapper(
-        self, *args: str
+        self, *args: str, tool_directory: Optional[Path] = None
     ) -> tuple[subprocess.CompletedProcess[str], list[list[str]]]:
+        command = [self.bash, str(SCRIPTS / "run-bazel-ci.sh"), *args]
+        if tool_directory is not None:
+            # Git/bin/bash.exe prepends Git's own tools to PATH at startup.
+            # Install injected tools after that initialization, then execute
+            # the real Bash so another launcher cannot reorder them again.
+            command = [
+                self.bash,
+                "-c",
+                'set -e; tools="$1"; shift; '
+                "if command -v cygpath >/dev/null 2>&1; then "
+                'tools="$(cygpath -u "$tools")"; fi; '
+                'export PATH="$tools:$PATH"; exec "$BASH" "$@"',
+                "bazel-failure-fixture",
+                str(tool_directory),
+                *command[1:],
+            ]
         result = subprocess.run(
-            [self.bash, str(SCRIPTS / "run-bazel-ci.sh"), *args],
+            command,
             env=self.env,
             check=False,
             capture_output=True,
@@ -244,6 +261,107 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                     calls[0][calls[0].index("--") + 1 :], ["//fake:target"]
                 )
                 self.assertIn("undefined symbol: __stack_chk_fail", result.stdout)
+
+    def test_private_native_action_cache_preserves_full_invocation(self) -> None:
+        self.env.update(
+            GITHUB_ACTIONS="true",
+            GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+            BUILDBUDDY_API_KEY="recording-probe-key",
+            MSYS2_ARG_CONV_EXCL="//",
+        )
+        targets = ["//...", "-//codex-rs/v8-poc:v8-poc-unit-tests"]
+        cache_path = str(self.root / "native action cache with spaces")
+        for runner in ("Linux", "macOS"):
+            with self.subTest(runner=runner):
+                self.env["RUNNER_OS"] = runner
+                self.env.pop("BAZEL_NATIVE_DISK_CACHE", None)
+                self.log.unlink(missing_ok=True)
+                baseline, baseline_calls = self.run_wrapper(
+                    "--",
+                    "test",
+                    "--test_tag_filters=-argument-comment-lint",
+                    "--",
+                    *targets,
+                )
+                self.assertEqual(baseline.returncode, 0, baseline.stderr)
+                self.log.unlink()
+                self.env["BAZEL_NATIVE_DISK_CACHE"] = cache_path
+                result, calls = self.run_wrapper(
+                    "--",
+                    "test",
+                    "--test_tag_filters=-argument-comment-lint",
+                    "--",
+                    *targets,
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(calls), 1)
+                cache_argument = f"--disk_cache={cache_path}"
+                self.assertEqual(calls[0].count(cache_argument), 1)
+                self.assertLess(calls[0].index(cache_argument), calls[0].index("--"))
+                self.assertEqual(
+                    [arg for arg in calls[0] if arg != cache_argument],
+                    baseline_calls[0],
+                )
+
+    def test_private_native_action_cache_honors_explicit_cache_choice(self) -> None:
+        self.env.update(
+            GITHUB_ACTIONS="true",
+            GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+            RUNNER_OS="Linux",
+            BAZEL_NATIVE_DISK_CACHE="restored native cache",
+        )
+        for choice in (["--disk_cache="], ["--disk_cache", "caller cache"]):
+            with self.subTest(choice=choice):
+                self.log.unlink(missing_ok=True)
+                result, calls = self.run_wrapper(
+                    "--",
+                    "test",
+                    *choice,
+                    "--",
+                    "//fake:target",
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(len(calls), 1)
+                self.assertNotIn("--disk_cache=restored native cache", calls[0])
+                start = calls[0].index(choice[0])
+                self.assertEqual(calls[0][start : start + len(choice)], choice)
+
+    def test_native_action_cache_does_not_change_other_execution_modes(self) -> None:
+        self.env.update(BAZEL_NATIVE_DISK_CACHE="unexpected native cache")
+        for runner, repository in (
+            ("Windows", "TrillionniumFoundation/hepta-private-ci"),
+            ("Linux", "openai/codex"),
+        ):
+            with self.subTest(runner=runner, repository=repository):
+                self.log.unlink(missing_ok=True)
+                self.env.update(RUNNER_OS=runner, GITHUB_REPOSITORY=repository)
+                result, calls = self.run_wrapper(
+                    "--",
+                    "test",
+                    "--",
+                    "//fake:target",
+                )
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertFalse(
+                    any(arg.startswith("--disk_cache") for arg in calls[0]),
+                    calls[0],
+                )
+
+    def test_cached_native_test_failure_is_returned_once(self) -> None:
+        self.env.update(
+            GITHUB_ACTIONS="true",
+            GITHUB_REPOSITORY="TrillionniumFoundation/hepta-private-ci",
+            RUNNER_OS="Linux",
+            BAZEL_NATIVE_DISK_CACHE="restored native cache",
+            BAZEL_PROBE_FAIL="1",
+            # RUNNER_OS is simulated; preserve labels in the actual Git Bash host.
+            MSYS2_ARG_CONV_EXCL="//",
+        )
+        result, calls = self.run_wrapper("--", "test", "--", "//fake:target")
+        self.assertEqual(result.returncode, 37, result.stdout + result.stderr)
+        self.assertEqual(len(calls), 1)
+        self.assertIn("--disk_cache=restored native cache", calls[0])
+        self.assertEqual(calls[0][calls[0].index("--") + 1 :], ["//fake:target"])
 
     def test_keyless_cross_uses_msvc_exec_and_gnullvm_target(self) -> None:
         result, calls = self.run_wrapper(
@@ -385,6 +503,30 @@ class RunBazelCiIntegrationTest(unittest.TestCase):
                     Path(pattern_file).exists(),
                     "failed Bazel must release its target file",
                 )
+
+    def test_native_windows_preserves_explicit_host_platform(self) -> None:
+        platform = "//:custom_windows_host"
+        for override in (
+            (f"--host_platform={platform}",),
+            ("--host_platform", platform),
+        ):
+            with self.subTest(override=override):
+                self.log.unlink(missing_ok=True)
+                result, calls = self.run_wrapper(
+                    "--windows-msvc-host-platform",
+                    "--",
+                    "build",
+                    *override,
+                    "--",
+                    "//fake:target",
+                )
+                self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertEqual(len(calls), 1)
+                args = calls[0]
+                offset = args.index(override[0])
+                self.assertEqual(args[offset : offset + len(override)], list(override))
+                self.assertNotIn("--host_platform=//:local_windows_msvc", args)
+                self.assertEqual(args[args.index("--") + 1 :], ["//fake:target"])
 
     def test_native_windows_forwards_required_msvc_environment(self) -> None:
         result, calls = self.run_wrapper(

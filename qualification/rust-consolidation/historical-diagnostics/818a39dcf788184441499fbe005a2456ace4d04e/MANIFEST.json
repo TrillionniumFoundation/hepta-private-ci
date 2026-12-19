@@ -1,0 +1,44 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "818a39dcf788184441499fbe005a2456ace4d04e",
+  "source_ref": "ci/hepta-pon-chain313-worker-security-pair-20261015",
+  "original_parent": "ac9e5b4632bfbd7007c7eefa90a9c6ad4219f403",
+  "unique_history": [
+    "818a39dcf788184441499fbe005a2456ace4d04e"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "818a39dcf788184441499fbe005a2456ace4d04e",
+      "parents": [
+        "ac9e5b4632bfbd7007c7eefa90a9c6ad4219f403"
+      ],
+      "message": "ci: pair Hepta native owner with exact Chain #313 head and reviewed merge",
+      "raw_sha256": "8c4676e81fa28b04a916303c2f1436127c1989d45f09b959383655254528831d",
+      "patch_sha256": "537f4dafd3b1daa04e3d644f7b722656d95279607e4bf4de89ee5b7c00db37d5"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pon-native-pair.yml",
+      "original_mode": "100644",
+      "original_git_blob": "16ae16b61dac16a9b31f8938997bbc600024e751",
+      "original_bytes": 34778,
+      "original_sha256": "377b21c09af33fc2d7fe2ffa58ccbd01d97635d0b524c92e255ca48653bdef77",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/818a39dcf788184441499fbe005a2456ace4d04e/.github/workflows/hepta-pon-native-pair.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The original unique commits change only the historical paired native workflow. Exact Chain source/base/merge pins and any added bounded test selectors are preserved in the original bytes.",
+      "The paired workflow is absent from the current active workflow directory. Retaining its full source history and bytes does not execute the old pinned Chain tuple or replace current required gates."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": []
+}

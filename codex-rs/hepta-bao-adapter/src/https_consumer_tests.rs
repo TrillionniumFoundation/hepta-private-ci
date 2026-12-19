@@ -9,8 +9,8 @@ use std::sync::Arc;
 use std::time::SystemTime;
 use std::time::UNIX_EPOCH;
 
-use codex_hepta_authbus::AuthBusAuthorityHost;
-use codex_hepta_authbus::AuthBusAuthorityStore;
+use codex_hepta_authbus::AuthBusAlgorithm;
+use codex_hepta_authbus::AuthBusAuthorityOwner;
 use codex_hepta_authbus::IssuerPurpose;
 use codex_hepta_authbus::IssuerSpec;
 use codex_hepta_authbus::PolicyEffect;
@@ -37,6 +37,10 @@ use tokio_rustls::TlsAcceptor;
 type TestError = Box<dyn std::error::Error + Send + Sync>;
 
 const SECRET: &str = "fixture-only-consumer-secret";
+
+#[path = "https_consumer_pq_tests.rs"]
+mod pq;
+use pq::EvidenceSigner;
 
 async fn server<F>(
     status: u16,
@@ -139,7 +143,7 @@ fn grant(
 }
 
 fn body() -> String {
-    body_for(2, SECRET)
+    body_for(/*version*/ 2, SECRET)
 }
 
 fn body_for(version: u64, secret: &str) -> String {
@@ -148,7 +152,7 @@ fn body_for(version: u64, secret: &str) -> String {
 
 #[tokio::test]
 async fn real_tls_read_uses_headers_exact_version_and_secret_only_consumer() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -183,7 +187,9 @@ async fn real_tls_read_uses_headers_exact_version_and_secret_only_consumer() {
 
 #[tokio::test]
 async fn invalid_signature_and_provider_denial_do_not_release_secret() {
-    let (endpoint, ca, task) = server(403, "{}".into(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 403, "{}".into(), || async {})
+        .await
+        .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -216,7 +222,7 @@ async fn invalid_signature_and_provider_denial_do_not_release_secret() {
 async fn revocation_during_network_wait_prevents_consumer_delivery() {
     let authority_slot = Arc::new(std::sync::Mutex::new(None::<FinalUseAuthority>));
     let update = Arc::clone(&authority_slot);
-    let (endpoint, ca, task) = server(200, body(), move || async move {
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), move || async move {
         update
             .lock()
             .unwrap()
@@ -254,7 +260,7 @@ async fn revocation_during_network_wait_prevents_consumer_delivery() {
 
 #[tokio::test]
 async fn untrusted_tls_certificate_fails_before_secret_delivery() {
-    let (endpoint, _, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, _, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let wrong_ca = rcgen::generate_simple_self_signed(vec!["localhost".into()])
         .unwrap()
         .cert
@@ -281,9 +287,13 @@ async fn untrusted_tls_certificate_fails_before_secret_delivery() {
 
 #[tokio::test]
 async fn oversized_reply_fails_without_consumer_delivery() {
-    let (endpoint, ca, task) = server(200, "x".repeat(MAX_RESPONSE_BYTES + 1), || async {})
-        .await
-        .unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        "x".repeat(MAX_RESPONSE_BYTES + 1),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -304,7 +314,7 @@ async fn oversized_reply_fails_without_consumer_delivery() {
 
 #[tokio::test]
 async fn timeout_does_not_retry_or_release_a_secret() {
-    let (endpoint, ca, task) = server(200, body(), || async {
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {
         tokio::time::sleep(Duration::from_millis(150)).await;
     })
     .await
@@ -340,7 +350,7 @@ async fn timeout_does_not_retry_or_release_a_secret() {
 
 #[tokio::test]
 async fn consumer_failure_after_delivery_is_indeterminate() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -367,7 +377,13 @@ async fn consumer_failure_after_delivery_is_indeterminate() {
 
 #[tokio::test]
 async fn version_and_digest_mismatches_never_deliver() {
-    let (endpoint, ca, task) = server(200, body_for(1, SECRET), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        body_for(/*version*/ 1, SECRET),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -387,9 +403,13 @@ async fn version_and_digest_mismatches_never_deliver() {
     );
     task.await.unwrap().unwrap();
 
-    let (endpoint, ca, task) = server(200, body_for(2, "wrong-secret"), || async {})
-        .await
-        .unwrap();
+    let (endpoint, ca, task) = server(
+        /*status*/ 200,
+        body_for(/*version*/ 2, "wrong-secret"),
+        || async {},
+    )
+    .await
+    .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -412,7 +432,9 @@ async fn version_and_digest_mismatches_never_deliver() {
 
 #[tokio::test]
 async fn provider_not_found_and_malformed_success_are_denied() {
-    let (endpoint, ca, task) = server(404, "{}".into(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 404, "{}".into(), || async {})
+        .await
+        .unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -432,7 +454,7 @@ async fn provider_not_found_and_malformed_success_are_denied() {
     );
     task.await.unwrap().unwrap();
 
-    let (endpoint, ca, task) = server(200, "{\"data\":{}}".into(), || async {})
+    let (endpoint, ca, task) = server(/*status*/ 200, "{\"data\":{}}".into(), || async {})
         .await
         .unwrap();
     let client = BaoClient::new(
@@ -457,7 +479,7 @@ async fn provider_not_found_and_malformed_success_are_denied() {
 
 #[tokio::test]
 async fn root_namespace_omits_namespace_header() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -480,17 +502,17 @@ async fn root_namespace_omits_namespace_header() {
 }
 
 struct AuthBusEvidence {
-    time_key: SigningKey,
-    settlement_key: SigningKey,
+    time_key: EvidenceSigner,
+    settlement_key: EvidenceSigner,
     revision: u64,
     wall_time_ms: u64,
 }
 
 impl AuthBusEvidence {
-    fn new(wall_time_ms: u64) -> Self {
+    fn new(wall_time_ms: u64, algorithm: AuthBusAlgorithm) -> Self {
         Self {
-            time_key: SigningKey::from_bytes(&[81; 32]),
-            settlement_key: SigningKey::from_bytes(&[82; 32]),
+            time_key: EvidenceSigner::new(/*seed*/ 81, algorithm),
+            settlement_key: EvidenceSigner::new(/*seed*/ 82, algorithm),
             revision: 0,
             wall_time_ms,
         }
@@ -499,7 +521,7 @@ impl AuthBusEvidence {
     fn time_spec(&self) -> IssuerSpec {
         IssuerSpec {
             issuer_id: StableId::new("issuer:bao-time").unwrap(),
-            key_epoch: Generation::new(1).unwrap(),
+            key_epoch: Generation::new(/*value*/ 1).unwrap(),
             verifying_key: self.time_key.verifying_key(),
         }
     }
@@ -507,20 +529,29 @@ impl AuthBusEvidence {
     fn settlement_spec(&self) -> IssuerSpec {
         IssuerSpec {
             issuer_id: StableId::new("issuer:bao-settlement").unwrap(),
-            key_epoch: Generation::new(1).unwrap(),
+            key_epoch: Generation::new(/*value*/ 1).unwrap(),
             verifying_key: self.settlement_key.verifying_key(),
         }
     }
 }
 
 impl BaoAuthBusEvidenceProvider for AuthBusEvidence {
-    fn trusted_time(&mut self) -> Result<SignedTrustedTimeAttestation, BaoAuthBusError> {
+    fn trusted_time(
+        &mut self,
+        challenge: Option<TrustedTimeChallenge>,
+    ) -> Result<SignedTrustedTimeAttestation, BaoAuthBusError> {
         self.revision += 1;
-        self.wall_time_ms += 1;
+        self.wall_time_ms = (self.wall_time_ms + 1).max(
+            SystemTime::now()
+                .duration_since(UNIX_EPOCH)
+                .unwrap()
+                .as_millis() as u64,
+        );
         let claims = TrustedTimeAttestationClaims {
+            challenge,
             issuer_id: StableId::new("issuer:bao-time")
                 .map_err(|_| BaoAuthBusError::Evidence("time issuer id"))?,
-            key_epoch: Generation::new(1)
+            key_epoch: Generation::new(/*value*/ 1)
                 .map_err(|_| BaoAuthBusError::Evidence("time issuer epoch"))?,
             wall_time_ms: self.wall_time_ms,
             source_revision: self.revision,
@@ -529,7 +560,9 @@ impl BaoAuthBusEvidenceProvider for AuthBusEvidence {
             ),
         };
         Ok(SignedTrustedTimeAttestation {
-            signature: self.time_key.sign(&claims.signing_bytes()).to_bytes(),
+            signature: self
+                .time_key
+                .sign(&claims.signing_bytes_for(self.time_key.algorithm())),
             claims,
         })
     }
@@ -545,7 +578,7 @@ impl BaoAuthBusEvidenceProvider for AuthBusEvidence {
         let claims = SettlementEvidenceClaims {
             issuer_id: StableId::new("issuer:bao-settlement")
                 .map_err(|_| BaoAuthBusError::Evidence("settlement issuer id"))?,
-            key_epoch: Generation::new(1)
+            key_epoch: Generation::new(/*value*/ 1)
                 .map_err(|_| BaoAuthBusError::Evidence("settlement issuer epoch"))?,
             reservation_id: reservation.reservation_id.clone(),
             operation_id: reservation.operation_id.clone(),
@@ -556,7 +589,9 @@ impl BaoAuthBusEvidenceProvider for AuthBusEvidence {
             expires_at_ms: observed_at_ms + 30_000,
         };
         Ok(SignedSettlementEvidence {
-            signature: self.settlement_key.sign(&claims.signing_bytes()).to_bytes(),
+            signature: self
+                .settlement_key
+                .sign(&claims.signing_bytes_for(self.settlement_key.algorithm())),
             claims,
         })
     }
@@ -566,19 +601,17 @@ async fn authbus_host(
     client: &BaoClient,
     request: &BaoReadRequest,
     now: u64,
+    algorithm: AuthBusAlgorithm,
 ) -> Result<
     (
         tempfile::TempDir,
         tempfile::TempDir,
-        AuthBusAuthorityHost,
+        AuthBusAuthorityOwner,
         AuthBusEvidence,
         BaoAuthBusAdmission,
     ),
     TestError,
 > {
-    use std::io::Write;
-    use std::os::unix::fs::OpenOptionsExt;
-
     let database_root = tempfile::tempdir()?;
     let checkpoint_root = tempfile::tempdir()?;
     std::fs::set_permissions(database_root.path(), std::fs::Permissions::from_mode(0o700))?;
@@ -586,42 +619,37 @@ async fn authbus_host(
         checkpoint_root.path(),
         std::fs::Permissions::from_mode(0o700),
     )?;
-    let database = database_root.path().join("authbus-authority.sqlite");
-    let checkpoint = checkpoint_root
-        .path()
-        .join("authbus-authority-checkpoint.json");
+    // macOS temporary roots may use the /var alias. Resolve only the newly
+    // created fixture directories before constructing files; the production
+    // checkpoint validator continues to reject aliased or unsafe input paths.
+    let database_directory = database_root.path().canonicalize()?;
+    let checkpoint_directory = checkpoint_root.path().canonicalize()?;
+    let database = database_directory.join("authbus-authority.sqlite");
+    let checkpoint = checkpoint_directory.join("authbus-authority-checkpoint.json");
 
-    let raw = AuthBusAuthorityStore::open(&database).await?;
-    let frontier = raw.authority_frontier_digest().await?;
-    drop(raw);
-    let document = serde_json::json!({
-        "schema_version": 1,
-        "owner_id": "bao-product-owner",
-        "generation": 1,
-        "digest": frontier.to_string(),
-    });
-    let mut file = std::fs::OpenOptions::new()
-        .create_new(true)
-        .write(true)
-        .mode(0o600)
-        .open(&checkpoint)?;
-    serde_json::to_writer(&mut file, &document)?;
-    file.flush()?;
-    file.sync_all()?;
-
-    let host = AuthBusAuthorityHost::open(&database, checkpoint, "bao-product-owner").await?;
-    let mut evidence = AuthBusEvidence::new(now);
-    host.enroll_issuer(IssuerPurpose::TrustedTime, evidence.time_spec())
+    let owner = match algorithm {
+        AuthBusAlgorithm::Ed25519V1 => {
+            AuthBusAuthorityOwner::bootstrap_new(&database, checkpoint, "bao-product-owner").await?
+        }
+        AuthBusAlgorithm::MlDsa65V2 => {
+            AuthBusAuthorityOwner::bootstrap_new_pq(&database, checkpoint, "bao-product-owner")
+                .await?
+        }
+    };
+    let admin = owner.admin();
+    let effects = owner.effects();
+    let mut evidence = AuthBusEvidence::new(now, algorithm);
+    admin
+        .enroll_issuer(IssuerPurpose::TrustedTime, evidence.time_spec())
         .await?;
-    host.enroll_issuer(IssuerPurpose::Settlement, evidence.settlement_spec())
+    admin
+        .enroll_issuer(IssuerPurpose::Settlement, evidence.settlement_spec())
         .await?;
 
     let binding = client.binding(request)?;
     let scope = Digest32::from_array(binding.scope_sha256);
-    let time = host
-        .observe_trusted_time_attestation(&evidence.trusted_time()?)
-        .await?;
-    let policy = host
+    let time = observe_provider_time(&effects, &mut evidence).await?;
+    let policy = admin
         .create_policy(
             PolicySpec {
                 policy_id: StableId::new("policy:bao-read")?,
@@ -635,10 +663,8 @@ async fn authbus_host(
             time,
         )
         .await?;
-    let time = host
-        .observe_trusted_time_attestation(&evidence.trusted_time()?)
-        .await?;
-    let quota = host
+    let time = observe_provider_time(&effects, &mut evidence).await?;
+    let quota = admin
         .create_quota(
             QuotaSpec {
                 quota_key: StableId::new("quota:bao-read")?,
@@ -659,12 +685,12 @@ async fn authbus_host(
         amount: 1,
         expires_at_ms: now + 30_000,
     };
-    Ok((database_root, checkpoint_root, host, evidence, admission))
+    Ok((database_root, checkpoint_root, owner, evidence, admission))
 }
 
 #[tokio::test]
 async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cost() {
-    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {}).await.unwrap();
     let client = BaoClient::new(
         &endpoint,
         ca.as_bytes(),
@@ -678,12 +704,15 @@ async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cos
         .unwrap()
         .as_millis() as u64;
     let (_db, _checkpoint, authbus, mut evidence, admission) =
-        authbus_host(&client, &request, now).await.unwrap();
+        authbus_host(&client, &request, now, AuthBusAlgorithm::Ed25519V1)
+            .await
+            .unwrap();
     let (authority, grant, _authority_dir) = grant(&client, &request).unwrap();
+    let effects = authbus.effects();
 
     let receipt = client
         .consume_kv_v2_with_authbus(
-            &authbus,
+            &effects,
             &admission,
             &authority,
             &grant,
@@ -697,14 +726,18 @@ async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cos
         .await
         .unwrap();
     assert_eq!(receipt.secret_sha256, request.expected_secret_sha256);
-    let quota = authbus.quota_snapshot(&admission.quota_key).await.unwrap();
+    let quota = authbus
+        .read()
+        .quota_snapshot(&admission.quota_key)
+        .await
+        .unwrap();
     assert_eq!((quota.available, quota.reserved, quota.consumed), (0, 0, 1));
     task.await.unwrap().unwrap();
 }
 
 #[tokio::test]
 async fn authbus_timeout_keeps_quota_held_as_indeterminate() {
-    let (endpoint, ca, task) = server(200, body(), || async {
+    let (endpoint, ca, task) = server(/*status*/ 200, body(), || async {
         tokio::time::sleep(Duration::from_millis(150)).await;
     })
     .await
@@ -722,12 +755,15 @@ async fn authbus_timeout_keeps_quota_held_as_indeterminate() {
         .unwrap()
         .as_millis() as u64;
     let (_db, _checkpoint, authbus, mut evidence, admission) =
-        authbus_host(&client, &request, now).await.unwrap();
+        authbus_host(&client, &request, now, AuthBusAlgorithm::Ed25519V1)
+            .await
+            .unwrap();
     let (authority, grant, _authority_dir) = grant(&client, &request).unwrap();
+    let effects = authbus.effects();
 
     let result = client
         .consume_kv_v2_with_authbus(
-            &authbus,
+            &effects,
             &admission,
             &authority,
             &grant,
@@ -743,7 +779,11 @@ async fn authbus_timeout_keeps_quota_held_as_indeterminate() {
             ..
         })
     ));
-    let quota = authbus.quota_snapshot(&admission.quota_key).await.unwrap();
+    let quota = authbus
+        .read()
+        .quota_snapshot(&admission.quota_key)
+        .await
+        .unwrap();
     assert_eq!((quota.available, quota.reserved, quota.consumed), (0, 1, 0));
     task.abort();
     let _ = task.await;

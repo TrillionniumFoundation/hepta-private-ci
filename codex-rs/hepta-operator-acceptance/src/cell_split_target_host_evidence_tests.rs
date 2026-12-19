@@ -88,8 +88,8 @@ fn complete_recorder() -> CellSplitTargetHostEvidenceV1 {
         "host.arm64.01",
         "nonce-production-1",
         ATTESTATION,
-        7,
-        8,
+        /*parent_generation*/ 7,
+        /*child_generation*/ 8,
         PARENT,
         CHILD,
     )
@@ -130,8 +130,8 @@ fn policy(host: &SigningKey, observer: &SigningKey) -> CellSplitTargetHostEviden
 #[test]
 fn signed_production_evidence_replays_and_measures_cpu_and_gpu() {
     let payload = complete_recorder();
-    let host = key(3);
-    let observer = key(7);
+    let host = key(/*seed*/ 3);
+    let observer = key(/*seed*/ 7);
     let envelope = payload
         .sign(
             "host-signer",
@@ -156,8 +156,8 @@ fn signed_production_evidence_replays_and_measures_cpu_and_gpu() {
 fn source_simulation_is_rejected_even_when_signed() {
     let mut payload = complete_recorder();
     payload.origin = SIMULATION_ORIGIN.to_string();
-    let host = key(11);
-    let observer = key(13);
+    let host = key(/*seed*/ 11);
+    let observer = key(/*seed*/ 13);
     let envelope = payload
         .sign(
             "host-signer",
@@ -171,8 +171,8 @@ fn source_simulation_is_rejected_even_when_signed() {
 #[test]
 fn tampered_json_fails_hash_chain_before_signature_acceptance() {
     let payload = complete_recorder();
-    let host = key(17);
-    let observer = key(19);
+    let host = key(/*seed*/ 17);
+    let observer = key(/*seed*/ 19);
     let envelope = payload
         .sign(
             "host-signer",
@@ -192,7 +192,7 @@ fn tampered_json_fails_hash_chain_before_signature_acceptance() {
 #[test]
 fn missing_observer_and_simulated_resource_are_rejected() {
     let payload = complete_recorder();
-    let host = key(23);
+    let host = key(/*seed*/ 23);
     let envelope = payload
         .sign("host-signer", &host, std::iter::empty())
         .expect("host-only envelope can be constructed");
@@ -214,8 +214,8 @@ fn route_restart_power_loss_rollback_tombstone_and_no_resurrection_are_required(
             .iter()
             .any(|event| event.event_kind == CellSplitTargetHostEventKindV1::PowerLossRecovered)
     );
-    let host = key(29);
-    let observer = key(31);
+    let host = key(/*seed*/ 29);
+    let observer = key(/*seed*/ 31);
     let envelope = payload
         .sign(
             "host-signer",
@@ -235,8 +235,8 @@ fn recorder_exposes_next_event_context_for_external_host_adapters() {
         "host.arm64.context",
         "nonce-context",
         ATTESTATION,
-        7,
-        8,
+        /*parent_generation*/ 7,
+        /*child_generation*/ 8,
         PARENT,
         CHILD,
     )
@@ -258,4 +258,96 @@ fn recorder_exposes_next_event_context_for_external_host_adapters() {
     let (next_sequence, next_previous) = recorder.next_event_context();
     assert_eq!(next_sequence, 2);
     assert_ne!(next_previous, ZERO_DIGEST);
+}
+
+#[test]
+fn generation_overflow_is_rejected_before_evidence_recording() {
+    let result = CellSplitTargetHostEvidenceRecorderV1::new(
+        "split.overflow",
+        "host.overflow",
+        "nonce-overflow",
+        ATTESTATION,
+        u64::MAX,
+        u64::MAX,
+        PARENT,
+        CHILD,
+    );
+    assert!(matches!(
+        result,
+        Err(CellSplitTargetHostEvidenceErrorV1::Invalid(_))
+    ));
+}
+
+#[test]
+fn trust_policy_json_round_trips_public_keys_without_signing() {
+    let host = key(/* seed */ 23);
+    let observer = key(/* seed */ 29);
+    let trust = policy(&host, &observer);
+    let bytes = trust.to_json_bytes().expect("encode trust policy");
+    let decoded = CellSplitTargetHostEvidenceTrustPolicyV1::from_json_bytes(&bytes)
+        .expect("decode trust policy");
+    assert_eq!(decoded.host_keys, trust.host_keys);
+    assert_eq!(decoded.observer_keys, trust.observer_keys);
+}
+
+#[test]
+fn trust_policy_json_rejects_unknown_fields_and_malformed_keys() {
+    let host = key(/* seed */ 31);
+    let observer = key(/* seed */ 37);
+    let trust = policy(&host, &observer);
+    let mut value: serde_json::Value =
+        serde_json::from_slice(&trust.to_json_bytes().expect("encode policy")).expect("value");
+    value["unexpected"] = serde_json::Value::Bool(true);
+    let bytes = serde_json::to_vec(&value).expect("tampered policy");
+    assert!(CellSplitTargetHostEvidenceTrustPolicyV1::from_json_bytes(&bytes).is_err());
+
+    let mut malformed: CellSplitTargetHostEvidenceTrustPolicyFileV1 =
+        serde_json::from_slice(&trust.to_json_bytes().expect("encode policy"))
+            .expect("policy file");
+    malformed
+        .host_keys
+        .insert("bad-host".to_string(), BASE64.encode([0_u8; 31]));
+    let bytes = serde_json::to_vec(&malformed).expect("malformed policy");
+    assert!(CellSplitTargetHostEvidenceTrustPolicyV1::from_json_bytes(&bytes).is_err());
+}
+
+#[test]
+fn signed_production_evidence_store_reopens_only_after_verified_atomic_write() {
+    let payload = complete_recorder();
+    let host = key(/* seed */ 37);
+    let observer = key(/* seed */ 41);
+    let trust = policy(&host, &observer);
+    let envelope = payload
+        .sign(
+            "host-signer",
+            &host,
+            [("observer-signer".to_string(), observer)],
+        )
+        .expect("sign");
+    let directory_guard = tempfile::tempdir().expect("tempdir");
+    #[cfg(unix)]
+    {
+        use std::os::unix::fs::PermissionsExt;
+        std::fs::set_permissions(
+            directory_guard.path(),
+            std::fs::Permissions::from_mode(/* mode */ 0o700),
+        )
+        .expect("private tempdir");
+    }
+    let directory = directory_guard
+        .path()
+        .canonicalize()
+        .expect("canonical tempdir");
+    let path = directory.join("target-host-evidence.json");
+    let stored = CellSplitTargetHostEvidenceStoreV1::persist(&path, &envelope, &trust)
+        .expect("durably store verified evidence");
+    let (reopened, replayed) =
+        CellSplitTargetHostEvidenceStoreV1::reopen(&path, &trust).expect("reopen evidence");
+    assert_eq!(reopened, envelope);
+    assert_eq!(replayed, stored);
+
+    let mut tampered = std::fs::read(&path).expect("read stored evidence");
+    tampered[0] ^= 1;
+    std::fs::write(&path, tampered).expect("tamper evidence");
+    assert!(CellSplitTargetHostEvidenceStoreV1::reopen(&path, &trust).is_err());
 }

@@ -1,0 +1,44 @@
+{
+  "schema": "rust-consolidation-reviewed-history/v1",
+  "source_commit": "c5ef1a49725f9611ab3a8e6d1085469538f10102",
+  "source_ref": "fix/pon-sparse-root-m10-pair-20261014",
+  "original_parent": "0f617eb4ab192c8c750ec43af25a1e5c138648fc",
+  "unique_history": [
+    "c5ef1a49725f9611ab3a8e6d1085469538f10102"
+  ],
+  "review_base": "e30a28d50b20d0bfda258c123279c09b87ace2a0",
+  "original_history": [
+    {
+      "sha": "c5ef1a49725f9611ab3a8e6d1085469538f10102",
+      "parents": [
+        "0f617eb4ab192c8c750ec43af25a1e5c138648fc"
+      ],
+      "message": "ci: pin exact M10 plus quadrant root Chain source and merge\n\nContinue the already accepted Hepta native pair workflow without changing any test, minimum, time limit, compiler, host lane or operation. Pin Chain Draft #310 source 3efeaaadb and its actual GitHub main merge c48a03ba; the old #1890 pair remains untouched and no earlier green receipt transfers to the new tuple.\n",
+      "raw_sha256": "ce808493da2d0aeb2d846ec4d0113ba86cda012a8405c0d77ff607039c585ef8",
+      "patch_sha256": "865176d8ae7bc6525ac6653cf2f412dd7ca102f63a1440dfbaed19c93eac17c0"
+    }
+  ],
+  "files": [
+    {
+      "original_path": ".github/workflows/hepta-pon-native-pair.yml",
+      "original_mode": "100644",
+      "original_git_blob": "2142c3f8b7822cf0594196adaa132cbf937480ef",
+      "original_bytes": 34778,
+      "original_sha256": "09ad4f2d3d208960d764d31152fb85bb23db8d52c809cf5f68303f1581d3f561",
+      "disposition": "inactive_original_bytes",
+      "destination": "qualification/rust-consolidation/historical-diagnostics/c5ef1a49725f9611ab3a8e6d1085469538f10102/.github/workflows/hepta-pon-native-pair.yml"
+    }
+  ],
+  "semantic_review": {
+    "original_unique_changes_reviewed": true,
+    "findings": [
+      "The original unique commits change only the historical paired native workflow. Exact Chain source/base/merge pins and any added bounded test selectors are preserved in the original bytes.",
+      "The paired workflow is absent from the current active workflow directory. Retaining its full source history and bytes does not execute the old pinned Chain tuple or replace current required gates."
+    ]
+  },
+  "historical_workflow_executed": false,
+  "current_native_test_result_claimed": false,
+  "existing_active_workflows_changed": false,
+  "current_dependency_files_changed": false,
+  "original_regression_migration_not_established": []
+}

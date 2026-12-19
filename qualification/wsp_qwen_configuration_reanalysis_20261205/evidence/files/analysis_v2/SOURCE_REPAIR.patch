@@ -1,0 +1,14 @@
+--- analysis_v1/reanalyze.py
++++ analysis_v2/reanalyze.py
+@@ -141,9 +141,9 @@
+                 member='outputs/'+cond+'.jsonl.gz';token_cap=8192 if cond.startswith('nothink') else 32768
+                 with z.open(prefix+member)as inner,gzip.GzipFile(fileobj=inner)as g:
+                     while True:
+-                        budget();line=g.readline(2*1024**2+1)
++                        budget();line=g.readline(4*1024**2+1)
+                         if not line:break
+-                        assert len(line)<=2*1024**2 and line.endswith(b'\n')
++                        assert len(line)<=4*1024**2 and line.endswith(b'\n')
+                         raw_hash.update(line);raw_size+=len(line);total_uncompressed+=len(line)
+                         assert total_uncompressed<=1536*1024**2
+                         r=json.loads(line);assert set(r)=={'id','sample','answer','text','n_tokens','finish_reason','prefix_chars'}

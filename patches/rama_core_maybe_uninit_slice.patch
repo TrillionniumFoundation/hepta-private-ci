@@ -1,0 +1,27 @@
+--- a/src/io/owned.rs
++++ b/src/io/owned.rs
+@@ -178,8 +178,10 @@
+     #[inline]
+     fn as_mut_slice(&mut self) -> &mut [u8] {
+         let len = self.buf_len();
+-        // SAFETY: `[0, buf_len)` is initialized.
+-        unsafe { self.as_uninit()[..len].assume_init_mut() }
++        let initialized = &mut self.as_uninit()[..len];
++        // SAFETY: `[0, buf_len)` is initialized. MaybeUninit<u8> has u8's
++        // layout, and the slice cast preserves the checked length and borrow.
++        unsafe { &mut *(initialized as *mut [MaybeUninit<u8>] as *mut [u8]) }
+     }
+ 
+     /// A read-target view of just the writable spare `[buf_len, capacity)`.
+@@ -741,8 +743,10 @@
+ unsafe impl<const N: usize> IoBuf for ArrayBuf<N> {
+     #[inline]
+     fn as_init(&self) -> &[u8] {
++        let initialized = &self.buf[..self.init];
+         // SAFETY: `[0, init)` is initialized (upheld by `SetLen::set_len`).
+-        unsafe { self.buf[..self.init].assume_init_ref() }
++        // MaybeUninit<u8> has u8's layout; the slice cast keeps its length.
++        unsafe { &*(initialized as *const [MaybeUninit<u8>] as *const [u8]) }
+     }
+ }
+ 

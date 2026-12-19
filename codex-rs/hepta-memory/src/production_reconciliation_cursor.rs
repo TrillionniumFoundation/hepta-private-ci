@@ -26,7 +26,7 @@ struct Scope {
 }
 
 #[derive(Default)]
-pub(super) struct ReconciliationCursor {
+pub(crate) struct ReconciliationCursor {
     scope: Mutex<Arc<Option<Scope>>>,
 }
 
@@ -104,7 +104,7 @@ impl ReconciliationCursor {
                 )
                 .bind(writer.lease_id())
                 .bind(destination)
-                .fetch_optional(&writer.store.pool)
+                .fetch_optional(writer.store.observation_pool())
                 .await
                 .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
                 let Some(upper) = upper else {
@@ -145,7 +145,7 @@ impl ReconciliationCursor {
             .bind(after_id)
             .bind(cycle.upper.0)
             .bind(&cycle.upper.1)
-            .fetch_optional(&writer.store.pool)
+            .fetch_optional(writer.store.observation_pool())
             .await
             .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
             let Some(first) = row else {
@@ -189,6 +189,8 @@ mod tests {
         Ok(Arc::new(DurableWriterLock {
             _file: tempfile::tempfile()?,
             _path: PathBuf::from("cursor-identity-fixture"),
+            hos2_uses: Default::default(),
+            reauthorization_cursor: ReconciliationCursor::default(),
         }))
     }
 
@@ -253,7 +255,7 @@ mod tests {
         );
         let stale = cursor.snapshot()?;
         assert_eq!(
-            cursor.publish(&stale, scope(&second, "second"), None)?,
+            cursor.publish(&stale, scope(&second, "second"), /*next*/ None)?,
             None
         );
         assert_eq!(
@@ -269,7 +271,7 @@ mod tests {
         assert_eq!(retained.destination, "second");
         assert!(retained.writer.ptr_eq(&Arc::downgrade(&second)));
         assert_eq!(
-            cursor.publish(&before_wrap, scope(&second, "second"), None)?,
+            cursor.publish(&before_wrap, scope(&second, "second"), /*next*/ None)?,
             None
         );
         assert_eq!(
@@ -302,7 +304,11 @@ mod tests {
         assert!(cursor.snapshot().is_err());
         assert!(
             cursor
-                .publish(&initial, scope(&identity_fixture()?, "destination"), None)
+                .publish(
+                    &initial,
+                    scope(&identity_fixture()?, "destination"),
+                    /*next*/ None
+                )
                 .is_err()
         );
         Ok(())

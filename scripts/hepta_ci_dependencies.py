@@ -28,6 +28,14 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Iterable
 
+try:
+    from scripts.hepta_ci_module_paths import literal_module_paths
+except ModuleNotFoundError as error:
+    if error.name != "scripts":
+        raise
+    from hepta_ci_module_paths import literal_module_paths
+
+
 OID = re.compile(r"[0-9a-f]{40}\Z")
 WORKSPACE = "codex-rs"
 SHARED = {
@@ -198,9 +206,7 @@ INCLUDE_LITERAL = re.compile(
 )
 
 
-MODULE_PATH = re.compile(r"#\s*\[\s*(?:r#)?path\s*=")
 OUTLINED_MODULE = re.compile(r"\bmod\s+(?:r#)?([A-Za-z_][A-Za-z0-9_]*)\s*;")
-INLINE_MODULE = re.compile(r"\bmod\s+(?:r#)?[A-Za-z_][A-Za-z0-9_]*\s*\{")
 
 
 def module_source_inputs(path: str, text: str, tracked: set[str]):
@@ -214,15 +220,11 @@ def module_source_inputs(path: str, text: str, tracked: set[str]):
     bounded discovery, not a replacement compiler or a proof of valid Rust.
     """
     targets = set()
-    opaque = bool(INLINE_MODULE.search(text)) and bool(MODULE_PATH.search(text))
-    opaque |= bool(re.search(r"#\s*\[\s*(?:r#)?cfg_attr\b", text)) and bool(
-        re.search(r"\bpath\s*=", text)
-    )
+    literals, opaque = literal_module_paths(text)
     directory = posixpath.dirname(path)
-    for attribute in MODULE_PATH.finditer(text):
-        start = re.compile(r"\s*").match(text, attribute.end()).end()
-        literal = INCLUDE_LITERAL.match(text, start)
-        if literal is None or not re.match(r"\s*\]", text[literal.end() :]):
+    for spelling in literals:
+        literal = INCLUDE_LITERAL.fullmatch(spelling)
+        if literal is None:
             opaque = True
             continue
         try:
@@ -721,12 +723,21 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
     if not selected["full_workspace"]:
         for package in selected["packages"]:
             packages.extend(["-p", package])
+    # hepta_ci_v8 resolves the production sandbox-enabled native artifact.
+    # Match that ABI only when this shard actually selects the wrapper crate;
+    # its optional default must remain unchanged for the release-pair canary.
+    features = (
+        ["--features", "codex-v8-poc/sandbox"]
+        if "codex-v8-poc" in selected["packages"]
+        else []
+    )
     if action == "test":
         return [
             "just",
             "test",
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
+            *features,
         ]
     if action == "fmt":
         return [
@@ -743,6 +754,7 @@ def execution_command(selected: dict, action: str) -> list[str] | None:
             "--locked",
             *(["--workspace"] if selected["full_workspace"] else packages),
             "--all-targets",
+            *features,
             "--",
             "-D",
             "clippy::correctness",

@@ -26,6 +26,9 @@ use crate::RuntimeTasks;
 use crate::app_runtime::run_app_server;
 use crate::automation::spawn_automation_service;
 
+#[path = "production_operation_reconciler.rs"]
+mod production_operation_reconciler;
+
 const EVENT_CAPACITY: usize = 128;
 const GENERATION_POLL_INTERVAL: Duration = Duration::from_millis(50);
 const APP_SERVER_PROBE_TIMEOUT: Duration = Duration::from_secs(2);
@@ -39,9 +42,28 @@ pub async fn run(
     mut config: AgentdConfig,
     arg0_paths: Arg0DispatchPaths,
 ) -> Result<(), AgentdError> {
+    let circuit_task_runtime = config.take_circuit_task_bootstrap()?;
+    let sockets = config.take_socket_inputs();
     let production_operations = config.take_production_operations();
+    #[cfg(target_os = "linux")]
+    let notes_ui = config.take_original_notes_ui();
+    #[cfg(target_os = "linux")]
+    let notes_thread_tools = config.take_original_notes_thread_tools();
+    #[cfg(target_os = "linux")]
+    let desktop_thread_tools = config.take_original_desktop_thread_tools();
+    #[cfg(target_os = "linux")]
+    let app_server_model_tools = if desktop_thread_tools.is_some() {
+        crate::app_runtime::AppServerModelToolProfile::OriginalDesktop
+    } else if notes_thread_tools.is_some() {
+        crate::app_runtime::AppServerModelToolProfile::OriginalNotes
+    } else {
+        crate::app_runtime::AppServerModelToolProfile::Standard
+    };
+    #[cfg(not(target_os = "linux"))]
+    let app_server_model_tools = crate::app_runtime::AppServerModelToolProfile::Standard;
     let plasticity_bootstrap = config.take_plasticity_runtime_bootstrap();
     let shared_terminal_runtime = config.take_shared_terminal_runtime();
+    let cell_evidence_runtime = config.take_cell_evidence_runtime();
     let trust_file = config
         .authbus_trust_file()
         .map(std::path::Path::to_path_buf);
@@ -65,12 +87,44 @@ pub async fn run(
     let checkpoint_file = config
         .authbus_checkpoint_file()
         .map(std::path::Path::to_path_buf);
+    let dev_memory_owner_file = config
+        .dev_memory_owner_file()
+        .map(std::path::Path::to_path_buf);
     let ranker = config.cognitive_ranker();
     let mut production_writer_host = config.production_writer_host();
+    let notes_objective = config.notes_objective();
+    let desktop_objective = config.desktop_objective();
+    let native_memory_cell = config.native_memory_cell();
+    let native_memory_registration = config.native_memory_registration();
+    if native_memory_registration.is_some()
+        && (production_writer_host.is_none() || objective_profile_file.is_none())
+    {
+        return Err(AgentdError::Invalid(
+            "native memory registration requires Objective and recovered writer owners".to_string(),
+        ));
+    }
+    let _native_memory_lifetime = native_memory_cell
+        .as_ref()
+        .map(|cell| cell.cancellation.clone().drop_guard());
     if production_operations.is_some() && production_writer_host.is_none() {
         return Err(AgentdError::Invalid(
             "production operations require an independently recovered production writer host"
                 .to_string(),
+        ));
+    }
+    if dev_memory_owner_file.is_some()
+        && (cfg!(feature = "qualification-cognitive-write")
+            || production_writer_host.is_some()
+            || production_operations.is_some())
+    {
+        return Err(AgentdError::Invalid(
+            "dev native Memory owner excludes other Memory mutation owners and qualification writes".to_string(),
+        ));
+    }
+    #[cfg(not(unix))]
+    if dev_memory_owner_file.is_some() {
+        return Err(AgentdError::Invalid(
+            "dev Memory owner requires Unix peer credentials".to_string(),
         ));
     }
     let retrieval_mode = config.cognitive_retrieval_mode();
@@ -81,6 +135,22 @@ pub async fn run(
     let intelligence_product = config.intelligence_product_runner();
     let intelligence_invocation = config.intelligence_invocation_provider();
     let objective_input_owner = config.objective_input_owner();
+    if notes_objective.is_some() && desktop_objective.is_some() {
+        return Err(AgentdError::Invalid(
+            "multiple finite Objective profiles selected".into(),
+        ));
+    }
+    if (notes_objective.is_some() || desktop_objective.is_some())
+        && (production_writer_host.is_none()
+            || objective_profile_file.is_none()
+            || intuition_policy_host.is_some()
+            || intelligence_product.is_some()
+            || intelligence_invocation.is_some())
+    {
+        return Err(AgentdError::Invalid(
+            "finite Objective requires its original writer/profile without another canonical executor".into(),
+        ));
+    }
     let (identity, registry, writer_lock) = config.into_parts();
     let _writer_lock = writer_lock;
     let federation_owner_layouts = registry
@@ -95,6 +165,36 @@ pub async fn run(
         registry,
         EVENT_CAPACITY,
     )?);
+    if let Some((owner, provider)) = circuit_task_runtime.as_ref() {
+        state
+            .circuit_task
+            .set(owner.handle())
+            .map_err(|_| AgentdError::Invalid("Circuit task handle already attached".into()))?;
+        state
+            .circuit_task_invocation
+            .set(Arc::clone(provider))
+            .map_err(|_| AgentdError::Invalid("Circuit task invocation already attached".into()))?;
+    }
+    if let Some(notes) = notes_objective {
+        state
+            .notes_objective
+            .set(notes)
+            .map_err(|_| AgentdError::Invalid("Notes Objective already attached".into()))?;
+    }
+    if let Some(desktop) = desktop_objective {
+        state
+            .desktop_objective
+            .set(desktop)
+            .map_err(|_| AgentdError::Invalid("Desktop Objective already attached".into()))?;
+    }
+    if let Some(cell) = native_memory_cell.as_ref() {
+        state
+            .native_memory_cell
+            .set(Arc::clone(cell))
+            .map_err(|_| {
+                AgentdError::Invalid("native memory owner already attached".to_string())
+            })?;
+    }
     let plasticity_runtime =
         crate::plasticity_runtime::compose_plasticity_runtime_v1(&state, plasticity_bootstrap)?;
     if let Some(host) = intuition_policy_host {
@@ -187,14 +287,35 @@ pub async fn run(
             .map_err(|_| AgentdError::Protocol("objective runtime already attached".to_string()))?;
         state.refresh_generation()?;
     }
-    let cognitive_runtime = match production_writer_host.as_ref() {
-        Some(host) => {
+    #[cfg(unix)]
+    let dev_runtime = if let Some(path) = dev_memory_owner_file {
+        let host = Arc::new(crate::dev_native_record_host::DevNativeRecordHostV1::open(&state, &path)
+            .await.map_err(|_| AgentdError::Protocol(
+                "dev Memory owner bootstrap did not confirm; operator reconciliation is required".to_string()))?);
+        let runtime = host.cognitive_runtime();
+        state.dev_native_record_host.set(host).map_err(|_| {
+            AgentdError::Protocol("dev native record host already attached".to_string())
+        })?;
+        Some(runtime)
+    } else {
+        None
+    };
+    #[cfg(not(unix))]
+    let dev_runtime: Option<CognitiveRuntime> = None;
+    let cognitive_runtime = match (dev_runtime, production_writer_host.as_ref()) {
+        (Some(runtime), None) => runtime,
+        (Some(_), Some(_)) => {
+            return Err(AgentdError::Invalid(
+                "conflicting dev Memory mutation owners".to_string(),
+            ));
+        }
+        (None, Some(host)) => {
             state.refresh_generation()?;
             let runtime = host.cognitive_runtime();
             state.refresh_generation()?;
             runtime
         }
-        None => {
+        (None, None) => {
             let cognitive_layout = identity.layout.clone();
             open_cognitive_runtime_after_generation_fence(&state, || async move {
                 CognitiveStore::open(&cognitive_layout).await
@@ -217,9 +338,32 @@ pub async fn run(
                 )
             })?;
             let (host, interval) = operations.attach(Arc::clone(recovered_host)).await?;
+            if let Some(notes) = state.notes_objective.get() {
+                notes.validate_host(&host)?;
+            }
+            if let Some(desktop) = state.desktop_objective.get() {
+                desktop.validate_host(&host)?;
+            }
             state.attach_production_operations(Arc::clone(&host))?;
             production_writer_host = Some(Arc::clone(&host));
             Some((host, interval))
+        }
+        None if state.notes_objective.get().is_some()
+            || state.desktop_objective.get().is_some() =>
+        {
+            let host = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Protocol(
+                    "finite Objective requires its precomposed original owner".into(),
+                )
+            })?;
+            if let Some(notes) = state.notes_objective.get() {
+                notes.validate_host(host)?;
+            }
+            if let Some(desktop) = state.desktop_objective.get() {
+                desktop.validate_host(host)?;
+            }
+            state.attach_production_operations(Arc::clone(host))?;
+            Some((Arc::clone(host), GENERATION_POLL_INTERVAL))
         }
         None => None,
     };
@@ -246,16 +390,79 @@ pub async fn run(
     }
     state.mark_runtime_prerequisites_ready()?;
     let cancellation = CancellationToken::new();
-    let control = AgentdControlServer::bind(
-        identity.control_socket.clone(),
-        Arc::clone(&state),
-        cancellation.clone(),
-    )
-    .await?;
+    let _native_memory_registration_lifetime = native_memory_registration
+        .as_ref()
+        .map(|registration| {
+            let writer = production_writer_host.as_ref().ok_or_else(|| {
+                AgentdError::Invalid("native memory recovered writer is unavailable".to_string())
+            })?;
+            registration
+                .attach(&state, Arc::clone(writer), &cancellation)
+                .map_err(|error| AgentdError::Protocol(error.to_string()))
+        })
+        .transpose()?;
+    let native_memory_factory = native_memory_registration
+        .as_ref()
+        .map(|registration| {
+            registration
+                .lifecycle()
+                .map_err(|error| AgentdError::Protocol(error.to_string()))
+        })
+        .transpose()?;
+    if let Some(factory) = native_memory_factory.as_ref() {
+        state
+            .native_memory_factory
+            .set(Arc::clone(factory))
+            .map_err(|_| {
+                AgentdError::Protocol("native Memory factory already attached".to_string())
+            })?;
+    }
+    let (control, app_server_socket) = match sockets {
+        crate::config::AgentdSocketInputs::Bind => (
+            AgentdControlServer::bind(
+                identity.control_socket.clone(),
+                Arc::clone(&state),
+                cancellation.clone(),
+            )
+            .await?,
+            crate::app_runtime::AppServerSocket::Bind,
+        ),
+        #[cfg(target_os = "linux")]
+        crate::config::AgentdSocketInputs::RootBound {
+            control,
+            app_server,
+        } => (
+            AgentdControlServer::from_root_bound(
+                control,
+                identity.control_socket.clone(),
+                Arc::clone(&state),
+                cancellation.clone(),
+            )?,
+            crate::app_runtime::AppServerSocket::RootBound(app_server),
+        ),
+    };
     // The single task host owns cancellation and joining on every exit path.
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
     let startup: Result<(), AgentdError> = async {
+        if let Some((owner, _)) = circuit_task_runtime {
+            tasks.spawn_required(
+                "circuit-task-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        if let Some(factory) = native_memory_factory.as_ref() {
+            tasks.spawn_required(
+                "native-memory-factory",
+                factory.prepare_worker(cancellation.clone())?,
+            )?;
+        }
+        if let Some(cell) = native_memory_cell.as_ref() {
+            tasks.spawn_required(
+                "native-memory-owner",
+                cell.lifecycle.prepare_worker(cancellation.clone())?,
+            )?;
+        }
         if let Some((host, interval)) = production_operations {
             tasks.spawn_required(
                 "production-operation-reconciler",
@@ -263,6 +470,24 @@ pub async fn run(
             )?;
         }
         tasks.spawn_required("control-server", control.run())?;
+        #[cfg(target_os = "linux")]
+        if let Some(ui) = notes_ui {
+            tasks.spawn_required("notes-literal-ui", ui.run(cancellation.clone()))?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(tools) = notes_thread_tools {
+            tasks.spawn_required(
+                "notes-original-thread-tools",
+                tools.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
+        #[cfg(target_os = "linux")]
+        if let Some(tools) = desktop_thread_tools {
+            tasks.spawn_required(
+                "desktop-original-thread-tools",
+                tools.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         let app_identity = identity.clone();
         let app_state = Arc::clone(&state);
         let app_drain = state.app_server_drain_handle();
@@ -274,6 +499,8 @@ pub async fn run(
                 cognitive_runtime,
                 app_state,
                 production_writer_host,
+                app_server_socket,
+                app_server_model_tools,
             )
             .await
             .map_err(AgentdError::from)?;
@@ -305,6 +532,12 @@ pub async fn run(
                 owner.run(Arc::clone(&state), cancellation.clone()),
             )?;
         }
+        if let Some(owner) = cell_evidence_runtime {
+            tasks.spawn_required(
+                "cell-evidence-owner",
+                owner.run(Arc::clone(&state), cancellation.clone()),
+            )?;
+        }
         spawn_automation_service(
             &mut tasks,
             automation_store,
@@ -317,16 +550,39 @@ pub async fn run(
     }
     .await;
     if let Err(error) = startup {
+        if let Some(factory) = native_memory_factory.as_ref() {
+            factory.begin_shutdown();
+        }
+        if let Some(cell) = native_memory_cell.as_ref() {
+            cell.lifecycle.begin_shutdown();
+        }
         tasks.shutdown().await;
+        if let Some(cell) = native_memory_cell.as_ref() {
+            // Preserve the startup error while retaining any unresolved jobs.
+            let _ = cell.confirm_shutdown();
+        }
+        if let Some(factory) = native_memory_factory.as_ref() {
+            // Keep the original startup error, never manufacture an owner ack.
+            let _ = factory.require_shutdown_acknowledged();
+        }
         return Err(error);
     }
-    tasks
+    let outcome = tasks
         .run_until(async move {
             shutdown_signal().await?;
             // Keep control and owner reconciliation alive throughout drain.
             drain_runtime(state).await
         })
-        .await
+        .await;
+    // RuntimeTasks may abort a non-retiring task after its grace period. Such
+    // an abort is not this owner's acknowledgement, even if the host says Ok.
+    let native_shutdown = native_memory_cell
+        .as_ref()
+        .map_or(Ok(()), |cell| cell.confirm_shutdown());
+    let factory_shutdown = native_memory_factory
+        .as_ref()
+        .map_or(Ok(()), |factory| factory.require_shutdown_acknowledged());
+    outcome.and(native_shutdown).and(factory_shutdown)
 }
 
 fn require_cognitive_retrieval_context_for_mode(
@@ -427,15 +683,20 @@ async fn run_production_operation_reconciler(
     interval: Duration,
     cancellation: CancellationToken,
 ) -> Result<(), AgentdError> {
-    loop {
-        // Reconcile immediately after startup/restart, then at a bounded
-        // cadence. Agentd never dispatches from this recovery loop.
-        host.reconcile(256).await?;
-        tokio::select! {
-            _ = cancellation.cancelled() => return Ok(()),
-            _ = tokio::time::sleep(interval) => {}
-        }
-    }
+    production_operation_reconciler::run(host, interval, cancellation).await
+}
+
+#[cfg(target_os = "linux")]
+pub(crate) async fn run_notes_operation_reconciler(
+    host: Arc<crate::AgentdProductionWriterHost>,
+    notes: crate::AgentdNotesObjectiveConfig,
+    interval: Duration,
+    cancellation: CancellationToken,
+) -> Result<(), AgentdError> {
+    notes.validate_host(&host)?;
+    let destination = notes.target.destination_id();
+    production_operation_reconciler::run_for_destination(host, &destination, interval, cancellation)
+        .await
 }
 
 async fn monitor_runtime(
@@ -478,6 +739,9 @@ async fn monitor_runtime(
                 Err(_not_ready) => {}
             }
         }
+        if app_server_ready && let Some(host) = state.objective_runtime.get() {
+            host.reconcile_notes(&state).await?;
+        }
         tokio::select! {
             () = cancellation.cancelled() => return Ok(()),
             () = tokio::time::sleep(GENERATION_POLL_INTERVAL) => {}
@@ -487,6 +751,7 @@ async fn monitor_runtime(
 
 async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> {
     let socket_path = AbsolutePathBuf::from_absolute_path(&identity.app_server_socket)?;
+    let expected_home = AbsolutePathBuf::from_absolute_path_checked(&identity.home_root)?;
     let client = timeout(
         APP_SERVER_PROBE_TIMEOUT,
         RemoteAppServerClient::connect(RemoteAppServerConnectArgs {
@@ -501,7 +766,7 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
     )
     .await
     .map_err(|_| AgentdError::Protocol("App Server readiness probe timed out".to_string()))??;
-    let expected_home = identity.home_root.to_string_lossy();
+    let expected_home = expected_home.to_string_lossy();
     if client.codex_home() != Some(expected_home.as_ref()) {
         let actual = client.codex_home().unwrap_or("<missing>").to_string();
         let _ = client.shutdown().await;
@@ -513,12 +778,27 @@ async fn probe_app_server(identity: &AgentdIdentity) -> Result<(), AgentdError> 
     Ok(())
 }
 
-async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
+pub(crate) async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     state.mark_draining()?;
+    let native_memory = state.native_memory_cell.get();
+    let native_factory = state.native_memory_factory.get();
+    if let Some(factory) = native_factory {
+        factory.begin_drain();
+    }
+    if let Some(cell) = native_memory {
+        cell.lifecycle.begin_drain();
+    }
+    let native_drained = || {
+        native_memory.is_none_or(|cell| cell.lifecycle.is_drained())
+            && native_factory.is_none_or(|factory| factory.is_drained())
+    };
     let drain_deadline = Instant::now() + RUN_DRAIN_GRACE;
     loop {
         state.expire_run_deadlines()?;
-        if state.active_run_count()? == 0 {
+        if state.active_run_count()? == 0
+            && state.circuit_task_drain_blockers().await? == 0
+            && native_drained()
+        {
             return Ok(());
         }
         if Instant::now() >= drain_deadline {
@@ -527,10 +807,19 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
         sleep(RUN_DRAIN_POLL_INTERVAL).await;
     }
 
+    if let Some(cell) = native_memory {
+        cell.lifecycle.begin_shutdown();
+    }
+    if let Some(factory) = native_factory {
+        factory.begin_shutdown();
+    }
     state.mark_unresolved_runs_indeterminate("shutdown_drain_timeout")?;
     let reconcile_deadline = Instant::now() + RUN_RECONCILE_GRACE;
     loop {
-        if state.unresolved_run_count()? == 0 {
+        if state.unresolved_run_count()? == 0
+            && state.circuit_task_drain_blockers().await? == 0
+            && native_drained()
+        {
             return Ok(());
         }
         if Instant::now() >= reconcile_deadline {
@@ -540,17 +829,25 @@ async fn drain_runtime(state: Arc<AgentdState>) -> Result<(), AgentdError> {
     }
 
     let unresolved = state.unresolved_run_count()?;
-    if unresolved == 0 {
-        Ok(())
+    let circuit_unresolved = state.circuit_task_drain_blockers().await?;
+    if unresolved == 0 && circuit_unresolved == 0 {
+        if native_drained() {
+            Ok(())
+        } else {
+            Err(AgentdError::Protocol(
+                "native Memory drain remains unacknowledged; owner reconciliation is required"
+                    .to_string(),
+            ))
+        }
     } else {
         Err(AgentdError::Protocol(format!(
-            "agentd shutdown left {unresolved} indeterminate run(s); owner recovery is required"
+            "agentd shutdown left {unresolved} indeterminate run(s) and {circuit_unresolved} unresolved Circuit task(s); owner recovery is required"
         )))
     }
 }
 
 #[cfg(unix)]
-async fn shutdown_signal() -> Result<(), AgentdError> {
+pub(crate) async fn shutdown_signal() -> Result<(), AgentdError> {
     let mut terminate = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::terminate())?;
     let mut interrupt = tokio::signal::unix::signal(tokio::signal::unix::SignalKind::interrupt())?;
     tokio::select! {
@@ -572,3 +869,7 @@ async fn shutdown_signal() -> Result<(), AgentdError> {
 #[cfg(test)]
 #[path = "runtime_tests.rs"]
 mod tests;
+
+#[cfg(all(test, unix))]
+#[path = "production_hos2_host_tests.rs"]
+mod hos2_recovery_tests;

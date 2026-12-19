@@ -4,6 +4,14 @@
 //! On a shared filesystem whose locks and fsync are linearizable across hosts,
 //! the same format can coordinate host failover. Recovery accepts an
 //! independently retained minimum anchor and fails closed on rollback.
+//! Every load and CAS replays the same physical grammar. Observed uncertainty
+//! poisons this handle; the poison is not a persistent cross-process fence.
+
+//! On Unix, constructors take sole cooperative lock-management authority.
+//! Externally prelocked or active aliases are unsupported; passive references
+//! are supported. Acquired locks are explicitly released on constructor error
+//! and owner drop. Fork-inherited stores cannot perform operations.
+//! Non-Unix owners also explicitly unlock on drop, without the Unix registry.
 
 use std::error::Error as StdError;
 use std::fmt;
@@ -27,6 +35,12 @@ use crate::HoldoutWriterFenceV1;
 use crate::closure::decode_holdout_plan;
 use crate::closure::encode_holdout_plan;
 use crate::holdout_file_lock::HoldoutFileLock;
+
+#[path = "fenced_holdout_file_replay.rs"]
+mod physical;
+
+#[path = "fenced_holdout_current.rs"]
+mod current;
 
 const MAGIC: &[u8; 8] = b"HEPTFC01";
 const HEADER: usize = 72;
@@ -62,10 +76,19 @@ pub struct LockedFileFinalHoldoutCasStoreV1 {
     binding: Digest32,
     state: Option<FinalHoldoutCasRecordV1>,
     length: u64,
+    history_digest: Digest32,
     poisoned: bool,
 }
 
 impl LockedFileFinalHoldoutCasStoreV1 {
+    /// Takes sole cooperative lock-management authority over this file.
+    ///
+    /// On Unix, passive aliases are supported; externally prelocked files or
+    /// active aliases that lock, unlock, write, or act as owners are unsupported.
+    /// Successful acquisition is explicitly released on constructor error and
+    /// final owner drop. Unlock failure quarantines the local reservation.
+    /// Fork-inherited stores cannot perform operations. A child must exec before
+    /// creating stores if the process registry was initialized before fork.
     pub fn create(file: File, binding: Digest32) -> Result<Self, LockedFileCasErrorV1> {
         let mut file = acquire(file, binding)?;
         if file.metadata().map_err(io_error)?.len() != 0 {
@@ -78,93 +101,107 @@ impl LockedFileFinalHoldoutCasStoreV1 {
         file.write_all(&header)
             .and_then(|()| file.sync_all())
             .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
+        let observed = current::read_physical(&mut file, binding, /*minimum*/ None)
+            .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
+        if observed.bytes != header || observed.state.is_some() {
+            return Err(LockedFileCasErrorV1::Indeterminate);
+        }
         Ok(Self {
             file,
             binding,
-            state: None,
-            length: HEADER as u64,
+            state: observed.state,
+            length: observed.bytes.len() as u64,
+            history_digest: observed.history_digest,
             poisoned: false,
         })
     }
 
+    /// Recover the original physical history against the retained minimum
+    /// prefix. This never initializes, repairs or advances an external anchor.
+    /// Takes sole cooperative lock-management authority over this file.
+    ///
+    /// On Unix, passive aliases are supported; externally prelocked files or
+    /// active aliases that lock, unlock, write, or act as owners are unsupported.
+    /// Successful acquisition is explicitly released on constructor error and
+    /// final owner drop. Unlock failure quarantines the local reservation.
+    /// Fork-inherited stores cannot perform operations. A child must exec before
+    /// creating stores if the process registry was initialized before fork.
     pub fn recover(
         file: File,
         binding: Digest32,
         minimum: Option<FinalHoldoutCasAnchorV1>,
     ) -> Result<Self, LockedFileCasErrorV1> {
         let mut file = acquire(file, binding)?;
-        let length = file.metadata().map_err(io_error)?.len();
-        if length > MAX_BYTES {
-            return Err(LockedFileCasErrorV1::Capacity);
-        }
-        file.seek(SeekFrom::Start(0)).map_err(io_error)?;
-        let mut bytes = Vec::new();
-        (&mut *file)
-            .take(MAX_BYTES + 1)
-            .read_to_end(&mut bytes)
-            .map_err(io_error)?;
-        if bytes.len() as u64 != length {
-            return Err(LockedFileCasErrorV1::Corrupt);
-        }
-        if bytes.len() < HEADER {
-            return Err(LockedFileCasErrorV1::MissingHeader);
-        }
-        if &bytes[..8] != MAGIC
-            || &bytes[8..40] != binding.as_array()
-            || &bytes[40..HEADER] != Digest32::of_bytes(&bytes[..40]).as_array()
-        {
-            return Err(LockedFileCasErrorV1::Corrupt);
-        }
-
-        let mut state: Option<FinalHoldoutCasRecordV1> = None;
-        let mut minimum_witnessed = minimum.is_none();
-        let mut cursor = HEADER;
-        while cursor < bytes.len() {
-            let raw = bytes
-                .get(cursor..cursor + 4)
-                .ok_or(LockedFileCasErrorV1::Corrupt)?;
-            let count = u32::from_be_bytes([raw[0], raw[1], raw[2], raw[3]]) as usize;
-            if !(1..=MAX_FRAME).contains(&count) {
-                return Err(LockedFileCasErrorV1::Capacity);
-            }
-            cursor += 4;
-            let payload = bytes
-                .get(cursor..cursor + count)
-                .ok_or(LockedFileCasErrorV1::Corrupt)?;
-            cursor += count;
-            let checksum = bytes
-                .get(cursor..cursor + 32)
-                .ok_or(LockedFileCasErrorV1::Corrupt)?;
-            cursor += 32;
-            if checksum != Digest32::of_bytes(payload).as_array() {
-                return Err(LockedFileCasErrorV1::Corrupt);
-            }
-            state = Some(replay_event(binding, state, payload)?);
-            if minimum.is_some_and(|anchor| {
-                state
-                    .as_ref()
-                    .is_some_and(|record| record_anchor(record) == anchor)
-            }) {
-                minimum_witnessed = true;
-            }
-        }
-        validate_minimum(state.as_ref(), minimum, minimum_witnessed)?;
+        let observed = current::read_physical(&mut file, binding, minimum)?;
         file.sync_all()
             .map_err(|_| LockedFileCasErrorV1::Indeterminate)?;
+        if current::read_physical(&mut file, binding, minimum)?.bytes != observed.bytes {
+            return Err(LockedFileCasErrorV1::Indeterminate);
+        }
         Ok(Self {
             file,
             binding,
-            state,
-            length,
+            state: observed.state,
+            length: observed.bytes.len() as u64,
+            history_digest: observed.history_digest,
             poisoned: false,
         })
     }
 
+    /// Qualification-only physical bytes from the original locked file.
+    /// The read is bounded (at most 8 MiB), keeps the lock and restores the
+    /// cursor on success or failure. No cached state substitutes for a read.
+    #[cfg(any(test, feature = "qualification-file-observation"))]
+    pub fn qualification_file_bytes(
+        &mut self,
+        maximum_bytes: u64,
+    ) -> Result<Vec<u8>, LockedFileCasErrorV1> {
+        use crate::qualification_file_observation::ObservationError;
+
+        self.file.check_process().map_err(io_error)?;
+
+        if self.poisoned {
+            return Err(LockedFileCasErrorV1::Indeterminate);
+        }
+        match crate::qualification_file_observation::read(&mut self.file, maximum_bytes) {
+            Ok(bytes) => Ok(bytes),
+            Err(ObservationError::Capacity) => Err(LockedFileCasErrorV1::Capacity),
+            Err(ObservationError::Io(error)) => {
+                self.poisoned = true;
+                Err(io_error(error))
+            }
+        }
+    }
+
+    /// Last physically verified anchor, suitable as a retained recovery floor.
+    /// This metadata accessor is not a fresh CURRENT read; load checks the file.
+    /// Cached metadata only; not proof of current ownership after fork.
     #[must_use]
     pub fn anchor(&self) -> Option<FinalHoldoutCasAnchorV1> {
         self.state.as_ref().map(record_anchor)
     }
 
+    fn require_current(&mut self) -> Result<current::PhysicalCurrent, FinalHoldoutCasStoreError> {
+        if self.poisoned {
+            return Err(FinalHoldoutCasStoreError::Indeterminate);
+        }
+        self.poisoned = true;
+        let observed = current::read_physical(&mut self.file, self.binding, /*minimum*/ None);
+        match observed {
+            Ok(current)
+                if current.bytes.len() as u64 == self.length
+                    && current.history_digest == self.history_digest
+                    && current.state == self.state =>
+            {
+                self.poisoned = false;
+                Ok(current)
+            }
+            _ => {
+                self.poisoned = true;
+                Err(FinalHoldoutCasStoreError::Indeterminate)
+            }
+        }
+    }
     #[cfg(test)]
     pub(crate) fn locked_file_bytes(&mut self) -> io::Result<Vec<u8>> {
         // Windows byte-range locks reject reads via a separately opened file.
@@ -193,17 +230,8 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
         if binding != self.binding {
             return Err(FinalHoldoutCasStoreError::Conflict);
         }
-        if self
-            .file
-            .metadata()
-            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?
-            .len()
-            != self.length
-        {
-            self.poisoned = true;
-            return Err(FinalHoldoutCasStoreError::Indeterminate);
-        }
-        Ok(self.state.clone())
+        let current = self.require_current()?;
+        Ok(current.state)
     }
 
     fn compare_and_swap(
@@ -221,26 +249,17 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
         if binding != self.binding || next.binding != binding {
             return Err(FinalHoldoutCasStoreError::Conflict);
         }
-        if self
-            .file
-            .metadata()
-            .map_err(|_| FinalHoldoutCasStoreError::Indeterminate)?
-            .len()
-            != self.length
-        {
-            self.poisoned = true;
-            return Err(FinalHoldoutCasStoreError::Indeterminate);
-        }
+        let current = self.require_current()?;
         next.validate(binding)
             .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
-        let current_digest = self.state.as_ref().map(|record| record.state_digest);
+        let current_digest = current.state.as_ref().map(|record| record.state_digest);
         if current_digest != expected {
             return Err(FinalHoldoutCasStoreError::Conflict);
         }
-        if self.state.as_ref().is_some_and(|current| current == next) {
-            return Ok(());
+        if current.state.as_ref().is_some_and(|record| record == next) {
+            return self.require_current().map(|_| ());
         }
-        let payload = transition_payload(self.state.as_ref(), next)
+        let payload = transition_payload(current.state.as_ref(), next)
             .map_err(|_| FinalHoldoutCasStoreError::Rejected)?;
         if payload.len() > MAX_FRAME {
             return Err(FinalHoldoutCasStoreError::Rejected);
@@ -255,6 +274,9 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
         let mut frame = (payload.len() as u32).to_be_bytes().to_vec();
         frame.extend_from_slice(&payload);
         frame.extend_from_slice(Digest32::of_bytes(&payload).as_array());
+        let mut expected_bytes = current.bytes;
+        expected_bytes.extend_from_slice(&frame);
+        self.poisoned = true;
         let write = self
             .file
             .seek(SeekFrom::Start(self.length))
@@ -264,9 +286,24 @@ impl FinalHoldoutCasStoreV1 for LockedFileFinalHoldoutCasStoreV1 {
             self.poisoned = true;
             return Err(FinalHoldoutCasStoreError::Indeterminate);
         }
-        self.state = Some(next.clone());
-        self.length = next_length;
-        Ok(())
+        let observed = current::read_physical(&mut self.file, self.binding, /*minimum*/ None);
+        match observed {
+            Ok(current)
+                if current.bytes == expected_bytes
+                    && current.bytes.len() as u64 == next_length
+                    && current.state.as_ref() == Some(next) =>
+            {
+                self.state = current.state;
+                self.length = next_length;
+                self.history_digest = current.history_digest;
+                self.poisoned = false;
+                Ok(())
+            }
+            _ => {
+                self.poisoned = true;
+                Err(FinalHoldoutCasStoreError::Indeterminate)
+            }
+        }
     }
 }
 

@@ -219,6 +219,7 @@ impl InProcessClientStartArgs {
     /// Builds initialize params from caller-provided metadata.
     pub fn initialize_params(&self) -> InitializeParams {
         let capabilities = InitializeCapabilities {
+            process_indeterminate: true,
             experimental_api: self.experimental_api,
             request_attestation: false,
             extensions: None,
@@ -785,6 +786,8 @@ mod tests {
     use futures::StreamExt;
     use pretty_assertions::assert_eq;
     use std::ops::Deref;
+    #[cfg(unix)]
+    use std::os::unix::fs::PermissionsExt;
     use std::path::Path;
     use tempfile::TempDir;
     use tokio::net::TcpListener;
@@ -845,7 +848,13 @@ mod tests {
         session_source: SessionSource,
         channel_capacity: usize,
     ) -> TestClient {
-        let codex_home = TempDir::new().expect("temp dir");
+        #[cfg(unix)]
+        let codex_home = tempfile::Builder::new()
+            .permissions(std::fs::Permissions::from_mode(0o700))
+            .tempdir();
+        #[cfg(not(unix))]
+        let codex_home = TempDir::new();
+        let codex_home = codex_home.expect("create private test Codex home");
         let config = Arc::new(build_test_config_for_codex_home(codex_home.path()).await);
         let state_db = init_state_db(config.as_ref())
             .await
@@ -1734,7 +1743,7 @@ mod tests {
         .await;
         let mut client = RemoteAppServerClient::connect_with_bounded_events(
             test_remote_connect_args(websocket_url),
-            1,
+            /*event_channel_capacity*/ 1,
         )
         .await
         .expect("bounded remote client should connect");

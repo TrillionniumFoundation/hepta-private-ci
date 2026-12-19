@@ -1,0 +1,142 @@
+//! Filesystem behavior of current token factories in test-owned fixtures.
+
+use super::LocalSid;
+use super::create_readonly_token_with_cap_from;
+use super::create_workspace_write_token_with_caps_from;
+use super::get_current_token_for_restriction;
+use crate::acl::ensure_allow_write_aces;
+use anyhow::Context;
+use anyhow::Result;
+use pretty_assertions::assert_eq;
+use std::fs;
+use std::io::ErrorKind;
+use std::marker::PhantomData;
+use windows_sys::Win32::Foundation::CloseHandle;
+use windows_sys::Win32::Foundation::ERROR_ACCESS_DENIED;
+use windows_sys::Win32::Foundation::HANDLE;
+use windows_sys::Win32::Security::ImpersonateLoggedOnUser;
+use windows_sys::Win32::Security::RevertToSelf;
+
+struct OwnedToken(HANDLE);
+
+impl Drop for OwnedToken {
+    fn drop(&mut self) {
+        // SAFETY: each instance owns one successfully created token handle.
+        unsafe {
+            CloseHandle(self.0);
+        }
+    }
+}
+
+struct ThreadImpersonation<'a> {
+    _token: &'a OwnedToken,
+    _same_thread: PhantomData<*mut ()>,
+}
+
+impl<'a> ThreadImpersonation<'a> {
+    fn enter(token: &'a OwnedToken) -> Result<Self> {
+        // SAFETY: the owned primary token has query and duplicate access and
+        // remains alive until this same-thread guard has reverted impersonation.
+        if unsafe { ImpersonateLoggedOnUser(token.0) } == 0 {
+            return Err(std::io::Error::last_os_error()).context("ImpersonateLoggedOnUser");
+        }
+        Ok(Self {
+            _token: token,
+            _same_thread: PhantomData,
+        })
+    }
+}
+
+impl Drop for ThreadImpersonation<'_> {
+    fn drop(&mut self) {
+        // SAFETY: this non-Send guard is dropped on the impersonating thread.
+        // Continuing after a failed revert would contaminate subsequent tests.
+        if unsafe { RevertToSelf() } == 0 {
+            eprintln!("RevertToSelf failed: {}", std::io::Error::last_os_error());
+            std::process::abort();
+        }
+    }
+}
+
+#[test]
+fn workspace_capability_supports_owned_root_file_and_directory_lifecycles() -> Result<()> {
+    let fixture = tempfile::tempdir()?;
+    let capability = LocalSid::from_string("S-1-5-21-101-202-303-501")?;
+    // SAFETY: handles and capability allocations outlive all native calls.
+    let base = OwnedToken(unsafe { get_current_token_for_restriction()? });
+    let token = OwnedToken(unsafe {
+        create_workspace_write_token_with_caps_from(base.0, &[capability.as_ptr()])?
+    });
+    let roots = [
+        fixture.path().join("workspace"),
+        fixture.path().join("scratch"),
+    ];
+    for root in &roots {
+        fs::create_dir(root)?;
+        // SAFETY: the root is owned by this fixture and the capability SID is live.
+        unsafe { ensure_allow_write_aces(root, &[capability.as_ptr()])? };
+        fs::create_dir(root.join("nested"))?;
+        fs::write(root.join("nested/existing.txt"), "existing")?;
+        fs::create_dir(root.join("nested/empty"))?;
+    }
+
+    {
+        let _impersonation = ThreadImpersonation::enter(&token)?;
+        for root in &roots {
+            assert_eq!(
+                fs::read_to_string(root.join("nested/existing.txt"))?,
+                "existing"
+            );
+            fs::write(root.join("created.txt"), "created")?;
+            assert_eq!(fs::read_to_string(root.join("created.txt"))?, "created");
+            fs::create_dir(root.join("created-directory"))?;
+            fs::remove_file(root.join("nested/existing.txt"))?;
+            fs::remove_dir(root.join("nested/empty"))?;
+            fs::remove_dir(root.join("nested"))?;
+            fs::remove_file(root.join("created.txt"))?;
+            fs::remove_dir(root.join("created-directory"))?;
+        }
+    }
+
+    for root in &roots {
+        assert_eq!(fs::read_dir(root)?.count(), 0);
+    }
+    Ok(())
+}
+
+#[test]
+fn readonly_capability_preserves_files_and_reports_denied_writes() -> Result<()> {
+    let fixture = tempfile::tempdir()?;
+    let existing = fixture.path().join("existing.txt");
+    let new_file = fixture.path().join("new.txt");
+    let new_directory = fixture.path().join("new-directory");
+    fs::write(&existing, "unchanged")?;
+    let capability = LocalSid::from_string("S-1-5-21-101-202-303-502")?;
+    // SAFETY: both tokens and the capability SID remain alive through the guard.
+    let base = OwnedToken(unsafe { get_current_token_for_restriction()? });
+    let (raw_token, _) =
+        unsafe { create_readonly_token_with_cap_from(base.0, capability.as_ptr())? };
+    let token = OwnedToken(raw_token);
+
+    let failures = {
+        let _impersonation = ThreadImpersonation::enter(&token)?;
+        assert_eq!(fs::read_to_string(&existing)?, "unchanged");
+        [
+            fs::write(&existing, "replacement").expect_err("read-only token must not overwrite"),
+            fs::write(&new_file, "new").expect_err("read-only token must not create a file"),
+            fs::create_dir(&new_directory)
+                .expect_err("read-only token must not create a directory"),
+        ]
+        .map(|error| (error.kind(), error.raw_os_error()))
+    };
+
+    let denied = (
+        ErrorKind::PermissionDenied,
+        Some(ERROR_ACCESS_DENIED as i32),
+    );
+    assert_eq!(failures, [denied; 3]);
+    assert_eq!(fs::read_to_string(&existing)?, "unchanged");
+    assert!(!new_file.try_exists()?);
+    assert!(!new_directory.try_exists()?);
+    Ok(())
+}

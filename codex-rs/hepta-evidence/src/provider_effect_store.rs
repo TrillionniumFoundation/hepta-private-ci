@@ -840,13 +840,12 @@ pub(crate) async fn verify_provider_effect_rows(pool: &SqlitePool) -> Result<(),
                 );
                 let operation_rebound = previous.ack.provider_operation_id_sha256
                     != ack.ack.provider_operation_id_sha256;
-                let legal = if uncertainty_between {
-                    // An uncertainty can justify rebinding the provider
-                    // operation id, but never permits Accepted -> Rejected.
-                    ack.source == ProviderEffectAckSource::StatusLookup && legal_status_transition
-                } else {
-                    legal_status_transition && !operation_rebound
-                };
+                // A later observation may resolve uncertainty only for the
+                // original provider operation; uncertainty cannot rebind it.
+                let legal = legal_status_transition
+                    && !operation_rebound
+                    && (!uncertainty_between
+                        || ack.source == ProviderEffectAckSource::StatusLookup);
                 if !legal {
                     return Err(EvidenceError::Corrupt(
                         "provider effect ACK transition is not monotonic".to_string(),
@@ -1225,6 +1224,11 @@ async fn validate_ack_transition_in_transaction(
     let Some(previous) = previous else {
         return Ok(());
     };
+    if previous.ack.provider_operation_id_sha256 != next.provider_operation_id_sha256 {
+        return Err(EvidenceError::IdempotencyConflict {
+            record_id: next.key.as_str().to_string(),
+        });
+    }
     if uncertainties
         .iter()
         .any(|uncertainty| uncertainty.recorded_at_ms > previous.recorded_at_ms)
@@ -1234,13 +1238,13 @@ async fn validate_ack_transition_in_transaction(
                 record_id: next.key.as_str().to_string(),
             });
         }
-        // An uncertainty marker permits a later status lookup to bind the
-        // provider's authoritative operation id, but it must not weaken the
-        // local monotonic state machine.  Once an operation was accepted,
-        // only another Accepted observation or a Completed receipt can close
-        // it.  Accepted -> Rejected remains fail-closed because the earlier
-        // admission leaves open the possibility that the provider applied the
-        // effect before the response was lost.
+        // An uncertainty marker permits a later status lookup to resolve
+        // the original provider operation, but it must not weaken the local
+        // monotonic state machine.  Once an operation was accepted, only
+        // another Accepted observation or a Completed receipt for that same
+        // operation can close it.  Accepted -> Rejected remains fail-closed
+        // because the earlier admission leaves open the possibility that the
+        // provider applied the effect before the response was lost.
         let legal_after_uncertainty = matches!(
             (previous.ack.status, next.status),
             (
@@ -1254,11 +1258,6 @@ async fn validate_ack_transition_in_transaction(
         if source == ProviderEffectAckSource::StatusLookup && legal_after_uncertainty {
             return Ok(());
         }
-        return Err(EvidenceError::IdempotencyConflict {
-            record_id: next.key.as_str().to_string(),
-        });
-    }
-    if previous.ack.provider_operation_id_sha256 != next.provider_operation_id_sha256 {
         return Err(EvidenceError::IdempotencyConflict {
             record_id: next.key.as_str().to_string(),
         });
