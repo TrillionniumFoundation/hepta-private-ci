@@ -11,18 +11,24 @@ path = "src/lib.rs"
 doctest = false
 
 [features]
-hia-native = ["codex-hepta-kg/hia-native"]
+hia-native = [
+    "codex-hepta-kg/hia-native",
+    "dep:codex-utils-hia-native",
+    "codex-utils-hia-native/prompt-request-admission",
+]
 
 [lints]
 workspace = true
 
 [dependencies]
+codex-utils-hia-native = { workspace = true, optional = true }
 codex-hepta-kg = { path = "../hepta-kg" }
 codex-hepta-learning-ledger = { path = "../hepta-learning-ledger" }
 codex-hepta-prompt-registry = { path = "../hepta-prompt-registry" }
 codex-hepta-types = { path = "../hepta-types" }
 
 [dev-dependencies]
+pretty_assertions = { workspace = true }
 codex-hepta-contracts = { path = "../hepta-contracts" }
 tempfile = { workspace = true }
 ed25519-dalek = { workspace = true }

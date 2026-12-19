@@ -1099,3 +1099,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
     assert_eq!(prepared.run_snapshot().fence_digest, fence);
     assert_eq!(prepared.context_attachment().fence_digest, fence);
 }
+
+#[path = "intelligence_prompt_request_tests.rs"]
+mod prompt_request_tests;

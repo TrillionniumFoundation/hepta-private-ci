@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "prompt-request-admission",
     feature = "knowledge-query-rules",
     feature = "neuron-output-plan",
     feature = "inference-admission",
@@ -354,3 +355,8 @@ pub use knowledge_query_rules::knowledge_query_rules;
 mod ndu_recursive;
 #[cfg(feature = "ndu-recursive")]
 pub use ndu_recursive::ndu_recursive;
+
+#[cfg(feature = "prompt-request-admission")]
+mod prompt_request_admission;
+#[cfg(feature = "prompt-request-admission")]
+pub use prompt_request_admission::prompt_request_admission;

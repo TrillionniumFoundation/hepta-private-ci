@@ -2474,6 +2474,42 @@
       "source_sha256": "34b158a890276972a1479af7d060ff2e14705cabcb81a9ddc19bf4d42e1d21b7",
       "authored_from_revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
       "abi_contract": "hia/ndu_recursive.buffer_contract.json"
+    },
+    {
+      "module": "prompt_request_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/prompt_request_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The complete existing Prompt Optimizer validate_request function remains at the start of optimize_with_factor_graph_constraints, after any original outer graph admission. The existing configured Agentd ObjectiveStart canonical composition reaches AgentdOwnerPortsV1::build_prompt_portfolio through canonical_continuation, then calls optimize. The host must already supply its runner and invocation provider; this module installs neither. The independent factor-graph entry remains a library/test caller. Candidate count, selection limit, budget and the two exact empty-digest errors retain their original priority. Sorting, candidate checks, portfolio algorithms, receipts, currentness, writers and resource budgets remain with their existing Rust owners.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-prompt-optimizer",
+          "path": "codex-rs/hepta-prompt-optimizer",
+          "link_feature": "prompt-request-admission"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-prompt-optimizer",
+              "path": "codex-rs/hepta-prompt-optimizer"
+            }
+          ],
+          "link_feature": "prompt-request-admission"
+        }
+      ],
+      "raw_abi_gate": "test_prompt_request_admission_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "feea324da4e46b22af16614e10872a248b11800a",
+      "abi_contract": "hia/prompt_request_admission.buffer_contract.json",
+      "source_sha256": "582151bc504e543ffc2fde2d4530129093921c7bccca11fca86c1c3b2ce96c4f",
+      "source_git_blob": "00fddc900fd5000edb481713a3ad995a2737b054"
     }
   ],
   "platform_components": [

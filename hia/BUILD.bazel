@@ -248,3 +248,13 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-ndu:__pkg__"],
 )
+
+filegroup(
+    name = "prompt_request_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/prompt_request_admission/original_constants.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_optimizer.rs.txt",
+        "tests/fixtures/prompt_request_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-prompt-optimizer:__pkg__"],
+)

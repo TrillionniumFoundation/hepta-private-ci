@@ -14,6 +14,9 @@ use codex_hepta_types::Digest32;
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::StableId;
 
+#[cfg(any(feature = "hia-native", test))]
+mod request_admission;
+
 pub mod canonical;
 mod graph;
 pub mod local_shadow;
@@ -39,8 +42,11 @@ pub use resource_portfolio::canonical_action_risk_profile_digest;
 pub use resource_portfolio::select_resource_portfolio_shadow_v1;
 pub use resource_portfolio::validate_action_risk_profile_v1;
 
+#[cfg(not(feature = "hia-native"))]
 const MAX_CANDIDATES: usize = 4_096;
+#[cfg(not(feature = "hia-native"))]
 const MAX_SELECTED: usize = 128;
+#[cfg(not(feature = "hia-native"))]
 const MAX_BUDGET: u64 = 1_000_000;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -229,6 +235,12 @@ pub(crate) fn optimize_with_factor_graph_constraints(
     })
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
+    request_admission::validate(request)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_request(request: &OptimizationRequest) -> Result<(), Error> {
     if request.candidates.len() > MAX_CANDIDATES {
         return Err(Error::CandidateLimitExceeded);

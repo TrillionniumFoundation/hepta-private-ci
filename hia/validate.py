@@ -677,6 +677,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_native_event_admission_abi.py",
                           "test_native_observation_admission_abi.py",
                           "test_knowledge_query_rules_abi.py",
+                          "test_prompt_request_admission_abi.py",
                           "test_agent_run_transition_abi.py",
                           "test_cognitive_context_lease_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
