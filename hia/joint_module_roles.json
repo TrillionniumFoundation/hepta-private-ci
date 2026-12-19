@@ -1685,6 +1685,58 @@
       "source_revision": "dc5baeecd63e8c27ad42884dcb512b5836d6f381",
       "source_git_blob": "834ddeb92d3e70066f4b9871b60ea16dc70c950a",
       "source_sha256": "fb937c63f0f0c08b437e1fc2a9a3078cd371b95d6b16e5a376ca0e83fb0292e5"
+    },
+    {
+      "module": "ndu_aggregation",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/ndu_aggregation.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "Complete bounded numerical Sum/Maximum/Minimum/RequireEqual request aggregation in evaluate_candidates_with_policy; original typed validation and global first-error ordering retained.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-ndu",
+          "path": "codex-rs/hepta-ndu"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-control-plane",
+          "path": "codex-rs/hepta-control-plane",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-ndu",
+              "path": "codex-rs/hepta-ndu"
+            }
+          ]
+        }
+      ],
+      "raw_abi_gate": "test_ndu_aggregation_abi.py",
+      "source_revision": "5e6dadd80e7140594179f30ba11a3cedb34c734d",
+      "source_git_blob": "515e89a47cd324e1af5b6f7561206764d13bf54f",
+      "source_sha256": "787a46bf0ed80d12879da9a3ec5c4ce3adeb4af45bd46d9ff6ce968e4947cfec"
     }
   ],
   "platform_components": [
