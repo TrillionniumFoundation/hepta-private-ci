@@ -1,6 +1,7 @@
 """Independent numerical oracles and real immutable head-training regressions."""
 
 from decimal import Decimal, localcontext
+import json
 import unittest
 
 import numpy as np
@@ -12,6 +13,7 @@ from .semantic import (
     LocalObjective,
     SemanticBinding,
     SemanticCell,
+    SemanticTrainingError,
     SharedSemanticPool,
 )
 from .semantic_component import SemanticComponent, semantic_bundle
@@ -182,6 +184,96 @@ class SemanticNumericsTests(unittest.TestCase):
         self.assertEqual(candidate.loss_before, 9.0)
         self.assertLess(candidate.loss_after, 1e-28)
         np.testing.assert_array_equal(cell.head.first, [[0.0]])
+
+    def test_mse_mean_preserves_representable_large_result(self):
+        objective = LocalObjective("mse", 1, "value")
+        logits = np.asarray([[1.5e154], [0.0]])
+        with localcontext() as context:
+            context.prec = 800
+            expected = float(Decimal.from_float(logits[0, 0]) ** 2 / 2)
+        with np.errstate(over="raise", invalid="raise"):
+            loss, gradient = objective.loss_and_gradient(logits, np.zeros((2, 1)))
+        self.assertTrue(np.isfinite(loss))
+        np.testing.assert_allclose(loss, expected, rtol=2e-15, atol=0)
+        np.testing.assert_array_equal(gradient, logits)
+
+    def test_cross_entropy_mean_preserves_representable_large_result(self):
+        objective = LocalObjective("cross_entropy", 2, "class")
+        with np.errstate(over="raise", invalid="raise"):
+            loss, gradient = objective.loss_and_gradient(
+                np.asarray([[0.0, -1e308], [0.0, -1e308]]), np.asarray([1, 1])
+            )
+            shifted_loss, shifted_gradient = objective.loss_and_gradient(
+                np.asarray([[1e308, 1e308]]), np.asarray([0])
+            )
+        self.assertEqual(loss, 1e308)
+        np.testing.assert_array_equal(gradient, [[0.5, -0.5], [0.5, -0.5]])
+        self.assertEqual(shifted_loss, float(np.log(2)))
+        np.testing.assert_array_equal(shifted_gradient, [[-0.5, 0.5]])
+
+    def test_loss_rejects_nonfinite_values_and_unrepresentable_ranges(self):
+        for kind, logits, targets in (
+            ("mse", [[1e160]], [[0.0]]),
+            ("mse", [[1e308]], [[-1e308]]),
+            ("mse", [[1.0]], [[float("inf")]]),
+            ("mse", [[float("nan")]], [[0.0]]),
+            ("cross_entropy", [[1e308, -1e308]], [1]),
+            ("cross_entropy", [[float("inf"), 0.0]], [0]),
+        ):
+            with self.subTest(kind=kind, logits=logits, targets=targets):
+                objective = LocalObjective(kind, len(logits[0]), "range")
+                with self.assertRaises(ValueError):
+                    with np.errstate(over="raise", invalid="raise"):
+                        objective.loss_and_gradient(
+                            np.asarray(logits), np.asarray(targets)
+                        )
+
+    def test_initial_loss_failure_retains_serializable_attempt(self):
+        binding = SemanticBinding(*(digest(f"range:{index}") for index in range(5)))
+        pool = SharedSemanticPool()
+        pool.register_backend(
+            CallableFeatureBackend(
+                binding, 1, lambda inputs: np.asarray(inputs), lambda: binding.base
+            )
+        )
+        cell = SemanticCell(
+            "mem", binding, LocalHead([[1e160]], [0.0]), LocalObjective("mse", 1, "value")
+        )
+        before = cell.digest
+        with self.assertRaises(SemanticTrainingError) as raised:
+            pool.train_candidate(
+                cell, [np.asarray([1.0])], [[0.0]], learning_rate=0.25
+            )
+        receipt = raised.exception.receipt
+        self.assertEqual(receipt["status"], "failed")
+        self.assertEqual(receipt["completed_steps"], 0)
+        self.assertEqual(receipt["source_digest"], before)
+        self.assertGreaterEqual(receipt["host_wall_seconds"], 0)
+        json.dumps(receipt, allow_nan=False)
+        self.assertEqual(cell.digest, before)
+        self.assertEqual(cell.used_items, 1)
+
+    def test_large_finite_training_receipt_is_serializable(self):
+        binding = SemanticBinding(*(digest(f"finite:{index}") for index in range(5)))
+        pool = SharedSemanticPool()
+        pool.register_backend(
+            CallableFeatureBackend(
+                binding, 1, lambda inputs: np.asarray(inputs), lambda: binding.base
+            )
+        )
+        cell = SemanticCell(
+            "mem", binding, LocalHead([[1e154]], [0.0]), LocalObjective("mse", 1, "value")
+        )
+        before = cell.digest
+        candidate = pool.train_candidate(
+            cell, [np.asarray([1.0])], [[0.0]], learning_rate=0.25
+        )
+        self.assertTrue(np.isfinite(candidate.loss_before))
+        self.assertEqual(candidate.loss_after, 0.0)
+        self.assertEqual(candidate.training_receipt["status"], "completed")
+        self.assertEqual(candidate.training_receipt["completed_steps"], 1)
+        json.dumps(candidate.training_receipt, allow_nan=False)
+        self.assertEqual(cell.digest, before)
 
 
 if __name__ == "__main__":

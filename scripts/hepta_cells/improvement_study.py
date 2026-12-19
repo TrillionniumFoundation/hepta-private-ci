@@ -12,6 +12,10 @@ import traceback
 
 import numpy as np
 
+from .improvement_confirmation import (
+    freeze_confirmation_design,
+    summarize_confirmation,
+)
 from .improvement_program import Program, apply_program, mutations, panel, predicted
 from .retention import MacBudget, RetentionBank
 from .retention_next_use import qualify_next_use
@@ -401,10 +405,21 @@ def run(plan_path, output):
                 ordinary_promotion=plain_promotion,
             ),
         )
+        arms = {
+            "parent": generations[0],
+            "generation1": generations[1],
+            "generation2": generations[2],
+            "ordinary_search": plain_promoted,
+        }
+        confirmation_design = freeze_confirmation_design(
+            plan, arms, promoted["program_digest"]
+        )
+        promoted_arm = confirmation_design.primary_arm
         sealed_programs = dict(
             generations=[r["program"] for r in generations],
             promoted=promoted["program"],
             ordinary_promoted=plain_promoted["program"],
+            confirmation_design=confirmation_design.record(),
             confirmation_generated=False,
             source_sha256=sources,
             plan_sha256=digest,
@@ -412,12 +427,6 @@ def run(plan_path, output):
         write(root, "SEALED_PROGRAMS.json", sealed_programs)
         confirmation = prepare(root, plan, digest, "confirmation")
         frozen = []
-        arms = {
-            "parent": generations[0],
-            "generation1": generations[1],
-            "generation2": generations[2],
-            "ordinary_search": plain_promoted,
-        }
         for case in confirmation:
             for name, row in arms.items():
                 model, receipt = fit(
@@ -439,29 +448,9 @@ def run(plan_path, output):
         ]
         if source_hashes() != sources:
             raise RuntimeError("sources changed during the sealed experiment")
-        promoted_arm = next(
-            name
-            for name, row in arms.items()
-            if row["program_digest"] == promoted["program_digest"]
+        paired, confirmation_summary = summarize_confirmation(
+            results, confirmation_design
         )
-        paired = []
-        for case in confirmation:
-            cases = {
-                r["fit"]["label"]: r
-                for r in results
-                if r["directory"] == case["record"]["directory"]
-            }
-            old, new = cases["parent"], cases[promoted_arm]
-            paired.append(
-                dict(
-                    seed=case["record"]["seed"],
-                    family=case["record"]["family"],
-                    mse_delta=new["metrics"]["B"]["observed_mse"]
-                    - old["metrics"]["B"]["observed_mse"],
-                    saved_dense_mac=old["fit"]["dense_mac_used"]
-                    - new["fit"]["dense_mac_used"],
-                )
-            )
         outer_cost = sum(
             r["adaptation_dense_mac"] + r["outer_evaluation_dense_mac"]
             for r in records + developed
@@ -469,7 +458,7 @@ def run(plan_path, output):
         outer_cost += sum(
             c["record"]["initialization_dense_mac"] for c in training + validation
         )
-        saved = float(np.mean([r["saved_dense_mac"] for r in paired]))
+        saved = confirmation_summary["mean_seed_saved_dense_mac"]
         result = dict(
             schema="hepta.finite-improvement-result.v1",
             status="COMPLETED_FINITE_META_OPTIMIZATION",
@@ -478,6 +467,7 @@ def run(plan_path, output):
             promoted_arm=promoted_arm,
             models=results,
             paired_confirmation=paired,
+            confirmation_summary=confirmation_summary,
             search_dense_mac=outer_cost,
             illustrative_mac_break_even_tasks=math.ceil(outer_cost / saved)
             if saved > 0
@@ -488,7 +478,9 @@ def run(plan_path, output):
             ordinary_training_selected_same_program=ordinary_best["program_digest"]
             == generations[-1]["program_digest"],
             source_family_scope="declared synthetic linear tasks; three new input distributions",
-            independent_confirmation_seed_groups=len(plan["confirmation_seeds"]),
+            independent_confirmation_seed_groups=confirmation_summary[
+                "independent_seed_groups"
+            ],
             generic_recursive_self_improvement_demonstrated=False,
             native_runtime_adoption=False,
             wall_ns=time.perf_counter_ns() - started,
@@ -509,9 +501,7 @@ def run(plan_path, output):
             status=result["status"],
             models=len(results),
             promoted_program=promoted["program"],
-            mean_confirmation_mse_delta=float(
-                np.mean([r["mse_delta"] for r in paired])
-            ),
+            mean_confirmation_mse_delta=confirmation_summary["mean_seed_raw_mse_delta"],
             mean_saved_dense_mac=saved,
             wall_seconds=result["wall_ns"] / 1e9,
         )

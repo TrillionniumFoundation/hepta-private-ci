@@ -167,24 +167,55 @@ class LocalObjective:
         return values.copy()
 
     def loss_and_gradient(self, logits, targets):
-        if self.kind == "mse":
-            error = logits - targets
-            return float(np.mean(error * error)), 2 * error / error.size
-        shifted = logits - np.max(logits, axis=1, keepdims=True)
-        exp = np.exp(shifted)
-        total = np.sum(exp, axis=1, keepdims=True)
-        rows = np.arange(len(targets))
-        target_shift = shifted[rows, targets]
-        # Keep the non-target mass directly: 1 + a representable tiny tail can
-        # round to 1, losing both log(total) and the target's probability - 1.
-        exp[rows, targets] = 0
-        other_mass = np.sum(exp, axis=1)
-        losses = np.log(total[:, 0]) - target_shift
-        target_is_max = target_shift == 0
-        losses[target_is_max] = np.log1p(other_mass[target_is_max])
-        grad = exp / total
-        grad[rows, targets] = -other_mass / total[:, 0]
-        return float(np.mean(losses)), grad / len(targets)
+        logits = np.asarray(logits, dtype=np.float64)
+        if (
+            logits.ndim != 2
+            or logits.shape[0] < 1
+            or logits.shape[1] != self.output_dim
+            or not np.isfinite(logits).all()
+        ):
+            raise ValueError("logits must be finite nonempty (input rows, output_dim)")
+        targets = self.targets(targets, len(logits))
+        # Give callers one explicit failure contract, independent of their NumPy
+        # warning policy. Unrepresentable losses/gradients must never enter a
+        # completed candidate's receipt, including the initial loss observation.
+        with np.errstate(over="ignore", invalid="ignore", under="ignore"):
+            if self.kind == "mse":
+                error = logits - targets
+                if not np.isfinite(error).all():
+                    raise ValueError("MSE error exceeds the finite numeric range")
+                scale = float(np.max(np.abs(error)))
+                # Square after averaging normalized errors: an individual square
+                # or the sum can overflow even when the mean is representable.
+                loss = (
+                    (scale * float(np.mean((error / scale) ** 2))) * scale
+                    if scale
+                    else 0.0
+                )
+                grad = error * (2.0 / error.size)
+            else:
+                shifted = logits - np.max(logits, axis=1, keepdims=True)
+                if not np.isfinite(shifted).all():
+                    raise ValueError("logit differences exceed the finite numeric range")
+                exp = np.exp(shifted)
+                total = np.sum(exp, axis=1, keepdims=True)
+                rows = np.arange(len(targets))
+                target_shift = shifted[rows, targets]
+                # Keep the non-target mass directly: 1 + a representable tiny tail
+                # can round to 1, losing log(total) and the target's probability - 1.
+                exp[rows, targets] = 0
+                other_mass = np.sum(exp, axis=1)
+                losses = np.log(total[:, 0]) - target_shift
+                target_is_max = target_shift == 0
+                losses[target_is_max] = np.log1p(other_mass[target_is_max])
+                scale = float(np.max(losses))
+                loss = scale * float(np.mean(losses / scale)) if scale else 0.0
+                grad = exp / total
+                grad[rows, targets] = -other_mass / total[:, 0]
+                grad /= len(targets)
+        if not math.isfinite(loss) or not np.isfinite(grad).all():
+            raise ValueError("objective produced nonfinite loss or gradient")
+        return loss, grad
 
 
 @dataclass(frozen=True)
