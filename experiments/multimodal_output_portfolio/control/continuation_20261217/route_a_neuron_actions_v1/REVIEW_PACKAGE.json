@@ -1,0 +1,209 @@
+{
+  "schema": "hepta.route-a-neuron.gate.review-package.v1",
+  "status": "STATIC_SOURCE_READY_FOR_INDEPENDENT_PEER_NO_EXECUTION",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/ndu-controlled-generation-20261213",
+  "source_commit": "fb486b6ae05b0fca18f63914ab0960d9a5977bbf",
+  "source_tree": "38f952f06ba1013f982650f7ca23da8ef94f9914",
+  "format_base": "d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a",
+  "source_base_distance": 1,
+  "source_all_changed_paths": [
+    "codex-rs/hepta-neuron/src/cell_head.rs",
+    "codex-rs/hepta-neuron/src/lib.rs",
+    "codex-rs/hepta-neuron/src/route_a_cell.rs",
+    "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+    "codex-rs/hepta-neuron/src/sparse.rs",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_same_request_head_v1/CONTRACT_ZH.md",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_same_request_head_v1/EXACT_DELTA.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_same_request_head_v1/PATCH.diff",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_same_request_head_v1/ROOT_APPLICATION_ZH.md",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_same_request_head_v1/SOURCE_IDENTITIES.json"
+  ],
+  "source_changed_rust": [
+    "codex-rs/hepta-neuron/src/cell_head.rs",
+    "codex-rs/hepta-neuron/src/lib.rs",
+    "codex-rs/hepta-neuron/src/route_a_cell.rs",
+    "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+    "codex-rs/hepta-neuron/src/sparse.rs"
+  ],
+  "product_source_review": {
+    "package": "ac8f5f729042446b117f021314577f7a70ffc4c0",
+    "delivery": "91eaa99b150b2807b0c575251f214a5a7e7b8379",
+    "independent_peer": "7e9f3140e89ca7365cd6ad67027d21325fdd3829",
+    "root_application": "57cf11d5ce781fc2d9c09d3c6e0a141ab55b7563",
+    "sources": [
+      {
+        "key": "route_a_cell",
+        "path": "codex-rs/hepta-neuron/src/route_a_cell.rs",
+        "bytes": 14380,
+        "sha256": "22c43f3dd9a827be5d60a2149b1552424245adea62d512fda010644d9119630c",
+        "git_blob": "e0ce0da2edb7f385d6e94136c7ac3279c68b79c5",
+        "lines": 322
+      },
+      {
+        "key": "tests",
+        "path": "codex-rs/hepta-neuron/src/route_a_cell_tests.rs",
+        "bytes": 13681,
+        "sha256": "1d9d9b7ba112fdf1565183c51920ddb91dc4b7dca0d8f9522213806dda5d4598",
+        "git_blob": "ca4e4bb442b9f3dd0727a357312afa060488d208",
+        "lines": 289
+      },
+      {
+        "key": "sparse",
+        "path": "codex-rs/hepta-neuron/src/sparse.rs",
+        "bytes": 20154,
+        "sha256": "265ea590a1c4b319a79d36fa224ed1710a93ef9cdcfec786f8407a5e91ee6cb5",
+        "git_blob": "5a60abac95dddd91b167081ff31b5947bc7ecb00",
+        "lines": 580
+      },
+      {
+        "key": "cell_head",
+        "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+        "bytes": 11645,
+        "sha256": "76240d6fa9f2a08aa62cfbdffb9debae6514473014478b01934ae80e2dafa3a8",
+        "git_blob": "eeb622b5f6292981d8306f62586ed673c0b30cc7",
+        "lines": 369
+      },
+      {
+        "key": "lib",
+        "path": "codex-rs/hepta-neuron/src/lib.rs",
+        "bytes": 17621,
+        "sha256": "c22f0ee1f9a4b66a0a7fab45c4528ce273259470ce61b025d229e5eb0431b878",
+        "git_blob": "6b6902411dd92f707027400c1625b92fdb492111",
+        "lines": 469
+      }
+    ]
+  },
+  "artifacts": {
+    "helper": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/run_route_a_neuron_ci.py",
+      "mode": "100644",
+      "bytes": 28283,
+      "sha256": "9a5ac43c2fb8598f9bc3b8363bcba52b59afe6bfce46b2b88b6eb81dfb8b1648",
+      "git_blob": "7a4d2942a2c610db5ce9aac77c8527ae4d29ae18",
+      "git_create_and_exact_readback": true
+    },
+    "workflow": {
+      "path": ".github/workflows/ndu-route-a-neuron-engineering-v1.yml",
+      "mode": "100644",
+      "bytes": 4640,
+      "sha256": "379a0fa3cb7e05c9edd5347c615818a5d457ef2f9254959cabbf820d6aacfcdb",
+      "git_blob": "497501b65d4c4c71ccb69fe51e1d83c88c8a4dd6",
+      "git_create_and_exact_readback": true
+    },
+    "run": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/RUN_ACTIONS.json",
+      "mode": "100644",
+      "bytes": 93073,
+      "sha256": "182d7b91d2aa5010490151088509065893859d17032d2c9825d3cdcfd35b6185",
+      "git_blob": "e32b3fc83c8c16761d0cea0c9a684ed463d8f5ed",
+      "git_create_and_exact_readback": true
+    },
+    "protocol": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/PROTOCOL_ZH.md",
+      "mode": "100644",
+      "bytes": 8298,
+      "sha256": "8e727bea2c3719505b94a27556b3fe358b939c4f91ba1d2ac4c78aa8969820d1",
+      "git_blob": "338208b33a93e7226c3733a92565d05e790be018",
+      "git_create_and_exact_readback": true
+    },
+    "delta": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/EXACT_DELTA.json",
+      "mode": "100644",
+      "bytes": 574359,
+      "sha256": "3f484248a7d474ed16467a03d9c9896877140868dc883957d1914fe62003e65b",
+      "git_blob": "d0f63330f96aab4438873f5662826cff637fe09c",
+      "git_create_and_exact_readback": true
+    },
+    "tree_proof": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/FIXED_SOURCE_TREE_PROOF.json",
+      "mode": "100644",
+      "bytes": 905429,
+      "sha256": "3111f418e01d37f4bd6875ad361495aa4c465ad80542e413c6f8af2d20d48a65",
+      "git_blob": "f7ed28fedd34dd75ca21c2840d98e72fc18ffbac",
+      "git_create_and_exact_readback": true
+    },
+    "cli_scope": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/NEURON_PROCESS_DEPENDENCY_SCOPE.json",
+      "mode": "100644",
+      "bytes": 49125,
+      "sha256": "da3bb852f31d8c4504c408c814da373584e8633db9901fb98dba87143a676478",
+      "git_blob": "0bb0aab7db7afd3eb8a9df94c5bf54688ef00d05",
+      "git_create_and_exact_readback": true
+    },
+    "checks": {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/AUTHOR_STATIC_CHECKS.json",
+      "mode": "100644",
+      "bytes": 360877,
+      "sha256": "d355cd4227b0b8bc769a3ab2493ab5a98d6158b075a3e7cbad3e6677533ed025",
+      "git_blob": "6326613f7b063aac5d80e5bdf20b14090d93a98e",
+      "git_create_and_exact_readback": true
+    }
+  },
+  "payload_files": 8,
+  "payload_bytes": 2024084,
+  "old_template": {
+    "delivery": "fa824261368cdbf3dbd2772f07301376f612c648",
+    "helper": {
+      "bytes": 32490,
+      "sha256": "4454e3865cd68fe9d1b18b9e6fc871004639ba404c723ff1b6702f9a72c80953",
+      "git_blob": "64f3e60f632b96de08e1cf550668c253234ada25"
+    },
+    "workflow": {
+      "bytes": 4782,
+      "sha256": "9011b012d8287d368f8f449063a93d2bb2049d29c24055023af0ea1b60fe22c4",
+      "git_blob": "7b004811015e30c88765152ac2ea18c3d3504268"
+    },
+    "run": {
+      "bytes": 411869,
+      "sha256": "b80ebc778a5bbead32343d1342b5e57e6ed2906866c2dcdadfa9cda37083a468",
+      "git_blob": "44573ad0c27da35df74e937e0e7ef1bb15a946f3"
+    },
+    "protocol": {
+      "bytes": 13313,
+      "sha256": "a86f319d1cc6275cbc9d9778b3d04302e72c6f35009fead2720e75b9a92a7b1b",
+      "git_blob": "0d985690df65c06e43f4b81120d3307bfd3f6d95"
+    },
+    "existing_event_sources_untouched": true
+  },
+  "new_engineering_paths_are_absent_at_source": [
+    {
+      "path": ".github/workflows/ndu-route-a-neuron-engineering-v1.yml",
+      "absent": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/run_route_a_neuron_ci.py",
+      "absent": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/RUN_ACTIONS.json",
+      "absent": true
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/PROTOCOL_ZH.md",
+      "absent": true
+    }
+  ],
+  "engineering_application": "Create the eight new paths exactly from these Git blobs only after ROOT review; never replace prior gate paths. ROOT alone creates tree/commit/ref and triggers the new push.",
+  "important_review_points": [
+    "Whole codex-hepta-neuron suite only; no required-leaf filter. Twenty-six required leaves include all sixteen old Neuron leaves, two Route A, three existing CellHead, five Sparse.",
+    "All 280 conservative pin paths retained; 275 tuples unchanged, five updated against actual source, two added: 282 and 6,187,333 bytes.",
+    "Actual parent d583 is the explicit format base; ten paths comprise five Rust and five review records, no archived Rust. This does not retroactively format all earlier source changes.",
+    "All 105 Neuron Rust bytes were fetched and lexically scanned; actual only Command uses current_exe journal fixture. No codex CLI dependency found in the three Cargo manifests. Remove unused CLI prebuild without reallocating its time to other commands.",
+    "Whole case count unknown. No borrowed NDU155, prior Agentd or 814-suite claims. XML-only zero-skip gate is distinguished from nextest ignored/retry logs.",
+    "Original 90-minute job, 79-minute gate, 4500-second command window; test1800/fix600/fmt120/final90/cleanup2 and320/8MiB/64MiB/8MiB capture limits unchanged.",
+    "Initial282 plus five unchanged snapshots alone 37,123,998 bytes; aggregate archive cap is not fixed and old16MiB receiver cannot be silently reused. Actual archive limits must be bound from real data.",
+    "No candidate AST/import/compile/test/fix/fmt, no H, tree, commit or refs by author."
+  ],
+  "static_checks": {
+    "git_blob": "6326613f7b063aac5d80e5bdf20b14090d93a98e",
+    "count": 3149,
+    "all_passed": true,
+    "scope": "Pure byte/text/JSON/tree identity and exact-delta checks; not an engineering run."
+  },
+  "independent_peer": null,
+  "actual_run": null,
+  "whole_testcase_count": null,
+  "ready_to_execute_without_ROOT": false,
+  "existing_CI_or_product_source_mutated": false
+}

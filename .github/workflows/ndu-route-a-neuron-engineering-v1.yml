@@ -1,0 +1,114 @@
+name: NDU Route A whole Neuron test fix and format
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1/RUN_ACTIONS.json
+permissions:
+  contents: read
+concurrency:
+  group: ndu-route-a-neuron-engineering-v1
+  cancel-in-progress: false
+jobs:
+  whole-neuron:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      NDU_GATE: experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1
+      NDU_OUT_NAME: ndu-route-a-neuron-engineering-v1
+    steps:
+      - name: Check out the exact engineering event
+        id: engineering
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: engineering
+          persist-credentials: false
+          fetch-depth: 64
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            .github/workflows
+            experiments/multimodal_output_portfolio/control/continuation_20261217/route_a_neuron_actions_v1
+      - name: Check out the fixed original Rust workspace
+        id: source
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: fb486b6ae05b0fca18f63914ab0960d9a5977bbf
+          path: source
+          persist-credentials: false
+          fetch-depth: 128
+          fetch-tags: false
+          lfs: false
+          submodules: false
+          sparse-checkout: |
+            .cargo
+            codex-rs
+            docs
+            scripts
+      - name: Select fixed CPython
+        id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Select fixed just and nextest
+        id: tools
+        uses: taiki-e/install-action@44c6d64aa62cd779e873306675c7a58e86d6d532
+        with:
+          tool: just@1.51.0,cargo-nextest@0.9.143
+      - name: Install the repository Rust toolchain
+        id: rust
+        timeout-minutes: 5
+        shell: bash
+        run: |
+          out="$RUNNER_TEMP/$NDU_OUT_NAME"
+          mkdir -p "$out/setup"
+          rustup toolchain install 1.96.0 --profile minimal --component rustfmt --component clippy \
+            > "$out/setup/rustup.stdout" 2> "$out/setup/rustup.stderr"
+      - name: Test the whole Neuron crate then scoped fix and format
+        id: gate
+        if: always() && steps.engineering.outcome == 'success' && steps.source.outcome == 'success'
+        timeout-minutes: 79
+        shell: bash
+        env:
+          NDU_PYTHON_OUTCOME: ${{ steps.python.outcome }}
+          NDU_TOOLS_OUTCOME: ${{ steps.tools.outcome }}
+          NDU_RUST_OUTCOME: ${{ steps.rust.outcome }}
+        run: |
+          python3 -I -B "$GITHUB_WORKSPACE/engineering/$NDU_GATE/run_route_a_neuron_ci.py" \
+            --engineering "$GITHUB_WORKSPACE/engineering" \
+            --source "$GITHUB_WORKSPACE/source" --out "$RUNNER_TEMP/$NDU_OUT_NAME/gate"
+      - name: Retain original platform outcomes
+        if: always()
+        timeout-minutes: 1
+        shell: bash
+        env:
+          NDU_STEPS_JSON: ${{ toJSON(steps) }}
+          NDU_EVENT_JSON: >-
+            {"sha":"${{ github.sha }}","run_id":"${{ github.run_id }}","run_attempt":"${{ github.run_attempt }}","source_commit":"fb486b6ae05b0fca18f63914ab0960d9a5977bbf","format_base":"d583413ebc4cbffbf8154f9388ebc2dd7ac7eb0a"}
+        run: |
+          out="$RUNNER_TEMP/$NDU_OUT_NAME"
+          mkdir -p "$out"
+          printf '%s\n' "$NDU_STEPS_JSON" > "$out/workflow_steps.json"
+          printf '%s\n' "$NDU_EVENT_JSON" > "$out/workflow_context.json"
+          sha256sum "$out/workflow_steps.json" "$out/workflow_context.json" > "$out/workflow_metadata.sha256"
+      - name: Upload original logs and source identities
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: ndu-route-a-neuron-engineering-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ndu-route-a-neuron-engineering-v1/
+            !${{ runner.temp }}/ndu-route-a-neuron-engineering-v1/gate/work/**
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+          compression-level: 6
+          overwrite: false
