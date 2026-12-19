@@ -1,0 +1,78 @@
+{
+  "schema": "hepta.finite-ndu-residual-colab.exact-delta.v1",
+  "old": {
+    "blob": "b0c6f86768fcf54ba68b7035663de4dd96038672",
+    "sha256": "3fba5be32646b0dd05684f7686c25dc580438b4aeb59122f2693573402dec84d",
+    "bytes": 17807,
+    "lines": 331
+  },
+  "new": {
+    "blob": "f01f3dca59b31fbb6bd1986b5964dacf289e067e",
+    "sha256": "740bf6455b38bd4c0554eb45d9082e95fa1671f1b404c347c7d3981e05bdd3c3",
+    "bytes": 17855,
+    "lines": 332
+  },
+  "replacements": [
+    {
+      "label": "cloud-output",
+      "before": "ROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-finite-ndu-residual-composer-20261218-v1\")",
+      "after": "ROOT = Path.cwd() / \"finite_ndu_residual_originals_v1\""
+    },
+    {
+      "label": "receipt-version",
+      "before": "\"schema\": \"hepta.finite-ndu-residual-composer.reference.v1\"",
+      "after": "\"schema\": \"hepta.finite-ndu-residual-composer.colab-reference.v1\""
+    },
+    {
+      "label": "source-expected-optional",
+      "before": "def source(path, expected):",
+      "after": "def source(path, expected=None):"
+    },
+    {
+      "label": "observed-source-hash",
+      "before": "and hashlib.sha256(raw).hexdigest()==expected,\"source original identity\")",
+      "after": "and (expected is None or hashlib.sha256(raw).hexdigest()==expected),\"source original identity\")"
+    },
+    {
+      "label": "report-actual-source-hash",
+      "before": "return raw,{\"bytes\":len(raw),\"sha256\":expected,\"version\":\":\".join(str(x) for x in stamp(a))}",
+      "after": "return raw,{\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest(),\"version\":\":\".join(str(x) for x in stamp(a))}"
+    },
+    {
+      "label": "observed-colab-child-environment",
+      "before": "    need(sys.platform==\"linux\" and sys.version_info[:3]==(3,12,3)\n         and platform.machine()==\"x86_64\" and sys.executable==\"/usr/bin/python3.12\",\"fixed ordinary CPU environment\")\n    need(len(sys.argv)==2 and re.fullmatch(\"[0-9a-f]{64}\",sys.argv[1]) is not None,\"explicit normal H source argument\")\n    raw,identity=source(Path(__file__),sys.argv[1])",
+      "after": "    need(sys.platform==\"linux\" and sys.version_info[:3]==(3,13,18)\n         and platform.machine()==\"x86_64\" and sys.executable==\"/usr/bin/python3\",\"fixed normal Colab CPU child\")\n    REPORT[\"unconsumed_process_argument_count\"]=max(0,len(sys.argv)-1)\n    raw,identity=source(Path(__file__))\n    REPORT[\"source_binding_authority\"]=\"normal router source intent plus ROOT exact readback\""
+    }
+  ],
+  "unchanged_top_level_functions": [
+    "need",
+    "tick",
+    "rational",
+    "bounded",
+    "add",
+    "multiply",
+    "binding",
+    "compose",
+    "pack",
+    "encode",
+    "put",
+    "q",
+    "fixture",
+    "examples",
+    "verify_case",
+    "reject_examples",
+    "stop",
+    "inventory",
+    "main"
+  ],
+  "changed_functions": [
+    "source",
+    "prepare"
+  ],
+  "forward_exact": true,
+  "inverse_exact": true,
+  "math_example_rejection_resource_changes": 0,
+  "candidate_AST_import_execution": false,
+  "H_calls": false,
+  "refs_changed": false
+}

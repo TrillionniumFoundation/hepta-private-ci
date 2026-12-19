@@ -1,0 +1,109 @@
+{
+  "schema": "hepta.epic16.P-side-data-failure-observation.v1",
+  "original_status": {
+    "git_blob": "4a3867790ccd105a8b96da52d9061f97d3cd7caf",
+    "bytes": 728,
+    "sha256": "0860415ffa55039ddc4a3b006928c644ff22a45e8f6e7465537abbf22f19764e"
+  },
+  "original_result": {
+    "git_blob": "a855bb7bd0f3ea9e2800eecd518772f35d42c9af",
+    "bytes": 6328,
+    "sha256": "0e0c71c17b91a6c0884c8f2c52e0bd0f8ecbd3a33dad82ad05ed97a3e1e58cc2",
+    "lines": 1
+  },
+  "original_source_manifest": {
+    "git_blob": "b5fe6f8ecaa0d33b985f7dfc033e1532f48b6af9",
+    "bytes": 5282,
+    "sha256": "6e6583cb625dc0e47dc6057a1ba44e8c569adc502d7b3003e0b80613f56b0cbc"
+  },
+  "job_id": "1a28cab7734-774e-765c",
+  "state": "failed",
+  "exit_code": 1,
+  "timed_out": false,
+  "output_complete": true,
+  "output_durable": true,
+  "terminal_publication_confirmed": true,
+  "stdout_bytes": 1555,
+  "stderr_bytes": 0,
+  "P_report_schema": "epic16-natural-media-preparation-v10",
+  "P_complete": false,
+  "P_accepted": false,
+  "decoded_contexts": 0,
+  "encoder_forwards": 0,
+  "pending_context": {
+    "index": 0,
+    "video_id": "P03_26"
+  },
+  "error_type": "AttributeError",
+  "error": "'Type' object has no attribute 'type'",
+  "runtime_versions": {
+    "av": "19.1.0",
+    "ffmpeg_libraries": {
+      "libavcodec": [
+        63,
+        24,
+        100
+      ],
+      "libavdevice": [
+        63,
+        5,
+        100
+      ],
+      "libavfilter": [
+        12,
+        8,
+        100
+      ],
+      "libavformat": [
+        63,
+        16,
+        100
+      ],
+      "libavutil": [
+        61,
+        19,
+        100
+      ],
+      "libswresample": [
+        7,
+        6,
+        100
+      ],
+      "libswscale": [
+        10,
+        5,
+        100
+      ]
+    },
+    "numpy": "2.4.6",
+    "pillow": "13.0.0"
+  },
+  "metadata_input_receipt": {
+    "actual_distinct_paths": 445,
+    "actual_unique_complete_bytes": 5728332,
+    "cap_bytes": 8388608,
+    "complete_bytes_including_duplicates_and_rechecks": 8257725,
+    "complete_read_calls_including_rechecks": 548,
+    "output_cap_bytes_unchanged": 4194304,
+    "output_file_count_bound_unchanged": 152,
+    "pre_execution_additional_required_bytes_unknown": true,
+    "pre_execution_distinct_path_lower_bound": 305,
+    "pre_execution_unique_bytes_lower_bound": 4265845,
+    "previous_cap_bytes": 4194304,
+    "scope": "explicit worker input metadata; runtime package/system reads and media bodies excluded",
+    "total_is_pre_execution_lower_bound": false
+  },
+  "completed_files_before_result": 6,
+  "completed_file_bytes_before_result": 222086,
+  "original_video_files_before": 16,
+  "original_video_bytes_before": 1956384776,
+  "CPU_seconds": 18.0253,
+  "whole_process_wall_seconds": 18.530837152153254,
+  "reported_process_peak_rss_bytes": 87011328,
+  "scope": "Derived fields only. The status/result raw bodies remain the authoritative originals. decoded_contexts=0 means no complete context, not absence of FFmpeg decoding or hashing work.",
+  "new_P_attempt": null,
+  "new_E_attempt": null,
+  "prior_failure_rewritten": false,
+  "actual_status_read_via": "Git blob, supplied by ROOT's normal H observation",
+  "H_calls_by_this_repair_author": 0
+}

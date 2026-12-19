@@ -1,0 +1,83 @@
+{
+  "schema": "hepta.audit.multimodal-production.delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "fixed_source": {
+    "commit": "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d",
+    "tree": "0af932e739cd61cafaea22cda4b12e3adf6170a2",
+    "ref_observation": "3412b36154bd4a123c9a6bbed1c90eebbca3917a"
+  },
+  "publication_prefix": "control/continuation_20261217/repo_audit_v2/multimodal_production_5fb",
+  "storage": "Git blobs created and exact raw readback verified; no local file or branch publication claimed",
+  "artifacts": [
+    {
+      "name": "AUDIT_ZH.md",
+      "git_blob": "70da67569e17bac9c3069997389063e49533009a",
+      "bytes": 13398,
+      "sha256": "aa6bde7b59f8a3a30f2f1fa62350d237a35715e83bdb307799792920ccd44f18",
+      "git_created": true,
+      "readback_equal": true
+    },
+    {
+      "name": "IMPLEMENTATION_PLAN_ZH.md",
+      "git_blob": "4373a2d545d9e1c358e224119e70cc64808db2b6",
+      "bytes": 6900,
+      "sha256": "138cfcf31f30f972759c2f398301701ccc0acf11de7c45e46d4ec313e4c20374",
+      "git_created": true,
+      "readback_equal": true
+    },
+    {
+      "name": "READ_LEDGER.json",
+      "git_blob": "a1c72aba469a920fe78c7af49cdd9a1b7e80207b",
+      "bytes": 24543,
+      "sha256": "eb2679a08cbcecc2051181d8e119442945012e6e5e2b59ee4322be549ad84689",
+      "git_created": true,
+      "readback_equal": true
+    },
+    {
+      "name": "CALLER_LEDGER.json",
+      "git_blob": "b6e50f48903e20ce8599a81498dd77aa6d0b08d3",
+      "bytes": 75046,
+      "sha256": "7e8539c5abbfd772f6195d411c2399050a7ad9de1b0e1be8f21c0020b0029055",
+      "git_created": true,
+      "readback_equal": true
+    },
+    {
+      "name": "DATA_CHECKS.json",
+      "git_blob": "37e49918d4f4246a9149310d4f42619ca732a0f5",
+      "bytes": 22861,
+      "sha256": "f637dc120fc3b346f5149a125ce861edfaf7bf2052552f7823d03e47ed501ce1",
+      "git_created": true,
+      "readback_equal": true
+    },
+    {
+      "name": "FIXED_REF_OBSERVATION.json",
+      "git_blob": "3412b36154bd4a123c9a6bbed1c90eebbca3917a",
+      "bytes": 509,
+      "sha256": "b8a0ec84a481aae323246145da76a527e788d699ddfec0f5816390c3a4788bab",
+      "git_created": true,
+      "readback_equal": true
+    }
+  ],
+  "scope": {
+    "tracked_sources": 53,
+    "full_read_or_reread": 46,
+    "selected_range_files": 5,
+    "retrieved_identity_only": 2,
+    "agentd_root_files_lexical_only": 149,
+    "worker_root_files_lexical_only": 34,
+    "all_repository_semantic_audit": false,
+    "candidate_execution": 0,
+    "H": 0,
+    "ref_mutations": 0
+  },
+  "key_findings": [
+    "actual bounded F32/Q24/Cell and CellHead-to-Group-NDU numerical mechanisms exist",
+    "canonical prepare is advisory and precedes authenticated run/context admission; no persistent Cell call may be inserted silently",
+    "observed daemon consumes host-supplied SparseTick and propagates NDU digest, not an observed raw-F32/Cell owner producer",
+    "typed16 tanh/present-mask differs from production affine-Q24/missing20 plus state; no direct checkpoint portability",
+    "actual terminal-table learner and optional frozen-credit preview exist but do not train/export this four-modal profile",
+    "finite modality protocols are not actual decoder/provenance/cost execution"
+  ],
+  "next_code_stage": "ROOT-approved private typed carry of actual NduEvaluationReceiptV2 + sparse checkpoint/receipt from pure prepare into original admission result; implementation separately pending",
+  "data_checks": 162
+}

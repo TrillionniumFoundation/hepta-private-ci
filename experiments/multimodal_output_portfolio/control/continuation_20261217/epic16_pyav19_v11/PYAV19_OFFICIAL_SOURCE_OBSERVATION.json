@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.pyav19-side-data-official-source-observation.v1",
+  "upstream": "PyAV-Org/PyAV",
+  "tag": "v19.1.0",
+  "commit": "91ae9870e771b8c37e5bd101d3b6852cf4dc8283",
+  "tag_original": {
+    "git_blob": "b96fc3701875262652ef9ffe17447980739b531a",
+    "bytes": 337,
+    "sha256": "b06311d5ce506a68b222e8564cc565ef0900033f0f621ebdb189b61bb334456a"
+  },
+  "files": [
+    {
+      "path": "av/sidedata/sidedata.nim",
+      "git_blob": "c08a843755052d438c1636b81d3bdb02add0e6d8",
+      "bytes": 6468,
+      "sha256": "3423419e40a0ddf5bfb6819a53a36e50863772d1b17c0de9d7a731c0a9c490f8",
+      "lines": 166,
+      "url": "https://github.com/PyAV-Org/PyAV/blob/91ae9870e771b8c37e5bd101d3b6852cf4dc8283/av/sidedata/sidedata.nim"
+    },
+    {
+      "path": "av/sidedata/sidedata.pyi",
+      "git_blob": "f35f6444ee68ceab39ead26357e1abd305b7b32c",
+      "bytes": 2291,
+      "sha256": "9e16d71c7e1f74ba33bf058aa944be200a6f2596d9a06bfa4b622a6250ca04b9",
+      "lines": 75,
+      "url": "https://github.com/PyAV-Org/PyAV/blob/91ae9870e771b8c37e5bd101d3b6852cf4dc8283/av/sidedata/sidedata.pyi"
+    }
+  ],
+  "findings": [
+    "The pinned Nim implementation iterates byType keys and constructs SideDataContainer with Mapping as a base.",
+    "The pinned typing stub declares SideDataContainer(Mapping[Type, SideData]) and __iter__ -> Iterator[Type].",
+    "SideData has a type property. Mapping.values() therefore supplies the required objects to the unchanged str(s.type) extraction.",
+    "Only the existing metadata access is changed. No dynamic fallback, exception suppression, package change, or ignored side-data entry is added."
+  ],
+  "actually_imported_av_version": "19.1.0",
+  "expected_fixed_version": "19.1.0",
+  "installed_binary_source_equivalence_proved": false,
+  "official_source_lookup_not_package_execution": true,
+  "ROOT_additional_changelog_url": "https://pyav.basswood.io/docs/19.1/development/changelog.html",
+  "changelog_scope": "ROOT independently read the v19.0.0 fix note; this author's exact primary evidence is the pinned tag and two complete source files."
+}
