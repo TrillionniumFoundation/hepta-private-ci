@@ -101,7 +101,8 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
     libraries = list(dependencies.glob("libcodex_hepta_types-*.rlib"))
     require(len(libraries) == 1, "ambiguous real frozen primitive types")
     paths = [Path(__file__).resolve(), libraries[0], bridge,
-             directory / "libcodex_hia_types_fixed.a", directory / "libcodex_hia_ndu_pareto.a"]
+             directory / "libcodex_hia_types_fixed.a", directory / "libcodex_hia_ndu_pareto.a",
+             directory / "libcodex_hia_ndu_preference.a"]
     inputs.update({str(p): sha(p) for p in paths})
     outputs, binaries, commands = [], [], []
     rustc = os.environ.get("RUSTC", "rustc")
@@ -117,9 +118,10 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
                 content = path.read_text()
             (folder / (name + ".rs")).write_text(content)
         if label == "current":
-            path = ROOT / "codex-rs/hepta-ndu/src/fixed_native.rs"
-            inputs[str(path)] = sha(path)
-            (folder / path.name).write_bytes(path.read_bytes())
+            for name in ("fixed_native.rs", "preference_native.rs"):
+                path = ROOT / "codex-rs/hepta-ndu/src" / name
+                inputs[str(path)] = sha(path)
+                (folder / path.name).write_bytes(path.read_bytes())
         driver = folder / "main.rs"
         driver.write_text(DRIVER)
         binary = folder / "consumer"
@@ -129,6 +131,7 @@ def compare_preference_consumers(work, directory, report, dependencies, bridge):
         if label == "current":
             command.extend(["--cfg", 'feature="hia-native"', "-L", "native=" + str(directory),
                             "-l", "static=codex_hia_types_fixed", "-l", "static=codex_hia_ndu_pareto",
+                            "-l", "static=codex_hia_ndu_preference",
                             "--extern", "codex_utils_hia_native=" + str(bridge)])
         result = subprocess.run(command, capture_output=True, timeout=120)
         (folder / "compile.stdout").write_bytes(result.stdout)
