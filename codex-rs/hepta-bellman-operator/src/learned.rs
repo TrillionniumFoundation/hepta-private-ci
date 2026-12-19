@@ -20,6 +20,10 @@ use codex_hepta_types::StableId;
 use crate::WorkControlError;
 use crate::WorkControlV1;
 
+#[cfg(feature = "hia-native")]
+#[path = "learned_statistics_native.rs"]
+mod statistics_native;
+
 const MAX_ACTIONS: usize = 128;
 const MAX_CELLS: usize = 262_144;
 pub(crate) const MAX_COMPATIBILITY_SAMPLES: usize = 100_000;
@@ -222,24 +226,29 @@ fn fit_tabular_operator_inner(
         let group = groups
             .entry((sample.sensor_id.clone(), sample.action_id.clone()))
             .or_default();
-        group.count = group
-            .count
-            .checked_add(1)
-            .ok_or(LearnedOperatorError::Arithmetic)?;
-        group.sum = group
-            .sum
-            .checked_add(i128::from(sample.target.raw()))
-            .ok_or(LearnedOperatorError::Arithmetic)?;
-        group.minimum = Some(
-            group
-                .minimum
-                .map_or(sample.target, |current| current.min(sample.target)),
-        );
-        group.maximum = Some(
-            group
-                .maximum
-                .map_or(sample.target, |current| current.max(sample.target)),
-        );
+        #[cfg(feature = "hia-native")]
+        statistics_native::push(group, sample.target)?;
+        #[cfg(not(feature = "hia-native"))]
+        {
+            group.count = group
+                .count
+                .checked_add(1)
+                .ok_or(LearnedOperatorError::Arithmetic)?;
+            group.sum = group
+                .sum
+                .checked_add(i128::from(sample.target.raw()))
+                .ok_or(LearnedOperatorError::Arithmetic)?;
+            group.minimum = Some(
+                group
+                    .minimum
+                    .map_or(sample.target, |current| current.min(sample.target)),
+            );
+            group.maximum = Some(
+                group
+                    .maximum
+                    .map_or(sample.target, |current| current.max(sample.target)),
+            );
+        }
         group.evidence.push(sample.evidence_digest);
 
         push_id(&mut sample_binding, &sample.sample_id);
@@ -279,10 +288,14 @@ fn fit_tabular_operator_inner(
                 });
             }
             group.evidence.sort_unstable();
+            #[cfg(not(feature = "hia-native"))]
             let mean_raw = round_ratio(
                 group.sum,
                 i128::try_from(group.count).map_err(|_| LearnedOperatorError::Arithmetic)?,
             )?;
+            #[cfg(feature = "hia-native")]
+            let mean_target = statistics_native::mean(&group)?;
+            #[cfg(not(feature = "hia-native"))]
             let mean_target = FixedQ32::from_raw(
                 i64::try_from(mean_raw).map_err(|_| LearnedOperatorError::Arithmetic)?,
             );
