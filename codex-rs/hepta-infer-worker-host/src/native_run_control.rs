@@ -92,15 +92,17 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
     ) -> Result<NativeRunWithDurationV1> {
         let mut duration = NativeDurationCapture::enabled();
-        let output = self.run_bound(
-            control,
-            admission,
-            prompt,
-            context_query,
-            /*intelligence*/ None,
-            cancellation,
-            &mut duration,
-        ).await?;
+        let output = self
+            .run_bound(
+                control,
+                admission,
+                prompt,
+                context_query,
+                /*intelligence*/ None,
+                cancellation,
+                &mut duration,
+            )
+            .await?;
         Ok(duration.finish(output))
     }
 
@@ -116,15 +118,17 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
     ) -> Result<NativeRunWithDurationV1> {
         let mut duration = NativeDurationCapture::enabled();
-        let output = self.run_bound(
-            control,
-            admission,
-            prompt,
-            context_query,
-            Some(&intelligence),
-            cancellation,
-            &mut duration,
-        ).await?;
+        let output = self
+            .run_bound(
+                control,
+                admission,
+                prompt,
+                context_query,
+                Some(&intelligence),
+                cancellation,
+                &mut duration,
+            )
+            .await?;
         Ok(duration.finish(output))
     }
 

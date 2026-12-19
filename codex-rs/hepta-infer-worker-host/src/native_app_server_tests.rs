@@ -618,8 +618,14 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     };
     assert!(u128::from(duration.elapsed_nanos()) <= outer_elapsed.as_nanos());
     assert_eq!(duration.request_id(), ACCEPT_REQUEST_ID);
-    assert_eq!(duration.authority(), codex_hepta_types::AuthorityPosture::DENY_ALL);
-    assert_eq!(Some(duration.correlation_digest().to_string()), accepted.codex_terminal_correlation_digest);
+    assert_eq!(
+        duration.authority(),
+        codex_hepta_types::AuthorityPosture::DENY_ALL
+    );
+    assert_eq!(
+        Some(duration.correlation_digest().to_string()),
+        accepted.codex_terminal_correlation_digest
+    );
     assert!(
         accepted.succeeded(),
         "fresh context must reach a successful real TurnStart"
@@ -634,8 +640,22 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     assert!(accepted_record.turn_id.is_some());
     assert_eq!(accepted_record.observation.as_ref(), Some(&accepted));
     assert_eq!(accepted_record.pre_dispatch_stop, None);
-    assert_eq!(Some(duration.request_digest().to_string()), accepted_record.dispatch.as_ref().unwrap().codex_request_digest);
-    assert_eq!(Some(duration.connection_id()), accepted_record.dispatch.as_ref().unwrap().codex_connection_id);
+    assert_eq!(
+        Some(duration.request_digest().to_string()),
+        accepted_record
+            .dispatch
+            .as_ref()
+            .unwrap()
+            .codex_request_digest
+    );
+    assert_eq!(
+        Some(duration.connection_id()),
+        accepted_record
+            .dispatch
+            .as_ref()
+            .unwrap()
+            .codex_connection_id
+    );
 
     let captured = capture
         .get(ACCEPT_REQUEST_ID)?
@@ -698,16 +718,31 @@ async fn real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombston
     // original terminal output without making another provider request.
     drop(durable);
     let mut durable = DurableInferenceControl::open(&journal, /*capacity*/ 8)?;
-    let replayed = driver.run_with_duration(
-        &mut durable,
-        NativeAdmission { request_id: ACCEPT_REQUEST_ID.to_string(), maximum_in_flight: 1 },
-        "answer from the verified memory".to_string(),
-        Some("lemon".to_string()),
-        &CancellationToken::new(),
-    ).await?;
-    assert_eq!(replayed.into_parts(), (accepted, NativeDurationObservationV1::Unknown(
-        NativeDurationUnknownReasonV1::NotProspectivelyCaptured)));
-    assert_eq!(durable.native_record(ACCEPT_REQUEST_ID), Some(&accepted_record));
+    let replayed = driver
+        .run_with_duration(
+            &mut durable,
+            NativeAdmission {
+                request_id: ACCEPT_REQUEST_ID.to_string(),
+                maximum_in_flight: 1,
+            },
+            "answer from the verified memory".to_string(),
+            Some("lemon".to_string()),
+            &CancellationToken::new(),
+        )
+        .await?;
+    assert_eq!(
+        replayed.into_parts(),
+        (
+            accepted,
+            NativeDurationObservationV1::Unknown(
+                NativeDurationUnknownReasonV1::NotProspectivelyCaptured
+            )
+        )
+    );
+    assert_eq!(
+        durable.native_record(ACCEPT_REQUEST_ID),
+        Some(&accepted_record)
+    );
     assert_eq!(response_mock.requests().len(), 1);
 
     let race_memory = host

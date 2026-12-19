@@ -1,7 +1,7 @@
 use super::*;
-use crate::native_app_server::NativeWorkerConfig;
 use crate::native_app_server::NativeDurationObservationV1;
 use crate::native_app_server::NativeDurationUnknownReasonV1;
+use crate::native_app_server::NativeWorkerConfig;
 use codex_hepta_contracts::AgentId;
 use codex_hepta_infer_core::durable_control::native::NativeDispatch;
 use std::path::PathBuf;
@@ -96,8 +96,12 @@ async fn reopened_dispatch_and_completed_duplicate_never_connect_to_provider() {
         .await
         .unwrap();
     let (unknown, duration) = observed.into_parts();
-    assert_eq!(duration, NativeDurationObservationV1::Unknown(
-        NativeDurationUnknownReasonV1::NotProspectivelyCaptured));
+    assert_eq!(
+        duration,
+        NativeDurationObservationV1::Unknown(
+            NativeDurationUnknownReasonV1::NotProspectivelyCaptured
+        )
+    );
     assert_eq!(unknown.status, NativeRunStatus::Indeterminate);
     assert_eq!(unknown.observed_output_tokens, None);
     assert!(!unknown.terminal_observed);

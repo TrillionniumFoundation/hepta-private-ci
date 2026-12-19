@@ -77,17 +77,17 @@ mod capture;
 mod control;
 #[path = "native_turn_duration.rs"]
 mod duration;
-pub use duration::NativeDurationObservationV1;
-pub use duration::NativeDurationUnknownReasonV1;
-pub use duration::NativeObservedDurationV1;
-pub use duration::NativeRunWithDurationV1;
-use duration::NativeDurationCapture;
 pub use capture::NativeObservedTurnV1;
 pub use capture::NativeTurnCaptureCapacityV1;
 pub use capture::NativeTurnObservationOwnerV1;
 use capture::PendingNativeTurn;
 pub use control::NativeAdmission;
 pub use control::NativeIntelligenceRunBinding;
+use duration::NativeDurationCapture;
+pub use duration::NativeDurationObservationV1;
+pub use duration::NativeDurationUnknownReasonV1;
+pub use duration::NativeObservedDurationV1;
+pub use duration::NativeRunWithDurationV1;
 
 #[path = "native_terminal_learning.rs"]
 mod learning;

@@ -37,13 +37,25 @@ pub struct NativeObservedDurationV1 {
 }
 
 impl NativeObservedDurationV1 {
-    pub fn request_id(&self) -> &str { &self.request_id }
-    pub fn request_digest(&self) -> Digest32 { self.request_digest }
+    pub fn request_id(&self) -> &str {
+        &self.request_id
+    }
+    pub fn request_digest(&self) -> Digest32 {
+        self.request_digest
+    }
     /// Process-local identity, not a cross-restart clock epoch.
-    pub fn connection_id(&self) -> u64 { self.connection_id }
-    pub fn correlation_digest(&self) -> Digest32 { self.correlation_digest }
-    pub fn elapsed_nanos(&self) -> u64 { self.elapsed_nanos }
-    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
+    pub fn connection_id(&self) -> u64 {
+        self.connection_id
+    }
+    pub fn correlation_digest(&self) -> Digest32 {
+        self.correlation_digest
+    }
+    pub fn elapsed_nanos(&self) -> u64 {
+        self.elapsed_nanos
+    }
+    pub fn authority(&self) -> AuthorityPosture {
+        AuthorityPosture::DENY_ALL
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -61,8 +73,12 @@ pub struct NativeRunWithDurationV1 {
 }
 
 impl NativeRunWithDurationV1 {
-    pub fn output(&self) -> &NativeRunOutput { &self.output }
-    pub fn duration(&self) -> &NativeDurationObservationV1 { &self.duration }
+    pub fn output(&self) -> &NativeRunOutput {
+        &self.output
+    }
+    pub fn duration(&self) -> &NativeDurationObservationV1 {
+        &self.duration
+    }
     pub fn into_parts(self) -> (NativeRunOutput, NativeDurationObservationV1) {
         (self.output, self.duration)
     }
@@ -89,8 +105,16 @@ pub(super) struct NativeDurationCapture {
 }
 
 impl NativeDurationCapture {
-    pub(super) fn disabled() -> Self { Self { state: CaptureState::Disabled } }
-    pub(super) fn enabled() -> Self { Self { state: CaptureState::AwaitingSubmission } }
+    pub(super) fn disabled() -> Self {
+        Self {
+            state: CaptureState::Disabled,
+        }
+    }
+    pub(super) fn enabled() -> Self {
+        Self {
+            state: CaptureState::AwaitingSubmission,
+        }
+    }
 
     /// Called after FinalUse entry, immediately before host submission begins.
     pub(super) fn submitted(
@@ -134,13 +158,18 @@ impl NativeDurationCapture {
         event: &RemoteAppServerObservedEvent,
         output: &NativeRunOutput,
     ) {
-        if !matches!(self.state, CaptureState::Started(_)) { return; }
+        if !matches!(self.state, CaptureState::Started(_)) {
+            return;
+        }
         let ended = Instant::now();
-        let CaptureState::Started(started) = std::mem::replace(
-            &mut self.state,
-            CaptureState::AwaitingSubmission,
-        ) else { unreachable!("checked private capture state"); };
-        let correlation = output.codex_terminal_correlation_digest.as_deref()
+        let CaptureState::Started(started) =
+            std::mem::replace(&mut self.state, CaptureState::AwaitingSubmission)
+        else {
+            unreachable!("checked private capture state");
+        };
+        let correlation = output
+            .codex_terminal_correlation_digest
+            .as_deref()
             .and_then(|value| value.parse::<Digest32>().ok());
         let observation = if !output.terminal_observed
             || event.connection_id() != started.connection_id
@@ -153,15 +182,17 @@ impl NativeDurationCapture {
             NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::SourceMismatch)
         } else {
             match elapsed_nanos(started.at, ended) {
-                Ok(elapsed_nanos) => NativeDurationObservationV1::Observed(NativeObservedDurationV1 {
-                    request_id: started.request_id,
-                    request_digest: started.request_digest,
-                    connection_id: started.connection_id,
-                    thread_id: started.thread_id,
-                    turn_id: output.turn_id.clone(),
-                    correlation_digest: correlation.expect("checked correlation"),
-                    elapsed_nanos,
-                }),
+                Ok(elapsed_nanos) => {
+                    NativeDurationObservationV1::Observed(NativeObservedDurationV1 {
+                        request_id: started.request_id,
+                        request_digest: started.request_digest,
+                        connection_id: started.connection_id,
+                        thread_id: started.thread_id,
+                        turn_id: output.turn_id.clone(),
+                        correlation_digest: correlation.expect("checked correlation"),
+                        elapsed_nanos,
+                    })
+                }
                 Err(reason) => NativeDurationObservationV1::Unknown(reason),
             }
         };
@@ -170,27 +201,36 @@ impl NativeDurationCapture {
 
     pub(super) fn finish(self, output: NativeRunOutput) -> NativeRunWithDurationV1 {
         let mut duration = match self.state {
-            CaptureState::Disabled | CaptureState::AwaitingSubmission =>
-                NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::NotProspectivelyCaptured),
-            CaptureState::Started(_) =>
-                NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::NoCorrelatedTerminal),
+            CaptureState::Disabled | CaptureState::AwaitingSubmission => {
+                NativeDurationObservationV1::Unknown(
+                    NativeDurationUnknownReasonV1::NotProspectivelyCaptured,
+                )
+            }
+            CaptureState::Started(_) => NativeDurationObservationV1::Unknown(
+                NativeDurationUnknownReasonV1::NoCorrelatedTerminal,
+            ),
             CaptureState::Finished(value) => value,
         };
         if let NativeDurationObservationV1::Observed(value) = &duration
             && (!output.terminal_observed
                 || output.thread_id != value.thread_id
                 || output.turn_id != value.turn_id
-                || output.codex_terminal_correlation_digest.as_deref()
-                    .and_then(|text| text.parse::<Digest32>().ok()) != Some(value.correlation_digest))
+                || output
+                    .codex_terminal_correlation_digest
+                    .as_deref()
+                    .and_then(|text| text.parse::<Digest32>().ok())
+                    != Some(value.correlation_digest))
         {
-            duration = NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::SourceMismatch);
+            duration =
+                NativeDurationObservationV1::Unknown(NativeDurationUnknownReasonV1::SourceMismatch);
         }
         NativeRunWithDurationV1 { output, duration }
     }
 }
 
 fn elapsed_nanos(start: Instant, end: Instant) -> Result<u64, NativeDurationUnknownReasonV1> {
-    let elapsed = end.checked_duration_since(start)
+    let elapsed = end
+        .checked_duration_since(start)
         .ok_or(NativeDurationUnknownReasonV1::ClockWentBackwards)?;
     duration_nanos(elapsed)
 }
