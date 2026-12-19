@@ -2,6 +2,9 @@ include!("../../../hia/cargo_build.rs");
 include!("../../../hia/cargo_fd_build.rs");
 
 fn main() {
+    if std::env::var_os("CARGO_FEATURE_TABULAR_GRID_LOOKUP").is_some() {
+        link_native("tabular_grid_lookup");
+    }
     if std::env::var_os("CARGO_FEATURE_SUPERVISOR_RESTART").is_some() {
         link_native("supervisor_restart");
     }

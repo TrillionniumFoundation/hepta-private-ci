@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "tabular-grid-lookup",
     feature = "supervisor-restart",
     feature = "memory-candidate-admission",
     feature = "artifact-lifecycle",
@@ -248,3 +249,8 @@ pub use ledger_validation::ledger_validation;
 mod memory_candidate_admission;
 #[cfg(feature = "memory-candidate-admission")]
 pub use memory_candidate_admission::memory_candidate_admission;
+
+#[cfg(feature = "tabular-grid-lookup")]
+mod tabular_grid_lookup;
+#[cfg(feature = "tabular-grid-lookup")]
+pub use tabular_grid_lookup::tabular_grid_lookup;

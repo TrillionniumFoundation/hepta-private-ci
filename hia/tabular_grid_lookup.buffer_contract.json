@@ -1,0 +1,83 @@
+{
+  "schema": "codex.hia.tabular-grid-lookup-buffer-contract.v1",
+  "abi": "borrowed-buffers-u32-v1",
+  "symbol": "codex_hia_tabular_grid_lookup",
+  "compiler_pin": "dc7c2d68440cc030426054e19665b6f20a85290a",
+  "source_bytes": 35708,
+  "source_sha256": "759985d4848a71cb45c75065406cedef71103444b0580a9c496034e7be45cf84",
+  "source_index": {
+    "version": 1,
+    "header_bytes": 32,
+    "header": [
+      "version",
+      "sensor_count",
+      "action_count",
+      "cell_count"
+    ],
+    "key_slot_bytes": 144,
+    "key_slot": [
+      "length_u64_le",
+      "reserved_u64",
+      "128_key_bytes"
+    ],
+    "max_sensors": 4096,
+    "max_actions": 128,
+    "max_cells": 262144,
+    "max_index_bytes": 608288,
+    "once_admitted": true,
+    "complete_buffer_unchanged": true,
+    "admission": "The original full validator proves strict sensor/action pair ordering, rectangular coverage, original Q32/evidence constraints and 64 MiB payload bounds before index construction. Each row head and first action row is encoded once; the original cells remain authoritative."
+  },
+  "output_request": {
+    "version": 1,
+    "header_bytes": 160,
+    "header": [
+      "version",
+      "query_count",
+      "sensor_length",
+      "stop_on_error",
+      "128_sensor_bytes"
+    ],
+    "action_slot_bytes": 144,
+    "max_queries_per_call": 512,
+    "max_bytes": 86192,
+    "reply_offset": "160 + 144 * query_count",
+    "request_prefix_unchanged": true,
+    "owner_max_queries": 1024,
+    "owner_max_lookup_calls": 2
+  },
+  "reply": {
+    "header_bytes": 16,
+    "header": [
+      "version=1",
+      "completed_count"
+    ],
+    "row_bytes": 24,
+    "row": [
+      "input_ordinal",
+      "status",
+      "cell_index"
+    ],
+    "status": {
+      "0": "found, index must identify the original matching sensor/action cell",
+      "1": "unsupported cell, index must be zero",
+      "other": "NativeBoundary error at this ordinal"
+    },
+    "preserves_input_order": true,
+    "first_error_before_later_results": true,
+    "tail_unchanged": true
+  },
+  "workspace": {
+    "required_bytes": 0,
+    "complete_buffer_unchanged": true
+  },
+  "returns": {
+    "4294967294": "insufficient buffer; no output writes",
+    "success": "reply_offset + 16 + 24 * completed_count",
+    "4294967295": "invalid complete envelope; no output writes"
+  },
+  "comparison": "Unsigned byte lexicographic order with original length tiebreak. Bounded full words and masked physical tails never make padding part of a key.",
+  "owner_boundary": "HIA owns both binary searches and the row-major cell index. Rust retains one-time validation, borrowed index construction, authoritative cell/value/evidence verification, CURRENT lifetime, metrics, stable final rank ordering through its existing selected implementation, and the sole writer. Native transport failures never invoke Rust search.",
+  "full_source_or_product_qualification_transferred": false,
+  "performance_qualified": false
+}
