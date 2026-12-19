@@ -51,6 +51,7 @@ impl fmt::Display for NativeAbiError {
 impl Error for NativeAbiError {}
 
 #[cfg(any(
+    feature = "knowledge-query-rules",
     feature = "automation-interval-math",
     feature = "supervisor-restart",
     feature = "memory-candidate-admission",
@@ -254,3 +255,8 @@ pub use memory_candidate_admission::memory_candidate_admission;
 mod automation_interval_math;
 #[cfg(feature = "automation-interval-math")]
 pub use automation_interval_math::automation_interval_math;
+
+#[cfg(feature = "knowledge-query-rules")]
+mod knowledge_query_rules;
+#[cfg(feature = "knowledge-query-rules")]
+pub use knowledge_query_rules::knowledge_query_rules;

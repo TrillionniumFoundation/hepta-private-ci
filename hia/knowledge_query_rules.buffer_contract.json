@@ -1,0 +1,421 @@
+{
+  "decision_placement": [
+    "KnowledgeSupportV2::validate preserves support_fact, support_validity, and validity-window priority at its original validation point.",
+    "KnowledgeSupportV2::visible_at replaces only its existing temporal predicate; tombstone and support selection order stay with the caller.",
+    "SupportWorkBudget::external remains before external query shape/validation and initializes the same bounded budget.",
+    "SupportWorkBudget::charge is invoked at each original work accounting point. Mutate used only after a complete successful native reply; retain it on every original error or protocol failure.",
+    "admit_external_query_shape retains its original location after external budget admission and before full query validation.",
+    "Existing full and indexed query execution, deterministic order, generation verification, projection lifecycle, storage and the unique Rust writer remain at their existing call sites."
+  ],
+  "entry_profile": "borrowed-buffers-u32-v1",
+  "integer_semantics": {
+    "budget": "Unsigned u64 saturating addition; no signed reinterpretation, wrap-around acceptance or rounding.",
+    "lengths": "Original usize counts reach the native scalar ABI without truncation on the current Linux x86-64 target. Original nonnative platform behavior remains with its existing implementation.",
+    "time": "Signed i64 comparison over the entire original range, from inclusive and to exclusive."
+  },
+  "native_error_mapping": {
+    "business_errors": "Exact original enum variants and fields above. BudgetExceeded preserves the prior used state; an error is never converted to an admitted query.",
+    "protocol_failure": "Invocation failure, unknown opcode/status pair, noncanonical result widths/reserved fields, wrong return size, or request echo mismatch panic before caller state mutation. There is no Rust business fallback on the HIA feature path."
+  },
+  "ownership": {
+    "output": "A canonical call writes exactly the first 192 bytes. All remaining output bytes are untouched.",
+    "source": "Borrowed read-only original scalars and raw digest bytes. Rust does not precompute the business decision.",
+    "workspace": "Unused and unchanged at every accepted shared-profile extent; zero length is not required. Source/output/workspace loans are disjoint as enforced by the shared bridge."
+  },
+  "production_consumers": [
+    {
+      "calls": "SupportWorkBudget::external, admit_external_query_shape and the existing full query path",
+      "function": "query_relations_external",
+      "path": "codex-rs/hepta-kg/src/generation.rs"
+    },
+    {
+      "calls": "Existing support visibility and work charging at the original loop positions",
+      "function": "collect_relation_query_edges",
+      "path": "codex-rs/hepta-kg/src/generation.rs"
+    },
+    {
+      "calls": "SupportWorkBudget::external and existing indexed query execution",
+      "function": "VerifiedKnowledgeGenerationV2::query_relations_external",
+      "path": "codex-rs/hepta-kg/src/indexed_query.rs"
+    },
+    {
+      "calls": "Existing indexed KG query path used by Agentd CognitiveContext through Memory, subject to existing runtime and graph data.",
+      "entry_kind": "existing_runtime_dependent_request",
+      "path": "codex-rs/hepta-memory/src/cognitive_retrieval.rs"
+    },
+    {
+      "calls": "Existing external KG query library/test caller; current Agentd and Intelligence requests do not call this graph entry.",
+      "entry_kind": "library_and_tests",
+      "function": "optimize_with_factor_graph",
+      "path": "codex-rs/hepta-prompt-optimizer/src/graph.rs"
+    }
+  ],
+  "qualification_binding_scope": "This independent module contract binds the original fixtures, case/oracle/ABI scripts, typed implementation and tests, and its dedicated safe bridge. Shared feature tables, package/build registration, validation plan and platform routes are bound separately by the full candidate source manifest and original build/consumer gates; they are not recursively embedded in each module contract.",
+  "qualification_inputs": [
+    {
+      "bytes": 43836,
+      "git_blob": "b4254cb8cd136520d6c93ce180be2b2c09856982",
+      "path": "codex-rs/hepta-kg/src/generation.rs",
+      "sha256": "453cb442ca2c8eebf22707818fb62dfa2378bc8b4da8eb57c0c8079a2d6c4aa6"
+    },
+    {
+      "bytes": 7186,
+      "git_blob": "567dbe73dd4ecc9fe0a4597e4539199ceca2c3a6",
+      "path": "codex-rs/hepta-kg/src/query_rules.rs",
+      "sha256": "8fbaf4dcf5503f8d3eefcc2d119601b043fe7a001b9cabaeac837cf07f6c3b80"
+    },
+    {
+      "bytes": 14066,
+      "git_blob": "edabf94830279f8a23cb4eea9050caedda21bd97",
+      "path": "codex-rs/hepta-kg/src/query_rules_tests.rs",
+      "sha256": "ec1e5bf67803d5b38544b063ed198c137add0c8f80f3bf83bb7d9029f87d51f1"
+    },
+    {
+      "bytes": 638,
+      "git_blob": "4417fbb3bfbbddfb2eb68796ea1e2dd8423dfba7",
+      "path": "codex-rs/utils/hia-native/src/knowledge_query_rules.rs",
+      "sha256": "94e335bf0afcce99264af87f99a98e5acb91d9556db824de45fd54261826f51d"
+    },
+    {
+      "bytes": 686,
+      "git_blob": "997705bfabd56d6761ac53db8a53fe52290c407b",
+      "path": "hia/tests/fixtures/knowledge_query_rules/main.rs.txt",
+      "sha256": "56eb6a7d92fb0907380ef5b9601418437c308d7fde540415ebf3b714300a1fb1"
+    },
+    {
+      "bytes": 7284,
+      "git_blob": "929926a9ffbd36a09cd13998e91c077df73a4f86",
+      "path": "hia/tests/fixtures/knowledge_query_rules/manifest.json",
+      "sha256": "6b516208665645b35614fee43d2d5911250769bfa86028ce8bdefb620b3d83fa"
+    },
+    {
+      "bytes": 4681,
+      "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+      "path": "hia/tests/fixtures/knowledge_query_rules/original_digest.rs.txt",
+      "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1"
+    },
+    {
+      "bytes": 8434,
+      "git_blob": "4e2ac61b2a4534084d35411ed0ce36942d1cb797",
+      "path": "hia/tests/fixtures/knowledge_query_rules/original_functions.rs.txt",
+      "sha256": "10b724381bd01890a8e7cfe0171d14e54308e6b1f40fc695d7109ddeabd5cd91"
+    },
+    {
+      "bytes": 42721,
+      "git_blob": "1664a8ac7460346170e895d32276df36d8219289",
+      "path": "hia/tests/fixtures/knowledge_query_rules/original_generation.rs.txt",
+      "sha256": "5a38f751a0bf6d4c6d823e427cc5e23ad97c249ebd17bba23886185e3b7eab9b"
+    },
+    {
+      "bytes": 5376,
+      "git_blob": "e43df504de4c5456731bf924f7565b8d7dcad23e",
+      "path": "hia/tests/knowledge_query_rules_cases.py",
+      "sha256": "965ffd17afb813ddb07fe4908ae1172f42d7c11f275b268e3e72907585f66876"
+    },
+    {
+      "bytes": 8378,
+      "git_blob": "e6b28312d4d3c3117d4be2230093f4af992d65a1",
+      "path": "hia/tests/knowledge_query_rules_oracle.py",
+      "sha256": "ab562e174d37c496d9e28cce0b54caa7992807b2ae137698a216cd0f638b7ce0"
+    },
+    {
+      "bytes": 11052,
+      "git_blob": "71a62abfbb15a8aea6e2c1ec6a120b93289c93d6",
+      "path": "hia/tests/test_knowledge_query_rules_abi.py",
+      "sha256": "1a42e351b60f68771bfcca93729a38f457a6e6cdc0ac5e45b8da41b2b6ba39ed"
+    }
+  ],
+  "refusal": {
+    "invalid_request": 4294967295,
+    "precedence": "Require source extent=128, schema/opcode, exact 0/1 presence, zero absent values and all opcode-specific reserved words before checking output capacity. Malformed source returns invalid_request even when output is short. A canonical semantic call needs output capacity>=192. Both ABI refusal cases leave all output bytes unchanged.",
+    "short_output": 4294967294
+  },
+  "reply": {
+    "bytes": 192,
+    "header_words": [
+      "schema=1",
+      "opcode echoed",
+      "status",
+      "value",
+      "auxiliary",
+      "reserved=0"
+    ],
+    "request_echo": {
+      "byte_end": 176,
+      "byte_start": 48,
+      "description": "Exact complete 128-byte request."
+    },
+    "statuses": {
+      "0": "Success: op1/op5 value=0,auxiliary=0; op2 value=0 or 1,auxiliary=0; op3 value=normalized maximum,auxiliary=1000000; op4 value=resulting used,auxiliary=0.",
+      "1": "Original KnowledgeGenerationErrorV2::EmptyDigest(\"support_fact\"); op1 only, value=0,auxiliary=0.",
+      "2": "Original KnowledgeGenerationErrorV2::EmptyDigest(\"support_validity\"); op1 only, value=0,auxiliary=0.",
+      "3": "Original KnowledgeGenerationErrorV2::InvalidValidityWindow; op1 only, value=0,auxiliary=0.",
+      "4": "Original KnowledgeQueryAdmissionErrorV2::InvalidBudget; op3 only, value=normalized requested maximum,auxiliary=1000000.",
+      "5": "Original KnowledgeQueryAdmissionErrorV2::BudgetExceeded; op4 only, value=unchanged used,auxiliary=saturated attempted. maximum_support_work is retained from the typed input.",
+      "6": "Original KnowledgeGenerationErrorV2::InvalidQueryLimit; op5 only, value=0,auxiliary=0."
+    },
+    "zero_trailer": {
+      "byte_end": 192,
+      "byte_start": 176
+    }
+  },
+  "request": {
+    "bytes": 128,
+    "common": {
+      "option_canonicality": "Presence is exactly 0 or 1. An absent option has value bits zero.",
+      "word_0": "schema=1",
+      "word_1": "opcode in 1..5",
+      "word_7": "reserved=0"
+    },
+    "opcodes": {
+      "1": {
+        "name": "support_validate",
+        "semantics": "Preserve original ensure_digest support_fact first, then support_validity, then reject valid_to<=valid_from only when both options are present.",
+        "words_2_to_7": [
+          "valid_from_present",
+          "valid_from_i64_bits",
+          "valid_to_present",
+          "valid_to_i64_bits",
+          "zero",
+          "zero"
+        ],
+        "words_8_to_15": [
+          "source_fact_digest:32 raw bytes",
+          "validity_digest:32 raw bytes"
+        ]
+      },
+      "2": {
+        "name": "visible_at",
+        "semantics": "Original (from absent or from<=now) and (to absent or now<to), over the complete i64 domain. Tombstone filtering remains at its existing caller; it is not folded into this method.",
+        "words_2_to_7": [
+          "valid_from_present",
+          "valid_from_i64_bits",
+          "valid_to_present",
+          "valid_to_i64_bits",
+          "now_i64_bits",
+          "zero"
+        ],
+        "words_8_to_15": "all zero"
+      },
+      "3": {
+        "name": "external_budget",
+        "semantics": "None normalizes to DEFAULT_QUERY_SUPPORT_WORK_V2=1000000. Zero or greater than MAX_QUERY_SUPPORT_WORK_V2=1000000 returns the original requested and maximum fields. Success initializes the caller's budget used=0.",
+        "words_2_to_7": [
+          "maximum_present",
+          "maximum_u64",
+          "zero",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "words_8_to_15": "all zero"
+      },
+      "4": {
+        "name": "charge_budget",
+        "semantics": "No maximum returns success with used unchanged. Otherwise attempted=used.saturating_add(amount); if attempted>maximum return original BudgetExceeded and leave used unchanged. Equality with maximum succeeds, including u64::MAX.",
+        "words_2_to_7": [
+          "maximum_present",
+          "maximum_u64",
+          "used_u64",
+          "amount_u64",
+          "zero",
+          "zero"
+        ],
+        "words_8_to_15": "all zero"
+      },
+      "5": {
+        "name": "query_shape",
+        "semantics": "Reject only seed count>65536 or relation kind count>262144. Original subsequent query validation, duplicate checks, selection, sorting and resource charging stay at their original call sites.",
+        "words_2_to_7": [
+          "seed_node_count_u64",
+          "relation_kind_count_u64",
+          "zero",
+          "zero",
+          "zero",
+          "zero"
+        ],
+        "words_8_to_15": "all zero"
+      }
+    },
+    "word_encoding": "Sixteen little-endian u64 words. Signed i64 times retain their complete two's-complement bits; no time narrowing or saturation. Actual digest bytes occupy words 8 through 15."
+  },
+  "schema": "codex.hia.knowledge-query-rules-buffer-contract.v1",
+  "scope": "Five deterministic Knowledge Graph validation, visibility and query budget calculations. No database, lock, CAS, lease, outbox, network, durable owner, generation serialization, full graph algorithm or persistent write is implemented by this module.",
+  "source_authority": {
+    "blocks": {
+      "budget_constants": {
+        "byte_end": 14598,
+        "byte_start": 14409,
+        "bytes": 189,
+        "file": "generation",
+        "git_blob": "62bcc96656de8e811b9b21eddf02fb31643667e3",
+        "sha256": "819cfbae915ecf6354df57a7a9360cacbbc2b43db1006aee6346f92f2ba71322",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "budget_impl": {
+        "byte_end": 17757,
+        "byte_start": 16672,
+        "bytes": 1085,
+        "file": "generation",
+        "git_blob": "6acb2be419408f4bcc4ac6c36e39021a24e2cc53",
+        "sha256": "47be426446d2fb1735760c738fade8662433bfacbf5d2b7470a5b877aa2658ad",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "budget_type": {
+        "byte_end": 16671,
+        "byte_start": 16582,
+        "bytes": 89,
+        "file": "generation",
+        "git_blob": "91fcd6c4fb58b873f1e196ff79e7d6a3b9a40336",
+        "sha256": "74a7a6f7a75c151e6c6b3f6d700ec7bf88136a340746eac68e7953845761fae0",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "digest_from_array": {
+        "byte_end": 882,
+        "byte_start": 801,
+        "bytes": 81,
+        "file": "digest",
+        "git_blob": "4ecbb655b34265d16dc99bc7edca0de1444a50e0",
+        "sha256": "242042bca99781248221d07dc11575b40c62808638b99db0644ea4648b820e78",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_is_zero": {
+        "byte_end": 2760,
+        "byte_start": 2692,
+        "bytes": 68,
+        "file": "digest",
+        "git_blob": "5694bddc0abc8f11d75e9f0d3efd5883635a5780",
+        "sha256": "8576f007e440ec5787f29865db318e89ba88608fc67497bcca217e96cdef7feb",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_type": {
+        "byte_end": 318,
+        "byte_start": 287,
+        "bytes": 31,
+        "file": "digest",
+        "git_blob": "a00e93243e2897af24ad7eeecb46e12fa8642566",
+        "sha256": "14965c1513fb42ad2f7cd2a1fc7fec966031e75da40edf225d455204cbbe9612",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "digest_zero": {
+        "byte_end": 800,
+        "byte_start": 758,
+        "bytes": 42,
+        "file": "digest",
+        "git_blob": "0e3726ad37185bbaa3e9867035978689b721163b",
+        "sha256": "c91a16a7c62a18adc45d82ac45ee9c95ed8db1a9dba1cad2284f869d658376e5",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "ensure_digest": {
+        "byte_end": 40818,
+        "byte_start": 40607,
+        "bytes": 211,
+        "file": "generation",
+        "git_blob": "d42daa750b974357224220c88c72fc223c43436f",
+        "sha256": "0082e447bccec2c529fb2dfd8351d86fe8e6f29d8674259d3a627b92467b7e1d",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "generation_error": {
+        "byte_end": 40388,
+        "byte_start": 39718,
+        "bytes": 670,
+        "file": "generation",
+        "git_blob": "ec142bcc69000cd425a099d7c4a214f7a8eddf7c",
+        "sha256": "46db21ef3bf90e97359a3c48e35b8a00afd3681278746679e997152a61a2ad66",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "node_edge_limits": {
+        "byte_end": 1043,
+        "byte_start": 942,
+        "bytes": 101,
+        "file": "generation",
+        "git_blob": "9456bf17e11547896d9a5bbc65f74948eaaf4168",
+        "sha256": "2312ed9980733c792cd6bd518bfc6ad63f572ad01d6d2fccd44523451ad0a6b2",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "query_error": {
+        "byte_end": 15003,
+        "byte_start": 14682,
+        "bytes": 321,
+        "file": "generation",
+        "git_blob": "e96124f27219117f98e404ae9d27b8cbad136fe2",
+        "sha256": "62ef728dbe3bc7241bc007272981b9921039c804b58bcdb56d290cb6fdd24e47",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "query_shape": {
+        "byte_end": 19393,
+        "byte_start": 19065,
+        "bytes": 328,
+        "file": "generation",
+        "git_blob": "951e717098b32bfb83449c374b41d087451161a5",
+        "sha256": "410d65a68555c94eb7e783a0303c9b954794f09971debcb5c57d0634aed6fe0a",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "saturating_u64": {
+        "byte_end": 27912,
+        "byte_start": 27824,
+        "bytes": 88,
+        "file": "generation",
+        "git_blob": "ec28615ff516c7f680fb66f0d1484c76fb5f56e3",
+        "sha256": "ac076704ad4977ee554c015267e3b363a35bea9a7b6d8ff16fc27795d8868c92",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "support_impl": {
+        "byte_end": 3697,
+        "byte_start": 2897,
+        "bytes": 800,
+        "file": "generation",
+        "git_blob": "1c4e9fb6cc9c19db3fd72dd1df9b2dd81a0a1651",
+        "sha256": "dff5bc1151bddff8c3e07c7e3cdd78b9d4bafde4c920b2fce5d16350c2994b00",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      },
+      "support_type": {
+        "byte_end": 2896,
+        "byte_start": 2323,
+        "bytes": 573,
+        "file": "generation",
+        "git_blob": "04d34615bb93197ef2094217798bcc2c1b3af375",
+        "sha256": "9fb3e556c15e7bc9375935bf64f231c8f49156f5e16578d5c09e8beca6426a88",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      }
+    },
+    "derived_original": {
+      "bytes": 8434,
+      "git_blob": "4e2ac61b2a4534084d35411ed0ce36942d1cb797",
+      "path": "hia/tests/fixtures/knowledge_query_rules/original_functions.rs.txt",
+      "sha256": "10b724381bd01890a8e7cfe0171d14e54308e6b1f40fc695d7109ddeabd5cd91"
+    },
+    "files": {
+      "digest": {
+        "bytes": 4681,
+        "git_blob": "c85e530f710878c4e0bcaaf58b3e0908a19e5b06",
+        "mode": "100644",
+        "path": "hia/tests/fixtures/knowledge_query_rules/original_digest.rs.txt",
+        "sha256": "76de22474c4c4c9838bd185c23bad28e7889fa25f918deee6468e946a883abc1",
+        "source_path": "codex-rs/hepta-types/src/digest.rs"
+      },
+      "generation": {
+        "bytes": 42721,
+        "git_blob": "1664a8ac7460346170e895d32276df36d8219289",
+        "mode": "100644",
+        "path": "hia/tests/fixtures/knowledge_query_rules/original_generation.rs.txt",
+        "sha256": "5a38f751a0bf6d4c6d823e427cc5e23ad97c249ebd17bba23886185e3b7eab9b",
+        "source_path": "codex-rs/hepta-kg/src/generation.rs"
+      }
+    },
+    "new_durable_owner": false,
+    "oracle_main": {
+      "bytes": 686,
+      "git_blob": "997705bfabd56d6761ac53db8a53fe52290c407b",
+      "path": "hia/tests/fixtures/knowledge_query_rules/main.rs.txt",
+      "sha256": "56eb6a7d92fb0907380ef5b9601418437c308d7fde540415ebf3b714300a1fb1"
+    },
+    "revision": "b58586d0a0902236ce92f7ef057b3f4f15a2dd63",
+    "scaffolding": "All five original functions, the support/budget definitions, both error enums, constants, saturating_u64 and Digest32 zero comparison are exact frozen source slices. Standalone-only scaffolding substitutes String/u64 for unused identity/revision fields, a marker for an unused error payload, and usize LogicalLength objects for the two query collections. The original shape function still calls len() and applies its unchanged comparisons; this exercises full-width logical lengths without allocating impossible vectors. Typed crate tests separately construct real Vec values at the original limits. Digest32 keeps its original byte representation and methods with standalone derives. The driver maps actual original errors and post-call used values to scalar output; Python never computes these decisions.",
+    "schema": "codex.hia.knowledge-query-rules-original.v1",
+    "tree": "76c3b956dfa9bd8e39963c2acf8c01ea7b18b49e"
+  },
+  "source_bytes": 15009,
+  "source_sha256": "1aa69a49710d99135329531ab0c984500afdb50ab9fd3acba5f3f8227958defd",
+  "symbol": "codex_hia_knowledge_query_rules"
+}
