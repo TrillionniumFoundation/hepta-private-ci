@@ -2315,6 +2315,42 @@
       "source_git_blob": "1f3915b7b96023ee05c52ab8038e98d6bf8b5962",
       "source_revision": null,
       "source_sha256": "07ef450d9806189ad685eb73b8c1705d06d0ce15e562dd972cddfc1b01c9ac24"
+    },
+    {
+      "abi_contract": "hia/native_event_admission.buffer_contract.json",
+      "authored_from_revision": "a33deef4920516731fd06d3256148daf31046211",
+      "consumer_packages": [
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core"
+        },
+        {
+          "link_feature": "native-event-admission",
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ]
+        }
+      ],
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_event_admission.hepta",
+      "module": "native_event_admission",
+      "production_entry": "Original read-only admission predicates for NativeJournal::apply Started, RejectBeforeStart, Cancel, Stop and AbortBeforeEffect. HIA receives state and option-presence tags, full UTF-8 byte lengths and the exact bounded identity/digest bytes needed by the original predicates. It preserves state and error priority, reason byte bounds and retry-safe rejection status semantics. Existing record lookup, revision checks, mutation, append, lock ownership and replay remain with the current Rust writer.",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_protocol_superseded": false,
+      "raw_abi_gate": "test_native_event_admission_abi.py",
+      "replacement": null,
+      "role": "current_opt_in_production",
+      "source_git_blob": "b8d24e88a4b7408631003efd0d175bdabefab467",
+      "source_revision": null,
+      "source_sha256": "fe95f7c94f785fe86929a2d54ceefe42de124c6ddc756d479dc9cdc784f34597"
     }
   ],
   "platform_components": [

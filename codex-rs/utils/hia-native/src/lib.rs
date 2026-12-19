@@ -55,6 +55,7 @@ impl Error for NativeAbiError {}
     feature = "inference-admission",
     feature = "native-reserve-admission",
     feature = "native-dispatch-admission",
+    feature = "native-event-admission",
     feature = "artifact-registry-decision",
     feature = "prompt-lifecycle-revision",
     feature = "agent-run-deadline",
@@ -330,3 +331,8 @@ pub use native_reserve_admission::native_reserve_admission;
 mod native_dispatch_admission;
 #[cfg(feature = "native-dispatch-admission")]
 pub use native_dispatch_admission::native_dispatch_admission;
+
+#[cfg(feature = "native-event-admission")]
+mod native_event_admission;
+#[cfg(feature = "native-event-admission")]
+pub use native_event_admission::native_event_admission;

@@ -15,6 +15,9 @@ use super::validate_identity;
 #[path = "native_dispatch_admission.rs"]
 mod dispatch_admission;
 
+#[path = "native_event_admission.rs"]
+mod event_admission;
+
 #[path = "native_reserve_admission.rs"]
 mod reserve_admission;
 
@@ -583,34 +586,12 @@ impl NativeJournal {
                 record.state = NativeReservationState::Dispatching;
             }
             Event::Started { turn_id, .. } => {
-                if record.state != NativeReservationState::Dispatching
-                    || record.dispatch_rejection.is_some()
-                {
-                    return Err(Error::InvalidTransition);
-                }
-                validate_identity(&turn_id, "native turn")?;
+                event_admission::started(record, &turn_id)?;
                 record.turn_id = Some(turn_id);
                 record.state = NativeReservationState::Running;
             }
             Event::RejectBeforeStart { rejection, .. } => {
-                if record.state != NativeReservationState::Dispatching
-                    || record.turn_id.is_some()
-                    || record.observation.is_some()
-                    || rejection.reason.is_empty()
-                    || rejection.reason.len() > 4096
-                {
-                    return Err(Error::InvalidTransition);
-                }
-                validate_digest(&rejection.response_digest, "native dispatch rejection")?;
-                if rejection.retry_safe_before_admission
-                    && !matches!(
-                        rejection.status,
-                        NativeDispatchRejectionStatus::Overloaded
-                            | NativeDispatchRejectionStatus::Unavailable
-                    )
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::reject_before_start(record, &rejection)?;
                 let safe_before_admission = rejection.retry_safe_before_admission;
                 record.dispatch_rejection = Some(rejection);
                 record.state = if safe_before_admission {
@@ -620,36 +601,17 @@ impl NativeJournal {
                 };
             }
             Event::Cancel { .. } => {
-                if record.state == NativeReservationState::Released
-                    || record.state == NativeReservationState::Reserved
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::cancel(record)?;
                 record.cancel_requested = true;
                 record.state = NativeReservationState::Cancelling;
             }
             Event::Stop { reason, .. } => {
-                if record.state != NativeReservationState::Reserved
-                    || record.turn_id.is_some()
-                    || reason.is_empty()
-                    || reason.len() > 4096
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::stop(record, &reason)?;
                 record.pre_dispatch_stop = Some(reason);
                 record.state = NativeReservationState::Released;
             }
             Event::AbortBeforeEffect { reason, .. } => {
-                if record.state != NativeReservationState::Dispatching
-                    || record.turn_id.is_some()
-                    || record.observation.is_some()
-                    || record.dispatch_rejection.is_some()
-                    || record.cancel_requested
-                    || reason.is_empty()
-                    || reason.len() > 4096
-                {
-                    return Err(Error::InvalidTransition);
-                }
+                event_admission::abort_before_effect(record, &reason)?;
                 record.pre_dispatch_stop = Some(reason);
                 record.state = NativeReservationState::Released;
             }
