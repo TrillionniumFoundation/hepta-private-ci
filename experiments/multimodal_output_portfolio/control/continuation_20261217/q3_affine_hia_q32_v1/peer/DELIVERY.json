@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.q3-affine-hia.independent-peer-delivery.v1",
+  "reviewer": "repo_audit_v2",
+  "original_prepared_delivery": "41fa567a39eef8aa8c03368c3d9af744a68502d9",
+  "corrected_author_delivery": "28c6f93437518b3a1b85c8a98b649c43aeb1f12b",
+  "core": "43bb6ff5b2cb49fa4f6348d141b04a8a8c694b95",
+  "final_workload": "4a80267d6dc0bb921206f5a71798ec9a4bb87bd8",
+  "final_oracle": "a032a63ace9b61f3491a0500db0bb2354d053776",
+  "author_exact_delta": "4fe2bfb65b15e6d0bcce06789d926754ffcb57c5",
+  "corrected_contract": "7e3c135abefc58428134552dc68f268a155197c6",
+  "artifacts": [
+    {
+      "name": "ORIGINAL_WORKLOAD_PEER.md",
+      "bytes": 4565,
+      "sha256": "81bae91cb9c807fbc5c27eff4cc5b35293f519d6c4d44fae8baf6ddd783d1287",
+      "git_blob": "e52ed010cac33c8b4a2a37d09e06c0fd2530c7f0"
+    },
+    {
+      "name": "ORIGINAL_WORKLOAD_CHECKS.json",
+      "bytes": 436468,
+      "sha256": "f2f8d1fc03a6e595cb14e1dc77a161d5e3ed4cd3eb4383316f3ca08a9c683bc7",
+      "git_blob": "c070dd65a0eee05d9a7d47fccb0ae0372b4c291b"
+    },
+    {
+      "name": "CORRECTED_WORKLOAD_PEER.md",
+      "bytes": 4193,
+      "sha256": "ca6e895de8d3560d0e620a8fc9a9918474b0b11842513172963a01af1365115e",
+      "git_blob": "83d97ba7791f0b222411deb0464e14d4553eed63"
+    },
+    {
+      "name": "CORRECTED_WORKLOAD_CHECKS.json",
+      "bytes": 439532,
+      "sha256": "d0b0e45229c537cfda3ceff09c6b958a8c454cdd4140d521f8ffd4deed1663a5",
+      "git_blob": "c965212e1437b0763004c990f2ce7605a44d7c85"
+    },
+    {
+      "name": "INDEPENDENT_EXACT_CHANGE.json",
+      "bytes": 1720,
+      "sha256": "2684bf4bd6006a481cf797945a6296ffc19989e22728252e8fc1e35385ba9df9",
+      "git_blob": "40abd67e75162bb7106871677620d0463e9c6503"
+    }
+  ],
+  "summary": {
+    "original_check_count": 5284,
+    "original_failed_cases": [
+      452,
+      453
+    ],
+    "new_check_count": 5302,
+    "new_check_failures": 0,
+    "expected_returned": 472,
+    "expected_bounds_traps": 40,
+    "actual_trace_endpoints_checked": 384
+  },
+  "release_source_observation_scope": "Author source-observation/backend originals not independently read in this peer; no assertion of actual live import identity.",
+  "actual_execution_by_reviewer": false,
+  "original_execution_failure_preserved": true,
+  "scope": "Supplemental static Core/workload/data arithmetic review only; no VM/native qualification or execution, no H/ref/source mutation."
+}

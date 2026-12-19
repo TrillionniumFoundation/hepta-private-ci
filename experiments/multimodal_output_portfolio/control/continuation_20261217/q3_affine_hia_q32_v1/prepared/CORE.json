@@ -1,0 +1,135 @@
+{
+  "schema": "hepta.hia.program.v1",
+  "module": "q3_affine_q32_endpoints_v1",
+  "exports": ["affine_u_q32","affine_z_q32"],
+  "functions": [
+    {
+      "name": "affine_u_q32",
+      "params": [{"name":"xm","type":"i64"},{"name":"xp","type":"i64"},{"name":"right_fee","type":"i64"},{"name":"left_fee","type":"i64"},{"name":"profile","type":"i64"},{"name":"upper","type":"bool"}],
+      "returns": ["i64"],
+      "effects": ["trap"],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [{"name":"xm","type":"i64"},{"name":"xp","type":"i64"},{"name":"right_fee","type":"i64"},{"name":"left_fee","type":"i64"},{"name":"profile","type":"i64"},{"name":"upper","type":"bool"}],
+          "ops": [
+            {"op":"const","args":[],"out":[{"name":"u_guard_min","type":"i64"}],"attrs":{"value":-1099511627776}},
+            {"op":"const","args":[],"out":[{"name":"u_guard_max","type":"i64"}],"attrs":{"value":1099511627776}},
+            {"op":"const","args":[],"out":[{"name":"u_guard_zero","type":"i64"}],"attrs":{"value":0}},
+            {"op":"const","args":[],"out":[{"name":"u_guard_fee_max","type":"i64"}],"attrs":{"value":4294967296}},
+            {"op":"const","args":[],"out":[{"name":"u_guard_profile_max","type":"i64"}],"attrs":{"value":3}},
+            {"op":"compare.ge","args":["xm","u_guard_min"],"out":[{"name":"u_xm_lo","type":"bool"}],"attrs":{}},
+            {"op":"compare.le","args":["xm","u_guard_max"],"out":[{"name":"u_xm_hi","type":"bool"}],"attrs":{}},
+            {"op":"compare.ge","args":["xp","u_guard_min"],"out":[{"name":"u_xp_lo","type":"bool"}],"attrs":{}},
+            {"op":"compare.le","args":["xp","u_guard_max"],"out":[{"name":"u_xp_hi","type":"bool"}],"attrs":{}},
+            {"op":"compare.ge","args":["right_fee","u_guard_zero"],"out":[{"name":"u_r_lo","type":"bool"}],"attrs":{}},
+            {"op":"compare.le","args":["right_fee","u_guard_fee_max"],"out":[{"name":"u_r_hi","type":"bool"}],"attrs":{}},
+            {"op":"compare.ge","args":["left_fee","u_guard_zero"],"out":[{"name":"u_l_lo","type":"bool"}],"attrs":{}},
+            {"op":"compare.le","args":["left_fee","u_guard_fee_max"],"out":[{"name":"u_l_hi","type":"bool"}],"attrs":{}},
+            {"op":"compare.ge","args":["profile","u_guard_zero"],"out":[{"name":"u_p_lo","type":"bool"}],"attrs":{}},
+            {"op":"compare.le","args":["profile","u_guard_profile_max"],"out":[{"name":"u_p_hi","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_xm_lo","u_xm_hi"],"out":[{"name":"u_guard_1","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_1","u_xp_lo"],"out":[{"name":"u_guard_2","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_2","u_xp_hi"],"out":[{"name":"u_guard_3","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_3","u_r_lo"],"out":[{"name":"u_guard_4","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_4","u_r_hi"],"out":[{"name":"u_guard_5","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_5","u_l_lo"],"out":[{"name":"u_guard_6","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_6","u_l_hi"],"out":[{"name":"u_guard_7","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_7","u_p_lo"],"out":[{"name":"u_guard_8","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["u_guard_8","u_p_hi"],"out":[{"name":"u_guard_9","type":"bool"}],"attrs":{}}
+          ],
+          "term": {"op":"branch","cond":"u_guard_9","then":{"target":"calculate","args":["xm","xp","right_fee","left_fee","profile","upper"]},"else":{"target":"invalid","args":[]}}
+        },
+        {
+          "id": "calculate",
+          "params": [{"name":"u_xm","type":"i64"},{"name":"u_xp","type":"i64"},{"name":"u_right_fee","type":"i64"},{"name":"u_left_fee","type":"i64"},{"name":"u_profile","type":"i64"},{"name":"u_upper","type":"bool"}],
+          "ops": [
+            {"op":"const","args":[],"out":[{"name":"u_zero","type":"i64"}],"attrs":{"value":0}},
+            {"op":"const","args":[],"out":[{"name":"u_one","type":"i64"}],"attrs":{"value":1}},
+            {"op":"const","args":[],"out":[{"name":"u_two","type":"i64"}],"attrs":{"value":2}},
+            {"op":"const","args":[],"out":[{"name":"u_31","type":"i64"}],"attrs":{"value":31}},
+            {"op":"const","args":[],"out":[{"name":"u_32","type":"i64"}],"attrs":{"value":32}},
+            {"op":"const","args":[],"out":[{"name":"u_33","type":"i64"}],"attrs":{"value":33}},
+            {"op":"const","args":[],"out":[{"name":"u_64","type":"i64"}],"attrs":{"value":64}},
+            {"op":"const","args":[],"out":[{"name":"u_65","type":"i64"}],"attrs":{"value":65}},
+            {"op":"compare.eq","args":["u_profile","u_zero"],"out":[{"name":"u_is_p0","type":"bool"}],"attrs":{}},
+            {"op":"compare.eq","args":["u_profile","u_two"],"out":[{"name":"u_is_p2","type":"bool"}],"attrs":{}},
+            {"op":"compare.ge","args":["u_profile","u_two"],"out":[{"name":"u_discounted","type":"bool"}],"attrs":{}},
+            {"op":"select","args":["u_is_p2","u_32","u_31"],"out":[{"name":"u_wm_not0","type":"i64"}],"attrs":{}},
+            {"op":"select","args":["u_is_p0","u_one","u_wm_not0"],"out":[{"name":"u_wm","type":"i64"}],"attrs":{}},
+            {"op":"select","args":["u_is_p2","u_32","u_33"],"out":[{"name":"u_wp_not0","type":"i64"}],"attrs":{}},
+            {"op":"select","args":["u_is_p0","u_one","u_wp_not0"],"out":[{"name":"u_wp","type":"i64"}],"attrs":{}},
+            {"op":"select","args":["u_is_p0","u_two","u_64"],"out":[{"name":"u_den_plain","type":"i64"}],"attrs":{}},
+            {"op":"select","args":["u_discounted","u_65","u_den_plain"],"out":[{"name":"u_den","type":"i64"}],"attrs":{}},
+            {"op":"int.sub.checked","args":["u_xm","u_right_fee"],"out":[{"name":"u_xi_m","type":"i64"}],"attrs":{}},
+            {"op":"int.sub.checked","args":["u_xp","u_right_fee"],"out":[{"name":"u_xi_p","type":"i64"}],"attrs":{}},
+            {"op":"int.mul.checked","args":["u_wm","u_xi_m"],"out":[{"name":"u_nm","type":"i64"}],"attrs":{}},
+            {"op":"int.mul.checked","args":["u_wp","u_xi_p"],"out":[{"name":"u_np","type":"i64"}],"attrs":{}},
+            {"op":"int.add.checked","args":["u_nm","u_np"],"out":[{"name":"u_numerator","type":"i64"}],"attrs":{}},
+            {"op":"int.div.checked","args":["u_numerator","u_den"],"out":[{"name":"u_quotient","type":"i64"}],"attrs":{}},
+            {"op":"int.rem.checked","args":["u_numerator","u_den"],"out":[{"name":"u_remainder","type":"i64"}],"attrs":{}},
+            {"op":"compare.lt","args":["u_remainder","u_zero"],"out":[{"name":"u_negative_rem","type":"bool"}],"attrs":{}},
+            {"op":"compare.gt","args":["u_remainder","u_zero"],"out":[{"name":"u_positive_rem","type":"bool"}],"attrs":{}},
+            {"op":"select","args":["u_negative_rem","u_one","u_zero"],"out":[{"name":"u_down_adjust","type":"i64"}],"attrs":{}},
+            {"op":"select","args":["u_positive_rem","u_one","u_zero"],"out":[{"name":"u_up_adjust","type":"i64"}],"attrs":{}},
+            {"op":"int.sub.checked","args":["u_quotient","u_down_adjust"],"out":[{"name":"u_floor","type":"i64"}],"attrs":{}},
+            {"op":"int.add.checked","args":["u_quotient","u_up_adjust"],"out":[{"name":"u_ceil","type":"i64"}],"attrs":{}},
+            {"op":"select","args":["u_upper","u_ceil","u_floor"],"out":[{"name":"u_directed","type":"i64"}],"attrs":{}},
+            {"op":"int.sub.checked","args":["u_directed","u_left_fee"],"out":[{"name":"u_result","type":"i64"}],"attrs":{}}
+          ],
+          "term": {"op":"ret","values":["u_result"]}
+        },
+        {
+          "id": "invalid",
+          "params": [],
+          "ops": [
+          ],
+          "term": {"op":"trap","code":"bounds"}
+        }
+      ]
+    },
+    {
+      "name": "affine_z_q32",
+      "params": [{"name":"xm","type":"i64"},{"name":"xp","type":"i64"}],
+      "returns": ["i64"],
+      "effects": ["trap"],
+      "entry": "entry",
+      "blocks": [
+        {
+          "id": "entry",
+          "params": [{"name":"xm","type":"i64"},{"name":"xp","type":"i64"}],
+          "ops": [
+            {"op":"const","args":[],"out":[{"name":"z_guard_min","type":"i64"}],"attrs":{"value":-1099511627776}},
+            {"op":"const","args":[],"out":[{"name":"z_guard_max","type":"i64"}],"attrs":{"value":1099511627776}},
+            {"op":"compare.ge","args":["xm","z_guard_min"],"out":[{"name":"z_xm_lo","type":"bool"}],"attrs":{}},
+            {"op":"compare.le","args":["xm","z_guard_max"],"out":[{"name":"z_xm_hi","type":"bool"}],"attrs":{}},
+            {"op":"compare.ge","args":["xp","z_guard_min"],"out":[{"name":"z_xp_lo","type":"bool"}],"attrs":{}},
+            {"op":"compare.le","args":["xp","z_guard_max"],"out":[{"name":"z_xp_hi","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["z_xm_lo","z_xm_hi"],"out":[{"name":"z_m_valid","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["z_xp_lo","z_xp_hi"],"out":[{"name":"z_p_valid","type":"bool"}],"attrs":{}},
+            {"op":"bool.and","args":["z_m_valid","z_p_valid"],"out":[{"name":"z_valid","type":"bool"}],"attrs":{}}
+          ],
+          "term": {"op":"branch","cond":"z_valid","then":{"target":"calculate","args":["xm","xp"]},"else":{"target":"invalid","args":[]}}
+        },
+        {
+          "id": "calculate",
+          "params": [{"name":"z_xm","type":"i64"},{"name":"z_xp","type":"i64"}],
+          "ops": [
+            {"op":"const","args":[],"out":[{"name":"z_four","type":"i64"}],"attrs":{"value":4}},
+            {"op":"int.sub.checked","args":["z_xp","z_xm"],"out":[{"name":"z_difference","type":"i64"}],"attrs":{}},
+            {"op":"int.mul.checked","args":["z_four","z_difference"],"out":[{"name":"z_result","type":"i64"}],"attrs":{}}
+          ],
+          "term": {"op":"ret","values":["z_result"]}
+        },
+        {
+          "id": "invalid",
+          "params": [],
+          "ops": [
+          ],
+          "term": {"op":"trap","code":"bounds"}
+        }
+      ]
+    }
+  ]
+}

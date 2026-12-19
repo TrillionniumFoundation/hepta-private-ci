@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.memory-consistent-training.model-exact-delta.v1",
+  "baseline": {
+    "bytes": 42699,
+    "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+    "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+    "lines": 799
+  },
+  "final": {
+    "bytes": 43245,
+    "sha256": "bfe3c22bc05fd252a95a35264067e5facf6c968cac2b0b98f80d278edea94779",
+    "git_blob": "fc39ac08d7fadf8fcb9d11e5c3ab8cb710e2ca7c",
+    "lines": 806
+  },
+  "changes": [
+    {
+      "old": "def soft_partition(model, packets, factorized=False):\n",
+      "new": "def soft_partition(model, packets, factorized=False, *, text_route=\"current-h-v1\"):\n    codec.need(type(text_route) is str and text_route in\n               (\"current-h-v1\", \"text-initial-memory-v1\"), \"explicit surrogate text route\")\n",
+      "before": {
+        "bytes": 42699,
+        "sha256": "4a171e8563d4b87ebf1557560a1a6c6b737e8ee1908a8d7685bb9f99c63d61f8",
+        "git_blob": "281650ab9c84f747bf87d44b771c5837e12ae51b",
+        "lines": 799
+      },
+      "after": {
+        "bytes": 42878,
+        "sha256": "7c2502db0cc05095fe05c7155f34f207cacff170bb3d929f4291ad47c8366890",
+        "git_blob": "57173d02c7ae5c59c15fea5dea0f8ab2840943c6",
+        "lines": 801
+      }
+    },
+    {
+      "old": "    def visit(h, qualities, remaining, mask, targets):\n",
+      "new": "    def visit(h, c, qualities, remaining, mask, targets):\n",
+      "before": {
+        "bytes": 42878,
+        "sha256": "7c2502db0cc05095fe05c7155f34f207cacff170bb3d929f4291ad47c8366890",
+        "git_blob": "57173d02c7ae5c59c15fea5dea0f8ab2840943c6",
+        "lines": 801
+      },
+      "after": {
+        "bytes": 42881,
+        "sha256": "b3a11c26394b1b29982a7483e8c72ca32c772c184c5d5e0856e25aa5cb3a61d7",
+        "git_blob": "30f2e78499f765a2ad5d81a2b1a34b15a096a6e2",
+        "lines": 801
+      }
+    },
+    {
+      "old": "                output = model.head(h, action, sigma)\n",
+      "new": "                decoder_state = c if action == 0 and text_route == \"text-initial-memory-v1\" else h\n                output = model.head(decoder_state, action, sigma)\n",
+      "before": {
+        "bytes": 42881,
+        "sha256": "b3a11c26394b1b29982a7483e8c72ca32c772c184c5d5e0856e25aa5cb3a61d7",
+        "git_blob": "30f2e78499f765a2ad5d81a2b1a34b15a096a6e2",
+        "lines": 801
+      },
+      "after": {
+        "bytes": 42992,
+        "sha256": "3bae1ffd6c4a1a63e978e788fd73b7585002444e61c199597bb8a8f4b87f6c0a",
+        "git_blob": "40f5a829c66b065f68cc16d0125a89a7f855b5d2",
+        "lines": 802
+      }
+    },
+    {
+      "old": "                    child = visit(next_h, changed, remaining - 1, mask, targets)\n",
+      "new": "                    child = visit(next_h, c, changed, remaining - 1, mask, targets)\n",
+      "before": {
+        "bytes": 42992,
+        "sha256": "3bae1ffd6c4a1a63e978e788fd73b7585002444e61c199597bb8a8f4b87f6c0a",
+        "git_blob": "40f5a829c66b065f68cc16d0125a89a7f855b5d2",
+        "lines": 802
+      },
+      "after": {
+        "bytes": 42995,
+        "sha256": "3dc6436c679e9bc998a3909977db5cf1aadc161e04b1b98c5cef49636f818491",
+        "git_blob": "fcc58af793ec5a6b507c6861bb09bb420c38284f",
+        "lines": 802
+      }
+    },
+    {
+      "old": "        h = model.initial(packet[\"embedding\"], packet[\"mask\"])\n        qualities = [soft_quality(m, model.head(h, m), packet[\"targets\"][m]) for m in range(4)]\n        values.append(visit(h, qualities, 2, packet[\"mask\"], packet[\"targets\"]))\n",
+      "new": "        h = model.initial(packet[\"embedding\"], packet[\"mask\"])\n        c = h  # Preserve the initial-state autograd graph; no detach or copied payload.\n        qualities = [soft_quality(m, model.head(h, m), packet[\"targets\"][m]) for m in range(4)]\n        values.append(visit(h, c, qualities, 2, packet[\"mask\"], packet[\"targets\"]))\n",
+      "before": {
+        "bytes": 42995,
+        "sha256": "3dc6436c679e9bc998a3909977db5cf1aadc161e04b1b98c5cef49636f818491",
+        "git_blob": "fcc58af793ec5a6b507c6861bb09bb420c38284f",
+        "lines": 802
+      },
+      "after": {
+        "bytes": 43087,
+        "sha256": "b336e272e21d38329dc89f81f71d01801212c4da83eab3c6265707c46bb320a2",
+        "git_blob": "7201aa0372b75a539789c7848b5c4d8901fbb21e",
+        "lines": 803
+      }
+    },
+    {
+      "old": "def propose(model, training_packets, factorized=False, *, check, generator_only=False):\n",
+      "new": "def propose(model, training_packets, factorized=False, *, check, generator_only=False,\n            text_route=\"current-h-v1\"):\n",
+      "before": {
+        "bytes": 43087,
+        "sha256": "b336e272e21d38329dc89f81f71d01801212c4da83eab3c6265707c46bb320a2",
+        "git_blob": "7201aa0372b75a539789c7848b5c4d8901fbb21e",
+        "lines": 803
+      },
+      "after": {
+        "bytes": 43126,
+        "sha256": "f4ea96da690b518f36b397df6b66bf989889d52d78225a1455ed1bbd3975a054",
+        "git_blob": "56440e1cb593a5962fcce7dea7a5f58a44d262fa",
+        "lines": 804
+      }
+    },
+    {
+      "old": "    loss = soft_partition(model, training_packets, factorized)\n",
+      "new": "    loss = soft_partition(model, training_packets, factorized, text_route=text_route)\n",
+      "before": {
+        "bytes": 43126,
+        "sha256": "f4ea96da690b518f36b397df6b66bf989889d52d78225a1455ed1bbd3975a054",
+        "git_blob": "56440e1cb593a5962fcce7dea7a5f58a44d262fa",
+        "lines": 804
+      },
+      "after": {
+        "bytes": 43149,
+        "sha256": "0865cef95251320bf3eb54f540e1a092d3ef86334fb46c0fc6714c41e268f4a9",
+        "git_blob": "03f51620db8653521a1bc97efacd5d39b5506428",
+        "lines": 804
+      }
+    },
+    {
+      "old": "        \"actual_serialized_objective_gradient_claimed\": False,\n",
+      "new": "        \"actual_serialized_objective_gradient_claimed\": False,\n        \"surrogate_text_route\": text_route,\n        \"surrogate_initial_memory_detached\": False,\n",
+      "before": {
+        "bytes": 43149,
+        "sha256": "0865cef95251320bf3eb54f540e1a092d3ef86334fb46c0fc6714c41e268f4a9",
+        "git_blob": "03f51620db8653521a1bc97efacd5d39b5506428",
+        "lines": 804
+      },
+      "after": {
+        "bytes": 43245,
+        "sha256": "bfe3c22bc05fd252a95a35264067e5facf6c968cac2b0b98f80d278edea94779",
+        "git_blob": "fc39ac08d7fadf8fcb9d11e5c3ab8cb710e2ca7c",
+        "lines": 806
+      }
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "no_candidate_or_AST_execution": true
+}

@@ -1,0 +1,128 @@
+{
+  "schema": "hepta.q3-affine-hia-core.preparation-delivery.v1",
+  "status": "STATIC_AUTHOR_PREPARATION_COMPLETE",
+  "files": [
+    {
+      "name": "CORE.json",
+      "git_blob": "43bb6ff5b2cb49fa4f6348d141b04a8a8c694b95",
+      "bytes": 10119,
+      "sha256": "4dcf8c9f6ce11324cbb5f497041079ca0d1754deee22b857419fd030e6c35335"
+    },
+    {
+      "name": "WORKLOAD_512.json",
+      "git_blob": "705465c5faf54c4958562835b425197c3a851314",
+      "bytes": 65216,
+      "sha256": "1ac9954d1dea6d3eb12d442558d67bfc28587e3d2f62e48a624a51de62275628"
+    },
+    {
+      "name": "ISSUED_CORE_GRAMMAR.md",
+      "git_blob": "057c4874d37f9a42ae0bf749680987f18ae1dd97",
+      "bytes": 56879,
+      "sha256": "3f273509a0c488fd98889cb446a795f03cd30a9b05b7832f5eb45151429fea65"
+    },
+    {
+      "name": "CONTRACT_AND_BOUNDS.md",
+      "git_blob": "432933ed8a6e8f818c54da60a821a30149a343e7",
+      "bytes": 7386,
+      "sha256": "58c78577dae3f475c630d9df6742ae62f647c7de83f4bdad029168da92aaa656"
+    },
+    {
+      "name": "SELECTION_AND_ORACLE.json",
+      "git_blob": "c0218b3a8de8dd851b78008014a93d7bb71ba737",
+      "bytes": 386650,
+      "sha256": "5feef0e323b0f20ddbcf7d4becf260955e98b4a1054ffd3271744fdb88077179"
+    },
+    {
+      "name": "STATIC_CHECKS.json",
+      "git_blob": "32d6e95083803529b889be50d51fcc42081e4bde",
+      "bytes": 8435,
+      "sha256": "fd5e07bbbb96919e0d8691d4d4aed58165e3d13ca05d4f6b1f095dfa05417b00"
+    },
+    {
+      "name": "SOURCE_REVIEW.json",
+      "git_blob": "973f01d371657cb32bd4bad603e9892178d51a75",
+      "bytes": 2248,
+      "sha256": "e69be6c1770d83d412c6cafa66f40eeffbd78a892cd2a4907c26bb45236f7bc4"
+    },
+    {
+      "name": "HIA_READ_RESPONSE.original.json",
+      "git_blob": "b4d8d542d5870b525a53d2d6245cc40b6961100c",
+      "bytes": 58267,
+      "sha256": "5896ce1e549d77e2cc039779783212d27b2b96d87f4f3acd18c4ec75e79abb2f"
+    }
+  ],
+  "source": {
+    "schema": "hepta.hia.program.v1",
+    "module": "q3_affine_q32_endpoints_v1",
+    "LF_lines": 135,
+    "exports": [
+      [
+        "affine_u_q32",
+        [
+          "i64",
+          "i64",
+          "i64",
+          "i64",
+          "i64",
+          "bool"
+        ],
+        [
+          "i64"
+        ]
+      ],
+      [
+        "affine_z_q32",
+        [
+          "i64",
+          "i64"
+        ],
+        [
+          "i64"
+        ]
+      ]
+    ],
+    "effects": [
+      "trap"
+    ],
+    "blocks": 6,
+    "primitive_ops": 68
+  },
+  "workload": {
+    "schema": "hepta.hia.agent.workload.v1",
+    "cases": 512,
+    "trace_cases": 384,
+    "boundary_cases": 128,
+    "expected_returned": 472,
+    "expected_trapped": 40,
+    "repetitions": 1,
+    "warmup_iterations": 0
+  },
+  "trace": {
+    "git_blob": "bde659fce2104c6f545df18b628a7ae7e765ea66",
+    "bytes": 2151122,
+    "sha256": "bc522600a775e047ad1a3d13fa0bd67991d4c470f074141f64112a297f78dd3e",
+    "rows": 4795
+  },
+  "current_catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "static_author_checks": 80,
+  "independent_peer": "requested; pending",
+  "all_payload_full_Git_readback_equal": true,
+  "contract_history": {
+    "before_ROOT_resource_note": "0b31a3dd781405ad1a9a39f3ced3400043d55051",
+    "change": "one final paragraph records separate ROOT normal Session budget; no source/workload/formula change"
+  },
+  "execution_boundary": "ROOT reports artifact retention separately; actual admission/encoding/VM/native receipts are outside this static author delivery and must be preserved independently. Source/workload immutable.",
+  "this_author_operations": {
+    "hia_read": 1,
+    "HIA_artifact_candidate_encode_or_evaluate": 0,
+    "H_process": 0,
+    "model_candidate_AST_CI_or_ref": 0
+  },
+  "actual_results_attested_here": {
+    "admission": null,
+    "encoding": null,
+    "VM": null,
+    "native": null,
+    "adoption": null
+  }
+}

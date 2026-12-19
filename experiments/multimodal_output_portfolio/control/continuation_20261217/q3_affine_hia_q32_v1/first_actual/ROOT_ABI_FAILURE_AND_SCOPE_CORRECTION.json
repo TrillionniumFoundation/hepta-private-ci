@@ -1,0 +1,38 @@
+{
+  "schema": "hepta.root.original-workload-abi-static-review.v1",
+  "source_git": "43bb6ff5b2cb49fa4f6348d141b04a8a8c694b95",
+  "workload_git": "705465c5faf54c4958562835b425197c3a851314",
+  "cases": 512,
+  "invalid_cases": [
+    {
+      "index": 452,
+      "function": "affine_u_q32",
+      "arguments": [
+        0,
+        -1099511627777,
+        0,
+        0,
+        false
+      ],
+      "arity_valid": false,
+      "types_valid": false
+    },
+    {
+      "index": 453,
+      "function": "affine_u_q32",
+      "arguments": [
+        0,
+        -1099511627777,
+        0,
+        0,
+        true
+      ],
+      "arity_valid": false,
+      "types_valid": false
+    }
+  ],
+  "root_prior_numerical_check_omitted_arity": true,
+  "all_512_ABI_pass_claimed": false,
+  "exact_original_failure_stderr_unavailable": true,
+  "candidate_execution": false
+}

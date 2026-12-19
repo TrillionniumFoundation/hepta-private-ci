@@ -1,0 +1,54 @@
+{
+  "schema": "hepta.hia.q3-affine-workload-arity.exact-delta.v1",
+  "basis": "Only append missing profile=0 before upper bool at zero-based cases452/453; no Core or expected/status/order change.",
+  "workload": {
+    "before": {
+      "git_blob": "705465c5faf54c4958562835b425197c3a851314",
+      "bytes": 65216,
+      "sha256": "1ac9954d1dea6d3eb12d442558d67bfc28587e3d2f62e48a624a51de62275628"
+    },
+    "after": {
+      "git_blob": "4a80267d6dc0bb921206f5a71798ec9a4bb87bd8",
+      "bytes": 65220,
+      "sha256": "9c163b7d6db2aeeff68c1c4124440bf06295dd9cac332b2ee3cdaad82e84a119"
+    },
+    "replacements": [
+      {
+        "from": "\"arguments\":[0,-1099511627777,0,0,false]",
+        "to": "\"arguments\":[0,-1099511627777,0,0,0,false]",
+        "count": 1
+      },
+      {
+        "from": "\"arguments\":[0,-1099511627777,0,0,true]",
+        "to": "\"arguments\":[0,-1099511627777,0,0,0,true]",
+        "count": 1
+      }
+    ],
+    "reverse_exact": true
+  },
+  "selection": {
+    "before": {
+      "git_blob": "c0218b3a8de8dd851b78008014a93d7bb71ba737",
+      "bytes": 386650,
+      "sha256": "5feef0e323b0f20ddbcf7d4becf260955e98b4a1054ffd3271744fdb88077179"
+    },
+    "after": {
+      "git_blob": "a032a63ace9b61f3491a0500db0bb2354d053776",
+      "bytes": 386676,
+      "sha256": "838b65e507dd022e8848c3a61bc5faf35e0b6ea688463f033a9c3084b0fb2954"
+    },
+    "replacements": [
+      {
+        "from": "\"case_index_0based\": 452,\n      \"function\": \"affine_u_q32\",\n      \"arguments\": [\n        \"0\",\n        \"-1099511627777\",\n        \"0\",\n        \"0\",\n        false\n      ]",
+        "to": "\"case_index_0based\": 452,\n      \"function\": \"affine_u_q32\",\n      \"arguments\": [\n        \"0\",\n        \"-1099511627777\",\n        \"0\",\n        \"0\",\n        \"0\",\n        false\n      ]",
+        "count": 1
+      },
+      {
+        "from": "\"case_index_0based\": 453,\n      \"function\": \"affine_u_q32\",\n      \"arguments\": [\n        \"0\",\n        \"-1099511627777\",\n        \"0\",\n        \"0\",\n        true\n      ]",
+        "to": "\"case_index_0based\": 453,\n      \"function\": \"affine_u_q32\",\n      \"arguments\": [\n        \"0\",\n        \"-1099511627777\",\n        \"0\",\n        \"0\",\n        \"0\",\n        true\n      ]",
+        "count": 1
+      }
+    ],
+    "reverse_exact": true
+  }
+}

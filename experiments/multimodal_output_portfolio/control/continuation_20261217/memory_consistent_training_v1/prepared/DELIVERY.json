@@ -1,0 +1,124 @@
+{
+  "schema": "hepta.memory-consistent-training-validation-delivery.v1",
+  "state": "PREPARED_STATIC_ONLY",
+  "files": {
+    "validate_memory_training.py": {
+      "bytes": 32288,
+      "sha256": "341c7e0cf1ee05942f3314d7849a06c884e588b66e3a6792f33bac05bbc7117d",
+      "git_blob": "048c5453f8f38861e0f71a1274132dbf19b2ce61",
+      "lines": 591
+    },
+    "model_memory.py": {
+      "bytes": 43245,
+      "sha256": "bfe3c22bc05fd252a95a35264067e5facf6c968cac2b0b98f80d278edea94779",
+      "git_blob": "fc39ac08d7fadf8fcb9d11e5c3ab8cb710e2ca7c",
+      "lines": 806
+    },
+    "MODEL_EXACT_DELTA.json": {
+      "bytes": 6500,
+      "sha256": "f47b8e9ea78463ceae4cbee3efaa7d57a2e420fe429004a538e5d107fb662e72",
+      "git_blob": "894e64b82e67f2f60da2c1ac4b358c82eeca9c98",
+      "lines": 148
+    },
+    "INPUT.json": {
+      "bytes": 16680,
+      "sha256": "cf8ff9945d21d5274a0f1a0209b15029bae21c7f8f223e0c0784dcf0b813435c",
+      "git_blob": "cf1ada8d82b82750059ee77ed4cd329b846c783a",
+      "lines": 1
+    },
+    "PROCESS.json": {
+      "bytes": 18311,
+      "sha256": "0a933825bd32fa99d91697c02e289b2000a07047e7b50b8b2f67aa94e209b9ba",
+      "git_blob": "c54941b2ac000f160fe862d2502b4c4856d6c171",
+      "lines": 1
+    },
+    "CREATE_VALIDATOR.json": {
+      "bytes": 43212,
+      "sha256": "1bac3911439587c16a5a4076e66cb57362be4c753a2e62284b9b67274e685c81",
+      "git_blob": "9a98da3fa52a0dbd4932b9f5fb4abe3901c175fa",
+      "lines": 1
+    },
+    "CREATE_MODEL.json": {
+      "bytes": 57817,
+      "sha256": "afc0bc21e85aa8485726851275a4ef9105b9a216bd3fa9b772d99efbe24443e7",
+      "git_blob": "ffa471c51342aecb802927cacfcea092a91f619c",
+      "lines": 1
+    },
+    "OUTPUT_CAPS.json": {
+      "bytes": 597,
+      "sha256": "4ddd696ca2b79ee76904c183ddf411974de3e41704d28c9f0eeeca28cfc5197f",
+      "git_blob": "21ef1e3f1527041ec96fd55661ab97c69652586e",
+      "lines": 1
+    },
+    "BUDGET.json": {
+      "bytes": 3273,
+      "sha256": "db36e2918e76c530e9d789ac5a71a5003ff2c261a81cdfb4848aea11a229004a",
+      "git_blob": "b65db38c74c51ad8160a75b6cd61dce433427ad6",
+      "lines": 100
+    },
+    "CONTRACT.md": {
+      "bytes": 9882,
+      "sha256": "a9ed06a2d42b410c92536871b82b16acfa15a6e32d31558e66b74a8125aaa6a4",
+      "git_blob": "88beb9243e03105f2b5e3e19696688194fdfdfe1",
+      "lines": 36
+    },
+    "STATIC_DATA_CHECKS.json": {
+      "bytes": 13661,
+      "sha256": "480b3a954e36cbc2fcfb5cf5bc3b79c96c97edad6f44952f899b1fc3009f274f",
+      "git_blob": "4f2b91f445a6459ef7f94850e2121f6a4ef8dcc1",
+      "lines": 729
+    },
+    "GRADIENT_INTERFACE.md": {
+      "bytes": 3492,
+      "sha256": "2b49e949c4328d1a05664188fe190ed712d67f574a3019292728bdb1a4a40e6c",
+      "git_blob": "e46b6738d609afe914abd2dd56b2a8698cf78cae",
+      "lines": 21
+    },
+    "SOURCE_CLOSURE.json": {
+      "bytes": 4394,
+      "sha256": "72974338c2d78710271b4e8db6e71696b28ea26c32ce039ca8f15b721b09fb85",
+      "git_blob": "40c3fdd1d1e0ef467669569b7e8f45291b522de9",
+      "lines": 126
+    }
+  },
+  "source_review": {
+    "model": "fc39ac08d7fadf8fcb9d11e5c3ab8cb710e2ca7c",
+    "driver": "048c5453f8f38861e0f71a1274132dbf19b2ce61",
+    "model_delta": "894e64b82e67f2f60da2c1ac4b358c82eeca9c98"
+  },
+  "inputs": {
+    "original_files": 59,
+    "original_bytes": 4800918,
+    "train_only_contexts": 8,
+    "distinct_reader_files": 61,
+    "distinct_reader_bytes": 12847254,
+    "stdin_bytes": 16680,
+    "total_explicit_bytes": 12863934
+  },
+  "planned_execution": {
+    "normal_host": "desktop",
+    "wall_seconds": 120,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "head_calls": 4280,
+    "autograd_calls": 28,
+    "real_proposals": 0,
+    "successful_files": 18,
+    "output_cap_sum": 14548992,
+    "output_hard_code_cap": 16777216
+  },
+  "static_checks": 118,
+  "no_candidate_AST_import_or_science_performed": true,
+  "no_H_or_ref_action_performed": true,
+  "all_payloads_Git_full_readback_equal": true,
+  "review": {
+    "control_theory": null,
+    "repo_audit_v2": null
+  },
+  "actual": {
+    "job": null,
+    "terminal": null,
+    "result": null
+  },
+  "accepted_functional_identity_unchanged": "6d982f3218a6da6edd5dc5d185b3fd4f2d3aa05f74a6b5d64e25d139dca6c664"
+}

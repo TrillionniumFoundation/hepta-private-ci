@@ -1,0 +1,342 @@
+{
+  "schema": "hepta.q3-affine-hia.author-static-checks.v1",
+  "scope": "original bytes, JSON names/references, exact BigInt expected arithmetic; not HIA admission or execution",
+  "source": {
+    "git_blob": "43bb6ff5b2cb49fa4f6348d141b04a8a8c694b95",
+    "bytes": 10119,
+    "sha256": "4dcf8c9f6ce11324cbb5f497041079ca0d1754deee22b857419fd030e6c35335",
+    "lines": 135
+  },
+  "workload": {
+    "git_blob": "705465c5faf54c4958562835b425197c3a851314",
+    "bytes": 65216,
+    "sha256": "1ac9954d1dea6d3eb12d442558d67bfc28587e3d2f62e48a624a51de62275628",
+    "cases": 512
+  },
+  "checks": [
+    {
+      "name": "source JSON roundtrip",
+      "passed": true
+    },
+    {
+      "name": "two scalar exports",
+      "passed": true
+    },
+    {
+      "name": "one i64 result and trap effect",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32 entry matches signature",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32 SSA names unique",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_min local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_max local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_zero local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_fee_max local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_profile_max local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_xm_lo local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_xm_hi local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_xp_lo local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_xp_hi local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_r_lo local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_r_hi local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_l_lo local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_l_hi local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_p_lo local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_p_hi local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_1 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_2 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_3 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_4 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_5 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_6 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_7 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_8 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/entry/u_guard_9 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_zero local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_one local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_two local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_31 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_32 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_33 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_64 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_65 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_is_p0 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_is_p2 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_discounted local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_wm_not0 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_wm local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_wp_not0 local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_wp local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_den_plain local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_den local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_xi_m local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_xi_p local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_nm local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_np local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_numerator local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_quotient local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_remainder local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_negative_rem local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_positive_rem local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_down_adjust local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_up_adjust local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_floor local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_ceil local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_directed local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_u_q32/calculate/u_result local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32 entry matches signature",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32 SSA names unique",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_guard_min local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_guard_max local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_xm_lo local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_xm_hi local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_xp_lo local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_xp_hi local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_m_valid local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_p_valid local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/entry/z_valid local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/calculate/z_four local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/calculate/z_difference local input names",
+      "passed": true
+    },
+    {
+      "name": "affine_z_q32/calculate/z_result local input names",
+      "passed": true
+    },
+    {
+      "name": "512 case syntax",
+      "passed": true
+    },
+    {
+      "name": "argument integer tokens exact, including extrema",
+      "passed": true
+    },
+    {
+      "name": "384 BigInt saved endpoint matches",
+      "passed": true
+    },
+    {
+      "name": "472 returns and 40 traps",
+      "passed": true
+    },
+    {
+      "name": "128 fixed additional cases",
+      "passed": true
+    }
+  ],
+  "selected_saved_endpoints_equal": 384,
+  "all_static_checks_passed": true,
+  "native_results": null,
+  "VM_results": null
+}

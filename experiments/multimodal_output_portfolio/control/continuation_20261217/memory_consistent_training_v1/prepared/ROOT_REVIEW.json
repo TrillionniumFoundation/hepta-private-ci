@@ -1,0 +1,47 @@
+{
+  "schema": "hepta.root.memory-consistent-training-validation-review.v1",
+  "model": {
+    "source": {
+      "bytes": 43245,
+      "sha256": "bfe3c22bc05fd252a95a35264067e5facf6c968cac2b0b98f80d278edea94779",
+      "git_blob": "fc39ac08d7fadf8fcb9d11e5c3ab8cb710e2ca7c",
+      "lines": 806
+    },
+    "changes": 8,
+    "forward_reverse_exact": true,
+    "all_intermediate_sha256": true,
+    "changed_full_functions_read": true,
+    "default_route": "current-h-v1",
+    "initial_memory_no_detach": true,
+    "proposal_metadata_diff_explicit": true,
+    "actual_runtime_validation": false
+  },
+  "validator": {
+    "git_blob": "048c5453f8f38861e0f71a1274132dbf19b2ce61",
+    "sha256": "341c7e0cf1ee05942f3314d7849a06c884e588b66e3a6792f33bac05bbc7117d",
+    "full591_lines_read": true
+  },
+  "contract_and_gradient_interface_fully_read": true,
+  "create_source_bytes_and_process_stdin_exact": true,
+  "originals": {
+    "files": 59,
+    "bytes": 4800918
+  },
+  "distinct_reader_files": 61,
+  "distinct_reader_bytes": 12847254,
+  "output_caps_sum": 14548992,
+  "output_files": 18,
+  "route_memory_graph_preserved": true,
+  "old_default_comparison_scope": "scalar/full generator and c gradients/call words; factorized forward only",
+  "real_propose_scope": "forwarding sentry only",
+  "actual_memory_vs_Q3_scope": "152 text heads per implementation only, not nontext feedback",
+  "derivative_scope": "24 fixed actual F32 analytic probes; no uniform kernel bound",
+  "resources": {
+    "wall_seconds": 120,
+    "memory_max_bytes": 1073741824,
+    "cpu_quota_percent": 100,
+    "nice": 15
+  },
+  "test_executed": false,
+  "scientific_or_deployment_acceptance": false
+}
