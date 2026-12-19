@@ -1,0 +1,46 @@
+{
+  "schema": "hepta.floor-oracle-wrapper-shared-validation-budget-delta.v1",
+  "before": {
+    "git_blob": "c5020293093cdf063a7fd1a2010d9ebfa835bbe6",
+    "bytes": 91090,
+    "sha256": "84dcb6190cb964ce4ea75815bba5c61351863b128a72791ca7f86912bef996f5",
+    "lines": 308
+  },
+  "after": {
+    "git_blob": "4458418206594461094eb13905c97971161d3a7d",
+    "bytes": 91430,
+    "sha256": "e614e3f73e5cd057c2a6069a6cfafc9cb63385234f61e800fc79fc811115b661",
+    "lines": 321
+  },
+  "operations": [
+    {
+      "before": "REJECTIONS = []\nCHECKS = []",
+      "after": "REJECTIONS = []\nSHARED = None\nCHECKS = []",
+      "occurrences": 1
+    },
+    {
+      "before": "def check(name, ok):\n    need(len(CHECKS)",
+      "after": "def checkpoint(amount=0):\n    if SHARED is not None:\n        try:\n            SHARED.tick(amount)\n        except sys.modules[\"public_history_floor\"].Exhausted as exc:\n            raise Incomplete(\"shared validation budget exhausted\") from exc\n\n\ndef check(name, ok):\n    checkpoint()\n    need(len(CHECKS)",
+      "occurrences": 1
+    },
+    {
+      "before": "    for k in range(1, 34):\n        term",
+      "after": "    for k in range(1, 34):\n        checkpoint(3)\n        term",
+      "occurrences": 1
+    },
+    {
+      "before": "def main():\n    report",
+      "after": "def main():\n    global SHARED\n    report",
+      "occurrences": 1
+    },
+    {
+      "before": "        budget.deadline = min(budget.deadline, START + 45)\n",
+      "after": "        budget.deadline = min(budget.deadline, START + 45)\n        SHARED = budget\n",
+      "occurrences": 1
+    }
+  ],
+  "forward_and_reverse_exact": true,
+  "core_interval_fixtures_expectations_changed": false,
+  "reason": "Independent Taylor validation uses the same existing 45-second/work budget; no limit increase.",
+  "candidate_executed": false
+}

@@ -1,0 +1,119 @@
+{
+  "schema": "hepta.public-history-floor-analytic-execution-plan.v1",
+  "request_id": "ndu-public-history-floor-oracle-colab-20261218-v1",
+  "source_path": "/home/qian-qi/ndu-public-history-floor-oracle-colab-20261218-v1.py",
+  "wrapper": {
+    "git_blob": "4458418206594461094eb13905c97971161d3a7d",
+    "bytes": 91430,
+    "sha256": "e614e3f73e5cd057c2a6069a6cfafc9cb63385234f61e800fc79fc811115b661"
+  },
+  "modules": [
+    {
+      "name": "empirical_entropic_interval",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "lines": 242
+    },
+    {
+      "name": "public_history_floor",
+      "git_blob": "35475f747f53b325c85425244e430ba74952095a",
+      "bytes": 17285,
+      "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+      "lines": 370
+    }
+  ],
+  "artifact_paths": [
+    "out/case_00.json",
+    "out/case_01.json",
+    "out/case_02.json",
+    "out/case_03.json",
+    "out/case_04.json",
+    "out/case_05.json",
+    "out/case_06.json",
+    "out/case_07.json",
+    "out/case_08.json",
+    "out/unknown_cases.json",
+    "out/rejections.json",
+    "out/report.json",
+    "out/failure.json",
+    "out/manifest.json"
+  ],
+  "science": {
+    "provider": "colab",
+    "account": "qiqian",
+    "accelerator": "cpu",
+    "normal_subprocess_required": true,
+    "kernel_execution_forbidden": true,
+    "wall_seconds": 60,
+    "shared_compute_seconds": 45,
+    "alarm_seconds": 55,
+    "publication_entry_deadline_seconds": 58,
+    "AS_bytes": 268435456,
+    "CPU_soft_seconds": 55,
+    "CPU_hard_seconds": 56,
+    "FSIZE_bytes": 1048576,
+    "original_observed_Colab_FSIZE_bytes": 33554432,
+    "output_file_count": 16,
+    "normal_success_files": 14,
+    "aggregate_output_bytes_including_charged_partial_writes": 1048576,
+    "individual_normal_output_bytes": 65536,
+    "individual_final_output_bytes": 16384,
+    "final_reserve_bytes": 32768
+  },
+  "oracle": {
+    "fixed_eta": [
+      "1",
+      "1"
+    ],
+    "horizon_max": 2,
+    "quality_dimensions": 4,
+    "count_denominator": 16,
+    "maximum_public_groups": 128,
+    "maximum_latent_nodes": 1024,
+    "maximum_evaluated_policies": 4096,
+    "shared_work": 2000000,
+    "rational_bits": 4096,
+    "input_bytes": 4194304,
+    "approximate_pruning": false,
+    "real_training_tree_admitted": false,
+    "shared_NN_global_optimum_claimed": false
+  },
+  "fixed_validation": {
+    "analytic_cases": 9,
+    "prior_complete_policy_count": 2101,
+    "forced_unknown_cases": 2,
+    "domain_rejection_cases": 12,
+    "expected_results_are_not_execution": true
+  },
+  "normal_requests": {
+    "create": "dd8268a9069afb6ea577ea28744eb569252314a5",
+    "plan": "4fbca11cb7c251a583b2fea0d7238bade8d2bdbc",
+    "execute": "88d27b84d259fca3a5b5374d6b6019558f9bf367",
+    "inspect": "f3964765594a2fd5463ddc02e60b2884b6263c94",
+    "collect": "0bd5cb5947ceb5bd40a435d25f2761af54675904"
+  },
+  "scope": {
+    "old_B_changed": false,
+    "no_model_network_or_subprocess_in_science_source": true,
+    "source_oracle_run_by_author": false,
+    "scientific_input_from_CLI_arguments": false,
+    "floor_selected_using_eval": false
+  },
+  "latest_parent_observation": {
+    "normal_plan_job": "1a28ddbff6c-774e-83ae",
+    "reported_exit_code": 2,
+    "reported_error": "NO_READY_ACCOUNT",
+    "reported_account_detail": "ACCOUNT_OR_REQUEST_BUSY",
+    "reported_science_executed": false,
+    "raw_original_git": null,
+    "scope": "ROOT message only; this author has not independently fetched the actual H raw."
+  },
+  "actual_science": {
+    "terminal": null,
+    "report": null,
+    "files": null,
+    "cost": null
+  },
+  "root_only_actions": true
+}

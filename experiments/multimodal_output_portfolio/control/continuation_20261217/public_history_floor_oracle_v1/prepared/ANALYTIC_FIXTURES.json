@@ -1,0 +1,1768 @@
+{
+  "schema": "hepta.public-history-floor-analytic-fixtures.v1",
+  "cases": [
+    {
+      "name": "interior_floor",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "bb442854c1d0bd593b7868d6f61401715217d2330c95c441d06a982226b5aa87",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "fixed_initial",
+        "floor": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "positive_counts_make_floor_one_infeasible",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "f2134b752b8d394807f913e9efb080cf75c822490f49a6673dcedef54200dd10",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "fixed_initial",
+        "floor": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "hidden_aliases_share_one_policy",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "2adb4b829fa66b5d1d95e179a6980d99b0dcc1cbca7691c184aaa90367ff744f",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "fixed_initial",
+        "floor": [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "node": 3,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 4
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "observed_separation_allows_distinct_policies",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "02c366252516522d2c33b26fac055d9fa9e98f55b1305e1c6ad3f124f24deea5",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "population",
+        "floor": [
+          [
+            "3",
+            "4"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "node": 3,
+            "public_initial_hex": "62",
+            "weight": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 4
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "population_floor_is_not_every_initial_floor",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "1ef450f931e0c22d1676fcc470267a23b63e1ca0b88768f00d822ec980c78474",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "population",
+        "floor": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "2"
+            ]
+          },
+          {
+            "node": 3,
+            "public_initial_hex": "62",
+            "weight": [
+              "1",
+              "2"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 4
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "fixed_low_initial_is_infeasible",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "6261c81331dcea907562d3f9809289f5fb014f55a580f309cf686406946f92b1",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "fixed_initial",
+        "floor": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "observable_quality_promises_do_not_reset_floor",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "1a7fa950173a3319b61644cc512ca8127f389fd11d6f76f47e82577107724567",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 2,
+        "floor_scope": "fixed_initial",
+        "floor": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ],
+          [
+            "0",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "2"
+                    ],
+                    "observation_hex": "4c",
+                    "next": 1
+                  },
+                  {
+                    "probability": [
+                      "1",
+                      "2"
+                    ],
+                    "observation_hex": "52",
+                    "next": 4
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 3
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 5
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 6
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "failure_probability_and_net_payoff_remain",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "4b0a30c729d86e2410f9c9cdf2a3ff68c80232c13b6811844ee894b9bd3d8690",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "fixed_initial",
+        "floor": [
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ],
+          [
+            "1",
+            "2"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              false,
+              false,
+              false
+            ],
+            "complete": [
+              false,
+              false,
+              false,
+              false
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "2"
+                    ],
+                    "observation_hex": "6f",
+                    "next": 1
+                  },
+                  {
+                    "probability": [
+                      "1",
+                      "2"
+                    ],
+                    "observation_hex": "66",
+                    "next": 2
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 4294967296,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "horizon_failure",
+            "reward_q32_raw": -4294967296,
+            "qualities": [
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ],
+              [
+                "0",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "name": "all_five_legal_count_menus",
+      "input": {
+        "schema": "hepta.public-history-floor-input.v1",
+        "binding": {
+          "kind": "analytic_fixture",
+          "query_sha256": "f1f333ca7565ce019429e841e54d2a0d7fabe8a51c5ccd42b1b29927a813fc0f",
+          "generator_sha256": "2888bec8dcf92c7f30e80602598cad601ad4ee069618f0b74b81f870d8b686c0",
+          "objective_sha256": "3b7a9019136fb4aa1398c89e0cd0d2419c227a789e6edb36c9add84ae237ff58",
+          "history_contract_sha256": "aedea4cc5ddb3eeb9921943b415c435802bf010db99a443ac7d36cd5619ee6a3"
+        },
+        "eta": [
+          "1",
+          "1"
+        ],
+        "horizon": 1,
+        "floor_scope": "fixed_initial",
+        "floor": [
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "roots": [
+          {
+            "node": 0,
+            "public_initial_hex": "61",
+            "weight": [
+              "1",
+              "1"
+            ]
+          }
+        ],
+        "nodes": [
+          {
+            "kind": "decision",
+            "requested": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "complete": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "branches": [
+              {
+                "action": 0,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 1
+                  }
+                ]
+              },
+              {
+                "action": 1,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 2
+                  }
+                ]
+              },
+              {
+                "action": 2,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 3
+                  }
+                ]
+              },
+              {
+                "action": 3,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 4
+                  }
+                ]
+              },
+              {
+                "action": 4,
+                "outcomes": [
+                  {
+                    "probability": [
+                      "1",
+                      "1"
+                    ],
+                    "observation_hex": "78",
+                    "next": 5
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          },
+          {
+            "kind": "terminal",
+            "status": "complete",
+            "reward_q32_raw": 0,
+            "qualities": [
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ],
+              [
+                "1",
+                "1"
+              ]
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

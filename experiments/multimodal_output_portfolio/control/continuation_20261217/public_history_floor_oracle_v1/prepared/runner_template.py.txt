@@ -1,0 +1,316 @@
+"""Fixed analytic validation runner for the finite public-history floor oracle.
+Requires the ordinary isolated Colab subprocess, never the persistent kernel.
+All scientific inputs are embedded; process arguments are counted, not consumed.
+"""
+import hashlib
+import json
+import os
+from pathlib import Path
+import resource
+import signal
+import stat
+import sys
+import time
+import types
+from fractions import Fraction
+
+# EMBEDDED_FIXED_MODULES_AND_FIXTURES
+
+START = time.monotonic()
+OUT = Path("out")
+FILES = {}
+ATTEMPTED = []
+ALLOCATED = 0
+REJECTIONS = []
+SHARED = None
+CHECKS = []
+CASE_REPORTS = []
+MAX_TOTAL_OUTPUT = 1024**2
+FINAL_RESERVE = 32768
+EXPERIMENT = "public-history-floor-analytic-v1"
+
+
+def need(ok, message):
+    if not ok:
+        raise ValueError(message)
+
+
+def checkpoint(amount=0):
+    if SHARED is not None:
+        try:
+            SHARED.tick(amount)
+        except sys.modules["public_history_floor"].Exhausted as exc:
+            raise Incomplete("shared validation budget exhausted") from exc
+
+
+def check(name, ok):
+    checkpoint()
+    need(len(CHECKS) < 256, "check count limit")
+    CHECKS.append({"name": name, "passed": bool(ok)})
+    need(ok, name)
+
+
+def encoded(value):
+    return (json.dumps(value, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode()
+
+
+def save(name, value, final=False):
+    global ALLOCATED
+    need(time.monotonic() < START + 58, "publication/read deadline")
+    data = encoded(value)
+    limit = 16384 if final else 65536
+    need(len(data) <= limit and len(ATTEMPTED) < 16, "file count/size limit")
+    allowance = MAX_TOTAL_OUTPUT if final else MAX_TOTAL_OUTPUT - FINAL_RESERVE
+    need(ALLOCATED + len(data) <= allowance, "aggregate output limit")
+    ALLOCATED += len(data)
+    ATTEMPTED.append(name)
+    path = OUT / name
+    with path.open("xb") as stream:
+        stream.write(data)
+        stream.flush()
+        os.fsync(stream.fileno())
+    FILES[name] = {"bytes": len(data), "sha256": hashlib.sha256(data).hexdigest()}
+
+
+def exact_pair(value):
+    need(type(value) is list and len(value) == 2 and all(type(t) is str and len(t) <= 1235 for t in value),
+         "reported exact rational pair")
+    n, d = map(int, value)
+    need(d > 0 and max(abs(n).bit_length(), d.bit_length()) <= 4096, "reported rational bits")
+    q = Fraction(n, d)
+    need([str(q.numerator), str(q.denominator)] == value, "reported canonical rational")
+    return q
+
+
+def independent_exp_bounds(u):
+    # Exact Taylor polynomial with Lagrange remainder: odd lower, even upper.
+    # Only u=0,1,2, and fixed degrees 32/33; no oracle/exp/log call here.
+    need(u in (0, 1, 2), "analytic exponent")
+    if u == 0:
+        return Fraction(1), Fraction(1)
+    term = total = Fraction(1)
+    even = None
+    for k in range(1, 34):
+        checkpoint(3)
+        term = term * (-u) / k
+        total += term
+        if k == 32:
+            even = total
+    return total, even
+
+
+def verify_case(result, expected):
+    check(expected["name"] + ": complete enumeration", result["enumeration_complete"] is True)
+    check(expected["name"] + ": exact policy count",
+          result["policies_checked"] == expected["policies"] and
+          result["public_policy_count_total"] == str(expected["policies"]))
+    check(expected["name"] + ": feasible count", result["feasible_checked"] == expected["feasible"])
+    check(expected["name"] + ": full-history grouping", result["public_group_count"] == expected["groups"])
+    check(expected["name"] + ": no pruning/authority",
+          not result["approximate_pruning"] and not result["deployment_authority"] and
+          not result["input_provenance_verified"] and not result["shared_parameter_optimum_claimed"])
+    if not expected["feasible"]:
+        check(expected["name"] + ": exact infeasibility only after exhaustion",
+              result["status"] == "infeasible_exact" and result["selected_public_policy"] is None
+              and result["optimal_partition"] is None)
+        return
+    check(expected["name"] + ": completed feasible", result["status"] == "complete")
+    lo, hi = map(exact_pair, result["optimal_partition"])
+    ref_lo = ref_hi = Fraction(0)
+    for exponent, weight in expected["partition"]:
+        a, b = independent_exp_bounds(exponent)
+        ref_lo += exact_pair(weight) * a
+        ref_hi += exact_pair(weight) * b
+    check(expected["name"] + ": independent analytic Taylor enclosure",
+          ref_lo <= lo <= hi <= ref_hi and hi - lo <= Fraction(1, 1 << 80))
+    check(expected["name"] + ": same-law expected qualities", result["selected_quality"] == expected["quality"])
+    check(expected["name"] + ": failure mass", result["selected_failure_probability"] == expected["failure"])
+    if "counts" in expected:
+        check(expected["name"] + ": analytic minimizing policy",
+              [r["counts"] for r in result["selected_public_policy"]] == expected["counts"])
+    if result["optimal_ce"] is not None:
+        a, b = map(exact_pair, result["optimal_ce"])
+        check(expected["name"] + ": bounded CE conversion", -1 <= a <= b <= 1)
+
+
+def rejection_inputs(fixtures):
+    base = fixtures[0]["input"]
+
+    def clone():
+        return json.loads(json.dumps(base))
+    rows = [("duplicate_key", b'{"schema":"a","schema":"b"}')]
+    value = clone()
+    value["eta"] = [1.0, 1]
+    rows.append(("float", encoded(value)))
+    value = clone()
+    value["nodes"][1]["reward_q32_raw"] = True
+    rows.append(("boolean_reward", encoded(value)))
+    value = clone()
+    value["floor"][0] = ["-1", "1"]
+    rows.append(("negative_floor", encoded(value)))
+    value = clone()
+    del value["floor"]
+    rows.append(("missing_floor", encoded(value)))
+    value = clone()
+    value["nodes"][1]["qualities"][0] = None
+    rows.append(("null_quality", encoded(value)))
+    value = clone()
+    value["roots"][0]["weight"] = ["1", "2"]
+    rows.append(("root_probability_sum", encoded(value)))
+    value = clone()
+    value["nodes"][0]["branches"].pop()
+    rows.append(("missing_legal_action", encoded(value)))
+    value = clone()
+    value["nodes"][0]["complete"] = [False] * 4
+    rows.append(("illegal_stop", encoded(value)))
+    value = json.loads(json.dumps(fixtures[2]["input"]))
+    value["nodes"][3]["complete"] = [False] * 4
+    rows.append(("indistinguishable_menu_mismatch", encoded(value)))
+    value = clone()
+    value["nodes"][0]["branches"][0]["outcomes"][0]["next"] = 0
+    rows.append(("latent_cycle", encoded(value)))
+    value = clone()
+    value["nodes"].append(value["nodes"][1].copy())
+    rows.append(("unreachable_node", encoded(value)))
+    return rows
+
+
+class Incomplete(RuntimeError):
+    pass
+
+
+def expired(signum, frame):
+    raise TimeoutError("55-second process alarm")
+
+
+def self_identity():
+    fd = os.open(os.path.abspath(__file__), os.O_RDONLY | os.O_NOFOLLOW)
+    try:
+        before = os.fstat(fd)
+        need(stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and
+             0 < before.st_size <= 262144, "bounded regular source")
+        raw = os.read(fd, 262145)
+        after = os.fstat(fd)
+        version = lambda s: (s.st_dev, s.st_ino, s.st_mode, s.st_nlink, s.st_size, s.st_mtime_ns, s.st_ctime_ns)
+        need(version(before) == version(after) and len(raw) == before.st_size, "stable full source read")
+        return {"bytes": len(raw), "sha256": hashlib.sha256(raw).hexdigest()}
+    finally:
+        os.close(fd)
+
+
+def main():
+    global SHARED
+    report = {"schema": "hepta.public-history-floor-analytic-run.v1", "experiment": EXPERIMENT,
+              "passed": False, "status": "not_started", "actual_model_execution": False,
+              "actual_training_tree_admitted": False, "quality_floor_rule_changed": False}
+    error, out_ready, code = None, False, 1
+    try:
+        need(sys.platform == "linux" and sys.implementation.name == "cpython" and
+             tuple(sys.version_info[:3]) == (3, 13, 18), "fixed observed Colab CPython/Linux profile")
+        report["source"] = self_identity()
+        report["runtime"] = {"python": sys.version, "executable": sys.executable,
+                             "unconsumed_process_argument_count": max(0, len(sys.argv) - 1)}
+        for name, value in (("RLIMIT_AS", 256 * 1024**2), ("RLIMIT_FSIZE", 1024**2),
+                            ("RLIMIT_NOFILE", 32), ("RLIMIT_CORE", 0)):
+            resource.setrlimit(getattr(resource, name), (value, value))
+        resource.setrlimit(resource.RLIMIT_CPU, (55, 56))
+        os.nice(5)
+        signal.signal(signal.SIGALRM, expired)
+        signal.alarm(max(1, int(55 - (time.monotonic() - START))))
+        report["effective_limits"] = {name: list(resource.getrlimit(getattr(resource, name)))
+                                     for name in ("RLIMIT_AS", "RLIMIT_CPU", "RLIMIT_FSIZE", "RLIMIT_NOFILE", "RLIMIT_CORE")}
+        OUT.mkdir(mode=0o700)
+        out_ready = True
+        for name, source, expected_sha in MODULES:
+            check("embedded module " + name, hashlib.sha256(source.encode()).hexdigest() == expected_sha)
+            module = types.ModuleType(name)
+            module.__file__ = "<frozen " + name + ">"
+            sys.modules[name] = module
+            exec(source, module.__dict__)
+        core = sys.modules["public_history_floor"]
+        budget = core.Budget(seconds=45)
+        budget.deadline = min(budget.deadline, START + 45)
+        SHARED = budget
+        check("fixed fixture bytes", hashlib.sha256(FIXTURES_RAW.encode()).hexdigest() == FIXTURES_SHA)
+        check("fixed analytic expectation bytes", hashlib.sha256(EXPECTATIONS_RAW.encode()).hexdigest() == EXPECTATIONS_SHA)
+        fixtures = json.loads(FIXTURES_RAW)["cases"]
+        expected = json.loads(EXPECTATIONS_RAW)
+        check("nine fixed analytic cases", len(fixtures) == len(expected) == 9)
+        for index, (case, gold) in enumerate(zip(fixtures, expected)):
+            check("fixture name " + str(index), case["name"] == gold["name"])
+            result = core.solve(core.canonical(case["input"]), budget)
+            save("case_%02d.json" % index, result)
+            CASE_REPORTS.append({"name": case["name"], "status": result["status"],
+                                 "policies_checked": result["policies_checked"]})
+            if result["status"] == "unknown_resource":
+                raise Incomplete("shared budget exhausted before analytic suite completion")
+            verify_case(result, gold)
+        check("analytic exhaustive-policy total", sum(r["policies_checked"] for r in CASE_REPORTS) == 2101)
+        limited = core.solve(core.canonical(fixtures[8]["input"]), budget, policy_cap=1)
+        zero_budget = core.Budget(seconds=45, max_work=0)
+        zero_budget.deadline = budget.deadline
+        empty = core.solve(core.canonical(fixtures[0]["input"]), zero_budget)
+        save("unknown_cases.json", {"policy_cap": limited, "zero_work": empty})
+        if limited["status"] == "unknown_resource" and limited["policies_checked"] == 0:
+            raise Incomplete("shared budget exhausted before the fixed policy-cap case")
+        check("policy cap preserves unknown and incumbent", limited["status"] == "unknown_resource"
+              and not limited["enumeration_complete"] and limited["policies_checked"] == 1
+              and limited["feasibility"] == "feasible" and limited["selected_public_policy"] is not None)
+        check("incomplete lower bound not zero/missing", limited["optimal_partition"][0] == ["1", "16"])
+        check("zero work remains unknown", empty["status"] == "unknown_resource" and
+              empty["policies_checked"] == 0 and not empty["input_validated"] and empty["optimal_partition"] is None)
+        for name, raw in rejection_inputs(fixtures):
+            result = core.solve(raw, budget)
+            REJECTIONS.append({"name": name, "result": result})
+            if result["status"] == "unknown_resource":
+                raise Incomplete("shared budget exhausted during domain validation")
+            check("domain rejection " + name, result["status"] == "rejected_input" and
+                  result["optimal_partition"] is None and result["selected_public_policy"] is None)
+        save("rejections.json", REJECTIONS)
+        check("twelve fixed rejection examples", len(REJECTIONS) == 12)
+        report.update(passed=True, status="passed", analytic_cases_completed=9,
+                      exhaustive_policies_checked=2101, forced_unknown_cases=2, rejected_cases=12)
+        code = 0
+    except (Incomplete, TimeoutError) as exc:
+        error = {"type": type(exc).__name__, "message": str(exc)[:512]}
+        report.update(status="unknown_resource", error=error)
+        code = 2
+    except BaseException as exc:
+        error = {"type": type(exc).__name__, "message": str(exc)[:512]}
+        report.update(status="failed", error=error)
+        code = 1
+    finally:
+        signal.alarm(0)
+        if out_ready:
+            try:
+                if "rejections.json" not in ATTEMPTED:
+                    save("rejections.json", REJECTIONS)
+                report.update(checks=CHECKS, cases=CASE_REPORTS,
+                              checks_passed=sum(r["passed"] for r in CHECKS),
+                              checks_total=len(CHECKS), source_modules=MODULE_IDENTITIES,
+                              pre_publication_wall_seconds=time.monotonic() - START,
+                              arithmetic_work=(None if "budget" not in locals() else budget.work),
+                              own_usage_before_publication={"user_cpu_seconds": resource.getrusage(resource.RUSAGE_SELF).ru_utime,
+                                  "system_cpu_seconds": resource.getrusage(resource.RUSAGE_SELF).ru_stime,
+                                  "maxrss_bytes": resource.getrusage(resource.RUSAGE_SELF).ru_maxrss * 1024})
+                save("report.json", report)
+                save("failure.json", {"error": error, "attempted_files": ATTEMPTED[:],
+                     "unverified_partial_names": [n for n in ATTEMPTED if n not in FILES],
+                     "hard_kill_can_omit_final_metadata": True}, final=True)
+                save("manifest.json", {"schema": "hepta.public-history-floor-manifest.v1",
+                     "files": dict(FILES), "excludes_manifest_self": True,
+                     "written_sizes_are_not_independent_readback": True,
+                     "allocated_output_bytes_before_manifest": ALLOCATED}, final=True)
+            except BaseException as exc:
+                report["publication_error"] = {"type": type(exc).__name__, "message": str(exc)[:512]}
+                report["passed"] = False
+                code = 1
+    print(json.dumps({"passed": report["passed"], "status": report["status"],
+                      "files_written": len(FILES), "allocated_output_bytes": ALLOCATED,
+                      "error": report.get("error"), "publication_error": report.get("publication_error")},
+                     allow_nan=False), flush=True)
+    return code
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
