@@ -1105,3 +1105,6 @@ mod prompt_request_tests;
 
 #[path = "intelligence_intuition_selection_tests.rs"]
 mod intuition_selection_tests;
+
+#[path = "intelligence_intuition_assignment_tests.rs"]
+mod intuition_assignment_tests;

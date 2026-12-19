@@ -52,6 +52,7 @@ impl Error for NativeAbiError {}
 
 #[cfg(any(
     feature = "intuition-selection",
+    feature = "intuition-assignment",
     feature = "prompt-portfolio-selection",
     feature = "prompt-request-admission",
     feature = "knowledge-query-rules",
@@ -372,3 +373,8 @@ pub use prompt_portfolio_selection::prompt_portfolio_selection;
 mod intuition_selection;
 #[cfg(feature = "intuition-selection")]
 pub use intuition_selection::intuition_selection;
+
+#[cfg(feature = "intuition-assignment")]
+mod intuition_assignment;
+#[cfg(feature = "intuition-assignment")]
+pub use intuition_assignment::intuition_assignment;

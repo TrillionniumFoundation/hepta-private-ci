@@ -23,6 +23,10 @@ mod binding;
 #[path = "calibrated_selection.rs"]
 mod selection;
 
+#[cfg(any(feature = "hia-native", test))]
+#[path = "calibrated_assignment.rs"]
+mod assignment;
+
 pub use binding::canonical_calibrated_request_digest_v1;
 pub(crate) use binding::canonical_request_digest_with_risk;
 pub use binding::decide_calibrated_v2;
@@ -366,6 +370,15 @@ fn validate_request(request: &CalibratedDecisionRequestV1) -> Result<(), Calibra
     Ok(())
 }
 
+#[cfg(feature = "hia-native")]
+fn validate_assignment(
+    request: &CalibratedDecisionRequestV1,
+    eligible: &[&CalibratedActionCandidateV1],
+) -> Result<(), CalibratedError> {
+    assignment::validate_assignment(request, eligible)
+}
+
+#[cfg(not(feature = "hia-native"))]
 fn validate_assignment(
     request: &CalibratedDecisionRequestV1,
     eligible: &[&CalibratedActionCandidateV1],

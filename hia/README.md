@@ -375,9 +375,10 @@ be counted as current-product acceptance merely because their source is present.
 Run affected Rust packages through `just test -p <package>` for both feature
 selections. The full release, stateful owners, durable recovery, platform matrix,
 installation and legacy retirement remain separate acceptance requirements.
-Four components (`utf8_boundaries`, `uuid_matches`, `template_parser`,
-`ndu_fixed`) are retained only for comparison; their successors own the intended
-product paths. NDU production multiplication uses `types_fixed` operation 6;
+Five components (`utf8_boundaries`, `uuid_matches`, `template_parser`,
+`ndu_fixed`, `memory_cell_q12`) are retained only for comparison; their successors
+own the intended product paths. `memory_cell_q12_dot` replaces `memory_cell_q12`.
+NDU production multiplication uses `types_fixed` operation 6;
 the independent historical `ndu_fixed` oracle remains part of validation.
 
 The canonical product architecture, domain ownership and development process

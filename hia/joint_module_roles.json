@@ -2593,6 +2593,53 @@
       "abi_contract": "hia/intuition_selection.buffer_contract.json",
       "source_sha256": "5a2cbb1bfb9a08dc233bc50798c1576024e51e99a1ece775e102fdb342cfc0c1",
       "source_git_blob": "2b8b274b85fe1e9a9c58049b1d7ba5be9e0e7043"
+    },
+    {
+      "module": "intuition_assignment",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_assignment.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing calibrated::validate_assignment call after validate_request and the stable eligible filter, before risk and empty-eligible routing. HIA preserves deterministic early success and CounterBased full-stream/draw/first-ineligible-candidate/normalization error order. The host transports bounded original probabilities and membership flags, then maps an admitted error index to the original StableId string. Configured Agentd canonical_continuation reaches AgentdOwnerPortsV1::decide_intuition with its unchanged objective guard, budget and receipt binding; existing Intelligence shadow/qualification V2/V3/V4 paths retain their position. No randomness generation, provider default, authoritative owner or durable writer changes.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-assignment"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-assignment"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-assignment"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_assignment_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "cc314288b34383e0f1a16e958c566d3fb789bdff",
+      "abi_contract": "hia/intuition_assignment.buffer_contract.json",
+      "source_sha256": "68dcb92bba8b05f48b8854487aa2c64f435676a3aacca8bbfae3f500c36c6ee3",
+      "source_git_blob": "38c7909b2baae2c391ec5c2c2d5ce4cd640eec5d"
     }
   ],
   "platform_components": [
