@@ -204,7 +204,8 @@ fn small_fluctuations_keep_their_sensitivity_under_large_location_shifts() {
 
 #[test]
 fn anchor_offsets_keep_extreme_admitted_samples_bounded() {
-    let mut specification = profile(/*dimension*/ 1, CovarianceConventionV1::Increment).specification;
+    let mut specification =
+        profile(/*dimension*/ 1, CovarianceConventionV1::Increment).specification;
     specification.maximum_absolute_sample = 1e12;
     let p = checked(admit_covariance_profile(specification));
     let samples = [sample(vec![-1e12], -2.5e11), sample(vec![1e12], 2.5e11)];
