@@ -10,6 +10,11 @@ use std::sync::Mutex;
 
 type TestResult<T = ()> = Result<T, Box<dyn Error>>;
 
+#[path = "cpu_policy_native_tests.rs"]
+mod cpu_policy;
+#[path = "cpu_policy_consumer_tests.rs"]
+mod cpu_policy_consumer;
+
 /// Fixed A02 wire vectors shared with the OS consumer. This transport performs
 /// no native call and grants no capability; the real adapter parses every byte.
 struct A02Vectors {
@@ -108,14 +113,16 @@ fn production_owner_request_and_a02_wire_vectors_match() -> TestResult {
     Ok(())
 }
 
-struct Script {
-    replies: VecDeque<(u16, Result<Response, String>)>,
-    requests: Vec<Vec<u8>>,
-}
+type Script = codex_hepta_memory::Hos2ReadScript;
 
 struct ScriptedTransport(Arc<Mutex<Script>>);
 
 impl ControlTransport for ScriptedTransport {
+    fn read_only_transport(&self) -> Result<codex_hepta_memory::Hos2ReadOnlyTransport, String> {
+        Ok(codex_hepta_memory::Hos2ReadOnlyTransport::scripted_fixture(
+            Arc::clone(&self.0),
+        ))
+    }
     fn exchange(&self, input: &[u8], output: &mut [u8]) -> Result<(), String> {
         let mut script = self.0.lock().map_err(|error| error.to_string())?;
         script.requests.push(input.to_vec());

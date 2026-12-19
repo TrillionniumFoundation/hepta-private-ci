@@ -40,7 +40,87 @@ pub struct Hos2RetirementObservation {
     pub next_sequence: u64,
 }
 
+/// Read-only original source terminal. This DTO is neither a dispatch grant
+/// nor a retirement permit, and cannot append/reconcile another event.
+#[derive(Clone, Debug, serde::Serialize, serde::Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct ProductionRetainedHos2Terminal {
+    pub occurrence_key: String,
+    pub request_json: String,
+    pub terminal_json: String,
+    pub local_event_id: String,
+    pub state: LocalOutcomeState,
+}
+
 impl ProductionDurableWriter {
+    /// Observe the exact original durable K/D terminal under the live original
+    /// writer and one original SQLite barrier. Never dispatch or append.
+    pub async fn retained_hos2_terminal(
+        &self,
+        operation_id: &str,
+    ) -> Result<ProductionRetainedHos2Terminal, ProductionWriterError> {
+        self.verify_authority().await?;
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut transaction = self
+            .store
+            .begin_checkpoint_barrier()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        // Match the current owner's retirement ordering: an uncertain read
+        // settlement fences before Transaction can queue its rollback.
+        let settlement = attempt;
+        let retained: Result<_, ProductionWriterError> = async {
+            let retained = self
+                .lease
+                .retained_hos2_terminal(&mut transaction, operation_id)
+                .await?;
+            self.retirement_live_check()?;
+            Ok(retained)
+        }
+        .await;
+        transaction
+            .rollback()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        settlement.acknowledge();
+        self.verify_authority().await?;
+        retained
+    }
+
+    /// Observe, but do not reserve, the next D from the immutable source and
+    /// its complete verified terminal prefix. Admission still checks atomically.
+    pub async fn next_hos2_delivery_sequence(
+        &self,
+        boot_id: [u8; 16],
+        space_id: [u8; 16],
+    ) -> Result<u64, ProductionWriterError> {
+        self.verify_authority().await?;
+        let probe = Hos2DeliveryId::new(boot_id, space_id, /*sequence*/ 1)
+            .map_err(ProductionWriterError::Invalid)?;
+        let attempt = self.store.commit_gate.transition_attempt();
+        let mut transaction = self
+            .store
+            .begin_checkpoint_barrier()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        let settlement = attempt;
+        let next: Result<_, ProductionWriterError> = async {
+            let next = self
+                .lease
+                .next_hos2_delivery_sequence(&mut transaction, &probe)
+                .await?;
+            self.retirement_live_check()?;
+            Ok(next)
+        }
+        .await;
+        transaction
+            .rollback()
+            .await
+            .map_err(|error| ProductionWriterError::Durability(error.to_string()))?;
+        settlement.acknowledge();
+        next
+    }
+
     pub(super) async fn settle_hos2_protocol_conflict(
         &self,
         request: ProductionDispatchRequest,

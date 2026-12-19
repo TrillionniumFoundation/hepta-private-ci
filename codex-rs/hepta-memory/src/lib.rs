@@ -51,6 +51,31 @@ mod production_android_wire;
 mod production_calculator;
 mod production_cognitive_source_target;
 mod production_hos2;
+#[cfg(target_os = "linux")]
+mod production_hos2_cpu_policy;
+#[cfg(target_os = "linux")]
+mod production_hos2_read_usage;
+#[cfg(target_os = "linux")]
+pub use production_hos2_cpu_policy::Hos2CpuPolicyAdmission;
+#[cfg(target_os = "linux")]
+pub use production_hos2_cpu_policy::Hos2CpuPolicyClock;
+#[cfg(target_os = "linux")]
+pub use production_hos2_cpu_policy::Hos2CpuPolicyError;
+#[cfg(target_os = "linux")]
+pub use production_hos2_cpu_policy::Hos2CpuPolicyReservation;
+#[cfg(target_os = "linux")]
+pub use production_hos2_cpu_policy::Hos2CpuPolicySnapshot;
+#[cfg(target_os = "linux")]
+pub use production_hos2_read_usage::Hos2CpuUsage;
+#[cfg(target_os = "linux")]
+pub use production_hos2_read_usage::Hos2CpuUsageReader;
+#[cfg(target_os = "linux")]
+pub use production_hos2_read_usage::Hos2FrameResponse;
+#[cfg(target_os = "linux")]
+pub use production_hos2_read_usage::Hos2ReadOnlyTransport;
+#[cfg(target_os = "linux")]
+pub use production_hos2_read_usage::Hos2ReadScript;
+
 mod production_notes;
 mod production_writer;
 mod recall;
@@ -94,6 +119,7 @@ pub use production_hos2::HOS2_INSTALL_TOPIC_V1;
 pub use production_hos2::Hos2DeliveryId;
 pub use production_hos2::Hos2DeliveryObservation;
 pub use production_hos2::Hos2Device;
+pub use production_hos2::Hos2InstallAdmission;
 pub use production_hos2::Hos2InstallBudgetV1;
 pub use production_hos2::Hos2InstallContradiction;
 pub use production_hos2::Hos2InstallOutcome;
@@ -116,6 +142,7 @@ pub use production_notes::notes_operation_intent;
 pub use production_writer::Hos2RetirementObservation;
 pub use production_writer::Hos2RetirementPermit;
 pub use production_writer::NotesRetirementPermit;
+pub use production_writer::ProductionRetainedHos2Terminal;
 
 pub use shared_experience::MAX_SHARED_EXPERIENCE_READBACK_BYTES_V1;
 pub use shared_experience::SharedExperienceGrantV1;

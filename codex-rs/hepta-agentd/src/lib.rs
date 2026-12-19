@@ -7,6 +7,16 @@
 mod android_runtime;
 mod app_runtime;
 #[cfg(target_os = "linux")]
+mod native_hos2_owner;
+#[cfg(target_os = "linux")]
+pub use native_hos2_owner::AgentdG2NativeImage;
+#[cfg(target_os = "linux")]
+pub use native_hos2_owner::AgentdG2NativeOperationHost;
+#[cfg(target_os = "linux")]
+pub use native_hos2_owner::attach_g2_native_cpu_policy_host;
+#[cfg(target_os = "linux")]
+pub use native_hos2_owner::attach_g2_native_operation_host;
+#[cfg(target_os = "linux")]
 mod calculator_bootstrap;
 #[cfg(target_os = "linux")]
 mod calculator_recovery_process;
@@ -868,6 +878,10 @@ pub use calculator_channel::AgentdCalculatorRecoveryChannel;
 pub use calculator_observer::AgentdCalculatorStateObserver;
 
 #[cfg(target_os = "linux")]
+mod cpu_policy;
+#[cfg(target_os = "linux")]
+mod cpu_policy_consumer;
+#[cfg(target_os = "linux")]
 mod final_use_issuer;
 mod grant_provider_worker;
 #[cfg(target_os = "linux")]
@@ -893,6 +907,26 @@ pub use client::AgentdObjectiveWindow;
 #[cfg(target_os = "linux")]
 pub use client::ObjectiveClientMode;
 #[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_INTERVAL_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CPU_POLICY_MAX_AGE_NS;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuBudgetProposal;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuDemandSample;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicy;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyError;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::CpuPolicyKind;
+#[cfg(target_os = "linux")]
+pub use cpu_policy::ObservedCpuDemand;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicyConsumer;
+#[cfg(target_os = "linux")]
+pub use cpu_policy_consumer::CpuPolicySubmission;
+#[cfg(target_os = "linux")]
 pub use final_use_issuer::AgentdFinalUseIssuerError;
 #[cfg(target_os = "linux")]
 pub use final_use_issuer::AgentdFinalUseIssuerPeer;
@@ -900,6 +934,8 @@ pub use final_use_issuer::AgentdFinalUseIssuerPeer;
 pub use final_use_issuer::AgentdUnixFinalUseGrantProvider;
 #[cfg(target_os = "linux")]
 pub use hos2_device::AgentdHos2Device;
+#[cfg(target_os = "linux")]
+pub use hos2_device::AgentdHos2HistoryDevice;
 #[cfg(target_os = "linux")]
 pub use hos2_device::AgentdHos2Usage;
 #[cfg(unix)]

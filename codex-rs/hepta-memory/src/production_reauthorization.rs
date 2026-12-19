@@ -4,8 +4,9 @@ use super::*;
 use crate::operation_claims::ReauthorizationBinding;
 use crate::operation_claims::RejectionStage;
 
-/// Not Clone, Deserialize, public or constructible by a target. Only the two
-/// synchronous FinalUse error branches in the parent writer create this value.
+/// Not Clone, Deserialize, public or constructible by a generic target.
+/// The writer creates this only after synchronous FinalUse refusal or the
+/// concrete HOS2 adapter's witnessed policy refusal before its own install.
 pub(crate) struct PreBoundaryRejected {
     binding: ReauthorizationBinding,
     entered: DurableDispatchClaim,

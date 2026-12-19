@@ -7,6 +7,16 @@
 use std::fs::File;
 use std::os::fd::AsRawFd;
 
+#[path = "hos2_device_bootstrap.rs"]
+mod bootstrap;
+#[path = "hos2_history.rs"]
+mod history;
+
+pub use history::AgentdHos2HistoryDevice;
+
+use bootstrap::Attachment;
+use bootstrap::ProcessIdentity;
+
 use codex_hepta_memory::HOS2_CPU_PERIOD_NS;
 use codex_hepta_memory::Hos2DeliveryId;
 use codex_hepta_memory::Hos2DeliveryObservation;
@@ -46,30 +56,16 @@ pub struct AgentdHos2Device {
 /// The observer namespace identifies this process's capability space; it is
 /// not the controlled resource's stable object ID. A later write still needs
 /// the original owner's immutable intent, live authority and revision CAS.
-#[derive(Clone, Debug, Eq, PartialEq)]
-pub struct AgentdHos2Usage {
-    pub boot_id: [u8; 16],
-    pub observer_space_id: [u8; 16],
-    pub revision: u64,
-    pub sample_boottime_ns: u64,
-    pub cumulative_cpu_ns: u64,
-    pub window_start_ns: u64,
-    pub window_consumed_ns: u64,
-    pub active_cap_ns: u64,
-    pub active_period_ns: u64,
-    pub event_sequence: u64,
-    pub dropped_events: u64,
-}
+pub use codex_hepta_memory::Hos2CpuUsage as AgentdHos2Usage;
 
-struct Response {
-    status: u16,
-    revision: u64,
-    payload: Vec<u8>,
-}
+type Response = codex_hepta_memory::Hos2FrameResponse;
 
 /// A single synchronous ioctl exchange. Implementations cannot queue an
 /// effect, retry an ambiguous call, or retain either borrowed frame buffer.
 trait ControlTransport: Send + Sync {
+    fn read_only_transport(&self) -> Result<codex_hepta_memory::Hos2ReadOnlyTransport, String> {
+        Err("this transport has no closed read-only CPU admission".to_string())
+    }
     fn exchange(&self, input: &[u8], output: &mut [u8]) -> Result<(), String>;
 }
 
@@ -78,6 +74,12 @@ struct FileTransport {
 }
 
 impl ControlTransport for FileTransport {
+    fn read_only_transport(&self) -> Result<codex_hepta_memory::Hos2ReadOnlyTransport, String> {
+        self.file
+            .try_clone()
+            .map(codex_hepta_memory::Hos2ReadOnlyTransport::from_file)
+            .map_err(|error| error.to_string())
+    }
     fn exchange(&self, input: &[u8], output: &mut [u8]) -> Result<(), String> {
         let mut descriptor = [0_u8; 32];
         descriptor[..8].copy_from_slice(&(input.as_ptr() as u64).to_le_bytes());
@@ -103,6 +105,18 @@ impl ControlTransport for FileTransport {
 }
 
 impl AgentdHos2Device {
+    pub(crate) fn cpu_policy_reader(
+        &self,
+    ) -> Result<codex_hepta_memory::Hos2CpuUsageReader, String> {
+        codex_hepta_memory::Hos2CpuUsageReader::new(
+            self.transport.read_only_transport()?,
+            self.boot_id,
+            self.local_space,
+            self.observe_slot,
+            self.observe_generation,
+        )
+    }
+
     /// Attach only through an explicitly supplied, already-open process file
     /// and the existing HOS2BOOT v2 page. No environment switch enables effects
     /// and no authority, writer or signer is manufactured by this constructor.
@@ -110,16 +124,40 @@ impl AgentdHos2Device {
         Self::attach(Box::new(FileTransport { file }), bootstrap)
     }
 
+    /// Attach the current initial G2 manager or recovery image through its own
+    /// process-bound file and the sealed HOS2BOOT v3 page. Root must remain PID 1
+    /// and the actual parent. QueryAbi must independently match this image's
+    /// capability space. This does not create a writer, issuer or FinalUse grant.
+    pub fn from_g2_initial_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+        Self::attach_profile(
+            Box::new(FileTransport { file }),
+            bootstrap,
+            Attachment::InitialOwnerV3(ProcessIdentity::current()),
+        )
+    }
+
+    /// Attach the current G2 management successor through HOS2BOOT v4 (240
+    /// declared bytes). The generation is kernel discovery, not a Supervisor
+    /// registry generation or proof of saved retirement. History-only role 5
+    /// is deliberately outside this management constructor.
+    pub fn from_g2_successor_bootstrap(file: File, bootstrap: &[u8]) -> Result<Self, String> {
+        Self::attach_profile(
+            Box::new(FileTransport { file }),
+            bootstrap,
+            Attachment::SuccessorOwnerV4(ProcessIdentity::current()),
+        )
+    }
+
     fn attach(transport: Box<dyn ControlTransport>, bootstrap: &[u8]) -> Result<Self, String> {
-        if bootstrap.len() < 192
-            || &bootstrap[..8] != b"HOS2BOOT"
-            || read64(bootstrap, /*offset*/ 8)? != 2
-            || read64(bootstrap, /*offset*/ 24)? != 192
-            || bootstrap[192..].iter().any(|byte| *byte != 0)
-            || read64(bootstrap, /*offset*/ 176)? != HOS2_CPU_PERIOD_NS
-        {
-            return Err("invalid sealed HOS2 bootstrap discovery page".to_string());
-        }
+        Self::attach_profile(transport, bootstrap, Attachment::QualificationV2)
+    }
+
+    fn attach_profile(
+        transport: Box<dyn ControlTransport>,
+        bootstrap: &[u8],
+        attachment: Attachment,
+    ) -> Result<Self, String> {
+        attachment.validate(bootstrap)?;
         let manager_space = read16(bootstrap, /*offset*/ 112)?;
         let recovery_space = read16(bootstrap, /*offset*/ 128)?;
         let local_space = match read64(bootstrap, /*offset*/ 16)? {
@@ -160,7 +198,12 @@ impl AgentdHos2Device {
         {
             return Err("invalid HOS2 bootstrap management binding".to_string());
         }
-        let response = device.exchange(
+        device.check_query_abi()?;
+        Ok(device)
+    }
+
+    fn check_query_abi(&self) -> Result<(), String> {
+        let response = self.exchange(
             /*opcode*/ 1,
             /*sequence*/ 1,
             /*slot*/ 0,
@@ -170,7 +213,7 @@ impl AgentdHos2Device {
         if response.status != 0
             || response.revision != 0
             || response.payload.len() != 48
-            || read16(&response.payload, /*offset*/ 0)? != device.local_space
+            || read16(&response.payload, /*offset*/ 0)? != self.local_space
             || read32(&response.payload, /*offset*/ 16)? != 4096
             || read32(&response.payload, /*offset*/ 20)? != 40
             || read32(&response.payload, /*offset*/ 24)? != 64
@@ -178,9 +221,9 @@ impl AgentdHos2Device {
             || read64(&response.payload, /*offset*/ 32)? != 62
             || read64(&response.payload, /*offset*/ 40)? != 0
         {
-            return Err("native QueryAbi differs from HOS2BOOT v2".to_string());
+            return Err("native QueryAbi differs from the sealed HOS2 bootstrap".to_string());
         }
-        Ok(device)
+        Ok(())
     }
 
     /// Read the already-delegated CPU object once, without allocating D,
@@ -548,3 +591,7 @@ fn read16(bytes: &[u8], offset: usize) -> Result<[u8; 16], String> {
 #[cfg(test)]
 #[path = "hos2_device_tests.rs"]
 mod tests;
+
+#[cfg(test)]
+#[path = "hos2_device_bootstrap_tests.rs"]
+mod bootstrap_tests;

@@ -166,15 +166,55 @@ pub trait Hos2Device: Send + Sync {
     fn retire(&self, permit: &Hos2RetirementPermit) -> Result<Hos2RetirementObservation, String>;
 }
 
+/// General policy callback. Its refusal never proves non-entry: arbitrary
+/// implementations may have effects before error. Errors remain Indeterminate
+/// and cannot qualify this operation for a same-K/D retry.
+pub trait Hos2InstallAdmission: Send + Sync {
+    fn check(&self, request: &Hos2InstallBudgetV1) -> Result<(), String>;
+}
+
 /// Adapter attached to the existing ProductionFinalUseOutboxDispatcher. It
 /// does not hold a signer, alternate dispatcher, lease or mutable database.
 pub struct ProductionHos2Target {
     device: Arc<dyn Hos2Device>,
+    admission: Option<Admission>,
+}
+
+enum Admission {
+    General(Arc<dyn Hos2InstallAdmission>),
+    #[cfg(target_os = "linux")]
+    Cpu(Arc<crate::Hos2CpuPolicyAdmission>),
 }
 
 impl ProductionHos2Target {
     pub fn new(device: Arc<dyn Hos2Device>) -> Self {
-        Self { device }
+        Self {
+            device,
+            admission: None,
+        }
+    }
+
+    /// Attach an additional required policy check to this same native target.
+    /// Missing/expired proposal state cannot fall back to unguarded dispatch.
+    pub fn with_admission(
+        device: Arc<dyn Hos2Device>,
+        admission: Arc<dyn Hos2InstallAdmission>,
+    ) -> Self {
+        Self {
+            device,
+            admission: Some(Admission::General(admission)),
+        }
+    }
+
+    #[cfg(target_os = "linux")]
+    pub fn with_cpu_policy(
+        device: Arc<dyn Hos2Device>,
+        admission: Arc<crate::Hos2CpuPolicyAdmission>,
+    ) -> Self {
+        Self {
+            device,
+            admission: Some(Admission::Cpu(admission)),
+        }
     }
 
     pub(crate) fn retire(
@@ -214,48 +254,96 @@ impl ProductionHos2Target {
     }
 }
 
-impl ProductionOutboxTarget for ProductionHos2Target {
-    fn dispatch<'a>(&'a self, request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
+/// Refusal produced only by the closed CPU checker. Field privacy alone is
+/// not the proof: that path can execute no callback or effect-capable frame.
+/// General errors never construct this value. It conveys no authority.
+pub(crate) struct Hos2PolicyRefusal {
+    reason: String,
+}
+
+impl Hos2PolicyRefusal {
+    pub(crate) fn into_reason(self) -> String {
+        self.reason
+    }
+}
+
+impl ProductionHos2Target {
+    pub(crate) fn dispatch_with_policy<'a>(
+        &'a self,
+        request: ProductionDispatchRequest,
+    ) -> Result<ProductionDispatchFuture<'a>, Hos2PolicyRefusal> {
         // Deliberately evaluate before constructing the future, in the
         // original synchronous FinalUse consumer-entry closure. A later
         // revocation is ordered after that entry; no task is queued here.
         let outcome = match self.decode(&request) {
             Err(reason) => ProductionTargetOutcome::Rejected { reason },
-            Ok(payload) => match self.device.install(&payload) {
-                Ok(Hos2InstallOutcome::Contradiction(contradiction)) => {
-                    match Hos2ProtocolConflict::new(
-                        &request.occurrence_key,
-                        &payload,
-                        contradiction,
-                    ) {
-                        Ok(evidence) => ProductionTargetOutcome::Hos2ProtocolConflict {
-                            evidence: Box::new(evidence),
-                        },
-                        Err(reason) => ProductionTargetOutcome::Indeterminate { reason },
-                    }
-                }
-                Ok(Hos2InstallOutcome::Observed(observation)) => {
-                    match terminal(&payload, observation) {
-                        ProductionTerminalObservation::Hos2ProtocolConflict { evidence } => {
-                            ProductionTargetOutcome::Hos2ProtocolConflict { evidence }
+            Ok(payload) => {
+                if let Some(admission) = &self.admission {
+                    match admission {
+                        Admission::General(admission) => {
+                            if let Err(reason) = admission.check(&payload) {
+                                return Ok(Box::pin(async move {
+                                    ProductionTargetOutcome::Indeterminate { reason }
+                                }));
+                            }
                         }
-                        ProductionTerminalObservation::Applied { receipt } => {
-                            ProductionTargetOutcome::Committed { receipt }
-                        }
-                        ProductionTerminalObservation::NotApplied { reason } => {
-                            ProductionTargetOutcome::NotApplied { reason }
-                        }
-                        ProductionTerminalObservation::Indeterminate { reason }
-                        | ProductionTerminalObservation::Unavailable { reason }
-                        | ProductionTerminalObservation::Quarantined { reason } => {
-                            ProductionTargetOutcome::Indeterminate { reason }
+                        #[cfg(target_os = "linux")]
+                        Admission::Cpu(admission) => {
+                            admission
+                                .check(&payload)
+                                .map_err(|reason| Hos2PolicyRefusal { reason })?;
                         }
                     }
                 }
-                Err(reason) => ProductionTargetOutcome::Indeterminate { reason },
-            },
+                match self.device.install(&payload) {
+                    Ok(Hos2InstallOutcome::Contradiction(contradiction)) => {
+                        match Hos2ProtocolConflict::new(
+                            &request.occurrence_key,
+                            &payload,
+                            contradiction,
+                        ) {
+                            Ok(evidence) => ProductionTargetOutcome::Hos2ProtocolConflict {
+                                evidence: Box::new(evidence),
+                            },
+                            Err(reason) => ProductionTargetOutcome::Indeterminate { reason },
+                        }
+                    }
+                    Ok(Hos2InstallOutcome::Observed(observation)) => {
+                        match terminal(&payload, observation) {
+                            ProductionTerminalObservation::Hos2ProtocolConflict { evidence } => {
+                                ProductionTargetOutcome::Hos2ProtocolConflict { evidence }
+                            }
+                            ProductionTerminalObservation::Applied { receipt } => {
+                                ProductionTargetOutcome::Committed { receipt }
+                            }
+                            ProductionTerminalObservation::NotApplied { reason } => {
+                                ProductionTargetOutcome::NotApplied { reason }
+                            }
+                            ProductionTerminalObservation::Indeterminate { reason }
+                            | ProductionTerminalObservation::Unavailable { reason }
+                            | ProductionTerminalObservation::Quarantined { reason } => {
+                                ProductionTargetOutcome::Indeterminate { reason }
+                            }
+                        }
+                    }
+                    Err(reason) => ProductionTargetOutcome::Indeterminate { reason },
+                }
+            }
         };
-        Box::pin(async move { outcome })
+        Ok(Box::pin(async move { outcome }))
+    }
+}
+
+impl ProductionOutboxTarget for ProductionHos2Target {
+    fn dispatch<'a>(&'a self, request: ProductionDispatchRequest) -> ProductionDispatchFuture<'a> {
+        match self.dispatch_with_policy(request) {
+            Ok(future) => future,
+            Err(refusal) => Box::pin(async move {
+                ProductionTargetOutcome::Rejected {
+                    reason: refusal.into_reason(),
+                }
+            }),
+        }
     }
 }
 

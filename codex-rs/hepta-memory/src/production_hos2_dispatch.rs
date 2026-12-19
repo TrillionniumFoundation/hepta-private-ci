@@ -260,13 +260,53 @@ impl ProductionDurableWriter {
             if bound_entry.is_some() {
                 self.effect_entry_live_check(&entered_claim)?;
             }
-            if bound_entry.is_some() {
-                target_entry.dispatch_sync(request.clone())
+            if let Some(hos2) = target_entry.internal_hos2() {
+                Ok(hos2.dispatch_with_policy(request.clone()))
+            } else if bound_entry.is_some() {
+                target_entry.dispatch_sync(request.clone()).map(Ok)
             } else {
-                Ok(target.dispatch(request.clone()))
+                Ok(Ok(target.dispatch(request.clone())))
             }
         }) {
-            Ok(Ok(future)) => future,
+            Ok(Ok(Ok(future))) => future,
+            Ok(Ok(Err(refusal))) => {
+                let reason = refusal.into_reason();
+                if let Some(entry) = bound_entry {
+                    entry.release().await?;
+                }
+                if request.topic == crate::HOS2_INSTALL_TOPIC_V1
+                    && inherited_from_generation.is_none()
+                {
+                    // Only the concrete HOS2 policy path produces this value,
+                    // before calling install. Do not infer it from a transport,
+                    // original-owner or generic target error.
+                    let proof = PreBoundaryRejected::at_rejected_entry(
+                        self.reauthorization_binding(&request),
+                        entered_claim,
+                        dispatch_claim_event_id,
+                        operation_claims::RejectionStage::Entry,
+                        signed.grant.nonce,
+                    );
+                    operation_claims::record_rejection(&self.store, proof, now_unix_ms()?).await?;
+                } else {
+                    self.settle_pre_dispatch_rejection(
+                        &request,
+                        &dispatch_claim_event_id,
+                        inherited_from_generation.is_some(),
+                        reason.clone(),
+                    )
+                    .await?;
+                    let _ = operation_claims::mark_settled(
+                        &self.store,
+                        &entered_claim,
+                        now_unix_ms().unwrap_or(1),
+                    )
+                    .await;
+                }
+                return Err(ProductionWriterError::Invalid(format!(
+                    "HOS2 policy refused before native install: {reason}"
+                )));
+            }
             // A failed original-owner/claim check is not a FinalUse rejection
             // proof. Keep the durable entry Indeterminate and fence on drop.
             Ok(Err(error)) => return Err(error),

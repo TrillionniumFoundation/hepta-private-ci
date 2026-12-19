@@ -86,6 +86,15 @@ impl<'a> ProductionTargetEntry<'a> {
         Ok(())
     }
 
+    /// Only the retained concrete HOS2 adapter can report its policy refusal.
+    /// The writer does not accept a generic target's error as non-entry proof.
+    pub(super) fn internal_hos2(&self) -> Option<&'a ProductionHos2Target> {
+        match self.0 {
+            EntryKind::Hos2(target) => Some(target),
+            _ => None,
+        }
+    }
+
     pub(super) fn internal_cognitive(&self) -> Option<&'a CognitiveSourceOutboxTarget> {
         match self.0 {
             EntryKind::Cognitive(target) => Some(target),
