@@ -136,13 +136,13 @@ block entry(source:readbuf,amplification:u64)
   latency:u64 = buffer.load.u64.le(source,latency_at)
   latency_bad:bool = compare.gt(execution,latency)
   branch latency_bad yes() allocation(source,amplification)
-block allocation(als:readbuf,alamp:u64)
+block allocation(allocation_source:readbuf,alamp:u64)
   allocation_at:usize = const() {"value":32}
-  allocation:u64 = buffer.load.u64.le(als,allocation_at)
+  allocation:u64 = buffer.load.u64.le(allocation_source,allocation_at)
   allocation_limit_at:usize = const() {"value":48}
-  allocation_limit:u64 = buffer.load.u64.le(als,allocation_limit_at)
+  allocation_limit:u64 = buffer.load.u64.le(allocation_source,allocation_limit_at)
   allocation_bad:bool = compare.gt(allocation,allocation_limit)
-  branch allocation_bad yes() checkpoint(als,alamp)
+  branch allocation_bad yes() checkpoint(allocation_source,alamp)
 block checkpoint(cs:readbuf,camp:u64)
   checkpoint_at:usize = const() {"value":16}
   checkpoint:u64 = buffer.load.u64.le(cs,checkpoint_at)
