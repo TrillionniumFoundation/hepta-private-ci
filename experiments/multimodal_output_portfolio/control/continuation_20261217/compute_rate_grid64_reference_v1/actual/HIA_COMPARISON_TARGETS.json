@@ -1,0 +1,574 @@
+{
+  "schema": "hepta.grid64.actual-reference-hia-comparison-inputs.v1",
+  "reference_job": "1a28c2292e6-774e-7011",
+  "reference_source_git": "8e77dc638c587c9398879c599ec8af1e4d21a80b",
+  "original_report_git": "833300fb28225b1d5bd07ccb8acb6f65a4a5bd86",
+  "original_manifest_git": "65da485490c6b40a6a3013cb26b35091a55f44ef",
+  "complete_reception_git": "716ee4dd5ff93ecceb7d475a39a4bcde094744ca",
+  "structural_verification_git": "84a28f6c61a7f75824e30ff0324a9829fa85ac4a",
+  "hia_candidate_git": "5f3fe06a88d29264c11713444b4dbdb9fdefe043",
+  "hia_candidate_SHA256": "4c9a0c7b6d05c5b0a5766fd843fd5b9c8024988411506424c170989982199da6",
+  "hia_static_peer_git": "21a93ca58387eeb7b9dde35e919da8c25fb86f8d",
+  "comparison_fields": [
+    "counts",
+    "gap_int",
+    "packed_word"
+  ],
+  "input_packing": {
+    "h": "sum((h_i+1024) << (12*i)); input upper bits 48..63 zero; each field <=2048",
+    "d": "sum(d_i << (11*i)); input upper bits 44..63 zero; each field <=1024"
+  },
+  "output_packing": "sum(count_i << (7*i)) + (gap_int << 28)",
+  "rows": [
+    {
+      "index": 0,
+      "case": "linear_first",
+      "input_h": [
+        16,
+        0,
+        -5,
+        -9
+      ],
+      "input_d": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_encoded_decimal": "69767369065488",
+      "d_encoded_decimal": "0",
+      "actual_counts": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "64",
+      "source_case_file": "case_00.jsonl",
+      "source_case_git_blob": "b48a01cc4b656ccbae432ac8bdba15050e4b6100",
+      "source_case_SHA256": "accead7aa438dcef98f7452d419fd49d2a044a1efa4a8c372666f15313f7dacd",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "4cb13ac02051132b4fef1d4ac5e9ca69aa2c8e4e527022eb7759f55d2f369d76",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 1,
+      "case": "negative_budget",
+      "input_h": [
+        -3,
+        -1,
+        -2,
+        -8
+      ],
+      "input_d": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_encoded_decimal": "69836138869757",
+      "d_encoded_decimal": "0",
+      "actual_counts": [
+        0,
+        64,
+        0,
+        0
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "8192",
+      "source_case_file": "case_01.jsonl",
+      "source_case_git_blob": "04c68052449c7f0ac0cc2366ecb410ca3d9bb6d4",
+      "source_case_SHA256": "d784dce850853e068693bb777c736a1a3bb6eedd36bf98aeb63b916699ab5e49",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "81ae286761d60e2d6b3bf2fea5bdb759c27a8eddad272c97b070766d2566255c",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 2,
+      "case": "all_ties",
+      "input_h": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_d": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "h_encoded_decimal": "70385928242176",
+      "d_encoded_decimal": "0",
+      "actual_counts": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "64",
+      "source_case_file": "case_02.jsonl",
+      "source_case_git_blob": "3b489167b0c015d160f9c6acfc0303ed0497cefc",
+      "source_case_SHA256": "e6daa3dc0a4dc116ef7d97bfe01cd38c423ebfc42a624e354b77741ca0f42b46",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "20b326308aead56fa791410a68fed8faae986b6347c3a6ab18a80b0c8f64c8ff",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 3,
+      "case": "symmetric",
+      "input_h": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_d": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "h_encoded_decimal": "70385928242176",
+      "d_encoded_decimal": "8594130945",
+      "actual_counts": [
+        16,
+        16,
+        16,
+        16
+      ],
+      "actual_gap_int": 576,
+      "actual_packed_word_decimal": "154652641296",
+      "source_case_file": "case_03.jsonl",
+      "source_case_git_blob": "75e26658292ccbf909b028c0d51679abfbbacfe3",
+      "source_case_SHA256": "a11b6b5f557dd9c0fe329de97ce6d65d5df5c91675ee5c71fc2d86c2652941d8",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "06bdaf5d92eaf7da86745d1a170ea8ebb3fa0b6ec9e363e9cf970689b184bde2",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 4,
+      "case": "weighted",
+      "input_h": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "input_d": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "h_encoded_decimal": "70385928242176",
+      "d_encoded_decimal": "34372325377",
+      "actual_counts": [
+        2,
+        9,
+        19,
+        34
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "71615618",
+      "source_case_file": "case_04.jsonl",
+      "source_case_git_blob": "59a1ae627b9da40c188450a5f7875e7f3518d229",
+      "source_case_SHA256": "0a13d5e1c817263b768b7934452117b89821a8214eb564be6deff82563fc4d10",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "e016114c190e9aa9285df77be7302e2bf32870c15fe5a89b7fd54e6e47cf5c45",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 5,
+      "case": "mixed",
+      "input_h": [
+        2,
+        -1,
+        0,
+        1
+      ],
+      "input_d": [
+        3,
+        2,
+        4,
+        1
+      ],
+      "h_encoded_decimal": "70454647714818",
+      "d_encoded_decimal": "8606715907",
+      "actual_counts": [
+        42,
+        3,
+        17,
+        2
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "4473258",
+      "source_case_file": "case_05.jsonl",
+      "source_case_git_blob": "b82335148923c88fb8a500fc84a79f5ec3488022",
+      "source_case_SHA256": "267b9eba4f03507abed02d4658dd52897c4531a5e0fca0dd64f99c4a654656a8",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "1d0b5121afcc7e4ae98519cf80be3ae75fec49857c8ef6952360c1139b2a176e",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 6,
+      "case": "boundary",
+      "input_h": [
+        1024,
+        -1024,
+        1024,
+        -1024
+      ],
+      "input_d": [
+        1024,
+        0,
+        512,
+        1024
+      ],
+      "h_encoded_decimal": "34359740416",
+      "d_encoded_decimal": "8798240506880",
+      "actual_counts": [
+        50,
+        0,
+        12,
+        2
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "4390962",
+      "source_case_file": "case_06.jsonl",
+      "source_case_git_blob": "91543173a4ab252d04ca7e52cacd9980acb49d4b",
+      "source_case_SHA256": "b5823fbdf754ae1803110af5bf6ad3a38801fb9534e2a918ee9e6fe2527739bf",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "626e2125c2f9c4ecc6b8f1d2158348820c3941ab8533a433b8aa08091a07cc0b",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 7,
+      "case": "one_sqrt",
+      "input_h": [
+        5,
+        4,
+        3,
+        2
+      ],
+      "input_d": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "h_encoded_decimal": "70523417543685",
+      "d_encoded_decimal": "8589934592",
+      "actual_counts": [
+        62,
+        0,
+        0,
+        2
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "4194366",
+      "source_case_file": "case_07.jsonl",
+      "source_case_git_blob": "0841e1f965f40410b21e560b6600818a97ff0e28",
+      "source_case_SHA256": "35569af967b13d27c90a2ecfde11927fa70ea984f2b523ee9da00667c5877811",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "f5ab5813a712adab7054ce5dc8fecf25af4b8243014d4c765d5aaaecbf2c0a7c",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 8,
+      "case": "seed_61001",
+      "input_h": [
+        -1,
+        3,
+        7,
+        -5
+      ],
+      "input_d": [
+        5,
+        3,
+        6,
+        5
+      ],
+      "h_encoded_decimal": "70042448311295",
+      "d_encoded_decimal": "42974844933",
+      "actual_counts": [
+        3,
+        3,
+        56,
+        2
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "5112195",
+      "source_case_file": "case_08.jsonl",
+      "source_case_git_blob": "fe8cf953cf10865361f99a1fff3a520409cd5e32",
+      "source_case_SHA256": "3ae4309a3074cc3fa3a45b79383ecdbdf160c85aebf3c185690dc67ea81b3083",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "031cca1f327bb892c460c615338bfec24cbb3f0b75bbb332d87d5dd2bc9e94fd",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 9,
+      "case": "seed_61002",
+      "input_h": [
+        4,
+        -4,
+        2,
+        -3
+      ],
+      "input_d": [
+        4,
+        3,
+        0,
+        5
+      ],
+      "h_encoded_decimal": "70179803350020",
+      "d_encoded_decimal": "42949679108",
+      "actual_counts": [
+        58,
+        1,
+        0,
+        5
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "10485946",
+      "source_case_file": "case_09.jsonl",
+      "source_case_git_blob": "5298164df682faccb00d83476347febcabe4805a",
+      "source_case_SHA256": "011bed9d6c8038ec9b0e3a01ecb808f6e6d107326ad4e9c4bd7a1668a945a39f",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "998a75df2bc76971c6e124e89b71f04016f19573a4c7b26f24405d3c08770748",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 10,
+      "case": "seed_61003",
+      "input_h": [
+        -3,
+        3,
+        -5,
+        0
+      ],
+      "input_d": [
+        5,
+        8,
+        1,
+        2
+      ],
+      "h_encoded_decimal": "70385844368381",
+      "d_encoded_decimal": "17184079877",
+      "actual_counts": [
+        4,
+        59,
+        0,
+        1
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "2104708",
+      "source_case_file": "case_10.jsonl",
+      "source_case_git_blob": "bb559ca2b95060859999752a28fb8d0e665eb018",
+      "source_case_SHA256": "f8900cd299fd62a9e4ed32aa285ee794baafebdb6f3dbecc91c540f1a6d9e016",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "01276be776fb4e44c41d7c290cd6ee7153d178cc5bbfe0518926bcc05fda191b",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 11,
+      "case": "seed_61004",
+      "input_h": [
+        -7,
+        1,
+        -6,
+        -8
+      ],
+      "input_d": [
+        0,
+        0,
+        4,
+        3
+      ],
+      "h_encoded_decimal": "69836071769081",
+      "d_encoded_decimal": "25786580992",
+      "actual_counts": [
+        0,
+        57,
+        5,
+        2
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "4283520",
+      "source_case_file": "case_11.jsonl",
+      "source_case_git_blob": "624e4e53e015832b92a865e3aacd7a8bd57f9da6",
+      "source_case_SHA256": "270e02c922f445a909cec50f0f2f63124a54d662a1ccb949e3d0441dbc4e99d6",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "59e51c4a812f29990dbaf2374428ae95ebcb49602ed696f5098647cb9562d314",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 12,
+      "case": "seed_61005",
+      "input_h": [
+        3,
+        3,
+        2,
+        -2
+      ],
+      "input_d": [
+        6,
+        5,
+        4,
+        1
+      ],
+      "h_encoded_decimal": "70248522855427",
+      "d_encoded_decimal": "8606722054",
+      "actual_counts": [
+        32,
+        23,
+        9,
+        0
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "150432",
+      "source_case_file": "case_12.jsonl",
+      "source_case_git_blob": "7147668f04535b047c80d52d259b952ee31e4326",
+      "source_case_SHA256": "43bc3110271c2d1cf215aff6172b93f76f4b02c4ad5f169e3e4b2db404863154",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "81dfb8eb290adc990a255fb635eb0d9c015d20c2c2284e4ba609dbe7968ed723",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 13,
+      "case": "seed_61006",
+      "input_h": [
+        -7,
+        -3,
+        7,
+        -3
+      ],
+      "input_d": [
+        6,
+        5,
+        5,
+        1
+      ],
+      "h_encoded_decimal": "70179887240185",
+      "d_encoded_decimal": "8610916358",
+      "actual_counts": [
+        2,
+        3,
+        59,
+        0
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "967042",
+      "source_case_file": "case_13.jsonl",
+      "source_case_git_blob": "1710b484be9aa5dfaa430510b0e06a3dfc68919c",
+      "source_case_SHA256": "4f38f21d2dcf195cabf88c97f568a5698f33e850d72f75e97c2759fa86f186af",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "3354ff2a3bf1698b371dc99cd59fb336741d5dd76b173d7acf13032a8051467a",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 14,
+      "case": "seed_61007",
+      "input_h": [
+        8,
+        6,
+        -3,
+        6
+      ],
+      "input_d": [
+        2,
+        7,
+        1,
+        8
+      ],
+      "h_encoded_decimal": "70798194795528",
+      "d_encoded_decimal": "68723685378",
+      "actual_counts": [
+        5,
+        26,
+        0,
+        33
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "69209349",
+      "source_case_file": "case_14.jsonl",
+      "source_case_git_blob": "1efd77d29e94248906ebfd6c280060e88ab32d8e",
+      "source_case_SHA256": "020ab1e883efdde4138b866bcb0974ddf3f81e20f4674b87a7948d051cde50fb",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "0e09f746e3bc6754acc5fdcef7b351874fba251708325fc894f10dd9617a595a",
+      "oracle_or_RNG_reexecuted": false
+    },
+    {
+      "index": 15,
+      "case": "seed_61008",
+      "input_h": [
+        1,
+        2,
+        1,
+        -3
+      ],
+      "input_d": [
+        2,
+        7,
+        8,
+        2
+      ],
+      "h_encoded_decimal": "70179786597377",
+      "d_encoded_decimal": "17213437954",
+      "actual_counts": [
+        2,
+        32,
+        29,
+        1
+      ],
+      "actual_gap_int": 0,
+      "actual_packed_word_decimal": "2576386",
+      "source_case_file": "case_15.jsonl",
+      "source_case_git_blob": "b3f1f8f725a7e9a8411d714c5e6fabda54047758",
+      "source_case_SHA256": "62d3f99b4271fde65b9945afe4bd5f73ff64dc9826e3076c1024e81893e719fa",
+      "trace_rows": 64,
+      "oracle_reported_enumerated": 47905,
+      "oracle_enumeration_sha256": "00c257d5644399b9d5fcab634f497d85eee9c23377adeb8d383699e7b27bd835",
+      "oracle_or_RNG_reexecuted": false
+    }
+  ],
+  "reported_reference_packing_boundary": {
+    "counts": [
+      64,
+      0,
+      0,
+      0
+    ],
+    "gap": 1048576,
+    "word_decimal": "281474976710720"
+  },
+  "scope": {
+    "whole_original_case_records_available": true,
+    "arithmetic_derived_input_packing_only": true,
+    "HIA_context_created": false,
+    "HIA_candidate_emitted": false,
+    "HIA_VM_or_native_evaluated": false,
+    "HIA_actual_output_compared": false,
+    "signed_or_loop_native_refinement_claim": false,
+    "reference_oracle_or_RNG_rerun": false
+  },
+  "supersedes_provisional_mapping": "6f08ee423fe924d748aa584084ee7271428a96d8",
+  "provisional_missing_leaf_status_no_longer_current": true
+}

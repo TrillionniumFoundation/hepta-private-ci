@@ -1,0 +1,269 @@
+{
+  "schema": "hepta.hia-grid64.contract-recovery.v1",
+  "source_discovery_git": "262c21d5413526eedef02027848bdd5f57fa4f5a",
+  "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+  "scope": "Six exact retained-artifact normal read-only observations; no new candidate, context, emit, evaluate, process, adoption or ref action",
+  "records": [
+    {
+      "name": "validation",
+      "args": {
+        "artifact": {
+          "id": "a-c44f5abd37ed48889be24b108428ee19",
+          "sha256": "32cab06e6b8b75e9afb7aea35041e69c6ab002b8084930c8fa6477b07d1f7b32",
+          "uri": "hia://artifacts/f3d446bccb3a4030b15744a695ea3b38"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OBSERVATION_UNAVAILABLE\",\"details_artifact\":null,\"message\":\"Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=17987843 initial_us=3659441 read_us=4265193 final_us=10063208 page_reads=1 validated_pages=1 windows=1 prefix_stdout=3348 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a25a40cdde-e37d-222f7\",\"report_artifact\":null,\"request_sha256\":\"f7dd9745129b11bfbc9c6bc690c7602d528fb190c30441732dc05a5d08c38ae6\"},\"request_id\":\"hia_f7dd9745129b11bfbc9c6bc690c7602d528fb190c30441732dc05a5d08c38ae6\",\"status\":\"unknown\"}"
+            }
+          ],
+          "structuredContent": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "error": {
+              "code": "HIA_OBSERVATION_UNAVAILABLE",
+              "details_artifact": null,
+              "message": "Complete terminal output could not be authenticated. stage=final_publication cause=publication_changed elapsed_us=17987843 initial_us=3659441 read_us=4265193 final_us=10063208 page_reads=1 validated_pages=1 windows=1 prefix_stdout=3348 prefix_stderr=0. Observe this exact original request; a disconnected observation does not establish termination.",
+              "phase": "runtime_observation",
+              "retry_action": "observe_original"
+            },
+            "operation": {
+              "host": "x230",
+              "job_id": "1a25a40cdde-e37d-222f7",
+              "report_artifact": null,
+              "request_sha256": "f7dd9745129b11bfbc9c6bc690c7602d528fb190c30441732dc05a5d08c38ae6"
+            },
+            "request_id": "hia_f7dd9745129b11bfbc9c6bc690c7602d528fb190c30441732dc05a5d08c38ae6",
+            "status": "unknown",
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "workload_schema",
+      "args": {
+        "artifact": {
+          "id": "a-887aa5b3975d45e58d602c8e6018693e",
+          "sha256": "5d1954330e2e7a4ed6916155a54889afded19d85d8bfb2cbd6ff2fe8396e7de4",
+          "uri": "hia://artifacts/675145b2ee364650a5d28a3684318f24"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a246a7e268-e37d-1027b\",\"report_artifact\":null,\"request_sha256\":\"60fdfb2724d8170717c463ac59159eec6e18982a7e67c97b14c7ef5bab74cfe5\"},\"request_id\":\"hia_60fdfb2724d8170717c463ac59159eec6e18982a7e67c97b14c7ef5bab74cfe5\",\"status\":\"unknown\"}"
+            }
+          ],
+          "structuredContent": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "error": {
+              "code": "HIA_OPERATION_UNKNOWN",
+              "details_artifact": null,
+              "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+              "phase": "runtime_observation",
+              "retry_action": "observe_original"
+            },
+            "operation": {
+              "host": "x230",
+              "job_id": "1a246a7e268-e37d-1027b",
+              "report_artifact": null,
+              "request_sha256": "60fdfb2724d8170717c463ac59159eec6e18982a7e67c97b14c7ef5bab74cfe5"
+            },
+            "request_id": "hia_60fdfb2724d8170717c463ac59159eec6e18982a7e67c97b14c7ef5bab74cfe5",
+            "status": "unknown",
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "artifact",
+      "args": {
+        "artifact": {
+          "id": "a-7f3dcd5c8a4445459669778bf1395a9b",
+          "sha256": "446331ac5e87a161a49a3df0330aabf3d38273b481c4637ebc15ff28635c1d1a",
+          "uri": "hia://artifacts/c28057fef18d43b9af3b5147ba143392"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a25fd9c921-10ced-38b1\",\"report_artifact\":null,\"request_sha256\":\"2b34321f0112810db3b9e8982ec2eb70c81617e1be80163f03678673be7fc184\"},\"request_id\":\"hia_2b34321f0112810db3b9e8982ec2eb70c81617e1be80163f03678673be7fc184\",\"status\":\"unknown\"}"
+            }
+          ],
+          "structuredContent": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "error": {
+              "code": "HIA_OPERATION_UNKNOWN",
+              "details_artifact": null,
+              "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+              "phase": "runtime_observation",
+              "retry_action": "observe_original"
+            },
+            "operation": {
+              "host": "x230",
+              "job_id": "1a25fd9c921-10ced-38b1",
+              "report_artifact": null,
+              "request_sha256": "2b34321f0112810db3b9e8982ec2eb70c81617e1be80163f03678673be7fc184"
+            },
+            "request_id": "hia_2b34321f0112810db3b9e8982ec2eb70c81617e1be80163f03678673be7fc184",
+            "status": "unknown",
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "compiler",
+      "args": {
+        "artifact": {
+          "id": "a-6a9f7920baf24338a5425ee584a11013",
+          "sha256": "94bfd4ff8f4710cbbcebcdbec9fc4bc509ddae5e1bf29c22f401dca129bdcc06",
+          "uri": "hia://artifacts/96759a24611642789504a19c5cf0b1d5"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a25a40cddd-e37d-222f6\",\"report_artifact\":null,\"request_sha256\":\"f80b560882a5bb649c98b5dc02cbaf2369ad740490a7cdc34f14ca41e3a02c8d\"},\"request_id\":\"hia_f80b560882a5bb649c98b5dc02cbaf2369ad740490a7cdc34f14ca41e3a02c8d\",\"status\":\"unknown\"}"
+            }
+          ],
+          "structuredContent": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "error": {
+              "code": "HIA_OPERATION_UNKNOWN",
+              "details_artifact": null,
+              "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+              "phase": "runtime_observation",
+              "retry_action": "observe_original"
+            },
+            "operation": {
+              "host": "x230",
+              "job_id": "1a25a40cddd-e37d-222f6",
+              "report_artifact": null,
+              "request_sha256": "f80b560882a5bb649c98b5dc02cbaf2369ad740490a7cdc34f14ca41e3a02c8d"
+            },
+            "request_id": "hia_f80b560882a5bb649c98b5dc02cbaf2369ad740490a7cdc34f14ca41e3a02c8d",
+            "status": "unknown",
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "objective",
+      "args": {
+        "artifact": {
+          "id": "a-c36842f87f6b4e39bae4e4ae696f4d99",
+          "sha256": "d4a9b4f4db91f673c6ea7456600c7e326f9a9e9f6b76d084917d94d260a72894",
+          "uri": "hia://artifacts/8ceeb2b22b3c4dfa9d822f1eed5c3702"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a246a7e239-e37d-1027a\",\"report_artifact\":null,\"request_sha256\":\"358e243c20fc4114bdcf97a311006990c1c195f78a8460a7c450806c55fe0951\"},\"request_id\":\"hia_358e243c20fc4114bdcf97a311006990c1c195f78a8460a7c450806c55fe0951\",\"status\":\"unknown\"}"
+            }
+          ],
+          "structuredContent": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "error": {
+              "code": "HIA_OPERATION_UNKNOWN",
+              "details_artifact": null,
+              "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+              "phase": "runtime_observation",
+              "retry_action": "observe_original"
+            },
+            "operation": {
+              "host": "x230",
+              "job_id": "1a246a7e239-e37d-1027a",
+              "report_artifact": null,
+              "request_sha256": "358e243c20fc4114bdcf97a311006990c1c195f78a8460a7c450806c55fe0951"
+            },
+            "request_id": "hia_358e243c20fc4114bdcf97a311006990c1c195f78a8460a7c450806c55fe0951",
+            "status": "unknown",
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "name": "cost",
+      "args": {
+        "artifact": {
+          "id": "a-04fa045a94a54e5c93ad9e1014bfe7e3",
+          "sha256": "ee3a4252feca5e550148db8cf5310c3e3b0b29ef872394ec45d5ae3ad8839972",
+          "uri": "hia://artifacts/2466c496416e420097a8b0cd8b120c7c"
+        },
+        "catalog_sha256": "61325aadc2fa6740c84037227c9410f5e299267d908cfbbd0be6b05eedfbfbf8",
+        "max_bytes": 65536
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "{\"contract_version\":\"hepta.hia.agent-native.v1\",\"error\":{\"code\":\"HIA_OPERATION_UNKNOWN\",\"details_artifact\":null,\"message\":\"The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.\",\"phase\":\"runtime_observation\",\"retry_action\":\"observe_original\"},\"operation\":{\"host\":\"x230\",\"job_id\":\"1a246a7e1c7-e37d-10277\",\"report_artifact\":null,\"request_sha256\":\"5121ee7e0f2c465a35e8e5fdbd5c514a644a42e82fd589d9e605043ddc20c396\"},\"request_id\":\"hia_5121ee7e0f2c465a35e8e5fdbd5c514a644a42e82fd589d9e605043ddc20c396\",\"status\":\"unknown\"}"
+            }
+          ],
+          "structuredContent": {
+            "contract_version": "hepta.hia.agent-native.v1",
+            "error": {
+              "code": "HIA_OPERATION_UNKNOWN",
+              "details_artifact": null,
+              "message": "The original job has no confirmed terminal outcome. Observe this same tool and request key; do not allocate a replacement.",
+              "phase": "runtime_observation",
+              "retry_action": "observe_original"
+            },
+            "operation": {
+              "host": "x230",
+              "job_id": "1a246a7e1c7-e37d-10277",
+              "report_artifact": null,
+              "request_sha256": "5121ee7e0f2c465a35e8e5fdbd5c514a644a42e82fd589d9e605043ddc20c396"
+            },
+            "request_id": "hia_5121ee7e0f2c465a35e8e5fdbd5c514a644a42e82fd589d9e605043ddc20c396",
+            "status": "unknown",
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "authenticated_contract_bodies_received": 0,
+  "terminal_not_inferred": true,
+  "request_identity_preserved": true
+}
