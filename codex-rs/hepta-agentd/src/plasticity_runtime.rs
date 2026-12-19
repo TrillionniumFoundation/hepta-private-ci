@@ -665,6 +665,16 @@ fn estimate_parameter_request(
             (evaluation.bundle.future_window_ids.len(), 256),
             (evaluation.bundle.metrics.len(), 512),
             (evaluation.metric_roles.len(), 256),
+            (evaluation.qualification.snapshot_ids.len(), 256),
+            (
+                evaluation
+                    .qualification
+                    .decision
+                    .decision
+                    .failed_metrics
+                    .len(),
+                256,
+            ),
         ] {
             bytes = add_charge(bytes, count, charge)?;
             evaluation_items = evaluation_items

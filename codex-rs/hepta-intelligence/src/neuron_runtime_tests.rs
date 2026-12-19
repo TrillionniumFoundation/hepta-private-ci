@@ -12,6 +12,7 @@ use codex_hepta_infer_core::NeuronModelRuntimeTupleV1;
 use codex_hepta_infer_core::build_neuron_feature_receipt_v1;
 use codex_hepta_neuron::JournalAnchor;
 use codex_hepta_neuron::JournalScope;
+use codex_hepta_neuron::LocalModelRuntimeReceiptV1;
 use codex_hepta_neuron::NeuronCalibrationProfileV1;
 use codex_hepta_neuron::NeuronModelError;
 use codex_hepta_neuron::NeuronModelOutputV1;
@@ -22,6 +23,7 @@ use codex_hepta_neuron::NeuronRuntimeConfigV1;
 use codex_hepta_neuron::SparseConfig;
 use codex_hepta_neuron::WitnessStoreError;
 use codex_hepta_neuron::canonical_feature_vector_digest_v1;
+use codex_hepta_neuron::canonical_model_output_digest_v1;
 use codex_hepta_types::Digest32;
 use codex_hepta_types::Generation;
 use codex_hepta_types::StableId;
@@ -243,4 +245,77 @@ fn named_product_caller_runs_through_runtime_without_extra_authority() {
     assert!(!output.tick.abstain);
     assert!(!output.signal.authority.grants_any());
     assert!(checked(runtime.current_anchor()).is_some());
+}
+
+struct Model {
+    calls: usize,
+}
+
+impl NeuronModelPort for Model {
+    fn execute(
+        &mut self,
+        request: &NeuronModelRequestV1,
+    ) -> Result<NeuronModelOutputV1, NeuronModelError> {
+        self.calls += 1;
+        let drive_q24 = vec![Q, Q / 2, 0, 0, 0];
+        let prediction_q24 = vec![0; 5];
+        let runtime_receipt = LocalModelRuntimeReceiptV1 {
+            model_id: request.model_id.clone(),
+            model_manifest_digest: Digest32::of_bytes(b"manifest"),
+            weights_digest: request.weights_digest,
+            tokenizer_digest: Digest32::of_bytes(b"tokenizer"),
+            preprocessor_digest: Digest32::of_bytes(b"preprocessor"),
+            quantization_id: checked(StableId::new("q8")),
+            quantization_digest: Digest32::of_bytes(b"quantization"),
+            backend_id: checked(StableId::new("runtime.cpu")),
+            runtime_digest: Digest32::of_bytes(b"runtime"),
+            device_identity_digest: Digest32::of_bytes(b"device"),
+            latency_micros: 10,
+            resident_bytes: 4096,
+        };
+        let output_digest = checked(canonical_model_output_digest_v1(
+            &drive_q24,
+            &prediction_q24,
+            &runtime_receipt,
+        ));
+        Ok(NeuronModelOutputV1 {
+            encoder_digest: request.encoder_digest,
+            head_digest: request.head_digest,
+            output_digest,
+            drive_q24,
+            prediction_q24,
+            queue_age_micros: 1,
+            transient_allocation_bytes: 4096,
+            runtime_receipt,
+        })
+    }
+}
+
+#[test]
+fn named_product_caller_cannot_authorize_legacy_tick() {
+    let root = tempfile::tempdir().expect("tempdir");
+    let file = checked(
+        OpenOptions::new()
+            .read(true)
+            .write(true)
+            .create_new(true)
+            .open(root.path().join("journal")),
+    );
+    let native = native();
+    let mut runtime = checked(NeuronRuntime::bootstrap(
+        file,
+        native.clone(),
+        scope(),
+        /*max_records*/ 8,
+        config(&native),
+        Witness::default(),
+    ));
+    let mut model = Model { calls: 0 };
+    let rejected = run_neuron_tick_v1(&mut runtime, &mut model, tick());
+    assert_eq!(
+        rejected.err(),
+        Some(NeuronRuntimeError::MissingFinalUseAuthorization)
+    );
+    assert_eq!(model.calls, 0);
+    assert!(checked(runtime.current_anchor()).is_none());
 }

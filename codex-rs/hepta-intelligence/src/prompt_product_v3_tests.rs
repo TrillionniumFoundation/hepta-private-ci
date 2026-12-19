@@ -287,3 +287,24 @@ fn registry_snapshot_domains_support_normal_preparation_and_delivery() {
         prepared.verified_snapshot.snapshot_digest(),
     );
 }
+
+#[test]
+fn concrete_profile_revision_drift_fails_before_compilation() {
+    let temporary = tempfile::tempdir().expect("tempdir");
+    let (registry, tuple, _authority, _key, _grant_now) = admitted_registry(
+        &temporary.path().join("registry-profile-drift"),
+        b"Check the concrete tokenizer revision.",
+    );
+    let selected = canonical_selection(&registry, &tuple, 100);
+    let mut drifted = request(&tuple, 16_384);
+    drifted.execution_profile.tokenizer.vocabulary_digest = digest("other-vocabulary");
+    let error = compile_prompt_registry_v3(
+        &registry,
+        &selected.portfolio,
+        &selected.exercise_request,
+        drifted,
+        &tokenizer(&tuple),
+    )
+    .expect_err("profile drift must fail");
+    assert!(matches!(error, PromptProductV3Error::ProfileMismatch));
+}

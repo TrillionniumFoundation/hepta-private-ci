@@ -118,5 +118,5 @@ fn release_registered(registry: &Mutex<Registry>, file: &File, lease: Lease) {
 }
 
 #[cfg(test)]
-#[path = "holdout_file_lock_registry_tests.rs"]
+#[path = "holdout_file_lock_unix_tests.rs"]
 mod tests;

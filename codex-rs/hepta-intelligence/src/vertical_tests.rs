@@ -320,7 +320,10 @@ fn utility_contribution(candidate: &str, value: FixedQ32) -> ReadOnlyUtilityCont
 }
 
 fn vertical_request() -> ReadOnlyVerticalRequest {
-    let profile = objective_profile();
+    vertical_request_with_profile(objective_profile())
+}
+
+fn vertical_request_with_profile(profile: ObjectiveAdmissionProfileV1) -> ReadOnlyVerticalRequest {
     let envelope = objective_envelope();
     let objective_context = objective_context(&profile, &envelope);
     let objective_outcome = must(admit_and_compile_objective_v1(
@@ -728,4 +731,69 @@ fn omitted_cognitive_read_evidence_fails_closed() {
         ReadOnlyVerticalError::ReadEvidenceOmitted(item)
             if item == "context.memory.read"
     ));
+}
+
+#[test]
+fn objective_weights_normalize_or_reject_for_unique_and_abstain_only_recommendations() {
+    let half = FixedQ32::from_raw(FixedQ32::ONE.raw() / 2);
+    for (weight, missing_axis) in [(FixedQ32::ZERO, false), (half, false), (half, true)] {
+        let mut profile = objective_profile();
+        profile.soft_dimensions[0].baseline_weight = weight;
+        for abstain_only in [false, true] {
+            let mut request = vertical_request_with_profile(profile.clone());
+            if missing_axis {
+                request
+                    .ndu_profile
+                    .dimensions
+                    .push((id("quality.unweighted"), AxisDirection::Maximize));
+            }
+            if abstain_only {
+                request
+                    .ndu_contributions
+                    .retain(|contribution| contribution.candidate_id == id("abstain"));
+            }
+
+            let expected = must(admit_and_compile_objective_v1(
+                &request.objective_envelope,
+                &request.objective_profile,
+                &request.objective_context,
+            ));
+            let result = run_read_only_vertical(request);
+            if missing_axis {
+                assert!(matches!(
+                    result,
+                    Err(ReadOnlyVerticalError::SoftDimensionMismatch)
+                ));
+                continue;
+            }
+            if weight == FixedQ32::ZERO {
+                let error = result.expect_err("zero total weight must reject");
+                assert!(matches!(
+                    error,
+                    ReadOnlyVerticalError::Ndu(codex_hepta_ndu::NduError::IncompleteScalarization)
+                ));
+                continue;
+            }
+
+            let receipt = must(result);
+            assert_eq!(receipt.objective, must(expected.compile_result));
+            assert_eq!(receipt.objective_admission, expected.receipt);
+            assert_eq!(
+                receipt.ndu.base.scalarization_profile_digest,
+                Some(expected_scalarization_digest(&[(
+                    "quality.ratio",
+                    FixedQ32::ONE.raw(),
+                )]))
+            );
+            let expected_decision = if abstain_only {
+                PlanDecision::Abstained(crate::AbstentionReason::NoEligibleCandidate)
+            } else {
+                PlanDecision::Selected(id("action.read"))
+            };
+            assert_eq!(receipt.plan.decision, expected_decision);
+            assert!(!receipt.authority.grants_any());
+            assert!(!receipt.plan.authority.grants_any());
+            assert!(!receipt.plan.effect_authority);
+        }
+    }
 }

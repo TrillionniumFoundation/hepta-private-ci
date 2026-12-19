@@ -11,6 +11,7 @@ use codex_hepta_learning_ledger::LedgerRecovery;
 use codex_hepta_learning_ledger::LedgerWitnessStore;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::ProductionLedgerError;
+use codex_hepta_types::FixedQ32;
 use codex_hepta_types::ProbabilityQ32;
 use pretty_assertions::assert_eq;
 use std::fs;
@@ -629,4 +630,91 @@ fn owned_handle_truncation_cannot_report_learning_recorded() {
     ));
     assert_eq!(ledger.witness_frontier().unwrap(), witness_before);
     assert_eq!(observer.metadata().unwrap().len(), 0);
+}
+
+fn closed_bytes_and_reopen(
+    ledger: LedgerWriter,
+    path: &std::path::Path,
+    fixture: &Fixture,
+) -> (LedgerWriter, [Vec<u8>; 2]) {
+    let expected_records = ledger.records().unwrap();
+    let expected_snapshot = ledger.snapshot().unwrap();
+    let frontier = ledger.witness_frontier().unwrap();
+    let recovery = if expected_records.is_empty() {
+        // Only this live owner's known empty history has no acknowledged anchor.
+        assert_eq!(
+            frontier.anchor,
+            LedgerAnchor {
+                sequence: 0,
+                chain_digest: Digest32::ZERO,
+            }
+        );
+        LedgerRecovery::Unacknowledged
+    } else {
+        LedgerRecovery::Acknowledged(frontier.anchor)
+    };
+    // Windows denies reads through an independently opened handle while the
+    // writer owns its exclusive byte-range lock. Inspect only after owner drop,
+    // then recover using the witness retained before reading the journal bytes.
+    drop(ledger);
+    let bytes = closed_ledger_bytes(path);
+    let (reopened, reader) = recover_ledger_with_reader(path, fixture, recovery);
+    drop(reader);
+    assert_eq!(reopened.records().unwrap(), expected_records);
+    assert_eq!(reopened.snapshot().unwrap(), expected_snapshot);
+    assert_eq!(reopened.witness_frontier().unwrap(), frontier);
+    assert_eq!(reopened.snapshot().unwrap(), expected_snapshot);
+    (reopened, bytes)
+}
+
+#[test]
+fn ineligible_qualification_cannot_be_relabelled_to_enter_ports_or_record_a_decision() {
+    let mut fixture = Fixture::with_minimum_improvement(FixedQ32::ONE);
+    assert_eq!(
+        fixture.qualification.decision.decision.disposition,
+        IndependentEvaluationDispositionV1::Ineligible
+    );
+    assert_eq!(
+        fixture.qualification.decision.decision.failed_metrics,
+        vec![id("qualification-metric")]
+    );
+    fixture.qualification.validate_integrity().unwrap();
+
+    let temp = tempfile::tempdir().unwrap();
+    let path = temp.path().join("ledger");
+    let (ledger, reader) = ledger_at(&path, &fixture);
+    drop(reader);
+    let (mut ledger, before) = closed_bytes_and_reopen(ledger, &path, &fixture);
+    let snapshot = ledger.snapshot().unwrap();
+    let mut ports = Ports::new(&fixture);
+    assert!(matches!(
+        run_evaluated_shadow_v1(fixture.request(), &mut ledger, &mut ports, /*now*/ 50),
+        Err(EvaluatedShadowError::Ineligible(
+            IndependentEvaluationDispositionV1::Ineligible
+        ))
+    ));
+    assert!(ports.calls.is_empty());
+    assert!(ledger.records().unwrap().is_empty());
+    assert_eq!(ledger.snapshot().unwrap(), snapshot);
+
+    // Preserve every signature, metric failure and evidence digest. Only the
+    // public decision label changes; this must not authorize candidate use.
+    fixture.qualification.decision.decision.disposition =
+        IndependentEvaluationDispositionV1::EligibleForIndependentSelection;
+    let result =
+        run_evaluated_shadow_v1(fixture.request(), &mut ledger, &mut ports, /*now*/ 50);
+    assert!(
+        ports.calls.is_empty(),
+        "relabelled qualification reached ports: {:?}; result: {result:?}",
+        ports.calls
+    );
+    assert!(ledger.records().unwrap().is_empty());
+    assert_eq!(ledger.snapshot().unwrap(), snapshot);
+    assert!(matches!(
+        result,
+        Err(EvaluatedShadowError::Qualification(_))
+    ));
+    assert_eq!(ledger.snapshot().unwrap(), snapshot);
+    drop(ledger);
+    assert_eq!(closed_ledger_bytes(&path), before);
 }

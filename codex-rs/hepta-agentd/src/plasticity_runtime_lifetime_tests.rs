@@ -1131,3 +1131,6 @@ mod scheduler_tests;
 
 #[path = "plasticity_host_replay_tests.rs"]
 mod replay_host_tests;
+
+#[path = "plasticity_qualification_budget_tests.rs"]
+mod qualification_budget_tests;
