@@ -106,6 +106,7 @@ mod command_exec;
 mod config_layer;
 mod config_manager;
 mod config_manager_service;
+mod configured_mcp_runtime;
 mod connection_cleanup;
 mod connection_rpc_gate;
 mod current_time;
@@ -142,6 +143,8 @@ mod turn_cost_worker;
 
 pub use crate::code_mode_host::AppServerCodeModeHostArgs;
 pub use crate::code_mode_host::CodeModeHostTransport;
+pub use crate::configured_mcp_runtime::ConfiguredMcpRuntime;
+pub use crate::configured_mcp_runtime::initialize_configured_mcp_server;
 pub use crate::error_code::INPUT_TOO_LARGE_ERROR_CODE;
 pub use crate::error_code::INVALID_PARAMS_ERROR_CODE;
 pub use crate::external_agent_migration::ExternalSessionObservationBinding;

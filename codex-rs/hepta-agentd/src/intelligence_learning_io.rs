@@ -53,7 +53,7 @@ pub enum AgentdIntelligenceIoErrorV1<T> {
 }
 
 impl<T> AgentdIntelligenceIoErrorV1<T> {
-    pub fn code(&self) -> &'static str {
+    pub const fn code(&self) -> &'static str {
         match self {
             Self::NotStarted(_) => "agentd.intelligence.learning_io.not_started",
             Self::Pending(_) => "agentd.intelligence.learning_io.pending",

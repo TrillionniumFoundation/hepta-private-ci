@@ -109,6 +109,26 @@ async fn enqueue_commit_response_loss_is_idempotent_across_reopen() {
         .ack_authbus_delivery(&issuer, &delivery.lease, ack)
         .await
         .unwrap();
+    let before = second
+        .authbus_delivery_status(status.delivery_id)
+        .await
+        .unwrap();
+    let observed = second
+        .retained_authbus_delivery(status.delivery_id)
+        .await
+        .unwrap();
+    assert_eq!(observed.message.claims, message.claims);
+    assert_eq!(observed.message.signature, message.signature);
+    assert_eq!(observed.payload, b"payload");
+    assert_eq!(observed.status, before);
+    assert_eq!(
+        second
+            .authbus_delivery_status(status.delivery_id)
+            .await
+            .unwrap(),
+        before,
+        "retained observation must not claim, renew, acknowledge or requeue delivery"
+    );
     assert!(matches!(
         second
             .ack_authbus_delivery(&issuer, &delivery.lease, ack)
@@ -687,4 +707,142 @@ async fn one_issuer_cannot_exhaust_the_global_active_outbox_across_epochs() {
             .await,
         Err(AuthBusOutboxError::Capacity)
     ));
+}
+
+#[tokio::test]
+async fn retained_lookup_preserves_queued_and_leased_rows_without_owner_mutations() {
+    let temp = TempDir::new().unwrap();
+    let store = HeptaEvidenceStore::open(&config(temp.path()))
+        .await
+        .unwrap();
+    let queued = enqueue(&store, 1).await;
+    let observed = store
+        .retained_authbus_delivery(queued.delivery_id)
+        .await
+        .unwrap();
+    assert_eq!(observed.status, queued);
+    assert_eq!(observed.status.attempts, 0);
+    let delivery = claim(&store, queued.delivery_id, 60_000).await.unwrap();
+    let leased = store
+        .authbus_delivery_status(queued.delivery_id)
+        .await
+        .unwrap();
+    assert_eq!(leased.state, AuthBusDeliveryState::Leased);
+    assert_eq!(leased.attempts, 1);
+    let row_before: (i64, i64, Option<i64>, Option<String>) = sqlx::query_as(
+        "SELECT created_at_ms, updated_at_ms, terminal_at_ms, worker_id FROM authbus_outbox WHERE delivery_id = ?"
+    ).bind(queued.delivery_id.as_array().as_slice()).fetch_one(&store.pool).await.unwrap();
+    for _ in 0..2 {
+        let retained = store
+            .retained_authbus_delivery(queued.delivery_id)
+            .await
+            .unwrap();
+        assert_eq!(retained.status, leased);
+        assert_eq!(retained.message.claims, delivery.message.claims);
+        assert_eq!(retained.message.signature, delivery.message.signature);
+        assert_eq!(retained.payload, delivery.payload);
+        assert_eq!(
+            store
+                .authbus_delivery_status(queued.delivery_id)
+                .await
+                .unwrap(),
+            leased
+        );
+    }
+    let row_after: (i64, i64, Option<i64>, Option<String>) = sqlx::query_as(
+        "SELECT created_at_ms, updated_at_ms, terminal_at_ms, worker_id FROM authbus_outbox WHERE delivery_id = ?"
+    ).bind(queued.delivery_id.as_array().as_slice()).fetch_one(&store.pool).await.unwrap();
+    assert_eq!(row_after, row_before);
+    let (issuer, _) = fixture(1, u64::MAX);
+    let acknowledgement = Digest32::of_bytes(b"same original worker receipt");
+    store
+        .ack_authbus_delivery(&issuer, &delivery.lease, acknowledgement)
+        .await
+        .unwrap();
+    let terminal = store
+        .retained_authbus_delivery(queued.delivery_id)
+        .await
+        .unwrap();
+    assert_eq!(terminal.status.state, AuthBusDeliveryState::Acked);
+    assert_eq!(terminal.status.acknowledgement, Some(acknowledgement));
+}
+
+#[tokio::test]
+async fn retained_lookup_rejects_missing_or_corrupt_original_data_without_repair() {
+    for corrupt_payload in [false, true] {
+        let temp = TempDir::new().unwrap();
+        let store = HeptaEvidenceStore::open(&config(temp.path()))
+            .await
+            .unwrap();
+        assert!(matches!(
+            store
+                .retained_authbus_delivery(Digest32::of_bytes(b"absent"))
+                .await,
+            Err(AuthBusOutboxError::NotFound)
+        ));
+        let queued = enqueue(&store, 1).await;
+        let immutable = sqlx::query(
+            "UPDATE authbus_outbox SET payload = ?, fence = fence + 1 WHERE delivery_id = ?",
+        )
+        .bind(b"changed".as_slice())
+        .bind(queued.delivery_id.as_array().as_slice())
+        .execute(&store.pool)
+        .await
+        .unwrap_err();
+        assert!(
+            immutable
+                .to_string()
+                .contains("AuthBus message content is immutable")
+        );
+        assert_eq!(
+            store
+                .retained_authbus_delivery(queued.delivery_id)
+                .await
+                .unwrap()
+                .payload,
+            b"payload"
+        );
+        // An isolated storage-corruption fixture, never an admitted message.
+        // Keep all production triggers; malformed original rows must be refused.
+        let corrupt_id = Digest32::of_bytes(b"isolated-corrupt-row");
+        let payload = if corrupt_payload {
+            b"changed".as_slice()
+        } else {
+            b"payload".as_slice()
+        };
+        sqlx::query(
+            "INSERT INTO authbus_outbox
+             (delivery_id, issuer_id, key_epoch, message_id, subject_id, scope_digest,
+              payload_digest, sequence, expires_at_ms, signature, payload, state, fence,
+              attempts, available_at_ms, created_at_ms, updated_at_ms)
+             SELECT ?, issuer_id, key_epoch, ?, subject_id, scope_digest,
+                    payload_digest, sequence, expires_at_ms, signature, ?, 'queued', 0,
+                    0, available_at_ms, created_at_ms, updated_at_ms
+             FROM authbus_outbox WHERE delivery_id = ?",
+        )
+        .bind(corrupt_id.as_array().as_slice())
+        .bind("message:different")
+        .bind(payload)
+        .bind(queued.delivery_id.as_array().as_slice())
+        .execute(&store.pool)
+        .await
+        .unwrap();
+        let bytes_before: (String, Vec<u8>) =
+            sqlx::query_as("SELECT message_id, payload FROM authbus_outbox WHERE delivery_id = ?")
+                .bind(corrupt_id.as_array().as_slice())
+                .fetch_one(&store.pool)
+                .await
+                .unwrap();
+        assert!(matches!(
+            store.retained_authbus_delivery(corrupt_id).await,
+            Err(AuthBusOutboxError::Storage(EvidenceError::Corrupt(_)))
+        ));
+        let bytes_after: (String, Vec<u8>) =
+            sqlx::query_as("SELECT message_id, payload FROM authbus_outbox WHERE delivery_id = ?")
+                .bind(corrupt_id.as_array().as_slice())
+                .fetch_one(&store.pool)
+                .await
+                .unwrap();
+        assert_eq!(bytes_after, bytes_before);
+    }
 }

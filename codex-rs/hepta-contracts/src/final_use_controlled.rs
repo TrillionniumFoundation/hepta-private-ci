@@ -338,14 +338,12 @@ impl FinalUseAuthority {
             .as_ref()
             .ok_or(FinalUseError::ControlProfileMismatch)?;
         let feed = profile.verify_feed(signed, self.now_unix_ms()?)?;
-        let mut state = self
+        let state = self
             .0
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let mut state = self.0.ensure_current_effect_state(state)?;
         self.apply_controlled_feed_locked(&mut state, &feed)?;
         Ok(feed.receipt)
     }

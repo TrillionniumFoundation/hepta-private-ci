@@ -40,6 +40,10 @@ pub(super) fn require_platform_durability(
 }
 
 impl OwnerDurableControls {
+    pub(super) fn has_withdrawal_floor(&self) -> bool {
+        self.withdrawals.is_some()
+    }
+
     pub(super) fn open(
         root: &Path,
         trust: &ArtifactOwnerTrustV1,
@@ -78,19 +82,20 @@ impl OwnerDurableControls {
             // A compatibility reopen cannot silently discard an existing floor.
             // The separately authenticated supplied frontier must extend it.
             floor
-                .persist(frontier)
+                .validate(frontier)
                 .map_err(LearningArtifactOwnerServiceError::ControlIo)?;
             Some(floor)
         } else {
             None
         };
+        let withdrawal_uncertain = withdrawals.is_some();
         Ok(Self {
             drain,
             withdrawals,
             initial_draining,
             drain_durable: initial_draining,
             drain_uncertain: false,
-            withdrawal_uncertain: false,
+            withdrawal_uncertain,
         })
     }
 }
@@ -154,7 +159,7 @@ impl LearningArtifactOwnerService {
     }
 
     pub(super) fn withdrawals_settled(&self) -> bool {
-        !self.controls.withdrawal_uncertain
+        !self.controls.withdrawal_uncertain && !self.original_withdrawal_pending
     }
 
     pub(super) fn require_settled_withdrawals(
@@ -163,6 +168,10 @@ impl LearningArtifactOwnerService {
         if !self.withdrawals_settled() {
             return Err(LearningArtifactOwnerServiceError::WithdrawalDurabilityUnknown);
         }
+        self.host.require_original_withdrawal_frontier(
+            &self.withdrawal_registry,
+            self.storage_binding,
+        )?;
         Ok(())
     }
 

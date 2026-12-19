@@ -63,14 +63,12 @@ impl FinalUseAuthority {
         input: Vec<u8>,
         control: Option<VerifiedControlV1>,
     ) -> Result<VerifiedUseToken, FinalUseError> {
-        let mut state = self
+        let state = self
             .0
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let mut state = self.0.ensure_current_effect_state(state)?;
         if let Some(control) = &control {
             // Keep a newly authenticated, monotonic head even if that head
             // refuses this grant. Publication and claim share this state lock;

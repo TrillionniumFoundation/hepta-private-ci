@@ -26,8 +26,15 @@ use sha2::Sha256;
 mod claim;
 #[path = "final_use_controlled.rs"]
 mod controlled;
+#[path = "final_use_live_owner.rs"]
+mod live_owner;
+#[path = "final_use_retained.rs"]
+mod retained;
 #[path = "final_use_store.rs"]
 mod store;
+
+#[cfg(target_os = "linux")]
+pub use store::RootFinalUseObserverV1;
 
 pub use controlled::FinalUseControlEnvelopeV1;
 pub use controlled::FinalUseControlProfileV1;
@@ -328,19 +335,9 @@ impl VerifiedUseToken {
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let state = self.owner.ensure_current_effect_state(state)?;
         let now_unix_ms = self.owner.clock.now_unix_ms().map_err(map_trust_error)?;
-        self.owner.validate_grant_live(
-            &self.grant,
-            self.control.as_ref(),
-            &state.head,
-            now_unix_ms,
-        )?;
-        if state.head != self.claimed_head {
-            return Err(FinalUseError::StaleRevocationHead);
-        }
+        self.validate_entry(&state.head, now_unix_ms)?;
         let entered = EnteredUseToken {
             _owner: Arc::clone(&self.owner),
             binding: self.grant.binding,
@@ -498,9 +495,7 @@ impl FinalUseAuthority {
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let state = self.0.ensure_live_state(state)?;
         Ok(self.0.frontier_for_state(&state))
     }
 
@@ -514,9 +509,7 @@ impl FinalUseAuthority {
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let state = self.0.ensure_live_state(state)?;
         Ok(FinalUseCapacity {
             authority_epoch: state.head.authority_epoch,
             revision: state.head.revision,
@@ -535,9 +528,7 @@ impl FinalUseAuthority {
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let state = self.0.ensure_live_state(state)?;
         Ok(state.head.clone())
     }
 
@@ -557,14 +548,12 @@ impl FinalUseAuthority {
         if self.0.control_profile.is_some() {
             return Err(FinalUseError::ControlRequired);
         }
-        let mut state = self
+        let state = self
             .0
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let mut state = self.0.ensure_current_effect_state(state)?;
         self.update_revocations_locked(&mut state, head)
     }
 
@@ -678,15 +667,8 @@ impl FinalUseAuthority {
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
-        self.0.validate_grant_live(
-            &token.grant,
-            token.control.as_ref(),
-            &state.head,
-            self.now_unix_ms()?,
-        )?;
+        let state = self.0.ensure_current_effect_state(state)?;
+        token.validate_entry(&state.head, self.now_unix_ms()?)?;
         self.0.active_dispatches.fetch_add(1, Ordering::AcqRel);
         drop(state);
         Ok(ActiveDispatchGuard {
@@ -727,16 +709,9 @@ impl FinalUseAuthority {
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let state = self.0.ensure_current_effect_state(state)?;
         let now_unix_ms = self.now_unix_ms()?;
-        self.0.validate_grant_live(
-            &token.grant,
-            token.control.as_ref(),
-            &state.head,
-            now_unix_ms,
-        )?;
+        let now_unix_ms = token.validate_entry(&state.head, now_unix_ms)?;
         Ok(VerifiedUseTokenWitnessV1::final_use(
             self.0.signer_id.clone(),
             token.grant.grant_id.clone(),
@@ -762,16 +737,9 @@ impl FinalUseAuthority {
             .state
             .lock()
             .map_err(|_| FinalUseError::Unavailable)?;
-        if state.failed {
-            return Err(FinalUseError::Unavailable);
-        }
+        let state = self.0.ensure_current_effect_state(state)?;
         let now_unix_ms = self.now_unix_ms()?;
-        self.0.validate_grant_live(
-            &token.grant,
-            token.control.as_ref(),
-            &state.head,
-            now_unix_ms,
-        )?;
+        let now_unix_ms = token.validate_entry(&state.head, now_unix_ms)?;
         let witness = VerifiedUseTokenWitnessV1::final_use(
             self.0.signer_id.clone(),
             token.grant.grant_id,

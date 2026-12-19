@@ -709,3 +709,7 @@ mod current_view;
 
 #[path = "owner_service_drain_tests.rs"]
 mod drain;
+
+#[cfg(target_os = "linux")]
+#[path = "owner_read_view_tests.rs"]
+mod original_read_view;

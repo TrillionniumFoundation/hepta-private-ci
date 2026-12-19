@@ -136,6 +136,36 @@ impl DurableWithdrawalFloor {
         Ok(())
     }
 
+    /// Validate the independently supplied floor without advancing local
+    /// bytes. The service fences original readers before the later persist.
+    pub(super) fn validate(&self, frontier: &DatasetWithdrawalRegistry) -> io::Result<()> {
+        let expected = self.expected(frontier)?;
+        #[cfg(not(unix))]
+        {
+            let _ = expected;
+            Err(io::Error::new(
+                io::ErrorKind::Unsupported,
+                "withdrawal floor directory durability is not qualified",
+            ))
+        }
+        #[cfg(unix)]
+        {
+            let parent = self
+                .directory
+                .parent()
+                .ok_or_else(|| invalid("withdrawal floor has no control parent"))?;
+            if !fs::symlink_metadata(parent)?.is_dir() {
+                return Err(invalid("invalid withdrawal control parent"));
+            }
+            match fs::symlink_metadata(&self.directory) {
+                Ok(metadata) if metadata.is_dir() => self.validate_prefix(&expected),
+                Ok(_) => Err(invalid("invalid withdrawal floor directory")),
+                Err(error) if error.kind() == io::ErrorKind::NotFound => Ok(()),
+                Err(error) => Err(error),
+            }
+        }
+    }
+
     /// Persist before acknowledging installation. A full but unsynced exact
     /// retry is re-synced; a truncated record is never overwritten or adopted.
     pub(super) fn persist(&self, frontier: &DatasetWithdrawalRegistry) -> io::Result<()> {

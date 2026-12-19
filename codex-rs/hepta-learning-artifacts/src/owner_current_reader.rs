@@ -76,6 +76,7 @@ impl ArtifactOwnerCurrentReaderV1 {
             root: &self.root,
             verifier: &self.verifier,
             required_current_head: Some(&self.required_current_head),
+            maximum_directory_entries: usize::MAX,
         }
     }
 
@@ -105,6 +106,7 @@ pub(super) struct ArtifactOwnerStoreReader<'a> {
     pub(super) root: &'a Path,
     pub(super) verifier: &'a ArtifactOwnerVerifierV1,
     pub(super) required_current_head: Option<&'a SignedCurrentArtifactHeadV1>,
+    pub(super) maximum_directory_entries: usize,
 }
 
 impl ArtifactOwnerStoreReader<'_> {
@@ -113,7 +115,13 @@ impl ArtifactOwnerStoreReader<'_> {
         current: &VerifiedCurrentArtifactHeadV1,
     ) -> Result<RegistrySnapshotReceipt, ArtifactOwnerHostError> {
         let mut matched: Option<RegistrySnapshotReceipt> = None;
-        for entry in fs::read_dir(self.root.join("transactions"))? {
+        for (index, entry) in fs::read_dir(self.root.join("transactions"))?
+            .take(self.maximum_directory_entries.saturating_add(/*rhs*/ 1))
+            .enumerate()
+        {
+            if index >= self.maximum_directory_entries {
+                return Err(ArtifactOwnerHostError::Capacity);
+            }
             let entry = entry?;
             let metadata = fs::symlink_metadata(entry.path())?;
             if metadata.file_type().is_symlink() || !metadata.is_file() {
@@ -154,7 +162,7 @@ impl ArtifactOwnerStoreReader<'_> {
         matched.ok_or(ArtifactOwnerHostError::CheckpointMissing)
     }
 
-    fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
+    pub(super) fn registry_snapshot_path(&self, receipt: RegistrySnapshotReceipt) -> PathBuf {
         self.root.join("registries").join(format!(
             "{}-{}.snapshot",
             receipt.head_digest, receipt.file_digest
@@ -225,8 +233,11 @@ impl ArtifactOwnerStoreReader<'_> {
         now: u64,
     ) -> Result<Option<VerifiedCurrentArtifactHeadV1>, ArtifactOwnerHostError> {
         let mut records = Vec::new();
-        for entry in fs::read_dir(self.root.join("heads"))? {
-            if records.len() >= MAX_HEAD_RECORDS {
+        for (index, entry) in fs::read_dir(self.root.join("heads"))?
+            .take(self.maximum_directory_entries.saturating_add(/*rhs*/ 1))
+            .enumerate()
+        {
+            if index >= self.maximum_directory_entries || records.len() >= MAX_HEAD_RECORDS {
                 return Err(ArtifactOwnerHostError::Capacity);
             }
             let entry = entry?;

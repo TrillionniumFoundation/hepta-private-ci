@@ -318,3 +318,7 @@ mod qualified_prompt_context;
 #[cfg(test)]
 #[path = "prompt_delivery_tests.rs"]
 pub(crate) mod tests;
+
+#[cfg(all(test, not(any(unix, windows))))]
+#[path = "prompt_delivery_unsupported_tests.rs"]
+mod unsupported_tests;

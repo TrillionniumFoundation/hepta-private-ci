@@ -6,7 +6,6 @@
 //! remain outside this component.
 
 use std::collections::BTreeMap;
-use std::collections::BTreeSet;
 use std::error::Error as StdError;
 use std::fmt;
 use std::fs;
@@ -56,6 +55,20 @@ use crate::validate_registry_head_witness;
 use crate::write_candidate_payload_beneath;
 use crate::write_registry_head_witness_beneath;
 use crate::write_registry_snapshot_beneath;
+
+#[cfg(target_os = "linux")]
+#[path = "owner_original_reader.rs"]
+mod original_reader;
+#[path = "owner_host_readback.rs"]
+mod readback;
+#[path = "owner_recovery_view.rs"]
+mod recovery_view;
+#[path = "owner_withdrawal_frontier.rs"]
+mod withdrawal_frontier;
+#[cfg(target_os = "linux")]
+pub use original_reader::LearningArtifactReadViewV1;
+pub use readback::OriginalArtifactPublicationReadbackErrorV1;
+pub use readback::OriginalArtifactPublicationReadbackV1;
 
 #[path = "owner_retained_fence.rs"]
 mod retained_fence;
@@ -394,6 +407,7 @@ impl LearningArtifactOwnerHost {
             root: &self.root,
             verifier: &self.verifier,
             required_current_head: self.required_current_head.as_ref(),
+            maximum_directory_entries: usize::MAX,
         }
     }
 
@@ -955,74 +969,14 @@ impl LearningArtifactOwnerHost {
     pub fn recovery_required_operations(
         &self,
     ) -> Result<Vec<ArtifactOwnerPublicationCheckpointV1>, ArtifactOwnerHostError> {
-        let mut operation_ids = BTreeSet::new();
-        for entry in fs::read_dir(self.root.join("transactions"))? {
-            let entry = entry?;
-            let path = entry.path();
-            let metadata = fs::symlink_metadata(&path)?;
-            if metadata.file_type().is_symlink() || !metadata.is_file() {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            if path.extension().and_then(|value| value.to_str()) != Some("checkpoint") {
-                continue;
-            }
-            let checkpoint = decode_checkpoint(&read_small_record(&path, MAX_SMALL_RECORD_BYTES)?)?;
-            if path != self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase) {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            operation_ids.insert(checkpoint.operation_id);
-        }
-        // Startup and explicit recovery must agree on the latest valid phase.
-        let mut pending = Vec::new();
-        for operation_id in operation_ids {
-            let recovery = self
-                .recover_publication(&operation_id)?
-                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
-            if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
-                pending.push(recovery.checkpoint);
-            }
-        }
-        Ok(pending)
+        recovery_view::recovery_required_operations(&self.root, usize::MAX)
     }
 
     pub fn recover_publication(
         &self,
         operation_id: &StableId,
     ) -> Result<Option<ArtifactOwnerRecoveryV1>, ArtifactOwnerHostError> {
-        let mut latest = None;
-        let mut missing_seen = false;
-        let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32)> = None;
-        for phase in ordered_phases() {
-            let path = self.checkpoint_path(operation_id, phase);
-            if !path.exists() {
-                missing_seen = true;
-                continue;
-            }
-            if missing_seen {
-                return Err(ArtifactOwnerHostError::CheckpointGap);
-            }
-            let bytes = read_small_record(&path, MAX_SMALL_RECORD_BYTES)?;
-            let checkpoint = decode_checkpoint(&bytes)?;
-            if checkpoint.operation_id != *operation_id || checkpoint.phase != phase {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            let key = (
-                checkpoint.intent_digest,
-                checkpoint.admission_digest,
-                checkpoint.withdrawal_scope_digest,
-                checkpoint.expected_registry_predecessor_head,
-            );
-            if invariant.is_some_and(|value| value != key) {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            invariant = Some(key);
-            latest = Some(checkpoint);
-        }
-        Ok(latest.map(|checkpoint| ArtifactOwnerRecoveryV1 {
-            requires_exact_snapshot: checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged,
-            checkpoint,
-            authority: AuthorityPosture::DENY_ALL,
-        }))
+        recovery_view::recover_publication(&self.root, operation_id)
     }
 
     /// Resume only when the caller can reproduce the exact digest-bound
@@ -1069,12 +1023,7 @@ impl LearningArtifactOwnerHost {
         operation_id: &StableId,
         phase: ArtifactPublicationPhaseV1,
     ) -> PathBuf {
-        let operation_digest = Digest32::of_bytes(operation_id.as_str().as_bytes());
-        self.root.join("transactions").join(format!(
-            "{}-{}.checkpoint",
-            operation_digest,
-            phase_code(phase)
-        ))
+        recovery_view::checkpoint_path(&self.root, operation_id, phase)
     }
 
     fn persist_signed_head_record(

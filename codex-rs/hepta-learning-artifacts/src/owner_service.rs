@@ -60,6 +60,11 @@ pub use request_store::OwnerDurableStoreV1;
 pub use request_store::OwnerJournalBindingV1;
 pub use request_store::OwnerJournalError;
 
+#[path = "owner_service_original_inputs.rs"]
+mod original_inputs;
+#[path = "owner_service_readback.rs"]
+mod readback;
+
 #[path = "owner_service_controls.rs"]
 mod controls;
 #[path = "owner_service_durable_control.rs"]
@@ -103,6 +108,7 @@ pub struct LearningArtifactOwnerServiceStatusV1 {
 pub struct LearningArtifactOwnerService {
     host: LearningArtifactOwnerHost,
     controls: controls::OwnerDurableControls,
+    original_withdrawal_pending: bool,
     withdrawal_registry: DatasetWithdrawalRegistry,
     registry: ArtifactRegistry,
     storage_binding: Digest32,
@@ -180,10 +186,26 @@ impl LearningArtifactOwnerService {
             require_durable_withdrawals,
         )?;
         let draining = controls.initial_draining;
-        Ok(Self {
+        // The existing independent floor was validated without advancing it.
+        // Fence physical readers before any modern floor write; recover a
+        // newer complete original frontier only as a monotonic extension.
+        let withdrawal_registry = host.prepare_original_withdrawal_frontier(
+            &config.withdrawal_registry,
+            config.storage_binding,
+        )?;
+        if controls.has_withdrawal_floor()
+            && withdrawal_registry.snapshot() != config.withdrawal_registry.snapshot()
+        {
+            // Complete records may recover compatibility mode, but they are
+            // not a substitute for the separately authenticated supplied
+            // frontier required by the modern durable floor.
+            return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
+        }
+        let mut service = Self {
             host,
             controls,
-            withdrawal_registry: config.withdrawal_registry,
+            original_withdrawal_pending: true,
+            withdrawal_registry,
             registry,
             storage_binding: config.storage_binding,
             recovery_required,
@@ -194,7 +216,12 @@ impl LearningArtifactOwnerService {
             successful_requests: 0,
             rejected_requests: 0,
             terminal_replays: 0,
-        })
+        };
+        // A recovered complete frontier must also extend the modern local
+        // floor before this owner is exposed to any caller.
+        service.persist_withdrawal_frontier()?;
+        service.persist_original_withdrawal_frontier()?;
+        Ok(service)
     }
 
     #[must_use]
@@ -322,7 +349,16 @@ impl LearningArtifactOwnerService {
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
         }
         self.withdrawal_registry = next;
+        self.original_withdrawal_pending = true;
+        let prepared = self.host.prepare_original_withdrawal_frontier(
+            &self.withdrawal_registry,
+            self.storage_binding,
+        )?;
+        if prepared.snapshot() != self.withdrawal_registry.snapshot() {
+            return Err(ArtifactOwnerHostError::CurrentHeadRollback.into());
+        }
         self.persist_withdrawal_frontier()?;
+        self.persist_original_withdrawal_frontier()?;
         Ok(())
     }
 
@@ -873,3 +909,15 @@ mod request_prepared_tests;
 #[cfg(all(test, unix))]
 #[path = "owner_request_terminal_tests.rs"]
 mod request_terminal_tests;
+
+#[cfg(test)]
+#[path = "owner_service_original_test_support.rs"]
+mod original_test_support;
+
+#[cfg(test)]
+#[path = "owner_service_readback_tests.rs"]
+mod publication_readback_tests;
+
+#[cfg(all(test, target_os = "linux"))]
+#[path = "owner_service_frontier_coherence_tests.rs"]
+mod frontier_coherence_tests;
