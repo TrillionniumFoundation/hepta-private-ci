@@ -101,7 +101,7 @@ def run() -> dict:
             "midpoint_affine_covariance_residual": difference,
             "true_midpoint_residual": truth,
             "residual_joint_confidence_interval": bounds,
-            "contains_true_residual": bounds[0] <= truth <= bounds[1],
+            "contains_true_residual": bool(bounds[0] <= truth <= bounds[1]),
             "rejects_affine_covariance_at_family_level": not bounds[0] <= 0.0 <= bounds[1],
         }
 

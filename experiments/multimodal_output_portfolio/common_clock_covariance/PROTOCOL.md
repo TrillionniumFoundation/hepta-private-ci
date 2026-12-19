@@ -1,11 +1,11 @@
 # NDU common-clock covariance diagnostic: frozen protocol
 
-Protocol date: 2026-12-18. Protocol version: 1.
+Protocol date: 2026-12-18. Protocol version: 2.
 
 ## Source identity and purpose
 
 - Source: `ndu_common_noise_calibration.py`, 210 lines.
-- SHA-256: `e741e0b029a50323aa78d5e6a19786abf2dfda67a98e86f2c13ec4022ddc4856`.
+- SHA-256: `896df468af140f2b319a0986246c1c7658ea49c9e99b4aa02144411d3366f01e`.
 - Runtime dependencies: Python 3 and NumPy. The result records both versions and the source SHA-256.
 - Result filename: `results.json`.
 - Purpose: distinguish two declared Gaussian covariance laws that have identical endpoint covariance rates but different covariance under fractional allocation; quantify the resulting error in the optimal constant allocation.
@@ -83,3 +83,9 @@ A startup or infrastructure failure may be retried with the identical source and
 ## Primary statistical reference
 
 B. Laurent and P. Massart (2000), *Adaptive estimation of a quadratic functional by model selection*, Annals of Statistics 28(5), 1302--1338, Lemma 1 and its chi-square consequence. DOI: [10.1214/aos/1015957395](https://doi.org/10.1214/aos/1015957395).
+
+## Revision 2 and retained first attempt
+
+The first execution used source e741e0b029a50323aa78d5e6a19786abf2dfda67a98e86f2c13ec4022ddc4856 and reached result serialization after its fixed sampling. It exited 1 because a NumPy Boolean was not JSON serializable; it produced no results.json. The original source, protocol, complete stdout/stderr and failure delivery are retained. Revision 2 only converts contains_true_residual to a built-in bool before JSON serialization. Models, parameters, sample counts, seed, comparisons and decision rules are unchanged. This is a new scientific-source revision under a new task identity, not an infrastructure retry or an unrecorded rerun.
+
+The normal Colab wrapper enforces CPU/wall limits and a 512 MiB address-space limit, which is distinct from RSS; actual RSS is reported separately.

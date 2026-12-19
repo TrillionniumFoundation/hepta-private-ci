@@ -196,7 +196,7 @@ A_{\rm sim}\!\left(\frac{e_i+e_j}{2}\right)
 
 ## 7. 已固定的有限 Gaussian 对照
 
-脚本为 `ndu_common_noise_calibration.py`，SHA-256 为 `e741e0b029a50323aa78d5e6a19786abf2dfda67a98e86f2c13ec4022ddc4856`；完整执行与留存规则见 `PROTOCOL.md`。这里给出采样前即可检查的解析基准。
+脚本为 `ndu_common_noise_calibration.py`，SHA-256 为 `896df468af140f2b319a0986246c1c7658ea49c9e99b4aa02144411d3366f01e`；完整执行与留存规则见 `PROTOCOL.md`。这里给出采样前即可检查的解析基准。
 
 两个通道的漂移为 `(0.3,0.2)`，私有标准差为 `(0.2,0.3)`，共同因子增益为 `(1,-1)`，效用成本率为 `(0.01,0.02)`。取 `u=(w,1-w)`、`0<=w<=1`、`rho=1`、终端时刻 1 和调整惩罚 `0.15(w-0.5)^2`。终端质量是 scalar state，系数已知且恒定。
 
