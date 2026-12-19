@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.exact-text-replacements.v1",
+  "original_git": "f6e0d6c34c785af1c5bcb9ad8aa2d7ff1f9f60cb",
+  "replacements": [
+    {
+      "before": "\"\"\"Typed-initial V2 candidate:",
+      "after": "\"\"\"Completion-constrained V1 candidate:"
+    },
+    {
+      "before": "\"schema\": \"natural-neural-media-finite-ndu-typed-initial-v2\"",
+      "after": "\"schema\": \"natural-neural-media-finite-ndu-completion-v1\""
+    },
+    {
+      "before": "\"actual_tree_count\": 0, \"strict_batch_count\": 0, \"oracle_count\": 0,",
+      "after": "\"actual_tree_count\": 0, \"strict_batch_count\": 0, \"oracle_count\": 0,\n                   \"content_summary_count\": 0, \"content_gate_count\": 0, \"strict_positive_atoms\": 0,"
+    },
+    {
+      "before": "REPORT[\"strict_batch_count\"] += 1\n        return trees, enclosed, sha(interval_input)",
+      "after": "REPORT[\"strict_batch_count\"] += 1\n        REPORT[\"strict_positive_atoms\"] += enclosed[\"atom_count\"]\n        content = tree_api.content_summary(trees)\n        content[\"context_ids\"] = [packet[\"video_id\"] for packet in cohort]\n        REPORT[\"content_summary_count\"] += 1\n        out.check()\n        return trees, enclosed, sha(interval_input), content"
+    },
+    {
+      "before": "_, old_report, input_digest = batch(current, training, arm+\"/train_initial\")",
+      "after": "initial_trees, old_report, input_digest, old_content = batch(current, training, arm+\"/train_initial\")\n        del initial_trees"
+    },
+    {
+      "before": "_, candidate_report, _ = batch(candidate, training, prefix+\"/actual\")\n            gate = tree_api.improvement(old_report, candidate_report)\n            commit = arm == \"joint_ungated\" or gate[\"strictly_accepted\"]",
+      "after": "candidate_trees, candidate_report, _, candidate_content = batch(candidate, training, prefix+\"/actual\")\n            del candidate_trees\n            gate = tree_api.improvement(old_report, candidate_report)\n            content_gate = tree_api.content_improvement(old_content, candidate_content)\n            REPORT[\"content_gate_count\"] += 1\n            both = gate[\"strictly_accepted\"] and content_gate[\"content_gate_passed\"]\n            commit = arm == \"joint_ungated\" or both"
+    },
+    {
+      "before": "\"arm\": arm, \"round\": number+1, \"gate\": gate, \"committed\": commit,",
+      "after": "\"arm\": arm, \"round\": number+1, \"gate\": gate, \"committed\": commit,\n                \"content_gate\": content_gate, \"ndu_and_content_passed\": both,"
+    },
+    {
+      "before": "current, old_report, previous_checkpoint = candidate, candidate_report, proposed_file",
+      "after": "current, old_report, previous_checkpoint = candidate, candidate_report, proposed_file\n                old_content = candidate_content"
+    },
+    {
+      "before": "_, baseline_eval, _ = batch(baseline, evaluation, arm+\"/eval_initial\")\n        final_trees, final_eval[arm], _ = batch(final_models[arm], evaluation, arm+\"/eval_final\")",
+      "after": "baseline_trees, baseline_eval, _, baseline_content = batch(baseline, evaluation, arm+\"/eval_initial\")\n        del baseline_trees\n        final_trees, final_eval[arm], _, final_content = batch(final_models[arm], evaluation, arm+\"/eval_final\")"
+    },
+    {
+      "before": "\"training_set_gate_guarantees_evaluation_gain\": False}",
+      "after": "\"training_set_gate_guarantees_evaluation_gain\": False,\n                       \"evaluation_content_before\": baseline_content, \"evaluation_content_after\": final_content,\n                       \"evaluation_content_used_for_selection\": False}"
+    },
+    {
+      "before": "\"proposal_surrogate_graphs\": 16, \"all_proposals_saved\": True,",
+      "after": "\"proposal_surrogate_graphs\": 16, \"all_proposals_saved\": True,\n                    \"generation_contract\": \"target-free-UTF8-legal-menu-completion-v1\",\n                    \"utf8_language_is_not_semantic_quality\": True,\n                    \"proxy_gradient_is_not_actual_byte_gradient\": True,\n                    \"fixed_mu_contexts\": 8, \"fixed_mu_paths_per_context\": 73,\n                    \"failure_net_reward\": [\"-1\", \"1\"], \"zero_mass_paths_preserved\": True,\n                    \"strict_per_modality_content_gain_required\": True,\n                    \"content_gate_scope\": \"three_gated_arms_only\","
+    },
+    {
+      "before": "and REPORT[\"strict_batch_count\"] == 28 and REPORT[\"oracle_count\"] == 4,",
+      "after": "and REPORT[\"strict_batch_count\"] == 28 and REPORT[\"oracle_count\"] == 4\n          and REPORT[\"content_summary_count\"] == 28 and REPORT[\"content_gate_count\"] == 16\n          and 28 <= REPORT[\"strict_positive_atoms\"] <= 16352,"
+    },
+    {
+      "before": "\"schema\": \"neural-media-artifact-manifest-typed-initial-v2\"",
+      "after": "\"schema\": \"neural-media-artifact-manifest-completion-v1\""
+    }
+  ],
+  "exact_inverse": true,
+  "executed": false
+}

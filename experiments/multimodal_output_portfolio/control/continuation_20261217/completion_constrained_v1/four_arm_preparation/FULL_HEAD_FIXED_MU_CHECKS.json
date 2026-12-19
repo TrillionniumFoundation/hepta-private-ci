@@ -1,0 +1,13 @@
+# A+B whole-head 与固定 μ 接线复核
+绑定 tree a7a224d1490d709f61f760cd1213bbcb05403793、worker0060823f7dfd25f9e9af89a942f0e983f0ba6d45、原model91620b4daa31f7d36a7846b03a01f93424516f66。仅全文静读与手工推理；没有候选／AST／H执行或源码修改。
+1. model第93行把text head确切reshape64×257；tree73–78先执行torch.isfinite(head).all()，随后才访问utf8_tokens行生成器。EOS提前停止不跳过完整头的有限值门。
+2. tree.build_tree只有model、embedding、mask、shared_public四参数；全部76payload/73path完成之后，evaluate_tree才收到targets。公开completion/menu没有target输入。
+3. content_summary遍历8×73全部路径，每个modality累加实际decoded quality，绝不读取count或policy probability作为μ；count0路径同样进入584分母。
+4. old_content在worker314来自同一training列表；candidate_content在327同列表取得。330调用的gate核schema、context顺序、路径SHA与分母，未换成eval或成功子集。
+5. 只有commit分支349–350才同时更新model、CE基线、previous_checkpoint和old_content；hold保持四者。原确定性proposal可能在四轮重复，未新增搜索或候选。
+6. 三gated臂commit是CE与content之交；joint_ungated仍计算并记录两门但无条件commit，其后baseline更新到实际已提交candidate。REPORT明确three_gated_arms_only。
+7. eval位于全部训练循环之后，baseline_content/final_content只进入comparisons；没有作为训练gate参数，used_for_selection明确false。
+8. 四臂deepcopy同一个初始化模型。原model第63行观察系数21:37全零，故初始static flag不改变h1观察贡献；实际仍要求四个初始finite-law input SHA相同。
+9. 仅policy独占参数改变而shared state/head/codec及规范路径输入不变时，所有路径bytes和μ质量不变，各gain=0，严格四增门必拒绝。同步改变共享参数不满足此命题前提。
+10. H2失败净reward=-1，只有count0原子被严格core过滤；正概率失败保8192完整和。原e51第95–99明确接受u=0并返回精确单位区间，失败端点没有超定义域。
+结论：未见本两项接线阻断；这是源码契约复核，不声称新四臂实际结果、自然语义质量或代理/byte梯度等价。

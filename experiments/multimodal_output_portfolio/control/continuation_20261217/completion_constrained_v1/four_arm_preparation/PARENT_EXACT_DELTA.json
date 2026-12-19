@@ -1,0 +1,43 @@
+{
+  "schema": "hepta.exact-text-replacements.v1",
+  "original_git": "ed4dfe3c96cda35c0fdf011c061f16ffbaa76eab",
+  "replacements": [
+    {
+      "before": "\"\"\"One externally bound typed-V2 training child; no staging, retry, forward or online inference.\"\"\"",
+      "after": "\"\"\"One completion-constrained training child; no staging, retry, forward or online inference.\"\"\""
+    },
+    {
+      "before": "MANIFEST_SHA = \"26a11676201a90b53355bdba0ddf482b7f5032b39b540760e7e8a5939a87aea1\"",
+      "after": "MANIFEST_SHA = \"8f04f5d46318d0ab659f1a08b036601656fbb89029cfd25114387f858c4f005b\""
+    },
+    {
+      "before": "\"neural-media-artifact-manifest-typed-initial-v2\"",
+      "after": "\"neural-media-artifact-manifest-completion-v1\""
+    },
+    {
+      "before": "\"natural-neural-media-finite-ndu-typed-initial-v2\"",
+      "after": "\"natural-neural-media-finite-ndu-completion-v1\""
+    },
+    {
+      "before": "\"all sixteen original decisions preserved\")\n",
+      "after": "\"all sixteen original decisions preserved\")\n    need(v[\"generation_contract\"] == \"target-free-UTF8-legal-menu-completion-v1\"\n         and v[\"utf8_language_is_not_semantic_quality\"] is True\n         and v[\"proxy_gradient_is_not_actual_byte_gradient\"] is True\n         and v[\"content_gate_scope\"] == \"three_gated_arms_only\"\n         and v[\"strict_per_modality_content_gain_required\"] is True\n         and v[\"fixed_mu_contexts\"] == 8 and v[\"fixed_mu_paths_per_context\"] == 73\n         and v[\"failure_net_reward\"] == [\"-1\", \"1\"] and v[\"zero_mass_paths_preserved\"] is True\n         and v[\"content_summary_count\"] == 28 and v[\"content_gate_count\"] == 16\n         and type(v[\"strict_positive_atoms\"]) is int and 28 <= v[\"strict_positive_atoms\"] <= 16352,\n         \"complete constrained-generation and fixed-mu work\")\n    train_ids = [\"P06_02\", \"P09_01\", \"P14_03\", \"P08_25\", \"P15_11\", \"P16_02\", \"P12_05\", \"P22_105\"]\n    for row in v[\"rounds\"]:\n        decision = A.parse(raw_files[row[\"arm\"]+\"/round_%02d/decision.json\" % row[\"round\"]])\n        content = row[\"content_gate\"]\n        need(decision == row and content[\"schema\"] == \"actual-completion-and-content-gate-v1\"\n             and content[\"mu_denominator\"] == 584 and content[\"context_ids\"] == train_ids\n             and content[\"strict_per_modality_threshold\"] == [\"0\", \"1\"]\n             and content[\"selection_uses_evaluation_targets\"] is False\n             and row[\"selection_used_evaluation_targets\"] is False,\n             \"original decision and fixed train-only content gate\")\n        flags = [row[\"gate\"][\"strictly_accepted\"], content[\"content_gate_passed\"],\n                 content[\"all_candidate_paths_complete\"], content[\"all_modalities_strictly_improved\"],\n                 row[\"ndu_and_content_passed\"], row[\"committed\"], row[\"ungated_control\"]]\n        need(all(type(x) is bool for x in flags)\n             and flags[1] == (flags[2] and flags[3]) and flags[4] == (flags[0] and flags[1])\n             and flags[6] == (row[\"arm\"] == \"joint_ungated\") and flags[5] == (flags[6] or flags[4]),\n             \"three gated intersections and one unconditional control\")\n        need(row[\"retained_checkpoint_sha256\"] == row[\n             \"proposed_checkpoint_sha256\" if row[\"committed\"] else \"old_checkpoint_sha256\"],\n             \"hold/commit checkpoint identity\")\n"
+    },
+    {
+      "before": "\"hepta.neural-media.typed-v2.parent.v4\"",
+      "after": "\"hepta.neural-media.completion.parent.v1\""
+    },
+    {
+      "before": "\"hepta.neural-media.typed-v2.training-plan.v4\"",
+      "after": "\"hepta.neural-media.completion.training-plan.v1\""
+    },
+    {
+      "before": "\"fixed typed V2 source manifest\"",
+      "after": "\"fixed completion source manifest\""
+    },
+    {
+      "before": "\"hepta.neural-media.typed-v2.parent-artifacts.v1\"",
+      "after": "\"hepta.neural-media.completion.parent-artifacts.v1\""
+    }
+  ],
+  "forward_and_inverse_exact": true
+}
