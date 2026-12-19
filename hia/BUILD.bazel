@@ -202,3 +202,12 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
 )
+
+filegroup(
+    name = "native_dispatch_admission_original_fixture",
+    srcs = [
+        "tests/fixtures/native_dispatch_admission/original_helpers.rs.txt",
+        "tests/fixtures/native_dispatch_admission/original_validator.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
+)
