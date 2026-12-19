@@ -300,6 +300,16 @@ pub struct AuthorizedEffectRequest<'a> {
     /// the signed final-use grant. Drivers must send these bytes unchanged.
     pub wire_payload: &'a [u8],
     pub binding: &'a FinalUseBinding,
+    // Copied only from the actual single-use claim at the owner entry below.
+    pub(crate) claimed_revocation_head_sha256: [u8; 32],
+}
+
+impl AuthorizedEffectRequest<'_> {
+    /// The head bound to the actual consumed claim. This digest grants no
+    /// authority; it lets a registered driver compare its authenticated lease.
+    pub const fn claimed_revocation_head_sha256(&self) -> [u8; 32] {
+        self.claimed_revocation_head_sha256
+    }
 }
 
 /// Registered effect-owner adapter. This synchronous boundary is intentional:
@@ -940,6 +950,7 @@ impl AutomationStore {
             intent_digest: &intent_digest,
             wire_payload,
             binding: expected_binding,
+            claimed_revocation_head_sha256: token.claimed_revocation_head_sha256(),
         };
         let provider = match authority
             .with_verified_effect(token, expected_binding, || driver.dispatch(&request))

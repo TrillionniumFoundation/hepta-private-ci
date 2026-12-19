@@ -173,3 +173,8 @@ impl AgentdDesktopThreadToolRuntime {
             "model_tuple_sha256":self.adapter.bindings.model_tuple_digest.to_string()})
     }
 }
+
+#[cfg(test)]
+pub(crate) fn test_response_succeeded(tool: &str, value: &Value) -> bool {
+    runtime::test_response_succeeded(tool, value)
+}

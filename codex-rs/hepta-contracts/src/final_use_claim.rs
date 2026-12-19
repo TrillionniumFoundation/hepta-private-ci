@@ -40,16 +40,17 @@ impl FinalUseAuthority {
         signed: &SignedFinalUseGrant,
         expected: &FinalUseBinding,
     ) -> Result<Vec<u8>, FinalUseError> {
+        if signed.grant.schema_version != self.0.profile.grant_schema() {
+            return Err(FinalUseError::InvalidGrant);
+        }
         let input = signed.grant.signing_bytes()?;
         if signed.grant.signer_id != self.0.signer_id || &signed.grant.binding != expected {
             return Err(FinalUseError::BindingMismatch);
         }
-        let signature = Signature::from_slice(&signed.signature)
-            .map_err(|_| FinalUseError::InvalidSignature)?;
         let verified = self.0.issuer_keys.iter().any(|candidate| {
             signed.grant.authority_epoch >= candidate.not_before_authority_epoch
                 && signed.grant.authority_epoch <= candidate.not_after_authority_epoch
-                && candidate.key.verify_strict(&input, &signature).is_ok()
+                && candidate.key.verify(&input, &signed.signature)
         });
         if !verified {
             return Err(FinalUseError::InvalidSignature);

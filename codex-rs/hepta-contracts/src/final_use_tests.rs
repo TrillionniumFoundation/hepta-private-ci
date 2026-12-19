@@ -1392,3 +1392,6 @@ fn either_clock_sample_must_leave_the_original_journal_live_at_every_entry() {
         }
     }
 }
+
+#[path = "final_use_pq_tests.rs"]
+mod pq;

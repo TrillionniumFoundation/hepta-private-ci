@@ -17,6 +17,8 @@ _HCSN_PEN_FIXTURES = [
 ]
 
 _PRODUCTION_HOST_FIXTURES = [
+    "//codex-rs/hepta-infer-worker-host:src/native_test_process_custody.rs",
+    "//codex-rs/hepta-infer-worker-host:src/native_test_process_custody_tests.rs",
     "//codex-rs/hepta-neuron:tests/fixtures/joint-synthetic-v1.json",
     "//codex-rs/hepta-neuron:tests/support/joint_synthetic.rs",
     "tests/fixtures/android-bound-text-v1.json",
@@ -44,7 +46,11 @@ codex_rust_crate(
     integration_test_use_workspace_launcher = True,
     test_data_extra = _NATIVE_MEMORY_TEST_DATA,
     unit_test_dependency_replacements = _UNIT_TEST_DEPENDENCIES,
-    unit_test_extra_binaries = ["//codex-rs/hepta-infer-worker-host:hepta-joint-propose"],
+    unit_test_extra_binaries = [
+        "//codex-rs/cli:codex",
+        "//codex-rs/hepta-infer-worker-host:hepta-infer-worker",
+        "//codex-rs/hepta-infer-worker-host:hepta-joint-propose",
+    ],
 )
 
 # Compile the local writer qualification separately from the default product

@@ -4,11 +4,12 @@
 //! fixed-width append-only journal so the dispatch hot path does not rewrite an
 //! ever-growing JSON set.
 
+use super::FinalUseAuthenticationProfile;
 use super::FinalUseError;
 use super::FinalUseRevocations;
 use super::MAX_CLAIMS;
 use super::State;
-use super::valid_head;
+use super::valid_head_with_profile;
 use serde::Deserialize;
 use serde::Serialize;
 use std::collections::BTreeSet;
@@ -34,6 +35,7 @@ mod windows;
 const STATE_SCHEMA_V1: u32 = 1;
 const STATE_SCHEMA_V2: u32 = 2;
 const STATE_SCHEMA_V3: u32 = 3;
+const STATE_SCHEMA_PQ_V4: u32 = 4;
 const CLAIM_FRAME_BYTES: usize = 8 + 32;
 
 #[derive(Deserialize)]
@@ -84,6 +86,27 @@ enum StoreTrust {
     SingleKey([u8; 32]),
     IssuerKeyRing([u8; 32]),
     ControlledProfileV1([u8; 32]),
+    PqIssuerKeyRing([u8; 32]),
+}
+
+impl StoreTrust {
+    fn profile(self) -> FinalUseAuthenticationProfile {
+        match self {
+            Self::SingleKey(_) | Self::IssuerKeyRing(_) | Self::ControlledProfileV1(_) => {
+                FinalUseAuthenticationProfile::ClassicalV1
+            }
+            Self::PqIssuerKeyRing(_) => FinalUseAuthenticationProfile::MlDsa65V2,
+        }
+    }
+
+    fn schema(self) -> u32 {
+        match self {
+            Self::SingleKey(_) | Self::IssuerKeyRing(_) | Self::ControlledProfileV1(_) => {
+                STATE_SCHEMA_V3
+            }
+            Self::PqIssuerKeyRing(_) => STATE_SCHEMA_PQ_V4,
+        }
+    }
 }
 
 pub(super) struct Store {
@@ -124,6 +147,21 @@ impl ClaimJournal {
 }
 
 impl Store {
+    pub(super) fn open_pq_key_ring_exact(
+        root: &Path,
+        signer_id: &str,
+        issuer_trust_sha256: [u8; 32],
+        initial: FinalUseRevocations,
+    ) -> Result<(Self, State), FinalUseError> {
+        Self::open_inner(
+            root,
+            signer_id,
+            StoreTrust::PqIssuerKeyRing(issuer_trust_sha256),
+            initial,
+            /*allow_startup_head_advance*/ false,
+        )
+    }
+
     /// Permanently fence a replaced or resized live journal.
     #[cfg(unix)]
     pub(super) fn revalidate_owner(&self) -> Result<(), FinalUseError> {
@@ -256,7 +294,13 @@ impl Store {
                         false,
                     )
                 }
-                (_, STATE_SCHEMA_V3) => {
+                (
+                    StoreTrust::SingleKey(_)
+                    | StoreTrust::IssuerKeyRing(_)
+                    | StoreTrust::ControlledProfileV1(_),
+                    STATE_SCHEMA_V3,
+                )
+                | (StoreTrust::PqIssuerKeyRing(_), STATE_SCHEMA_PQ_V4) => {
                     let stored: StoredV3 =
                         serde_json::from_slice(&bytes).map_err(|_| FinalUseError::InvalidTrust)?;
                     if stored.signer_id != signer_id || stored.trust != trust {
@@ -273,11 +317,13 @@ impl Store {
                 }
                 _ => return Err(FinalUseError::InvalidTrust),
             };
-            if !valid_head(&state.head) || state.used_nonces.len() > MAX_CLAIMS {
+            if !valid_head_with_profile(&state.head, trust.profile())
+                || state.used_nonces.len() > MAX_CLAIMS
+            {
                 return Err(FinalUseError::InvalidTrust);
             }
             state.failed = false;
-            if header.schema != STATE_SCHEMA_V3 {
+            if header.schema != trust.schema() {
                 // Publish a complete legacy nonce set before its journal-based
                 // snapshot. Retrying an interrupted migration is idempotent.
                 if legacy_snapshot {
@@ -395,11 +441,11 @@ impl Store {
         let bytes = read_bounded(&self.root, "authority.json", 8 * 1024 * 1024)?;
         let stored: StoredV3 =
             serde_json::from_slice(&bytes).map_err(|_| FinalUseError::InvalidTrust)?;
-        if stored.schema != STATE_SCHEMA_V3
+        if stored.schema != self.trust.schema()
             || stored.signer_id != self.signer_id
             || stored.trust != self.trust
             || stored.head != state.head
-            || !valid_head(&stored.head)
+            || !valid_head_with_profile(&stored.head, self.trust.profile())
         {
             return Err(FinalUseError::InvalidTrust);
         }
@@ -418,7 +464,7 @@ impl Store {
 
     fn persist_snapshot(&self, head: &FinalUseRevocations) -> Result<(), FinalUseError> {
         let stored = StoredV3 {
-            schema: STATE_SCHEMA_V3,
+            schema: self.trust.schema(),
             signer_id: self.signer_id.clone(),
             trust: self.trust,
             head: head.clone(),

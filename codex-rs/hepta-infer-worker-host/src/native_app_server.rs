@@ -3,7 +3,6 @@
 //! This profile observes real turn events and token usage. It makes no claim
 //! about local weights, accelerator memory, artifact selection or training.
 
-use std::collections::HashMap;
 use std::future::Future;
 use std::path::PathBuf;
 use std::pin::Pin;
@@ -18,8 +17,6 @@ use codex_app_server_client::RemoteAppServerConnectArgs;
 use codex_app_server_client::RemoteAppServerEndpoint;
 use codex_app_server_client::RemoteAppServerObservedEvent;
 use codex_app_server_client::RemoteObservedTypedRequestError;
-use codex_app_server_protocol::AdditionalContextEntry;
-use codex_app_server_protocol::AdditionalContextKind;
 use codex_app_server_protocol::AskForApproval;
 use codex_app_server_protocol::ClientRequest;
 use codex_app_server_protocol::JSONRPCErrorError;
@@ -42,7 +39,6 @@ use codex_hepta_agentd::AgentdClient;
 use codex_hepta_agentd::AgentdError;
 use codex_hepta_agentd::COGNITIVE_CONTEXT_REVALIDATION_CAPABILITY;
 use codex_hepta_agentd::HealthSnapshot;
-use codex_hepta_agentd::MAX_COGNITIVE_CONTEXT_BYTES;
 use codex_hepta_codex_adapter::APP_SERVER_V2_PROTOCOL_ID;
 use codex_hepta_codex_adapter::AdapterStatus;
 use codex_hepta_codex_adapter::AppServerRequestBinding;
@@ -77,10 +73,17 @@ use agent_output::AgentOutput;
 
 #[path = "native_turn_capture.rs"]
 mod capture;
+#[path = "native_context.rs"]
+mod context;
+pub use context::NativeContextDelivery;
+use context::NativeContextRequest;
 #[path = "native_run_control.rs"]
 mod control;
 #[path = "native_control_backend.rs"]
 mod control_backend;
+#[cfg(all(test, unix))]
+#[path = "native_test_process.rs"]
+mod test_process;
 use control_backend::NativeRunControl;
 #[path = "native_observation_validation.rs"]
 mod validation;
@@ -238,7 +241,7 @@ struct NativeOriginalDeadline {
 struct NativeRunRequest<'a> {
     request_id: &'a str,
     prompt: String,
-    context_query: Option<String>,
+    context: NativeContextRequest,
     intelligence: Option<&'a NativeIntelligenceRunBinding>,
     original_deadline: Option<NativeOriginalDeadline>,
 }
@@ -525,7 +528,7 @@ impl AppServerModelDriver {
         let NativeRunRequest {
             request_id,
             prompt,
-            context_query,
+            context: context_request,
             intelligence,
             original_deadline,
         } = request;
@@ -544,7 +547,7 @@ impl AppServerModelDriver {
         if !health.ready || health.fenced {
             return Err("Agent is not ready".into());
         }
-        if context_query.is_some() {
+        if context_request.query.is_some() {
             let capabilities =
                 before_original_deadline(original_deadline, owner.capabilities()).await?;
             let supports_revalidation = capabilities.capabilities.iter().any(|capability| {
@@ -629,7 +632,7 @@ impl AppServerModelDriver {
         // preparatory provider I/O cannot leave an older context parked across
         // the final model-request attachment boundary.
         before_original_deadline(original_deadline, owner.session_ingress()).await?;
-        let context = match context_query {
+        let context = match context_request.query {
             Some(query) => Some(
                 before_original_deadline(
                     original_deadline,
@@ -639,26 +642,10 @@ impl AppServerModelDriver {
             ),
             None => None,
         };
-        let owner_context_digest = context
-            .as_ref()
-            .map(|snapshot| -> Result<_> { Ok(control::digest(&serde_json::to_vec(snapshot)?)) })
-            .transpose()?;
-        let additional_context = context
-            .as_ref()
-            .map(|snapshot| -> Result<_> {
-                let value = serde_json::to_string(&snapshot)?;
-                if value.len() > MAX_COGNITIVE_CONTEXT_BYTES {
-                    return Err("verified context exceeds the model attachment byte limit".into());
-                }
-                Ok(HashMap::from([(
-                    "hepta-cognitive-owner".to_string(),
-                    AdditionalContextEntry {
-                        value,
-                        kind: AdditionalContextKind::Untrusted,
-                    },
-                )]))
-            })
-            .transpose()?;
+        let context::PreparedContext {
+            owner_context_digest,
+            additional_context,
+        } = context::prepare_attachment(context.as_ref(), context_request.delivery)?;
         if cancellation.is_cancelled() {
             let _ = timeout(RPC_TIMEOUT, client.shutdown()).await;
             return Err("cancelled before model dispatch".into());

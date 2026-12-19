@@ -13,11 +13,13 @@ use sha2::Sha256;
 use tokio_util::sync::CancellationToken;
 
 use super::AppServerModelDriver;
+use super::NativeContextDelivery;
 use super::NativeOwnerAuthority;
 use super::NativeRunOutput;
 use super::NativeRunRequest;
 use super::NativeRunStatus;
 use super::Result;
+use super::context::NativeContextRequest;
 
 /// Explicit local capacity policy; the first request pins the journal's limit.
 /// This limits admitted runs, not provider tokens, billing or device memory.
@@ -56,6 +58,7 @@ pub struct NativeBoundedIntelligenceRunV1 {
 }
 
 struct NativeRunBoundaries<'a> {
+    context_delivery: NativeContextDelivery,
     intelligence: Option<&'a NativeIntelligenceRunBinding>,
     original_deadline: Option<super::NativeOriginalDeadline>,
 }
@@ -79,6 +82,35 @@ impl AppServerModelDriver {
             prompt,
             context_query,
             NativeRunBoundaries {
+                context_delivery: NativeContextDelivery::Attach,
+                intelligence: None,
+                original_deadline: None,
+            },
+            cancellation,
+        )
+        .await
+    }
+
+    /// Keep retrieval and final owner revalidation while selecting only whether
+    /// that verified snapshot is attached to the model turn. Withhold is part
+    /// of durable admission; an original request cannot switch policy on replay.
+    pub async fn run_with_context_delivery(
+        &self,
+        control: &mut DurableInferenceControl,
+        admission: NativeAdmission,
+        prompt: String,
+        context_query: String,
+        delivery: NativeContextDelivery,
+        cancellation: &CancellationToken,
+    ) -> Result<NativeRunOutput> {
+        let mut backend = NativeRunControl::Direct(control);
+        self.run_bound(
+            &mut backend,
+            admission,
+            prompt,
+            Some(context_query),
+            NativeRunBoundaries {
+                context_delivery: delivery,
                 intelligence: None,
                 original_deadline: None,
             },
@@ -105,6 +137,7 @@ impl AppServerModelDriver {
             prompt,
             context_query,
             NativeRunBoundaries {
+                context_delivery: NativeContextDelivery::Attach,
                 intelligence: Some(&intelligence),
                 original_deadline: None,
             },
@@ -142,6 +175,7 @@ impl AppServerModelDriver {
             prompt,
             context_query,
             NativeRunBoundaries {
+                context_delivery: NativeContextDelivery::Attach,
                 intelligence: Some(&intelligence),
                 original_deadline: Some(original_deadline),
             },
@@ -174,6 +208,7 @@ impl AppServerModelDriver {
             prompt,
             context_query,
             NativeRunBoundaries {
+                context_delivery: NativeContextDelivery::Attach,
                 intelligence: None,
                 original_deadline: None,
             },
@@ -209,6 +244,7 @@ impl AppServerModelDriver {
             prompt,
             context_query,
             NativeRunBoundaries {
+                context_delivery: NativeContextDelivery::Attach,
                 intelligence: None,
                 original_deadline: None,
             },
@@ -245,6 +281,7 @@ impl AppServerModelDriver {
             prompt,
             context_query,
             NativeRunBoundaries {
+                context_delivery: NativeContextDelivery::Attach,
                 intelligence: Some(&intelligence),
                 original_deadline: None,
             },
@@ -263,6 +300,7 @@ impl AppServerModelDriver {
         cancellation: &CancellationToken,
     ) -> Result<NativeRunOutput> {
         let NativeRunBoundaries {
+            context_delivery,
             intelligence,
             original_deadline,
         } = boundaries;
@@ -290,6 +328,14 @@ impl AppServerModelDriver {
             self.config.timeout.as_millis(),
             intelligence,
         )?;
+        let source_payload = match context_delivery {
+            NativeContextDelivery::Attach => source_payload,
+            NativeContextDelivery::Withhold => digest(&serde_json::to_vec(&(
+                "hepta.native-context-intervention.v1",
+                source_payload,
+                "delivery_off",
+            ))?),
+        };
         let payload_digest = match original_deadline {
             None => source_payload,
             Some(original) => digest(&serde_json::to_vec(&(
@@ -376,7 +422,10 @@ impl AppServerModelDriver {
                 NativeRunRequest {
                     request_id: &request_id,
                     prompt,
-                    context_query,
+                    context: NativeContextRequest {
+                        query: context_query,
+                        delivery: context_delivery,
+                    },
                     intelligence,
                     original_deadline,
                 },

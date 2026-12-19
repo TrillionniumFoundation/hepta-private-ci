@@ -12,10 +12,11 @@ use std::sync::atomic::Ordering;
 use crate::AuthorityClock;
 use crate::AuthorityFrontierStore;
 use crate::AuthorityTrustError;
+use crate::FinalUseAuthenticationProfile;
 use crate::SystemAuthorityClock;
 use crate::VerifiedUseBoundaryV1;
 use crate::VerifiedUseTokenWitnessV1;
-use ed25519_dalek::Signature;
+use crate::authority_authentication::PinnedAuthorityKey;
 use ed25519_dalek::VerifyingKey;
 use serde::Deserialize;
 use serde::Serialize;
@@ -28,6 +29,8 @@ mod claim;
 mod controlled;
 #[path = "final_use_live_owner.rs"]
 mod live_owner;
+#[path = "final_use_pq.rs"]
+mod pq;
 #[path = "final_use_retained.rs"]
 mod retained;
 #[path = "final_use_store.rs"]
@@ -81,9 +84,9 @@ pub struct FinalUseGrant {
 }
 
 impl FinalUseGrant {
-    /// Canonical signing input for an independently operated issuer.
+    /// Canonical profile-bound signing input for an independently operated issuer.
     pub fn signing_bytes(&self) -> Result<Vec<u8>, FinalUseError> {
-        if self.schema_version != 1
+        if !matches!(self.schema_version, 1 | 2)
             || self.authority_epoch == 0
             || !identifier(&self.signer_id)
             || !identifier(&self.grant_id)
@@ -98,7 +101,11 @@ impl FinalUseGrant {
         {
             return Err(FinalUseError::InvalidGrant);
         }
-        let mut bytes = b"hepta.kernel.authority.final-use.v1\0".to_vec();
+        let mut bytes = match self.schema_version {
+            1 => b"hepta.kernel.authority.final-use.v1\0".to_vec(),
+            2 => b"hepta.kernel.authority.final-use.pq.v2\0".to_vec(),
+            _ => return Err(FinalUseError::InvalidGrant),
+        };
         bytes.extend(serde_json::to_vec(self).map_err(|_| FinalUseError::InvalidGrant)?);
         Ok(bytes)
     }
@@ -125,7 +132,7 @@ pub struct FinalUseIssuerTrustKey {
 #[derive(Clone)]
 struct PinnedIssuerKey {
     key_id: String,
-    key: VerifyingKey,
+    key: PinnedAuthorityKey,
     not_before_authority_epoch: u64,
     not_after_authority_epoch: u64,
 }
@@ -161,7 +168,7 @@ fn pin_issuer_keys(
         digest.update(candidate.not_after_authority_epoch.to_le_bytes());
         pinned.push(PinnedIssuerKey {
             key_id: candidate.key_id,
-            key,
+            key: PinnedAuthorityKey::Classical(key),
             not_before_authority_epoch: candidate.not_before_authority_epoch,
             not_after_authority_epoch: candidate.not_after_authority_epoch,
         });
@@ -191,14 +198,24 @@ pub struct FinalUseFrontier {
 
 impl FinalUseFrontier {
     pub fn for_initial_head(head: &FinalUseRevocations) -> Result<Self, FinalUseError> {
-        if !valid_head(head) {
+        Self::for_initial_head_with_profile(head, FinalUseAuthenticationProfile::ClassicalV1)
+    }
+
+    pub fn for_initial_head_with_profile(
+        head: &FinalUseRevocations,
+        profile: FinalUseAuthenticationProfile,
+    ) -> Result<Self, FinalUseError> {
+        if !valid_head_with_profile(head, profile) {
             return Err(FinalUseError::InvalidTrust);
         }
-        Ok(frontier_for_state(&State {
-            head: head.clone(),
-            used_nonces: BTreeSet::new(),
-            failed: false,
-        }))
+        Ok(frontier_for_state_with_profile(
+            &State {
+                head: head.clone(),
+                used_nonces: BTreeSet::new(),
+                failed: false,
+            },
+            profile,
+        ))
     }
 }
 
@@ -242,6 +259,7 @@ struct State {
 
 struct Inner {
     signer_id: String,
+    profile: FinalUseAuthenticationProfile,
     issuer_keys: Vec<PinnedIssuerKey>,
     state: Mutex<State>,
     active_dispatches: AtomicUsize,
@@ -387,9 +405,10 @@ impl FinalUseAuthority {
         let (store, state) = store::Store::open(directory, &signer_id, verifying_key, head)?;
         Ok(Self(Arc::new(Inner {
             signer_id,
+            profile: FinalUseAuthenticationProfile::ClassicalV1,
             issuer_keys: vec![PinnedIssuerKey {
                 key_id: "single-key".into(),
-                key,
+                key: PinnedAuthorityKey::Classical(key),
                 not_before_authority_epoch: 1,
                 not_after_authority_epoch: u64::MAX,
             }],
@@ -429,9 +448,10 @@ impl FinalUseAuthority {
         }
         Ok(Self(Arc::new(Inner {
             signer_id,
+            profile: FinalUseAuthenticationProfile::ClassicalV1,
             issuer_keys: vec![PinnedIssuerKey {
                 key_id: "single-key".into(),
-                key,
+                key: PinnedAuthorityKey::Classical(key),
                 not_before_authority_epoch: 1,
                 not_after_authority_epoch: u64::MAX,
             }],
@@ -471,6 +491,7 @@ impl FinalUseAuthority {
         }
         Ok(Self(Arc::new(Inner {
             signer_id,
+            profile: FinalUseAuthenticationProfile::ClassicalV1,
             issuer_keys,
             state: Mutex::new(state),
             active_dispatches: AtomicUsize::new(0),
@@ -487,6 +508,10 @@ impl FinalUseAuthority {
             .iter()
             .map(|candidate| candidate.key_id.as_str())
             .collect()
+    }
+
+    pub fn authentication_profile(&self) -> FinalUseAuthenticationProfile {
+        self.0.profile
     }
 
     pub fn frontier(&self) -> Result<FinalUseFrontier, FinalUseError> {
@@ -516,7 +541,7 @@ impl FinalUseAuthority {
             used_nonces: state.used_nonces.len(),
             revoked_grants: state.head.revoked_grant_ids.len(),
             max_claims: MAX_CLAIMS,
-            max_revocations: MAX_REVOKED_GRANTS,
+            max_revocations: self.0.profile.max_revocations(),
         })
     }
 
@@ -562,7 +587,7 @@ impl FinalUseAuthority {
         state: &mut std::sync::MutexGuard<'_, State>,
         head: FinalUseRevocations,
     ) -> Result<(), FinalUseError> {
-        if !valid_head(&head)
+        if !valid_head_with_profile(&head, self.0.profile)
             || head.authority_epoch < state.head.authority_epoch
             || head.revision <= state.head.revision
             || (head.authority_epoch == state.head.authority_epoch
@@ -871,6 +896,21 @@ fn valid_head(head: &FinalUseRevocations) -> bool {
         && head.revoked_grant_ids.iter().all(|id| identifier(id))
 }
 
+fn valid_head_with_profile(
+    head: &FinalUseRevocations,
+    profile: FinalUseAuthenticationProfile,
+) -> bool {
+    match profile {
+        FinalUseAuthenticationProfile::ClassicalV1 => valid_head(head),
+        FinalUseAuthenticationProfile::MlDsa65V2 => {
+            head.authority_epoch > 0
+                && head.revision > 0
+                && head.revoked_grant_ids.len() <= profile.max_revocations()
+                && head.revoked_grant_ids.iter().all(|id| identifier(id))
+        }
+    }
+}
+
 fn identifier(value: &str) -> bool {
     !value.is_empty()
         && value.len() <= 128
@@ -900,8 +940,22 @@ fn validate_live(
 }
 
 fn frontier_for_state(state: &State) -> FinalUseFrontier {
+    frontier_for_state_with_profile(state, FinalUseAuthenticationProfile::ClassicalV1)
+}
+
+fn frontier_for_state_with_profile(
+    state: &State,
+    profile: FinalUseAuthenticationProfile,
+) -> FinalUseFrontier {
     let mut hash = Sha256::new();
-    hash.update(b"hepta.kernel.authority.final-use-frontier.v1\0");
+    hash.update(match profile {
+        FinalUseAuthenticationProfile::ClassicalV1 => {
+            b"hepta.kernel.authority.final-use-frontier.v1\0".as_slice()
+        }
+        FinalUseAuthenticationProfile::MlDsa65V2 => {
+            b"hepta.kernel.authority.final-use-frontier.pq.v2\0".as_slice()
+        }
+    });
     hash.update(state.head.authority_epoch.to_le_bytes());
     hash.update(state.head.revision.to_le_bytes());
     hash.update((state.head.revoked_grant_ids.len() as u64).to_le_bytes());

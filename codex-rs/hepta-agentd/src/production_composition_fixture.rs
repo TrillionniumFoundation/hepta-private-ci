@@ -254,7 +254,7 @@ pub(super) struct Probes {
 }
 
 pub(super) struct Fixture {
-    directory: tempfile::TempDir,
+    pub(super) directory: tempfile::TempDir,
     next_inputs: AtomicUsize,
     pub cut: CognitiveRecoveryAnchor,
     authority: ProductionAuthorityLease,

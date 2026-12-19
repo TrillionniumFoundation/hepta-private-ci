@@ -208,3 +208,6 @@ async fn retained_signed_body_hash_matches_original_agentd_wire_projection()
     }
     Ok(())
 }
+
+#[path = "notes_literal_control_tests.rs"]
+mod notes_literal_control_tests;

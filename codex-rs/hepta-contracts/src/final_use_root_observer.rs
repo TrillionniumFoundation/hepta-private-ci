@@ -32,6 +32,7 @@ use super::StoreTrust;
 use super::StoredV3;
 use super::decode_claims;
 use crate::AuthorityFrontierStore;
+use crate::FinalUseAuthenticationProfile;
 use crate::VerifiedUseTokenWitnessV1;
 
 /// A Root-enrolled view of one original consumer, not a FinalUse authority.
@@ -126,6 +127,7 @@ impl RootFinalUseObserverV1 {
         let retained: RetainedUse<'_> = RetainedUse::authenticate(
             &self.signer_id,
             &self.issuer_keys,
+            FinalUseAuthenticationProfile::ClassicalV1,
             signed,
             expected,
             witness,

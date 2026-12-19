@@ -298,3 +298,9 @@ async fn checkpoint_failures_and_post_ack_live_refusals_never_install_recovered_
     }
     Ok(())
 }
+
+#[path = "production_owner_custody_tests.rs"]
+mod owner_custody;
+
+#[path = "production_episodic_control_tests.rs"]
+mod episodic_control;

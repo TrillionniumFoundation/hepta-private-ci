@@ -98,6 +98,8 @@ fn dispatch(
         intent_digest: &intent.digest().expect("intent digest"),
         wire_payload: payload,
         binding: &intent.final_use_binding().expect("binding"),
+        // Transport-only fixture; no owner claim or PQ lease is asserted.
+        claimed_revocation_head_sha256: [0; 32],
     })
 }
 
@@ -216,6 +218,8 @@ fn payload_scope_and_binding_mismatches_never_contact_supervisor() {
             intent_digest: &intent.digest().expect("digest"),
             wire_payload: PAYLOAD,
             binding: &binding,
+            // Transport-only fixture; no owner claim or PQ lease is asserted.
+            claimed_revocation_head_sha256: [0; 32],
         }),
         Err(AuthorizedEffectDriverError::BeforeProviderContact)
     );

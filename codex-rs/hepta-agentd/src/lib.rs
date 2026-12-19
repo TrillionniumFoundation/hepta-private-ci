@@ -242,6 +242,9 @@ mod authbus_ingress;
 mod authbus_trust;
 mod automation;
 mod automation_effect_host;
+mod automation_effect_payload;
+#[cfg(all(test, unix))]
+mod automation_predispatch_export;
 mod automation_recovery;
 mod browser_servo;
 pub mod cell_split_owner;
@@ -358,10 +361,14 @@ mod plasticity_learning_producer;
 mod plasticity_owner_evidence;
 mod plasticity_process_bootstrap;
 mod plasticity_runtime;
+#[cfg(target_os = "linux")]
+mod pq_final_use;
 #[cfg(unix)]
 mod private_directory_fd;
 mod production_writer_host;
 mod prompt_runtime;
+#[cfg(target_os = "linux")]
+mod protected_file;
 pub mod provider_bound_prompt_runtime;
 mod qualification_writer;
 mod runtime;

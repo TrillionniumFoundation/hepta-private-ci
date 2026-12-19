@@ -11,6 +11,7 @@ pub mod authbus_b5;
 #[cfg(test)]
 #[path = "authbus_tests.rs"]
 mod authbus_tests;
+mod authority_authentication;
 mod authority_clock_host;
 mod authority_clock_projection;
 mod authority_consumer_wire;
@@ -26,13 +27,16 @@ pub mod authority_lease;
 #[cfg(target_os = "linux")]
 mod authority_root_frontier;
 pub mod authority_trust;
+pub mod authority_trust_unix;
 #[cfg(test)]
 mod callers_manifest_tests;
 mod canonical;
 mod final_use;
 mod final_use_control;
 mod identity;
+mod learning_authentication;
 mod memory;
+pub mod pq_auth;
 mod provider;
 mod provider_effect;
 mod qualification_receipt;
@@ -40,6 +44,8 @@ mod receipt;
 mod stable_id;
 mod verified_use_witness;
 
+pub use authority_authentication::FinalUseAuthenticationProfile;
+pub use authority_authentication::PqAuthorityTrustKey;
 pub use authority_clock_host::HostAnchoredAuthorityClockV1;
 pub use authority_clock_host::HostAuthorityClockPolicyV1;
 pub use authority_clock_projection::HostAuthorityClockProjection;
@@ -115,6 +121,7 @@ pub use final_use_control::FinalUseRevocationReceipt;
 pub use final_use_control::FinalUseRevocationUpdate;
 pub use final_use_control::FinalUseTrustKey;
 pub use final_use_control::MAX_REVOCATION_FEED_LIFETIME_MS;
+pub use final_use_control::PqFinalUseRevocationNodeTrust;
 pub use final_use_control::SignedFinalUseApproval;
 pub use final_use_control::SignedFinalUseRevocationAck;
 pub use final_use_control::SignedFinalUseRevocationUpdate;
@@ -290,6 +297,10 @@ pub use authbus_b5::LocalB5Wal;
 pub use identity::ActionId;
 pub use identity::DecisionId;
 pub use identity::ReceiptId;
+pub use learning_authentication::LearningAuthenticationProfile;
+pub use learning_authentication::LearningSignature;
+pub use learning_authentication::LearningTrustFrontier;
+pub use learning_authentication::LearningVerificationKey;
 pub use memory::AttachmentTrust;
 pub use memory::CrossThreadScope;
 pub use memory::MEMORY_CONTRACT_SCHEMA_VERSION;

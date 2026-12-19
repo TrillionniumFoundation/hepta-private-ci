@@ -73,7 +73,7 @@ async fn main() -> Result<()> {
     }
     // Reuse the current complete-invocation validation, including explicit
     // profile selection and the context/intelligence mutual exclusion.
-    let options = match native_cli::parse(basic)? {
+    let options = match parse_native_arguments(basic)? {
         native_cli::Invocation::Help => {
             print_help();
             return Ok(());
@@ -97,6 +97,7 @@ async fn main() -> Result<()> {
         request_id,
         maximum_in_flight,
         context_query,
+        context_delivery: _,
         final_use_authority_config,
         intelligence,
         timeout_ms,
@@ -236,6 +237,21 @@ async fn main() -> Result<()> {
     Ok(())
 }
 
+// Signed execution keeps its current verified input contract. The separate
+// explicit-delivery experiment is not silently treated as Attach here.
+fn parse_native_arguments(
+    arguments: impl IntoIterator<Item = String>,
+) -> Result<native_cli::Invocation> {
+    let invocation = native_cli::parse(arguments)?;
+    if let native_cli::Invocation::Run(options) = &invocation
+        && options.context_delivery
+            != codex_hepta_infer_worker_host::native_app_server::NativeContextDelivery::Attach
+    {
+        return Err("signed execution does not support explicit context withholding".into());
+    }
+    Ok(invocation)
+}
+
 fn required_absolute(path: Option<PathBuf>, name: &str) -> Result<PathBuf> {
     let path = path.ok_or_else(|| format!("{name} is required"))?;
     if !path.is_absolute() {
@@ -256,3 +272,7 @@ fn print_help() {
         "hepta-infer-authorized-worker --profile native-app-server --agentd-socket PATH --agent-id ID --generation N --model MODEL --journal ABSOLUTE_PATH --request-id ID --maximum-in-flight N --final-use-authority-config ABSOLUTE_JSON --execution-trust-store ABSOLUTE_JSON --execution-authority-bundle ABSOLUTE_JSON [--output-protector-config ABSOLUTE_JSON] [--intelligence-run-id ID --intelligence-revision N --intelligence-context-digest HEX --intelligence-envelope-digest HEX] [--context-query TEXT] [--timeout-ms N] [--writer-ordinary-capacity N --writer-terminal-capacity N --writer-record-observation-capacity N --writer-reply-timeout-ms N --writer-shutdown-timeout-ms N]\nReads one prompt from stdin. Requires the exact four-authority execution plan plus the independent final-use authority. The existing hepta-infer-worker entrypoint retains its current interface."
     );
 }
+
+#[cfg(test)]
+#[path = "../native_authorized_delivery_tests.rs"]
+mod delivery_contract_tests;

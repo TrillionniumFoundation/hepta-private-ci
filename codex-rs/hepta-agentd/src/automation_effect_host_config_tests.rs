@@ -51,6 +51,14 @@ fn host_schema_routing_preserves_typed_duplicate_field_rejection() -> anyhow::Re
             (schema, parsed),
             (1, AutomationEffectHostFile::Http(_)) | (3, AutomationEffectHostFile::Pon(_))
         ));
+        // HCSN also uses schema 3. An ordinary provider must not acquire
+        // its larger inventory bound or select two provider identities.
+        fs::write(&path, format!("{encoded}{}", " ".repeat(64 * 1024)))?;
+        assert!(read_host_file(&path).is_err());
+        let mut ambiguous = value.clone();
+        ambiguous["provider"] = json!("hcsn_process_v1");
+        fs::write(&path, serde_json::to_vec(&ambiguous)?)?;
+        assert!(read_host_file(&path).is_err());
         let body = encoded
             .strip_prefix('{')
             .ok_or_else(|| anyhow::anyhow!("fixture object"))?;

@@ -81,6 +81,45 @@ impl CognitiveTestHost {
         provider_base_url: &str,
         codex_executable: &Path,
     ) -> TestResult<Self> {
+        Self::start_with_profile(
+            root,
+            agent_id,
+            model,
+            provider_base_url,
+            codex_executable,
+            AppServerModelToolProfile::Standard,
+        )
+        .await
+    }
+
+    /// A real local host whose model request receives only explicitly attached
+    /// context. The same original cognitive owner and revalidation remain live.
+    pub async fn start_explicit_context_only(
+        root: PathBuf,
+        codex_executable: PathBuf,
+        agent_id: AgentId,
+        model: &str,
+        provider_base_url: &str,
+    ) -> TestResult<Self> {
+        Self::start_with_profile(
+            root,
+            agent_id,
+            model,
+            provider_base_url,
+            &codex_executable,
+            AppServerModelToolProfile::ExplicitContextOnly,
+        )
+        .await
+    }
+
+    async fn start_with_profile(
+        root: PathBuf,
+        agent_id: AgentId,
+        model: &str,
+        provider_base_url: &str,
+        codex_executable: &Path,
+        model_tools: AppServerModelToolProfile,
+    ) -> TestResult<Self> {
         validate_config_scalar(model, "model")?;
         validate_config_scalar(provider_base_url, "provider base URL")?;
         // Resolve a real CLI fixture explicitly; neither PATH nor the test
@@ -166,7 +205,7 @@ impl CognitiveTestHost {
             Arc::clone(&state),
             /*production_writer_host*/ None,
             AppServerSocket::Bind,
-            AppServerModelToolProfile::Standard,
+            model_tools,
         ));
 
         let deadline = Instant::now() + READY_TIMEOUT;

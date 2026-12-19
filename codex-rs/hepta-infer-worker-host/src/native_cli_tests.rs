@@ -67,6 +67,7 @@ fn complete_invocation_is_parsed_before_external_io() {
             request_id: "request-1".into(),
             maximum_in_flight: 2,
             context_query: None,
+            context_delivery: super::NativeContextDelivery::Attach,
             final_use_authority_config: PathBuf::from("/authority.json"),
             intelligence: Some(IntelligenceCliOptions {
                 run_id: "run-1".into(),
@@ -190,5 +191,37 @@ fn signed_execution_and_writer_flags_are_rejected_before_external_io() {
             parse(arguments).unwrap_err().to_string(),
             format!("unknown argument: {flag}")
         );
+    }
+}
+
+#[test]
+fn delivery_mode_is_checked_by_the_complete_parser_before_external_io() {
+    let Invocation::Run(default) = parse(required_arguments()).unwrap() else {
+        panic!("default invocation should run");
+    };
+    assert_eq!(
+        default.context_delivery,
+        super::NativeContextDelivery::Attach
+    );
+    let mut arguments = required_arguments();
+    arguments.extend(["--context-delivery", "withhold"].map(str::to_string));
+    assert_eq!(
+        parse(arguments.clone()).unwrap_err().to_string(),
+        "withhold requires a nonempty --context-query"
+    );
+    arguments.extend(["--context-query", "fixture nonce"].map(str::to_string));
+    let Invocation::Run(withheld) = parse(arguments).unwrap() else {
+        panic!("validated context intervention should run");
+    };
+    assert_eq!(withheld.context_query.as_deref(), Some("fixture nonce"));
+    assert_eq!(
+        withheld.context_delivery,
+        super::NativeContextDelivery::Withhold
+    );
+    for (mode, query) in [("reader-off", "fixture nonce"), ("withhold", "")] {
+        let mut arguments = required_arguments();
+        arguments
+            .extend(["--context-delivery", mode, "--context-query", query].map(str::to_string));
+        assert!(parse(arguments).is_err());
     }
 }
