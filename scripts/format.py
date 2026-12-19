@@ -55,9 +55,14 @@ def rust_formatter_group(*, check: bool) -> FormatterGroup:
 
 
 def is_starlark_path(path: str | Path) -> bool:
-    name = Path(path).name
+    path = Path(path)
+    name = path.name
+    # Retain Starlark fixtures while keeping documentation and records intact.
+    if path.suffix in {".json", ".md", ".txt", ".lock", ".stdout", ".stderr"}:
+        return False
     return (
         name in {"BUILD", "BUILD.bazel", "WORKSPACE", "WORKSPACE.bazel", "MODULE.bazel"}
+        or name.startswith(("BUILD.", "WORKSPACE."))
         or name.endswith((".BUILD.bazel", ".MODULE.bazel", ".bzl", ".sky"))
         or ".bzl." in name
         or ".sky." in name

@@ -34,6 +34,8 @@ pub(crate) struct RendererPresentation {
     closed: bool,
     checked_resources: bool,
     failed: bool,
+    #[cfg(target_os = "linux")]
+    accessibility: Option<super::accessibility::NativeAccessibility>,
 }
 
 impl RendererPresentation {
@@ -43,6 +45,10 @@ impl RendererPresentation {
         // Completion signals are coalesced by the SDK. The bounded timer also
         // reevaluates age when the session is silent; it never renews a sample.
         self.timer = cx.start_interval(0.25);
+        #[cfg(target_os = "linux")]
+        {
+            self.accessibility = Some(super::accessibility::NativeAccessibility::new());
+        }
     }
 
     pub(crate) fn before_event(
@@ -60,6 +66,10 @@ impl RendererPresentation {
         let window_closed =
             matches!(event, Event::WindowClosed(closed) if Some(closed.window_id) == window_id);
         if shutting_down || window_closed {
+            #[cfg(target_os = "linux")]
+            {
+                self.accessibility = None;
+            }
             composition.exit();
             self.closed = true;
             cx.stop_timer(self.timer);
@@ -68,6 +78,12 @@ impl RendererPresentation {
                 outcome.borrow_mut().exited = true;
             }
             return false;
+        }
+        #[cfg(target_os = "linux")]
+        if !self.closed
+            && let Some(accessibility) = &mut self.accessibility
+        {
+            accessibility.before_event(cx, ui, event, composition.inner.workspace_mut());
         }
         if matches!(event, Event::LiveEdit | Event::ScriptReapply) {
             self.checked_resources = false;
@@ -88,6 +104,10 @@ impl RendererPresentation {
                         .unwrap_or_else(|| resource.abs_path.clone())
                 });
             if let Some(missing) = missing {
+                #[cfg(target_os = "linux")]
+                {
+                    self.accessibility = None;
+                }
                 self.failed = true;
                 self.closed = true;
                 composition.exit();
@@ -115,6 +135,13 @@ impl RendererPresentation {
         event: &Event,
         composition: &mut OwnedComposition,
     ) {
+        #[cfg(target_os = "linux")]
+        if matches!(event, Event::Draw(_))
+            && !self.closed
+            && let Some(accessibility) = &mut self.accessibility
+        {
+            accessibility.after_draw(cx, ui, composition.inner.workspace());
+        }
         if self.closed || matches!(event, Event::Draw(_)) {
             return;
         }

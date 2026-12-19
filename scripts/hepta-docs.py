@@ -57,9 +57,18 @@ WORKFLOW_REFERENCE_RE = re.compile(
 )
 WORKFLOW_REPOSITORY_PREFIX_RE = re.compile(
     r"""(?:\A|(?<=[\s"'`]))[(\[<]?"""
-    r"(?P<repository>[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
-    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/\Z"
+    r"(?a:"
+    r"https://github\.com/(?P<url_repository>"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
+    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/"
+    r"(?:blob/[A-Za-z0-9_][A-Za-z0-9_.-]*/)?"
+    r"|(?P<repository>"
+    r"[A-Za-z0-9](?:[A-Za-z0-9-]{0,37}[A-Za-z0-9])?"
+    r"/(?!\.{1,2}/)[A-Za-z0-9_.-]{1,100})/"
+    r")\Z",
+    re.IGNORECASE,
 )
+
 FILES = {
     "current": "docs/CURRENT.json",
     "system": "docs/governance/DOCUMENT_SYSTEM.json",
@@ -177,9 +186,9 @@ def verify_exact_workflow_references() -> None:
     verifier scripts listed above are scanned explicitly so their identity
     bindings cannot silently drift.
 
-    A complete owner/repository-qualified identity belongs to that repository.
-    Only explicit foreign identities are outside this local existence check;
-    relative paths, URLs and unrecognized prefixes keep the local check.
+    Bare repository-qualified identities and complete GitHub URL prefixes
+    identify foreign workflows separately. Unknown prefixes and this
+    repository's references still require a local file.
     """
 
     roots = [ROOT / "docs", ROOT / "qualification"]
@@ -201,11 +210,21 @@ def verify_exact_workflow_references() -> None:
         except (OSError, UnicodeDecodeError):
             continue
         for match in WORKFLOW_REFERENCE_RE.finditer(text):
-            qualified = WORKFLOW_REPOSITORY_PREFIX_RE.search(
-                text, max(0, match.start() - 143), match.start()
+            prefix_end = match.start()
+            ref_start = text.rfind("/", 0, prefix_end - 1) + 1
+            repository_end = (
+                ref_start - 5
+                if text[max(0, ref_start - 5) : ref_start].lower() == "blob/"
+                else prefix_end
             )
-            if qualified and qualified["repository"].casefold() != REPO.casefold():
-                continue
+            # Bound the owner/repository prefix; a URL may carry one long ref.
+            qualified = WORKFLOW_REPOSITORY_PREFIX_RE.search(
+                text, max(0, repository_end - 163), prefix_end
+            )
+            if qualified is not None:
+                repository = qualified["repository"] or qualified["url_repository"]
+                if repository.casefold().removesuffix(".git") != REPO.casefold():
+                    continue
             workflow = match.group("path")
             if not (ROOT / workflow).is_file():
                 line = text.count("\n", 0, match.start()) + 1

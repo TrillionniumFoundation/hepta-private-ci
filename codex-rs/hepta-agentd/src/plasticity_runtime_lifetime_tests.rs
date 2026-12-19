@@ -1137,3 +1137,6 @@ mod qualification_budget_tests;
 
 #[path = "terminal_learning_tests.rs"]
 mod terminal_learning_tests;
+
+#[path = "learning_iteration_runtime_tests.rs"]
+mod learning_iteration_tests;
