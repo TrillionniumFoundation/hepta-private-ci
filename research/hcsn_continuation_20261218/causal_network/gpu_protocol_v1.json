@@ -1,0 +1,22 @@
+{
+  "schema": "hcsn-causal-network-torch-qualification-v1",
+  "scope": "FP64 batched finite transport, independent manual-adjoint parity and paired implementation cost",
+  "cpu_oracle_parent": "04766eaf969d8bba11082810f551b999ba68b829",
+  "case_steps": [8, 16],
+  "batch_oracle_count": 3,
+  "batch_input_rules": ["base", "0.7*base+0.13", "reverse(base)-0.09"],
+  "value_atol": 1e-10,
+  "value_rtol": 1e-9,
+  "gradient_atol": 2e-9,
+  "gradient_rtol": 2e-8,
+  "timing_batches": [1, 8, 32],
+  "timing_repeats": 7,
+  "timing_warmups": 2,
+  "cpu_threads": 1,
+  "timing_order": "alternate CPU-first and CUDA-first within each paired repeat",
+  "timing_scope": "steady-state guarded forward plus backward including parameter views; fixed profile/constants, device transfer and cold start excluded",
+  "deadline_seconds": 1200,
+  "allocation_limit_seconds": 1800,
+  "artifacts": ["hcsn_gpu_results.json", "hcsn_gpu_arrays.npz"],
+  "retention": "all raw oracle errors, gradients, timings and failures retained; no task-quality or model-superiority claim"
+}
