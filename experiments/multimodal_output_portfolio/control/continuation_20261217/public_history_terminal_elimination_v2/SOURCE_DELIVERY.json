@@ -1,0 +1,145 @@
+{
+  "schema": "hepta.terminal-flow-elimination-source-delivery.v2",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "suggested_archive_directory": "control/continuation_20261217/public_history_terminal_elimination_v2",
+  "files": [
+    {
+      "path": "public_history_flow_terminal_v2.py",
+      "git": "16c7b4be3b6ce5ce4edab73f8128d1e7e85cd7c6",
+      "bytes": 19584,
+      "sha256": "3f7dfeb88a5d7d70daea979afc12992bffa4846be0f196f5c03ab5970a45cde8",
+      "lines": 365
+    },
+    {
+      "path": "public_floor_lp_terminal_v2.py",
+      "git": "cbacd3f5f38189f372326c676eabfb6f144200f6",
+      "bytes": 8551,
+      "sha256": "7797458fa04284a879b8221145b04e25c079b80819b0ced130726966fde82c9d",
+      "lines": 142
+    },
+    {
+      "path": "test_terminal_elimination_v2.py",
+      "git": "ed684b47d6260cef1c701ceb818da174967e1e5d",
+      "bytes": 9567,
+      "sha256": "e2e4d36e66eaa9d26ef73eb945c79b34bb0489af68d2179496e24635201e1f6c",
+      "lines": 193
+    },
+    {
+      "path": "TERMINAL_ELIMINATION_PROOF_ZH.md",
+      "git": "10ef9a1ea68b037d95abaed76487ad6d8e2dcb11",
+      "bytes": 2656,
+      "sha256": "2c3660ce19c5477c31f984dedd12199ca9fc74de224dad314e1528f3451a129a",
+      "lines": 23
+    },
+    {
+      "path": "SOURCE_CONTRACT_ZH.md",
+      "git": "899c501d4d30859e828fd541e14daacf340382d0",
+      "bytes": 3292,
+      "sha256": "5742f7deae245112977a01dab2ec3a1f5d5a4cf91d4275677af2fc666ea18745",
+      "lines": 18
+    },
+    {
+      "path": "EXACT_SOURCE_DELTA.json",
+      "git": "d7914ce172a5fc37f68b9959a365d851a44a7656",
+      "bytes": 15905,
+      "sha256": "5ab5ae255116b07641293a49602d8dd6c90bf2152e3bfce8e4dd671abef025cf",
+      "lines": 114
+    },
+    {
+      "path": "STATIC_TEXT_CHECKS.json",
+      "git": "6afd0a15751be79e853c2772d39cc075ec1ed4ec",
+      "bytes": 5896,
+      "sha256": "6d9e1fd6804d3465600dc857535a0a6d2715d2a5f31450d9735099fefd2e3535",
+      "lines": 265
+    }
+  ],
+  "unchanged_dependencies": [
+    {
+      "path": "public_history_floor.py",
+      "git": "35475f747f53b325c85425244e430ba74952095a",
+      "bytes": 17285,
+      "sha256": "dfdc7f019a57442a589389b03b7c6194b252cb27d5329999134f2f258cb06cb2",
+      "unchanged": true
+    },
+    {
+      "path": "empirical_entropic_interval.py",
+      "git": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "bytes": 8862,
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "unchanged": true
+    },
+    {
+      "path": "bounded_rational_lp.py",
+      "git": "ac3f666439e9a0b5ea370d04257dbe7828750cdf",
+      "bytes": 12156,
+      "sha256": "c54970087ec9612c0707694743a94b979f7e5b4b004f41beef428ed4bfdbbe64",
+      "unchanged": true
+    },
+    {
+      "path": "public_history_flow.py",
+      "git": "54473a519f35d7b29ead5baf358cbe7ab083e8e1",
+      "bytes": 13108,
+      "sha256": "fe762bcf46ee658677142b5793cd8b991090b06db8726c880a942c1df562f517",
+      "unchanged": true
+    },
+    {
+      "path": "public_floor_lp.py.before",
+      "git": "d964785b686c42ca8393c2cf91fbe7491ad162a5",
+      "bytes": 7345,
+      "sha256": "c5ed6e2041ed5a336af5863b0f55db474c8ccfa72ccbb3780747a55a505c65ef",
+      "unchanged": true
+    },
+    {
+      "path": "analytic_floor_cases.json",
+      "git": "7f1a6cbba6fbff7af42633de11736c3156da924e",
+      "bytes": 39957,
+      "sha256": "019cd45a82ac5812a09f605f898a4c5058eed3e911aa7896376fb433877e7126",
+      "unchanged": true
+    }
+  ],
+  "changes": {
+    "flow_exact_replacements": 11,
+    "driver_exact_replacements": 8,
+    "source_lines": [
+      365,
+      142,
+      193
+    ],
+    "new_source_lines": 700,
+    "old_sources_mutated": false
+  },
+  "proof_parent": "4ef0d8b8fd43e93c0803b8e4fe1d1bb6729f2717",
+  "review": {
+    "static_text_checks": 59,
+    "all_passed": true,
+    "all_seven_payloads_full_Git_readback_required": true,
+    "candidate_execution": false,
+    "AST_or_import": false,
+    "H_mutation": false,
+    "ref_mutation": false
+  },
+  "scope": {
+    "nonroot_terminal_substitution": "x_t=K_t*u_parent_action",
+    "root_terminal_x_retained": true,
+    "full_original_primal_latent_verification": true,
+    "full_original_dual_Farkas_verification": true,
+    "old_caps_increased": false,
+    "wide_h2": {
+      "logical_original_variables": 127,
+      "reduced_variables": 54,
+      "rows": 67,
+      "constraint_nonzero": 325,
+      "tableau_cells": 15946
+    },
+    "new_integration_records": 10,
+    "old_nine_fixture_bytes_changed": false,
+    "old_V1_pass_reused_as_V2_acceptance": false
+  },
+  "next_stage": {
+    "normal_runner": null,
+    "normal_process_request": null,
+    "actual_execution": null,
+    "needs_independent_peer": true,
+    "needs_ROOT_normal_execution_authorization_and_complete_runner": true
+  }
+}

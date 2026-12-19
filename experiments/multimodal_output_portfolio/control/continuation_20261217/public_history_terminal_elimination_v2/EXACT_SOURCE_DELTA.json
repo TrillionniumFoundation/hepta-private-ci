@@ -1,0 +1,114 @@
+{
+  "schema": "hepta.terminal-flow-elimination-exact-delta.v2",
+  "patches": [
+    {
+      "name": "flow",
+      "before": {
+        "git_blob": "54473a519f35d7b29ead5baf358cbe7ab083e8e1",
+        "bytes": 13108,
+        "sha256": "fe762bcf46ee658677142b5793cd8b991090b06db8726c880a942c1df562f517"
+      },
+      "after": {
+        "git_blob": "16c7b4be3b6ce5ce4edab73f8128d1e7e85cd7c6",
+        "bytes": 19584,
+        "sha256": "3f7dfeb88a5d7d70daea979afc12992bffa4846be0f196f5c03ab5970a45cde8"
+      },
+      "replacements": [
+        {
+          "before": "\"\"\"Exact public-history collapse for the unchanged finite forest input contract.\"\"\"",
+          "after": "\"\"\"V2 exact elimination of nonroot terminal flows; the input forest is unchanged.\"\"\""
+        },
+        {
+          "before": "    x_index = {h: i for i, h in enumerate(histories)}\n    group_history, u_index, next_index = {}, {}, len(histories)\n",
+          "after": "    retained = tuple(h for h in histories if len(h) == 1 or\n                     nodes[buckets[h][0][0]][\"kind\"] == \"decision\")\n    x_index = {h: i for i, h in enumerate(retained)}\n    group_history, u_index, next_index = {}, {}, len(retained)\n"
+        },
+        {
+          "before": "    expected_rows = len(histories) + len(group_history) + len(u_index) + 4\n",
+          "after": "    expected_rows = len(retained) + len(group_history) + len(u_index) + 4\n"
+        },
+        {
+          "before": "    collapsed, transition, equal, greater = {}, {}, [], []\n",
+          "after": "    collapsed, transition, terminal_affine, equal, greater = {}, {}, {}, [], []\n"
+        },
+        {
+          "before": "        d, i = reference[h], x_index[h]\n",
+          "after": "        d, i = reference[h], x_index.get(h)\n"
+        },
+        {
+          "before": "            equal.append(_row({i: F(1), u_index[parent, action]: -chance}))\n",
+          "after": "            if i is not None:\n                equal.append(_row({i: F(1), u_index[parent, action]: -chance}))\n"
+        },
+        {
+          "before": "            lower[i], upper[i] = values[4:6]\n",
+          "after": "            j, factor = ((i, F(1)) if i is not None else\n                         (u_index[h[:-1], h[-1][0]], chance))\n            terminal_affine[h] = (j, factor)\n            lower[j] = ops.add(lower[j], ops.mul(factor, values[4]))\n            upper[j] = ops.add(upper[j], ops.mul(factor, values[5]))\n"
+        },
+        {
+          "before": "    for k in range(4):\n        greater.append(_row({x_index[h]: values[k] for h, values in collapsed.items()}, floor[k]))\n",
+          "after": "    for k in range(4):\n        coefficients = {}\n        for h, values in collapsed.items():\n            j, factor = terminal_affine[h]\n            coefficients[j] = ops.add(coefficients.get(j, F(0)), ops.mul(factor, values[k]))\n        greater.append(_row(coefficients, floor[k]))\n"
+        },
+        {
+          "before": "            \"transition\": transition, \"terminal_values\": terminals, \"collapsed\": collapsed,\n",
+          "after": "            \"transition\": transition, \"terminal_values\": terminals, \"collapsed\": collapsed,\n            \"retained_histories\": retained, \"terminal_affine\": terminal_affine,\n"
+        },
+        {
+          "before": "def verify_flow(prepared, vector, ops):\n    objective = lp.verify_primal(prepared[\"matrix\"], vector, ops)\n    policy = []\n    for i, group in enumerate(prepared[\"groups\"]):\n        h = prepared[\"group_history\"][i]\n        mass = vector[prepared[\"x_index\"][h]]\n        original.need(mass > 0, \"positive public reach under legal lower bounds\")\n        row = [F(0)] * 5\n        for a in group[\"descriptor\"][3]:\n            row[a] = ops.div(vector[prepared[\"u_index\"][h, a]], mass)\n        policy.append(tuple(row))\n    policy = tuple(policy)\n    latent = evaluate_probabilities(prepared, policy, ops)\n    public = tuple(ops.total(ops.mul(vector[prepared[\"x_index\"][h]], values[k])\n                   for h, values in prepared[\"collapsed\"].items()) for k in range(7))\n    terminal_mass = ops.total(vector[prepared[\"x_index\"][h]] for h in prepared[\"collapsed\"])\n    original.need(terminal_mass == 1 and latent == public and latent[4:6] == objective,\n                  \"latent recursion, public terminal flow and partition agree\")\n    original.need(all(latent[k] >= prepared[\"floor\"][k] for k in range(4)),\n                  \"same declared conditional or population quality floor\")\n    return {\"policy\": policy, \"moments\": latent}\n\n\n",
+          "after": "def verify_flow(prepared, vector, ops):\n    \"\"\"Verify the reduced matrix, reconstruct every original x, then rewalk latent paths.\"\"\"\n    objective = lp.verify_primal(prepared[\"matrix\"], vector, ops)\n    full = {}\n    for h in prepared[\"histories\"]:\n        if h in prepared[\"x_index\"]:\n            mass = vector[prepared[\"x_index\"][h]]\n        else:\n            chance = ops.div(prepared[\"reference\"][h], prepared[\"reference\"][h[:-1]])\n            mass = ops.mul(chance, vector[prepared[\"u_index\"][h[:-1], h[-1][0]]])\n        ops.keep(mass)\n        original.need(mass >= 0, \"reconstructed public mass nonnegative\")\n        full[h] = mass\n    policy = []\n    for h in prepared[\"histories\"]:\n        if len(h) == 1:\n            original.need(full[h] == prepared[\"reference\"][h], \"original root flow\")\n        else:\n            chance = ops.div(prepared[\"reference\"][h], prepared[\"reference\"][h[:-1]])\n            original.need(full[h] == ops.mul(chance,\n                vector[prepared[\"u_index\"][h[:-1], h[-1][0]]]), \"original incoming flow\")\n    for i, group in enumerate(prepared[\"groups\"]):\n        h = prepared[\"group_history\"][i]\n        mass = full[h]\n        original.need(mass > 0, \"positive public reach under legal lower bounds\")\n        row, outgoing = [F(0)] * 5, []\n        for a in group[\"descriptor\"][3]:\n            action_mass = vector[prepared[\"u_index\"][h, a]]\n            original.need(ops.mul(F(16), action_mass) >= mass, \"original action lower bound\")\n            outgoing.append(action_mass)\n            row[a] = ops.div(action_mass, mass)\n        original.need(ops.total(outgoing) == mass, \"original action conservation\")\n        policy.append(tuple(row))\n    policy = tuple(policy)\n    reached = {}\n\n    def visit(node_id, history, mass):\n        ops.tick()\n        reached[history] = ops.add(reached.get(history, F(0)), mass)\n        node = prepared[\"nodes\"][node_id]\n        if node[\"kind\"] == \"decision\":\n            for (action, outcomes), branch in zip(\n                    node[\"branches\"], prepared[\"data\"][\"nodes\"][node_id][\"branches\"]):\n                for (chance, child), observed in zip(outcomes, branch[\"outcomes\"]):\n                    visit(child, history + ((action, observed[\"observation_hex\"]),),\n                          ops.mul(ops.mul(mass, policy[node[\"group\"]][action]), chance))\n    for node, initial, mass in prepared[\"roots\"]:\n        visit(node, (initial,), mass)\n    original.need(set(reached) == set(full) and all(reached[h] == full[h] for h in full),\n                  \"every full public mass independently matches original latent reach\")\n    latent = evaluate_probabilities(prepared, policy, ops)\n    public = tuple(ops.total(ops.mul(full[h], values[k])\n                   for h, values in prepared[\"collapsed\"].items()) for k in range(7))\n    terminal_mass = ops.total(full[h] for h in prepared[\"collapsed\"])\n    original.need(terminal_mass == 1 and latent == public and latent[4:6] == objective,\n                  \"original latent moments, full terminal flow and reduced objective agree\")\n    original.need(all(latent[k] >= prepared[\"floor\"][k] for k in range(4)),\n                  \"same declared conditional or population quality floor\")\n    return {\"policy\": policy, \"moments\": latent,\n            \"full_public_x\": tuple(full[h] for h in prepared[\"histories\"]),\n            \"full_history_order\": \"canonical original raw-history order\",\n            \"original_flow_and_latent_reach_verified\": True}\n\n\ndef lift_and_verify_dual(prepared, record, ops, farkas=False):\n    \"\"\"Lift terminal equality multipliers; check every uneliminated original column.\"\"\"\n    original.need(type(record) is dict and set(record) == {\"v\", \"lambda\", \"value\"},\n                  \"exact reduced dual record\")\n    v, lam = record[\"v\"], record[\"lambda\"]\n    ops.keep(record[\"value\"])\n    value = lp.verify_dual(prepared[\"matrix\"], v, lam, ops, farkas=farkas)\n    original.need(value == record[\"value\"], \"reduced dual value binding\")\n    flow_v, conservation, cursor = {}, {}, 0\n    for h in prepared[\"histories\"]:\n        if h in prepared[\"x_index\"]:\n            flow_v[h] = v[cursor]\n            cursor += 1\n        node = prepared[\"nodes\"][prepared[\"buckets\"][h][0][0]]\n        if node[\"kind\"] == \"decision\":\n            conservation[h] = v[cursor]\n            cursor += 1\n    original.need(cursor == len(v) and len(lam) == len(prepared[\"u_index\"]) + 4,\n                  \"exact retained equality and inequality order\")\n    action_lam = dict(zip(prepared[\"u_index\"], lam[:-4]))\n    quality_lam = lam[-4:]\n    for h, values in prepared[\"collapsed\"].items():\n        if h not in prepared[\"x_index\"]:\n            cost = F(0) if farkas else values[4]\n            flow_v[h] = ops.add(cost, -ops.total(\n                ops.mul(quality_lam[k], values[k]) for k in range(4)))\n    for h in prepared[\"histories\"]:\n        lhs = flow_v[h]\n        if h in conservation:\n            lhs = ops.add(lhs, -conservation[h])\n            group = prepared[\"nodes\"][prepared[\"buckets\"][h][0][0]][\"group\"]\n            lhs = ops.add(lhs, -ops.total(action_lam[h, a]\n                         for a in prepared[\"groups\"][group][\"descriptor\"][3]))\n            cost = F(0)\n        else:\n            values = prepared[\"collapsed\"][h]\n            lhs = ops.add(lhs, ops.total(ops.mul(quality_lam[k], values[k]) for k in range(4)))\n            cost = F(0) if farkas else values[4]\n        original.need(lhs <= cost, \"full original x column dual inequality\")\n    for h, action in prepared[\"u_index\"]:\n        lhs = ops.add(conservation[h], ops.mul(F(16), action_lam[h, action]))\n        lhs = ops.add(lhs, -ops.total(ops.mul(chance, flow_v[child])\n                     for child, chance in prepared[\"transition\"][h, action]))\n        original.need(lhs <= 0, \"full original action column dual inequality\")\n    full_value = ops.total(ops.mul(prepared[\"reference\"][h], flow_v[h])\n                          for h in prepared[\"histories\"] if len(h) == 1)\n    full_value = ops.add(full_value, ops.total(\n        ops.mul(prepared[\"floor\"][k], quality_lam[k]) for k in range(4)))\n    original.need(full_value == value and (not farkas or full_value > 0),\n                  \"full original dual RHS and Farkas sign\")\n    return {\"value\": full_value, \"flow_multipliers\": tuple(flow_v[h] for h in prepared[\"histories\"]),\n            \"conservation_multipliers\": tuple(conservation[prepared[\"group_history\"][i]]\n                for i in range(len(prepared[\"groups\"]))), \"lambda\": lam,\n            \"full_original_columns_checked\": len(prepared[\"histories\"]) + len(prepared[\"u_index\"]),\n            \"original_matrix_not_a_solver_tableau\": True}\n\n"
+        },
+        {
+          "before": "            \"matrix_sha256\": prepared[\"matrix_sha256\"], \"dimensions\": prepared[\"dimensions\"],\n",
+          "after": "            \"matrix_sha256\": prepared[\"matrix_sha256\"], \"dimensions\": prepared[\"dimensions\"],\n            \"solver_retained_x\": len(prepared[\"x_index\"]),\n            \"eliminated_nonroot_terminal_x\": len(prepared[\"histories\"])-len(prepared[\"x_index\"]),\n            \"original_full_variables\": len(prepared[\"histories\"])+len(prepared[\"u_index\"]),\n            \"root_terminal_x_retained\": sum(len(h) == 1 for h in prepared[\"collapsed\"]),\n            \"terminal_substitution_is_exact\": True,\n"
+        }
+      ]
+    },
+    {
+      "name": "driver",
+      "before": {
+        "git_blob": "d964785b686c42ca8393c2cf91fbe7491ad162a5",
+        "bytes": 7345,
+        "sha256": "c5ed6e2041ed5a336af5863b0f55db474c8ccfa72ccbb3780747a55a505c65ef"
+      },
+      "after": {
+        "git_blob": "cbacd3f5f38189f372326c676eabfb6f144200f6",
+        "bytes": 8551,
+        "sha256": "7797458fa04284a879b8221145b04e25c079b80819b0ced130726966fde82c9d"
+      },
+      "replacements": [
+        {
+          "before": "import public_history_flow as flow\n",
+          "after": "import public_history_flow_terminal_v2 as flow\n"
+        },
+        {
+          "before": "\"schema\": \"hepta.public-history-floor-flow-lp.v1\"",
+          "after": "\"schema\": \"hepta.public-history-floor-flow-lp-terminal-v2\""
+        },
+        {
+          "before": "\"floor_scope\": None, \"input_sha256\": None, \"flow\": None, \"lp\": None,\n",
+          "after": "\"floor_scope\": None, \"input_sha256\": None, \"flow\": None, \"lp\": None,\n              \"full_dual\": None, \"full_farkas\": None, \"terminal_substitution\": \"exact_nonroot\",\n"
+        },
+        {
+          "before": "        lp.verify_dual(matrix, zero_v, zero_lam, ops)\n",
+          "after": "        flow.lift_and_verify_dual(prepared, {\"v\": zero_v, \"lambda\": zero_lam,\n                                             \"value\": F(0)}, ops)\n"
+        },
+        {
+          "before": "        if outcome[\"farkas\"] is not None:\n            original.need(best is None, \"feasible integer witness contradicts Farkas\")\n",
+          "after": "        if outcome[\"farkas\"] is not None:\n            report[\"full_farkas\"] = flow.lift_and_verify_dual(prepared, outcome[\"farkas\"], ops, True)\n            original.need(best is None, \"feasible integer witness contradicts Farkas\")\n"
+        },
+        {
+          "before": "            if outcome[\"dual\"] is not None:\n                lower = max(lower, outcome[\"dual\"][\"value\"])\n",
+          "after": "            if outcome[\"dual\"] is not None:\n                report[\"full_dual\"] = flow.lift_and_verify_dual(prepared, outcome[\"dual\"], ops)\n                lower = max(lower, report[\"full_dual\"][\"value\"])\n"
+        },
+        {
+          "before": "        outcome = lp.solve(matrix, ops, pivot_cap)\n",
+          "after": "        ops.tick(len(matrix.greater))\n        empty = next((i for i, (row, rhs) in enumerate(matrix.greater) if not row and rhs > 0), None)\n        if empty is None:\n            outcome = lp.solve(matrix, ops, pivot_cap)\n        else:\n            certificate = {\"v\": zero_v,\n                \"lambda\": tuple(F(int(i == empty)) for i in range(len(matrix.greater))),\n                \"value\": matrix.greater[empty][1]}\n            lp.verify_dual(matrix, certificate[\"v\"], certificate[\"lambda\"], ops, farkas=True)\n            outcome = {\"status\": \"infeasible_exact\", \"primal\": None, \"dual\": None,\n                \"farkas\": certificate, \"phase_i_value\": None, \"pivots\": 0,\n                \"optimal_lower_problem\": False, \"independently_checked_empty_row\": empty}\n"
+        },
+        {
+          "before": "    original.need(type(budget) is original.Budget, \"one original shared Budget\")\n",
+          "after": "    original.need(type(budget) is original.Budget, \"one original shared Budget\")\n    original.need(type(pivot_cap) is int and 0 <= pivot_cap <= lp.MAX_PIVOTS, \"pivot cap\")\n"
+        }
+      ]
+    }
+  ],
+  "new_test": "ed684b47d6260cef1c701ceb818da174967e1e5d",
+  "old_sources_mutated": false,
+  "execution": false
+}
