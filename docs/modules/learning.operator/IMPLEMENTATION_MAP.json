@@ -2,8 +2,8 @@
   "schema": "hepta.module-implementation-map.v3",
   "schemaVersion": 3,
   "sourceBase": {
-    "commit": "802356dae901a96d2610429406538a30f88726e1",
-    "tree": "5205ba4fd6b2f2aac7a03fcd5e6fdd6da1c37fec"
+    "commit": "3e731840b17a625e21c1413c2eb2d46e6ae2b52b",
+    "tree": "533847f1a3479143e8f9952228f41746b9da89a8"
   },
   "laneId": "LANE-E-LEARNING",
   "module": "learning.operator",
@@ -390,8 +390,8 @@
   ],
   "sourceIdentityPolicy": "candidate_or_exact_observation_v1",
   "observedAtHead": {
-    "commit": "802356dae901a96d2610429406538a30f88726e1",
-    "tree": "5205ba4fd6b2f2aac7a03fcd5e6fdd6da1c37fec"
+    "commit": "3e731840b17a625e21c1413c2eb2d46e6ae2b52b",
+    "tree": "533847f1a3479143e8f9952228f41746b9da89a8"
   },
   "observedSourcePaths": [
     "codex-rs/Cargo.lock",
@@ -427,7 +427,7 @@
   "sourceObjects": [
     {
       "path": "codex-rs/hepta-agentd/src/cognitive_ranker.rs",
-      "object": "39008a0f1c7457e667eb9b9ed103aad92928e0cf"
+      "object": "614765690fd2e70e7bad2601840fc7e733bfbbe4"
     },
     {
       "path": "codex-rs/hepta-agentd/tests/terminal_cell_owner.rs",
@@ -435,7 +435,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator",
-      "object": "664690a297d19307007e44f4b6c658100f8a203a"
+      "object": "5596abf06623514b5a0511216bf551603f97625a"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/authenticated.rs",
@@ -447,7 +447,15 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned.rs",
-      "object": "2763f346bf42c56fe536a5c5210db93e86b1470c"
+      "object": "ca615bb113d40889a89f62583b5dbcd4a7e30278"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native.rs",
+      "object": "140283030b53e3fa8aad0096d3a6f13414fabba3"
+    },
+    {
+      "path": "codex-rs/hepta-bellman-operator/src/learned_cell_bounds_native_tests.rs",
+      "object": "b7589dcaf1e44be168a17b4aa227aefbb1ae1b88"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/learned_statistics_native.rs",
@@ -463,7 +471,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/lib.rs",
-      "object": "84a4e816121e2534a000906ba3a2c56993284bf1"
+      "object": "1555887af43ac51b11d7b75f297f8a1bf76b02f5"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/loaded.rs",
@@ -471,7 +479,7 @@
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/owner_terminal.rs",
-      "object": "66563aa4ca9758d6f1d9491ece8eaef6d07f75c4"
+      "object": "84668d1a76ae1bcfd67fd3ad8f74569f8ad9920c"
     },
     {
       "path": "codex-rs/hepta-bellman-operator/src/reference.rs",
@@ -482,24 +490,44 @@
       "object": "556313af114ccfcc3e1215f4da8cd20529f9ae24"
     },
     {
+      "path": "codex-rs/utils/hia-native/src/tabular_cell_bounds.rs",
+      "object": "28b7d59e7b725e439a0ec5effbc8f975f705e930"
+    },
+    {
       "path": "codex-rs/utils/hia-native/src/tabular_statistics.rs",
       "object": "f4394d5806998f7d3728a32fc746c3c279e41950"
     },
     {
       "path": "docs/modules/learning.operator/TECHNICAL.md",
-      "object": "c3568c548f0b136be8604746cd664c257485e9f8"
+      "object": "bb1f6c3ee9c050d0de078fa0141fdf87cfe42df8"
+    },
+    {
+      "path": "hia/tabular_cell_bounds.hepta",
+      "object": "f3a9739186d54ae40602c5eb4291075974225ca0"
     },
     {
       "path": "hia/tabular_statistics.hepta",
       "object": "2b5ee5dc064fa4b72a19e5e994b6951526795c15"
     },
     {
+      "path": "hia/tests/fixtures/tabular_cell_bounds/learned.rs.txt",
+      "object": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22"
+    },
+    {
       "path": "hia/tests/fixtures/tabular_statistics/learned.rs.txt",
       "object": "d3c69947553c8c108c7c7dc3cfc33ee1ccb40f22"
     },
     {
+      "path": "hia/tests/tabular_cell_bounds_original.py",
+      "object": "f9c48b21fbe4222c7bbf11d714dc2672e34c49a4"
+    },
+    {
       "path": "hia/tests/tabular_statistics_original.py",
       "object": "2d61e79d234f930665903b292d332a3dfbd8a6fd"
+    },
+    {
+      "path": "hia/tests/test_tabular_cell_bounds_abi.py",
+      "object": "cacd2522902dee57355e3c1690a0c4d677ea9984"
     },
     {
       "path": "hia/tests/test_tabular_statistics_abi.py",
