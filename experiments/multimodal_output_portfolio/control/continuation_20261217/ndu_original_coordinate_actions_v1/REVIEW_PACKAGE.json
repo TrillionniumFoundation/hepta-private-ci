@@ -1,0 +1,199 @@
+{
+  "schema": "hepta.ndu-original-coordinate.engineering.review-package.v1",
+  "status": "FROZEN_FOR_INDEPENDENT_STATIC_REVIEW_NOT_EXECUTED",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "directory": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1",
+  "source_commit": "428e2a64f20735bbf05ddaa560ee40251677462e",
+  "source_tree": "03dcc28c9ed65df522990ad613663e0672bbdc25",
+  "base_commit": "7ff9f589df37f749516012f453e64ed727470555",
+  "source_parent_distance": 1,
+  "actual_changed_paths": 12,
+  "actual_changed_rust": [
+    "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+    "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs"
+  ],
+  "packages": [
+    "codex-hepta-ndu"
+  ],
+  "required_tests": [
+    "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
+    "owner::tests::owner_rejects_invalid_scalarization_before_opening_projection_store",
+    "coefficient_profile::tests::solved_regression_projects_original_coordinates_for_increment_and_rate_profiles",
+    "coefficient_profile::tests::solved_regression_rejects_whitened_profile_without_disabling_whitened_conversion"
+  ],
+  "total_testcases": null,
+  "source_pin_count": 70,
+  "source_pin_bytes": 1049348,
+  "old_pin_tuples_unchanged": 67,
+  "changed_input_tuples": [
+    {
+      "before": {
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "git_blob": "274029ed1b0d86e4f3ff172e57db56b6d6d9e8a3",
+        "bytes": 5149,
+        "sha256": "3a8fbc5b41cf2b89112ce4f9bdb76e265bdfdc1a0dadb6550a81788d28818475"
+      },
+      "after": {
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+        "bytes": 8598,
+        "sha256": "ac8c692b78b283424494b4e17cd42410b6078c99631ea7868c69e881a834d666",
+        "git_blob": "6faa47601f833b8a93227847410c22cafb70b776"
+      }
+    },
+    {
+      "before": {
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+        "git_blob": "6643f52aee0c689142323d967f976b76395c7c8b",
+        "bytes": 7871,
+        "sha256": "3eeb9d065538d5a385c1b3e55924f352adc6dfab15ac457a417555b4ad81640a"
+      },
+      "after": {
+        "path": "codex-rs/hepta-ndu/src/coefficient_profile.rs",
+        "bytes": 8118,
+        "sha256": "b69c0ef93a5de180d0dd3cb4ffb00255debda44e00667cff6faf4ba73be317a8",
+        "git_blob": "8bd0abef9adf60d42a0b03606479f965b0462aec"
+      }
+    },
+    {
+      "before": {
+        "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "git_blob": "192a5947d33ec4d3eb618aa3471a2a72120df3c9",
+        "bytes": 15039,
+        "sha256": "3f9bda841a6b43f44ada6f27413180c9da322b975d9cac8a9cd20b11698a42f7"
+      },
+      "after": {
+        "path": "codex-rs/hepta-ndu/src/evaluator_tests.rs",
+        "bytes": 15074,
+        "sha256": "646923688e7e2f91a438a51af0786558388b1f823753805a4fee885f9e70b423",
+        "git_blob": "a01f8dda01ff5e7992a666065dc37aa3851f9ca9"
+      }
+    }
+  ],
+  "helper_replacements": 17,
+  "workflow_replacements": 7,
+  "unchanged_helper_functions": 16,
+  "pure_text_checks": 299,
+  "pure_text_checks_passed": true,
+  "old_helpers": {
+    "helper": "e75848173a82f1e192028e927f0c948e00ac5d1c",
+    "workflow": "fe6b89843da5accab201db73a9360adbb91c31d9",
+    "run": "80b92d2a20601fa1a1c9fcd7e667bc793f1017e7",
+    "protocol": "0eb83df3264736887e335d43ac6de1ae71ba1c9d"
+  },
+  "entries": [
+    {
+      "key": "helper",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1/run_ndu_original_coordinate_ci.py",
+      "bytes": 25309,
+      "sha256": "44f552f01092b5b3f66d3663dad319caf6daf39fb92f9fa28d63ca569d4b8f84",
+      "git_blob": "6c91bb11ba0f0d88294489234713cccb88dcc55a",
+      "lines": 356,
+      "mechanical": false,
+      "readback_equal": true
+    },
+    {
+      "key": "workflow",
+      "path": ".github/workflows/ndu-original-coordinate-engineering-v1.yml",
+      "bytes": 4713,
+      "sha256": "e0f0f1a868721ad7d9570111fa6e17e490ae5281e01e0101cf608cc4a3c003fe",
+      "git_blob": "acf384006372ec36f6c1d704fe3402946b02071a",
+      "lines": 114,
+      "mechanical": false,
+      "readback_equal": true
+    },
+    {
+      "key": "run",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1/RUN_ACTIONS.json",
+      "bytes": 17969,
+      "sha256": "b761e993d6346c5362bcb6b2369fea1b1d67c744abb1376346294fd43ed58aa1",
+      "git_blob": "078c260ede6e343a9767297163c7b17fac81f57e",
+      "lines": 455,
+      "mechanical": true,
+      "readback_equal": true
+    },
+    {
+      "key": "protocol",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1/PROTOCOL_ZH.md",
+      "bytes": 6339,
+      "sha256": "9adf67a6162e2aae6f104ab17462da34d94c6f2c3ae75c4bd721fa6bab0d8a2a",
+      "git_blob": "5b8c1237880f20ec9246f1efd0080bec429a4a45",
+      "lines": 82,
+      "mechanical": false,
+      "readback_equal": true
+    },
+    {
+      "key": "delta",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1/EXACT_DELTA.json",
+      "bytes": 57993,
+      "sha256": "7006f73d5b014d2bd4efee65a8a94daf3831627ad56e2fccc0cf2b7c7bc6ec91",
+      "git_blob": "0c48a731a6d1154c37dc1b8ef0dd38c0740f69a0",
+      "lines": 1367,
+      "mechanical": true,
+      "readback_equal": true
+    },
+    {
+      "key": "binding",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1/SOURCE_BINDING.json",
+      "bytes": 90243,
+      "sha256": "62a0f20925deb01d266c003c56cf399e7f90c36bca3256d3c210e44db9807c76",
+      "git_blob": "befba9c80c7e0efc2efac6fa64b795d422560f11",
+      "lines": 2276,
+      "mechanical": true,
+      "readback_equal": true
+    },
+    {
+      "key": "checks",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1/STATIC_TEXT_CHECKS.json",
+      "bytes": 92318,
+      "sha256": "6b5009e0bf36a140cc3b1f160ac8039d7fff5dc7b4dae9b62af989078f661387",
+      "git_blob": "0e4b9c892ae7a60b00cc900c532886671e60240a",
+      "lines": 2971,
+      "mechanical": true,
+      "readback_equal": true
+    },
+    {
+      "key": "initial_failed_checks",
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/ndu_original_coordinate_actions_v1/STATIC_TEXT_CHECKS_INITIAL.json",
+      "bytes": 90506,
+      "sha256": "ae10fe44860dc8c7ecfe608c47d5c46d66bdadcb28407453b178af482c0ad697",
+      "git_blob": "a91226d3900cd8a204942719a0d121f407aeb192",
+      "lines": 2923,
+      "mechanical": true,
+      "readback_equal": true
+    }
+  ],
+  "entry_count": 8,
+  "entry_bytes": 385390,
+  "nonmechanical_lines": 552,
+  "limits": {
+    "workflow_job_minutes": 45,
+    "gate_minutes": 36,
+    "shared_command_window_seconds": 2040,
+    "test_seconds": 1200,
+    "fix_seconds": 600,
+    "fmt_seconds": 120,
+    "short_seconds": 30,
+    "cleanup_seconds": 2,
+    "final_capture_seconds": 90,
+    "snapshot_max_names": 160,
+    "snapshot_max_file_bytes": 8388608,
+    "snapshot_max_bytes": 67108864,
+    "whole_process_memory_limit_claimed": false,
+    "whole_process_cpu_quota_claimed": false,
+    "codex_cli_prebuild": false,
+    "complete_artifact_count": null,
+    "complete_artifact_expanded_bytes": null
+  },
+  "review_focus": [
+    "Full unchanged lifecycle and source snapshots; exact 17 helper and 7 workflow replacements.",
+    "Fixed parent 7ff→428e distance 1, two Rust format owners; main/other queued event scopes not borrowed.",
+    "70 current source tuples / full54 NDU source tree; original evaluator_tests actual fmt byte is input only.",
+    "Four required leaves: preserve prior two plus the two Z-coordinate tests; no whole-crate fixture filter.",
+    "No CLI prebuild or new resource budget; source proof and existing actual NDU-only contract retained.",
+    "Initial pure JSON key-order comparison failure retained as an observation, corrected by tuple field comparison and preserving RUN pin key order."
+  ],
+  "postprocessed_content_tested": false,
+  "candidate_ast_or_execution": false,
+  "h_or_ref_mutation": false,
+  "root_sole_publisher_and_trigger": true
+}
