@@ -1,0 +1,133 @@
+{
+  "schema": "hepta.continuous-signed-inner.delivery.v1",
+  "status": "SOURCE_AND_FIXED_PLAN_ONLY_PENDING_ROOT_AND_PEER",
+  "owner": "/root/control_theory",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "proposed_repo_directory": "publication_queue/control_theory/continuous_signed_reference_v1",
+  "members": [
+    {
+      "name": "continuous_signed_core.py",
+      "git_blob": "2d180d2f3032281810221295b3285bc8dba32a6a",
+      "bytes": 12165,
+      "sha256": "c7d4785e98beceb497c0c249f92492814c227e2ba42d8789a759842861aad7ff",
+      "LF_lines": 288,
+      "readback_exact": true
+    },
+    {
+      "name": "continuous_signed_reference.py",
+      "git_blob": "61b8b9b62a3443578f898913b550f781f782d01e",
+      "bytes": 18006,
+      "sha256": "214c914d9de686dab16fff24b002f8d6fc618b920f9d35c400d9bde5c19798a4",
+      "LF_lines": 346,
+      "readback_exact": true
+    },
+    {
+      "name": "CONTRACT_ZH.md",
+      "git_blob": "decd2c99289687d81fbfefc9dbe4fa2fb5275e51",
+      "bytes": 10705,
+      "sha256": "1ae3034a0af09180ba6c676bad51fd198646cf84675ece2618a74e5663c7b99a",
+      "LF_lines": 87,
+      "readback_exact": true
+    },
+    {
+      "name": "PLAN.json",
+      "git_blob": "d33441698b66b9f227df43650492909c0cb702b4",
+      "bytes": 7383,
+      "sha256": "6355adc64c098cfd98dcca5fe20e59bed6c6313dd501b38cbba325de20029dd6",
+      "LF_lines": 462,
+      "readback_exact": true
+    },
+    {
+      "name": "STATIC_TEXT_CHECKS.json",
+      "git_blob": "a3de413a68cb4322cef3674d78e1b3c305d5407b",
+      "bytes": 2822,
+      "sha256": "bcc14ad87222244ac6831e16700dd47a2c3f7231e264aa71f5b192624121c190",
+      "LF_lines": 73,
+      "readback_exact": true
+    },
+    {
+      "name": "PROCESS.json",
+      "git_blob": "0fb0486563f587082f4d906d37902d634203dac7",
+      "bytes": 572,
+      "sha256": "0a3f635190ca1116ff03bbd0795b361b7fbc3c28841504a43a359f88f5b0b0f3",
+      "LF_lines": 22,
+      "readback_exact": true
+    },
+    {
+      "name": "CREATE_CORE.json",
+      "git_blob": "8784b66c1349ad0059fa546e3dd6d4e8ff9dd1f3",
+      "bytes": 16390,
+      "sha256": "4e9001438f536b82b8b13c743fe7f1cf687aecd43368a23e9bdbbd064b401920",
+      "LF_lines": 6,
+      "readback_exact": true
+    },
+    {
+      "name": "CREATE_WORKER.json",
+      "git_blob": "e6f6bfd58d81053747481828fb5ef41c4cd449d3",
+      "bytes": 24180,
+      "sha256": "69cd3f724ad1a1fbd6e8d047d6e1fae4e71f59a8b1763d49b9932f199a57378c",
+      "LF_lines": 6,
+      "readback_exact": true
+    }
+  ],
+  "source_proof": "9bbbb5781216d423bed3818c0d97fe5d6b2153c8",
+  "support_proof": "4952261ed464d5120805702179c5f5a4dadb3f87",
+  "scope": "Exact rational bounded continuous signed square-root resource allocation; no discrete-grid oracle, RNG, models, neural training, network or subprocess",
+  "design": {
+    "positive_subset": "exact feasible normalization plus any-nu dual upper",
+    "nonpositive_subset": "full scalar interval coverage, convex chord and outward modulus upper, transactional parent replacement",
+    "on_budget_exhaustion": "valid last full-cover bounds and explicit unfinished status; hard OS/storage failure separately retained",
+    "independent_reference": "8 fixed normal analytic global optima + 1 forced shared-expiry tail; independent p96 roots, 12 exact domain rejections",
+    "passing_semantics": "interval/structural/analytic checks; tolerance success separately reported; not all tolerances promised"
+  },
+  "resources": {
+    "outer_seconds": 60,
+    "adaptive_shared_seconds": 45,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 5,
+    "output_max_bytes": 2097152,
+    "output_max_files": 32,
+    "output_single_max_bytes": 524288,
+    "final_reserve_bytes": 131072,
+    "success_files": 24,
+    "static_nonfinal_output_shape_upper": 1796096,
+    "normal_nonfinal_output_gate": 1966080,
+    "retained_fraction_bits": 1024,
+    "maximum_refinement_units": 200000,
+    "maximum_iterations": 8192,
+    "maximum_new_node_attempts": 160,
+    "maximum_complete_case_nodes": 32,
+    "maximum_reference_roots": 700
+  },
+  "source_line_scope": {
+    "core": 288,
+    "worker": 346,
+    "contract": 87,
+    "total_nonmechanical": 721,
+    "each_python_under_500": true
+  },
+  "prepared_process": "0fb0486563f587082f4d906d37902d634203dac7",
+  "execution": {
+    "ready_to_dispatch": false,
+    "ROOT_full_review_pending": true,
+    "independent_peer_pending": true,
+    "H_started": false,
+    "AST_or_candidate_import": false,
+    "solver_or_root_or_oracle_run": false,
+    "RNG_run": false,
+    "Git_tree_commit_ref_changed": false,
+    "actual_result": null
+  },
+  "remaining": [
+    "ROOT and assigned runtime independent full-source/resource review",
+    "Normal source CREATE/readback only when ROOT elects actual run",
+    "One normal bounded execution; no retry implicit",
+    "Actual interval/tolerance/cost/artifact reception; all unknown now"
+  ],
+  "preserved": [
+    "All previous signed/grid proofs/results and runtime/source identities unchanged",
+    "The failed fixed39 restoration does not satisfy training positive admission; no success guard weakened",
+    "No cloud router/profile assumptions; this proposal remains desktop /usr/bin/python3.12 and any cloud bundle would be separate"
+  ]
+}

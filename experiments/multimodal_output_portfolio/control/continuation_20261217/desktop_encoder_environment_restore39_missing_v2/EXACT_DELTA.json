@@ -1,0 +1,76 @@
+{
+  "schema": "hepta.fixed39-missing-source-delta.v1",
+  "child_old": {
+    "git_blob": "df1ba9c641dd66fbd5b3ded000cf13ccc9b26cd5",
+    "bytes": 9667,
+    "sha256": "26f14fdce7997488fca22257273a647e7b4168bb5a2c59566dd5b6fd7f8117de",
+    "lines": 197
+  },
+  "child_new": {
+    "git_blob": "d75f082dfeb8643c5b46e58c9550ce2c8c96cfab",
+    "bytes": 10808,
+    "sha256": "f523432679033031be929126f7a016a59409d9396c60e2adf3e1644d9e6d4cef",
+    "lines": 213
+  },
+  "child_changes": [
+    {
+      "before": "\"\"\"Fixed 20-wheel range download; one supervised phase, no install or model import.\"\"\"",
+      "after": "\"\"\"Download only explicitly frozen missing wheel ranges; preserve the failed first attempt.\"\"\""
+    },
+    {
+      "before": "ROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-20261218-v1\")",
+      "after": "ROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v2\")"
+    },
+    {
+      "before": "def main():\n    global DEADLINE,PACKAGES\n    need(len(sys.argv) == 4 and all(re.fullmatch(\"[0-9a-f]{64}\",x) for x in sys.argv[1:3])\n         and sys.argv[3].isdigit(),\"BOUND_ARGUMENTS\")\n    need(sys.platform == \"linux\" and sys.version_info[:3] == (3,12,3),\"FROZEN_PYTHON\")\n    source = Path(__file__)\n    need(source.resolve() == source and hashlib.sha256(source.read_bytes()).hexdigest() == sys.argv[1],\n         \"SOURCE_IDENTITY\")\n    raw = (ROOT/\"evidence/plan.original.json\").read_bytes()\n    need(len(raw) <= 262144 and hashlib.sha256(raw).hexdigest() == sys.argv[2],\"PLAN_IDENTITY\")\n    plan = json.loads(raw)\n    need(plan[\"root\"] == str(ROOT) and plan[\"limits\"][\"network_threads\"] == 4\n         and plan[\"limits\"][\"logical_GET_requests\"] == 287 and plan[\"limits\"][\"network_body_bytes\"] == 285651470,\n         \"FIXED_DOWNLOAD_SCOPE\")\n    seconds = int(sys.argv[3])/1000\n    need(0 < seconds <= 360,\"SUPERVISED_DOWNLOAD_WINDOW\")\n    DEADLINE = START+seconds\n    PACKAGES = {w[\"name\"]:w for w in plan[\"packages\"]}\n    expected = []\n    for wi,w in enumerate(plan[\"packages\"]):\n        if w[\"origin\"] != \"official_fixed_url\":\n            continue\n        location(w[\"url\"])\n        for i in range((w[\"bytes\"]+1048575)//1048576):\n            first = i*1048576\n            size = min(1048576,w[\"bytes\"]-first)\n            expected.append({\"id\":\"w%02d_p%03d\"%(wi,i),\"name\":w[\"name\"],\"index\":i,\"first\":first,\n                             \"last\":first+size-1,\"bytes\":size,\n                             \"method\":\"range_get\" if w[\"bytes\"]>1048576 else \"full_get\"})\n    need(expected == plan[\"parts\"] and len(expected) == 287\n         and sum(p[\"bytes\"] for p in expected) == 285651470,\"EXACT_COMPLETE_SUBRANGES\")\n    with cf.ThreadPoolExecutor(max_workers=4) as pool:\n        rows = list(pool.map(transfer,expected))\n    complete = all(r[\"complete\"] for r in rows)\n    result = {\"schema\":\"hepta.encoder.fixed39-download.v1\",\"complete\":complete,\"source_sha256\":sys.argv[1],\n              \"plan_sha256\":sys.argv[2],\"logical_requests\":sum(r[\"request_attempts\"] for r in rows),\n              \"written_bytes\":sum(r[\"written_bytes\"] for r in rows),\"planned_bytes\":285651470,\n              \"elapsed_seconds\":time.monotonic()-START,\"parts\":rows,\"retries\":0,\"automatic_next_stage\":False}\n    save(\"receipt.json\",result)\n    print(encode(result).decode(),end=\"\")\n    return 0 if complete else 2\n\n",
+      "after": "def main():\n    global DEADLINE,PACKAGES\n    need(len(sys.argv)==4 and all(re.fullmatch(\"[0-9a-f]{64}\",x) for x in sys.argv[1:3])\n         and sys.argv[3].isdigit(),\"BOUND_ARGUMENTS\")\n    need(sys.platform==\"linux\" and sys.version_info[:3]==(3,12,3),\"FROZEN_PYTHON\")\n    source=Path(__file__)\n    need(source.resolve()==source and hashlib.sha256(source.read_bytes()).hexdigest()==sys.argv[1],\n         \"SOURCE_IDENTITY\")\n    raw=(ROOT/\"evidence/continuation_plan.original.json\").read_bytes()\n    need(len(raw)<=262144 and hashlib.sha256(raw).hexdigest()==sys.argv[2],\"CONTINUATION_PLAN_IDENTITY\")\n    plan=json.loads(raw)\n    fixed_raw=(ROOT/\"evidence/fixed_plan.original.json\").read_bytes()\n    need(hashlib.sha256(fixed_raw).hexdigest()==\"24c83f92428be7766742f509e88a4274cadc1398ec36c87558de2221b26a7136\",\n         \"ORIGINAL_FIXED_PLAN\")\n    fixed=json.loads(fixed_raw)\n    need(plan[\"schema\"]==\"hepta.encoder.fixed39-missing-continuation-plan.v1\"\n         and plan[\"root\"]==str(ROOT) and plan[\"limits\"][\"network_threads\"]==4\n         and plan[\"limits\"][\"range_max_bytes\"]==8388608\n         and plan[\"limits\"][\"download_seconds\"]==360,\"EXPLICIT_NEW_DOWNLOAD_SCOPE\")\n    seconds=int(sys.argv[3])/1000\n    need(0<seconds<=360,\"SUPERVISED_DOWNLOAD_WINDOW\")\n    DEADLINE=START+seconds\n    PACKAGES={w[\"name\"]:w for w in fixed[\"packages\"]}\n    accepted=plan[\"reused_original_part_ids\"]\n    need(type(accepted) is list and len(accepted)==len(set(accepted))\n         and all(type(x) is str for x in accepted),\"UNIQUE_REUSED_IDS\")\n    selected=set(accepted)\n    old=fixed[\"parts\"]\n    need(selected <= {p[\"id\"] for p in old},\"ONLY_ORIGINAL_PART_IDS\")\n    expected=[]\n    for p in old:\n        if p[\"id\"] in selected:\n            continue\n        previous=expected[-1] if expected else None\n        if previous is not None and previous[\"name\"]==p[\"name\"] and previous[\"last\"]+1==p[\"first\"] and previous[\"bytes\"]+p[\"bytes\"]<=8388608:\n            previous[\"last\"]=p[\"last\"];previous[\"bytes\"]+=p[\"bytes\"];previous[\"original_part_ids\"].append(p[\"id\"])\n        else:\n            expected.append({\"id\":\"c%03d\"%len(expected),\"name\":p[\"name\"],\"first\":p[\"first\"],\n                \"last\":p[\"last\"],\"bytes\":p[\"bytes\"],\"method\":p[\"method\"],\"original_part_ids\":[p[\"id\"]]})\n    need(expected==plan[\"network_requests\"] and 0<len(expected)<=287\n         and sum(p[\"bytes\"] for p in old if p[\"id\"] in selected)==plan[\"reused_original_part_bytes\"]\n         and sum(p[\"bytes\"] for p in expected)==plan[\"network_body_bytes\"]\n         and plan[\"network_body_bytes\"]+plan[\"reused_original_part_bytes\"]==285651470,\n         \"EXACT_MISSING_ONLY_COVERAGE\")\n    need(plan[\"limits\"][\"logical_GET_requests\"]==len(expected),\"EXACT_NEW_REQUEST_COUNT\")\n    with cf.ThreadPoolExecutor(max_workers=4) as pool:\n        rows=list(pool.map(transfer,expected))\n    complete=all(r[\"complete\"] for r in rows)\n    result={\"schema\":\"hepta.encoder.fixed39-missing-download.v1\",\"complete\":complete,\n        \"source_sha256\":sys.argv[1],\"plan_sha256\":sys.argv[2],\"fixed_plan_sha256\":hashlib.sha256(fixed_raw).hexdigest(),\n        \"logical_requests\":sum(r[\"request_attempts\"] for r in rows),\n        \"written_bytes\":sum(r[\"written_bytes\"] for r in rows),\"planned_bytes\":plan[\"network_body_bytes\"],\n        \"original_part_ids_not_requested\":accepted,\"elapsed_seconds\":time.monotonic()-START,\n        \"parts\":rows,\"retries\":0,\"automatic_next_stage\":False}\n    save(\"receipt.json\",result)\n    print(encode(result).decode(),end=\"\")\n    return 0 if complete else 2\n\n"
+    }
+  ],
+  "child_forward_exact": true,
+  "child_inverse_exact": true,
+  "unchanged_http_functions": {
+    "need": true,
+    "check": true,
+    "fp": true,
+    "encode": true,
+    "pin": true,
+    "save": true,
+    "location": true,
+    "disk_hash": true,
+    "transfer": true
+  },
+  "parent_is_explicit_new_wrapper": true,
+  "parent_draft": {
+    "git_blob": "a18944019fb1714cf81172b06cbeb8cc8f6561d8",
+    "bytes": 23216,
+    "sha256": "3c9fccccbaea2747dc70617ef81758a2506b0d68aa53b935623f50e0a87501f6",
+    "lines": 359
+  },
+  "parent_final": {
+    "git_blob": "8e9759910f434c0885eb925b1d0fbdae28f1f355",
+    "bytes": 23359,
+    "sha256": "7413e2b60f6a7557fde0cb070ec94125015465c3e5a08d1828699a88dba541e1",
+    "lines": 361
+  },
+  "parent_draft_failure_accounting_corrections": [
+    {
+      "before": "original_failed_attempt_rewritten=False,actual_new_network_body_bytes=0,",
+      "after": "original_failed_attempt_rewritten=False,actual_new_network_body_bytes=None,network_attempted=False,"
+    },
+    {
+      "before": "    H[\"run\"](\"01_missing_download\",[BASE,",
+      "after": "    R[\"network_attempted\"]=True\n    H[\"run\"](\"01_missing_download\",[BASE,"
+    },
+    {
+      "before": "        R[\"unsafe_child_group\"]=bool(H.get(\"UNSAFE\",False))",
+      "after": "        if R.get(\"network_attempted\") is False:R[\"actual_new_network_body_bytes\"]=0\n        R[\"unsafe_child_group\"]=bool(H.get(\"UNSAFE\",False))"
+    }
+  ],
+  "parent_loaded_function_source_exact": {
+    "git_blob": "89988ff0a77aadd1f4a5c45ac26edacdc3ad92f3",
+    "bytes": 29914,
+    "sha256": "54990b9c3d6c8ac0549b979719c1b82b2c8946e1371dae5c8df401173b0f1f28",
+    "lines": 499
+  },
+  "no_candidate_execution": true
+}

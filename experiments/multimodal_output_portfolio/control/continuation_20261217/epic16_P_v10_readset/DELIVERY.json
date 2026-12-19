@@ -1,0 +1,62 @@
+{
+  "schema": "hepta.audit.P-readset-delivery.v1",
+  "source_commit_observed": "7f831b70469ae231feffdc24a7cf5965197b07fa",
+  "artifacts": [
+    {
+      "path": "publication_queue/repo_audit_v2/v10_P_readset/P_METADATA_READSET_ZH.md",
+      "bytes": 5626,
+      "sha256": "bb6c7cb89478b27862171a1acb513a419af39775a266d9c04f185c3a16b5c3b9",
+      "git_blob": "9d2ebb11736f045b8ed05a73fbe854c5572775d3",
+      "git_full_readback_same": true
+    },
+    {
+      "path": "publication_queue/repo_audit_v2/v10_P_readset/P_METADATA_READSET_STATIC.json",
+      "bytes": 1036382,
+      "sha256": "9e5fb1c22fdc47851524e4ded289286d842cf2abe7865c62b079b1d7b420de1c",
+      "git_blob": "41c12ba3561ddd89537a157a64504c8668406de1",
+      "git_full_readback_same": true
+    },
+    {
+      "path": "publication_queue/repo_audit_v2/v10_P_readset/P_READSET_DATA_CHECKS.json",
+      "bytes": 181482,
+      "sha256": "ca47303b2e48290047fb8a235c32b1ce9c323d36e3227bc303eb72bfaf2d053b",
+      "git_blob": "1624e9878a7971e4f5bba9b0d2c3d326591363c7",
+      "git_full_readback_same": true
+    }
+  ],
+  "extra_input_originals": [
+    {
+      "purpose": "prefix00 exact normal disk read",
+      "bytes": 746,
+      "sha256": "b02b836ca9ff6265f22564a16175051808c847abcf0afb6b74654bb1c7fb0ca6",
+      "git_blob": "44d244029245642ba6f96b22e18741a4c2bb917f"
+    },
+    {
+      "purpose": "normal H read response",
+      "bytes": 1177,
+      "sha256": "f099a8658649274376b67eca55e705e3d7c152113a2b1c8330b5a3d0303549f2",
+      "git_blob": "fa494b361824c4e36832bd7361e393f95ae65358"
+    }
+  ],
+  "actual_V10_review_delivery": "18c1176051f1a1dd1884a5288defd5983a855ac3",
+  "result": {
+    "scope": "static successful-path explicit metadata budget only",
+    "P_unique_paths": 445,
+    "P_unique_bytes": 5728332,
+    "cap_bytes": 8388608,
+    "margin_bytes": 2660276,
+    "P_total_read_calls": 1001,
+    "P_total_read_bytes_including_rechecks": 14218044,
+    "ASM_graph_crosscheck_paths": 1271,
+    "ASM_graph_crosscheck_bytes": 12586717,
+    "own_checks": 2784,
+    "passed": true,
+    "actual_P_executed": false,
+    "actual_E_executed": false,
+    "large_media_rehashed": false,
+    "environment_admitted": false,
+    "H_calls": 0,
+    "tree_commit_ref_mutations": 0
+  },
+  "storage": "Git blobs authoritative; no claim of a current local materialized copy"
+}

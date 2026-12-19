@@ -1,0 +1,27 @@
+{
+  "host": "rog",
+  "executable": "/home/qian-qi/.local/bin/hepta-compute",
+  "args": [
+    "plan",
+    "--provider",
+    "colab",
+    "--account",
+    "qiqian",
+    "--accelerator",
+    "T4",
+    "--timeout",
+    "30",
+    "--request-id",
+    "ndu-current-colab-environment-20261218-v1",
+    "--source",
+    "/home/qian-qi/ndu-colab-environment-admission-20261218-v1.py",
+    "--artifact",
+    "ndu_cloud_environment.json",
+    "--json"
+  ],
+  "idempotency_key": "ndu-current-colab-environment-plan-20261218-v1",
+  "timeout_seconds": 90,
+  "memory_max_bytes": 268435456,
+  "cpu_quota_percent": 100,
+  "nice": 5
+}

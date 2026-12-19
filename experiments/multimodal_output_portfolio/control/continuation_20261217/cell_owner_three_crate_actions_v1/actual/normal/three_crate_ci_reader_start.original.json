@@ -1,0 +1,36 @@
+{
+  "audit_recorded": true,
+  "job": {
+    "args": [
+      "-I",
+      "-B",
+      "-c",
+      "\"\"\"Data-only receipt of one fixed GitHub CI ZIP; never execute archive content.\"\"\"\nimport hashlib, json, os, signal, stat, sys, time, zipfile\nfrom pathlib import Path, PurePosixPath\nfrom urllib.request import Request, urlopen\nfrom urllib.parse import urlsplit\n\nSTART = time.monotonic()\nROOT = Path(\"/Users/qianqi/HeptaRuntimeTasks/ndu-three-crate-original-50426317393-v1\")\nSIZE = 11937603\nSHA = \"6b67f9bf33355618d72856d98a31235463e74cda81e974abe36331e9fca4f547\"\nLIMIT = 134217728\n\ndef need(ok, message):\n    if not ok:\n        raise RuntimeError(message)\n\ndef checkpoint():\n    need(time.monotonic() - START < 240, \"DATA_READ_DEADLINE\")\n\ndef pin(raw):\n    return {\"bytes\": len(raw), \"sha256\": hashlib.sha256(raw).hexdigest(),\n            \"git_blob\": hashlib.sha1(b\"blob \" + str(len(raw)).encode() + b\"\\0\" + raw).hexdigest()}\n\ndef publish(name, raw):\n    checkpoint()\n    path = ROOT / name\n    need(path.parent.is_dir() and not path.exists(), \"FRESH_OWNED_OUTPUT\")\n    with path.open(\"xb\") as target:\n        need(target.write(raw) == len(raw), \"SHORT_WRITE\")\n        target.flush()\n        os.fsync(target.fileno())\n    need(path.read_bytes() == raw, \"READBACK_MISMATCH\")\n    return {\"path\": str(path), **pin(raw)}\n\ndef main():\n    request = json.loads(sys.stdin.buffer.read(16385))\n    need(set(request) == {\"download_url\"}, \"EXACT_INPUT\")\n    url = request[\"download_url\"]\n    need(isinstance(url, str) and len(url) < 16000 and urlsplit(url).scheme == \"https\", \"HTTPS_SIGNED_URL\")\n    need(ROOT.parent.resolve() == ROOT.parent and ROOT.parent.is_dir() and not os.path.lexists(ROOT), \"FRESH_TASK\")\n    ROOT.mkdir(mode=0o700)\n    (ROOT / \"files\").mkdir(mode=0o700)\n    target = ROOT / \"artifact.zip\"\n    count, digest = 0, hashlib.sha256()\n    with urlopen(Request(url, headers={\"Accept-Encoding\": \"identity\"}), timeout=30) as response:\n        need(response.status == 200 and response.headers.get(\"Content-Encoding\", \"identity\") == \"identity\", \"ZIP_RESPONSE\")\n        declared = response.headers.get(\"Content-Length\")\n        need(declared is None or declared == str(SIZE), \"DECLARED_ZIP_SIZE\")\n        with target.open(\"xb\") as stream:\n            while True:\n                checkpoint()\n                block = response.read(min(65536, SIZE + 1 - count))\n                if not block:\n                    break\n                count += len(block)\n                need(count <= SIZE, \"ZIP_BYTE_BOUND\")\n                need(stream.write(block) == len(block), \"ZIP_SHORT_WRITE\")\n                digest.update(block)\n            stream.flush()\n            os.fsync(stream.fileno())\n    need(count == SIZE and digest.hexdigest() == SHA, \"ZIP_PUBLISHER_IDENTITY\")\n    raw_zip = target.read_bytes()\n    need(len(raw_zip) == SIZE and hashlib.sha256(raw_zip).hexdigest() == SHA, \"ZIP_DISK_IDENTITY\")\n    archive_pin = pin(raw_zip)\n    del raw_zip\n    entries, retained, total = [], [], 0\n    with zipfile.ZipFile(target) as archive:\n        infos = archive.infolist()\n        names = [x.filename for x in infos]\n        need(len(infos) <= 4096 and len(names) == len(set(names)), \"ZIP_COUNT_UNIQUE_NAMES\")\n        need(sum(x.file_size for x in infos) <= LIMIT, \"DECLARED_EXPANDED_BOUND\")\n        for number, item in enumerate(infos):\n            checkpoint()\n            name = item.filename\n            path = PurePosixPath(name)\n            need(name and not path.is_absolute() and \"..\" not in path.parts and \"\\\\\" not in name, \"ZIP_PATH\")\n            mode = item.external_attr >> 16\n            need(not stat.S_ISLNK(mode) and not (item.flag_bits & 1), \"ZIP_NOT_ENCRYPTED_OR_LINK\")\n            need(item.file_size <= 16777216, \"MEMBER_BOUND\")\n            body = archive.read(item)\n            need(len(body) == item.file_size, \"MEMBER_LENGTH\")\n            total += len(body)\n            need(total <= LIMIT, \"ACTUAL_EXPANDED_BOUND\")\n            entry = {\"name\": name, \"compressed_bytes\": item.compress_size, \"crc32\": item.CRC, **pin(body)}\n            selected = (name in (\"gate/execution_receipt.json\", \"gate/artifact_manifest.json\", \"gate/junit.xml\",\n                                 \"workflow_steps.json\", \"workflow_context.json\", \"workflow_metadata.sha256\")\n                        or name.startswith(\"gate/logs/\")\n                        or name.startswith(\"setup/\")\n                        or (name.startswith(\"gate/stages/\") and name.endswith(\"/snapshot.json\")))\n            if selected and not item.is_dir():\n                saved = publish(\"files/%04d.bin\" % number, body)\n                entry[\"retained_path\"] = saved[\"path\"]\n                retained.append(entry)\n            entries.append(entry)\n    report = {\"schema\": \"hepta.fixed-three-crate-ci-zip-data-reception.v1\",\n        \"run_id\": 50426317393, \"job_id\": 155588655119, \"artifact_id\": 17289869224,\n        \"archive\": {\"path\": str(target), **archive_pin},\n        \"member_count\": len(entries), \"expanded_bytes\": total, \"expanded_byte_limit\": LIMIT,\n        \"entries\": entries, \"retained_members\": retained,\n        \"all_members_crc_and_hash_checked\": True,\n        \"source_or_binary_executed\": False, \"scientific_computation\": False,\n        \"signed_download_url_retained_in_outputs\": False,\n        \"elapsed_seconds_before_publication\": time.monotonic() - START}\n    report_raw = (json.dumps(report, sort_keys=True, indent=2) + \"\\n\").encode()\n    need(len(report_raw) <= 2097152, \"RECEIPT_BOUND\")\n    original = publish(\"RECEPTION.json\", report_raw)\n    print(json.dumps({\"complete\": True, \"receipt\": original, \"archive\": report[\"archive\"],\n                      \"member_count\": len(entries), \"retained_count\": len(retained),\n                      \"expanded_bytes\": total}, sort_keys=True))\n\ntry:\n    main()\nexcept BaseException as exc:\n    print(json.dumps({\"complete\": False, \"error_type\": type(exc).__name__,\n                      \"error_code\": str(exc) if isinstance(exc, RuntimeError) else None,\n                      \"source_or_binary_executed\": False}, sort_keys=True))\n    sys.exit(1)\n"
+    ],
+    "created_unix_ms": 1797653363965,
+    "cwd": null,
+    "env_keys": [],
+    "executable": "/usr/bin/python3",
+    "execution_mode": "operator",
+    "host": "mac",
+    "id": "1a28c7d7cfd-774e-742d",
+    "idempotency_key": "ndu-three-crate-original-50426317393-v1",
+    "launch_error": null,
+    "launch_state": "launched",
+    "remote_job_dir": "/Users/qianqi/.local/state/hepta-runtime-mac-worker/jobs/1a28c7d7cfd-774e-742d",
+    "request_digest": "926f62e539e4dfcd572f7de6d40d58b874654fb25fb3326fd2893cfd6440b204",
+    "request_fingerprint": 10551761188610695117,
+    "ssh_target": "hepta-mac-local",
+    "system_jobctl": false,
+    "unit": "hepta-runtime-job-1a28c7d7cfd-774e-742d"
+  },
+  "launch": {
+    "backend": "detached",
+    "launcher_pid": 35553,
+    "ok": true,
+    "systemd_error": "systemd user units unavailable on this platform",
+    "unit": "hepta-runtime-job-1a28c7d7cfd-774e-742d"
+  },
+  "local_record_pending": false,
+  "reused": false
+}

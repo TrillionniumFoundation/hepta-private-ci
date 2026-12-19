@@ -1,0 +1,711 @@
+{
+  "schema": "hepta.encoder.fixed39-missing-continuation-plan.v1",
+  "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v2",
+  "previous_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-20261218-v1",
+  "target_venv": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv",
+  "fixed_plan": {
+    "bytes": 117709,
+    "sha256": "24c83f92428be7766742f509e88a4274cadc1398ec36c87558de2221b26a7136",
+    "git_blob": "358477faba9bb725d0b38d639e3ab2ef65e094e2"
+  },
+  "fixed_input": {
+    "bytes": 306604,
+    "sha256": "d66a5fc4dfd3dbdabcdb91a33f7edc1ed4cc33f97814dc7594baa3075ac75627",
+    "git_blob": "a879fed7f98100f310358ecdc72548ca240af4d5"
+  },
+  "history": {
+    "start": {
+      "bytes": 1345,
+      "sha256": "a9a7553fb96206811b670859eb7bbaebf6d44e99fde475f52890cb3a288f10a0",
+      "git_blob": "ebb91dbb8472d8de9746b3bcc9ad2890229da279"
+    },
+    "status": {
+      "bytes": 730,
+      "sha256": "f6bafa9de801b60734d286a7b7313ac3eca53ff7dce294faa1a28607b321a820",
+      "git_blob": "b42b5e535888dfa69dc5f6b3c4babaf0ec2da74c"
+    },
+    "receipt": {
+      "bytes": 13289,
+      "sha256": "ac7a7eb6203afd553a009e24a9aec43166c8c45fdcd831fc0f88c8ff5e44dedf",
+      "git_blob": "cf7216148c84db6002205e4f85d3c1b1c212ddf5"
+    }
+  },
+  "record_reception_index": {
+    "bytes": 58445,
+    "sha256": "53295470f6c248470419243d877e8410c636152881da46f43c14ad869874e860",
+    "git_blob": "c557ec85923c5f1929d0e2dad20a53124bc97473"
+  },
+  "reported_complete_old_record_count": 62,
+  "reused_original_part_ids": [
+    "w01_p000",
+    "w01_p001",
+    "w01_p002",
+    "w01_p003",
+    "w01_p004",
+    "w01_p005",
+    "w01_p006",
+    "w01_p007",
+    "w01_p008",
+    "w01_p009",
+    "w01_p010",
+    "w01_p011",
+    "w01_p012",
+    "w01_p013",
+    "w01_p014",
+    "w01_p015",
+    "w01_p016",
+    "w01_p017",
+    "w01_p018",
+    "w01_p019",
+    "w01_p020",
+    "w01_p021",
+    "w01_p022",
+    "w01_p023",
+    "w01_p024",
+    "w01_p025",
+    "w01_p026",
+    "w01_p027",
+    "w01_p028",
+    "w04_p000",
+    "w05_p000",
+    "w06_p000",
+    "w08_p000",
+    "w08_p001",
+    "w08_p002",
+    "w08_p003",
+    "w08_p004",
+    "w13_p000",
+    "w15_p000",
+    "w17_p000",
+    "w18_p000",
+    "w18_p001",
+    "w19_p000",
+    "w19_p001",
+    "w19_p002",
+    "w19_p003",
+    "w19_p004",
+    "w19_p005",
+    "w19_p006",
+    "w19_p007",
+    "w19_p008",
+    "w19_p009",
+    "w19_p010",
+    "w19_p011",
+    "w19_p012",
+    "w19_p013",
+    "w19_p014",
+    "w19_p015",
+    "w21_p000",
+    "w21_p001",
+    "w21_p002",
+    "w21_p003"
+  ],
+  "reused_original_part_bytes": 57905786,
+  "network_requests": [
+    {
+      "id": "c000",
+      "name": "pillow",
+      "first": 4194304,
+      "last": 7144541,
+      "bytes": 2950238,
+      "method": "range_get",
+      "original_part_ids": [
+        "w21_p004",
+        "w21_p005",
+        "w21_p006"
+      ]
+    },
+    {
+      "id": "c001",
+      "name": "pip",
+      "first": 0,
+      "last": 2110225,
+      "bytes": 2110226,
+      "method": "range_get",
+      "original_part_ids": [
+        "w22_p000",
+        "w22_p001",
+        "w22_p002"
+      ]
+    },
+    {
+      "id": "c002",
+      "name": "pygments",
+      "first": 0,
+      "last": 1225216,
+      "bytes": 1225217,
+      "method": "range_get",
+      "original_part_ids": [
+        "w23_p000",
+        "w23_p001"
+      ]
+    },
+    {
+      "id": "c003",
+      "name": "setuptools",
+      "first": 0,
+      "last": 1201485,
+      "bytes": 1201486,
+      "method": "range_get",
+      "original_part_ids": [
+        "w28_p000",
+        "w28_p001"
+      ]
+    },
+    {
+      "id": "c004",
+      "name": "sympy",
+      "first": 0,
+      "last": 6299352,
+      "bytes": 6299353,
+      "method": "range_get",
+      "original_part_ids": [
+        "w31_p000",
+        "w31_p001",
+        "w31_p002",
+        "w31_p003",
+        "w31_p004",
+        "w31_p005",
+        "w31_p006"
+      ]
+    },
+    {
+      "id": "c005",
+      "name": "tokenizers",
+      "first": 0,
+      "last": 3346234,
+      "bytes": 3346235,
+      "method": "range_get",
+      "original_part_ids": [
+        "w32_p000",
+        "w32_p001",
+        "w32_p002",
+        "w32_p003"
+      ]
+    },
+    {
+      "id": "c006",
+      "name": "torch",
+      "first": 0,
+      "last": 8388607,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p000",
+        "w33_p001",
+        "w33_p002",
+        "w33_p003",
+        "w33_p004",
+        "w33_p005",
+        "w33_p006",
+        "w33_p007"
+      ]
+    },
+    {
+      "id": "c007",
+      "name": "torch",
+      "first": 8388608,
+      "last": 16777215,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p008",
+        "w33_p009",
+        "w33_p010",
+        "w33_p011",
+        "w33_p012",
+        "w33_p013",
+        "w33_p014",
+        "w33_p015"
+      ]
+    },
+    {
+      "id": "c008",
+      "name": "torch",
+      "first": 16777216,
+      "last": 25165823,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p016",
+        "w33_p017",
+        "w33_p018",
+        "w33_p019",
+        "w33_p020",
+        "w33_p021",
+        "w33_p022",
+        "w33_p023"
+      ]
+    },
+    {
+      "id": "c009",
+      "name": "torch",
+      "first": 25165824,
+      "last": 33554431,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p024",
+        "w33_p025",
+        "w33_p026",
+        "w33_p027",
+        "w33_p028",
+        "w33_p029",
+        "w33_p030",
+        "w33_p031"
+      ]
+    },
+    {
+      "id": "c010",
+      "name": "torch",
+      "first": 33554432,
+      "last": 41943039,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p032",
+        "w33_p033",
+        "w33_p034",
+        "w33_p035",
+        "w33_p036",
+        "w33_p037",
+        "w33_p038",
+        "w33_p039"
+      ]
+    },
+    {
+      "id": "c011",
+      "name": "torch",
+      "first": 41943040,
+      "last": 50331647,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p040",
+        "w33_p041",
+        "w33_p042",
+        "w33_p043",
+        "w33_p044",
+        "w33_p045",
+        "w33_p046",
+        "w33_p047"
+      ]
+    },
+    {
+      "id": "c012",
+      "name": "torch",
+      "first": 50331648,
+      "last": 58720255,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p048",
+        "w33_p049",
+        "w33_p050",
+        "w33_p051",
+        "w33_p052",
+        "w33_p053",
+        "w33_p054",
+        "w33_p055"
+      ]
+    },
+    {
+      "id": "c013",
+      "name": "torch",
+      "first": 58720256,
+      "last": 67108863,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p056",
+        "w33_p057",
+        "w33_p058",
+        "w33_p059",
+        "w33_p060",
+        "w33_p061",
+        "w33_p062",
+        "w33_p063"
+      ]
+    },
+    {
+      "id": "c014",
+      "name": "torch",
+      "first": 67108864,
+      "last": 75497471,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p064",
+        "w33_p065",
+        "w33_p066",
+        "w33_p067",
+        "w33_p068",
+        "w33_p069",
+        "w33_p070",
+        "w33_p071"
+      ]
+    },
+    {
+      "id": "c015",
+      "name": "torch",
+      "first": 75497472,
+      "last": 83886079,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p072",
+        "w33_p073",
+        "w33_p074",
+        "w33_p075",
+        "w33_p076",
+        "w33_p077",
+        "w33_p078",
+        "w33_p079"
+      ]
+    },
+    {
+      "id": "c016",
+      "name": "torch",
+      "first": 83886080,
+      "last": 92274687,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p080",
+        "w33_p081",
+        "w33_p082",
+        "w33_p083",
+        "w33_p084",
+        "w33_p085",
+        "w33_p086",
+        "w33_p087"
+      ]
+    },
+    {
+      "id": "c017",
+      "name": "torch",
+      "first": 92274688,
+      "last": 100663295,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p088",
+        "w33_p089",
+        "w33_p090",
+        "w33_p091",
+        "w33_p092",
+        "w33_p093",
+        "w33_p094",
+        "w33_p095"
+      ]
+    },
+    {
+      "id": "c018",
+      "name": "torch",
+      "first": 100663296,
+      "last": 109051903,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p096",
+        "w33_p097",
+        "w33_p098",
+        "w33_p099",
+        "w33_p100",
+        "w33_p101",
+        "w33_p102",
+        "w33_p103"
+      ]
+    },
+    {
+      "id": "c019",
+      "name": "torch",
+      "first": 109051904,
+      "last": 117440511,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p104",
+        "w33_p105",
+        "w33_p106",
+        "w33_p107",
+        "w33_p108",
+        "w33_p109",
+        "w33_p110",
+        "w33_p111"
+      ]
+    },
+    {
+      "id": "c020",
+      "name": "torch",
+      "first": 117440512,
+      "last": 125829119,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p112",
+        "w33_p113",
+        "w33_p114",
+        "w33_p115",
+        "w33_p116",
+        "w33_p117",
+        "w33_p118",
+        "w33_p119"
+      ]
+    },
+    {
+      "id": "c021",
+      "name": "torch",
+      "first": 125829120,
+      "last": 134217727,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p120",
+        "w33_p121",
+        "w33_p122",
+        "w33_p123",
+        "w33_p124",
+        "w33_p125",
+        "w33_p126",
+        "w33_p127"
+      ]
+    },
+    {
+      "id": "c022",
+      "name": "torch",
+      "first": 134217728,
+      "last": 142606335,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p128",
+        "w33_p129",
+        "w33_p130",
+        "w33_p131",
+        "w33_p132",
+        "w33_p133",
+        "w33_p134",
+        "w33_p135"
+      ]
+    },
+    {
+      "id": "c023",
+      "name": "torch",
+      "first": 142606336,
+      "last": 150994943,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p136",
+        "w33_p137",
+        "w33_p138",
+        "w33_p139",
+        "w33_p140",
+        "w33_p141",
+        "w33_p142",
+        "w33_p143"
+      ]
+    },
+    {
+      "id": "c024",
+      "name": "torch",
+      "first": 150994944,
+      "last": 159383551,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p144",
+        "w33_p145",
+        "w33_p146",
+        "w33_p147",
+        "w33_p148",
+        "w33_p149",
+        "w33_p150",
+        "w33_p151"
+      ]
+    },
+    {
+      "id": "c025",
+      "name": "torch",
+      "first": 159383552,
+      "last": 167772159,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p152",
+        "w33_p153",
+        "w33_p154",
+        "w33_p155",
+        "w33_p156",
+        "w33_p157",
+        "w33_p158",
+        "w33_p159"
+      ]
+    },
+    {
+      "id": "c026",
+      "name": "torch",
+      "first": 167772160,
+      "last": 176160767,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p160",
+        "w33_p161",
+        "w33_p162",
+        "w33_p163",
+        "w33_p164",
+        "w33_p165",
+        "w33_p166",
+        "w33_p167"
+      ]
+    },
+    {
+      "id": "c027",
+      "name": "torch",
+      "first": 176160768,
+      "last": 184549375,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p168",
+        "w33_p169",
+        "w33_p170",
+        "w33_p171",
+        "w33_p172",
+        "w33_p173",
+        "w33_p174",
+        "w33_p175"
+      ]
+    },
+    {
+      "id": "c028",
+      "name": "torch",
+      "first": 184549376,
+      "last": 192937983,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p176",
+        "w33_p177",
+        "w33_p178",
+        "w33_p179",
+        "w33_p180",
+        "w33_p181",
+        "w33_p182",
+        "w33_p183"
+      ]
+    },
+    {
+      "id": "c029",
+      "name": "torch",
+      "first": 192937984,
+      "last": 196253676,
+      "bytes": 3315693,
+      "method": "range_get",
+      "original_part_ids": [
+        "w33_p184",
+        "w33_p185",
+        "w33_p186",
+        "w33_p187"
+      ]
+    },
+    {
+      "id": "c030",
+      "name": "torchvision",
+      "first": 0,
+      "last": 1715514,
+      "bytes": 1715515,
+      "method": "range_get",
+      "original_part_ids": [
+        "w34_p000",
+        "w34_p001"
+      ]
+    },
+    {
+      "id": "c031",
+      "name": "transformers",
+      "first": 0,
+      "last": 8388607,
+      "bytes": 8388608,
+      "method": "range_get",
+      "original_part_ids": [
+        "w36_p000",
+        "w36_p001",
+        "w36_p002",
+        "w36_p003",
+        "w36_p004",
+        "w36_p005",
+        "w36_p006",
+        "w36_p007"
+      ]
+    },
+    {
+      "id": "c032",
+      "name": "transformers",
+      "first": 8388608,
+      "last": 12599122,
+      "bytes": 4210515,
+      "method": "range_get",
+      "original_part_ids": [
+        "w36_p008",
+        "w36_p009",
+        "w36_p010",
+        "w36_p011",
+        "w36_p012"
+      ]
+    },
+    {
+      "id": "c033",
+      "name": "typing-extensions",
+      "first": 0,
+      "last": 44613,
+      "bytes": 44614,
+      "method": "full_get",
+      "original_part_ids": [
+        "w38_p000"
+      ]
+    }
+  ],
+  "network_body_bytes": 227745684,
+  "limits": {
+    "outer_seconds": 900,
+    "command_deadline_seconds": 840,
+    "download_seconds": 360,
+    "install_seconds": 360,
+    "network_threads": 4,
+    "socket_seconds": 20,
+    "range_max_bytes": 8388608,
+    "logical_GET_requests": 34,
+    "network_body_bytes": 227745684,
+    "verified_copy_wheel_count": 19,
+    "verified_copy_wheel_bytes": 4124324,
+    "download_wheel_count": 10,
+    "final_wheel_count": 39,
+    "final_wheel_bytes": 289775794,
+    "largest_whole_file_bytes": 196253677,
+    "cgroup_memory_bytes": 4294967296,
+    "cpu_quota_percent": 100,
+    "evidence_bytes_before_final_receipt": 8388608,
+    "final_receipt_bytes": 2097152,
+    "retries": 0
+  },
+  "pre_network_current_disk_verification_required": true,
+  "current_disk_revalidation": null,
+  "old_partial_payload_reuse": false,
+  "old_originals_modified": false,
+  "original_request_replayed": false,
+  "original_plan_logical_GET_requests": 287,
+  "original_plan_network_body_bytes": 285651470,
+  "original_completed_record_body_bytes": 96244,
+  "reported_complete_original_parts_bytes": 57905786,
+  "unrecorded_original_partial_network_bytes": null,
+  "fresh_attempt_only": true,
+  "automatic_next_stage": false,
+  "model_imported": false,
+  "encoder_accepted": false,
+  "these_two_attempts_outer_budget_seconds": 1800,
+  "these_two_attempts_download_windows_seconds": 720,
+  "budget_pair_scope": "only failed job 1a28c698725-774e-7343 and this one proposed continuation, not all earlier environment work"
+}

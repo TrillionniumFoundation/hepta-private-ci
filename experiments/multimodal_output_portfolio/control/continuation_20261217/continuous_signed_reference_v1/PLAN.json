@@ -1,0 +1,462 @@
+{
+  "schema": "hepta.continuous-signed-inner.plan.v1",
+  "status": "PREPARED_UNEXECUTED_PENDING_ROOT_AND_INDEPENDENT_REVIEW",
+  "source_proof": "9bbbb5781216d423bed3818c0d97fe5d6b2153c8",
+  "support_proof": "4952261ed464d5120805702179c5f5a4dadb3f87",
+  "sources": {
+    "core": {
+      "git_blob": "2d180d2f3032281810221295b3285bc8dba32a6a",
+      "bytes": 12165,
+      "sha256": "c7d4785e98beceb497c0c249f92492814c227e2ba42d8789a759842861aad7ff",
+      "lines": 288
+    },
+    "worker": {
+      "git_blob": "61b8b9b62a3443578f898913b550f781f782d01e",
+      "bytes": 18006,
+      "sha256": "214c914d9de686dab16fff24b002f8d6fc618b920f9d35c400d9bde5c19798a4",
+      "lines": 346
+    }
+  },
+  "domain": {
+    "m": [
+      1,
+      4
+    ],
+    "coefficient_abs_max": 32,
+    "R": [
+      0,
+      4
+    ],
+    "input_abs_numerator_max": 1048576,
+    "input_denominator_max": 65536,
+    "tolerance_denominator_max": 1048576,
+    "tolerance_min_pair": [
+      1,
+      1048576
+    ],
+    "tolerance_max_pair": [
+      1,
+      1
+    ],
+    "strict_int_reject_bool": true
+  },
+  "budget": {
+    "outer_seconds": 60,
+    "adaptive_shared_seconds": 45,
+    "memory_max_bytes": 268435456,
+    "cpu_quota_percent": 100,
+    "nice": 5,
+    "work_units": 200000,
+    "iterations": 8192,
+    "refined_node_attempts": 160,
+    "case_history_nodes": 32,
+    "interval_depth": 20,
+    "water_iterations_per_call": 40,
+    "bracket_iterations_per_call": 32,
+    "stored_fraction_bits": 1024,
+    "binary_fraction_temporary_bits": 2049,
+    "candidate_root_shift_bits": 1120,
+    "reference_root_shift_bits": 2240,
+    "reference_arithmetic_bits_conservative": 8192,
+    "reference_root_calls": 700
+  },
+  "fixed_normal_cases": [
+    {
+      "name": "zero_r",
+      "h": [
+        [
+          2,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          3,
+          1
+        ]
+      ],
+      "d": [
+        [
+          1,
+          1
+        ],
+        [
+          -2,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "R": [
+        0,
+        1
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "0"
+    },
+    {
+      "name": "nonpositive_tie",
+      "h": [
+        [
+          2,
+          1
+        ],
+        [
+          -1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "d": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "R": [
+        3,
+        2
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "3"
+    },
+    {
+      "name": "negative_vertex",
+      "h": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "d": [
+        [
+          -1,
+          1
+        ],
+        [
+          -2,
+          1
+        ]
+      ],
+      "R": [
+        2,
+        1
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "-sqrt(2)"
+    },
+    {
+      "name": "positive_norm",
+      "h": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "d": [
+        [
+          1,
+          1
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "R": [
+        1,
+        1
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "sqrt(30)"
+    },
+    {
+      "name": "positive_shift",
+      "h": [
+        [
+          1,
+          3
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "d": [
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "R": [
+        9,
+        4
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "3/4+sqrt(45/8)"
+    },
+    {
+      "name": "zero_active",
+      "h": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ]
+      ],
+      "d": [
+        [
+          1,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "R": [
+        1,
+        1
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "5/4"
+    },
+    {
+      "name": "negative_inactive",
+      "h": [
+        [
+          0,
+          1
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "d": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          1
+        ]
+      ],
+      "R": [
+        1,
+        1
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "1"
+    },
+    {
+      "name": "negative_active",
+      "h": [
+        [
+          0,
+          1
+        ],
+        [
+          95,
+          96
+        ]
+      ],
+      "d": [
+        [
+          1,
+          1
+        ],
+        [
+          -1,
+          4
+        ]
+      ],
+      "R": [
+        1,
+        1
+      ],
+      "tol": [
+        1,
+        256
+      ],
+      "analytic": "31/30",
+      "attaining_q": [
+        [
+          9,
+          25
+        ],
+        [
+          16,
+          25
+        ]
+      ]
+    }
+  ],
+  "budget_tail": {
+    "name": "budget_exhausted_tail",
+    "h": [
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1
+      ]
+    ],
+    "d": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "R": [
+      1,
+      1
+    ],
+    "tol": [
+      1,
+      256
+    ],
+    "analytic": "2",
+    "action": "permanently reduce same deadline to now after normal cases",
+    "expected_stop": "shared_deadline",
+    "expected_tolerance_met": false,
+    "expected_new_refinement_work": 0
+  },
+  "domain_rejections": 12,
+  "RNG_calls": 0,
+  "grid_enumerations": 0,
+  "independent_reference": "closed-form values and p96 directed roots; no candidate water/leaf routine as oracle",
+  "coverage": "P empty vertices; all P positive dual; each nonpositive coordinate full interval via dual/chord/modulus; transactional replacement",
+  "outputs": {
+    "max_files": 32,
+    "successful_files": 24,
+    "max_total_bytes": 2097152,
+    "max_single_file_bytes": 524288,
+    "final_reserve_bytes": 131072,
+    "fixed_complete_node_records_max": 96,
+    "conservative_nonfinal_structural_bytes": 1796096
+  },
+  "scientific_claims": {
+    "all_normal_tolerances_guaranteed": false,
+    "interval_checks_are_distinct_from_tolerance_success": true,
+    "natural_model_or_global_NDU_accepted": false,
+    "HIA_continuous_implemented": false,
+    "gradient_returned": false
+  },
+  "stage": {
+    "base": "/home/qian-qi/HeptaRuntimeTasks",
+    "directory": "/home/qian-qi/HeptaRuntimeTasks/ndu-continuous-signed-inner-20261218-v1",
+    "requires_absent": true,
+    "network": false,
+    "subprocesses": false,
+    "third_party_packages": false,
+    "ordinary_ROOT_dispatch_only": true
+  },
+  "not_executed": true
+}

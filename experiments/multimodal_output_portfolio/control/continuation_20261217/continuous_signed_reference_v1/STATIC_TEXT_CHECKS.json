@@ -1,0 +1,73 @@
+{
+  "schema": "hepta.continuous-signed-inner.static-text-audit.v1",
+  "source_identities": [
+    {
+      "git_blob": "2d180d2f3032281810221295b3285bc8dba32a6a",
+      "bytes": 12165,
+      "sha256": "c7d4785e98beceb497c0c249f92492814c227e2ba42d8789a759842861aad7ff",
+      "LF_lines": 288,
+      "git_recomputed": "2d180d2f3032281810221295b3285bc8dba32a6a",
+      "sha_recomputed": "c7d4785e98beceb497c0c249f92492814c227e2ba42d8789a759842861aad7ff",
+      "readback_exact": true
+    },
+    {
+      "git_blob": "61b8b9b62a3443578f898913b550f781f782d01e",
+      "bytes": 18006,
+      "sha256": "214c914d9de686dab16fff24b002f8d6fc618b920f9d35c400d9bde5c19798a4",
+      "LF_lines": 346,
+      "git_recomputed": "61b8b9b62a3443578f898913b550f781f782d01e",
+      "sha_recomputed": "214c914d9de686dab16fff24b002f8d6fc618b920f9d35c400d9bde5c19798a4",
+      "readback_exact": true
+    }
+  ],
+  "reviewed_proof": "9bbbb5781216d423bed3818c0d97fe5d6b2153c8",
+  "within_500_lines_each": true,
+  "core_SHA_binding": true,
+  "no_candidate_executed": true,
+  "AST_import_run": false,
+  "solver_root_or_oracle_run": false,
+  "RNG_run": false,
+  "H_call": false,
+  "Git_refs": false,
+  "static_math_notes": [
+    "Feasible bootstrap q plus signed coarse bounds require no roots before budget checks",
+    "Stored Fraction inputs to bounded operations at most1024bit; immediate products/addition bounded transient2049",
+    "Parent branch retained until all replacements completed",
+    "Positive dual valid for every nu>max h, not only exact root",
+    "Negative convex chord and rational modulus dominate full scalar branch",
+    "Whole continuous optimum reference values are analytical, no discrete-grid oracle reused",
+    "Negative active value31/30 follows explicitly factored nonnegative quartic, attaining q9/25,16/25",
+    "A valid interval does not imply requested tolerance was reached"
+  ],
+  "static_counts": {
+    "normal_cases": 8,
+    "forced_expired_tail": 1,
+    "domain_rejections": 12,
+    "complete_success_files": 24,
+    "mixed_cases_with_trees": 3,
+    "maximum_complete_nodes": 96,
+    "max_adaptive_node_attempts": 160,
+    "reference_roots_cap": 700,
+    "network": 0,
+    "subprocess": 0,
+    "RNG": 0,
+    "grid": 0
+  },
+  "output_static_envelope": {
+    "node_records": 786432,
+    "transition_records": 190464,
+    "remaining_case_records": 294912,
+    "other_nonfinal_records": 524288,
+    "sum": 1796096,
+    "ordinary_output_gate": 1966080,
+    "bytes_limit_before_actual_write": true
+  },
+  "remaining_actual": [
+    "ROOT and independent full source review",
+    "Normal CREATE and readback",
+    "One actual bounded run if authorized by ROOT",
+    "Actual interval/tolerance outputs and operation/resource costs",
+    "Independent receipt/artifact reception"
+  ],
+  "source_legacy_not_modified": true
+}
