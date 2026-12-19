@@ -312,3 +312,21 @@ The bootstrap source-location obligation for `knowledge.graph` is implemented by
 - `codex-rs/hepta-kg`
 
 The source candidate is checked by `.github/workflows/hepta-consolidated-source.yml`, including closed-world inventory, package tests, all-target compilation, strict Clippy and clean tracked state. The cross-owner cognitive integration additionally depends on the `codex-hepta-memory` oracle/store tests and the Agentd product qualification suite; prompt-factor composition additionally depends on prompt.registry, the prompt-factor adapter tests and prompt.optimizer graph-consumer tests. These are source/test identities until an exact-candidate run records a passing receipt. The default Agentd crate profile now selects the scoped cognitive writer and fails closed when its store is unavailable, while ordinary Codex/App Server remains default-off. This receipt grants no model-provider, external-effect, independent-acceptance, selection, promotion, merge or release authority.
+
+## 18. HIA query-rule integration
+
+The `hia-native` feature of `codex-hepta-kg` selects five existing pure calculations through `codex-rs/hepta-kg/src/query_rules.rs`, the shared safe bridge and `hia/knowledge_query_rules.hepta`. The original functions remain the default implementation and the frozen differential reference.
+
+| Original calculation | Preserved behavior |
+| --- | --- |
+| `KnowledgeSupportV2::validate` | Validate the source-fact digest, then validity digest, then the signed validity window, preserving the original error priority. |
+| `KnowledgeSupportV2::visible_at` | Compare the complete signed `i64` time range; the start is inclusive and the end is exclusive. |
+| `SupportWorkBudget::external` | Admit the original maximum and default support-work budget before query-shape and generation validation. |
+| `SupportWorkBudget::charge` | Use complete `u64` saturating arithmetic and preserve the previous used count on failure. |
+| `admit_external_query_shape` | Retain the original seed and relation-kind limits at the existing admission point. |
+
+The native boundary accepts a canonical 128-byte request and returns a complete 192-byte reply. The typed adapter checks operation, status, framing and the exact request echo before updating a budget. ABI failure stops the call; the native feature has no Rust decision fallback. Extra output and workspace bytes remain untouched under the shared borrowed-buffer contract.
+
+The feature propagates from Memory to KG and from Prompt Optimizer to KG. Agentd's existing CognitiveContext request reaches indexed KG through Memory when its original runtime and graph-data conditions are satisfied. The factor-graph optimizer remains an existing library/test consumer; current Agentd and Intelligence requests do not invoke that entry. Graph traversal, indexing, optimization, generation serialization, SQLite publication and transaction ownership retain their existing implementations.
+
+The qualification contract binds the actual typed adapter, its tests, the HIA source, and the original source slices. The reference gate compiles the frozen Rust calculations under checked and optimized overflow profiles for 10,783 distinct inputs. The raw ABI gate then compares both native entry symbols and exercises malformed requests, output capacity, workspace and concurrent calls. Typed crate tests exercise real collection limits, admission ordering and failure-before-mutation. Default/native KG, Memory, Prompt Optimizer and Agentd consumer execution, the exact source candidate and its merge candidate remain required before changing the product-execution fields in the implementation map.
