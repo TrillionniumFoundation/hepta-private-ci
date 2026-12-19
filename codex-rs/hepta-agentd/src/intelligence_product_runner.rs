@@ -163,9 +163,11 @@ impl AgentdIntelligenceProductRunnerV1 {
         let mut worker = self.spawn_owner_work(move || {
             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
-            prepare_intelligence_run(request, &mut ports, &mut oracle)
+            let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)?;
+            Ok::<_, CanonicalIntelligenceError>((outcome, ports.utility_result, ports.neural_result))
         })?;
-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
+        let (outcome, utility_result, neural_result) =
+            timeout(Duration::from_micros(timeout_micros), &mut worker)
             .await
             .map_err(|_| {
                 worker.abort();
@@ -176,6 +178,12 @@ impl AgentdIntelligenceProductRunnerV1 {
 
         match outcome {
             CanonicalRunOutcomeV1::Ready(envelope) => {
+                let numeric_facts = AgentdPreparedNumericFactsV1::from_stages(
+                    &envelope,
+                    utility_result,
+                    neural_result,
+                )
+                .map_err(AgentdIntelligenceProductError::Canonical)?;
                 let mut oracle = FileBackedFreshnessOracleV1::new(
                     self.authority_file.clone(),
                     self.authority_verifier.clone(),
@@ -222,6 +230,7 @@ impl AgentdIntelligenceProductRunnerV1 {
                         candidate_ids,
                         run_snapshot,
                         context_attachment,
+                        numeric_facts: std::sync::Arc::new(numeric_facts),
                     },
                 ))
             }

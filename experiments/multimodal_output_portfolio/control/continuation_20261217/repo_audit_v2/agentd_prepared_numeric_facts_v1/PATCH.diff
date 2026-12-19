@@ -1,0 +1,393 @@
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product.rs b/codex-rs/hepta-agentd/src/intelligence_product.rs
+--- a/codex-rs/hepta-agentd/src/intelligence_product.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product.rs
+@@ -34,6 +34,10 @@
+ pub use evaluation::AgentdSignedEvaluationV1;
+ pub use evaluation::intelligence_evaluation_binding_payload_v1;
+ 
++#[path = "intelligence_numeric_facts.rs"]
++mod numeric_facts;
++pub use numeric_facts::AgentdPreparedNumericFactsV1;
++
+ use std::collections::BTreeMap;
+ use std::error::Error as StdError;
+ use std::fmt;
+@@ -74,11 +78,13 @@
+ use codex_hepta_learning_ledger::LedgerEvent;
+ use codex_hepta_ndu::ContributionSet;
+ use codex_hepta_ndu::EvaluationPolicyV1;
++use codex_hepta_ndu::NduEvaluationReceiptV2;
+ use codex_hepta_ndu::ScalarizationProfile;
+ use codex_hepta_ndu::UtilityProfile;
+ use codex_hepta_ndu::evaluate_candidates_with_policy;
+ use codex_hepta_neuron::SparseCheckpoint;
+ use codex_hepta_neuron::SparseConfig;
++use codex_hepta_neuron::SparseSignalReceipt;
+ use codex_hepta_neuron::SparseTick;
+ use codex_hepta_neuron::sparse_tick;
+ use codex_hepta_objective::CompileDisposition;
+@@ -247,6 +253,8 @@
+     evaluation_request: Option<EvaluationRequest>,
+     evaluation_session: Option<AgentdEvaluationSessionV1>,
+     selected_candidate: Option<StableId>,
++    utility_result: Option<NduEvaluationReceiptV2>,
++    neural_result: Option<(SparseCheckpoint, SparseSignalReceipt)>,
+ }
+ 
+ impl AgentdOwnerPortsV1 {
+@@ -271,6 +279,8 @@
+             evaluation_request: Some(value.evaluation_request),
+             evaluation_session,
+             selected_candidate: None,
++            utility_result: None,
++            neural_result: None,
+         }
+     }
+ 
+@@ -402,12 +412,14 @@
+         if receipt.base.objective_digest != input.objective_digest {
+             return Err(Self::reject(input.stage, "utility receipt objective"));
+         }
++        let stage = Self::receipt(
+-        Self::receipt(
+             input,
+             "utility.ndu",
+             receipt.evaluation_digest_v2,
+             CanonicalPortDecisionV1::Continue,
++        )?;
++        self.utility_result = Some(receipt);
++        Ok(stage)
+-        )
+     }
+ 
+     fn collect_neural_signal(
+@@ -423,18 +435,20 @@
+             return Err(Self::reject(input.stage, "neural binding"));
+         }
+         let started = Instant::now();
++        let (checkpoint, receipt) = sparse_tick(&config, &tick, previous.as_ref())
+-        let (_, receipt) = sparse_tick(&config, &tick, previous.as_ref())
+             .map_err(|_| Self::reject(input.stage, "neural tick"))?;
+         Self::within_budget(input, started)?;
+         if receipt.authority.grants_any() {
+             return Err(Self::reject(input.stage, "neural authority"));
+         }
++        let stage = Self::receipt(
+-        Self::receipt(
+             input,
+             "neuron.runtime",
+             receipt.checkpoint_after,
+             CanonicalPortDecisionV1::Continue,
++        )?;
++        self.neural_result = Some((checkpoint, receipt));
++        Ok(stage)
+-        )
+     }
+ 
+     fn build_prompt_portfolio(
+@@ -566,6 +580,7 @@
+     candidate_ids: Vec<StableId>,
+     run_snapshot: crate::AgentRunSnapshot,
+     context_attachment: crate::AgentContextAttachment,
++    numeric_facts: std::sync::Arc<AgentdPreparedNumericFactsV1>,
+ }
+ 
+ impl PreparedAgentdIntelligenceRunV1 {
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+--- a/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_runner.rs
+@@ -163,9 +163,11 @@
+         let mut worker = self.spawn_owner_work(move || {
+             let mut ports = AgentdOwnerPortsV1::new(inputs, evaluation_session);
+             let mut oracle = FileBackedFreshnessOracleV1::new(authority_file, authority_verifier);
++            let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)?;
++            Ok::<_, CanonicalIntelligenceError>((outcome, ports.utility_result, ports.neural_result))
+-            prepare_intelligence_run(request, &mut ports, &mut oracle)
+         })?;
++        let (outcome, utility_result, neural_result) =
++            timeout(Duration::from_micros(timeout_micros), &mut worker)
+-        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)
+             .await
+             .map_err(|_| {
+                 worker.abort();
+@@ -176,6 +178,12 @@
+ 
+         match outcome {
+             CanonicalRunOutcomeV1::Ready(envelope) => {
++                let numeric_facts = AgentdPreparedNumericFactsV1::from_stages(
++                    &envelope,
++                    utility_result,
++                    neural_result,
++                )
++                .map_err(AgentdIntelligenceProductError::Canonical)?;
+                 let mut oracle = FileBackedFreshnessOracleV1::new(
+                     self.authority_file.clone(),
+                     self.authority_verifier.clone(),
+@@ -222,6 +230,7 @@
+                         candidate_ids,
+                         run_snapshot,
+                         context_attachment,
++                        numeric_facts: std::sync::Arc::new(numeric_facts),
+                     },
+                 ))
+             }
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -235,6 +235,7 @@
+ pub use intelligence_product::AgentdIntelligenceProductError;
+ pub use intelligence_product::AgentdIntelligenceProductOutcomeV1;
+ pub use intelligence_product::AgentdIntelligenceProductRunnerV1;
++pub use intelligence_product::AgentdPreparedNumericFactsV1;
+ pub use intelligence_product::AgentdSignedEvaluationV1;
+ pub use intelligence_product::IntelligenceAuthorityFileV1;
+ pub use intelligence_product::IntelligenceAuthorityOwnerFileV1;
+diff --git a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+--- a/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
++++ b/codex-rs/hepta-agentd/src/intelligence_product_tests.rs
+@@ -1002,6 +1002,9 @@
+ #[path = "intelligence_product_signed_tests.rs"]
+ mod signed;
+ 
++#[path = "intelligence_numeric_facts_tests.rs"]
++mod numeric_facts;
++
+ #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
+ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
+     use codex_hepta_contracts::AgentId;
+diff --git a/codex-rs/hepta-agentd/src/intelligence_numeric_facts.rs b/codex-rs/hepta-agentd/src/intelligence_numeric_facts.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/intelligence_numeric_facts.rs
+@@ -0,0 +1,99 @@
++//! Original pure-stage numerics retained for the admitted Agentd result.
++//!
++//! These values are observations, not producer authentication, current-use
++//! permission, durable checkpoint publication, or evidence of model execution.
++//! The old prepared envelope and all admission/effect gates remain in force.
++
++use codex_hepta_intelligence::CanonicalIntelligenceError;
++use codex_hepta_intelligence::IntelligenceHostEnvelopeV1;
++use codex_hepta_ndu::NduEvaluationReceiptV2;
++use codex_hepta_neuron::SparseCheckpoint;
++use codex_hepta_neuron::SparseSignalReceipt;
++use codex_hepta_types::Digest32;
++use codex_hepta_types::StableId;
++
++use super::AgentdIntelligenceAdmittedOutcomeV1;
++
++/// Immutable results of the actual utility and pure sparse stages. There is no
++/// public constructor and no serialization or conversion to a dispatch grant.
++#[derive(Debug, Eq, PartialEq)]
++pub struct AgentdPreparedNumericFactsV1 {
++    run_id: StableId,
++    snapshot_digest: Digest32,
++    envelope_digest: Digest32,
++    utility: NduEvaluationReceiptV2,
++    checkpoint: SparseCheckpoint,
++    signal: SparseSignalReceipt,
++}
++
++impl AgentdPreparedNumericFactsV1 {
++    pub(super) fn from_stages(
++        envelope: &IntelligenceHostEnvelopeV1,
++        utility: Option<NduEvaluationReceiptV2>,
++        neural: Option<(SparseCheckpoint, SparseSignalReceipt)>,
++    ) -> Result<Self, CanonicalIntelligenceError> {
++        let utility = utility.ok_or(CanonicalIntelligenceError::StageMismatch)?;
++        let (checkpoint, signal) = neural.ok_or(CanonicalIntelligenceError::StageMismatch)?;
++        if utility.base.objective_digest != envelope.objective_digest
++            || utility.evaluation_digest_v2 != envelope.utility_receipt_digest
++            || checkpoint.digest() != signal.checkpoint_after
++            || signal.checkpoint_after != envelope.neural_receipt_digest
++        {
++            return Err(CanonicalIntelligenceError::PredecessorMismatch);
++        }
++        if signal.authority.grants_any() || envelope.authority.grants_any() {
++            return Err(CanonicalIntelligenceError::AuthorityWidening);
++        }
++        Ok(Self {
++            run_id: envelope.run_id.clone(),
++            snapshot_digest: envelope.snapshot_digest,
++            envelope_digest: envelope.envelope_digest,
++            utility,
++            checkpoint,
++            signal,
++        })
++    }
++
++    #[must_use]
++    pub fn run_id(&self) -> &StableId {
++        &self.run_id
++    }
++
++    #[must_use]
++    pub fn snapshot_digest(&self) -> Digest32 {
++        self.snapshot_digest
++    }
++
++    #[must_use]
++    pub fn envelope_digest(&self) -> Digest32 {
++        self.envelope_digest
++    }
++
++    #[must_use]
++    pub fn utility_receipt(&self) -> &NduEvaluationReceiptV2 {
++        &self.utility
++    }
++
++    #[must_use]
++    pub fn neural_checkpoint(&self) -> &SparseCheckpoint {
++        &self.checkpoint
++    }
++
++    #[must_use]
++    pub fn neural_receipt(&self) -> &SparseSignalReceipt {
++        &self.signal
++    }
++}
++
++impl AgentdIntelligenceAdmittedOutcomeV1 {
++    /// Borrow the original preparation results after the existing admission
++    /// path. This historical view neither revalidates currentness nor changes
++    /// the existing public envelope/receipt into an authentication oracle.
++    #[must_use]
++    pub fn prepared_numerics(&self) -> Option<&AgentdPreparedNumericFactsV1> {
++        match self {
++            Self::Ready { prepared, .. } => Some(prepared.numeric_facts.as_ref()),
++            Self::Abstained | Self::SlowPath => None,
++        }
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs b/codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs
+new file mode 100644
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs
+@@ -0,0 +1,127 @@
++use super::*;
++
++fn original_numerics(
++    inputs: &AgentdIntelligenceOwnerInputsV1,
++) -> (NduEvaluationReceiptV2, SparseCheckpoint, SparseSignalReceipt) {
++    let utility = evaluate_candidates_with_policy(
++        inputs.utility_contributions.clone(),
++        inputs.utility_profile.clone(),
++        inputs.utility_scalarization.clone(),
++        inputs.utility_policy.clone(),
++    )
++    .expect("original NDU calculation");
++    let (checkpoint, signal) = sparse_tick(
++        &inputs.neural_config,
++        &inputs.neural_tick,
++        inputs.neural_previous.as_ref(),
++    )
++    .expect("original pure sparse calculation");
++    (utility, checkpoint, signal)
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn prepared_numeric_facts_do_not_admit_a_run() {
++    let (value, trust) = signed::signed_fixture();
++    let run_id = value.request.run_id.to_string();
++    let directory = tempfile::tempdir().expect("directory");
++    let path = directory.path().join("authority.json");
++    write_authority_file(
++        &path,
++        &value.owners,
++        value.request.snapshot.revocation_frontier_digest(),
++    );
++    let before = std::fs::read(&path).expect("original authority");
++    let runner = AgentdIntelligenceProductRunnerV1::new(path.clone(), authority_verifier())
++        .expect("runner")
++        .with_evaluation_trust(trust)
++        .expect("host-root evaluator trust");
++    let coordinator = product_test_coordinator();
++    let outcome = runner
++        .prepare(&coordinator, value.request, value.inputs)
++        .await
++        .expect("pure preparation");
++    assert!(matches!(outcome, AgentdIntelligenceProductOutcomeV1::Ready(_)));
++    assert_eq!(
++        (coordinator.run(&run_id), coordinator.active_run_count(), coordinator.unresolved_run_count()),
++        (None, 0, 0),
++    );
++    assert_eq!(std::fs::read(&path).expect("unchanged authority"), before);
++    assert_eq!(std::fs::read_dir(directory.path()).expect("directory contents").count(), 1);
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn admitted_result_retains_original_utility_checkpoint_and_calibration_requirement() {
++    let (value, trust) = signed::signed_fixture();
++    let expected = original_numerics(&value.inputs);
++    let run_id = value.request.run_id.clone();
++    let snapshot = value.request.snapshot.digest();
++    let directory = tempfile::tempdir().expect("directory");
++    let path = directory.path().join("authority.json");
++    write_authority_file(
++        &path,
++        &value.owners,
++        value.request.snapshot.revocation_frontier_digest(),
++    );
++    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
++        .expect("runner")
++        .with_evaluation_trust(trust)
++        .expect("host-root evaluator trust");
++    let mut coordinator = product_test_coordinator();
++    let outcome = runner
++        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
++        .await
++        .expect("original preparation and admission");
++    let facts = outcome.prepared_numerics().expect("admitted numerical facts");
++    assert_eq!(
++        (facts.utility_receipt(), facts.neural_checkpoint(), facts.neural_receipt()),
++        (&expected.0, &expected.1, &expected.2),
++    );
++    assert_eq!((facts.run_id(), facts.snapshot_digest()), (&run_id, snapshot));
++    assert!(facts.neural_receipt().requires_calibration);
++    assert!(!facts.neural_receipt().authority.grants_any());
++    let AgentdIntelligenceAdmittedOutcomeV1::Ready { prepared, run_receipt } = &outcome else {
++        panic!("signed existing fixture must reach admission");
++    };
++    assert_eq!(facts.envelope_digest(), prepared.envelope.envelope_digest);
++    assert_eq!(
++        (facts.utility_receipt().evaluation_digest_v2, facts.neural_checkpoint().digest()),
++        (prepared.envelope.utility_receipt_digest, prepared.envelope.neural_receipt_digest),
++    );
++    assert_eq!(run_receipt.phase, crate::RunPhase::ContextAttached);
++    assert_eq!(coordinator.unresolved_run_count(), 0);
++    let mut detached = facts.utility_receipt().clone();
++    detached.base.evaluated_candidates.clear();
++    assert_eq!(facts.utility_receipt(), &expected.0);
++    assert_eq!(outcome.clone().prepared_numerics(), Some(facts));
++}
++
++#[tokio::test(flavor = "multi_thread", worker_threads = 2)]
++async fn mismatched_numeric_predecessor_still_fails_before_admission() {
++    let (mut value, trust) = signed::signed_fixture();
++    value.inputs.neural_tick.ndu_digest = digest("a different utility evaluation");
++    let run_id = value.request.run_id.to_string();
++    let directory = tempfile::tempdir().expect("directory");
++    let path = directory.path().join("authority.json");
++    write_authority_file(
++        &path,
++        &value.owners,
++        value.request.snapshot.revocation_frontier_digest(),
++    );
++    let runner = AgentdIntelligenceProductRunnerV1::new(path, authority_verifier())
++        .expect("runner")
++        .with_evaluation_trust(trust)
++        .expect("host-root evaluator trust");
++    let mut coordinator = product_test_coordinator();
++    let error = runner
++        .prepare_and_admit(&mut coordinator, value.request, value.inputs)
++        .await
++        .expect_err("different numerical predecessor");
++    assert!(matches!(
++        error,
++        AgentdIntelligenceProductError::Canonical(CanonicalIntelligenceError::PortFailure {
++            stage: CanonicalStageV1::NeuralSignalCollected,
++            ..
++        })
++    ));
++    assert_eq!((coordinator.run(&run_id), coordinator.active_run_count()), (None, 0));
++}

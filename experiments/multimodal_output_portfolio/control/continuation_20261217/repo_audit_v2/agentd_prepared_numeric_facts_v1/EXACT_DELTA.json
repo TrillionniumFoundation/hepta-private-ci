@@ -1,0 +1,157 @@
+{
+  "schema": "hepta.agentd.prepared-numerics.exact-delta.v1",
+  "fixed_source": {
+    "commit": "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d",
+    "tree": "0af932e739cd61cafaea22cda4b12e3adf6170a2",
+    "ref_observation": "3412b36154bd4a123c9a6bbed1c90eebbca3917a"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product.rs",
+      "key": "intelligence_product",
+      "replacements": [
+        {
+          "before": "pub use evaluation::intelligence_evaluation_binding_payload_v1;\n",
+          "after": "pub use evaluation::intelligence_evaluation_binding_payload_v1;\n\n#[path = \"intelligence_numeric_facts.rs\"]\nmod numeric_facts;\npub use numeric_facts::AgentdPreparedNumericFactsV1;\n"
+        },
+        {
+          "before": "use codex_hepta_ndu::EvaluationPolicyV1;\n",
+          "after": "use codex_hepta_ndu::EvaluationPolicyV1;\nuse codex_hepta_ndu::NduEvaluationReceiptV2;\n"
+        },
+        {
+          "before": "use codex_hepta_neuron::SparseConfig;\n",
+          "after": "use codex_hepta_neuron::SparseConfig;\nuse codex_hepta_neuron::SparseSignalReceipt;\n"
+        },
+        {
+          "before": "    selected_candidate: Option<StableId>,\n",
+          "after": "    selected_candidate: Option<StableId>,\n    utility_result: Option<NduEvaluationReceiptV2>,\n    neural_result: Option<(SparseCheckpoint, SparseSignalReceipt)>,\n"
+        },
+        {
+          "before": "            selected_candidate: None,\n",
+          "after": "            selected_candidate: None,\n            utility_result: None,\n            neural_result: None,\n"
+        },
+        {
+          "before": "        Self::receipt(\n            input,\n            \"utility.ndu\",\n            receipt.evaluation_digest_v2,\n            CanonicalPortDecisionV1::Continue,\n        )\n",
+          "after": "        let stage = Self::receipt(\n            input,\n            \"utility.ndu\",\n            receipt.evaluation_digest_v2,\n            CanonicalPortDecisionV1::Continue,\n        )?;\n        self.utility_result = Some(receipt);\n        Ok(stage)\n"
+        },
+        {
+          "before": "        let (_, receipt) = sparse_tick(&config, &tick, previous.as_ref())\n",
+          "after": "        let (checkpoint, receipt) = sparse_tick(&config, &tick, previous.as_ref())\n"
+        },
+        {
+          "before": "        Self::receipt(\n            input,\n            \"neuron.runtime\",\n            receipt.checkpoint_after,\n            CanonicalPortDecisionV1::Continue,\n        )\n",
+          "after": "        let stage = Self::receipt(\n            input,\n            \"neuron.runtime\",\n            receipt.checkpoint_after,\n            CanonicalPortDecisionV1::Continue,\n        )?;\n        self.neural_result = Some((checkpoint, receipt));\n        Ok(stage)\n"
+        },
+        {
+          "before": "    context_attachment: crate::AgentContextAttachment,\n",
+          "after": "    context_attachment: crate::AgentContextAttachment,\n    numeric_facts: std::sync::Arc<AgentdPreparedNumericFactsV1>,\n"
+        }
+      ],
+      "before_identity": {
+        "bytes": 28456,
+        "sha256": "1414950ed26915503f4a3bb1bf75f356129cb1ed594ce67d45aeca481a949fae",
+        "git_blob": "1781996175ec7f16f44b9f58ac3e2c2bd41358af"
+      },
+      "after_identity": {
+        "bytes": 29089,
+        "sha256": "04adece4477fa1b94f9916c8762afbdceb1a2be36459c3c5651bdfa4e846b907",
+        "git_blob": "5297152542df570a018154ab223a12daa592df19"
+      },
+      "forward_equal": true,
+      "inverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_runner.rs",
+      "key": "intelligence_product_runner",
+      "replacements": [
+        {
+          "before": "            prepare_intelligence_run(request, &mut ports, &mut oracle)\n",
+          "after": "            let outcome = prepare_intelligence_run(request, &mut ports, &mut oracle)?;\n            Ok::<_, CanonicalIntelligenceError>((outcome, ports.utility_result, ports.neural_result))\n"
+        },
+        {
+          "before": "        let outcome = timeout(Duration::from_micros(timeout_micros), &mut worker)\n",
+          "after": "        let (outcome, utility_result, neural_result) =\n            timeout(Duration::from_micros(timeout_micros), &mut worker)\n"
+        },
+        {
+          "before": "            CanonicalRunOutcomeV1::Ready(envelope) => {\n                let mut oracle = FileBackedFreshnessOracleV1::new(\n",
+          "after": "            CanonicalRunOutcomeV1::Ready(envelope) => {\n                let numeric_facts = AgentdPreparedNumericFactsV1::from_stages(\n                    &envelope,\n                    utility_result,\n                    neural_result,\n                )\n                .map_err(AgentdIntelligenceProductError::Canonical)?;\n                let mut oracle = FileBackedFreshnessOracleV1::new(\n"
+        },
+        {
+          "before": "                        context_attachment,\n",
+          "after": "                        context_attachment,\n                        numeric_facts: std::sync::Arc::new(numeric_facts),\n"
+        }
+      ],
+      "before_identity": {
+        "bytes": 18121,
+        "sha256": "1fc497c743737f4002f26c5cecc39f47297c4497fbb532c71133cc32ddf5ce0e",
+        "git_blob": "d287cb7a77a06cf906252e1311bfd3f53fb74114"
+      },
+      "after_identity": {
+        "bytes": 18628,
+        "sha256": "0504d64e799ee2bab127b64dff20c9e3b8cf5805ceac4ba0492b4aad46817f50",
+        "git_blob": "000796ac5ea0ee3a1b8bae48406bb11b4e79a0cd"
+      },
+      "forward_equal": true,
+      "inverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "key": "agent_lib",
+      "replacements": [
+        {
+          "before": "pub use intelligence_product::AgentdIntelligenceProductRunnerV1;\n",
+          "after": "pub use intelligence_product::AgentdIntelligenceProductRunnerV1;\npub use intelligence_product::AgentdPreparedNumericFactsV1;\n"
+        }
+      ],
+      "before_identity": {
+        "bytes": 17544,
+        "sha256": "fca3fe16c37c40a48d19dc956851dff577cdbba35bfb6193b9505ea4160f5401",
+        "git_blob": "935384a659dca170473e4760295af0697b9637a0"
+      },
+      "after_identity": {
+        "bytes": 17604,
+        "sha256": "12c774b9c175a5d1d68edfd2a54ea9482b46f5dea8975c0f553069fba3db6909",
+        "git_blob": "b7d016f7b2653e42971ed0220dc9ddc2a77bd86b"
+      },
+      "forward_equal": true,
+      "inverse_equal": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_product_tests.rs",
+      "key": "intelligence_product_tests",
+      "replacements": [
+        {
+          "before": "#[path = \"intelligence_product_signed_tests.rs\"]\nmod signed;\n",
+          "after": "#[path = \"intelligence_product_signed_tests.rs\"]\nmod signed;\n\n#[path = \"intelligence_numeric_facts_tests.rs\"]\nmod numeric_facts;\n"
+        }
+      ],
+      "before_identity": {
+        "bytes": 43463,
+        "sha256": "315dec9ccfcf5f290827f13965f2f007476cce1969ffd2ef85fe97be5db0cb29",
+        "git_blob": "2406d2e71efaabded835b0a0bcda1ec7b51c8b2d"
+      },
+      "after_identity": {
+        "bytes": 43531,
+        "sha256": "72fe32b7f7d0737158ec00fbd2e35d4daf675f69e676219172837bc98ff4646a",
+        "git_blob": "2b1bc4ec7d2ce05559bbf54f8bdfbf55e32c50ca"
+      },
+      "forward_equal": true,
+      "inverse_equal": true
+    }
+  ],
+  "new_files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_numeric_facts.rs",
+      "bytes": 3497,
+      "sha256": "7c5f4799c3abed7a89740ddd112a8f4366dca398280e06da0b439c49a0fbcbf9",
+      "git_blob": "7cb99049bfa33fc7c854bb3dba319df9aacca79d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intelligence_numeric_facts_tests.rs",
+      "bytes": 5542,
+      "sha256": "6262b66843a802e4dc864d202d94b5698108661a80e79bb308bae73a3df4ad6f",
+      "git_blob": "3d3e76d6501f24db73c6995778f41a320ac5f6b9"
+    }
+  ],
+  "scope": "pure exact-text replacements, no AST/import/execution"
+}

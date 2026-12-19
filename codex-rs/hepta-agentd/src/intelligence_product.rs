@@ -34,6 +34,10 @@ pub use evaluation::AgentdIntelligenceEvaluationError;
 pub use evaluation::AgentdSignedEvaluationV1;
 pub use evaluation::intelligence_evaluation_binding_payload_v1;
 
+#[path = "intelligence_numeric_facts.rs"]
+mod numeric_facts;
+pub use numeric_facts::AgentdPreparedNumericFactsV1;
+
 use std::collections::BTreeMap;
 use std::error::Error as StdError;
 use std::fmt;
@@ -74,11 +78,13 @@ use codex_hepta_learning_ledger::DurableLedgerError;
 use codex_hepta_learning_ledger::LedgerEvent;
 use codex_hepta_ndu::ContributionSet;
 use codex_hepta_ndu::EvaluationPolicyV1;
+use codex_hepta_ndu::NduEvaluationReceiptV2;
 use codex_hepta_ndu::ScalarizationProfile;
 use codex_hepta_ndu::UtilityProfile;
 use codex_hepta_ndu::evaluate_candidates_with_policy;
 use codex_hepta_neuron::SparseCheckpoint;
 use codex_hepta_neuron::SparseConfig;
+use codex_hepta_neuron::SparseSignalReceipt;
 use codex_hepta_neuron::SparseTick;
 use codex_hepta_neuron::sparse_tick;
 use codex_hepta_objective::CompileDisposition;
@@ -247,6 +253,8 @@ struct AgentdOwnerPortsV1 {
     evaluation_request: Option<EvaluationRequest>,
     evaluation_session: Option<AgentdEvaluationSessionV1>,
     selected_candidate: Option<StableId>,
+    utility_result: Option<NduEvaluationReceiptV2>,
+    neural_result: Option<(SparseCheckpoint, SparseSignalReceipt)>,
 }
 
 impl AgentdOwnerPortsV1 {
@@ -271,6 +279,8 @@ impl AgentdOwnerPortsV1 {
             evaluation_request: Some(value.evaluation_request),
             evaluation_session,
             selected_candidate: None,
+            utility_result: None,
+            neural_result: None,
         }
     }
 
@@ -402,12 +412,14 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
         if receipt.base.objective_digest != input.objective_digest {
             return Err(Self::reject(input.stage, "utility receipt objective"));
         }
-        Self::receipt(
+        let stage = Self::receipt(
             input,
             "utility.ndu",
             receipt.evaluation_digest_v2,
             CanonicalPortDecisionV1::Continue,
-        )
+        )?;
+        self.utility_result = Some(receipt);
+        Ok(stage)
     }
 
     fn collect_neural_signal(
@@ -423,18 +435,20 @@ impl CanonicalOwnerPortsV1 for AgentdOwnerPortsV1 {
             return Err(Self::reject(input.stage, "neural binding"));
         }
         let started = Instant::now();
-        let (_, receipt) = sparse_tick(&config, &tick, previous.as_ref())
+        let (checkpoint, receipt) = sparse_tick(&config, &tick, previous.as_ref())
             .map_err(|_| Self::reject(input.stage, "neural tick"))?;
         Self::within_budget(input, started)?;
         if receipt.authority.grants_any() {
             return Err(Self::reject(input.stage, "neural authority"));
         }
-        Self::receipt(
+        let stage = Self::receipt(
             input,
             "neuron.runtime",
             receipt.checkpoint_after,
             CanonicalPortDecisionV1::Continue,
-        )
+        )?;
+        self.neural_result = Some((checkpoint, receipt));
+        Ok(stage)
     }
 
     fn build_prompt_portfolio(
@@ -566,6 +580,7 @@ pub struct PreparedAgentdIntelligenceRunV1 {
     candidate_ids: Vec<StableId>,
     run_snapshot: crate::AgentRunSnapshot,
     context_attachment: crate::AgentContextAttachment,
+    numeric_facts: std::sync::Arc<AgentdPreparedNumericFactsV1>,
 }
 
 impl PreparedAgentdIntelligenceRunV1 {
