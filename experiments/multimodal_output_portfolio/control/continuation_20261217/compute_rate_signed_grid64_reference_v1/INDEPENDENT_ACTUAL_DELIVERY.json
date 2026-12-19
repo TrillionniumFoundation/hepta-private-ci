@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.control-theory.signed-grid64-original-reception-delivery.v1",
+  "scope": "Git original bytes and recorded integer/JSON consistency only; no candidate/oracle/RNG/H execution",
+  "status": "PASS_ORIGINAL_BYTES_AND_DATA_CONSISTENCY",
+  "files": [
+    {
+      "path": "SIGNED_GRID64_ACTUAL_RECEPTION_PEER_ZH.md",
+      "git_blob": "1e5f997cda4c2462af582839861a6eccbc311d17",
+      "bytes": 5136,
+      "sha256": "0a8e71f768d704f6210be7b6c90ada4cae4bbf5889e50911a57b9b22e2c870f4"
+    },
+    {
+      "path": "SIGNED_GRID64_ACTUAL_RECEPTION_CHECKS.json",
+      "git_blob": "46be4b463cc20cd463539c906e46bc4737011206",
+      "bytes": 31110,
+      "sha256": "b062553b1663e589d97b5a4ea78f6eab9be5becf16b05d11b36e2fb2dc1f354e"
+    }
+  ],
+  "inputs": {
+    "reception_index": "3ea2b6fd79cc3205870acd0dfa85b968f0a46410",
+    "report": "c200c4c70e9380e460d8fd8d9e39acf9eb98f048",
+    "manifest": "cbfa080f659b055df1c1743ef86859d20b3a775e",
+    "source": "e2b7b1c22c6a9ff9680b70d408345c8eb3779d2f",
+    "proof": "4952261ed464d5120805702179c5f5a4dadb3f87"
+  },
+  "observed": {
+    "leaf_files": 19,
+    "leaf_bytes": 245804,
+    "business_files_including_manifest_and_report": 21,
+    "business_bytes": 252292,
+    "cases_passed": 16,
+    "rejections": 12,
+    "reported_enumerations": 766480,
+    "reported_worker_checks": 7380,
+    "independent_data_predicates": 7848,
+    "negative_example": {
+      "old_greedy_value": -2,
+      "selected_value": -1,
+      "selected_counts": [
+        64,
+        0,
+        0,
+        0
+      ],
+      "gap_scaled": 0
+    }
+  },
+  "boundaries": {
+    "full_grid_enumeration_replayed": false,
+    "enumeration_digest_recomputed": false,
+    "RNG_replayed": false,
+    "H_terminal_reauthenticated": false,
+    "natural_model_or_HIA_accepted": false,
+    "earlier_failed_reception_preserved": "ebdf81829aeb31ef50709c19021b4b6783d96172"
+  }
+}

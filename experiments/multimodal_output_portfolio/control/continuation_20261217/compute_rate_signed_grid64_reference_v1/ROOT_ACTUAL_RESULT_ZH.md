@@ -33,7 +33,7 @@ zero_dominant例给正系数通道零整数份额，印证代码没有把连续�
 没有增加RNG次数、删除失败输入、挑选seed或调整算法后重跑同一试验。
 
 完整report/manifest及19叶现已全部接收。三个正常read_multiple_files批次逐项匹配原manifest的bytes/SHA256/version，245,804B叶正文全部原字保存；完整接收索引为3ea2b6fd79cc3205870acd0dfa85b968f0a46410。
-首次叶读取的SSH/deadline失败仍见PARTIAL_RECEPTION.json；再次读取原stdout也遇到同类SSH失败，原错误保留。状态记录确认55B stdout和0B stderr，但stdout正文尚未取得，不能把完整状态记录称为已收到日志正文。
-接收只读同一作业/原版本，没有再次科学执行；当前ROOT验收为原件完整接收与身份对齐，独立数据结构验收正在进行。
+首次叶读取与前两次stdout读取的SSH/deadline失败仍保留。随后原job正常process_read已取得完整55B stdout和0B stderr，两流eof=true；stdout为252292 bytes、21 files、passed=true、error=null，与完整业务文件及终态一致。
+接收只读同一作业/原版本，没有再次科学执行。独立原件审阅1e5f997cda4c2462af582839861a6eccbc311d17已完成，7848项自有数据谓词全部通过；原worker的7380项检查另列，未混算。完整保存的区间、选项、前缀、目标夹逼均一致；没有在接收中重跑oracle或RNG。
 prepared合同、PROCESS和peer仍保留运行前状态文字，实际状态以本节和actual原件为准。
 本次实际通过适用于固定signed-d可分离整数子问题；连续有向根求解、一般NDU、自然收益与HIA native分别验收。

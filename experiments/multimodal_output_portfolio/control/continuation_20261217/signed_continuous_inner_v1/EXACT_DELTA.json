@@ -1,0 +1,92 @@
+{
+  "schema": "hepta.signed-continuous-interval-final-exact-delta.v1",
+  "baseline": {
+    "git_blob": "c5e946ea10c4ecbd7196eee73e8bf81684eff627",
+    "bytes": 9891,
+    "sha256": "61cb07f7744b421ada402d1678dd8d25c70ab46eff48c88c248e20b0f6db3e34"
+  },
+  "final": {
+    "git_blob": "9bbbb5781216d423bed3818c0d97fe5d6b2153c8",
+    "bytes": 10289,
+    "sha256": "77e55e18ac4314ce224bc3be1ca7a068e6fec0363fc0e9d4ae57c94da27f7e99",
+    "lines": 162
+  },
+  "ordered_edits": [
+    {
+      "kind": "explicit_outward_rounding_or_sum_scope",
+      "from": "平方根项也用有理向上界；最终 U_I 可取两个有效上界的较小者。\n全部分支有限划分，点值界宽≤τ、最大区间宽≤w，纯正分支证书宽也≤τ，则\n\\[\n U-L\\le \\tau+\\max_{j∈J}\\{L_jw/2+K_j\\sqrt{w/2}\\}. \\tag{7}\n\\]\n每个区间的中点下界都≤全局 L，所以逐区间上界减 L 后取最大即得。\n选择 τ<ε/2，并把 w 及根包络误差收窄至剩余项≤ε−τ，可在有限精化后认证 U−L≤ε。",
+      "to": "式(6)先写精确实数界；最终 U_I 可取两个有效上界的较小者。\n在精确实数界下，全部分支有限划分、点值界宽≤τ、最大区间宽≤w、纯正分支证书宽≤τ，给\n\\[\n U-L\\le \\tau+\\max_{j∈J}\\{L_jw/2+K_j\\sqrt{w/2}\\}. \\tag{7}\n\\]\n每个区间的中点下界都≤全局 L，所以逐区间上界减 L 后取最大即得。\n**实际有理门。** 保存有限有理 K̄_j≥K_j、r_w≥0 且 r_w²≥w/2，\n统一用 U_c+L_jw/2+K̄_j r_w 作为该轮每个区间的模上界，则实际保存的界满足\n\\[\n U-L\\le \\tau+\\max_{j∈J}\\{L_jw/2+\\bar K_jr_w\\}. \\tag{7a}\n\\]\n停止只检查(7a)的实际有理右端≤ε，不能把向上根舍入余量隐藏在(7)内。\n固定有限 K̄_j，选择 τ<ε/2，缩小 w 并同步细化根包络使 r_w→0，可经有限精化达到该门。"
+    },
+    {
+      "kind": "explicit_outward_rounding_or_sum_scope",
+      "from": " \\nabla_\\theta F^*=\\sum_i q_i^*\\nabla_\\theta h_i+\n                         \\sqrt{q_i^*}\\nabla_\\theta d_i. \\tag{10}",
+      "to": " \\nabla_\\theta F^*=\\sum_i\\left(q_i^*\\nabla_\\theta h_i+\n                         \\sqrt{q_i^*}\\nabla_\\theta d_i\\right). \\tag{10}"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "可执行证书的输入",
+      "to": "可计算区间界的输入"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "有向值证书",
+      "to": "有向值区间"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "连续误差证书",
+      "to": "连续误差界"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "有理证书",
+      "to": "有理区间构造"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "得到证书",
+      "to": "得到所需区间界"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "V_P(R) 证书",
+      "to": "V_P(R) 区间界"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "本证书",
+      "to": "本方法"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "点值证书",
+      "to": "点值区间"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "纯正分支证书宽",
+      "to": "纯正分支区间宽"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "值证书",
+      "to": "值误差界"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "梯度证书",
+      "to": "梯度误差界"
+    },
+    {
+      "kind": "terminology_only",
+      "from": "内层证书",
+      "to": "内层误差界"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "proof_and_data_scope_unchanged": true,
+  "candidate_execution": false,
+  "AST": false,
+  "H_calls": false
+}
