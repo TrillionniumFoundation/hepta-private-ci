@@ -53,6 +53,7 @@ pub(crate) struct ElevatedSpawnContext {
     pub(crate) logs_base_dir: Option<PathBuf>,
     pub(crate) sandbox_creds: SandboxCreds,
     pub(crate) cap_sids: Vec<String>,
+    pub(crate) filesystem_roles: crate::FilesystemCapabilityPlan,
 }
 
 #[derive(Debug, Clone, Copy)]
@@ -381,6 +382,7 @@ pub(crate) fn prepare_elevated_spawn_context_for_permissions(
     proxy_enforced: bool,
     proxy_settings_mode: crate::WindowsSandboxProxySettingsMode,
 ) -> Result<ElevatedSpawnContext> {
+    crate::legacy_boundary::require_qualified_windows_filesystem()?;
     normalize_null_device_env(env_map);
     ensure_non_interactive_pager(env_map);
     inherit_path_env(env_map);
@@ -437,7 +439,27 @@ pub(crate) fn prepare_elevated_spawn_context_for_permissions(
         proxy_enforced,
         proxy_settings_mode,
     )?;
-    let caps = load_or_create_cap_sids(codex_home)?;
+    let filesystem_root_overrides = crate::setup::SetupRootOverrides {
+        read_roots: read_roots_override.map(<[PathBuf]>::to_vec),
+        read_roots_include_platform_defaults,
+        write_roots: setup_write_roots_override.map(<[PathBuf]>::to_vec),
+        deny_read_paths: Some(deny_read_paths_override.to_vec()),
+        deny_write_paths: Some(if deny_write_paths_override.is_empty() {
+            deny_write_paths
+        } else {
+            deny_write_paths_override.to_vec()
+        }),
+    };
+    let filesystem_roles = crate::setup::capability_plan_for_setup(
+        crate::setup::SandboxSetupRequest {
+            permissions: &permissions,
+            command_cwd: cwd,
+            env_map,
+            codex_home,
+            proxy_enforced,
+        },
+        filesystem_root_overrides,
+    )?;
     let (psid_to_use, cap_sids) = if uses_write_capabilities {
         let cap_sids = root_capability_sids(codex_home, cwd, effective_write_roots)?
             .into_iter()
@@ -448,10 +470,15 @@ pub(crate) fn prepare_elevated_spawn_context_for_permissions(
         }
         (LocalSid::from_string(&cap_sids[0])?, cap_sids)
     } else {
-        (
-            LocalSid::from_string(&caps.readonly)?,
-            vec![caps.readonly.clone()],
-        )
+        let cap_sids = filesystem_roles
+            .capability_sids(crate::FilesystemCapabilityRole::Read)
+            .into_iter()
+            .map(str::to_owned)
+            .collect::<Vec<_>>();
+        let first = cap_sids
+            .first()
+            .ok_or_else(|| anyhow::anyhow!("readonly sandbox has no declared read capability"))?;
+        (LocalSid::from_string(first)?, cap_sids)
     };
 
     unsafe {
@@ -463,6 +490,7 @@ pub(crate) fn prepare_elevated_spawn_context_for_permissions(
         logs_base_dir,
         sandbox_creds,
         cap_sids,
+        filesystem_roles,
     })
 }
 
@@ -530,17 +558,55 @@ mod tests {
     }
 
     #[test]
-    fn legacy_spawn_refusal_keeps_environment_unchanged() -> anyhow::Result<()> {
-        let codex_home = TempDir::new()?;
-        let cwd = TempDir::new()?;
-        let mut env_map = HashMap::new();
-        let original_env = env_map.clone();
+    fn legacy_spawn_refuses_before_offline_network_rewrite() {
+        let fixture = TempDir::new().expect("tempdir");
+        let cwd = fixture.path().join("workspace");
+        std::fs::create_dir(&cwd).expect("owned workspace");
+        std::fs::write(cwd.join("kept.txt"), "unchanged").expect("fixture content");
+        let codex_home = fixture.path().join("home-must-not-be-created");
+        let mut env_map = HashMap::from([("FIXTURE_SENTINEL".to_owned(), "unchanged".to_owned())]);
+        let env_before = env_map.clone();
+        let before =
+            crate::legacy_admission_tests::snapshot(fixture.path()).expect("snapshot fixture");
+        let workspace_roots = workspace_roots_for(&cwd);
+
+        let result = prepare_legacy_spawn_context(
+            &PermissionProfile::workspace_write(),
+            workspace_roots.as_slice(),
+            &codex_home,
+            &cwd,
+            &mut env_map,
+            &["cmd.exe".to_string()],
+            SpawnPrepOptions {
+                inherit_path: true,
+                add_git_safe_directory: false,
+            },
+        );
+
+        crate::legacy_admission_tests::assert_unavailable(result);
+        assert_eq!(env_map, env_before);
+        assert_eq!(env_map.get("SBX_NONET_ACTIVE"), None);
+        assert_eq!(env_map.get("HTTP_PROXY"), None);
+        assert_eq!(
+            crate::legacy_admission_tests::snapshot(fixture.path()).expect("read back fixture"),
+            before,
+        );
+        assert!(!codex_home.exists());
+    }
+
+    #[test]
+    fn legacy_spawn_refuses_before_home_or_environment_changes() {
+        let fixture = TempDir::new().expect("tempdir");
+        let codex_home = fixture.path().join("must-not-create-home");
+        let cwd = TempDir::new().expect("tempdir");
+        let original_env = HashMap::from([("HTTP_PROXY".to_string(), "unchanged".to_string())]);
+        let mut env_map = original_env.clone();
         let workspace_roots = workspace_roots_for(cwd.path());
 
-        crate::legacy_admission_tests::assert_unavailable(prepare_legacy_spawn_context(
-            &PermissionProfile::read_only(),
+        let Err(error) = prepare_legacy_spawn_context(
+            &PermissionProfile::workspace_write(),
             workspace_roots.as_slice(),
-            codex_home.path(),
+            &codex_home,
             cwd.path(),
             &mut env_map,
             &["cmd.exe".to_string()],
@@ -548,11 +614,18 @@ mod tests {
                 inherit_path: true,
                 add_git_safe_directory: false,
             },
-        ));
+        ) else {
+            panic!("legacy preparation must refuse");
+        };
 
+        assert_eq!(
+            error
+                .downcast_ref::<crate::legacy_admission::LegacyWindowsSandboxIsolationUnavailable>(
+                ),
+            Some(&crate::legacy_admission::LegacyWindowsSandboxIsolationUnavailable)
+        );
         assert_eq!(env_map, original_env);
-        assert!(std::fs::read_dir(codex_home.path())?.next().is_none());
-        Ok(())
+        assert!(!codex_home.exists());
     }
 
     #[test]
@@ -734,5 +807,60 @@ mod tests {
         assert!(roots.contains(&dunce::canonicalize(&active_root).expect("active root")));
         assert!(!roots.contains(&dunce::canonicalize(&codex_home).expect("codex home")));
         assert!(!roots.contains(&dunce::canonicalize(&sandbox_root).expect("sandbox root")));
+    }
+
+    #[test]
+    fn legacy_spawn_refusal_keeps_environment_unchanged() -> anyhow::Result<()> {
+        let codex_home = TempDir::new()?;
+        let cwd = TempDir::new()?;
+        let mut env_map = HashMap::new();
+        let original_env = env_map.clone();
+        let workspace_roots = workspace_roots_for(cwd.path());
+
+        crate::legacy_admission_tests::assert_unavailable(prepare_legacy_spawn_context(
+            &PermissionProfile::read_only(),
+            workspace_roots.as_slice(),
+            codex_home.path(),
+            cwd.path(),
+            &mut env_map,
+            &["cmd.exe".to_string()],
+            SpawnPrepOptions {
+                inherit_path: true,
+                add_git_safe_directory: false,
+            },
+        ));
+
+        assert_eq!(env_map, original_env);
+        assert!(std::fs::read_dir(codex_home.path())?.next().is_none());
+        Ok(())
+    }
+
+    #[test]
+    fn legacy_workspace_write_spawn_refusal_keeps_environment_unchanged() {
+        let codex_home = TempDir::new().expect("tempdir");
+        let cwd = TempDir::new().expect("tempdir");
+        let mut env_map = HashMap::new();
+        let workspace_roots = workspace_roots_for(cwd.path());
+
+        let result = prepare_legacy_spawn_context(
+            &PermissionProfile::workspace_write(),
+            workspace_roots.as_slice(),
+            codex_home.path(),
+            cwd.path(),
+            &mut env_map,
+            &["cmd.exe".to_string()],
+            SpawnPrepOptions {
+                inherit_path: true,
+                add_git_safe_directory: false,
+            },
+        );
+        crate::legacy_admission_tests::assert_unavailable(result);
+        assert!(env_map.is_empty());
+        assert_eq!(
+            std::fs::read_dir(codex_home.path())
+                .expect("read home")
+                .count(),
+            0
+        );
     }
 }
