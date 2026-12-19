@@ -1,0 +1,26 @@
+{
+  "schema": "hepta.memory-generator-canonical-table-review.v1",
+  "author": "ROOT static full-source review",
+  "previous_source": {
+    "bytes": 53460,
+    "sha256": "12c8d4a16db271595730e58916f104c4539efcd496dfe3408b73e28553b38a97",
+    "git_blob": "9b5c57c31624858191ab6fddec6e5ab07e47193e",
+    "lines": 896
+  },
+  "table_without_LF": {
+    "bytes": 15996,
+    "sha256": "b63107bf45e468c16c6e585df72499e4a3375f484ae340feadc547284711d01e",
+    "git_blob": "dca7be94ee29b3e0991582c7b7fad4939047ae51",
+    "lines": 1
+  },
+  "table_with_LF": {
+    "bytes": 15997,
+    "sha256": "9c6393836f4ba434fa8bc270fd2bd43433de673c7ea4251038c83ba0a211a2a5",
+    "git_blob": "a3c0e336c3718c90a8cc28a63ed5d6e4b3e728e3",
+    "lines": 1
+  },
+  "failure": "canonical(spec) appends LF but the frozen table deliberately has no LF; previous source would fail before proposal",
+  "candidate_executed": false,
+  "correction": "exactly discard canonical helper's one appended LF before checking the frozen table; semantic JSON, input identities, floors and resources unchanged",
+  "parent_same_serialization_required": true
+}

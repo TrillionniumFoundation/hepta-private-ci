@@ -1,0 +1,89 @@
+{
+  "schema": "hepta.hia.512.actual-independent-delivery.v1",
+  "reviewer": "control_theory",
+  "state": "COMPLETE_READONLY_RECEPTION_AND_FINITE_WORKLOAD_DATA_AUDIT",
+  "measurement": {
+    "bytes": 1699312,
+    "sha256": "01f04723d327c8077ba541e309ce4df675b9c7540cd2034b1711be465c9e72ea",
+    "git_blob": "85211c699daaa7cbbddf4500cbb388eb42378926",
+    "full_git_readback": true
+  },
+  "reception": {
+    "git_blob": "bf2b487eee3b499a493fa3c802c71f605f357724",
+    "bytes": 22087,
+    "sha256": "404ce4299feee81b2ac623adbd9a670f9e3e5a5120b7f7f6e621e677cb43b112"
+  },
+  "checks": {
+    "git_blob": "913843f5adb5254e73918f40442dd36f2cc1f10f",
+    "bytes": 139813,
+    "sha256": "01e8523f0226d8dc78bd79c7b3fafe6c1179d079e593b6c09e365473b77edd24"
+  },
+  "peer": {
+    "git_blob": "96d01548d85ea4e192176505b79021709a2ce372",
+    "bytes": 6665,
+    "sha256": "54a4da53b534c2b0cad4cb79419c94e12c6a27118d97b28fe28643d5bbe25a78"
+  },
+  "durable_page_stdout_originals": [
+    {
+      "page": 17,
+      "git_blob": "35c417b17676d2b019829ffa77582cc28059f02d",
+      "bytes": 73051,
+      "full_readback": true
+    },
+    {
+      "page": 20,
+      "git_blob": "ae4bd5f0c8bdb20107a0d45a160ee6f8b0c68f5c",
+      "bytes": 73124,
+      "full_readback": true
+    },
+    {
+      "page": 22,
+      "git_blob": "7ceb18730efdfc9e078c393870a1e709de5d01d7",
+      "bytes": 73055,
+      "full_readback": true
+    },
+    {
+      "page": 23,
+      "git_blob": "e433793dc40d8376a75bcb9eb369ea2fd34040e6",
+      "bytes": 73029,
+      "full_readback": true
+    },
+    {
+      "page": 24,
+      "git_blob": "7a4b47cdd506bdfad2d6d93f7256df44566ed168",
+      "bytes": 73038,
+      "full_readback": true
+    }
+  ],
+  "frozen_inputs": {
+    "core": "43bb6ff5b2cb49fa4f6348d141b04a8a8c694b95",
+    "workload": "4a80267d6dc0bb921206f5a71798ec9a4bb87bd8",
+    "selection": "a032a63ace9b61f3491a0500db0bb2354d053776",
+    "trace": "bde659fce2104c6f545df18b628a7ae7e765ea66",
+    "old_failed_history": "8a3cb7504fc784ad4ed7d3d391eb4591046e22dd"
+  },
+  "result": {
+    "cases": 512,
+    "route_observations": 2048,
+    "returns_per_route": 472,
+    "traps_per_route": 40,
+    "trace_endpoint_cases": 384,
+    "large_i64_occurrences": 12,
+    "max_VM_steps": 59,
+    "actual_finite_workload_conformance": true,
+    "outcome": "unchanged",
+    "baseline_artifact_bytes": 13800,
+    "candidate_artifact_bytes": 13800,
+    "universal_refinement": false,
+    "performance_improvement_claimed": false
+  },
+  "negative_records_preserved": {
+    "original_reference_failure": true,
+    "initial_read_unknowns": true,
+    "two_same_offset_SSH255": true,
+    "reviewer_reader_bracket_draft": true,
+    "unsupported_wall_timer_sum_assumption": true
+  },
+  "no_new_scientific_or_Core_evaluation": true,
+  "no_H_process_launch_or_CI_or_ref_update": true
+}

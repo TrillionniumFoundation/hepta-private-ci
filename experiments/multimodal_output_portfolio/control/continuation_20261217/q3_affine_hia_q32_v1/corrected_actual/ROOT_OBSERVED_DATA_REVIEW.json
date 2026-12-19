@@ -1,0 +1,34 @@
+{
+  "schema": "hepta.hia-q32-v2-root-complete-observed-data-review.v1",
+  "measurement_git": "85211c699daaa7cbbddf4500cbb388eb42378926",
+  "measurement_bytes": 1699312,
+  "measurement_sha256": "01f04723d327c8077ba541e309ce4df675b9c7540cd2034b1711be465c9e72ea",
+  "source_workload": "4a80267d6dc0bb921206f5a71798ec9a4bb87bd8",
+  "cases": 512,
+  "returned": 472,
+  "trapped": 40,
+  "wide_i64_argument_occurrences": 12,
+  "VM_bounds_and_native_SIGABRT_distinguished": true,
+  "max_observed_vm_steps": "59",
+  "four_lane_observations": 2048,
+  "independent_bigint_formula_recompute": true,
+  "check_count": 7607,
+  "all_checks_passed": true,
+  "wall": {
+    "baseline": {
+      "reference_process_wall_ns": "5745714957",
+      "native_normal_process_wall_ns": "146992398",
+      "native_trap_process_wall_ns": "49697511277",
+      "measured_native_call_total_ns": "1148554"
+    },
+    "candidate": {
+      "reference_process_wall_ns": "5713814652",
+      "native_normal_process_wall_ns": "128674257",
+      "native_trap_process_wall_ns": "49748367062",
+      "measured_native_call_total_ns": "1224130"
+    }
+  },
+  "scope": "Data arithmetic over complete original measurements and frozen workload; not candidate reexecution or universal native refinement",
+  "speedup_claimed": false,
+  "adoption": false
+}
