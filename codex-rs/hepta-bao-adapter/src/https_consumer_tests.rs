@@ -17,6 +17,7 @@ use codex_hepta_authbus::PolicyEffect;
 use codex_hepta_authbus::PolicySpec;
 use codex_hepta_authbus::QuotaReservation;
 use codex_hepta_authbus::QuotaSpec;
+use codex_hepta_authbus::ReservationState;
 use codex_hepta_authbus::SettlementEvidenceClaims;
 use codex_hepta_authbus::SettlementStatus;
 use codex_hepta_authbus::SignedSettlementEvidence;
@@ -484,6 +485,7 @@ struct AuthBusEvidence {
     settlement_key: SigningKey,
     revision: u64,
     wall_time_ms: u64,
+    last_trusted_time_revision: Option<u64>,
 }
 
 impl AuthBusEvidence {
@@ -493,6 +495,7 @@ impl AuthBusEvidence {
             settlement_key: SigningKey::from_bytes(&[82; 32]),
             revision: 0,
             wall_time_ms,
+            last_trusted_time_revision: None,
         }
     }
 
@@ -515,6 +518,9 @@ impl AuthBusEvidence {
 
 impl BaoAuthBusEvidenceProvider for AuthBusEvidence {
     fn trusted_time(&mut self) -> Result<SignedTrustedTimeAttestation, BaoAuthBusError> {
+        if self.last_trusted_time_revision == Some(self.revision) {
+            return Err(BaoAuthBusError::Evidence("fixture time source offline"));
+        }
         self.revision += 1;
         self.wall_time_ms += 1;
         let claims = TrustedTimeAttestationClaims {
@@ -699,6 +705,68 @@ async fn authbus_product_path_reserves_fences_final_use_and_settles_observed_cos
     assert_eq!(receipt.secret_sha256, request.expected_secret_sha256);
     let quota = authbus.quota_snapshot(&admission.quota_key).await.unwrap();
     assert_eq!((quota.available, quota.reserved, quota.consumed), (0, 0, 1));
+    let recovered = authbus
+        .reservation_by_operation(&admission.operation_id)
+        .await
+        .unwrap()
+        .unwrap();
+    assert_eq!(recovered.state, ReservationState::Settled);
+    task.await.unwrap().unwrap();
+}
+
+#[tokio::test]
+async fn authbus_provider_success_retains_recovery_identity_when_time_source_stops() {
+    let (endpoint, ca, task) = server(200, body(), || async {}).await.unwrap();
+    let client = BaoClient::new(
+        &endpoint,
+        ca.as_bytes(),
+        BaoToken::new("fixture-authbus-token".into()).unwrap(),
+        Duration::from_secs(2),
+    )
+    .unwrap();
+    let request = read_request();
+    let now = SystemTime::now()
+        .duration_since(UNIX_EPOCH)
+        .unwrap()
+        .as_millis() as u64;
+    let (_db, _checkpoint, authbus, mut evidence, admission) =
+        authbus_host(&client, &request, now).await.unwrap();
+    let (authority, grant, _authority_dir) = grant(&client, &request).unwrap();
+    // The two next observations authorize and fence dispatch. Only the
+    // independent settlement evidence becomes unavailable afterwards.
+    evidence.last_trusted_time_revision = Some(evidence.revision + 2);
+
+    let result = client
+        .consume_kv_v2_with_authbus(
+            &authbus,
+            &admission,
+            &authority,
+            &grant,
+            &request,
+            &mut evidence,
+            |_| Ok(()),
+        )
+        .await;
+    let prior = authbus
+        .reservation_by_operation(&admission.operation_id)
+        .await
+        .unwrap()
+        .unwrap();
+    assert!(
+        matches!(
+            result,
+            Err(BaoAuthBusError::SettlementPending {
+                reservation_id,
+                receipt: Some(receipt),
+                ..
+            }) if reservation_id == prior.reservation_id
+                && receipt.secret_sha256 == request.expected_secret_sha256
+        ),
+        "completed work must report its unsettled reservation"
+    );
+    assert_eq!(prior.state, ReservationState::DispatchAttempted);
+    let quota = authbus.quota_snapshot(&admission.quota_key).await.unwrap();
+    assert_eq!((quota.available, quota.reserved, quota.consumed), (0, 1, 0));
     task.await.unwrap().unwrap();
 }
 
