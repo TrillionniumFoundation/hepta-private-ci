@@ -1,0 +1,150 @@
+{
+  "schema": "hepta.fixed39.v3.exact-text-delta.v1",
+  "no_candidate_execution": true,
+  "parent": {
+    "old": {
+      "git_blob": "8e9759910f434c0885eb925b1d0fbdae28f1f355",
+      "bytes": 23359,
+      "sha256": "7413e2b60f6a7557fde0cb070ec94125015465c3e5a08d1828699a88dba541e1"
+    },
+    "new": {
+      "bytes": 31240,
+      "sha256": "14ef49f7a1a8bafc1c1c8edeca4a1a6c306ed94da724d22dba4e12942c9276dd",
+      "git_blob": "26cc1b461508718a194124175b24a56474a67667"
+    },
+    "replacements": [
+      {
+        "from": "ROOT=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v2\")",
+        "to": "ROOT=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v3\")\nPREVIOUS=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v2\")"
+      },
+      {
+        "from": "CHILD=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed39-missing-wheel-download-20261218-v2.py\")",
+        "to": "CHILD=Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed39-missing-wheel-download-20261218-v3.py\")"
+      },
+      {
+        "from": "\"hepta.encoder.fixed39-environment-restoration-continuation.v1\"",
+        "to": "\"hepta.encoder.fixed39-environment-restoration-continuation.v2\""
+      },
+      {
+        "from": "need(len(raw)<=2097152,\"CONTINUATION_INPUT_BOUND\")",
+        "to": "need(len(raw)<=1048576,\"CONTINUATION_INPUT_BOUND\")"
+      },
+      {
+        "from": "                     \"download_record_originals\",\"verified_copy_summary_original\"}\n         and data[\"schema\"]==\"hepta.encoder.fixed39-missing-input.v1\",\"CONTINUATION_INPUT_SCHEMA\")",
+        "to": "                     \"download_record_originals\",\"verified_copy_summary_original\",\n                     \"previous_continuation_plan_original\",\"previous_history_originals\",\n                     \"previous_download_record_originals\"}\n         and data[\"schema\"]==\"hepta.encoder.fixed39-missing-input.v2\",\"CONTINUATION_INPUT_SCHEMA\")"
+      },
+      {
+        "from": "plan[\"schema\"]==\"hepta.encoder.fixed39-missing-continuation-plan.v1\"",
+        "to": "plan[\"schema\"]==\"hepta.encoder.fixed39-missing-continuation-plan.v2\""
+      },
+      {
+        "from": "raw=sys.stdin.buffer.read(2097153)",
+        "to": "raw=sys.stdin.buffer.read(1048577)"
+      },
+      {
+        "from": "    child_raw=H[\"exact\"](CHILD,{\"sha256\":CHILD_SHA},16384)",
+        "to": "    previous,previous_raw,second_history,second_prior=previous_attempt(data,plan,fixed_raw,fixed_plan_raw)\n    child_raw=H[\"exact\"](CHILD,{\"sha256\":CHILD_SHA},16384)"
+      },
+      {
+        "from": "        original_completed_parts_redownloaded=False,old_incomplete_payload_read=False)",
+        "to": "        original_completed_parts_redownloaded=False,old_incomplete_payload_read=False,\n        previous_continuation_failed_attempt={k:pin(v[0]) for k,v in second_history.items()},\n        previous_continuation_job_id=\"1a28c891074-774e-74a8\",\n        previous_continuation_elapsed_seconds=second_prior[\"elapsed_seconds\"],\n        previous_continuation_usage=second_prior[\"usage\"],previous_continuation_returncode=1,\n        both_failed_attempts_preserved=True,unrecorded_previous_network_bytes=None)"
+      },
+      {
+        "from": "    H[\"save_raw\"](\"fixed_plan.original.json\",fixed_plan_raw)",
+        "to": "    H[\"save_raw\"](\"fixed_plan.original.json\",fixed_plan_raw)\n    H[\"save_raw\"](\"previous_continuation_plan.original.json\",previous_raw)\n    for key,(body,value) in second_history.items():H[\"save_raw\"](\"second_\"+key+\".original.json\",body)"
+      },
+      {
+        "from": "    accepted,copies=old_inputs(data,plan,fixed,prior)",
+        "to": "    accepted,copies=old_inputs(data,plan,fixed,prior)\n    second_accepted=previous_inputs(data,plan,fixed,previous,second_prior)\n    R.update(reused_continuation_request_count=len(second_accepted),\n        reused_continuation_request_bytes=sum(x[\"identity\"][\"bytes\"] for x in second_accepted.values()))"
+      },
+      {
+        "from": "download[\"schema\"]==\"hepta.encoder.fixed39-missing-download.v1\"",
+        "to": "download[\"schema\"]==\"hepta.encoder.fixed39-missing-download.v2\""
+      },
+      {
+        "from": "    segments=list(accepted.values())",
+        "to": "    segments=list(accepted.values())+list(second_accepted.values())"
+      },
+      {
+        "from": "def copy_whole(w,row):",
+        "to": "def previous_attempt(data,plan,fixed_raw,fixed_plan_raw):\n    previous_raw,previous=exact_original(data[\"previous_continuation_plan_original\"],\n                                          plan[\"previous_continuation_plan\"])\n    need(pin(previous_raw)=={\"bytes\":15261,\"sha256\":\"21a03f7f91902751e27f9bafb35a5c261076d836d8bc3f4d73033e87e228235c\",\n         \"git_blob\":\"7630e2e47c4c370d19d83a761887410da881c3d0\"}\n         and previous[\"root\"]==plan[\"previous_continuation_root\"]==str(PREVIOUS),\n         \"FIXED_SECOND_PLAN_AND_ROOT\")\n    need(H[\"exact\"](PREVIOUS/\"evidence/continuation_plan.original.json\",pin(previous_raw),262144)==previous_raw,\n         \"SECOND_PLAN_CURRENT_BYTES\")\n    originals=data[\"previous_history_originals\"]\n    need(set(originals)=={\"start\",\"status\",\"receipt\"}==set(plan[\"previous_history\"]),\"SECOND_HISTORY_SET\")\n    history={k:exact_original(originals[k],v) for k,v in plan[\"previous_history\"].items()}\n    prior=history[\"receipt\"][1];terminal=history[\"status\"][1];started=history[\"start\"][1]\n    need(pin(history[\"receipt\"][0])=={\"bytes\":19194,\n         \"sha256\":\"70e28ea7c7d580a4ac8614770d98400f732ca8a3c28b9a5cf3a5bdb53fbdaed4\",\n         \"git_blob\":\"9256c9d4541eff96cb95fe46553546c525810671\"},\"FIXED_SECOND_FAILED_RECEIPT\")\n    need(terminal[\"job_id\"]==\"1a28c891074-774e-74a8\" and terminal[\"state\"]==\"failed\"\n         and terminal[\"exit_code\"]==1 and terminal[\"timed_out\"] is False\n         and terminal[\"output_complete\"] is True and terminal[\"output_durable\"] is True\n         and terminal[\"terminal_publication_confirmed\"] is True,\"SECOND_FAILED_TERMINAL\")\n    need(started[\"job\"][\"id\"]==terminal[\"job_id\"] and started[\"job\"][\"request_digest\"]==\n         \"9a2ab5f564feaf51ee26f05159c75593df2ec61700f0f867da9d0504ca3fa66c\",\"SECOND_JOB_BINDING\")\n    need(prior[\"environment_restored\"] is False and prior[\"unsafe_child_group\"] is False\n         and len(prior[\"commands\"])==1 and prior[\"commands\"][0][\"name\"]==\"01_missing_download\"\n         and prior[\"commands\"][0][\"timeout\"] is True and prior[\"commands\"][0][\"group_absent\"] is True\n         and prior[\"commands\"][0][\"leader_returncode_after_cleanup\"]==-15,\"SECOND_BEFORE_INSTALL\")\n    need(prior[\"source\"]=={\"bytes\":23359,\"sha256\":\"7413e2b60f6a7557fde0cb070ec94125015465c3e5a08d1828699a88dba541e1\",\n         \"git_blob\":\"8e9759910f434c0885eb925b1d0fbdae28f1f355\"} and prior[\"fixed_input\"]==pin(fixed_raw)\n         and prior[\"fixed_plan\"]==pin(fixed_plan_raw) and prior[\"continuation_plan\"]==pin(previous_raw)\n         and prior[\"prior_failed_attempt\"]==plan[\"history\"],\"SECOND_SOURCE_AND_ORIGINAL_HISTORY\")\n    prior_input=H[\"exact\"](PREVIOUS/\"evidence/input.original.json\",prior[\"input\"],1048576)\n    need(pin(prior_input)=={\"bytes\":513415,\"sha256\":\"9d682116cafd671d7da709c2b7f024f0acb0a979c75bdce1ba2dd4c915ba0ba6\",\n         \"git_blob\":\"5f100405bc8aca8502342ad6fa9c9a3b65bc5eb9\"},\"SECOND_INPUT_FIXED_IDENTITY\")\n    original=json.loads(prior_input)\n    expected={k:data[k] for k in (\"fixed_input_original\",\"history_originals\",\n              \"download_record_originals\",\"verified_copy_summary_original\")}\n    expected.update(schema=\"hepta.encoder.fixed39-missing-input.v1\",\n                    continuation_plan_original=data[\"previous_continuation_plan_original\"])\n    need(original==expected,\"FLAT_ORIGINAL_INPUT_CONTENT_UNCHANGED\")\n    need(H[\"exact\"](PREVIOUS/\"evidence/environment_receipt.json\",pin(history[\"receipt\"][0]),262144)==\n         history[\"receipt\"][0],\"SECOND_RECEIPT_CURRENT_BYTES\")\n    return previous,previous_raw,history,prior\n\ndef copy_whole(w,row):"
+      },
+      {
+        "from": "def copy_whole(w,row):",
+        "to": "def previous_inputs(data,plan,fixed,previous,prior):\n    records=data[\"previous_download_record_originals\"]\n    paths={p for p in prior[\"evidence\"] if p.startswith(\"download_records/\")}\n    need(type(records) is dict and set(records)==paths and len(paths)==24,\"ALL_SECOND_PUBLISHED_RECORDS\")\n    by_id={p[\"id\"]:p for p in previous[\"network_requests\"]};accepted={}\n    for rel in sorted(paths):\n        check();body=records[rel].encode();identity=pin(body)\n        need({k:identity[k] for k in (\"bytes\",\"sha256\")}==prior[\"evidence\"][rel]\n             and H[\"exact\"](PREVIOUS/rel,identity,262144)==body,\"SECOND_RECORD_CURRENT_PIN\")\n        row=json.loads(body);spec=by_id.get(row.get(\"id\"))\n        need(spec is not None and rel==\"download_records/\"+spec[\"id\"]+\".json\"\n             and all(row.get(k)==v for k,v in spec.items()),\"SECOND_ORIGINAL_REQUEST_SPEC\")\n        H[\"save_raw\"](\"second_\"+spec[\"id\"]+\".original.json\",body)\n        w=next(w for w in fixed[\"packages\"] if w[\"name\"]==spec[\"name\"]);headers=row[\"response\"][\"headers\"]\n        need(row.get(\"complete\") is True and row.get(\"attempted\") is True and row.get(\"response_admitted\") is True\n             and row.get(\"partial_identity_verified\") is True and row.get(\"request_attempts\")==1\n             and row.get(\"read_bytes\")==row.get(\"written_bytes\")==spec[\"bytes\"] and \"error\" not in row,\n             \"COMPLETE_SECOND_PART\")\n        need(row[\"response\"][\"final_url\"]==w[\"url\"] and headers[\"Content-Length\"]==[str(spec[\"bytes\"])]\n             and headers[\"Content-Encoding\"] in ([],[\"identity\"]) and not headers[\"Transfer-Encoding\"],\n             \"SECOND_HTTP_IDENTITY\")\n        need((spec[\"method\"]==\"range_get\" and row[\"response\"][\"status\"]==206 and headers[\"Content-Range\"]==\n              [\"bytes %d-%d/%d\"%(spec[\"first\"],spec[\"last\"],w[\"bytes\"])]) or\n             (spec[\"method\"]==\"full_get\" and row[\"response\"][\"status\"]==200 and not headers[\"Content-Range\"]),\n             \"SECOND_HTTP_RANGE\")\n        need(w[\"etag\"] is None or headers[\"ETag\"]==[w[\"etag\"]],\"SECOND_ETAG\")\n        need(w[\"last_modified\"] is None or headers[\"Last-Modified\"]==[w[\"last_modified\"]],\n             \"SECOND_LAST_MODIFIED\")\n        path=PREVIOUS/\"parts\"/(spec[\"id\"]+\".part\")\n        need(row[\"retained_path\"]==str(path),\"SECOND_OWNED_PART_PATH\")\n        found,_=H[\"file_read\"](path,spec[\"bytes\"])\n        need(all(found[k]==row[\"disk_identity\"][k] for k in (\"bytes\",\"sha256\",\"stat\")),\n             \"CURRENT_FULL_SECOND_PART_IDENTITY\")\n        accepted[spec[\"id\"]]={\"spec\":spec,\"path\":str(path),\"identity\":found,\"original_record\":identity}\n    selected=[p[\"id\"] for p in previous[\"network_requests\"] if p[\"id\"] in accepted]\n    need(selected==plan[\"reused_continuation_request_ids\"] and len(selected)==24\n         and sum(x[\"identity\"][\"bytes\"] for x in accepted.values())==\n         plan[\"reused_continuation_request_bytes\"]==168127699,\"EXPLICIT_SECOND_REUSE_NO_FALLBACK\")\n    H[\"save\"](\"current_second_reuse_validation.json\",{\"parts\":accepted,\"all_reads_full\":True,\n        \"current_observation_is_not_immutable_lease\":True,\"unlisted_or_incomplete_old_files_read\":False})\n    return accepted\n\ndef copy_whole(w,row):"
+      },
+      {
+        "from": "CHILD_SHA=\"f523432679033031be929126f7a016a59409d9396c60e2adf3e1644d9e6d4cef\"",
+        "to": "CHILD_SHA=\"0572ee36d73a9f9ec07b3d6b0236b00f21d2764d9cadd68b29a94936443b1521\""
+      }
+    ],
+    "unchanged_functions": [
+      "need",
+      "check",
+      "pin",
+      "encode",
+      "exact_original",
+      "helper",
+      "old_inputs",
+      "copy_whole",
+      "assemble",
+      "stop"
+    ]
+  },
+  "child": {
+    "old": {
+      "git_blob": "d75f082dfeb8643c5b46e58c9550ce2c8c96cfab",
+      "bytes": 10808,
+      "sha256": "f523432679033031be929126f7a016a59409d9396c60e2adf3e1644d9e6d4cef"
+    },
+    "new": {
+      "bytes": 12086,
+      "sha256": "0572ee36d73a9f9ec07b3d6b0236b00f21d2764d9cadd68b29a94936443b1521",
+      "git_blob": "81295b4bbc4cb33ed54cab2d864d2348f059ca71"
+    },
+    "replacements": [
+      {
+        "from": "ROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v2\")",
+        "to": "ROOT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-encoder-science-restore-missing-20261218-v3\")"
+      },
+      {
+        "from": "plan[\"schema\"]==\"hepta.encoder.fixed39-missing-continuation-plan.v1\"",
+        "to": "plan[\"schema\"]==\"hepta.encoder.fixed39-missing-continuation-plan.v2\""
+      },
+      {
+        "from": "    seconds=int(sys.argv[3])/1000",
+        "to": "    previous_raw=(ROOT/\"evidence/previous_continuation_plan.original.json\").read_bytes()\n    need(pin(previous_raw)==plan[\"previous_continuation_plan\"] and len(previous_raw)==15261\n         and hashlib.sha256(previous_raw).hexdigest()==\n         \"21a03f7f91902751e27f9bafb35a5c261076d836d8bc3f4d73033e87e228235c\",\"SECOND_FIXED_PLAN\")\n    previous_plan=json.loads(previous_raw)\n    seconds=int(sys.argv[3])/1000"
+      },
+      {
+        "from": "    need(expected==plan[\"network_requests\"] and 0<len(expected)<=287\n         and sum(p[\"bytes\"] for p in old if p[\"id\"] in selected)==plan[\"reused_original_part_bytes\"]\n         and sum(p[\"bytes\"] for p in expected)==plan[\"network_body_bytes\"]\n         and plan[\"network_body_bytes\"]+plan[\"reused_original_part_bytes\"]==285651470,\n         \"EXACT_MISSING_ONLY_COVERAGE\")",
+        "to": "    need(accepted==previous_plan[\"reused_original_part_ids\"] and expected==previous_plan[\"network_requests\"]\n         and len(expected)==34 and sum(p[\"bytes\"] for p in old if p[\"id\"] in selected)==\n         plan[\"reused_original_part_bytes\"]==previous_plan[\"reused_original_part_bytes\"]==57905786,\n         \"EXACT_PREVIOUS_34_REQUESTS\")\n    done=plan[\"reused_continuation_request_ids\"]\n    need(type(done) is list and len(done)==len(set(done))==24 and all(type(x) is str for x in done),\n         \"UNIQUE_SECOND_REUSED_IDS\")\n    done_set=set(done)\n    need(done==[p[\"id\"] for p in expected if p[\"id\"] in done_set]\n         and sum(p[\"bytes\"] for p in expected if p[\"id\"] in done_set)==\n         plan[\"reused_continuation_request_bytes\"]==168127699,\"EXACT_SECOND_REUSED_COVERAGE\")\n    expected=[p for p in expected if p[\"id\"] not in done_set]\n    need(expected==plan[\"network_requests\"] and len(expected)==10\n         and sum(p[\"bytes\"] for p in expected)==plan[\"network_body_bytes\"]==59617985\n         and plan[\"network_body_bytes\"]+plan[\"reused_continuation_request_bytes\"]+\n         plan[\"reused_original_part_bytes\"]==285651470,\"EXACT_REMAINING_TEN_ONLY\")"
+      },
+      {
+        "from": "\"schema\":\"hepta.encoder.fixed39-missing-download.v1\"",
+        "to": "\"schema\":\"hepta.encoder.fixed39-missing-download.v2\""
+      },
+      {
+        "from": "        \"original_part_ids_not_requested\":accepted,\"elapsed_seconds\":time.monotonic()-START,",
+        "to": "        \"original_part_ids_not_requested\":accepted,\"previous_request_ids_not_requested\":done,\n        \"previous_plan_sha256\":hashlib.sha256(previous_raw).hexdigest(),\"elapsed_seconds\":time.monotonic()-START,"
+      }
+    ],
+    "unchanged_functions": [
+      "need",
+      "check",
+      "fp",
+      "encode",
+      "pin",
+      "save",
+      "location",
+      "disk_hash",
+      "transfer"
+    ]
+  },
+  "author_static_correction": {
+    "issue": "new prior-plan local name collided with inherited coalescing previous variable; caught by author full text read before peer/release/dispatch",
+    "old_unreleased_child": "a8f52aad319e738cafa16a23e7be847c818e4998",
+    "old_unreleased_parent": "6a1fa201382a309147a3f15b71b60de8613612e3",
+    "fix": "previous_plan only for parsed frozen plan; old coalescing previous remains unchanged",
+    "executed": false
+  }
+}

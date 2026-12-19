@@ -1,0 +1,38 @@
+# Fixed39 第二次缺片续传：child / HTTP / 覆盖独立静审
+
+结论：PASS_STATIC_DELTA_WITH_CURRENT_DISK_REVALIDATION_REQUIRED。本范围无新增静态阻断；不是实际下载、whole wheel、安装或模型可用已成功。
+作者最终包fc54c13b368516e92e3681bb516651ee9d233856。独审者repo_audit_v2；无候选修改/AST/import/运行、下载、H或tree/ref操作。
+
+## 1. 精确范围与原字差分
+
+全文读最终child81295b4bbc4cb33ed54cab2d864d2348f059ca71（230行/12086B/SHA256 0572ee36d73a9f9ec07b3d6b0236b00f21d2764d9cadd68b29a94936443b1521）、51行合同830b2a57a408619d5cc42a45b45dedd25952404f、PLAN2dc4c43884ec3b4955ceb46323ce9aba065faea6与6处child差分。
+完整获取并核INPUT2c580c3a086d057f894ed62d8cf079c79854c7db、原固定PLAN358477faba9bb725d0b38d639e3ab2ef65e094e2、原INPUT5f100405bc8aca8502342ad6fa9c9a3b65bc5eb9、PROCESS75b124747d135b9d58d9709e7b80e6920cf00e34、CREATE子51a2eec802dda2397e1cc62a5c48bdd301103b9c的原字身份。
+父26cc1b461508718a194124175b24a56474a67667只阅读previous_attempt/previous_inputs和main中历史→全部复用→whole副本→GET→组装顺序；父端完整安装审由control_theory另交，不冒领本轮重审整个框架。
+相对已审d75f082dfeb8643c5b46e58c9550ce2c8c96cfab，6替换正向产生最终原字、反向逐字恢复原件；need/check/fp/encode/pin/save/location/disk_hash/transfer九函数完全相同。
+最终previous_plan与coalescing的previous是两个变量；前者固定原34计划，后者只修改新构造的上一范围。作者此前命名碰撞已在本最终文本消除，未执行该分支。
+
+## 2. 真实24原件与完整覆盖
+
+从正常Git逐件独取index8a64bec60d3e38ca6e9851384fe8f28e68f7f769中的24条download_records，共38920B；每条完整bytes/SHA256/Git、INPUT原字符串、实际receipt evidence均吻合。
+第二失败receipt9256c9d4541eff96cb95fe46553546c525810671（19194B）和正常statusd1f2deaa3e3cf29c59eefe5db19f501d557890f9完整读取核同：原job failed/1，outer timed_out=false；唯一01_missing_download在360.0221447269432秒超时、清理leader-15/group_absent=true，安装未开始。
+24条均与原34spec、一次请求、complete/response_admitted/partial_identity_verified、读写长度/原path/disk_identity/HTTP206范围与identity长度一致，CPU ETag/Last-Modified同原针。
+这些宽stat数字保留在已完整核同的原JSON字符串中；本次不把JSON数值重序列化当作原件，也不声称旧payload当前已重新读盘。
+旧62片57905786B＋第二次24范围168127699B＋新10请求59617985B＝原20轮285651470B。逐展开original_part_ids核成287个原ID恰一次，并另按每包实际首末字节核连续、无重叠、首0/末全长。
+新10仅c020/c024/c026–c033，原id/spec完全保持；9Range＋1full，每件≤8MiB。torch45258733B、torchvision1715515B、transformers12599123B、typing-extensions44614B。
+19个whole副本仍为原39计划中同19项共4124324B；最终39共289775794B。固定原39版本/URL/whole SHA未改，未重新下载完整项，不擅自合并或重编号剩余集合。
+
+## 3. HTTP、先验复用与失败保全
+
+transfer完整沿原实现：固定官方HTTPS host/path、CPU条件头和响应validator；无redirect/retry或Range200回退。206/200、精确Content-Range/Length、identity与无Transfer-Encoding约束全保。
+流写、长/短读拒绝、fsync、独立全盘SHA、rename后真实retained_path、完整record的流程不变。传输或record publication异常均ABORT；在途请求到checkpoint退出，父原进程组清理仍在，硬取消不保证完整出版。
+父在首GET前逐字核历史和原INPUT，重读全部62＋24记录及payload当前全SHA/stat，再核19whole与新副本。失配直接拒绝，不自动把旧完整片改成新下载；组装再次全读各范围并核最终official whole SHA。
+所读24条记录只是历史完整事实，当前磁盘核验仍为未来实际准入。当前stat也只是该次观察，不是immutable lease；未列旧partial不读取拼接，未落记录旧网络成本保持null。
+原两次failed保留；本次新root/请求/输出独立。三次外层预算2700秒与下载窗1080秒只是这三个restoration任务之和，不冒称全部历史成本或仅一次900秒。
+
+## 4. 预算与结果边界
+
+PROCESS实际parent/INPUT SHA及完整stdin吻合；CREATE子的base64解码原字同最终child。仅做纯数据解码/哈希，未执行payload。
+外层900秒、parent840共享窗、download360/安装共享360、4GiB、CPU100、nice5、4HTTP线程、20秒socket保持；输入从2MiB收紧1MiB。589766B输入与12086B子源均在对应门内。
+完整196253677B单wheel仍要求原RLIMIT_FSIZE准入；分片不绕整文件约束。8MiB evidence是出版前事后观察门、final另2MiB，均不是OS磁盘quota或完整失败出版保证。
+新10是否能在360秒完成待实际结果；Git metadata检查不替大文件重哈希、安装RECORD/ABI或encoder验收。environment_restored/actual disk validation仍false/null。
+本次339项独立原字/JSON/整数范围/HTTP字段/双向文本核记录：86bd7cf22fcc73da6295ee26054103cad6beaf58。这是数据与静态核对，不是候选测试或科学执行。

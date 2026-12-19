@@ -1,0 +1,24 @@
+{
+  "host": "desktop",
+  "executable": "/home/qian-qi/HeptaRuntimeTasks/ndu-embeddinggemma2-cpu-20261218-v6/venv/bin/python",
+  "args": [
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-bank-affinity-exec-20261218-v7.py",
+    "f17f11cc4b5f579defacab23720d5f01ea8143c01b348dde572fa672305bcdbe",
+    "13f4896b2b179100de87834be86583238ed89c111434bd25c2adc9a6bc2b0842"
+  ],
+  "cwd": "/home/qian-qi/HeptaRuntimeTasks",
+  "env": {
+    "PYTHONUNBUFFERED": "1",
+    "PYTHONDONTWRITEBYTECODE": "1"
+  },
+  "stdin": "{\n  \"schema\": \"epic16-normal-affinity-exec-binding-v2\",\n  \"stage\": \"P\",\n  \"memory_max_bytes\": 4294967296,\n  \"metadata_input_budget\": {\n    \"previous_cap_bytes\": 4194304,\n    \"cap_bytes\": 8388608,\n    \"pre_execution_distinct_path_lower_bound\": 305,\n    \"pre_execution_unique_bytes_lower_bound\": 4265845,\n    \"pre_execution_additional_required_bytes_unknown\": true,\n    \"output_cap_bytes_unchanged\": 4194304,\n    \"output_file_count_bound_unchanged\": 152\n  },\n  \"arguments\": {\n    \"original-root\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-input-extents-20261218-v1/assembly_epic16_10\",\n    \"assembly-receipt-sha256\": \"43d9947105d0be86be980422ed2582a0ef265a4e873912575b562d774ac51093\",\n    \"assembly-status\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/source/assembly_status.original.json\",\n    \"assembly-status-sha256\": \"15c313c38ead24bb15f49c34c254686ffe17760d5232731474a42d61cb4187ca\",\n    \"assembly-job-id\": \"1a28c5f11e5-774e-72da\",\n    \"candidate-manifest\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/source/EPIC_CANDIDATE16_MANIFEST.json\",\n    \"runtime-lock\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/source/runtime_lock.original.json\",\n    \"output-dir\": \"/home/qian-qi/HeptaRuntimeTasks/ndu-epic16-natural-bank-assembly-20261218-v10/media_01\",\n    \"source-manifest-sha256\": \"6e6583cb625dc0e47dc6057a1ba44e8c569adc502d7b3003e0b80613f56b0cbc\"\n  }\n}\n",
+  "idempotency_key": "ndu-epic16-bank-v10-p-root-20261218-v1",
+  "timeout_seconds": 600,
+  "memory_max_bytes": 4294967296,
+  "cpu_quota_percent": 100,
+  "nice": 5
+}

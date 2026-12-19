@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.continuous-signed-colab.v2-argv-fix.v1",
+  "before": {
+    "blob": "af3cb1c3641f6241e47fd13745a6abbb304a1b64",
+    "bytes": 32149,
+    "sha256": "c443ddb2516a56b46dbefc908670b073b14c7a3806c5aa7b8fb22d2fab1a8bc7"
+  },
+  "after": {
+    "blob": "2c5f31352cd41f81212be0cc01a1e033bdf4736b",
+    "bytes": 32139,
+    "sha256": "32381b505aeacc36776ce318f1747bfea8d311e80bc78a17fd10e4a273bad0af"
+  },
+  "source_replacements": [
+    {
+      "before": "    need(len(sys.argv) == 1, \"normal code-file invocation without payload arguments\")",
+      "after": "    REPORT[\"unconsumed_process_argument_count\"] = max(0, len(sys.argv) - 1)",
+      "old_blob": "af3cb1c3641f6241e47fd13745a6abbb304a1b64"
+    }
+  ],
+  "exact_reverse": true,
+  "requests": [
+    {
+      "kind": "plan",
+      "old_blob": "5d14dc09b0ff7f43e0f87c14d0c09e2a1b5c7bc9",
+      "new_request_id": "ndu-continuous-signed-inner-colab-20261218-v2",
+      "back_equal": true
+    },
+    {
+      "kind": "execute",
+      "old_blob": "602471b73cd608b201f4b86894267833f43ead0e",
+      "new_request_id": "ndu-continuous-signed-inner-colab-20261218-v2",
+      "back_equal": true
+    },
+    {
+      "kind": "inspect",
+      "old_blob": "3788bbc6fac73c87a997441b1e2ec020e28d90d3",
+      "new_request_id": "ndu-continuous-signed-inner-colab-20261218-v2",
+      "back_equal": true
+    },
+    {
+      "kind": "collect",
+      "old_blob": "0efb4bc7938f0d399c6ff7ded8dee56f5a7dc22c",
+      "new_request_id": "ndu-continuous-signed-inner-colab-20261218-v2",
+      "back_equal": true
+    }
+  ],
+  "create_changes": [
+    "path",
+    "data_base64"
+  ],
+  "science_changes": 0,
+  "artifact_paths_unchanged": true
+}
