@@ -13,8 +13,10 @@
 - 204 个候选、195 个拒绝、9 个接受；9,226 次物理逆调用全部返回，其中 15 次随后被物理盒拒绝。
 - 源身份在执行前后相同，没有修改标签、步长、容差或再运行科学面板。
 
-原始结果保留在
-`../hcsn_continuation_20261218/inverse_target_learning/results/run_v1/`。
+原始结果本地保留在
+`../hcsn_continuation_20261218/inverse_target_learning/results/run_v1/`，远端以
+[inverse_target_run_v1.tar.gz](inverse_target_run_v1.tar.gz) 保存全部原字节，
+解包位置与身份见 [AUDIT_EVIDENCE_ZH.md](AUDIT_EVIDENCE_ZH.md)。
 根摘要为该目录 `summary.json`，完整费用为 `completion_receipt.json`；
 逐 case 的 `summary.json`、`arrays.npz` 均保留。外部调用及输出见
 本目录 `inverse_target_execution.json`。
