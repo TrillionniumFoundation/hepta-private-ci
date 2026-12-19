@@ -1,0 +1,41 @@
+{
+  "schema": "hepta.monotone-yz.minimum-text-delta.v1",
+  "fixed_read_commit": "3605d2eb725526f64bc37e239706df2ba449bcfa",
+  "lib": {
+    "path": "codex-rs/hepta-ndu/src/lib.rs",
+    "before": "64574bd53bf6c5f181200bdbf692be917de95a98",
+    "after": "6057be18fc410e4b68caa5a53d697c16590ad968",
+    "replacements": [
+      {
+        "before": "mod model;\n",
+        "after": "mod model;\nmod monotone_yz_step_shadow;\n",
+        "before_utf8_offset": 860,
+        "occurrences": 1
+      },
+      {
+        "before": "pub use model::UtilityProfile;\n",
+        "after": "pub use model::UtilityProfile;\npub use monotone_yz_step_shadow::MonotoneYzStepReceiptShadowV1;\npub use monotone_yz_step_shadow::MonotoneYzStepRequestShadowV1;\npub use monotone_yz_step_shadow::evaluate_monotone_yz_step_shadow_v1;\n",
+        "before_utf8_offset": 6722,
+        "occurrences": 1
+      }
+    ],
+    "forward_complete_equal": true,
+    "reverse_complete_equal": true
+  },
+  "new_files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow.rs",
+      "before": null,
+      "after": "e19396886fd0c8b88fa76955a91178dee4822f1a"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+      "before": null,
+      "after": "0716ad95b1fc125bdb08a19dfa7695cfabc9b5dc"
+    }
+  ],
+  "normal_absence_observations": "Both new paths and three nested AGENTS paths returned normal 404 at the fixed read commit.",
+  "source_lines_added": 568,
+  "source_lines_removed": 0,
+  "ast_or_execution": false
+}

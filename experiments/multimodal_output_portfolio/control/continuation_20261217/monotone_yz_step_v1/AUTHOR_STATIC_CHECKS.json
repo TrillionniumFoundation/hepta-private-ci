@@ -1,0 +1,361 @@
+{
+  "schema": "hepta.monotone-yz.source-static-record.v1",
+  "author": "control_theory",
+  "actual_execution": null,
+  "ast_or_compilation": false,
+  "source_files": [
+    {
+      "role": "core",
+      "git_blob": "e19396886fd0c8b88fa76955a91178dee4822f1a",
+      "bytes": 8850,
+      "sha256": "2114154bb70f20b48888ed38cfb33110e24fce2ea9790fbd2ec43fd77ce6212d",
+      "lines": 231
+    },
+    {
+      "role": "tests",
+      "git_blob": "0716ad95b1fc125bdb08a19dfa7695cfabc9b5dc",
+      "bytes": 13609,
+      "sha256": "26120853e60641aefc4ff61151a5f014815892d53d8a96655ce612b3d7e5373f",
+      "lines": 333
+    },
+    {
+      "role": "lib",
+      "git_blob": "6057be18fc410e4b68caa5a53d697c16590ad968",
+      "bytes": 9857,
+      "sha256": "142e5bcee3adba8446fdf32ae5a44b58619e97408d1d771a98f063d788c06175",
+      "lines": 223
+    }
+  ],
+  "preimages": [
+    {
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "bytes": 9630,
+      "sha256": "33ada7f535646119d42b46aaca5b60b0c323072b2426b07f4f7d8ee712ae6511",
+      "expected": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "matched": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "git_blob": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+      "bytes": 14603,
+      "sha256": "644352bf900a15cb2e201d6fb35767be41ff10c3678c6389919e707ed9c19358",
+      "expected": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+      "matched": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "git_blob": "e245bddc92e7eaf5532705b95228c933dacb581d",
+      "bytes": 18776,
+      "sha256": "bc51a3b411ecf342231550539d8ebb476c303396925bc759cd542c98eb9cdce7",
+      "expected": "e245bddc92e7eaf5532705b95228c933dacb581d",
+      "matched": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "N_i128_bound",
+      "passed": true,
+      "detail": "40128*M*S*Q^2 < 2^116"
+    },
+    {
+      "name": "R_i128_bound",
+      "passed": true,
+      "detail": "192*M*S*Q^2 < 2^108"
+    },
+    {
+      "name": "grid_span_41",
+      "passed": true,
+      "detail": "at most 41 halvings per endpoint"
+    },
+    {
+      "name": "signed_dyadic_root_-1",
+      "passed": true,
+      "detail": "F(±1/4)=±13/32, beta=gamma=1/2, dt=1"
+    },
+    {
+      "name": "ulp_lower_-1",
+      "passed": true,
+      "detail": "adjacent-grid mathematical comparison, no root-search execution"
+    },
+    {
+      "name": "ulp_upper_-1",
+      "passed": true,
+      "detail": "adjacent-grid mathematical comparison, no root-search execution"
+    },
+    {
+      "name": "signed_dyadic_root_1",
+      "passed": true,
+      "detail": "F(±1/4)=±13/32, beta=gamma=1/2, dt=1"
+    },
+    {
+      "name": "ulp_lower_1",
+      "passed": true,
+      "detail": "adjacent-grid mathematical comparison, no root-search execution"
+    },
+    {
+      "name": "ulp_upper_1",
+      "passed": true,
+      "detail": "adjacent-grid mathematical comparison, no root-search execution"
+    },
+    {
+      "name": "zero_root",
+      "passed": true,
+      "detail": "unique zero root"
+    },
+    {
+      "name": "zero_interval",
+      "passed": true,
+      "detail": "raw[-1,1] encloses"
+    },
+    {
+      "name": "gamma_zero_exact_original",
+      "passed": true,
+      "detail": "unrounded C_raw=3/2 gives U_raw=1"
+    },
+    {
+      "name": "gamma_zero_two_stage",
+      "passed": true,
+      "detail": "C_raw[1,2] gives U_raw[0,2]"
+    },
+    {
+      "name": "maximal_coefficients",
+      "passed": true,
+      "detail": "17*(-7)-49=-168"
+    },
+    {
+      "name": "extreme_C_-824633720832",
+      "passed": true,
+      "detail": "beta=gamma=0 endpoint identity"
+    },
+    {
+      "name": "extreme_C_549755813888",
+      "passed": true,
+      "detail": "beta=gamma=0 endpoint identity"
+    },
+    {
+      "name": "nonprp_root",
+      "passed": true,
+      "detail": "three atoms dt=1/2 C=9/32 root1/4"
+    },
+    {
+      "name": "second_level_root",
+      "passed": true,
+      "detail": "F(1/8)=25/128"
+    },
+    {
+      "name": "second_level_interval",
+      "passed": true,
+      "detail": "propagated ±1 raw enclosure"
+    },
+    {
+      "name": "right_left_distinct",
+      "passed": true,
+      "detail": "right-fee root strictly between1/8 and1/4; left-fee result1/8"
+    },
+    {
+      "name": "patch_forward_codex-rs/hepta-ndu/src/monotone_yz_step_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "patch_reverse_codex-rs/hepta-ndu/src/monotone_yz_step_shadow.rs",
+      "passed": true
+    },
+    {
+      "name": "patch_forward_codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "patch_reverse_codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+      "passed": true
+    },
+    {
+      "name": "patch_forward_codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "name": "patch_reverse_codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true
+    },
+    {
+      "name": "all_lengths_before_clone",
+      "passed": true,
+      "detail": "128 atoms,4 dimensions,4096 history and each innovation dimension before allocation"
+    },
+    {
+      "name": "original_beta_left_gamma_before_clone",
+      "passed": true,
+      "detail": "normalization cannot hide invalid original parameters"
+    },
+    {
+      "name": "normalized_affine_actual_call",
+      "passed": true,
+      "detail": "existing original evaluator, no new approximate law"
+    },
+    {
+      "name": "two_bounded_endpoints",
+      "passed": true,
+      "detail": "two endpoint calls, no optimizer or unbounded termination criterion"
+    },
+    {
+      "name": "actual_declared_unknowns",
+      "passed": true,
+      "detail": "no numeric receipt becomes authority or a continuous error certificate"
+    },
+    {
+      "name": "input_and_output_identity",
+      "passed": true,
+      "detail": "original normalized-away parameters and output evidence bound"
+    },
+    {
+      "name": "nine_actual_test_leaves",
+      "passed": true,
+      "detail": "nine new tests call the actual public evaluator"
+    },
+    {
+      "name": "three_explicit_exports",
+      "passed": true,
+      "detail": "private module, minimal new crate API"
+    },
+    {
+      "name": "source_contains_no_literal_NUL",
+      "passed": true,
+      "detail": "Rust byte string escapes preserved as source characters"
+    },
+    {
+      "name": "source_size_stage",
+      "passed": true,
+      "detail": "bounded production module plus nine independent analytic/domain regressions"
+    },
+    {
+      "name": "fresh_preimage_codex-rs/hepta-ndu/src/lib.rs",
+      "passed": true,
+      "detail": "64574bd53bf6c5f181200bdbf692be917de95a98"
+    },
+    {
+      "name": "fresh_preimage_codex-rs/hepta-ndu/src/affine_yz_step_shadow.rs",
+      "passed": true,
+      "detail": "1504ec8113fdb711c79f2dd6a654448e18d07fd4"
+    },
+    {
+      "name": "fresh_preimage_codex-rs/hepta-ndu/src/affine_yz_step_shadow_tests.rs",
+      "passed": true,
+      "detail": "e245bddc92e7eaf5532705b95228c933dacb581d"
+    }
+  ],
+  "check_count": 39,
+  "method": "Source construction, literal diff replay, direct BigInt polynomial comparisons at predeclared analytic points. No Rust interpretation, root-search execution, model or solver call.",
+  "reading_scope": {
+    "root_AGENTS": {
+      "git_blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "full_text": true
+    },
+    "affine": {
+      "git_blob": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+      "full_text": true
+    },
+    "lib": {
+      "git_blob": "64574bd53bf6c5f181200bdbf692be917de95a98",
+      "full_text": true
+    },
+    "previous_affine_tests": {
+      "git_blob": "e245bddc92e7eaf5532705b95228c933dacb581d",
+      "complete_byte_identity": true,
+      "current_reinspection": "first165 lines for actual fixture/API patterns; existing file unmodified"
+    },
+    "fixed_type": {
+      "git_blob": "3c2674dce405fd20f254f5f1816654aae99d7c13",
+      "full_text": true,
+      "from_raw_parameter": "raw"
+    },
+    "information_context": {
+      "git_blob": "a2fff133e3a1ef65b6a353a8700a6e0f3a90c553",
+      "semantic_scope": "actual InformationContextV1 declaration and digest guard, lines57..89"
+    },
+    "cargo": {
+      "git_blob": "d92d388b0c5bd29552ed0b2719551af973b5cfc4",
+      "full_text": true,
+      "dependencies_changed": false
+    }
+  },
+  "normal_404s": [
+    {
+      "path": "codex-rs/AGENTS.md",
+      "status": "fulfilled",
+      "result": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/AGENTS.md",
+      "status": "fulfilled",
+      "result": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/AGENTS.md",
+      "status": "fulfilled",
+      "result": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow.rs",
+      "status": "fulfilled",
+      "result": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      }
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+      "status": "fulfilled",
+      "result": {
+        "error": "GitHub API error 404: {\"message\":\"Not Found\",\"documentation_url\":\"https://docs.github.com/rest/repos/contents#get-repository-content\",\"status\":\"404\"}",
+        "error_code": "NOT_FOUND",
+        "error_data": {
+          "message": "Not Found",
+          "documentation_url": "https://docs.github.com/rest/repos/contents#get-repository-content",
+          "status": "404"
+        }
+      }
+    }
+  ],
+  "required_tests": [
+    "monotone_yz_signed_analytic_roots_keep_left_fee_outside_driver",
+    "monotone_yz_one_ulp_rhs_interval_gets_outward_signed_roots",
+    "monotone_yz_gamma_zero_keeps_two_stage_enclosure_not_false_equality",
+    "monotone_yz_extreme_rhs_and_maximal_coefficients_stay_in_domain",
+    "monotone_yz_joint_z_and_two_level_values_use_actual_continuations",
+    "monotone_yz_three_atoms_keep_nonzero_orthogonal_remainder",
+    "monotone_yz_rejects_original_parameters_before_normalization",
+    "monotone_yz_bounds_clone_inputs_and_retains_affine_rejections",
+    "monotone_yz_original_beta_gamma_and_left_fee_bind_new_identity"
+  ],
+  "review_needed": "ROOT independent full source/math review, then actual-source ordinary whole-crate engineering. Old passing tests do not cover these new modules.",
+  "future_CI_source_commit": null
+}

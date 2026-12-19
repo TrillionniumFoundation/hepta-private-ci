@@ -1,0 +1,146 @@
+{
+  "schema": "hepta.monotone-yz.review-package.v1",
+  "author": "control_theory",
+  "fixed_read_source": "3605d2eb725526f64bc37e239706df2ba449bcfa",
+  "required_current_lib_preimage": "64574bd53bf6c5f181200bdbf692be917de95a98",
+  "proposal": "2635c25f1c009056914dcfd4336fb6a0f67d157d",
+  "theory_addendum": "96e48ebbffc80084d341d53029f9b4f06f5681c9",
+  "payloads": [
+    {
+      "role": "core",
+      "git_blob": "e19396886fd0c8b88fa76955a91178dee4822f1a",
+      "bytes": 8850,
+      "sha256": "2114154bb70f20b48888ed38cfb33110e24fce2ea9790fbd2ec43fd77ce6212d",
+      "lines": 231,
+      "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow.rs"
+    },
+    {
+      "role": "tests",
+      "git_blob": "0716ad95b1fc125bdb08a19dfa7695cfabc9b5dc",
+      "bytes": 13609,
+      "sha256": "26120853e60641aefc4ff61151a5f014815892d53d8a96655ce612b3d7e5373f",
+      "lines": 333,
+      "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs"
+    },
+    {
+      "role": "lib",
+      "git_blob": "6057be18fc410e4b68caa5a53d697c16590ad968",
+      "bytes": 9857,
+      "sha256": "142e5bcee3adba8446fdf32ae5a44b58619e97408d1d771a98f063d788c06175",
+      "lines": 223,
+      "path": "codex-rs/hepta-ndu/src/lib.rs"
+    },
+    {
+      "role": "contract",
+      "git_blob": "f984c6f70110a8e1363e3e13cf19b09493773b9f",
+      "bytes": 6453,
+      "sha256": "449a4033f05e4d10cf7666a1b151eda7667f6bbb025605242dec45cf1a7c4b77",
+      "lines": 45
+    },
+    {
+      "role": "delta",
+      "git_blob": "1684e0d5799abb33749bae4922a1ca5881c8255f",
+      "bytes": 1521,
+      "sha256": "13935b543a648d58264053bbbaf8caa0c8f6b9476ea5c9ff8be0d508c8621e3c",
+      "lines": 41
+    },
+    {
+      "role": "patch",
+      "git_blob": "cbcf4cae10291b43fcc07af3d8cdbb215b549ffe",
+      "bytes": 24294,
+      "sha256": "8566612f6457c01d328e9d1f3bd98669e5493c7316723072fee5e46dd62692b1",
+      "lines": 598
+    },
+    {
+      "role": "review_record",
+      "git_blob": "6bba30ccba03420bb3b81a0f2f4ba12b7e1a2870",
+      "bytes": 11913,
+      "sha256": "14c8f1874cb1642f5e234f5e50cc91c709ed3f79c8ef224daf872960cffbad5b",
+      "lines": 361
+    }
+  ],
+  "change_scope": {
+    "new_rust_files": 2,
+    "modified_existing_rust_files": 1,
+    "production_core_lines": 231,
+    "new_test_lines": 333,
+    "lib_added_lines": 4,
+    "total_added": 568,
+    "total_removed": 0,
+    "old_affine_or_tests_modified": false,
+    "cargo_or_other_profile_modified": false
+  },
+  "required_tests": {
+    "codex-hepta-ndu": [
+      {
+        "name": "monotone_yz_signed_analytic_roots_keep_left_fee_outside_driver",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 61
+      },
+      {
+        "name": "monotone_yz_one_ulp_rhs_interval_gets_outward_signed_roots",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 97
+      },
+      {
+        "name": "monotone_yz_gamma_zero_keeps_two_stage_enclosure_not_false_equality",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 125
+      },
+      {
+        "name": "monotone_yz_extreme_rhs_and_maximal_coefficients_stay_in_domain",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 148
+      },
+      {
+        "name": "monotone_yz_joint_z_and_two_level_values_use_actual_continuations",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 182
+      },
+      {
+        "name": "monotone_yz_three_atoms_keep_nonzero_orthogonal_remainder",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 221
+      },
+      {
+        "name": "monotone_yz_rejects_original_parameters_before_normalization",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 247
+      },
+      {
+        "name": "monotone_yz_bounds_clone_inputs_and_retains_affine_rejections",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 273
+      },
+      {
+        "name": "monotone_yz_original_beta_gamma_and_left_fee_bind_new_identity",
+        "module_prefix": "monotone_yz_step_shadow::tests",
+        "path": "codex-rs/hepta-ndu/src/monotone_yz_step_shadow_tests.rs",
+        "line": 310
+      }
+    ]
+  },
+  "author_static_checks": 39,
+  "all_payloads_git_created_and_full_readback_verified": true,
+  "actual_compilation": null,
+  "actual_tests": null,
+  "actual_engineering_source": null,
+  "source_or_model_execution": false,
+  "ast_used": false,
+  "ref_mutation": false,
+  "review_requested_from": "ROOT independent full source/numeric peer; repo_audit_v2 engineering scope only after actual source is applied",
+  "important_boundaries": [
+    "Gamma-zero staged enclosure can be wider than direct affine; explicit valid [1,1] -> [0,2] regression.",
+    "The normalized-away original beta and left fee are validated and independently hashed before reuse.",
+    "Fixed implicit driver and represented law only; all four unknown error bounds remain None and DENY_ALL.",
+    "The original continuation input domain is not automatically closed under the new output domain; no Bellman/controller or training integration is claimed."
+  ]
+}

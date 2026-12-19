@@ -1,0 +1,86 @@
+{
+  "schema": "hepta.monotone-yz.root-source-review.v1",
+  "read_parent": "fe66932432d7967e2e50e3b19487f3f2a215a502",
+  "source_blob": "e19396886fd0c8b88fa76955a91178dee4822f1a",
+  "tests_blob": "0716ad95b1fc125bdb08a19dfa7695cfabc9b5dc",
+  "lib_before": "64574bd53bf6c5f181200bdbf692be917de95a98",
+  "lib_after": "6057be18fc410e4b68caa5a53d697c16590ad968",
+  "full_source_lines_read": 231,
+  "full_test_lines_read": 333,
+  "full_contract_lines_read": 45,
+  "all_seven_payload_identities_verified": true,
+  "lib_forward_and_reverse_exact": true,
+  "current_lib_preimage_normal_read": true,
+  "two_new_source_paths_normal_not_found": true,
+  "independent_analytic_checks": [
+    {
+      "name": "signed analytic root -1",
+      "passed": true
+    },
+    {
+      "name": "lower signed neighboring floor -1",
+      "passed": true
+    },
+    {
+      "name": "upper signed neighboring ceil -1",
+      "passed": true
+    },
+    {
+      "name": "signed analytic root 1",
+      "passed": true
+    },
+    {
+      "name": "lower signed neighboring floor 1",
+      "passed": true
+    },
+    {
+      "name": "upper signed neighboring ceil 1",
+      "passed": true
+    },
+    {
+      "name": "max coefficients analytic root",
+      "passed": true
+    },
+    {
+      "name": "second level analytic root",
+      "passed": true
+    },
+    {
+      "name": "three atom implicit root",
+      "passed": true
+    },
+    {
+      "name": "polynomial magnitude upper",
+      "passed": true
+    },
+    {
+      "name": "rhs magnitude upper",
+      "passed": true
+    },
+    {
+      "name": "41 step grid bound",
+      "passed": true
+    },
+    {
+      "name": "gamma0 lower grid correct",
+      "passed": true
+    },
+    {
+      "name": "gamma0 upper grid correct",
+      "passed": true
+    }
+  ],
+  "findings": [
+    "Nonnegative tilt and normalized affine C preserve monotonicity; original beta, gamma, duration and original left fee are validated before normalization.",
+    "All variable-sized fields are bounded before clone; existing finite atom probability, innovations, identities and right fees remain validated by the unchanged affine function.",
+    "The signed exact polynomial uses bounded checked i128 operations; 41 iterations per endpoint suffice on the declared fixed domain.",
+    "Analytic roots, neighbor grid behavior, joint Z, two-level intervals and nonzero orthogonal remainder tests have independently verified mathematical expectations.",
+    "Gamma-zero staged enclosure intentionally need not equal the old tighter affine result; test supplies a valid counterexample.",
+    "No default caller, training objective, accepted weight, Cargo input or authority changes."
+  ],
+  "compile_or_test_executed": false,
+  "actual_whole_crate_gate": null,
+  "unknown_error_fields_remain_null": true,
+  "posture": "DENY_ALL",
+  "conclusion": "Source ready for application and an ordinary fixed-source whole-crate engineering gate; runtime success is not prefilled."
+}
