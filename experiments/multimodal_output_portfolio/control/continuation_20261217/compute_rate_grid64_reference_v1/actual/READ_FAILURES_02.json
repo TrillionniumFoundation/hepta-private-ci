@@ -1,0 +1,98 @@
+{
+  "schema": "hepta.grid64.reception.read_failure.v2",
+  "prior_failure_git": "978c64672263abaf4e1635f5b76dccbd536a7192",
+  "job_id": "1a28c2292e6-774e-7011",
+  "scope": "normal read-only file reception; no scientific rerun",
+  "successful_originals": [
+    {
+      "path": "cases.json",
+      "version": "2050:56754358:860:1797647407294376665:1797647407294376665",
+      "original": {
+        "bytes": 860,
+        "sha256": "5a5aa6897d92c6c420458276a95b52ec3f2551480b6838f3d396f3c8dce20271",
+        "git_blob": "6f04b283036dee97e5432282f064bdd5492e6067"
+      },
+      "Hraw": {
+        "bytes": 1898,
+        "sha256": "bcdf052d873b255500912f1c912cb1f3dead8abd7df392adc22e522c133ffc22",
+        "git_blob": "5e41afc78c11ccc927a5092a8e3e2bafb4c38923"
+      },
+      "readback_equal": true
+    }
+  ],
+  "observations": [
+    {
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-compute-rate-grid64-20261218-v1/case_00.jsonl",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:56754359:12178:1797647407534652863:1797647407534652863"
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-compute-rate-grid64-20261218-v1/case_01.jsonl",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:56754360:13211:1797647407765645266:1797647407765645266"
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-compute-rate-grid64-20261218-v1/case_02.jsonl",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:56754361:8823:1797647407949639215:1797647407949639215"
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "direct SSH original deadline expired; no automatic retry"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "further_leaf_reads_paused_by_ROOT": true
+}

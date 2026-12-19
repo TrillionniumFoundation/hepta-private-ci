@@ -1,0 +1,115 @@
+{
+  "schema": "hepta.grid64.reception.read_failure.v1",
+  "job_id": "1a28c2292e6-774e-7011",
+  "scope": "normal read-only original-file reception; no scientific execution",
+  "manifest": {
+    "bytes": 3597,
+    "sha256": "b04f7ab47de42d927d88fa642b6e87dff77731bc6385656d2c49486f74753457",
+    "git_blob": "65da485490c6b40a6a3013cb26b35091a55f44ef"
+  },
+  "report": {
+    "bytes": 2999,
+    "sha256": "7cff79dfaca25199a2b7cbaa8d2f0a26b91d385adf764768a286fbb11c6a3879",
+    "git_blob": "833300fb28225b1d5bd07ccb8acb6f65a4a5bd86"
+  },
+  "successful_leaf_reads": 0,
+  "observations": [
+    {
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-compute-rate-grid64-20261218-v1/case_00.jsonl",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:56754359:12178:1797647407534652863:1797647407534652863"
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-compute-rate-grid64-20261218-v1/case_01.jsonl",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:56754360:13211:1797647407765645266:1797647407765645266"
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-compute-rate-grid64-20261218-v1/case_02.jsonl",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:56754361:8823:1797647407949639215:1797647407949639215"
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    },
+    {
+      "args": {
+        "host": "desktop",
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-compute-rate-grid64-20261218-v1/case_03.jsonl",
+        "offset": 0,
+        "limit": 65536,
+        "expected_version": "2050:56754362:12849:1797647408124633460:1797647408124633460"
+      },
+      "result": {
+        "status": "fulfilled",
+        "value": {
+          "content": [
+            {
+              "type": "text",
+              "text": "remote helper on desktop-ts failed with 255\nstdout:\n\nstderr:\nConnection closed by 10.77.0.2 port 2230"
+            }
+          ],
+          "structuredContent": {
+            "error_code": "INVALID_ARGUMENT"
+          },
+          "isError": true
+        }
+      }
+    }
+  ],
+  "action": "Stopped further leaf read batches after this transport failure; existing manifest/report and prior successful scientific result unchanged."
+}
