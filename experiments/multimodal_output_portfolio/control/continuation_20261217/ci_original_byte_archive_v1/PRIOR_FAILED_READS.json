@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.ci-existing-artifact-read-failure-prefix.v1",
+  "host": "mac",
+  "candidate_executed": false,
+  "H_process_started": false,
+  "network_redownload": false,
+  "expected_files": [
+    {
+      "id": "private_zip",
+      "path": "/private/tmp/hepta-ndu-private-owner-reception-im2qp9xl/artifact.zip",
+      "version": "16777232:756081795:1976177:1797638305918897337:1797638305920384086",
+      "bytes": 1976177,
+      "sha256": "b3e2bb952b823945a3069dcdf6d8c904629eb0d5a197177a647609771ac7ea3a",
+      "git": "3620dd0441031ffeae2ef496417c6d2b09f6f378",
+      "host": "mac"
+    },
+    {
+      "id": "cache_zip",
+      "path": "/private/tmp/hepta-ndu-cache-post-reception-tg66gune/artifact.zip",
+      "version": "16777232:756083712:1466194:1797638331879630618:1797638331881053949",
+      "bytes": 1466194,
+      "sha256": "730eec871f5abc945ee314746bb1808752f377d0187bab808e4b7372caa8c63f",
+      "git": "d62feaa742e4d46e902a2de058a8bfd29a567877",
+      "host": "mac"
+    },
+    {
+      "id": "aeea_zip",
+      "path": "/private/tmp/hepta-ndu-terminal-attempt-reception-o1oe5a0o/artifact.zip",
+      "version": "16777232:756491202:1750630:1797640276100759469:1797640276101330721",
+      "bytes": 1750630,
+      "sha256": "1a1f001ec7c0cc155dfef0411ecc16eea11e4463db7e6fe54feb095436a57b1e",
+      "git": "b8818615266bd625a559dac77751d96ed92b69ed",
+      "host": "mac"
+    },
+    {
+      "id": "cache_report_v2",
+      "path": "/Users/qianqi/HeptaRuntimeTasks/ndu-cache-postprocess-original-50395766805-v1/INDEPENDENT_VERIFICATION_V2.json",
+      "version": "16777232:756580871:1196605:1797640876646179273:1797640876646179273",
+      "bytes": 1196605,
+      "sha256": "21c67ae2ed99ee94c046c00f593afd5977d82f6de4216ea312b4975f4857e59d",
+      "git": null,
+      "host": "mac"
+    },
+    {
+      "id": "private_report_v3",
+      "path": "/Users/qianqi/HeptaRuntimeTasks/ndu-private-original-50386516568-v1/INDEPENDENT_VERIFICATION_V3.json",
+      "version": "16777232:756717465:1809862:1797641979480709368:1797641979480709368",
+      "bytes": 1809862,
+      "sha256": "a3abf7a05599e7cc4ac3f74604fead2f5b3369e31d26e0cb0c7c68757d7ba919",
+      "git": null,
+      "host": "mac"
+    },
+    {
+      "id": "private_report_v2_failed",
+      "path": "/Users/qianqi/HeptaRuntimeTasks/ndu-private-original-50386516568-v1/INDEPENDENT_VERIFICATION_V2.json",
+      "version": "16777232:756580137:1792415:1797640865240553173:1797640865240553173",
+      "bytes": 1792415,
+      "sha256": "dde239108ac3ed652aeffdb08e00f65856c4762125c28df02a0b5d4fb1ed3ec9",
+      "git": null,
+      "host": "mac"
+    }
+  ],
+  "successful_chunks": [
+    {
+      "artifact_id": "private_zip",
+      "offset": 0,
+      "bytes": 65535,
+      "next_offset": 65535,
+      "eof": false,
+      "chunk_sha256": "9cff486e8c33e8710ac58f2749b7f2311ce4b1004b0fe2d9c21561645e87839f",
+      "version": "16777232:756081795:1976177:1797638305918897337:1797638305920384086",
+      "raw_blob": "adff6a3aa5f46935d5cf2c252f589457fdaf489d",
+      "raw_bytes": 87695,
+      "raw_sha256": "12a3dd1ca4f9fef85c23b4e92d9a60c3a79c27c3054f4bd7e6486adba970881f"
+    }
+  ],
+  "failed_reads": [
+    {
+      "artifact_id": "private_zip",
+      "request": {
+        "host": "mac",
+        "path": "/private/tmp/hepta-ndu-private-owner-reception-im2qp9xl/artifact.zip",
+        "expected_version": "16777232:756081795:1976177:1797638305918897337:1797638305920384086",
+        "offset": 131070,
+        "limit": 65535
+      },
+      "raw_response": [
+        "direct SSH original deadline expired; no automatic retry"
+      ],
+      "error": "Error: binary_read original response"
+    },
+    {
+      "artifact_id": "private_zip",
+      "request": {
+        "host": "mac",
+        "path": "/private/tmp/hepta-ndu-private-owner-reception-im2qp9xl/artifact.zip",
+        "expected_version": "16777232:756081795:1976177:1797638305918897337:1797638305920384086",
+        "offset": 65535,
+        "limit": 65535
+      },
+      "raw_response": [
+        "direct SSH original deadline expired; no automatic retry"
+      ],
+      "error": "Error: binary_read original response"
+    },
+    {
+      "artifact_id": "private_zip",
+      "request": {
+        "host": "mac",
+        "path": "/private/tmp/hepta-ndu-private-owner-reception-im2qp9xl/artifact.zip",
+        "expected_version": "16777232:756081795:1976177:1797638305918897337:1797638305920384086",
+        "offset": 262140,
+        "limit": 65535
+      },
+      "raw_response": [
+        "direct SSH original deadline expired; no automatic retry"
+      ],
+      "error": "Error: binary_read original response"
+    },
+    {
+      "artifact_id": "private_zip",
+      "request": {
+        "host": "mac",
+        "path": "/private/tmp/hepta-ndu-private-owner-reception-im2qp9xl/artifact.zip",
+        "expected_version": "16777232:756081795:1976177:1797638305918897337:1797638305920384086",
+        "offset": 196605,
+        "limit": 65535
+      },
+      "raw_response": [
+        "direct SSH original deadline expired; no automatic retry"
+      ],
+      "error": "Error: binary_read original response"
+    }
+  ],
+  "all_original_files_archived": false,
+  "whole_file_verified": false,
+  "automatic_retry": false,
+  "unknown_read_cost": null
+}
