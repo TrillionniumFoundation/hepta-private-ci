@@ -1,0 +1,159 @@
+{
+  "schema": "hepta.ce-moment-anchor-colab-public-receipt.v1",
+  "request_id": "ndu-ce-moment-anchor-1786-v3-attempt1",
+  "provider": "colab",
+  "source_commit": "03c0f01d6ebd195be1efaf845d5ac9868e4b8a35",
+  "source_sha256": "043c5a631dc9b8560e681cbff322524aa9993bb4d50bb80ee1779aeea816f256",
+  "protocol_sha256": "56479ef9049f54df64e61c8b7321113b59284fec291b47d2df9a957132bbb693",
+  "bundle_sha256": "55bd5187d188ed679c2c7a1d387e13291e1096a4adefbb178755049bdaae4e6f",
+  "archive_sha256": "17d1efd660beda4034340119a92b8b9be13928d1ab1d4616788cc4f93eb1a035",
+  "archive_bytes": 378319,
+  "archive_members": 36,
+  "result_sha256": "f1ce760fc10769958413b293644f61108c37e6045afd966f5733662796feb1c0",
+  "router_state": "COLLECTED",
+  "provider_terminal_state": "succeeded",
+  "provider_submit_attempts": 1,
+  "scientific_dispatches": 1,
+  "scientific_retries": 0,
+  "normal_resource_release_confirmed": true,
+  "all_predeclared_profiles_attempted": true,
+  "all_numerical_validation_passed": true,
+  "independent_verification": {
+    "schema": "hepta.ce-moment-anchor-artifact-verification.v1",
+    "method": "retained_array_trace_and_decimal_record_consistency_no_science_import_no_refit_no_sampling",
+    "archive_sha256": "17d1efd660beda4034340119a92b8b9be13928d1ab1d4616788cc4f93eb1a035",
+    "archive_bytes": 378319,
+    "archive_members": 36,
+    "source_files_including_protocol": 10,
+    "crc_manifest_and_frozen_source_verified": true,
+    "scalar_grid_values_checked": 98328,
+    "trace_records_checked": 78,
+    "all_profiles_preserved": true,
+    "mean_control_coefficients_equal_v2_exactly": true,
+    "complete_positive_regret_curves_preserved": true,
+    "same_python_numpy_mpmath_versions_as_v2": true,
+    "same_versions_are_not_complete_binary_identity": true,
+    "profiles": [
+      {
+        "key": "mean_r64",
+        "dense_max_regret": 0.22383339395918594,
+        "dense_argmax_eta": 0.32568359375,
+        "dense_wrong_choices": 328,
+        "wrong_choice_eta_range": [
+          0.166015625,
+          0.32568359375
+        ],
+        "original_grid_max_regret": 0.2064085832896094,
+        "zero_risk_regret": 0.0,
+        "linear_solves": 7,
+        "updates": 7,
+        "full_objective": 0.5924143142172834,
+        "free_gradient_norm_reference": "0.0000000000000000336171588608993597125576416852469740151661330109502555496748458808891673252",
+        "formal_gradient_error_bound_available": false
+      },
+      {
+        "key": "moment_r64",
+        "dense_max_regret": 0.0035814361503293942,
+        "dense_argmax_eta": 0.16796875,
+        "dense_wrong_choices": 5,
+        "wrong_choice_eta_range": [
+          0.166015625,
+          0.16796875
+        ],
+        "original_grid_max_regret": 0.0,
+        "zero_risk_regret": 0.0,
+        "linear_solves": 4,
+        "updates": 4,
+        "full_objective": 0.6486183181590248,
+        "free_gradient_norm_reference": "0.00000000000000000258140536700749487034223852151683511151233304370556063218054303699329392747",
+        "formal_gradient_error_bound_available": false
+      },
+      {
+        "key": "mean_r256",
+        "dense_max_regret": 0.11162194766419609,
+        "dense_argmax_eta": 0.2431640625,
+        "dense_wrong_choices": 159,
+        "wrong_choice_eta_range": [
+          0.166015625,
+          0.2431640625
+        ],
+        "original_grid_max_regret": 0.03210063452056034,
+        "zero_risk_regret": 0.0,
+        "linear_solves": 7,
+        "updates": 7,
+        "full_objective": 0.5692753857773404,
+        "free_gradient_norm_reference": "0.00000000000000029357929882814885961159767362256529860511355989934000958063893922768089245",
+        "formal_gradient_error_bound_available": false
+      },
+      {
+        "key": "moment_r256",
+        "dense_max_regret": 0.005014239067063127,
+        "dense_argmax_eta": 0.1689453125,
+        "dense_wrong_choices": 7,
+        "wrong_choice_eta_range": [
+          0.166015625,
+          0.1689453125
+        ],
+        "original_grid_max_regret": 0.0,
+        "zero_risk_regret": 0.0,
+        "linear_solves": 6,
+        "updates": 6,
+        "full_objective": 0.5796480089811537,
+        "free_gradient_norm_reference": "0.00000000000000365154007697113764829295489330482600561814588626686188513197247593987274261",
+        "formal_gradient_error_bound_available": false
+      }
+    ],
+    "objective_comparisons": [
+      {
+        "ridge": 0.015625,
+        "moment_minus_mean_original_objective": 0.05620400394174141
+      },
+      {
+        "ridge": 0.00390625,
+        "moment_minus_mean_original_objective": 0.01037262320381327
+      }
+    ],
+    "scientific_scope": "four_frozen_convex_critic_fits_on_known_complete_terminal_laws",
+    "natural_media_calibration": false,
+    "sample_training": false,
+    "rigorous_reference_gradient_error_bound": null,
+    "all_risk_optimal_policy_certified": false
+  },
+  "runtime": {
+    "started_utc": "2026-12-19T01:34:34.675990+00:00",
+    "ended_utc": "2026-12-19T01:34:38.052598+00:00",
+    "result_environment": {
+      "mpmath": "1.3.0",
+      "numpy": "2.4.6",
+      "python": "3.13.18"
+    },
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39",
+    "requested_cpu_seconds": 60,
+    "requested_wall_seconds": 90,
+    "address_space_limit_bytes": 536870912,
+    "memory_limit_kind": "address_space_not_RSS",
+    "blas_threads": 1,
+    "package_installations": 0,
+    "scientific_wall_seconds_including_imports": 3.337432401000001,
+    "child_user_cpu_seconds": 2.7563269999999997,
+    "child_system_cpu_seconds": 0.053087999999999996,
+    "child_peak_rss_kib_linux": 43856,
+    "child_exit_code": 0,
+    "timed_out": false
+  },
+  "provider_timeout_seconds_including_archival": 120,
+  "scientific_wall_timeout_seconds": 90,
+  "fixed_critic_fits": 4,
+  "total_newton_updates": 24,
+  "sampling": false,
+  "natural_media_calibration": false,
+  "pretrained_model_generation": false,
+  "zero_regret_claim": false,
+  "all_risk_optimal_policy_certified": false,
+  "negative_results_retained": [
+    "both_moment_profiles_have_positive_dense_grid_regret_despite_zero_33_point_grid_regret",
+    "original_full_ridge_objective_worse_under_variance_constraint",
+    "weaker_ridge_has_larger_observed_policy_regret_in_moment_arm",
+    "no_proved_reference_gradient_absolute_error_bound"
+  ]
+}
