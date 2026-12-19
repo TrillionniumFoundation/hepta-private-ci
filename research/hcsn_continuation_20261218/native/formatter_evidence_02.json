@@ -1,0 +1,437 @@
+{
+  "schema": "hcsn.format.execution.20261218.v2",
+  "host_alias": "desktop",
+  "job_id": "1a28bfc2551-774e-6d80",
+  "idempotency_key": "hcsn-r18-actual-scoped-just-fmt-20261218-02",
+  "terminal": {
+    "at_unix_ms": 1797644889142,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a28bfc2551-774e-6d80",
+    "launch_nonce": "476327b64d9d1a768f5baa6ba626f555",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 17253,
+        "stored": 17253
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "record": {
+    "schema": "hcsn.scoped.just-fmt.v1",
+    "started_unix_ns": 1797644888696789000,
+    "recipe_ref": "665bc25d58735ef0386a850aac973df9d71dc903",
+    "git_snapshot_is_full_checkout": false,
+    "source_snapshot_scope": "Supplied continuation Python files",
+    "source_worktree_mutated": false,
+    "commands": [
+      {
+        "argv": [
+          "git",
+          "init",
+          "--quiet"
+        ],
+        "cwd": "snapshot",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "--",
+          "justfile",
+          "scripts/format.py",
+          "scripts/just-shell.py"
+        ],
+        "cwd": "snapshot",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "-c",
+          "user.name=HCSN formatter snapshot",
+          "-c",
+          "user.email=hcsn-formatter@invalid.example",
+          "commit",
+          "--quiet",
+          "-m",
+          "Pin exact formatter inputs"
+        ],
+        "cwd": "snapshot",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "rev-parse",
+          "HEAD"
+        ],
+        "cwd": "snapshot",
+        "exit_code": 0,
+        "stdout": "6f7d7321285364156bec1856144d5e34624c1f34\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "add",
+          "--",
+          "research/hcsn_continuation_20261218/affine_renewal/__init__.py",
+          "research/hcsn_continuation_20261218/affine_renewal/operator.py",
+          "research/hcsn_continuation_20261218/affine_renewal/qual_checks.py",
+          "research/hcsn_continuation_20261218/affine_renewal/qualify.py",
+          "research/hcsn_continuation_20261218/affine_renewal/reference.py",
+          "research/hcsn_continuation_20261218/affine_renewal/state.py",
+          "research/hcsn_continuation_20261218/affine_renewal/state_checks.py",
+          "research/hcsn_continuation_20261218/boundary_learning/adoption.py",
+          "research/hcsn_continuation_20261218/boundary_learning/adoption_checks.py",
+          "research/hcsn_continuation_20261218/boundary_learning/checks.py",
+          "research/hcsn_continuation_20261218/boundary_learning/decoder.py",
+          "research/hcsn_continuation_20261218/boundary_learning/experiment.py",
+          "research/hcsn_continuation_20261218/boundary_learning/identify.py",
+          "research/hcsn_continuation_20261218/boundary_learning/model.py",
+          "research/hcsn_continuation_20261218/boundary_learning/plot.py",
+          "research/hcsn_continuation_20261218/boundary_learning/proof.py",
+          "research/hcsn_continuation_20261218/boundary_learning/reference/liquidity_field.py",
+          "research/hcsn_continuation_20261218/causal_network/__init__.py",
+          "research/hcsn_continuation_20261218/causal_network/adjoint.py",
+          "research/hcsn_continuation_20261218/causal_network/gpu_qualify.py",
+          "research/hcsn_continuation_20261218/causal_network/gpu_run_v1/hcsn_gpu_job_v1.py",
+          "research/hcsn_continuation_20261218/causal_network/gpu_run_v2/hcsn_gpu_job_v2.py",
+          "research/hcsn_continuation_20261218/causal_network/independent_recompute.py",
+          "research/hcsn_continuation_20261218/causal_network/model.py",
+          "research/hcsn_continuation_20261218/causal_network/prepare_gpu.py",
+          "research/hcsn_continuation_20261218/causal_network/prepare_gpu_report_v2.py",
+          "research/hcsn_continuation_20261218/causal_network/qualify.py",
+          "research/hcsn_continuation_20261218/causal_network/qualify_common.py",
+          "research/hcsn_continuation_20261218/causal_network/torch_transport.py",
+          "research/hcsn_continuation_20261218/controller_learning/bp.py",
+          "research/hcsn_continuation_20261218/controller_learning/direct.py",
+          "research/hcsn_continuation_20261218/controller_learning/experiment.py",
+          "research/hcsn_continuation_20261218/controller_learning/known.py",
+          "research/hcsn_continuation_20261218/controller_learning/plot.py",
+          "research/hcsn_continuation_20261218/controller_learning/qualification.py",
+          "research/hcsn_continuation_20261218/native/build_payload.py",
+          "research/hcsn_continuation_20261218/native/run_isolated_formatter.py",
+          "research/hcsn_continuation_20261218/native/verify_cloud.py",
+          "research/hcsn_continuation_20261218/native/verify_native.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/__init__.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/adjoint.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/independent_recompute.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/qualification_common.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/qualify.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/qualify_derivatives.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/qualify_forward.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/state.py",
+          "research/hcsn_continuation_20261218/streaming_renewal/transition.py"
+        ],
+        "cwd": "snapshot",
+        "exit_code": 0,
+        "stdout": "",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "git",
+          "diff",
+          "--name-only",
+          "HEAD",
+          "--"
+        ],
+        "cwd": "snapshot",
+        "exit_code": 0,
+        "stdout": "research/hcsn_continuation_20261218/affine_renewal/__init__.py\nresearch/hcsn_continuation_20261218/affine_renewal/operator.py\nresearch/hcsn_continuation_20261218/affine_renewal/qual_checks.py\nresearch/hcsn_continuation_20261218/affine_renewal/qualify.py\nresearch/hcsn_continuation_20261218/affine_renewal/reference.py\nresearch/hcsn_continuation_20261218/affine_renewal/state.py\nresearch/hcsn_continuation_20261218/affine_renewal/state_checks.py\nresearch/hcsn_continuation_20261218/boundary_learning/adoption.py\nresearch/hcsn_continuation_20261218/boundary_learning/adoption_checks.py\nresearch/hcsn_continuation_20261218/boundary_learning/checks.py\nresearch/hcsn_continuation_20261218/boundary_learning/decoder.py\nresearch/hcsn_continuation_20261218/boundary_learning/experiment.py\nresearch/hcsn_continuation_20261218/boundary_learning/identify.py\nresearch/hcsn_continuation_20261218/boundary_learning/model.py\nresearch/hcsn_continuation_20261218/boundary_learning/plot.py\nresearch/hcsn_continuation_20261218/boundary_learning/proof.py\nresearch/hcsn_continuation_20261218/boundary_learning/reference/liquidity_field.py\nresearch/hcsn_continuation_20261218/causal_network/__init__.py\nresearch/hcsn_continuation_20261218/causal_network/adjoint.py\nresearch/hcsn_continuation_20261218/causal_network/gpu_qualify.py\nresearch/hcsn_continuation_20261218/causal_network/gpu_run_v1/hcsn_gpu_job_v1.py\nresearch/hcsn_continuation_20261218/causal_network/gpu_run_v2/hcsn_gpu_job_v2.py\nresearch/hcsn_continuation_20261218/causal_network/independent_recompute.py\nresearch/hcsn_continuation_20261218/causal_network/model.py\nresearch/hcsn_continuation_20261218/causal_network/prepare_gpu.py\nresearch/hcsn_continuation_20261218/causal_network/prepare_gpu_report_v2.py\nresearch/hcsn_continuation_20261218/causal_network/qualify.py\nresearch/hcsn_continuation_20261218/causal_network/qualify_common.py\nresearch/hcsn_continuation_20261218/causal_network/torch_transport.py\nresearch/hcsn_continuation_20261218/controller_learning/bp.py\nresearch/hcsn_continuation_20261218/controller_learning/direct.py\nresearch/hcsn_continuation_20261218/controller_learning/experiment.py\nresearch/hcsn_continuation_20261218/controller_learning/known.py\nresearch/hcsn_continuation_20261218/controller_learning/plot.py\nresearch/hcsn_continuation_20261218/controller_learning/qualification.py\nresearch/hcsn_continuation_20261218/native/build_payload.py\nresearch/hcsn_continuation_20261218/native/run_isolated_formatter.py\nresearch/hcsn_continuation_20261218/native/verify_cloud.py\nresearch/hcsn_continuation_20261218/native/verify_native.py\nresearch/hcsn_continuation_20261218/streaming_renewal/__init__.py\nresearch/hcsn_continuation_20261218/streaming_renewal/adjoint.py\nresearch/hcsn_continuation_20261218/streaming_renewal/independent_recompute.py\nresearch/hcsn_continuation_20261218/streaming_renewal/qualification_common.py\nresearch/hcsn_continuation_20261218/streaming_renewal/qualify.py\nresearch/hcsn_continuation_20261218/streaming_renewal/qualify_derivatives.py\nresearch/hcsn_continuation_20261218/streaming_renewal/qualify_forward.py\nresearch/hcsn_continuation_20261218/streaming_renewal/state.py\nresearch/hcsn_continuation_20261218/streaming_renewal/transition.py\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "<worker-home>/.cargo/bin/just",
+          "--version"
+        ],
+        "cwd": "snapshot/codex-rs",
+        "exit_code": 0,
+        "stdout": "just 1.51.0\n",
+        "stderr": ""
+      },
+      {
+        "argv": [
+          "<worker-home>/.cargo/bin/just",
+          "fmt"
+        ],
+        "cwd": "snapshot/codex-rs",
+        "exit_code": 0,
+        "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+        "stderr": ""
+      }
+    ],
+    "recipe_identities": {
+      "justfile": {
+        "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+        "git_blob_sha1": "a215a76cf407ace9715bca39c20497014e7dd4dc",
+        "bytes": 7838
+      },
+      "scripts/format.py": {
+        "sha256": "40078eb696c3a4ca278c308de5d5ea80644db50b367da5d0d6dec3fe31a6dab5",
+        "git_blob_sha1": "4daa7e471c5ccb8b80ec8c7ebc47ddd187e1afbb",
+        "bytes": 18117
+      },
+      "scripts/just-shell.py": {
+        "sha256": "444d6b328d44abf6453b77b6acce2a0c881fc162ff30b20f352c85067797fbe9",
+        "git_blob_sha1": "bb2db6ebc4312a301ee39d2793fde16289d046d8",
+        "bytes": 2030
+      }
+    },
+    "snapshot_base": "6f7d7321285364156bec1856144d5e34624c1f34",
+    "selected_formatter_groups": [],
+    "selected_formatter_commands": [],
+    "just_version": "just 1.51.0",
+    "just_fmt": {
+      "argv": [
+        "<worker-home>/.cargo/bin/just",
+        "fmt"
+      ],
+      "cwd": "snapshot/codex-rs",
+      "exit_code": 0,
+      "stdout": "No changed files need formatting. Use --all for a full repository check.\n",
+      "stderr": ""
+    },
+    "input_files": {
+      "research/hcsn_continuation_20261218/affine_renewal/__init__.py": {
+        "sha256": "f5a8a85557e4c3622b075e8492a9e58e9cd1e743a28f2f167ce7430bb52a238a",
+        "bytes": 137
+      },
+      "research/hcsn_continuation_20261218/affine_renewal/operator.py": {
+        "sha256": "48c888b2066d59f9b2174ac7b44d3bf078b4584ccb1c194b4b612642d0d9ed50",
+        "bytes": 5142
+      },
+      "research/hcsn_continuation_20261218/affine_renewal/qual_checks.py": {
+        "sha256": "8756162a3fc9cefb9a509024cf820052970ee0606621ddc00e191763c0b86545",
+        "bytes": 5062
+      },
+      "research/hcsn_continuation_20261218/affine_renewal/qualify.py": {
+        "sha256": "f16fe8a35c0cd50438a66cdcc48b8fae871ed4d23253fb8db00fe5b81cc9e0dc",
+        "bytes": 5265
+      },
+      "research/hcsn_continuation_20261218/affine_renewal/reference.py": {
+        "sha256": "2737822df696c1ca0deb329892a478933daa7c2c970ea343f60534b2ad9ec809",
+        "bytes": 1738
+      },
+      "research/hcsn_continuation_20261218/affine_renewal/state.py": {
+        "sha256": "46b2fead5fb5f1b8243df2d8288089fc7f1ec5ac87073329221b385fa4de8cc0",
+        "bytes": 6881
+      },
+      "research/hcsn_continuation_20261218/affine_renewal/state_checks.py": {
+        "sha256": "8c4c84d13353b1115da199d1968e84becd6531eded37b73c8957817f9ee12fed",
+        "bytes": 5059
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/adoption.py": {
+        "sha256": "7c1f067343b1f8dd29f6b44a2aeb39e61ea1b9ed2ae6e2240b9822575add5a1a",
+        "bytes": 3147
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/adoption_checks.py": {
+        "sha256": "95953a8a0fcd65abc868d5d19c0e41000491ce503e16e9cc24a57a679999ca7b",
+        "bytes": 4601
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/checks.py": {
+        "sha256": "5159b9681dba1b4ffbb2fe4811fbaaa18f95566a55dc66494bf7c6eac30899ec",
+        "bytes": 2480
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/decoder.py": {
+        "sha256": "c0f273a0715e862b44c8b026f522333d625d11700be6042fb7b6d3ed1b5e3cde",
+        "bytes": 4268
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/experiment.py": {
+        "sha256": "30bb79fe6cfd20ddc60bf4b4c070aed75f01c5cc59b2ac45f1c1f8e43475ed32",
+        "bytes": 11171
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/identify.py": {
+        "sha256": "1d59dd12befd8f81cc2739cd4e673699c6ee87ef56d7c81b810f9f04252e3b31",
+        "bytes": 5068
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/model.py": {
+        "sha256": "cbc36ef8d2f9542fafc9a2dd5e702200b4aa31fff4de44ea8db0d71db6b5582e",
+        "bytes": 4450
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/plot.py": {
+        "sha256": "6a7d1e118344ee7ea6dce73f866378c02677c393b861f100dab232141bebd116",
+        "bytes": 2822
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/proof.py": {
+        "sha256": "5465a146c3eb8bc47f372933f4bea484cb7c04a0d020126cac65ecbb5a1bf0ff",
+        "bytes": 3564
+      },
+      "research/hcsn_continuation_20261218/boundary_learning/reference/liquidity_field.py": {
+        "sha256": "807a07ecba6341ea4f05884ead447e5e44b7fa2ce6f5d3aa3c1ec502f3c7e903",
+        "bytes": 6444
+      },
+      "research/hcsn_continuation_20261218/causal_network/__init__.py": {
+        "sha256": "9e673dc5d30c426934b13ebd4290f49f0749e76c64ca8a00e52fc75b6f374363",
+        "bytes": 237
+      },
+      "research/hcsn_continuation_20261218/causal_network/adjoint.py": {
+        "sha256": "8c25633bd5610ff5631e0ccc76b663cd1c62987a4bccf2a9a73e09beec114de6",
+        "bytes": 2887
+      },
+      "research/hcsn_continuation_20261218/causal_network/gpu_qualify.py": {
+        "sha256": "351e9f8f22c8d284a91e52a243eb42c8e1715bf93332d7f9281b7d53efc04e41",
+        "bytes": 10431
+      },
+      "research/hcsn_continuation_20261218/causal_network/gpu_run_v1/hcsn_gpu_job_v1.py": {
+        "sha256": "36230bd39fb78696ad6f85c37c593b0d013d3569ddb10540e2308598f3fa5f5e",
+        "bytes": 53189
+      },
+      "research/hcsn_continuation_20261218/causal_network/gpu_run_v2/hcsn_gpu_job_v2.py": {
+        "sha256": "1bf2186508552d60b3086dae84afebeec211da22ec45b4977e7f42a8ac731efd",
+        "bytes": 54272
+      },
+      "research/hcsn_continuation_20261218/causal_network/independent_recompute.py": {
+        "sha256": "6888ba43751ecf3412bf3c8d42217680c2cd41b343b45e5db949c7892f367e66",
+        "bytes": 8710
+      },
+      "research/hcsn_continuation_20261218/causal_network/model.py": {
+        "sha256": "c99e9aeb56e9d7e7407eae9efb610f48123a78d100a4331e43f9aecc254283b4",
+        "bytes": 6489
+      },
+      "research/hcsn_continuation_20261218/causal_network/prepare_gpu.py": {
+        "sha256": "6b160b41076c43ec3eeb06312febfbd12e9c3afaf18523745bc5d386fa8686e5",
+        "bytes": 4780
+      },
+      "research/hcsn_continuation_20261218/causal_network/prepare_gpu_report_v2.py": {
+        "sha256": "5e4d6364fde80b7e1660d1faa43c2469cf1233525a34e844b6ed0b77305d503d",
+        "bytes": 3167
+      },
+      "research/hcsn_continuation_20261218/causal_network/qualify.py": {
+        "sha256": "9393f79ded009938775cf994e56a380dce8efb0fd10318b6a7681c5fbca20738",
+        "bytes": 8118
+      },
+      "research/hcsn_continuation_20261218/causal_network/qualify_common.py": {
+        "sha256": "c521cbacf0e8005ce4aa4203659a96dd0c186e56aa4e820fdf1c174d4495d79f",
+        "bytes": 3191
+      },
+      "research/hcsn_continuation_20261218/causal_network/torch_transport.py": {
+        "sha256": "fde9becb7781b5d31c922f014c3f4a83128012e753a58dcc447a300e66b1a867",
+        "bytes": 9705
+      },
+      "research/hcsn_continuation_20261218/controller_learning/bp.py": {
+        "sha256": "62df498b3890dbe6a3446645e356788e1aa8b6844d4e9469511428eab50a396e",
+        "bytes": 4661
+      },
+      "research/hcsn_continuation_20261218/controller_learning/direct.py": {
+        "sha256": "5041f406ab8bebbb713d09ebb850275cca55abc7cc09845176a54a547fb391ec",
+        "bytes": 2580
+      },
+      "research/hcsn_continuation_20261218/controller_learning/experiment.py": {
+        "sha256": "b2de57316f4ddd68eb610648f8031b67b639b11afc4dea9e4c821beb6b9e9ca6",
+        "bytes": 15598
+      },
+      "research/hcsn_continuation_20261218/controller_learning/known.py": {
+        "sha256": "b5fd728f35f96f1b88597b28a4e80f4ae3d2bc02de5f40ea5b7c9a134e6487f8",
+        "bytes": 4481
+      },
+      "research/hcsn_continuation_20261218/controller_learning/plot.py": {
+        "sha256": "7aaa224c70ee2fb230b8a9edca07b174920bcb2c1ea4e73e785cc24973a5fc09",
+        "bytes": 4147
+      },
+      "research/hcsn_continuation_20261218/controller_learning/qualification.py": {
+        "sha256": "77668f886fab1ea44b100b531eecfc7a50d722c298e9a0291ea4801f1d0ef725",
+        "bytes": 3995
+      },
+      "research/hcsn_continuation_20261218/native/build_payload.py": {
+        "sha256": "7511c726bc69f1417f675bb703eb4e7978c1888e721daa9ecf8c88df32a1d63b",
+        "bytes": 10143
+      },
+      "research/hcsn_continuation_20261218/native/run_isolated_formatter.py": {
+        "sha256": "30f44885914d233975a2696e600a85423c63c3b9a52915851b33c7270d347945",
+        "bytes": 5188
+      },
+      "research/hcsn_continuation_20261218/native/verify_cloud.py": {
+        "sha256": "fea5bf8a5e68009605515d9da7bbd3133cfaf159acaafe28484617382e2f0b0b",
+        "bytes": 4640
+      },
+      "research/hcsn_continuation_20261218/native/verify_native.py": {
+        "sha256": "1aad1dec7dbe647f8b53e51b4a45fab1e28ce8d231220307f650d7ea631e5d4d",
+        "bytes": 6364
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/__init__.py": {
+        "sha256": "3acf87cc2e60b5f48c647effcec46c35f2398370206fbbde31c48246df8916c9",
+        "bytes": 75
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/adjoint.py": {
+        "sha256": "43a35278e858e08d7623defd8c2a5ef72737c351b9d1975d4c02c314ceb047ed",
+        "bytes": 5540
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/independent_recompute.py": {
+        "sha256": "78df51649b03409069887ea21249149c8b45b87e8eb9a587f72cc121771f0e9a",
+        "bytes": 8591
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/qualification_common.py": {
+        "sha256": "cf76004873e331aeba12dc0d14d55141dc6aa40b3d0f7ce57683f36f247e75c6",
+        "bytes": 1849
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/qualify.py": {
+        "sha256": "d177c622f18fcf27b27bf89517494969a40923ca88d1435254d4dac78ed9c861",
+        "bytes": 3729
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/qualify_derivatives.py": {
+        "sha256": "8f83de75f7d5f06b1ce63bdc419f780f2f851fdd71277a3dfd313c25b06cc83a",
+        "bytes": 6780
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/qualify_forward.py": {
+        "sha256": "83345699937e2f4a294ecf2cbbf93e99a31ddc510fe0c80f03b7d8108a59c134",
+        "bytes": 5345
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/state.py": {
+        "sha256": "aa450d6f07bbd3a4c717ff7d542d1ff7314ec14093c3faedcbf029e5becfcf16",
+        "bytes": 7442
+      },
+      "research/hcsn_continuation_20261218/streaming_renewal/transition.py": {
+        "sha256": "1747a61c8b99192023216bbe8769191306063ad082ede410e2943ec7cbfedd5e",
+        "bytes": 6400
+      }
+    },
+    "input_bytes_unchanged": true,
+    "required_just_fmt_executed": true,
+    "format_command_succeeded": true,
+    "research_python_selected": false,
+    "full_tree_format_check": false,
+    "finished_unix_ns": 1797644889088768000,
+    "owned_temporary_root_removed": true
+  },
+  "claim_limits": {
+    "exact_pinned_repository_recipe_executed": true,
+    "isolated_scoped_git_snapshot": true,
+    "full_repository_checkout": false,
+    "research_python_selected": false,
+    "full_repository_ci": false
+  }
+}

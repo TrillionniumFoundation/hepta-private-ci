@@ -163,3 +163,67 @@ then releases only that task's owned runtime. This readiness check allocated
 no GPU. A meaningful frozen Torch forward/backward/learning task is a separate
 experiment with its own request, source hash, device arithmetic evidence, and
 terminal collection receipt.
+
+## Completed Colab T4 qualification
+
+The separate frozen reporter-v2 job has now completed through the official
+router. `cloud_collection_v2.json` records `COLLECTED`, a single science
+submission, stopped cloud execution, and a confirmed release of its owned T4
+runtime. The original 1,800-second v1 plan was rejected before a request was
+created; its rejection is retained in `cloud_plan_rejection_v1.json`. The
+accepted v2 used a 600-second provider cap and a 480-second scientific budget.
+Its task-specific measured scientific elapsed time was **39.64 seconds**.
+
+The actual device was Tesla T4 with Torch `2.14.1+cu130`; all compared arrays are
+binary64. The two-neuron causal transport uses 128 quadrature nodes. It passed
+all **44 CPU/CUDA/manual-adjoint parity records** and all six paired timing
+records. Independent recomputation from the downloaded raw NPZ gives maximum
+absolute gradient error `1.0658141036401503e-14` and maximum absolute value
+error `3.9968028886505635e-15` against the frozen manual NumPy oracles.
+
+| Steps | Batch | CPU median (ms) | T4 median (ms) | CPU / T4 |
+| ---: | ---: | ---: | ---: | ---: |
+| 8 | 1 | 35.968 | 63.001 | 0.571 |
+| 8 | 8 | 111.724 | 63.347 | 1.764 |
+| 8 | 32 | 509.565 | 67.187 | 7.584 |
+| 16 | 1 | 75.620 | 106.991 | 0.707 |
+| 16 | 8 | 293.601 | 116.184 | 2.527 |
+| 16 | 32 | 1192.372 | 125.148 | 9.528 |
+
+The CPU side used one thread in the same Colab environment. Each timing uses
+two warmups and seven paired repetitions, alternating CPU-first and CUDA-first
+order. The timed operation is this implementation's guarded forward plus
+backward, including parameter views; profile constants, device transfer and
+cold start are excluded. Batch 1 is slower on the T4. These measurements do
+not compare model quality, end-to-end training, a Transformer, or a traditional
+SNN. They show that this finite transport and its BP path actually run on the
+requested accelerator, and that batching changes its implementation cost.
+
+The exact collected files are in `cloud_v2_artifacts/`. Their manifest hashes
+were independently matched by direct bounded binary reads after collection.
+`verify_cloud.py` checks artifact identities, final completion, protocol, all
+raw parity arrays, the complete expected case set, and every timing ratio:
+
+```sh
+python verify_cloud.py
+```
+
+The first controller process for collection had an unobserved launch. Its
+exact process identity was reconciled and then fenced; its historical outcome
+remains unknown. The original router request was inspected and collection was
+resumed for that same immutable cloud request. Allocation and science were
+not repeated. The final router receipt confirms one release attempt and the
+released runtime. Private account identities, endpoints, and kernel identifiers
+are omitted from the published lifecycle record.
+
+The required repository `just fmt` command also ran on a configured desktop
+worker with the exact pinned repository recipe in an isolated Git snapshot.
+`formatter_evidence_01.json` records the first 31-file Python snapshot and
+the recipe hashes. `formatter_evidence_02.json` records the later **48-file**
+snapshot, including both frozen GPU scripts, the controller-learning sources,
+and both delivered evidence checkers. The second command exited zero, retained
+identical input bytes, and removed its owned temporary directory. A subsequent
+local hash comparison found no changed or newly added Python file.
+The repository's selector includes no `research/` Python
+formatter group, so a successful command is not a Python-style or full-tree
+CI claim. Later source additions require their own final snapshot receipt.
