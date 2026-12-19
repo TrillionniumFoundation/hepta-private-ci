@@ -14,6 +14,7 @@ use crate::MAX_CELL_HEAD_Q24_V1;
 #[path = "masked_head_ridge.rs"]
 mod ridge;
 pub use ridge::MaskedHeadActionFitV1;
+pub use ridge::MaskedHeadParameterErrorMethodV1;
 pub use ridge::MaskedHeadRidgeConfigV1;
 pub use ridge::MaskedHeadRidgeFitV1;
 pub use ridge::solve_masked_head_ridge_v1;
