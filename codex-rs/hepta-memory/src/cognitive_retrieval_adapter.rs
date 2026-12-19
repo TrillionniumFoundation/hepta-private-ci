@@ -169,7 +169,9 @@ pub fn execute_owner_observation(
     )
     .map_err(|error| match error {
         GeneratorErrorV1::Recall(RecallErrorV1::NativeBoundary) => {
-            CognitiveStoreError::NativeBoundary("native candidate score/OOD admission failed".into())
+            CognitiveStoreError::NativeBoundary(
+                "native candidate score/OOD admission failed".into(),
+            )
         }
         error => CognitiveStoreError::Conflict(error.to_string()),
     })?;
