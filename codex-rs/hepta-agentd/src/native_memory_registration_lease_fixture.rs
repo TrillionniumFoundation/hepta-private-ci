@@ -1,3 +1,5 @@
+#![cfg(test)]
+
 //! Real lease history for the independently registered source fixture.
 
 use codex_hepta_contracts::AgentId;

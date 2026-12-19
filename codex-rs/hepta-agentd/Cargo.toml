@@ -143,6 +143,7 @@ windows-sys = { version = "0.52", features = [
 
 [target.'cfg(target_os = "linux")'.dependencies]
 codex-hepta-hos2-io = { path = "../hepta-hos2-io" }
+codex-hepta-supervisor = { workspace = true }
 hepta-control-core = { path = "../../apps/hepta-control-ui/rust/core", optional = true }
 
 [dev-dependencies]

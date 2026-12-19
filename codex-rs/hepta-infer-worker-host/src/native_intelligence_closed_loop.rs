@@ -15,8 +15,12 @@ use codex_hepta_agentd::AgentdIntelligenceProductRunnerV1;
 use codex_hepta_agentd::RunPhase;
 use codex_hepta_infer_core::durable_control::DurableInferenceControl;
 use codex_hepta_types::Digest32;
-use tokio::sync::Mutex;
 use tokio_util::sync::CancellationToken;
+
+#[path = "native_intelligence_control_owner.rs"]
+mod control_owner;
+
+use control_owner::ControlOwner;
 
 use super::AppServerModelDriver;
 use super::NativeAdmission;
@@ -29,7 +33,7 @@ use super::Result;
 /// it never reopens it, fabricates a FinalUse grant or derives Observer evidence.
 pub struct NativeIntelligenceClosedLoopHostV1 {
     driver: AppServerModelDriver,
-    control: Mutex<DurableInferenceControl>,
+    control: ControlOwner,
     runner: Arc<AgentdIntelligenceProductRunnerV1>,
     learning: Arc<AgentdIntelligenceLearningHostV1>,
     evidence: Arc<dyn AgentdIntelligenceOutcomeEvidenceV1>,
@@ -52,7 +56,7 @@ impl NativeIntelligenceClosedLoopHostV1 {
         }
         Ok(Self {
             driver,
-            control: Mutex::new(control),
+            control: ControlOwner::new(control),
             runner,
             learning,
             evidence,
@@ -96,12 +100,11 @@ impl NativeIntelligenceClosedLoopHostV1 {
         let prompt = std::str::from_utf8(prompt.payload())
             .map_err(|e| run.fail(e))?
             .to_owned();
-        let mut control = tokio::time::timeout_at(
-            tokio::time::Instant::from_std(deadline),
-            self.control.lock(),
-        )
-        .await
-        .map_err(|_| run.fail("original native owner wait exceeded its cutoff"))?;
+        let mut control = self
+            .control
+            .checkout_until(deadline)
+            .await
+            .map_err(|error| run.fail(error))?;
         // Revalidate after the actual control-owner wait, before reservation.
         run.require_current().map_err(|e| run.fail(e))?;
         let input = NativeBoundedIntelligenceRunV1 {
@@ -117,9 +120,10 @@ impl NativeIntelligenceClosedLoopHostV1 {
         };
         let cancellation = CancellationToken::new();
         let output = {
+            let journal = control.journal_mut().map_err(|error| run.fail(error))?;
             let operation = self
                 .driver
-                .run_intelligence_until(&mut control, input, &cancellation);
+                .run_intelligence_until(journal, input, &cancellation);
             tokio::pin!(operation);
             let result = tokio::select! {
                 biased;

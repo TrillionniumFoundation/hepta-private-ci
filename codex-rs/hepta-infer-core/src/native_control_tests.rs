@@ -458,13 +458,48 @@ fn codex_bound_terminal_requires_adapter_correlation_witness() {
 #[test]
 fn journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes() {
     use std::io::Write;
+
+    use codex_hepta_types::Digest32;
+
+    use crate::durable_control::capture::native_capture_request_v1;
+
     let path = path("byte-budget");
     let mut control = DurableInferenceControl::open(&path, 8).unwrap();
+    // Retain a completed capture at its original native record cut. This is a
+    // real shared-journal history which native-only compaction cannot replace.
+    start(&mut control, "capture-owner");
+    let mut captured_output = output(NativeRunStatus::Completed, Some(0));
+    captured_output.owner_authority = NativeOwnerAuthority::ObservedReady;
+    let captured_native = control
+        .settle_native("capture-owner", captured_output)
+        .unwrap();
+    let capture = native_capture_request_v1(
+        &captured_native,
+        Digest32::of_bytes(b"ledger"),
+        Digest32::of_bytes(b"observer"),
+        Digest32::of_bytes(b"predecessor"),
+        "{}".to_string(),
+    )
+    .unwrap();
+    control.begin_native_capture(capture.clone()).unwrap();
+    let captured = control
+        .record_native_capture_response(
+            "capture-owner",
+            &capture.attempt_id,
+            &capture.request_digest,
+            "{}".to_string(),
+        )
+        .unwrap();
+    assert_eq!(control.capture.pending_response_bytes(), 0);
     start(&mut control, "r1");
     let mut observed = output(NativeRunStatus::Completed, Some(0));
     observed.output = "x".repeat(1024 * 1024);
+    let mut rejected = false;
     for tokens in 0..128 {
         observed.observed_output_tokens = Some(tokens);
+        // Token-only refinements deliberately use a small event. Change a
+        // permitted observation field so every iteration persists the payload.
+        observed.stop_reason = Some(format!("byte-budget-{tokens}"));
         let before = control.native_record("r1").unwrap().clone();
         let bytes_before = std::fs::metadata(&path).unwrap().len();
         match control.settle_native("r1", observed.clone()) {
@@ -474,14 +509,28 @@ fn journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes() {
                 assert_eq!(control.native_record("r1"), Some(&before));
                 assert_eq!(std::fs::metadata(&path).unwrap().len(), bytes_before);
                 assert!(bytes_before > super::super::MAX_JOURNAL_BYTES / 2);
+                assert_eq!(control.native.checkpoint_generation, 0);
+                assert_eq!(
+                    control.native_capture_record("capture-owner").unwrap(),
+                    Some(&captured)
+                );
+                rejected = true;
                 break;
             }
         }
     }
+    assert!(
+        rejected,
+        "the fixture must reach the real journal byte limit"
+    );
     let expected = control.native_record("r1").unwrap().clone();
     drop(control);
     let control = DurableInferenceControl::open(&path, 8).unwrap();
     assert_eq!(control.native_record("r1"), Some(&expected));
+    assert_eq!(
+        control.native_capture_record("capture-owner").unwrap(),
+        Some(&captured)
+    );
     drop(control);
     // A syntactically valid extra observation still exceeds the total budget.
     let event = Event::Observe {
@@ -497,6 +546,7 @@ fn journal_byte_budget_rejects_before_append_and_replay_checks_actual_bytes() {
     writeln!(file, "{JOURNAL_PREFIX}{json}").unwrap();
     drop(file);
     let oversized_bytes = std::fs::metadata(&path).unwrap().len();
+    assert!(oversized_bytes > super::super::MAX_JOURNAL_BYTES);
     assert!(matches!(
         DurableInferenceControl::open(&path, 8),
         Err(Error::CapacityExceeded)
