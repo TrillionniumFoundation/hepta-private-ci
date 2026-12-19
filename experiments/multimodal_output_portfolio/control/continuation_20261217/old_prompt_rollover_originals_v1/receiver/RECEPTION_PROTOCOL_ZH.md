@@ -1,0 +1,23 @@
+# 两份旧 Agentd 工程失败 ZIP：固定本地原件接收
+
+这是既有1586981003114d925c5c8ea3402468ecd9ca3378纯数据接收器的两份身份派生，未执行。每份只作九处唯一替换，删除原 ledger 的 prior_address_space_request_failed_job 叙事；精确正反恢复见 624f01d496cdcf19172179a1fa3bea099bb1e57a。
+源码内部信号60秒、CPU软10/硬12秒、单文件FSIZE64MiB、CORE0、无RLIMIT_AS，全部原字不变；1024中央目录项、16MiB总解压、8MiB单成员、路径/类型拒绝、全成员CRC/SHA/Git、create-only原件保留逻辑均不变。
+固定解释器/usr/bin/python3与-I -S -B -u -c来自真正成功的原接收START026252608339f3c1b96e25bfd0b1720272400631。新PROCESS明确提出外层60秒/CPUQuota100/nice5；这些外层字段不是从旧START恢复的历史事实。MemoryMax省略，不添加Mac物理内存界或AS限制。
+外层硬终止可能妨碍最终RECEPTION写入；此时按实际H终态保留失败，不能把无报告当成功。没有自动重试、第二次HTTP、删除、候选import或科学执行。
+
+Prompt绑定run50406283311/artifact17281227780；既存ZIP1844841B/SHA6c5e309d67fc7c24a6555e23c74ec8c5bb7a7e1150191a82ed6ae6e2e17f0aba。
+canonical=/private/tmp/hepta-ndu-prompt-reception-iew1q2hs/artifact.zip。
+version=16777232:757366207:1844841:1797645991154998839:1797645991155420879。
+实际下载job1a28c0ce9fc-774e-6eb1/request89cba6ff7976495f91a5dcbb86e157206bda89479c8e62cb23077950d43a404f由ROOT交付。
+新输出/Users/qianqi/HeptaRuntimeTasks/ndu-prompt-original-50406283311-v1，必须原先不存在。
+
+Rollover绑定run50410430082/artifact17282666363；既存ZIP1886627B/SHA914988d53c39cd90603d61bd69c7f9660f1a92b31771ebc5cd52e9044efe7fab。
+canonical=/private/tmp/hepta-ndu-rollover-reception-4vj5ahpx/artifact.zip。
+version=16777232:757367157:1886627:1797645999104328978:1797645999104588102。
+实际下载job1a28c0cffa5-774e-6eb5/request651f65d587f3412669fa14fae046bab248d183023cba9e8041e3934b594a11ab由ROOT交付。
+新输出/Users/qianqi/HeptaRuntimeTasks/ndu-rollover-original-50410430082-v1，必须原先不存在。
+
+两个PROCESS各含其完整固定源码和一行canonical/version stdin，未含临时URL或凭据。叶路径O_NOFOLLOW及fd版本前后核验、整个ZIP平台SHA门来自原接收器；哈希保证本次读取的原字，不声称永久路径lease。
+此步只闭合ZIP/member身份；artifact manifest、命令returncode、JUnit、前后源码和失败因果需要读取实际解包原件后继续独立核验。此前已知两组合步骤failure，不据此猜测具体编译或断言原因。
+本包不是新joint16,039,614B原件的接收器；不把这两个旧包的16MiB解压门外推到新joint。
+原件仅Git创建并全文读回；0AST/import/候选执行/H启动/ref。ROOT独立审阅后唯一启动。

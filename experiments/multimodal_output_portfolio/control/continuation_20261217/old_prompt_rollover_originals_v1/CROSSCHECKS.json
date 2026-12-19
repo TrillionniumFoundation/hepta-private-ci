@@ -1,0 +1,325 @@
+{
+  "schema": "hepta.old-agentd-actual.crosschecks.v1",
+  "reviewer_ran_candidate": false,
+  "results": [
+    {
+      "schema": "hepta.old-agentd-actual.readonly-peer-checks.v1",
+      "kind": "prompt",
+      "manifest_members": 449,
+      "member_identity_crosscheck_failures": [],
+      "gate_unlisted": [],
+      "outer_paths": [
+        "setup/rustup.stderr",
+        "setup/rustup.stdout",
+        "workflow_context.json",
+        "workflow_metadata.sha256",
+        "workflow_steps.json"
+      ],
+      "all_commands": 36,
+      "all_commands_group_absent": true,
+      "reported_pins": 84,
+      "source_pins": 82,
+      "engineering_pins": 2,
+      "snapshots": [
+        {
+          "name": "before_build",
+          "files": 82,
+          "patch": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pinned_bytes_unchanged": true,
+          "worktree_clean": true,
+          "tracked_changed": [],
+          "untracked": []
+        },
+        {
+          "name": "before_test",
+          "files": 82,
+          "patch": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pinned_bytes_unchanged": true,
+          "worktree_clean": true,
+          "tracked_changed": [],
+          "untracked": []
+        },
+        {
+          "name": "final",
+          "files": 82,
+          "patch": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pinned_bytes_unchanged": true,
+          "worktree_clean": true,
+          "tracked_changed": [],
+          "untracked": []
+        }
+      ],
+      "junit_paths": [],
+      "source": "fc46c116600bc1e40e1c3308d6c57624887a4213",
+      "tree": "ad55c926951eb0d146e61ed5d800955a0f7c5e27",
+      "event": "be456d9cdef0b96e3eaf74186ad04a779a609183",
+      "phases": {
+        "build_codex": {
+          "argv": [
+            "/home/runner/.cargo/bin/cargo",
+            "build",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex"
+          ],
+          "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+          "elapsed_seconds": 1286.8176283836365,
+          "exit_code": 0,
+          "group_absent": true,
+          "label": "build_codex",
+          "pgid": 3021,
+          "pid": 3021,
+          "start_unix": 1797639545.6389797,
+          "state": "completed",
+          "stderr": {
+            "bytes": 110009,
+            "git_blob": "bfaf98f9cc54a338cab11d5ef426b2ba8e2b8ea5",
+            "path": "logs/23_build_codex.stderr",
+            "sha256": "aa9db465d13e1400adfaa4daa68f6ca9671d29ae5b49ea75ff1114e1d76ebffd"
+          },
+          "stdout": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "path": "logs/23_build_codex.stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timeout_seconds": 1800
+        },
+        "just_fix": {
+          "exit_code": null,
+          "state": "not_started"
+        },
+        "just_fmt": {
+          "exit_code": null,
+          "state": "not_started"
+        },
+        "just_test": {
+          "argv": [
+            "/home/runner/.cargo/bin/just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--success-output",
+            "immediate"
+          ],
+          "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+          "elapsed_seconds": 780.0025148391724,
+          "error": "ValueError('command exit 101')",
+          "exit_code": 101,
+          "group_absent": true,
+          "label": "just_test",
+          "pgid": 47907,
+          "pid": 47907,
+          "start_unix": 1797640834.6957438,
+          "state": "completed",
+          "stderr": {
+            "bytes": 64684,
+            "git_blob": "6920de1cd5b10e28cdc966999f19ce84510b7852",
+            "path": "logs/30_just_test.stderr",
+            "sha256": "3cd56b652e4d6e320ab0792f695c22967a3f1f955104f62a2866d7e42a6062e6"
+          },
+          "stdout": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "path": "logs/30_just_test.stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timeout_seconds": 1800
+        }
+      },
+      "limits": {
+        "build_codex": 1800,
+        "cleanup": 2,
+        "command_deadline": 4500,
+        "final_capture": 90,
+        "fix": 600,
+        "fmt": 120,
+        "short": 30,
+        "test": 1800
+      },
+      "gate_passed": false,
+      "tests_passed": false,
+      "test_source_unchanged_flag": false,
+      "postprocessed_content_tested": false
+    },
+    {
+      "schema": "hepta.old-agentd-actual.readonly-peer-checks.v1",
+      "kind": "rollover",
+      "manifest_members": 465,
+      "member_identity_crosscheck_failures": [],
+      "gate_unlisted": [],
+      "outer_paths": [
+        "setup/rustup.stderr",
+        "setup/rustup.stdout",
+        "workflow_context.json",
+        "workflow_metadata.sha256",
+        "workflow_steps.json"
+      ],
+      "all_commands": 36,
+      "all_commands_group_absent": true,
+      "reported_pins": 88,
+      "source_pins": 86,
+      "engineering_pins": 2,
+      "snapshots": [
+        {
+          "name": "before_build",
+          "files": 86,
+          "patch": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pinned_bytes_unchanged": true,
+          "worktree_clean": true,
+          "tracked_changed": [],
+          "untracked": []
+        },
+        {
+          "name": "before_test",
+          "files": 86,
+          "patch": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pinned_bytes_unchanged": true,
+          "worktree_clean": true,
+          "tracked_changed": [],
+          "untracked": []
+        },
+        {
+          "name": "final",
+          "files": 86,
+          "patch": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "pinned_bytes_unchanged": true,
+          "worktree_clean": true,
+          "tracked_changed": [],
+          "untracked": []
+        }
+      ],
+      "junit_paths": [],
+      "source": "ca42f670e3e2501363d22f952df578a314290b14",
+      "tree": "7ce64db75d0180d7a24c036e37cf5c96f3d30d17",
+      "event": "fce24774605f9db73032f501c27c46024afe3640",
+      "phases": {
+        "build_codex": {
+          "argv": [
+            "/home/runner/.cargo/bin/cargo",
+            "build",
+            "--locked",
+            "-p",
+            "codex-cli",
+            "--bin",
+            "codex"
+          ],
+          "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+          "elapsed_seconds": 844.5644426345825,
+          "exit_code": 0,
+          "group_absent": true,
+          "label": "build_codex",
+          "pgid": 2552,
+          "pid": 2552,
+          "start_unix": 1797641006.4504783,
+          "state": "completed",
+          "stderr": {
+            "bytes": 110009,
+            "git_blob": "91ef038723bca3ad20dec6825d894a751cfded40",
+            "path": "logs/23_build_codex.stderr",
+            "sha256": "040b85b413d7d0e06706cb5267324b44de7380b968f35d4566a9029bf04da473"
+          },
+          "stdout": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "path": "logs/23_build_codex.stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timeout_seconds": 1800
+        },
+        "just_fix": {
+          "exit_code": null,
+          "state": "not_started"
+        },
+        "just_fmt": {
+          "exit_code": null,
+          "state": "not_started"
+        },
+        "just_test": {
+          "argv": [
+            "/home/runner/.cargo/bin/just",
+            "test",
+            "--locked",
+            "-p",
+            "codex-hepta-agentd",
+            "--success-output",
+            "immediate"
+          ],
+          "cwd": "/home/runner/work/hepta-private-ci/hepta-private-ci/source/codex-rs",
+          "elapsed_seconds": 493.6039276123047,
+          "error": "ValueError('command exit 101')",
+          "exit_code": 101,
+          "group_absent": true,
+          "label": "just_test",
+          "pgid": 47383,
+          "pid": 47383,
+          "start_unix": 1797641852.8142395,
+          "state": "completed",
+          "stderr": {
+            "bytes": 64684,
+            "git_blob": "587bfd7663f2f0079499cf4cdb82c1cb6d2ab1cb",
+            "path": "logs/30_just_test.stderr",
+            "sha256": "07f61d051132a6d7c974bf2d4b6d0a731393d35c35c82a54f29bd5e353c29329"
+          },
+          "stdout": {
+            "bytes": 0,
+            "git_blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+            "path": "logs/30_just_test.stdout",
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          "timeout_seconds": 1800
+        }
+      },
+      "limits": {
+        "build_codex": 1800,
+        "cleanup": 2,
+        "command_deadline": 4500,
+        "final_capture": 90,
+        "fix": 600,
+        "fmt": 120,
+        "short": 30,
+        "test": 1800
+      },
+      "gate_passed": false,
+      "tests_passed": false,
+      "test_source_unchanged_flag": false,
+      "postprocessed_content_tested": false
+    }
+  ],
+  "current_source": {
+    "commit": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+    "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+    "bytes": 9932,
+    "sha256": "91ddea45c00394c0d9ffde1783985da1bd66fd387b6e6c0d71b3c2b27b4a9014",
+    "git_blob": "d0a2a558ca394fd94a5f5cbedc6c87ee8b206dc4",
+    "lines": 163,
+    "fixed_expression": "codex_hepta_memory::workspace_binding_digest(&identity.workspace).as_str()"
+  }
+}

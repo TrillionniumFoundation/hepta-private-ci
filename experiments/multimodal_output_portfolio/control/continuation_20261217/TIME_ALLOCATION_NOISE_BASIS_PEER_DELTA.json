@@ -1,0 +1,18 @@
+{
+  "schema": "hepta.time-allocation-noise-basis.peer-scope-delta.v1",
+  "initial_blob": "3a211b40e8b43a3f4232c2f216fa49c1be17fbad",
+  "final_blob": "da87a8a499a4a4a03050db2b83b1c699c3a16633",
+  "replacements": [
+    {
+      "before": "若差距至少 τ，全部预算用于较低通道。强制所有模态同时取得正预算可能损失最优性。",
+      "after": "若差距至少 τ，最优解把全部预算用于较低通道。若只要求两通道预算严格为正而未规定统一正下界，则每个可行解的值都较低，但其上确界仍可等于原最优值，只是无法达到。若给较高通道规定累计预算至少 ετ（ε>0），则本例最优值至少损失 ετ。"
+    },
+    {
+      "before": "若 a_i=τk_i/N，k_i 为非负整数且 Σ_i k_i=N，对 a*/τ 作 largest-remainder 舍入使每坐标误差≤1/N。",
+      "after": "取整数 N≥1。τ=0 时直接有 V_N=V=min_i x_i；以下令 τ>0。若 a_i=τk_i/N，k_i 为非负整数且 Σ_i k_i=N，对 a*/τ 作 largest-remainder 舍入使每坐标误差≤1/N。"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "scientific_execution": false
+}

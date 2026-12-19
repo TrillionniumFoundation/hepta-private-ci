@@ -1,0 +1,81 @@
+{
+  "schema": "hepta.old-agentd-original-download.identity-deltas.v1",
+  "base": {
+    "git_blob": "16076b2a6542d9d6646d04c0ebe77643a0d065ca",
+    "bytes": 2491,
+    "sha256": "4a376f49149565a3fbec68fc24ce4c334a8c970b92e392a012c38368464988db",
+    "lines": 36
+  },
+  "profiles": [
+    {
+      "filename": "download_prompt_original.py",
+      "bytes": 2491,
+      "sha256": "9300c3e85ef959ab3e46664438198a719d1a7c4c8170f97f1c987df77b9ef606",
+      "git_blob": "a35ffd72cd4c6407b4d669c5f8b34baf6a9a6621",
+      "lines": 36,
+      "operations": [
+        {
+          "old": "2280878",
+          "new": "1844841"
+        },
+        {
+          "old": "f4f13b97cb2624e74b8d1fe46b6008a12bec60970423ad4382c743c190da91d2",
+          "new": "6c5e309d67fc7c24a6555e23c74ec8c5bb7a7e1150191a82ed6ae6e2e17f0aba"
+        },
+        {
+          "old": "hepta-ndu-ledger-reception-",
+          "new": "hepta-ndu-prompt-reception-"
+        },
+        {
+          "old": "17272878215",
+          "new": "17281227780"
+        }
+      ],
+      "exact_inverse": true,
+      "input_template": {
+        "schema": "hepta.root.artifact-download.v1",
+        "url": null,
+        "bytes": 1844841,
+        "sha256": "6c5e309d67fc7c24a6555e23c74ec8c5bb7a7e1150191a82ed6ae6e2e17f0aba"
+      },
+      "ready": false,
+      "root_only_execute": true
+    },
+    {
+      "filename": "download_rollover_original.py",
+      "bytes": 2493,
+      "sha256": "91a925bd340f5080f401f2db2f57a70658e175de3ae51fcaa72ed9d27c45ab2e",
+      "git_blob": "777dae4b6518cb4419e4b6b23ed947757827aea7",
+      "lines": 36,
+      "operations": [
+        {
+          "old": "2280878",
+          "new": "1886627"
+        },
+        {
+          "old": "f4f13b97cb2624e74b8d1fe46b6008a12bec60970423ad4382c743c190da91d2",
+          "new": "914988d53c39cd90603d61bd69c7f9660f1a92b31771ebc5cd52e9044efe7fab"
+        },
+        {
+          "old": "hepta-ndu-ledger-reception-",
+          "new": "hepta-ndu-rollover-reception-"
+        },
+        {
+          "old": "17272878215",
+          "new": "17282666363"
+        }
+      ],
+      "exact_inverse": true,
+      "input_template": {
+        "schema": "hepta.root.artifact-download.v1",
+        "url": null,
+        "bytes": 1886627,
+        "sha256": "914988d53c39cd90603d61bd69c7f9660f1a92b31771ebc5cd52e9044efe7fab"
+      },
+      "ready": false,
+      "root_only_execute": true
+    }
+  ],
+  "scope": "Four identity-only replacements per source. Original one GET/no-redirect/streaming hash/fsync/create-only tempfile/45-second checkpoint/20-second socket retained. No H execution; outer ROOT data-job budget remains to be bound. Actual canonical input/version for the existing receiver follows successful download.",
+  "temporary_url_in_artifact": false
+}
