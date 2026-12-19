@@ -156,6 +156,9 @@ impl DriverHost {
             // Keep the existing native-capture override when no common socket
             // root was requested.
             let fixture_root = std::env::var_os("HEPTA_NATIVE_CAPTURE_TEST_TMPDIR");
+            #[cfg(target_os = "linux")]
+            let fixture_root =
+                fixture_root.or_else(|| std::env::var_os("CODEX_BAZEL_LINUX_SOCKET_TMPDIR"));
             fixture.tempdir_in(
                 fixture_root
                     .as_deref()
