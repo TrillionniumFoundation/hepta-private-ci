@@ -1,0 +1,113 @@
+{
+  "schema": "hepta.native-cli-test-binding.source-review.v1",
+  "source_A": "ad3fbbbf8233abb0c7ccb3d937155619ede50adc",
+  "source_D": "3994a5ddf1d99d011b9bb7cd0481eae6f4110a41",
+  "published_E": "d8a26c1aac33956999375a1846f766b493e242ca",
+  "E_binding_note": "Root reports E is exactly the frozen four-file agentd delta over D; none of the dependency-resolution files reviewed here was changed by E.",
+  "source_identities": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "4a3e98fcd01c7e84e33c6aab4a70205605fde6b0a4c05b5d2b87b91516ea0dbb",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/test_support.rs",
+      "sha256": "bfb74f04b83fae7c30f96b2d3d24a1a4d2a76122a092207a26d273fa2340c76b",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/utils/cargo-bin/src/lib.rs",
+      "sha256": "a3005a8ae234eef239764512569f39f40dba1508d248ac6c4c449b0ba4751395",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/BUILD.bazel",
+      "sha256": "ee30b1de4e8b36e66044dc00a6f0d66877be983d9328a2c68b12be195bb0c6ba",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/cli/Cargo.toml",
+      "sha256": "51a56fff741e518c59fb57205e6ac7c95b1b596dc19529adc77eb86182ffaaea",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/cli/build.rs",
+      "sha256": "7c99b6fb983d233f9d46a62b1f610628359f102964f5681b079a7488262f6a1c",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/utils/build-identity/src/lib.rs",
+      "sha256": "e6af265767aad7fa81dcb74c5385e211ad8241ac688ed05ac8644e5d99e7eeb6",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-core/src/durable_history_tests.rs",
+      "sha256": "2ed6f5f02e069824e72c2975661c92d9d850e7d9bab4ab24dd525abb315bd11c",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "codex-rs/.config/nextest.toml",
+      "sha256": "e3877c879be3d52d2913bffab31aa9b2e11d51061d01e9b01355ae9906e6e8d1",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "scripts/run-nextest.py",
+      "sha256": "45c4e35d1ff24840d9e1e05331af0b89475bfe1aec3231afc56fecb8cea66127",
+      "unchanged_A_to_D": true
+    },
+    {
+      "path": "justfile",
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124",
+      "unchanged_A_to_D": true
+    }
+  ],
+  "fixture": {
+    "name": "native_app_server::tests::real_agentd_worker_accepts_fresh_context_and_rejects_final_use_tombstone",
+    "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+    "lines": "512-568",
+    "platform": "cfg(unix); no ignore attribute",
+    "binary_resolution_priority": [
+      "HEPTA_COGNITIVE_TEST_CODEX_EXE",
+      "Bazel codex-rs/cli/codex runfile",
+      "codex_utils_cargo_bin::cargo_bin(\"codex\")"
+    ]
+  },
+  "lookup": {
+    "cargo_bin_lines": "38-72",
+    "environment": "CARGO_BIN_EXE_codex",
+    "fallback": "codex executable beside test executable, or parent of its deps directory",
+    "builds_binary": false,
+    "verifies_source_commit_or_binary_hash": false,
+    "Bazel_declared_dependency": "hepta-infer-worker-host/BUILD.bazel:7 test_data_extra //codex-rs/cli:codex"
+  },
+  "host_semantics": {
+    "path": "codex-rs/hepta-agentd/src/test_support.rs",
+    "path_checks": "84-92 absolute + canonicalize + regular file only",
+    "runtime_binding": "149-158 run_app_server in current test process; supplied executable is Arg0DispatchPaths.codex_self_exe for CLI re-entry helpers",
+    "source_identity_checked_by_fixture": false
+  },
+  "necessary_gate_conditions": [
+    "Build codex-cli --bin codex --locked in the same pinned candidate checkout used by the test, with retained actual format/source delta and Cargo.lock identity. No clean rebuild is required merely to discard a valid incremental cache.",
+    "Bind HEPTA_COGNITIVE_TEST_CODEX_EXE to the canonical absolute result from that candidate build and retain executable SHA256 plus build exit/status/source evidence. A target/debug file existing from A is not E build provenance.",
+    "Binary SHA need not differ from A if its reachable code is unchanged; source-bound build evidence, not forced hash change, is the requirement.",
+    "Explicitly select codex-hepta-agentd for D/E tests. Running only A core/worker-host/neuron packages compiles agentd as a dependency but does not execute its cfg(test) suites.",
+    "Use the existing just test / run-nextest wrapper from the candidate source. Scoped fresh metadata still invokes Cargo compilation; no reused-binaries/archive substitution is implied."
+  ],
+  "build_identity_limitation": {
+    "path": "codex-rs/utils/build-identity/src/lib.rs",
+    "lines": "46-74",
+    "ordinary_build": "unbound by design; BuildIdentity does not inspect Git",
+    "release_exact": "CODEX_RELEASE_SOURCE_SHA requires CODEX_BUILD_SOURCE_DIRTY=false; do not assert clean exact identity for a checkout with a retained format delta"
+  },
+  "skip_review": {
+    "actual_current_SKIP_log": "not received/read in this review at creation",
+    "source_explicit_ignore_count_in_A_three_packages": 1,
+    "candidate": "durable_control::history_tests::bounded_single_writer_history_emits_append_update_recovery_memory_and_disk_curve",
+    "path": "codex-rs/hepta-infer-core/src/durable_history_tests.rs",
+    "lines": "23-25",
+    "reason": "explicit bounded real-filesystem history measurement",
+    "not_claimed_as_actual_skip_without_log": true,
+    "platform_exclusions": "Mac compiles out Linux-only final_use_process integration and Linux issuer process-pin tests; those are not the same as a nextest ignored skip."
+  },
+  "commands_or_tests_executed": "Read-only source lookup/comparison and evidence writing only; no test, build, scientific fit, source edit or Git baseline change."
+}

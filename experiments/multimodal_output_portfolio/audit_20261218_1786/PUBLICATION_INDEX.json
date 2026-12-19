@@ -50,7 +50,7 @@
       "purpose": "Mean and variance boundary calibration, actual Colab fits, continuous policy-loss proofs and general NDU sensitivity",
       "base": "main",
       "latest_scientific_source_commit": "d7f162d385d5bdf400d90e7aae6dd929c9cbe2d9",
-      "previous_audit_checkpoint_commit": "8a966fd1cc1302108984d7f26ba00c3b83dff22f"
+      "previous_audit_checkpoint_commit": "7ebd38351698cd6cd3467992350e2bb66c8de350"
     },
     {
       "number": 8632,
@@ -180,7 +180,16 @@
       "codex-hepta-infer-worker-host",
       "codex-hepta-neuron"
     ],
-    "state": "First test execution: 563 passed, 1 failed, 1 skipped; failed fixture needs same-source codex binary absent from isolated target. Same-source CLI build in progress before repeating original scoped gate; fix not started."
+    "state": "First test execution: 563 passed, 1 failed, 1 skipped; failed fixture needs same-source codex binary absent from isolated target. Same-source CLI build in progress before repeating original scoped gate; fix not started.",
+    "original_missing_cli_evidence": {
+      "archive": "NATIVE_AD3F_MISSING_CLI_GATE_DELIVERY.zip",
+      "sha256": "96fc8b103fada8cf28b0555c0dbbe8f534794fdaef401e6ea6800a6795f7c692",
+      "root_manifest_files_verified": 93,
+      "new_feature_control_tests_passed": 15,
+      "same_source_cli_followup_job": "1a28c4cece8-774e-7202",
+      "gate_passed": false,
+      "missing_private_target_cause": "unknown; original metadata and executed fallback paths both point to the isolated target; no source-level redirect or cleanup found"
+    }
   },
   "completed_neuron_baseline_gate": {
     "source_commit": "00da7b1316e0db5ba2db218314d1d927231971ec",
@@ -222,6 +231,12 @@
   "ce_population_policy_proof": {
     "sha256": "38785bd5f4e92521403023e3b198fa3b989c4f1ae9e8b3259553fbe33a0fe533",
     "independent_review": true,
+    "experiment_added": false
+  },
+  "terminal_label_numerical_proof": {
+    "sha256": "8b7e5a3dc2103f972807881815f17349fd8f6c31d0c862fdf84768bfd1edccaa",
+    "independent_review": true,
+    "scope": "Fixed-feature unconstrained real ridge comparison; actual Q32 label rounding, checked deployment residual and successful evaluate truncation; not statistical or policy improvement guarantee",
     "experiment_added": false
   }
 }

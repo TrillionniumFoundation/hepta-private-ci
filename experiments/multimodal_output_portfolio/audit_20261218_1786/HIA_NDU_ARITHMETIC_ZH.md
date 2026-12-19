@@ -39,7 +39,7 @@ R_i=-Qh_i+\sum_{j=1}^dG_{ij}\widehat t_j+NPQ(\widehat t_i-t_{0i}),
 在自然数语义下，所有 `b,r,e ∈ [0,2^64-1]` 都满足：若 `r>b`，则 `r+e>b`；若 `r≤b`，减法合法，且 `e≤b-r` 等价于 `r+e≤b`。因此该 Core 对全部合法标量输入返回恰好所需的可行性判定，而且不会因先求 `r+e` 溢出而错判。此处是直接的程序数学推导，机器字节的对应仍须实际后端验证。
 
 源字节 SHA-256 为 `ef21a35ae8597fe114f60933a0feecdda1e49aad0ba8d3f833519b2aefce3059`。
-冻结 workload 包含 15 个零值、恰好预算、超额和 u64 边界案例；只运行一次、无 warmup，不用于性能排名。外部模型和发现成本记为 unknown，未填零。objective 明确要求 Core admission、encoding check 和 native lowering refinement。
+冻结 workload 包含 15 个零值、恰好预算、超额和 u64 边界案例；计划每例运行一次、无 warmup，不用于性能排名。外部模型和发现成本记为 unknown，未填零。objective 明确要求 Core admission、encoding check 和 native lowering refinement。
 
 ## 3. 当前执行状态
 

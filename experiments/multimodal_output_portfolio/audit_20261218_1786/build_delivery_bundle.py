@@ -20,6 +20,7 @@ def main():
         files[name] = path.read_bytes()
 
     add(root / "Hepta_NDU_Multimodal_Portfolio_Audit_20261218_ZH.md")
+    add(root / "ndu-audit-evidence" / "development_verify.log")
     for directory in ["ndu-audit-evidence", "ce_anchor_v2", "ce_moment_anchor_v3", "deliverables"]:
         for path in sorted((root / directory).rglob("*")):
             if (path.is_file() and path.suffix in {".py", ".json", ".md", ".patch", ".png", ".svg"}
@@ -34,6 +35,7 @@ def main():
         "joint_law_error_budget_zh.md": "JOINT_LAW_ERROR_BUDGET_ZH.md",
         "hia_ndu_arithmetic_zh.md": "HIA_NDU_ARITHMETIC_ZH.md",
         "ce_population_policy_gap_zh.md": "CE_POPULATION_POLICY_GAP_ZH.md",
+        "terminal_label_ridge_error_zh.md": "TERMINAL_LABEL_RIDGE_ERROR_ZH.md",
     }.items():
         add(root / "ndu-audit-evidence" / source, target)
     runtime = root / "runtime_evidence"
@@ -46,6 +48,9 @@ def main():
         native = path.suffix in {".stderr", ".stdout", ".patch"} and path.name.startswith(("NATIVE_", "NEURON_", "rust_741459"))
         verifier = path.name.startswith("verify_") and path.suffix == ".py"
         if path.is_file() and (public or original or native or verifier):
+            add(path)
+    for path in sorted(runtime.rglob("NATIVE_*DELIVERY.json")):
+        if path.parent != runtime:
             add(path)
     for directory in ["common_clock_attempt1", "common_clock_attempt2", "ce_mean_anchor_attempt1", "ce_moment_anchor_attempt1"]:
         add(runtime / directory / "DELIVERY.json")

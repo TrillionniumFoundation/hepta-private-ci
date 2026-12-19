@@ -1,0 +1,77 @@
+{
+  "schema": "hepta.native-ad3f-missing-cli-root-review.v1",
+  "source_commit": "ad3fbbbf8233abb0c7ccb3d937155619ede50adc",
+  "zip_sha256": "96fc8b103fada8cf28b0555c0dbbe8f534794fdaef401e6ea6800a6795f7c692",
+  "all_manifest_files_verified": 93,
+  "test_log_sha256": "121bf3c20fc71cc6783709da6daf873a1ab8d6af0077d30e56439e47f8d69af7",
+  "summary": "564 tests run: 563 passed, 1 failed, 1 skipped",
+  "test_exit_code": 100,
+  "fixed_scope_gate_passed": false,
+  "new_feature_test_original_passes": [
+    {
+      "case": "full_receipt_reopens_and_readback_does_not_settle_or_append",
+      "original_pass_line": "PASS [   0.043s] ( 32/564) codex-hepta-infer-core durable_control::feature::tests::full_receipt_reopens_and_readback_does_not_settle_or_append"
+    },
+    {
+      "case": "pending_never_redispatches_and_old_owner_permit_cannot_survive_reopen",
+      "original_pass_line": "PASS [   0.036s] ( 36/564) codex-hepta-infer-core durable_control::feature::tests::pending_never_redispatches_and_old_owner_permit_cannot_survive_reopen"
+    },
+    {
+      "case": "cancellation_and_late_success_preserve_intent_after_generic_completion",
+      "original_pass_line": "PASS [   0.048s] ( 30/564) codex-hepta-infer-core durable_control::feature::tests::cancellation_and_late_success_preserve_intent_after_generic_completion"
+    },
+    {
+      "case": "direct_cancelled_settlement_latches_intent_without_a_cancel_event",
+      "original_pass_line": "PASS [   0.051s] ( 31/564) codex-hepta-infer-core durable_control::feature::tests::direct_cancelled_settlement_latches_intent_without_a_cancel_event"
+    },
+    {
+      "case": "mismatched_bindings_and_expired_reservations_never_admit",
+      "original_pass_line": "PASS [   0.030s] ( 35/564) codex-hepta-infer-core durable_control::feature::tests::mismatched_bindings_and_expired_reservations_never_admit"
+    },
+    {
+      "case": "full_runtime_mismatch_keeps_the_original_pending",
+      "original_pass_line": "PASS [   0.041s] ( 33/564) codex-hepta-infer-core durable_control::feature::tests::full_runtime_mismatch_keeps_the_original_pending"
+    },
+    {
+      "case": "unsuccessful_observations_keep_actual_cost_and_do_not_settle_tokens",
+      "original_pass_line": "PASS [   0.101s] ( 38/564) codex-hepta-infer-core durable_control::feature::tests::unsuccessful_observations_keep_actual_cost_and_do_not_settle_tokens"
+    },
+    {
+      "case": "uncertain_receipt_write_fences_reads_and_reopens_as_existing_pending",
+      "original_pass_line": "PASS [   0.045s] ( 37/564) codex-hepta-infer-core durable_control::feature::tests::uncertain_receipt_write_fences_reads_and_reopens_as_existing_pending"
+    },
+    {
+      "case": "legacy_writes_cannot_spend_the_feature_response_reservation",
+      "original_pass_line": "PASS [   0.043s] ( 34/564) codex-hepta-infer-core durable_control::feature::tests::legacy_writes_cannot_spend_the_feature_response_reservation"
+    },
+    {
+      "case": "real_f32_cell_receipt_survives_both_owners_reopen_without_worker_or_rebilling",
+      "original_pass_line": "PASS [   0.093s] (151/564) codex-hepta-infer-worker-host model_worker::neuron_feature_control::tests::real_f32_cell_receipt_survives_both_owners_reopen_without_worker_or_rebilling"
+    },
+    {
+      "case": "post_persistence_deadline_refusal_stays_pending_across_reopen_and_never_dispatches",
+      "original_pass_line": "PASS [   0.158s] (150/564) codex-hepta-infer-worker-host model_worker::neuron_feature_control::tests::post_persistence_deadline_refusal_stays_pending_across_reopen_and_never_dispatches"
+    },
+    {
+      "case": "binding_or_revocation_rejection_happens_before_durable_feature_admission",
+      "original_pass_line": "PASS [   0.044s] (147/564) codex-hepta-infer-worker-host model_worker::neuron_feature_control::tests::binding_or_revocation_rejection_happens_before_durable_feature_admission"
+    },
+    {
+      "case": "lost_and_failed_physical_outcomes_preserve_pending_and_are_not_zero_cost_successes",
+      "original_pass_line": "PASS [   0.129s] (149/564) codex-hepta-infer-worker-host model_worker::neuron_feature_control::tests::lost_and_failed_physical_outcomes_preserve_pending_and_are_not_zero_cost_successes"
+    },
+    {
+      "case": "cancellation_after_physical_receipt_is_preserved_and_never_returned_as_success",
+      "original_pass_line": "PASS [   0.074s] (148/564) codex-hepta-infer-worker-host model_worker::neuron_feature_control::tests::cancellation_after_physical_receipt_is_preserved_and_never_returned_as_success"
+    },
+    {
+      "case": "archived_modernbert_feature_reaches_control_receipt_with_independent_integer_golden",
+      "original_pass_line": "PASS [   0.042s] (146/564) codex-hepta-infer-worker-host model_worker::neuron_feature_control::tests::archived_modernbert_feature_reaches_control_receipt_with_independent_integer_golden"
+    }
+  ],
+  "fix_executed": false,
+  "failure": "Existing worker-host native_app_server fixture could not locate same-source codex binary; both nextest automatic attempts retained",
+  "fmt_patch_sha256": "caef828234975abe0623803f8cb4579648a59b780782bcd6ae46a16f3a7f90d0",
+  "ignored_test_identity_logged": false,
+  "reexecution_or_fit_performed_by_this_reader": false
+}
