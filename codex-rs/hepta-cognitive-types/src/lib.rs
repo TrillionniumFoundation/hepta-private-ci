@@ -5,6 +5,7 @@
 
 #![forbid(unsafe_code)]
 
+pub mod consumer;
 pub mod consumer_adapters;
 pub mod contract;
 pub mod hnmf;
@@ -18,7 +19,10 @@ mod memory_inventory;
 mod memory_inventory_values;
 pub mod meta_network;
 pub mod meta_network_evidence;
+pub mod registry;
+pub mod strict;
 pub mod wire;
+pub mod write_receipt;
 
 pub use memory_cell::MemoryOperationV1;
 pub use memory_cell::MemoryPredictionKindV1;
@@ -284,3 +288,11 @@ mod tests;
 #[cfg(test)]
 #[path = "contract_tests.rs"]
 mod contract_tests;
+
+#[cfg(test)]
+#[path = "hardening_tests.rs"]
+mod hardening_tests;
+
+#[cfg(test)]
+#[path = "consumer_tests.rs"]
+mod consumer_tests;
