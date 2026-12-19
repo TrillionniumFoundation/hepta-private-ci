@@ -9,6 +9,18 @@ mod authority_host_bootstrap;
 #[cfg(target_os = "linux")]
 mod authority_host_bootstrap_seal;
 #[cfg(target_os = "linux")]
+mod authority_host_checkpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpoint;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostCognitiveCheckpointRegistration;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::HostPhysicalCurrentObservation;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::RetainedCheckpointPublisher;
+#[cfg(target_os = "linux")]
+pub use authority_host_checkpoint::RetiredCheckpointPublisher;
+#[cfg(target_os = "linux")]
 mod authority_host_fresh;
 #[cfg(target_os = "linux")]
 mod authority_host_receiver_identity;
