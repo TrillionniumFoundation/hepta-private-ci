@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.ci26-source-fleet-fixture-fix-delivery.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "candidate_scope": "only two test Rust files; no production mutation",
+  "proposed_repository_directory": "publication_queue/repo_audit_v2/ci26_source_fleet_fixture_fix_v1",
+  "failed_run": 50426317393,
+  "source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+  "preimage_observed_at": "548ab1007ab50f83ef38b7e2714ad8bd0cd10bcf",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "before": {
+        "bytes": 11930,
+        "sha256": "5d6c92bcee0cd49dc9131b78cad8d59a4e68c6c7671648369cf04d07e62b3539",
+        "git_blob": "22af0fb6680f111e96a8bf503263d7f69644f9fe"
+      },
+      "after": {
+        "bytes": 12651,
+        "sha256": "4f6d489df397b08a0073b9e3afc1a6ad9e6a660ba8a6b62e80da7512c5fe2ffe",
+        "git_blob": "4ca48c359de539063afced4416202e8e91eb834e"
+      },
+      "mode": "100644",
+      "current_preimage_normal_Git_read": true,
+      "proposed_source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "before": {
+        "bytes": 16395,
+        "sha256": "0580ac8b5a7c6804e5ea89a91611761f8efec0adfc7838ab759f919aad5b6e37",
+        "git_blob": "0c60411a40bd0ea8019be298038011502bc5af76"
+      },
+      "after": {
+        "bytes": 18135,
+        "sha256": "aee3ffa3abce9017f294ec8fcdac7a41bac5c448eec4d7a160db5d7915f7f4e1",
+        "git_blob": "951733238cbbe569379f747c7411dd726099bfd9"
+      },
+      "mode": "100644",
+      "current_preimage_normal_Git_read": true,
+      "proposed_source_executed": false
+    }
+  ],
+  "artifacts": {
+    "patch": {
+      "name": "PATCH.diff",
+      "bytes": 3501,
+      "sha256": "f914e703facfa1d2d92c03f96d1df3bd30de4c6076bc3aceb393049ba3ebfe91",
+      "git_blob": "91274dda560c88ad9a4d637e48ddcf7fe752f11a"
+    },
+    "exact_delta": {
+      "name": "EXACT_DELTA.json",
+      "bytes": 3523,
+      "sha256": "f559c67b98633d1b14cd7ab11160cde38e8f74c9fb44aac1489d42daae5f2a38",
+      "git_blob": "ff7d8f9f83446cd2737a681aa35735416cc17d0b"
+    },
+    "source_manifest": {
+      "name": "SOURCE_IDENTITIES.json",
+      "bytes": 5096,
+      "sha256": "7a60a7f9deef8d3e12d6597baeee06b86e74001e6981ce6e54936bbca0016cb8",
+      "git_blob": "67ae9f031a4d4039a6342266bee9d02ae080bb15"
+    },
+    "diagnosis_and_contract": {
+      "name": "CI26_SOURCE_FLEET_FIX_ZH.md",
+      "bytes": 7245,
+      "sha256": "6866948eb1fefcb9fb072c18a4615193fb5555c418200c020f0f8828c2ebf0b8",
+      "git_blob": "fabcba6c1edaf610bd00f49052653e00e076bcb0"
+    },
+    "data_checks": {
+      "name": "DATA_CHECKS.json",
+      "bytes": 228489,
+      "sha256": "ab38513871a49ed2622c53dd767c84169554b66b6bec7532725fd2af16f8237e",
+      "git_blob": "95fb715738bfe1053d379fb2a3fed4760ca0f525"
+    },
+    "independent_peer_checks": {
+      "name": "INDEPENDENT_PEER_CHECKS.json",
+      "bytes": 2514,
+      "sha256": "db657be71f6b42e734d4180f02c3be16560c731125c16db68871de0e16987b62",
+      "git_blob": "7a82794cd6c701f4e2e5231dcf01fdd799cf4b5c"
+    }
+  },
+  "independent_peer": {
+    "name": "FIXTURE_SOURCE_REGISTRATION_PEER_ZH.md",
+    "bytes": 5114,
+    "sha256": "69f7c428a8c981f025cedf1b34ca03b4558d8ee5f44b51f5c11af0564b786a85",
+    "git_blob": "4bce4c18376a76c573a10ae5015ae71997e231e4"
+  },
+  "summary": {
+    "source_changes": {
+      "added": 61,
+      "removed": 1,
+      "nonmechanical_change_lines": 62,
+      "production_rust_changes": 0
+    },
+    "old_gate_passed": false,
+    "tests_total": 814,
+    "passed": 788,
+    "failed": 26,
+    "additional_nextest_skipped": 6,
+    "all_26_fail_same_setup": true,
+    "fix_and_fmt_not_started": true,
+    "new_required_test": "intuition_policy::shared_terminal_runtime_tests::native_source_memory_preserves_a_complete_reloadable_fleet",
+    "candidate_rust_executed": false,
+    "pure_data_check_count": 992,
+    "all_pure_data_checks_passed": true
+  },
+  "originals": [
+    {
+      "role": "CI3_actual_receipt",
+      "bytes": 567191,
+      "sha256": "1d731ac52f14f6551597b668a3060a141859f5ba334b0fa00091566534baa1e8",
+      "git_blob": "eb555741ada9be73b8279c1e851b08d772d388f8"
+    },
+    {
+      "role": "CI3_actual_stderr",
+      "bytes": 491554,
+      "sha256": "ae819bb649341401b4925c97e0c1639f00d695e2640265c629dd46565d613968",
+      "git_blob": "533920ee06de09d912e7364447807a1e4b76405a"
+    },
+    {
+      "role": "CI3_actual_junit",
+      "bytes": 252388,
+      "sha256": "1a66cb2bf0e20740bea957f838674f65bc03332584b5db825f18d2d93209e844",
+      "git_blob": "ead3fa5ee72f95a6d48fc6a4726d7a77d9dfa792"
+    }
+  ],
+  "storage": {
+    "git_is_authoritative": true,
+    "local_written": false,
+    "full_zip_reparsed_by_this_review": false
+  },
+  "permissions": {
+    "H_mutation": false,
+    "candidate_AST": false,
+    "candidate_execution": false,
+    "compile_test_fmt": false,
+    "refs": false
+  },
+  "required_next_step": "ROOT fresh preimage check and separate apply; fixed new source whole-crate engineering gate, preserving failed original and all old tests."
+}

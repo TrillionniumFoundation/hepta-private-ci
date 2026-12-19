@@ -1,0 +1,33 @@
+# 共用 source Memory fixture 注册修复：独立静态 peer
+
+- 结论：PASS_STATIC_WITH_FRESH_SOURCE_AND_ENGINEERING_RUN_REQUIRED。两处候选改动在本次实读范围内没有剩余静态阻断；未编译或执行，不能据此宣称后续26个业务用例通过。
+- 冻结 support：4ca48c359de539063afced4416202e8e91eb834e，318行/12,651 B，SHA256 4f6d489df397b08a0073b9e3afc1a6ad9e6a660ba8a6b62e80da7512c5fe2ffe。
+- 冻结 tests：951733238cbbe569379f747c7411dd726099bfd9，482行/18,135 B，SHA256 aee3ffa3abce9017f294ec8fcdac7a41bac5c448eec4d7a160db5d7915f7f4e1。
+- 前像为22af0fb6680f111e96a8bf503263d7f69644f9fe与0c60411a40bd0ea8019be298038011502bc5af76；合同fabcba6c1edaf610bd00f49052653e00e076bcb0、manifest67ae9f031a4d4039a6342266bee9d02ae080bb15、deltaff7d8f9f83446cd2737a681aa35735416cc17d0b、PATCH91274dda560c88ad9a4d637e48ddcf7fe752f11a均实际读取。
+- 本审全文读新318+482行及57行合同，独算两前后像字节/SHA/Git，并逐一正反重放两替换；统一patch确为+61/−1。旧测试正文、模块接线和原clock/签名/取消/恢复断言原字保留。
+
+## 已核真实源码因果
+
+1. 原fixture先注册consumer …032，再以fleet.layout().agent(source_id)直接打开未注册source …031。config已存在不会使之后新建的source根成为合法Fleet记录。
+2. Memory c37247fd02ca80a048bc735d1e92709f26b5c836的open实际调用create_private_directory(cognitive_root)，该函数用create_dir_all创建树；它仅维护Memory自身数据库和owner字段，不写Fleet home/run/agent.toml/release/lifecycle。
+3. bootstrap9161c698166c3ed3cea1ba30df2b2fbd03b5fb20全文：Unix首次attempt目录缺失时，先self.registry.load()，然后才检查consumer Starting/generation1并创建文件。
+4. registry0cfc1a98ee43af7513810a21ad3a9c50c40f9cd8的load枚举全部非staging Agent目录，逐个load_agent。后者在解析manifest前依序要求agent_root/home/run等完整目录，因此仅cognitive子树不能通过。
+5. 同一register实现在独立staging目录构造全部控制子目录、manifest、initial lifecycle和release，同步后发布，再load_agent。修复调用这一真实入口，在Memory制造不完整source根之前完成注册，没有绕过已有校验。
+
+## 改动、类型与回归
+
+6. 新source-workspace与consumer workspace在同一canonical临时根下是不同sibling；WorkspaceBinding::new及register仍验证与Fleet根和其他workspace不重叠。没有复用consumer绑定或手填manifest。
+7. AgentId移入AgentManifest后不再使用该局部变量；CognitiveStore::open借用真实source_record.layout，返回已拥有的store。原Replay/learning/artifact owner和consumer identity仍走原链。
+8. source新注册的初始状态为Stopped/generation0，未被虚构为Running；consumer继续原Starting→Running。此处没有新增producer权限、Memory访问grant或源Agentd启动。
+9. 新用例经真实Fixture、FleetRegistry::open_existing/load重开并比较完整snapshot、source load_agent记录；FleetSnapshot/AgentRecord已有Eq/Debug，使用现有公开owner_agent_id/path与layout接口，未见新增类型/可见性阻断。
+10. 新鲜Memory没有active-db指针时，真实resolve_active_database_path返回cognitive_root下文件；测试的path.parent等于注册source cognitive_root有源码根据，不是把任意恢复路径都断言为该默认值。
+11. 两个owner身份不同、workspace互不包含、consumer layout与原identity一致、consumer Running/source Stopped均被该叶直接检查。既有单owner请求/失ACK/签名过期/缺历史拒绝正文未改。
+12. 全局Fleet重开回归能覆盖完整source注册，而不只是检查一个目录存在。原Unix自动附件失败路径会更早被Fixture构造暴露；非Unix原组合不变，新回归仍直接验证正常Fleet整体可读。
+13. 本修复只涉及两测试文件；不修改生产bootstrap、registry、Memory、权限、时钟或资源接口，不添加依赖。真实当前前像应用前仍由ROOT fresh核验。
+
+## 范围与后续验收
+
+- 实读其他源范围：bootstrap全文64行；registry结构类型/open/load/register、stage_registration/load_agent和workspace隔离段；Memory open/path/owner、默认active-path分支及create_private_directory；cognitive_path全文；Fleet model的WorkspaceBinding/manifest/lifecycle段。未冒称全文审完Memory或所有Fleet函数。
+- 本peer独立核源码因果，不重复作者已收的完整CI ZIP/XML/日志；合同中814/788/26、nextest另6skip、52次setup报错及旧receipt顶层false属于已有实际原件审计，不被本静态peer改写。
+- 不能由setup修复推断原clock或其他业务断言已经执行通过。ROOT应固定新source、保旧必要叶并加入新native_source_memory_preserves_a_complete_reloadable_fleet，按正常whole工程门保全部失败、JUnit和真实后处理差分。
+- 17项附表仅为原字身份/替换/路径次序/改动数的纯数据检查；没有AST、import、Rust编译/test/fix/fmt、模型、H mutation或Git tree/ref操作。

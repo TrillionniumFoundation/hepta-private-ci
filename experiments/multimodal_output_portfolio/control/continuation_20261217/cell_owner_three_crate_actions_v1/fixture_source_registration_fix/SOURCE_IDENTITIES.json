@@ -1,0 +1,139 @@
+{
+  "schema": "hepta.fixture-source-fleet-registration-fix.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "failed_scientific_source": "3a8ad6dff4b1f2c38da2d84dd6f7c46475c26183",
+  "current_observed_preimage_commit": "548ab1007ab50f83ef38b7e2714ad8bd0cd10bcf",
+  "sources": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "before": {
+        "bytes": 11930,
+        "sha256": "5d6c92bcee0cd49dc9131b78cad8d59a4e68c6c7671648369cf04d07e62b3539",
+        "git_blob": "22af0fb6680f111e96a8bf503263d7f69644f9fe"
+      },
+      "after": {
+        "bytes": 12651,
+        "sha256": "4f6d489df397b08a0073b9e3afc1a6ad9e6a660ba8a6b62e80da7512c5fe2ffe",
+        "git_blob": "4ca48c359de539063afced4416202e8e91eb834e"
+      },
+      "mode": "100644",
+      "current_preimage_normal_Git_read": true,
+      "proposed_source_executed": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "before": {
+        "bytes": 16395,
+        "sha256": "0580ac8b5a7c6804e5ea89a91611761f8efec0adfc7838ab759f919aad5b6e37",
+        "git_blob": "0c60411a40bd0ea8019be298038011502bc5af76"
+      },
+      "after": {
+        "bytes": 18135,
+        "sha256": "aee3ffa3abce9017f294ec8fcdac7a41bac5c448eec4d7a160db5d7915f7f4e1",
+        "git_blob": "951733238cbbe569379f747c7411dd726099bfd9"
+      },
+      "mode": "100644",
+      "current_preimage_normal_Git_read": true,
+      "proposed_source_executed": false
+    }
+  ],
+  "diff": {
+    "added": 61,
+    "removed": 1,
+    "nonmechanical_change_lines": 62,
+    "production_rust_changes": 0
+  },
+  "required_new_leaf": "intuition_policy::shared_terminal_runtime_tests::native_source_memory_preserves_a_complete_reloadable_fleet",
+  "existing_tests_preserved": true,
+  "execution": {
+    "candidate_ast": false,
+    "compile": false,
+    "tests": false,
+    "fmt": false,
+    "H_mutation": false,
+    "refs": false
+  },
+  "evidence": [
+    {
+      "role": "CI3_actual_receipt",
+      "bytes": 567191,
+      "sha256": "1d731ac52f14f6551597b668a3060a141859f5ba334b0fa00091566534baa1e8",
+      "git_blob": "eb555741ada9be73b8279c1e851b08d772d388f8"
+    },
+    {
+      "role": "CI3_actual_stderr",
+      "bytes": 491554,
+      "sha256": "ae819bb649341401b4925c97e0c1639f00d695e2640265c629dd46565d613968",
+      "git_blob": "533920ee06de09d912e7364447807a1e4b76405a"
+    },
+    {
+      "role": "CI3_actual_junit",
+      "bytes": 252388,
+      "sha256": "1a66cb2bf0e20740bea957f838674f65bc03332584b5db825f18d2d93209e844",
+      "git_blob": "ead3fa5ee72f95a6d48fc6a4726d7a77d9dfa792"
+    }
+  ],
+  "read_scope": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_test_support.rs",
+      "blob": "22af0fb6680f111e96a8bf503263d7f69644f9fe",
+      "scope": "full 303 lines; current same"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_runtime_tests.rs",
+      "blob": "0c60411a40bd0ea8019be298038011502bc5af76",
+      "scope": "full 437 lines; current same"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/config.rs",
+      "blob": "eecb1e566db9695d64d5d38e05e608ef5218dd2d",
+      "scope": "1-100,127-233,466-506; current same"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_bootstrap.rs",
+      "blob": "9161c698166c3ed3cea1ba30df2b2fbd03b5fb20",
+      "scope": "full 64 lines; current and failed source same"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/registry.rs",
+      "blob": "0cfc1a98ee43af7513810a21ad3a9c50c40f9cd8",
+      "scope": "full 594 lines; current and failed source same"
+    },
+    {
+      "path": "codex-rs/hepta-fleet/src/model.rs",
+      "blob": "0f27a264473039867d32c83f387b6cd0cd2d0d74",
+      "scope": "1-180 (WorkspaceBinding, manifest, lifecycle)"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_store.rs",
+      "blob": "c37247fd02ca80a048bc735d1e92709f26b5c836",
+      "scope": "1-210,301-384,1591-1723; exact open + create_dir_all chain; current/failed same"
+    },
+    {
+      "path": "codex-rs/hepta-memory/src/cognitive_path.rs",
+      "blob": "b084411f8d0fd6352669e8ca8c67bf4bf9f9f2b8",
+      "scope": "full"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/intuition_policy.rs",
+      "blob": "1cb7ac1d96134ea35f5fda4aaaab702f40376461",
+      "scope": "1041-1148 + cfg/module-wiring search"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/Cargo.toml",
+      "blob": "75b207828f8d29d9eab70aed62ece44ddbf05337",
+      "scope": "full; pretty_assertions absent, no dependency added"
+    },
+    {
+      "path": "AGENTS.md",
+      "blob": "faa57cc0db48123e1011f1eb47692cd3bbbcfc3a",
+      "scope": "1-115 and241-322 now; prior full-read context retained"
+    }
+  ],
+  "limitations": [
+    "No candidate execution or actual post-fix test success.",
+    "No production authority or Fleet validation change.",
+    "Full currentness from individual file reads, not an exhaustive claim from large compare output.",
+    "Original failing run remains failed; 6 nextest skipped tests are separate from zero skipped in reported XML."
+  ]
+}
