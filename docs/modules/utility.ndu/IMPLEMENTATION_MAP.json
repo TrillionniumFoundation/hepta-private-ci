@@ -297,7 +297,7 @@
         "NduSolverTerminationReceipt",
         "NduSolverIterationReceipt list"
       ],
-      "state": "source_implemented_local_solver_with_partial_hia_fixed_primitive",
+      "state": "source_implemented_full_hia_preference_loop_typed_qualification_pending",
       "authority": "none",
       "nonClaim": "local termination is not NduConvergenceCertificateV1; iteration exhaustion is unavailable",
       "tests": [
@@ -344,27 +344,59 @@
         {
           "path": "hia/tests/ndu_fixed_consumer_oracle.py",
           "symbol": "compare_preference_consumers"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+          "symbol": "full_native_preference_matches_original_rust_states_receipts_and_errors"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+          "symbol": "native_preference_deterministic_vectors_keep_every_original_digest"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_differential_tests.rs",
+          "symbol": "native_preference_preserves_no_op_and_revision_overflow_precedence"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "native_reply_preserves_the_original_revision_and_digest_chain"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "native_boundary_rejects_malformed_success_and_error_frames"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "arithmetic_error_is_distinct_from_success_past_the_revision_limit"
+        },
+        {
+          "path": "codex-rs/hepta-ndu/src/preference_native_tests.rs",
+          "symbol": "native_transport_errors_have_no_rust_solver_fallback"
+        },
+        {
+          "path": "hia/tests/test_ndu_preference_abi.py",
+          "symbol": "run"
         }
       ],
       "designOperation": "solve_preference_target",
       "mappingClass": "owner_native",
       "delegatedCallees": [
         {
-          "path": "codex-rs/hepta-ndu/src/fixed_native.rs",
-          "symbol": "multiply"
+          "path": "codex-rs/hepta-ndu/src/preference_native.rs",
+          "symbol": "solve_normalized"
         },
         {
-          "path": "codex-rs/utils/hia-native/src/fixed.rs",
-          "symbol": "types_fixed"
+          "path": "codex-rs/utils/hia-native/src/ndu_preference.rs",
+          "symbol": "ndu_preference"
         },
         {
-          "path": "hia/types_fixed.hepta",
-          "symbol": "multiply"
+          "path": "hia/ndu_preference.hepta",
+          "symbol": "f0"
         }
       ],
       "sourcePathExists": true,
       "sourceBlob": "e26a97ba4b9063bc85e5daa491a917b7fcc608b2",
-      "sourceSemantics": "The original solver retains subject validation, target normalization, iteration budget, state revisions, convergence, every iteration/termination receipt and digest. Its delta-times-eta primitive uses HIA signed Q32 nearest ties to even under the explicit native feature. The original full solver is retained as an independent behavioral oracle; no state owner is transferred."
+      "sourceSemantics": "The public solver retains subject validation, target-axis normalization, versioned state identity, typed iteration and termination receipts, and state/target digests. With hia-native enabled, ndu_preference executes the entire bounded loop: Q32 nearest-ties-even damping, projection to [-1,1], residuals, convergence, revision-overflow precedence and the 64-step exhaustion boundary for one through 64 axes. The typed adapter validates the complete native reply before constructing the original state, receipt and digest chain; malformed or failed invocations return NativeBoundary. The default solver and test-only reference retain the original i128 arithmetic and complete Rust iteration as an independent differential oracle. State ownership and durable publication remain with the existing owner."
     },
     {
       "operation": "bind_solver_iteration_receipt_v1",
@@ -692,7 +724,7 @@
       "sourcePathExists": true,
       "sourceBlob": "3111b64a669a64527d115c08def12b9d25f0d6b1",
       "mappingClass": "owner_native",
-      "state": "source_implemented_partial_hia_opt_in_existing_preference_callers",
+      "state": "source_implemented_partial_hia_opt_in_existing_value_api",
       "authority": "none",
       "delegatedCallees": [
         {
@@ -730,7 +762,7 @@
           "symbol": "compare_preference_consumers"
         }
       ],
-      "sourceSemantics": "HIA computes the original full signed 64-by-64 product, scales by 2^32 with nearest ties to even, propagates rounding carry and preserves signed overflow. Arithmetic errors retain their original meaning; malformed native replies return NativeBoundary and never trigger the old implementation. Shared operations 0 through 5 retain their original toward-zero and validation behavior. Native preference updates use this primitive. Opt-in frontier scalarization executes its complete HIA kernel with the same nearest-ties-even numerical profile."
+      "sourceSemantics": "The public fixed-point primitive retains its existing value API and full signed 64-by-64 product, Q32 nearest-ties-even rounding, carry and signed overflow semantics. Its hia-native implementation still calls the types_fixed kernel, while the default implementation and preference differential oracle use the original i128 reference. The hia-native preference solver now executes the complete damping and convergence loop inside ndu_preference, including its internal nearest-ties-even arithmetic. The existing shared fixed operations retain their original toward-zero and validation behavior."
     }
   ],
   "canonicalReadinessProtocols": [
