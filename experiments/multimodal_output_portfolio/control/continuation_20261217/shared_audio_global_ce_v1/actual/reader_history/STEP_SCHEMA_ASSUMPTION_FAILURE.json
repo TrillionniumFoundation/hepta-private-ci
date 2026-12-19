@@ -1,0 +1,37 @@
+{
+  "adoption": false,
+  "assertions": 771,
+  "assertions_by_section": {
+    "caps": 17,
+    "engineering": 34,
+    "inner": 167,
+    "manifest": 34,
+    "outer": 392,
+    "publication": 90,
+    "runtime": 12,
+    "scope": 13,
+    "xz": 12
+  },
+  "auditor_source": {
+    "bytes": 42100,
+    "git_blob": "815f7023c02a708b44bddf2ab40edc3410cf0707",
+    "sha256": "56a8ae90c095c1d4d2d106db38695a83e2529cf9ffe16ef0df4a9b63b65c6179"
+  },
+  "event": "dbc6afd4c4e85ff8fa9b5f51512f8da4f3a73672",
+  "exp_log_calls": 0,
+  "failure": {
+    "message": "'steps'",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/shared_audio_50551487672_independent/audit_saved_shared_audio.py\", line 274, in run\n    ck(all(v['outcome']==v['conclusion']=='success' for v in steps['steps'].values()),'runtime','recorded workflow step conclusions')\n                                                             ~~~~~^^^^^^^^^\nKeyError: 'steps'\n",
+    "type": "KeyError"
+  },
+  "job_id": 155981375364,
+  "model_calls": 0,
+  "network_calls": 0,
+  "new_objective_queries": 0,
+  "passed": false,
+  "run_id": 50551487672,
+  "schema": "independent-shared-audio-saved-data-audit.v1",
+  "scientific_execution": false,
+  "source_AST_calls": 0,
+  "source_imports": 0
+}

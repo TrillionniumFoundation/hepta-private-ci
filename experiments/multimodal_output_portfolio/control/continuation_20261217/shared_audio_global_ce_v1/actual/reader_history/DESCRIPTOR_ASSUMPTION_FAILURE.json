@@ -1,0 +1,29 @@
+{
+  "adoption": false,
+  "assertions": 10,
+  "assertions_by_section": {
+    "outer": 10
+  },
+  "auditor_source": {
+    "bytes": 41449,
+    "git_blob": "cae50176a10b80aecb929fa9c5c69c0ff71dbeb4",
+    "sha256": "61ba71294895ea9d6a03841621d317629d03e596c4111cfc375ea83665c8ff54"
+  },
+  "event": "dbc6afd4c4e85ff8fa9b5f51512f8da4f3a73672",
+  "exp_log_calls": 0,
+  "failure": {
+    "message": "outer: STORED/no encryption/descriptor",
+    "traceback": "Traceback (most recent call last):\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/shared_audio_50551487672_independent/audit_saved_shared_audio.py\", line 196, in run\n    allfiles=zip_stored(raw,outer_names,3705763,'outer')\n             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/shared_audio_50551487672_independent/audit_saved_shared_audio.py\", line 123, in zip_stored\n    ck(h[0]==b'PK\\x03\\x04' and method==i.compress_type==0 and flag&9==0,section,'STORED/no encryption/descriptor')\n  File \"/workspace/scratch/722d298732ac/.audit_tmp/shared_audio_50551487672_independent/audit_saved_shared_audio.py\", line 52, in ck\n    raise AssertionError(section + ': ' + label)\nAssertionError: outer: STORED/no encryption/descriptor\n",
+    "type": "AssertionError"
+  },
+  "job_id": 155981375364,
+  "model_calls": 0,
+  "network_calls": 0,
+  "new_objective_queries": 0,
+  "passed": false,
+  "run_id": 50551487672,
+  "schema": "independent-shared-audio-saved-data-audit.v1",
+  "scientific_execution": false,
+  "source_AST_calls": 0,
+  "source_imports": 0
+}

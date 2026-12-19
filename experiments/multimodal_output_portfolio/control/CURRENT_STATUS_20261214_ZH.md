@@ -1,8 +1,10 @@
 # NDU 多模态输出组合：当前状态
 
-本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [38a12d6b](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/38a12d6bd2631c18ff9316236b129301fe766b10)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
+本页沿用既有文件名，记录已经发生的证明、源码、实验与工程结果。当前研究分支为 `research/ndu-controlled-generation-20261213`；本页更新前最新提交为 [df57abdb](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/df57abdbb5db7f86b05df7beefd924382c4705de)。正常再次读取的 main 仍为 `45f4d808197b04a6a68ba4b2ac3d6f0c80944573`。本次没有合并或删除其他分支。[此前完整状态](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_COLAB_LP_V2_AND_HILDRETH_ZH.md)保留当时的准备、排队和未知；其后取得的结果以下表为准。原件中的运行时日期与 stat 版本字符串原样保存。
 
 ## 最新实际更新
+
+[共享音频全局组合的实际单扫](continuation_20261217/shared_audio_global_ce_v1/actual/REPORT_ZH.md)已产出严格改善的固定64维整数残差，并给出连续最优性差距上界。原32质量底线全部保持，19个局部退化发生完整保留；完整原件、独立算术复核及原WAV复核已发表。它仍是待F32精确实现的输出候选，当前已接受权重没有改变。
 
 [非线性NDU完整工程验收](continuation_20261217/monotone_yz_ndu_actions_v1/actual/REPORT_ZH.md)已完成：186项实际测试全通过，47个必需叶全部覆盖，完整633成员原包逐件核验后保存。新固定monotone算子与signed32承诺的有限Bellman桥接、共享音频连续唯一最优与1/500投影压缩证明，也已完成全文独立复核并随本次提交保存。
 
@@ -76,7 +78,7 @@ encoder 将文本、声音、图片和视频映射到初始共同信息状态，
 
 11. [反馈保持编辑充分条件](continuation_20261217/audio_feedback_preserving_v1/theory/AUDIO_FEEDBACK_PRESERVING_EDIT.md)以当前codec的整数零和证明反馈、同路径状态与law保持，区分raw history变化；全发生SSE改善推出32底线与条件CE改进。固定selector已实际完成；原F32 bias查询只找候选，未证明单调或不可行。最终仍以实际24树验收为准。
 
-12. [共享音频全局CE与8球约束](continuation_20261217/shared_audio_global_ce_v1/SHARED_AUDIO_CE_ZH.md)已形成完整推导：相对新677d/c836起点保留原95899来源κ，固定law连续松弛是强凹目标/凸可行域；64不相交pair子域给全盒分支检验、精确Hessian和对偶上界。[固定科学程序与执行合同](continuation_20261217/shared_audio_global_ce_v1/CI_CONTRACT.md)已完成1,243行数学/资源双审及249行workflow、296行双流发布器审阅；本次正常push触发固定fe669十份训练输入、原64方向/一遍扫描的唯一科学进程，600秒上限，原32阈值不变。完整16件将以可直接核验的STORED ZIP及独立XZ保全；分支/候选/gap与实际耗时仍待正常原件，不能预填成功。整数PCM、原bias可实现性与原CE∧32floor继续单独验收。[decoder规模说明](continuation_20261217/decoder_capacity_scope_v1/DECODER_SCOPE_ZH.md)保留单仿射头、16维状态与真实格式/指标边界。
+12. [共享音频全局CE与8球约束](continuation_20261217/shared_audio_global_ce_v1/SHARED_AUDIO_CE_ZH.md)已形成完整推导：相对新677d/c836起点保留原95899来源κ，固定law连续松弛是强凹目标/凸可行域；64不相交pair子域给全盒分支检验、精确Hessian和对偶上界。[固定科学程序与执行合同](continuation_20261217/shared_audio_global_ce_v1/CI_CONTRACT.md)已完成1,243行数学/资源双审及249行workflow、296行双流发布器审阅；[实际run50551487672结果](continuation_20261217/shared_audio_global_ce_v1/actual/REPORT_ZH.md)已正常exit0并完整收齐32外层/16科学原件，64坐标单扫全部完成，解析CE严格增益约2.3676238723e−8，连续剩余差距上界约1.8199565534e−8。原32floor全通过；P06_02的19个单项质量下降和相对当前均值−8.54255e−9完整保留，但高于原95899阈值的余量仍正。实际wall24.0602秒、CPU24.0457秒。43,112项保存数据核、215项GAP复算及ROOT直接原WAV/目标各2,432,000样本对的2,323项核均通过。当前为INTEGER_RESIDUAL_PROPOSED，F32权重/新实际树/新Q32门仍未执行，677d/c836保留、adoption=false。[decoder规模说明](continuation_20261217/decoder_capacity_scope_v1/DECODER_SCOPE_ZH.md)保留单仿射头、16维状态与真实格式/指标边界。
 
 13. [非线性Y隐式NDU提案](continuation_20261217/monotone_yz_step_v1/DESIGN_ZH.md)已给固定g=r−βY−γY|Y|+κ·Z的唯一根、单调比较、i128<2^116、每端至多41轮Q32二分，以及有限动作Bellman误差递推。它不改当前CE实验。231行新算子、333行九项解析/边界测试及三个导出已随f7d7d231实际推送；完整源码与预期根/邻格已独立审阅，[whole NDU固定源码工程门](continuation_20261217/monotone_yz_ndu_actions_v1/EXECUTION_PROTOCOL_ZH.md)已完成429行helper、202行workflow及76源针的双审，[实际工程门](continuation_20261217/monotone_yz_ndu_actions_v1/actual/REPORT_ZH.md)run50550082816/job155977007081已全部成功，原JUnit186项通过，47必需叶=旧38+新9。完整633成员/626manifest及5×76源快照、50命令已逐项独立核验，3,411保存数据检查通过；测试含构建47.889秒，fix无改动，fmt两处纯格式后像经8hunk全文正反核后应用。186项绑定原f7d7字节，postprocessed_content_tested=false；当前整个continuation域也不自动对递推闭合。[新增闭合子域与独审](continuation_20261217/monotone_yz_step_v1/INVARIANT_AND_NUMERICAL_PEER_ZH.md)给出非空[-1,1]不变域：固定可测条件模型、非空有限动作及独立STOP下，精确Bellman q≤8/9，唯一固定点与可测贪心最优成立；有限Q32端点误差递推另计，四项连续/模型未知仍为None。已有逐点audio改善向固定非线性profile传播的充分条件明确保留正kernel/同law/同费用/非负增益条件。
 
