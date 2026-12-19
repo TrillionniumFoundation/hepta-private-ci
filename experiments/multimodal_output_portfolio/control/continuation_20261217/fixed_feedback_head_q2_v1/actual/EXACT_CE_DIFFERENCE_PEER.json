@@ -1,0 +1,200 @@
+{
+  "schema": "hepta.q1-q2.exact-saved-gain-and-objective-checks.v1",
+  "inputs": {
+    "baseline": {
+      "bytes": 1399,
+      "sha256": "ce3545b7d11ea1d03d1c0dfdf2183640fd1c42d1efa2a43b9a272a8232de435a",
+      "git_blob": "3bf344c0db0aa3744f113374ea4269906a673860",
+      "lines": 1
+    },
+    "q1": {
+      "bytes": 1394,
+      "sha256": "f3c7f935179d69908138676956966e3ec8b8bb4e43928ba9e0cf3bfd7ed24274",
+      "git_blob": "66cd5ef4422a3a9d59585880702c5620af59ad46",
+      "lines": 1
+    },
+    "q2": {
+      "bytes": 1398,
+      "sha256": "7636472b97746ec2c9ff9bd477a7543386629cb06a8756e2a79aa485b88a2723",
+      "git_blob": "27393ebd3250398c29a96a67e685f8cb1e7f7a16",
+      "lines": 1
+    },
+    "difference": {
+      "bytes": 1710,
+      "sha256": "dc527f9f2a212503867a16ad683aed87bd1634406cfdde3c7eec11928513c32a",
+      "git_blob": "09ccf746e89e6129ef996ad5727963f901535dea",
+      "lines": 42
+    }
+  },
+  "checks_count": 19,
+  "checks": [
+    {
+      "name": "exact rounding difference2pow-32",
+      "passed": true
+    },
+    {
+      "name": "Q1 exact lower",
+      "passed": true
+    },
+    {
+      "name": "Q1 exact upper",
+      "passed": true
+    },
+    {
+      "name": "Q1 ordered and strictly negative whole interval",
+      "passed": true
+    },
+    {
+      "name": "Q1 input identity pairs",
+      "passed": true
+    },
+    {
+      "name": "Q1 saved width",
+      "passed": true
+    },
+    {
+      "name": "Q2 exact lower",
+      "passed": true
+    },
+    {
+      "name": "Q2 exact upper",
+      "passed": true
+    },
+    {
+      "name": "Q2 ordered and strictly negative whole interval",
+      "passed": true
+    },
+    {
+      "name": "Q2 input identity pairs",
+      "passed": true
+    },
+    {
+      "name": "Q2 saved width",
+      "passed": true
+    },
+    {
+      "name": "all three reports finite eta1 total8192 atoms584",
+      "passed": true
+    },
+    {
+      "name": "interval bytes and SHA bound to actual manifest",
+      "passed": true
+    },
+    {
+      "name": "Q2 exact gain lower matches decision",
+      "passed": true
+    },
+    {
+      "name": "analyticA=7/8",
+      "passed": true
+    },
+    {
+      "name": "analyticB=15/16",
+      "passed": true
+    },
+    {
+      "name": "same-fee deterministic CE gain1/16",
+      "passed": true
+    },
+    {
+      "name": "all analytic components>=4/5",
+      "passed": true
+    },
+    {
+      "name": "strict all components fails",
+      "passed": true
+    }
+  ],
+  "rows": [
+    {
+      "label": "Q1",
+      "lower": [
+        "-177746819815896879130806636551974210298578100815425063",
+        "784637716923335095479473677900958302012794430558004314112"
+      ],
+      "upper": [
+        "-710985817761950185620308342523064124911292747329156789",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "strict_empirical_CE_decrease": true,
+      "display_only": [
+        -0.00022653361670257823,
+        -0.00022653315104129092
+      ]
+    },
+    {
+      "label": "Q2",
+      "lower": [
+        "-588828817541626413866404827623513276487011004119479251183",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "upper": [
+        "-588828816810875595200953368521670860128869494291512979463",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "strict_empirical_CE_decrease": true,
+      "display_only": [
+        -0.3752233705069007,
+        -0.3752233700412394
+      ]
+    }
+  ],
+  "analytic_example": {
+    "A": [
+      [
+        "1",
+        "1"
+      ],
+      [
+        "4",
+        "5"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "B": [
+      [
+        "9",
+        "10"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ],
+      [
+        "1",
+        "1"
+      ]
+    ],
+    "G_A": [
+      "7",
+      "8"
+    ],
+    "G_B": [
+      "15",
+      "16"
+    ],
+    "same_fee_deterministic_CE_gain": [
+      "1",
+      "16"
+    ],
+    "floor": [
+      "4",
+      "5"
+    ],
+    "strict_all_B": false,
+    "current_NN_representability": null
+  },
+  "enclose_or_model_or_actor_executed": false,
+  "scope": "Exact rational endpoint arithmetic and a separate analytic objective example. No empirical law rebuilding, decoder scoring or model execution. Not a population bound or all148-byte acceptance."
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.q2-fixed-feedback-model-independent-review-delivery.v1",
+  "input_package_git": "a2f1e376b55cd88aa0a1b7d2e1423cfcbd10a59c",
+  "source_model": {
+    "git_blob_sha": "5619316db09fa2d7ae4e907d5b47ad8d66a55568",
+    "bytes": 37754,
+    "sha256": "176ce6c07590594e2807421046af5da29f8467efcb1f5cd45fab57af1eb58ce1",
+    "lf_lines": 696
+  },
+  "contract": {
+    "git_blob_sha": "27b23b6af32eb01511b17cb3887f759e263ef69c",
+    "bytes": 9460,
+    "sha256": "4b38e4c5956233d8bb6e2dea5b09f30866056916eb0f2cea63197ad3cbfcf3ab",
+    "lf_lines": 40
+  },
+  "files": [
+    {
+      "name": "MODEL_MATHEMATICS_PEER_ZH.md",
+      "git_blob_sha": "e869c3f2e8baa9a13eec4e60422fa4cee2a64b36",
+      "bytes": 6431,
+      "sha256": "4bd78f18f3a3c1dc44be1ccc58a2c2900ffad2dfa1f422616513f74a7c7eae0b",
+      "lf_lines": 30
+    },
+    {
+      "name": "INDEPENDENT_STATIC_CHECKS.json",
+      "git_blob_sha": "842ede78de11fd7aba2085543d2e067b95f2902e",
+      "bytes": 7804,
+      "sha256": "fd344e8d7190e7c37eb4aa313f24eb0b6d4f28852c1ad57d0456a5b41569e445",
+      "lf_lines": 427
+    }
+  ],
+  "finding": "No numerical or final-acceptance blocker within the stated static scope. Failure-prefix head/decode counters count call entry; not all imply successful native return. Source remains frozen.",
+  "scope": "Entire model, contract, budget; exact 26-delta replay; focused worker call, invariants, accepted-incumbent gates. Parent/materializer I/O remains separate peer.",
+  "sealed_after_root_reported_launch": true,
+  "actual_observed": false,
+  "candidate_execution": false,
+  "H_calls": false,
+  "AST_or_import": false,
+  "ref_writes": false
+}

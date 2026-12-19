@@ -1,0 +1,42 @@
+{
+  "schema": "hepta.root.exact-saved-ce-difference-bounds.v1",
+  "rounding_difference_bound": [
+    "1",
+    "4294967296"
+  ],
+  "scope": "Fixed complete empirical laws only; includes each nearest-Q32 reward's 2^-33 translation bound, not population/generalization error",
+  "rows": [
+    {
+      "label": "Q1",
+      "old_input_sha": "494442c9a0e9e5ca2396606d8d721404a8e13a7b65ea4f1e704f0d8fab2996b7",
+      "new_input_sha": "e6e9d071aa81c04e13fdd5715cbe5ef0f4c4e88bb48c693cfca695c9adb0793d",
+      "unquantized_gain_lower": [
+        "-177746819815896879130806636551974210298578100815425063",
+        "784637716923335095479473677900958302012794430558004314112"
+      ],
+      "unquantized_gain_upper": [
+        "-710985817761950185620308342523064124911292747329156789",
+        "3138550867693340381917894711603833208051177722232017256448"
+      ],
+      "strict_empirical_CE_decrease": true,
+      "approx_lower": -0.00022653361670257823,
+      "approx_upper": -0.00022653315104129092
+    },
+    {
+      "label": "Q2",
+      "old_input_sha": "494442c9a0e9e5ca2396606d8d721404a8e13a7b65ea4f1e704f0d8fab2996b7",
+      "new_input_sha": "2dc1d0b550841b456d596884d4697a79c01cb5c0270f72bed63dfe2e777d125b",
+      "unquantized_gain_lower": [
+        "-588828817541626413866404827623513276487011004119479251183",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "unquantized_gain_upper": [
+        "-588828816810875595200953368521670860128869494291512979463",
+        "1569275433846670190958947355801916604025588861116008628224"
+      ],
+      "strict_empirical_CE_decrease": true,
+      "approx_lower": -0.3752233705069007,
+      "approx_upper": -0.3752233700412394
+    }
+  ]
+}
