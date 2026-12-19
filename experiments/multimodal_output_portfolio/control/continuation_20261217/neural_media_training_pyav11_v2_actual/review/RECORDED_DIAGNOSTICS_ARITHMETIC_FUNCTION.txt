@@ -1,0 +1,76 @@
+function auditRecordedDiagnostics(data) {
+ const checks=[];const need=(id,x)=>{checks.push({id,passed:!!x});if(!x)throw Error(id);};
+ const gcd=(a,b)=>{a=a<0n?-a:a;while(b){const r=a%b;a=b;b=r;}return a;};
+ const q=(n,d=1n)=>{n=BigInt(n);d=BigInt(d);if(d<=0n)throw Error("positive denominator");const z=gcd(n,d);return [n/z,d/z];};
+ const parse=x=>{if(!Array.isArray(x)||x.length!==2||x.some(y=>typeof y!=="string"||! /^-?\d+$/.test(y)))throw Error("rational strings");return q(x[0],x[1]);};
+ const qr=x=>q(x.numerator,x.denominator),neg=a=>[-a[0],a[1]];
+ const add=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]),mul=(a,b)=>q(a[0]*b[0],a[1]*b[1]);
+ const sub=(a,b)=>add(a,neg(b)),cmp=(a,b)=>a[0]*b[1]-b[0]*a[1],sum=a=>a.reduce(add,q(0));
+ const dec=a=>{const s=10n**18n,n=a[0]*s,d=a[1];let lo=n/d;if(n%d<0n)lo--;const hi=lo+(n%d===0n?0n:1n);const f=z=>{const sign=z<0?"-":"";z=z<0?-z:z;return sign+(z/s)+"."+(z%s).toString().padStart(18,"0");};return {lower:f(lo),upper:f(hi)};};
+ const record=a=>({exact:a.map(String),decimal:dec(a)}),margin=q(1,4294967296),single=q(1,8589934592);
+ const intervals={};
+ for(const name of ["eval_initial","joint_eval_final","static_eval_final","factorized_eval_final"]){
+  const x=data[name],lo=qr(x.ce_interval.lower),hi=qr(x.ce_interval.upper);
+  need(name+":fixed_schema",x.schema==="empirical-count-entropic-exact-input-interval-v1"&&x.atom_count===584&&x.total_count===8192&&x.grid_bits===192);
+  need(name+":width",cmp(sub(hi,lo),qr(x.ce_width))===0n&&cmp(lo,hi)<=0n);
+  need(name+":scope",x.population_error_bound===null&&x.production_adopted===false&&x.input_provenance_verified===false&&x.candidate_accepted===false);
+  intervals[name]={quantized_ce:{lower:record(lo),upper:record(hi)},unquantized_ce_enclosure:{lower:record(sub(lo,single)),upper:record(add(hi,single))},input_sha256:x.input_sha256,work:x.work};
+ }
+ const oracle={};
+ for(const name of ["joint_oracle","static_oracle","factorized_oracle"]){
+  const o=data[name],low=parse(o.lower_relaxed_scaled_partition),up=parse(o.candidate_scaled_partition_upper),bound=parse(o.quantized_ce_regret_upper),ub=parse(o.unquantized_ce_regret_upper);
+  need(name+":schema",o.schema==="fixed-generator-public-feedback-dyadic-relaxation-v1"&&o.common_exponent_center==="-1"&&o.eta==="1");
+  need(name+":flags",o.shared_neural_policy_optimality_claimed===false&&o.outer_generator_global_optimality_claimed===false&&o.population_error_bound===null);
+  need(name+":positive_bounds",cmp(q(0),low)<0n&&cmp(low,up)<=0n&&cmp(up,q(1))<=0n);
+  need(name+":margin",cmp(add(bound,margin),ub)===0n);
+  const roots=[],details=[];
+  for(let i=0;i<o.continuation_details.length;i++){
+   const row=o.continuation_details[i],actions=row.action_q_intervals.map(b=>b.map(parse)),value=row.value_interval.map(parse);
+   need(name+":"+i+":five_bounds",actions.length===5&&actions.every(b=>b.length===2&&cmp(q(0),b[0])<0n&&cmp(b[0],b[1])<=0n));
+   const mins=[0,1].map(j=>actions.map(a=>a[j]).reduce((a,b)=>cmp(a,b)<=0n?a:b));
+   const arithmetic=[0,1].map(j=>mul(add(sum(actions.map(a=>a[j])),mul(q(11),mins[j])),q(1,16)));
+   need(name+":"+i+":reported_t16_arithmetic",cmp(arithmetic[0],value[0])===0n&&cmp(arithmetic[1],value[1])===0n);
+   need(name+":"+i+":STOP_interval_dominates",actions.slice(0,4).every(a=>cmp(actions[4][1],a[0])<0n));
+   const type="context_members"in row?"initial":"continuation";
+   if(type==="initial")roots.push({count:row.context_members,lo:value[0],hi:value[1]});
+   else need(name+":"+i+":conditional_members",Number.isInteger(row.conditional_members)&&row.conditional_members>0);
+   details.push({type,history:row.initial_public_sha256||row.public_history_sha256,members:row.context_members||row.conditional_members,
+    minimizing_endpoint_actions:[0,1].map(j=>actions.map((a,k)=>cmp(a[j],mins[j])===0n?k:null).filter(x=>x!==null)),
+    value_lower:record(value[0]),value_upper:record(value[1])});
+  }
+  need(name+":root_count",roots.length===8&&o.initial_public_groups===8&&roots.every(r=>r.count===1));
+  need(name+":weighted_root_lower",cmp(sum(roots.map(r=>mul(q(r.count,8),r.lo))),low)===0n);
+  need(name+":work",o.work.exp_terms===584*40&&o.work.log_terms===192);
+  oracle[name]={scaled_partition_lower:record(low),candidate_scaled_partition_upper:record(up),quantized_ce_regret_upper:record(bound),unquantized_ce_regret_upper:record(ub),details,interval_endpoints_recomputed_from_exp_or_log:false};
+ }
+ const trees={},modes=["text","image","audio","video"];
+ for(const name of ["joint_train_tree_initial","joint_train_tree_round01"]){
+  const t=data[name],qualities=t.payloads.map(p=>parse(p.quality)),mass=[0,0,0],expectedQ=[q(0),q(0),q(0),q(0)],fixedQ=[q(0),q(0),q(0),q(0)];
+  let fee=q(0),quality=q(0),reward=q(0);
+  need(name+":fixed_counts",t.payloads.length===76&&t.policy_nodes.length===9&&t.leaves.length===73&&t.integer_total===1024&&t.rng_calls===0);
+  for(let j=0;j<t.leaves.length;j++){
+   const leaf=t.leaves[j],qs=leaf.payload_ids.map(i=>qualities[i]),mu=q(leaf.count,1024);
+   need(name+":"+j+":modes",leaf.payload_ids.length===4&&leaf.payload_ids.every((i,m)=>t.payloads[i].mode===modes[m]));
+   const min=qs.reduce((a,b)=>cmp(a,b)<=0n?a:b),joint=add(mul(sum(qs),q(1,8)),mul(min,q(1,2)));
+   const charge=q(8+5*leaf.depth+1+(leaf.depth<2?1:0),64);
+   need(name+":"+j+":quality_fee_reward",cmp(joint,parse(leaf.quality))===0n&&cmp(charge,parse(leaf.fee))===0n&&cmp(sub(joint,charge),parse(leaf.reward))===0n);
+   const error=sub(parse(leaf.reward),q(leaf.reward_q32_raw,4294967296));
+   need(name+":"+j+":q32_bound",cmp(error,single)<=0n&&cmp(error,neg(single))>=0n);
+   mass[leaf.depth]+=leaf.count;
+   fee=add(fee,mul(mu,charge));quality=add(quality,mul(mu,joint));reward=add(reward,mul(mu,parse(leaf.reward)));
+   for(let m=0;m<4;m++){expectedQ[m]=add(expectedQ[m],mul(mu,qs[m]));fixedQ[m]=add(fixedQ[m],mul(q(1,73),qs[m]));}
+  }
+  need(name+":mass",mass.reduce((a,b)=>a+b,0)===1024);
+  const text=t.payloads.filter(p=>p.mode==="text");
+  need(name+":empty_text_records",text.length===19&&text.every(p=>p.bytes===0&&p.sha256==="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"&&cmp(parse(p.quality),q(0))===0n));
+  trees[name]={video_id:t.video_id,depth_counts_out_of_1024:mass,policy_node_counts:t.policy_nodes.map(p=>p.integer_counts),expected_fee:record(fee),expected_joint_quality:record(quality),expected_reward:record(reward),per_modality_expected_quality:expectedQ.map(record),fixed_uniform_73_path_quality:fixedQ.map(record),all_19_text_emissions_reported_empty:true};
+ }
+ const old=data.joint_train_tree_initial,now=data.joint_train_tree_round01;
+ need("two_trees_same_packet_targets",old.video_id===now.video_id&&JSON.stringify(old.targets_sha256)===JSON.stringify(now.targets_sha256));
+ need("two_trees_same_canonical_paths",old.leaves.every((l,i)=>JSON.stringify(l.path)===JSON.stringify(now.leaves[i].path)&&JSON.stringify(l.payload_ids)===JSON.stringify(now.leaves[i].payload_ids)));
+ const payload_delta=modes.map(mode=>{const ids=old.payloads.map((p,i)=>p.mode===mode?i:null).filter(i=>i!==null);return {mode,total:ids.length,raw_sha_changed:ids.filter(i=>old.payloads[i].sha256!==now.payloads[i].sha256).length,head_sha_changed:ids.filter(i=>old.payloads[i].head_f32_sha256!==now.payloads[i].head_f32_sha256).length};});
+ const difference={};
+ for(const field of ["expected_fee","expected_joint_quality","expected_reward"])difference[field]=record(sub(parse(trees.joint_train_tree_round01[field].exact),parse(trees.joint_train_tree_initial[field].exact)));
+ difference.fixed_uniform_73_path_quality=modes.map((mode,m)=>({mode,...record(sub(parse(trees.joint_train_tree_round01.fixed_uniform_73_path_quality[m].exact),parse(trees.joint_train_tree_initial.fixed_uniform_73_path_quality[m].exact)))}));
+ return {schema:"hepta.four-arm.recorded-diagnostics-arithmetic.v1",scope:"Recorded JSON rational arithmetic and completeness only; no candidate execution, model/codec calls, exp/log or oracle re-solving. Two trees cover one training packet only.",intervals,oracle,trees,payload_delta,two_tree_differences:difference,checks,all_checks_passed:true};
+}

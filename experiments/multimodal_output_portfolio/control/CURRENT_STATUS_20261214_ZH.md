@@ -2,16 +2,16 @@
 
 本轮状态以以下固定提交和正常工具原件为准；沿用既有文件名。此前状态保留于 [312fbbe 之后的完整快照](continuation_20261217/status_archive/CURRENT_STATUS_BEFORE_20261218_1000_ZH.md)。[研究报告](continuation_20261217/NDU_MULTIMODAL_RESEARCH_DECISIONS_ZH.md)给出控制形式、训练分工、原件与适用范围。
 
-## 本轮固定快照：完整编码 bank 与 Z 修复验收通过，四臂训练后继运行
+## 本轮固定快照：四臂训练完成，完成约束缺口已定位，Route A 工程门已排队
 
-本快照按固定产品源码、独立工程事件、实际运行和完整收件分别记账。当前正文前像为 [3f02a829](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/3f02a829ce4b78320e3522fcd696dba3e8b4c19b)：E v11 全部295件原字与数值已验收，Z修复whole-NDU门完整产物通过；四臂训练v1因目录旁侧锁文件在child启动前失败，科学源码不变的v2后继正常运行。后文“此前固定来源证据”及其后的原文保留旧时点；当前事实以下表和本轮原件为准。
+本快照分别记录源码、实际运行与原件接收。四臂v2已正常succeeded/0；关键原件和实际科学审阅完成，490路径的277 unique内容仍在接收。Route A已由fb486b6a应用，正常工程事件9da74f18/run50461949445的最新观察为queued。正文前像为d583阶段f5eac581；后续历史段保留原时点。
 
 | 范围 | 实际完成或观察 | 剩余验收 |
 | --- | --- | --- |
 | 一般 NDU 与资源分配 | 一般 driver/HJB、编码充分性、数值误差及未知费用推导保留；新增计算率平方根扩散、条件 KKT、格点误差和真实价值残差界 | 系数来源、统一误差常数、一般 g 求解、STOP/reset、共享参数优化和自然收益；有限子问题不代替这些条件 |
 | F32、Cell 与错后保全 | 925d28 的原词→Q24→20 维 stem、843c1a7 的真实 Cell owner 接线和 3a8ad6d 的 control 原 Result/owner 双错误保留已应用；645aa9e 再把完整 NDU EvaluationReceipt 与 Sparse checkpoint/signal 经私有 prepared result 保留到 admission 后 | 固定 645 新门尚无本快照已验收结果；真实 producer、新 profile head 训练/校准、decoder/effect 与状态充分性仍未闭合。事实保留不等于同轮 neural→utility 反馈；返回 Err 不证明 native 已执行或未执行 |
 | Z 回归坐标桥 | [428e2a6](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/428e2a64f20735bbf05ddaa560ee40251677462e) 两源修复的whole-NDU门run50455357053完整验收：155/155测试通过，XML/nextest均0skip，4指定叶实际成功；584成员ZIP与3771数据检查通过 | 5阶段70源针字节全同，fix/fmt后无补丁；不称fmt后重测，也不外推Neuron/Agentd或四模态自然训练收益 |
-| 当前统一工程门 | 事件 7ff9f589 固定 645aa9e，whole Neuron/NDU/Agentd；280 个源针、45 条必要叶，原 CLI build→test→scoped fix→fmt 和时间预算保留 | 新整 crate 总用例数及实际结果未知；不借旧成功或源码静审覆盖本次，也不把已发布事件写成已运行通过 |
+| 原645三crate工程门 | 事件 7ff9f589 固定 645aa9e，whole Neuron/NDU/Agentd；280 个源针、45 条必要叶，原 CLI build→test→scoped fix→fmt 和时间预算保留 | 新整 crate 总用例数及实际结果未知；不借旧成功或源码静审覆盖本次，也不把已发布事件写成已运行通过 |
 | 旧 3a8 三 crate 门 | run 50426317393 实际 failure；原 JUnit 814 项：788 成功、26 失败，XML skipped=0；nextest 另报 6 skipped。CLI build 为 0，test 为 100，fix/fmt 均未开始 | 26 失败同在真实签名 fixture 的 Fleet attach 初始化；两源修复已由 5fb0eb7 应用。旧失败原件不改，修后通过须看新固定源实际回执 |
 | 旧 Neuron/NDU 门 | run 50417917466 固定 925d 源，平台 completed/success，完整两 crate 步骤及 artifact 上传成功 | 大 ZIP、全部 JUnit/197 针/后处理差分仍须独立完整验收；平台成功不先写具体用例数，也不覆盖 843c Cell 或 3a8 双错误修复 |
 | NDU、缓存与账本旧结果 | 原 NDU 153 项/584 成员保留；缓存 50395766805 的 fix/fmt 均 0、没有 test，四份真实后像已应用；账本 50387340004 为 136 个 JUnit 成功、46 命令均 0、548 成员完整原件 | 缓存旧 236 通过与 fix600 秒失败分开保留；后像未重测；账本另一个显式 ignored 增长测试没有执行，不能写 137 全运行 |
@@ -20,15 +20,17 @@
 | 历史模型与 first12 | 15 个模型资产共 1,525,810,627 B 曾完整核验；first12 的 12 次真实四模态 forward 成功，30 件原件完整保留 | 历次安装、传输和报告失败仍保留；当前 E64 只按下方独立作业记账，不反向覆盖旧失败或未知成本 |
 | P v11 媒体准备 | 原作业 1a28cbe464c-774e-773b 正常 succeeded/0；152 件、2,117,385 B 全部接收，ROOT 559 项原字/JSON/角色检查通过；16 个参与者，8 train/8 eval 不交。实际 metadata 为445路径、5,730,161唯一字节 | 本阶段 encoder_forwards=0；完整媒体准备和身份验收不等于语义质量、自然泛化或训练完成，接收端没有再次读取原大视频 |
 | E v11 真实编码 | 原job1a28cf58bac-774e-78e9 succeeded/0，64/64 forwards、16packets、hooks16/64/32；295件/2767770B完整接收，ROOT1358项检查通过；64向量、98304有限F32词、16concat验收 | 原accepted/training_executed/natural_semantic_quality_established/portfolio_improvement_established均false；文件身份与有限范数检查不替代训练、producer授权或语义质量 |
-| 四臂神经训练 | v1正常failed/1且child_started=false：正常CAS写入的10个.hepta-lock旁侧文件触发严格目录检查；完整失败原件已收。v2纯字节stager成功，9源不变，RUN仅目录变化；job1a28d2f4e89-774e-7b10正常running | 最新终态、四臂结果与全部输出尚待验收；预算仍600秒/1GiB/CPU100/96MiB输出，未将目录准入失败写成训练完成或收益 |
+| 四臂神经训练 | v2 job1a28d2f4e89-774e-7b10 succeeded/0；16 proposal全部commit。parent/manifest/verification与14诊断路径已独立接收；四臂有限eval CE均改善，factorized严格高于joint约3.25e−8 | joint/ungated checkpoint相同，joint−static区间跨0，32代表文本全空。P06_02首步费用降45/4096，期望质量仅升4.50e−8；完成约束和真实byte梯度错配未闭合。490路径/74105304B全原件接收仍在进行 |
 | 传输和历史未知 | 成功canonical/分片、失败partial、显式后继及独立成本逐件保留；P 已消费其已核组装来源，E 已实际消费 P 结果 | 旧unknown成本仍为null；future fence不证明过去未执行或当前全机quiescence，后续成功不改写旧历史 |
 | V9 失败与 V10 实际收件 | V9 的 exit1、0objects、model_loaded=false及完整失败原件保留；V10 success0，回执报告16视频/1,956,384,776 B，69件业务原件/972,935 B及完整stdout均已归档 | 元数据接收不等于接收器再次读取大媒体；P与E运行、资源和各自输出接收范围另列，不由组装成功推出训练或自然质量 |
 | 非负 d 的有限资源参考 | 固定 m=4、N=64：16 例通过、12 拒绝、766,480 个独立完整格点、原 worker6575 检查；19 叶/21 业务文件 231,174 B 全部接收；独立只读结构检查5538项通过 | 只验证固定可分离子问题；未重跑 oracle，未把 5538 与 6575 混成同一检查数；原格点哈希不等于保存全部逐点流 |
 | signed-d 有限参考 | 独立固定源实际成功：16例/12拒绝/766,480点/worker7380检查；负系数反例中原greedy值−2、新方法值−1。19叶及report/manifest共252,292 B已归档 | 独立原字/结构验收7848项通过，与7380分账；ROOT补齐55 B stdout、0stderr。新方法不沿用旧非负HIA packed-gap接口，不证明连续或神经全局最优 |
 | HIA | 227行候选与16例映射已归档；manifest/validation/workload/compiler/cost/artifact合同及objective原H结果完整读回；首次source_artifact请求accepted后unknown | 原job查询目录FNF不证明未执行；未进入candidate、编译或VM/native。lowering_refinement仍仅unsigned scalar acyclic shared，不外推signed/loop证明 |
-| 资源与覆盖 | E原进程wall449.036807秒、CPU442.138295秒、Linux高水位RSS5146935296B；正常12GiB/600秒外层与worker观测分开。E全部bank验收完成，独立训练后继按1GiB/600秒运行 | 高水位RSS不是独占工作集或全流程费用。训练结果、decoder/owner闭环与自然收益仍开放；HIA高维tensor/梯度/GPU未证明，旧云端失败与未知不删除 |
-| 计划—论文—实验—生产对应审计 | [新审计报告](continuation_20261217/plan_production_audit_v2/PLAN_TO_PRODUCTION_AUDIT_ZH.md)及逐源账覆盖43个固定blob/42路径、10,940行；研究f335全文40件与当次观察main45f4全文3件分开记账 | 去重只针对明确的旧53件账；不称全仓每行语义审计，也不把后来main变动或全部下游消费者视为已审 |
-| 共同 profile 与 Route A | 已有训练—部署表示误差契约；[Route A 最终设计](continuation_20261217/route_a_common_frame_v1/ROUTE_A_COMMON_FRAME_INTERFACES_ZH.md)固定 D_base+5n+9≤512、真实checkpoint→Prepared→同输入head，并明确首轮宽度与预期scalar角色绑定 | 这仍是接口设计，实际caller新源另审；原typed16与新共同状态不等价。真实producer、同请求scalar返回/持久化、Group消费及成本均未由设计或E64自动闭合 |
+| 资源与覆盖 | 四臂child wall269.312437秒、CPU253.325619秒、RSS543780864B；parent aggregate CPU255.835763秒。600秒/1GiB/CPU100外层正常结束；E原费用和295件完整bank验收保留 | 没有逐臂计时或完整物理费用分解；峰RSS不可相加。827123参数head训练、冻结encoder，不是foundation encoder训练或自然总体收益证明；旧云/HIA未知仍保留 |
+| 计划—论文—实验—生产对应审计 | 43 blob/42路径宽审保留；1da0eef9已推完整固定索引：main45f4共12595 blob路径、research3f02共20368；4353目录SHA匹配。该research具名精确版本全文账203路径 | 完整目录核对不是全仓语义审计；3f02之后Route A实码另记。infer-core真实恢复、消费者与其他未覆盖正文继续审阅 |
+| 共同 profile 与 Route A | fb486b6a已应用5份Rust：真实checkpoint→Prepared→同请求scalar/native→owner；D_base+5n+9共同帧。9da74f18新门固定fb486/base d583，282针/26必要叶，run50461949445/job155703320437最新queued | 新工程结果未知。实际scalar→Group排序消费者候选2d663已写、独审中；typed16与共同profile的law/表示桥、真实critic覆盖、完整费用与默认Agentd调用仍开放 |
+
+本轮[实际四臂审阅及完成缺陷](continuation_20261217/neural_media_training_pyav11_v2_actual/review/FOUR_ARM_ACTUAL_RESULTS_AND_COMPLETION_DEFECTS_ZH.md)保留全部不利结果。后继正实现target-free UTF-8完成构造、合法STOP/menu/oracle及固定路径分布下的四模态实际内容门；旧运行和指标不改。新解码与性质测试现仅有源码，尚无执行结果。
 
 V9的[完整失败归档](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/f5c1b6f237c90dced40a1a92a6b2dd2810e1c915)保留 source/graph 身份、零对象、原 stdout 与终态。V10 作业 1a28c5f11e5-774e-72da 的[最终收件索引](https://api.github.com/repos/TrillionniumFoundation/hepta-private-ci/git/blobs/88c760f06d287db2a0ce97046ed73f8342f501c7)确认 68 叶 857,735 B 加完整 receipt 115,200 B；8 页 stdout 与磁盘 receipt 原字相同，stderr 为 0。全部 69 业务原件与正常读取原件已随 [7f831b70](https://github.com/TrillionniumFoundation/hepta-private-ci/commit/7f831b70469ae231feffdc24a7cf5965197b07fa)归档，接收端没有重哈希大媒体。P 的元数据输入上限仍为 8 MiB，输出为 4 MiB/152 件；E 为 8 MiB/295 件、64 forward，600 秒外层及扣除 shim 后的原窗口保持。预算和完成资格分别验收。
 

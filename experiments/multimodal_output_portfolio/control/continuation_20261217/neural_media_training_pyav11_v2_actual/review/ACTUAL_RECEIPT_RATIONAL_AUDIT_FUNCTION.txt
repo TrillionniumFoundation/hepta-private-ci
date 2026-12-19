@@ -1,0 +1,36 @@
+function(v,p,m,sourceManifest,run){
+ const checks=[];const need=(id,x)=>{checks.push({id,passed:!!x});if(!x)throw Error(id)};
+ const gcd=(a,b)=>{a=a<0n?-a:a;while(b){let t=a%b;a=b;b=t}return a};
+ const q=(a,b)=>{a=BigInt(a);b=BigInt(b);if(b<=0n)throw Error("positive denominator");let z=gcd(a,b);return [a/z,b/z]};
+ const parse=a=>{if(!Array.isArray(a)||a.length!==2||!a.every(s=>typeof s==="string"&&/^-?\d+$/.test(s)))throw Error("exact rational strings");return q(a[0],a[1])};
+ const add=(a,b)=>q(a[0]*b[1]+b[0]*a[1],a[1]*b[1]); const neg=a=>[-a[0],a[1]];const sub=(a,b)=>add(a,neg(b));const cmp=(a,b)=>a[0]*b[1]-b[0]*a[1];
+ const pair=a=>a.map(String);
+ const decimal=a=>{const d=18n,s=10n**d,n=a[0]*s,b=a[1];let lo=n/b;if(n%b<0n)lo--;const hi=lo+(n%b===0n?0n:1n);const f=x=>{const sign=x<0n?"-":"";x=x<0n?-x:x;return sign+(x/s).toString()+"."+(x%s).toString().padStart(Number(d),"0")};return {lower:f(lo),upper:f(hi),decimal_places:18};};
+ const margin=q(1n,4294967296n),arms=["joint_gated","joint_ungated","static_gated","factorized_gated"];
+ const gate=(x,id)=>{let l=parse(x.new_minus_old_quantized_ce_lower),g=parse(x.unquantized_ce_gain_lower),t=parse(x.required_unquantized_margin);need(id+":threshold",cmp(t,margin)===0n);need(id+":subtract_margin",cmp(g,sub(l,t))===0n);need(id+":boolean",x.strictly_accepted===(cmp(l,t)>0n));return {quantized_lower:pair(l),unquantized_lower:pair(g),lower_bound_decimal:decimal(g),accepted:x.strictly_accepted};};
+ need("completed",v.completed===true&&v.input_and_source_postcheck_passed===true);
+ need("parent_passed",p.passed===true&&p.child_started===true&&p.group_absent===true&&p.all_admitted_originals_after_verified===true);
+ need("parent_plan",p.plan_identity.sha256==="cc9d01e8af35185bca2236a8f7db60b20c092c8d43bebfe7454e947a5418ac8c");
+ need("parent_receipt_verification",p.child_result.verification.bytes===118168&&p.child_result.verification.sha256==="aacaa495e00d7d8335d4868d5f85e7b798c3758d051187315890e25102e01d57");
+ const byName=Object.fromEntries(v.artifact_prefix.map(x=>[x.name,x]));
+ need("artifact_prefix_unique",Object.keys(byName).length===v.artifact_prefix.length);
+ need("artifact_prefix_483",v.artifact_prefix.length===483);
+ for(const x of v.artifact_prefix){const r=m.files["calculation/"+x.name];need("artifact:"+x.name,!!r&&r.bytes===x.bytes&&r.sha256===x.sha256)}
+ need("artifact_prefix_sum",v.artifact_prefix.reduce((s,x)=>s+x.bytes,0)===v.artifact_bytes_before_final);
+ for(const [name,sp] of Object.entries(sourceManifest.files))need("source:"+name,v.source_sha256[name]===sp.sha256);
+ need("fixed_counts",[v.proposal_count_completed,v.actual_tree_count,v.strict_batch_count,v.oracle_count,v.trainable_parameters,v.actual_head_emissions,v.actual_policy_calls,v.exact_leaf_scores].join(",")==="16,224,28,4,827123,17024,2016,16352");
+ need("9_origins_exact",JSON.stringify(p.admission.origin_originals)===JSON.stringify(run.origin_originals.map(x=>({identity:x.identity,path:x.path,role:x.role}))));
+ const rounds={};let at=0;
+ for(const arm of arms){let old=v.initial_checkpoint.sha256,sum=q(0n,1n);rounds[arm]=[];
+  for(let i=1;i<=4;i++){const r=v.rounds[at++];need(arm+i+":index",r.arm===arm&&r.round===i);need(arm+i+":chain",r.old_checkpoint_sha256===old);const parsed=gate(r.gate,arm+i);need(arm+i+":commit",r.committed===(arm==="joint_ungated"||r.gate.strictly_accepted));need(arm+i+":retained",r.retained_checkpoint_sha256===(r.committed?r.proposed_checkpoint_sha256:old));need(arm+i+":candidate",byName["checkpoints/"+arm+"_proposal_"+String(i).padStart(2,"0")+".f32le"].sha256===r.proposed_checkpoint_sha256);if(r.committed){old=r.retained_checkpoint_sha256;sum=add(sum,parse(r.gate.unquantized_ce_gain_lower));}rounds[arm].push({round:i,...parsed,committed:r.committed,checkpoint:old});}
+  need(arm+":final",v.final_checkpoints[arm].sha256===old);rounds[arm].push({total_certified_train_gain_lower:pair(sum),decimal:decimal(sum)});
+ }
+ need("round_count",at===v.rounds.length);
+ const evaluations=v.comparisons.map((x,i)=>{need("eval_arm"+i,x.arm===arms[i]);need("same_initial"+i,x.same_checkpoint_initial===v.initial_checkpoint.sha256);need("eval_targets"+i,JSON.stringify(x.held_out_participants)===JSON.stringify(["P03_26","P26_30","P28_23","P32_07","P02_13","P11_21","P04_26","P07_18"]));return {arm:x.arm,...gate(x.finite_evaluation_pairwise,"eval"+i)}});
+ const pairwise={};for(const a of arms){pairwise[a]={};for(const b of arms){if(a===b)continue;const r=gate(v.final_arm_pairwise_comparisons[a][b],a+"-"+b);const upper=neg(parse(v.final_arm_pairwise_comparisons[b][a].unquantized_ce_gain_lower));pairwise[a][b]={...r,unquantized_upper_from_reverse:pair(upper),upper_bound_decimal:decimal(upper)};}}
+ const jointCheckpointEquality=Array.from({length:4},(_,i)=>{const n=String(i+1).padStart(2,"0");return byName["checkpoints/joint_gated_proposal_"+n+".f32le"].sha256===byName["checkpoints/joint_ungated_proposal_"+n+".f32le"].sha256});
+ const texts=v.artifact_prefix.filter(x=>/\/representatives\/packet_\d\d\/text\.txt$/.test(x.name));need("32_empty_representative_text",texts.length===32&&texts.every(x=>x.bytes===0&&x.sha256==="e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"));
+ const manifestTotal=Object.values(m.files).reduce((s,x)=>s+x.bytes,0)+73126;
+ need("manifest_count_total",Object.keys(m.files).length===489&&manifestTotal===74105304);
+ return {schema:"hepta.four-arm.actual-receipt-rational-audit.v1",method:"Exact BigInt arithmetic on reported rational fields and metadata. No neural model, codec, source import, exp/log interval evaluation, scientific replay or H.",rounds,evaluations,pairwise,joint_and_ungated_checkpoint_sha_equal_by_round:jointCheckpointEquality,representative_text_count:texts.length,all_representative_text_reported_empty:true,manifest_files_with_self:490,manifest_declared_total_bytes:manifestTotal,original_490_bodies_received_here:false,oracle_originals_received_here:false,actual_cost:v.actual_cost,parent_cost:{aggregate_cpu_seconds:p.aggregate_cpu_seconds,elapsed_before_publication:p.elapsed_before_publication,peak_RSS_values_not_additive:p.peak_RSS_values_not_additive},checks,all_checks_passed:true};
+}
