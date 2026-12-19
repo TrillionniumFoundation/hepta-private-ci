@@ -1,0 +1,84 @@
+{
+  "schema": "hepta.cohort-J.root-review.v1",
+  "base_commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+  "publication_parent": "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_cohort.rs",
+      "bytes": 11276,
+      "lines": 227,
+      "sha256": "5551e7cf19c483b1e216dd14f12474652970225030d16a136f262b02d3c26a85",
+      "git_blob": "ac8d52cf94904a9da802a66e3c294cf8432bd2ac"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_cohort_tests.rs",
+      "bytes": 13997,
+      "lines": 203,
+      "sha256": "2307c1171c2dd48bc81cc76b3c23f394b5e103809b72f614990625defea1024e",
+      "git_blob": "260d414a29c47ceb45e3665317d48a87b5b6c134"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_cohort_test_support.rs",
+      "bytes": 12105,
+      "lines": 183,
+      "sha256": "d81516a98503f5b4b010bed46e7697cb8f98adf6745fcac766726e8920914820",
+      "git_blob": "c945f47bc63a8b85b24e7cd15f4659f701b8c663"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_source.rs",
+      "bytes": 11714,
+      "lines": 257,
+      "sha256": "54bed7d428ba89816536625a71c14b28947a444140e2828ac146574d811c52c0",
+      "git_blob": "33f71456f1a520ec341058b62dde3ee9d4cb3eec"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "bytes": 14766,
+      "lines": 352,
+      "sha256": "53fd632148450c2acab079b700064916116068ccee21b2b702977c05b878edf0",
+      "git_blob": "2ace089b0d248a3cc858ddcd4a66eddc16d780ae"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 18786,
+      "lines": 358,
+      "sha256": "9604a0142682cc414623b451c168db9361ae48e7b2d8116d5e41f9218c4eb594",
+      "git_blob": "705e1dc8dc95f630dbf21cb06d272eaaa35314be"
+    }
+  ],
+  "legacy_exact_byte_checks": {
+    "original_type_constructor_payload_prefix_identical": true,
+    "original_successful_aggregate_tail_identical": true
+  },
+  "production_findings": [
+    "Complete original dataset keyset checked before Memory I/O; no sliced receipt.",
+    "Signed binding chooses each original policy, then original support and Generator identity/signature are checked.",
+    "One original witnessed_admission_history call; exact query order retained; shared sources/queries stored once.",
+    "Bounded serialization includes complete Memory record and all seven SharedExperienceUse fields, with consumer and Replay purpose expanded.",
+    "Final Memory awaits and final Ledger read precede a new actual clock for all source windows and original producer/Generator credentials.",
+    "Only privately constructed read-only observations; common training target/scope and activation remain separate."
+  ],
+  "test_review": {
+    "new_tests": 7,
+    "source_and_support_read_completely": true,
+    "uses_original_owners_and_signatures": true,
+    "frozen_synthetic_numerical_receipts_declared": true,
+    "complete_two_decision_two_source_four_record_fixture": true,
+    "legacy_success_digest_recomputed_independently": true,
+    "original_generator_window_ms": 30000,
+    "original_dataset_producer_principal_window_ms": 60000,
+    "no_artificial_sleep_or_shortened_resigning_for_expiry": true,
+    "history_capacity_lower_bound_bytes": 1118696,
+    "history_fixture_ledger_records": 64,
+    "memory_capacity_json_input_lower_bound_bytes": 1179672,
+    "initial_invalid_capacity_fixture_designs_corrected_before_native": true
+  },
+  "required_corrections_remaining": [],
+  "native_tests_or_format_executed": false,
+  "limitations": [
+    "Multi-source routing remains inside one existing Memory Replay host and one retained Cell owner/definition.",
+    "Invalid-input rejection precedence can move earlier at complete-keyset preflight; successful digest bytes and validation remain unchanged.",
+    "Current sequential observations are not cross-owner atomicity or a continuing grant.",
+    "No complete multi-row E/F numerical freeze/publication, CE fitting or production selection is claimed."
+  ]
+}

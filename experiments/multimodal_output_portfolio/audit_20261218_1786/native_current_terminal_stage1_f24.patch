@@ -1,0 +1,721 @@
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index dd010fe..b44a6f0 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -129,6 +129,8 @@ pub use shared_terminal_runtime::SharedTerminalProcessTrainingAttemptV2;
+ pub use shared_terminal_runtime::SharedTerminalProcessTrainingErrorV2;
+ pub use shared_terminal_runtime::SharedTerminalProcessTrainingRequestV2;
+ pub use shared_terminal_runtime::SharedTerminalProcessWorkV2;
++pub use shared_terminal_runtime::NativeCurrentTerminalObservationV1;
++pub use shared_terminal_runtime::NativeCurrentTerminalRequestV1;
+ pub use shared_terminal_runtime::SharedTerminalRuntimeBootstrapV1;
+ pub use shared_terminal_runtime::SharedTerminalRuntimeErrorV1;
+ pub use shared_terminal_runtime::SharedTerminalRuntimeHandleV1;
+diff --git a/codex-rs/hepta-agentd/src/native_terminal_capture.rs b/codex-rs/hepta-agentd/src/native_terminal_capture.rs
+index ddb4712..0fae3e5 100644
+--- a/codex-rs/hepta-agentd/src/native_terminal_capture.rs
++++ b/codex-rs/hepta-agentd/src/native_terminal_capture.rs
+@@ -27,6 +27,11 @@ use crate::shared_terminal_clock::SharedTerminalClockV1;
+ mod protocol;
+ pub use protocol::*;
+ 
++#[path = "native_terminal_current.rs"]
++mod current;
++pub use current::NativeCurrentTerminalObservationV1;
++pub use current::NativeCurrentTerminalRequestV1;
++
+ #[path = "native_terminal_capture_wire.rs"]
+ mod wire;
+ pub use wire::NativeTerminalSignedOutcomeWireV1;
+diff --git a/codex-rs/hepta-agentd/src/native_terminal_current.rs b/codex-rs/hepta-agentd/src/native_terminal_current.rs
+new file mode 100644
+index 0000000..d76dfb7
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/native_terminal_current.rs
+@@ -0,0 +1,183 @@
++//! As-of current terminal usefulness read from the existing owners.
++//!
++//! Historical ACKs are retained facts. They are not current source permission.
++//! This read neither signs nor appends, and grants no training or FinalUse.
++
++use codex_hepta_contracts::Sha256Digest;
++use codex_hepta_learning_ledger::AuthenticatedOutcomeRecordV2;
++use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
++use codex_hepta_learning_ledger::HistoricalAppendStateV1;
++use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
++use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
++use codex_hepta_learning_ledger::LedgerEvent;
++use codex_hepta_learning_ledger::OutcomeTerminalityV1;
++use codex_hepta_learning_ledger::ProductionLedgerError;
++use codex_hepta_learning_ledger::decision_signing_payload_v2;
++use codex_hepta_learning_ledger::outcome_signing_payload_v2;
++use codex_hepta_learning_ledger::validate_authenticated_outcome;
++use codex_hepta_learning_ledger::verify_signed_independent_roles_v1;
++use codex_hepta_memory::SharedExperienceUseV1;
++use codex_hepta_types::AuthorityPosture;
++use codex_hepta_types::Digest32;
++use tokio_util::sync::CancellationToken;
++
++use super::Error;
++use super::NativeTerminalCaptureAttemptV1;
++use super::NativeTerminalCaptureBindingV1;
++use super::NativeTerminalDecisionV1;
++use super::SharedTerminalRuntimeOwnerV1;
++use super::bind_current_source;
++use super::native_terminal_capture_payload_v1;
++use super::native_terminal_outcome_relation_payload_v1;
++use super::require_original_decision;
++use crate::AgentdState;
++use crate::shared_terminal_clock::SharedTerminalClockV1;
++
++/// Original signed materials and the ledger pin retained by the capture owner.
++/// Public claims are not authority; every field is checked by the live owner.
++#[derive(Clone, Debug)]
++pub struct NativeCurrentTerminalRequestV1 {
++    pub policy_id: Sha256Digest,
++    pub decision: NativeTerminalDecisionV1,
++    pub attempt: NativeTerminalCaptureAttemptV1,
++    pub expected_ledger_binding: Digest32,
++}
++
++impl NativeCurrentTerminalRequestV1 {
++    pub(crate) fn validate_bounds(&self) -> Result<(), Error> {
++        native_terminal_capture_payload_v1(&self.attempt.binding)?;
++        if self.decision.decision.candidate_ids.len() > 128
++            || self.expected_ledger_binding.is_zero()
++        {
++            return Err(Error::Binding("current native request bounds/ledger pin"));
++        }
++        Ok(())
++    }
++}
++
++/// Privately constructed, non-serializable observation at `checked_at_ms`.
++/// Future use requires another owner read. Sequential owner checks do not
++/// constitute a cross-store transaction or a durable Segment/learning grant.
++#[derive(Clone, Debug)]
++pub struct NativeCurrentTerminalObservationV1 {
++    binding: NativeTerminalCaptureBindingV1,
++    outcome: AuthenticatedOutcomeRecordV2,
++    historical: HistoricalAppendReceiptV1,
++    checked_at_ms: u64,
++}
++
++impl NativeCurrentTerminalObservationV1 {
++    pub fn binding(&self) -> &NativeTerminalCaptureBindingV1 { &self.binding }
++    pub fn outcome(&self) -> &AuthenticatedOutcomeRecordV2 { &self.outcome }
++    pub fn historical_receipt(&self) -> &HistoricalAppendReceiptV1 { &self.historical }
++    pub fn ledger_binding_digest(&self) -> Digest32 { self.historical.ledger_binding_digest }
++    pub fn outcome_event_digest(&self) -> Digest32 { self.historical.append.event_digest }
++    pub fn checked_at_ms(&self) -> u64 { self.checked_at_ms }
++    pub fn authority(&self) -> AuthorityPosture { AuthorityPosture::DENY_ALL }
++}
++
++impl SharedTerminalRuntimeOwnerV1 {
++    pub(crate) async fn observe_current_native_terminal(
++        &self,
++        request: NativeCurrentTerminalRequestV1,
++        state: &AgentdState,
++        cancellation: &CancellationToken,
++    ) -> Result<NativeCurrentTerminalObservationV1, Error> {
++        request.validate_bounds()?;
++        Self::require_admission(state, cancellation)?;
++        let source = self.replay.read_source(&request.policy_id).await?;
++        self.learning.with_writer(|writer| {
++            Self::require_admission(state, cancellation)?;
++            let observation = &request.attempt.binding.observation;
++            let (event, ledger_binding) =
++                require_original_decision(writer, observation, &request.decision)?;
++            let intent = &request.attempt.intent;
++            let historical = writer.historical_outcome_receipt(
++                intent.predecessor, &intent.outcome, &intent.evidence,
++            )?.ok_or(Error::Binding("current native original Outcome missing"))?;
++            if historical.state != HistoricalAppendStateV1::WitnessAcknowledged
++                || ledger_binding != request.expected_ledger_binding
++                || historical.ledger_binding_digest != request.expected_ledger_binding
++            {
++                return Err(Error::Binding("current native acknowledged ledger owner"));
++            }
++            let record = writer.read_active_authenticated_outcome(
++                &intent.outcome.record_id, &observation.run_id,
++            )?;
++            if record.event_digest != historical.append.event_digest {
++                return Err(Error::Binding("current native exact Outcome event"));
++            }
++            let LedgerEvent::AuthenticatedOutcomeV2(outcome) = &record.event else {
++                return Err(Error::Binding("current native authenticated Outcome"));
++            };
++            let run = state.native_terminal_capture_run(observation)?;
++            let binding = bind_current_source(
++                &source, observation.clone(), &request.decision, event, run,
++            )?;
++            if binding != request.attempt.binding {
++                return Err(Error::Binding("current native source/run changed"));
++            }
++            // All source I/O, owner wait, witness and run reads precede this
++            // actual clock. Original execution deadlines are binding facts,
++            // not a new expiry for a legitimately delayed terminal label.
++            let now = SharedTerminalClockV1::NativeMilliseconds.now()?;
++            validate_current_sources_at(&source, &request, writer.verifier(), now)?;
++            Ok(NativeCurrentTerminalObservationV1 {
++                binding,
++                outcome: outcome.clone(),
++                historical,
++                checked_at_ms: now,
++            })
++        })?
++    }
++}
++
++/// Pure final-window validation; callers cannot inject the production clock.
++fn validate_current_sources_at(
++    source: &SharedExperienceUseV1,
++    request: &NativeCurrentTerminalRequestV1,
++    verifier: &LearningEvidenceVerifierV1,
++    now: u64,
++) -> Result<(), Error> {
++    let seconds = i64::try_from(now / 1_000)
++        .map_err(|_| Error::Binding("current native Unix seconds"))?;
++    source.revalidate_time_window(seconds).map_err(crate::SharedTerminalCellError::from)?;
++    let generator = verifier.verify(
++        LearningEvidenceRoleV1::Generator,
++        &request.decision.evidence,
++        &decision_signing_payload_v2(&request.decision.decision)?,
++        now,
++    ).map_err(ProductionLedgerError::from)?;
++    let intent = &request.attempt.intent;
++    let observer = verifier.verify(
++        LearningEvidenceRoleV1::Observer,
++        &intent.evidence,
++        &outcome_signing_payload_v2(&intent.outcome),
++        now,
++    ).map_err(ProductionLedgerError::from)?;
++    let relation = verifier.verify(
++        LearningEvidenceRoleV1::Observer,
++        &request.attempt.relation_evidence,
++        &native_terminal_outcome_relation_payload_v1(&request.attempt.binding, &intent.outcome)?,
++        now,
++    ).map_err(ProductionLedgerError::from)?;
++    if observer.principal() != &intent.outcome.observer
++        || observer.principal() != relation.principal()
++        || observer.controller_id() != relation.controller_id()
++    {
++        return Err(Error::Binding("current native original Observer identity"));
++    }
++    verify_signed_independent_roles_v1(&generator, &observer, now)
++        .map_err(ProductionLedgerError::from)?;
++    if intent.outcome.watermark.terminality != OutcomeTerminalityV1::Terminal {
++        return Err(Error::Binding("current native terminal usefulness unavailable"));
++    }
++    // Retain the existing units, delay/watermark and terminal completeness rules.
++    validate_authenticated_outcome(generator.principal(), &intent.outcome, now)
++        .map_err(ProductionLedgerError::from)?;
++    Ok(())
++}
++
++#[cfg(test)]
++#[path = "native_terminal_current_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-agentd/src/native_terminal_current_cases.rs b/codex-rs/hepta-agentd/src/native_terminal_current_cases.rs
+new file mode 100644
+index 0000000..8f5406e
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/native_terminal_current_cases.rs
+@@ -0,0 +1,243 @@
++//! Real owner/Memory/signature fixtures; numerical labels are qualification data.
++use super::super::*;
++use codex_hepta_learning_ledger::AppendReceipt;
++use codex_hepta_learning_ledger::AuthenticatedOutcomeTerminality;
++use codex_hepta_learning_ledger::HistoricalAppendStateV1;
++use codex_hepta_learning_ledger::SignedEvidenceError;
++use codex_hepta_types::FixedQ32;
++use crate::SharedTerminalRuntimeReplyV1 as Reply;
++use crate::SharedTerminalRuntimeRequestV1 as Request;
++use crate::NativeTerminalAppendIntentV1;
++use crate::SignedNativeTerminalOutcomeV1;
++
++#[path = "native_terminal_capture_test_support.rs"]
++mod support;
++use support::Capture;
++use super::support::digest;
++use super::support::id;
++
++async fn commit(
++    capture: &Capture,
++    terminality: OutcomeTerminalityV1,
++    expires_at: u64,
++) -> (NativeCurrentTerminalRequestV1, AppendReceipt) {
++    commit_with_windows(capture, terminality, expires_at, expires_at).await
++}
++
++async fn commit_with_windows(
++    capture: &Capture,
++    terminality: OutcomeTerminalityV1,
++    expires_at: u64,
++    relation_expires_at: u64,
++) -> (NativeCurrentTerminalRequestV1, AppendReceipt) {
++    let prepared = capture.prepare().await;
++    let mut signed = capture.signed(prepared.binding(),
++        terminality == OutcomeTerminalityV1::Censored, expires_at);
++    if terminality == OutcomeTerminalityV1::Pending {
++        signed.outcome.observed_at = None;
++        signed.outcome.value = None;
++        signed.outcome.watermark.finalized_at = None;
++        signed.outcome.watermark.terminality = terminality;
++        signed = resign(capture, prepared.binding(), signed, expires_at);
++    }
++    // All window choices are made before Commit. No captured signature is
++    // extended or rewritten when a subsequent current read fails.
++    signed.relation_evidence = capture.fixture.signing.sign_until(LearningEvidenceRoleV1::Observer,
++        &native_terminal_outcome_relation_payload_v1(prepared.binding(), &signed.outcome).expect("relation"), relation_expires_at);
++    let request = NativeCurrentTerminalRequestV1 {
++        policy_id: capture.source.policy_id().clone(),
++        decision: capture.original.clone(),
++        expected_ledger_binding: prepared.ledger_binding_digest(),
++        attempt: NativeTerminalCaptureAttemptV1 {
++            binding: prepared.binding().clone(),
++            intent: NativeTerminalAppendIntentV1 { predecessor: prepared.expected_predecessor(),
++                outcome: signed.outcome.clone(), evidence: signed.outcome_evidence.clone() },
++            relation_evidence: signed.relation_evidence.clone(),
++        },
++    };
++    let Reply::Append(append) = capture.fixture.handle.call(Request::CommitNativeTerminal {
++        prepared, signed: Box::new(signed),
++    }).await.expect("actual signed append") else { panic!("ACK") };
++    (request, *append)
++}
++
++fn resign(capture: &Capture, binding: &NativeTerminalCaptureBindingV1,
++    mut signed: SignedNativeTerminalOutcomeV1, expires_at: u64) -> SignedNativeTerminalOutcomeV1 {
++    signed.outcome_evidence = capture.fixture.signing.sign_until(LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&signed.outcome), expires_at);
++    signed.relation_evidence = capture.fixture.signing.sign_until(LearningEvidenceRoleV1::Observer,
++        &native_terminal_outcome_relation_payload_v1(binding, &signed.outcome).expect("relation"), expires_at);
++    signed
++}
++
++async fn current(capture: &Capture, request: &NativeCurrentTerminalRequestV1)
++    -> Result<Box<NativeCurrentTerminalObservationV1>, Error> {
++    match capture.fixture.handle.call(Request::ObserveCurrentNativeTerminal(Box::new(request.clone()))).await? {
++        Reply::CurrentNativeTerminal(value) => Ok(value),
++        _ => panic!("current terminal reply"),
++    }
++}
++
++async fn original_ack(capture: &Capture, request: &NativeCurrentTerminalRequestV1) {
++    let intent = &request.attempt.intent;
++    let Reply::HistoricalAppend(Some(receipt)) = capture.fixture.handle.call(Request::HistoricalOutcome {
++        predecessor: intent.predecessor, outcome: Box::new(intent.outcome.clone()), evidence: Box::new(intent.evidence.clone()),
++    }).await.expect("pure historical read") else { panic!("original receipt") };
++    assert_eq!(receipt.state, HistoricalAppendStateV1::WitnessAcknowledged);
++}
++
++#[tokio::test]
++async fn current_native_preserves_exact_original_units_and_rejects_changed_pins_without_append() {
++    let mut capture = Capture::new().await;
++    let task = capture.fixture.start();
++    let (request, append) = commit(&capture, OutcomeTerminalityV1::Terminal, capture.fixture.signing.now + 30_000).await;
++    let before = capture.records();
++    let read = current(&capture, &request).await.expect("current terminal");
++    assert_eq!(read.binding(), &request.attempt.binding);
++    assert_eq!(read.outcome_event_digest(), append.event_digest);
++    assert_eq!(read.ledger_binding_digest(), request.expected_ledger_binding);
++    assert_eq!(read.outcome().value, request.attempt.intent.outcome.value);
++    assert_eq!(read.outcome().unit_profile_digest, request.attempt.intent.outcome.unit_profile_digest);
++    assert_eq!(read.outcome().expected_delay_profile_digest,
++        request.attempt.intent.outcome.watermark.expected_delay_profile_digest);
++    assert_eq!(read.outcome().terminality, AuthenticatedOutcomeTerminality::Terminal);
++    assert!(read.checked_at_ms() >= request.attempt.intent.outcome.watermark.latest_observable_at);
++    assert_eq!(read.authority(), AuthorityPosture::DENY_ALL);
++    for change in 0..4 {
++        let mut changed = request.clone();
++        match change {
++            0 => changed.expected_ledger_binding = digest("different-ledger-pin"),
++            1 => changed.attempt.binding.run.terminal_revision += 1,
++            2 => changed.attempt.relation_evidence.signature[0] ^= 1,
++            _ => changed.decision.decision.selected_candidate_id = id("abstain"),
++        }
++        assert!(current(&capture, &changed).await.is_err());
++        assert_eq!(capture.records(), before);
++    }
++    original_ack(&capture, &request).await;
++    assert_eq!(capture.records(), before);
++    capture.fixture.cancellation.cancel();
++    task.await.expect("join").expect("shutdown");
++}
++
++#[tokio::test]
++async fn current_native_rejects_superseded_outcome_and_reads_the_signed_correction() {
++    let mut capture = Capture::new().await;
++    let task = capture.fixture.start();
++    let (request, append) = commit(&capture, OutcomeTerminalityV1::Terminal, capture.fixture.signing.now + 30_000).await;
++    let mut next = request.clone();
++    next.attempt.intent.predecessor = append.chain_digest;
++    let mut signed = SignedNativeTerminalOutcomeV1 {
++        outcome: request.attempt.intent.outcome.clone(),
++        outcome_evidence: request.attempt.intent.evidence.clone(),
++        relation_evidence: request.attempt.relation_evidence.clone(),
++    };
++    signed.outcome.record_id = id("current.corrected-record");
++    signed.outcome.outcome_id = id("current.corrected-outcome");
++    signed.outcome.value = Some(FixedQ32::ZERO);
++    signed.outcome.watermark.correction_predecessor = Some(request.attempt.intent.outcome.outcome_id.clone());
++    signed = resign(&capture, &request.attempt.binding, signed, capture.fixture.signing.now + 30_000);
++    next.attempt.intent.outcome = signed.outcome.clone();
++    next.attempt.intent.evidence = signed.outcome_evidence.clone();
++    next.attempt.relation_evidence = signed.relation_evidence;
++    capture.fixture.handle.call(Request::Outcome { predecessor: append.chain_digest,
++        outcome: Box::new(signed.outcome), evidence: Box::new(signed.outcome_evidence),
++    }).await.expect("real correction append");
++    let before = capture.records();
++    assert!(current(&capture, &request).await.is_err());
++    let read = current(&capture, &next).await.expect("current signed correction");
++    assert_eq!(read.outcome().value, Some(FixedQ32::ZERO));
++    assert_eq!(read.outcome().correction_predecessor, Some(request.attempt.intent.outcome.outcome_id.clone()));
++    original_ack(&capture, &request).await;
++    assert_eq!(capture.records(), before);
++    capture.fixture.cancellation.cancel();
++    task.await.expect("join").expect("shutdown");
++}
++
++#[tokio::test]
++async fn current_native_rejects_missing_usefulness_without_replacing_it_with_zero() {
++    for terminality in [OutcomeTerminalityV1::Pending, OutcomeTerminalityV1::Censored] {
++        let mut capture = Capture::new().await;
++        let task = capture.fixture.start();
++        let (request, _) = commit(&capture, terminality, capture.fixture.signing.now + 30_000).await;
++        let before = capture.records();
++        assert!(current(&capture, &request).await.is_err());
++        original_ack(&capture, &request).await;
++        assert_eq!(request.attempt.intent.outcome.value, None);
++        assert_eq!(capture.records(), before);
++        capture.fixture.cancellation.cancel();
++        task.await.expect("join").expect("shutdown");
++    }
++}
++
++#[tokio::test]
++async fn current_native_rechecks_real_memory_revision_and_revocation() {
++    for revoke in [false, true] {
++        let mut capture = Capture::new().await;
++        let task = capture.fixture.start();
++        let (request, _) = commit(&capture, OutcomeTerminalityV1::Terminal, capture.fixture.signing.now + 30_000).await;
++        current(&capture, &request).await.expect("initial source");
++        if revoke {
++            capture.fixture.source.revoke_shared_experience(&capture.access, &capture.source)
++                .await.expect("real source withdrawal");
++        } else {
++            capture.grant.expires_at_unix_seconds += 1;
++            capture.fixture.source.grant_shared_experience(&capture.access, &capture.grant, capture.source.policy_revision())
++                .await.expect("real new policy revision");
++        }
++        let before = capture.records();
++        assert!(current(&capture, &request).await.is_err());
++        original_ack(&capture, &request).await;
++        assert_eq!(capture.records(), before);
++        capture.fixture.cancellation.cancel();
++        task.await.expect("join").expect("shutdown");
++    }
++}
++
++#[tokio::test]
++async fn current_native_final_windows_use_original_endpoints_without_a_public_clock_override() {
++    for first_expiry in ["generator", "outcome", "relation"] {
++        let mut capture = Capture::new().await;
++        let task = capture.fixture.start();
++        let now = capture.fixture.signing.now;
++        let (outcome_until, relation_until) = match first_expiry {
++            "generator" => (now + 50_000, now + 50_000),
++            "outcome" => (now + 20_000, now + 25_000),
++            _ => (now + 25_000, now + 20_000),
++        };
++        let (request, _) = commit_with_windows(&capture, OutcomeTerminalityV1::Terminal,
++            outcome_until, relation_until).await;
++        let read = current(&capture, &request).await.expect("live clock");
++        let check = |at| capture.fixture.learning.with_writer(|writer|
++            validate_current_sources_at(&capture.source, &request, writer.verifier(), at)).expect("actual owner");
++        let before = capture.records();
++        check(read.checked_at_ms()).expect("same original material at the observed time");
++        let endpoint = match first_expiry {
++            "generator" => request.decision.evidence.expires_at,
++            "outcome" => request.attempt.intent.evidence.expires_at,
++            _ => request.attempt.relation_evidence.expires_at,
++        };
++        check(endpoint).expect("each original signed evidence endpoint is inclusive");
++        assert!(matches!(check(endpoint + 1),
++            Err(Error::Ledger(ProductionLedgerError::Evidence(SignedEvidenceError::ValidityWindow)))),
++            "{first_expiry} expires while the other two signatures remain valid");
++        let memory_expiry_ms = u64::try_from(capture.grant.expires_at_unix_seconds).expect("positive fixture time") * 1_000;
++        assert!(matches!(check(memory_expiry_ms), Err(Error::Cell(_))), "Memory endpoint is exclusive");
++        assert_eq!(capture.records(), before);
++        capture.fixture.cancellation.cancel();
++        task.await.expect("join").expect("shutdown");
++    }
++}
++
++#[tokio::test]
++async fn current_native_binding_is_bounded_before_queue_admission() {
++    let mut capture = Capture::new().await;
++    let task = capture.fixture.start();
++    let (mut request, _) = commit(&capture, OutcomeTerminalityV1::Terminal, capture.fixture.signing.now + 30_000).await;
++    capture.fixture.cancellation.cancel();
++    task.await.expect("join").expect("shutdown");
++    request.attempt.binding.parameter_scope = "x".repeat(/*n*/ 129);
++    assert!(matches!(current(&capture, &request).await, Err(Error::Binding("native terminal capture bounds"))));
++    request.attempt.binding.parameter_scope = "native.terminal".into();
++    assert!(matches!(current(&capture, &request).await, Err(Error::Closed)));
++}
+diff --git a/codex-rs/hepta-agentd/src/native_terminal_current_tests.rs b/codex-rs/hepta-agentd/src/native_terminal_current_tests.rs
+new file mode 100644
+index 0000000..e7588c4
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/native_terminal_current_tests.rs
+@@ -0,0 +1,6 @@
++// Preserve the existing fixture nesting: capture support imports its grandparent's
++// actual runtime support. These helpers do not execute a provider or add authority.
++#[path = "shared_terminal_runtime_test_support.rs"]
++mod support;
++#[path = "native_terminal_current_cases.rs"]
++mod cases;
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+index 2fbdf81..425ca90 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime.rs
+@@ -264,6 +264,9 @@ impl SharedTerminalRuntimeOwnerV1 {
+                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
+         };
+         Ok(match request {
++            Request::ObserveCurrentNativeTerminal(request) => Reply::CurrentNativeTerminal(Box::new(
++                self.observe_current_native_terminal(*request, state, cancellation).await?,
++            )),
+             Request::PrepareNativeTerminal {
+                 policy_id,
+                 observation,
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
+index a878ea1..55b54ac 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_observed.rs
+@@ -104,7 +104,8 @@ impl SharedTerminalRuntimeOwnerV1 {
+             Reply::HistoricalAppend(receipt) => {
+                 receipt.map(|receipt| Recovery::HistoricalAppend(*receipt))
+             }
+-            Reply::NativeTerminalPrepared(_)
++            Reply::CurrentNativeTerminal(_)
++            | Reply::NativeTerminalPrepared(_)
+             | Reply::Snapshot(_)
+             | Reply::Dataset(_)
+             | Reply::Candidate(_)
+diff --git a/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs b/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+index 1d7ac67..35e3abc 100644
+--- a/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
++++ b/codex-rs/hepta-agentd/src/shared_terminal_runtime_protocol.rs
+@@ -42,6 +42,7 @@ use crate::TerminalTableUpdateRequestV2;
+ /// Native typed values, not a public wire protocol. Signatures and open files
+ /// must be supplied by the already authorized owner composition.
+ pub enum SharedTerminalRuntimeRequestV1 {
++    ObserveCurrentNativeTerminal(Box<super::NativeCurrentTerminalRequestV1>),
+     PrepareNativeTerminal {
+         policy_id: Sha256Digest,
+         observation: Box<super::NativeTerminalObservationV1>,
+@@ -149,6 +150,7 @@ impl SharedTerminalRuntimeRequestV1 {
+ }
+ 
+ pub enum SharedTerminalRuntimeReplyV1 {
++    CurrentNativeTerminal(Box<super::NativeCurrentTerminalObservationV1>),
+     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
+     Snapshot(Box<LedgerSnapshot>),
+     Append(Box<AppendReceipt>),
+@@ -340,6 +342,9 @@ impl SharedTerminalRuntimeHandleV1 {
+                 ));
+             }
+         }
++        if let SharedTerminalRuntimeRequestV1::ObserveCurrentNativeTerminal(request) = bounded {
++            request.validate_bounds()?;
++        }
+         // Bound caller-owned vectors before admitting them to the 64-slot queue.
+         // Raw coordinates are a fixed array; model references remain opaque and
+         // process-local, with no JSON model or token deserialization surface.
+diff --git a/codex-rs/hepta-learning-ledger/src/production.rs b/codex-rs/hepta-learning-ledger/src/production.rs
+index 9aad63a..9286435 100644
+--- a/codex-rs/hepta-learning-ledger/src/production.rs
++++ b/codex-rs/hepta-learning-ledger/src/production.rs
+@@ -56,6 +56,8 @@ use crate::freeze_dataset_receipt_v3;
+ use crate::validate_candidate_set_completeness;
+ use crate::verify_dataset_snapshot_receipt_v3;
+ 
++#[path = "production_active_outcome.rs"]
++mod active_outcome;
+ #[path = "production_dataset_currentness.rs"]
+ mod dataset_currentness;
+ #[path = "historical_append.rs"]
+diff --git a/codex-rs/hepta-learning-ledger/src/production_active_outcome.rs b/codex-rs/hepta-learning-ledger/src/production_active_outcome.rs
+new file mode 100644
+index 0000000..b7143bf
+--- /dev/null
++++ b/codex-rs/hepta-learning-ledger/src/production_active_outcome.rs
+@@ -0,0 +1,34 @@
++//! Narrow current Outcome observation; no repair, append or admission grant.
++
++use super::LedgerEvent;
++use super::LedgerRecord;
++use super::LedgerWriter;
++use super::ProductionLedgerError;
++use super::StableId;
++
++impl LedgerWriter {
++    /// Read the active authenticated Outcome for this exact record and episode.
++    /// The entire current ledger frontier must be independently acknowledged,
++    /// including any tail after this row. Corrections and source/Decision
++    /// withdrawals are checked by the existing indexed active-record predicate.
++    /// Signer validity and source-use permissions remain the consumer's checks.
++    pub fn read_active_authenticated_outcome(
++        &self,
++        record_id: &StableId,
++        episode_id: &StableId,
++    ) -> Result<&LedgerRecord, ProductionLedgerError> {
++        self.require_acknowledged_dataset_frontier()?;
++        let record = self.backend.core()?.active_record_by_id(record_id)?;
++        match record {
++            Some(record)
++                if matches!(&record.event, LedgerEvent::AuthenticatedOutcomeV2(value)
++                    if &value.record_id == record_id && &value.episode_id == episode_id) =>
++            {
++                Ok(record)
++            }
++            _ => Err(ProductionLedgerError::Binding(
++                "active authenticated Outcome record/episode",
++            )),
++        }
++    }
++}
+diff --git a/codex-rs/hepta-learning-ledger/src/production_active_outcome_tests.rs b/codex-rs/hepta-learning-ledger/src/production_active_outcome_tests.rs
+new file mode 100644
+index 0000000..2dee677
+--- /dev/null
++++ b/codex-rs/hepta-learning-ledger/src/production_active_outcome_tests.rs
+@@ -0,0 +1,111 @@
++use super::*;
++
++struct Committed {
++    writer: LedgerWriter,
++    outcome: AuthenticatedOutcomeV1,
++    evidence: SignedLearningEvidenceV1,
++    predecessor: Digest32,
++}
++
++fn committed(fixture: &Fixture) -> Committed {
++    let mut writer = fixture.writer();
++    let decision = decision();
++    let signature = sign(writer.verifier(), "generator", LearningEvidenceRoleV1::Generator,
++        &must(decision_signing_payload_v2(&decision)));
++    let append = must(writer.append_decision(Digest32::ZERO, decision, &signature, /*now*/ 50));
++    let outcome = outcome("outcome-record", "outcome", /*predecessor*/ None, /*value*/ 100);
++    let evidence = sign(writer.verifier(), "observer", LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&outcome));
++    must(writer.append_outcome(append.chain_digest, outcome.clone(), &evidence, /*now*/ 50));
++    Committed { writer, outcome, evidence, predecessor: append.chain_digest }
++}
++
++fn reopen(fixture: &Fixture, read_only_witness: bool, recovery: LedgerRecovery) -> LedgerWriter {
++    let ledger = must(DurableLedger::recover(fixture.file("ledger"), binding(), /*max_records*/ 64, recovery));
++    let file = if read_only_witness { must(File::open(fixture.root.join("witness"))) }
++        else { fixture.file("witness") };
++    let witness = must(LedgerWitnessStore::recover(file, binding()));
++    must(LedgerWriter::from_durable(ledger, witness, activated_trust(),
++        &fixture.directory(), &fixture.directory()))
++}
++
++#[test]
++fn active_outcome_is_exact_and_corrections_survive_cold_reopen() {
++    let fixture = Fixture::new();
++    let mut chain = committed(&fixture);
++    let original = must(chain.writer.read_active_authenticated_outcome(
++        &chain.outcome.record_id, &chain.outcome.episode_id)).clone();
++    for (record, episode) in [("missing", "episode"), ("decision-record", "episode"),
++        ("outcome-record", "another-episode")] {
++        assert!(chain.writer.read_active_authenticated_outcome(&id(record), &id(episode)).is_err());
++    }
++    let next = outcome("corrected-record", "corrected", Some("outcome"), /*value*/ -40);
++    let evidence = sign(chain.writer.verifier(), "observer", LearningEvidenceRoleV1::Observer,
++        &outcome_signing_payload_v2(&next));
++    let append = must(chain.writer.append_outcome(original.chain_digest, next.clone(), &evidence, /*now*/ 50));
++    assert!(chain.writer.read_active_authenticated_outcome(&chain.outcome.record_id, &id("episode")).is_err());
++    let frontier = must(chain.writer.witness_frontier());
++    drop(chain.writer);
++    let writer = reopen(&fixture, /*read_only_witness*/ false, LedgerRecovery::Acknowledged(frontier.anchor));
++    let current = must(writer.read_active_authenticated_outcome(&next.record_id, &next.episode_id));
++    assert_eq!(current.event_digest, append.event_digest);
++    let historical = must(writer.historical_outcome_receipt(chain.predecessor, &chain.outcome, &chain.evidence))
++        .expect("the original acknowledged fact remains in history");
++    assert_eq!(historical.state, HistoricalAppendStateV1::WitnessAcknowledged);
++    assert_eq!(historical.append.event_digest, original.event_digest);
++}
++
++#[test]
++fn active_outcome_rejects_both_its_own_and_its_decisions_withdrawal() {
++    for target in ["outcome-record", "decision-record"] {
++        let fixture = Fixture::new();
++        let mut chain = committed(&fixture);
++        let snapshot = must(chain.writer.snapshot());
++        let plan = DatasetFreezePlanV2 { snapshot_id: id("active-query-dataset"),
++            objective_digest: digest("objective"), inclusion_policy_digest: digest("inclusion") };
++        let evidence = sign(chain.writer.verifier(), "evaluator", LearningEvidenceRoleV1::Evaluator,
++            &must(dataset_freeze_signing_payload_v2(&snapshot, &plan)));
++        let dataset = must(chain.writer.freeze_dataset(plan, &evidence, /*now*/ 50));
++        let withdrawal = UnlearningLineageRequestV1 {
++            record_id: id("withdrawal-record"), lineage_id: id("withdrawal-lineage"),
++            source_record_id: id(target), dataset_snapshot_id: dataset.snapshot.snapshot_id.clone(),
++            dataset_digest: dataset.snapshot.dataset_digest, artifact_id: id("artifact"),
++            reason_digest: digest("withdrawal"),
++        };
++        let evidence = sign(chain.writer.verifier(), "privacy-owner", LearningEvidenceRoleV1::UnlearningAuthority,
++            &unlearning_signing_payload_v1(&withdrawal));
++        must(chain.writer.append_unlearning(snapshot.head_digest, withdrawal, &dataset, &evidence, /*now*/ 50));
++        assert!(chain.writer.read_active_authenticated_outcome(&chain.outcome.record_id, &id("episode")).is_err());
++        let historical = must(chain.writer.historical_outcome_receipt(chain.predecessor, &chain.outcome, &chain.evidence))
++            .expect("withdrawal does not delete the historical ACK");
++        assert_eq!(historical.state, HistoricalAppendStateV1::WitnessAcknowledged);
++    }
++}
++
++#[test]
++fn acknowledged_outcome_does_not_hide_an_unacknowledged_unrelated_tail() {
++    let fixture = Fixture::new();
++    let chain = committed(&fixture);
++    let frontier = must(chain.writer.witness_frontier());
++    drop(chain.writer);
++    let mut writer = reopen(&fixture, /*read_only_witness*/ true, LedgerRecovery::Acknowledged(frontier.anchor));
++    let mut next = decision();
++    next.record_id = id("unrelated-record");
++    next.episode_id = id("unrelated-episode");
++    let signature = sign(writer.verifier(), "generator", LearningEvidenceRoleV1::Generator,
++        &must(decision_signing_payload_v2(&next)));
++    assert!(matches!(writer.append_decision(frontier.anchor.chain_digest, next, &signature, /*now*/ 50),
++        Err(ProductionLedgerError::IndeterminateAfterLedgerCommit { .. })));
++    assert!(writer.read_active_authenticated_outcome(&chain.outcome.record_id, &id("episode")).is_err());
++    drop(writer);
++    let writer = reopen(&fixture, /*read_only_witness*/ false, LedgerRecovery::Unacknowledged);
++    let ledger_bytes = must(fs::read(fixture.root.join("ledger")));
++    let witness_bytes = must(fs::read(fixture.root.join("witness")));
++    let historical = must(writer.historical_outcome_receipt(chain.predecessor, &chain.outcome, &chain.evidence))
++        .expect("the old Outcome was acknowledged");
++    assert_eq!(historical.state, HistoricalAppendStateV1::WitnessAcknowledged);
++    assert!(matches!(writer.read_active_authenticated_outcome(&chain.outcome.record_id, &id("episode")),
++        Err(ProductionLedgerError::WitnessLag)));
++    assert_eq!(must(fs::read(fixture.root.join("ledger"))), ledger_bytes);
++    assert_eq!(must(fs::read(fixture.root.join("witness"))), witness_bytes);
++}
+diff --git a/codex-rs/hepta-learning-ledger/src/production_tests.rs b/codex-rs/hepta-learning-ledger/src/production_tests.rs
+index db28d50..5c67113 100644
+--- a/codex-rs/hepta-learning-ledger/src/production_tests.rs
++++ b/codex-rs/hepta-learning-ledger/src/production_tests.rs
+@@ -23,6 +23,9 @@ use crate::SignedLearningTrustDistributionV1;
+ use crate::TrustedLearningSignerV1;
+ use crate::activate_learning_trust;
+ 
++#[path = "production_active_outcome_tests.rs"]
++mod active_outcome;
++
+ #[path = "dataset_ledger_binding_tests.rs"]
+ mod dataset_ledger_binding_tests;
+ 

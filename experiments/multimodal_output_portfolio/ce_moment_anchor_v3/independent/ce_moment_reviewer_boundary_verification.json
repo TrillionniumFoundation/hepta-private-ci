@@ -1,0 +1,194 @@
+{
+  "schema": "hepta.ce-reviewer-boundary-verification.v1",
+  "reviewer_sha256": "81414cc2e0dfcfb6d2efebef10d2cddbe7297f5bfc876513e33f2a60bfe7e431",
+  "boundary_source_sha256": "a29becd1ecf910bbcc350a610c0cf86f583ece5f73f3b262811bb2f25e12dcbd",
+  "analytic_case_count": 12,
+  "cases": [
+    {
+      "case": "three_distinct",
+      "exact_roots_with_multiplicity": [
+        "1/5",
+        "1/2",
+        "4/5"
+      ],
+      "bands": [
+        [
+          "56294995342131/281474976710656",
+          "14073748835533/70368744177664",
+          1
+        ],
+        [
+          "1/2",
+          "1/2",
+          1
+        ],
+        [
+          "56294995342131/70368744177664",
+          "225179981368525/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "double_root",
+      "exact_roots_with_multiplicity": [
+        "1/3",
+        "1/3",
+        "2/3"
+      ],
+      "bands": [
+        [
+          "93824992236885/281474976710656",
+          "46912496118443/140737488355328",
+          1
+        ],
+        [
+          "93824992236885/140737488355328",
+          "187649984473771/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "triple_root",
+      "exact_roots_with_multiplicity": [
+        "2/5",
+        "2/5",
+        "2/5"
+      ],
+      "bands": [
+        [
+          "56294995342131/140737488355328",
+          "112589990684263/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "endpoint_roots",
+      "exact_roots_with_multiplicity": [
+        "0",
+        "1/3",
+        "1"
+      ],
+      "bands": [
+        [
+          "0",
+          "0",
+          1
+        ],
+        [
+          "93824992236885/281474976710656",
+          "46912496118443/140737488355328",
+          1
+        ],
+        [
+          "1",
+          "1",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "subresolution_cluster",
+      "exact_roots_with_multiplicity": [
+        "1/2",
+        "18014398509481985/36028797018963968",
+        "3/4"
+      ],
+      "bands": [
+        [
+          "1/2",
+          "140737488355329/281474976710656",
+          2
+        ],
+        [
+          "3/4",
+          "3/4",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "near_zero",
+      "exact_roots_with_multiplicity": [
+        "1/1208925819614629174706176"
+      ],
+      "bands": [
+        [
+          "0",
+          "1/281474976710656",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "interior_tangent",
+      "exact_roots_with_multiplicity": [
+        "1/25",
+        "1/25",
+        "41/500"
+      ],
+      "bands": [
+        [
+          "5629499534213/140737488355328",
+          "11258999068427/281474976710656",
+          1
+        ],
+        [
+          "23080948090273/281474976710656",
+          "11540474045137/140737488355328",
+          1
+        ]
+      ]
+    },
+    {
+      "case": "constant_positive",
+      "power_coefficients": [
+        "1",
+        "0",
+        "0",
+        "0"
+      ],
+      "bands": []
+    },
+    {
+      "case": "constant_negative",
+      "power_coefficients": [
+        "-1",
+        "0",
+        "0",
+        "0"
+      ],
+      "bands": []
+    },
+    {
+      "case": "complex_pair",
+      "power_coefficients": [
+        "1",
+        "0",
+        "1"
+      ],
+      "bands": []
+    },
+    {
+      "case": "complex_pair_and_real_outside",
+      "power_coefficients": [
+        "-2",
+        "1",
+        "-2",
+        "1"
+      ],
+      "bands": []
+    },
+    {
+      "case": "identically_zero_tie_safe",
+      "ideal_sup_regret": "1/4"
+    }
+  ],
+  "all_passed": true,
+  "true_CE_zero_and_positive_root_bracket_verified": true,
+  "represented_endpoint_witness_verified": true,
+  "FIT_files_read": false,
+  "training_or_sampling_performed": false
+}

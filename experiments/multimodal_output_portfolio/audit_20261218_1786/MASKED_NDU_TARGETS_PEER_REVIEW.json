@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.ndu.masked-target-math-review.v1",
+  "file": "masked_ndu_targets_zh.md",
+  "sha256": "65ef7fc9a44b98fc76911f4df94646478302fa1ccdd60dbbc2fa48e86dddc968",
+  "reviewer": "independent theory agent",
+  "review_scope": "Section 4 objective, normal equations, quantized integer residual, raw-unit parameter bound",
+  "conclusion": "Objective (7), equation (8), residual (9), and bound (10) have consistent units; positive ridge and private outer-product Gram construction required",
+  "correction_applied": "Section 5 now explicitly requires missing Cell-operation to Ledger Decision typed relation instead of claiming an existing relation",
+  "new_scientific_execution": false,
+  "additional_review": {
+    "reviewer": "independent runtime agent",
+    "scope": "Sections 1–3 proper CE derivatives, propensity identity, fixed-policy continuation and CE error bound",
+    "result": "No sign or constant errors found; added D>=0 and eta D risk-domain condition, with D=0 extension"
+  },
+  "candidate_operator_review": {
+    "reviewer": "independent theory agent",
+    "scope": "Section 5 finite-horizon candidate operator improvement and 2e action gate",
+    "result": "Passed: monotonicity, shifted-domain closure, sup-Lipschitz error recurrence and candidate-kernel distinction are consistent; no cash translation equivariance is required"
+  }
+}

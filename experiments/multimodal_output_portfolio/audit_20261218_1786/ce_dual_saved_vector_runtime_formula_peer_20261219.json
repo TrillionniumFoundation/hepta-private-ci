@@ -1,0 +1,40 @@
+{
+  "schema": "hepta.runtime-saved-vector-reader-formula-peer.v1",
+  "reviewer": "runtime_resources",
+  "reader": "ndu-audit-evidence/review_ce_dual_saved_vectors.py",
+  "reader_sha256": "10b35af2b4c1e982bb3c633af7c94e54e1b6e2606c19930aac3a976bfe8d59de",
+  "conclusion": "formula_peer_pass",
+  "scope": "Read the final Decimal reader and conditioning patch; this peer did not execute or recompute its values.",
+  "checked": [
+    "The fixed-vector primal objective, gradient, dual objective, and primal-dual gap formulas agree with the frozen proper-CE plus ridge objective.",
+    "Decimal.from_float preserves the original IEEE input/vector values rather than rounding decimal displays first.",
+    "For a=sqrt(2*gap/lambda) and b=sqrt(2*reference_gap/lambda), propagated difference is 2*abs(gap-reference_gap)/(lambda*(a+b)); the zero-denominator case is handled separately.",
+    "The conditioning repair retains primary objective, gradient, and gap tolerances and verifies the reference square root against its own reference gap.",
+    "The reader is a conditional numerical diagnostic, not an outward-rounded interval certificate."
+  ],
+  "linked_artifacts": [
+    {
+      "path": "ndu-audit-evidence/ce_dual_saved_vector_root_review_20261219_v2.json",
+      "sha256": null,
+      "binding_status": "pending_exact_file_recovery"
+    },
+    {
+      "path": "ndu-audit-evidence/ce_dual_saved_vector_root_review_20261219.json",
+      "sha256": null,
+      "binding_status": "initial_negative_result_retained_pending_exact_file_recovery"
+    },
+    {
+      "path": "ndu-audit-evidence/ce_dual_decimal_comparison_diagnostic.json",
+      "sha256": null,
+      "binding_status": "pending_exact_file_recovery"
+    },
+    {
+      "path": "ndu-audit-evidence/ce_dual_reader_conditioning_fix.patch",
+      "sha256": null,
+      "binding_status": "read_patch_retained_pending_exact_file_recovery"
+    }
+  ],
+  "output_binding_complete": false,
+  "pending_reason": "Shared execution filesystem is currently unavailable; exact output and patch hashes are not reconstructed from memory.",
+  "new_fit_sampling_test_or_build": false
+}

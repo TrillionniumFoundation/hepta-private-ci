@@ -1,0 +1,351 @@
+{
+  "schema": "ce-convex-critic-v1-prospective",
+  "science_executed_at_preparation": false,
+  "source_files": {
+    "proper_loss.py": {
+      "bytes": 1260,
+      "lines": 38,
+      "sha256": "395813c343681c2775219cfdf8a1c439ddbea5c618a30287d081b46c5388f7ef",
+      "git_blob": "be7019c652ae29f13f0a6230355c9cd9ea0a13bf"
+    },
+    "problem.py": {
+      "bytes": 3232,
+      "lines": 99,
+      "sha256": "200e46b2e88d5bd53e922af2995feefb0474723617df93eab353fb287f5bec2c",
+      "git_blob": "09c06153c3782f65b5b8bd967c385099486f1efc"
+    },
+    "fit_model.py": {
+      "bytes": 7346,
+      "lines": 188,
+      "sha256": "120096b48c38fee409d00975baa654a13739d603487b313614bc90c04ea98d04",
+      "git_blob": "31562b0b62fbe013dfe263e1a8c208093e098192"
+    },
+    "reference.py": {
+      "bytes": 6141,
+      "lines": 178,
+      "sha256": "4111cfa8d944bd0cd4ddbb40100b4bd7f584636c23e39464c01c700eea05cebb",
+      "git_blob": "1fbbea821b584b2dd397f87c979fe1e7d15ecf16"
+    },
+    "curve_bounds.py": {
+      "bytes": 3883,
+      "lines": 115,
+      "sha256": "74deceadbb01d096608a1c39e633e64e713aa7b7992a2b8bf678a3b92958132d",
+      "git_blob": "2236eef22972c4994fff88ef0f8aa53dee369f1c"
+    },
+    "records.py": {
+      "bytes": 2820,
+      "lines": 82,
+      "sha256": "bcd0363a7419a5cb0dbc4fc7241d0a88b8c355d78395ab2bfc52370d9747fe10",
+      "git_blob": "b248af05ab1c6b75dcbba3a16ece43c62d9671be"
+    },
+    "verify_components.py": {
+      "bytes": 5036,
+      "lines": 143,
+      "sha256": "4c2aca9b9d57f8583bd6495e13d2758078c2c8fe72ac2a662516a6bfb8bce2b8",
+      "git_blob": "646de5ae53c6193662978e9b5d9f8433633fdebf"
+    },
+    "verify_fit.py": {
+      "bytes": 5155,
+      "lines": 137,
+      "sha256": "18a6adde6bfc285ee8dd4f488c056b011edcf2cd7264aea0638d4016fbac04bb",
+      "git_blob": "670bd7f86303888ac20f04d92a3de9e7620d2ea6"
+    },
+    "verify_policy.py": {
+      "bytes": 5269,
+      "lines": 136,
+      "sha256": "2edd40b21995aaaabe427024f6ba89d67cfa9e2392f740055af2bc2641aa50c7",
+      "git_blob": "c17abd9b315c3867537c432832e7087a5540d3df"
+    },
+    "runtime_info.py": {
+      "bytes": 2726,
+      "lines": 82,
+      "sha256": "33234c5e6d86a2f85d35001de43923fe021bbd2284d3d11e1c50d5ebdfb9e432",
+      "git_blob": "88172325f19857cf3a4af86e9ff223c894ddafc7"
+    },
+    "verify.py": {
+      "bytes": 6354,
+      "lines": 163,
+      "sha256": "47879c28d77586c1eb6547a4798506a747aec2f0d6cd2a46e3b2029af1f03f27",
+      "git_blob": "07384c75c466b252adee078ff28b19bb4b6e64db"
+    },
+    "DERIVATION_ZH.md": {
+      "bytes": 8637,
+      "lines": 153,
+      "sha256": "2b9e7ce054557cd5414408bc950cee2bb7eb845efc3126413d9b491ec641cacf",
+      "git_blob": "38672fe7ad9a5155867aae509d968c89957cae63"
+    },
+    "METHOD_ZH.md": {
+      "bytes": 5126,
+      "lines": 97,
+      "sha256": "0d480d8f45da0929749ae5156d073f93b4c48b9ff29cdbf81033dd06b035b2fe",
+      "git_blob": "886d1a3691c1f752d9f8190b43a45a6300f276f1"
+    }
+  },
+  "runtime": {
+    "python": "3.13.18",
+    "mpmath": "1.3.0",
+    "numpy_release_regex": "2\\.[0-9]+\\.[0-9]+",
+    "required_numpy_apis": [
+      "float64",
+      "numpy.linalg.lstsq",
+      "numpy.linalg.solve"
+    ],
+    "environment_policy": "Before any fit, persist actual package versions, loaded NumPy/BLAS binary SHA256 and configuration. Stop on incompatibility; no installation or automatic environment switching.",
+    "external_execution_binding": [
+      "source_commit",
+      "protocol_sha256",
+      "python"
+    ],
+    "cloud_preference": "Normal HeptaRuntime Colab; this prospective environment is separate from the old 872 Python 3.12.16 experiment.",
+    "blas_threads": 1,
+    "cpu_seconds": 60,
+    "wall_seconds": 90,
+    "address_space_bytes": 536870912
+  },
+  "profiles": [
+    {
+      "key": "neutral_r64",
+      "kind": "neutral",
+      "ridge": 0.015625
+    },
+    {
+      "key": "neutral_r256",
+      "kind": "neutral",
+      "ridge": 0.00390625
+    },
+    {
+      "key": "entropic_r64",
+      "kind": "entropic",
+      "ridge": 0.015625
+    },
+    {
+      "key": "entropic_r256",
+      "kind": "entropic",
+      "ridge": 0.00390625
+    }
+  ],
+  "laws": {
+    "safe": {
+      "outcomes": [
+        [
+          "1/1",
+          "1/2"
+        ]
+      ],
+      "cost_units": 1
+    },
+    "risky": {
+      "outcomes": [
+        [
+          "1/2",
+          "-1"
+        ],
+        [
+          "1/2",
+          "5/2"
+        ]
+      ],
+      "cost_units": 2
+    }
+  },
+  "training": {
+    "neutral_risk": "0",
+    "entropic_risks": "(2*j+1)/32, j=0..31",
+    "rows": {
+      "neutral": 3,
+      "entropic": 96
+    },
+    "design": "Uniform on risk and two actions, multiplied by exact law probabilities; Fraction mass exactly one.",
+    "feature_degrees": {
+      "neutral": 0,
+      "entropic": 3
+    },
+    "coordinate": "eta/2",
+    "separate_action_blocks": true,
+    "dimensions": {
+      "neutral": 2,
+      "entropic": 8
+    },
+    "sampled_training": false,
+    "new_content": false,
+    "new8_quality_read": false,
+    "model_calls": 0
+  },
+  "solver": {
+    "neutral": "One augmented numpy.linalg.lstsq, no fallback",
+    "entropic": "Analytic gradient/Hessian damped Newton, all-zero initial coefficients",
+    "gradient_stop": 2e-12,
+    "maximum_updates": 40,
+    "maximum_backtracks": 40,
+    "step_sizes": "2**(-j), j=0..40",
+    "armijo": 0.25,
+    "allowance": "64*sys.float_info.epsilon*(1+abs(L)+abs(L_trial))",
+    "tiny_nonmonotonic_steps_permitted": true,
+    "strict_descent_required": true,
+    "failure": "Preserve all iterates/directions/trials and partial outputs. No retuning or restart."
+  },
+  "reference": {
+    "decimal_digits": 70,
+    "production_loss_or_newton_imports": false,
+    "input_check": "Independent Fraction reconstruction of every row",
+    "derivatives": "mp.diff of a direct high-precision objective",
+    "neutral_solution": "Exact Fraction one-hot ridge solution",
+    "entropic_solution": "Per-action 4D mp.findroot from all zero; production coefficients not used as initial values.",
+    "root_tolerance": "1e-45",
+    "root_steps_max": 50,
+    "verify": true,
+    "block_root_residual": "1e-40",
+    "combined_root_residual": "2e-40",
+    "production_point_gradient_gate": "2.1e-12"
+  },
+  "domains": {
+    "eta": [
+      0,
+      2
+    ],
+    "prediction_outcome": [
+      -32,
+      32
+    ],
+    "eta_times_difference": [
+      -64,
+      64
+    ],
+    "finite_only": true,
+    "coefficient_absolute_limit_for_bounds": 1000000,
+    "rows_max": 128,
+    "dimension_max": 8,
+    "feature_absolute_max": 1,
+    "ridge": "0 < lambda <= 1",
+    "clipping": false
+  },
+  "stable_loss": {
+    "h_branch": "abs(z)<=1/2",
+    "series_terms": "n=0..18",
+    "real_series_tail": "exp(1/2)*2**(-19)/21! < 2**(-18)/21!",
+    "other_branch": "(expm1(z)-z)/(z*z)",
+    "gradient": "d*exprel(eta*d)",
+    "curvature": "exp(eta*d)"
+  },
+  "validation": {
+    "h_points": 15,
+    "loss_risks": [
+      0,
+      1e-20,
+      1e-10,
+      0.125,
+      1,
+      2
+    ],
+    "loss_differences": [
+      -4,
+      -0.5,
+      -9.5367431640625e-7,
+      0,
+      9.5367431640625e-7,
+      0.5,
+      4
+    ],
+    "offsets": [
+      "0",
+      "65",
+      "2**60"
+    ],
+    "offset_risks": [
+      0,
+      1e-20,
+      1,
+      2
+    ],
+    "entropic_risks": "j/16, j=0..32; disjoint from training",
+    "neutral_risk": "0 only",
+    "budgets": [
+      1,
+      2
+    ],
+    "selection": "Mask first; actual float strict comparison; safe on exact tie.",
+    "all_regrets_retained": true,
+    "zero_regret_gate": false
+  },
+  "curve_bound": {
+    "risk_domain": [
+      0,
+      2
+    ],
+    "ce_lipschitz": {
+      "safe": "0",
+      "risky": "49/32"
+    },
+    "poly_lipschitz": "sum(k*abs(c_k)/2, k=1..3)",
+    "grid_covering_radius": "1/32",
+    "real_bound": "Maximum interval grid error+(Lip(poly)+Lip(true CE))/32",
+    "exp_degree": 40,
+    "exp_tail": "243*5**41/41!",
+    "log_terms": 80,
+    "log_tail": "2*(3/4)**161/(161*(1-(3/4)**2))",
+    "moment_support": [
+      "1/2",
+      "5"
+    ],
+    "outward_fraction_bits": 112,
+    "rounding": "2**(-40)*(1+sum(abs(action coefficients)))",
+    "rounding_assumptions": [
+      "IEEE binary64 round-to-nearest",
+      "gradual underflow; no FTZ",
+      "math.fsum final error at most one ulp",
+      "represented eta in [0,2]",
+      "|coefficient|<=1e6"
+    ],
+    "policy_regret": "B=1: zero. B=2: at most twice maximum actual prediction-error envelope.",
+    "neutral_scope": "eta=0 only"
+  },
+  "tolerances": {
+    "scalar": {
+      "absolute": "1e-30",
+      "relative": "2e-12"
+    },
+    "objective_derivatives_prediction": {
+      "absolute": "2e-12",
+      "relative": "2e-12"
+    },
+    "parameter_distance": "(||g(theta)||+||g(theta_ref)||)/lambda + 1e-35",
+    "objective_gap": "(||g(theta)||^2+||g(theta_ref)||^2)/(2*lambda) + 1e-35",
+    "interval": "enclosed half-width + 1e-60",
+    "policy_and_grid_error": "analytic envelope + 1e-60",
+    "mpmath_is_independent_numerical_reference_not_formal_libm_proof": true
+  },
+  "expected": {
+    "cases": 329,
+    "numerical": 599,
+    "boolean": 675,
+    "kinds": {
+      "h": 15,
+      "loss": 42,
+      "offset": 12,
+      "interval": 32,
+      "refusal": 12,
+      "data": 4,
+      "fit": 4,
+      "prediction": 68,
+      "policy": 136,
+      "envelope": 4
+    }
+  },
+  "persistence": {
+    "namespace": "results_v1 and execution_v1 create-only",
+    "each_case_and_trace": "append/flush/fsync",
+    "production_saved_before_reference": true,
+    "profile_failure": "Preserve failure, then only remaining predeclared profiles once.",
+    "any_exception_or_count_mismatch_fails": true,
+    "no_rerun": true,
+    "all_raw_artifacts_retained": true
+  },
+  "scope": [
+    "Fixed complete terminal laws and features only",
+    "No content samples or new8 labels",
+    "No old/new8 policy or preference modification",
+    "No backbone BP replacement claim",
+    "Empirical optimization residual is separate from approximation/statistical error",
+    "Whole-risk bound is limited to the stated laws and feature family"
+  ]
+}

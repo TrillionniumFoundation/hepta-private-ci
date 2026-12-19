@@ -1,0 +1,53 @@
+{
+  "schema": "hepta.ndu.ce-dual-edit.root-source-review.v1",
+  "reviewer": "/root",
+  "reviewed_at_utc": "2026-12-19T05:02:23.296973+00:00",
+  "files": [
+    {
+      "path": "PREPARATION.json",
+      "bytes": 1874,
+      "sha256": "8ddd9c82d8fcee078ed687b298ea901af0eeff6f960f16b3ee127dc90b1e26cb"
+    },
+    {
+      "path": "PROTOCOL.md",
+      "bytes": 7932,
+      "sha256": "b22ce2e1ec33d71b9f705f4f5b5d3bd9fc5de5ae119b5c7575377db8469caa9b"
+    },
+    {
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 763,
+      "sha256": "63188fa52fbb76f7dd0d55cf9a8836316686250476eaa9272dc98ccc4650cd16"
+    },
+    {
+      "path": "compare.py",
+      "bytes": 16552,
+      "sha256": "d045d4be2519a727ad5d3a23357ecb179d11f0e8c8466c097d3f5e28a2c5612b"
+    },
+    {
+      "path": "reference.py",
+      "bytes": 3721,
+      "sha256": "629bfdc69e5975f4194d61cd4adc87045dfdec19452ce4187c9c21b535bd5031"
+    }
+  ],
+  "checks": [
+    "All methods optimize the identical empirical CE residual loss plus one ridge term per action, starting from the same prior in primal coordinates.",
+    "Analytic full gradient, dense primal Hessian, exact Woodbury inverse and sample-space dual Hessian/direction agree with the published fixed-feature conjugate derivation.",
+    "All stop on the same computed primal gradient norm; Armijo has no acceptance slack and dual trials respect the open conjugate domain. No clipping or loss change conceals numerical failure.",
+    "Fixed six deterministic dyadic cases, eleven repetitions and four methods imply 264 attempts; rotating method order retains the first attempt and has no hidden warm-up.",
+    "Method Gram preparation is inside timers; dual-only r0 is not imposed on primal baselines. Both wall and process CPU are retained and every attempt remains in summaries.",
+    "Time ratios require all eleven paired attempts to converge and pass independent validation; faster primal comparison additionally requires both primal variants to pass.",
+    "Independent 80-digit reference reconstructs exact binary64 ratios, full primal gradient and non-clipped primal-minus-dual gap. This is a numerical cross-check with no outward-rounded error-bound claim.",
+    "Started/finished traces are fsynced outside fit timing and source/environment/inputs saved before fitting. BudgetExceeded inherits BaseException so reference generic Exception cannot swallow a resource stop.",
+    "One ordinary Colab dispatch has one CPU, one numerical-library thread, 512 MiB AS, 59/60 CPU seconds and 89/90 wall seconds. Original partial results and failures retained without adaptive scientific retry.",
+    "Root AST/JSON parsing and independent runtime peer performed no scientific imports/fits. Scientific completion must be read from abort, attempted/completed/validated counts and individual statuses; process exit 0 alone does not mean success."
+  ],
+  "independent_runtime_review_sha256": "aa9d4077b81509e7d12c770411d92d1ad87b9246ace0052b33d951508d35b442",
+  "executed_fit_count": 0,
+  "executed_sample_count": 0,
+  "review_result": "passed for one frozen bounded dispatch",
+  "interpretation_limits": [
+    "Fixed-feature critic optimization, not full-backbone BP, encoder learning, recursive NDU training or HIA timing.",
+    "Synthetic cases establish neither natural-media prediction, iid episodes, policy qualification nor end-to-end NDU improvement.",
+    "All timing outcomes and failures must be reported."
+  ]
+}

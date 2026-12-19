@@ -1,0 +1,1182 @@
+diff --git a/codex-rs/hepta-ndu/src/coefficient_profile.rs b/codex-rs/hepta-ndu/src/coefficient_profile.rs
+index 6643f52a..1b67733e 100644
+--- a/codex-rs/hepta-ndu/src/coefficient_profile.rs
++++ b/codex-rs/hepta-ndu/src/coefficient_profile.rs
+@@ -6,6 +6,7 @@ use codex_hepta_types::Digest32;
+ 
+ use crate::AdmittedCovarianceProfileV1;
+ use crate::AdmittedZConversionProfileV1;
++use crate::ZCoordinateConventionV1;
+ use crate::ZEstimateV1;
+ use crate::convert_z_to_original_q24;
+ 
+@@ -110,6 +111,8 @@ impl StdError for NduCoefficientProfileError {}
+ /// Admits the semantic/numeric coefficient profile only. The artifact manifest
+ /// digest is verified against learning.artifacts by the product consumer; this
+ /// crate cannot self-authenticate artifact provenance or select an artifact.
++/// Backward regression already returns original-increment coordinates, so its
++/// coefficients require an original-increment conversion profile.
+ pub fn admit_ndu_coefficient_profile(
+     specification: NduCoefficientProfileV1,
+     covariance: &AdmittedCovarianceProfileV1,
+@@ -130,6 +133,8 @@ pub fn admit_ndu_coefficient_profile(
+         || specification.z_conversion_profile_digest != z_conversion.digest
+         || specification.units_digest != covariance.specification.units_digest
+         || specification.units_digest != z_conversion.specification.units_digest
++        || z_conversion.specification.source_coordinates
++            != ZCoordinateConventionV1::OriginalIncrement
+     {
+         return Err(NduCoefficientProfileError::ProfileMismatch);
+     }
+@@ -178,6 +183,8 @@ pub fn project_z_estimate_to_coefficient_q24(
+     if estimate.covariance_profile_digest != profile.specification.covariance_profile_digest
+         || z_conversion.digest != profile.specification.z_conversion_profile_digest
+         || z_conversion.specification.units_digest != profile.specification.units_digest
++        || z_conversion.specification.source_coordinates
++            != ZCoordinateConventionV1::OriginalIncrement
+     {
+         return Err(NduCoefficientProfileError::ProfileMismatch);
+     }
+diff --git a/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs b/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs
+index 274029ed..8cfeca4c 100644
+--- a/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs
++++ b/codex-rs/hepta-ndu/src/coefficient_profile_tests.rs
+@@ -1,10 +1,13 @@
+ use codex_hepta_types::AuthorityPosture;
+ use codex_hepta_types::Digest32;
++use pretty_assertions::assert_eq;
+ 
++use super::AdmittedNduCoefficientProfileV1;
+ use super::NduCoefficientProfileError;
+ use super::NduCoefficientProfileV1;
+ use super::admit_ndu_coefficient_profile;
+ use super::project_z_estimate_to_coefficient_q24;
++use crate::ConditionalMomentSampleV1;
+ use crate::CovarianceConventionV1;
+ use crate::NduCovarianceProfileV1;
+ use crate::NduZConversionProfileV1;
+@@ -12,6 +15,9 @@ use crate::ZCoordinateConventionV1;
+ use crate::ZEstimateV1;
+ use crate::admit_covariance_profile;
+ use crate::admit_z_conversion_profile;
++use crate::convert_z_to_original_q24;
++use crate::estimate_conditional_moments;
++use crate::solve_backward_regression;
+ 
+ fn digest(value: &str) -> Digest32 {
+     Digest32::of_bytes(value.as_bytes())
+@@ -44,6 +50,18 @@ fn conversion() -> crate::AdmittedZConversionProfileV1 {
+     .expect("conversion")
+ }
+ 
++fn whitened_conversion() -> crate::AdmittedZConversionProfileV1 {
++    admit_z_conversion_profile(NduZConversionProfileV1 {
++        units_digest: digest("driver-units"),
++        driver_dimension: 2,
++        utility_dimension: 1,
++        source_coordinates: ZCoordinateConventionV1::WhitenedIncrement,
++        whitening_lower: vec![vec![2.0, 0.0], vec![0.0, 4.0]],
++        maximum_absolute_z: 100.0,
++    })
++    .expect("whitened conversion")
++}
++
+ fn specification(
+     covariance: &crate::AdmittedCovarianceProfileV1,
+     conversion: &crate::AdmittedZConversionProfileV1,
+@@ -144,3 +162,106 @@ fn expired_coefficient_profile_rejects_projection() {
+         NduCoefficientProfileError::Expiry
+     );
+ }
++
++#[test]
++fn original_regression_cannot_bind_a_whitened_conversion_profile() {
++    let covariance = covariance();
++    let conversion = whitened_conversion();
++    assert_eq!(
++        admit_ndu_coefficient_profile(
++            specification(&covariance, &conversion),
++            &covariance,
++            &conversion,
++        )
++        .expect_err("regression coefficients are already in original coordinates"),
++        NduCoefficientProfileError::ProfileMismatch
++    );
++}
++
++#[test]
++fn projection_rejects_a_previously_bound_whitened_profile() {
++    let covariance = covariance();
++    let conversion = whitened_conversion();
++    // Model a profile produced before coordinate compatibility was checked.
++    let admitted = AdmittedNduCoefficientProfileV1 {
++        specification: specification(&covariance, &conversion),
++        digest: digest("previously-admitted-whitened-profile"),
++    };
++    let estimate = ZEstimateV1 {
++        z: vec![vec![3.0, -1.0]],
++        covariance_profile_digest: covariance.digest(),
++        condition_estimate: 1.0,
++        increment_eigenvalue_lower_estimate: 1.0,
++        maximum_relative_residual: 0.0,
++        evidence_digest: digest("original-coordinate-regression"),
++        authority: AuthorityPosture::DENY_ALL,
++    };
++    assert_eq!(
++        project_z_estimate_to_coefficient_q24(
++            &estimate,
++            &admitted,
++            &conversion,
++            /*now_unix_ms*/ 5_000,
++        )
++        .expect_err("do not apply a second inverse coordinate transform"),
++        NduCoefficientProfileError::ProfileMismatch
++    );
++}
++
++#[test]
++fn independently_whitened_heads_still_convert_to_original_coordinates() {
++    let conversion = whitened_conversion();
++    // Z_xi = Z_m L for Z_m = [3, -1] and L = diag(2, 4).
++    let converted = convert_z_to_original_q24(
++        &[vec![6.0, -4.0]],
++        digest("independently-whitened-head"),
++        &conversion,
++    )
++    .expect("standalone whitened head conversion");
++    assert_eq!(converted.original_z(), &[vec![3.0, -1.0]]);
++    assert_eq!(converted.q24_raw(), &[vec![3 * (1 << 24), -(1 << 24)]]);
++    converted.validate(&conversion).expect("valid conversion");
++}
++
++#[test]
++fn native_regression_projects_original_sensitivities_without_rescaling() {
++    for convention in [
++        CovarianceConventionV1::Increment,
++        CovarianceConventionV1::RatePerSecond,
++    ] {
++        let mut covariance_specification = covariance().specification;
++        covariance_specification.convention = convention;
++        let covariance = admit_covariance_profile(covariance_specification).expect("covariance");
++        let samples: Vec<_> = [(-1.0, -2.0), (-1.0, 2.0), (1.0, -2.0), (1.0, 2.0)]
++            .into_iter()
++            .map(|(x, y)| ConditionalMomentSampleV1 {
++                conditioning_digest: digest("known-conditioning-state"),
++                duration_micros: 250_000,
++                increment: vec![x, y],
++                utility: vec![3.0 * x - y],
++            })
++            .collect();
++        let moments = estimate_conditional_moments(
++            &samples,
++            digest("immutable-linear-sensitivity-samples"),
++            &covariance,
++        )
++        .expect("conditional moments");
++        let estimate = solve_backward_regression(&moments, &covariance).expect("regression");
++        let conversion = conversion();
++        let admitted = admit_ndu_coefficient_profile(
++            specification(&covariance, &conversion),
++            &covariance,
++            &conversion,
++        )
++        .expect("original-coordinate profile");
++        let projected = project_z_estimate_to_coefficient_q24(
++            &estimate,
++            &admitted,
++            &conversion,
++            /*now_unix_ms*/ 5_000,
++        )
++        .expect("original-coordinate projection");
++        assert_eq!(projected.q24_raw, vec![vec![3 * (1 << 24), -(1 << 24)]]);
++    }
++}
+diff --git a/codex-rs/hepta-ndu/src/conditional_moments.rs b/codex-rs/hepta-ndu/src/conditional_moments.rs
+index b0ab72d3..aaafd031 100644
+--- a/codex-rs/hepta-ndu/src/conditional_moments.rs
++++ b/codex-rs/hepta-ndu/src/conditional_moments.rs
+@@ -36,6 +36,8 @@ pub(crate) fn duration_seconds(duration_micros: u64) -> Result<f64, CovarianceEr
+ }
+ 
+ /// Estimates one declared stratum with bounded, centered online moments.
++/// Accumulation uses offsets from the first sample so a large common location
++/// does not round away small mean updates. Reported means retain original units.
+ /// Upstream must verify source provenance and that conditioning uses no future
+ /// features. Matching digests do not establish conditional identification.
+ pub fn estimate_conditional_moments(
+@@ -88,22 +90,30 @@ pub fn estimate_conditional_moments(
+         let count = (index + 1) as f64;
+         let mut delta = [0.0; 32];
+         for (i, mean) in result.mean_increment.iter_mut().enumerate() {
+-            delta[i] = sample.increment[i] - *mean;
++            delta[i] = (sample.increment[i] - first.increment[i]) - *mean;
+             *mean += delta[i] / count;
+         }
+         for (i, row) in result.covariance.iter_mut().enumerate() {
+             for (j, value) in row.iter_mut().enumerate() {
+-                *value += delta[i] * (sample.increment[j] - result.mean_increment[j]);
++                *value += delta[i]
++                    * ((sample.increment[j] - first.increment[j]) - result.mean_increment[j]);
+             }
+         }
+         for (i, mean) in result.mean_utility.iter_mut().enumerate() {
+-            let utility_delta = sample.utility[i] - *mean;
++            let utility_delta = (sample.utility[i] - first.utility[i]) - *mean;
+             *mean += utility_delta / count;
+             for (j, value) in result.cross_moment[i].iter_mut().enumerate() {
+-                *value += utility_delta * (sample.increment[j] - result.mean_increment[j]);
++                *value += utility_delta
++                    * ((sample.increment[j] - first.increment[j]) - result.mean_increment[j]);
+             }
+         }
+     }
++    for (mean, origin) in result.mean_increment.iter_mut().zip(&first.increment) {
++        *mean += origin;
++    }
++    for (mean, origin) in result.mean_utility.iter_mut().zip(&first.utility) {
++        *mean += origin;
++    }
+     let covariance_divisor = samples.len() as f64
+         * match spec.convention {
+             CovarianceConventionV1::Increment => 1.0,
+diff --git a/codex-rs/hepta-ndu/src/covariance_tests.rs b/codex-rs/hepta-ndu/src/covariance_tests.rs
+index a0288c9c..6413fc2f 100644
+--- a/codex-rs/hepta-ndu/src/covariance_tests.rs
++++ b/codex-rs/hepta-ndu/src/covariance_tests.rs
+@@ -155,6 +155,85 @@ fn zero_cross_moment_returns_zero_sensitivity() {
+     );
+ }
+ 
++#[test]
++fn small_fluctuations_keep_their_sensitivity_under_large_location_shifts() {
++    let step = 2.0_f64.powi(-16);
++    for convention in [
++        CovarianceConventionV1::Increment,
++        CovarianceConventionV1::RatePerSecond,
++    ] {
++        let mut specification = profile(/*dimension*/ 1, convention).specification;
++        specification.maximum_absolute_sample = 1e12;
++        let p = checked(admit_covariance_profile(specification));
++        for duration_micros in [250_000, 1_000_000] {
++            let baseline: Vec<_> = [0.0, step, 2.0 * step]
++                .into_iter()
++                .map(|x| {
++                    let mut row = sample(vec![x], 3.0 * x);
++                    row.duration_micros = duration_micros;
++                    row
++                })
++                .collect();
++            let original = estimate(&baseline, &p);
++            for (driver_location, utility_location) in [(1e11, -5e10), (-1e11, 5e10)] {
++                let mut shifted = baseline.clone();
++                for row in &mut shifted {
++                    row.increment[0] += driver_location;
++                    row.utility[0] += utility_location;
++                }
++                let moments = estimate(&shifted, &p);
++                assert_eq!(
++                    (&moments.covariance, &moments.cross_moment),
++                    (&original.covariance, &original.cross_moment)
++                );
++                assert_eq!(
++                    (&moments.mean_increment, &moments.mean_utility),
++                    (
++                        &vec![driver_location + step],
++                        &vec![utility_location + 3.0 * step]
++                    )
++                );
++                close(
++                    &checked(solve_backward_regression(&moments, &p)).z,
++                    &[vec![3.0]],
++                );
++            }
++        }
++    }
++}
++
++#[test]
++fn anchor_offsets_keep_extreme_admitted_samples_bounded() {
++    let mut specification =
++        profile(/*dimension*/ 1, CovarianceConventionV1::Increment).specification;
++    specification.maximum_absolute_sample = 1e12;
++    let p = checked(admit_covariance_profile(specification));
++    let samples = [sample(vec![-1e12], -2.5e11), sample(vec![1e12], 2.5e11)];
++    let original = samples.clone();
++    let moments = estimate(&samples, &p);
++    assert_eq!(
++        (&moments.mean_increment, &moments.mean_utility),
++        (&vec![0.0], &vec![0.0])
++    );
++    close(
++        &checked(solve_backward_regression(&moments, &p)).z,
++        &[vec![0.25]],
++    );
++    assert_eq!(samples, original);
++    for invalid in [1e12 + 1.0, f64::INFINITY, f64::NAN] {
++        let mut outside = samples.clone();
++        outside[0].increment[0] = invalid;
++        assert_eq!(
++            estimate_conditional_moments(&outside, Digest32::of_bytes(b"source"), &p),
++            Err(if invalid.is_finite() {
++                CovarianceError::SampleBound
++            } else {
++                CovarianceError::NonFinite
++            })
++        );
++    }
++}
++
+ #[test]
+ fn rejects_singular_indefinite_ill_conditioned_and_collapsed_covariance() {
+     let p = profile(/*dimension*/ 2, CovarianceConventionV1::Increment);
+diff --git a/codex-rs/hepta-ndu/src/generation_control.rs b/codex-rs/hepta-ndu/src/generation_control.rs
+new file mode 100644
+index 00000000..afeefeb5
+--- /dev/null
++++ b/codex-rs/hepta-ndu/src/generation_control.rs
+@@ -0,0 +1,292 @@
++//! Finite-state, finite-budget joint-generation Bellman reference.
++//!
++//! States summarize the whole output bundle, including any preference/belief
++//! state needed for closure. Refinements may change several modalities jointly.
++//! The explicit profiles are expectation and nested entropic utility, not an
++//! arbitrary learned NDU/FBSDE. Every positive-mass successor needs a feasible
++//! continuation. Modeled units are not measured latency. This pure numerical
++//! solver neither dispatches nor authenticates a model or grants authority.
++//! The conservative admission profile keeps immediate emission affordable at
++//! every intermediate state. It optimizes that subset of budget-feasible policies.
++//! The existing feedback owner supports one fixed-cost refinement and fixed emit
++//! cost. Its 1e-12 improvement margin differs from this reference's strict `>`;
++//! mapping values into that owner does not guarantee identical near-tie actions.
++
++use std::error::Error;
++use std::fmt;
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub enum GenerationUtilityV1 {
++    ExpectedValue,
++    /// Risk-averse certainty equivalent with fixed positive risk aversion.
++    Entropic {
++        risk_aversion: f64,
++    },
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct GenerationOutcomeV1 {
++    /// Positive mass. Each action's masses sum to one within 1e-12 and are
++    /// normalized by their observed sum when computing conditional utility.
++    pub probability: f64,
++    pub next_state: usize,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct GenerationRefinementV1 {
++    pub cost_units: u32,
++    /// Registered nonnegative utility charge, applied once per refinement.
++    pub utility_charge: f64,
++    pub outcomes: Vec<GenerationOutcomeV1>,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct GenerationStateV1 {
++    /// Utility of emitting the completed joint output at this state.
++    pub emit_utility: f64,
++    /// Includes all mandatory decoders; reserved on every realized path.
++    pub emit_units: u32,
++    pub refinements: Vec<GenerationRefinementV1>,
++}
++
++#[derive(Clone, Debug, PartialEq)]
++pub struct GenerationControlModelV1 {
++    pub states: Vec<GenerationStateV1>,
++    pub budget_units: u32,
++    pub horizon: u16,
++    pub utility: GenerationUtilityV1,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum GenerationActionV1 {
++    Emit,
++    /// Index into the current state's immutable refinement list.
++    Refine(usize),
++}
++
++#[derive(Clone, Copy, Debug, PartialEq)]
++pub struct GenerationActionValueV1 {
++    pub action: GenerationActionV1,
++    pub value: f64,
++    pub cost_units: u32,
++}
++
++#[derive(Clone, Copy, Debug, Eq, PartialEq)]
++pub enum GenerationControlError {
++    InvalidBounds,
++    InvalidUtility,
++    InvalidTransition,
++    WorkLimit,
++    InvalidQuery,
++    NonFiniteValue,
++}
++
++impl fmt::Display for GenerationControlError {
++    fn fmt(&self, output: &mut fmt::Formatter<'_>) -> fmt::Result {
++        write!(output, "{self:?}")
++    }
++}
++
++impl Error for GenerationControlError {}
++
++/// Owns the exact model used to build the table; callers cannot swap transitions
++/// when querying action values. No legal action means no feasible emission,
++/// not successful abstention. Source/model/objective binding belongs to the
++/// existing generation-rollout and execution-feedback contracts.
++#[derive(Clone, Debug)]
++pub struct GenerationControlSolutionV1 {
++    model: GenerationControlModelV1,
++    values: Vec<Option<GenerationActionValueV1>>,
++}
++
++impl GenerationControlSolutionV1 {
++    fn index(&self, steps: u16, budget: u32, state: usize) -> usize {
++        (usize::from(steps) * (self.model.budget_units as usize + 1) + budget as usize)
++            * self.model.states.len()
++            + state
++    }
++
++    pub fn decision(
++        &self,
++        steps: u16,
++        budget: u32,
++        state: usize,
++    ) -> Result<Option<GenerationActionValueV1>, GenerationControlError> {
++        if steps > self.model.horizon
++            || budget > self.model.budget_units
++            || state >= self.model.states.len()
++        {
++            return Err(GenerationControlError::InvalidQuery);
++        }
++        Ok(self.values[self.index(steps, budget, state)])
++    }
++
++    /// Full continuation values: emit has its terminal utility, not assumed 0.
++    /// Ineligible actions are absent rather than assigned an attractive zero.
++    pub fn action_values(
++        &self,
++        steps: u16,
++        budget: u32,
++        state: usize,
++    ) -> Result<Vec<GenerationActionValueV1>, GenerationControlError> {
++        self.decision(steps, budget, state)?;
++        let current = &self.model.states[state];
++        let mut actions = Vec::with_capacity(current.refinements.len() + 1);
++        if current.emit_units > budget {
++            return Ok(actions);
++        }
++        actions.push(GenerationActionValueV1 {
++            action: GenerationActionV1::Emit,
++            value: current.emit_utility,
++            cost_units: current.emit_units,
++        });
++        if steps == 0 {
++            return Ok(actions);
++        }
++        for (action, refinement) in current.refinements.iter().enumerate() {
++            let Some(remaining) = budget.checked_sub(refinement.cost_units) else {
++                continue;
++            };
++            let mut successors = Vec::with_capacity(refinement.outcomes.len());
++            for outcome in &refinement.outcomes {
++                if self.model.states[outcome.next_state].emit_units <= remaining
++                    && let Some(next) =
++                        self.values[self.index(steps - 1, remaining, outcome.next_state)]
++                {
++                    successors.push((outcome.probability, next.value));
++                }
++            }
++            // Expected cost cannot excuse a rare unaffordable successor.
++            if successors.len() != refinement.outcomes.len() {
++                continue;
++            }
++            let mass: f64 = successors.iter().map(|(p, _)| p).sum();
++            let mean: f64 = successors.iter().map(|(p, v)| p * v / mass).sum();
++            let continuation = match self.model.utility {
++                GenerationUtilityV1::ExpectedValue => mean,
++                GenerationUtilityV1::Entropic { risk_aversion } => {
++                    let spread = successors
++                        .iter()
++                        .map(|(_, v)| (risk_aversion * (v - mean)).abs())
++                        .fold(0.0_f64, f64::max);
++                    if spread < 0.5 {
++                        // Preserve the expectation limit for small eta.
++                        let centered: f64 = successors
++                            .iter()
++                            .map(|(p, v)| p / mass * (-risk_aversion * (v - mean)).exp_m1())
++                            .sum();
++                        mean - centered.ln_1p() / risk_aversion
++                    } else {
++                        let shift = successors
++                            .iter()
++                            .map(|(_, v)| -risk_aversion * (v - mean))
++                            .fold(f64::NEG_INFINITY, f64::max);
++                        let total: f64 = successors
++                            .iter()
++                            .map(|(p, v)| p / mass * (-risk_aversion * (v - mean) - shift).exp())
++                            .sum();
++                        mean - (shift + total.ln()) / risk_aversion
++                    }
++                }
++            };
++            let value = continuation - refinement.utility_charge;
++            if !value.is_finite() {
++                return Err(GenerationControlError::NonFiniteValue);
++            }
++            actions.push(GenerationActionValueV1 {
++                action: GenerationActionV1::Refine(action),
++                value,
++                cost_units: refinement.cost_units,
++            });
++        }
++        Ok(actions)
++    }
++}
++
++/// Backward induction with integer pathwise budgets. Optimality is relative to
++/// this supplied finite model/profile, up to floating-point arithmetic; it does
++/// not establish efficacy or sufficiency of a learned state representation.
++pub fn solve_generation_control_v1(
++    model: GenerationControlModelV1,
++) -> Result<GenerationControlSolutionV1, GenerationControlError> {
++    use GenerationControlError as E;
++    if model.states.is_empty()
++        || model.states.len() > 256
++        || model.budget_units > 4096
++        || model.horizon > 32
++    {
++        return Err(E::InvalidBounds);
++    }
++    if let GenerationUtilityV1::Entropic { risk_aversion } = model.utility
++        && (!risk_aversion.is_finite() || !(1e-9..=1000.0).contains(&risk_aversion))
++    {
++        return Err(E::InvalidUtility);
++    }
++    let mut edges = 0_u64;
++    for state in &model.states {
++        if !state.emit_utility.is_finite()
++            || !(-1.0..=1.0).contains(&state.emit_utility)
++            || state.emit_units == 0
++            || state.emit_units > 4096
++            || state.refinements.len() > 8
++        {
++            return Err(E::InvalidBounds);
++        }
++        for refinement in &state.refinements {
++            if refinement.cost_units == 0
++                || refinement.cost_units > 4096
++                || !refinement.utility_charge.is_finite()
++                || !(0.0..=1.0).contains(&refinement.utility_charge)
++                || refinement.outcomes.is_empty()
++                || refinement.outcomes.len() > 16
++            {
++                return Err(E::InvalidTransition);
++            }
++            let mut mass = 0.0;
++            for outcome in &refinement.outcomes {
++                if !outcome.probability.is_finite()
++                    || !(0.0..=1.0).contains(&outcome.probability)
++                    || outcome.probability == 0.0
++                    || outcome.next_state >= model.states.len()
++                {
++                    return Err(E::InvalidTransition);
++                }
++                mass += outcome.probability;
++            }
++            if (mass - 1.0).abs() > 1e-12 {
++                return Err(E::InvalidTransition);
++            }
++            edges += refinement.outcomes.len() as u64;
++        }
++    }
++    let layers = u64::from(model.horizon) + 1;
++    let budgets = u64::from(model.budget_units) + 1;
++    let cells = layers * budgets * model.states.len() as u64;
++    if cells > 500_000 || layers * budgets * edges > 8_000_000 {
++        return Err(E::WorkLimit);
++    }
++    let mut solution = GenerationControlSolutionV1 {
++        model,
++        values: vec![None; cells as usize],
++    };
++    for steps in 0..=solution.model.horizon {
++        for budget in 0..=solution.model.budget_units {
++            for state in 0..solution.model.states.len() {
++                let mut best: Option<GenerationActionValueV1> = None;
++                for candidate in solution.action_values(steps, budget, state)? {
++                    // Emit then input action order wins exact ties.
++                    if best.is_none_or(|current| candidate.value > current.value) {
++                        best = Some(candidate);
++                    }
++                }
++                let index = solution.index(steps, budget, state);
++                solution.values[index] = best;
++            }
++        }
++    }
++    Ok(solution)
++}
++
++#[cfg(test)]
++#[path = "generation_control_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-ndu/src/generation_control_tests.rs b/codex-rs/hepta-ndu/src/generation_control_tests.rs
+new file mode 100644
+index 00000000..cb367544
+--- /dev/null
++++ b/codex-rs/hepta-ndu/src/generation_control_tests.rs
+@@ -0,0 +1,295 @@
++use pretty_assertions::assert_eq;
++
++use super::GenerationActionV1;
++use super::GenerationActionValueV1;
++use super::GenerationControlError;
++use super::GenerationControlModelV1;
++use super::GenerationOutcomeV1;
++use super::GenerationRefinementV1;
++use super::GenerationStateV1;
++use super::GenerationUtilityV1;
++use super::solve_generation_control_v1;
++
++fn chain() -> GenerationControlModelV1 {
++    let mut states: Vec<_> = [-0.2, -0.3, 0.8]
++        .into_iter()
++        .map(|emit_utility| GenerationStateV1 {
++            emit_utility,
++            emit_units: 4,
++            refinements: vec![],
++        })
++        .collect();
++    for (i, state) in states.iter_mut().enumerate().take(2) {
++        state.refinements.push(GenerationRefinementV1 {
++            cost_units: 1,
++            utility_charge: 0.05,
++            outcomes: vec![GenerationOutcomeV1 {
++                probability: 1.0,
++                next_state: i + 1,
++            }],
++        });
++    }
++    GenerationControlModelV1 {
++        states,
++        budget_units: 6,
++        horizon: 2,
++        utility: GenerationUtilityV1::ExpectedValue,
++    }
++}
++
++#[test]
++fn two_step_complementarity_overcomes_negative_immediate_gain() {
++    let solution = solve_generation_control_v1(chain()).expect("valid model");
++    assert_eq!(
++        solution
++            .decision(/*steps*/ 1, /*budget*/ 6, /*state*/ 0)
++            .unwrap(),
++        Some(GenerationActionValueV1 {
++            action: GenerationActionV1::Emit,
++            value: -0.2,
++            cost_units: 4,
++        })
++    );
++    let best = solution
++        .decision(/*steps*/ 2, /*budget*/ 6, /*state*/ 0)
++        .unwrap()
++        .unwrap();
++    assert_eq!(
++        (best.action, best.cost_units),
++        (GenerationActionV1::Refine(0), 1)
++    );
++    assert!((best.value - 0.7).abs() < 1e-12);
++    assert_eq!(
++        solution
++            .decision(/*steps*/ 2, /*budget*/ 5, /*state*/ 0)
++            .unwrap()
++            .unwrap()
++            .action,
++        GenerationActionV1::Emit
++    );
++}
++
++#[test]
++fn rare_infeasible_successor_is_not_hidden_by_mean_budget() {
++    let mut model = chain();
++    model.budget_units = 5;
++    model.states[2].emit_units = 5;
++    model.states[0].refinements[0].outcomes = vec![
++        GenerationOutcomeV1 {
++            probability: 0.999,
++            next_state: 1,
++        },
++        GenerationOutcomeV1 {
++            probability: 0.001,
++            next_state: 2,
++        },
++    ];
++    let solution = solve_generation_control_v1(model).unwrap();
++    assert_eq!(
++        solution
++            .action_values(/*steps*/ 2, /*budget*/ 5, /*state*/ 0)
++            .unwrap(),
++        vec![GenerationActionValueV1 {
++            action: GenerationActionV1::Emit,
++            value: -0.2,
++            cost_units: 4
++        }]
++    );
++    assert_eq!(
++        solution
++            .decision(/*steps*/ 2, /*budget*/ 3, /*state*/ 0)
++            .unwrap(),
++        None
++    );
++}
++
++#[test]
++fn entropic_utility_changes_action_and_has_stable_mean_limit() {
++    let mut model = chain();
++    model.states[0].emit_utility = 0.1;
++    model.states[1].emit_utility = 1.0;
++    model.states[1].refinements.clear();
++    model.states[2].emit_utility = -0.5;
++    model.states[0].refinements[0].utility_charge = 0.0;
++    model.states[0].refinements[0].outcomes = vec![
++        GenerationOutcomeV1 {
++            probability: 0.5,
++            next_state: 1,
++        },
++        GenerationOutcomeV1 {
++            probability: 0.5,
++            next_state: 2,
++        },
++    ];
++    for eta in [1e-9, 2.0, 1000.0] {
++        model.utility = GenerationUtilityV1::Entropic { risk_aversion: eta };
++        let solution = solve_generation_control_v1(model.clone()).unwrap();
++        let actions = solution
++            .action_values(/*steps*/ 1, /*budget*/ 5, /*state*/ 0)
++            .unwrap();
++        assert!(actions.iter().all(|a| a.value.is_finite()));
++        let best = solution
++            .decision(/*steps*/ 1, /*budget*/ 5, /*state*/ 0)
++            .unwrap()
++            .unwrap();
++        if eta < 1e-8 {
++            assert_eq!(best.action, GenerationActionV1::Refine(0));
++            assert!((best.value - 0.25).abs() < 1e-8);
++        } else {
++            assert_eq!(best.action, GenerationActionV1::Emit);
++            let expected = if eta == 2.0 {
++                -(0.5 * (-2.0_f64).exp() + 0.5 * 1.0_f64.exp()).ln() / 2.0
++            } else {
++                -0.5 + 2.0_f64.ln() / 1000.0
++            };
++            assert!((actions[1].value - expected).abs() < 1e-12);
++        }
++    }
++}
++
++#[test]
++fn finite_tree_matches_exhaustive_contingent_policies_at_each_budget_and_horizon() {
++    let refinement =
++        |cost_units, utility_charge, outcomes: Vec<(f64, usize)>| GenerationRefinementV1 {
++            cost_units,
++            utility_charge,
++            outcomes: outcomes
++                .into_iter()
++                .map(|(probability, next_state)| GenerationOutcomeV1 {
++                    probability,
++                    next_state,
++                })
++                .collect(),
++        };
++    let mut states: Vec<_> = [0.0, 0.2, 0.1, 0.8, 0.9]
++        .into_iter()
++        .map(|emit_utility| GenerationStateV1 {
++            emit_utility,
++            emit_units: 2,
++            refinements: Vec::new(),
++        })
++        .collect();
++    states[0].refinements = vec![
++        refinement(
++            /*cost_units*/ 1,
++            /*utility_charge*/ 0.02,
++            vec![(0.25, 1), (0.75, 2)],
++        ),
++        refinement(
++            /*cost_units*/ 2,
++            /*utility_charge*/ 0.15,
++            vec![(1.0, 3)],
++        ),
++    ];
++    states[1].refinements = vec![refinement(
++        /*cost_units*/ 1,
++        /*utility_charge*/ 0.1,
++        vec![(1.0, 3)],
++    )];
++    states[2].refinements = vec![refinement(
++        /*cost_units*/ 2,
++        /*utility_charge*/ 0.05,
++        vec![(1.0, 4)],
++    )];
++    for utility in [
++        GenerationUtilityV1::ExpectedValue,
++        GenerationUtilityV1::Entropic { risk_aversion: 2.0 },
++    ] {
++        let solution = solve_generation_control_v1(GenerationControlModelV1 {
++            states: states.clone(),
++            budget_units: 5,
++            horizon: 2,
++            utility,
++        })
++        .unwrap();
++        for steps in 0..=2 {
++            for budget in 2..=5 {
++                let mut expected = if steps > 0 && budget >= 4 {
++                    0.65_f64
++                } else {
++                    0.0
++                };
++                if steps > 0 && budget >= 3 {
++                    // Enumerate all four complete contingent policies, including
++                    // suboptimal child actions. No Bellman backup/table is reused.
++                    for policy in 0..4 {
++                        if (policy & 1 != 0 && (steps < 2 || budget < 4))
++                            || (policy & 2 != 0 && (steps < 2 || budget < 5))
++                        {
++                            continue;
++                        }
++                        let left = if policy & 1 == 0 { 0.2 } else { 0.7 };
++                        let right = if policy & 2 == 0 { 0.1 } else { 0.85 };
++                        let value = match utility {
++                            GenerationUtilityV1::ExpectedValue => 0.25 * left + 0.75 * right,
++                            GenerationUtilityV1::Entropic { risk_aversion } => {
++                                -(0.25 * (-risk_aversion * left).exp()
++                                    + 0.75 * (-risk_aversion * right).exp())
++                                .ln()
++                                    / risk_aversion
++                            }
++                        };
++                        expected = expected.max(value - 0.02);
++                    }
++                }
++                let actual = solution
++                    .decision(steps, budget, /*state*/ 0)
++                    .unwrap()
++                    .unwrap()
++                    .value;
++                assert!(
++                    (actual - expected).abs() < 1e-12,
++                    "steps={steps}, budget={budget}: {actual} != {expected}"
++                );
++            }
++        }
++    }
++}
++
++#[test]
++fn malformed_laws_and_unbounded_work_fail_before_solving() {
++    for probability in [0.0, 0.9, f64::NAN, f64::INFINITY] {
++        let mut model = chain();
++        model.states[0].refinements[0].outcomes[0].probability = probability;
++        assert_eq!(
++            solve_generation_control_v1(model).unwrap_err(),
++            GenerationControlError::InvalidTransition
++        );
++    }
++    let mut model = chain();
++    model.states = vec![model.states[0].clone(); 256];
++    model.budget_units = 4096;
++    model.horizon = 32;
++    assert_eq!(
++        solve_generation_control_v1(model).unwrap_err(),
++        GenerationControlError::WorkLimit
++    );
++    let mut model = chain();
++    model.utility = GenerationUtilityV1::Entropic {
++        risk_aversion: f64::NAN,
++    };
++    assert_eq!(
++        solve_generation_control_v1(model).unwrap_err(),
++        GenerationControlError::InvalidUtility
++    );
++}
++
++#[test]
++fn tied_refinement_keeps_emit_and_queries_do_not_extrapolate() {
++    let mut model = chain();
++    model.states[0].emit_utility = 0.75;
++    model.states[0].refinements[0].outcomes[0].next_state = 2;
++    let solution = solve_generation_control_v1(model).unwrap();
++    assert_eq!(
++        solution
++            .decision(/*steps*/ 1, /*budget*/ 5, /*state*/ 0)
++            .unwrap()
++            .unwrap()
++            .action,
++        GenerationActionV1::Emit
++    );
++    assert_eq!(
++        solution.decision(/*steps*/ 3, /*budget*/ 5, /*state*/ 0),
++        Err(GenerationControlError::InvalidQuery)
++    );
++}
+diff --git a/codex-rs/hepta-ndu/src/lib.rs b/codex-rs/hepta-ndu/src/lib.rs
+index 77b4d9f9..6a0b0a81 100644
+--- a/codex-rs/hepta-ndu/src/lib.rs
++++ b/codex-rs/hepta-ndu/src/lib.rs
+@@ -19,6 +19,7 @@ mod evaluator;
+ mod feedback_generation;
+ mod feedback_generation_protocol;
+ mod fixed;
++mod generation_control;
+ mod generation_rollout;
+ mod group;
+ mod hardening;
+@@ -73,6 +74,16 @@ pub use feedback_generation::FeedbackPhaseV1;
+ pub use feedback_generation::FeedbackSnapshotV1;
+ pub use feedback_generation_protocol::run_feedback_generation_protocol;
+ pub use fixed::mul_q32_ties_even;
++pub use generation_control::GenerationActionV1;
++pub use generation_control::GenerationActionValueV1;
++pub use generation_control::GenerationControlError;
++pub use generation_control::GenerationControlModelV1;
++pub use generation_control::GenerationControlSolutionV1;
++pub use generation_control::GenerationOutcomeV1;
++pub use generation_control::GenerationRefinementV1;
++pub use generation_control::GenerationStateV1;
++pub use generation_control::GenerationUtilityV1;
++pub use generation_control::solve_generation_control_v1;
+ pub use generation_rollout::GENERATION_ROLLOUT_MAX_BYTES;
+ pub use generation_rollout::GenerationRolloutError;
+ pub use generation_rollout::GenerationRolloutPinsV1;
+diff --git a/codex-rs/hepta-ndu/tests/generation_control_feedback.rs b/codex-rs/hepta-ndu/tests/generation_control_feedback.rs
+new file mode 100644
+index 00000000..c576a366
+--- /dev/null
++++ b/codex-rs/hepta-ndu/tests/generation_control_feedback.rs
+@@ -0,0 +1,217 @@
++use std::error::Error;
++
++use codex_hepta_ndu::FeedbackActionV1;
++use codex_hepta_ndu::FeedbackActionValueV1;
++use codex_hepta_ndu::FeedbackDecisionV1;
++use codex_hepta_ndu::FeedbackGenerationConfigV1;
++use codex_hepta_ndu::FeedbackGenerationError;
++use codex_hepta_ndu::FeedbackGenerationSessionV1;
++use codex_hepta_ndu::FeedbackPhaseV1;
++use codex_hepta_ndu::GenerationActionV1;
++use codex_hepta_ndu::GenerationControlModelV1;
++use codex_hepta_ndu::GenerationOutcomeV1;
++use codex_hepta_ndu::GenerationRefinementV1;
++use codex_hepta_ndu::GenerationStateV1;
++use codex_hepta_ndu::GenerationUtilityV1;
++use codex_hepta_ndu::solve_generation_control_v1;
++use codex_hepta_types::Digest32;
++use pretty_assertions::assert_eq;
++
++/// Exercise actual public solver/owner integration. The deterministic byte
++/// observations below are test feedback, not evidence of neural model execution.
++#[test]
++fn solved_complementary_refinements_charge_before_feedback_and_seal_joint_outputs()
++-> Result<(), Box<dyn Error>> {
++    let solution = solve_generation_control_v1(GenerationControlModelV1 {
++        states: vec![
++            GenerationStateV1 {
++                emit_utility: 0.2,
++                emit_units: 10,
++                refinements: vec![GenerationRefinementV1 {
++                    cost_units: 6,
++                    utility_charge: 0.05,
++                    outcomes: vec![GenerationOutcomeV1 {
++                        probability: 1.0,
++                        next_state: 1,
++                    }],
++                }],
++            },
++            GenerationStateV1 {
++                emit_utility: 0.15,
++                emit_units: 10,
++                refinements: vec![GenerationRefinementV1 {
++                    cost_units: 6,
++                    utility_charge: 0.05,
++                    outcomes: vec![GenerationOutcomeV1 {
++                        probability: 1.0,
++                        next_state: 2,
++                    }],
++                }],
++            },
++            GenerationStateV1 {
++                emit_utility: 0.9,
++                emit_units: 10,
++                refinements: Vec::new(),
++            },
++        ],
++        budget_units: 22,
++        horizon: 2,
++        utility: GenerationUtilityV1::ExpectedValue,
++    })?;
++    let mut owner = FeedbackGenerationSessionV1::new(FeedbackGenerationConfigV1 {
++        session_id: 7,
++        budget_macs: 22,
++        emit_macs: 10,
++        refine_macs: 6,
++        max_refinements: 2,
++        portfolio_index: 0,
++        latent_digest: Digest32::of_bytes(b"test initialization"),
++    })?;
++
++    let myopic = solution
++        .decision(/*steps*/ 1, /*budget*/ 22, /*state*/ 0)?
++        .ok_or("missing one-step decision")?;
++    assert_eq!(myopic.action, GenerationActionV1::Emit);
++
++    for (state, steps, expected_remaining, expected_value) in [(0, 2, 16, 0.8), (1, 1, 10, 0.85)] {
++        let snapshot = owner.snapshot();
++        let values = solution.action_values(steps, owner.remaining_macs().try_into()?, state)?;
++        let actions: Vec<FeedbackActionValueV1> = values
++            .into_iter()
++            .map(|candidate| FeedbackActionValueV1 {
++                action: match candidate.action {
++                    GenerationActionV1::Emit => FeedbackActionV1::Emit,
++                    GenerationActionV1::Refine(index) => {
++                        // This owner contract has one fixed-cost refinement.
++                        assert_eq!(index, 0);
++                        FeedbackActionV1::Refine
++                    }
++                },
++                value: candidate.value,
++                cost_macs: u64::from(candidate.cost_units),
++            })
++            .collect();
++        let decision = owner.choose(snapshot, &actions)?;
++        assert_eq!(decision.action, FeedbackActionV1::Refine);
++        assert!((decision.value - expected_value).abs() < 1e-12);
++        assert_eq!(decision.remaining_macs, expected_remaining);
++        assert_eq!(owner.remaining_macs(), expected_remaining);
++        assert_eq!(owner.phase(), FeedbackPhaseV1::AwaitRefinement);
++        assert_eq!(
++            owner.choose(snapshot, &actions),
++            Err(FeedbackGenerationError::PendingExecution)
++        );
++
++        let mut observed = owner.snapshot();
++        observed.latent_digest =
++            Digest32::of_bytes(format!("actual test feedback for state {state}").as_bytes());
++        owner.confirm_refinement(observed)?;
++        assert_eq!(owner.phase(), FeedbackPhaseV1::Ready);
++        assert_eq!(
++            owner.choose(snapshot, &actions),
++            Err(FeedbackGenerationError::SnapshotMismatch)
++        );
++    }
++
++    let emit = solution
++        .decision(/*steps*/ 0, /*budget*/ 10, /*state*/ 2)?
++        .ok_or("missing final emission")?;
++    assert_eq!(emit.action, GenerationActionV1::Emit);
++    let actions = [FeedbackActionValueV1 {
++        action: FeedbackActionV1::Emit,
++        value: emit.value,
++        cost_macs: u64::from(emit.cost_units),
++    }];
++    let decision = owner.choose(owner.snapshot(), &actions)?;
++    assert_eq!(
++        decision,
++        FeedbackDecisionV1 {
++            action: FeedbackActionV1::Emit,
++            value: 0.9,
++            version: 3,
++            depth: 2,
++            remaining_macs: 0,
++        }
++    );
++    let outputs = [
++        Digest32::of_bytes(b"test text output"),
++        Digest32::of_bytes(b"test audio output"),
++        Digest32::of_bytes(b"test image output"),
++        Digest32::of_bytes(b"test video output"),
++    ];
++    owner.confirm_emission(/*session_id*/ 7, /*version*/ 3, outputs)?;
++    assert_eq!(owner.phase(), FeedbackPhaseV1::Sealed);
++    assert_eq!(owner.remaining_macs(), 0);
++    assert_eq!(owner.output_digests(), Some(outputs));
++    assert_eq!(
++        owner.choose(owner.snapshot(), &actions),
++        Err(FeedbackGenerationError::Sealed)
++    );
++    Ok(())
++}
++
++/// This bridge covers one fixed-cost refinement and a fixed emit cost only.
++/// The owner retains its improvement margin; the reference keeps strict `>`.
++#[test]
++fn near_tie_preserves_owner_margin_with_bounded_one_step_value_loss() -> Result<(), Box<dyn Error>>
++{
++    let mut states: Vec<_> = [0.0, 0.5e-12]
++        .into_iter()
++        .map(|emit_utility| GenerationStateV1 {
++            emit_utility,
++            emit_units: 1,
++            refinements: Vec::new(),
++        })
++        .collect();
++    states[0].refinements.push(GenerationRefinementV1 {
++        cost_units: 1,
++        utility_charge: 0.0,
++        outcomes: vec![GenerationOutcomeV1 {
++            probability: 1.0,
++            next_state: 1,
++        }],
++    });
++    let solution = solve_generation_control_v1(GenerationControlModelV1 {
++        states,
++        budget_units: 2,
++        horizon: 1,
++        utility: GenerationUtilityV1::ExpectedValue,
++    })?;
++    let reference = solution
++        .decision(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
++        .ok_or("no reference decision")?;
++    let mut owner = FeedbackGenerationSessionV1::new(FeedbackGenerationConfigV1 {
++        session_id: 8,
++        budget_macs: 2,
++        emit_macs: 1,
++        refine_macs: 1,
++        max_refinements: 1,
++        portfolio_index: 0,
++        latent_digest: Digest32::of_bytes(b"near-tie test state"),
++    })?;
++    let actions: Vec<_> = solution
++        .action_values(/*steps*/ 1, /*budget*/ 2, /*state*/ 0)?
++        .into_iter()
++        .map(|value| FeedbackActionValueV1 {
++            action: match value.action {
++                GenerationActionV1::Emit => FeedbackActionV1::Emit,
++                GenerationActionV1::Refine(index) => {
++                    assert_eq!(index, 0);
++                    FeedbackActionV1::Refine
++                }
++            },
++            value: value.value,
++            cost_macs: u64::from(value.cost_units),
++        })
++        .collect();
++    let observed = owner.choose(owner.snapshot(), &actions)?;
++    assert_eq!(reference.action, GenerationActionV1::Refine(0));
++    assert_eq!(observed.action, FeedbackActionV1::Emit);
++    let value_loss = reference.value - observed.value;
++    assert!(value_loss > 0.0 && value_loss <= 1e-12);
++    assert_eq!(
++        (owner.phase(), owner.remaining_macs()),
++        (FeedbackPhaseV1::AwaitOutputs, 1)
++    );
++    Ok(())
++}

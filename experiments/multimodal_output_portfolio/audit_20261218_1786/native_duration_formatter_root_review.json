@@ -1,0 +1,91 @@
+{
+  "schema": 1,
+  "status": "reviewed_format_only_child_ready",
+  "source_commit": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+  "source_tree": "5393eb4d80bee51770569431da06af7d6b7cd296",
+  "canonical_job": "1a28d082fdf-774e-799f",
+  "archive_sha256": "1a6c35034e3b1cdb3341b08cb46552b94498e3a9d53cd44f866a622f2ff9ec45",
+  "receipt_sha256": "92a85e9a2ba0ce0027ad52a2a3a60c317dbf4991acdeacf4d2f629d4605e78d7",
+  "root_reads": [
+    "complete 200-line v2 controller",
+    "complete 23065-byte format-only patch",
+    "actual FORMAT_RECEIPT with command exits",
+    "fixed original formatter helper and configuration from source review"
+  ],
+  "checks": {
+    "whole_archive_sha_and_all_member_crc": true,
+    "six_before_after_source_byte_sha_and_git_blob_identities": true,
+    "exact_six_original_selected_paths_before_and_after": true,
+    "all_recorded_command_exit_codes_and_stdout_stderr_hashes": true,
+    "unchanged_original_helper_configuration_inputs": true,
+    "actual_pinned_rustfmt_path_and_binary_asserted_before_commands": true,
+    "tools_rehashed_after_commands": true,
+    "patch_contains_only_import_order_expansion_and_rustfmt_layout": true,
+    "original_just_fmt_exit_zero": true,
+    "original_just_fmt_check_exit_zero": true,
+    "no_extra_source_selected": true
+  },
+  "final_files": [
+    {
+      "bytes": 68018,
+      "git_blob": "6d0500c2b1870a3eb465463cb68d53cbd4db6695",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "sha256": "ebf85d7d5a064831201509ae4f836fd1359c16b0749cb914c639a4e41db38af1",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 37375,
+      "git_blob": "387a4c176c3ed13029fe21238e25ab47d8407396",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "sha256": "9ab331aa48a2cfc46215ead4d6af84111ad74c05076bab9dc1fa3e9980402ffb",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 10794,
+      "git_blob": "51d07848425aee6a3dc6de122671e58fac91477f",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "sha256": "938d2b63cca39bc904aa9f5ed9cfac3e7af3185c0ea8013d0ac6ade80caf67ba",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 10921,
+      "git_blob": "e40a2eb46934220a1306b322a3c0185c34ca0e38",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "sha256": "518ccfbdbcd952f39e910929c6e221f67aee18cdd187a7aef0c87d497ea5745b",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 8476,
+      "git_blob": "8a369286db62e121af8a204ff05e1aae91146cf0",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+      "sha256": "b9fd164ddb6a6448430e7e202e334027421aa00256b6756449b0f68f0c4af7b1",
+      "staged_and_read_back": true
+    },
+    {
+      "bytes": 6407,
+      "git_blob": "f6884c79c0b2fad4ea99ffd0cf731c4862ed4288",
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs",
+      "sha256": "a79baf694f14fa73eddbadf7e51518fc9fb7b77c6b1afeaeb6c76e02952de159",
+      "staged_and_read_back": true
+    }
+  ],
+  "limitations": [
+    "Formatting materialization is not a full source checkout.",
+    "No Rust compilation, native tests, CLI rebuild or scientific training was executed.",
+    "Original source/peer/inverse reviews remain bound to the unformatted parent and are not rewritten.",
+    "The separate fixed L1 native workflow does not validate this new source."
+  ],
+  "publication_plan": {
+    "branch": "research/ndu-native-duration-20261219-1786",
+    "parent_and_expected_head": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+    "base_tree": "5393eb4d80bee51770569431da06af7d6b7cd296",
+    "changed_paths": [
+      "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+      "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs"
+    ]
+  }
+}

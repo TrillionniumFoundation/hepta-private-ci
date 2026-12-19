@@ -1,0 +1,45 @@
+{
+  "schema": "hepta.ndu.supplemental-theory-review.v1",
+  "reviewer": "/root/ndu_theory",
+  "date": "2026-12-18",
+  "scope": "Only current main-report section 5.9 versus the frozen fixed-feature CE dual derivation; does not replace the earlier whole-report or section 5.8 reviews.",
+  "report": {
+    "path": "/workspace/scratch/1786ac297790/Hepta_NDU_Multimodal_Portfolio_Audit_20261218_ZH.md",
+    "sha256": "278265e0531565a779f818dfee5496aa5affcd8dadbd70c55356d63d1fa8f1dc",
+    "section_heading": "### 5.9 固定特征 critic 可以怎样直接编辑参数",
+    "section_sha256": "dda1c1653fb6bf89fd238b16cc0b132199ac329e139061d1bf550d16d38c8cb5",
+    "section_lines": 14,
+    "section_extraction": "From exact section heading through the byte before the next newline followed by ## and a space; UTF-8 text."
+  },
+  "source": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/ce_fixed_feature_dual_edit_zh.md",
+    "sha256": "edd5a7ceb98760d9777f7c23beb9ad98e2d241dcc6f030b7d3706f34af44fea8",
+    "lines": 121
+  },
+  "existing_root_proof_review": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/ce_fixed_feature_dual_root_review.json",
+    "sha256": "6a2c234d6fc2e11d14bf7879afab6dc6431f49dbab5f84a27d4b396bff218571"
+  },
+  "opening_sentence_corrections_verified": [
+    "Each action has N >= 1; the statement does not apply a dual problem with denominator N to uncovered actions.",
+    "The scalar loss is explicitly the residual function ell_eta(r) = (exp(eta*r)-1-eta*r)/eta^2 with r=x^T theta-y. Its stated conjugate therefore needs no extra y*v term; the dual correctly retains r0=Xp-y."
+  ],
+  "mathematical_checks": [
+    "For eta>0 and lambda>0, finite fixed features, targets and prior with unit weights, the unconstrained real primal is coercive and lambda-strongly convex, with one finite minimizer.",
+    "The conjugate has domain v>=-1/eta and continuous endpoint value 1/eta^2. Completing the square gives the stated negative norm term divided by 2*lambda*N^2 and theta*=p-X^T v*/(lambda*N).",
+    "Choosing v*=ell_prime(X theta*-y) and using stationarity proves dual attainment and zero gap directly. The resulting parameter edit belongs to the span of the actual sample vectors.",
+    "For N=1, the bias ensures ||x||^2>0; z+alpha*expm1(z)=eta*r0 is strictly increasing and has its sole root between 0 and eta*r0. The eta->0 limit is G’s continuous single-row ridge solution, without changing G’s integer deployment verifier.",
+    "The parameter distance bound sqrt(2*(J(theta)-D(v))/lambda) requires dual feasibility; computational use requires a rigorous primal upper bound and dual lower bound.",
+    "Distributed vector contributions must be aggregated before squaring the norm, retaining cross-shard inner products. N dual coordinates do not imply a measured speed improvement."
+  ],
+  "scope_checks": [
+    "The statement concerns a fixed-feature empirical critic and does not claim conditional risk identification from a singleton, population generalization, or online policy improvement.",
+    "The report explicitly keeps nonzero-eta root solving outside the deployed kernel and separates encoder/decoder/forward-law or parameter-dependent bootstrap learning.",
+    "No new solver, model fit, parameter scan, sampling run, source edit, deployment or native execution was performed for this review."
+  ],
+  "conclusion": {
+    "passed": true,
+    "required_changes": [],
+    "note": "Both requested opening-sentence clarifications are now present; equations and substantive claims agree with the independently reviewed source derivation."
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "schema": "hepta.ndu.ce-finite-sample-root-review.v1",
+  "source_file": "ce_finite_sample_regularized_critic_zh.md",
+  "source_sha256": "514591afebeaa081157c6973386676143bf574161027af9634815a1d4e47ae12",
+  "reviewer": "root",
+  "status": "mathematical_review_passed",
+  "checks": [
+    "Fixed encoder, prior, law, eta, ridge and action selection scheme precede this batch. Conditional iid selected-action rows and count-conditioned confidence budgets are explicit assumptions, not consequences of owner verification.",
+    "Coordinate Hoeffding uses range 2*b_j*c_eta(B); union over d coordinates gives norm bound c_eta(B)*R*sqrt(2*log(2*d/delta_a)/n_a). Ridge contributes no sample noise at the fixed population regularized minimizer.",
+    "Empirical ridge gradient is lambda-strongly monotone; its zero at the empirical minimizer gives the exact division by lambda and needs no covering argument.",
+    "Finite bounded features and labels ensure finite differentiable convex loss, coercivity and unique unconstrained minimizers. The explicit B from the prior uses nonnegative CE loss and ell(B0)>=ell(-B0) for eta>=0.",
+    "Deterministic deployed-parameter error adds to the statistical radius. Existing deployed-integer error already includes its parameter rounding; label/encoder error compares different fixed targets and is not counted twice.",
+    "Hessian bound along the population-to-deployment segment is lambda+R^2*exp(eta*(B+R*t)); the population gradient vanishes so objective increase is <=K*t^2/2.",
+    "Removing the nonnegative deployed ridge term gives approximation/comparator error plus comparator ridge and propagated statistical/numerical error. It does not equate a regularized linear critic with true conditional CE.",
+    "Original-information H, feature sufficiency, conditional action-state coverage, n_a=0, dependent collection, corrections and label-dependent filtering remain explicit conditions or separate errors."
+  ],
+  "new_fitting_sampling_or_native_execution": false,
+  "claim_of_new_general_concentration_theorem": false,
+  "primary_source": "Hoeffding 1963, Theorem 2, p.15; DOI 10.1080/01621459.1963.10500830"
+}

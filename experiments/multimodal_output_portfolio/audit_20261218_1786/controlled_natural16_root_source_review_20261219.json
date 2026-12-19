@@ -1,0 +1,122 @@
+{
+  "schema": "hepta.ndu.natural16-independent-source-readback.v1",
+  "reviewer": "/root",
+  "reported_in_commit": "a355b451d226d24c01d508362ee91f64a92d9437",
+  "source_count": 9,
+  "source_bytes": 100065,
+  "sources": [
+    {
+      "logical_path": "control/run_training_parent.py",
+      "git_blob": "9e9066e6f9e1d5ccf28ac99880c1c72754becfc4",
+      "sha256": "3b0eda69cd66abfb2aadad8a111b6219efda2e056c0039f6dd561399d0f3a85a",
+      "bytes": 17561,
+      "lines": 308,
+      "root_full_content_read": true,
+      "current_tree_path": null,
+      "retained_original": "ndu-audit-evidence/natural16_readback/run_training_parent.original.py"
+    },
+    {
+      "logical_path": "control/admit_training_inputs.py",
+      "git_blob": "2ed1741f50ab7f60fd596972f9ec65c1b4657186",
+      "sha256": "4ecc1028be1f29e9426be97b1f406ff9151ff9d4013cebf9b596469fa95cce74",
+      "bytes": 14715,
+      "lines": 259,
+      "root_full_content_read": true,
+      "current_tree_path": null,
+      "retained_original": "ndu-audit-evidence/natural16_readback/admit_training_inputs.original.py"
+    },
+    {
+      "logical_path": "control/frozen_phase.py",
+      "git_blob": "b6e6ffa8e1fad77d9f23b217582d38409198567e",
+      "sha256": "20baba3f3f348a419fc113b807783d2afa8e0548584d8139b6d3b52800144d71",
+      "bytes": 5614,
+      "lines": 111,
+      "root_full_content_read": true,
+      "current_tree_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/policy90_format/frozen_phase.py",
+      "retained_original": null
+    },
+    {
+      "logical_path": "sources/neural_media_codecs.py",
+      "git_blob": "7f2c83f45169bc53bdc63029402d00bc070f9ceb",
+      "sha256": "434853f1eee07fc0e66006516c7370045c3c4de9a62600c099bacefb773e744f",
+      "bytes": 7793,
+      "lines": 194,
+      "root_full_content_read": true,
+      "current_tree_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/natural_encoder_bank_assembly_v2/neural_media_codecs.py",
+      "retained_original": null
+    },
+    {
+      "logical_path": "sources/neural_media_model.py",
+      "git_blob": "91620b4daa31f7d36a7846b03a01f93424516f66",
+      "sha256": "54501976bc57e7fa046dc2f57297f57abee4628d1e1d06222a467f1fe04df48c",
+      "bytes": 9560,
+      "lines": 209,
+      "root_full_content_read": true,
+      "current_tree_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_online_v1/neural_media_model.py",
+      "retained_original": null
+    },
+    {
+      "logical_path": "sources/neural_media_tree.py",
+      "git_blob": "15d0c6b38aeb922751cbaf5d9e2ab8a167adfa16",
+      "sha256": "ebd7b5d8df3e2daac3e181d63a7bb745ea4aa40d35597388a81890daf4025179",
+      "bytes": 11638,
+      "lines": 259,
+      "root_full_content_read": true,
+      "current_tree_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_online_v1/neural_media_tree.py",
+      "retained_original": null
+    },
+    {
+      "logical_path": "sources/neural_media_worker.py",
+      "git_blob": "f6e0d6c34c785af1c5bcb9ad8aa2d7ff1f9f60cb",
+      "sha256": "f599aed6e3ebc1e331f2180c7048fcbe8b158128d8a650548b641b8187349a1f",
+      "bytes": 23109,
+      "lines": 453,
+      "root_full_content_read": true,
+      "current_tree_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_worker_typed_v2/neural_media_worker.py",
+      "retained_original": null
+    },
+    {
+      "logical_path": "sources/empirical_entropic_interval.py",
+      "git_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+      "sha256": "bedcbc9ffecc0da83bcee840ff1539509535de3c15562415ad62790574afa87a",
+      "bytes": 8862,
+      "lines": 242,
+      "root_full_content_read": true,
+      "current_tree_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/empirical_entropic_interval/empirical_entropic_interval.py",
+      "retained_original": null
+    },
+    {
+      "logical_path": "sources/SOURCE_MANIFEST.json",
+      "git_blob": "e3c5e4d2685bbb7696bb94e24d880c0a88d23baa",
+      "sha256": "26a11676201a90b53355bdba0ddf482b7f5032b39b540760e7e8a5939a87aea1",
+      "bytes": 1213,
+      "lines": 35,
+      "root_full_content_read": true,
+      "current_tree_path": "experiments/multimodal_output_portfolio/control/continuation_20261217/neural_media_worker_typed_v2/SOURCE_MANIFEST.json",
+      "retained_original": null
+    }
+  ],
+  "checks": [
+    "Architecture has 827123 trainable parameters: typed four 768-feature blocks, sixteen-dimensional state, shared state update, five-action policy and four actual neural media heads.",
+    "Actual outputs are serialized and decoded as bounded text, PNG, WAV and AVI. Input bank admission binds damaged natural source media, exact participant-disjoint 8/8 split and 64 frozen encoder forward records.",
+    "Actor tree accepts embedding/mask/public observation, not target labels or evaluator. Equal public histories must produce equal actors. Hidden innovation signs do not become observation keys.",
+    "Four predeclared arms retain all sixteen full parameter proposals. Proposals use an explicit smooth surrogate and actual torch autograd; exact serialized finite-law interval acceptance is separate.",
+    "Complete two-step tree has 73 leaves, 76 actual emissions and nine actor nodes; fixed dyadic law sums to 1024 per context and 8192 per eight-context mixture.",
+    "Q32 payoff error at most 2^-33 per leaf implies 2^-32 paired unquantized margin by CE nonexpansiveness. Exact rational exp/log interval source preserves sign-directed endpoint arithmetic.",
+    "Heldout targets are used only after all four training arms complete. Representative outputs are selected by probability/source order, not target quality. Rejected proposals are retained.",
+    "Public feedback oracle optimizes a larger finite feedback class at frozen generator; it does not claim shared neural policy or generator global optimality.",
+    "Fixed fee schedule defines scientific payoff; wall/CPU/RSS are separate and not monetary or production total cost.",
+    "Original admission helper names an older runtime installation receipt SHA. A restored environment requires explicitly frozen and reviewed provenance update before training invocation; this readback does not bypass it."
+  ],
+  "execution": {
+    "modules_imported": false,
+    "model_forward_or_training_executed": false,
+    "data_resampled": false,
+    "source_modified": false
+  },
+  "scope": [
+    "Tiny natural-media restoration pilot using a frozen encoder, not foundation-encoder training.",
+    "Source availability goes beyond a design; actual P/E64/bank/training completion requires their original successful records.",
+    "Two control blobs fetched by explicitly associated Git SHA are not current a355 tree paths; their exact originals are retained."
+  ]
+}

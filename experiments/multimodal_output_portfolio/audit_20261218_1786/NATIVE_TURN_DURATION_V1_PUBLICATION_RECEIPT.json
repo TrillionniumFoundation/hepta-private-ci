@@ -1,0 +1,95 @@
+{
+  "schema": "hepta.ndu.native-turn-duration.publication-receipt.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "commit": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+  "tree": "5393eb4d80bee51770569431da06af7d6b7cd296",
+  "parent": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "branch": "research/ndu-native-duration-20261219-1786",
+  "pull_request": {
+    "url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8652",
+    "number": 8652,
+    "state": "open",
+    "merged": false,
+    "mergeable": false,
+    "draft": true,
+    "body": "## Why\nRecursive output control needs actual elapsed observations. The existing durable native output contains deadlines and terminal facts, but it does not measure submission-to-terminal elapsed time. Treating a deadline, token count or reopened result as a duration would give the controller false cost data.\n\n## Change\nAdd run_with_duration and run_intelligence_with_duration. Their separate private-field observation starts after the existing FinalUse entry immediately before host submission and ends only after the original opaque terminal event passes correlation. The observation binds the same connection, request, thread, turn and terminal digest and carries DENY_ALL authority.\n\nExisting run APIs use a disabled sampler. The original NativeRunOutput, journal, serialization, settlement, error and ACK contracts remain unchanged. Cold reads and reconciliation return the original output with an unknown duration and cannot replay the physical request. Checked clock reversal and integer overflow remain unknown; late cancellation and owner loss keep their original status.\n\nThis is a process-local host observation. It is not persisted, is not provider execution time or billing, and does not create a durable Segment or authorize training.\n\n## Validation\nFour new unit tests and three extended existing fixtures cover clock/domain failures, cancellation, source binding, real Agentd/AppServer/CLI fixture behavior and cold reopening without a second provider request. Author, independent peer and root reviewed the source; all six immutable file identities were checked. Exact inverse comparisons preserve the original production control paths, and git diff --check passed.\n\nRust compilation and native tests have not run. Local just fmt returned 127 because just, cargo and rustfmt are absent. A separate fixed L1 workflow (#8651) does not cover this new source. Keep this candidate draft until exact-source formatting and native gates complete.",
+    "title": "feat(hepta): capture live native host duration without replay",
+    "base": "fix/ndu-shared-source-workspace-20261218-1786",
+    "base_sha": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+    "head": "research/ndu-native-duration-20261219-1786",
+    "head_sha": "5532c4e34e92d9a0604642964ff186eb56e0234f",
+    "head_repo_id": 1320694176,
+    "head_repo_full_name": "TrillionniumFoundation/hepta-private-ci",
+    "merge_commit_sha": null,
+    "user": {
+      "login": "ProfHepta",
+      "name": "ProfHepta",
+      "email": null,
+      "avatar_url": "https://avatars.githubusercontent.com/u/102159240?v=4",
+      "id": 102159240
+    },
+    "requested_reviewers": null,
+    "requested_team_reviewers": null,
+    "diff": null,
+    "comments": null,
+    "created_at": "2026-12-19T06:31:00Z",
+    "updated_at": "2026-12-19T06:31:00Z",
+    "closed_at": null,
+    "merged_at": null,
+    "commits": 1,
+    "changed_files": 6,
+    "additions": 427,
+    "deletions": 9,
+    "display_url": "https://github.com/TrillionniumFoundation/hepta-private-ci/pull/8652",
+    "display_title": "feat(hepta): capture live native host duration without replay"
+  },
+  "source_readback": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration.rs",
+      "blob": "9e0c8bea248740702ec45cbcf839515be36ff863",
+      "sha256": "90447675a1e4745064daf6b7a809a8f798633c5b2da75d136738a0092f360416",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_turn_duration_tests.rs",
+      "blob": "2d190496db3d6d9f8793ba972a258f2a51f1c845",
+      "sha256": "42f139ee789201068768b469b313fc62eaa0c3fd24f08cd871897be2773c77d9",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server.rs",
+      "blob": "0d8eeda32b23e9b91d804d191c173b1af73f1af2",
+      "sha256": "1c774ca35f8b7f4dcc859c1e5f7b7067d388dc51d04777c45b7b6b9c1312fa17",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control.rs",
+      "blob": "0bc6dc4230789a010ed6eda6a88d56df20fee5e4",
+      "sha256": "7847fa9d55a5f34633765b3dbf2c847dc6dad790102063cf6823957eead5b458",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_app_server_tests.rs",
+      "blob": "aaff1e653bfe113980e79c1f1d19f48943fb0f2e",
+      "sha256": "05e4df3c213c82c7542ff4789bb22ba5627b7fad5122bf8a48a3721c654a930f",
+      "match": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/native_run_control_tests.rs",
+      "blob": "8eabd94cde554d7c90e2d0302e30809d952bca5d",
+      "sha256": "cdafe1452d10b81d9f0c037280cc1696a4c86d7875bd787c8f1da500ab8d12cb",
+      "match": true
+    }
+  ],
+  "commit_identity_verified": true,
+  "author_review": {
+    "git_blob": "4035f6565998f805d18434ed04f8dd7d26e80660",
+    "sha256": "958fbc685c8605af288d2e3e988b1a4c7bce65a01a00929ee8fa9b4e93dbffba"
+  },
+  "peer_review": {
+    "git_blob": "da6c22638e4bbd05c4bcaa8ee168e73e9bdc08fe",
+    "sha256": "62c3f99c8d806abb5acbbbf2972054406a9ba925ec297571dc4bf0e2c17d7f2a"
+  },
+  "native_execution": "not run; fixed L1 workflow excludes this commit",
+  "production_activation": false
+}

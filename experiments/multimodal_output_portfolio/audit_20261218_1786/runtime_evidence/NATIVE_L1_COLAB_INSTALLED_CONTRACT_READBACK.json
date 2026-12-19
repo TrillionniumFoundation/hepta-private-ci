@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.native-l1-installed-colab-contract-readback.v1",
+  "reviewer": "runtime_resources",
+  "native_candidate_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "entrypoint": "/home/qian-qi/.local/bin/hepta-compute",
+  "fixed_interpreter": "/home/qian-qi/.hepta-kaggle-adoption-releases/sdk-20261109-v1/venv/bin/python -I -B",
+  "installed_release": "/home/qian-qi/.hepta-kaggle-adoption-releases/v13-colab-collection-decoupled-7201",
+  "entry_module": "hepta_compute_adoption",
+  "router_version": "0.1.6-live-capacity+private-inputs-review-v2+exact-mount-layout-v1+adoption-v1",
+  "github_source_commit": null,
+  "github_source_commit_status": "not_observed; installed file identities are used rather than assuming a repository branch equals the release",
+  "files": [
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v13-colab-collection-decoupled-7201/bootstrap_fixed.py",
+      "bytes": 4277,
+      "sha256": "c2db2a17f45eabb27892ab5ef0e4a792ce3d0334b947eee2e9dabd190996b36e",
+      "version": "66306:43717857:4277:1797491145380306706:1797491145380306706"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v13-colab-collection-decoupled-7201/hepta_compute_base.py",
+      "bytes": 115383,
+      "sha256": "bd9096289d9e1a8612488f96fb0c91c984e504fef07c0a77d5e7c3050c5ee5e9",
+      "version": "66306:43717855:115383:1797491199302427879:1797491199302427879"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v13-colab-collection-decoupled-7201/hepta_compute_adoption.py",
+      "bytes": 24507,
+      "sha256": "b4251002dccb3721c02baed34bf8308fe78b8bb88e8fb594ca2ea0ca619d86e3",
+      "version": "66306:43717872:24507:1796640053106130937:1797491145359768991"
+    },
+    {
+      "path": "/home/qian-qi/.hepta-kaggle-adoption-releases/v13-colab-collection-decoupled-7201/runtime-files.json",
+      "bytes": 1553,
+      "sha256": "acc14b7524e767444f82b1ea091326d011b915ba72c4ca2e17d7e0b219eaa1b6",
+      "version": "66306:43717866:1553:1797491199303132508:1797491199303132508"
+    }
+  ],
+  "manifest_base_and_adoption_sha_match_actual_files": true,
+  "exact_provider_validation_source": "def validate_provider_intent(provider, intent, payload):\n    if type(intent.get(\"kaggle_internet\", False)) is not bool:\n        raise RouterError(\"INVALID_INTERNET_SETTING\")\n    refs = {kind: input_references(intent.get(\"kaggle_\" + kind + \"_sources\", []), kind)\n            for kind in INPUT_REFERENCE_KINDS}\n    if provider == \"colab\" and (intent.get(\"kaggle_internet\") or any(refs.values()) or intent.get(\"private_input_manifest_sha256\")):\n        raise RouterError(\"COLAB_EXPLICIT_NETWORK_OR_INPUT_REFS_UNSUPPORTED\")\n    try:\n        payload.decode(\"utf-8\")\n    except UnicodeError:\n        raise RouterError(\"SOURCE_MUST_BE_UTF8\") from None\n    if provider == \"colab\":\n        if len(payload) > 262144:\n            raise RouterError(\"COLAB_SOURCE_LIMIT_EXCEEDED\")\n        if not 1 <= intent[\"timeout\"] <= 600:\n            raise RouterError(\"COLAB_PROFILE_WALL_LIMIT_EXCEEDED\")\n        if len(intent[\"artifacts\"]) > 32 or set(intent[\"artifacts\"]) & {\"stdout\", \"stderr\"}:\n            raise RouterError(\"COLAB_ARTIFACT_CONTRACT_INVALID\")\n",
+  "colab_contract": {
+    "max_source_bytes": 262144,
+    "max_wall_seconds": 600,
+    "private_input_manifest_supported": false,
+    "explicit_network_flag_supported": false,
+    "input_reference_flags_supported": false
+  },
+  "prior_normal_colab_inventory": {
+    "archive_sha256": "98fe058aa0c4f0f1a5236c2b44e239a88a8e53b56ce9ab5ed0c7fe5ca8f8842d",
+    "rust_cargo_just_nextest_found": false,
+    "tools_installed": false
+  },
+  "consequence": "The required complete private Rust checkout, absent fixed toolchain, and full four-package native gate have no demonstrated admissible single-allocation route under this installed ordinary Colab contract. No profile, private-input restriction, source limit or wall limit was changed.",
+  "native_gate_started": false,
+  "tools_installed": false,
+  "new_science_requested": false
+}

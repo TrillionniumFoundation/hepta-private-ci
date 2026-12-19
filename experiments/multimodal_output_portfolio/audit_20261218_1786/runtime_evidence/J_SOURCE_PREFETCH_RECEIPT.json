@@ -1,0 +1,153 @@
+{
+  "schema": "hepta.native-j-isolated-source-prefetch.v1",
+  "source_commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+  "parent_i": "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
+  "expected_tree": "f374de9c1354b3aba6443896b6b07446985ac995",
+  "peer_review_sha256": "d7453e600932c9a9582484928a1bd32fc68152389f0f7dff439be7e73e2d4d48",
+  "running_a_commit": "ad3fbbbf8233abb0c7ccb3d937155619ede50adc",
+  "started_unix": 1797654411.242032,
+  "ready": true,
+  "commands": [
+    {
+      "label": "fetch-frozen-j",
+      "args": [
+        "git",
+        "fetch",
+        "--no-tags",
+        "--no-write-fetch-head",
+        "--no-recurse-submodules",
+        "origin",
+        "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 3.465029716491699,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/fetch-frozen-j.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/fetch-frozen-j.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "verify-j-commit",
+      "args": [
+        "git",
+        "rev-parse",
+        "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0^{commit}"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.00922703742980957,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/verify-j-commit.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/verify-j-commit.stderr",
+      "stdout_sha256": "e989cfb3e9da37494085b39db8679b2e09eb6d455ce917f62c97498294ad9b68",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "verify-j-tree",
+      "args": [
+        "git",
+        "rev-parse",
+        "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0^{tree}"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.01056218147277832,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/verify-j-tree.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/verify-j-tree.stderr",
+      "stdout_sha256": "08f9eb37d9acaf2c69db2b4dca4ac181fd0a27ae291e4aa6bafb2617c2190bc5",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "verify-j-parent-i",
+      "args": [
+        "git",
+        "rev-parse",
+        "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0^"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.009134054183959961,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/verify-j-parent-i.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/verify-j-parent-i.stderr",
+      "stdout_sha256": "4dd48b0755eaa009c1b0a5785aae06682bcab766b18b0c748a36c31123112ec6",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "changed-files-from-i",
+      "args": [
+        "git",
+        "diff",
+        "--name-only",
+        "ab53b0f22becd70f1f8098d5fbaab6b093384f9d",
+        "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.009530067443847656,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/changed-files-from-i.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/changed-files-from-i.stderr",
+      "stdout_sha256": "25d9185e3168df19bdff73cb8d84c6dc250ea8f34febb07efeee1811aecb5ce4",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "record-frozen-j-ref",
+      "args": [
+        "git",
+        "update-ref",
+        "refs/heads/frozen-j",
+        "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0"
+      ],
+      "exit_code": 0,
+      "elapsed_seconds": 0.008828878402709961,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/record-frozen-j-ref.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/j_source_prefetch_logs/record-frozen-j-ref.stderr",
+      "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ],
+  "isolated_bare_repository": "/Users/qianqi/HeptaRuntimeTasks/neuron-control-candidate-1786-20261218-v1/d-source-3994a5dd.git",
+  "a_worktree_mutations_performed": false,
+  "cargo_or_rust_processes_started": false,
+  "science_performed": false,
+  "credential_files_read_or_copied": false,
+  "prior_i_prefetch_receipt_sha256": "afbcd78342da223d47f56c1cf9c6531cde9d18aab5a0626dcf96f5c37f1941a5",
+  "active_command": null,
+  "changed_file_blobs": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_cohort.rs",
+      "git_blob": "ac8d52cf94904a9da802a66e3c294cf8432bd2ac",
+      "bytes": 11276,
+      "sha256": "5551e7cf19c483b1e216dd14f12474652970225030d16a136f262b02d3c26a85"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_cohort_test_support.rs",
+      "git_blob": "c945f47bc63a8b85b24e7cd15f4659f701b8c663",
+      "bytes": 12105,
+      "sha256": "d81516a98503f5b4b010bed46e7697cb8f98adf6745fcac766726e8920914820"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_cohort_tests.rs",
+      "git_blob": "260d414a29c47ceb45e3665317d48a87b5b6c134",
+      "bytes": 13997,
+      "sha256": "2307c1171c2dd48bc81cc76b3c23f394b5e103809b72f614990625defea1024e"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_source.rs",
+      "git_blob": "33f71456f1a520ec341058b62dde3ee9d4cb3eec",
+      "bytes": 11714,
+      "sha256": "54bed7d428ba89816536625a71c14b28947a444140e2828ac146574d811c52c0"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "705e1dc8dc95f630dbf21cb06d272eaaa35314be",
+      "bytes": 18786,
+      "sha256": "9604a0142682cc414623b451c168db9361ae48e7b2d8116d5e41f9218c4eb594"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_source_binding.rs",
+      "git_blob": "2ace089b0d248a3cc858ddcd4a66eddc16d780ae",
+      "bytes": 14766,
+      "sha256": "53fd632148450c2acab079b700064916116068ccee21b2b702977c05b878edf0"
+    }
+  ],
+  "instruction_review_sha256": "5710481f6e256871aca535eb44d000d6a0be45cf75ec8e2d1071ab10168d156e",
+  "observed_commit": "397c25864d2a8ec44657b0e8f7e09fb77a0c18a0",
+  "observed_tree": "f374de9c1354b3aba6443896b6b07446985ac995",
+  "a_head_unchanged": true,
+  "finished_unix": 1797654414.9472
+}

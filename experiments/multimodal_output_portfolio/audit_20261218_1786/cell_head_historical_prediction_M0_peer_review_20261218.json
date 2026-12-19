@@ -1,0 +1,63 @@
+{
+  "schema": "hepta.ndu.source-peer-review.v1",
+  "reviewer": "/root/ndu_theory",
+  "date": "2026-12-18",
+  "candidate": "M0: pure historical numerical prediction with separate result type",
+  "base_commit": "956a8b507ccd01921ff3516f84fb9bd109b0afe5",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-historical-prediction",
+  "author_review": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/cell_head_historical_prediction_M0_source_review_20261218.json",
+    "sha256": "a1dda2fb6c91236429cb2bb1807447f4a2f0ba7c4f5d42e5370eb81eb8bc82de"
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head.rs",
+      "sha256": "352af8ed966aae2640d9881a8008954f9e2d8655b97fbe32730c051c762d1d0c",
+      "lines": 387
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical.rs",
+      "sha256": "12f07d82fffaa83ebb0da5c119dffe41cb39946fc0d968d96c4f57062ede95bb",
+      "lines": 104
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_historical_tests.rs",
+      "sha256": "b80a352580f9b73a7ef3b436a889bbe3440e87346f54e3bf8b39ad1447ddc135",
+      "lines": 106
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/cell_head_tests.rs",
+      "sha256": "b7bb87aff8679b0a7d7667239db60057071a8073f082ffd0df9f8e794e6e427f",
+      "lines": 282
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "afe3013e86a6ef29392cb02574da732a5db0d3e5aa146123967a58043f9a5080",
+      "lines": 482
+    }
+  ],
+  "checks": [
+    "Read complete final cell_head.rs, historical module and four new tests; read the original reused live fixture and all two export/test-module deltas.",
+    "Independently compared the live evaluate gate prefix, checked affine body and original abstain/action-digest/output tail against the fixed base: each moved block is byte-identical.",
+    "The existing output type, error enum, canonical digests, shape validation and helpers remain byte-identical; old live tests are an exact prefix with only the nested historical module appended; removing two new lib exports restores the base bytes.",
+    "Historical input validates encoder, width before iteration, and each inclusive +/-8 Q24 feature before sharing the same private affine arithmetic. Checked i128 sum, toward-zero division, output range and nonnegative uncertainty are unchanged.",
+    "Historical output is a distinct DENY_ALL numerical Prediction with separate digest domain, exact head/encoder/generation/feature pins and scores. It contains neither live action_digest nor abstain, and does not construct a SharedFeatureBatch, invoke an Encoder, attest a historical source or relabel behavior generation.",
+    "Four new tests have meaningful nonzero arithmetic: original live-value equality and fixed legacy digest; independent critic generation with unchanged live rejection; both signs of subword truncation and inclusive input endpoints; shared output-overflow and negative-uncertainty rejection.",
+    "Reconstructed the legacy head and action preimages independently from the actual original fixture and canonical byte-framing source; both preimages and SHA-256 hashes equal the frozen vector, including live action digest 62d06aafe4918c27782e5eaca71cbdf6c2efb924d52fbe99df97be4d4fe2fb61.",
+    "Private child access, parent fixture imports, error/result derives and Arc slice coercions are consistent by static inspection; no new dependency, owner authority, persistence or policy use is introduced."
+  ],
+  "verification": {
+    "all_final_hashes_match": true,
+    "git_diff_check_exit": 0,
+    "independent_byte_equalities": 6,
+    "native_rust_executed": false,
+    "scientific_fit_or_sampling": false,
+    "source_mutated_by_peer": false,
+    "fixed_byte_hash_reconstruction_only": true
+  },
+  "conclusion": {
+    "passed": true,
+    "required_changes": [],
+    "remaining": "Native compile/tests remain pending. M1 must separately authenticate complete disjoint owner datasets/current source use and exact prior bytes; this numerical result is not heldout evidence or policy adoption."
+  }
+}

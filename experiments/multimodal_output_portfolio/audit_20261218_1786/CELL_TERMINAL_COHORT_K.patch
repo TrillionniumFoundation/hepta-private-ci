@@ -1,0 +1,599 @@
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort.rs
+new file mode 100644
+index 0000000000..d848058451
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort.rs
+@@ -0,0 +1,224 @@
++//! Complete-owner, unit-weight terminal mean cohorts for an independent critic.
++//! All rows must qualify. No mature-row filtering, CE target, publication or
++//! behavior-head adoption is inferred from a complete source observation.
++
++use std::collections::BTreeMap;
++use std::collections::BTreeSet;
++use std::sync::Arc;
++use std::time::Instant;
++use codex_hepta_learning_ledger::{AuthenticatedOutcomeTerminality, DatasetSnapshotReceiptV3,
++    LearningEvidenceVerifierV1, LedgerEvent, LedgerRecord};
++use codex_hepta_memory::SharedExperiencePurposeV1;
++use codex_hepta_neuron::{AnchorWitnessStore, CellDefinitionV1, CellHeadV1, CellOwnerJournalV1,
++    MaskedHeadRidgeConfigV1, MaskedHeadRidgeFitV1, MaskedHeadStatisticsV1,
++    MaskedHeadTrainingRowV1, solve_masked_head_ridge_v1};
++use codex_hepta_types::Digest32;
++use crate::{AgentdIntuitionPolicyError, AgentdSharedReplayHostV1, CellDecisionReplayCohortV1,
++    CellDecisionSourceErrorV1, IntuitionPolicyLearningSink, SharedTerminalCellError,
++    SignedDecisionReplayBindingV1, verify_keyed_decision_replay_bindings_v1};
++use super::{CellTerminalHeadErrorV1 as Error, CellTerminalHeadProfileV1,
++    cell_terminal_feature_schema_v1, cell_terminal_head_scope_v1, terminal_q24};
++
++struct FrozenData {
++    observed: CellDecisionReplayCohortV1,
++    profile: CellTerminalHeadProfileV1,
++    rows: Vec<MaskedHeadTrainingRowV1>,
++    outcomes: Vec<usize>,
++    frozen_at: u64,
++}
++
++/// Private owner-derived data shared without duplicating retained history.
++/// Clones and borrowed observations are not continuing training authority.
++#[derive(Clone)]
++pub struct FrozenCellTerminalCohortV1 { data: Arc<FrozenData> }
++
++impl FrozenCellTerminalCohortV1 {
++    pub fn rows(&self) -> &[MaskedHeadTrainingRowV1] { &self.data.rows }
++    pub fn observed(&self) -> &CellDecisionReplayCohortV1 { &self.data.observed }
++    /// Original Q32 Outcome records, in the same order as rows().
++    pub fn outcomes(&self) -> impl ExactSizeIterator<Item = &LedgerRecord> {
++        self.data.outcomes.iter().map(|index| &self.data.observed.records()[*index])
++    }
++}
++
++/// Numeric work and the subsequent complete-owner check are retained separately.
++/// A numeric candidate may exist after source denial; inspect result() before use
++/// and revalidate again at any later boundary. This is not the single-row F ABI.
++pub struct CellTerminalCohortFitAttemptV1 {
++    frozen: FrozenCellTerminalCohortV1,
++    numerical: Result<MaskedHeadRidgeFitV1, Error>,
++    source_after: Result<(), Error>,
++    numeric_elapsed_micros: u128,
++}
++
++impl CellTerminalCohortFitAttemptV1 {
++    pub fn result(&self) -> Result<&MaskedHeadRidgeFitV1, &Error> {
++        self.source_after.as_ref()?;
++        self.numerical.as_ref()
++    }
++    pub fn numerical_result(&self) -> Result<&MaskedHeadRidgeFitV1, &Error> { self.numerical.as_ref() }
++    pub fn source_check(&self) -> Result<(), &Error> { self.source_after.as_ref().copied() }
++    pub fn frozen(&self) -> &FrozenCellTerminalCohortV1 { &self.frozen }
++    /// Statistics and solve wall time only; not CPU, RSS or CellUpdate admission.
++    pub fn numeric_elapsed_micros(&self) -> u128 { self.numeric_elapsed_micros }
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// Resolve the complete original Dataset through J, then join every Decision
++    /// to its unique currently active terminal Outcome under one common profile.
++    /// Pending/censored/missing/ambiguous rows reject the entire cohort. The exact
++    /// source scope remains eta=0, unit weight and selected-action terminal mean.
++    #[allow(clippy::too_many_arguments)]
++    pub async fn freeze_cell_terminal_cohort_v1<W: AnchorWitnessStore>(
++        &self, cell: &mut CellOwnerJournalV1<W>, definition: &CellDefinitionV1,
++        learning: &IntuitionPolicyLearningSink, dataset: &DatasetSnapshotReceiptV3,
++        bindings: &[SignedDecisionReplayBindingV1], profile: CellTerminalHeadProfileV1,
++    ) -> Result<FrozenCellTerminalCohortV1, Error> {
++        let contract = &profile.contract;
++        let expected_scope = cell_terminal_head_scope_v1(&profile)?;
++        if contract.feature_schema_digest != cell_terminal_feature_schema_v1(definition)?
++            || contract.normalization_digest != definition.runtime.normalization_digest
++        { return Err(Error::Binding("terminal cohort profile")); }
++        let observed = self.observe_cell_decision_cohort_v1(cell, definition, learning, dataset, bindings).await?;
++        let mut expected_actions = contract.action_ids.clone(); expected_actions.sort();
++        let mut episodes = BTreeSet::new();
++        for entry in observed.entries() {
++            let SharedExperiencePurposeV1::Replay { parameter_scope, .. } = entry.source.purpose() else {
++                return Err(Error::Binding("terminal cohort Replay purpose"));
++            };
++            if parameter_scope != &expected_scope { return Err(Error::Binding("terminal cohort parameter scope")); }
++            let LedgerEvent::AuthenticatedDecisionV2(decision) = &entry.decision.event else {
++                return Err(Error::Binding("authenticated cohort Decision"));
++            };
++            let mut actions = decision.candidate_ids.clone(); actions.sort();
++            let request = &entry.cell.admission_at_commit.model_request;
++            if decision.objective_digest != contract.objective_digest
++                || decision.policy_digest != profile.behavior_policy_digest
++                || decision.run_snapshot_digest != profile.run_snapshot_digest
++                || actions != expected_actions || request.encoder_digest != contract.encoder_digest
++                || request.feature_vector_q24.len() != contract.feature_width
++                || !episodes.insert(decision.episode_id.clone())
++            { return Err(Error::Binding("cohort feature/action/behavior/episode profile")); }
++        }
++        let (rows, outcomes, frozen_at) = learning.with_writer(|writer| -> Result<_, Error> {
++            let read_at = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
++            let records = writer.read_dataset_records(dataset, read_at)?;
++            let now = crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?;
++            validate_final_sources(&observed, &records, writer.verifier(), now)?;
++            let mut by_episode = BTreeMap::new();
++            for (index, record) in records.iter().enumerate() {
++                match &record.event {
++                    LedgerEvent::AuthenticatedOutcomeV2(value) => {
++                        if !episodes.contains(&value.episode_id)
++                            || by_episode.insert(&value.episode_id, index).is_some()
++                        { return Err(Error::Binding("unique same-episode cohort Outcome")); }
++                    }
++                    LedgerEvent::Decision(_) | LedgerEvent::Outcome(_) => {
++                        return Err(Error::Binding("legacy cohort target records"));
++                    }
++                    LedgerEvent::AuthenticatedDecisionV2(_) | LedgerEvent::RetrievalAssignment(_)
++                    | LedgerEvent::Credit(_) | LedgerEvent::PromptDelivery(_) | LedgerEvent::Revocation(_)
++                    | LedgerEvent::CreditBatchV2(_) | LedgerEvent::UnlearningLineageV1(_) => {}
++                }
++            }
++            let mut rows = Vec::new();
++            let mut outcomes = Vec::new();
++            for entry in observed.entries() {
++                let LedgerEvent::AuthenticatedDecisionV2(decision) = &entry.decision.event else {
++                    return Err(Error::Binding("authenticated cohort Decision"));
++                };
++                let index = *by_episode.get(&decision.episode_id).ok_or(Error::Binding("missing cohort terminal Outcome"))?;
++                let LedgerEvent::AuthenticatedOutcomeV2(value) = &records[index].event else {
++                    return Err(Error::Binding("cohort terminal Outcome type"));
++                };
++                let (Some(raw), Some(observed_at), Some(finalized_at)) = (value.value, value.observed_at, value.finalized_at) else {
++                    return Err(Error::Binding("missing cohort terminal value/time"));
++                };
++                if value.terminality != AuthenticatedOutcomeTerminality::Terminal || value.censoring_reason.is_some()
++                    || value.unit_profile_digest != contract.target_units_digest
++                    || value.expected_delay_profile_digest != profile.expected_delay_profile_digest
++                    || observed_at > value.latest_observable_at || value.latest_observable_at > now
++                    || finalized_at < observed_at || finalized_at > now
++                { return Err(Error::Binding("nonterminal/unit/time cohort target")); }
++                rows.push(MaskedHeadTrainingRowV1 {
++                    sample_id: Digest32::of_parts(&[b"hepta.agentd.cell-terminal.decision-sample.v1\0", entry.decision.event_digest.as_array()]),
++                    action_id: decision.selected_candidate_id.clone(),
++                    features_q24: entry.cell.admission_at_commit.model_request.feature_vector_q24.clone(),
++                    target_q24: terminal_q24(raw)?,
++                });
++                outcomes.push(index);
++            }
++            Ok((rows, outcomes, now))
++        })??;
++        MaskedHeadStatisticsV1::from_rows(contract.clone(), &rows)?;
++        Ok(FrozenCellTerminalCohortV1 { data: Arc::new(FrozenData { observed, profile, rows, outcomes, frozen_at }) })
++    }
++
++    /// Repeat current reads, comparing stable original records/source/history.
++    /// Unrelated legitimate Cell tail advancement is not a change to these rows.
++    pub async fn revalidate_cell_terminal_cohort_v1<W: AnchorWitnessStore>(
++        &self, frozen: &FrozenCellTerminalCohortV1, cell: &mut CellOwnerJournalV1<W>,
++        definition: &CellDefinitionV1, learning: &IntuitionPolicyLearningSink,
++    ) -> Result<(), Error> {
++        let before = &frozen.data;
++        let current = self.freeze_cell_terminal_cohort_v1(cell, definition, learning,
++            before.observed.dataset(), before.observed.bindings(), before.profile.clone()).await?;
++        let after = &current.data;
++        if after.frozen_at < before.frozen_at || after.rows != before.rows || after.outcomes != before.outcomes
++            || after.observed.dataset() != before.observed.dataset()
++            || after.observed.bindings() != before.observed.bindings()
++            || after.observed.records() != before.observed.records()
++            || after.observed.signed_replay_relations_digest() != before.observed.signed_replay_relations_digest()
++            || after.observed.entries().zip(before.observed.entries()).any(|(a, b)|
++                a.decision != b.decision || a.cell != b.cell || a.source != b.source)
++        { return Err(Error::Binding("frozen terminal cohort changed")); }
++        Ok(())
++    }
++
++    /// A bounded numerical candidate only, with the same per-action normalization,
++    /// exact prior and untouched auxiliary rows as the original masked solver.
++    #[allow(clippy::too_many_arguments)]
++    pub async fn fit_cell_terminal_cohort_v1<W: AnchorWitnessStore>(
++        &self, frozen: &FrozenCellTerminalCohortV1, cell: &mut CellOwnerJournalV1<W>,
++        definition: &CellDefinitionV1, learning: &IntuitionPolicyLearningSink,
++        base: &CellHeadV1, config: MaskedHeadRidgeConfigV1,
++    ) -> Result<CellTerminalCohortFitAttemptV1, Error> {
++        frozen.data.profile.contract.require_head(base)?;
++        if base.head_digest() != frozen.data.profile.contract.prior_digest { return Err(Error::Binding("cohort critic prior")); }
++        self.revalidate_cell_terminal_cohort_v1(frozen, cell, definition, learning).await?;
++        let start = Instant::now();
++        let numerical = MaskedHeadStatisticsV1::from_rows(frozen.data.profile.contract.clone(), &frozen.data.rows)
++            .and_then(|statistics| solve_masked_head_ridge_v1(&statistics, base, config)).map_err(Error::from);
++        let numeric_elapsed_micros = start.elapsed().as_micros();
++        let source_after = self.revalidate_cell_terminal_cohort_v1(frozen, cell, definition, learning).await;
++        Ok(CellTerminalCohortFitAttemptV1 { frozen: frozen.clone(), numerical, source_after, numeric_elapsed_micros })
++    }
++}
++
++// No I/O or injected clock authority. Production calls this only after its last
++// complete Ledger read, with actual authbus time; tests reuse the original windows.
++fn validate_final_sources(
++    observed: &CellDecisionReplayCohortV1, records: &[&LedgerRecord],
++    verifier: &LearningEvidenceVerifierV1, now: u64,
++) -> Result<(), Error> {
++    if records.len() != observed.records().len()
++        || records.iter().zip(observed.records()).any(|(a, b)| *a != b)
++    { return Err(Error::Binding("cohort owner records changed")); }
++    let seconds = i64::try_from(now / 1000).map_err(|_| Error::Binding("source clock range"))?;
++    let mut sources = BTreeMap::new();
++    for entry in observed.entries() {
++        entry.source.revalidate_time_window(seconds)
++            .map_err(SharedTerminalCellError::from).map_err(CellDecisionSourceErrorV1::from)?;
++        sources.insert(entry.decision.event.record_id().clone(), entry.source);
++    }
++    let source = sources.values().next().ok_or(Error::Binding("empty terminal cohort"))?;
++    let relation = verify_keyed_decision_replay_bindings_v1(&sources, source.consumer(), observed.dataset(),
++        records, verifier, observed.bindings(), now)
++        .map_err(SharedTerminalCellError::from).map_err(CellDecisionSourceErrorV1::from)?;
++    if relation != observed.signed_replay_relations_digest() { return Err(Error::Binding("cohort source relation changed")); }
++    Ok(())
++}
++
++#[cfg(test)]
++#[path = "cell_terminal_cohort_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort_test_support.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort_test_support.rs
+new file mode 100644
+index 0000000000..8c8c6b8059
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort_test_support.rs
+@@ -0,0 +1,118 @@
++//! Actual owner setup with explicitly approved common mean-head scope.
++use codex_hepta_learning_ledger::*;
++use codex_hepta_memory::*;
++use codex_hepta_neuron::*;
++use codex_hepta_types::{FixedQ32, ProbabilityQ32, StableId};
++use crate::{DecisionReplayBindingV1, cell_decision_source_manifest_v1, decision_replay_binding_payload_v1};
++use super::*;
++use super::head_support::{Bound, CommitTiming, GrantScope, Q, Target};
++use super::source_support::{d, definition, id, input};
++
++#[derive(Clone, Copy)]
++pub(super) enum SecondRow {
++    Terminal(FixedQ32), Pending, Censored, Missing, WrongUnits, WrongDelay, WrongPolicy,
++}
++pub(super) struct Case {
++    pub bound: Bound,
++    pub sources: BTreeMap<StableId, SharedExperienceUseV1>,
++    pub second_outcome: AuthenticatedOutcomeV1,
++}
++struct Encoder(Vec<i64>);
++impl CellInputEncoderV1 for Encoder {
++    fn encode(&self, request: &CellEncodingRequestV1<'_>) -> Result<CellEncodedInputV1, CellExecutionError> {
++        Ok(CellEncodedInputV1 { encoder_digest: request.encoder_digest, feature_vector_q24: self.0.clone(),
++            consumed_bytes: request.observation.len(), truncated_bytes: 0 })
++    }
++}
++
++pub(super) fn commit(bound: &mut Bound, name: &str, features: Vec<i64>, now: u64)
++    -> (CellHistoricalCheckpointQueryV1, CellStepInputV1, CellDecisionReceiptV1)
++{
++    let mut request = input(); request.operation_id = id(name);
++    request.monotonic_micros = now; request.deadline_micros = now + 1000;
++    request.observation = name.as_bytes().to_vec();
++    let prepared = prepare_cell_step(&definition(), &bound.cell, &Encoder(features), request.clone(), now).expect("real prepare");
++    let inferred = infer_cell(prepared, &mut bound.cell, &mut bound.control, now + 1).expect("real admission");
++    let proposed = decide_cell(inferred, now + 2).expect("real transition");
++    let receipt = commit_cell_step(&mut bound.cell, proposed, now + 3).expect("real commit");
++    let checkpoint = bound.cell.witnessed_checkpoint(&receipt.scope, &receipt.operation_id, receipt.semantic_request_digest).expect("actual witness");
++    let query = CellHistoricalCheckpointQueryV1 { commit_frame_anchor: checkpoint.shared_frame_anchor,
++        scope: receipt.scope.clone(), operation_id: receipt.operation_id.clone(), semantic_request_digest: receipt.semantic_request_digest };
++    (query, request, receipt)
++}
++
++impl Case {
++    pub async fn new(timing: CommitTiming, action_ids: Vec<StableId>, second: SecondRow, grant: GrantScope) -> Self {
++        let mut bound = Bound::new(timing, action_ids, grant).await;
++        bound.append_outcome(bound.outcome("first", Target::Terminal(FixedQ32::ONE), None)).expect("first actual Observer");
++        let mut sources = BTreeMap::from([(bound.decision.record_id.clone(), bound.source.clone())]);
++        let (query, input, receipt) = commit(&mut bound, "second-cell", vec![-Q, Q / 2], /*now*/ 200);
++        let content = cell_decision_source_manifest_v1(&mut bound.cell, query, &definition(), &input).expect("second real manifest");
++        let now = (crate::authbus_ingress::now_ms().expect("clock") / 1000) as i64;
++        let key = format!("cohort.{}", Digest32::of_bytes(content.as_bytes()));
++        let citation = bound.fixture.source.append_source(&bound.access, &SourceDraft {
++            scope: CognitiveScope::AgentPrivate, kind: LedgerSourceKind::PersistedToolResult,
++            event_key: key.clone(), content: content.as_bytes().to_vec(), observed_at_unix_seconds: now,
++        }).await.expect("original Memory write owner");
++        let memory = bound.fixture.source.remember_memory(&bound.access, &MemoryDraft {
++            stable_key: key, revision: MemoryRevisionDraft { scope: CognitiveScope::AgentPrivate, content,
++                verification: MemoryVerification::Verified, lifecycle: MemoryLifecycleState::Active,
++                valid_from_unix_seconds: now, valid_to_unix_seconds: None, citations: vec![citation] },
++        }).await.expect("persist original second source");
++        let source = bound.fixture.source.grant_shared_experience(&bound.access, &SharedExperienceGrantV1 {
++            memory_id: memory.id.memory_id, memory_revision: memory.id.revision,
++            consumer: bound.source.consumer().clone(), purpose: bound.source.purpose().clone(),
++            expires_at_unix_seconds: bound.source.expires_at_unix_seconds(),
++        }, 0).await.expect("explicit owner approval of the same predeclared parameter target");
++        let mut decision = runtime::decision("second");
++        decision.selected_candidate_id = receipt.selected_candidate;
++        decision.selected_propensity = ProbabilityQ32::from_raw(1 << 31).expect("Generator declaration");
++        if matches!(second, SecondRow::WrongPolicy) { decision.policy_digest = d("other behavior policy"); }
++        decision.support_digest = source.source_support_digest().as_str().parse().expect("actual source support");
++        let prepared = bound.host.prepare_cell_decision_v1(source.policy_id(), &mut bound.cell, &definition(), decision)
++            .await.expect("original Cell and Memory preparation");
++        let decision = prepared.decision().clone();
++        let evidence = bound.fixture.signing.sign(LearningEvidenceRoleV1::Generator, &prepared.signing_payload().expect("real signing payload"));
++        let head = bound.fixture.learning.with_writer(|w| w.snapshot()).expect("lock").expect("snapshot").head_digest;
++        bound.host.append_cell_decision_v1(prepared, &mut bound.cell, &definition(), &bound.fixture.learning, head, &evidence)
++            .await.expect("second actual signed Decision");
++        sources.insert(decision.record_id.clone(), source);
++        let target = match second {
++            SecondRow::Terminal(value) => Target::Terminal(value), SecondRow::Pending => Target::Pending,
++            SecondRow::Censored => Target::Censored,
++            SecondRow::Missing | SecondRow::WrongUnits | SecondRow::WrongDelay | SecondRow::WrongPolicy => Target::Terminal(FixedQ32::ONE),
++        };
++        let mut outcome = bound.outcome("second", target, None); outcome.episode_id = decision.episode_id;
++        if matches!(second, SecondRow::WrongUnits) { outcome.unit_profile_digest = d("other units"); }
++        if matches!(second, SecondRow::WrongDelay) { outcome.watermark.expected_delay_profile_digest = d("other delay"); }
++        if !matches!(second, SecondRow::Missing) { bound.append_outcome(outcome.clone()).expect("second actual Observer"); }
++        Self { bound, sources, second_outcome: outcome }
++    }
++
++    pub fn dataset(&self, name: &str) -> (DatasetSnapshotReceiptV3, Vec<SignedDecisionReplayBindingV1>) {
++        self.bound.fixture.learning.with_writer(|writer| {
++            let now = crate::authbus_ingress::now_ms().expect("clock");
++            let plan = DatasetFreezePlanV2 { snapshot_id: id(name), objective_digest: self.bound.profile.contract.objective_digest,
++                inclusion_policy_digest: d("complete-terminal-cohort") };
++            let snapshot = writer.snapshot().expect("actual snapshot");
++            let evidence = self.bound.fixture.signing.sign(LearningEvidenceRoleV1::Evaluator,
++                &dataset_freeze_signing_payload_v2(&snapshot, &plan).expect("original whole freeze payload"));
++            let dataset = writer.freeze_dataset(plan, &evidence, now).expect("uncropped owner dataset");
++            let bindings = writer.read_dataset_records(&dataset, now).expect("complete records").into_iter()
++                .filter(|record| matches!(record.event, LedgerEvent::AuthenticatedDecisionV2(_))).map(|record| {
++                    let binding = DecisionReplayBindingV1::for_decision(&self.sources[record.event.record_id()], dataset.snapshot.dataset_digest, record).expect("original keyed source");
++                    let evidence = self.bound.fixture.signing.sign(LearningEvidenceRoleV1::Generator,
++                        &decision_replay_binding_payload_v1(&binding).expect("Generator relation payload"));
++                    SignedDecisionReplayBindingV1 { binding, evidence }
++                }).collect();
++            (dataset, bindings)
++        }).expect("sole writer")
++    }
++
++    pub async fn freeze(&mut self, dataset: &DatasetSnapshotReceiptV3, bindings: &[SignedDecisionReplayBindingV1])
++        -> Result<FrozenCellTerminalCohortV1, Error>
++    {
++        self.bound.host.freeze_cell_terminal_cohort_v1(&mut self.bound.cell, &definition(), &self.bound.fixture.learning,
++            dataset, bindings, self.bound.profile.clone()).await
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort_tests.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort_tests.rs
+new file mode 100644
+index 0000000000..88927d9560
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort_tests.rs
+@@ -0,0 +1,210 @@
++//! Synthetic bounded numerical fixtures, actual owner and deployment codecs.
++use codex_hepta_learning_ledger::*;
++use codex_hepta_neuron::*;
++use codex_hepta_types::{AuthorityPosture, FixedQ32, Generation, ProbabilityQ32};
++use crate::*;
++use super::*;
++
++#[path = "shared_terminal_runtime_test_support.rs"]
++mod runtime;
++#[path = "cell_decision_source_test_support.rs"]
++mod source_support;
++#[path = "cell_terminal_head_test_support.rs"]
++mod head_support;
++#[path = "cell_terminal_cohort_test_support.rs"]
++mod support;
++use head_support::{CommitTiming, GrantScope, Q, batch};
++use source_support::{d, definition, id};
++use support::{Case, SecondRow, commit};
++
++const CONFIG: MaskedHeadRidgeConfigV1 = MaskedHeadRidgeConfigV1 {
++    lambda_q24: 1 << 24, maximum_parameter_error_q24: 16,
++};
++
++#[tokio::test]
++async fn two_real_sources_full_dataset_fit_n2_payload_and_preserved_auxiliary_rows() {
++    for actions in [vec![id("read"), id("abstain")], vec![id("abstain"), id("read")]] {
++        let mut case = Case::new(CommitTiming::Timely, actions.clone(), SecondRow::Terminal(FixedQ32::from_raw(2 << 32)), GrantScope::ExactProfile).await;
++        let (dataset, bindings) = case.dataset("two-source-dataset");
++        assert_eq!((dataset.snapshot.source_record_digests.len(), bindings.len(), case.sources.len()), (4, 2, 2));
++        let frozen = case.freeze(&dataset, &bindings).await.expect("all original owners");
++        assert_eq!(frozen.observed().dataset(), &dataset);
++        assert_eq!(frozen.rows().iter().map(|r| (r.action_id.clone(), r.features_q24.clone(), r.target_q24)).collect::<Vec<_>>(),
++            vec![(id("read"), vec![Q, Q / 2], Q), (id("read"), vec![-Q, Q / 2], 2 * Q)]);
++        for entry in frozen.observed().entries() {
++            let LedgerEvent::AuthenticatedDecisionV2(decision) = &entry.decision.event else { panic!("actual Decision") };
++            assert_eq!(decision.selected_propensity, ProbabilityQ32::from_raw(1 << 31).expect("original half"));
++            assert_eq!(entry.cell.admission_at_commit.model_request.generation, Generation::new(1).expect("behavior generation"));
++        }
++        let before = case.bound.fixture.learning.with_writer(|w| w.snapshot()).expect("lock").expect("snapshot");
++        let attempt = case.bound.host.fit_cell_terminal_cohort_v1(&frozen, &mut case.bound.cell, &definition(),
++            &case.bound.fixture.learning, &case.bound.base, CONFIG).await.expect("bounded attempt");
++        let fit = attempt.result().expect("numeric and post-source checks");
++        assert_eq!(fit.authority, AuthorityPosture::DENY_ALL);
++        let selected = actions.iter().position(|id| id.as_str() == "read").expect("contract row");
++        assert_eq!(fit.actions.iter().map(|a| a.sample_count).collect::<Vec<_>>(),
++            (0..2).map(|i| if i == selected { 2 } else { 0 }).collect::<Vec<_>>());
++        assert_eq!(fit.actions[selected].parameter_error_method, Some(MaskedHeadParameterErrorMethodV1::ResidualL1));
++        // For X=[(1,1/2,1),(-1,1/2,1)], y=(1,2), lambda=1 and prior=0,
++        // the exact real coefficients are (-1/4,1/3,2/3), then nearest Q24.
++        let mut weights = case.bound.base.weights_q24().to_vec();
++        let mut bias = case.bound.base.bias_q24().to_vec();
++        weights[2 * selected..2 * selected + 2].copy_from_slice(&[-Q / 4, 5_592_405]);
++        bias[selected] = 11_184_811;
++        let generation = Generation::new(8).expect("independent critic next generation");
++        let digest = canonical_cell_head_digest_v1(case.bound.base.cell_id(), generation, case.bound.base.encoder_digest(),
++            2, 2, &weights, &bias, case.bound.base.abstain_threshold_q24());
++        let expected = CellHeadV1::new(case.bound.base.cell_id().clone(), generation, case.bound.base.encoder_digest(),
++            digest, 2, 2, weights, bias, case.bound.base.abstain_threshold_q24()).expect("whole expected critic");
++        assert_eq!(fit.candidate, expected);
++        let payload = encode_cell_head_payload_v1(&fit.candidate).expect("original codec");
++        let pin = CellHeadPayloadPinV1 { payload_digest: Digest32::of_bytes(&payload), cell_id: expected.cell_id().clone(),
++            generation, encoder_digest: expected.encoder_digest(), head_digest: expected.head_digest(), input_width: 2, action_width: 2 };
++        let loaded = load_pinned_cell_head_payload_v1(&payload, &pin).expect("full payload pin");
++        assert_eq!(loaded, expected);
++        let output = loaded.evaluate(&batch(&loaded, &frozen.rows()[0], generation)).expect("original evaluation");
++        assert!(output.action_logits_q24[selected] > 0);
++        assert_eq!(output.action_logits_q24[1 - selected], 0);
++        assert_eq!((output.value_q24, output.uncertainty_q24), (Q / 16, Q / 8));
++        assert_eq!(loaded.evaluate(&batch(&loaded, &frozen.rows()[0], definition().runtime.generation)), Err(CellHeadError::GenerationMismatch));
++        assert_eq!(case.bound.fixture.learning.with_writer(|w| w.snapshot()).expect("lock").expect("snapshot"), before);
++        assert_eq!(case.bound.control.calls, 2);
++    }
++}
++
++#[tokio::test]
++async fn any_ineligible_second_row_rejects_the_whole_uncropped_cohort() {
++    for second in [SecondRow::Pending, SecondRow::Censored, SecondRow::Missing,
++        SecondRow::WrongUnits, SecondRow::WrongDelay, SecondRow::WrongPolicy,
++        SecondRow::Terminal(FixedQ32::from_raw(8 * (1 << 32) + 1))] {
++        let mut case = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")], second, GrantScope::ExactProfile).await;
++        let (dataset, bindings) = case.dataset("ineligible-whole-dataset");
++        assert_eq!(bindings.len(), 2);
++        assert!(case.freeze(&dataset, &bindings).await.is_err());
++        assert_eq!(case.bound.control.calls, 2);
++    }
++}
++
++#[tokio::test]
++async fn exact_common_scope_prior_and_action_order_are_required_for_every_row() {
++    let mut unrelated = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")], SecondRow::Terminal(FixedQ32::ONE), GrantScope::Unrelated).await;
++    let (dataset, bindings) = unrelated.dataset("unrelated-scope");
++    assert!(matches!(unrelated.freeze(&dataset, &bindings).await,
++        Err(Error::Binding("terminal cohort parameter scope"))));
++    let mut case = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")], SecondRow::Terminal(FixedQ32::ONE), GrantScope::ExactProfile).await;
++    let (dataset, bindings) = case.dataset("exact-common-scope");
++    let original = case.bound.profile.clone();
++    case.bound.profile.contract.prior_digest = d("different-critic-prior");
++    assert!(matches!(case.freeze(&dataset, &bindings).await,
++        Err(Error::Binding("terminal cohort parameter scope"))));
++    case.bound.profile = original.clone();
++    case.bound.profile.contract.action_ids.reverse();
++    assert!(matches!(case.freeze(&dataset, &bindings).await,
++        Err(Error::Binding("terminal cohort parameter scope"))));
++    case.bound.profile = original;
++    assert!(case.freeze(&dataset, &bindings[..1]).await.is_err());
++    assert!(case.freeze(&dataset, &[bindings[0].clone(), bindings[0].clone()]).await.is_err());
++    case.freeze(&dataset, &bindings).await.expect("same complete current source set still qualifies");
++    assert_eq!(case.bound.control.calls, 2);
++}
++
++#[tokio::test]
++async fn numeric_failure_is_retained_with_the_postfit_source_result() {
++    let mut case = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")], SecondRow::Terminal(FixedQ32::ONE), GrantScope::ExactProfile).await;
++    let (dataset, bindings) = case.dataset("numeric-failure");
++    let frozen = case.freeze(&dataset, &bindings).await.expect("complete current cohort");
++    let attempt = case.bound.host.fit_cell_terminal_cohort_v1(&frozen, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning, &case.bound.base, MaskedHeadRidgeConfigV1 { lambda_q24: 0, ..CONFIG })
++        .await.expect("failed numerical attempt retained");
++    assert!(matches!(attempt.numerical_result(), Err(Error::Numerical(MaskedHeadLearningErrorV1::InvalidConfig))));
++    assert!(attempt.source_check().is_ok());
++    assert!(matches!(attempt.result(), Err(Error::Numerical(MaskedHeadLearningErrorV1::InvalidConfig))));
++    assert_eq!(attempt.frozen().rows(), frozen.rows());
++    assert_eq!(case.bound.control.calls, 2);
++}
++
++#[tokio::test]
++async fn stable_decision_samples_allow_unrelated_cell_progress_but_require_current_corrections_and_sources() {
++    let mut case = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")], SecondRow::Terminal(FixedQ32::from_raw(2 << 32)), GrantScope::ExactProfile).await;
++    let (dataset, bindings) = case.dataset("original-terminal-cohort");
++    let first = case.freeze(&dataset, &bindings).await.expect("original full cohort");
++    let (again_dataset, again_bindings) = case.dataset("new-freeze-same-decisions");
++    let again = case.freeze(&again_dataset, &again_bindings).await.expect("new Dataset identity");
++    assert_eq!(first.rows(), again.rows());
++    let old = MaskedHeadStatisticsV1::from_rows(case.bound.profile.contract.clone(), first.rows()).expect("original moments");
++    let duplicated = MaskedHeadStatisticsV1::from_rows(case.bound.profile.contract.clone(), again.rows()).expect("same moments");
++    assert_eq!(old.merge_exact(&duplicated), Err(MaskedHeadLearningErrorV1::DuplicateSample));
++    commit(&mut case.bound, "unrelated-cell-tail", vec![Q / 2, -Q], /*now*/ 400);
++    case.bound.host.revalidate_cell_terminal_cohort_v1(&first, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning).await.expect("current Cell head can legitimately advance");
++    let mut corrected = case.second_outcome.clone();
++    corrected.record_id = id("correction.record"); corrected.outcome_id = id("correction.outcome");
++    corrected.value = Some(FixedQ32::from_raw(3 << 32));
++    corrected.watermark.correction_predecessor = Some(case.second_outcome.outcome_id.clone());
++    case.bound.append_outcome(corrected).expect("original Observer and owner correction chain");
++    assert!(case.bound.host.revalidate_cell_terminal_cohort_v1(&first, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning).await.is_err());
++    assert!(case.bound.host.fit_cell_terminal_cohort_v1(&first, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning, &case.bound.base, CONFIG).await.is_err());
++    let (current_dataset, current_bindings) = case.dataset("corrected-complete-cohort");
++    let current = case.freeze(&current_dataset, &current_bindings).await.expect("only current terminal observations");
++    assert_eq!(current.rows().iter().map(|r| r.sample_id).collect::<Vec<_>>(), first.rows().iter().map(|r| r.sample_id).collect::<Vec<_>>());
++    assert_eq!(current.rows().iter().map(|r| r.target_q24).collect::<Vec<_>>(), vec![Q, 3 * Q]);
++    assert_ne!(current.outcomes().collect::<Vec<_>>(), first.outcomes().collect::<Vec<_>>());
++    let replaced = MaskedHeadStatisticsV1::from_rows(case.bound.profile.contract.clone(), current.rows()).expect("replacement moments");
++    assert_eq!(old.merge_exact(&replaced), Err(MaskedHeadLearningErrorV1::DuplicateSample));
++    let clone = current.clone();
++    case.bound.fixture.source.revoke_shared_experience(&case.bound.access, &case.sources[&id("second.decision")])
++        .await.expect("actual second Memory owner revocation");
++    assert!(case.bound.host.revalidate_cell_terminal_cohort_v1(&clone, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning).await.is_err());
++    assert!(case.bound.host.fit_cell_terminal_cohort_v1(&clone, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning, &case.bound.base, CONFIG).await.is_err());
++    assert_eq!(case.bound.control.calls, 3);
++}
++
++#[tokio::test]
++async fn final_clock_checks_the_original_whole_dataset_generator_and_memory_windows() {
++    let mut case = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")], SecondRow::Terminal(FixedQ32::ONE), GrantScope::ExactProfile).await;
++    let (dataset, bindings) = case.dataset("cohort-original-windows");
++    let frozen = case.freeze(&dataset, &bindings).await.expect("actual complete sources");
++    case.bound.fixture.learning.with_writer(|writer| {
++        let now = crate::authbus_ingress::now_ms().expect("actual clock");
++        let records = writer.read_dataset_records(&dataset, now).expect("unchanged original records");
++        assert!(validate_final_sources(frozen.observed(), &records, writer.verifier(), now).is_ok());
++        let expiry = bindings[0].evidence.expires_at;
++        assert!(validate_final_sources(frozen.observed(), &records, writer.verifier(), expiry).is_ok());
++        assert!(matches!(validate_final_sources(frozen.observed(), &records, writer.verifier(), expiry + 1),
++            Err(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::SourceRelation(
++                DecisionReplayBindingErrorV1::Evidence(SignedEvidenceError::ValidityWindow)))))));
++        assert!(matches!(validate_final_sources(frozen.observed(), &records, writer.verifier(), dataset.producer.expires_at + 1),
++            Err(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::SourceRelation(
++                DecisionReplayBindingErrorV1::Dataset(_)))))));
++        for source in case.sources.values() {
++            let end = source.expires_at_unix_seconds() as u64 * 1000;
++            assert!(matches!(validate_final_sources(frozen.observed(), &records, writer.verifier(), end),
++                Err(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::Source(_))))));
++        }
++    }).expect("same owner and original signed credentials; no sleep or re-signing");
++}
++
++#[tokio::test]
++async fn mixed_late_abstain_and_timely_read_keep_actual_selected_actions_and_declared_propensities() {
++    let mut case = Case::new(CommitTiming::Late, vec![id("read"), id("abstain")],
++        SecondRow::Terminal(FixedQ32::ONE), GrantScope::ExactProfile).await;
++    let (dataset, bindings) = case.dataset("late-and-timely-cohort");
++    let frozen = case.freeze(&dataset, &bindings).await.expect("both original committed choices");
++    assert_eq!(frozen.rows().iter().map(|row| row.action_id.clone()).collect::<Vec<_>>(), vec![id("abstain"), id("read")]);
++    let first = frozen.observed().entries().next().expect("original late Cell entry");
++    assert!(first.cell.checkpoint.receipt.deadline_exceeded);
++    assert_eq!(first.cell.checkpoint.receipt.cost.model_latency_micros, 20);
++    let LedgerEvent::AuthenticatedDecisionV2(decision) = &first.decision.event else { panic!("actual original Decision") };
++    assert_eq!(decision.selected_propensity, ProbabilityQ32::from_raw(1 << 31).expect("original declared half"));
++    let attempt = case.bound.host.fit_cell_terminal_cohort_v1(&frozen, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning, &case.bound.base, CONFIG).await.expect("current independent critic fit");
++    let fit = attempt.result().expect("both selected-action rows qualify");
++    assert_eq!(fit.actions.iter().map(|row| row.sample_count).collect::<Vec<_>>(), vec![1, 1]);
++    assert_eq!(&fit.candidate.weights_q24()[4..], &case.bound.base.weights_q24()[4..]);
++    assert_eq!(&fit.candidate.bias_q24()[2..], &case.bound.base.bias_q24()[2..]);
++    assert_eq!(case.bound.control.calls, 2);
++}
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_head.rs b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
+index 51c0cf308b..59d1ccf551 100644
+--- a/codex-rs/hepta-agentd/src/cell_terminal_head.rs
++++ b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
+@@ -39,6 +39,11 @@ use crate::SharedTerminalCellError;
+ use crate::SignedDecisionReplayBindingV1;
+ use crate::verify_decision_replay_bindings_v1;
+ 
++#[path = "cell_terminal_cohort.rs"]
++mod cohort;
++pub use cohort::CellTerminalCohortFitAttemptV1;
++pub use cohort::FrozenCellTerminalCohortV1;
++
+ #[path = "cell_terminal_head_publication.rs"]
+ mod publication;
+ pub use publication::CellTerminalHeadLoadSpecV1;
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index 705e1dc8dc..e940a56ca3 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -72,6 +72,8 @@ pub use cell_terminal_head::CellTerminalHeadErrorV1;
+ pub use cell_terminal_head::CellTerminalHeadLoadSpecV1;
+ pub use cell_terminal_head::CellTerminalHeadPublicationBindingV1;
+ pub use cell_terminal_head::CellTerminalHeadPublicationErrorV1;
++pub use cell_terminal_head::CellTerminalCohortFitAttemptV1;
++pub use cell_terminal_head::FrozenCellTerminalCohortV1;
+ pub use cell_terminal_head::CellTerminalHeadFitAttemptV1;
+ pub use cell_terminal_head::CellTerminalHeadProfileV1;
+ pub use cell_terminal_head::FrozenCellTerminalRowV1;

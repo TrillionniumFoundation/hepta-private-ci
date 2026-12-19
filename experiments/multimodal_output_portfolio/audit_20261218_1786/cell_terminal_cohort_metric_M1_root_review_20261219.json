@@ -1,0 +1,82 @@
+{
+  "schema": "hepta.ndu.cell-terminal-heldout-metric.root-review.v1",
+  "reviewer": "/root",
+  "base_commit": "fb846cd2b8eb0a2281e86f012c3270e5bc27e2ca",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric.rs",
+      "git_blob": "c45c8a3e89d4b627f04b5c14b6da8fa2e09d8730",
+      "sha256": "8d00c16020db202684323a93a2e890ab968c60ba809a368be2a4e86443ee7db2",
+      "bytes": 16421
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_tests.rs",
+      "git_blob": "da1a2546e17a5c30a63b144805b5b1587d98df95",
+      "sha256": "a94dd34fb6db9d93038e5486c0daacffcb66b99cdae157f411d769e0c153c1d2",
+      "bytes": 13830
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_metric_test_support.rs",
+      "git_blob": "ce63aa333fab249367cd1971ed37e9783e955fec",
+      "sha256": "d5475dd231e5f1184945ad3b9ef1690c701808cb818a17186402005fbdabc3c8",
+      "bytes": 10870
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs",
+      "git_blob": "906852967a14ee983bd7c30a805e4a2a9052db08",
+      "sha256": "97afbb1aec53a002b291229e160bf87b2be289f76993756b1206ce6b881b49b6",
+      "bytes": 8963
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs",
+      "git_blob": "549be3e34d5b22762b767f583bd22f06675a7733",
+      "sha256": "f3b24f30f019cc4be175f9cec1f4d5a1b4ecda576a055c0c10bb326447523d74",
+      "bytes": 11894
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "git_blob": "34754c10c61d698cb82d78b5b279ee7ac4bb659a",
+      "sha256": "21e71f24b89a6b9f7b31c93ccce84492b8fcfc71d35b67c7c48fadaadeaf82ac",
+      "bytes": 14287
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "git_blob": "ab59fb7733886362f9c73d19db72c16be642aef8",
+      "sha256": "81e208b64d8fe50dd7c05a3dfb475c418c50e5534a980ff8f86b24f565b36eb5",
+      "bytes": 18211
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "git_blob": "11ad4b115de686f5e7f24fd732483117130df124",
+      "sha256": "bf453d4e7a67dbf28bcdf6ed987afd39006ebb98810d7f6a643d2567abb18260",
+      "bytes": 19456
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs",
+      "git_blob": "0afbe3b3ffee79681b0774d4c5ee4f278c8d5014",
+      "sha256": "63aae2bbe79c12f2f6b148a3790f01bc35d722a76d6dfcaf37bdf341140e8af2",
+      "bytes": 9352
+    }
+  ],
+  "author_review_git_blob": "94eb04b613350f0d67faff1738c6707540b7ec47",
+  "author_review_sha256": "247d4f8764f300dff56d2dd7ee73509b65344f216f9b016d1446d0fe1dbf1688",
+  "result": "source_review_passed_native_execution_pending",
+  "checks": [
+    "Read all 279 production lines, all 200 test lines and 165 support lines; independently verified all nine exact source SHA256s.",
+    "Independently read all six fixed M0 inherited files and verified their recorded base hashes. Original lines and order are preserved apart from the approved one-line fixture visibility; additions are only the private metric module and four public type re-exports.",
+    "All three reconstruction patches invert to the exact original 271-line peer snapshot SHA256. No missing source was invented from summary.",
+    "Read K and J APIs: both outcomes() and entries() declare ExactSizeIterator, so complete triple-zip length assertions are type-supported.",
+    "Both actual owner cohorts, full source/profile closure, original prior bytes/generation and current published candidate are checked before computation and again at the final observation boundary.",
+    "Final artifact owner revalidation reads retained immutable owner/trust state after the actual final clock. Two Ledger locks are separate, never nested, including aliases.",
+    "Cross-split logical identities and physical committed query anchors are excluded; same values with distinct original commits remain valid. This is not a statistical independence claim.",
+    "Exact Q48 micro/per-action sums retain count zero as undefined MSE. All label, prediction, payload and source identities enter the metric digest.",
+    "Only numerical Prediction/Arithmetic failures may restore a fully revalidated cache. Source/binding/publication failures leave it closed; durable historical publication ACK is preserved.",
+    "Tests derive predictions from actual cold-loaded candidate words, independently check a rational N2 parameter bound and exactly aggregate Q48 errors. The out-of-range recovery fixture uses the true 1128/119 prediction with a margin larger than allowed deployment error.",
+    "No new fitting, model inference, adoption or source write is performed by the descriptive metric API."
+  ],
+  "native_tests_run": false,
+  "rust_compile_run": false,
+  "scientific_fit_or_sampling": false,
+  "scope": "Source and mathematical review. Final test/format/fix gates remain required.",
+  "recovery_note": "Shared execution workspace was offline; immutable Git blobs reconstructed from retained exact tool output and fixed M0 sources were independently reviewed and hashed before publication."
+}

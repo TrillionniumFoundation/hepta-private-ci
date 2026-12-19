@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.audit.cell-decision-source.review.v1",
+  "source_base": "f9f91976e15bb6af025e7192cab313d1747ae842",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-decision-source",
+  "branch": "research/ndu-cell-decision-source-20261218-1786",
+  "new_source_frozen": true,
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_source.rs",
+      "bytes": 11166,
+      "lines": 240,
+      "sha256": "c929233f73628e76fd0c2d7d57265c79b196c86a1cd01207c4b44d3c82b0944b"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_replay.rs",
+      "bytes": 9189,
+      "lines": 177,
+      "sha256": "6cadc3504d8cba665ca36dcaadd59f28bd92227a09282b8d6667ea39c9e4a3fc"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_source_tests.rs",
+      "bytes": 14054,
+      "lines": 206,
+      "sha256": "8f0ae5ea639b830a3eeda2b5656c10dd2bee787bf0296115d66b8c9462b0a22d"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_source_test_support.rs",
+      "bytes": 9122,
+      "lines": 155,
+      "sha256": "f7f994ca906c3ba95d8dbc989f6b38b9f0aadf68bd9be04b94eb760553039071"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "bytes": 17834,
+      "lines": 341,
+      "sha256": "393fc019347cc69b1dc199d87d7e40a78439e47211cfc4049236b8523e395da7"
+    }
+  ],
+  "scope": "Prospective Memory-persisted Cell semantic manifest, concrete owner prepare/append, current owner readback. No daemon composition, training row extraction, CellUpdate or new authority.",
+  "implementation_lines": 417,
+  "diff_check": {
+    "exit_code": 0,
+    "output": ""
+  },
+  "new_files_whitespace": "passed",
+  "static_peer_review": [
+    "root: full implementation and five tests/support; no remaining required change",
+    "ndu_theory: full source, original owner contracts and five tests/support; no remaining required change"
+  ],
+  "native_tests": "not_run_in_cloud; parent arranging exact-source Mac native validation",
+  "tools": {
+    "rustc": null,
+    "cargo": null,
+    "rustfmt": null,
+    "just": null
+  },
+  "scientific_training_or_sampling_run": false,
+  "tests_written": [
+    "cold Cell reopen, exact owner frozen dataset and actual Memory read, unchanged journal/witness bytes, subsequent real Memory revocation",
+    "changed original semantic input, oversized manifest input, changed frozen-request commitment and reused old-support signature reject before append",
+    "real commit-time late abstain retains physical fixture cost and original Generator propensity",
+    "real read-only Ledger witness failure retains known committed receipt and does not retry spent Cell work",
+    "valid old Decision and valid existing Replay signatures cannot attest the new Cell binding domain"
+  ],
+  "propensity": "preserved exactly as explicitly supplied and signed by Generator; no inference of 1 and no proof of conditioning completeness",
+  "clock_and_snapshot": "Memory and Ledger clocks sampled at actual owner reads/lock; successive current observations are not a cross-owner atomic snapshot",
+  "bounds": {
+    "manifest_bytes": 65536,
+    "observation_bytes": 16384,
+    "candidate_count_max": 128,
+    "cell_admissions": 1,
+    "decision_replay_bindings": 1,
+    "dataset_record_count_max": 4096
+  },
+  "wire_compatibility": "No old journal or Decision wire changes; old Memory text/Decision support is not automatically converted.",
+  "root_review": "full implementation/tests/owner-call review passed",
+  "publication_parent": "c5980584ac67f2196539859da9d4329ad6492d0b",
+  "agentd_lib_base_b_equals_c": true
+}

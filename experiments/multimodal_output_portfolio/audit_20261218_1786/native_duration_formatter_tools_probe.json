@@ -1,0 +1,149 @@
+{
+  "schema": 1,
+  "host": "mac",
+  "job_id": "1a28d005245-774e-794f",
+  "idempotency_key": "ndu-duration-fmt-tool-probe-1786-20261219-v1",
+  "request_digest": "1f81a2247c54c9e31b96c62d112c904e27a3f827dc2cdf758eff714475108585",
+  "request": {
+    "host": "mac",
+    "cwd": "/Users/qianqi/HeptaRuntimeTasks",
+    "env": {
+      "PATH": "/opt/homebrew/opt/rustup/bin:/Users/qianqi/.cargo/bin:/opt/homebrew/bin:/usr/bin:/bin:/usr/sbin:/sbin",
+      "RUSTUP_TOOLCHAIN": "1.96.0",
+      "RUSTUP_AUTO_INSTALL": "0"
+    },
+    "command": "/opt/homebrew/bin/python3 - <<'PY'\nimport hashlib, json, os, platform, shutil, subprocess, sys\nfrom pathlib import Path\nresult = {\"schema\": 1, \"scope\": \"read_only_installed_formatter_probe\", \"platform\": platform.platform(),\n          \"python_executable\": sys.executable, \"python_version\": sys.version,\n          \"rustup_toolchain\": os.environ.get(\"RUSTUP_TOOLCHAIN\"),\n          \"rustup_auto_install\": os.environ.get(\"RUSTUP_AUTO_INSTALL\"),\n          \"source_files_written\": False, \"format_build_or_test_run\": False, \"tools\": {}}\ndef run(args):\n    try:\n        p = subprocess.run(args, stdout=subprocess.PIPE, stderr=subprocess.PIPE, text=True, timeout=15)\n        return {\"command\": args, \"exit_code\": p.returncode, \"stdout\": p.stdout, \"stderr\": p.stderr}\n    except (OSError, subprocess.TimeoutExpired) as e:\n        return {\"command\": args, \"error\": type(e).__name__ + \": \" + str(e)}\nfor name in (\"just\", \"rustfmt\", \"rustc\"):\n    path = shutil.which(name)\n    item = {\"which\": path}\n    if path:\n        real = Path(path).resolve(strict=True)\n        item.update(realpath=str(real), bytes=real.stat().st_size, sha256=hashlib.sha256(real.read_bytes()).hexdigest(),\n                    version=run([path, \"--version\"]))\n    result[\"tools\"][name] = item\nrustup = shutil.which(\"rustup\")\nresult[\"rustup_which\"] = None if not rustup else run([rustup, \"which\", \"--toolchain\", \"1.96.0\", \"rustfmt\"])\nentry = result[\"rustup_which\"]\nif entry and entry.get(\"exit_code\") == 0:\n    target = Path(entry[\"stdout\"].strip()).resolve(strict=True)\n    result[\"rustfmt_actual_binary\"] = {\"path\": str(target), \"bytes\": target.stat().st_size,\n        \"sha256\": hashlib.sha256(target.read_bytes()).hexdigest(), \"version\": run([str(target), \"--version\"])}\nprint(json.dumps(result, indent=2, sort_keys=True))\nPY",
+    "idempotency_key": "ndu-duration-fmt-tool-probe-1786-20261219-v1",
+    "timeout_seconds": 60
+  },
+  "status": {
+    "at_unix_ms": 1797661938795,
+    "audit_recorded": true,
+    "automatic_retry": false,
+    "cancelled": false,
+    "exit_code": 0,
+    "job_id": "1a28d005245-774e-794f",
+    "launch_nonce": "8e2fa07c8183f85b4f2d2e98f88cf179",
+    "log_bytes": {
+      "stderr": {
+        "seen": 0,
+        "stored": 0
+      },
+      "stdout": {
+        "seen": 2637,
+        "stored": 2637
+      }
+    },
+    "log_errors": {
+      "stderr": null,
+      "stdout": null
+    },
+    "log_synced": {
+      "stderr": true,
+      "stdout": true
+    },
+    "log_truncated": {
+      "stderr": false,
+      "stdout": false
+    },
+    "output_complete": true,
+    "output_durable": true,
+    "state": "succeeded",
+    "terminal_publication_confirmed": true,
+    "terminal_publication_protocol": 1,
+    "timed_out": false
+  },
+  "stdout": {
+    "text": "{\n  \"format_build_or_test_run\": false,\n  \"platform\": \"macOS-26.6.2-arm64-arm-64bit-Mach-O\",\n  \"python_executable\": \"/opt/homebrew/opt/python@3.14/bin/python3.14\",\n  \"python_version\": \"3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]\",\n  \"rustfmt_actual_binary\": {\n    \"bytes\": 4476072,\n    \"path\": \"/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt\",\n    \"sha256\": \"d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9\",\n    \"version\": {\n      \"command\": [\n        \"/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt\",\n        \"--version\"\n      ],\n      \"exit_code\": 0,\n      \"stderr\": \"\",\n      \"stdout\": \"rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\\n\"\n    }\n  },\n  \"rustup_auto_install\": \"0\",\n  \"rustup_toolchain\": \"1.96.0\",\n  \"rustup_which\": {\n    \"command\": [\n      \"/opt/homebrew/opt/rustup/bin/rustup\",\n      \"which\",\n      \"--toolchain\",\n      \"1.96.0\",\n      \"rustfmt\"\n    ],\n    \"exit_code\": 0,\n    \"stderr\": \"\",\n    \"stdout\": \"/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt\\n\"\n  },\n  \"schema\": 1,\n  \"scope\": \"read_only_installed_formatter_probe\",\n  \"source_files_written\": false,\n  \"tools\": {\n    \"just\": {\n      \"bytes\": 5110880,\n      \"realpath\": \"/opt/homebrew/Cellar/just/1.58.0/bin/just\",\n      \"sha256\": \"bf4c17d493fcae13994243c3626d5a8272d7fb093c43881a7e3a9c697d80d213\",\n      \"version\": {\n        \"command\": [\n          \"/opt/homebrew/bin/just\",\n          \"--version\"\n        ],\n        \"exit_code\": 0,\n        \"stderr\": \"\",\n        \"stdout\": \"just 1.58.0\\n\"\n      },\n      \"which\": \"/opt/homebrew/bin/just\"\n    },\n    \"rustc\": {\n      \"bytes\": 11188704,\n      \"realpath\": \"/opt/homebrew/Cellar/rustup/1.28.2/bin/rustup-init\",\n      \"sha256\": \"a825b51cc6dbe52a1d1feed44491a04ac122a002fd833a1bf70f7dbd1dfe4b72\",\n      \"version\": {\n        \"command\": [\n          \"/opt/homebrew/opt/rustup/bin/rustc\",\n          \"--version\"\n        ],\n        \"exit_code\": 0,\n        \"stderr\": \"\",\n        \"stdout\": \"rustc 1.96.0 (ac68faa20 2026-05-25)\\n\"\n      },\n      \"which\": \"/opt/homebrew/opt/rustup/bin/rustc\"\n    },\n    \"rustfmt\": {\n      \"bytes\": 11188704,\n      \"realpath\": \"/opt/homebrew/Cellar/rustup/1.28.2/bin/rustup-init\",\n      \"sha256\": \"a825b51cc6dbe52a1d1feed44491a04ac122a002fd833a1bf70f7dbd1dfe4b72\",\n      \"version\": {\n        \"command\": [\n          \"/opt/homebrew/opt/rustup/bin/rustfmt\",\n          \"--version\"\n        ],\n        \"exit_code\": 0,\n        \"stderr\": \"\",\n        \"stdout\": \"rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\\n\"\n      },\n      \"which\": \"/opt/homebrew/opt/rustup/bin/rustfmt\"\n    }\n  }\n}\n",
+    "bytes": 2637,
+    "sha256": "7865b712e0e6505d6fb30ff24567b8251f87dd6338213edb41737b5be971586e"
+  },
+  "stderr": {
+    "text": "",
+    "bytes": 0
+  },
+  "observation": {
+    "format_build_or_test_run": false,
+    "platform": "macOS-26.6.2-arm64-arm-64bit-Mach-O",
+    "python_executable": "/opt/homebrew/opt/python@3.14/bin/python3.14",
+    "python_version": "3.14.3 (main, Feb  3 2026, 15:32:20) [Clang 17.0.0 (clang-1700.6.3.2)]",
+    "rustfmt_actual_binary": {
+      "bytes": 4476072,
+      "path": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+      "sha256": "d3bf25e0aef37bbe0951090017f8c1f913cf5ac50e8108747c6e704c2ac1f8b9",
+      "version": {
+        "command": [
+          "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt",
+          "--version"
+        ],
+        "exit_code": 0,
+        "stderr": "",
+        "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n"
+      }
+    },
+    "rustup_auto_install": "0",
+    "rustup_toolchain": "1.96.0",
+    "rustup_which": {
+      "command": [
+        "/opt/homebrew/opt/rustup/bin/rustup",
+        "which",
+        "--toolchain",
+        "1.96.0",
+        "rustfmt"
+      ],
+      "exit_code": 0,
+      "stderr": "",
+      "stdout": "/Users/qianqi/.rustup/toolchains/1.96.0-aarch64-apple-darwin/bin/rustfmt\n"
+    },
+    "schema": 1,
+    "scope": "read_only_installed_formatter_probe",
+    "source_files_written": false,
+    "tools": {
+      "just": {
+        "bytes": 5110880,
+        "realpath": "/opt/homebrew/Cellar/just/1.58.0/bin/just",
+        "sha256": "bf4c17d493fcae13994243c3626d5a8272d7fb093c43881a7e3a9c697d80d213",
+        "version": {
+          "command": [
+            "/opt/homebrew/bin/just",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "just 1.58.0\n"
+        },
+        "which": "/opt/homebrew/bin/just"
+      },
+      "rustc": {
+        "bytes": 11188704,
+        "realpath": "/opt/homebrew/Cellar/rustup/1.28.2/bin/rustup-init",
+        "sha256": "a825b51cc6dbe52a1d1feed44491a04ac122a002fd833a1bf70f7dbd1dfe4b72",
+        "version": {
+          "command": [
+            "/opt/homebrew/opt/rustup/bin/rustc",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "rustc 1.96.0 (ac68faa20 2026-05-25)\n"
+        },
+        "which": "/opt/homebrew/opt/rustup/bin/rustc"
+      },
+      "rustfmt": {
+        "bytes": 11188704,
+        "realpath": "/opt/homebrew/Cellar/rustup/1.28.2/bin/rustup-init",
+        "sha256": "a825b51cc6dbe52a1d1feed44491a04ac122a002fd833a1bf70f7dbd1dfe4b72",
+        "version": {
+          "command": [
+            "/opt/homebrew/opt/rustup/bin/rustfmt",
+            "--version"
+          ],
+          "exit_code": 0,
+          "stderr": "",
+          "stdout": "rustfmt 1.9.0-stable (ac68faa20c 2026-05-25)\n"
+        },
+        "which": "/opt/homebrew/opt/rustup/bin/rustfmt"
+      }
+    }
+  }
+}

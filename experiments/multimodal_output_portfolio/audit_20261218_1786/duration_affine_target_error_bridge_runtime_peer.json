@@ -1,0 +1,49 @@
+{
+  "schema": "hepta.ndu.duration-affine-runtime-math-peer.v1",
+  "reviewer": "/root/runtime_resources",
+  "source": {
+    "name": "duration_affine_target_error_bridge_zh.md",
+    "bytes": 24266,
+    "lines": 224,
+    "sha256": "c1b7cc659ba9dfd47b511e28d32873a79683331cee2fe6a2918bf7b066e7e435"
+  },
+  "scope": "Read-only mathematical peer of final sections 3-6, with sections 1-2 and 7-8 read for clock/source and claim context. Native source assertions are not newly re-audited by this peer.",
+  "findings": [
+    {
+      "topic": "Endpoint and information filtration",
+      "result": "pass",
+      "detail": "Physical terminal, utility maturity, and later signature are distinguished. F versus actor G is explicit. Brownian future-increment indicator has conditional mean one half at the earlier terminal, so ignoring a positive-discount tail changes the mean by the displayed positive amount. Zero tail driver is an explicit sufficient change of objective, not a timing-precision claim."
+    },
+    {
+      "topic": "Earlier Decision prefix",
+      "result": "pass",
+      "detail": "The path target composition T_sigma0=B_pre+D_pre*T_host uses the correct integrating-factor sign for driver a*y+c. It requires the original affine-y stopping-time, complete-path and integrability assumptions. The host observation does not identify an omitted prefix; the explicitly zero prefix driver is sufficient, not necessary."
+    },
+    {
+      "topic": "Intervals and derivatives, equations 1-5",
+      "result": "pass",
+      "detail": "D decreases in nonnegative delta and t; h decreases in delta and increases in t. Four-corner multiplication for signed c is conservative without independence. Time derivative of B+D*v is exp(-delta*t)*(c-delta*v), with v held as the same path continuation. Coefficient Lipschitz constants A,H,C,H,CH^2/2 are valid on the declared bounded domains."
+    },
+    {
+      "topic": "Taylor remainder, equation 6",
+      "result": "pass",
+      "detail": "For x>=0, the Lagrange exp(-x) remainder is bounded by x^(m+1)/(m+1)! because the derivative magnitude on the interval is at most one. Integrating the pointwise bound yields t*x^(m+1)/(m+2)! for h. The document separately accounts for actual arithmetic, encoding, multiplication and input-representation errors."
+    },
+    {
+      "topic": "Q32 path recurrence, equations 7-8",
+      "result": "pass",
+      "detail": "Adding and subtracting hatB+hatD*u_next and hatD*T_next gives hatD*e_next+epsilon_B+M_next*epsilon_D+q32+p. The true continuation bound M_next, rather than only the projected numerical range, is required. If true T_i lies in the projection interval, nonexpansiveness removes p_i. The product-weight expansion and geometric/linear cases are correct; no strict discount or independence is assumed."
+    },
+    {
+      "topic": "Terminal/event costs, Q24, and law",
+      "result": "pass",
+      "detail": "Event fees use declared utility units and positions; terminal fee is discounted while initial fee is not. All path bounds must include event fees. Final Q24 rounding adds one q24 after an explicit domain check, while the recursive kernel remains Q32. Conditional-expectation transfer is valid only for the same law with defined targets, and success-only selection is not silently promoted to the original law."
+    }
+  ],
+  "required_corrections": [],
+  "limitations": [
+    "No numerical fit, sampling, decoding, or native gate was run for this peer.",
+    "This does not prove clock calibration, producer completeness, terminal measurability of actual data, or native deployment authorization.",
+    "This is the bounded affine-y subclass; no general non-affine NDU or global multimodal policy proof is claimed."
+  ]
+}

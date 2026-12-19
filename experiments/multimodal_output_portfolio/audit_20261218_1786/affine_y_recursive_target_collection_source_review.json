@@ -1,0 +1,61 @@
+{
+  "schema": "hepta.ndu.source-and-derivation-scope.v1",
+  "author": "/root/ndu_theory",
+  "date": "2026-12-18",
+  "base_commit": "f736b280ced10b7ccdbf2df616cae32ebc12649d",
+  "document": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/affine_y_recursive_target_collection_zh.md",
+    "sha256": "54489108445799ad284843846aa0eb6cc70f641b6c582a5b82d4cdb4f3c82ddf",
+    "bytes": 8284,
+    "lines": 83
+  },
+  "sources": [
+    {
+      "path": "codex-rs/hepta-learning-ledger/src/model.rs",
+      "blob": "ebdec3db9e6c28a7abacffc332d37c0fd6e2e22d",
+      "sha256": "fb5aa0c5716d1f75ec424dee4951a1f9b610225af6d0de2538ed4664cf7f2ad8",
+      "read_scope": "AuthenticatedDecisionRecordV2 / AuthenticatedOutcomeRecordV2 complete definitions, targeted duration/successor search"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_decision_source.rs",
+      "blob": "33f71456f1a520ec341058b62dde3ee9d4cb3eec",
+      "sha256": "54bed7d428ba89816536625a71c14b28947a444140e2828ac146574d811c52c0",
+      "read_scope": "full source manifest and exact original semantic-input relation"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "blob": "2667756f1e6e0c603cfc805096dcad0c4600ecbb",
+      "sha256": "bee074933e0611b97d22bbcc1ea1e7f36d1303ab116ea6d3672aedc6c60b952f",
+      "read_scope": "full prior peer and current profile/freeze source section"
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_cohort.rs",
+      "blob": "fb6df7d37c6d9b715cc183a1a37052d44be97e46",
+      "sha256": "5b0f3a3c544d6ea13390ac332888b5e5dc86da90244fef1840fb9680a24d41db",
+      "read_scope": "full prior peer and current one-Decision-per-episode/Outcome join"
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/recursive.rs",
+      "blob": "e471d92e69c160f9f5c82727e1ce6b7a1be0ed2d",
+      "sha256": "8f5b71cbbc217d4b07a0d4797944eedf5d3c3bd3884cd6fbcb304a48318102fb",
+      "read_scope": "full module, including discount caps, nonempty bounded events, rounding, projection and provenance disclaimer"
+    }
+  ],
+  "specific_gaps": [
+    "Signed episode segment start/end and common clock are absent from current Decision/Outcome relation.",
+    "Current K admits exactly one Decision per episode and does not turn a cohort into an ordered transition path.",
+    "Existing pure recursive utility accepts discount in [0,1] and projects each result; this is not an unrestricted affine continuous BSDE solver."
+  ],
+  "proposed_scope": "Future owner-derived affine-y segment collection, fixed a<=0 profile and real successor/terminal relation; no new solver or wire is implemented.",
+  "verification": {
+    "source_edits": false,
+    "science_or_native_execution": false,
+    "no_claim_of_target_collection_completion": true
+  },
+  "peer_clarification": {
+    "reviewer": "/root/runtime_resources",
+    "previous_document_sha256": "3314e227936d5de16c515ee381a691c9e1544159d32b5e15208a46f4783b8664",
+    "change": "Distinguish complete true-path target bound from a bootstrap continuation target; the latter requires its own remaining-horizon bound or explicit continuation-error margin. No formula/source/scientific result changed.",
+    "core_math_peer": "passed; no sampling, fitting or native execution"
+  }
+}

@@ -1,0 +1,823 @@
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort.rs
+index d848058451..fb6df7d37c 100644
+--- a/codex-rs/hepta-agentd/src/cell_terminal_cohort.rs
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort.rs
+@@ -19,6 +19,14 @@ use crate::{AgentdIntuitionPolicyError, AgentdSharedReplayHostV1, CellDecisionRe
+ use super::{CellTerminalHeadErrorV1 as Error, CellTerminalHeadProfileV1,
+     cell_terminal_feature_schema_v1, cell_terminal_head_scope_v1, terminal_q24};
+ 
++#[path = "cell_terminal_cohort_publication.rs"]
++mod publication;
++pub use publication::CellTerminalCohortPublicationBindingV1;
++pub use publication::CellTerminalCohortPublicationDescriptorV1;
++pub use publication::CellTerminalCohortHeadLoadSpecV1;
++pub use publication::PublishedCellTerminalCohortHeadV1;
++pub use publication::LoadedCellTerminalCohortHeadV1;
++
+ struct FrozenData {
+     observed: CellDecisionReplayCohortV1,
+     profile: CellTerminalHeadProfileV1,
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs
+new file mode 100644
+index 0000000000..d7b7826c05
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication.rs
+@@ -0,0 +1,209 @@
++//! Exact publication bindings for the complete K terminal-mean cohort.
++//! These descriptors name bytes and provenance; they create no authority.
++
++use codex_hepta_learning_artifacts as artifacts;
++use codex_hepta_neuron::CellHeadPayloadPinV1;
++use codex_hepta_neuron::MAX_CELL_HEAD_PAYLOAD_BYTES_V1;
++use codex_hepta_neuron::MaskedHeadStatisticsV1;
++use codex_hepta_neuron::encode_cell_head_payload_v1;
++use codex_hepta_types::Digest32;
++
++use crate::decision_replay_binding_payload_v1;
++use crate::CellTerminalHeadErrorV1;
++use super::CellTerminalCohortFitAttemptV1;
++use super::FrozenCellTerminalCohortV1;
++use super::cell_terminal_head_scope_v1;
++
++#[path = "cell_terminal_cohort_publication_runtime.rs"]
++mod runtime;
++pub use runtime::LoadedCellTerminalCohortHeadV1;
++
++use crate::CellTerminalHeadPublicationErrorV1 as Error;
++
++/// Independently retained expectations, never a training or use grant. A cold
++/// loader relies on the existing admission/registry trust for the recorded fit;
++/// it does not rerun or independently prove that numerical execution occurred.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellTerminalCohortPublicationBindingV1 {
++    pub head_pin: CellHeadPayloadPinV1,
++    pub payload_bytes: u64,
++    pub dataset_digest: Digest32,
++    pub objective_digest: Digest32,
++    pub profile_digest: Digest32,
++    pub normalization_digest: Digest32,
++    pub source_closure_digest: Digest32,
++    pub statistics_digest: Digest32,
++    pub fit_digest: Digest32,
++    pub prior_digest: Digest32,
++}
++
++/// Deterministic inputs for the existing publisher's manifest and signed head.
++/// Publication recomputes this from the private K attempt before accepting bytes.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellTerminalCohortPublicationDescriptorV1 {
++    pub binding: CellTerminalCohortPublicationBindingV1,
++    pub payload: Vec<u8>,
++}
++
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct CellTerminalCohortHeadLoadSpecV1 {
++    pub binding: CellTerminalCohortPublicationBindingV1,
++    pub manifest: artifacts::ValidatedArtifactManifestV2,
++    pub owner_trust_digest: Digest32,
++    pub storage_binding: Digest32,
++    pub withdrawal_scope_digest: Digest32,
++}
++
++/// Original durable ACK plus independent reload expectations. K's private cohort
++/// and signatures still need their existing host retention and current re-read.
++#[derive(Clone, Debug, Eq, PartialEq)]
++pub struct PublishedCellTerminalCohortHeadV1 {
++    pub receipt: artifacts::ArtifactPublicationReceiptV1,
++    pub load_spec: CellTerminalCohortHeadLoadSpecV1,
++}
++
++struct FrozenBinding {
++    profile: Digest32,
++    statistics: Digest32,
++    source: Digest32,
++}
++
++fn frozen_binding(frozen: &FrozenCellTerminalCohortV1) -> Result<FrozenBinding, Error> {
++    let data = &frozen.data;
++    let observed = &data.observed;
++    let bindings: std::collections::BTreeMap<_, _> = observed.bindings().iter()
++        .map(|signed| (signed.binding.decision_record_id.clone(), signed)).collect();
++    if data.rows.is_empty() || data.rows.len() != observed.entries().len()
++        || data.outcomes.len() != data.rows.len() || bindings.len() != data.rows.len()
++        || observed.bindings().len() != bindings.len()
++    { return Err(Error::Binding("complete cohort publication relations")); }
++    let profile = Digest32::of_bytes(cell_terminal_head_scope_v1(&data.profile)?.as_bytes());
++    let statistics = MaskedHeadStatisticsV1::from_rows(data.profile.contract.clone(), &data.rows)
++        .and_then(|value| value.digest()).map_err(CellTerminalHeadErrorV1::from)?;
++    let mut bytes = b"hepta.agentd.cell-terminal-cohort.publication-source.v1\0".to_vec();
++    for digest in [profile, statistics, observed.dataset().snapshot.dataset_digest,
++        observed.signed_replay_relations_digest()] {
++        bytes.extend_from_slice(digest.as_array());
++    }
++    bytes.extend_from_slice(&(observed.records().len() as u64).to_be_bytes());
++    for record in observed.records() {
++        bytes.extend_from_slice(record.event_digest.as_array());
++        bytes.extend_from_slice(record.chain_digest.as_array());
++    }
++    bytes.extend_from_slice(&(data.rows.len() as u64).to_be_bytes());
++    for ((entry, row), outcome_index) in observed.entries().zip(&data.rows).zip(&data.outcomes) {
++        let outcome = observed.records().get(*outcome_index).ok_or(Error::Binding("cohort Outcome index"))?;
++        let receipt = &entry.cell.checkpoint.receipt;
++        for digest in [entry.decision.event_digest, row.sample_id, outcome.event_digest, outcome.chain_digest,
++            receipt.operation_digest, receipt.semantic_request_digest, receipt.checkpoint_after, receipt.model_output_digest] {
++            bytes.extend_from_slice(digest.as_array());
++        }
++        for value in [entry.source.policy_id().as_str(), entry.source.source_support_digest().as_str()] {
++            bytes.extend_from_slice(&(value.len() as u64).to_be_bytes());
++            bytes.extend_from_slice(value.as_bytes());
++        }
++        bytes.extend_from_slice(&entry.source.policy_revision().to_be_bytes());
++        // Exact original relation is keyed by Decision ID, never caller order.
++        let signed = bindings.get(entry.decision.event.record_id())
++            .ok_or(Error::Binding("original cohort Decision relation"))?;
++        for part in [decision_replay_binding_payload_v1(&signed.binding)?, signed.evidence.signing_bytes()] {
++            bytes.extend_from_slice(&(part.len() as u64).to_be_bytes());
++            bytes.extend_from_slice(&part);
++        }
++        bytes.extend_from_slice(&signed.evidence.signature);
++    }
++    // Neither read time nor the later Cell head changes this historical identity.
++    Ok(FrozenBinding { profile, statistics, source: Digest32::of_bytes(&bytes) })
++}
++
++impl CellTerminalCohortPublicationDescriptorV1 {
++    pub fn from_attempt(attempt: &CellTerminalCohortFitAttemptV1) -> Result<Self, Error> {
++        let fit = attempt.result().map_err(|_| Error::Binding("cohort fit is not usable"))?;
++        let frozen = &attempt.frozen;
++        let context = frozen_binding(frozen)?;
++        if fit.authority.grants_any() || fit.statistics_digest != context.statistics {
++            return Err(Error::Binding("original numerical fit"));
++        }
++        let head = &fit.candidate;
++        let payload = encode_cell_head_payload_v1(head)?;
++        let binding = CellTerminalCohortPublicationBindingV1 {
++            head_pin: CellHeadPayloadPinV1 { payload_digest: Digest32::of_bytes(&payload),
++                cell_id: head.cell_id().clone(), generation: head.generation(), encoder_digest: head.encoder_digest(),
++                head_digest: head.head_digest(), input_width: head.input_width(), action_width: head.action_width() },
++            payload_bytes: payload.len() as u64, dataset_digest: frozen.data.observed.dataset().snapshot.dataset_digest,
++            objective_digest: frozen.data.profile.contract.objective_digest, profile_digest: context.profile,
++            normalization_digest: frozen.data.profile.contract.normalization_digest, source_closure_digest: context.source,
++            statistics_digest: context.statistics, fit_digest: fit.fit_digest, prior_digest: frozen.data.profile.contract.prior_digest,
++        };
++        Ok(Self { binding, payload })
++    }
++}
++
++impl CellTerminalCohortPublicationBindingV1 {
++    pub fn schema_profile_digest() -> Digest32 {
++        Digest32::of_bytes(b"hepta.agentd.cell-terminal-cohort.canonical-head-payload.v1")
++    }
++
++    pub fn lineage_digests(&self) -> Vec<Digest32> {
++        let mut values = vec![self.head_pin.head_digest, self.fit_digest, self.statistics_digest,
++            self.prior_digest, self.profile_digest, self.source_closure_digest];
++        values.sort_unstable(); values.dedup(); values
++    }
++
++    fn require_frozen(&self, frozen: &FrozenCellTerminalCohortV1) -> Result<(), Error> {
++        let context = frozen_binding(frozen)?;
++        let contract = &frozen.data.profile.contract;
++        if self.dataset_digest != frozen.data.observed.dataset().snapshot.dataset_digest
++            || self.objective_digest != contract.objective_digest || self.prior_digest != contract.prior_digest
++            || self.normalization_digest != contract.normalization_digest || self.profile_digest != context.profile
++            || self.statistics_digest != context.statistics || self.source_closure_digest != context.source
++            || self.head_pin.generation != contract.generation.next().map_err(|_| Error::Binding("critic generation"))?
++            || self.head_pin.encoder_digest != contract.encoder_digest
++            || self.head_pin.input_width != contract.feature_width || self.head_pin.action_width != contract.action_ids.len()
++        { return Err(Error::Binding("frozen source and candidate pins")); }
++        Ok(())
++    }
++
++    fn require_manifest(&self, validated: &artifacts::ValidatedArtifactManifestV2, now: u64) -> Result<(), Error> {
++        if artifacts::validate_artifact_manifest_v2(validated.manifest.clone(), now)? != *validated {
++            return Err(Error::Binding("complete V2 manifest"));
++        }
++        let value = &validated.manifest;
++        if value.kind != artifacts::ArtifactKind::Parameters || value.provenance_mode != artifacts::ProvenanceModeV1::DatasetDerived
++            || value.generation != self.head_pin.generation || value.source_dataset_digests != [self.dataset_digest]
++            || value.bytes_digest != self.head_pin.payload_digest || value.encoded_size_bytes != self.payload_bytes
++            || self.payload_bytes == 0 || self.payload_bytes > MAX_CELL_HEAD_PAYLOAD_BYTES_V1 as u64
++            || value.objective_class_digest != self.objective_digest || value.compatibility_digest != self.profile_digest
++            || value.normalization_digest != self.normalization_digest || value.schema_profile_digest != Self::schema_profile_digest()
++            || value.lineage_digests != self.lineage_digests() || !value.predecessor_ids.is_empty() || value.rollback_predecessor.is_some()
++        { return Err(Error::Binding("first head publication manifest")); }
++        Ok(())
++    }
++}
++
++impl CellTerminalCohortHeadLoadSpecV1 {
++    fn compatibility_manifest(&self) -> artifacts::ArtifactManifest {
++        let value = &self.manifest.manifest;
++        artifacts::ArtifactManifest { artifact_id: value.artifact_id.clone(), kind: value.kind, generation: value.generation,
++            predecessor_id: None, content_digest: value.bytes_digest, objective_digest: value.objective_class_digest,
++            support_digest: self.manifest.manifest_digest, producer_id: value.producer_id.clone(),
++            compatibility_digest: value.compatibility_digest, encoded_size_bytes: value.encoded_size_bytes }
++    }
++
++    fn require_owner(&self, owner: &artifacts::LearningArtifactOwnerService, now: u64) -> Result<(), Error> {
++        self.binding.require_manifest(&self.manifest, now)?;
++        if self.owner_trust_digest.is_zero() || self.storage_binding.is_zero()
++            || self.owner_trust_digest != owner.trust_digest()
++            || owner.withdrawal_registry().scope_digest() != Some(self.withdrawal_scope_digest)
++            || owner.withdrawal_registry().admit_manifest(self.manifest.manifest.clone(), now)? != self.manifest
++        { return Err(Error::Binding("current artifact owner and dataset eligibility")); }
++        Ok(())
++    }
++
++    fn require_view(&self, view: &artifacts::VerifiedCurrentRegistryViewV1) -> Result<(), Error> {
++        if view.trust_digest() != self.owner_trust_digest || view.receipt().binding != self.storage_binding
++            || view.registry().manifest(&self.manifest.manifest.artifact_id) != Some(&self.compatibility_manifest())
++        { return Err(Error::Binding("current complete registry manifest")); }
++        Ok(())
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs
+new file mode 100644
+index 0000000000..6112ca16d4
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_runtime.rs
+@@ -0,0 +1,162 @@
++//! Same artifact owner, original ACK recovery, and current-source read-only use.
++
++use std::fs::File;
++use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
++use codex_hepta_learning_ledger::LedgerRecord;
++use codex_hepta_neuron::AnchorWitnessStore;
++use codex_hepta_neuron::CellDefinitionV1;
++use codex_hepta_neuron::CellHeadOutputV1;
++use codex_hepta_neuron::CellHeadV1;
++use codex_hepta_neuron::CellOwnerJournalV1;
++use codex_hepta_neuron::SharedFeatureBatchV1;
++use codex_hepta_neuron::load_pinned_cell_head_payload_v1;
++use crate::AgentdIntuitionPolicyError;
++use crate::AgentdSharedReplayHostV1;
++use crate::IntuitionPolicyLearningSink;
++use super::*;
++
++/// Only this checked wrapper exposes evaluation. Head parameters come from the
++/// actual published file, while K cohort provenance still needs host-retained inputs.
++/// Every evaluation repeats successive current owner reads. No cross-owner
++/// atomic snapshot or continuing use authority is created.
++pub struct LoadedCellTerminalCohortHeadV1 {
++    frozen: FrozenCellTerminalCohortV1,
++    spec: CellTerminalCohortHeadLoadSpecV1,
++    head: CellHeadV1,
++    cache: Option<artifacts::RevalidatingCandidate>,
++}
++
++fn now_ms() -> Result<u64, Error> {
++    Ok(crate::authbus_ingress::now_ms().map_err(AgentdIntuitionPolicyError::FinalClock)?)
++}
++
++// Pure validation of the already owner-read records and original credentials.
++// Production calls this only with its actual clock after the final file I/O.
++fn validate_final_source_at(frozen: &FrozenCellTerminalCohortV1, records: &[&LedgerRecord],
++    verifier: &LearningEvidenceVerifierV1, now: u64) -> Result<(), Error>
++{
++    super::super::validate_final_sources(frozen.observed(), records, verifier, now)?;
++    Ok(())
++}
++
++// K has already read every Memory source and Cell history. Refresh the actual Ledger projection,
++// then sample time after its I/O/lock wait and verify the original source and
++// signed relations. The bounded consumer performs no further await or file I/O.
++fn with_final_source_check<T>(frozen: &FrozenCellTerminalCohortV1, learning: &IntuitionPolicyLearningSink,
++    consume: impl FnOnce(u64) -> Result<T, Error>) -> Result<T, Error>
++{
++    learning.with_writer(|writer| {
++        let records = writer.read_dataset_records(frozen.observed().dataset(), now_ms()?).map_err(CellTerminalHeadErrorV1::from)?;
++        let now = now_ms()?;
++        validate_final_source_at(frozen, &records, writer.verifier(), now)?;
++        drop(records);
++        consume(now)
++    })?
++}
++
++impl AgentdSharedReplayHostV1 {
++    /// The caller retains its exact original request for historical recovery.
++    /// Signed admission/head contents stay unchanged; only observed now is fresh.
++    #[allow(clippy::too_many_arguments)]
++    pub async fn publish_cell_terminal_cohort_head_v1<W: AnchorWitnessStore>(
++        &self, attempt: &CellTerminalCohortFitAttemptV1, cell: &mut CellOwnerJournalV1<W>,
++        definition: &CellDefinitionV1, learning: &IntuitionPolicyLearningSink,
++        owner: &mut artifacts::LearningArtifactOwnerService, request: &artifacts::LearningArtifactPublishRequestV1,
++    ) -> Result<PublishedCellTerminalCohortHeadV1, Error> {
++        let descriptor = CellTerminalCohortPublicationDescriptorV1::from_attempt(attempt)?;
++        descriptor.binding.require_manifest(&request.admission.validated_manifest, request.admission.admitted_at)?;
++        if request.payload != descriptor.payload { return Err(Error::Binding("actual K cohort candidate payload")); }
++        if let Err(source) = self.revalidate_cell_terminal_cohort_v1(attempt.frozen(), cell, definition, learning).await {
++            return match owner.acknowledged_publication_receipt(request)? {
++                Some(receipt) => Err(Error::AcknowledgedUnavailable { receipt: Box::new(receipt), source: Box::new(source.into()) }),
++                None => Err(source.into()),
++            };
++        }
++        let spec = CellTerminalCohortHeadLoadSpecV1 { binding: descriptor.binding,
++            manifest: request.admission.validated_manifest.clone(), owner_trust_digest: owner.trust_digest(),
++            storage_binding: request.signed_current_head.binding, withdrawal_scope_digest: request.admission.withdrawal_scope_digest };
++        let mut submitted = request.clone();
++        submitted.now = now_ms()?;
++        let receipt = owner.publish(submitted)?;
++        // Nothing after a durable ACK may discard it or masquerade as no work.
++        let after = async {
++            self.revalidate_cell_terminal_cohort_v1(attempt.frozen(), cell, definition, learning).await?;
++            let now = now_ms()?;
++            spec.require_owner(owner, now)?;
++            let current = owner.current_registry_view(now)?;
++            spec.require_view(&current)?;
++            with_final_source_check(attempt.frozen(), learning, |final_now| {
++                spec.require_owner(owner, final_now)?;
++                owner.revalidate_current_registry_view(&current, final_now)?;
++                Ok(())
++            })?;
++            Ok::<(), Error>(())
++        }.await;
++        if let Err(source) = after {
++            return Err(Error::AcknowledgedUnavailable { receipt: Box::new(receipt), source: Box::new(source) });
++        }
++        Ok(PublishedCellTerminalCohortHeadV1 { receipt, load_spec: spec })
++    }
++
++    /// Reopen real owner files using independently retained exact expectations
++    /// and a currently re-read K cohort. This is not full daemon provenance recovery
++    /// and does not recompute or re-prove the originally recorded numeric fit.
++    #[allow(clippy::too_many_arguments)]
++    pub async fn load_cell_terminal_cohort_head_v1<W: AnchorWitnessStore>(
++        &self, frozen: FrozenCellTerminalCohortV1, spec: CellTerminalCohortHeadLoadSpecV1,
++        snapshot: File, payload: File, cell: &mut CellOwnerJournalV1<W>, definition: &CellDefinitionV1,
++        learning: &IntuitionPolicyLearningSink, owner: &artifacts::LearningArtifactOwnerService,
++    ) -> Result<LoadedCellTerminalCohortHeadV1, Error> {
++        self.revalidate_cell_terminal_cohort_v1(&frozen, cell, definition, learning).await?;
++        spec.binding.require_frozen(&frozen)?;
++        let now = now_ms()?;
++        spec.require_owner(owner, now)?;
++        let current = owner.current_registry_view(now)?;
++        spec.require_view(&current)?;
++        let candidate = artifacts::load_pinned_candidate(snapshot, payload, artifacts::PinnedCandidateSpec {
++            registry_receipt: current.receipt(), manifest: spec.compatibility_manifest(),
++        })?;
++        let head = load_pinned_cell_head_payload_v1(candidate.bytes(), &spec.binding.head_pin)?;
++        self.revalidate_cell_terminal_cohort_v1(&frozen, cell, definition, learning).await?;
++        let now = now_ms()?;
++        spec.require_owner(owner, now)?;
++        let current = owner.current_registry_view(now)?;
++        spec.require_view(&current)?;
++        let mut cache = artifacts::RevalidatingCandidate::new(candidate);
++        with_final_source_check(&frozen, learning, |final_now| {
++            spec.require_owner(owner, final_now)?;
++            owner.revalidate_current_registry_view(&current, final_now)?;
++            cache.with_current(current, |_| ())?;
++            Ok(())
++        })?;
++        Ok(LoadedCellTerminalCohortHeadV1 { frozen, spec, head, cache: Some(cache) })
++    }
++
++    /// Any source/currentness error permanently closes this handle. A bad
++    /// numerical input retains a current cache but still fails original evaluate.
++    /// No asynchronous operation occurs after the final owner check.
++    #[allow(clippy::too_many_arguments)]
++    pub async fn evaluate_cell_terminal_cohort_head_v1<W: AnchorWitnessStore>(
++        &self, model: &mut LoadedCellTerminalCohortHeadV1, batch: &SharedFeatureBatchV1,
++        cell: &mut CellOwnerJournalV1<W>, definition: &CellDefinitionV1,
++        learning: &IntuitionPolicyLearningSink, owner: &artifacts::LearningArtifactOwnerService,
++    ) -> Result<CellHeadOutputV1, Error> {
++        let mut cache = model.cache.take().ok_or(Error::Closed)?;
++        self.revalidate_cell_terminal_cohort_v1(&model.frozen, cell, definition, learning).await?;
++        let now = now_ms()?;
++        model.spec.require_owner(owner, now)?;
++        let current = owner.current_registry_view(now)?;
++        model.spec.require_view(&current)?;
++        let output = with_final_source_check(&model.frozen, learning, |final_now| {
++            model.spec.require_owner(owner, final_now)?;
++            owner.revalidate_current_registry_view(&current, final_now)?;
++            Ok(cache.with_current(current, |_| model.head.evaluate(batch))?)
++        })?;
++        model.cache = Some(cache);
++        Ok(output?)
++    }
++}
++
++#[cfg(test)]
++#[path = "cell_terminal_cohort_publication_tests.rs"]
++mod tests;
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs
+new file mode 100644
+index 0000000000..8d5ddf0967
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_test_support.rs
+@@ -0,0 +1,140 @@
++//! Synthetic numeric data/credentials, original durable owners and actual files.
++use std::fs::File;
++use std::fs::OpenOptions;
++use std::path::{Path, PathBuf};
++use codex_hepta_learning_ledger::DatasetSnapshotReceiptV3;
++use codex_hepta_neuron::{FileAnchorWitnessStore, JournalAnchor, JournalScope, WitnessStoreError};
++use codex_hepta_types::{FixedQ32, Generation};
++use ed25519_dalek::{Signer, SigningKey};
++use crate::SignedDecisionReplayBindingV1;
++use super::*;
++use super::head_support::{CommitTiming, GrantScope};
++use super::cohort_support::{Case, SecondRow};
++use crate::CellTerminalHeadPublicationErrorV1 as PublicationError;
++
++pub(super) struct Prepared {
++    pub case: Case,
++    pub dataset: DatasetSnapshotReceiptV3,
++    pub relations: Vec<SignedDecisionReplayBindingV1>,
++    pub attempt: CellTerminalCohortFitAttemptV1,
++    pub request: artifacts::LearningArtifactPublishRequestV1,
++    pub owner: artifacts::LearningArtifactOwnerService,
++    pub root: PathBuf,
++}
++
++impl Prepared {
++    pub async fn publish(&mut self) -> Result<PublishedCellTerminalCohortHeadV1, PublicationError> {
++        self.case.bound.host.publish_cell_terminal_cohort_head_v1(&self.attempt, &mut self.case.bound.cell, &definition(),
++            &self.case.bound.fixture.learning, &mut self.owner, &self.request).await
++    }
++    pub async fn load(&mut self, spec: CellTerminalCohortHeadLoadSpecV1) -> Result<LoadedCellTerminalCohortHeadV1, PublicationError> {
++        let row = self.case.freeze(&self.dataset, &self.relations).await?;
++        let (snapshot, payload) = files(&self.root, &self.owner, &spec);
++        self.case.bound.host.load_cell_terminal_cohort_head_v1(row, spec, snapshot, payload, &mut self.case.bound.cell,
++            &definition(), &self.case.bound.fixture.learning, &self.owner).await
++    }
++}
++
++pub(super) async fn prepare() -> Prepared {
++    let mut case = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")],
++        SecondRow::Terminal(FixedQ32::from_raw(2 << 32)), GrantScope::ExactProfile).await;
++    let (dataset, relations) = case.dataset("cohort-publication-dataset");
++    let frozen = case.freeze(&dataset, &relations).await.expect("complete original sources");
++    let attempt = case.bound.host.fit_cell_terminal_cohort_v1(&frozen, &mut case.bound.cell, &definition(),
++        &case.bound.fixture.learning, &case.bound.base,
++        codex_hepta_neuron::MaskedHeadRidgeConfigV1 { lambda_q24: 1 << 24, maximum_parameter_error_q24: 16 })
++        .await.expect("one N2 fixture numeric attempt");
++    let descriptor = CellTerminalCohortPublicationDescriptorV1::from_attempt(&attempt).expect("valid K fit");
++    let root = case.bound.fixture.root.path().join("cohort-head-artifacts");
++    let owner = runtime::artifact_owner(&root, case.bound.fixture.signing.now);
++    let request = publication_request(&descriptor, &owner);
++    Prepared { case, dataset, relations, attempt, request, owner, root }
++}
++
++// The independent fixture authority signs the exact declared registration.
++// Production L receives this existing signed request and owns no signing key.
++fn publication_request(descriptor: &CellTerminalCohortPublicationDescriptorV1, owner: &artifacts::LearningArtifactOwnerService)
++    -> artifacts::LearningArtifactPublishRequestV1
++{
++    let now = now_ms().expect("host clock");
++    let b = &descriptor.binding;
++    let admission = artifacts::admit_manifest_at_withdrawal_head_v3(owner.withdrawal_registry(),
++        owner.withdrawal_registry().head_digest(), artifacts::LearningArtifactManifestV2 {
++            artifact_id: id("fixture-trained-terminal-cohort-head"), kind: artifacts::ArtifactKind::Parameters,
++            generation: b.head_pin.generation, provenance_mode: artifacts::ProvenanceModeV1::DatasetDerived,
++            source_dataset_digests: vec![b.dataset_digest], lineage_digests: b.lineage_digests(),
++            predecessor_ids: vec![], rollback_predecessor: None, bytes_digest: b.head_pin.payload_digest,
++            encoded_size_bytes: b.payload_bytes, training_code_digest: d("fixture-head-training-code"),
++            runtime_tuple_digest: d("fixture-q24-head-runtime"), device_profile_digest: d("fixture-head-device"),
++            objective_class_digest: b.objective_digest, compatibility_digest: b.profile_digest,
++            schema_profile_digest: CellTerminalCohortPublicationBindingV1::schema_profile_digest(),
++            normalization_digest: b.normalization_digest, producer_id: id("native-cell-producer"),
++            created_at: now, expires_at: now + 30_000,
++        }, now).expect("original withdrawal-bound manifest");
++    let operation_id = id("publish-terminal-cohort-head");
++    let predecessor = owner.registry().snapshot().head_digest;
++    let preview = artifacts::ArtifactPublicationTransactionV1::begin(operation_id.clone(), admission.clone(),
++        owner.withdrawal_registry(), owner.registry(), predecessor, now).expect("independent pure preview");
++    let value = &admission.validated_manifest.manifest;
++    let mut staged = owner.registry().clone();
++    staged.append(artifacts::ArtifactEvent::Register {
++        event_id: id(&format!("artifact-publication:{}", preview.intent().intent_digest)),
++        manifest: artifacts::ArtifactManifest { artifact_id: value.artifact_id.clone(), kind: value.kind,
++            generation: value.generation, predecessor_id: None, content_digest: value.bytes_digest,
++            objective_digest: value.objective_class_digest, support_digest: admission.validated_manifest.manifest_digest,
++            producer_id: value.producer_id.clone(), compatibility_digest: value.compatibility_digest, encoded_size_bytes: value.encoded_size_bytes },
++    }).expect("authority's expected compatibility registration");
++    let key = SigningKey::from_bytes(&[9; 32]);
++    let mut signed_current_head = artifacts::SignedCurrentArtifactHeadV1 {
++        withdrawal_scope_digest: owner.withdrawal_registry().scope_digest().expect("scope"), binding: d("native-artifact-binding"),
++        witness: artifacts::RegistryHeadWitnessV1 { registry_id: id("native-artifacts"), generation: Generation::new(1).expect("fixture genesis"),
++            head_digest: staged.snapshot().head_digest, predecessor_head_digest: predecessor, authority_epoch: 1,
++            signer_id: id("native-artifact-authority"), signing_key_digest: Digest32::of_bytes(&key.verifying_key().to_bytes()),
++            issued_at: now, expires_at: now + 30_000 }, signature: [0; 64],
++    };
++    signed_current_head.signature = key.sign(&signed_current_head.signing_bytes()).to_bytes();
++    // Deliberately stale caller observation: L must obtain its actual host time.
++    artifacts::LearningArtifactPublishRequestV1 { operation_id, admission, payload: descriptor.payload.clone(),
++        signed_current_head, expected_registry_predecessor_head: predecessor, now: 0 }
++}
++
++pub(super) fn paths(root: &Path, owner: &artifacts::LearningArtifactOwnerService, spec: &CellTerminalCohortHeadLoadSpecV1) -> (PathBuf, PathBuf) {
++    let current = owner.current_registry_view(now_ms().expect("clock")).expect("real current registry");
++    let receipt = current.receipt();
++    (root.join("registries").join(format!("{}-{}.snapshot", receipt.head_digest, receipt.file_digest)),
++        root.join("payloads").join(format!("{}-{}.bin", spec.manifest.manifest.artifact_id, spec.binding.head_pin.payload_digest)))
++}
++
++pub(super) fn files(root: &Path, owner: &artifacts::LearningArtifactOwnerService, spec: &CellTerminalCohortHeadLoadSpecV1) -> (File, File) {
++    let (snapshot, payload) = paths(root, owner, spec);
++    (File::open(snapshot).expect("actual owner snapshot"), File::open(payload).expect("actual owner payload"))
++}
++
++/// Fault only after the real artifact owner has durably ACKed. Before that,
++/// every witness operation is delegated to the original recovered file store.
++pub(super) struct FailAfterAck {
++    inner: FileAnchorWitnessStore,
++    ack_path: PathBuf,
++}
++impl AnchorWitnessStore for FailAfterAck {
++    fn current(&self) -> Result<Option<JournalAnchor>, WitnessStoreError> {
++        if self.ack_path.exists() { return Err(WitnessStoreError::Io(std::io::ErrorKind::PermissionDenied)); }
++        self.inner.current()
++    }
++    fn compare_and_swap(&mut self, expected: Option<JournalAnchor>, next: JournalAnchor) -> Result<(), WitnessStoreError> {
++        self.inner.compare_and_swap(expected, next)
++    }
++}
++
++pub(super) fn post_ack_failing_cell(root: &Path, artifacts_root: &Path, operation: &codex_hepta_types::StableId)
++    -> CellOwnerJournalV1<FailAfterAck>
++{
++    let file = |name| OpenOptions::new().read(true).write(true).open(root.join(name)).expect("existing Cell file");
++    let inner = FileAnchorWitnessStore::open(file("cell-witness"), JournalScope {
++        scope_digest: d("separate-cell-witness"), objective_digest: d("native-objective"),
++    }, Generation::new(1).expect("original generation"), 64).expect("original witness recovery");
++    let ack_path = artifacts_root.join("transactions").join(format!("{}-4.checkpoint", Digest32::of_bytes(operation.as_str().as_bytes())));
++    CellOwnerJournalV1::open(file("cell-journal"), FailAfterAck { inner, ack_path }, vec![codex_hepta_neuron::CellJournalPartitionV1 {
++        definition: definition(), scope: source_support::input().scope, source_frontier: d("frontier"), writer_epoch: 1,
++    }], 64).expect("real Cell replay before fault")
++}
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_tests.rs b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_tests.rs
+new file mode 100644
+index 0000000000..361da56d21
+--- /dev/null
++++ b/codex-rs/hepta-agentd/src/cell_terminal_cohort_publication_tests.rs
+@@ -0,0 +1,237 @@
++//! Real publication/reopen paths; labels, credentials and named I/O fault are fixtures.
++use codex_hepta_types::{FixedQ32, Generation};
++use std::collections::BTreeMap;
++use crate::{CellTerminalHeadProfileV1, CellDecisionSourceErrorV1, SharedTerminalCellError,
++    DecisionReplayBindingErrorV1, cell_terminal_feature_schema_v1, cell_terminal_head_scope_v1};
++use crate::CellTerminalHeadErrorV1 as Error;
++use crate::CellTerminalHeadPublicationErrorV1 as PublicationError;
++use crate::SignedDecisionReplayBindingV1;
++use crate::FrozenCellTerminalRowV1;
++use super::*;
++
++#[path = "shared_terminal_runtime_test_support.rs"]
++mod runtime;
++#[path = "cell_decision_source_test_support.rs"]
++mod source_support;
++#[path = "cell_terminal_head_test_support.rs"]
++mod head_support;
++#[path = "cell_terminal_cohort_test_support.rs"]
++mod cohort_support;
++#[path = "cell_terminal_cohort_publication_test_support.rs"]
++mod support;
++use source_support::{d, definition, id};
++use head_support::{CommitTiming, GrantScope, Q, batch};
++use cohort_support::{Case, SecondRow, commit};
++use support::{Prepared, files, paths, post_ack_failing_cell, prepare};
++
++#[tokio::test]
++async fn two_source_publish_reopens_real_files_after_cell_progress_and_ignores_binding_order() {
++    let mut p = prepare().await;
++    let expected = p.attempt.result().expect("original N2 candidate").candidate.clone();
++    let mut reversed = p.relations.clone(); reversed.reverse();
++    let reordered = p.case.freeze(&p.dataset, &reversed).await.expect("same full source set");
++    assert_eq!(frozen_binding(&reordered).expect("keyed reordered relations").source,
++        frozen_binding(p.attempt.frozen()).expect("original ordered relations").source);
++    let publication = p.publish().await.expect("actual durable ACK");
++    assert_eq!(p.owner.acknowledged_publication_receipt(&p.request).expect("historical ACK"), Some(publication.receipt.clone()));
++    let Prepared { mut case, dataset, relations, attempt, request: _, owner, root } = p;
++    drop(attempt); drop(owner); drop(reordered);
++    commit(&mut case.bound, "unrelated-post-fit-cell-step", vec![Q / 2, -Q], /*now*/ 400);
++    let owner = runtime::reopen_artifact_owner(&root, case.bound.fixture.signing.now);
++    let fresh = case.freeze(&dataset, &relations).await.expect("complete current sources after Cell tail advances");
++    let input = batch(&expected, &fresh.rows()[0], expected.generation());
++    let expected_output = expected.evaluate(&input).expect("fixture equality oracle");
++    let (snapshot, payload) = files(&root, &owner, &publication.load_spec);
++    let mut loaded = case.bound.host.load_cell_terminal_cohort_head_v1(fresh, publication.load_spec, snapshot, payload,
++        &mut case.bound.cell, &definition(), &case.bound.fixture.learning, &owner).await.expect("actual file-backed head");
++    assert_eq!(loaded.head, expected);
++    let wrong = batch(&expected, &loaded.frozen.rows()[0], Generation::new(1).expect("behavior generation"));
++    assert!(matches!(case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut loaded, &wrong, &mut case.bound.cell,
++        &definition(), &case.bound.fixture.learning, &owner).await,
++        Err(PublicationError::Evaluation(codex_hepta_neuron::CellHeadError::GenerationMismatch))));
++    assert_eq!(case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut loaded, &input, &mut case.bound.cell,
++        &definition(), &case.bound.fixture.learning, &owner).await.expect("invalid batch did not discard current cache"), expected_output);
++    assert_eq!(case.bound.control.calls, 3);
++}
++
++#[tokio::test]
++async fn wrong_payload_source_or_invented_prior_artifact_is_rejected_before_publication() {
++    enum Change { Payload, Dataset, PriorArtifact, FitLineage, SingleRowSchema }
++    let mut p = prepare().await;
++    let before = p.owner.registry().snapshot();
++    for change in [Change::Payload, Change::Dataset, Change::PriorArtifact, Change::FitLineage, Change::SingleRowSchema] {
++        let mut request = p.request.clone();
++        let mut manifest = request.admission.validated_manifest.manifest.clone();
++        match change {
++            Change::Payload => request.payload[0] ^= 1,
++            Change::Dataset => manifest.source_dataset_digests = vec![d("wrong-dataset")],
++            Change::PriorArtifact => manifest.predecessor_ids = vec![id("unregistered-prior")],
++            Change::FitLineage => { manifest.lineage_digests[0] = d("different-numeric-fit"); manifest.lineage_digests.sort_unstable(); manifest.lineage_digests.dedup(); }
++            Change::SingleRowSchema => manifest.schema_profile_digest = crate::CellTerminalHeadPublicationBindingV1::schema_profile_digest(),
++        }
++        request.admission.validated_manifest = artifacts::validate_artifact_manifest_v2(manifest, request.admission.admitted_at).expect("valid proposed manifest");
++        assert!(matches!(p.case.bound.host.publish_cell_terminal_cohort_head_v1(&p.attempt, &mut p.case.bound.cell, &definition(),
++            &p.case.bound.fixture.learning, &mut p.owner, &request).await, Err(PublicationError::Binding(_))));
++    }
++    assert_eq!(p.owner.registry().snapshot(), before);
++    assert_eq!(p.owner.recovery_required(), None);
++    assert_eq!(std::fs::read_dir(p.root.join("transactions")).expect("owner directory").count(), 0);
++}
++
++#[tokio::test]
++async fn second_memory_source_or_second_outcome_invalidates_the_whole_handle_but_preserves_ack() {
++    enum Change { Memory, Outcome }
++    for change in [Change::Memory, Change::Outcome] {
++        let mut p = prepare().await;
++        let published = p.publish().await.expect("publish");
++        let mut model = p.load(published.load_spec.clone()).await.expect("complete cold load");
++        let input = batch(&model.head, &model.frozen.rows()[0], model.head.generation());
++        match change {
++            Change::Memory => {
++                p.case.bound.fixture.source.revoke_shared_experience(&p.case.bound.access, &p.case.sources[&id("second.decision")])
++                    .await.expect("actual second source revocation");
++            }
++            Change::Outcome => {
++                let mut correction = p.case.second_outcome.clone();
++                correction.record_id = id("second-correction.record"); correction.outcome_id = id("second-correction.outcome");
++                correction.value = Some(FixedQ32::from_raw(3 << 32));
++                correction.watermark.correction_predecessor = Some(p.case.second_outcome.outcome_id.clone());
++                p.case.bound.append_outcome(correction).expect("actual second label correction");
++            }
++        }
++        assert!(p.case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut model, &input, &mut p.case.bound.cell,
++            &definition(), &p.case.bound.fixture.learning, &p.owner).await.is_err());
++        assert!(matches!(p.case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut model, &input, &mut p.case.bound.cell,
++            &definition(), &p.case.bound.fixture.learning, &p.owner).await, Err(PublicationError::Closed)));
++        let PublicationError::AcknowledgedUnavailable { receipt, .. } = p.publish().await.expect_err("actual ACK survives denial") else { panic!("ACK lost") };
++        assert_eq!(*receipt, published.receipt);
++        assert_eq!(p.owner.registry().records().len(), 1);
++        assert_eq!(p.owner.status(now_ms().expect("clock")).successful_requests, 1);
++        assert_eq!(p.case.bound.control.calls, 2);
++    }
++}
++
++#[tokio::test]
++async fn source_io_failure_after_actual_ack_returns_that_original_receipt() {
++    let Prepared { case, attempt, request, mut owner, root, .. } = prepare().await;
++    let bound = case.bound;
++    drop(bound.cell);
++    let mut cell = post_ack_failing_cell(bound.fixture.root.path(), &root, &request.operation_id);
++    let error = bound.host.publish_cell_terminal_cohort_head_v1(&attempt, &mut cell, &definition(), &bound.fixture.learning,
++        &mut owner, &request).await.expect_err("named witness I/O fault after real ACK");
++    let PublicationError::AcknowledgedUnavailable { receipt, source } = error else { panic!("missing original ACK") };
++    assert!(matches!(*source, PublicationError::Terminal(_)));
++    assert_eq!(Some(*receipt), owner.acknowledged_publication_receipt(&request).expect("pure original ACK read"));
++    assert_eq!(owner.registry().records().len(), 1);
++    assert_eq!(owner.recovery_required(), None);
++    assert_eq!(bound.control.calls, 2);
++}
++
++#[tokio::test]
++async fn real_payload_reconciliation_failure_keeps_the_existing_operation_fence() {
++    let mut p = prepare().await;
++    let manifest = &p.request.admission.validated_manifest.manifest;
++    let payload = p.root.join("payloads").join(format!("{}-{}.bin", manifest.artifact_id, manifest.bytes_digest));
++    std::fs::write(payload, b"incomplete-existing-owner-payload").expect("explicit disk fault fixture");
++    assert!(matches!(p.publish().await, Err(PublicationError::Owner(_))));
++    assert_eq!(p.owner.recovery_required(), Some(&p.request.operation_id));
++    assert!(p.owner.registry().records().is_empty());
++    assert_eq!(p.owner.acknowledged_publication_receipt(&p.request).expect("no ACK yet"), None);
++    let mut different = p.request.clone(); different.operation_id = id("different-operation");
++    assert!(matches!(p.case.bound.host.publish_cell_terminal_cohort_head_v1(&p.attempt, &mut p.case.bound.cell, &definition(),
++        &p.case.bound.fixture.learning, &mut p.owner, &different).await,
++        Err(PublicationError::Owner(artifacts::LearningArtifactOwnerServiceError::RecoveryRequired(operation))) if operation == p.request.operation_id));
++    assert_eq!(p.case.bound.control.calls, 2);
++}
++
++#[tokio::test]
++async fn current_registry_io_failure_cannot_reuse_cache_and_corrupt_payload_cannot_reload() {
++    let mut p = prepare().await;
++    let published = p.publish().await.expect("publish");
++    let mut wrong_owner = published.load_spec.clone(); wrong_owner.owner_trust_digest = d("other-owner-trust");
++    assert!(matches!(p.load(wrong_owner).await, Err(PublicationError::Binding(_))));
++    let mut wrong_source = published.load_spec.clone(); wrong_source.binding.source_closure_digest = d("only-a-different-source");
++    assert!(matches!(p.load(wrong_source).await, Err(PublicationError::Binding(_))));
++    let mut wrong_storage = published.load_spec.clone(); wrong_storage.storage_binding = d("different-storage-binding");
++    assert!(matches!(p.load(wrong_storage).await, Err(PublicationError::Binding(_))));
++    let mut model = p.load(published.load_spec.clone()).await.expect("original real files");
++    let input = batch(&model.head, &model.frozen.rows()[0], model.head.generation());
++    let (snapshot, payload) = paths(&p.root, &p.owner, &published.load_spec);
++    let held = snapshot.with_extension("held");
++    std::fs::rename(&snapshot, &held).expect("actual snapshot temporarily unavailable");
++    assert!(matches!(p.case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut model, &input, &mut p.case.bound.cell,
++        &definition(), &p.case.bound.fixture.learning, &p.owner).await, Err(PublicationError::Owner(_))));
++    std::fs::rename(held, snapshot).expect("restore original file");
++    assert!(matches!(p.case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut model, &input, &mut p.case.bound.cell,
++        &definition(), &p.case.bound.fixture.learning, &p.owner).await, Err(PublicationError::Closed)));
++    std::fs::write(payload, b"tampered-persisted-payload").expect("actual payload mutation fixture");
++    assert!(matches!(p.load(published.load_spec).await, Err(PublicationError::Pin(_))));
++}
++
++#[tokio::test]
++async fn current_dataset_withdrawal_is_checked_without_rejecting_an_unrelated_extension() {
++    let mut p = prepare().await;
++    let published = p.publish().await.expect("publish");
++    let mut model = p.load(published.load_spec.clone()).await.expect("load");
++    let input = batch(&model.head, &model.frozen.rows()[0], model.head.generation());
++    let expected = model.head.evaluate(&input).expect("head result");
++    for (name, dataset) in [("unrelated", d("other-dataset")), ("selected", published.load_spec.binding.dataset_digest)] {
++        let mut withdrawals = p.owner.withdrawal_registry().clone();
++        withdrawals.append(artifacts::DatasetWithdrawalNoticeV1 { notice_id: id(name), dataset_digest: dataset,
++            source_tombstone_digest: d(name), authority_id: id("native-dataset-authority"),
++            credential_chain_digest: d("withdrawal-fixture-credential"), signing_key_digest: d("withdrawal-fixture-key"),
++            authority_epoch: 1, issued_at: now_ms().expect("clock") }).expect("fixture authority notice");
++        p.owner.install_withdrawal_frontier(withdrawals).expect("actual owner prefix extension");
++        let result = p.case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut model, &input, &mut p.case.bound.cell,
++            &definition(), &p.case.bound.fixture.learning, &p.owner).await;
++        if dataset == published.load_spec.binding.dataset_digest { assert!(matches!(result, Err(PublicationError::Manifest(_)))); }
++        else { assert_eq!(result.expect("unrelated dataset leaves this artifact eligible"), expected); }
++    }
++    assert_eq!(p.owner.acknowledged_publication_receipt(&p.request).expect("historical ACK"), Some(published.receipt));
++    assert!(matches!(p.case.bound.host.evaluate_cell_terminal_cohort_head_v1(&mut model, &input, &mut p.case.bound.cell,
++        &definition(), &p.case.bound.fixture.learning, &p.owner).await, Err(PublicationError::Closed)));
++}
++
++#[tokio::test]
++async fn final_clock_checks_each_original_source_and_generator_and_dataset_endpoint() {
++    for seconds in [45, 120] {
++        let mut case = Case::new(CommitTiming::Timely, vec![id("read"), id("abstain")],
++            SecondRow::Terminal(FixedQ32::ONE), GrantScope::ExactProfile).await;
++        // Original owner revision precedes the Dataset and relation signatures.
++        // A short second grant independently exposes a first-source-only check.
++        let source = case.sources[&id("second.decision")].clone();
++        let updated = case.bound.fixture.source.grant_shared_experience(&case.bound.access,
++            &codex_hepta_memory::SharedExperienceGrantV1 { memory_id: source.memory().id.memory_id.clone(),
++                memory_revision: source.memory().id.revision, consumer: source.consumer().clone(), purpose: source.purpose().clone(),
++                expires_at_unix_seconds: (case.bound.fixture.signing.now / 1000) as i64 + seconds }, source.policy_revision())
++            .await.expect("explicit same-purpose grant revision before the original Dataset freeze");
++        case.sources.insert(id("second.decision"), updated);
++        let (dataset, relations) = case.dataset("cohort-final-clock");
++        let frozen = case.freeze(&dataset, &relations).await.expect("actual complete sources");
++        case.bound.fixture.learning.with_writer(|writer| {
++            let records = writer.read_dataset_records(&dataset, now_ms().expect("read clock")).expect("original complete records");
++            let now = now_ms().expect("actual final clock");
++            let evidence_end = relations[0].evidence.expires_at;
++            let source_end = case.sources[&id("second.decision")].expires_at_unix_seconds() as u64 * 1000;
++            assert!(now <= evidence_end && evidence_end < source_end.min(dataset.producer.expires_at));
++            validate_final_source_at(&frozen, &records, writer.verifier(), now).expect("original current windows");
++            validate_final_source_at(&frozen, &records, writer.verifier(), evidence_end).expect("original inclusive Generator endpoint");
++            assert!(matches!(validate_final_source_at(&frozen, &records, writer.verifier(), evidence_end + 1),
++                Err(PublicationError::Terminal(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::SourceRelation(
++                    DecisionReplayBindingErrorV1::Evidence(codex_hepta_learning_ledger::SignedEvidenceError::ValidityWindow))))))));
++            if seconds == 45 {
++                assert!(source_end < dataset.producer.expires_at);
++                for ended in [source_end, source_end + 1000] {
++                    assert!(matches!(validate_final_source_at(&frozen, &records, writer.verifier(), ended),
++                        Err(PublicationError::Terminal(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::Source(_))))))));
++                }
++            } else {
++                assert!(dataset.producer.expires_at + 1 < source_end);
++                assert!(matches!(validate_final_source_at(&frozen, &records, writer.verifier(), dataset.producer.expires_at + 1),
++                    Err(PublicationError::Terminal(Error::Source(CellDecisionSourceErrorV1::Source(SharedTerminalCellError::SourceRelation(
++                        DecisionReplayBindingErrorV1::Dataset(_))))))));
++            }
++        }).expect("same original records and signatures, no sleep or re-signing");
++        assert_eq!(case.bound.control.calls, 2);
++    }
++}
+diff --git a/codex-rs/hepta-agentd/src/cell_terminal_head.rs b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
+index 59d1ccf551..2667756f1e 100644
+--- a/codex-rs/hepta-agentd/src/cell_terminal_head.rs
++++ b/codex-rs/hepta-agentd/src/cell_terminal_head.rs
+@@ -43,6 +43,11 @@ use crate::verify_decision_replay_bindings_v1;
+ mod cohort;
+ pub use cohort::CellTerminalCohortFitAttemptV1;
+ pub use cohort::FrozenCellTerminalCohortV1;
++pub use cohort::CellTerminalCohortPublicationBindingV1;
++pub use cohort::CellTerminalCohortPublicationDescriptorV1;
++pub use cohort::CellTerminalCohortHeadLoadSpecV1;
++pub use cohort::PublishedCellTerminalCohortHeadV1;
++pub use cohort::LoadedCellTerminalCohortHeadV1;
+ 
+ #[path = "cell_terminal_head_publication.rs"]
+ mod publication;
+diff --git a/codex-rs/hepta-agentd/src/lib.rs b/codex-rs/hepta-agentd/src/lib.rs
+index e940a56ca3..dd010fe42f 100644
+--- a/codex-rs/hepta-agentd/src/lib.rs
++++ b/codex-rs/hepta-agentd/src/lib.rs
+@@ -74,6 +74,11 @@ pub use cell_terminal_head::CellTerminalHeadPublicationBindingV1;
+ pub use cell_terminal_head::CellTerminalHeadPublicationErrorV1;
+ pub use cell_terminal_head::CellTerminalCohortFitAttemptV1;
+ pub use cell_terminal_head::FrozenCellTerminalCohortV1;
++pub use cell_terminal_head::CellTerminalCohortPublicationBindingV1;
++pub use cell_terminal_head::CellTerminalCohortPublicationDescriptorV1;
++pub use cell_terminal_head::CellTerminalCohortHeadLoadSpecV1;
++pub use cell_terminal_head::PublishedCellTerminalCohortHeadV1;
++pub use cell_terminal_head::LoadedCellTerminalCohortHeadV1;
+ pub use cell_terminal_head::CellTerminalHeadFitAttemptV1;
+ pub use cell_terminal_head::CellTerminalHeadProfileV1;
+ pub use cell_terminal_head::FrozenCellTerminalRowV1;

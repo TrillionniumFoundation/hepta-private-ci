@@ -1,0 +1,80 @@
+{
+  "schema": "hepta.cell-terminal-head.source-review.v1",
+  "base_commit": "3994a5ddf1d99d011b9bb7cd0481eae6f4110a41",
+  "branch": "research/ndu-cell-terminal-head-20261218-1786",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-cell-terminal-head",
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head.rs",
+      "sha256": "6ad4c8719d459650dd8d40ed2d5023d42886132cdff78e594edd7eb80dc04077",
+      "bytes": 16888,
+      "lines": 300
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_tests.rs",
+      "sha256": "73044af309d4eb3e4e300c41478543fa4e1ed9000ff22cec040e5343157881e9",
+      "bytes": 13078,
+      "lines": 193
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_test_support.rs",
+      "sha256": "0d5805791f430b6fb71884ae3f0242b3361816ffd2654dd79ac40bb16c3ecd3a",
+      "bytes": 10941,
+      "lines": 161
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/lib.rs",
+      "sha256": "c65007c1fef77a1e7288a7261e90d42f647ed448b8b3d01ea46843a810f7c0e3",
+      "bytes": 18195,
+      "lines": 348
+    }
+  ],
+  "new_lines": 661,
+  "implementation_lines": 300,
+  "static_checks": {
+    "git_diff_check": "passed",
+    "new_file_whitespace": "passed",
+    "base_and_scope_of_changes": "passed",
+    "independent_peer": "ndu_theory and root: no remaining required changes; no execution"
+  },
+  "native_validation": {
+    "status": "not_run_here",
+    "just_fmt_attempt": {
+      "exit_code": 127,
+      "error": "just: command not found"
+    },
+    "reason": "No Rust/Cargo/just in this cloud task environment; native gate delegated to existing Mac path.",
+    "planned_commands": [
+      "just test -p codex-hepta-agentd cell_terminal_head",
+      "just fix -p codex-hepta-agentd",
+      "just fmt"
+    ]
+  },
+  "source_contract": [
+    "Actual current Memory, witnessed Cell admission+commit, and active authenticated Ledger records are read; no caller-constructed public observation is accepted.",
+    "Exactly one active same-episode terminal Outcome with value and valid Unix-ms observation/finalization is required; current correction/revocation projection is reused.",
+    "Cell monotonic microseconds are not converted to or compared with Outcome Unix milliseconds; Generator episode/conditioning/propensity remain signed declarations.",
+    "Exact Replay parameter scope hashes full HeadLearningContract plus behavior policy, run snapshot and delay pins. Existing grants are never rewritten; pure scope computation grants nothing.",
+    "Sample ID hashes the original Decision event, so dataset refreezes and Outcome corrections cannot become additive duplicate samples in statistics. This is not persistent cross-artifact deduplication.",
+    "Selected action ID maps into contract order; full historical Q24 features and explicit encoder/schema/normalization/width/action-set pins are checked, without truncation.",
+    "Q32 scalar is retained in original Outcome, rejects outside [-8,8] before ties-even Q24 conversion. Quantization error is at most 2^-25 real units; it is not lossless.",
+    "Fit re-reads owners before and after one selected-row numerical fit, retaining numerical result, post-source result and numeric-stage wall elapsed separately, including failures."
+  ],
+  "tests_added_not_executed": [
+    "real_owners_to_selected_row_fit_payload_and_generation_bound_evaluation",
+    "refreeze_and_corrected_outcome_keep_decision_identity_and_require_current_owners",
+    "late_abstain_retains_actual_cost_propensity_and_updates_only_its_critic_row",
+    "unrelated_scope_or_changed_prior_action_order_cannot_authorize_a_fit",
+    "missing_censored_pending_or_out_of_domain_targets_are_never_zero_labels",
+    "numerical_failure_retains_attempt_and_successful_post_source_check",
+    "signed_half_steps_round_to_even_and_raw_domain_is_checked_before_rounding"
+  ],
+  "scope_limits": [
+    "Eta=0 unit-weight selected-action terminal conditional mean critic under the recorded behavior distribution, not general global NDU or policy improvement.",
+    "Independent CellHead action-row ABI, not gated worker drive/prediction training. No counterfactual labels, inferred propensity=1, automatic IPS, extra cost subtraction or continuation target.",
+    "Single-Decision bounded source profile. Frozen data and fit attempt are not permanent training/publication/use authority; successive current owner reads are not an atomic cross-owner snapshot.",
+    "No production daemon activation, artifact publication/adoption, FinalUse issuance or CellUpdate working-memory admission.",
+    "Fixtures use actual durable owners and real test signing, but synthetic numeric receipts, labels and echo evaluation input. No natural model/encoder/decoder training or scientific fit was executed."
+  ],
+  "recovery_note": "Shared disk exhaustion truncated only the new, unpublished E core tail during editing. Restored exact previously read conversion/test-module tail using fsynced temporary file + atomic replace; all four final hashes match independent peer. Frozen A/B/C/D sources unchanged."
+}

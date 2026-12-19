@@ -1,0 +1,26 @@
+{
+  "entrypoint": "python compare.py --output NEW_DIRECTORY",
+  "methods": [
+    "gradient",
+    "primal_dense",
+    "primal_woodbury",
+    "dual"
+  ],
+  "planned_cases": 6,
+  "planned_fits": 264,
+  "repetitions_per_method": 11,
+  "resource_contract": {
+    "address_space_bytes": 536870912,
+    "cpu_hard_seconds": 60,
+    "cpu_soft_seconds": 59,
+    "cpus": 1,
+    "process_alarm_seconds": 89,
+    "runtime_wall_seconds": 90
+  },
+  "schema": "hepta.ce-dual-edit.frozen-source.v1",
+  "sha256": {
+    "PROTOCOL.md": "b22ce2e1ec33d71b9f705f4f5b5d3bd9fc5de5ae119b5c7575377db8469caa9b",
+    "compare.py": "d045d4be2519a727ad5d3a23357ecb179d11f0e8c8466c097d3f5e28a2c5612b",
+    "reference.py": "629bfdc69e5975f4194d61cd4adc87045dfdec19452ce4187c9c21b535bd5031"
+  }
+}

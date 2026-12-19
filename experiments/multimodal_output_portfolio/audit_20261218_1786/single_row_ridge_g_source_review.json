@@ -1,0 +1,96 @@
+{
+  "schema": "hepta.audit.single-row-ridge.source-review.v1",
+  "author_agent": "/root/ndu_theory",
+  "baseline_commit": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+  "worktree": "/workspace/scratch/1786ac297790/ndu-single-row-ridge",
+  "scope": "N=1 integer ridge proposal and exact deployed parameter bound; N>1 numerical/refusal path preserved",
+  "public_change": "optional MaskedHeadParameterErrorMethodV1 on action diagnostics",
+  "new_fit_digest_domain": "hepta.masked-head.ridge.mean-q24.bias-prior.v2",
+  "method_tags": {
+    "None": 0,
+    "ResidualL1": 1,
+    "SingleRowExact": 2
+  },
+  "historical_artifacts_or_fits_rewritten": false,
+  "source_checks": [
+    "N=1 and shape",
+    "bias/feature/target exact divisibility",
+    "full recovered rank-one Gram and rhs",
+    "target_square and raw parameter/input domains",
+    "checked i128 numerator and rounding remainder arithmetic",
+    "minimal integer direct bound E in 0..5 before comparing configuration",
+    "same real integer residual retained",
+    "N>1 proposal and acceptance equations retained"
+  ],
+  "new_tests": [
+    "signed_half_ties_use_even_raw_words_and_zero_budget_rejects_noninteger_optima",
+    "declared_65_dimensional_boundary_02_passes_direct_error_and_keeps_large_residual",
+    "all_65_half_grid_coordinates_require_the_attainable_bound_five",
+    "out_of_head_domain_exact_candidate_is_rejected_without_clipping",
+    "mixed_unobserved_single_and_multiple_actions_keep_their_distinct_methods",
+    "direct_proof_requires_complete_single_row_statistics_and_bias_divisibility"
+  ],
+  "existing_multirow_tests": "preserved; only explicit method fields added to expected diagnostics",
+  "constructor_search": {
+    "scope": "all codex-rs at fixed F plus current neuron source",
+    "independent_peer_report": "git grep completed with only solver and three existing test constructors; no external crate constructors missed"
+  },
+  "peer_review": {
+    "agent": "/root/ndu_code_audit",
+    "result": "passed_read_only_core_and_all_six_new_tests",
+    "required_corrections": []
+  },
+  "git_diff_check_passed": true,
+  "pure_fraction_test_oracle_checks": true,
+  "rust_test_execution": false,
+  "scientific_fit_or_sampling_execution": false,
+  "native_validation": "pending root/runtime gate; source review is not an executed test result",
+  "source_diff_counts": {
+    "added_lines": 352,
+    "removed_lines": 36,
+    "total_changed_lines": 388
+  },
+  "files": {
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "sha256": "89beb015aa930ffa53109a35cf4e8c7ca9d0efbc423896e6bd2ce282645eaa6b",
+      "bytes": 18263,
+      "lines": 480
+    },
+    "codex-rs/hepta-neuron/src/masked_head_learning.rs": {
+      "sha256": "fe516054808769c11715c46288da0d53239a7fa737d81b15a90a1d66c97ac328",
+      "bytes": 7675,
+      "lines": 171
+    },
+    "codex-rs/hepta-neuron/src/masked_head_learning_tests.rs": {
+      "sha256": "ce1a065a4649d337bbb7eda5cc0acf5fe56d9c9ba8da745386d6729ca22cd3ec",
+      "bytes": 7762,
+      "lines": 142
+    },
+    "codex-rs/hepta-neuron/src/masked_head_ridge.rs": {
+      "sha256": "2a731f304eea47a632f14ccce36b000206508da9b4cfb9cdb006980c8864b1d6",
+      "bytes": 10394,
+      "lines": 204
+    },
+    "codex-rs/hepta-neuron/src/masked_head_single_row.rs": {
+      "sha256": "675c15188bd998ec559631b91a8c9e92df38b1fbe48e927424d73db6e9db1f04",
+      "bytes": 4994,
+      "lines": 99
+    },
+    "codex-rs/hepta-neuron/src/masked_head_single_row_tests.rs": {
+      "sha256": "b527286c19d30e8dde6e53dfd5b19d45deee5ff91b2722f6957bb08d949da574",
+      "bytes": 9721,
+      "lines": 178
+    }
+  },
+  "implementation_note": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/single_row_ridge_implementation_g_zh.md",
+    "sha256": "013683bd65d9d34b47f42c998a1a7668c0aea0e416d1e2ad1e4795a34d46a652",
+    "lines": 87
+  },
+  "boundary_witness": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/single_row_ridge_native_witnesses.json",
+    "sha256": "a22288311d43aeac21d8039cfb7f62a585dd96f2bbc041d16ba5b2c96e913bf3",
+    "case": "boundary-02"
+  },
+  "attainable_bound_5": "exact algebraic 65 half-grid coordinate fixture, not a new statistical run"
+}
