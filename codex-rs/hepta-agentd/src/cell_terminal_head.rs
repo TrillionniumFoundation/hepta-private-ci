@@ -43,6 +43,11 @@ use crate::verify_decision_replay_bindings_v1;
 mod cohort;
 pub use cohort::CellTerminalCohortFitAttemptV1;
 pub use cohort::FrozenCellTerminalCohortV1;
+pub use cohort::CellTerminalCohortPublicationBindingV1;
+pub use cohort::CellTerminalCohortPublicationDescriptorV1;
+pub use cohort::CellTerminalCohortHeadLoadSpecV1;
+pub use cohort::PublishedCellTerminalCohortHeadV1;
+pub use cohort::LoadedCellTerminalCohortHeadV1;
 
 #[path = "cell_terminal_head_publication.rs"]
 mod publication;

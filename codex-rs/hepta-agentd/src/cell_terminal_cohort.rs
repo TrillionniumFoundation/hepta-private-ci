@@ -19,6 +19,14 @@ use crate::{AgentdIntuitionPolicyError, AgentdSharedReplayHostV1, CellDecisionRe
 use super::{CellTerminalHeadErrorV1 as Error, CellTerminalHeadProfileV1,
     cell_terminal_feature_schema_v1, cell_terminal_head_scope_v1, terminal_q24};
 
+#[path = "cell_terminal_cohort_publication.rs"]
+mod publication;
+pub use publication::CellTerminalCohortPublicationBindingV1;
+pub use publication::CellTerminalCohortPublicationDescriptorV1;
+pub use publication::CellTerminalCohortHeadLoadSpecV1;
+pub use publication::PublishedCellTerminalCohortHeadV1;
+pub use publication::LoadedCellTerminalCohortHeadV1;
+
 struct FrozenData {
     observed: CellDecisionReplayCohortV1,
     profile: CellTerminalHeadProfileV1,
