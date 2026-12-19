@@ -74,7 +74,37 @@
         "symbol": "pub async fn tick(",
         "buildTarget": "codex-hepta-automation"
       },
-      "delegatedCallees": [],
+      "delegatedCallees": [
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-automation/src/lifecycle.rs",
+          "symbol": "async fn advance_schedule(",
+          "buildTarget": "codex-hepta-automation"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-automation/src/interval_math.rs",
+          "symbol": "pub(crate) fn baseline(",
+          "buildTarget": "codex-hepta-automation"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/hepta-automation/src/interval_math_native.rs",
+          "symbol": "pub(super) fn value(",
+          "buildTarget": "codex-hepta-automation"
+        },
+        {
+          "role": "source_declaration",
+          "path": "codex-rs/utils/hia-native/src/automation_interval_math.rs",
+          "symbol": "pub fn automation_interval_math(",
+          "buildTarget": "codex-utils-hia-native"
+        },
+        {
+          "role": "source_declaration",
+          "path": "hia/automation_interval_math.hepta",
+          "symbol": "fn f0("
+        }
+      ],
       "tests": [
         {
           "path": "codex-rs/hepta-automation/src/scheduler.rs",
@@ -85,9 +115,23 @@
           "path": "codex-rs/hepta-automation/src/schedule_v2.rs",
           "kind": "calendar_due_materialization",
           "command": "cargo test -p codex-hepta-automation"
+        },
+        {
+          "path": "codex-rs/hepta-automation/src/interval_math_tests.rs",
+          "kind": "full_width_arithmetic_and_reply_identity",
+          "command": "just test -p codex-hepta-automation --lib"
+        },
+        {
+          "path": "codex-rs/hepta-automation/tests/automation.rs",
+          "kind": "fixed_interval_policy_and_store_reopen",
+          "command": "just test -p codex-hepta-automation --features codex-hepta-automation/hia-native"
+        },
+        {
+          "path": "hia/tests/test_automation_interval_math_abi.py",
+          "kind": "compiled_original_rust_and_both_native_symbols"
         }
       ],
-      "sourceSemantics": "Claims bounded due work, freezes schedule revision, derives canonical UTC occurrence identity from the authoritative schedule profile, and commits TaskFlow step intent before App Server or external-provider contact.",
+      "sourceSemantics": "Claims bounded due work, freezes schedule revision, derives canonical UTC occurrence identity from the authoritative schedule profile, and commits TaskFlow step intent before App Server or external-provider contact. With hia-native, the existing advance_schedule points delegate four fixed-interval calculations to automation_interval_math. AutomationStore retains policy, calendar/DST branches, state, SQL conversions, transaction order and the sole writer; complete_occurrence uses the same calculation boundary for forbidden-overlap completion.",
       "operation": "materialize_due",
       "nativeSymbol": "pub async fn tick(",
       "sourcePath": "codex-rs/hepta-automation/src/scheduler.rs",
@@ -263,6 +307,7 @@
     "codex-rs/app-server-protocol/src/protocol/v2/thread.rs",
     "codex-rs/app-server/src/request_processors/thread_processor.rs",
     "codex-rs/hepta-agent-protocol",
+    "codex-rs/hepta-agentd/Cargo.toml",
     "codex-rs/hepta-agentd/src/automation.rs",
     "codex-rs/hepta-agentd/src/automation_recovery.rs",
     "codex-rs/hepta-agentd/src/client.rs",
@@ -274,7 +319,16 @@
     "codex-rs/hepta-automation",
     "codex-rs/hepta-contracts",
     "codex-rs/hepta-operations",
-    "codex-rs/hepta-types"
+    "codex-rs/hepta-types",
+    "codex-rs/utils/hia-native/Cargo.toml",
+    "codex-rs/utils/hia-native/build.rs",
+    "codex-rs/utils/hia-native/src/automation_interval_math.rs",
+    "codex-rs/utils/hia-native/src/lib.rs",
+    "hia/automation_interval_math.buffer_contract.json",
+    "hia/automation_interval_math.hepta",
+    "hia/joint_module_roles.json",
+    "hia/tests/test_automation_interval_math_abi.py",
+    "hia/toolchain.json"
   ],
   "repositoryControlledProductCompositionGaps": [
     "Async final-use/provider-effect bridge is source-composed, including exact wire-payload binding and durable provider-key recovery identity. Independently provisioned authority/provider configuration, deployed product selection and acceptance remain separately qualified."
