@@ -18,6 +18,7 @@
 | 当前控制器直接辨识 | [一次冻结实验](../hcsn_continuation_20261218/controller_learning/RESULTS_ZH.md)：14参数无噪声误差7.736e-14，全部有噪声与9组Adam保留 |
 | 仿射再生解析算子 | [33记录](../hcsn_continuation_20261218/affine_renewal/RESULTS_ZH.md)：完整计数/密度有限和，连续不应期导数，270偏导最大差2.842e-14 |
 | 当前Colab T4 | [实际运行及收集](../hcsn_continuation_20261218/native/README.md)：44数值/梯度对照与6计时记录完成，资源已释放 |
+| 可微共享空间核 | [第二次T4及独立原始复核](../hcsn_continuation_20261218/causal_network/FACTORIZED_RAW_REVIEW_ZH.md)：133/133记录通过，最大梯度差1.088e-14；16步batch32新增分配峰值683.13→19.20 MB，绝对峰值750.25→86.32 MB；时间比接近1 |
 | 当前HIA原生执行 | 同上：实际质量传输Q31 MAC与影子状态VJP，330/330案例符合预期；批量整层尚未实现 |
 
 只有内部边界监督时，直接控制器解才具有本轮验证的线性结构。普通标签下的

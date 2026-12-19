@@ -235,3 +235,16 @@ verifies malformed JSON and a recipe hash mismatch after temporary-directory
 creation; both return failure and leave no owned temporary tree. Those two
 failure checks deliberately execute no formatter and do not replace the
 pending final `just fmt` snapshot after subsequent source additions.
+
+## Subsequent factorized transport result
+
+`FACTORIZED_RESULT.md` records the completed single frozen T4 experiment:
+133 records passed, with retained values and full tested gradients and a
+substantial reduction in incremental allocated memory. Its six predefined
+paired time ratios are close to one. Raw artifacts, a separate independent
+recompute, source/commit identity, and confirmed task-owned release are
+retained under the `factorized_*` files and `factorized_v1_artifacts/`.
+
+`CLOUD_EXECUTION.md` and `cloud_control.py` provide the reusable official
+command/identity/collection contract. The module performs no remote calls;
+its offline checks use already saved v2 evidence and do not repeat science.
