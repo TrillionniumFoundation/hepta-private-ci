@@ -102,6 +102,7 @@ fn expired_historical_request_matches_after_reopen_without_changing_journal() {
     let state = ObjectiveHostState {
         highest_sequences: replay_frontier(&journal).expect("frontier"),
         journal,
+        notes_cursor: 0,
     };
     assert_eq!(
         state.read_publication(&owner, digest("profile"), query),
