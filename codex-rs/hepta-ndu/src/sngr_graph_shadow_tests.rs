@@ -1,6 +1,8 @@
 use std::collections::BTreeMap;
 use std::collections::BTreeSet;
 
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn action(name: &str, successor: &str, cost: f64) -> SngrActionShadowV1 {
@@ -288,5 +290,82 @@ fn cached_unreachable_branches_still_count_towards_the_depth_limit() {
     assert_eq!(
         evaluate_sngr_graph_shadow(&graph),
         Err(SngrGraphShadowError::Depth)
+    );
+}
+
+fn test_graph_with_legal_menu_size(size: usize) -> SngrGraphShadowV1 {
+    let mut graph = test_graph();
+    for index in 2..size {
+        graph.legal_actions.insert(format!("unused-{index:04}"));
+    }
+    graph
+}
+
+#[test]
+fn legal_menu_at_declared_limit_keeps_existing_value_and_digest() {
+    let graph = test_graph_with_legal_menu_size(/*size*/ 1024);
+    // The digest freezes the original framing for this same full menu, including
+    // unused names; it is not the digest of the smaller two-action fixture.
+    let expected = SngrGraphReceiptShadowV1 {
+        root_utility: 2.5,
+        node_values: BTreeMap::from([
+            ("bad".to_owned(), 1.0),
+            ("chance".to_owned(), 3.0),
+            ("good".to_owned(), 5.0),
+            ("guess".to_owned(), 1.0),
+            ("root".to_owned(), 2.5),
+        ]),
+        selected_actions: BTreeMap::from([("root".to_owned(), "inspect".to_owned())]),
+        unique_evaluated_nodes: 5,
+        memoized_references: 0,
+        evidence_digest: "eb8c2b4e4ced3d9f768e69d42f6bd24ad47ab2579db74894256d02ae280cd257"
+            .parse()
+            .expect("original full-menu digest"),
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    assert_eq!(graph.legal_actions.len(), 1024);
+    assert_eq!(evaluate_sngr_graph_shadow(&graph), Ok(expected));
+}
+
+#[test]
+fn legal_menu_above_declared_limit_is_rejected_before_shape_walk() {
+    let mut graph = test_graph_with_legal_menu_size(/*size*/ 1025);
+    assert_eq!(graph.legal_actions.len(), 1025);
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::GraphSize)
+    );
+    graph.root = "missing".to_owned();
+    graph.legal_actions.remove("unused-1024");
+    graph.legal_actions.insert(String::new());
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::GraphSize)
+    );
+}
+
+#[test]
+fn bounded_legal_menu_preserves_root_name_and_cost_error_precedence() {
+    let mut graph = test_graph_with_legal_menu_size(/*size*/ 1024);
+    graph.root = "missing".to_owned();
+    graph.legal_actions.remove("unused-1023");
+    graph.legal_actions.insert(String::new());
+    if let Some(SngrGraphNodeShadowV1::Decision { actions }) = graph.nodes.get_mut("root") {
+        actions[1].compute_cost = -1.0;
+    }
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::MissingRoot)
+    );
+    graph.root = "root".to_owned();
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::BadIdentifier)
+    );
+    graph.legal_actions.remove("");
+    graph.legal_actions.insert("unused-1023".to_owned());
+    assert_eq!(
+        evaluate_sngr_graph_shadow(&graph),
+        Err(SngrGraphShadowError::InvalidCost)
     );
 }

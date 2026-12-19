@@ -1,0 +1,466 @@
+{
+  "schema": "hepta.ndu.legal-menu-cap.static-text-checks.v1",
+  "scope": "Pure bytes, strings, framing hash, JSON and fixed-tree identity checks. No Rust AST, build, test, model or solver execution.",
+  "passed": true,
+  "count": 114,
+  "checks": [
+    {
+      "name": "sha256-known-abc",
+      "pass": true
+    },
+    {
+      "name": "fixed-ref-exact",
+      "pass": true
+    },
+    {
+      "name": "fixed-tree-exact",
+      "pass": true
+    },
+    {
+      "name": "actual-codex-subtree-unchanged",
+      "pass": true
+    },
+    {
+      "name": "actual-ndu-subtree-linked",
+      "pass": true
+    },
+    {
+      "name": "nontruncated-source-trees",
+      "pass": true
+    },
+    {
+      "name": "root-agents-identity",
+      "pass": true
+    },
+    {
+      "name": "nested-rule-absence",
+      "pass": true
+    },
+    {
+      "name": "comparison-only-experiment-records",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:before",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:after",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:preimage-0",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:preimage-1",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:forward",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:postimage-1",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:postimage-0",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs:inverse",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs:before",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs:after",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs:preimage-0",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs:forward",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs:suffix",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs:postimage-0",
+      "pass": true
+    },
+    {
+      "name": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs:inverse",
+      "pass": true
+    },
+    {
+      "name": "cap-derived-from-existing-total-edge-cap",
+      "pass": true
+    },
+    {
+      "name": "cap-before-root-and-menu-walk",
+      "pass": true
+    },
+    {
+      "name": "unchanged-function:finite",
+      "pass": true
+    },
+    {
+      "name": "unchanged-function:validate_name",
+      "pass": true
+    },
+    {
+      "name": "unchanged-function:successors",
+      "pass": true
+    },
+    {
+      "name": "unchanged-function:validate_depth",
+      "pass": true
+    },
+    {
+      "name": "unchanged-function:score",
+      "pass": true
+    },
+    {
+      "name": "unchanged-function:add_name",
+      "pass": true
+    },
+    {
+      "name": "unchanged-function:evaluate",
+      "pass": true
+    },
+    {
+      "name": "shape-post-header-body-unchanged",
+      "pass": true
+    },
+    {
+      "name": "eleven-original-leaves",
+      "pass": true
+    },
+    {
+      "name": "all-old-leaves-preserved",
+      "pass": true
+    },
+    {
+      "name": "three-new-leaves-only",
+      "pass": true
+    },
+    {
+      "name": "whole-original-tests-restored",
+      "pass": true
+    },
+    {
+      "name": "existing-pretty-dependency",
+      "pass": true
+    },
+    {
+      "name": "existing-digest-parser",
+      "pass": true
+    },
+    {
+      "name": "golden-framing-complete-hex",
+      "pass": true
+    },
+    {
+      "name": "golden-framing-sha256",
+      "pass": true
+    },
+    {
+      "name": "golden-full-menu-1024",
+      "pass": true
+    },
+    {
+      "name": "golden-menu-ascii-order",
+      "pass": true
+    },
+    {
+      "name": "golden-is-not-old-runtime-observation",
+      "pass": true
+    },
+    {
+      "name": "only-boundary-fixtures-no-stress-loop",
+      "pass": true
+    },
+    {
+      "name": "production-size-below-500",
+      "pass": true
+    },
+    {
+      "name": "exact-diff-stat",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/bin/ndu-feedback-generation.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/bin/ndu-group-control.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/bin/ndu-group-replay.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/bin/ndu-modality-portfolio.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/bin/ndu-named-host-qualification.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/coefficient_profile_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/coefficient_profile.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/conditional_moments.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/covariance_profile.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/covariance_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/covariance.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/error.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/evaluation_digest.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/evaluator_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/evaluator.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/feedback_generation_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/feedback_generation.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/fixed_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/fixed.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/group_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/group.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/hardening.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/information_action_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/information_action.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/lib.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/modality_portfolio_protocol_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/modality_portfolio_protocol.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/modality_portfolio_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/modality_portfolio.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/model.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/owner_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/owner.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/preference_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/preference.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/projection_journal_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/projection_journal.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/projection_store_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/projection_store_unsupported_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/projection_store.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/protocol_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/protocol.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/recursive_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/recursive.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/scoring_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/scoring.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/shadow_system2_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/shadow_system2.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/sngr_affine_shadow_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/sngr_affine_shadow.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/z_conversion_tests.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan:codex-rs/hepta-ndu/src/z_conversion.rs",
+      "pass": true
+    },
+    {
+      "name": "fixed-byte-scan-count",
+      "pass": true
+    },
+    {
+      "name": "patch-has-exactly-two-existing-files",
+      "pass": true
+    },
+    {
+      "name": "patch-forward-0",
+      "pass": true
+    },
+    {
+      "name": "patch-reverse-0",
+      "pass": true
+    },
+    {
+      "name": "patch-forward-1",
+      "pass": true
+    },
+    {
+      "name": "patch-reverse-1",
+      "pass": true
+    },
+    {
+      "name": "git-full-readback:production",
+      "pass": true
+    },
+    {
+      "name": "git-full-readback:tests",
+      "pass": true
+    },
+    {
+      "name": "git-full-readback:contract",
+      "pass": true
+    },
+    {
+      "name": "git-full-readback:delta",
+      "pass": true
+    },
+    {
+      "name": "git-full-readback:patch",
+      "pass": true
+    },
+    {
+      "name": "git-full-readback:golden",
+      "pass": true
+    }
+  ],
+  "actual_test_execution": false,
+  "actual_gate_run": null
+}

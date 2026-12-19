@@ -15,6 +15,8 @@ use codex_hepta_types::Digest32;
 
 const MAX_SNG_GRAPH_NODES: usize = 256;
 const MAX_SNG_GRAPH_EDGES: usize = 1024;
+// Bound the separately supplied menu as well as the graph topology.
+const MAX_SNG_GRAPH_LEGAL_ACTIONS: usize = MAX_SNG_GRAPH_EDGES;
 const MAX_SNG_GRAPH_DEPTH: usize = 64;
 const MAX_NAME_BYTES: usize = 256;
 const MAX_BRANCHES_PER_NODE: usize = 128;
@@ -101,7 +103,9 @@ fn validate_name(name: &str) -> Result<(), SngrGraphShadowError> {
 }
 
 fn validate_shape(graph: &SngrGraphShadowV1) -> Result<(), SngrGraphShadowError> {
-    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len()) {
+    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len())
+        || graph.legal_actions.len() > MAX_SNG_GRAPH_LEGAL_ACTIONS
+    {
         return Err(SngrGraphShadowError::GraphSize);
     }
     validate_name(&graph.root)?;

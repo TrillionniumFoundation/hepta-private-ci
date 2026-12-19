@@ -1,0 +1,254 @@
+{
+  "schema": "hepta.ndu.legal-menu-cap.independent-static-checks.v1",
+  "review_package": "7c18f001b1ee28437453e06af3a79ff3f531eed7",
+  "count": 32,
+  "all_passed": true,
+  "candidate_AST_import_compile_execution": false,
+  "H_calls": 0,
+  "ref_mutations": 0,
+  "checker_correction": "Initial pure-byte check passed complete fixed framing decoding, then the existing hash helper rejected a Uint8Array because its pad() expects a mutable Array. Replaced only the hash argument with Array.from(bytes); no candidate or source change.",
+  "rows": [
+    {
+      "name": "artifact production",
+      "passed": true,
+      "detail": "8ce4645bcec18e2477d9ebba5a8018023bc47d44"
+    },
+    {
+      "name": "artifact tests",
+      "passed": true,
+      "detail": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249"
+    },
+    {
+      "name": "artifact contract",
+      "passed": true,
+      "detail": "64e5b74ae0465dd6eaccdf8302ab13d216d34339"
+    },
+    {
+      "name": "artifact delta",
+      "passed": true,
+      "detail": "ea755cd41aee81523abcef1b928f39b235972857"
+    },
+    {
+      "name": "artifact patch",
+      "passed": true,
+      "detail": "b5b29f467a85d4537a5c96c08106008c02102521"
+    },
+    {
+      "name": "artifact golden",
+      "passed": true,
+      "detail": "572204940946810b6662f25ef27ef8470dab7347"
+    },
+    {
+      "name": "artifact report",
+      "passed": true,
+      "detail": "cb375ca3531ef254ed445ef9aab03934b399fa34"
+    },
+    {
+      "name": "artifact ledger",
+      "passed": true,
+      "detail": "e44dfaa00bf3c6581d2a8d41811684a2b25b32cf"
+    },
+    {
+      "name": "artifact observations",
+      "passed": true,
+      "detail": "3ecd86775e9f41b7992a6024c3449a112953837a"
+    },
+    {
+      "name": "artifact checks",
+      "passed": true,
+      "detail": "ce22403d6321ba30cc48d14e246ddbb4fbdaac76"
+    },
+    {
+      "name": "artifact manifest",
+      "passed": true,
+      "detail": "799de28e92bc7e04606b770e7496df3314931faf"
+    },
+    {
+      "name": "unique before codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true,
+      "detail": "literal"
+    },
+    {
+      "name": "unique before codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true,
+      "detail": "literal"
+    },
+    {
+      "name": "forward codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true,
+      "detail": "exact full bytes"
+    },
+    {
+      "name": "unique after codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true,
+      "detail": "literal"
+    },
+    {
+      "name": "unique after codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true,
+      "detail": "literal"
+    },
+    {
+      "name": "inverse codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "passed": true,
+      "detail": "exact full bytes"
+    },
+    {
+      "name": "unique before codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true,
+      "detail": "literal"
+    },
+    {
+      "name": "forward codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true,
+      "detail": "exact full bytes"
+    },
+    {
+      "name": "append suffix codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true,
+      "detail": "literal"
+    },
+    {
+      "name": "unique after codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true,
+      "detail": "literal"
+    },
+    {
+      "name": "inverse codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "passed": true,
+      "detail": "exact full bytes"
+    },
+    {
+      "name": "shape remainder and evaluator unchanged",
+      "passed": true,
+      "detail": "All scoring/depth/framing remain original bytes"
+    },
+    {
+      "name": "old test bodies preserved",
+      "passed": true,
+      "detail": "11 old leaves"
+    },
+    {
+      "name": "test leaf count",
+      "passed": true,
+      "detail": "11 old +3 new"
+    },
+    {
+      "name": "existing pretty_assertions",
+      "passed": true,
+      "detail": "No dependency mutation"
+    },
+    {
+      "name": "Digest32 parse Eq Debug",
+      "passed": true,
+      "detail": "Expected typed receipt constructor supported"
+    },
+    {
+      "name": "golden canonical hex",
+      "passed": true,
+      "detail": "raw framing"
+    },
+    {
+      "name": "golden full fixed byte decoding",
+      "passed": true,
+      "detail": "1024 names, 5 typed nodes, 5 hand-derived dyadic values and root/inspect"
+    },
+    {
+      "name": "golden length",
+      "passed": true,
+      "detail": 19883
+    },
+    {
+      "name": "golden independent SHA256",
+      "passed": true,
+      "detail": "eb8c2b4e4ced3d9f768e69d42f6bd24ad47ab2579db74894256d02ae280cd257"
+    },
+    {
+      "name": "test binds golden",
+      "passed": true,
+      "detail": "same complete menu"
+    }
+  ],
+  "golden_byte_summary": {
+    "method": "Literal byte decode/hash and hand-derived fixed values, no graph evaluator run",
+    "framing_bytes": 19883,
+    "sha256": "eb8c2b4e4ced3d9f768e69d42f6bd24ad47ab2579db74894256d02ae280cd257",
+    "menu_count": 1024,
+    "nodes": [
+      {
+        "id": "bad",
+        "tag": 0,
+        "value": "3ff0000000000000"
+      },
+      {
+        "id": "chance",
+        "tag": 2,
+        "outcomes": [
+          [
+            "good",
+            "3fe0000000000000"
+          ],
+          [
+            "bad",
+            "3fe0000000000000"
+          ]
+        ]
+      },
+      {
+        "id": "good",
+        "tag": 0,
+        "value": "4014000000000000"
+      },
+      {
+        "id": "guess",
+        "tag": 0,
+        "value": "3ff0000000000000"
+      },
+      {
+        "id": "root",
+        "tag": 1,
+        "actions": [
+          [
+            "guess",
+            "guess",
+            "0000000000000000",
+            "0000000000000000"
+          ],
+          [
+            "inspect",
+            "chance",
+            "3fe0000000000000",
+            "0000000000000000"
+          ]
+        ]
+      }
+    ],
+    "values": [
+      [
+        "bad",
+        "3ff0000000000000"
+      ],
+      [
+        "chance",
+        "4008000000000000"
+      ],
+      [
+        "good",
+        "4014000000000000"
+      ],
+      [
+        "guess",
+        "3ff0000000000000"
+      ],
+      [
+        "root",
+        "4004000000000000"
+      ]
+    ],
+    "choice": [
+      "root",
+      "inspect"
+    ],
+    "all_bytes_consumed": true
+  }
+}

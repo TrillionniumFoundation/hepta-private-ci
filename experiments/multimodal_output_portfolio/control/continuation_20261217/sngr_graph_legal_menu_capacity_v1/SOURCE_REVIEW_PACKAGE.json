@@ -1,0 +1,148 @@
+{
+  "schema": "hepta.ndu.legal-menu-cap.review-package.v1",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "branch": "research/ndu-controlled-generation-20261213",
+  "fixed_source": {
+    "commit": "ed2639af8856cb0e6585d14ac2377e23d68d9668",
+    "tree": "7ce23dc427d7bd7a69dc76365d0de91de3325aca",
+    "code_subtree": "f80b6f7f36effc689d53d54fce35648529cb561a"
+  },
+  "purpose": "Independent two-file bounded admission repair with three meaningful boundary regressions; general aggregator semantics unchanged.",
+  "preparation_status": "source and review data frozen; independent source/test peer pending; not applied or tested",
+  "recommended_archive_root": "experiments/multimodal_output_portfolio/control/continuation_20261217/sngr_graph_legal_menu_capacity_v1",
+  "artifacts": [
+    {
+      "key": "production",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "bytes": 12792,
+      "sha256": "6d10ec8f9d4a58f7a86e0456ac74c71c1430cc20aa40f5dce980080c2a328e56",
+      "git_blob": "8ce4645bcec18e2477d9ebba5a8018023bc47d44",
+      "lf_lines": 375,
+      "readback_exact": true
+    },
+    {
+      "key": "tests",
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "bytes": 12304,
+      "sha256": "2e5f5a0c2a0edcc3878b6956be4ec738342425c18d85d04020bbce98dde29d5e",
+      "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+      "lf_lines": 371,
+      "readback_exact": true
+    },
+    {
+      "key": "contract",
+      "path": "CONTRACT_ZH.md",
+      "bytes": 5733,
+      "sha256": "cdcec30829dc13097fce5e26252f75e8e9a97798c5327a73114b4b40464760a5",
+      "git_blob": "64e5b74ae0465dd6eaccdf8302ab13d216d34339",
+      "lf_lines": 56,
+      "readback_exact": true
+    },
+    {
+      "key": "delta",
+      "path": "EXACT_DELTA.json",
+      "bytes": 5517,
+      "sha256": "34d1c8234c23950462dd5a544757cd1ab47fb8b01a9c9bc8002430c5161f5da9",
+      "git_blob": "ea755cd41aee81523abcef1b928f39b235972857",
+      "lf_lines": 75,
+      "readback_exact": true
+    },
+    {
+      "key": "patch",
+      "path": "SOURCE.patch",
+      "bytes": 4523,
+      "sha256": "3dd648f8d40b86cc7550d8e9fd06b12e4cfc55841bdb646fc1e2c02e0b59498e",
+      "git_blob": "b5b29f467a85d4537a5c96c08106008c02102521",
+      "lf_lines": 118,
+      "readback_exact": true
+    },
+    {
+      "key": "golden",
+      "path": "GOLDEN_FRAMING.json",
+      "bytes": 63081,
+      "sha256": "3ddef6a2b476842d062b4c4586731101d571b44ff56c8e4a8e93d6574a8c0e1a",
+      "git_blob": "572204940946810b6662f25ef27ef8470dab7347",
+      "lf_lines": 1093,
+      "readback_exact": true
+    },
+    {
+      "key": "report",
+      "path": "IMPLEMENTATION_REVIEW_ZH.md",
+      "bytes": 7233,
+      "sha256": "55e9e7b33d28a77c7e4b3e7b52742c508527235b8f53c9d06af5bca0e6381368",
+      "git_blob": "cb375ca3531ef254ed445ef9aab03934b399fa34",
+      "lf_lines": 70,
+      "readback_exact": true
+    },
+    {
+      "key": "ledger",
+      "path": "READ_LEDGER.json",
+      "bytes": 29289,
+      "sha256": "e33d23a79043319e35b57e81253b64b77a59b0317f4c94b42ac17c3358720949",
+      "git_blob": "e44dfaa00bf3c6581d2a8d41811684a2b25b32cf",
+      "lf_lines": 813,
+      "readback_exact": true
+    },
+    {
+      "key": "observations",
+      "path": "NORMAL_GIT_OBSERVATIONS.json",
+      "bytes": 107425,
+      "sha256": "323b1395bcca939aa6bb59e6b8e14307975558012b51e792bc6c5ca4b2ec5c30",
+      "git_blob": "3ecd86775e9f41b7992a6024c3449a112953837a",
+      "lf_lines": 2073,
+      "readback_exact": true
+    },
+    {
+      "key": "checks",
+      "path": "STATIC_TEXT_CHECKS.json",
+      "bytes": 11130,
+      "sha256": "db96e6106c636045282afd5678b1028fb46b174fff106ab3194ad1aaf56c74f0",
+      "git_blob": "ce22403d6321ba30cc48d14e246ddbb4fbdaac76",
+      "lf_lines": 466,
+      "readback_exact": true
+    },
+    {
+      "key": "manifest",
+      "path": "SOURCE_MANIFEST.json",
+      "bytes": 6023,
+      "sha256": "7a1c6341480df5a2c992852dba87f95ec6481fb1fe8fda880292b9192f585f7d",
+      "git_blob": "799de28e92bc7e04606b770e7496df3314931faf",
+      "lf_lines": 172,
+      "readback_exact": true
+    }
+  ],
+  "totals": {
+    "rust_files": 2,
+    "added": 84,
+    "deleted": 1,
+    "production_added": 5,
+    "production_deleted": 1,
+    "old_graph_tests": 11,
+    "new_graph_tests": 3,
+    "pure_data_checks": 114
+  },
+  "expected_golden": {
+    "bytes": 19883,
+    "sha256": "eb8c2b4e4ced3d9f768e69d42f6bd24ad47ab2579db74894256d02ae280cd257",
+    "source": "static original framing / hand-derived finite receipt, not solver execution"
+  },
+  "admission_change": "full legal_actions.len()>1024 now GraphSize before other shape checks; <=1024 retains old validation/scoring/digest bytes",
+  "inherited_execution": false,
+  "applied_commit": null,
+  "test_run": null,
+  "actual_case_count": null,
+  "postprocessed_content_tested": false,
+  "authorized_actions_this_task": [
+    "normal Git reads",
+    "create immutable blobs",
+    "pure text/JSON/hash"
+  ],
+  "disallowed_actions_not_taken": [
+    "H",
+    "AST",
+    "candidate import or execution",
+    "compiler or tests",
+    "formatter",
+    "tree/commit/ref"
+  ]
+}

@@ -1,0 +1,75 @@
+{
+  "schema": "hepta.ndu.legal-menu-cap.exact-delta.v1",
+  "source_commit": "ed2639af8856cb0e6585d14ac2377e23d68d9668",
+  "source_tree": "7ce23dc427d7bd7a69dc76365d0de91de3325aca",
+  "scope": "Two existing Rust files; string replacement/append only; no candidate parse or execution.",
+  "files": [
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 12588,
+        "sha256": "d7e922f0d3315c349ffc68f21b1453866e87a045595bcee772b33b9d2a7caa68",
+        "git_blob": "b6d10c1645f6d66546bfe89e3530a5bdb4132471",
+        "lf_lines": 371
+      },
+      "after": {
+        "bytes": 12792,
+        "sha256": "6d10ec8f9d4a58f7a86e0456ac74c71c1430cc20aa40f5dce980080c2a328e56",
+        "git_blob": "8ce4645bcec18e2477d9ebba5a8018023bc47d44",
+        "lf_lines": 375
+      },
+      "changes": [
+        {
+          "kind": "replace_unique",
+          "old": "const MAX_SNG_GRAPH_EDGES: usize = 1024;\n",
+          "new": "const MAX_SNG_GRAPH_EDGES: usize = 1024;\n// Bound the separately supplied menu as well as the graph topology.\nconst MAX_SNG_GRAPH_LEGAL_ACTIONS: usize = MAX_SNG_GRAPH_EDGES;\n"
+        },
+        {
+          "kind": "replace_unique",
+          "old": "    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len()) {\n",
+          "new": "    if !(1..=MAX_SNG_GRAPH_NODES).contains(&graph.nodes.len())\n        || graph.legal_actions.len() > MAX_SNG_GRAPH_LEGAL_ACTIONS\n    {\n"
+        }
+      ],
+      "added": 5,
+      "deleted": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "path": "codex-rs/hepta-ndu/src/sngr_graph_shadow_tests.rs",
+      "mode": "100644",
+      "before": {
+        "bytes": 9498,
+        "sha256": "e487e8e9fc828f798ef094a3ca428f6a3e2db9231fbc5b02e2558b6041ba74cb",
+        "git_blob": "5f57f32d5d7a5b0d1ffca941024dd76c18229087",
+        "lf_lines": 292
+      },
+      "after": {
+        "bytes": 12304,
+        "sha256": "2e5f5a0c2a0edcc3878b6956be4ec738342425c18d85d04020bbce98dde29d5e",
+        "git_blob": "881b4ee9b5203ee2971e54c70dbe0fc3994a6249",
+        "lf_lines": 371
+      },
+      "changes": [
+        {
+          "kind": "replace_unique",
+          "old": "use std::collections::BTreeSet;\n\nuse super::*;\n",
+          "new": "use std::collections::BTreeSet;\n\nuse pretty_assertions::assert_eq;\n\nuse super::*;\n"
+        },
+        {
+          "kind": "append_exact",
+          "suffix": "\nfn test_graph_with_legal_menu_size(size: usize) -> SngrGraphShadowV1 {\n    let mut graph = test_graph();\n    for index in 2..size {\n        graph.legal_actions.insert(format!(\"unused-{index:04}\"));\n    }\n    graph\n}\n\n#[test]\nfn legal_menu_at_declared_limit_keeps_existing_value_and_digest() {\n    let graph = test_graph_with_legal_menu_size(/*size*/ 1024);\n    // The digest freezes the original framing for this same full menu, including\n    // unused names; it is not the digest of the smaller two-action fixture.\n    let expected = SngrGraphReceiptShadowV1 {\n        root_utility: 2.5,\n        node_values: BTreeMap::from([\n            (\"bad\".to_owned(), 1.0),\n            (\"chance\".to_owned(), 3.0),\n            (\"good\".to_owned(), 5.0),\n            (\"guess\".to_owned(), 1.0),\n            (\"root\".to_owned(), 2.5),\n        ]),\n        selected_actions: BTreeMap::from([(\"root\".to_owned(), \"inspect\".to_owned())]),\n        unique_evaluated_nodes: 5,\n        memoized_references: 0,\n        evidence_digest: \"eb8c2b4e4ced3d9f768e69d42f6bd24ad47ab2579db74894256d02ae280cd257\"\n            .parse()\n            .expect(\"original full-menu digest\"),\n        authority: AuthorityPosture::DENY_ALL,\n    };\n    assert_eq!(graph.legal_actions.len(), 1024);\n    assert_eq!(evaluate_sngr_graph_shadow(&graph), Ok(expected));\n}\n\n#[test]\nfn legal_menu_above_declared_limit_is_rejected_before_shape_walk() {\n    let mut graph = test_graph_with_legal_menu_size(/*size*/ 1025);\n    assert_eq!(graph.legal_actions.len(), 1025);\n    assert_eq!(\n        evaluate_sngr_graph_shadow(&graph),\n        Err(SngrGraphShadowError::GraphSize)\n    );\n    graph.root = \"missing\".to_owned();\n    graph.legal_actions.remove(\"unused-1024\");\n    graph.legal_actions.insert(String::new());\n    assert_eq!(\n        evaluate_sngr_graph_shadow(&graph),\n        Err(SngrGraphShadowError::GraphSize)\n    );\n}\n\n#[test]\nfn bounded_legal_menu_preserves_root_name_and_cost_error_precedence() {\n    let mut graph = test_graph_with_legal_menu_size(/*size*/ 1024);\n    graph.root = \"missing\".to_owned();\n    graph.legal_actions.remove(\"unused-1023\");\n    graph.legal_actions.insert(String::new());\n    if let Some(SngrGraphNodeShadowV1::Decision { actions }) = graph.nodes.get_mut(\"root\") {\n        actions[1].compute_cost = -1.0;\n    }\n    assert_eq!(\n        evaluate_sngr_graph_shadow(&graph),\n        Err(SngrGraphShadowError::MissingRoot)\n    );\n    graph.root = \"root\".to_owned();\n    assert_eq!(\n        evaluate_sngr_graph_shadow(&graph),\n        Err(SngrGraphShadowError::BadIdentifier)\n    );\n    graph.legal_actions.remove(\"\");\n    graph.legal_actions.insert(\"unused-1023\".to_owned());\n    assert_eq!(\n        evaluate_sngr_graph_shadow(&graph),\n        Err(SngrGraphShadowError::InvalidCost)\n    );\n}\n"
+        }
+      ],
+      "added": 79,
+      "deleted": 0,
+      "forward_exact": true,
+      "inverse_exact": true
+    }
+  ],
+  "totals": {
+    "added": 84,
+    "deleted": 1
+  }
+}
