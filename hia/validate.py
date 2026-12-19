@@ -612,6 +612,7 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
             run.summary["external_configuration_hashes"][str(config)] = configured["result"]["sha256"]
         runtime_support = prepare_runtime_support(run, repo, owners, base)
         checks = [
+            ("bridge-feature-routes", "test_hia_bridge_feature_routes.py", [], "checks"),
             ("build-receipt", "test_build_receipt.py", ["--artifacts", native], "checks"),
             ("current-admission", "test_current_build_admission.py", ["--artifacts", native], "checks"),
             ("token-admission", "test_scalar_build_admission.py",
@@ -659,7 +660,8 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
         for name, script, arguments, count in checks:
             report = output / "reports" / f"{name}.json"
             command = [sys.executable, repo / "hia/tests" / script, *arguments, "--report", report]
-            if script in ("test_build_receipt.py", "test_seek_sequence.py",
+            if script in ("test_hia_bridge_feature_routes.py",
+                          "test_build_receipt.py", "test_seek_sequence.py",
                           "test_fd_transfer_build.py", "test_supervisor_restart_abi.py",
                           "test_agent_run_deadline_abi.py",
                           "test_neuron_plasticity_abi.py",
@@ -671,10 +673,14 @@ def validate(repo, output, hepta_root, rustc, targets=None, original_workspace=N
                           "test_neuron_calibration_profile_abi.py",
                           "test_neuron_tick_input_abi.py",
                           "test_inference_admission_abi.py",
-                          "test_native_reserve_admission_abi.py",
+                          "test_native_reserve_admission_abi.py", "test_native_dispatch_admission_abi.py",
+                          "test_native_event_admission_abi.py",
+                          "test_native_observation_admission_abi.py",
+                          "test_knowledge_query_rules_abi.py",
                           "test_agent_run_transition_abi.py",
                           "test_cognitive_context_lease_abi.py",
                           "test_ndu_fixed_abi.py", "test_automation_interval_math_abi.py",
+                          "test_ndu_recursive_abi.py",
                           "test_learning_ledger_event_abi.py",
                           "test_prompt_lifecycle_revision_abi.py",
                           "test_artifact_registry_decision_abi.py",

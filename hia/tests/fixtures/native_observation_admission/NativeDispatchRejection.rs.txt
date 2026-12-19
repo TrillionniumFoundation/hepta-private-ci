@@ -1,0 +1,7 @@
+pub struct NativeDispatchRejection {
+    pub status: NativeDispatchRejectionStatus,
+    pub reason: String,
+    pub response_digest: String,
+    /// Only overload/pre-processing refusal may carry this bit.
+    pub retry_safe_before_admission: bool,
+}

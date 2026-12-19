@@ -1,0 +1,20 @@
+pub struct NativeRunOutput {
+    pub thread_id: String,
+    pub turn_id: String,
+    pub model: String,
+    pub model_provider: String,
+    pub status: NativeRunStatus,
+    #[serde(default)]
+    pub boundary_status: NativeBoundaryStatus,
+    pub output: String,
+    pub observed_output_tokens: Option<u64>,
+    pub terminal_observed: bool,
+    pub stop_reason: Option<String>,
+    #[serde(default)]
+    pub owner_authority: NativeOwnerAuthority,
+    /// Present for new runtime.codex-bound terminal observations. Historical
+    /// records may omit it, but a dispatch carrying a codex request digest may
+    /// not settle terminally without it.
+    #[serde(default)]
+    pub codex_terminal_correlation_digest: Option<String>,
+}
