@@ -2546,6 +2546,53 @@
       "abi_contract": "hia/prompt_portfolio_selection.buffer_contract.json",
       "source_sha256": "2b5ae4bdd9af4d7e872e42e27bbdd7b520805f149c4d3bcee68039c822819034",
       "source_git_blob": "2c221aa0781af99bee7ad6277560c39a2fe910b2"
+    },
+    {
+      "module": "intuition_selection",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/intuition_selection.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The existing calibrated::select call after request validation, stable eligible filtering, assignment validation and risk routing. Deterministic score/confidence/ID ties and CounterBased cumulative selection retain the original semantics; host validation, randomness, distribution and complete receipt assembly remain in place. Configured Agentd canonical composition reaches AgentdOwnerPortsV1::decide_intuition through canonical_continuation and preserves its objective guard, budget and receipt binding. Intelligence shadow/qualification APIs also reach the same selector through their existing V2/V3/V4 calls. No runner/provider default or durable writer is changed.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-intuition",
+          "path": "codex-rs/hepta-intuition",
+          "link_feature": "intuition-selection"
+        },
+        {
+          "package": "codex-hepta-agentd",
+          "path": "codex-rs/hepta-agentd",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-selection"
+        },
+        {
+          "package": "codex-hepta-intelligence",
+          "path": "codex-rs/hepta-intelligence",
+          "via": [
+            {
+              "package": "codex-hepta-intuition",
+              "path": "codex-rs/hepta-intuition"
+            }
+          ],
+          "link_feature": "intuition-selection"
+        }
+      ],
+      "raw_abi_gate": "test_intuition_selection_abi.py",
+      "source_revision": null,
+      "authored_from_revision": "b28db7b3f34155bb0a78eccde992d699ff9600e9",
+      "abi_contract": "hia/intuition_selection.buffer_contract.json",
+      "source_sha256": "5a2cbb1bfb9a08dc233bc50798c1576024e51e99a1ece775e102fdb342cfc0c1",
+      "source_git_blob": "2b8b274b85fe1e9a9c58049b1d7ba5be9e0e7043"
     }
   ],
   "platform_components": [

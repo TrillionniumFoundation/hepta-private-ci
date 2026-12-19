@@ -258,3 +258,13 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-prompt-optimizer:__pkg__"],
 )
+
+filegroup(
+    name = "intuition_selection_original_fixture",
+    srcs = [
+        "tests/fixtures/intuition_selection/original_decide_calibrated_v2.rs.txt",
+        "tests/fixtures/intuition_selection/original_decide_calibrated_with_routing.rs.txt",
+        "tests/fixtures/intuition_selection/original_select.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-intuition:__pkg__"],
+)

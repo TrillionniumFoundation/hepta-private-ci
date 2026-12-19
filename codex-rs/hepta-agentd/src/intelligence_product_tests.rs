@@ -1102,3 +1102,6 @@ async fn canonical_runner_uses_the_durable_running_generation_and_fence() {
 
 #[path = "intelligence_prompt_request_tests.rs"]
 mod prompt_request_tests;
+
+#[path = "intelligence_intuition_selection_tests.rs"]
+mod intuition_selection_tests;
