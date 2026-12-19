@@ -1,0 +1,326 @@
+{
+  "schema": "hcsn.qvi-constrained-edit.arithmetic-review.v2",
+  "scope": "Saved raw hashes, array arithmetic, known two-variable optimum and 80-digit dual-gap reevaluation. No QVI, LP, QP, SVD or training was rerun.",
+  "checks": [
+    {
+      "label": "raw_identity:EXECUTION.json",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:RAW_CASES.json",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:SOURCE_FREEZE.json",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/00_row_projection.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/01_constrained_edit.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/02_test_constrained_edit.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/03_run_development.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/04_qvi_boundary_layer.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/05_qvi_boundary_edit.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/06_test_qvi_boundary_edit.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/07_two_regime.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:sources/08_stationary_reset_qvi.py",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:stderr.txt",
+      "passed": true
+    },
+    {
+      "label": "raw_identity:stdout.txt",
+      "passed": true
+    },
+    {
+      "label": "process_exit",
+      "passed": true
+    },
+    {
+      "label": "source_unchanged",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:delta",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:row_budget",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:locked_bits",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:preservation_affine",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:saved_target_error",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:saved_retention_change",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:bp_count",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:cost_scope",
+      "passed": true
+    },
+    {
+      "label": "dependent_retention_rows:0:dual_gap:0",
+      "passed": true,
+      "decimal_gap": "-4.453783446543070857249135579953312435115356947956421410072479142E-20",
+      "stored_gap": -1.0842021724855044e-19
+    },
+    {
+      "label": "dependent_retention_rows:0:dual_gap:1",
+      "passed": true,
+      "decimal_gap": "-8.770796793500064269761943690054229549369138486715294667402139968E-20",
+      "stored_gap": -1.6263032587282567e-19
+    },
+    {
+      "label": "dependent_retention_rows:0:dual_gap:2",
+      "passed": true,
+      "decimal_gap": "-3.496495891556981335171822991082347944278202918219460371416543681E-20",
+      "stored_gap": -5.421010862427522e-20
+    },
+    {
+      "label": "verified_noops:0:delta",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:row_budget",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:locked_bits",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:preservation_affine",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:saved_target_error",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:saved_retention_change",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:bp_count",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:cost_scope",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:0:noop_bits",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:delta",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:row_budget",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:locked_bits",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:preservation_affine",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:saved_target_error",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:saved_retention_change",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:bp_count",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:cost_scope",
+      "passed": true
+    },
+    {
+      "label": "verified_noops:1:noop_bits",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:delta",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:row_budget",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:locked_bits",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:preservation_affine",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:saved_target_error",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:saved_retention_change",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:bp_count",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:cost_scope",
+      "passed": true
+    },
+    {
+      "label": "masked_edit:0:dual_gap:0",
+      "passed": true,
+      "decimal_gap": "5.451231956958225323200199840136927502560569000094791502464698569E-20",
+      "stored_gap": 0.0
+    },
+    {
+      "label": "masked_edit:0:dual_gap:2",
+      "passed": true,
+      "decimal_gap": "1.690033113404052600095472475780343038228536017279786830831399511E-20",
+      "stored_gap": 0.0
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:delta",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:row_budget",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:locked_bits",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:preservation_affine",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:saved_target_error",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:saved_retention_change",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:bp_count",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:cost_scope",
+      "passed": true
+    },
+    {
+      "label": "constrained_mask_with_locked_mass:0:dual_gap:0",
+      "passed": true,
+      "decimal_gap": "5.55554600697835436470472612952610680714038052419119407899407314335946E-14",
+      "stored_gap": 5.555560352032973e-14
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:delta",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:row_budget",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:locked_bits",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:preservation_affine",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:saved_target_error",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:saved_retention_change",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:bp_count",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:cost_scope",
+      "passed": true
+    },
+    {
+      "label": "old_budget_counterexample_closed:0:dual_gap:0",
+      "passed": true,
+      "decimal_gap": "5.55575943536074155932027090004809144482711218887856790247242480593607E-14",
+      "stored_gap": 5.5564277137709617e-14
+    },
+    {
+      "label": "analytic_two_variable_optimum",
+      "passed": true
+    },
+    {
+      "label": "infeasible_status_scope",
+      "passed": true
+    },
+    {
+      "label": "exact_fixture_lower_bound",
+      "passed": true
+    }
+  ],
+  "passed": true,
+  "check_count": 76
+}
