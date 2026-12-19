@@ -181,7 +181,10 @@ class InstallShTest(unittest.TestCase):
 
                         if fail_visible_command:
                             self.assertNotEqual(result.returncode, 0)
-                            self.assertIn("fixture: visible command failed", result.stderr)
+                            self.assertIn(
+                                "fixture: visible command failed",
+                                result.stderr,
+                            )
                             self.assertEqual(
                                 tuple(read_link_or_absent(path) for path in paths),
                                 prior_links,
@@ -199,7 +202,8 @@ class InstallShTest(unittest.TestCase):
                             )
                             self.assertEqual(os.readlink(current), str(release_dir))
                             self.assertEqual(
-                                os.readlink(visible_codex), str(current / codex_relative)
+                                os.readlink(visible_codex),
+                                str(current / codex_relative),
                             )
                             self.assertEqual(
                                 read_link_or_absent(visible_host),
