@@ -1,0 +1,249 @@
+name: Shared audio global CE proposal from frozen training data
+on:
+  push:
+    branches:
+      - research/ndu-controlled-generation-20261213
+    paths:
+      - experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/RUN_ACTIONS.json
+permissions:
+  contents: read
+concurrency:
+  group: ndu-shared-audio-global-ce-v1
+  cancel-in-progress: false
+jobs:
+  shared-audio-proposal:
+    if: github.repository == 'TrillionniumFoundation/hepta-private-ci'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      PYTHONUNBUFFERED: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      STUDY_DIR: experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1
+      STUDY_WORKFLOW: .github/workflows/ndu-shared-audio-global-ce-v1.yml
+    steps:
+      - name: Admit one ordinary frozen push attempt
+        id: admission
+        shell: bash
+        run: |
+          test "$GITHUB_EVENT_NAME" = push
+          test "$GITHUB_REPOSITORY" = TrillionniumFoundation/hepta-private-ci
+          test "$GITHUB_REF" = refs/heads/research/ndu-controlled-generation-20261213
+          test "$GITHUB_RUN_ATTEMPT" = 1
+          test "$GITHUB_WORKFLOW_SHA" = "$GITHUB_SHA"
+      - name: Check out the exact source event
+        id: engineering
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: ${{ github.sha }}
+          path: engineering
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          show-progress: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /.github/workflows/ndu-shared-audio-global-ce-v1.yml
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/shared_audio_global_ce.py
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/INPUT.json
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/PROCESS_CI.json
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/publish_saved_outputs.py
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/RUN_ACTIONS.json
+      - name: Check out exactly ten frozen training files
+        id: data
+        uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
+        with:
+          ref: fe66932432d7967e2e50e3b19487f3f2a215a502
+          path: data-source
+          persist-credentials: false
+          fetch-depth: 1
+          fetch-tags: false
+          show-progress: false
+          lfs: false
+          submodules: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/audio_bias_inverse_v1/full_reception/originals_59_failed_prefix.zip.xz
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/BANK_MANIFEST.json
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/08/targets.audio.wav
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/09/targets.audio.wav
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/10/targets.audio.wav
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/11/targets.audio.wav
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/12/targets.audio.wav
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/13/targets.audio.wav
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/14/targets.audio.wav
+            /experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/15/targets.audio.wav
+      - name: Select fixed CPython without scientific packages
+        id: python
+        uses: actions/setup-python@a309ff8b426b58ec0e2a45f0f869d46889d02405
+        with:
+          python-version: '3.12.16'
+          architecture: x64
+          check-latest: false
+      - name: Verify frozen code and all physical training inputs
+        id: preflight
+        timeout-minutes: 1
+        shell: bash
+        run: |
+          umask 077
+          test "$(git -C engineering rev-parse HEAD)" = "$GITHUB_SHA"
+          test "$(git -C data-source rev-parse HEAD)" = "fe66932432d7967e2e50e3b19487f3f2a215a502"
+          python -I -S -B - <<'PY'
+          import hashlib, json, os, resource, signal, stat, sys
+          from pathlib import Path
+          assert sys.version_info[:3] == (3, 12, 16) and sys.platform == "linux" and sys.byteorder == "little"
+          for kind, soft, hard in ((resource.RLIMIT_AS, 128 << 20, 128 << 20),
+                  (resource.RLIMIT_CPU, 20, 22), (resource.RLIMIT_FSIZE, 1 << 20, 1 << 20),
+                  (resource.RLIMIT_CORE, 0, 0)):
+              previous_soft, previous_hard = resource.getrlimit(kind)
+              if previous_hard != resource.RLIM_INFINITY:
+                  hard = min(hard, previous_hard)
+              if previous_soft != resource.RLIM_INFINITY:
+                  soft = min(soft, previous_soft)
+              resource.setrlimit(kind, (min(soft, hard), hard))
+          signal.alarm(40)
+          workspace = Path(os.environ["GITHUB_WORKSPACE"])
+          engineering, data = workspace / "engineering", workspace / "data-source"
+          base, workflow = os.environ["STUDY_DIR"], os.environ["STUDY_WORKFLOW"]
+          def pin(body):
+              return {"bytes": len(body), "sha256": hashlib.sha256(body).hexdigest(),
+                  "git_blob": hashlib.sha1(b"blob "+str(len(body)).encode("ascii")+b"\0"+body).hexdigest()}
+          def stamp(s):
+              return (s.st_dev, s.st_ino, s.st_size, s.st_mtime_ns, s.st_ctime_ns, s.st_mode, s.st_nlink)
+          def read(root, relative, cap):
+              assert relative and not relative.startswith("/") and all(p not in ("", ".", "..") for p in relative.split("/"))
+              path = root / relative
+              for parent in reversed(path.parents):
+                  s = parent.lstat()
+                  assert stat.S_ISDIR(s.st_mode) and not stat.S_ISLNK(s.st_mode)
+              before = path.lstat()
+              assert stat.S_ISREG(before.st_mode) and before.st_nlink == 1 and 0 <= before.st_size <= cap
+              fd = os.open(path, os.O_RDONLY | os.O_NOFOLLOW)
+              with os.fdopen(fd, "rb") as stream:
+                  assert stamp(before) == stamp(os.fstat(stream.fileno()))
+                  body = stream.read(cap + 1)
+                  assert len(body) == before.st_size and stamp(before) == stamp(os.fstat(stream.fileno()))
+              assert stamp(before) == stamp(path.lstat())
+              return body
+          run_raw = read(engineering, base + "/RUN_ACTIONS.json", 65536)
+          run = json.loads(run_raw)
+          assert run["schema"] == "hepta.shared-audio-global-ce.github-run.v1"
+          assert run["data_source"] == "fe66932432d7967e2e50e3b19487f3f2a215a502"
+          assert run["python_version"] == "3.12.16" and run["run_attempt"] == 1
+          assert run["whole_job_minutes"] == 15 and run["scientific_step_seconds"] == 600
+          assert run["publication_step_seconds"] == 120 and run["scientific_execution"] is True
+          expected = {base + "/shared_audio_global_ce.py": 65536, base + "/INPUT.json": 262144,
+              base + "/PROCESS_CI.json": 16384, base + "/publish_saved_outputs.py": 32768, workflow: 32768}
+          assert set(run["files"]) == set(expected)
+          bodies = {name: read(engineering, name, cap) for name, cap in expected.items()}
+          for name, body in bodies.items():
+              assert pin(body) == run["files"][name]
+          assert pin(bodies[base + "/shared_audio_global_ce.py"])["sha256"] == "899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5"
+          assert pin(bodies[base + "/INPUT.json"])["sha256"] == "f1bfe225d0865208cd74af501bf087e623a6c54b5fc7efaa6864f014bb416390"
+          assert pin(bodies[base + "/publish_saved_outputs.py"])["sha256"] == "cf5bcd6f4e5411d2555af6bf4361c1b351d055d9da2b92c0966cebe522797825"
+          inputs = json.loads(bodies[base + "/INPUT.json"])
+          assert inputs["data_commit"] == run["data_source"]
+          transport = inputs["failed59_transport"]
+          physical = {transport["relative_path"]: {k: transport[k] for k in ("bytes", "sha256")}}
+          for role in inputs["roles"].values():
+              if role["carrier"] == "git_file":
+                  entry = {k: role[k] for k in ("bytes", "sha256")}
+                  assert role["relative"] not in physical or physical[role["relative"]] == entry
+                  physical[role["relative"]] = entry
+          assert physical == run["physical_data"] and len(physical) == 10
+          assert sum(entry["bytes"] for entry in physical.values()) == 4279339
+          physical_actual = {}
+          for name, entry in physical.items():
+              actual = pin(read(data, name, 4 << 20))
+              assert actual["bytes"] == entry["bytes"] and actual["sha256"] == entry["sha256"]
+              physical_actual[name] = actual
+          output = workspace / "scientific-output"
+          output.mkdir(mode=0o700)
+          originals = output / "engineering_originals"
+          originals.mkdir(mode=0o700)
+          for name, body in bodies.items():
+              target = "workflow.yml" if name == workflow else Path(name).name
+              with (originals / target).open("xb") as stream:
+                  stream.write(body)
+          with (originals / "RUN_ACTIONS.json").open("xb") as stream:
+              stream.write(run_raw)
+          record = {"schema": "hepta.shared-audio-ci-engineering.v1",
+              "source_event_commit": os.environ["GITHUB_SHA"], "run_id": os.environ["GITHUB_RUN_ID"],
+              "run_attempt": os.environ["GITHUB_RUN_ATTEMPT"], "data_commit": run["data_source"],
+              "python_version": sys.version, "executable": sys.executable, "byteorder": sys.byteorder,
+              "files": {name: pin(body) for name, body in bodies.items()}, "run_file": pin(run_raw),
+              "physical_data": physical_actual, "scientific_process_executed_here": False}
+          with (output / "ENGINEERING_IDENTITY.json").open("x", encoding="ascii") as stream:
+              stream.write(json.dumps(record, sort_keys=True, separators=(",", ":")) + "\n")
+          print("NDU_SHARED_Z_PREFLIGHT_COMPLETE", flush=True)
+          PY
+      - name: Run exactly one frozen training-data proposal process
+        id: science
+        timeout-minutes: 10
+        shell: bash
+        run: |
+          umask 077
+          set -C
+          set +e
+          python -I -S -B -u "$GITHUB_WORKSPACE/engineering/$STUDY_DIR/shared_audio_global_ce.py" \
+            899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5 \
+            f1bfe225d0865208cd74af501bf087e623a6c54b5fc7efaa6864f014bb416390 \
+            "$GITHUB_WORKSPACE/data-source" "$GITHUB_WORKSPACE/scientific-output/run_01" \
+            < "$GITHUB_WORKSPACE/engineering/$STUDY_DIR/INPUT.json" \
+            > "$GITHUB_WORKSPACE/scientific-output/worker.stdout" \
+            2> "$GITHUB_WORKSPACE/scientific-output/worker.stderr"
+          scientific_exit=$?
+          printf '%s\n' "$scientific_exit" > "$GITHUB_WORKSPACE/scientific-output/exit_code.txt"
+          exit "$scientific_exit"
+      - name: Preserve and emit all bounded originals after science stops
+        id: publication
+        if: always() && steps.preflight.outcome == 'success' && steps.python.outcome == 'success'
+        timeout-minutes: 2
+        shell: bash
+        run: |
+          umask 077
+          scientific_exit=UNKNOWN
+          if test -f "$GITHUB_WORKSPACE/scientific-output/exit_code.txt"; then
+            scientific_exit=$(cat "$GITHUB_WORKSPACE/scientific-output/exit_code.txt")
+          fi
+          python -I -S -B -u "$GITHUB_WORKSPACE/engineering/$STUDY_DIR/publish_saved_outputs.py" \
+            cf5bcd6f4e5411d2555af6bf4361c1b351d055d9da2b92c0966cebe522797825 \
+            "$GITHUB_WORKSPACE/scientific-output/run_01" \
+            "$GITHUB_WORKSPACE/scientific-output/publication" "$scientific_exit"
+      - name: Preserve ordinary workflow outcomes without replacing scientific state
+        id: workflow-record
+        if: always()
+        shell: bash
+        env:
+          STEP_OUTCOMES: ${{ toJSON(steps) }}
+          FROZEN_EVENT_SHA: ${{ github.sha }}
+          ORDINARY_RUN_ID: ${{ github.run_id }}
+          ORDINARY_RUN_ATTEMPT: ${{ github.run_attempt }}
+        run: |
+          umask 077
+          mkdir -p "$GITHUB_WORKSPACE/scientific-output"
+          set -C
+          printf '%s\n' "$STEP_OUTCOMES" > "$GITHUB_WORKSPACE/scientific-output/workflow_steps.json"
+          printf '%s\n' \
+            "source_event_commit=$FROZEN_EVENT_SHA" \
+            "normal_run_id=$ORDINARY_RUN_ID" \
+            "normal_run_attempt=$ORDINARY_RUN_ATTEMPT" \
+            "data_commit=fe66932432d7967e2e50e3b19487f3f2a215a502" \
+            "scientific_execution_requested=true" \
+            "cgroup_memory_or_cpu_claimed=false" \
+            "adoption=false" > "$GITHUB_WORKSPACE/scientific-output/workflow_context.txt"
+          sha256sum "$GITHUB_WORKSPACE/scientific-output/workflow_steps.json" \
+            "$GITHUB_WORKSPACE/scientific-output/workflow_context.txt" \
+            > "$GITHUB_WORKSPACE/scientific-output/workflow_metadata.sha256"
+      - name: Upload all actual originals and bounded publication prefix
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: shared-audio-global-ce-v1-${{ github.run_id }}-${{ github.run_attempt }}
+          path: scientific-output/
+          if-no-files-found: error
+          include-hidden-files: true
+          retention-days: 30
+          compression-level: 0
+          overwrite: false

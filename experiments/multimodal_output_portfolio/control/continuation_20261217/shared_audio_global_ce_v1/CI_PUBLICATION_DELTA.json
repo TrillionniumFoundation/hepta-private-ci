@@ -1,0 +1,95 @@
+{
+  "schema": "shared-audio-ci-publication-cascade.v2",
+  "publisher_exact_delta": {
+    "bytes": 4541,
+    "sha256": "a1aaf0b291fc630b63326af821548482e553f3c4cccd7e9584893cc09ad589e1",
+    "git_blob": "eb5b2af402e7a8e8ca2cb28f8712a49859f0c1a9",
+    "lines": 47
+  },
+  "old_workflow": {
+    "bytes": 14516,
+    "sha256": "aea52a6fa6ae4d6323f8ec7afa53f61a0afe406b499b7f4af0e6665cdbb2fc27",
+    "git_blob": "c89dbded1663bb3701e8528c62e448b99dc0da7e",
+    "lines": 249
+  },
+  "new_workflow": {
+    "bytes": 14516,
+    "sha256": "bdd7e937b12fd7ebc5f90a78b061a312693cbc88e339093ac910b74acabf2f88",
+    "git_blob": "73a11f5068362e974639d43b16f2ada082e3fe77",
+    "lines": 249
+  },
+  "workflow_literal": {
+    "before": "b5921ee2a2a6d5b3357fc3db4d16010ee7b7c692522eba46e0afb44132e02538",
+    "after": "cf5bcd6f4e5411d2555af6bf4361c1b351d055d9da2b92c0966cebe522797825",
+    "occurrences": 2
+  },
+  "old_RUN": {
+    "bytes": 5636,
+    "sha256": "df9da42e574efca0cc3d77f07bc1fa2976a4a2df8f90c7ad400addab171d0ac2",
+    "git_blob": "56c584233eaf6947f1077086755d8d64a0fb192c",
+    "lines": 108
+  },
+  "new_RUN": {
+    "bytes": 6028,
+    "sha256": "cf5e4902eefa2fceb228c800f097e2020eab3605e7de6b45d6fcac8c67aa4b35",
+    "git_blob": "75ad04fb7aab424a5d38419fe36392200ad92e79",
+    "lines": 119
+  },
+  "RUN_changes": [
+    {
+      "path": "files.experiments/multimodal_output_portfolio/control/continuation_20261217/shared_audio_global_ce_v1/publish_saved_outputs.py",
+      "before": {
+        "bytes": 12568,
+        "sha256": "b5921ee2a2a6d5b3357fc3db4d16010ee7b7c692522eba46e0afb44132e02538",
+        "git_blob": "a36ea5b5fe94711ed355e18e10d18847c7c68df3"
+      },
+      "after": {
+        "bytes": 14548,
+        "sha256": "cf5bcd6f4e5411d2555af6bf4361c1b351d055d9da2b92c0966cebe522797825",
+        "git_blob": "0f32ae530a445cb6eeb96fb15da87df8f864c7a7"
+      }
+    },
+    {
+      "path": "files..github/workflows/ndu-shared-audio-global-ce-v1.yml",
+      "before": {
+        "bytes": 14516,
+        "sha256": "aea52a6fa6ae4d6323f8ec7afa53f61a0afe406b499b7f4af0e6665cdbb2fc27",
+        "git_blob": "c89dbded1663bb3701e8528c62e448b99dc0da7e"
+      },
+      "after": {
+        "bytes": 14516,
+        "sha256": "bdd7e937b12fd7ebc5f90a78b061a312693cbc88e339093ac910b74acabf2f88",
+        "git_blob": "73a11f5068362e974639d43b16f2ada082e3fe77"
+      }
+    },
+    {
+      "path": "publication.encoded_log_max_bytes",
+      "before": 2097152,
+      "after": 10485760
+    },
+    {
+      "path": "publication.original_ZIP_log",
+      "before_absent": true,
+      "after": {
+        "prefix": "NDU_SHARED_Z_ZIP",
+        "chunk_bytes": 8192,
+        "ZIP_static_max_bytes": 5194662,
+        "max_chunks": 635,
+        "independent_of_XZ_success": true,
+        "emit_after_originals_CRC_SHA_and_stability": true,
+        "requires_full_footer_and_received_whole_SHA": true
+      }
+    },
+    {
+      "path": "publication.XZ_log_prefix",
+      "before_absent": true,
+      "after": "NDU_SHARED_Z_ORIGINAL"
+    },
+    {
+      "path": "publication.protocol_revision",
+      "before_absent": true,
+      "after": 2
+    }
+  ],
+  "scientific_files_changed": []
+}

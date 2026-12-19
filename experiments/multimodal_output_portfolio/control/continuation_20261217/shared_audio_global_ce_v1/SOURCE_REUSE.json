@@ -1,0 +1,137 @@
+{
+  "schema": "shared-audio-global-ce-source-reuse.v1",
+  "source": {
+    "bytes": 64913,
+    "sha256": "899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5",
+    "git_blob": "20f6af48c18023a217e21295a8c2afdf7fb49d98",
+    "lines": 1243
+  },
+  "exact_core_functions": {
+    "bounded": {
+      "bytes": 200,
+      "sha256": "48175230e968934a4bc5c8cd11dcfbfc53f7a41ba05d77225d9d23d43b0d5a08",
+      "git_blob": "a4bc6d10484a8f52360fe8cdd280863ad12aca6c",
+      "lines": 7,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "ceil_div": {
+      "bytes": 107,
+      "sha256": "a3cf15b8f9b62476cef009df42cbc5bd86bb3e839349152247d3d030125d58cc",
+      "git_blob": "b3ba9fa275da3932398cc657baca67a91ebc236f",
+      "lines": 5,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "interval": {
+      "bytes": 208,
+      "sha256": "97b25fe787e78d15b90145b72dbdc2502b946d600e67e5cd679469ff7018d18d",
+      "git_blob": "5d81f930194ccc9b252f220af89945318b59eb7a",
+      "lines": 6,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "quantize": {
+      "bytes": 147,
+      "sha256": "b7a1a01deda3b5a24738db76b21cfd12476116de19a6e4fd9f2443dd608ef75f",
+      "git_blob": "3c748588863f71c4061e26ea649fdcea468a1ddc",
+      "lines": 6,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "add": {
+      "bytes": 63,
+      "sha256": "df53d90c49b98ca3491fae110737dbee307f5a9ad549e6d07bd2b080b0d3b449",
+      "git_blob": "df67eaaa598b0b5c39ef0c156e43c9cbcd524026",
+      "lines": 4,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "subtract": {
+      "bytes": 68,
+      "sha256": "5b25888c6d50450470b767e040b79a9b021763beee8a618a4ab86c30126736b9",
+      "git_blob": "4b056aac762e6ef3aee30231f470d318f41dc2bb",
+      "lines": 4,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "multiply": {
+      "bytes": 161,
+      "sha256": "5f0d8d1f1997d605b1eb38fea5abe228bd466bd3a2454227bd5087de5dc96cf4",
+      "git_blob": "7aad26e5c6b720b9b6d9dd8639f94221ed7aeea8",
+      "lines": 5,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "divide_int": {
+      "bytes": 74,
+      "sha256": "b2c1452eb13802fb356aecbdaa834bb649d912cdeaf42cc44c2560876ea3bb4b",
+      "git_blob": "e55d0d5852535ef39d391fd0720eef111ccf6d16",
+      "lines": 4,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "intersect": {
+      "bytes": 78,
+      "sha256": "b3f8ca3337ffee935d04c963f605aed371669b9032cbb60b3d38a377560c4687",
+      "git_blob": "247e6f97f31a09022cb6321d36e8db19987d808a",
+      "lines": 4,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "exp_negative": {
+      "bytes": 885,
+      "sha256": "a943d3bb98ab8ae57f3301393e31b31e06c30a4ec535779318c6b7e589830bd9",
+      "git_blob": "af62f517361c117d2a943050ecbf4aed160eb180",
+      "lines": 25,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "log_unit": {
+      "bytes": 562,
+      "sha256": "7f3de304c1771c870c5d4670353e94a6753b0bcee7ba36f640885f65f577bf5c",
+      "git_blob": "708a9d809dba4466724e7b2ed0b897f61f241262",
+      "lines": 16,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    "log_positive": {
+      "bytes": 610,
+      "sha256": "975434e8ad9ef957869d43701e4da6d8f7a7b7d01336948f2b681f76a055d25d",
+      "git_blob": "65ec3a000641cb1b66e4421e353c3c1d8e29f2cc",
+      "lines": 16,
+      "source_blob": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    }
+  },
+  "exact_old_helpers": {
+    "wav_pcm": "7fe646452363a4ba4cc6828d836d6ba19ef671be",
+    "feedback_hex": "7fe646452363a4ba4cc6828d836d6ba19ef671be"
+  },
+  "actual_call_path": [
+    "main",
+    "load_originals/admit",
+    "build_problem",
+    "make_beta if uniform",
+    "search_once/feasible_line/coordinate_query/partition_box",
+    "candidate_record/continuous_gap",
+    "bounded publication"
+  ],
+  "imports_only": [
+    "array",
+    "hashlib",
+    "io",
+    "json",
+    "lzma",
+    "os",
+    "resource",
+    "signal",
+    "stat",
+    "struct",
+    "sys",
+    "time",
+    "zipfile",
+    "fractions",
+    "math.factorial"
+  ],
+  "imported_originals": [],
+  "original_model_or_codec_invocations": 0,
+  "actual_scores_recomputed": [
+    "audio PCM SSE only"
+  ],
+  "other_modalities": "saved rational values plus raw full SHA; no new target scoring",
+  "old_Q32_core": "Source bytes retained and 12 exact helper blocks copied; no import/enclose invocation. New protocol supplies unquantized exact rationals.",
+  "original_failure_and_recovery": "failed job remains failed; recovery committed677d is starting evidence, not silently rerun",
+  "static_negative_records": [
+    "Transient exec stores reset; unsealed draft source reconstructed from fixed Git data and theorem, never executed.",
+    "During author drafting, content quality_mean was corrected to actual quality_means before first complete source freeze; no candidate run."
+  ]
+}

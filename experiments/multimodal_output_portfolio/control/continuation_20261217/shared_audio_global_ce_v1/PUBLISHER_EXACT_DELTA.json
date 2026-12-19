@@ -1,0 +1,47 @@
+{
+  "schema": "exact-text-replacements.v1",
+  "old": {
+    "bytes": 12568,
+    "sha256": "b5921ee2a2a6d5b3357fc3db4d16010ee7b7c692522eba46e0afb44132e02538",
+    "git_blob": "a36ea5b5fe94711ed355e18e10d18847c7c68df3",
+    "lines": 264
+  },
+  "new": {
+    "bytes": 14548,
+    "sha256": "cf5bcd6f4e5411d2555af6bf4361c1b351d055d9da2b92c0966cebe522797825",
+    "git_blob": "0f32ae530a445cb6eeb96fb15da87df8f864c7a7",
+    "lines": 296
+  },
+  "changes": [
+    {
+      "label": "aggregate framed log10MiB",
+      "before": "ZIP_CAP, XZ_CAP, LOG_CAP = 8 << 20, 1 << 20, 2 << 20",
+      "after": "ZIP_CAP, XZ_CAP, LOG_CAP = 8 << 20, 1 << 20, 10 << 20"
+    },
+    {
+      "label": "separate raw ZIP publication state",
+      "before": "          \"all16_scientific_outputs_complete\":False,\"adoption\":False,\"scientific_execution\":False}",
+      "after": "          \"all16_scientific_outputs_complete\":False,\"adoption\":False,\"scientific_execution\":False,\n          \"zip_roundtrip_complete\":False,\"zip_log_emission_complete\":False,\"log_bytes_emitted\":0}"
+    },
+    {
+      "label": "shared bounded logger",
+      "before": "\ndef main():",
+      "after": "\ndef emit_records(prefix, records):\n    lines=[prefix+canonical(row) for row in records]\n    need(RECORD[\"log_bytes_emitted\"]+sum(map(len,lines))<=LOG_CAP,\n         \"aggregate full ZIP and XZ log framing bound\")\n    for line in lines:\n        check()\n        print(line.decode(\"ascii\"),end=\"\",flush=True)\n        RECORD[\"log_bytes_emitted\"]+=len(line)\n\n\ndef main():"
+    },
+    {
+      "label": "independent original ZIP stream",
+      "before": "        RECORD[\"zip\"]=zip_id\n        xz_path=os.path.join(output,\"originals.zip.xz\")",
+      "after": "        RECORD[\"zip\"]=zip_id\n        need(len(zip_raw)<=5194662,\"exact16-cap STORED ZIP projection\")\n        for name in names:\n            body,version=read(os.path.join(root,name),CAPS[name])\n            need(identity(body)=={k:originals[name][k] for k in (\"bytes\",\"sha256\",\"git_blob\")}\n                 and list(version)==originals[name][\"version\"],\"all originals stable before ZIP log\")\n        RECORD[\"zip_roundtrip_complete\"]=True\n        zip_records=[{\"kind\":\"zip_archive\",\"zip\":zip_id,\"original_files\":len(names),\n                      \"all16_scientific_outputs_complete\":complete,\"source_exit\":source_exit,\n                      \"scientific_adoption\":False,\"chunk_bytes\":8192}]\n        for offset in range(0,len(zip_raw),8192):\n            part=zip_raw[offset:offset+8192]\n            zip_records.append({\"kind\":\"chunk\",\"offset\":offset,\"bytes\":len(part),\n                \"sha256\":hashlib.sha256(part).hexdigest(),\n                \"data_base64\":base64.b64encode(part).decode(\"ascii\")})\n        zip_chunks=(len(zip_raw)+8191)//8192\n        zip_records.append({\"kind\":\"zip_all16_complete\" if complete else \"zip_actual_prefix_complete\",\n                            \"zip_roundtrip_complete\":True,\"all16_scientific_outputs_complete\":complete,\n                            \"zip\":zip_id,\"chunks\":zip_chunks,\"source_exit\":source_exit,\n                            \"scientific_adoption\":False})\n        emit_records(b\"NDU_SHARED_Z_ZIP \",zip_records)\n        RECORD.update(zip_log_emission_complete=True,zip_log_chunks=zip_chunks)\n        del zip_records\n        xz_path=os.path.join(output,\"originals.zip.xz\")"
+    },
+    {
+      "label": "XZ uses same aggregate ledger",
+      "before": "        lines=[b\"NDU_SHARED_Z_ORIGINAL \"+canonical(row) for row in records]\n        need(sum(map(len,lines))<=LOG_CAP,\"full base64 log framing bound\")\n        for line in lines:\n            check()\n            print(line.decode(\"ascii\"),end=\"\",flush=True)",
+      "after": "        emit_records(b\"NDU_SHARED_Z_ORIGINAL \",records)"
+    },
+    {
+      "label": "terminal separates ZIP/XZ",
+      "before": "        \"all16_scientific_outputs_complete\":RECORD[\"all16_scientific_outputs_complete\"],\n        \"scientific_adoption\":False,\"wall_seconds\":time.monotonic()-START_WALL,",
+      "after": "        \"all16_scientific_outputs_complete\":RECORD[\"all16_scientific_outputs_complete\"],\n        \"zip_roundtrip_complete\":RECORD[\"zip_roundtrip_complete\"],\n        \"zip_log_emission_complete\":RECORD[\"zip_log_emission_complete\"],\n        \"completed_framed_log_bytes\":RECORD[\"log_bytes_emitted\"],\n        \"scientific_adoption\":False,\"wall_seconds\":time.monotonic()-START_WALL,"
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schema": "shared-audio-global-ce-ci-prepared-delivery.v1",
+  "status": "PREPARED_STATIC_ONLY_AWAITING_ROOT_AND_INDEPENDENT_REVIEWS",
+  "execution": false,
+  "files": {
+    "shared_audio_global_ce.py": {
+      "bytes": 64913,
+      "sha256": "899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5",
+      "git_blob": "20f6af48c18023a217e21295a8c2afdf7fb49d98",
+      "lines": 1243
+    },
+    "INPUT.json": {
+      "bytes": 108962,
+      "sha256": "f1bfe225d0865208cd74af501bf087e623a6c54b5fc7efaa6864f014bb416390",
+      "git_blob": "b64842a68329ca3e812ad7af015af834c085955c",
+      "lines": 384
+    },
+    "PROCESS_CI.json": {
+      "bytes": 2489,
+      "sha256": "5ad5d14dba0cf63fbc0ce3f630459a516aed4617080904b7c1f8177f8663534e",
+      "git_blob": "4a94188aeab43919fc0e1f6e261c0026ae367253",
+      "lines": 79
+    },
+    "CONTRACT.md": {
+      "bytes": 10621,
+      "sha256": "ddb0303e6c08a29cc06a12db4ea929f106f5b018fa0bfc11a2cc2c5f689c4639",
+      "git_blob": "4bf65e8dff9ce9c03a07bc19286804bb29f76bda",
+      "lines": 34
+    },
+    "BUDGET.json": {
+      "bytes": 4691,
+      "sha256": "9b6ce206c4ebb727e70fa6624940489dd58f2f62fbc751a1fe828b3d919f6860",
+      "git_blob": "d93845d3df1c307010bbb658fb5cba8ea0d59dc9",
+      "lines": 158
+    },
+    "SOURCE_REUSE.json": {
+      "bytes": 5007,
+      "sha256": "c611d44f1866f9cbdc95dfffaacbd4d74802b9b700a1b59a465452ab35abb97f",
+      "git_blob": "d5479231a495626455afbaa294249c95c43c0eb1",
+      "lines": 137
+    },
+    "AUTHOR_STATIC_CHECKS.json": {
+      "bytes": 27943,
+      "sha256": "97771d92807b75347c86c2fae6fd45b227056cb6e1e09fb8ba0eb33de7ed146e",
+      "git_blob": "6de13e3635dca81da468fa1da0bacdde6b967b9b",
+      "lines": 1315
+    }
+  },
+  "data_commit": "fe66932432d7967e2e50e3b19487f3f2a215a502",
+  "output_success_count": 16,
+  "output_cap_bytes": 8388608,
+  "sum_output_caps": 5192960,
+  "provenance": {
+    "theory": "29820bdeee49ac75c178d7ecb56193ea1f8993f1",
+    "theory_narrow_peer": "15d50f6a4a4bb79263dbaa2b305359a4741bfae6",
+    "theory_checks": "7cb65b016f7957dc07a2d9425a763a45088723e0",
+    "common103_checker_peer": "510df1c3850ff37b108130e09bd64c52924dd180",
+    "original_core": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40",
+    "full_source_direct_readback": true,
+    "all_prepared_payloads_direct_readback": true
+  },
+  "author_review": {
+    "checks": 159,
+    "passed": 159,
+    "source_execution": 0,
+    "AST_or_compile": 0,
+    "H_or_CI_dispatch": 0,
+    "ref_changes": 0
+  },
+  "receiver_scope": {
+    "expected_logical_originals": 43,
+    "expected_logical_bytes": 12002377,
+    "actual_new_SSE_checks": null,
+    "actual_uniform_branch": null,
+    "actual_candidate": null,
+    "actual_runtime": null,
+    "actual_output": null,
+    "adoption": false
+  },
+  "preservation": {
+    "old_failure_retained": true,
+    "old_recovery_unchanged": true,
+    "floor_origin_not_reset": true,
+    "development_payloads_used": false,
+    "old_sources_modified": false
+  },
+  "comment": "Seven payloads, source/INPUT/PROCESS separately usable for immediate full static review. ROOT dispatches at most one normal Git CI job only after review; scientific search is not described as a mere data verifier."
+}

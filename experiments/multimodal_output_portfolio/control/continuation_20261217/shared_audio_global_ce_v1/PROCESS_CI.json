@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.shared-audio-global-ce.ci-process.v1",
+  "execution_requested_here": false,
+  "entrypoint": "shared_audio_global_ce.py",
+  "source_identity": {
+    "bytes": 64913,
+    "sha256": "899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5",
+    "git_blob": "20f6af48c18023a217e21295a8c2afdf7fb49d98",
+    "lines": 1243
+  },
+  "input_identity": {
+    "bytes": 108962,
+    "sha256": "f1bfe225d0865208cd74af501bf087e623a6c54b5fc7efaa6864f014bb416390",
+    "git_blob": "b64842a68329ca3e812ad7af015af834c085955c",
+    "lines": 384
+  },
+  "data_commit": "fe66932432d7967e2e50e3b19487f3f2a215a502",
+  "interpreter_profile": {
+    "implementation": "CPython",
+    "major_minor": [
+      3,
+      12
+    ],
+    "platform": "linux",
+    "byteorder": "little",
+    "patch": "record actual",
+    "isolated": true,
+    "no_site": true,
+    "no_bytecode": true,
+    "unbuffered": true
+  },
+  "argv_template": [
+    "python3",
+    "-I",
+    "-S",
+    "-B",
+    "-u",
+    "${SOURCE_CHECKOUT}/shared_audio_global_ce.py",
+    "899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5",
+    "f1bfe225d0865208cd74af501bf087e623a6c54b5fc7efaa6864f014bb416390",
+    "${DATA_CHECKOUT}",
+    "${NEW_OUTPUT_DIRECTORY}"
+  ],
+  "stdin_file": "${SOURCE_CHECKOUT}/INPUT.json",
+  "cwd_requirement": "new private CI workspace; source and data immutable checkouts; output outside data root",
+  "environment": {
+    "provider": "GitHub Actions",
+    "no_Torch_environment_equivalence_claimed": true,
+    "network_calls_inside_program": 0,
+    "SSH_calls": 0,
+    "model_imports": 0
+  },
+  "limits": {
+    "external_wall_seconds": 600,
+    "work_wall_seconds": 540,
+    "work_CPU_seconds": 480,
+    "publication_wall_seconds": 588,
+    "publication_CPU_seconds": 549,
+    "alarm_seconds": 590,
+    "RLIMIT_CPU": [
+      550,
+      551
+    ],
+    "RLIMIT_AS_bytes": 1073741824,
+    "RLIMIT_FSIZE_bytes": 4194304,
+    "RLIMIT_NOFILE": 64,
+    "nice_minimum": 15,
+    "single_process": true,
+    "cgroup_cpu_or_memory_claimed": false
+  },
+  "output": {
+    "files_at_success": 16,
+    "aggregate_cap_bytes": 8388608,
+    "sum_individual_caps_bytes": 5192960,
+    "per_file_max_bytes": 2097152
+  },
+  "scope": "One fixed 64-coordinate train-only saved-data scientific proposal. No bias implementation or adoption.",
+  "checkout_and_process_binding": "ROOT freezes the source checkout and data commit, then invokes one normal CI process. No workflow dispatch or ref mutation by this author."
+}

@@ -1,0 +1,1315 @@
+{
+  "schema": "shared-z-author-static-data-checks.v1",
+  "scope": "String/JSON/identity/arithmetic only; no source/AST/model/search execution",
+  "source": {
+    "bytes": 64913,
+    "sha256": "899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5",
+    "git_blob": "20f6af48c18023a217e21295a8c2afdf7fb49d98",
+    "lines": 1243
+  },
+  "input": {
+    "bytes": 108962,
+    "sha256": "f1bfe225d0865208cd74af501bf087e623a6c54b5fc7efaa6864f014bb416390",
+    "git_blob": "b64842a68329ca3e812ad7af015af834c085955c",
+    "lines": 384
+  },
+  "checks": [
+    {
+      "name": "source_git_and_SHA",
+      "passed": true,
+      "detail": {
+        "bytes": 64913,
+        "sha256": "899d9846f08d4567555041645998d637cca4c1b46c9163321528f1174f8d13e5",
+        "git_blob": "20f6af48c18023a217e21295a8c2afdf7fb49d98",
+        "lines": 1243
+      }
+    },
+    {
+      "name": "verbatim_kernel_bounded",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_ceil_div",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_interval",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_quantize",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_add",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_subtract",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_multiply",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_divide_int",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_intersect",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_exp_negative",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_log_unit",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "verbatim_kernel_log_positive",
+      "passed": true,
+      "detail": "e51a06cf2e183f5648374ed8bf4cd5bbfbe1ca40"
+    },
+    {
+      "name": "exact12_kernel_definitions",
+      "passed": true,
+      "detail": [
+        "bounded",
+        "ceil_div",
+        "interval",
+        "quantize",
+        "add",
+        "subtract",
+        "multiply",
+        "divide_int",
+        "intersect",
+        "exp_negative",
+        "log_unit",
+        "log_positive"
+      ]
+    },
+    {
+      "name": "source64KiB",
+      "passed": true,
+      "detail": {
+        "bytes": 64913,
+        "cap": 65536
+      }
+    },
+    {
+      "name": "input262144",
+      "passed": true,
+      "detail": {
+        "bytes": 108962,
+        "sha256": "f1bfe225d0865208cd74af501bf087e623a6c54b5fc7efaa6864f014bb416390",
+        "git_blob": "b64842a68329ca3e812ad7af015af834c085955c",
+        "lines": 384
+      }
+    },
+    {
+      "name": "logical43_count_bytes",
+      "passed": true,
+      "detail": 12002377
+    },
+    {
+      "name": "embedded_recovery_manifest",
+      "passed": true,
+      "detail": {
+        "bytes": 5888,
+        "sha256": "59549b0ef848dab11a7f1ad016c7d3f069628b4fca2b536c1fc85a4fc29c7cc9",
+        "git_blob": "550c6b078763b22816255e89c95f1ab585629ad7",
+        "lines": 1
+      }
+    },
+    {
+      "name": "embedded_recovery_decision",
+      "passed": true,
+      "detail": {
+        "bytes": 8809,
+        "sha256": "e905cc2b5a5b0f0e0cbeb1a826a98e684b509b8f234a99aff5711d97c33e47e8",
+        "git_blob": "1d846fa95630b6f50b1f3237410224ecf742d558",
+        "lines": 1
+      }
+    },
+    {
+      "name": "embedded_recovery_quality",
+      "passed": true,
+      "detail": {
+        "bytes": 31780,
+        "sha256": "b71d16562c59a7ada34b606ce1b22bd86027080c37c50abc5aa395c7644cb252",
+        "git_blob": "781de3db4ea14e23226ce5e933656cdaec16e2c9",
+        "lines": 1
+      }
+    },
+    {
+      "name": "embedded_recovery_functional",
+      "passed": true,
+      "detail": {
+        "bytes": 1830,
+        "sha256": "329a745282cf285bd9e86008fc159d3ba45ef2ff4f88d7d17adf18e6d08e7481",
+        "git_blob": "94a85fc8dc09bb505eac90facc47a37503f80402",
+        "lines": 1
+      }
+    },
+    {
+      "name": "embedded_selector_search",
+      "passed": true,
+      "detail": {
+        "bytes": 11846,
+        "sha256": "7cd4eb21e97bf7598e809b004dcfe6d97ec6203d581e2b6378dc5f991fa42236",
+        "git_blob": "ff8d21afd2201cbab7f7374eeee1589f3bb96859",
+        "lines": 1
+      }
+    },
+    {
+      "name": "embedded_run_bound",
+      "passed": true,
+      "detail": {
+        "bytes": 20952,
+        "sha256": "1de736ef6ed62ee9698109c0ee776c5415b4a456d13091b880b39bd315a90ef1",
+        "git_blob": "2c6a10f668aa9651c99b8be9667a0b1a09df686c",
+        "lines": 1
+      }
+    },
+    {
+      "name": "terminal_raw733",
+      "passed": true,
+      "detail": {
+        "bytes": 733,
+        "sha256": "61dd917fd932a6c5f6c0a9276e8b8b99d4afa213a5dc2db65bc2257622ff42ec",
+        "git_blob": "161bcf06ad67e07662149e5a16ae8cc4d2c0b484",
+        "lines": 37
+      }
+    },
+    {
+      "name": "failed_role_failed_manifest",
+      "passed": true,
+      "detail": "ARTIFACT_MANIFEST.json"
+    },
+    {
+      "name": "failed_role_checkpoint",
+      "passed": true,
+      "detail": "checkpoints/proposed.f32le"
+    },
+    {
+      "name": "failed_role_layout",
+      "passed": true,
+      "detail": "checkpoints/proposed.layout.json"
+    },
+    {
+      "name": "failed_role_content",
+      "passed": true,
+      "detail": "train_candidate/content.json"
+    },
+    {
+      "name": "failed_role_interval",
+      "passed": true,
+      "detail": "train_candidate/interval.json"
+    },
+    {
+      "name": "failed_role_interval_input",
+      "passed": true,
+      "detail": "train_candidate/interval_input.json"
+    },
+    {
+      "name": "failed_role_inverse",
+      "passed": true,
+      "detail": "inverse_queries.json"
+    },
+    {
+      "name": "failed_role_bias_changes",
+      "passed": true,
+      "detail": "head2_bias_changes.json"
+    },
+    {
+      "name": "failed_role_codec",
+      "passed": true,
+      "detail": "source_originals/codec.py"
+    },
+    {
+      "name": "failed_role_model",
+      "passed": true,
+      "detail": "source_originals/legacy_model.py"
+    },
+    {
+      "name": "failed_role_tree_source",
+      "passed": true,
+      "detail": "source_originals/tree.py"
+    },
+    {
+      "name": "failed_role_interval_source",
+      "passed": true,
+      "detail": "source_originals/interval.py"
+    },
+    {
+      "name": "failed_role_tree_00",
+      "passed": true,
+      "detail": "train_candidate/tree_00.json"
+    },
+    {
+      "name": "failed_role_bundle_00",
+      "passed": true,
+      "detail": "train_candidate/tree_00.payloads.bin"
+    },
+    {
+      "name": "failed_role_tree_01",
+      "passed": true,
+      "detail": "train_candidate/tree_01.json"
+    },
+    {
+      "name": "failed_role_bundle_01",
+      "passed": true,
+      "detail": "train_candidate/tree_01.payloads.bin"
+    },
+    {
+      "name": "failed_role_tree_02",
+      "passed": true,
+      "detail": "train_candidate/tree_02.json"
+    },
+    {
+      "name": "failed_role_bundle_02",
+      "passed": true,
+      "detail": "train_candidate/tree_02.payloads.bin"
+    },
+    {
+      "name": "failed_role_tree_03",
+      "passed": true,
+      "detail": "train_candidate/tree_03.json"
+    },
+    {
+      "name": "failed_role_bundle_03",
+      "passed": true,
+      "detail": "train_candidate/tree_03.payloads.bin"
+    },
+    {
+      "name": "failed_role_tree_04",
+      "passed": true,
+      "detail": "train_candidate/tree_04.json"
+    },
+    {
+      "name": "failed_role_bundle_04",
+      "passed": true,
+      "detail": "train_candidate/tree_04.payloads.bin"
+    },
+    {
+      "name": "failed_role_tree_05",
+      "passed": true,
+      "detail": "train_candidate/tree_05.json"
+    },
+    {
+      "name": "failed_role_bundle_05",
+      "passed": true,
+      "detail": "train_candidate/tree_05.payloads.bin"
+    },
+    {
+      "name": "failed_role_tree_06",
+      "passed": true,
+      "detail": "train_candidate/tree_06.json"
+    },
+    {
+      "name": "failed_role_bundle_06",
+      "passed": true,
+      "detail": "train_candidate/tree_06.payloads.bin"
+    },
+    {
+      "name": "failed_role_tree_07",
+      "passed": true,
+      "detail": "train_candidate/tree_07.json"
+    },
+    {
+      "name": "failed_role_bundle_07",
+      "passed": true,
+      "detail": "train_candidate/tree_07.payloads.bin"
+    },
+    {
+      "name": "recovery_role_recovery_decision",
+      "passed": true,
+      "detail": "decision.json"
+    },
+    {
+      "name": "recovery_role_recovery_quality",
+      "passed": true,
+      "detail": "quality_measures.json"
+    },
+    {
+      "name": "recovery_role_recovery_functional",
+      "passed": true,
+      "detail": "functional_models.json"
+    },
+    {
+      "name": "fixed_pair_0",
+      "passed": true,
+      "detail": {
+        "d": 92,
+        "i": 746,
+        "j": 873,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_1",
+      "passed": true,
+      "detail": {
+        "d": 92,
+        "i": 9632,
+        "j": 9759,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_2",
+      "passed": true,
+      "detail": {
+        "d": 87,
+        "i": 2257,
+        "j": 2384,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_3",
+      "passed": true,
+      "detail": {
+        "d": 74,
+        "i": 745,
+        "j": 872,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_4",
+      "passed": true,
+      "detail": {
+        "d": 65,
+        "i": 4989,
+        "j": 5020,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_5",
+      "passed": true,
+      "detail": {
+        "d": 61,
+        "i": 3920,
+        "j": 3927,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_6",
+      "passed": true,
+      "detail": {
+        "d": 61,
+        "i": 10917,
+        "j": 11420,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_7",
+      "passed": true,
+      "detail": {
+        "d": 56,
+        "i": 2459,
+        "j": 2466,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_8",
+      "passed": true,
+      "detail": {
+        "d": 55,
+        "i": 1601,
+        "j": 2104,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_9",
+      "passed": true,
+      "detail": {
+        "d": 44,
+        "i": 1016,
+        "j": 1047,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_10",
+      "passed": true,
+      "detail": {
+        "d": 41,
+        "i": 5564,
+        "j": 5821,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_11",
+      "passed": true,
+      "detail": {
+        "d": 41,
+        "i": 15357,
+        "j": 15860,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_12",
+      "passed": true,
+      "detail": {
+        "d": 39,
+        "i": 5668,
+        "j": 5675,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_13",
+      "passed": true,
+      "detail": {
+        "d": 38,
+        "i": 15136,
+        "j": 15393,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_14",
+      "passed": true,
+      "detail": {
+        "d": 35,
+        "i": 9633,
+        "j": 9760,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_15",
+      "passed": true,
+      "detail": {
+        "d": 33,
+        "i": 7838,
+        "j": 7869,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_16",
+      "passed": true,
+      "detail": {
+        "d": 32,
+        "i": 7258,
+        "j": 7385,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_17",
+      "passed": true,
+      "detail": {
+        "d": 30,
+        "i": 6630,
+        "j": 7133,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_18",
+      "passed": true,
+      "detail": {
+        "d": 29,
+        "i": 6629,
+        "j": 7132,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_19",
+      "passed": true,
+      "detail": {
+        "d": 29,
+        "i": 11817,
+        "j": 12074,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_20",
+      "passed": true,
+      "detail": {
+        "d": 28,
+        "i": 9634,
+        "j": 9761,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_21",
+      "passed": true,
+      "detail": {
+        "d": 28,
+        "i": 11158,
+        "j": 11415,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_22",
+      "passed": true,
+      "detail": {
+        "d": 27,
+        "i": 9275,
+        "j": 9306,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_23",
+      "passed": true,
+      "detail": {
+        "d": 26,
+        "i": 9562,
+        "j": 9593,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_24",
+      "passed": true,
+      "detail": {
+        "d": 25,
+        "i": 11495,
+        "j": 11502,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_25",
+      "passed": true,
+      "detail": {
+        "d": 24,
+        "i": 10953,
+        "j": 10960,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_26",
+      "passed": true,
+      "detail": {
+        "d": 23,
+        "i": 748,
+        "j": 875,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_27",
+      "passed": true,
+      "detail": {
+        "d": 22,
+        "i": 7257,
+        "j": 7384,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_28",
+      "passed": true,
+      "detail": {
+        "d": 22,
+        "i": 8117,
+        "j": 8244,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_29",
+      "passed": true,
+      "detail": {
+        "d": 21,
+        "i": 167,
+        "j": 198,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_30",
+      "passed": true,
+      "detail": {
+        "d": 21,
+        "i": 8621,
+        "j": 8878,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_31",
+      "passed": true,
+      "detail": {
+        "d": 21,
+        "i": 13082,
+        "j": 13209,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_32",
+      "passed": true,
+      "detail": {
+        "d": 20,
+        "i": 2440,
+        "j": 2567,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_33",
+      "passed": true,
+      "detail": {
+        "d": 20,
+        "i": 7657,
+        "j": 7784,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_34",
+      "passed": true,
+      "detail": {
+        "d": 20,
+        "i": 995,
+        "j": 1026,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_35",
+      "passed": true,
+      "detail": {
+        "d": 19,
+        "i": 8623,
+        "j": 8880,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_36",
+      "passed": true,
+      "detail": {
+        "d": 19,
+        "i": 14715,
+        "j": 14842,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_37",
+      "passed": true,
+      "detail": {
+        "d": 18,
+        "i": 10172,
+        "j": 10299,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_38",
+      "passed": true,
+      "detail": {
+        "d": 17,
+        "i": 744,
+        "j": 871,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_39",
+      "passed": true,
+      "detail": {
+        "d": 16,
+        "i": 1706,
+        "j": 1963,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_40",
+      "passed": true,
+      "detail": {
+        "d": 16,
+        "i": 13728,
+        "j": 13855,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_41",
+      "passed": true,
+      "detail": {
+        "d": 15,
+        "i": 6753,
+        "j": 7256,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_42",
+      "passed": true,
+      "detail": {
+        "d": 14,
+        "i": 5877,
+        "j": 5908,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_43",
+      "passed": true,
+      "detail": {
+        "d": 14,
+        "i": 7086,
+        "j": 7213,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_44",
+      "passed": true,
+      "detail": {
+        "d": 14,
+        "i": 15108,
+        "j": 15139,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_45",
+      "passed": true,
+      "detail": {
+        "d": 14,
+        "i": 827,
+        "j": 954,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_46",
+      "passed": true,
+      "detail": {
+        "d": 14,
+        "i": 2256,
+        "j": 2383,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_47",
+      "passed": true,
+      "detail": {
+        "d": 13,
+        "i": 3570,
+        "j": 3571,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_48",
+      "passed": true,
+      "detail": {
+        "d": 13,
+        "i": 749,
+        "j": 876,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_49",
+      "passed": true,
+      "detail": {
+        "d": 12,
+        "i": 10916,
+        "j": 11419,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_50",
+      "passed": true,
+      "detail": {
+        "d": 12,
+        "i": 11142,
+        "j": 11399,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_51",
+      "passed": true,
+      "detail": {
+        "d": 11,
+        "i": 1541,
+        "j": 2044,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_52",
+      "passed": true,
+      "detail": {
+        "d": 11,
+        "i": 1286,
+        "j": 1789,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_53",
+      "passed": true,
+      "detail": {
+        "d": 9,
+        "i": 3436,
+        "j": 3693,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_54",
+      "passed": true,
+      "detail": {
+        "d": 9,
+        "i": 8817,
+        "j": 9320,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_55",
+      "passed": true,
+      "detail": {
+        "d": 9,
+        "i": 10469,
+        "j": 10596,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_56",
+      "passed": true,
+      "detail": {
+        "d": 8,
+        "i": 8909,
+        "j": 8916,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_57",
+      "passed": true,
+      "detail": {
+        "d": 8,
+        "i": 10872,
+        "j": 10903,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_58",
+      "passed": true,
+      "detail": {
+        "d": 7,
+        "i": 1212,
+        "j": 1469,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_59",
+      "passed": true,
+      "detail": {
+        "d": 7,
+        "i": 3600,
+        "j": 3607,
+        "sign": -1
+      }
+    },
+    {
+      "name": "fixed_pair_60",
+      "passed": true,
+      "detail": {
+        "d": 6,
+        "i": 9871,
+        "j": 10128,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_61",
+      "passed": true,
+      "detail": {
+        "d": 5,
+        "i": 5403,
+        "j": 5434,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_62",
+      "passed": true,
+      "detail": {
+        "d": 5,
+        "i": 12119,
+        "j": 12622,
+        "sign": 1
+      }
+    },
+    {
+      "name": "fixed_pair_63",
+      "passed": true,
+      "detail": {
+        "d": 4,
+        "i": 15650,
+        "j": 15777,
+        "sign": 1
+      }
+    },
+    {
+      "name": "same_original32_floor",
+      "passed": true,
+      "detail": {
+        "checkpoint": "95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2",
+        "rows": 32
+      }
+    },
+    {
+      "name": "stored_current_floor_0_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_0_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_0_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_0_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_1_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_1_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_1_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_1_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_2_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_2_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_2_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_2_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_3_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_3_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_3_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_3_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_4_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_4_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_4_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_4_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_5_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_5_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_5_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_5_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_6_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_6_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_6_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_6_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_7_0",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_7_1",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "stored_current_floor_7_2",
+      "passed": true,
+      "detail": {
+        "comparison": "positive audio slack"
+      }
+    },
+    {
+      "name": "stored_current_floor_7_3",
+      "passed": true,
+      "detail": {
+        "comparison": "exact equal non-audio"
+      }
+    },
+    {
+      "name": "16_output_caps",
+      "passed": true,
+      "detail": {
+        "source": 65536,
+        "input": 262144,
+        "core": 16384,
+        "admission": 131072,
+        "problem": 1048576,
+        "branch": 262144,
+        "baseline": 131072,
+        "search": 2097152,
+        "lines": 262144,
+        "coeff": 32768,
+        "residual": 32000,
+        "candidate": 262144,
+        "gap": 262144,
+        "result": 131072,
+        "receipt": 131072,
+        "manifest": 65536
+      }
+    },
+    {
+      "name": "work_arithmetic",
+      "passed": true,
+      "detail": {
+        "lines": 64,
+        "grid": 131136,
+        "floor_tests": 1049088,
+        "comparisons": 768,
+        "partition": 1538,
+        "exp_entries": 234360,
+        "Taylor": 9374400,
+        "gap_terms": 9728,
+        "gap_endpoint_tests": 128
+      }
+    },
+    {
+      "name": "no_scientific_module_imports",
+      "passed": true,
+      "detail": [
+        "import array",
+        "import hashlib",
+        "import io",
+        "import json",
+        "import lzma",
+        "import os",
+        "import resource",
+        "import signal",
+        "import stat",
+        "import struct",
+        "import sys",
+        "import time",
+        "import zipfile",
+        "from fractions import Fraction as F",
+        "from fractions import Fraction",
+        "from math import factorial"
+      ]
+    },
+    {
+      "name": "all_data_carriers_no_dev",
+      "passed": true,
+      "detail": [
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/BANK_MANIFEST.json",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/08/targets.audio.wav",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/09/targets.audio.wav",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/10/targets.audio.wav",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/11/targets.audio.wav",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/12/targets.audio.wav",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/13/targets.audio.wav",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/14/targets.audio.wav",
+        "experiments/multimodal_output_portfolio/control/continuation_20261217/epic16_encode_e11_actual_v1/originals/packets/15/targets.audio.wav"
+      ]
+    },
+    {
+      "name": "CE_dict_vs_quality_array",
+      "passed": true,
+      "detail": "explicit schema readers"
+    },
+    {
+      "name": "full_SSE_before_saved_quality",
+      "passed": true,
+      "detail": "source text, not executed"
+    },
+    {
+      "name": "lambda0_no_extraexp",
+      "passed": true,
+      "detail": "source text"
+    }
+  ]
+}
