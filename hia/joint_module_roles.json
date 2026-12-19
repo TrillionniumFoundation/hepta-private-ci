@@ -2243,6 +2243,42 @@
       "source_sha256": "f8422ecc8d955b251c31c2b7dda3c252972e3f7c981e230649453b32918cca43",
       "authored_from_revision": "818aee4efeea5acbdf187454897d24e2577e218b",
       "abi_contract": "hia/inference_admission.buffer_contract.json"
+    },
+    {
+      "module": "native_reserve_admission",
+      "role": "current_opt_in_production",
+      "production_protocol_superseded": false,
+      "replacement": null,
+      "entry_profile": "borrowed-buffers-u32-v1",
+      "hia_source": "hia/native_reserve_admission.hepta",
+      "production_link_sites": [
+        "codex-rs/utils/hia-native/build.rs"
+      ],
+      "production_entry": "The original pure validation prefix of NativeJournal::apply(Event::Reserve), reached by DurableInferenceControl::reserve_native and native journal replay. HIA scans the two ASCII identities and nonzero lowercase hexadecimal payload digest, then checks the original generation/model byte-length and slot-limit predicates in the same order. Outer poison/permissions/conflict/idempotence/resource checks remain before this call. Record decisions, append, writer ownership and provider dispatch remain in their original Rust code; no new owner or activation step.",
+      "consumer_packages": [
+        {
+          "package": "codex-hepta-infer-core",
+          "path": "codex-rs/hepta-infer-core",
+          "link_feature": "native-reserve-admission"
+        },
+        {
+          "package": "codex-hepta-infer-worker-host",
+          "path": "codex-rs/hepta-infer-worker-host",
+          "via": [
+            {
+              "package": "codex-hepta-infer-core",
+              "path": "codex-rs/hepta-infer-core"
+            }
+          ],
+          "link_feature": "native-reserve-admission"
+        }
+      ],
+      "raw_abi_gate": "test_native_reserve_admission_abi.py",
+      "source_revision": null,
+      "source_git_blob": "8bb6122662d54959577d4c4c7d55cfc7207e1cdc",
+      "source_sha256": "00ab96388027f57096458bfa6f612a80d7941c05da97ae4a7957bc2555503682",
+      "authored_from_revision": "900844e7d4873149ca658c6e90bf9ebdf608511e",
+      "abi_contract": "hia/native_reserve_admission.buffer_contract.json"
     }
   ],
   "platform_components": [

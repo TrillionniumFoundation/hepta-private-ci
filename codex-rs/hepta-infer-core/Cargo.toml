@@ -5,6 +5,9 @@ name = "codex-hepta-infer-core"
 version.workspace = true
 publish = false
 
+[features]
+hia-native = ["dep:codex-utils-hia-native", "codex-utils-hia-native/native-reserve-admission"]
+
 [lib]
 name = "codex_hepta_infer_core"
 path = "src/lib.rs"
@@ -15,5 +18,6 @@ workspace = true
 
 [dependencies]
 codex-hepta-types = { path = "../hepta-types" }
+codex-utils-hia-native = { workspace = true, optional = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
