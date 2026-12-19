@@ -68,8 +68,12 @@ pub use outcome_credit_v2::ObservedOutcomeRequestV2;
 pub use outcome_credit_v2::OutcomeCreditClosureErrorV2;
 pub use outcome_credit_v2::OutcomeCreditClosureReceiptV2;
 pub use outcome_credit_v2::OutcomeCreditClosureRequestV2;
+pub use outcome_credit_v2::OutcomeCreditHistoryReceiptV1;
+pub use outcome_credit_v2::OutcomeCreditHistoryRequestV1;
+pub use outcome_credit_v2::OutcomeCreditHistoryStateV1;
 pub use outcome_credit_v2::append_observed_outcome_v2;
 pub use outcome_credit_v2::append_outcome_credit_v2;
+pub use outcome_credit_v2::read_outcome_credit_history_v1;
 
 mod objective_run;
 

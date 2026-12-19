@@ -13,8 +13,11 @@ use std::fmt;
 use codex_hepta_learning_ledger::AppendReceipt;
 use codex_hepta_learning_ledger::AuthenticatedOutcomeV1;
 use codex_hepta_learning_ledger::CreditAllocationBatchV1;
+use codex_hepta_learning_ledger::HistoricalAppendReceiptV1;
+use codex_hepta_learning_ledger::LedgerWitnessFrontier;
 use codex_hepta_learning_ledger::LedgerWriter;
 use codex_hepta_learning_ledger::OutcomeTerminalityV1;
+use codex_hepta_learning_ledger::ProductionDecisionV2;
 use codex_hepta_learning_ledger::ProductionLedgerError;
 use codex_hepta_learning_ledger::SignedLearningEvidenceV1;
 use codex_hepta_types::AuthorityPosture;
@@ -44,6 +47,136 @@ pub struct OutcomeCreditClosureReceiptV2 {
     pub credit: AppendReceipt,
     pub closure_digest: Digest32,
     pub authority: AuthorityPosture,
+}
+
+/// Complete original inputs for a read of already-admitted history. Requiring
+/// the original Decision prevents a caller-supplied run label from relabeling
+/// an unrelated episode. This request supplies no current execution authority.
+pub struct OutcomeCreditHistoryRequestV1<'a> {
+    pub decision_predecessor: Digest32,
+    pub decision: &'a ProductionDecisionV2,
+    pub decision_evidence: &'a SignedLearningEvidenceV1,
+    pub closure: &'a OutcomeCreditClosureRequestV2,
+}
+
+/// Facts in this validated owner only. An absent record is not proof of no
+/// external work. A committed event may still be unacknowledged by the witness;
+/// its retained HistoricalAppendStateV1 must not be upgraded by this adapter.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub enum OutcomeCreditHistoryStateV1 {
+    DecisionAbsentRemainderUnknown,
+    OutcomeAbsentCreditUnknown {
+        decision: HistoricalAppendReceiptV1,
+    },
+    /// Only the requested batch ID is absent. Another batch for this Outcome
+    /// may already exist; this observation does not permit new credit admission.
+    OutcomeFoundRequestedCreditAbsent {
+        decision: HistoricalAppendReceiptV1,
+        outcome: HistoricalAppendReceiptV1,
+    },
+    OutcomeAndCredit {
+        decision: HistoricalAppendReceiptV1,
+        outcome: HistoricalAppendReceiptV1,
+        credit: HistoricalAppendReceiptV1,
+    },
+}
+
+/// Historical observation, not a new closure ACK, training grant or payment.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct OutcomeCreditHistoryReceiptV1 {
+    pub run_id: StableId,
+    pub episode_id: StableId,
+    pub observed_witness: LedgerWitnessFrontier,
+    pub state: OutcomeCreditHistoryStateV1,
+    pub authority: AuthorityPosture,
+}
+
+/// Reconcile the existing two-event product path without a write or an invented
+/// historical `now`. Every retained request, signature commitment, predecessor,
+/// ledger binding and witness frontier must match. Conflicts or unreadable state
+/// are errors, never converted into absence or a successful acknowledgement.
+///
+/// Revoked/expired records remain historical facts. This function does not say
+/// that the run is still active, that its output was useful, or that the adapter
+/// was the original caller. Current admission and FinalUse remain separate.
+pub fn read_outcome_credit_history_v1(
+    ledger: &LedgerWriter,
+    request: OutcomeCreditHistoryRequestV1<'_>,
+) -> Result<OutcomeCreditHistoryReceiptV1, ProductionLedgerError> {
+    let closure = request.closure;
+    validate_terminal_request(closure)
+        .map_err(|_| ProductionLedgerError::Binding("historical terminal request"))?;
+    if request.decision.record_id != closure.outcome.run_id
+        || request.decision.episode_id != closure.outcome.outcome.episode_id
+    {
+        return Err(ProductionLedgerError::Binding(
+            "historical run/episode request",
+        ));
+    }
+    let witness = ledger.witness_frontier()?;
+    let state = match ledger.historical_decision_receipt(
+        request.decision_predecessor,
+        request.decision,
+        request.decision_evidence,
+    )? {
+        None => OutcomeCreditHistoryStateV1::DecisionAbsentRemainderUnknown,
+        Some(decision) => {
+            if decision.witness != witness {
+                return Err(ProductionLedgerError::Binding("historical witness changed"));
+            }
+            match ledger.historical_outcome_receipt(
+                closure.outcome.expected_ledger_head,
+                &closure.outcome.outcome,
+                &closure.outcome.evidence,
+            )? {
+                None => OutcomeCreditHistoryStateV1::OutcomeAbsentCreditUnknown { decision },
+                Some(outcome) => {
+                    if outcome.witness != witness
+                        || outcome.ledger_binding_digest != decision.ledger_binding_digest
+                        || outcome.append.sequence.get() <= decision.append.sequence.get()
+                    {
+                        return Err(ProductionLedgerError::Binding("historical outcome lineage"));
+                    }
+                    match ledger.historical_credit_batch_receipt(
+                        outcome.append.chain_digest,
+                        &closure.credit,
+                        &closure.credit_evidence,
+                    )? {
+                        None => OutcomeCreditHistoryStateV1::OutcomeFoundRequestedCreditAbsent {
+                            decision,
+                            outcome,
+                        },
+                        Some(credit) => {
+                            if credit.witness != witness
+                                || credit.ledger_binding_digest != outcome.ledger_binding_digest
+                                || outcome.append.sequence.get().checked_add(1)
+                                    != Some(credit.append.sequence.get())
+                            {
+                                return Err(ProductionLedgerError::Binding(
+                                    "historical credit lineage",
+                                ));
+                            }
+                            OutcomeCreditHistoryStateV1::OutcomeAndCredit {
+                                decision,
+                                outcome,
+                                credit,
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    };
+    if ledger.witness_frontier()? != witness {
+        return Err(ProductionLedgerError::Binding("historical witness changed"));
+    }
+    Ok(OutcomeCreditHistoryReceiptV1 {
+        run_id: closure.outcome.run_id.clone(),
+        episode_id: closure.outcome.outcome.episode_id.clone(),
+        observed_witness: witness,
+        state,
+        authority: AuthorityPosture::DENY_ALL,
+    })
 }
 
 #[derive(Debug)]
@@ -190,11 +323,15 @@ mod tests {
     use codex_hepta_learning_ledger::CandidateSetCompletenessReceiptV1;
     use codex_hepta_learning_ledger::CreditAllocationV1;
     use codex_hepta_learning_ledger::DurableLedger;
+    use codex_hepta_learning_ledger::DurableLedgerError;
+    use codex_hepta_learning_ledger::HistoricalAppendStateV1;
     use codex_hepta_learning_ledger::LearningEvidenceRoleV1;
     use codex_hepta_learning_ledger::LearningEvidenceTrustV1;
     use codex_hepta_learning_ledger::LearningEvidenceVerifierV1;
     use codex_hepta_learning_ledger::LearningTrustDistributionV1;
     use codex_hepta_learning_ledger::LearningTrustRootV1;
+    use codex_hepta_learning_ledger::LedgerRecovery;
+    use codex_hepta_learning_ledger::LedgerSnapshot;
     use codex_hepta_learning_ledger::LedgerWitnessStore;
     use codex_hepta_learning_ledger::OutcomeWatermarkV1;
     use codex_hepta_learning_ledger::ProductionDecisionV2;
@@ -211,6 +348,7 @@ mod tests {
     use codex_hepta_types::ProbabilityQ32;
     use ed25519_dalek::Signer;
     use ed25519_dalek::SigningKey;
+    use pretty_assertions::assert_eq;
     use std::fs::File;
     use std::fs::OpenOptions;
     use std::path::PathBuf;
@@ -411,6 +549,62 @@ mod tests {
         }
     }
 
+    fn history_request<'a>(
+        original_decision: &'a ProductionDecisionV2,
+        decision_evidence: &'a SignedLearningEvidenceV1,
+        closure: &'a OutcomeCreditClosureRequestV2,
+    ) -> OutcomeCreditHistoryRequestV1<'a> {
+        OutcomeCreditHistoryRequestV1 {
+            decision_predecessor: Digest32::ZERO,
+            decision: original_decision,
+            decision_evidence,
+            closure,
+        }
+    }
+
+    fn history_persistent_state(
+        fixture: &Fixture,
+        writer: &LedgerWriter,
+    ) -> (Vec<u8>, Vec<u8>, LedgerSnapshot) {
+        (
+            std::fs::read(&fixture.ledger_path).expect("ledger bytes"),
+            std::fs::read(&fixture.witness_path).expect("witness bytes"),
+            writer.snapshot().expect("ledger snapshot"),
+        )
+    }
+
+    enum WitnessAccess {
+        ReadWrite,
+        #[cfg(unix)]
+        ReadOnly,
+    }
+
+    fn reopen_history_writer(fixture: &Fixture, access: WitnessAccess) -> LedgerWriter {
+        let binding = digest("production-ledger-binding");
+        let file = match access {
+            WitnessAccess::ReadWrite => Fixture::open(&fixture.witness_path),
+            #[cfg(unix)]
+            WitnessAccess::ReadOnly => File::open(&fixture.witness_path).expect("readonly witness"),
+        };
+        let witness = LedgerWitnessStore::recover(file, binding).expect("recover witness");
+        let frontier = witness.frontier().expect("witness frontier");
+        let recovery = if frontier.anchor.sequence == 0 {
+            LedgerRecovery::Unacknowledged
+        } else {
+            LedgerRecovery::Acknowledged(frontier.anchor)
+        };
+        let ledger = DurableLedger::recover(
+            Fixture::open(&fixture.ledger_path),
+            binding,
+            /*max_records*/ 32,
+            recovery,
+        )
+        .expect("recover ledger");
+        let directory = fixture.directory();
+        LedgerWriter::from_durable(ledger, witness, activated_trust(), &directory, &directory)
+            .expect("recover existing owner")
+    }
+
     fn decision() -> ProductionDecisionV2 {
         let candidates = vec![id("action"), id("abstain")];
         ProductionDecisionV2 {
@@ -539,6 +733,325 @@ mod tests {
             credit,
             credit_evidence: evidence,
         }
+    }
+
+    #[test]
+    fn historical_closure_distinguishes_absence_partial_and_complete_without_writes() {
+        let fixture = Fixture::new();
+        let mut writer = fixture.writer();
+        let original_decision = decision();
+        let decision_evidence = sign(
+            writer.verifier(),
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            &decision_signing_payload_v2(&original_decision).expect("decision payload"),
+        );
+        let mut request = closure_request(
+            &writer,
+            digest("original-predecessor-not-observed-yet"),
+            outcome(
+                "history-outcome",
+                "history-terminal",
+                None,
+                /*value*/ 100,
+            ),
+            credit("history-terminal", /*value*/ 100),
+        );
+        let before = history_persistent_state(&fixture, &writer);
+        let absent = read_outcome_credit_history_v1(
+            &writer,
+            history_request(&original_decision, &decision_evidence, &request),
+        )
+        .expect("absence is an observation");
+        assert_eq!(
+            absent.state,
+            OutcomeCreditHistoryStateV1::DecisionAbsentRemainderUnknown
+        );
+        assert_eq!(absent.authority, AuthorityPosture::DENY_ALL);
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+
+        let decision_receipt = writer
+            .append_decision(
+                Digest32::ZERO,
+                original_decision.clone(),
+                &decision_evidence,
+                /*now*/ 50,
+            )
+            .expect("admit original decision");
+        request.outcome.expected_ledger_head = decision_receipt.chain_digest;
+        let before = history_persistent_state(&fixture, &writer);
+        let absent = read_outcome_credit_history_v1(
+            &writer,
+            history_request(&original_decision, &decision_evidence, &request),
+        )
+        .expect("no outcome yet");
+        assert!(matches!(
+            absent.state,
+            OutcomeCreditHistoryStateV1::OutcomeAbsentCreditUnknown { .. }
+        ));
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+
+        append_observed_outcome_v2(&mut writer, request.outcome.clone(), /*now*/ 50)
+            .expect("only original outcome is durable");
+        let before = history_persistent_state(&fixture, &writer);
+        let partial = read_outcome_credit_history_v1(
+            &writer,
+            history_request(&original_decision, &decision_evidence, &request),
+        )
+        .expect("partial history");
+        assert!(matches!(
+            partial.state,
+            OutcomeCreditHistoryStateV1::OutcomeFoundRequestedCreditAbsent { .. }
+        ));
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+
+        append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 50)
+            .expect("existing product writer completes the exact two-event request");
+        let before = history_persistent_state(&fixture, &writer);
+        let complete = read_outcome_credit_history_v1(
+            &writer,
+            history_request(&original_decision, &decision_evidence, &request),
+        )
+        .expect("complete history");
+        assert!(matches!(
+            complete.state,
+            OutcomeCreditHistoryStateV1::OutcomeAndCredit { .. }
+        ));
+        assert_eq!(complete.authority, AuthorityPosture::DENY_ALL);
+        assert!(append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 101).is_err());
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+        drop(writer);
+        let writer = reopen_history_writer(&fixture, WitnessAccess::ReadWrite);
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+        assert_eq!(
+            read_outcome_credit_history_v1(
+                &writer,
+                history_request(&original_decision, &decision_evidence, &request),
+            )
+            .expect("same exact history after cold owner reopen"),
+            complete,
+        );
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+    }
+
+    #[test]
+    fn historical_closure_rejects_relabelled_or_conflicting_original_inputs() {
+        let fixture = Fixture::new();
+        let mut writer = fixture.writer();
+        let original_decision = decision();
+        let decision_evidence = sign(
+            writer.verifier(),
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            &decision_signing_payload_v2(&original_decision).expect("decision payload"),
+        );
+        let decision_receipt = writer
+            .append_decision(
+                Digest32::ZERO,
+                original_decision.clone(),
+                &decision_evidence,
+                /*now*/ 50,
+            )
+            .expect("decision");
+        let request = closure_request(
+            &writer,
+            decision_receipt.chain_digest,
+            outcome(
+                "history-outcome",
+                "history-terminal",
+                None,
+                /*value*/ 100,
+            ),
+            credit("history-terminal", /*value*/ 100),
+        );
+        append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 50).expect("closure");
+        let before = history_persistent_state(&fixture, &writer);
+        let mut wrong_run = request.clone();
+        wrong_run.outcome.run_id = id("different-run");
+        let mut wrong_predecessor = request.clone();
+        wrong_predecessor.outcome.expected_ledger_head = digest("different-predecessor");
+        let mut changed_credit = request.clone();
+        changed_credit.credit.allocations[0].credit = FixedQ32::from_raw(/*raw*/ 101);
+        changed_credit.credit.conservation_residual = FixedQ32::from_raw(/*raw*/ -1);
+        let mut changed_evidence = request.clone();
+        changed_evidence.credit_evidence.signature[0] ^= 1;
+        for conflicting in [
+            wrong_run,
+            wrong_predecessor,
+            changed_credit,
+            changed_evidence,
+        ] {
+            assert!(
+                read_outcome_credit_history_v1(
+                    &writer,
+                    history_request(&original_decision, &decision_evidence, &conflicting),
+                )
+                .is_err()
+            );
+            assert_eq!(history_persistent_state(&fixture, &writer), before);
+        }
+        let mut relabelled_decision = original_decision;
+        relabelled_decision.support_digest = digest("different-original-decision");
+        assert!(
+            read_outcome_credit_history_v1(
+                &writer,
+                history_request(&relabelled_decision, &decision_evidence, &request),
+            )
+            .is_err()
+        );
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn historical_closure_preserves_credit_commit_and_unacknowledged_witness() {
+        let fixture = Fixture::new();
+        let mut writer = fixture.writer();
+        let original_decision = decision();
+        let decision_evidence = sign(
+            writer.verifier(),
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            &decision_signing_payload_v2(&original_decision).expect("decision payload"),
+        );
+        let decision_receipt = writer
+            .append_decision(
+                Digest32::ZERO,
+                original_decision.clone(),
+                &decision_evidence,
+                /*now*/ 50,
+            )
+            .expect("decision");
+        let request = closure_request(
+            &writer,
+            decision_receipt.chain_digest,
+            outcome(
+                "history-outcome",
+                "history-terminal",
+                None,
+                /*value*/ 100,
+            ),
+            credit("history-terminal", /*value*/ 100),
+        );
+        append_observed_outcome_v2(&mut writer, request.outcome.clone(), /*now*/ 50)
+            .expect("acknowledged outcome");
+        drop(writer);
+        let mut writer = reopen_history_writer(&fixture, WitnessAccess::ReadOnly);
+        assert!(matches!(
+            append_outcome_credit_v2(&mut writer, request.clone(), /*now*/ 50),
+            Err(OutcomeCreditClosureErrorV2::Credit {
+                error: ProductionLedgerError::IndeterminateAfterLedgerCommit { .. },
+                ..
+            })
+        ));
+        let before = history_persistent_state(&fixture, &writer);
+        assert!(matches!(
+            read_outcome_credit_history_v1(
+                &writer,
+                history_request(&original_decision, &decision_evidence, &request),
+            ),
+            Err(ProductionLedgerError::Durable(DurableLedgerError::Poisoned))
+        ));
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+        drop(writer);
+        let writer = reopen_history_writer(&fixture, WitnessAccess::ReadWrite);
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+        let history = read_outcome_credit_history_v1(
+            &writer,
+            history_request(&original_decision, &decision_evidence, &request),
+        )
+        .expect("read existing unacknowledged credit after recovery");
+        let OutcomeCreditHistoryStateV1::OutcomeAndCredit {
+            outcome, credit, ..
+        } = history.state
+        else {
+            panic!("both original events must be retained");
+        };
+        assert_eq!(
+            (
+                outcome.state,
+                credit.state,
+                history.observed_witness.anchor.sequence,
+                history.authority
+            ),
+            (
+                HistoricalAppendStateV1::WitnessAcknowledged,
+                HistoricalAppendStateV1::LedgerCommittedUnacknowledged,
+                2,
+                AuthorityPosture::DENY_ALL
+            ),
+        );
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+        assert_eq!(
+            writer
+                .witness_frontier()
+                .expect("unchanged witness")
+                .anchor
+                .sequence,
+            2
+        );
+    }
+
+    #[test]
+    fn historical_closure_missing_requested_id_does_not_deny_another_committed_batch() {
+        let fixture = Fixture::new();
+        let mut writer = fixture.writer();
+        let original_decision = decision();
+        let decision_evidence = sign(
+            writer.verifier(),
+            "generator",
+            LearningEvidenceRoleV1::Generator,
+            &decision_signing_payload_v2(&original_decision).expect("decision payload"),
+        );
+        let decision_receipt = writer
+            .append_decision(
+                Digest32::ZERO,
+                original_decision.clone(),
+                &decision_evidence,
+                /*now*/ 50,
+            )
+            .expect("decision");
+        let request = closure_request(
+            &writer,
+            decision_receipt.chain_digest,
+            outcome(
+                "history-outcome",
+                "history-terminal",
+                None,
+                /*value*/ 100,
+            ),
+            credit("history-terminal", /*value*/ 100),
+        );
+        let mut other_batch = request.credit.clone();
+        other_batch.batch_id = id("different-batch-already-committed");
+        let other_request = closure_request(
+            &writer,
+            decision_receipt.chain_digest,
+            request.outcome.outcome.clone(),
+            other_batch,
+        );
+        let committed = append_outcome_credit_v2(&mut writer, other_request, /*now*/ 50)
+            .expect("ordinary authorized commit under a different batch ID");
+        let records = writer.records().expect("retained facts");
+        assert_eq!(records.len(), 3);
+        assert_eq!(
+            records.last().expect("credit record").chain_digest,
+            committed.credit.chain_digest
+        );
+        let before = history_persistent_state(&fixture, &writer);
+        let history = read_outcome_credit_history_v1(
+            &writer,
+            history_request(&original_decision, &decision_evidence, &request),
+        )
+        .expect("only the requested batch ID is missing");
+        assert!(matches!(
+            history.state,
+            OutcomeCreditHistoryStateV1::OutcomeFoundRequestedCreditAbsent { .. }
+        ));
+        assert_eq!(history.authority, AuthorityPosture::DENY_ALL);
+        assert_eq!(history.observed_witness.anchor.sequence, 3);
+        assert_eq!(history_persistent_state(&fixture, &writer), before);
+        assert_eq!(writer.records().expect("facts after read"), records);
     }
 
     #[test]
