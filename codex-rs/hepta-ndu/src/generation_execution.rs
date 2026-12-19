@@ -163,8 +163,11 @@ impl GenerationExecutionSessionV1 {
         match self.phase {
             GenerationExecutionPhaseV1::Ready => {}
             GenerationExecutionPhaseV1::Sealed => return Err(GenerationExecutionError::Sealed),
-            GenerationExecutionPhaseV1::Stopped(_) => return Err(GenerationExecutionError::Stopped),
-            GenerationExecutionPhaseV1::AwaitRefinement | GenerationExecutionPhaseV1::AwaitOutputs => {
+            GenerationExecutionPhaseV1::Stopped(_) => {
+                return Err(GenerationExecutionError::Stopped);
+            }
+            GenerationExecutionPhaseV1::AwaitRefinement
+            | GenerationExecutionPhaseV1::AwaitOutputs => {
                 return Err(GenerationExecutionError::PendingExecution);
             }
         }
@@ -173,7 +176,11 @@ impl GenerationExecutionSessionV1 {
         }
         let action = self
             .solution
-            .decision(snapshot.remaining_refinements, snapshot.remaining_units, snapshot.state)?
+            .decision(
+                snapshot.remaining_refinements,
+                snapshot.remaining_units,
+                snapshot.state,
+            )?
             .ok_or(GenerationExecutionError::NoFeasibleCompletion)?;
         Ok(GenerationExecutionDecisionV1 {
             before: snapshot,
@@ -210,7 +217,9 @@ impl GenerationExecutionSessionV1 {
         next_state: usize,
         observation_digest: Digest32,
     ) -> Result<(), GenerationExecutionError> {
-        let decision = self.pending.ok_or(GenerationExecutionError::NoPendingRefinement)?;
+        let decision = self
+            .pending
+            .ok_or(GenerationExecutionError::NoPendingRefinement)?;
         let GenerationActionV1::Refine(action) = decision.action else {
             return Err(GenerationExecutionError::NoPendingRefinement);
         };
@@ -238,7 +247,9 @@ impl GenerationExecutionSessionV1 {
         &mut self,
         evidence: GenerationCompletionEvidenceV1,
     ) -> Result<(), GenerationExecutionError> {
-        let decision = self.pending.ok_or(GenerationExecutionError::NoPendingEmission)?;
+        let decision = self
+            .pending
+            .ok_or(GenerationExecutionError::NoPendingEmission)?;
         if decision.action != GenerationActionV1::Emit {
             return Err(GenerationExecutionError::NoPendingEmission);
         }
@@ -263,7 +274,9 @@ impl GenerationExecutionSessionV1 {
         version: u64,
         reason: GenerationExecutionStopV1,
     ) -> Result<(), GenerationExecutionError> {
-        let pending = self.pending.ok_or(GenerationExecutionError::NoPendingExecution)?;
+        let pending = self
+            .pending
+            .ok_or(GenerationExecutionError::NoPendingExecution)?;
         if pending.version != version {
             return Err(GenerationExecutionError::SnapshotMismatch);
         }

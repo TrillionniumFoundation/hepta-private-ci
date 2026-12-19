@@ -1,0 +1,78 @@
+{
+  "archives": {
+    "persistent_s32": {
+      "archive": {
+        "bytes": 3589333,
+        "sha256": "0b0e4f1e8fc980c2e13f4e3c512cda7a4b48a62d5d05e19fa377aadee55ef994"
+      },
+      "extracted": {
+        "bytes": 19635898,
+        "files": 473
+      },
+      "library_file_id": "libfile_fde3_f-acf63b9146e081919d437f1451eea2f2_8da960a3c0b48191a74898256d846263"
+    },
+    "pure_supervised": {
+      "archive": {
+        "bytes": 1801746,
+        "sha256": "30993b5503b178c45819703abccf6cf925ddc695f72c7ea832928aa79c598a36"
+      },
+      "extracted": {
+        "bytes": 9830527,
+        "files": 241
+      },
+      "library_file_id": "libfile_fde3_f-77a63bc13a0081919c6fb1943e7e4da4_8da960a3c0b48191a74898256d846263"
+    },
+    "targets": {
+      "archive": {
+        "bytes": 322570,
+        "sha256": "8e4ffedac4f5363e96063dacbc4403d90dec787b3ab78739fc08e6ad091164b1"
+      },
+      "extracted": {
+        "bytes": 391692,
+        "files": 42
+      },
+      "library_file_id": "libfile_fde3_f-b631bab436988191989f96a9bd34d2d0_8da960a3c0b48191a74898256d846263"
+    }
+  },
+  "audit_byte_identity_matches_retained": true,
+  "audit_command": [
+    "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python",
+    "-I",
+    "-B",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/scientific_results/independent_review/audit_s32.py",
+    "--recovered",
+    "/workspace/scratch/ec2b5fce1984/ndu_replay_continuation_v2",
+    "--s32-source",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/persistent_s32/task",
+    "--pure-source",
+    "/workspace/scratch/ec2b5fce1984/hepta-ndu-continuation/research/ndu_completion_20261219/pure_supervised_control/task",
+    "--output",
+    "/workspace/scratch/ec2b5fce1984/ndu_replay_continuation_v2/review"
+  ],
+  "audit_exit_code": 0,
+  "audit_results": {
+    "bytes": 902858,
+    "sha256": "46cb3af5e8de4ba7081cb209c5345be4fc3caace7b874595d4cc77c10ee52a61"
+  },
+  "bundle_index": {
+    "bytes": 8561,
+    "sha256": "fd54765071ef0b46c7c427ae7776842e36d38668cf2abb178b09032796873f65"
+  },
+  "checks": 194866,
+  "elapsed_seconds": 13.463643985999852,
+  "frozen_source_imports": false,
+  "model_execution": false,
+  "network_access_by_replay": false,
+  "output": "/workspace/scratch/ec2b5fce1984/ndu_replay_continuation_v2",
+  "passed": true,
+  "retained_audit_reference": {
+    "bytes": 1226,
+    "sha256": "a27b2283a9a7656cd30eb4cecdf144c6b407bf29681bc2721db899b3c4daaf44"
+  },
+  "retained_audit_results": {
+    "bytes": 902858,
+    "sha256": "46cb3af5e8de4ba7081cb209c5345be4fc3caace7b874595d4cc77c10ee52a61"
+  },
+  "schema": "hepta.ndu.offline-data-replay.v2",
+  "training_or_inference_repeated": false
+}

@@ -83,8 +83,7 @@ fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback()
         } else {
             FeedbackCompletionV1::Emittable
         };
-        let decision = owner
-            .choose_with_completion(owner.snapshot(), completion, &actions)?;
+        let decision = owner.choose_with_completion(owner.snapshot(), completion, &actions)?;
         assert!(decision.value < 0.0);
         assert_eq!(owner.output_digests(), None);
         if state < 2 {
@@ -105,8 +104,7 @@ fn incomplete_outputs_follow_negative_continuation_and_fresh_feedback()
             assert_eq!(owner.phase(), FeedbackPhaseV1::AwaitOutputs);
             let media: [&[u8]; 4] = [b"text", b"wave", b"jpeg", b"mpeg"];
             let outputs = media.map(Digest32::of_bytes);
-            owner
-                .confirm_emission(/*session_id*/ 7, decision.version, outputs)?;
+            owner.confirm_emission(/*session_id*/ 7, decision.version, outputs)?;
             assert_eq!(owner.output_digests(), Some(outputs));
         }
     }

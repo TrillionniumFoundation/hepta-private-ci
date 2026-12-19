@@ -1,0 +1,507 @@
+{
+  "schema": "ndu-completion-execution-native-validation.ec2b.v1",
+  "requested_commit": "5b2ebed1d86051dae1007498bec718f7a0ed9b9d",
+  "requested_tree": "e8b9aa456eeb8fae10ac3d2ffd9aef37ca150765",
+  "format_base": "257d63a3f10daa3ef09c10dce17676e8034695f0",
+  "started_unix": 1797723159.572233,
+  "commands": [
+    {
+      "label": "sparse-init",
+      "args": [
+        "git",
+        "sparse-checkout",
+        "init",
+        "--cone"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.04468454200000001,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/sparse-init.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/sparse-init.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "sparse-set",
+      "args": [
+        "git",
+        "sparse-checkout",
+        "set",
+        "codex-rs",
+        "scripts",
+        ".cargo"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.009132208000000003,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/sparse-set.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/sparse-set.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "checkout",
+      "args": [
+        "git",
+        "checkout",
+        "--detach",
+        "5b2ebed1d86051dae1007498bec718f7a0ed9b9d"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 2.785813084,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/checkout.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/checkout.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 84,
+        "sha256": "9761867c88ac0634315bb795be1fac89ddc792a29d2404a027057f96462a76af"
+      }
+    },
+    {
+      "label": "head",
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.009760791999999796,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/head.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/head.stderr",
+      "stdout_identity": {
+        "bytes": 41,
+        "sha256": "812394410141885832c687ecd9c8a301d35cf532121cb1ea25f51b1b56f531df"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "tree",
+      "args": [
+        "git",
+        "rev-parse",
+        "HEAD^{tree}"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.011796292000000097,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/tree.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/tree.stderr",
+      "stdout_identity": {
+        "bytes": 41,
+        "sha256": "425bfbd0b66eff9a4f7f89ec14f303327479b244b72224cb4686f2a4d365abef"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "initial-status",
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1589607919999998,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/initial-status.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/initial-status.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "rustc",
+      "args": [
+        "rustc",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1444106249999999,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/rustc.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/rustc.stderr",
+      "stdout_identity": {
+        "bytes": 36,
+        "sha256": "7aaf71af0cccdebda4e70ae5216dcf348bccfeb5cc30d148247005558cec03ad"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "cargo",
+      "args": [
+        "cargo",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.08662624999999968,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/cargo.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/cargo.stderr",
+      "stdout_identity": {
+        "bytes": 36,
+        "sha256": "b6ef6807dd96d18b833474ad68e7a23a29e562a29c67afa71a59fb9a73df0068"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "just",
+      "args": [
+        "just",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.008082749999999805,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/just.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/just.stderr",
+      "stdout_identity": {
+        "bytes": 12,
+        "sha256": "5f61500d03d8e5947e434b80f148a9d93c09293ab3186fd5fc5138e6ff8c03ea"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "nextest",
+      "args": [
+        "cargo",
+        "nextest",
+        "--version"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.07953037500000004,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/nextest.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/nextest.stderr",
+      "stdout_identity": {
+        "bytes": 66,
+        "sha256": "079d2c02b474151ed458c0b1d892f656a53187f4b14817eac56ef0221dba302d"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "test",
+      "args": [
+        "just",
+        "test",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 20.242629958000002,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/test.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/test.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 27976,
+        "sha256": "cda19a4fdfe668980ebf9d0a123bd1d23f1116aa33737db142f39768c7e4c683"
+      }
+    },
+    {
+      "label": "fix",
+      "args": [
+        "just",
+        "fix",
+        "--locked",
+        "-p",
+        "codex-hepta-ndu"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 7.211315249999998,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/fix.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/fix.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 1062,
+        "sha256": "97b391983807df99341f8e27ef6ce4e055b1f6e117ba866d796df6b8f799e739"
+      }
+    },
+    {
+      "label": "diff-after-fix",
+      "args": [
+        "git",
+        "diff",
+        "--binary"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.1416509579999996,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/diff-after-fix.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/diff-after-fix.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "fmt",
+      "args": [
+        "just",
+        "fmt",
+        "--base",
+        "257d63a3f10daa3ef09c10dce17676e8034695f0"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout/codex-rs",
+      "exit_code": 0,
+      "elapsed_seconds": 0.5701534590000001,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/fmt.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/fmt.stderr",
+      "stdout_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "diff-after-fmt",
+      "args": [
+        "git",
+        "diff",
+        "--binary"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.10116425000000007,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/diff-after-fmt.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/diff-after-fmt.stderr",
+      "stdout_identity": {
+        "bytes": 20203,
+        "sha256": "4e89435a40b74dcf685c480608c6aea24a024132cdd035023da315afbf28bfdb"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "label": "final-status",
+      "args": [
+        "git",
+        "status",
+        "--porcelain=v1"
+      ],
+      "cwd": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+      "exit_code": 0,
+      "elapsed_seconds": 0.18376079200000106,
+      "stdout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/final-status.stdout",
+      "stderr": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/logs/final-status.stderr",
+      "stdout_identity": {
+        "bytes": 197,
+        "sha256": "4474ecde6fdd45e49d762ec5eeb3626cfb0991eae8f7f0c564351d4067dba65b"
+      },
+      "stderr_identity": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "isolated_checkout": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-execution-ec2b-20261219-v1/checkout",
+  "reused_target": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-control-ec2b-20261219-v4/target",
+  "old_checkout_mutated": false,
+  "tests_passed": true,
+  "fix_passed": true,
+  "fmt_passed": true,
+  "test_summary": {
+    "tests_run": 192,
+    "summary": "192 tests run: 192 passed, 0 skipped",
+    "passed": 192,
+    "skipped": 0
+  },
+  "post_fix_or_fmt_retest_performed": false,
+  "preparation_identity": {
+    "bytes": 7115,
+    "sha256": "a3f9131e2f3f50bd8196f72a22ccf39f44e18b32a3d99e760b1a578a5dbb5b07"
+  },
+  "read_only_object_alternates": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-control-ec2b-20261219-v4/checkout/.git/objects",
+  "admitted_missing_blob_originals": [
+    {
+      "bytes": 8113,
+      "mode": "100644",
+      "oid": "74bfcb1bb6d57400f3b8d15b1a24669f5ed69b49",
+      "path": "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs",
+      "sha256": "df96ea5f948815ef5f986efc5b104283b031f8b1f7a6dac29a098a81f9be93fb"
+    },
+    {
+      "bytes": 8464,
+      "mode": "100644",
+      "oid": "85a057b1a06f9f99438b13c6886cce242e3fb90f",
+      "path": "codex-rs/hepta-ndu/src/generation_completion.rs",
+      "sha256": "75b1047096d7b5dbcc991ffa702bedb14d760b1c603ad9d2d599803535d2d842"
+    },
+    {
+      "bytes": 9419,
+      "mode": "100644",
+      "oid": "ffee3b6e190dcb75ced76e186eeb1320c7197f07",
+      "path": "codex-rs/hepta-ndu/src/generation_execution.rs",
+      "sha256": "2b5fb8924ceed87e682a676e382a0bda7c53dc1391852656c79db0ad33882700"
+    },
+    {
+      "bytes": 10506,
+      "mode": "100644",
+      "oid": "60c64836f24593b7a8785fff693c98d202fc7121",
+      "path": "codex-rs/hepta-ndu/src/lib.rs",
+      "sha256": "e702b62b66588d72f0399e1a44a29aba04673a97f7ffbcf4adf8eed555f0bee6"
+    },
+    {
+      "bytes": 6659,
+      "mode": "100644",
+      "oid": "2458b44a755aa50fa0e449d10a58d0db39b305b2",
+      "path": "codex-rs/hepta-ndu/tests/generation_completion_feedback.rs",
+      "sha256": "e9e4ebeb69e2d2f2039fab6463658b4519993f34dea252eab67d876ce62e3fa6"
+    },
+    {
+      "bytes": 8887,
+      "mode": "100644",
+      "oid": "dd475e4f7e3957626b4ac260775e7e27300a52e1",
+      "path": "codex-rs/hepta-ndu/tests/generation_execution.rs",
+      "sha256": "b8eb8b9dba739ff7ed6f3afc9111e1231fb4dd37ac683c05e0d7d2236c3bf230"
+    }
+  ],
+  "source_transfer_identity": {
+    "bytes": 18408,
+    "sha256": "abe99ad8100b7113b031e0b490e7ebc8e9448f08b35141b059f1ebbc6e8411bb"
+  },
+  "elapsed_seconds": 31.889550209,
+  "observed_head": "5b2ebed1d86051dae1007498bec718f7a0ed9b9d",
+  "observed_tree": "e8b9aa456eeb8fae10ac3d2ffd9aef37ca150765",
+  "source_files_before": {
+    "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs": {
+      "bytes": 8113,
+      "sha256": "df96ea5f948815ef5f986efc5b104283b031f8b1f7a6dac29a098a81f9be93fb"
+    },
+    "codex-rs/hepta-ndu/src/generation_completion.rs": {
+      "bytes": 8464,
+      "sha256": "75b1047096d7b5dbcc991ffa702bedb14d760b1c603ad9d2d599803535d2d842"
+    },
+    "codex-rs/hepta-ndu/src/generation_execution.rs": {
+      "bytes": 9419,
+      "sha256": "2b5fb8924ceed87e682a676e382a0bda7c53dc1391852656c79db0ad33882700"
+    },
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "bytes": 10506,
+      "sha256": "e702b62b66588d72f0399e1a44a29aba04673a97f7ffbcf4adf8eed555f0bee6"
+    },
+    "codex-rs/hepta-ndu/tests/generation_completion_feedback.rs": {
+      "bytes": 6659,
+      "sha256": "e9e4ebeb69e2d2f2039fab6463658b4519993f34dea252eab67d876ce62e3fa6"
+    },
+    "codex-rs/hepta-ndu/tests/generation_execution.rs": {
+      "bytes": 8887,
+      "sha256": "b8eb8b9dba739ff7ed6f3afc9111e1231fb4dd37ac683c05e0d7d2236c3bf230"
+    }
+  },
+  "lock_before": {
+    "bytes": 419825,
+    "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+  },
+  "instructions": {
+    "AGENTS.md": {
+      "bytes": 22519,
+      "sha256": "c3f80e8386eb170b00af1e21de40d770c4941e464915687e728e2d14a7e79480"
+    },
+    "justfile": {
+      "bytes": 7838,
+      "sha256": "74f869224eba12fc4212b043428e7f5b35b551d26f5b06161c25d8aca525f124"
+    },
+    "codex-rs/rust-toolchain.toml": {
+      "bytes": 78,
+      "sha256": "e8b379eaa492bf59d35187de269afd1c4f55d85e0322f6fea32803a3fec1a380"
+    }
+  },
+  "baseline_receipt_identity": {
+    "bytes": 19039,
+    "sha256": "895364dde9bac946ef076cfa7b87fb770a664b63dc3dfecb9dd39fb40e1458a2"
+  },
+  "warm_cache_source": "/Users/qianqi/HeptaRuntimeTasks/ndu-completion-control-ec2b-20261219-v4/target",
+  "target_cache_reused_without_copy": true,
+  "lock_after": {
+    "bytes": 419825,
+    "sha256": "7fb40fdd6a468b3fde0dd359b1740ffa945fcc8f2f5149e045102ed8cae2119a"
+  },
+  "source_files_after": {
+    "codex-rs/hepta-ndu/src/feedback_generation_protocol.rs": {
+      "bytes": 8113,
+      "sha256": "df96ea5f948815ef5f986efc5b104283b031f8b1f7a6dac29a098a81f9be93fb"
+    },
+    "codex-rs/hepta-ndu/src/generation_completion.rs": {
+      "bytes": 8464,
+      "sha256": "75b1047096d7b5dbcc991ffa702bedb14d760b1c603ad9d2d599803535d2d842"
+    },
+    "codex-rs/hepta-ndu/src/generation_execution.rs": {
+      "bytes": 9604,
+      "sha256": "300f5996a4beec4f937ac99805075dd41d081cf2186b594f548270ff27003fea"
+    },
+    "codex-rs/hepta-ndu/src/lib.rs": {
+      "bytes": 10506,
+      "sha256": "fcb4a4cd3c6fbcb004e3836d29cdb979b8559f2c02d33c3d5a453b3c21a39dd2"
+    },
+    "codex-rs/hepta-ndu/tests/generation_completion_feedback.rs": {
+      "bytes": 6629,
+      "sha256": "f93d93b0ad45044d4c00e9f02020d540b71a48fdaf404a564c6c1084c00623d8"
+    },
+    "codex-rs/hepta-ndu/tests/generation_execution.rs": {
+      "bytes": 10345,
+      "sha256": "210400a0c423f8dcdbfe78b27c89b93461d3d2da6a3f159cd446b92e0531b456"
+    }
+  },
+  "passed": true,
+  "finished_unix": 1797723191.4618702,
+  "launcher": {
+    "bytes": 8360,
+    "sha256": "eb49ea2d6cba8ede6d7f6a9170bdb61ab01e1b7040e9495b6392810f60f43f9b"
+  }
+}
