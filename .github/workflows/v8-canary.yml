@@ -77,7 +77,9 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build:
-    timeout-minutes: 30
+    # Cold V8 builds use the upstream source-build budget:
+    # https://github.com/denoland/rusty_v8/blob/v150.4.0/.github/workflows/ci.yml
+    timeout-minutes: 180
     name: Build ${{ matrix.variant }} ${{ matrix.target }}
     needs: metadata
     # Metadata always runs; only relevant changes pay for the large matrix.
@@ -291,6 +293,7 @@ jobs:
           python3 .github/scripts/rusty_v8_bazel.py stage-release-pair "${stage_args[@]}"
 
       - name: Smoke test staged artifact with Cargo
+        timeout-minutes: 30
         env:
           SANDBOX: ${{ matrix.sandbox }}
           TARGET: ${{ matrix.target }}
@@ -343,7 +346,7 @@ jobs:
         uses: ./.github/actions/check-clean-worktree
 
   build-windows-source:
-    timeout-minutes: 30
+    timeout-minutes: 180
     name: Build ptrcomp-sandbox ${{ matrix.target }} from source
     needs: metadata
     if: ${{ needs.metadata.outputs.windows_source_required == 'true' }}
@@ -446,7 +449,7 @@ jobs:
           V8_FROM_SOURCE: "1"
         shell: bash
         working-directory: upstream-rusty-v8
-        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox
+        run: cargo +1.91.0 build --locked --release --target "${TARGET}" --features v8_enable_sandbox --verbose --verbose
 
       - name: Stage upstream sandbox release pair
         env:
@@ -461,6 +464,7 @@ jobs:
             --sandbox
 
       - name: Smoke link staged artifact with Cargo
+        timeout-minutes: 30
         env:
           TARGET: ${{ matrix.target }}
         shell: bash

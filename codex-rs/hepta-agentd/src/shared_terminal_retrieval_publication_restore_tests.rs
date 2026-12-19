@@ -24,8 +24,9 @@ use crate::SharedTerminalRuntimeModelV1;
 use crate::SharedTerminalRuntimeRecoveryV1 as Recovery;
 use crate::SharedTerminalRuntimeReplyV1 as Reply;
 use crate::SharedTerminalRuntimeRequestV1 as Request;
+use crate::intuition_policy::shared_terminal_runtime_tests::support::artifact_owner_config;
 use crate::intuition_policy::shared_terminal_runtime_tests::support::reopen_artifact_owner;
-use crate::intuition_policy::shared_terminal_runtime_tests::training::publication_request;
+use crate::intuition_policy::shared_terminal_runtime_tests::training::publication_request_until;
 
 use super::super::id;
 use super::RetrievalCapture;
@@ -33,7 +34,6 @@ use super::append_targets;
 use super::freeze;
 use super::now;
 use super::support::cold_reopen_with_artifacts;
-use super::train;
 
 struct PublishedCase {
     fixture: RetrievalCapture,
@@ -100,8 +100,53 @@ async fn prepare() -> PublishedCase {
     let task = fixture.capture.fixture.start();
     let relations = append_targets(&fixture).await;
     let dataset = freeze(&fixture, relations).await;
-    let candidate = train(&fixture, dataset).await;
-    let request = publication_request(&candidate, now());
+    let source_bindings = super::super::source_bindings(&fixture, &dataset);
+    let inner = &fixture.capture.fixture;
+    let configured = artifact_owner_config(&inner.root.path().join("artifacts"), inner.signing.now)
+        .expect("original fixture artifact trust");
+    // The scenario exercises real fsync and cold recovery. Bind both the
+    // manifest and CURRENT to the already signed training evidence instead of
+    // introducing an unrelated ten-second lifetime. Every authority retains
+    // its original deadline and the actor still samples the real use-time clock.
+    let expires_at = source_bindings
+        .iter()
+        .map(|binding| binding.evidence.expires_at)
+        .chain(
+            inner
+                .signing
+                .principals
+                .iter()
+                .map(|principal| principal.expires_at),
+        )
+        .chain(std::iter::once(configured.writer_lease.expires_at))
+        .chain(
+            configured
+                .trust
+                .writer_signers
+                .iter()
+                .chain(&configured.trust.head_signers)
+                .map(|signer| signer.expires_at),
+        )
+        .min()
+        .expect("original signed credentials provide a bounded lifetime");
+    assert!(
+        !source_bindings.is_empty(),
+        "actual signed training relations"
+    );
+    let Reply::Candidate(candidate) = inner
+        .handle
+        .call(Request::TrainRetrievalBound {
+            policy_id: fixture.capture.source.policy_id().clone(),
+            dataset,
+            profile: super::super::profile(),
+            source_bindings,
+        })
+        .await
+        .expect("actual retrieval candidate training")
+    else {
+        panic!("candidate reply");
+    };
+    let request = publication_request_until(&candidate, now(), expires_at);
     let Reply::Publication(publication) = fixture
         .capture
         .fixture
@@ -292,6 +337,49 @@ fn replace_metadata(bytes: &[u8], change: impl FnOnce(&mut serde_json::Value)) -
     let checksum = Digest32::of_bytes(&changed);
     changed.extend_from_slice(checksum.as_array());
     changed
+}
+
+#[tokio::test]
+async fn cold_publication_fixture_preserves_the_exact_original_current_head_expiry() {
+    use codex_hepta_learning_artifacts::ArtifactOwnerCurrentReaderV1;
+    use codex_hepta_learning_artifacts::ArtifactOwnerHostError;
+
+    let case = prepare().await;
+    let root = case.fixture.capture.fixture.root.path().join("artifacts");
+    let before = (case.fixture.bytes(), durable_bytes(&root));
+    let configured = artifact_owner_config(&root, case.fixture.capture.fixture.signing.now)
+        .expect("original independent fixture trust");
+    let deadline = case.request.signed_current_head.witness.expires_at;
+    let reader = ArtifactOwnerCurrentReaderV1::open_existing(
+        &root,
+        configured.trust,
+        case.request.signed_current_head.clone(),
+        now(),
+    )
+    .expect("actual existing owner bytes with the independent original floor");
+    assert_eq!(
+        reader
+            .current_registry_view(deadline)
+            .expect("original signed head is valid at its exact deadline")
+            .receipt()
+            .head_digest,
+        case.receipt.registry_head_digest
+    );
+    assert!(matches!(
+        reader.current_registry_view(deadline.checked_add(1).expect("bounded fixture deadline")),
+        Err(ArtifactOwnerHostError::CurrentHeadExpired)
+    ));
+    assert_eq!(
+        case.request
+            .admission
+            .validated_manifest
+            .manifest
+            .expires_at,
+        deadline
+    );
+    assert_eq!((case.fixture.bytes(), durable_bytes(&root)), before);
+    case.fixture.capture.fixture.cancellation.cancel();
+    case.task.await.expect("join").expect("shutdown");
 }
 
 #[tokio::test]
@@ -661,7 +749,6 @@ async fn cold_publication_keeps_original_ack_under_a_later_legitimate_current_he
     use super::super::profile;
     use super::super::source_bindings;
     use crate::SharedRetrievalDatasetHistoryV1;
-    use crate::intuition_policy::shared_terminal_runtime_tests::support::artifact_owner_config;
     use codex_hepta_learning_artifacts as artifacts;
     use codex_hepta_types::Generation;
     use ed25519_dalek::Signer;
@@ -732,7 +819,11 @@ async fn cold_publication_keeps_original_ack_under_a_later_legitimate_current_he
     let predecessor = current.receipt().head_digest;
     assert_eq!(predecessor, case.receipt.registry_head_digest);
     let at = now();
-    let mut next_request = publication_request(&next_candidate, at);
+    let mut next_request = publication_request_until(
+        &next_candidate,
+        at,
+        case.request.signed_current_head.witness.expires_at,
+    );
     next_request.operation_id = id("later-independent-terminal-publication");
     next_request.expected_registry_predecessor_head = predecessor;
     let withdrawals =
