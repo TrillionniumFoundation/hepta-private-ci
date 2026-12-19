@@ -5,12 +5,31 @@
 `moment_risk` 的 q=0/极小 q 资格和 `coupled_boundary_bp` 的离线两层 BP，
 其结果文件比旧 SYNTHESIS/PR 汇总更新。本轮保留这些历史记录，直接处理新增缺口。
 
-当前实现分工：
+## 已完成的推导与实际运行
 
-- `streaming_renewal`：延迟再注入的逐段状态、检查点及全部末端状态的一阶反向链。
-- `boundary_learning`：在已知可逆分支上，从边界观测辨识旧 ODE 模型的连接与增益。
-- `native`：按当前已安装 HIA 合同验证可执行的定点数值子程序。
+| 模块 | 本轮结果 | 可核验入口 |
+|---|---|---|
+| 流式完整状态 | 78 项资格通过；密度、不应期队列、计数和边界一起保存/恢复并反传 | [streaming_renewal](streaming_renewal/RESULTS_ZH.md) |
+| 因果边界网络 | 旧时刻消息同步控制下一段边界；192 个坐标差分最大差 4.412e-10 | [causal_network](causal_network/RESULTS_ZH.md) |
+| 实际 T4 | 44 项 CPU/CUDA/独立伴随对照和 6 项配对计时；原始文件已收集，运行资源已释放 | [native](native/README.md) |
+| 仿射完整再生闭式解 | 计数、强度、方差、完整密度及质量有限和；连续不应期梯度；33 条原始记录全部完成 | [affine_renewal](affine_renewal/RESULTS_ZH.md) |
+| 当前控制器直接辨识 | 14 个未知参数，无噪声最大误差 7.736e-14；有噪声面板和全部九组 32 步 Adam 保留 | [controller_learning](controller_learning/RESULTS_ZH.md) |
+| 旧 ODE 的边界观测学习 | 14 个面板、噪声/可识别性/新初态外推；21 个参数的条件恢复 | [boundary_learning](boundary_learning/README.md) |
+| HIA 实际原生 primitive | Q31 质量传输与实数影子状态 VJP，330/330 原生返回/受控 abort 符合预期 | [native](native/README.md) |
 
-上述模块的完成范围以各自正式结果文件为准。初次代码提交不等于实验已通过。
-流式模块沿用原未修正有限网格再生映射，不把 cusp 修正、连续极限、一般内生
-随机边界或全模态任务收益自动并入同一结论。
+仿射解析模型与一般因果有限网格有不同接受域。前者现在能对连续不应期求导，
+后者仍采用固定整数延迟。直接识别的监督是完整内部边界，语义标签本身没有提供
+这些中间目标。已经有条件闭合的项与全模态目标之间的差距见 [BLOCKERS_ZH.md](BLOCKERS_ZH.md)。
+
+## 当前推进
+
+`task_benchmark` 正准备 subject-disjoint UCI HAR 原始惯性信号实验：标签监督，
+同一输入划分和预算，比较仿射解析 encoder、GELU、明确配置的 LIF、Transformer
+及冻结特征直接 readout。数据准备不算训练结果，源/协议先冻结再执行。
+
+因果传输另开发不 detach 扩散参数的零漂移核分解，以减少重复的 batch/time
+空间矩阵。新实现必须重新通过原始 oracle、全部参数梯度与配对成本检查。
+
+全仓清单和原研究前沿见[原综合报告](../hcsn_moving_boundary_20261218/SYNTHESIS_ZH.md)。
+本轮 main 增量核对至 `14454b96147fb56f24b9ac83fc61c0b08a2cc6d7`，见
+[主线增量](audit/MAIN_DELTA_ZH.md)。研究分支发布与 main/生产采用分别记录。

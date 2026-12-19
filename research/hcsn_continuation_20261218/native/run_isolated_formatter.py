@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tempfile
 import time
+import traceback
 
 
 def sha(data):
@@ -22,8 +23,40 @@ def sha(data):
 
 def main():
     sys.dont_write_bytecode = True
-    payload = json.load(sys.stdin)
+    record = {
+        "schema": "hcsn.scoped.just-fmt.v2",
+        "started_unix_ns": time.time_ns(),
+        "phase": "read_payload",
+        "format_command_succeeded": False,
+        "required_just_fmt_executed": False,
+        "input_bytes_unchanged": None,
+        "source_worktree_mutated": False,
+        "commands": [],
+        "failure": None,
+        "cleanup_failure": None,
+        "owned_temporary_root_created": False,
+        "owned_temporary_root_removed": True,
+    }
+    temporary = None
+    try:
+        payload = json.load(sys.stdin)
+        return execute(payload, record)
+    except Exception as error:
+        record["failure"] = {"type": type(error).__name__, "message": str(error),
+                             "traceback": traceback.format_exc()}
+        return 1
+    finally:
+        record["finished_unix_ns"] = time.time_ns()
+        temporary = record.pop("_temporary_root", None)
+        rendered = json.dumps(record, ensure_ascii=False)
+        if temporary is not None:
+            rendered = rendered.replace(temporary, "<owned-temporary-root>")
+        print(rendered)
+
+
+def execute(payload, record):
     recipes = {"justfile", "scripts/format.py", "scripts/just-shell.py"}
+    record["phase"] = "validate_payload"
     assert set(payload["recipes"]) == recipes
     for name in payload["sources"]:
         assert name.startswith("research/hcsn_continuation_20261218/")
@@ -31,25 +64,36 @@ def main():
     just = shutil.which("just")
     if just is None:
         raise RuntimeError("Configured worker has no just executable")
-    record = {
-        "schema": "hcsn.scoped.just-fmt.v1",
-        "started_unix_ns": time.time_ns(),
+    record.update({
         "recipe_ref": payload["recipe_ref"],
         "git_snapshot_is_full_checkout": False,
         "source_snapshot_scope": "Supplied continuation Python files",
-        "source_worktree_mutated": False,
-        "commands": [],
-    }
+    })
+    record["phase"] = "create_temporary_snapshot"
     temporary = tempfile.mkdtemp(prefix="hcsn-r18-just-fmt-")
-    root = Path(temporary) / "snapshot"
-    root.mkdir()
-    (root / "codex-rs").mkdir()
+    record["_temporary_root"] = temporary
+    record["owned_temporary_root_created"] = True
+    record["owned_temporary_root_removed"] = False
 
-    def run(argv, cwd=root, require=True):
-        result = subprocess.run(
-            argv, cwd=cwd, capture_output=True, text=True, timeout=120,
-            env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
-        )
+    def run(argv, cwd=None, require=True):
+        if cwd is None:
+            cwd = root
+        record["phase"] = "subprocess"
+        try:
+            result = subprocess.run(
+                argv, cwd=cwd, capture_output=True, text=True, timeout=120,
+                env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+            )
+        except (OSError, subprocess.TimeoutExpired) as error:
+            stdout, stderr = getattr(error, "stdout", None), getattr(error, "stderr", None)
+            record["commands"].append({
+                "argv": argv, "completed": False,
+                "cwd": "snapshot/codex-rs" if cwd == root / "codex-rs" else "snapshot",
+                "exception": type(error).__name__,
+                "stdout": stdout.decode(errors="replace") if isinstance(stdout, bytes) else stdout,
+                "stderr": stderr.decode(errors="replace") if isinstance(stderr, bytes) else stderr,
+            })
+            raise
         row = {
             "argv": argv,
             "cwd": "snapshot/codex-rs" if cwd == root / "codex-rs" else "snapshot",
@@ -63,6 +107,10 @@ def main():
         return row
 
     try:
+        root = Path(temporary) / "snapshot"
+        root.mkdir()
+        (root / "codex-rs").mkdir()
+        record["phase"] = "verify_and_write_recipes"
         recipe_hashes = {}
         for name, item in payload["recipes"].items():
             data = item["content"].encode()
@@ -85,6 +133,7 @@ def main():
         ])
         record["snapshot_base"] = run(["git", "rev-parse", "HEAD"])["stdout"].strip()
         identities = {}
+        record["phase"] = "verify_and_write_sources"
         for name, item in payload["sources"].items():
             data = item["content"].encode()
             assert sha(data) == item["sha256"]
@@ -110,21 +159,25 @@ def main():
             [just, "--version"], cwd=root / "codex-rs"
         )["stdout"].strip()
         record["just_fmt"] = run([just, "fmt"], cwd=root / "codex-rs", require=False)
+        record["required_just_fmt_executed"] = True
+        record["phase"] = "verify_post_format_bytes"
         record["input_files"] = identities
         record["input_bytes_unchanged"] = all(
             sha((root / name).read_bytes()) == item["sha256"]
             for name, item in identities.items()
         )
-        record["required_just_fmt_executed"] = True
         record["format_command_succeeded"] = record["just_fmt"]["exit_code"] == 0
         record["research_python_selected"] = bool(groups)
         record["full_tree_format_check"] = False
-        record["finished_unix_ns"] = time.time_ns()
+        record["phase"] = "complete"
     finally:
-        shutil.rmtree(temporary)
+        try:
+            shutil.rmtree(temporary)
+        except OSError as error:
+            record["cleanup_failure"] = {"type": type(error).__name__, "message": str(error)}
         record["owned_temporary_root_removed"] = not Path(temporary).exists()
-    print(json.dumps(record, ensure_ascii=False))
-    return 0 if record["format_command_succeeded"] and record["input_bytes_unchanged"] else 1
+    return 0 if (record["format_command_succeeded"] and record["input_bytes_unchanged"]
+                 and record["owned_temporary_root_removed"] and record["cleanup_failure"] is None) else 1
 
 
 if __name__ == "__main__":
