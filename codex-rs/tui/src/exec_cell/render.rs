@@ -111,7 +111,7 @@ pub(crate) fn output_lines(
         include_prefix,
     } = params;
     let output = match output {
-        Some(output) if only_err && output.exit_code == 0 => {
+        Some(output) if only_err && output.is_success() => {
             return OutputLines {
                 lines: Vec::new(),
                 omitted: None,
@@ -185,9 +185,18 @@ fn activity_marker(start_time: Option<Instant>, animations_enabled: bool) -> Spa
 
 impl HistoryCell for ExecCell {
     fn display_lines(&self, width: u16) -> Vec<Line<'static>> {
-        if self.calls.len() > 1 && (!self.is_exploring_cell() || !self.is_active()) {
+        let has_unconfirmed_exit = self.calls.iter().any(|call| {
+            call.duration.is_some()
+                && call
+                    .output
+                    .as_ref()
+                    .is_some_and(CommandOutput::exit_unconfirmed)
+        });
+        if self.calls.len() > 1
+            && (!self.is_exploring_cell() || !self.is_active() || has_unconfirmed_exit)
+        {
             self.compact_group_display_lines(width)
-        } else if self.is_exploring_cell() {
+        } else if self.is_exploring_cell() && !has_unconfirmed_exit {
             self.exploring_display_lines(width)
         } else {
             self.command_display_lines(width)
@@ -224,13 +233,15 @@ impl HistoryCell for ExecCell {
                 }
                 if let Some(duration) = call.duration {
                     let duration = format_duration(duration);
-                    let mut result: Line = if output.exit_code == 0 {
+                    let mut result: Line = if output.is_success() {
                         Line::from("✓".green().bold())
                     } else {
-                        Line::from(vec![
-                            "✗".red().bold(),
-                            format!(" ({})", output.exit_code).into(),
-                        ])
+                        let detail = match output.exit_code {
+                            Some(code) => format!(" ({code})"),
+                            None if output.was_declined() => " (declined)".to_string(),
+                            None => " (exit unconfirmed)".to_string(),
+                        };
+                        Line::from(vec!["✗".red().bold(), detail.into()])
                     };
                     result.push_span(format!(" • {duration}").dim());
                     lines.push(result);
@@ -258,7 +269,7 @@ impl ExecCell {
                     && call
                         .output
                         .as_ref()
-                        .is_some_and(|output| output.exit_code == 0)
+                        .is_some_and(|output| output.is_success())
             })
             .count();
         let mut lines = Vec::new();
@@ -398,7 +409,7 @@ impl ExecCell {
         let layout = EXEC_DISPLAY_LAYOUT;
         let success = call
             .duration
-            .and_then(|_| call.output.as_ref().map(|o| o.exit_code == 0));
+            .and_then(|_| call.output.as_ref().map(|o| o.is_success()));
         let bullet = match success {
             Some(true) => "•".green().bold(),
             Some(false) => "•".red().bold(),
@@ -532,6 +543,13 @@ impl ExecCell {
                 if !trimmed_output.is_empty() {
                     lines.extend(trimmed_output);
                 }
+            }
+            if call.duration.is_some() && output.exit_unconfirmed() {
+                lines.extend(prefix_lines(
+                    vec![Line::from("Exit unconfirmed".red())],
+                    Span::from(layout.output_block.initial_prefix).dim(),
+                    Span::from(layout.output_block.subsequent_prefix),
+                ));
             }
         }
 
@@ -1230,5 +1248,212 @@ mod tests {
             wrapped_height > logical_height,
             "expected transcript height to account for wrapped URL-like rows, logical_height={logical_height}, wrapped_height={wrapped_height}"
         );
+    }
+    #[test]
+    fn failed_observation_without_exit_code_has_no_synthetic_numeric_exit() {
+        for parsed in [
+            Vec::new(),
+            vec![ParsedCommand::Search {
+                cmd: "fixture".to_string(),
+                query: Some("needle".to_string()),
+                path: None,
+            }],
+        ] {
+            let output = CommandOutput::from_execution(
+                codex_app_server_protocol::CommandExecutionStatus::Failed,
+                /*exit_code*/ None,
+                "exit observation lost".to_string(),
+            );
+            assert_eq!(output.exit_code, None);
+            let mut cell = ExecCell::new(
+                ExecCall {
+                    call_id: "unknown-exit".to_string(),
+                    command: vec!["fixture".to_string()],
+                    parsed: parsed.clone(),
+                    output: Some(output),
+                    source: ExecCommandSource::Agent,
+                    start_time: None,
+                    duration: Some(std::time::Duration::from_millis(/*millis*/ 10)),
+                    interaction_input: None,
+                },
+                /*animations_enabled*/ false,
+            );
+            let display = cell
+                .display_lines(/*width*/ 80)
+                .iter()
+                .map(render_line_text)
+                .join("\n");
+            let transcript = cell
+                .transcript_lines(/*width*/ 80)
+                .iter()
+                .map(render_line_text)
+                .join("\n");
+            assert!(display.contains("Exit unconfirmed"), "{display}");
+            assert!(transcript.contains("exit unconfirmed"), "{transcript}");
+            for text in [&display, &transcript] {
+                assert!(!text.contains("(1)"), "{text}");
+                assert!(!text.contains("(0)"), "{text}");
+            }
+            assert!(!cell.is_active());
+            assert!(cell.should_flush());
+            assert_eq!(
+                cell.calls[0]
+                    .output
+                    .as_ref()
+                    .expect("same UI output")
+                    .exit_code,
+                None
+            );
+
+            // An active grouped exploration must not hide the failed observation.
+            cell.calls.push(ExecCall {
+                call_id: "still-running".to_string(),
+                command: vec!["fixture".to_string()],
+                parsed,
+                output: None,
+                source: ExecCommandSource::Agent,
+                start_time: Some(Instant::now()),
+                duration: None,
+                interaction_input: None,
+            });
+            let display = cell
+                .display_lines(/*width*/ 80)
+                .iter()
+                .map(render_line_text)
+                .join("\n");
+            assert!(display.contains("Exit unconfirmed"), "{display}");
+            assert!(cell.is_active());
+            assert!(!cell.should_flush());
+        }
+    }
+
+    #[test]
+    fn command_output_preserves_observed_codes_including_zero_on_failed_item() {
+        for (status, code, success) in [
+            (
+                codex_app_server_protocol::CommandExecutionStatus::Completed,
+                0,
+                true,
+            ),
+            (
+                codex_app_server_protocol::CommandExecutionStatus::Failed,
+                -1,
+                false,
+            ),
+            (
+                codex_app_server_protocol::CommandExecutionStatus::Failed,
+                1,
+                false,
+            ),
+            (
+                codex_app_server_protocol::CommandExecutionStatus::Failed,
+                0,
+                false,
+            ),
+        ] {
+            let output = CommandOutput::from_execution(status, Some(code), String::new());
+            assert_eq!(output.exit_code, Some(code));
+            assert_eq!(output.is_success(), success);
+            assert!(!output.exit_unconfirmed());
+            let cell = ExecCell::new(
+                ExecCall {
+                    call_id: "known-exit".to_string(),
+                    command: vec!["fixture".to_string()],
+                    parsed: Vec::new(),
+                    output: Some(output),
+                    source: ExecCommandSource::Agent,
+                    start_time: None,
+                    duration: Some(std::time::Duration::from_millis(/*millis*/ 10)),
+                    interaction_input: None,
+                },
+                /*animations_enabled*/ false,
+            );
+            let transcript = cell
+                .transcript_lines(/*width*/ 80)
+                .iter()
+                .map(render_line_text)
+                .join("\n");
+            assert!(!transcript.contains("unconfirmed"), "{transcript}");
+            if success {
+                assert!(transcript.contains('✓'), "{transcript}");
+            } else {
+                assert!(transcript.contains(&format!("({code})")), "{transcript}");
+            }
+        }
+    }
+    #[test]
+    fn turn_finalization_keeps_observed_codes_and_marks_unobserved_exit() {
+        let mut cell = ExecCell::new(
+            ExecCall {
+                call_id: "unconfirmed".to_string(),
+                command: vec!["fixture".to_string()],
+                parsed: Vec::new(),
+                output: None,
+                source: ExecCommandSource::Agent,
+                start_time: None,
+                duration: None,
+                interaction_input: None,
+            },
+            /*animations_enabled*/ false,
+        );
+        assert!(cell.append_output("unconfirmed", "partial output\n"));
+        for code in [0, -1, 1] {
+            cell.calls.push(ExecCall {
+                call_id: format!("known-{code}"),
+                command: vec!["fixture".to_string()],
+                parsed: Vec::new(),
+                output: Some(CommandOutput::new(code, format!("observed {code}"))),
+                source: ExecCommandSource::Agent,
+                start_time: None,
+                duration: Some(std::time::Duration::ZERO),
+                interaction_input: None,
+            });
+        }
+
+        cell.mark_failed();
+
+        assert!(!cell.is_active());
+        assert_eq!(cell.calls[0].duration, Some(std::time::Duration::ZERO));
+        assert_eq!(
+            cell.calls[0]
+                .output
+                .as_ref()
+                .expect("preview output retained")
+                .exit_code,
+            None
+        );
+        for (call, code) in cell.calls.iter().skip(/*n*/ 1).zip([0, -1, 1]) {
+            let output = call.output.as_ref().expect("observed output retained");
+            assert_eq!(output.exit_code, Some(code));
+            assert_eq!(output.is_success(), code == 0);
+            assert_eq!(
+                output
+                    .transcript_lines()
+                    .map(|line| line.into_owned())
+                    .collect::<Vec<_>>(),
+                vec![format!("observed {code}")]
+            );
+        }
+
+        let pending = ExecCell::new(
+            cell.calls.remove(/*index*/ 0),
+            /*animations_enabled*/ false,
+        );
+        let display = pending
+            .display_lines(/*width*/ 80)
+            .iter()
+            .map(render_line_text)
+            .join("\n");
+        let transcript = pending
+            .transcript_lines(/*width*/ 80)
+            .iter()
+            .map(render_line_text)
+            .join("\n");
+        insta::assert_snapshot!(display, @r"• Ran fixture
+  └ partial output
+  └ Exit unconfirmed");
+        insta::assert_snapshot!(transcript, @r"$ fixture
+partial output
+✗ (exit unconfirmed) • 0ms");
     }
 }

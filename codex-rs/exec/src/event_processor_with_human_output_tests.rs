@@ -521,3 +521,21 @@ fn turn_interrupted_clears_stale_final_message() {
     assert!(!processor.final_message_rendered);
     assert!(!processor.emit_final_message_on_shutdown);
 }
+
+#[test]
+fn failed_command_without_exit_code_reports_unconfirmed_exit() {
+    let rendered = super::failed_command_summary(/*exit_code*/ None, " in 10ms");
+    assert_eq!(rendered, " failed in 10ms; exit unconfirmed:");
+    assert!(!rendered.contains("exited 1"));
+    assert!(!rendered.contains("exited 0"));
+}
+
+#[test]
+fn failed_command_preserves_every_observed_exit_code() {
+    for code in [0, -1, 1] {
+        assert_eq!(
+            super::failed_command_summary(Some(code), " in 10ms"),
+            format!(" exited {code} in 10ms:")
+        );
+    }
+}

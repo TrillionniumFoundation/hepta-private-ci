@@ -2180,3 +2180,122 @@ async fn apply_patch_request_omits_diff_summary_from_modal() -> anyhow::Result<(
 
     Ok(())
 }
+
+#[tokio::test]
+async fn failed_command_observation_finishes_ui_row_without_inventing_exit_code() {
+    let (mut chat, mut rx, _op_rx) = make_chatwidget_manual(/*model_override*/ None).await;
+    chat.on_task_started();
+    let mut item = begin_exec(&mut chat, "call-unconfirmed", "fixture command");
+    let AppServerThreadItem::CommandExecution {
+        status,
+        exit_code,
+        aggregated_output,
+        duration_ms,
+        ..
+    } = &mut item
+    else {
+        panic!("command fixture");
+    };
+    *status = AppServerCommandExecutionStatus::Failed;
+    *exit_code = None;
+    *aggregated_output = Some("exit observation lost".to_string());
+    *duration_ms = Some(10);
+    handle_exec_end(&mut chat, item);
+
+    // This is UI bookkeeping only; this widget does not own the exec Session.
+    assert!(!chat.running_commands.contains_key("call-unconfirmed"));
+    let cells = drain_insert_history(&mut rx);
+    assert_eq!(cells.len(), 1);
+    let rendered = lines_to_single_string(&cells[0]);
+    assert!(rendered.contains("Exit unconfirmed"), "{rendered}");
+    assert!(rendered.contains("exit observation lost"), "{rendered}");
+    assert!(!rendered.contains("(1)"), "{rendered}");
+    assert!(!rendered.contains("exited 1"), "{rendered}");
+}
+
+#[tokio::test]
+async fn interrupted_or_failed_turn_does_not_invent_native_exit() {
+    for reason in ["interrupted", "non-retry-error", "replayed-failed"] {
+        let (mut chat, mut rx, _op_rx) = make_chatwidget_manual(/*model_override*/ None).await;
+        handle_turn_started(&mut chat, "turn-unconfirmed");
+        begin_unified_exec_startup(
+            &mut chat,
+            "call-background",
+            "process-unconfirmed",
+            "sleep 30",
+        );
+        begin_exec(&mut chat, "call-unconfirmed", "sleep 5");
+        chat.on_exec_command_output_delta("call-unconfirmed", "partial output\n");
+        // Pin only the presentation clock; the real notification handlers below
+        // still finalize the original command row and leave process tracking alone.
+        let active = chat
+            .transcript
+            .active_cell
+            .as_mut()
+            .and_then(|cell| cell.as_any_mut().downcast_mut::<ExecCell>())
+            .expect("command start created the visible row");
+        assert_eq!(active.calls.len(), 1);
+        active.calls[0].start_time = None;
+
+        match reason {
+            "interrupted" => handle_turn_interrupted(&mut chat, "turn-unconfirmed"),
+            "non-retry-error" => handle_error(
+                &mut chat,
+                "connection observation failed",
+                /*codex_error_info*/ None,
+            ),
+            "replayed-failed" => chat.handle_server_notification(
+                ServerNotification::TurnCompleted(TurnCompletedNotification {
+                    thread_id: chat.thread_id.map(|id| id.to_string()).unwrap_or_default(),
+                    turn: app_server_turn(
+                        "turn-unconfirmed",
+                        AppServerTurnStatus::Failed,
+                        /*duration_ms*/ None,
+                        /*error*/ None,
+                    ),
+                }),
+                Some(ReplayKind::ThreadSnapshot),
+            ),
+            _ => panic!("unexpected fixture reason"),
+        }
+
+        assert!(!chat.turn_lifecycle.agent_turn_running);
+        assert!(chat.running_commands.is_empty());
+        // Turn cleanup clears UI activity, not the background process record.
+        assert!(
+            chat.unified_exec_processes
+                .iter()
+                .any(|process| process.key == "process-unconfirmed")
+        );
+        let mut exec_cells = 0;
+        while let Ok(event) = rx.try_recv() {
+            if let AppEvent::InsertHistoryCell(cell) = event
+                && let Some(exec) = cell.as_any().downcast_ref::<ExecCell>()
+            {
+                exec_cells += 1;
+                assert_eq!(exec.calls.len(), 1);
+                let call = &exec.calls[0];
+                assert_eq!(call.call_id, "call-unconfirmed");
+                assert!(call.duration.is_some());
+                assert_eq!(
+                    call.output
+                        .as_ref()
+                        .expect("unfinished output retained")
+                        .exit_code,
+                    None
+                );
+                let display = lines_to_single_string(&cell.display_lines(/*width*/ 80));
+                let transcript = lines_to_single_string(&cell.transcript_lines(/*width*/ 80));
+                insta::assert_snapshot!(display, @r"• Ran sleep 5
+  └ partial output
+  └ Exit unconfirmed
+");
+                insta::assert_snapshot!(transcript, @r"$ sleep 5
+partial output
+✗ (exit unconfirmed) • 0ms
+");
+            }
+        }
+        assert_eq!(exec_cells, 1, "{reason}");
+    }
+}
