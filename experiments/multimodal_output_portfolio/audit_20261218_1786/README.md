@@ -68,6 +68,17 @@ Y_0=I_\beta(h_0,\xi_0).
 
 Encoder 的输出维数和 cosine 对齐不能证明控制充分性。一种可核验的充分条件是：相同编码状态保留同一合法动作、停止、预算可行集和终端评价，并对每个合法动作及相关 continuation 函数保留同一条件递归算子。用联合 law 建立条件时，需要下一充分信息状态、完整费用、持续时间与终端完成结果；一般依赖 Z 的 driver 还需要 innovation 的联合配对与坐标解释。压缩丢掉决策信息时，应保留缓存、历史或 belief state。
 
+更精确地，令 \(\Phi_n\) 把当前可观测信息状态压缩为 H_n，\(T_{n,a}\) 为固定生成参数下的递归算子。若合法动作和终端目标保持一致，且对所有相关 continuation 函数 f，
+\[
+T_{n,a}(f\circ\Phi_{n+1})(s)
+=\overline T_{n,a}f(\Phi_n(s)),
+\]
+则有限时域 Bellman 归纳给出 \(V_n=\overline V_n\circ\Phi_n\)，压缩状态上的最优反馈可在原问题中达到同一值。这个结论要求可拼接控制类和原问题的动态规划条件；固定共享参数的神经策略类另作评价。
+
+若在相同合法动作和所需有界函数类上，单步算子压缩误差统一至多 \(\epsilon_n\)、终端误差至多 \(\epsilon_N\)，continuation 的 sup 范数传播系数为 \(\bar d_n\)，则从 \(\Delta_N=\epsilon_N\) 逆推 \(\Delta_n=\epsilon_n+\bar d_n\Delta_{n+1}\) 即控制值误差；提升后的压缩最优策略损失至多 \(2\Delta_n\)。这将 encoder 选择与最终控制损失直接连接。一个双输入反例也说明：两种输入若需要相反动作、却被编码为同一状态，任意只依赖该编码的策略平均成功率只能为 1/2，完整输入策略则为 1。更精确的后续求解不能恢复已被删除且反馈也未提供的信息。
+
+完整归纳、联合 law 条件、近似压缩界和反例见 [ENCODER_CONTROL_SUFFICIENCY_ZH.md](ENCODER_CONTROL_SUFFICIENCY_ZH.md)。
+
 原始 NDU 的偏好规则控制也应保留。冻结外部评价目标、utility 函数族与比较尺度，并不意味着禁止偏好状态演化或禁止带调整代价的偏好控制。必须区分运行时可控偏好、生成/策略权重，以及外部评价的定义。定义依据包括[原 NDU 仓库固定 TeX](https://github.com/TrillionniumFoundation/NDU/blob/f44cdee08c20f5883f1bd8588245f11301326dd5/papers/Neural_foundations__ECTA_/source/ECTA.tex)。
 
 ### 3.2 优化对象
