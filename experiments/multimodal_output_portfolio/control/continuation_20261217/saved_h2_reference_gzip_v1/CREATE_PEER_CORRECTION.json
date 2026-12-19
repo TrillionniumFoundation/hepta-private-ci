@@ -1,0 +1,35 @@
+{
+  "schema": "hepta.h2-gzip.create-interface-peer-correction.v1",
+  "prior_peer": "47db06d63b6aa9c6cc0b558d824d2d9a8cb387ca",
+  "prior_checks": "1d6f4049d1a61613ae6185301adf5cb962987b30",
+  "prior_delivery": "805f16d1a214ebc417bba560d1546374664b4e60",
+  "old_create": "a8d63eecc35976a4e3829c2fd52429fce2a0e35c",
+  "corrected_create": {
+    "bytes": 9145,
+    "sha256": "e9e319546f78c2a6cb7ed949001420ab7b12d7be4de729cf9ddfc37111e967e6",
+    "git_blob": "2d99ad282ec1cbcfa13c2afb6d3b681f3839897b"
+  },
+  "explicit_error": "The prior phrase supported four fields was incorrect: current h.binary_write requires data_base64, while the old prepared CREATE used content_base64. Its literal key/content checks established the prepared JSON and source bytes, not dispatch compatibility.",
+  "actual_current_tool_metadata": {
+    "name": "mcp__codex_apps__h_binary_write",
+    "description": "Atomically publish at most 1 MiB of decoded base64 under the target account. expected_version is mandatory; absent is create-only. Preserves supported descriptor-bound ownership/mode, xattrs and ACLs with verification; rejects hard-link splits and special execution flags before publication. This tool is part of plugin `h`.\n\nMCP server instructions: Filesystem tools. File lines render as `N:hh|content`; `N:hh` is the line id edit tools target, and edit results are diffs with fresh ids, so edits chain without re-viewing files. Reuse returned content and ids; read complete relevant blocks, then act on them. Each response costs a round trip: first decide what you need next, then request every call that doesn't depend on another's result in that one response.\n\nCompute resource discovery: for substantial training, rendering, scientific or batch computation,...\n\nexec tool declaration:\n```ts\ndeclare const tools: { mcp__codex_apps__h_binary_write(args: {\n  // Strict base64, up to 1 MiB decoded. Use binary_upload for larger files.\n  data_base64: string;\n  // Exactly the prior file version, or absent for a create-only write.\n  expected_version: string;\n  host: string;\n  path: string;\n}): Promise<CallToolResult>; };\n```"
+  },
+  "exact_delta": {
+    "find": "\"content_base64\":",
+    "replace": "\"data_base64\":",
+    "unique": true,
+    "forward_full_bytes_equal": true,
+    "reverse_full_bytes_equal": true
+  },
+  "independent_current_checks": {
+    "exact_new_four_fields": true,
+    "payload6731_bytes_same": true,
+    "source_sha_same": true,
+    "host_path_absent_same": true,
+    "PROCESS_unchanged": "0af4d672960230abf0d116a541732aed37e0c642"
+  },
+  "source_review_boundary": "All source/roundtrip/clock/cap/failure findings of the old peer remain scoped static findings. Old CREATE was not dispatchable; do not use old peer as its admission. Corrected request shape now matches the actual supplied tool metadata.",
+  "actual_H2_gzip_result": "ROOT separately reported success; no H2 result bytes/receipt were fetched or revalidated by this correction.",
+  "source_or_H_execution": false,
+  "old_peer_and_rejection_history_preserved": true
+}

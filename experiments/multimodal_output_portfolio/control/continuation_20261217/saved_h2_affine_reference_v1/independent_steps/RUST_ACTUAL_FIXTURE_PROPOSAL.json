@@ -1,0 +1,70 @@
+{
+  "status": "proposed_numeric_fixture_not_native_executed",
+  "selection": "fixed train_initial tree0 profile3 node1 action0; no best-case or eval selection",
+  "source_jsonl_sha256": "ae213454191cee12d9c08eca8e479303328e03729c2318a947ac530e8cb2c225",
+  "source_line": 114,
+  "source_line_sha256": "cd48ceed62f0944f00114dae7ac9472d7f54e63167fa551632f788fa94854d7e",
+  "original_tree": {
+    "bytes": 71420,
+    "cohort": "train_initial",
+    "kind": "tree_input",
+    "name": "calculation/generator_joint_gated/train_initial/tree_00.json",
+    "sha256": "a14e05473e0608bef2d0a8962622ddb8980962d571aac5845e8b9d2f104a9033",
+    "tree_index": 0,
+    "video_id": "P06_02"
+  },
+  "rust_core_git": "1504ec8113fdb711c79f2dd6a654448e18d07fd4",
+  "duration": {
+    "KnownAtLeftMicros": 15625
+  },
+  "beta_q16": 65536,
+  "kappa_q16": [
+    16384
+  ],
+  "running_utility_rate_q32": "0",
+  "new_left_fee_measured_q32": "0",
+  "atoms": [
+    {
+      "probability_q16": 32768,
+      "innovation_q16": [
+        -8192
+      ],
+      "continuation_q32": [
+        "1568222288",
+        "1568222289"
+      ],
+      "right_fee_measured_q32": "268435456"
+    },
+    {
+      "probability_q16": 32768,
+      "innovation_q16": [
+        8192
+      ],
+      "continuation_q32": [
+        "1759961899",
+        "1759961900"
+      ],
+      "right_fee_measured_q32": "268435456"
+    }
+  ],
+  "expected_value_q32": [
+    "1377134837",
+    "1377134839"
+  ],
+  "expected_z_q32": [
+    [
+      "766958440",
+      "766958448"
+    ]
+  ],
+  "expected_mean_net_q32": [
+    "1395656637",
+    "1395656639"
+  ],
+  "expected_orthogonal_remainders": "contain zero; interval dependencies may widen, do not require exact zero endpoints",
+  "expected_authority": "DENY_ALL",
+  "continuous_model_error": null,
+  "critic_error": null,
+  "owner_evidence_error": null,
+  "identity_setup": "Use legitimate existing test-context helpers, two distinct atom IDs and history hash binding. Digests test arithmetic framing only; do not assert real owner authorization."
+}

@@ -1,0 +1,283 @@
+{
+  "schema": "hepta.q2.saved152.r8.independent-review-checks.v1",
+  "reviewer": "runtime_compute_v2",
+  "scope": "static saved-data mathematics, resource and corrected request interface only",
+  "source": {
+    "bytes": 29364,
+    "sha256": "9c7ff2c108c1ad4b6b1d1f79aa7b0aab4f828025e46e721fabc1d541f63a699e",
+    "git_blob": "5db706b5955e7fc3baf5a828eb421877dbd7bc14",
+    "lines": 470
+  },
+  "contract": {
+    "bytes": 8819,
+    "sha256": "bf45a5d6b0dc8a848e3e6dcb317d5eb1fc8403a4c48e2dae2439f981c82f2f5f",
+    "git_blob": "0df86ae26d6b33970eeb1713143bbb818256451a",
+    "lines": 53
+  },
+  "delivery": {
+    "bytes": 4122,
+    "sha256": "5e0e12b68ceb8b586997613bc54f52b1dca2aef6a041afc42ae06370c2dbdd54",
+    "git_blob": "93e49cbca6746a1820447fbcb2609991454aadca",
+    "lines": 99
+  },
+  "corrected_create": {
+    "bytes": 39315,
+    "sha256": "b42aec4f517dd759ab63186cb12d68bdb6da7a4261f88103c1c426f4446f86a0",
+    "git_blob": "420b056ba1dad71ccb2157fb4ad8ee814c3a8ae6",
+    "lines": 6
+  },
+  "pure_metadata_checks": [
+    {
+      "name": "39fixed input files 8041094rawbytes",
+      "passed": true
+    },
+    {
+      "name": "35run input member pins",
+      "passed": true
+    },
+    {
+      "name": "four original source/RUN pins",
+      "passed": true
+    },
+    {
+      "name": "singleinput4MiB",
+      "passed": true
+    },
+    {
+      "name": "2337active",
+      "passed": true
+    },
+    {
+      "name": "418171legal",
+      "passed": true
+    },
+    {
+      "name": "145939allpairs total564110below1M",
+      "passed": true
+    },
+    {
+      "name": "4output4587520below5MiB",
+      "passed": true
+    },
+    {
+      "name": "q2_r8_saved_validator_source full Git identity",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "q2_r8_final_contract full Git identity",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "q2_r8_final_process full Git identity",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "q2_r8_final_binding full Git identity",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "q2_r8_create_corrected full Git identity",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "q2_r8_correction full Git identity",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "q2_r8_delivery_corrected full Git identity",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "corrected CREATE is sole key replacement",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "reverse CREATE correction preserves historical raw",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "current tool metadata exposes data_base64",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "current CREATE exact four keys",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "CREATE payload exact source bytes",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "normal create-only source path",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "PROCESS fixed source and hash",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    },
+    {
+      "name": "PROCESS unchanged bounded normal resources",
+      "passed": true,
+      "method": "pure text, identity or JSON comparison"
+    }
+  ],
+  "manual_checks": [
+    {
+      "name": "fixed_saved_domain",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Full source 470 lines and contract 53 lines read. The computation consumes pinned original words; it never imports or executes model, codec, interval or candidate sources."
+    },
+    {
+      "name": "radius_center",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "The physical edit is relative to saved seed SHA 95899eacdca58162927aa969033c0f032a55a12ec72583678ccc5df7b20a9ce2. Accepted ef11 is retained; no redefinition of its total step radius."
+    },
+    {
+      "name": "exact_word_scaling",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Finite binary32 words become signed integer units epsilon=2^-149. Bias is one=2^149 units; dot products and right hand sides use epsilon squared."
+    },
+    {
+      "name": "single_bound",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "For fixed feature z and target/rival a,r, the edit normal is (e_a-e_r) tensor z; its squared norm is 2||z||^2. Positive deficit c gives c^2/(2||z||^2)."
+    },
+    {
+      "name": "reciprocal_pair",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Adding legal opposite-target inequalities gives normal (e_a-e_b) tensor (z_i-z_k), rhs 2g-(S_a-S_b) dot (z_i-z_k), and squared normal norm 2||z_i-z_k||^2."
+    },
+    {
+      "name": "nonnegative_aggregate",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Only positive-rhs reciprocal pairs enter each fixed lambda=1 aggregate. All-pairs and unordered-target-pair groups are distinct witness alternatives, not additive overlapping norm lower bounds."
+    },
+    {
+      "name": "zero_normal",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "M=0,C>0 is retained as contradiction via exact box support 0. C<=0 yields zero lower bound; there is no division by zero or unsupported infeasibility claim."
+    },
+    {
+      "name": "box_support",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Seed lies in [-4,4], so displacement box contains zero. The exact support chooses u for positive normal coordinates and l for negative coordinates. C>support is a valid exact-affine contradiction."
+    },
+    {
+      "name": "clipped_dual",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "For A=epsilon Y,b=epsilon^2 C,M=||Y||^2, alpha=C/M>=0, 2D=2alpha*b-alpha^2||A||^2+||clip(alpha*A,l,u)-alpha*A||^2 is a squared-norm lower bound."
+    },
+    {
+      "name": "integer_clipping_formula",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "With X=clip(CY,M*l_integer,M*u_integer), source numerator C^2*M+sum(X-CY)^2 over M^2*SCALE2 equals that 2D exactly; signs and epsilon factors agree."
+    },
+    {
+      "name": "pair_box_shortcut",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "2g>8*UNIT*sum(abs(z_i-z_k)) detects a valid necessary full-weight box violation. Its witness is retained even when zero normal makes Cauchy division unavailable."
+    },
+    {
+      "name": "slot_max_then_sum",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "The strongest selected witness is used within each slot. Squared lower bounds are summed only across the 25 disjoint head-parameter slot blocks."
+    },
+    {
+      "name": "Q64_direction",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Each nonnegative physical squared lower bound is rounded down to Q64, so the sum remains a lower bound. Aggregate truncation loss is <25/2^64; only strict lower_bound>64 excludes R8."
+    },
+    {
+      "name": "three_domains",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "The exact-affine 1/256 and 1/128 domains are distinct. The 15/4096 necessary affine margin is conditional on a separately established uniform kernel E<=1/8192; no such certification is supplied here."
+    },
+    {
+      "name": "actual_F32_scope",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Actual F32 infeasibility fields remain null. Neither failed trial, rank, near collinearity, an F64 dual point nor non-exclusion is converted into a feasibility theorem."
+    },
+    {
+      "name": "word_and_layout_checks",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "The loader checks complete finite/box checkpoint words, exact layout and head-only changed support, saved integer distance, private/public identities and target map before scanning."
+    },
+    {
+      "name": "fresh_field_scope",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "The 512 observation-column words and 16 saved trees are read as actual data; h/p/history/count fields are compared separately. No equality of public state is inferred solely from saved head output equality."
+    },
+    {
+      "name": "finite_work",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "The fixed 2337 active views imply 418171 single constraints and 145939 all unordered pair visits, totaling 564110<1000000. This event counter is not an instruction or runtime bound."
+    },
+    {
+      "name": "integer_sizes",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Using |Y|<2^164, C<2^321, M<2^336 and zero in the displacement box, clipping numerator is <2^979; cross-products fit the explicit 4096-bit gate. Oversize values fail closed."
+    },
+    {
+      "name": "lifecycle",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Checks share the module clock: 105s wall/100s CPU cooperation, 110s alarm and lower-only 100/101 CPU, AS256MiB, FSIZE4MiB, CORE0. Native 120s/256MiB remains necessary; publication is not guaranteed after hard termination."
+    },
+    {
+      "name": "outputs",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Four fixed outputs total at most 4587520 bytes. Failure may preserve only a prefix or no final manifest; complete success needs normal terminal plus complete byte reception. No remote extra-file absence or atomic multi-file snapshot is certified."
+    },
+    {
+      "name": "request_erratum",
+      "passed": true,
+      "method": "independent full-source reading and hand algebra; no candidate execution",
+      "evidence": "Historical content_base64 CREATE was a real current-interface error. Corrected 420b056 is the sole raw key replacement to current data_base64. The inherited supported-fields assertion is withdrawn; source, payload, path, absent condition and PROCESS are unchanged."
+    }
+  ],
+  "failures": 0,
+  "execution": {
+    "candidate": false,
+    "model": false,
+    "codec": false,
+    "AST": false,
+    "H": false,
+    "ref_mutation": false
+  },
+  "actual_private_words_read_here": false,
+  "actual_R8_result": null
+}

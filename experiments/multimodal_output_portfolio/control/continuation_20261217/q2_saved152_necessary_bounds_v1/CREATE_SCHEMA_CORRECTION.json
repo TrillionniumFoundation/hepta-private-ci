@@ -1,0 +1,57 @@
+{
+  "schema": "hepta.q2.saved152.create-field-correction.v1",
+  "old_create": {
+    "git_blob_sha": "0f05477cc10a209ad281981731667360bf14046f",
+    "bytes": 39318,
+    "sha256": "500841b20004ffabc40d7a2e41d266484070d853f0519a93cefe48e41bf0e566",
+    "lf_lines": 6
+  },
+  "corrected_create": {
+    "git_blob_sha": "420b056ba1dad71ccb2157fb4ad8ee814c3a8ae6",
+    "bytes": 39315,
+    "sha256": "b42aec4f517dd759ab63186cb12d68bdb6da7a4261f88103c1c426f4446f86a0",
+    "lf_lines": 6
+  },
+  "old_checks": "cc79b7c8a900b25d670ea4390ad4d622a573425b",
+  "correction": "The old check named create_four_supported_fields verified an inherited shape but did not validate current tool metadata. Its support assertion is withdrawn. Current metadata requires data_base64. ROOT corrected the sole key; source, encoded bytes, path, exclusive precondition and PROCESS are unchanged.",
+  "checks": [
+    {
+      "name": "exact single key replacement",
+      "passed": true
+    },
+    {
+      "name": "payload unchanged",
+      "passed": true
+    },
+    {
+      "name": "host unchanged",
+      "passed": true
+    },
+    {
+      "name": "path unchanged",
+      "passed": true
+    },
+    {
+      "name": "exclusive unchanged",
+      "passed": true
+    },
+    {
+      "name": "current metadata data_base64",
+      "passed": true
+    },
+    {
+      "name": "only four current keys",
+      "passed": true
+    },
+    {
+      "name": "source readback retained",
+      "passed": true
+    },
+    {
+      "name": "PROCESS readback retained",
+      "passed": true
+    }
+  ],
+  "failures": 0,
+  "no_H_call_or_candidate_execution": true
+}

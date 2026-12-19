@@ -1,0 +1,131 @@
+{
+  "schema": "hepta.q1.h2.recorded-data.audit-delivery.v1",
+  "status": "COMPLETED_SAVED_DATA_ONLY",
+  "reviewer": "runtime_compute_v2",
+  "artifacts": {
+    "audit_q1_h2_recorded_data.py": {
+      "bytes": 7211,
+      "sha256": "eb95784d115f5b87062d8c1659e9afce03a68a662149ff9c350ef0cb24210617",
+      "git_blob": "dfb62d00b52dc92278a62b51cd095598327a8642",
+      "lines": 111
+    },
+    "Q1_H2_RECORDED_DATA_INDEPENDENT_AUDIT.json": {
+      "bytes": 43140,
+      "sha256": "4cf44dde099a0b79e0114a53927a53878dbed0076e9b3edb6a7a7e2f01222bee",
+      "git_blob": "7e97eacac31ca8454e333044fa7de61bb08b5a1f",
+      "lines": 1738
+    }
+  },
+  "local_report": "/tmp/hepta_ndu_20261217/Q1_H2_RECORDED_DATA_INDEPENDENT_AUDIT.json",
+  "input": {
+    "local": "/tmp/hepta_ndu_20261217/Q1_H2_AFFINE_REFERENCE_RECEIVED.jsonl",
+    "bytes": 2120332,
+    "sha256": "ae213454191cee12d9c08eca8e479303328e03729c2318a947ac530e8cb2c225",
+    "ROOT_received_gzip_git": "02ff41a80551cb5488f1b9bd444cf786686cf17e",
+    "records": 4790
+  },
+  "Q1_full_saved_data_reception": "5d9420d6b7706dbf8493addf0d7b82aa481e48a5",
+  "checks": 408,
+  "failures": 0,
+  "record_counts": {
+    "cohort_mean": 16,
+    "final": 1,
+    "generation_step": 4608,
+    "header": 1,
+    "train_difference_only": 4,
+    "tree_input": 32,
+    "tree_profile": 128
+  },
+  "train_differences": [
+    {
+      "beta": 0,
+      "decimal_display_only": -0.0002571171707030596,
+      "exact_saved_difference": [
+        "-27790018956566429",
+        "108083092547174400000"
+      ],
+      "kappa": [
+        "0",
+        "1"
+      ],
+      "profile": 0,
+      "recorded_q32_bracket": [
+        "-1104314",
+        "-1104306"
+      ]
+    },
+    {
+      "beta": 0,
+      "decimal_display_only": -0.00026174645734140475,
+      "exact_saved_difference": [
+        "-422469474152709521",
+        "1614040848704471040000"
+      ],
+      "kappa": [
+        "1",
+        "4"
+      ],
+      "profile": 1,
+      "recorded_q32_bracket": [
+        "-1124196",
+        "-1124188"
+      ]
+    },
+    {
+      "beta": 1,
+      "decimal_display_only": -0.0002492666659659086,
+      "exact_saved_difference": [
+        "-142284860918177983",
+        "570813832514764800000"
+      ],
+      "kappa": [
+        "0",
+        "1"
+      ],
+      "profile": 2,
+      "recorded_q32_bracket": [
+        "-1070597",
+        "-1070588"
+      ]
+    },
+    {
+      "beta": 1,
+      "decimal_display_only": -0.00025375460824296833,
+      "exact_saved_difference": [
+        "-45063399250940458601",
+        "177586525671260160000000"
+      ],
+      "kappa": [
+        "1",
+        "4"
+      ],
+      "profile": 3,
+      "recorded_q32_bracket": [
+        "-1089872",
+        "-1089864"
+      ]
+    }
+  ],
+  "eval_saved_values_and_enclosures_equal": true,
+  "scope": "Only saved identities, indices, recorded rational aggregation/subtraction and enclosure containment. No reference recurrence, actor, model, codec, interval enclosure or scoring rerun.",
+  "not_certified_here": [
+    "native Rust execution",
+    "continuous-model or critic error",
+    "independent per-step reference algebra",
+    "new NDU acceptance",
+    "natural-population benefit"
+  ],
+  "original_Q1_acceptance_unchanged": "HOLD; ef11 retained",
+  "execution": {
+    "only_local_saved_byte_JSON_Fraction_arithmetic": true,
+    "reference_recurrence": false,
+    "actor": false,
+    "model": false,
+    "codec": false,
+    "interval_enclosure": false,
+    "H": false,
+    "AST": false,
+    "ref_update": false
+  },
+  "git_full_readback_of_two_artifacts": true
+}

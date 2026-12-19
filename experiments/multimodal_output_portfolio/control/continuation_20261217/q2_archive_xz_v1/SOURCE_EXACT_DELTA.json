@@ -1,0 +1,79 @@
+{
+  "schema": "hepta.q2.stored-zip.xz.exact-text-delta.v1",
+  "before": {
+    "bytes": 8538,
+    "sha256": "5776c50a57f400ba932087becf72b3d5b6e365a81b4f42ae327532b76205141e",
+    "git_blob": "a17c53ca35d0eb9d8a965937d717948bb45f7c67",
+    "lines": 176
+  },
+  "after": {
+    "bytes": 8651,
+    "sha256": "3ef2a8d93910d39bfb1de4047ad1b6764b8409bb04b5ff56dfdbe0491d365f01",
+    "git_blob": "ad488d4360c0cc64202c0ca34437bc97c9ae3afb",
+    "lines": 177
+  },
+  "replacements": [
+    {
+      "old": "\"\"\"Wrap the pinned Q1 raw ZIP in XZ, verify a full streaming roundtrip; no content execution.\"\"\"",
+      "new": "\"\"\"Wrap the pinned Q2 STORED ZIP in XZ, verify a full streaming roundtrip; no content execution.\"\"\"",
+      "count": 1
+    },
+    {
+      "old": "SOURCE = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-generator-q1-xz-wrap-20261218-v1.py\")",
+      "new": "SOURCE = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-xz-wrap-20261218-v1.py\")",
+      "count": 1
+    },
+    {
+      "old": "RAW = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-generator-q1-preservation-20261218-v1/originals_120.zip\")",
+      "new": "RAW = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-preservation-20261218-v2/originals_148.zip\")",
+      "count": 1
+    },
+    {
+      "old": "OUT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-generator-q1-xz-20261218-v1\")",
+      "new": "OUT = Path(\"/home/qian-qi/HeptaRuntimeTasks/ndu-fixed-feedback-head-q2-xz-20261218-v1\")",
+      "count": 1
+    },
+    {
+      "old": "RAW_BYTES = 22907415",
+      "new": "RAW_BYTES = 48398874",
+      "count": 1
+    },
+    {
+      "old": "RAW_SHA = \"d6dc671ca67b6043283f03094c516bbfcbba010c9933e5856b242b2f25b95c87\"",
+      "new": "RAW_SHA = \"34e96fcb0445c70d284e29ba278bfe6090912b22181d86a42def242d4e5ccd18\"",
+      "count": 1
+    },
+    {
+      "old": "XZ_CAP, CHUNK = 32 << 20, 65536",
+      "new": "XZ_CAP, CHUNK = 64 << 20, 65536",
+      "count": 1
+    },
+    {
+      "old": "\"originals_120.zip.xz\"",
+      "new": "\"originals_148.zip.xz\"",
+      "count": 4
+    },
+    {
+      "old": "\"schema\": \"hepta.q1.xz-byte-wrapper.v1\"",
+      "new": "\"schema\": \"hepta.q2.stored-zip.xz-byte-wrapper.v1\"",
+      "count": 1
+    },
+    {
+      "old": "                   \"source_sha256\": sys.argv[1], \"raw_zip\": {\"bytes\": RAW_BYTES, \"sha256\": RAW_SHA},",
+      "new": "                   \"source_sha256\": sys.argv[1], \"raw_zip\": {\"bytes\": RAW_BYTES, \"sha256\": RAW_SHA},\n                   \"raw_archive_compression_declared\": \"ZIP_STORED\",",
+      "count": 1
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "source_executed": false,
+  "AST_used": false,
+  "explicit_transport_cap_change": {
+    "old_xz_bytes": 33554432,
+    "new_xz_bytes": 67108864,
+    "receipt_bytes": 131072,
+    "new_total_payload_cap": 67239936,
+    "reason": "The separately verified STORED input ZIP is 48,398,874 bytes; the old 32 MiB XZ cap was specific to the smaller Q1 archive. This is a new declared transport cap, not a scientific output budget or an increased inherited limit.",
+    "normal_wall_and_memory_unchanged": true
+  }
+}
