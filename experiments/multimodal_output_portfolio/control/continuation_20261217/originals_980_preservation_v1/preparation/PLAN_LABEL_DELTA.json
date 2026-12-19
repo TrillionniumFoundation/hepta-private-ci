@@ -1,0 +1,36 @@
+{
+  "schema": "hepta.training-originals-980.plan-label-correction.v1",
+  "source_unchanged": {
+    "bytes": 22366,
+    "sha256": "84246f908af6c2ade13504d913551b1049c78b76c1670e946ead20a37ce64390",
+    "git_blob": "81075d09ef34c114a76fc48f885d6e949675dc59"
+  },
+  "old_plan": {
+    "bytes": 191754,
+    "sha256": "332f2bd4b843d8bb00766e95d1def8b852baa1a465dc4a02f6df384a21e3092f",
+    "git_blob": "0eabfdc4a73f070216c6c127e29bedde40a1fcca"
+  },
+  "new_plan": {
+    "bytes": 186864,
+    "sha256": "78fe9eb38b689234eb9cb8957c8a1e61a7ddd3ddf4a1350248fbff5ecd554c7f",
+    "git_blob": "6629216ae6dce7964cfff7ee28bbf308a549515d"
+  },
+  "scope": "Prepared PLAN only. Normalize the 978 listed-leaf run labels to the source/inputs labels. The two manifest-self labels were already canonical. All actual roots, object SHA/size/membership, source and PROCESS/CREATE remain byte-identical.",
+  "replacements": [
+    {
+      "before": "\"run\": \"raw_manifest\"",
+      "after": "\"run\": \"typed_v2\"",
+      "count": 489
+    },
+    {
+      "before": "\"run\": \"completion_manifest\"",
+      "after": "\"run\": \"completion_v1\"",
+      "count": 489
+    }
+  ],
+  "canonical_counts": {
+    "typed_v2": 490,
+    "completion_v1": 490
+  },
+  "actual_source_index_already_canonical": true
+}

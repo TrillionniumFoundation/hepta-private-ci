@@ -1,0 +1,6454 @@
+{
+  "schema": "hepta.training-originals-980.prepared-plan.v1",
+  "state": "prepared_unexecuted",
+  "source": {
+    "name": "pack_and_upload.py",
+    "bytes": 22366,
+    "sha256": "84246f908af6c2ade13504d913551b1049c78b76c1670e946ead20a37ce64390",
+    "git_blob": "81075d09ef34c114a76fc48f885d6e949675dc59",
+    "lines": 462
+  },
+  "task_root": "/home/qian-qi/HeptaRuntimeTasks/ndu-training-originals-980-20261218-v1",
+  "output": "output_01",
+  "inputs": [
+    {
+      "run": "typed_v2",
+      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-typed-v2-train-pyav11-v2/run_01",
+      "manifest": {
+        "path": "ARTIFACT_MANIFEST.json",
+        "bytes": 73126,
+        "sha256": "db4123b1089bc401c197baf2f8df2ac7a38b98d1fc1dff754eda485acfa1fee5",
+        "git_blob": "67200badc908a2a83c1e7012fbfd2b0eec849225"
+      },
+      "listed_files": 489,
+      "including_manifest": 490,
+      "including_manifest_bytes": 74105304
+    },
+    {
+      "run": "completion_v1",
+      "root": "/home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-completion-20261218-v1/run_01",
+      "manifest": {
+        "path": "ARTIFACT_MANIFEST.json",
+        "bytes": 73144,
+        "sha256": "e518a88061a132fa947806bc4437a9145a8f7ba5bb6b7e3a4a8c993de103c4c6",
+        "git_blob": "cc78e2e454c019b8eab5ccfdee802baafb94dcbe"
+      },
+      "listed_files": 489,
+      "including_manifest": 490,
+      "including_manifest_bytes": 75797956
+    }
+  ],
+  "expected_from_pinned_manifests": {
+    "original_paths": 980,
+    "original_bytes": 149903260,
+    "unique_content_by_sha256_and_size": 405,
+    "unique_original_bytes": 59739360,
+    "unique_checkpoint_contents": 13,
+    "raw_initial_objects": 1,
+    "xor_checkpoint_objects": 12,
+    "checkpoint_bytes": 3308492,
+    "base_sha256": "d82b85c59d506f2f0005e37623a6cafdbea65ffe3b343338f58f3d9465c9a348",
+    "zip_members": 408
+  },
+  "limits": {
+    "supervisor_wall_seconds": 180,
+    "internal_alarm_seconds": 170,
+    "cpu_quota_percent": 100,
+    "memory_max_bytes": 1073741824,
+    "nice": 5,
+    "archive_bytes": 67108864,
+    "single_original_bytes": 4194304,
+    "index_bytes": 2097152,
+    "gh_stdout_bytes": 1048576,
+    "gh_stderr_bytes": 1048576,
+    "term_cleanup_seconds": 1,
+    "kill_cleanup_seconds": 2,
+    "max_total_local_output_bytes_including_failure_index": 73596928,
+    "source_input_excluded_from_149903260": true,
+    "archive_validation_io_excluded_from_original_read_sum": true,
+    "gh_api_timeout": "remaining internal absolute window; no positive floor after expiry",
+    "rlimit_as": "not installed; parent+gh process memory bounded by normal H MemoryMax",
+    "rlimit_fsize_parent": 67108864,
+    "rlimit_fsize_gh": 1048576
+  },
+  "publication": {
+    "executable": "/usr/bin/gh",
+    "args": [
+      "api",
+      "--hostname",
+      "github.com",
+      "--method",
+      "POST",
+      "repos/TrillionniumFoundation/hepta-private-ci/git/blobs",
+      "--input",
+      "-"
+    ],
+    "caller_invocations_at_most": 1,
+    "caller_retries": 0,
+    "tree_commit_ref_mutations": 0,
+    "sha_verification": "response.sha == Git SHA1(blob framing + verified ZIP raw bytes)",
+    "acknowledgement_on_timeout": "unknown; preserve intent/logs/archive; no retry",
+    "credential_values_recorded": false,
+    "credential_account_changes": false
+  },
+  "current_actual": {
+    "input_disk_checked": false,
+    "zip_bytes": null,
+    "zip_sha256": null,
+    "zip_git_blob": null,
+    "gh_result": null,
+    "passed": false
+  },
+  "unique_content_index": [
+    {
+      "sha256": "006283a0f058eeff8ac26e197c1729e408c64396107481b6c0954e24b0d3eed7",
+      "bytes": 1393,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "00ed8d44a91eb000de7a8f4cee56ad91864073753ac14d71aa7da67e1fd25f4a",
+      "bytes": 872,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "013596daf48367636df1ff417ce7c3f983f7694b7a19a2d946b5178069c60e2e",
+      "bytes": 70537,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "013b0120a791c408bd0fa9e393b6e18c8c2af90075d179b142421195c82dd44a",
+      "bytes": 70503,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "015f834d9e3df31e70f762d41cb60306ba371fe949cba3a8d91c928496a4572f",
+      "bytes": 70498,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "020819a5292f6bcd9efadb64b9252c2aa2587a069b664071cb25bbb247fc0ad3",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_00/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_00/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_00/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_00/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "023c0383c247a3e2226df8bc01f3567fcd2b79cfdef6d0de67f2c47b9041ab23",
+      "bytes": 48237,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "02bb563a8a2bb5f854e313669d133ec5fc665fa28eae2e69328921af0007a129",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_01.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_01.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_02.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_03.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_04.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "042aee16ed3977131a9f8bb8d63fcb1e119894e1fd2a49c01c935d87d57958f6",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "050c1be97187f5bb92ea13bb10c797914598071b92e15fb5f4c53acde236c4d9",
+      "bytes": 70349,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "05cf784a9eb373f32aa06353648fd638e0aa3526b8eeb244940107b9d6935c23",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_01/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_01/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_01/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "05e8e99b108470293b870bfb66ab179854b68efec7a8d8948bb49b893943c92f",
+      "bytes": 107563,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/fixed_generator_oracle.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/fixed_generator_oracle.json"
+        }
+      ]
+    },
+    {
+      "sha256": "08481f6eaace853f10882810090e1c207e31d77825f6e83386db51ac2b55148a",
+      "bytes": 62735,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "08c5979f82478e083f86c1b39c5c769b5ead1979a429dfd96be9a77153ed352f",
+      "bytes": 441,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "child.stderr"
+        }
+      ]
+    },
+    {
+      "sha256": "097348171af8ee78c6701a98409f5ca3cb6f2d5d483c4e7b00a0e9d88e37a955",
+      "bytes": 63183,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "097cba2e9f28aef5c71dc7a79e8179705029ecb182f6692fd94eeb756cf2247b",
+      "bytes": 1393,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "09e2f079e72b7a4a9dba0e3664595861454b85910939249ce6ba32768ec27b1c",
+      "bytes": 70163,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "0ba85c7dfcf8ee70c13815d29035554540510ba5353724fd27a1b00fbed9f8ff",
+      "bytes": 70409,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "0dca7a67a0cc1117b3a5a8049e16bdd6378e23b4c983df581473ea9ade0458e1",
+      "bytes": 63228,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "0f58aca90591a5a6381f38dd77c206756fbadb8b37dcbd927bb40979070379e7",
+      "bytes": 2699,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "0fd291e5e5281b077ea019c1e1a4dea455b931c450066be264f3be14ff023e7f",
+      "bytes": 63347,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "0ff3e2577b6a29d947b3932c99462457722f06477d0b65921df01d09eeace3d1",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_02.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "101f4b6c49c1e53d166edac32c8442ee62125c2fa3defca2062e38f160903297",
+      "bytes": 63340,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1087e10c43708af4088d33ed99583d111402b0a5727edbd12f4d71509143d148",
+      "bytes": 69557,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "10de46e94416e2ae319df8c1eb0d9d4c4b1e81c3a6e6296a6fc04a531e865fb1",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "12e0c1b2c207cc55d26933f881696a599417d255b3476f34ab5b2a5482141281",
+      "bytes": 63017,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1331fbf074e38894a86eae800572982bccf7b78c55202789a69f33036be7ac00",
+      "bytes": 63155,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "13b6dc342a3f70728534b548a7b3f07cad3f5aa7eee04c46b88d7c7cc3ab390d",
+      "bytes": 1249,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "child_phase.json"
+        }
+      ]
+    },
+    {
+      "sha256": "150e0f195c55259cdce0b2f1384c5d85b502bcb81f17658805668aeee5794f52",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_03/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "152fbfb1d829954667623f7e81ef0fac46ad35bca6c6dbac08c5c7aee53e321a",
+      "bytes": 69968,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "17108d4927896e46d3023c0750697b8d9c26369f7898add5dc87c5fb0aebd3e1",
+      "bytes": 70438,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1795e2e544135d3f1a0f41439ec7ab447325fa7a84512984ca67628ac80e2461",
+      "bytes": 63338,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "17a6eee0a9bf68005c2572c674835b94b0c85f8011e65d637263bbe036f54358",
+      "bytes": 874,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "18fa29bcd1dab8c00a94e38f7c431daeedd6887821c86e528da66848e242901a",
+      "bytes": 2699,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "19a313c440d7c90ab5edd0705f51becf6c833613525ad3b26cb1362fe124acd2",
+      "bytes": 872,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "19f1b08f9ffc91f273162ece4ae7fceb2497c0c88e2b599e184da7f88ac2a489",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_07/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_07/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_07/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_07/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "1a1ebadffb139adfaa6f4171e871df1715f6e9216db6abb2ea57ca73b713a1cc",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_03/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_03/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_03/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_03/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "1a401ef33527916fbf69aa705bab37dde510125a50b1f6b88230c9efe68724e4",
+      "bytes": 70422,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1c43d2a4b568d19bdb79802d04d8fec33a412672610043b00d0fef88f03af8e0",
+      "bytes": 63089,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1ca4a81f32c1d8e909c657a1f3985ef4a68c944f43f248f079d35e671e55e446",
+      "bytes": 1839,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1cd67d36ec7f336b97e4935b5edb1579a26e0c5f11a8ce045e52e12037108630",
+      "bytes": 63345,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1d923aa77bba3cc87cfadc49e88abe2df28350319551a55a955c7f27fd975de3",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_03.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "1fcf77c8d3263846e16282036ce67d544d74f34baa9ee2fa92dd5302b87df798",
+      "bytes": 70373,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "206602e5d5fa3215c43f01405ba6972b43fcb5327d568864f08b3b313146116c",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_04/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_04/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_04/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_04/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "20cd16e067e561ffd1aebe22bedb43f981748e34871d3a84c543704f66c842df",
+      "bytes": 63143,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "21d5195eed87870c44650e0019041f1f98af65daec5ddc44849ef062f5745e2f",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_04/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_04/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_04/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_04/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_04/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "21fa6e4c661d0f3c589ab1785f163938a98d58b457b6af826b226c484bf66c51",
+      "bytes": 63168,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "225d1fbf5d32cc51b8996506be8187440b5fd7ee15429adf4aa243f14d8fe2b1",
+      "bytes": 63335,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2277e723c7eb379fb78649d0e81e151124a043e5b5bce9398f5e216d18bbdc06",
+      "bytes": 63143,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "23629bf867d3f637c2a04502a2faa4ab47750a7265363d42c4daec3d547cb7fc",
+      "bytes": 2,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_02/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_02/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_02/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_02/text.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "240299bf262696c619fabc6b86628a3772f639601658f12cab6b29e0e4708a6d",
+      "bytes": 63155,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "242c7906ca527ed47c04da1926cb390379be4b2f37e4f02112bb794b7af6f3a3",
+      "bytes": 63245,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "24b6c058de839290a02946ab2c346b493fe6eb5ab0edda526ffc99d27082d98c",
+      "bytes": 63202,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "250bb81c2f660e7f9a33b5bd7a3d5ac37b6fad375dc55c0a55562731b752cc29",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_01/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_01/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_01/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_01/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "25c6139bd7e081fb8b92b27832db83bcbc5cb8d86efc16f867587d5b68d4df93",
+      "bytes": 70378,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "26363c5325751412e1028e2753476d997632c817a1584dda94d0ef6916076e72",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_05/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_05/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_05/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "28449fa9ef2063c46f31de6969cf96876da1cada781bdae1c7f73ac4ab872d41",
+      "bytes": 63254,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "285574f1a3467f164576d50a44b83486d921307f462d6691edada784c1921deb",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_00/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_00/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_00/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "289f5abbaabb125839c349b7eb94e9b9879c768f8b1847defda24b1309f583f4",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_02/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_02/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_02/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_02/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "28a70af25dce2aa3a3f8b10998c405e812c8ece277021534e2d1f710d538e4ed",
+      "bytes": 63018,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2957e0b7bafa2336ea90242f11a7463e2a0732adf3a8cfd5afc4bacb762fc226",
+      "bytes": 63373,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "295d74c13a574bcaf6f0fc18e2aafb1eccd02f71103d438baf3def930bf65bd0",
+      "bytes": 10224,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "parent_receipt.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2b4c342f5433ebe591a1da77e013d1b72475562d48578dca8b84bac6651c3cb9",
+      "bytes": 1,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_06/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_06/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_06/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_06/text.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "2b64b699e67f909fe49f32d13bd284d7c10bdcbd2579b8286af2a543b6b02694",
+      "bytes": 70498,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2befbce6f3bd93f1f1c2807877db86f92b3ab985205162b5c947c39b1622f8a5",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_02.layout.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_02.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_02.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2c693931a80a5820502b88602364b15ac474f9d189c83fe669e6f745d146e06c",
+      "bytes": 63005,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2cb2133dfd3b3ae7f5609696f0f17ed2f6c07466d733bb46131a41b8b15fe70a",
+      "bytes": 63336,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2cddca2965ce8cf9f1a0225e66435a9a3be6b223938d23c5e80168f429770f63",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_01/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_01/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_01/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_01/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "2ceaa3c0e1279d898339f7c088fee3dab690081df2ef396129b29d115e17ee98",
+      "bytes": 63234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2d0554ec254c093c88634fb9cde6e39a9c5fb59ebc0c9dfaba8e05cae5f4ed66",
+      "bytes": 5410,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2d9dd58dce506625671057ee919a3b9994e9184bfa8cd1799e606df40de2e8c1",
+      "bytes": 137806,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/verification.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2e353e4282fbd8ebe2d9d4a112762d460b36421ccc45f4f950572a1ef6f78692",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_07/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "2e5f3dc278a5ddaefa488a4d03b7a0c0e69759f7668ddf049da940258b8bc3f3",
+      "bytes": 63268,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2f56b556295c9a0fc18790da948ebe1da66a05f4b17ce1381cc758985cbda993",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2f683fac89ebfdf5cbd46f66ac62c4be1ce37e54062c47ef58c70153ef9e9134",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "2fda110710f98ddabf11c51993e440f8cc424a23b9ef2d41ff7cce2a4613ab62",
+      "bytes": 876,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "302e8549b8dfd2258806b55d3895d1f59d9e2fed2b67544b9ff246208ffaebdd",
+      "bytes": 62677,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "31be3ad5ceabf3dd8ea0e83afce6d1eb7d9be6d171fe5cc2420cf05fe9271953",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_00/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_00/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_00/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_00/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "32b5afb5a1d8c210b8f314791e6d9eddb69c90488a3646efdd13a3643be5eed5",
+      "bytes": 63269,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "34c94597ba9c51f3debf24808090f91c2901d703067aaa060376c8366c0fb9e9",
+      "bytes": 1393,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3542da3df2a6c840aa542915e6be373f5e47d45fb1afa258f89a78998a61358b",
+      "bytes": 48237,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3664127aa7cdd1027ed174267852134daff651475ad1810c107ea1a3990bfa7b",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "36a86477ff958ccf62982a37fc16b89a3e314c4955ddff205e16fd3463aa72f4",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_00/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_00/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_00/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "36e5076a0b0fceb741d5b09f74101a11f5688b1f1929b1ffa578d50a851f398b",
+      "bytes": 1818,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "378ecbc4dbeaaa33bb282d1e22e914dd0f378f0782d43238ace28be326bd90bf",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "38a34c6132eaf6b42741271821e097fab4abd5230d4a5526fadcc124d77c01e8",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_01.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_01.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_02.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_03.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_04.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "39c48944d4318686926940d38aa6e668d565683fe6cd5f78f4ffbf66eb2de2af",
+      "bytes": 70418,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3a2056cdccc3c8a585c4c30b8e8e9a881deb2caccaf02a748d2f5e7e2d8c9773",
+      "bytes": 5570,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3a5dd428dcb696f2332702fa9a56a3e774614e49b23cf47e5648ec6bffce38f5",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_05/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "3ac9a69e3fdb54ae5546ab7af68d8232fe0bf60e1c3d70078551b3c07ea28aca",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3be49882597e7f6c60a9cd2846d0da54245bd44350adf5b3c8b1d7ed8f6c39a7",
+      "bytes": 69944,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3c11033a1c1ab0703ca1e17579199ae4556d468e190bb48af4ed4c44a8171b3d",
+      "bytes": 63207,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3c9e11d37f9c7c966e342d42d51b02a86e6a8a133885ea7e992b9c5ba67d7c54",
+      "bytes": 876,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3cfeccbff076660315bc706d88b303fcb405d071797501d559c551e49e0fe389",
+      "bytes": 63238,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3d167b704d6e159414e919c9c02ed87d656b4ee68c642ec9c5130e247be7b638",
+      "bytes": 5442,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3d17becae459a0eeeb205d92b98341635289050352ce4c6b5c1fe24f877ef34c",
+      "bytes": 63118,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "3d74fc1898a2f45d37c96fa64c6480e95d894eb67ca3860657e4188a83dfe475",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_03/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_03/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_03/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "3e9fc7b0ec6ae143315d2bb9676e47e4d33d37ed2244219f5137a0af80676036",
+      "bytes": 70451,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "448abdfe4f39ac8bf5cc5229f82f53d4c2228af6ccbb7fe14af4351c4424fa8c",
+      "bytes": 70337,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "46cf87dd7960909e429ac065ef7506a1eb7bbfe2400525cd3ad784153252e4c0",
+      "bytes": 63333,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "46e660880e94e2693b705e1b2568f649e1d64fcdef35fade6f7ddfc9eb3e8b27",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_04.f32le"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_04.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_04.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "472921943330724db9303dd8fe807ef6bc65d7ad100e91b66d3a46a8f6d6b978",
+      "bytes": 63262,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4744998c159295d5f838b981f33d35909e143a01416a485d3f6b49bb1d8db538",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_04.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "47659a601a79cb904f11cf746c8f0d9210c9ac0f360892d40337d09107822ac7",
+      "bytes": 63344,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "48636eef027be7995f147b664894ab2907ec39933de4e266c29fff54865bfed1",
+      "bytes": 70486,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "498263c554bf2ebfd146fe18770365cc6ce11fafc82efc88e7c8467fdfcc3035",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_07/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_07/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_07/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "4a8ef6a61370d522a1374228b416fcedecd66b9a6a7674fc488b3da96d164ca8",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_02.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "4b033182913c62fad6049f80aed0e8ba487873bf59764b6e9c3937140ebafb1d",
+      "bytes": 70254,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4c18382a210ee9fb799c4e564c464867bbbc2732bb9f56201e9ddc89a470110a",
+      "bytes": 63200,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4c37c8b91f6daab66d9d2957a0dba1beea2cc11d692dbc1c4b958936cbb2e905",
+      "bytes": 1396,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4c4ef739f0c93a2c9b4d322b8b01a113b5a35339dfcfa204aa5144e4b71c6dfb",
+      "bytes": 1391,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4d73e2d9f8ee756ffbef7e4e0e0defae1b0ab32d207804c9e32642024824bb37",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_04.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "4d7524b43e890426439e9141856ca7c93200d4418396c9493a67e57fa65632c7",
+      "bytes": 63256,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4d8afa00a433d821e2f714832649c1fb588825ff1dc1f8482976c46db8cf0734",
+      "bytes": 5570,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4ddb955b774f66465fd485d788d18314224020bcd0a8a28fdbb7e8397056cf74",
+      "bytes": 70473,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "4fabf128d96980b5531bf2e5a080bc510ecba1e88745b92b7b499f3bf4b3693b",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_03/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_03/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_03/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_03/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_03/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "4ff2ed4b03b60b50f2b91da7e0282ebe623c306f4d1994786c53d7a9834b24df",
+      "bytes": 70536,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "5126726fc4f6aa59e67638a7edc821456da4af8e2470dc876f739eb86da3b61b",
+      "bytes": 69496,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "51623e0fced3eb91c2e4fb454ce0b5659986ad8fda167356ad6c6977cdcd44de",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "53421cfab1635734eab82059ee2649768d4e7a52513fb4148b60bf8c0407a2e1",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_02/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "537b0dea82903418c5e1fe52319d1b1fbc4409da0619d59b0b10656cd98cfecd",
+      "bytes": 10242,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "parent_receipt.json"
+        }
+      ]
+    },
+    {
+      "sha256": "543ce91b629f4e0659f380354ba63adc5fce2c05989abd1e66e881fc58bb4c45",
+      "bytes": 63196,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "544093345bdb6f0ddaca951e881ae9d5ecf641116bb658767ca0757f86669443",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "553e946682aa962271520e1c2ff0a5d413dd81c97680fdec4f4607830a475f48",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_07/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "557bb57efffa5bd46f8b08e7104264c377a3616894b93378d75bbec7610cdbc8",
+      "bytes": 70555,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "55ff1f5992eab01820a6b2eccf1e28d673bf9aaa0538b8b4bb795bfdb93a87a1",
+      "bytes": 63296,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "56524949bb582faa370be344ed114c81a281e5b058d2129dae971b2a06ddfb27",
+      "bytes": 63103,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "573d5fb2a66ba66da3a050ade8253745953c4d0e6ca206e622ec33529e6338ac",
+      "bytes": 63260,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "57c401afe90e8a40d6366c32c8ba1aa6e5bdc45bf66eac6a97e248aa254d6faf",
+      "bytes": 70229,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "57d09c5d05c032abc6fc5adcf7c62fb3ee0682d182f43d9142232d55d1124134",
+      "bytes": 1839,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "58be7ae6e8b4b2e1297f9c40d475110121cf14418d47d5a1e98c7fc5845ff2df",
+      "bytes": 70489,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "58dda664fd05c9eb03a854657d885a3385fc74c9abbc6ccbbad6e28bd918f57b",
+      "bytes": 63167,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "59e89878aa9a09ca59ab12fbd6a9fce09ead28f8b825299556f909eeeba0ac9c",
+      "bytes": 62579,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "5b0da6ca54429f896ef384391fc7b48d4c2df2aa6754929859f2b1e07e593b96",
+      "bytes": 62573,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "5b338398da0024caf25576eadf7be4095cd8e89db894fcd15e62a3e055752382",
+      "bytes": 63222,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "5b3a60812a791a300727f40830eabf67f472f2116e4873251a2b402e2ae2863b",
+      "bytes": 122950,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/fixed_generator_oracle.json"
+        }
+      ]
+    },
+    {
+      "sha256": "5b74218f21a2deba3ea7516a5872df82816dd6d0f04e94ffdfcf89fb36259d1a",
+      "bytes": 63282,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "5c98df1b3e0d3404d924605f1d6b75192d9557d44d68692d41a3d768ade46d02",
+      "bytes": 63162,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "5fb9f9b3c0b6f7a398657e4c416f65636e3fda0290de91b7c5bdcd59e2ea184d",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_00/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "602b3093bdba9ae826e0c13e647a7ba3fe92d9380453011a1658c30b7f1992de",
+      "bytes": 63234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "605431eec296719d01a75f7fe7f945b8088236e6e0b3a0879bb086e9809c5b63",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_01/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_01/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_01/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "61d1d1981a7d13ca1c49eb96ebd97d0f49da3a36988b1b64477f7d2b6128e26e",
+      "bytes": 69888,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "61dbe2c133cdff8b47ef87233895dc52bf6ae1057ec644368e04a44756e92875",
+      "bytes": 70206,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/ARTIFACT_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "sha256": "620a9cd97a3b552485a371df7547a8b9dba6af2c1e7e71e6ea32e24e338a00cd",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "620bfdaa346b088fb49998d92f19a7eaf6bfc2fb0aee015753966da1028cb731",
+      "bytes": 1,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_00/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_00/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_00/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_00/text.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "6269c36e7e85b2f01b37a25f112571f9a9908c4deb25b55145fe64040eb100ae",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/proposal.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6286960713227139e7307d0e0c4d749d25c966b11b5afdf8abbb19bc038b7bc1",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_04/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_04/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_04/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "630015e2bf0b3f367ef4f4a59125301f49007c17761a56b6bdc81c8fb07c7278",
+      "bytes": 69863,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "63334afa45498e0aeba7043341a166103888e0df52a0089a932218427ebe4849",
+      "bytes": 70514,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "64caf786dcc1b486fa284c68a3280a14ae0e0c88d23a3b541b1e2f34792c6122",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_03/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_03/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_03/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_03/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "659070e5fc4b39ca090abb7d54ced0493292dcb6a1a6334dce346a83ccd12f25",
+      "bytes": 70456,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "65dc0985e4bf27c479d339950d44ae5b6322f3a561885140c5705ad10cfa8eee",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_03/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "668f7889f900b8c25ee86351d3b9549c0d4ce1bc7a2795fdd4978f57450fb65f",
+      "bytes": 70217,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "669fb8e83d3fa631fc773e71f61c8a95d496f4e1d8c68f581ee7cd39ad43f9c0",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_01/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "672c0bc3ccf19fe59e7d1715e4063fd4e719c644b6e48fff48a18088e97ab798",
+      "bytes": 63153,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "67771ffb5d4c52740e2fe7ac4420bc391e48c3611fffcd4e430e42175ff77d65",
+      "bytes": 63091,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "67d9ccd4011a621a1c92e0a4e5a065b1b932572130c000c531728f5e2ea4185d",
+      "bytes": 63130,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "680ea623d321810bd6bcdfa755d2dbd446c07dd928947a7797679f324efbdb7f",
+      "bytes": 63179,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6872e2f3f441297b03207273bd2d230d952969caf2a37ef7b74ac135d55c20dd",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_06/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "6874ce634b66fb3232d3bd9b957d5f73dc79c2b2f0c4fd2bf9e039b22d421329",
+      "bytes": 63298,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "699fac0b736206c3a990f365187fcadd8979093772e5bb0ef44e897022153037",
+      "bytes": 63040,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6a22126c0686f6b472b5603f5ddbc48e205543660bba6a208d3d491ae1cccd41",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_01.f32le"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_01.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_01.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_02.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_03.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_04.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_01.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "6a280641febe2a1797d0c69a8f38080dab121ec53ffa3afce5723385a5ba4e09",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_06/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_06/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_06/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "6a81e261bcd2c05c5749ab85ef89cc476684932b20b079d5e756bf026f7ff262",
+      "bytes": 62652,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6ac3c384274586fd1876af1b24b0e9d643a9a019f5b47db0aef7625a8c444277",
+      "bytes": 70408,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6aed93988aae6834bb21c1cd9c32dfced544f1bcbc17f6ba3b4ac93826971967",
+      "bytes": 875,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6b4c52f6e4a9b8c1257a59b7efdbda0f8fab588c63548284e3790f3a97646a4f",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_02/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "6b53b1a7f7f58be3ebbde7f2037b65d30896ebf9f83135f7ce2184823ef89310",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/proposal.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6d2af60a24e4579dd3a34fc43948d9958770827020d01e21e98355bd77b19218",
+      "bytes": 63004,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6dd5dd37c692d1ea47ccfb49fdb813506b2676c9923fe6f4ed7ccb0ee7f00654",
+      "bytes": 63401,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6f2f93b6a6f22c73bf581bde4a4d5bdf71d720ede79b343f255ecedf487551e9",
+      "bytes": 1233,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_03.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6f70e886b95f2c8bea8c4b370f8eaca6c89be6be5218df6ff96b5d0d342f93f3",
+      "bytes": 63064,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "6fbd2f572e145c32a04854a581525e64156bc19776dac28f927a0ac01684ee80",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_06/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_06/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_06/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_06/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "709066d8258dd6cbc2f14f85c9acc1cfab312b94479ddca4abef0222e58937b5",
+      "bytes": 70556,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "711edfc586f52bae07d64f8169b35d74f76c2f902c55341772bdbf5dcecad724",
+      "bytes": 1394,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "715ada5851ad4bd20d8e0c7dc94fc23197720a3539af5279bf825795c8045e6f",
+      "bytes": 70302,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "72cf7cc5ae448c20a2f1c439ca00f69e26c952b65b79cf30391a46aad7bcc225",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_04/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_04/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_04/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "738e1cd48d3e007d0d2f4bec4140c65f33d72e8fa90f947a09df995a47dedd02",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_05/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_05/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_05/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "741e2ba325147e6fc9b620ee2f8054b621823356ce8bd928acbecf92562832fb",
+      "bytes": 880,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7864c4bc40ac4ef4032772f26c0f51207880e24e3801666782926ef227ecffa9",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_07/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_07/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_07/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "78f90e91bc757f1c5eb81c96d77b0a0c9687e0c2a4445911e9a4544d4e4c13b9",
+      "bytes": 63269,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "790eeef35480260fd6036bac74d0e1b58a06d7505446a8d2810f1d7abf1794e0",
+      "bytes": 63009,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7c263d9a526fa527561a8d650c3cfa6b8fe504e1312dc602964a038d1b320b99",
+      "bytes": 63224,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7cd71663d2ec0fdae534d14dc462810c8e784119a757a997cfdca1590b97bd5d",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/proposal.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7ce6605d1b4792904736c7d3ab5734186be75f9a5876883103b48c2eb37eb903",
+      "bytes": 63043,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7d41998017fcf58567f7642dff3da79224dc5b4f2653e65040d697babf822f93",
+      "bytes": 63157,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7d5d22ae05dd574b698590fc3b70206ecc7dacb2a9a91549d5ee819207e72e3b",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_01.layout.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_01.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_01.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_02.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_03.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_gated_proposal_04.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_01.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7d7a52578844b4985a1b16eccfa437bff38d8ba5a384c592b319f42a4d74918e",
+      "bytes": 62733,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7d9085db8d4509a52bc40e85346854f178d7a0d5b8bec1d0afbc614216fdcb28",
+      "bytes": 63156,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7db21f4e2e77edf10729c3db8ebdd86e0155872814949980549df9b7847f7e18",
+      "bytes": 63279,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7e403ae5cf7044d617c26f52a22f92f3636e7e8d685bf1084e71fe51cf8a9d51",
+      "bytes": 1839,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7f32ac90d37d7f49b93f3b69e63bf2386e75208ca8afa81b20f87ca7cc6cf840",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_03.f32le"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_03.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_03.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "7f548e8425f779429400280b74b0b044e56d9ab2aa51ec18fece452f57312ad4",
+      "bytes": 70507,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7f5a143a139cafa13a3cff88802616f4c51e844fc15b48f6e0bda859c46d463a",
+      "bytes": 63364,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7f89800eb6adc29cc53c26f76a7ba0f274e8287685863038f662a93cfffb4e15",
+      "bytes": 1233,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_01.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_01.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_02.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_03.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/static_gated_proposal_04.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "7fb234a4e5ba33412516aa46db41e58159afeb8835e7b3192bfcb4026f2e4aaa",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_06/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "81072c8913505dfc5d450eef0e8dbb43209ea7a2a436034f9ed5ac012e4ee104",
+      "bytes": 70508,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "81898e4857ab2691caddf107888e29cd2e8493d5e34a09f1766a96397f820e32",
+      "bytes": 63138,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "81a1f3991560f579c1e8909e274b46590d3bd85e990d0b7dc25ca89d175fecfb",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "81cb79d7a05202586d0f158cfcae02dfe4e7bc2a381e83b2fc60bfff18e12db6",
+      "bytes": 63198,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "825be0f996f4b86eed69392b1b933484081f1e3e7f64ebb3e71bdcbc964a8b87",
+      "bytes": 63152,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "844c6d44d59061921c8f56a23ca2356d309f1e0335d904b7624b1185d1bacf0f",
+      "bytes": 63244,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "85824075e839d868dd6f91f8eb486becb62ba261d20cbb0d14654864dcff1289",
+      "bytes": 70219,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/ARTIFACT_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "sha256": "86bc74a83fa50e254a76804ad83f5f50639f2178c34b3a27a0597584d0c423bb",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_07/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_07/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_07/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_07/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_07/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "8707a958e5fe9e4bd474c9a8aaa6e360b27740d9f6b90796d3eb8444896c6f65",
+      "bytes": 70479,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "87b249a13ccede858bc060e8143faec08702af09a07f18e931328864914ec983",
+      "bytes": 69942,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "87c82c95ac706724e5f3e62ae9ae8e0dc77f53b5e611f7531fbd587bcf1e8226",
+      "bytes": 70469,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "88f9a4b8cb4d234c5dd5757c725700b9ae80eae9c33fbba43bcc32c5d151903f",
+      "bytes": 63197,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "89236a215ae1153d036b91d5cce30c0e1523ff8a0edf56d912abdfee848ab57f",
+      "bytes": 63266,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8a08e336c93914048ad33199b5d508e386217c48006e876888cc71e4144e2218",
+      "bytes": 63297,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8a3183f7a267870390cad0ecf93c67b9cec40f342e8c2cf5adcf2be2b1c03617",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_01.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_01.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_02.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_03.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/factorized_gated_proposal_04.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "8a8a822156ca2c83fc4946d261aed36fa232785405ea012aa0b780c4d6e07f80",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8adc670c73b5f0325645ee9878f765821f8c742776afffda941d9df5254bad9e",
+      "bytes": 122886,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/fixed_generator_oracle.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/fixed_generator_oracle.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/fixed_generator_oracle.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8b0d221afe081c7ac3b3f5a87295e8d34e1f5511e061211c6a04c0cfcd96c68f",
+      "bytes": 70493,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8b291c01214e9aee9043bdcfada1bba7a08946748210fb79ddfe8579c32a1e86",
+      "bytes": 63372,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8b4b37e807ee517e73830c388ff9e84375dd42eaf1a5b29cd8fdc12c1dc93f3d",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8bb19f8c6b809df3657ab6b5b9052ef5163902066fc48754512b0ae21cc5eef1",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8c8686c7d92e23e0edcbdbaf48c6e813094a5888652456ec1b4dd8b29e806094",
+      "bytes": 63138,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8cd925d192fc25023bf4c5f84033dda8aec9b5168c7e1658778ff6b3fa51c59c",
+      "bytes": 62302,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8cf123146c106aaf35be5044f9d14d98734cfcb15c1fa0a9a3fb2c10aa111ce5",
+      "bytes": 63242,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8d10e04aed7ce4f82f08a46c6a12f979c17cd095954cd98d45ea8723102adc9f",
+      "bytes": 63326,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8d33f520a3c4cef80d2453aef81b612bfe1cb44c8b2025630ad38662763f13d3",
+      "bytes": 1,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_05/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_05/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_05/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_05/text.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "8d9a31da54410f9cc8a6af23b1823fe9d80fe4948380125066bad1bdd10c4782",
+      "bytes": 63179,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8fa3044b37f47bf701f0c548f2813a191facfd15cd7e634e519a4c8bee100e29",
+      "bytes": 882,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "8faa44ebb3b7aff1232b50bad60a1f16469d1d4e46dbd21e1e2883b44448e995",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_01/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_01/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_01/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_01/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "903b66deb0e629af9817b02e53f81c637c3f35eb5731d1a95ac7dc1f1abb6151",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_03.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "90c4a71b9f789c7d71cf13a8e04cfb7174a4df971df04c3e4eb9c34af9f0882a",
+      "bytes": 70393,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "922c834084f6ca76315601930e34aeb13c7f2a6791a956276b379b2949c4e630",
+      "bytes": 1839,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "925f5b640043fc99586fe94183d4d769702b623283fa9c1409ca8ba4e4950fac",
+      "bytes": 5474,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "926bd89fe0638bcc8f87e5ac12371f2a6784d2f72b5237a3273f78a7c1e9edef",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9296da0267598cdd75b887ac1bfd8f029906ec161bc86923b77662040a7da536",
+      "bytes": 69513,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "92ffd375cb547f624d177ab24146e69257ffecc01b0bcf9bfe5d67ea90949886",
+      "bytes": 63278,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9383c317d57e60b452bd45e8669d1912efff951bcc44947ef1f109605847115a",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "93f0644570a4578eb3a49af796042e6db3b4f4e71b5a00475ea4573b36057631",
+      "bytes": 3,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_03/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_03/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_03/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_03/text.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "942541da2d97cf859a335b4ee637f3e43f224c1de45489552abd611dadfd274a",
+      "bytes": 5474,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "95489472c5a1b36712898c51564e9191aabedbf919bf364fbc102ff3532b7a60",
+      "bytes": 63137,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "95c154c6e5c655f2d7a17bd836286cb224cb81e4914bd9ff7d5c0893226f1e49",
+      "bytes": 871,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "95feea552e53c109e214530a83662454c724712eef98fccb53b21f985230ebc5",
+      "bytes": 874,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "961ef0c5aec5912e550a7208df0aa18df01a2988c2430b15c405f9e43aed1e0a",
+      "bytes": 63149,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "96d499c658a008b819ee5221130187afe53b66295d9fa49222a2686d5a602222",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_00/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_00/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_00/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_00/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "974629e90b119db7f1f7662a6a3d026c51cf27edde90913fc603497d12fb3e0d",
+      "bytes": 63059,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "99383bfa4eda54b319f703ed29f820b6643f19de7d91ba84c3ff396adaecc7ac",
+      "bytes": 63287,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9a3503e314a03b075d0033cda20bbb7331d6463551116315ba8a27b7daf0faea",
+      "bytes": 63039,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9b0cc75cc25cdba1cc62e39ff5f85405ab69d581d469adfb3d1657926fe0cc34",
+      "bytes": 70390,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9b13f30504aa32017c4c469c8354a006d1d40e3900fd7406768fabc620082722",
+      "bytes": 1393,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_02/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9bf79cc9dc72e4424ae1987444d983ef55aa5d71a71442677e17587402ba3312",
+      "bytes": 63006,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9c2e3c4efd6ab58c4282c8d3453a6e1e26d5ae09c654344a24aa8dbc7c0f6a69",
+      "bytes": 63138,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9c62a6f7dd817742a358012ed1f816e19987ead184d994f4cdaac96a97ebff63",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_00/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "9c65877c7cb6d0fcccac35267d711b010e2285e1715eea4ae67eb20218589b80",
+      "bytes": 439,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "child.stderr"
+        }
+      ]
+    },
+    {
+      "sha256": "9c7f180d89fb9e5907bb75049444b41272ea93468133137b79997bd4275ff6da",
+      "bytes": 70455,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9cab9c0ba055e5234a4dd78bdb8d2bb541b0646772df9fc7c8b3e33f4333a7a0",
+      "bytes": 107565,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/fixed_generator_oracle.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9d076da517276abda6159702a6a9407842839bdd7263bf61728fb1b93ce414a8",
+      "bytes": 63333,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9d2675338afdf6a7b85996adc3a696f27171e31b3c7ede34e725b6617a95b758",
+      "bytes": 63275,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9df0461950c245d7588f44adc96ad3c9202685f47b7e6a5bccea3db1010eb284",
+      "bytes": 63303,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9e03bd4541718f08dd3a4b5fe5756c2ad324512bd0615a84ed4683390383771b",
+      "bytes": 63240,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9e59775acf06316f82cfac335746d1e92412f3e55e7dca434c72624a4edb22a9",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_04/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_04/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_04/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_04/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "9e613cb4857ff1832fcfb4b8fd6205de557e266c56f6954ac183e1331b7b2b60",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_06/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_06/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_06/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_06/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "9e9e7145e4d2f71fb28846a564d6646f23b343e8ac08267b5a19f3483443cfbe",
+      "bytes": 62285,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9f6f736fff89231840bb54a51a08bcd40c6d1ff1615955e74bf1d66603430a15",
+      "bytes": 63175,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "9f8ddf3f2d97d732b15b310f8243f099eb41cba355cc2c15ce25bf6ab905b5c9",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_02/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_02/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_02/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "a00f6d8641729dd8bba343222e86c566910a2aa54381d1a3cb7b398601a2226c",
+      "bytes": 70386,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "a0b8b51dae1bf5b96fb550fac7e0d84128e23d256871505812551288bc4efe53",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_03.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "a281d7bff6bb43957904559b39a4fde676f850c3fd32481185c8be01a1607c44",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_02/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_02/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_02/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "a2d93d9dafe896ef6ebc38176b5901463e6da133c6a7f8234c7173ecde54f1cc",
+      "bytes": 63292,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "a3d37cc657f62eca02ab06b7409f1c42f6b80e29bfd00489931022274eff31a6",
+      "bytes": 70349,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_03.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "a42473ba1ca75abe7c7c4173b3b5290bdfc9e2c38cbf1a889b21a48769c69511",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_06/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_06/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_06/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "a58fe9b095677e213bc246a99ef3cc8d94afe9b7dbe89216f86b6ac599fcccb5",
+      "bytes": 63343,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "a5a2899980b9fb66492c18e20f7be81fda20f84e7bc56900e2686756dd4a479f",
+      "bytes": 62620,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "a7af5ee5990f70320607d399e3c54dc8f5611ce54e65321cef385480ac295713",
+      "bytes": 69842,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "a98e1544d9bdd6a026fd577c00432e489439824baeaaa6b1f376e8c244193b91",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_07/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_07/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_07/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "a9be9d3514fd925484b6b73ebfebdd9fecebf1e60609237212a463f6892d8691",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "aa89023c15d8331cb3b52e4b6d8322484a88503b514abe26d9c98e68dbe45616",
+      "bytes": 62631,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "aa8b1449e412de30fcb01c5e01e4b3c6b1ef3e060d77c50ed1b9463a66c715bc",
+      "bytes": 70554,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "aacaa495e00d7d8335d4868d5f85e7b798c3758d051187315890e25102e01d57",
+      "bytes": 118168,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/verification.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ab25e1e8208314afb4761cb4d176b8c97fb22ded99537a9fd35a6d4b7103d30e",
+      "bytes": 69769,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ab54d588b30e880d3b12022dc0636a943eae532ac7a5d6e94ca78af84a5db6b0",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_02/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_02/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_02/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_02/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "ab897fbdedfa502b2d839b6a56100887dccdc507555c282e59589e06300a62e2",
+      "bytes": 1,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_07/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_07/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_07/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_07/text.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "acc3aefe18f24e94c49aefd3db9fcf30a26f59dd52895cfcc4aadc6404871000",
+      "bytes": 63325,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ad3615b9d7fe763922477a7c4658d3a89d8a20a7bcacc29655ee31b0a71bc440",
+      "bytes": 63276,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ada57c141fcb2d793c0b9b341100a9a6b70ca09a42481ba82f217ca3c3994cf8",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "af9a5f9a3335f9591f961ff6599dfcaf47f7a9037cac5d7d8cfb5de34c5e154d",
+      "bytes": 1393,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b31f72d5084508b5e181f43e489df4e75d7da074a61e5371d2654398026802b9",
+      "bytes": 1816,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b36477ef5f21c842fd3f9e22e0632cfd0cf16f336603e3dd5559cf7b5192e02a",
+      "bytes": 70341,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b4e8e7b21469a574f5c72a873c6cfafb8e663f0adb32a8948781dbd567f8fdd5",
+      "bytes": 62635,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b4f167a97e86731dcfe2e42e6238e29d0a120da46b6e1cfad41c253a06eb2cc9",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_02/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_02/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_02/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_02/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "b4fda9586722d2c9f1ea231f07c1504417488dc5ae17fed32b48cefbb0f10786",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b5999303629187bfbf6dc86ccc842398b6de773015e6d8e415921fd0fef0368c",
+      "bytes": 1395,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b5e4f1cfd1d269f04c83e2893774a205a1b2bf4a0870816522652b6e4e20e3fe",
+      "bytes": 63350,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b6cb3daaf645fc0e3654482ff4c06245476f7db34233ebf4829588e0ebfe45ff",
+      "bytes": 1393,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b82ab3dd3c622d2e63b4fd4323390876ca72fb1dd06a6b83a7d9897994322bfe",
+      "bytes": 69831,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "b8a6fb3fedcda5a6737b0b8c66228719dcea2c87078aa8b8c5a419a2fa00a742",
+      "bytes": 2699,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ba702977458230eba64b4f57ed3c5c13dd937316e049a0aa6fbf9c84e5930c97",
+      "bytes": 70561,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "bb547fafb68a5a3500ee00a6fd11c49ba6122f76bb03db94ffec0f192fe4b052",
+      "bytes": 1396,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/actual/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_03/actual/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "bc4be9207493620a906f43224db1151f596010fad33a3d0df16c5a34e1b64d69",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_03.layout.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_03.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_03.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "bc62700fd30586d4164b4b4561627206f3e6c54ac0a7718e6ee3350f8c029271",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "bdf237ae916afe90bdf5114ab45e32b7d8c6007bd7ec6e7d80fd938c1d398a6e",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_04/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "be90b112bd98aadc4e2f88e1a66abb58640850fdb6a784d868b2f6dd16f60353",
+      "bytes": 63227,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "bf0718b794093dded9ecd29e400823faa1da023812bc8574be8fccb552bb8054",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_02/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "bfc9f3eb2ddad768c99919e7a63b734cb707d4167b9a7eb6dc98bf6b034769f7",
+      "bytes": 70390,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c0e0eb02e7afc732b15e9013ee457c32b44245a6cdb4b149f2207d3042a153c3",
+      "bytes": 873,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c106185154fd7519adc92d219a2bdb4b2094bb6095304e7ac438036c91fb37d2",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_05/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_05/image.png"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_05/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_05/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "c121c35414dc91b772f06fc10b62022f70ad61d94c0e5ead18e37a6ca70a59d5",
+      "bytes": 63346,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c272d0d9d44207815e52061f58e62d0e59b3bfecf9a35a58511cf44413403abe",
+      "bytes": 1840,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c2a28eb0125f9769a76799169c844f88accd4c29b0f907b7fcca8ec841a1669c",
+      "bytes": 70363,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c31bc86a22ace809e3483b280d4592cee033ad35770cdfbba261991dfd73f444",
+      "bytes": 63249,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c3d65c983732b354bae8e2e8313908a179baa1b48a111851ef7665c99ce05fb9",
+      "bytes": 70549,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c41f00ff5fab6b8f6f9ed62392d87d61d781a83c8c60bccc28193530a65336f4",
+      "bytes": 70467,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c5618524619c18e5370dd255f95135e932253b90f5206ad5e4bd19eb700a6a01",
+      "bytes": 62757,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c60c41d9412bcf080d561a1ecf5ca93aa60bd793e898e8ba3373ca658c9610a7",
+      "bytes": 70477,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_final/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c71a9b82ea650dbe306cd47bf5ed12cc1aeff89318b0a16b56fda44f69cdbbd5",
+      "bytes": 880,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c743040ff1da5eb90300bea3100486042dd943a5e38d91470625ac35328c005f",
+      "bytes": 2699,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c75be84b1308765900a5f31eabc8183814bcdcff659eca3971e52886ec519a80",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_06/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_06/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_06/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_06/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "c7fea1b5e3775a8e50cce211bcb6b662e14c16bcf722add4a841cad25088afda",
+      "bytes": 63257,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_02/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c81edd2134fbe73a235006a62a6797539b97403bd3b892c9ae7d5330deeada48",
+      "bytes": 1396,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c8856b9e8e20e0cea4af5c51f03e175ea4b7bf76ee96911b67cc428ade75f71f",
+      "bytes": 1393,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/interval.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/interval.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c8e4a57845754a3bf25d5ff66b059700d0990c14d337bf41510105e742ae369e",
+      "bytes": 63326,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "c8ee056043924c91dc867d3485d360fe36c92859a8a87da90d65af038f5e9e0a",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_00/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "c9ac2fdb48e0a6751d0f2c88461b10b235e2552dee4342845918634f5825586e",
+      "bytes": 70300,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ca0cdf25746e51e805e196edbae19e78198748af90fe4d7f68e1240310b45d01",
+      "bytes": 63182,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ca358758f6d27e6cf45272937977a748fd88391db679ceda7dc7bf1f005ee879",
+      "bytes": 1,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_04/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_04/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_04/text.txt"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_04/text.txt"
+        }
+      ]
+    },
+    {
+      "sha256": "caf49321bfa97d28b96c25acc48b156942f4a429bc2b015da9ec2b1e303bc6b8",
+      "bytes": 62346,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_05.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "cbfe61d6b376941f6cd7a1415842bf6187213aead3b95891792fa4a63a6596ed",
+      "bytes": 20479,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/initialization.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/initialization.json"
+        }
+      ]
+    },
+    {
+      "sha256": "cd61b98420dd81ad2d178f44e4794e472645298db6de4ae7dc40d2591d6da8b3",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_01/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "ce0dd35ad900fde1d6114a6f26efdebe5e80109f6bd99a22237f72e370015c1c",
+      "bytes": 5442,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "cf15ad0eaf307c0aa8d0a1e23b43bc9505f0debe3f0f8c08b32384079f328a6d",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_04/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_04/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_04/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_04/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "cf8e25f34c9c3cb4dad0e88e04396ecaea46a844de8c04e04fb8d55fb00d11f3",
+      "bytes": 63059,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d02c04237bead7ab1a8c41bba70d6613da0c6506b1f65c2bd079e2af5b53b47c",
+      "bytes": 63297,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_06.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d02c06cabac0e42c6f86d521d884fe66a90a1a69c5e898ad081bd92b861bb70c",
+      "bytes": 70314,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d192485f194cd7b1699b8b7387170822bec137e08b1e5fa2c6fb7fb958e666c3",
+      "bytes": 887,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d19bf47c3a3674d265d0de62bb7c8bd82904f721251806a38744264ed6a93d70",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_07/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_07/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_07/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_07/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "d1e2d1dbb5fd0058c13d0838e5aa1d00c2833358f50f5c881a617be3a75995a5",
+      "bytes": 63163,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d2df5798d5e3bc84779ef111197727633a49ee836db6e21b444f6b6974012ab8",
+      "bytes": 70408,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d3a5a6649a92a819480016a6cd1bdbdbc2165ff1e34748a408429790230b1747",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_01/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_01/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_01/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_01/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "d3f828377deeea5c5dfa56d2da363b9a11274d252aa78b6b34707bb12fb56ce5",
+      "bytes": 63244,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d4419528dadce9b22c73af4e9ea33b2cc916fae69812ed5c319a9cfe01a0f11f",
+      "bytes": 70465,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d476051a00ed81dfbfd6deca01349d69a61a43d4765719e114ececaabb7ff128",
+      "bytes": 63214,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d5f3580a4e32f5f59f61a5505be77b602e4dbb64bb8e5bda475d7fcc845015ab",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_03/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_03/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_03/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "d68ceff3123eb9551fb85724ce925174b4e150e6f8e8429efd048a0a8d9e0a03",
+      "bytes": 63198,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_00.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d6935e61b82229db04c81a5e713f2dcc09afa86847a63dce937eae6ce1dba81d",
+      "bytes": 63288,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d7208635e01ffadc5bc0e0347ee3f64b88ea476e24c59fe14b8d7ca1f7b233a3",
+      "bytes": 63300,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d76ce48defc31c05b030825ffc5194fa9d96dfa9734eb3a9df7f398cab8cc3cd",
+      "bytes": 1396,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/interval.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d8189e4228f870a9a34c5a78bcbdfd906b7c97634ffcf3b412dca636ee221d3e",
+      "bytes": 69790,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_04.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d82b85c59d506f2f0005e37623a6cafdbea65ffe3b343338f58f3d9465c9a348",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/initial.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/initial.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "d92dd829be5640726aa6291002309166e0dcb52bdf45088dc2cff6cfdbde3873",
+      "bytes": 63258,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "d931d77335bd91459ae452572fa523877975824656464cfec793b45addd248e1",
+      "bytes": 63282,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_04/actual/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_04/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "da04a8f2b3feaa7d2c92e6e22cbe8a8674cc96ab8af4c03d9baf0ee07cce563c",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/proposal.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/proposal.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "db4123b1089bc401c197baf2f8df2ac7a38b98d1fc1dff754eda485acfa1fee5",
+      "bytes": 73126,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "ARTIFACT_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "sha256": "db4280029095e68eef6d49d65d6a5a3cebbb336f5551709cdc78c625ea6c1536",
+      "bytes": 62601,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_initial/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_initial/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_initial/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_initial/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "db51311136f4c029c82bb3c166a629df1bd705c5125f97880af72706eaccaf35",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/initial.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/initial.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "dbb11b37567a7f7baacedd5507dbcac453f7be325b88286dfbac66b04e54ee3f",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_05/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_05/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_05/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_05/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "dbf5ede88eaf59eb6a02e9b95ee365a8a9645cc06273cae929a728c33599df1d",
+      "bytes": 1233,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_04.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "dcb6f66bd42030c5398db0821af016beed5efdef523d1f29d044e2daeeb887e2",
+      "bytes": 63266,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "dd9cd6ce32060f2150fe999fd29e262b04df6aad318ac47040c3f90759718ecb",
+      "bytes": 892,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "de9e21565b8fffb92151d2b2a0b06777dc040959ce2bda17e84cf31a90e754b0",
+      "bytes": 2694,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/proposal.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e05ab8b5974baebb983661ed36a80c884a12e83e8890f66f8000985368741261",
+      "bytes": 63304,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e07a0132aadf377c1389e0d128bfe3b2ad29f5f75efc86b04e01f453c2bd81e3",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_02/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_04/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/interval_input.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e0e369026ea61ad1a1a4b3e6f78dfffc89fde48444ad14c6a9742432000e9ae7",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_03/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_03/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_03/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "e1f39fcb765fca96fc7311db3069fc7e5f295b100b20c80a2b041c145ffa233e",
+      "bytes": 70368,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e2971f0f5dabc31dcbf3fb8e448f081c6d2407345d0e6c167e0083e6b28753db",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_05/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_05/audio.wav"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_05/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_05/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_00/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_02/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_03/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_04/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_05/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_06/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_07/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_00/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_02/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_03/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_04/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_05/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_06/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_07/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_00/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_02/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_03/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_04/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_05/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_06/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_07/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_00/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_01/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_02/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_03/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_04/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_05/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_06/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_07/text.txt"
+        },
+        {
+          "run": "typed_v2",
+          "path": "child.stdout"
+        },
+        {
+          "run": "completion_v1",
+          "path": "child.stdout"
+        }
+      ]
+    },
+    {
+      "sha256": "e3b98c9be92ba494690964cd03d2ea868765f4ca1c31cd9fc83b1dbb9143893c",
+      "bytes": 63151,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_03/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e43f65d062787271d3d4c1445dca1c0f894799a470a86999a4d1d6ac1370e1ef",
+      "bytes": 63145,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/eval_final/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e518a88061a132fa947806bc4437a9145a8f7ba5bb6b7e3a4a8c993de103c4c6",
+      "bytes": 73144,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "ARTIFACT_MANIFEST.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e520e5a3a3b59e7e05890218bb99c72f7095bbbd0018dd7db71e3fc7d670ea49",
+      "bytes": 70447,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_02/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e59ef74ebd8d3f4afd3a1fee2de288c81f6532ca0fb633c9454370e6b22ce283",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_06/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_06/image.png"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_06/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "e626ac1634c6929537c2d8b342b2c3ddc2232ad4d45f7f31f48ba88e7f14154d",
+      "bytes": 888,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e663b225be70fa7a9da8b15558480a7cf07cb4ca51a5fe45bb83ebf85642acf2",
+      "bytes": 1246,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "child_phase.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e84a515825e0a42d364e5c2a976e126a0902e711dd1c4b6ece932df8716cd184",
+      "bytes": 69784,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_07.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e874398249c884348471547e1178b77694a604da11d5b9b7ac234009253704f6",
+      "bytes": 63211,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_04.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_04.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e888f94daa345b65bcdcba4c97502f4b66ffac0d4d2c369083f3281f258c9f8b",
+      "bytes": 62731,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_01.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "e9605b39a765665f92235ffcb8ef7a943b63f6da959b979354501cce5e99c925",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_02.f32le"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_02.f32le"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_02.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "e9bcc2d7b10a233f08a4b5517cfd5838f744903013ce6ac8e36b5af6096be380",
+      "bytes": 63220,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ea93a8dc79975db4c7066bb3e3af30d1717cdd83614c6e62f17338b7c3382bb7",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/factorized_gated_proposal_02.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "ecebb5f4e36e511bf09e836770883907ffe3d015865865bab710e1b1a601bb24",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_00/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_00/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_00/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "ed11688d3f9645a9712f38a89016a1953b319241afc49bd2702a2e3feed38be0",
+      "bytes": 3308492,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_04.f32le"
+        }
+      ]
+    },
+    {
+      "sha256": "ed74f69c664a8e87140ade9f679e17716fa110675b7e05c9ab046845503e5b1c",
+      "bytes": 1818,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_04/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "eda2afe1b5fb433c208c5e6aeb3153ba3a0d30d51c186953c3f285874df25aa4",
+      "bytes": 63287,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ee1f57637971863e1d701882b1d83be4fa63bde0d63c11ebe1adf92b2af5da36",
+      "bytes": 5410,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives.json"
+        }
+      ]
+    },
+    {
+      "sha256": "eeaad2eecc6de8059a5cb6c9f7c47df71d3208831d2d063974cd3de753800f50",
+      "bytes": 63266,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ef4eb457e15714bcf3dd79d8edd918f540f53414690d3f0b87fd6938844122db",
+      "bytes": 63197,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_01/actual/tree_07.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f041477dbe41f98022f300fc062a63f91279e4f401fe64bde6ed21d4f8785e8e",
+      "bytes": 70431,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_01/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_02/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_03/actual/tree_00.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/round_04/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f074ce7396b4ddfe14f5f74a739e2e455bc4a9089b460ad5e0dc692d4a0ce398",
+      "bytes": 62558,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/train_initial/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/train_initial/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/train_initial/tree_02.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/train_initial/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f10b3af8c04d03dcaf9f59a2dab1ec308c00aa2b1bb2e17e890c880cfee01e70",
+      "bytes": 63236,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/round_02/actual/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_02/actual/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f12ec8ab6ad91075f8d1fe990e80852aaf62844cb777725df0c21b3f2d1798df",
+      "bytes": 1839,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/round_03/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f246d54e74ce96967ca5320949ce90af89bca74a74ae6fe40851709dc8b24a41",
+      "bytes": 63197,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_01/actual/tree_07.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f30053d1d560504a0264a50338f55014670eefa44754c4bfbe6466ee1c0615fa",
+      "bytes": 48013,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_03/actual/interval_input.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f416cf56bbad22f5f6134e6fd47cbaa2c0fda05ccd82d2317bd23107b325e269",
+      "bytes": 69846,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f5f7e705457bbe64a825f3527df6188d2adbf0ccdb3ff7ff52b550937bbf102b",
+      "bytes": 63126,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/eval_final/tree_03.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/eval_final/tree_03.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f736601cef71632722ecc8196301de7f9c090241e18768e2d94b7d5b7e87ac67",
+      "bytes": 1234,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_gated_proposal_04.layout.json"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/joint_ungated_proposal_04.layout.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/checkpoints/joint_ungated_proposal_04.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f88d8c173d39e54de58bd1ce34f1bab0a36f73b12938237809273abde02dcbcc",
+      "bytes": 63298,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/eval_final/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f935218f4a5b887277f25abacced3e5a89bee2b5cb644cea07b6d918f31cf84f",
+      "bytes": 69812,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_final/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/eval_initial/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_final/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/eval_initial/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/eval_initial/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_final/tree_02.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/eval_initial/tree_02.json"
+        }
+      ]
+    },
+    {
+      "sha256": "f9abdc44abcb9af0c11b83cc1114793d6e1715ba1558d4c50ce77395d6751753",
+      "bytes": 63260,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/round_04/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "fa19f4f56221c9bee94959ac975e3e4e2e583ef144f3adae921f36d2df2532ac",
+      "bytes": 3172,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_06/image.png"
+        }
+      ]
+    },
+    {
+      "sha256": "fa241c13cc35362cf3fec1f5356c5d99c19bee1ade7e0f4b98716a81cea7e63c",
+      "bytes": 63299,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_04/actual/tree_00.json"
+        }
+      ]
+    },
+    {
+      "sha256": "fb171a26e7de622370f0973a3b6ec7039fbbc1cd7311d4f816839c0c007aa372",
+      "bytes": 12616,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/representatives/packet_05/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_gated/representatives/packet_05/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/representatives/packet_05/video.avi"
+        },
+        {
+          "run": "typed_v2",
+          "path": "calculation/static_gated/representatives/packet_05/video.avi"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/representatives/packet_05/video.avi"
+        }
+      ]
+    },
+    {
+      "sha256": "fb8bbc253cd30fc2e666fa1a187462e870a0916073db83a42faa0ef41ce68f54",
+      "bytes": 69946,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/train_initial/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/train_initial/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/train_initial/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/train_initial/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "fb9890e57d49cd39760e92de4076b99b628cd1510beaa13871e2cb3bb7e93ad8",
+      "bytes": 1233,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/checkpoints/static_gated_proposal_02.layout.json"
+        }
+      ]
+    },
+    {
+      "sha256": "fbdc122d33c0dff254a09e4519d31a4d2fefaea61cc2ada26fd415eec1b331c1",
+      "bytes": 70546,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_01.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_01.json"
+        }
+      ]
+    },
+    {
+      "sha256": "fc2395d4a51afb4e9e3faf0d675b02abff8faca2aa3a157c032d4b1d9c828df4",
+      "bytes": 32044,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/representatives/packet_02/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_gated/representatives/packet_02/audio.wav"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/static_gated/representatives/packet_02/audio.wav"
+        }
+      ]
+    },
+    {
+      "sha256": "fcf08821d682fec18bead7691d5aff8f23ba1b7a7657f292326241ae5fab6c1d",
+      "bytes": 888,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/joint_ungated/round_01/decision.json"
+        }
+      ]
+    },
+    {
+      "sha256": "fd7884f05069656ae42f28e63fe0cefb3b970a0d92ba5ea82f74dbac65b8d5e7",
+      "bytes": 70584,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/joint_ungated/round_03/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "febb738b3180da56a8a2c528c8086d3acb592f257b08245efc9760d6a137ee02",
+      "bytes": 107618,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/fixed_generator_oracle.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ffbe1fae1521a6936882fae194163b5cf31b4285cd7586f0437412cd8c24c8d2",
+      "bytes": 70354,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_05.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_05.json"
+        }
+      ]
+    },
+    {
+      "sha256": "ffe357448689f985ba53bd0e253f106e4b4a38262fe4e9cf14db2a69d81086a3",
+      "bytes": 70408,
+      "paths": [
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_01/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_02/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_03/actual/tree_06.json"
+        },
+        {
+          "run": "completion_v1",
+          "path": "calculation/factorized_gated/round_04/actual/tree_06.json"
+        }
+      ]
+    },
+    {
+      "sha256": "fffff4d49dcd119ad24186b0d3ff6786f1c9f659db2dbaa77b2cbb542629b48a",
+      "bytes": 62952,
+      "paths": [
+        {
+          "run": "typed_v2",
+          "path": "calculation/factorized_gated/round_01/actual/tree_04.json"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.saved-original-archive-git-parts.v1",
+  "archive_name": "ndu_training_originals_980.zip",
+  "archive_bytes": 13453361,
+  "archive_sha256": "da20a8e66c8512a5e637827971d8b79934a4c07ca865117ef386fce0e98301e9",
+  "archive_computed_git_blob": "42630198a037555fb669218cf89649087c4fc4ce",
+  "single_archive_blob_publication_confirmed": false,
+  "parts": [
+    {
+      "name": "ndu_training_originals_980.zip.part-01-of-02",
+      "bytes": 8257536,
+      "sha256": "f61cbd13ecf76aad395fd0c310c70ad63b11a9dfd8cf986348c1f822b91cb2c1",
+      "git_blob": "c91e8d2947314b828794d8ffa5eb7dd96b6bdf8a",
+      "offset": 0
+    },
+    {
+      "name": "ndu_training_originals_980.zip.part-02-of-02",
+      "bytes": 5195825,
+      "sha256": "d906c66e09d44d5bc620a507ca63efdcec0543b6e2fbf2294ddc787c0a1aed4f",
+      "git_blob": "51f1b6d386a4718886c061ac6144f80c312d1385",
+      "offset": 8257536
+    }
+  ],
+  "restore": "Concatenate the two parts in ascending part order, then verify archive byte length and SHA256 before opening. No program from the archive is executed.",
+  "reason": "Normal connector rejects request bodies exceeding 16 MiB; two ordinary file blobs retain the exact already verified ZIP bytes.",
+  "library_file_id": "libfile_fde3_f-06b733f367cc8191aa65e18c25d4ce97_8da960a3c0b48191a74898256d846263",
+  "candidate_or_scientific_execution": false
+}

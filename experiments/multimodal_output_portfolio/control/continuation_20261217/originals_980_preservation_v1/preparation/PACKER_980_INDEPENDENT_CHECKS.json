@@ -1,0 +1,244 @@
+{
+  "schema": "hepta.training-originals-980.independent-static-checks.v1",
+  "candidate_review_package": "e637e7121b87906682c5f3732c8cddb2401b5155",
+  "final_plan_git": "6629216ae6dce7964cfff7ee28bbf308a549515d",
+  "plan_delta_git": "d4449e3b1fcab31e3e44960fad2bfcda13300053",
+  "source_git": "81075d09ef34c114a76fc48f885d6e949675dc59",
+  "verdict": "PASS_STATIC_IN_REVIEWED_SCOPE",
+  "checks": [
+    {
+      "id": "pack:source:git",
+      "passed": true,
+      "details": {
+        "git_blob": "81075d09ef34c114a76fc48f885d6e949675dc59",
+        "bytes": 22366,
+        "sha256": "84246f908af6c2ade13504d913551b1049c78b76c1670e946ead20a37ce64390"
+      }
+    },
+    {
+      "id": "pack:protocol:git",
+      "passed": true,
+      "details": {
+        "git_blob": "4c6afce461d93726583d4f294d33eae9a600a227",
+        "bytes": 6831,
+        "sha256": "f3f3223dbafdf15b32a20f5354634479afd16ac61b2c404a23fa2ef6adbd7bba"
+      }
+    },
+    {
+      "id": "pack:plan:git",
+      "passed": true,
+      "details": {
+        "git_blob": "0eabfdc4a73f070216c6c127e29bedde40a1fcca",
+        "bytes": 191754,
+        "sha256": "332f2bd4b843d8bb00766e95d1def8b852baa1a465dc4a02f6df384a21e3092f"
+      }
+    },
+    {
+      "id": "pack:process:git",
+      "passed": true,
+      "details": {
+        "git_blob": "ccd294d623ee2313e005795be91c6203a4ea2818",
+        "bytes": 558,
+        "sha256": "3ae262ffba4125cb7b11c03b7feb333d69c376fc255538caf5100fc134c9389a"
+      }
+    },
+    {
+      "id": "pack:create:git",
+      "passed": true,
+      "details": {
+        "git_blob": "dbbd98d57b9be44d543cb5cfdf4ca2f932c04ceb",
+        "bytes": 30004,
+        "sha256": "02fd4a9ca3c1df3a20166cb2c1905c2e40843b777a3d3c871089836cf69cf3e8"
+      }
+    },
+    {
+      "id": "pack:delivery:git",
+      "passed": true,
+      "details": {
+        "git_blob": "e637e7121b87906682c5f3732c8cddb2401b5155",
+        "bytes": 4211,
+        "sha256": "076ea331cb3d07aec3751e89bb0bf2502a966ee05c45dc7f39faa1e9e139a11b"
+      }
+    },
+    {
+      "id": "pack:manifest_typed:git",
+      "passed": true,
+      "details": {
+        "git_blob": "67200badc908a2a83c1e7012fbfd2b0eec849225",
+        "bytes": 73126,
+        "sha256": "db4123b1089bc401c197baf2f8df2ac7a38b98d1fc1dff754eda485acfa1fee5"
+      }
+    },
+    {
+      "id": "pack:manifest_completion:git",
+      "passed": true,
+      "details": {
+        "git_blob": "cc78e2e454c019b8eab5ccfdee802baafb94dcbe",
+        "bytes": 73144,
+        "sha256": "e518a88061a132fa947806bc4437a9145a8f7ba5bb6b7e3a4a8c993de103c4c6"
+      }
+    },
+    {
+      "id": "typed_v2:outer",
+      "passed": true,
+      "details": {
+        "schema": "hepta.neural-media.typed-v2.parent-artifacts.v1"
+      }
+    },
+    {
+      "id": "typed_v2:files",
+      "passed": true,
+      "details": {
+        "paths": 489,
+        "max_bytes": 3308492
+      }
+    },
+    {
+      "id": "typed_v2:cp",
+      "passed": true,
+      "details": {
+        "paths": 17
+      }
+    },
+    {
+      "id": "typed_v2:run_total",
+      "passed": true,
+      "details": {
+        "total": 74105304
+      }
+    },
+    {
+      "id": "completion_v1:outer",
+      "passed": true,
+      "details": {
+        "schema": "hepta.neural-media.completion.parent-artifacts.v1"
+      }
+    },
+    {
+      "id": "completion_v1:files",
+      "passed": true,
+      "details": {
+        "paths": 489,
+        "max_bytes": 3308492
+      }
+    },
+    {
+      "id": "completion_v1:cp",
+      "passed": true,
+      "details": {
+        "paths": 17
+      }
+    },
+    {
+      "id": "completion_v1:run_total",
+      "passed": true,
+      "details": {
+        "total": 75797956
+      }
+    },
+    {
+      "id": "all_counts",
+      "passed": true,
+      "details": {
+        "rows": 980,
+        "total": 149903260,
+        "unique": 405,
+        "unique_bytes": 59739360,
+        "unique_cp": 13,
+        "xor": 12
+      }
+    },
+    {
+      "id": "static_index_under_explicit_aliases",
+      "passed": true,
+      "details": {
+        "alias": {
+          "raw_manifest": "typed_v2",
+          "completion_manifest": "completion_v1",
+          "typed_v2": "typed_v2",
+          "completion_v1": "completion_v1"
+        },
+        "bad": [],
+        "plan_is_runtime_input": false
+      }
+    },
+    {
+      "id": "create_full_base64_source",
+      "passed": true,
+      "details": {
+        "bytes": 22366,
+        "padding": "=="
+      }
+    },
+    {
+      "id": "process_source_binding",
+      "passed": true,
+      "details": {
+        "path": "/home/qian-qi/HeptaRuntimeTasks/ndu-training-originals-980-20261218-v1/pack_and_upload.py"
+      }
+    },
+    {
+      "id": "process_resources",
+      "passed": true,
+      "details": {
+        "host": "desktop",
+        "executable": "/usr/bin/python3",
+        "args": [
+          "-I",
+          "-B",
+          "-u",
+          "/home/qian-qi/HeptaRuntimeTasks/ndu-training-originals-980-20261218-v1/pack_and_upload.py",
+          "--source-sha256",
+          "84246f908af6c2ade13504d913551b1049c78b76c1670e946ead20a37ce64390"
+        ],
+        "cwd": "/home/qian-qi/HeptaRuntimeTasks/ndu-training-originals-980-20261218-v1",
+        "idempotency_key": "ndu-training-originals-980-preservation-20261218-v1",
+        "timeout_seconds": 180,
+        "memory_max_bytes": 1073741824,
+        "cpu_quota_percent": 100,
+        "nice": 5
+      }
+    },
+    {
+      "id": "declared_output_bound",
+      "passed": true,
+      "details": {
+        "bytes": 73596928,
+        "MiB": 70.1875
+      }
+    },
+    {
+      "id": "final_plan_exact_label_delta",
+      "passed": true,
+      "details": {
+        "old_git": "0eabfdc4a73f070216c6c127e29bedde40a1fcca",
+        "new_git": "6629216ae6dce7964cfff7ee28bbf308a549515d",
+        "raw_replacements": 489,
+        "completion_replacements": 489,
+        "source_changed": false
+      }
+    }
+  ],
+  "check_count": 23,
+  "source_full_read_lines": 462,
+  "protocol_full_read_lines": 49,
+  "scope": "Pure original-text identity, JSON structure and manual source review; no candidate execution or filesystem payload reads.",
+  "manual_conclusions": [
+    "XOR involution with pinned raw base",
+    "full original SHA for every alias",
+    "ZIP CRC and restored original SHA before upload",
+    "single caller upload; unknown preserved",
+    "70.1875 MiB includes failure retention",
+    "normal H remains sole actual resource authority"
+  ],
+  "preparation_errors": [
+    {
+      "operation": "overlarge PLAN summary display",
+      "effect": "output truncated; source body and selected PLAN fields re-read; no candidate executed"
+    }
+  ],
+  "h_calls": false,
+  "candidate_ast_import_execution": false,
+  "compression_or_model_execution": false,
+  "ref_mutation": false
+}
