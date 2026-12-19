@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.three-root-inequality.design-freeze.v1",
+  "state": "source draft frozen before new held-out stratification; complete worker-parent closure and independent review pending",
+  "model_draft_git": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7",
+  "baseline_model_git": "d04a0e3519fa555361b0de2bdd6708120834cbaa",
+  "views": {
+    "ids": [
+      "P06_02",
+      "P09_01",
+      "P14_03",
+      "P08_25",
+      "P15_11",
+      "P16_02",
+      "P12_05",
+      "P22_105"
+    ],
+    "innovation_order": [
+      0,
+      -1,
+      1
+    ],
+    "count": 24,
+    "targets": "same fixed train bytes only"
+  },
+  "method": "cyclic-most-violated-halfspace-box-ball-v1",
+  "order": "position, packet order, innovation (0,-1,+1)",
+  "rival_tie": "highest F64 logit, smallest token ID",
+  "sweeps": 64,
+  "groups_per_sweep": 369,
+  "constraints_per_sweep": 66027,
+  "group_cap": 23616,
+  "constraint_scan_cap": 4225728,
+  "solver_cpu_cap_seconds": 4,
+  "solver_wall_cap_seconds": 8,
+  "local_caps": "cooperative; every group also calls unchanged shared deadline check",
+  "generation_margin": "1/128",
+  "actual_margin": "1/256",
+  "generation_radius": "8191/1024",
+  "final_combined_f32_radius": "8",
+  "box": [
+    "-4",
+    "4"
+  ],
+  "final_checks": "all actual F32 legal margins, exact target bytes, whole finite head, combined integer-unit norm, unchanged nontext and tail",
+  "fixed_acceptance": "original actual full-tree CE AND strict per-modality fixed-mu gate; ungated control unchanged",
+  "arms": 4,
+  "rounds": 4,
+  "whole_seconds": 600,
+  "memory_bytes": 1073741824,
+  "output_bytes": 100663296,
+  "proposal_bytes": 32768,
+  "eval_selection": false,
+  "algorithm_executed": false,
+  "feasibility_claim": null,
+  "new_archive_stratification_run_at_freeze": false
+}

@@ -1,0 +1,14 @@
+# Margin 原件分层器：独立静态窄审
+
+最终03f1886181b77319ac4e5ee7b51a69d43a365c88（229行/16,887B，SHA bdab2c97691be3ff0dc393d003c40a9cbdd885b9c2011a10256b35005f5c0a02）在canonical/payload索引、均值与比较方向范围内无静态阻断。没有运行本源或接收本次完整ZIP，实际分析结果仍待正常数据运行。
+
+全文读最终229行、协议b4aeee396d38038754735284cda35955bb5c48b5、delta d620eeaf022f09c590e76af4e103237d0a6322f3。实际取旧075868，两字段分别3/1次正反替换全同。对照tree a7a224d1490d709f61f760cd1213bbcb05403793的构造/保存/固定mu代码及model d04a0e3519fa555361b0de2bdd6708120834cbaa的head89–94；复用已接收verification4f4b994e092cda150e04506b45777e75d07d5be9仅解析既有身份。15项纯文本/已有JSON核通过，不是候选运行。
+
+1. 原树先四初始payload；每个第一action/innovation有first=4+9j，随后八项second=first+1+2b+sign。脚本73条路径及payload_ids与该顺序一致，保STOP和零count，不从policy质量挑路径。19 text slots=1+2+8×2。
+2. 每context四模态各按完整73路径均匀平均，再平均8个context；固定584分母，与原content_summary相同。count只记录，不用于mu。new−old方向正确，Fraction参与等值/正负判断，float只展示。
+3. 原verification实际四臂同8个唯一eval context，P07_18恰一次；该标签沿已给定身份，不重新证明caption重复。三gated的round01实际committed且round02.old等于前轮proposed，train各8唯一。round02/actual是proposal，即使未commit也仍可比较，不能冒称已部署后像。
+4. 全584路径分组贡献必须精确回合实际content_gate的after−before。factorized分类区分sameSHA+size、换身份同q、q上/下，允许正负抵消，未从总零推出每个文本不变。
+5. emission_public_state_f32_hex取保存的node h；真实model在非零sigma时先tanh(h+sigma*delta)再linear。两字段改名准确，不冒称已保存private feature、logits或完整head输出。root0/root±1/second的最后text节点归属与路径一致。
+6. receiver外部整ZIP SHA、268成员精确集合、固定packer/manifest、265对象/8 XOR、490路径恢复身份有门；成员读到EOF由zipfile核CRC，原来源未执行。该审阅没有实际跑恢复或证明当前本地archive稳定。
+7. SHA/size同仅在通常哈希假设下表示身份相同；原反事实payload没保存时不补造或重评分。反馈/state变化是关联，候选权重也改变，不能推出单参数或单反馈因果。
+0 AST/import/模型/候选/H/ref；无新增科学计算或interval重算。

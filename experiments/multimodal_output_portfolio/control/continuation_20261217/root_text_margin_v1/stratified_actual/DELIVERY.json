@@ -1,0 +1,116 @@
+{
+  "schema": "hepta.margin-490.actual-stratification.delivery.v1",
+  "status": "COMPLETE_ARCHIVE_DATA_VERIFICATION_AND_SAVED_FIELD_ANALYSIS",
+  "archive": {
+    "path": "/tmp/hepta_ndu_722d298732ac/ndu_margin_originals_490.zip",
+    "git_blob": "0e57f1977e51e75a978d7e6193076e76dbda32ad",
+    "bytes": 12110766,
+    "sha256": "adffd3ed75b4535d6e28ec2fd2cdd2fa0f1508fd25d2d04295b571d73007280e",
+    "members": 268,
+    "unique_objects": 265,
+    "xor_objects": 8,
+    "original_paths": 490,
+    "original_bytes": 76191937
+  },
+  "approved_data_source": {
+    "git_blob": "03f1886181b77319ac4e5ee7b51a69d43a365c88",
+    "bytes": 16887,
+    "sha256": "bdab2c97691be3ff0dc393d003c40a9cbdd885b9c2011a10256b35005f5c0a02",
+    "peer": "588c3f36e5d44cc85d7aebad71c451199c0b9790",
+    "peer_checks": "34e61ad8806ee6063b401a2b4ca1a78dc2316e20"
+  },
+  "actual_local_data_run": {
+    "exit_code": 0,
+    "tool_wall_time_seconds": 3.233723198,
+    "checks": 332447,
+    "all_passed": true,
+    "output_directory": "/tmp/hepta_ndu_722d298732ac/margin_stratified_analysis_v1/actual_490_v1"
+  },
+  "files": [
+    {
+      "name": "STRATIFIED_RESULTS.json",
+      "git_blob": "f09a957f5b5041577279d6e2488d96c070ecc4e7",
+      "bytes": 140422,
+      "sha256": "8a23ba55a82b59d750d9ec15f9df53adcd245da4094cbb971d8f113bd8ade4e0",
+      "readback_equal": true
+    },
+    {
+      "name": "DATA_CHECKS.json.gz.base64",
+      "git_blob": "8ce295dd1a09c3abe71ea0ed9586154cff5fd902",
+      "bytes": 159341,
+      "sha256": "be23e64557e3ad2f783fda221dd3cd8ff4dcbda327bd885623bec7f892229292",
+      "readback_equal": true
+    },
+    {
+      "name": "CHECKS_ENCODING.json",
+      "git_blob": "2f6af0c085e73c637dd39ab57ed621a6d140b850",
+      "bytes": 821,
+      "sha256": "770f05fe2ddadc144c78c8f14c756b81214140a9f49ce39ac5636513fb9fa8b5",
+      "readback_equal": true
+    },
+    {
+      "name": "STRATIFIED_ANALYSIS_ZH.md",
+      "git_blob": "397900b429a8714128fa55d3f7c117b1bf1c9f8e",
+      "bytes": 7586,
+      "sha256": "1be3102dbc1cf383498d18abdb819b94e741d1b8d7633ad5e42af9940679ddb7",
+      "lines": 73,
+      "readback_equal": true
+    }
+  ],
+  "full_checks": {
+    "bytes": 20109609,
+    "sha256": "f4baec36a9b701f0a9526ea24163d323093cdfb83ec4323697b3537ec1682197",
+    "encoding": "exact gzip bytes, canonical base64 plus LF",
+    "gzip_bytes": 119503,
+    "gzip_sha256": "4ccecfcd06307e9608ab5aaee645a1507a24b2e5168bc9815e3d5563b522ea08",
+    "roundtrip_exact": true
+  },
+  "observed": {
+    "eval_other_seven_text_mean": "1857511427/7930466544",
+    "eval_duplicate_P07_18_text_mean": "98523/332150",
+    "all_arms_same_eight_context_text_means": true,
+    "joint_and_static_training_changed_text_slots": 2,
+    "changed_training_context": "P16_02",
+    "canonical_paths": [
+      [
+        2,
+        -1,
+        0,
+        1
+      ],
+      [
+        2,
+        1,
+        0,
+        1
+      ]
+    ],
+    "canonical_indices": [
+      39,
+      48
+    ],
+    "text_quality_before": "5/21",
+    "text_quality_after": "4/21",
+    "joint_static_mean_delta": "-1/6132",
+    "factorized_all_152_text_sha_size_same": true
+  },
+  "selection_guard": {
+    "new_inequality_design_frozen_before_this_data_run": "de176f0dc96cfa9efd558ab1dcaec83084b78124",
+    "model_draft": "51e8c4b80df465cacc44ff2edecbdcd6e32762f7",
+    "eval_used_to_tune_new_candidate": false
+  },
+  "scope": {
+    "data_program_executed": true,
+    "scientific_sources_executed": false,
+    "quality_recomputed": false,
+    "interval_recomputed": false,
+    "model": false,
+    "H": false,
+    "AST": false,
+    "ref_mutations": false,
+    "causal_intervention": false,
+    "full_counterfactual_payload_bytes_claimed": false,
+    "remote_atomic_snapshot_claimed": false,
+    "remote_extra_absence_claimed": false
+  }
+}
