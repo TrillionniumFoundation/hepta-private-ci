@@ -1,0 +1,17 @@
+diff --git a/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs b/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs
+index 145f9ca..74bfcb1 100644
+--- a/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs
++++ b/codex-rs/hepta-ndu/src/feedback_generation_protocol.rs
+@@ -167,11 +167,7 @@ fn completion_command(
+     };
+     Ok(format!(
+         "OK\tCHOOSE_COMPLETION\t{}\t{}\t{}\t{}\t{name}\t{:.17e}",
+-        state.session_id,
+-        decision.version,
+-        decision.remaining_macs,
+-        decision.depth,
+-        decision.value
++        state.session_id, decision.version, decision.remaining_macs, decision.depth, decision.value
+     ))
+ }
+ 

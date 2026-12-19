@@ -82,7 +82,25 @@
 
 3 个新增集成测试将 solver→owner→fresh feedback→最终输出绑定串联，另验证未完成非法 Emit、旧入口 refine-only 拒绝及耗尽不花费/不伪终止。媒体内容是确定性 fixture bytes，证明的是实际状态机交互，不是自然媒体模型生成收益。
 
-截至此草稿完成：静态 `git diff --check` 已通过；本地无 Rust 工具链。Rust 编译、`just test`、`just fix`、`just fmt` 由 root 后续运行并补实际结果，不能提前称通过。
+后续已完成真实 native 门：`128d50e7` 的181项全部通过；新增 TSV 完成状态入口后，固定 `c00e737b` 的185项全部通过，均0 skipped。两次执行均使用 `just test --locked -p codex-hepta-ndu`；fix无源码改动，fmt只有机械格式变化，Cargo.lock未变，纯格式后未重跑测试。来源和原始日志见本目录的 native 验证材料。这不是全仓 CI 或自然模型质量验证。
+
+新增 `CHOOSE_COMPLETION` 采用10或13个TSV字段，明确接受 incomplete/emittable 状态。旧CHOOSE请求、响应和错误名保持原行为。四项新增协议测试覆盖负值继续、fresh feedback、非法Emit、预算/深度失败不改变状态和格式错误；说明见 `codex-rs/hepta-ndu/FEEDBACK_PROTOCOL.md`。
+
+### 5.1 生产调用链的实际状态
+
+| 文件与入口 | 当前可确认事实 |
+|---|---|
+| `generation_completion.rs::solve_generation_completion_v1` | 主线没有该 API；研究分支调用来自测试，协议调用者仍须提供求解后的 action values |
+| `feedback_generation_protocol.rs::completion_command` | 新增 caller-observed completion 到 owner 的真实 TSV 入口；该进程不读媒体、不执行模型 |
+| `hepta-infer-worker-host/src/model_worker.rs::InferenceWorker::run` | 调用 driver 的真实 inference 路径，尚无 completion solver/session 接线 |
+| `hepta-agentd/src/intelligence_product.rs::evaluate_utility` | 已调用 `evaluate_candidates_with_policy`，存在候选效用评价适配代码；不是 generation solver |
+| `hepta-agentd/src/config.rs` 与 `main.rs` | runner/provider 默认均为空，主入口可安装 runner；全 `codex-rs` 检索仅发现 `with_intelligence_invocation_provider` 定义，没有调用 |
+| `hepta-agentd/src/state.rs::canonical_intelligence_enabled` | 需要 runner 与 invocation provider 同时存在；适配器存在不等于标准主进程已启用 |
+
+已闭合的是完成可行性库、owner 及其研究进程传输缺口。真实多模态
+worker→NDU求解→执行反馈→参数发布的产品调用链仍需实现和端到端验收。
+当前研究工作树有1,504个 `codex-rs/hepta*` Rust文件，较固定main多六个
+generation control/completion源码和测试；这不是逐行审阅文件数。
 
 ## 6. 根目标仍需的证据
 

@@ -167,11 +167,7 @@ fn completion_command(
     };
     Ok(format!(
         "OK\tCHOOSE_COMPLETION\t{}\t{}\t{}\t{}\t{name}\t{:.17e}",
-        state.session_id,
-        decision.version,
-        decision.remaining_macs,
-        decision.depth,
-        decision.value
+        state.session_id, decision.version, decision.remaining_macs, decision.depth, decision.value
     ))
 }
 
