@@ -4,8 +4,8 @@ import argparse, hashlib, json, os, platform, resource, shutil, signal, subproce
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
-SOURCE = "5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d"
-TREE = "0af932e739cd61cafaea22cda4b12e3adf6170a2"
+SOURCE = "645aa9e4724c38eda9284b0ce0ed22b5d16152ff"
+TREE = "52291311fcac6799fb66983468d6cd070b746f33"
 BASE = "856d7e28dbc5bc5a542535f05688f4f2808e360e"
 GATE = "experiments/multimodal_output_portfolio/control/continuation_20261217/cell_owner_three_crate_actions_v1"
 WORKFLOW = ".github/workflows/ndu-cell-owner-three-crate-engineering-v1.yml"
@@ -37,6 +37,9 @@ REQUIRED = {
         "v3_byte_reservation_can_reject_before_the_segment_count_cap",
         "native_attempt_v3_rollover_and_explicit_resume_preserve_actual_results",
         "native_source_memory_preserves_a_complete_reloadable_fleet",
+        "prepared_numeric_facts_do_not_admit_a_run",
+        "admitted_result_retains_original_utility_checkpoint_and_calibration_requirement",
+        "mismatched_numeric_predecessor_still_fails_before_admission",
     ),
     "codex-hepta-ndu": (
         "evaluator::tests::invalid_scalarization_is_rejected_for_every_frontier_shape",
@@ -61,10 +64,10 @@ REQUIRED = {
         "batch_queue_cost_and_policy_survive_native_errors_and_lost_measurement_ack",
     ),
 }
-PIN_COUNT = 275
-CHANGED_RUST_COUNT = 64
-SOURCE_BASE_DISTANCE = 61
-ALL_CHANGED_COUNT = 1687
+PIN_COUNT = 280
+CHANGED_RUST_COUNT = 69
+SOURCE_BASE_DISTANCE = 66
+ALL_CHANGED_COUNT = 2022
 ARCHIVED_RUST_COUNT = 18
 SNAPSHOT_PATH_LIMIT = 320
 
@@ -300,7 +303,7 @@ def main():
         need(len(archived) == len({p["path"] for p in archived}) == ARCHIVED_RUST_COUNT, "unique exact archived Rust catalog")
         archive_names = {p["path"] for p in archived}
         materialized = set(cfg["materialized_changed_rust"])
-        need(materialized.isdisjoint(archive_names) and materialized | archive_names == set(cfg["changed_rust"]) and len(materialized) == 46
+        need(materialized.isdisjoint(archive_names) and materialized | archive_names == set(cfg["changed_rust"]) and len(materialized) == 51
              and materialized <= {p["path"] for p in cfg["pins"]}, "all active changed Rust is pinned")
         archives_absent()
         need({p["path"] for p in cfg["engineering_sources"]} == {GATE + "/run_cell_owner_three_crate_ci.py", WORKFLOW}, "helper and workflow pins")

@@ -39,10 +39,10 @@ jobs:
         id: source
         uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd
         with:
-          ref: 5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d
+          ref: 645aa9e4724c38eda9284b0ce0ed22b5d16152ff
           path: source
           persist-credentials: false
-          fetch-depth: 64
+          fetch-depth: 128
           fetch-tags: false
           lfs: false
           submodules: false
@@ -92,7 +92,7 @@ jobs:
         env:
           NDU_STEPS_JSON: ${{ toJSON(steps) }}
           NDU_EVENT_JSON: >-
-            {"sha":"${{ github.sha }}","run_id":"${{ github.run_id }}","run_attempt":"${{ github.run_attempt }}","source_commit":"5fb0eb7c9f749048d5fdaf6ed03cc10f92b88a7d","format_base":"856d7e28dbc5bc5a542535f05688f4f2808e360e"}
+            {"sha":"${{ github.sha }}","run_id":"${{ github.run_id }}","run_attempt":"${{ github.run_attempt }}","source_commit":"645aa9e4724c38eda9284b0ce0ed22b5d16152ff","format_base":"856d7e28dbc5bc5a542535f05688f4f2808e360e"}
         run: |
           out="$RUNNER_TEMP/$NDU_OUT_NAME"
           mkdir -p "$out"
