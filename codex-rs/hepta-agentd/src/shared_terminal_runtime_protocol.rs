@@ -42,6 +42,7 @@ use crate::TerminalTableUpdateRequestV2;
 /// Native typed values, not a public wire protocol. Signatures and open files
 /// must be supplied by the already authorized owner composition.
 pub enum SharedTerminalRuntimeRequestV1 {
+    ObserveCurrentNativeTerminal(Box<super::NativeCurrentTerminalRequestV1>),
     PrepareNativeTerminal {
         policy_id: Sha256Digest,
         observation: Box<super::NativeTerminalObservationV1>,
@@ -149,6 +150,7 @@ impl SharedTerminalRuntimeRequestV1 {
 }
 
 pub enum SharedTerminalRuntimeReplyV1 {
+    CurrentNativeTerminal(Box<super::NativeCurrentTerminalObservationV1>),
     NativeTerminalPrepared(Box<super::PreparedNativeTerminalCaptureV1>),
     Snapshot(Box<LedgerSnapshot>),
     Append(Box<AppendReceipt>),
@@ -339,6 +341,9 @@ impl SharedTerminalRuntimeHandleV1 {
                     "native Decision candidate bounds",
                 ));
             }
+        }
+        if let SharedTerminalRuntimeRequestV1::ObserveCurrentNativeTerminal(request) = bounded {
+            request.validate_bounds()?;
         }
         // Bound caller-owned vectors before admitting them to the 64-slot queue.
         // Raw coordinates are a fixed array; model references remain opaque and

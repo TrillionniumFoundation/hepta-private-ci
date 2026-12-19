@@ -264,6 +264,9 @@ impl SharedTerminalRuntimeOwnerV1 {
                 .map_err(|_| SharedTerminalCellError::Binding("learning owner unavailable"))?
         };
         Ok(match request {
+            Request::ObserveCurrentNativeTerminal(request) => Reply::CurrentNativeTerminal(Box::new(
+                self.observe_current_native_terminal(*request, state, cancellation).await?,
+            )),
             Request::PrepareNativeTerminal {
                 policy_id,
                 observation,

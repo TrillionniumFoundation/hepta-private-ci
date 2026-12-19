@@ -104,7 +104,8 @@ impl SharedTerminalRuntimeOwnerV1 {
             Reply::HistoricalAppend(receipt) => {
                 receipt.map(|receipt| Recovery::HistoricalAppend(*receipt))
             }
-            Reply::NativeTerminalPrepared(_)
+            Reply::CurrentNativeTerminal(_)
+            | Reply::NativeTerminalPrepared(_)
             | Reply::Snapshot(_)
             | Reply::Dataset(_)
             | Reply::Candidate(_)

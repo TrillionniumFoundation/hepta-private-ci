@@ -129,6 +129,8 @@ pub use shared_terminal_runtime::SharedTerminalProcessTrainingAttemptV2;
 pub use shared_terminal_runtime::SharedTerminalProcessTrainingErrorV2;
 pub use shared_terminal_runtime::SharedTerminalProcessTrainingRequestV2;
 pub use shared_terminal_runtime::SharedTerminalProcessWorkV2;
+pub use shared_terminal_runtime::NativeCurrentTerminalObservationV1;
+pub use shared_terminal_runtime::NativeCurrentTerminalRequestV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeBootstrapV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeErrorV1;
 pub use shared_terminal_runtime::SharedTerminalRuntimeHandleV1;
