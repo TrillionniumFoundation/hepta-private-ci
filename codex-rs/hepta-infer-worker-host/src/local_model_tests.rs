@@ -997,3 +997,217 @@ async fn unload_revalidates_grant_after_waiting_for_model_lock() {
     );
     assert_eq!(driver.unload_calls.load(Ordering::SeqCst), 0);
 }
+
+fn nonce_contract_claims() -> ResourceGrantClaimsV1 {
+    let (_verifier, grant) = signed_grant(2_048);
+    grant.claims().clone()
+}
+
+fn nonce_contract_verifier(
+    claims: &ResourceGrantClaimsV1,
+    revoked: BTreeSet<String>,
+) -> Result<ResourceGrantVerifier, LocalModelError> {
+    let signer = SigningKey::from_bytes(&[7; 32]);
+    ResourceGrantVerifier::new(
+        claims.issuer_id.clone(),
+        signer.verifying_key().to_bytes(),
+        claims.authority_epoch,
+        claims.revocation_revision,
+        claims.revocation_head_digest.clone(),
+        revoked,
+    )
+}
+
+fn nonce_contract_signed(claims: ResourceGrantClaimsV1) -> SignedResourceGrantV1 {
+    let claims = claims.with_computed_semantic_digest();
+    let signer = SigningKey::from_bytes(&[7; 32]);
+    SignedResourceGrantV1 {
+        signature: signer.sign(&claims.signing_bytes()).to_bytes(),
+        claims,
+    }
+}
+
+#[test]
+fn signed_grants_reject_forgery_revocation_expiry_and_replay() -> Result<(), Box<dyn StdError>> {
+    let original = nonce_contract_claims();
+    let valid = nonce_contract_signed(original.clone());
+    let trusted = nonce_contract_verifier(&original, BTreeSet::new())?;
+    let mut forged = valid.clone();
+    forged.signature[0] ^= 1;
+    assert!(matches!(
+        trusted.verify(1_000, "worker.1", 3, &forged),
+        Err(LocalModelError::InvalidSignature)
+    ));
+    trusted.verify(1_000, "worker.1", 3, &valid)?;
+    assert!(matches!(
+        trusted.verify(1_000, "worker.1", 3, &valid),
+        Err(LocalModelError::GrantReplay)
+    ));
+
+    let revoked = nonce_contract_verifier(&original, BTreeSet::from([original.grant_id.clone()]))?;
+    assert!(matches!(
+        revoked.verify(1_000, "worker.1", 3, &valid),
+        Err(LocalModelError::GrantRevoked)
+    ));
+
+    let mut expired = original;
+    expired.issued_at_ms = 0;
+    expired.not_before_ms = 0;
+    expired.expires_at_ms = 1;
+    let expired = nonce_contract_signed(expired);
+    assert!(matches!(
+        nonce_contract_verifier(&expired.claims, BTreeSet::new())?
+            .verify(1_000, "worker.1", 3, &expired),
+        Err(LocalModelError::GrantExpired)
+    ));
+    Ok(())
+}
+
+#[test]
+fn grant_issuer_epoch_and_frontier_mismatches_do_not_consume_the_nonce()
+-> Result<(), Box<dyn StdError>> {
+    let original = nonce_contract_claims();
+    for variant in 0..4 {
+        let mut changed = original.clone();
+        let expected = match variant {
+            0 => {
+                changed.issuer_id = "different-issuer".to_string();
+                LocalModelError::InvalidSignature
+            }
+            1 => {
+                changed.authority_epoch += 1;
+                LocalModelError::AuthorityEpochMismatch
+            }
+            2 => {
+                changed.revocation_revision += 1;
+                LocalModelError::RevocationRollback
+            }
+            _ => {
+                changed.revocation_head_digest = "8".repeat(64);
+                LocalModelError::RevocationRollback
+            }
+        };
+        let trusted = nonce_contract_verifier(&original, BTreeSet::new())?;
+        assert!(matches!(
+            trusted.verify(1_000, "worker.1", 3, &nonce_contract_signed(changed)),
+            Err(error) if error == expected
+        ));
+        trusted.verify(
+            1_000,
+            "worker.1",
+            3,
+            &nonce_contract_signed(original.clone()),
+        )?;
+    }
+    Ok(())
+}
+
+#[test]
+fn cloned_verifiers_share_nonce_admission_and_keep_live_revocation() -> Result<(), Box<dyn StdError>>
+{
+    let original = nonce_contract_claims();
+    let signed = nonce_contract_signed(original.clone());
+    let verifier = nonce_contract_verifier(&original, BTreeSet::new())?;
+    let other = verifier.clone();
+    let other_signed = signed.clone();
+    let barrier = Arc::new(std::sync::Barrier::new(2));
+    let other_barrier = Arc::clone(&barrier);
+    let task = std::thread::Builder::new()
+        .name("local-grant-admission".to_string())
+        .spawn(move || {
+            other_barrier.wait();
+            other.verify(1_000, "worker.1", 3, &other_signed)
+        })?;
+    barrier.wait();
+    let first = verifier.verify(1_000, "worker.1", 3, &signed);
+    let second = task
+        .join()
+        .map_err(|_| "grant verification thread panicked")?;
+    let outcomes = [first, second];
+    assert_eq!(outcomes.iter().filter(|result| result.is_ok()).count(), 1);
+    assert_eq!(
+        outcomes
+            .iter()
+            .filter(|result| matches!(result, Err(LocalModelError::GrantReplay)))
+            .count(),
+        1
+    );
+    let granted = outcomes
+        .into_iter()
+        .find_map(Result::ok)
+        .ok_or("missing original verified grant")?;
+    assert_eq!(granted.validate_current(1_001), Ok(()));
+
+    verifier.update_revocations(9, 2, "f".repeat(64), BTreeSet::new())?;
+    let mut same_nonce_at_current_head = original.clone();
+    same_nonce_at_current_head.revocation_revision = 2;
+    same_nonce_at_current_head.revocation_head_digest = "f".repeat(64);
+    assert!(matches!(
+        verifier.verify(
+            1_001,
+            "worker.1",
+            3,
+            &nonce_contract_signed(same_nonce_at_current_head)
+        ),
+        Err(LocalModelError::GrantReplay)
+    ));
+    assert_eq!(granted.validate_current(1_001), Ok(()));
+
+    verifier.update_revocations(9, 3, "d".repeat(64), BTreeSet::from([original.grant_id]))?;
+    assert_eq!(
+        granted.validate_current(1_002),
+        Err(LocalModelError::GrantRevoked)
+    );
+    Ok(())
+}
+
+#[tokio::test]
+async fn actual_input_must_fit_transient_reservation_before_journal_or_driver_entry()
+-> Result<(), Box<dyn StdError>> {
+    let directory = tempfile::tempdir()?;
+    let (worker, driver) =
+        lifecycle_worker(&directory.path().join("input-capacity.journal"), 8_192);
+    worker.load_model(manifest()).await?;
+    let bytes = vec![b'i'; 128];
+    let expected = digest(&bytes);
+    let input = VerifiedInput::verify(bytes, &expected, 128)?;
+    let mut short = request("request.input-memory-short", &input);
+    short.maximum_transient_memory_bytes = 127;
+    assert!(matches!(
+        worker
+            .run(
+                "model.1",
+                short.clone(),
+                input.clone(),
+                &CancellationToken::new(),
+            )
+            .await,
+        Err(LocalModelError::InvalidInput)
+    ));
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 0);
+    assert_eq!(driver.inspect_calls.load(Ordering::SeqCst), 0);
+    {
+        let control = worker.control.lock().await;
+        assert!(control.get(&short.request_id).is_none());
+    }
+    let rejected = worker.resources().snapshot()?;
+    assert_eq!(rejected.loaded_bytes, 1_024);
+    assert_eq!(rejected.reserved_transient_bytes, 0);
+    assert_eq!(rejected.active_requests, 0);
+    assert!(!rejected.fenced);
+
+    let mut exact = request("request.input-memory-exact", &input);
+    exact.maximum_transient_memory_bytes = 128;
+    let completed = worker
+        .run("model.1", exact, input, &CancellationToken::new())
+        .await?;
+    assert_eq!(completed.state, LocalExecutionState::Completed);
+    assert!(completed.terminal_observed);
+    assert_eq!(driver.run_calls.load(Ordering::SeqCst), 1);
+    let settled = worker.resources().snapshot()?;
+    assert_eq!(settled.loaded_bytes, 1_024);
+    assert_eq!(settled.reserved_transient_bytes, 0);
+    assert_eq!(settled.active_requests, 0);
+    assert!(!settled.fenced);
+    Ok(())
+}

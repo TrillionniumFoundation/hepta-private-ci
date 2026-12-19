@@ -37,6 +37,8 @@ mod desktop_objective;
 pub use desktop_objective::AgentdDesktopObjectiveConfig;
 #[path = "state_finite_application.rs"]
 mod finite_application;
+#[path = "notes_organ_state.rs"]
+mod notes_organ;
 
 #[path = "state_control.rs"]
 mod control;
@@ -73,6 +75,8 @@ pub(crate) mod neuron_generation;
 pub(crate) struct AgentdState {
     physical_runtime: std::sync::OnceLock<intelligence_physical::PhysicalRuntimeBindingV1>,
     pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
+    #[cfg(target_os = "linux")]
+    pub(crate) notes_organ_root: std::sync::OnceLock<Arc<crate::AgentdRootAuthoritySession>>,
     pub(crate) desktop_objective: std::sync::OnceLock<AgentdDesktopObjectiveConfig>,
     #[cfg(target_os = "linux")]
     app_server_ready_notify: tokio::sync::Notify,
@@ -145,6 +149,7 @@ struct RuntimeState {
     current_generation: u64,
     lifecycle: AgentLifecycle,
     app_server_ready: bool,
+    notes_organ_ready: bool,
     critical_stores_ready: bool,
     revocation_ready: bool,
     required_ports_ready: bool,
@@ -269,6 +274,8 @@ impl AgentdState {
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
             notes_objective: std::sync::OnceLock::new(),
+            #[cfg(target_os = "linux")]
+            notes_organ_root: std::sync::OnceLock::new(),
             desktop_objective: std::sync::OnceLock::new(),
             #[cfg(target_os = "linux")]
             app_server_ready_notify: tokio::sync::Notify::new(),
@@ -312,6 +319,7 @@ impl AgentdState {
                 current_generation: identity.spawn_generation,
                 lifecycle: AgentLifecycle::Starting,
                 app_server_ready: false,
+                notes_organ_ready: false,
                 critical_stores_ready: false,
                 revocation_ready: false,
                 required_ports_ready: false,
@@ -650,11 +658,12 @@ impl AgentdState {
                 AgentLifecycle::Draining | AgentLifecycle::Stopped | AgentLifecycle::Failed
             ) {
                 runtime.app_server_ready = false;
+                runtime.notes_organ_ready = false;
                 runtime.required_ports_ready = false;
                 runtime.drain_requested = true;
             }
             if runtime.lifecycle == AgentLifecycle::Running
-                && runtime.app_server_ready
+                && (runtime.app_server_ready || runtime.notes_organ_ready)
                 && runtime.critical_stores_ready
                 && runtime.revocation_ready
                 && runtime.required_ports_ready
@@ -753,6 +762,7 @@ impl AgentdState {
         let mut runtime = self.runtime.lock().map_err(poisoned_state)?;
         runtime.drain_requested = true;
         runtime.app_server_ready = false;
+        runtime.notes_organ_ready = false;
         runtime.required_ports_ready = false;
         runtime.admission_open = false;
         self.app_server_drain.request_drain();
@@ -808,6 +818,7 @@ impl AgentdState {
         Ok(DrainSnapshot {
             admission_closed: runtime.lifecycle == AgentLifecycle::Draining
                 && !runtime.app_server_ready
+                && !runtime.notes_organ_ready
                 && !runtime.fenced,
             running_turns,
             drained: runtime.lifecycle == AgentLifecycle::Draining
@@ -828,6 +839,7 @@ impl AgentdState {
         }
         if let Ok(mut runtime) = self.runtime.lock() {
             runtime.app_server_ready = false;
+            runtime.notes_organ_ready = false;
             runtime.required_ports_ready = false;
             runtime.admission_open = false;
             runtime.fenced = true;
@@ -1133,7 +1145,7 @@ impl AgentdState {
         &self,
         record: &RunStartRecordV1,
     ) -> Result<u64, AgentdError> {
-        crate::authbus_ingress::require_ready(self)?;
+        crate::authbus_ingress::require_objective_ready(self)?;
         let current_generation = self
             .runtime
             .lock()

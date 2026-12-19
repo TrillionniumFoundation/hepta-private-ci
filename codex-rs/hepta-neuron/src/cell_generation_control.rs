@@ -90,6 +90,29 @@ impl ControlledCellGenerationPortV2 {
         worker: Arc<dyn CellGenerationWorkerV2>,
         clock: Clock,
     ) -> Result<Self, CellGenerationErrorV2> {
+        Self::spawn_retaining(control, config, worker, clock, None)
+    }
+
+    /// Retain an existing host resource through the original actor and worker
+    /// lifetimes and control-owner teardown. This value grants no authority and
+    /// adds no command, cancellation, renewal or owner-reopening path.
+    pub fn spawn_with_retained_resource(
+        control: DurableInferenceControl,
+        config: ControlledCellGenerationConfigV2,
+        worker: Arc<dyn CellGenerationWorkerV2>,
+        clock: Clock,
+        retained_resource: Arc<dyn Send + Sync>,
+    ) -> Result<Self, CellGenerationErrorV2> {
+        Self::spawn_retaining(control, config, worker, clock, Some(retained_resource))
+    }
+
+    fn spawn_retaining(
+        control: DurableInferenceControl,
+        config: ControlledCellGenerationConfigV2,
+        worker: Arc<dyn CellGenerationWorkerV2>,
+        clock: Clock,
+        retained_resource: Option<Arc<dyn Send + Sync>>,
+    ) -> Result<Self, CellGenerationErrorV2> {
         config.manifest.digest()?;
         for id in [
             &config.scope.agent_id,
@@ -128,6 +151,7 @@ impl ControlledCellGenerationPortV2 {
             active: None,
             #[cfg(test)]
             qualification_progress: Arc::clone(&qualification_progress),
+            _retained_resource: retained_resource,
         };
         let actor_closed = Arc::clone(&closed);
         drop(
@@ -346,6 +370,9 @@ struct Actor {
     active: Option<Running>,
     #[cfg(test)]
     qualification_progress: Arc<QualificationRpcProgress>,
+    // Field order keeps this resource past the original control File and the
+    // worker/join state, including unwinding out of the actor.
+    _retained_resource: Option<Arc<dyn Send + Sync>>,
 }
 
 impl Actor {
@@ -467,10 +494,14 @@ impl Actor {
         let request = command.request.clone();
         let clock = Arc::clone(&self.clock);
         let stopping = Arc::clone(&self.stopping);
+        let retained_resource = self._retained_resource.clone();
         let control_micros = micros(started.elapsed())?;
         let spawned = thread::Builder::new()
             .name("cell-generation-worker".into())
             .spawn(move || {
+                // Keep the same resource with actual work even if the actor
+                // unwinds and its original JoinHandle is detached.
+                let _retained_resource = retained_resource;
                 if stopping.load(Ordering::Acquire) || worker_cancel.load(Ordering::Acquire) {
                     no_compute(
                         &config.manifest,

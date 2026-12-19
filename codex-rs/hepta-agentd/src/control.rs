@@ -54,6 +54,52 @@ const IO_TIMEOUT: Duration = Duration::from_secs(2);
 #[cfg(not(windows))]
 const OVERLOAD_WRITE_TIMEOUT: Duration = Duration::from_millis(50);
 
+/// Selected by trusted host composition; an IPC request cannot choose a router.
+trait ControlProfile {
+    #[cfg(target_os = "linux")]
+    const CIRCUIT_COMPLETION: bool;
+    fn response(
+        state: &AgentdState,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+    ) -> impl std::future::Future<Output = Result<AgentdResponse, AgentdError>> + Send;
+}
+
+struct FullControlProfile;
+#[cfg(target_os = "linux")]
+struct NotesControlProfile;
+
+impl ControlProfile for FullControlProfile {
+    #[cfg(target_os = "linux")]
+    const CIRCUIT_COMPLETION: bool = true;
+
+    async fn response(
+        state: &AgentdState,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+    ) -> Result<AgentdResponse, AgentdError> {
+        state.response(request_id, spawn_generation, method).await
+    }
+}
+
+#[cfg(target_os = "linux")]
+impl ControlProfile for NotesControlProfile {
+    const CIRCUIT_COMPLETION: bool = false;
+
+    async fn response(
+        state: &AgentdState,
+        request_id: u64,
+        spawn_generation: u64,
+        method: crate::AgentdMethod,
+    ) -> Result<AgentdResponse, AgentdError> {
+        state
+            .notes_response(request_id, spawn_generation, method)
+            .await
+    }
+}
+
 pub(crate) struct AgentdControlServer {
     #[cfg(not(windows))]
     listener: UnixListener,
@@ -184,7 +230,16 @@ impl AgentdControlServer {
         Ok(join)
     }
 
-    pub(crate) async fn run(mut self) -> Result<(), AgentdError> {
+    pub(crate) async fn run(self) -> Result<(), AgentdError> {
+        self.run_for::<FullControlProfile>().await
+    }
+
+    #[cfg(target_os = "linux")]
+    pub(crate) async fn run_notes(self) -> Result<(), AgentdError> {
+        self.run_for::<NotesControlProfile>().await
+    }
+
+    async fn run_for<P: ControlProfile + 'static>(mut self) -> Result<(), AgentdError> {
         let mut connections = tokio::task::JoinSet::new();
         let mut failure = None;
         loop {
@@ -240,7 +295,7 @@ impl AgentdControlServer {
                     #[cfg(windows)]
                     let stream =
                         within_connection_deadline(request_end, stream.authenticate()).await??;
-                    let response = serve_connection_until(stream, state, request_end);
+                    let response = serve_connection_for::<P>(stream, state, request_end);
                     #[cfg(all(test, target_os = "linux"))]
                     let response = circuit_completion_test_support::with_original_circuit_delay(
                         original_circuit_response_delay,
@@ -370,7 +425,16 @@ async fn serve_connection(
     serve_connection_until(stream, state, Instant::now() + IO_TIMEOUT).await
 }
 
+#[cfg(all(test, unix))]
 async fn serve_connection_until(
+    stream: ControlStream,
+    state: Arc<AgentdState>,
+    request_end: Instant,
+) -> Result<(), AgentdError> {
+    serve_connection_for::<FullControlProfile>(stream, state, request_end).await
+}
+
+async fn serve_connection_for<P: ControlProfile>(
     stream: ControlStream,
     state: Arc<AgentdState>,
     request_end: Instant,
@@ -389,7 +453,8 @@ async fn serve_connection_until(
     let request: AgentdRequest = serde_json::from_slice(&frame)?;
     diagnostics::record_request(&request.method);
     #[cfg(target_os = "linux")]
-    let circuit_admission = request.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
+    let circuit_admission = P::CIRCUIT_COMPLETION
+        && request.schema_version == AGENTD_CONTROL_SCHEMA_VERSION
         && state.circuit_task_enabled()
         && matches!(&request.method, crate::AgentdMethod::ObjectiveStart { .. });
     #[cfg(not(target_os = "linux"))]
@@ -408,7 +473,12 @@ async fn serve_connection_until(
             "unsupported agentd control schema",
         )
     } else {
-        let response = state.response(request.request_id, request.spawn_generation, request.method);
+        let response = P::response(
+            &state,
+            request.request_id,
+            request.spawn_generation,
+            request.method,
+        );
         // This installed owner still authenticates RunStart and enforces its
         // actual admission, AuthBus expiry, Circuit budget and lifecycle bounds.
         // A transport deadline must not cancel its durable computation midway.

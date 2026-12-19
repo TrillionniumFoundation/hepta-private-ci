@@ -64,6 +64,14 @@ mod cell_task_cost;
 mod cell_test_support;
 mod cell_types;
 mod cell_update;
+#[cfg(target_os = "linux")]
+mod cell_v13_assets;
+#[cfg(target_os = "linux")]
+mod cell_v13_generation;
+#[cfg(target_os = "linux")]
+mod cell_v13_process;
+#[cfg(target_os = "linux")]
+mod cell_v13_protocol;
 mod continuous_time;
 mod deletion;
 mod diagonal_ssm_shadow;
@@ -333,6 +341,18 @@ pub use cell_update::CellUpdateOutcomeV1;
 pub use cell_update::CellUpdatePortV1;
 pub use cell_update::CellUpdateRequestV1;
 pub use cell_update::propose_cell_update;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationAssetFileV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessConfigV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessFilesV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_generation::V13GenerationProcessWorkerV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_protocol::V13LearningClosureV1;
+#[cfg(target_os = "linux")]
+pub use cell_v13_protocol::V13TaskInputV1;
 pub use continuous_time::HcsnClockCheckpointV1;
 pub use continuous_time::HcsnClockIdentityV1;
 pub use continuous_time::HcsnIntegrationV1;

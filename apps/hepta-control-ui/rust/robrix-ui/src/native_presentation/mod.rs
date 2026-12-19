@@ -7,6 +7,7 @@
 //! host may install its independently authenticated Objective port into the
 //! existing workspace; the default composition remains observation-only.
 
+use crate::presentation::RoomKey;
 use hepta_control_core::chat::ChatWorkspace;
 use std::sync::Arc;
 
@@ -28,15 +29,103 @@ pub struct NativeConsoleObservation {
     pub refresh_pending: bool,
 }
 
+/// Controls advertised by the independent authenticated host for the current
+/// room. A connected socket or observed runtime health cannot enable them.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq)]
+pub struct NativeChatAvailability {
+    pub can_submit: bool,
+    pub can_interrupt: bool,
+    pub can_load_earlier: bool,
+    pub can_load_latest: bool,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum NativeApprovalDecision {
+    AcceptOnce,
+    Decline,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct NativeApprovalView {
+    pub id: String,
+    pub title: String,
+    pub details: String,
+    pub can_accept: bool,
+    pub can_decline: bool,
+    pub busy: bool,
+}
+
+/// Original-owner Notes projection beside the sole conversation composer.
+/// Availability is a UI hint, never authority or proof that a write was saved.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct NativeNotesView {
+    pub status: String,
+    pub can_write: bool,
+    pub can_refresh: bool,
+    pub can_cancel: bool,
+}
+
 /// Supplies one existing workspace and nonblocking observations to the original
-/// App. Implementations keep the workspace stable, queue only existing read-only
-/// work, and release their own client resources when the App exits.
+/// App. Implementations keep the workspace stable, queue work only through an
+/// independently authorized existing host, and release their own client resources
+/// when the App exits. The default methods advertise no operation capability.
 pub trait NativeChatComposition {
     /// The original, sole active draft owner. These two borrows must refer to
     /// the same stable workspace; no copy or renderer-owned draft is created.
     fn workspace(&self) -> &ChatWorkspace;
     fn workspace_mut(&mut self) -> &mut ChatWorkspace;
     fn set_waker(&mut self, waker: Arc<dyn Fn() + Send + Sync>);
+    /// Drain bounded, already-received chat events into the same workspace.
+    /// Implementations must fence owner, thread and connection generations.
+    fn poll_chat(&mut self) -> NativeChatAvailability {
+        NativeChatAvailability::default()
+    }
+    /// Queue the existing host's authenticated sign/submit path. No UI key,
+    /// optimistic sent entry, synchronous I/O, or replacement owner is allowed.
+    fn request_send(&mut self, _source: RoomKey) -> Result<(), String> {
+        Err("Authenticated chat host unavailable; draft retained".into())
+    }
+    /// Interrupt only the active host-bound turn; closing the window is separate.
+    fn request_interrupt(&mut self, _source: RoomKey) -> Result<(), String> {
+        Err("No authenticated active turn is available to interrupt".into())
+    }
+    fn request_earlier_history(&mut self, _source: RoomKey) -> Result<(), String> {
+        Err("Original thread history is unavailable".into())
+    }
+    fn request_latest_history(&mut self, _source: RoomKey) -> Result<(), String> {
+        Err("Original thread history is unavailable".into())
+    }
+    fn pending_approval(&self) -> Option<NativeApprovalView> {
+        None
+    }
+    fn request_approval(
+        &mut self,
+        _source: RoomKey,
+        _id: &str,
+        _decision: NativeApprovalDecision,
+    ) -> Result<(), String> {
+        Err("Original authenticated approval channel is unavailable".into())
+    }
+    /// Return only the current host-owned Notes projection. None hides all
+    /// Notes controls. The view neither owns a draft nor settles an effect.
+    fn notes_view(&self) -> Option<NativeNotesView> {
+        None
+    }
+    /// Queue the existing finite Notes path using this room's original draft.
+    /// Recheck room/epoch, composition and current owner availability before
+    /// dispatch. Do not clear the composer or optimistically publish success.
+    fn request_write_note(&mut self, _source: RoomKey) -> Result<(), String> {
+        Err("Original Notes owner unavailable; draft retained".into())
+    }
+    /// Query the retained original Notes identity without repeating its write.
+    fn request_notes_refresh(&mut self, _source: RoomKey) -> Result<(), String> {
+        Err("Original Notes result is unavailable".into())
+    }
+    /// Request cancellation through the existing owner, without inventing a
+    /// terminal outcome or treating this as rollback of a possible saved note.
+    fn request_notes_cancel(&mut self, _source: RoomKey) -> Result<(), String> {
+        Err("No original Notes task is available to cancel".into())
+    }
     /// Nonblocking: consume already received observations and evaluate age.
     /// Called outside Draw and without a live mutable workspace borrow.
     fn poll_console(&mut self) -> NativeConsoleObservation;
@@ -96,6 +185,8 @@ pub(crate) fn bounded_console(
     observation
 }
 
+#[cfg(feature = "ui")]
+pub(crate) mod chat_controls;
 #[cfg(feature = "ui")]
 pub(crate) mod render;
 #[cfg(all(feature = "ui", target_os = "linux"))]

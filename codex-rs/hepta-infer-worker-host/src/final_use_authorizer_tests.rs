@@ -251,3 +251,43 @@ pub(crate) async fn independent_test_authorizer(
     });
     Ok((authorizer, issuer))
 }
+
+#[cfg(target_os = "linux")]
+fn current_process_identity() -> Result<IssuerProcessIdentityConfig> {
+    let snapshot = capture_issuer_process_identity(std::process::id())?;
+    Ok(IssuerProcessIdentityConfig {
+        executable_sha256: snapshot.executable_sha256,
+        cgroup_sha256: snapshot.cgroup_sha256,
+        boot_id_sha256: snapshot.boot_id_sha256,
+    })
+}
+
+#[cfg(target_os = "linux")]
+#[test]
+fn linux_issuer_process_identity_rejects_same_uid_substitution() -> Result<()> {
+    let expected = current_process_identity()?;
+    let guard = validate_connected_issuer_process(Some(std::process::id()), Some(&expected))?
+        .ok_or("expected a process identity guard")?;
+    guard.revalidate()?;
+
+    let mut wrong_executable = expected.clone();
+    wrong_executable.executable_sha256 = "1".repeat(64);
+    assert!(
+        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_executable),)
+            .is_err()
+    );
+
+    let mut wrong_cgroup = expected.clone();
+    wrong_cgroup.cgroup_sha256 = "2".repeat(64);
+    assert!(
+        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_cgroup)).is_err()
+    );
+
+    let mut wrong_boot = expected;
+    wrong_boot.boot_id_sha256 = "3".repeat(64);
+    assert!(
+        validate_connected_issuer_process(Some(std::process::id()), Some(&wrong_boot)).is_err()
+    );
+    assert!(validate_connected_issuer_process(None, Some(&wrong_boot)).is_err());
+    Ok(())
+}

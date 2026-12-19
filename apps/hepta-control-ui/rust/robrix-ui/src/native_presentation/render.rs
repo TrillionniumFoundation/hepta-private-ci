@@ -1,8 +1,11 @@
 use super::NativeChatComposition;
 use super::OwnedComposition;
 use super::bounded_console;
+use super::chat_controls::ChatIntent;
+use super::chat_controls::Controls;
 use crate::native_launch::LaunchMode;
 use crate::native_launch::RunOutcome;
+use crate::presentation::RoomKey;
 use hepta_control_core::chat::WorkspaceTab;
 use makepad_widgets::*;
 use std::cell::RefCell;
@@ -114,6 +117,93 @@ impl RendererPresentation {
     ) {
         if self.closed || matches!(event, Event::Draw(_)) {
             return;
+        }
+        if let Event::Actions(actions) = event {
+            for action in actions.iter() {
+                let controls = cx.global::<Controls>().clone();
+                let result = match action.as_widget_action().cast::<ChatIntent>() {
+                    ChatIntent::Submit(room)
+                        if controls.permits_submit(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_send(room)
+                    }
+                    ChatIntent::Interrupt(room)
+                        if controls.permits_interrupt(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_interrupt(room)
+                    }
+                    ChatIntent::EarlierHistory(room)
+                        if controls
+                            .permits_earlier_history(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_earlier_history(room)
+                    }
+                    ChatIntent::LatestHistory(room)
+                        if controls.permits_latest_history(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_latest_history(room)
+                    }
+                    ChatIntent::WriteNote(room)
+                        if controls.permits_write_note(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_write_note(room)
+                    }
+                    ChatIntent::NotesRefresh(room)
+                        if controls.permits_notes_refresh(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_notes_refresh(room)
+                    }
+                    ChatIntent::NotesCancel(room)
+                        if controls.permits_notes_cancel(room, composition.inner.workspace()) =>
+                    {
+                        composition.inner.request_notes_cancel(room)
+                    }
+                    ChatIntent::Approval(room, id, decision)
+                        if controls.permits_approval(
+                            room,
+                            &id,
+                            decision,
+                            composition.inner.workspace(),
+                        ) =>
+                    {
+                        composition.inner.request_approval(room, &id, decision)
+                    }
+                    _ => continue,
+                };
+                if let Err(error) = result {
+                    composition.inner.workspace_mut().presentation_note = Some(error);
+                }
+            }
+        }
+        let availability = composition.inner.poll_chat();
+        let approval = composition.inner.pending_approval();
+        let mut notes = composition.inner.notes_view();
+        if let Some(notes) = &mut notes {
+            // Bounded display text is not a transcript or an effect receipt.
+            let mut end = notes.status.len().min(4096);
+            while !notes.status.is_char_boundary(end) {
+                end -= 1;
+            }
+            notes.status.truncate(end);
+        }
+        let workspace = composition.inner.workspace();
+        let controls = Controls {
+            room: Some(RoomKey {
+                epoch: workspace.presentation_epoch(),
+                local_id: workspace.active_id(),
+            }),
+            availability,
+            approval,
+            notes,
+        };
+        if *cx.global::<Controls>() != controls {
+            *cx.global::<Controls>() = controls;
+            ui.redraw(cx);
+        }
+        if matches!(event, Event::Signal) || self.timer.is_event(event).is_some() {
+            // Timeline deltas need a repaint even while capabilities remain
+            // unchanged. This uses the existing bounded poll/signal cadence.
+            ui.redraw(cx);
         }
         // Inspect refresh only after the original ImeRouter/widget dispatch.
         // No second key/IME pipeline is installed by the Desktop adapter.

@@ -159,7 +159,7 @@ impl ObjectiveRuntimeHost {
     ) -> Result<(), AgentdError> {
         // Startup attaches the durable service before App Server readiness.
         // Runtime projection is deferred until the daemon owner admits runs.
-        if !agentd.automation_admission_ready()? {
+        if !agentd.objective_admission_ready()? {
             return Ok(());
         }
         let trust = authbus_ingress::attached(agentd)?.trust(agentd)?;
@@ -236,7 +236,7 @@ impl ObjectiveRuntimeHost {
         request: AuthBusObjectiveIngress,
         current_generation: u64,
     ) -> Result<ObjectiveStartResult, AgentdError> {
-        authbus_ingress::require_ready(agentd)?;
+        authbus_ingress::require_objective_ready(agentd)?;
         let now_ms = authbus_ingress::now_ms()?;
         let payload = objective_payload(agentd.identity(), &request.body, current_generation)?;
         if request.expires_at_ms <= now_ms || request.expires_at_ms.saturating_sub(now_ms) > 300_000
@@ -407,7 +407,7 @@ impl ObjectiveRuntimeHost {
             (published, record)
         };
 
-        authbus_ingress::require_ready(agentd)?;
+        authbus_ingress::require_objective_ready(agentd)?;
         let current = authbus.trust(agentd)?;
         if !authentication_is_current(
             &record,

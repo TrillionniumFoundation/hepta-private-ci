@@ -32,6 +32,9 @@ use crate::neuron_generation_service::BoundGenerationOwner;
 use crate::neuron_generation_service::GenerationRuntimeOwner;
 use crate::state::neuron_generation::NeuronGenerationProjection;
 
+#[path = "neuron_generation_runtime_custody.rs"]
+mod custody;
+
 #[cfg(unix)]
 #[path = "neuron_generation_learning_readback.rs"]
 mod learning_readback;
@@ -361,6 +364,7 @@ pub struct NeuronGenerationRuntimeBootstrapV2 {
     pub(crate) receiver: mpsc::Receiver<GenerationCommand>,
     pub(crate) projection: Arc<NeuronGenerationProjection>,
     control_endpoint: Option<mpsc::Sender<GenerationCommand>>,
+    native_owner_lifetime: Arc<custody::GenerationOwnerLifetime>,
     // Keep the original process owner locked until the actual journal/control
     // owner and its queued work are dropped, including cancellation before join.
     process_writer_lifetime: Option<Arc<std::fs::File>>,
@@ -464,6 +468,10 @@ where
         #[cfg(unix)]
         learning_publication,
     });
+    let native_owner_lifetime = Arc::new(custody::GenerationOwnerLifetime::new(owner));
+    let owner = Box::new(custody::RetainedGenerationOwner::new(Arc::clone(
+        &native_owner_lifetime,
+    )));
     Ok((
         handle,
         NeuronGenerationRuntimeBootstrapV2 {
@@ -472,6 +480,7 @@ where
             receiver,
             projection,
             control_endpoint: None,
+            native_owner_lifetime,
             process_writer_lifetime: None,
         },
     ))
@@ -489,8 +498,24 @@ impl NeuronGenerationRuntimeBootstrapV2 {
                 "generation bootstrap process writer changed".into(),
             ));
         }
+        self.native_owner_lifetime
+            .bind_process_writer(Arc::clone(&writer))?;
         self.process_writer_lifetime = Some(writer);
         Ok(self)
+    }
+
+    // The weak owner avoids a runtime/worker cycle. The second value holds only
+    // the original process File slot through the control actor's actual join.
+    #[cfg(target_os = "linux")]
+    pub(crate) fn native_lifetime_resources(
+        &self,
+    ) -> (std::sync::Weak<dyn Send + Sync>, Arc<dyn Send + Sync>) {
+        let owner = Arc::clone(&self.native_owner_lifetime);
+        let owner: Arc<dyn Send + Sync> = owner;
+        (
+            Arc::downgrade(&owner),
+            self.native_owner_lifetime.writer_resource(),
+        )
     }
 
     /// Explicitly expose bounded commands through this Agentd's private control

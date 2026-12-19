@@ -636,3 +636,7 @@ fn actor_loss_closes_the_owner_without_reissuing_an_uncertain_operation() {
     assert_eq!(worker.calls.load(Ordering::Acquire), 0);
     checked(reopened.shutdown());
 }
+
+#[cfg(unix)]
+#[path = "cell_generation_retained_resource_tests.rs"]
+mod retained_resource_tests;

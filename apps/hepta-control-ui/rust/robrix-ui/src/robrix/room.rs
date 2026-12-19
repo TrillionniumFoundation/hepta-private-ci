@@ -2,6 +2,7 @@
 // Copyright 2023–2026 Project Robius Developers. MIT; see ../../licenses/ROBRIX-MIT.txt.
 // Source: src/home/room_screen.rs:235–383,654–740. Adapted message profile/content
 // hierarchy, virtual PortalList and room timeline/composer ownership. No Matrix behavior.
+use super::composer_transaction::ComposerTransaction;
 use crate::presentation::PresentationAction;
 use crate::presentation::PresentationCommand;
 use crate::presentation::RoomKey;
@@ -16,6 +17,11 @@ use hepta_control_core::chat_timeline::Role;
 #[cfg(feature = "ui-fixtures")]
 use makepad_widgets::makepad_platform::script::res::CxScriptResourceData;
 use makepad_widgets::*;
+// The pinned Makepad field parser requires a simple type identifier.
+#[cfg(feature = "native-presentation")]
+type RoomChatControls = crate::native_presentation::chat_controls::RenderedControls;
+#[cfg(not(feature = "native-presentation"))]
+type RoomChatControls = ();
 script_mod! {
  use mod.prelude.widgets.*
  use mod.widgets.*
@@ -115,6 +121,20 @@ script_mod! {
     }}
    timeline_and_input_bar := View {
     width: Fill height: Fill flow: Down
+    history_navigation := View {visible: false width: Fill height: Fit flow: Flow.Right{wrap: true} spacing: 8 padding: Inset{left: 20, right: 20, top: 6, bottom: 6}
+     earlier_history_button := mod.widgets.AuroraButton {visible: false text: "Earlier messages"}
+     latest_history_button := mod.widgets.AuroraButton {visible: false text: "Latest messages"}
+    }
+    original_approval := View {visible: false width: Fill height: Fit flow: Down padding: 12 spacing: 8
+     original_approval_title := Label {width: Fill height: Fit draw_text.color: COLOR_TEXT}
+     original_approval_scroll := ScrollYView {width: Fill height: 160 flow: Down
+      original_approval_details := Label {width: Fill height: Fit flow: Flow.Right{wrap: true} draw_text.color: COLOR_TEXT}
+     }
+     original_approval_actions := View {width: Fill height: Fit flow: Flow.Right{wrap: true} spacing: 8
+      original_approval_accept := mod.widgets.AuroraButton {text: "Approve once"}
+      original_approval_decline := mod.widgets.AuroraButton {text: "Decline"}
+     }
+    }
     empty_state := Label {width: Fill height: Fit padding: 24 flow: Flow.Right{wrap: true} draw_text.color: COLOR_TEXT text: "Your conversation starts here. Write a local draft below."}
     timeline := mod.widgets.Timeline {}
     jump_to_latest := mod.widgets.AuroraButton {visible: false text: "Jump to latest"}
@@ -122,6 +142,17 @@ script_mod! {
      visible: false width: Fill height: Fit flow: Right spacing: 8 padding: Inset{left:20,right:20,top:4,bottom:4}
      objective_cancel := mod.widgets.AuroraButton {text:"Cancel request"}
      objective_refresh := mod.widgets.AuroraButton {text:"Refresh request"}
+    }
+    original_notes := View {visible: false width: Fill height: Fit flow: Down padding: Inset{left: 20, right: 20, top: 6, bottom: 6} spacing: 6
+     original_notes_title := Label {width: Fill height: Fit draw_text.color: COLOR_TEXT text: "Notes / 笔记 · 使用当前草稿"}
+     original_notes_status_scroll := ScrollYView {width: Fill height: 88 flow: Down
+      original_notes_status := Label {width: Fill height: Fit flow: Flow.Right{wrap: true} draw_text.color: COLOR_TEXT}
+     }
+     original_notes_actions := View {width: Fill height: Fit flow: Flow.Right{wrap: true} spacing: 8
+      original_notes_write := mod.widgets.AuroraButton {text: "写入笔记"}
+      original_notes_refresh := mod.widgets.AuroraButton {text: "核对结果"}
+      original_notes_cancel := mod.widgets.AuroraButton {text: "取消笔记任务"}
+     }
     }
     room_input_bar := mod.widgets.RoomInputBar {}
    }
@@ -272,9 +303,32 @@ pub struct RoomScreen {
     scroll_tracker: UserScrollTracker,
     #[rust]
     pending_tail_redraw: Option<(NextFrame, RoomKey, f64)>,
+    #[rust]
+    composer_transaction: ComposerTransaction,
+    #[rust]
+    chat_controls: RoomChatControls,
 }
 impl Widget for RoomScreen {
     fn handle_event(&mut self, cx: &mut Cx, event: &Event, scope: &mut Scope) {
+        #[cfg(not(feature = "native-ime-sdk"))]
+        let mut composition_commit = None;
+        if let Some(workspace) = scope.data.get_mut::<ChatWorkspace>() {
+            let input = self.view.text_input(cx, ids!(message_input));
+            self.composer_transaction
+                .checkpoint(&input, workspace, self.active_key);
+            // A full-state commit can end preedit without changing its text,
+            // so the pinned SDK emits no Changed action for that transition.
+            #[cfg(not(feature = "native-ime-sdk"))]
+            if input.is_composing()
+                && input.area().is_valid(cx)
+                && cx.key_focus() == input.area()
+                && matches!(event, Event::TextInput(event)
+                    if event.full_state_sync.as_ref().is_some_and(|state|
+                        state.composition.is_none() && state.text == input.text()))
+            {
+                composition_commit = self.active_key.map(|key| (key, input.widget_uid()));
+            }
+        }
         self.view.handle_event(cx, event, scope);
         let Some(workspace) = scope.data.get_mut::<ChatWorkspace>() else {
             return;
@@ -283,6 +337,18 @@ impl Widget for RoomScreen {
             return;
         };
         let input = self.view.text_input(cx, ids!(message_input));
+        #[cfg(not(feature = "native-ime-sdk"))]
+        if composition_commit == Some((source, input.widget_uid()))
+            && input.area().is_valid(cx)
+            && cx.key_focus() == input.area()
+            && !input.is_composing()
+        {
+            // Publish the SDK's accepted final text through the existing owner
+            // transaction, including RoomKey validation and rejection rollback.
+            self.composer_transaction
+                .edit(cx, &input, workspace, source, input.text());
+            self.view.redraw(cx);
+        }
         let follow_latest = workspace
             .timeline()
             .is_none_or(|timeline| timeline.scroll.at_end);
@@ -316,7 +382,6 @@ impl Widget for RoomScreen {
                 self.view.redraw(cx);
             }
         }
-        let mut apply = |command| apply_action(workspace, PresentationAction { source, command });
         if let Event::Actions(actions) = event {
             let list = self.view.portal_list(cx, ids!(list));
             if list.scrolled(actions) {
@@ -325,7 +390,13 @@ impl Widget for RoomScreen {
                 let travel = list.user_scroll_travel();
                 if let Some(at_end) = self.scroll_tracker.observe(travel, list.is_at_end()) {
                     self.pending_tail_redraw = None;
-                    let _result = apply(PresentationCommand::UserScrolled { at_end });
+                    let _result = apply_action(
+                        workspace,
+                        PresentationAction {
+                            source,
+                            command: PresentationCommand::UserScrolled { at_end },
+                        },
+                    );
                     #[cfg(feature = "ui-fixtures")]
                     log!(
                         "HEPTA_FIXTURE_SCROLL_ACTION room={} epoch={} at_end={} result={:?}",
@@ -374,20 +445,26 @@ impl Widget for RoomScreen {
                 );
             }
             if self.view.button(cx, ids!(jump_to_latest)).clicked(actions) {
-                apply(PresentationCommand::JumpToLatest);
+                apply_action(
+                    workspace,
+                    PresentationAction {
+                        source,
+                        command: PresentationCommand::JumpToLatest,
+                    },
+                );
                 list.set_tail_range(true);
                 list.scroll_to_end(cx);
             }
-            if let Some(text) = input.changed(actions) {
-                apply(PresentationCommand::Edit(text));
+            #[cfg(feature = "native-ime-sdk")]
+            for outcome in input.edit_outcomes(actions) {
+                self.composer_transaction
+                    .outcome(cx, &input, workspace, outcome);
                 self.view.redraw(cx);
             }
-            if self
-                .view
-                .button(cx, ids!(send_message_button))
-                .clicked(actions)
-            {
-                apply(PresentationCommand::RequestSend);
+            #[cfg(not(feature = "native-ime-sdk"))]
+            if let Some(text) = input.changed(actions) {
+                self.composer_transaction
+                    .edit(cx, &input, workspace, source, text);
                 self.view.redraw(cx);
             }
             if self
@@ -395,7 +472,13 @@ impl Widget for RoomScreen {
                 .button(cx, ids!(objective_cancel))
                 .clicked(actions)
             {
-                apply(PresentationCommand::RequestObjectiveCancel);
+                apply_action(
+                    workspace,
+                    PresentationAction {
+                        source,
+                        command: PresentationCommand::RequestObjectiveCancel,
+                    },
+                );
                 self.view.redraw(cx);
             }
             if self
@@ -403,11 +486,37 @@ impl Widget for RoomScreen {
                 .button(cx, ids!(objective_refresh))
                 .clicked(actions)
             {
-                apply(PresentationCommand::RequestObjectiveRefresh);
+                apply_action(
+                    workspace,
+                    PresentationAction {
+                        source,
+                        command: PresentationCommand::RequestObjectiveRefresh,
+                    },
+                );
                 self.view.redraw(cx);
             }
-            if input.returned(actions).is_some() && !input.is_composing() {
-                apply(PresentationCommand::RequestSend);
+            let returned = input.returned(actions).is_some() && !input.is_composing();
+            let send_requested = returned
+                || self
+                    .view
+                    .button(cx, ids!(send_message_button))
+                    .clicked(actions);
+            #[cfg(feature = "native-presentation")]
+            let dispatched = crate::native_presentation::chat_controls::dispatch(
+                cx, &self.view, actions, returned, workspace, source,
+            );
+            #[cfg(not(feature = "native-presentation"))]
+            let dispatched = false;
+            if send_requested && !dispatched {
+                // The current Objective/local-refusal path is selected once.
+                // Its error is never a reason to enqueue a native chat request.
+                apply_action(
+                    workspace,
+                    PresentationAction {
+                        source,
+                        command: PresentationCommand::RequestSend,
+                    },
+                );
                 self.view.redraw(cx);
             }
         }
@@ -421,6 +530,7 @@ impl Widget for RoomScreen {
             let widget_id = self.widget_uid();
             let switch_view = cx.global::<RoomViewMemory>().last_widget != Some(widget_id);
             if self.active_key != Some(key) || switch_view {
+                self.composer_transaction.reset();
                 let list = self.view.portal_list(cx, ids!(list));
                 self.pending_tail_redraw = None;
                 self.scroll_tracker.reset(list.user_scroll_travel());
@@ -469,9 +579,15 @@ impl Widget for RoomScreen {
             self.view
                 .widget(cx, ids!(objective_controls))
                 .set_visible(cx, presentation.composer.objective_installed);
-            self.view
-                .button(cx, ids!(send_message_button))
-                .set_enabled(cx, presentation.composer.objective_can_submit);
+            #[cfg(feature = "native-presentation")]
+            self.chat_controls.draw(cx, &self.view, workspace, key);
+            #[cfg(not(feature = "native-presentation"))]
+            {
+                let _ = &self.chat_controls;
+                self.view
+                    .button(cx, ids!(send_message_button))
+                    .set_enabled(cx, presentation.composer.objective_can_submit);
+            }
             self.view
                 .button(cx, ids!(objective_cancel))
                 .set_visible(cx, presentation.composer.objective_can_cancel);
@@ -899,3 +1015,11 @@ impl Widget for RoomScreen {
         DrawStep::done()
     }
 }
+
+#[cfg(all(test, feature = "native-presentation"))]
+#[path = "room_native_controls_tests.rs"]
+mod native_controls_tests;
+
+#[cfg(test)]
+#[path = "room_ime_commit_tests.rs"]
+mod ime_commit_tests;

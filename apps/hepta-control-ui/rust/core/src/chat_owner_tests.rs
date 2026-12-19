@@ -1,5 +1,8 @@
 use super::*;
 
+#[path = "chat_owner_recovery_tests.rs"]
+mod recovery;
+
 fn scope() -> OwnerScope {
     OwnerScope {
         principal_id: "human:one".into(),
@@ -492,5 +495,30 @@ fn utf8_and_json_escaping_are_bounded_without_truncation_or_secret_debug() {
     assert_eq!(
         adapter.begin_submit(original, 1000),
         Err(ChatOwnerError::Unavailable)
+    );
+}
+
+#[test]
+fn known_signed_identity_survives_lost_first_ack_for_lookup_only() {
+    let mut adapter = adapter();
+    let ticket = dispatched(adapter.begin_submit(envelope("lost-ack"), 1000).unwrap());
+    adapter
+        .retain_delivery_identity(&ticket, [7; 32], 1000)
+        .unwrap();
+    assert_eq!(
+        adapter.view("lost-ack", 1000).unwrap().state,
+        DeliveryState::Sending
+    );
+    adapter.mark_unknown(&ticket).unwrap();
+    assert_eq!(
+        adapter.view("lost-ack", 1000).unwrap().state,
+        DeliveryState::Unknown
+    );
+    let lookup = dispatched(adapter.begin_status("lost-ack", 1001).unwrap());
+    assert_eq!(lookup.kind(), DispatchKind::DeliveryStatus);
+    assert_eq!(lookup.delivery_id(), Some([7; 32]));
+    assert_eq!(
+        adapter.retain_delivery_identity(&lookup, [8; 32], 1001),
+        Err(ChatOwnerError::BindingMismatch)
     );
 }

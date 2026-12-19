@@ -62,6 +62,7 @@ pub enum LocalModelError {
     GrantExpired,
     GrantNotYetValid,
     GrantRevoked,
+    GrantReplay,
     AuthorityEpochMismatch,
     RevocationRollback,
     WorkerBindingMismatch,
@@ -204,6 +205,7 @@ struct AuthorityState {
     revocation_revision: u64,
     revocation_head_digest: String,
     revoked_grant_ids: BTreeSet<String>,
+    consumed_nonces: BTreeSet<String>,
 }
 
 impl ResourceGrantVerifier {
@@ -233,6 +235,7 @@ impl ResourceGrantVerifier {
                 revocation_revision,
                 revocation_head_digest,
                 revoked_grant_ids,
+                consumed_nonces: BTreeSet::new(),
             })),
         })
     }
@@ -312,6 +315,29 @@ impl ResourceGrantVerifier {
                 &Signature::from_bytes(&signed.signature),
             )
             .map_err(|_| LocalModelError::InvalidSignature)?;
+        {
+            // Verification and nonce admission use the same live authority.
+            // Recheck after signature validation so an intervening revocation
+            // update cannot admit a grant against an obsolete frontier.
+            let mut state = self
+                .state
+                .lock()
+                .map_err(|_| LocalModelError::LockPoisoned)?;
+            if signed.claims.authority_epoch != state.authority_epoch {
+                return Err(LocalModelError::AuthorityEpochMismatch);
+            }
+            if signed.claims.revocation_revision != state.revocation_revision
+                || signed.claims.revocation_head_digest != state.revocation_head_digest
+            {
+                return Err(LocalModelError::RevocationRollback);
+            }
+            if state.revoked_grant_ids.contains(&signed.claims.grant_id) {
+                return Err(LocalModelError::GrantRevoked);
+            }
+            if !state.consumed_nonces.insert(signed.claims.nonce.clone()) {
+                return Err(LocalModelError::GrantReplay);
+            }
+        }
         let mut witness = signed.claims.signing_bytes();
         witness.extend_from_slice(&signed.signature);
         Ok(VerifiedResourceGrant {
@@ -1880,7 +1906,10 @@ fn validate_run_request(
 ) -> Result<(), LocalModelError> {
     validate_identity(&request.request_id, "request")?;
     validate_digest(&request.input_digest, "input")?;
-    if request.input_digest != input.digest()
+    let input_bytes =
+        u64::try_from(input.bytes().len()).map_err(|_| LocalModelError::ArithmeticOverflow)?;
+    if input_bytes > request.maximum_transient_memory_bytes
+        || request.input_digest != input.digest()
         || request.maximum_tokens == 0
         || request.maximum_tokens > grant.claims().maximum_tokens_per_request
         || request.maximum_usage_units == 0

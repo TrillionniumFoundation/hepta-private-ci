@@ -19,7 +19,12 @@ ui = ["dep:makepad-widgets"]
 ui-fixtures = ["hepta-control-core/ui-fixtures"]
 native-host = []
 native-presentation = []
+# Explicit prepared SDK only; see NATIVE_IME_SOURCE.md. Default Git SDK is unchanged.
+native-ime-sdk = ["ui", "native-presentation"]
 
 [dependencies]
 makepad-widgets = { git = "https://github.com/kevinaboos/makepad", rev = "337566c8b25d47f7e4fff6a202157b65bf183330", features = ["serde"], optional = true }
 hepta-control-core = { path = "../core" }
+
+[dev-dependencies]
+insta = "1.46.3"

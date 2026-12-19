@@ -262,3 +262,67 @@ fn default_sandbox_never_executes() {
     let verified = verifier().verify_and_bind(&click(1)).expect("verified");
     assert_eq!(sandbox.submit(verified), Err(SandboxErrorV1::NotConfigured));
 }
+
+#[test]
+fn proposal_digest_preserves_the_wire_contract_for_a_full_mixed_batch() {
+    let actions: Vec<_> = (1..=MAX_PROPOSAL_ACTIONS)
+        .map(|index| {
+            let mut action = click(u64::try_from(index).expect("bounded action index"));
+            action.arguments = match index % 5 {
+                0 => ActionArgumentsV1::ReadAccessibilityTree,
+                1 => action.arguments,
+                2 => ActionArgumentsV1::TypeText {
+                    text: "界".repeat(53),
+                },
+                3 => ActionArgumentsV1::Scroll { delta: -12 },
+                _ => ActionArgumentsV1::CaptureRegion {
+                    x: -3,
+                    y: 7,
+                    width: 32,
+                    height: 16,
+                },
+            };
+            action
+        })
+        .collect();
+    let binding = verifier();
+    let mut wire = b"hepta.compiled-use.proposal.v1\0".to_vec();
+    wire.extend_from_slice(&binding.generation.to_be_bytes());
+    wire.extend_from_slice(binding.grant.digest.as_array());
+    for action in &actions {
+        wire.extend_from_slice(&action.encode().expect("fixed ABI frame"));
+    }
+    let expected = CompiledUseProposalV1 {
+        generation: binding.generation,
+        capability_digest: binding.grant.digest,
+        actions: actions.clone(),
+        proposal_digest: Digest32::of_bytes(&wire),
+        authority: AuthorityPosture::DENY_ALL,
+    };
+    let proposal = propose_compiled_use_v1(binding, actions).expect("bounded proposal");
+    assert_eq!(proposal, expected);
+    assert_eq!(verify_compiled_use_proposal_v1(binding, &proposal), Ok(()));
+    assert_eq!(proposal, expected);
+}
+
+#[test]
+fn borrowed_proposal_validation_preserves_input_on_typed_bound_rejection() {
+    let original = propose_compiled_use_v1(verifier(), vec![click(1)]).expect("proposal");
+    let mut too_many = original.clone();
+    too_many.actions = vec![click(1); MAX_PROPOSAL_ACTIONS + 1];
+    let mut text_too_large = original;
+    text_too_large.actions[0].arguments = ActionArgumentsV1::TypeText {
+        text: "界".repeat(54),
+    };
+    for (proposal, error) in [
+        (too_many, ActionErrorV1::ProposalLimit),
+        (text_too_large, ActionErrorV1::TextLimit),
+    ] {
+        let before = proposal.clone();
+        assert_eq!(
+            verify_compiled_use_proposal_v1(verifier(), &proposal),
+            Err(error)
+        );
+        assert_eq!(proposal, before);
+    }
+}

@@ -33,6 +33,8 @@ mod desktop_startup;
 #[cfg(target_os = "linux")]
 mod notes_document_observer;
 #[cfg(target_os = "linux")]
+mod notes_organ;
+#[cfg(target_os = "linux")]
 mod notes_recovery_process;
 #[cfg(target_os = "linux")]
 mod notes_recovery_selection;
@@ -56,6 +58,10 @@ pub use desktop_startup::AgentdDesktopStartupRelease;
 pub use notes_bootstrap::AgentdNotesStartupRelease;
 #[cfg(target_os = "linux")]
 pub use notes_document_observer::AgentdNotesDocumentObserver;
+#[cfg(target_os = "linux")]
+pub use notes_organ::run_notes_organ;
+#[cfg(target_os = "linux")]
+pub use notes_organ::run_notes_organ_with_previous_recovery;
 #[cfg(target_os = "linux")]
 pub use notes_recovery_process::AgentdNotesPreviousRecoveryLaunch;
 #[cfg(target_os = "linux")]
@@ -351,6 +357,14 @@ mod neuron_generation_update_live;
 #[cfg(unix)]
 mod neuron_generation_update_selection;
 mod neuron_runtime;
+#[cfg(target_os = "linux")]
+mod neuron_v13_generation_bootstrap;
+#[cfg(target_os = "linux")]
+mod neuron_v13_generation_initial;
+#[cfg(target_os = "linux")]
+mod neuron_v13_generation_update;
+#[cfg(target_os = "linux")]
+mod neuron_v13_generation_update_runtime;
 #[cfg(feature = "frozen-credit-preview")]
 mod objective_frozen_credit;
 mod objective_input_replay;
@@ -769,6 +783,50 @@ pub use neuron_generation_update_selection::AgentdGenerationSelectionObservation
 #[cfg(unix)]
 pub use neuron_generation_update_selection::AgentdSelectedGenerationV1;
 pub use neuron_runtime::AgentdNeuronOwner;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_bootstrap::AgentdV13GenerationBootstrapConfigV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_bootstrap::AgentdV13GenerationWorkerV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_bootstrap::V13GenerationOwnerFilesV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_bootstrap::V13GenerationOwnerModeV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_bootstrap::bootstrap_agentd_v13_generation_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_bootstrap::prepare_agentd_v13_generation_worker_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_initial::PreparedAgentdV13GenerationInitialV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_initial::ReadyAgentdV13GenerationInitialV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_initial::prepare_agentd_v13_generation_initial_forward_recovery_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_initial::prepare_agentd_v13_generation_initial_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_initial::recover_agentd_v13_generation_initial_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::AgentdV13GenerationUpdateInputsV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::PreparedAgentdV13GenerationUpdateV1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::prepare_agentd_v13_generation_cold_drained_update_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::prepare_agentd_v13_generation_cold_same_model_task_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::prepare_agentd_v13_generation_cold_update_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::prepare_agentd_v13_generation_drained_update_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::prepare_agentd_v13_generation_forward_recovery_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::prepare_agentd_v13_generation_same_model_task_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::prepare_agentd_v13_generation_update_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update::recover_agentd_v13_generation_update_v1;
+#[cfg(target_os = "linux")]
+pub use neuron_v13_generation_update_runtime::ReadyAgentdV13GenerationUpdateV1;
 pub use objective_input_replay::AgentdObjectiveReplayInputV1;
 pub use objective_input_replay::AgentdStoredObjectiveInputV1;
 pub use objective_input_replay::ObjectiveInputReplayErrorV1;

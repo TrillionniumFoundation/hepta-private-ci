@@ -270,4 +270,33 @@ impl AgentdConfig {
         }
         Ok(())
     }
+    /// The dedicated Notes process uses the current finite-application guards.
+    /// Refuse configured services this entry would otherwise silently discard.
+    #[cfg(target_os = "linux")]
+    pub(crate) fn require_notes_organ_profile(&self) -> Result<(), AgentdError> {
+        self.require_finite_application_profile()?;
+        if self.notes_objective.is_none()
+            || self.desktop_objective.is_some()
+            || self.original_notes_seed_only
+            || self.memory_federation_host_profile != MemoryFederationHostProfile::default()
+            || self.notes_ui.is_some()
+            || self.notes_thread_tools.is_some()
+            || self.desktop_thread_tools.is_some()
+            || self.compaction_recovery_runtime.is_some()
+            || self.shared_terminal_bootstrap.is_some()
+            || self.native_memory_cell.is_some()
+            || self.native_memory_registration.is_some()
+            || self.native_memory_process_host.is_some()
+            || self.intelligence_physical_host.is_some()
+            || self.original_q24_outcome_control.is_some()
+            || self.original_q24_completed_history.is_some()
+            || self.original_source_close.is_some()
+            || self.original_source_capture.is_some()
+        {
+            return Err(AgentdError::Invalid(
+                "Notes Organ requires its dedicated original Notes owners without an App Server or another execution service".into(),
+            ));
+        }
+        Ok(())
+    }
 }

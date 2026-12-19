@@ -247,6 +247,17 @@ pub(crate) fn require_ready(state: &AgentdState) -> Result<(), AgentdError> {
     Ok(())
 }
 
+/// Only the explicitly composed finite Objective owner may be ready without
+/// App Server. Text ingress and ordinary automation readiness remain separate.
+pub(crate) fn require_objective_ready(state: &AgentdState) -> Result<(), AgentdError> {
+    if !state.objective_admission_ready()? {
+        return Err(invalid(
+            "objective admission is unavailable for this Agent generation",
+        ));
+    }
+    Ok(())
+}
+
 pub(crate) fn payload(body: &AuthBusTextBody) -> Result<Vec<u8>, AgentdError> {
     if body.spawn_generation == 0
         || body.thread_id.is_empty()
