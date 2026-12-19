@@ -16,7 +16,6 @@ use codex_app_server_protocol::ServerDiagnosticsResponse;
 use codex_app_server_protocol::ThreadStartParams;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 const READ_TIMEOUT: Duration = Duration::from_secs(20);
@@ -24,7 +23,7 @@ const READ_TIMEOUT: Duration = Duration::from_secs(20);
 #[tokio::test]
 async fn server_diagnostics_exposes_process_and_registered_thread_gauge() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -71,7 +70,7 @@ async fn server_diagnostics_exposes_process_and_registered_thread_gauge() -> Res
 
 #[tokio::test]
 async fn server_diagnostics_requires_experimental_capability() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build()

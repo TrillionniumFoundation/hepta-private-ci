@@ -14,7 +14,6 @@ use codex_utils_path_uri::PathUri;
 use futures::SinkExt;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::net::TcpListener;
 use tokio::time::timeout;
 use tokio_tungstenite::accept_async;
@@ -112,7 +111,7 @@ async fn environment_info_returns_remote_environment_info() -> Result<()> {
         Ok::<_, anyhow::Error>(())
     });
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -164,7 +163,7 @@ async fn environment_info_accepts_missing_cwd() -> Result<()> {
         Ok::<_, anyhow::Error>(())
     });
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -205,7 +204,7 @@ async fn environment_info_accepts_missing_cwd() -> Result<()> {
 
 #[tokio::test]
 async fn environment_info_rejects_unknown_environment() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -242,7 +241,7 @@ async fn environment_info_rejects_unknown_environment() -> Result<()> {
 async fn environment_info_reports_connection_failure() -> Result<()> {
     let listener = TcpListener::bind("127.0.0.1:0").await?;
     let exec_server_url = format!("ws://{}", listener.local_addr()?);
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()

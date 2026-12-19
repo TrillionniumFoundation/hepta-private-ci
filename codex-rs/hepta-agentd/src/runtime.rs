@@ -444,6 +444,7 @@ pub async fn run(
     // The single task host owns cancellation and joining on every exit path.
     // All fallible owner opens and control binding above precede task startup.
     let mut tasks = RuntimeTasks::new(cancellation.clone(), TASK_SHUTDOWN_GRACE)?;
+    let app_completion = state.app_server_drain_handle();
     let startup: Result<(), AgentdError> = async {
         if let Some((owner, _)) = circuit_task_runtime {
             tasks.spawn_required(
@@ -493,7 +494,7 @@ pub async fn run(
         let app_drain = state.app_server_drain_handle();
         let app_lifetime = cancellation.clone();
         tasks.spawn_required("codex-app-server", async move {
-            run_app_server(
+            let app = run_app_server(
                 app_identity,
                 arg0_paths,
                 cognitive_runtime,
@@ -501,8 +502,15 @@ pub async fn run(
                 production_writer_host,
                 app_server_socket,
                 app_server_model_tools,
-            )
-            .await
+            );
+            tokio::pin!(app);
+            tokio::select! {
+                outcome = &mut app => outcome,
+                () = app_lifetime.cancelled() => {
+                    app_drain.request_drain();
+                    app.await
+                }
+            }
             .map_err(AgentdError::from)?;
             if app_drain.drained() && app_drain.running_turns() == 0 {
                 // A completed drain is not an unexpected required-service exit.
@@ -565,6 +573,11 @@ pub async fn run(
             // Keep the original startup error, never manufacture an owner ack.
             let _ = factory.require_shutdown_acknowledged();
         }
+        if !app_completion.completed() {
+            return Err(AgentdError::Protocol(format!(
+                "embedded App Server cleanup did not complete after startup failure; clean handoff unavailable; original startup error: {error}"
+            )));
+        }
         return Err(error);
     }
     let outcome = tasks
@@ -582,7 +595,13 @@ pub async fn run(
     let factory_shutdown = native_memory_factory
         .as_ref()
         .map_or(Ok(()), |factory| factory.require_shutdown_acknowledged());
-    outcome.and(native_shutdown).and(factory_shutdown)
+    let result = outcome.and(native_shutdown).and(factory_shutdown);
+    if !app_completion.completed() {
+        return Err(AgentdError::Protocol(format!(
+            "embedded App Server shutdown did not join all owned tasks; clean handoff unavailable; original runtime result: {result:?}"
+        )));
+    }
+    result
 }
 
 fn require_cognitive_retrieval_context_for_mode(

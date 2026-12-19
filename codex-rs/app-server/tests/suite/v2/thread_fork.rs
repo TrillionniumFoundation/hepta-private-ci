@@ -72,7 +72,6 @@ use core_test_support::responses;
 use pretty_assertions::assert_eq;
 use serde_json::Value;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 use wiremock::Mock;
 use wiremock::MockServer;
@@ -120,7 +119,7 @@ async fn list_threads(mcp: &mut TestAppServer) -> Result<ThreadListResponse> {
 #[tokio::test]
 async fn thread_fork_creates_new_thread_and_emits_started() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let preview = "Saved user message";
@@ -302,7 +301,7 @@ async fn thread_fork_preserves_persisted_permission_profile_and_honors_overrides
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
     for history_mode in [ThreadHistoryMode::Legacy, ThreadHistoryMode::Paginated] {
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         MockResponsesConfig::new(&server.uri())
             .with_root_config("default_permissions = \":danger-full-access\"")
             .with_extra_config("[permissions.dev]\nextends = \":read-only\"")
@@ -410,7 +409,7 @@ async fn assert_thread_fork_preserves_persisted_approvals_reviewer(
     history_mode: ThreadHistoryMode,
 ) -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let (source_thread_id, source_turn_id) = {
@@ -576,7 +575,7 @@ async fn assert_thread_fork_at_named_boundary_keeps_only_terminal_prefix(
     history_mode: ThreadHistoryMode,
 ) -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -762,7 +761,7 @@ async fn thread_fork_defers_inherited_active_goal_until_next_turn() -> Result<()
         ]),
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let config_path = codex_home.path().join("config.toml");
     let config = std::fs::read_to_string(&config_path)?;
@@ -989,7 +988,7 @@ async fn thread_fork_defers_inherited_active_goal_until_next_turn() -> Result<()
 #[tokio::test]
 async fn thread_fork_inherits_explicit_source_name_from_session_index() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let conversation_id = create_fake_rollout(
@@ -1032,7 +1031,7 @@ async fn thread_fork_inherits_explicit_source_name_from_session_index() -> Resul
 #[tokio::test]
 async fn thread_fork_can_load_source_by_path() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let preview = "Saved user message";
@@ -1082,7 +1081,7 @@ async fn thread_fork_can_load_source_by_path() -> Result<()> {
 #[tokio::test]
 async fn thread_fork_can_cut_before_unfinished_stored_turn() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let filename_ts = "2025-01-05T12-00-00";
@@ -1155,7 +1154,7 @@ async fn thread_fork_can_cut_before_unfinished_stored_turn() -> Result<()> {
 #[tokio::test]
 async fn thread_fork_emits_restored_token_usage_before_next_turn() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let conversation_id = create_fake_rollout_with_token_usage(
@@ -1208,7 +1207,7 @@ async fn thread_fork_emits_restored_token_usage_before_next_turn() -> Result<()>
 #[tokio::test]
 async fn thread_fork_can_exclude_turns_and_skip_restored_token_usage() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let conversation_id = create_fake_rollout_with_token_usage(
@@ -1256,7 +1255,7 @@ async fn thread_fork_can_exclude_turns_and_skip_restored_token_usage() -> Result
 async fn thread_fork_tracks_thread_initialized_analytics() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config(&format!(r#"chatgpt_base_url = "{}""#, server.uri()))
         .write(codex_home.path())?;
@@ -1312,7 +1311,7 @@ async fn thread_fork_tracks_thread_initialized_analytics() -> Result<()> {
 #[tokio::test]
 async fn thread_fork_rejects_unmaterialized_thread() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let mut mcp = TestAppServer::builder()
@@ -1355,7 +1354,7 @@ async fn thread_fork_rejects_unmaterialized_thread() -> Result<()> {
 #[tokio::test]
 async fn thread_fork_creates_reference_backed_paginated_thread() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let conversation_id = create_fake_paginated_rollout(
@@ -1508,7 +1507,7 @@ async fn assert_thread_fork_freezes_active_paginated_turn_as_interrupted(
     multi_agent_version: MultiAgentVersion,
 ) -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let config = MockResponsesConfig::new(&server.uri());
     let (config, expected_marker_role, thread_source) = match multi_agent_version {
         MultiAgentVersion::V2 => (
@@ -1885,7 +1884,7 @@ async fn assert_thread_fork_freezes_active_paginated_turn_as_interrupted(
 #[tokio::test]
 async fn thread_fork_with_empty_path_uses_thread_id() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let conversation_id = create_fake_rollout(
@@ -1941,7 +1940,7 @@ async fn thread_fork_surfaces_cloud_config_bundle_load_errors() -> Result<()> {
         .mount(&server)
         .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let model_server = create_mock_responses_server_repeating_assistant("Done").await;
     let chatgpt_base_url = format!("{}/backend-api", server.uri());
     MockResponsesConfig::new(&model_server.uri())
@@ -2030,7 +2029,7 @@ async fn assert_thread_fork_ephemeral_remains_pathless_and_omits_listing(
     history_mode: ThreadHistoryMode,
 ) -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let preview = "Saved user message";
@@ -2223,7 +2222,7 @@ async fn assert_thread_fork_ephemeral_remains_pathless_and_omits_listing(
 #[tokio::test]
 async fn thread_fork_rejects_incompatible_boundaries_and_ephemeral_goal_deferral() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let thread_id = create_fake_rollout(
         codex_home.path(),
@@ -2274,7 +2273,7 @@ async fn thread_fork_rejects_incompatible_boundaries_and_ephemeral_goal_deferral
 #[tokio::test]
 async fn pathless_ephemeral_thread_rejects_codex_home_path_after_reload() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
 
     let parent_thread_id = create_fake_rollout(

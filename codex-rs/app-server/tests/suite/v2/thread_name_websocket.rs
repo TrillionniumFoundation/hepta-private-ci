@@ -25,14 +25,13 @@ use codex_core::find_thread_name_by_id;
 use codex_protocol::ThreadId;
 use pretty_assertions::assert_eq;
 use std::path::Path;
-use tempfile::TempDir;
 use tokio::time::Duration;
 use tokio::time::timeout;
 
 #[tokio::test]
 async fn thread_name_updated_broadcasts_for_loaded_threads() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let conversation_id = create_rollout(codex_home.path(), "2025-01-05T12-00-00")?;
 
@@ -98,7 +97,7 @@ async fn thread_name_updated_broadcasts_for_loaded_threads() -> Result<()> {
 #[tokio::test]
 async fn thread_name_updated_broadcasts_for_not_loaded_threads() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     create_config_toml(codex_home.path(), &server.uri(), "never")?;
     let conversation_id = create_rollout(codex_home.path(), "2025-01-05T12-05-00")?;
 

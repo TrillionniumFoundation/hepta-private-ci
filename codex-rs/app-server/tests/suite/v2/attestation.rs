@@ -25,7 +25,6 @@ use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
 use std::collections::VecDeque;
 use std::path::Path;
-use tempfile::TempDir;
 use tokio::time::Duration;
 use tokio::time::timeout;
 
@@ -64,7 +63,7 @@ async fn attestation_generate_round_trip_adds_header_to_responses_websocket_hand
     ])
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_models_cache(codex_home.path())?;
     create_chatgpt_websocket_config(
         codex_home.path(),

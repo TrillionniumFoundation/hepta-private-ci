@@ -92,7 +92,7 @@ fn assert_import_response(response: ExternalAgentConfigImportResponse) -> String
 #[tokio::test]
 async fn external_agent_config_detect_accepts_migration_source_and_defaults_unknown_values()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = external_agent_home(codex_home.path());
     std::fs::create_dir_all(&source_home)?;
     std::fs::write(source_home.join("CLAUDE.md"), "project instructions")?;
@@ -146,7 +146,7 @@ async fn external_agent_config_detect_accepts_migration_source_and_defaults_unkn
 #[cfg(unix)]
 #[tokio::test]
 async fn external_agent_config_import_skips_repository_redirect_after_detection() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let repository = TempDir::new()?;
     let repo_root = repository.path();
     let repo_config_dir = repo_root.join(".codex");
@@ -227,7 +227,7 @@ async fn external_agent_config_import_skips_repository_redirect_after_detection(
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn external_agent_config_detect_does_not_block_configuration_reads() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let project_root = codex_home.path().join("repo");
     let session_dir = external_agent_home(codex_home.path()).join("projects/repo");
     let session_path = session_dir.join("session.jsonl");
@@ -336,7 +336,7 @@ async fn external_agent_config_detect_does_not_block_configuration_reads() -> Re
 
 #[tokio::test]
 async fn external_agent_config_migration_source_drives_detect_and_import() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = secondary_external_agent_home(codex_home.path());
     std::fs::create_dir_all(&source_home)?;
     std::fs::write(
@@ -399,7 +399,7 @@ async fn external_agent_config_migration_source_drives_detect_and_import() -> Re
 
 #[tokio::test]
 async fn external_agent_config_import_source_remains_attribution_only() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = external_agent_home(codex_home.path());
     std::fs::create_dir_all(&source_home)?;
     std::fs::write(source_home.join("CLAUDE.md"), "Claude guidance")?;
@@ -457,7 +457,7 @@ async fn external_agent_config_import_source_remains_attribution_only() -> Resul
 #[tokio::test]
 async fn external_agent_config_secondary_source_imports_session_and_plugin_end_to_end() -> Result<()>
 {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = secondary_external_agent_home(codex_home.path());
     let project_root = codex_home.path().join("my-project");
     std::fs::create_dir_all(&project_root)?;
@@ -692,8 +692,8 @@ source = {:?}
 #[tokio::test]
 async fn external_agent_config_import_sends_completion_notification_for_sync_only_import()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
-    let sqlite_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
+    let sqlite_home = app_test_support::create_codex_home()?;
     let home_dir = codex_home.path().display().to_string();
     let sqlite_home_dir = sqlite_home.path().display().to_string();
     let mut mcp = TestAppServer::builder()
@@ -797,8 +797,8 @@ async fn external_agent_config_import_sends_completion_notification_for_sync_onl
 
 #[tokio::test]
 async fn external_agent_config_records_externally_completed_import_history() -> Result<()> {
-    let codex_home = TempDir::new()?;
-    let sqlite_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
+    let sqlite_home = app_test_support::create_codex_home()?;
     let home_dir = codex_home.path().display().to_string();
     let sqlite_home_dir = sqlite_home.path().display().to_string();
     let mut mcp = TestAppServer::builder()
@@ -865,7 +865,7 @@ async fn external_agent_config_records_externally_completed_import_history() -> 
 
 #[tokio::test]
 async fn external_agent_memory_import_requires_feature_config() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = external_agent_home(codex_home.path());
     let source_memory = source_home.join("projects/project-a/memory");
     std::fs::create_dir_all(&source_memory)?;
@@ -925,7 +925,7 @@ async fn external_agent_memory_import_requires_feature_config() -> Result<()> {
 
 #[tokio::test]
 async fn external_agent_config_detects_non_memory_items_when_config_reload_fails() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = external_agent_home(codex_home.path());
     std::fs::create_dir_all(&source_home)?;
     std::fs::write(source_home.join("CLAUDE.md"), "project instructions")?;
@@ -963,7 +963,7 @@ async fn external_agent_config_detects_non_memory_items_when_config_reload_fails
 
 #[tokio::test]
 async fn external_agent_config_detects_and_imports_project_memory_files() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = external_agent_home(codex_home.path());
     let source_project = source_home.join("projects/project-a");
     let source_memory = source_project.join("memory");
@@ -1212,7 +1212,7 @@ async fn external_agent_config_detects_and_imports_project_memory_files() -> Res
 
 #[tokio::test]
 async fn external_agent_config_import_reports_failed_sync_import_in_completion() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_chatgpt_auth(
         codex_home.path(),
         ChatGptAuthFixture::new("chatgpt-token")
@@ -1358,7 +1358,7 @@ async fn external_agent_config_import_reports_failed_sync_import_in_completion()
 #[tokio::test]
 async fn external_agent_config_import_completed_tracks_analytics_event() -> Result<()> {
     let analytics_server = start_analytics_events_server().await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_analytics_config(codex_home.path(), &analytics_server.uri())?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1460,7 +1460,7 @@ async fn external_agent_config_import_completed_tracks_analytics_event() -> Resu
 #[tokio::test]
 async fn external_agent_config_import_reports_session_config_error_subtype() -> Result<()> {
     let analytics_server = start_analytics_events_server().await?;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_analytics_config(codex_home.path(), &analytics_server.uri())?;
     write_chatgpt_auth(
         codex_home.path(),
@@ -1565,7 +1565,7 @@ async fn external_agent_config_import_reports_session_config_error_subtype() -> 
 
 #[tokio::test]
 async fn external_agent_config_import_reinstalls_plugins_from_known_marketplaces() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let analytics_server = start_analytics_events_server().await?;
     write_analytics_config(codex_home.path(), &analytics_server.uri())?;
     write_chatgpt_auth(
@@ -1759,7 +1759,7 @@ async fn external_agent_config_import_reinstalls_plugins_from_known_marketplaces
 #[tokio::test]
 async fn external_agent_config_import_sends_completion_notification_after_pending_plugins_finish()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_home = external_agent_home(codex_home.path());
     std::fs::create_dir_all(&source_home)?;
     // This test only needs a pending non-local plugin import. Use an invalid
@@ -1821,7 +1821,7 @@ async fn external_agent_config_import_sends_completion_notification_after_pendin
 #[tokio::test]
 async fn external_agent_config_import_creates_session_rollouts() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("follow-up answer").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let project_root = codex_home.path().join("repo");
     let source_created_at_text = "2024-01-02T03:04:05Z";
@@ -2096,7 +2096,7 @@ async fn external_agent_config_import_creates_session_rollouts() -> Result<()> {
 #[tokio::test]
 async fn external_agent_config_import_does_not_initialize_required_mcp() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("unused").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let mut config = std::fs::read_to_string(codex_home.path().join("config.toml"))?;
     config.push_str(
@@ -2189,7 +2189,7 @@ required = true
 async fn external_agent_config_import_accepts_detected_session_payload_after_restart() -> Result<()>
 {
     let server = create_mock_responses_server_repeating_assistant("unused").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
@@ -2274,7 +2274,7 @@ async fn external_agent_config_import_accepts_detected_session_payload_after_res
 #[tokio::test]
 async fn external_agent_config_import_skips_already_imported_session_versions() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("unused").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
@@ -2359,7 +2359,7 @@ async fn external_agent_config_import_skips_already_imported_session_versions() 
 async fn external_agent_config_import_returns_before_background_session_import_finishes()
 -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("unused").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri()).write(codex_home.path())?;
     let project_root = codex_home.path().join("repo");
     let recent_timestamp = codex_utils_time::Timestamp::now()
@@ -2501,7 +2501,7 @@ async fn external_agent_config_import_compacts_huge_session_before_first_follow_
     )
     .await;
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config(
             "compact_prompt = \"Summarize the conversation.\"\nmodel_auto_compact_token_limit = 200",

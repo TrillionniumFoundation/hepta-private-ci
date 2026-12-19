@@ -12,7 +12,6 @@ use codex_app_server_protocol::ThreadStartResponse;
 use codex_app_server_protocol::TurnEnvironmentParams;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::io::AsyncReadExt;
 use tokio::net::TcpListener;
 use tokio::sync::oneshot;
@@ -34,7 +33,7 @@ async fn environment_add_applies_connect_timeout() -> Result<()> {
         anyhow::ensure!(!request.is_empty(), "expected a WebSocket handshake");
         Ok::<_, anyhow::Error>(())
     });
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -68,7 +67,7 @@ async fn selected_environment_emits_connection_lifecycle_notifications() -> Resu
     let listener = TcpListener::bind("127.0.0.1:0").await?;
     let exec_server_url = format!("ws://{}", listener.local_addr()?);
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         "[features]\ndeferred_executor = true\n",

@@ -65,7 +65,7 @@ fn write_config(codex_home: &TempDir, contents: &str) -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn managed_auth_settings_are_exposed_enforced_and_read_only() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"cli_auth_credentials_store = "file"
@@ -163,7 +163,7 @@ chatgpt_base_url = "https://managed.example/backend-api/"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_requirements_read_includes_remote_control_and_managed_hooks() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
         r#"allow_remote_control = false
@@ -231,7 +231,7 @@ statusMessage = "Scanning file"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_requirements_read_includes_browser_and_computer_use_schema() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
         r#"
@@ -352,7 +352,7 @@ access = "deny"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_requirements_read_includes_in_app_updates_policy() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
         r#"
@@ -385,7 +385,7 @@ in_app_updates = false
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_requirements_read_includes_managed_model_policy_and_instructions() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         "developer_instructions = \"ordinary instructions\"\n",
@@ -466,7 +466,7 @@ service_tier = "fast"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_disables_guardian_v2_when_managed_config_requires_guardian_v1() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(&codex_home, "[features]\nguardianv2 = true\n")?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
@@ -500,7 +500,7 @@ async fn config_read_disables_guardian_v2_when_managed_config_requires_guardian_
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_returns_effective_and_layers() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -550,7 +550,7 @@ sandbox_mode = "workspace-write"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_includes_tools() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -621,7 +621,7 @@ allowed_domains = ["example.com"]
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_includes_browser_and_computer_use_config() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -853,7 +853,7 @@ access = "deny"
 async fn config_read_accepts_legacy_forced_chatgpt_workspace_id() -> Result<()> {
     const WORKSPACE_ID: &str = "123e4567-e89b-42d3-a456-426614174000";
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         &format!(
@@ -891,7 +891,7 @@ async fn config_read_accepts_forced_chatgpt_workspace_id_list() -> Result<()> {
     const WORKSPACE_ID_A: &str = "123e4567-e89b-42d3-a456-426614174000";
     const WORKSPACE_ID_B: &str = "123e4567-e89b-42d3-a456-426614174001";
 
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         &format!(
@@ -929,7 +929,7 @@ forced_chatgpt_workspace_id = ["{WORKSPACE_ID_A}", "{WORKSPACE_ID_B}"]
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_includes_nested_web_search_tool_config() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -976,7 +976,7 @@ location = { country = "US", city = "New York", timezone = "America/New_York" }
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_ignores_bool_web_search_tool_config() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -1007,7 +1007,7 @@ web_search = true
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_includes_apps() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -1133,7 +1133,7 @@ default_tools_approval_mode = "prompt"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_includes_desktop_settings() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -1178,7 +1178,7 @@ width = 320
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_includes_project_layers_for_cwd() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(&codex_home, r#"model = "gpt-user""#)?;
 
     let workspace = TempDir::new()?;
@@ -1222,7 +1222,7 @@ model_reasoning_effort = "high"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_respects_managed_project_root_markers() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(&codex_home, "model_context_window = 16384\n")?;
     let workspace = TempDir::new()?;
     let ancestor_config = workspace.path().join(".codex");
@@ -1296,7 +1296,7 @@ async fn config_read_respects_managed_project_root_markers() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_includes_system_layer_and_overrides() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let user_dir = test_path_buf_with_windows("/user", Some(r"C:\Users\user"));
     let system_dir = test_path_buf_with_windows("/system", Some(r"C:\System"));
     write_config(
@@ -1417,7 +1417,7 @@ writable_roots = [{}]
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_value_write_replaces_value() -> Result<()> {
-    let temp_dir = TempDir::new()?;
+    let temp_dir = app_test_support::create_codex_home()?;
     let codex_home = temp_dir.path().canonicalize()?;
     write_config(
         &temp_dir,
@@ -1474,7 +1474,7 @@ model = "gpt-old"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_value_write_updates_desktop_settings() -> Result<()> {
-    let temp_dir = TempDir::new()?;
+    let temp_dir = app_test_support::create_codex_home()?;
     let codex_home = temp_dir.path().canonicalize()?;
     write_config(&temp_dir, "")?;
 
@@ -1513,7 +1513,7 @@ async fn config_value_write_updates_desktop_settings() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_read_after_pipelined_write_sees_written_value() -> Result<()> {
-    let temp_dir = TempDir::new()?;
+    let temp_dir = app_test_support::create_codex_home()?;
     let codex_home = temp_dir.path().canonicalize()?;
     write_config(
         &temp_dir,
@@ -1557,7 +1557,7 @@ model = "gpt-old"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_value_write_rejects_version_conflict() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_config(
         &codex_home,
         r#"
@@ -1599,7 +1599,7 @@ model = "gpt-old"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_batch_write_applies_multiple_edits() -> Result<()> {
-    let tmp_dir = TempDir::new()?;
+    let tmp_dir = app_test_support::create_codex_home()?;
     let codex_home = tmp_dir.path().canonicalize()?;
     write_config(&tmp_dir, "")?;
 
@@ -1660,7 +1660,7 @@ async fn config_batch_write_applies_multiple_edits() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_batch_write_round_trips_browser_and_computer_use_config() -> Result<()> {
-    let tmp_dir = TempDir::new()?;
+    let tmp_dir = app_test_support::create_codex_home()?;
     let codex_home = tmp_dir.path().canonicalize()?;
     write_config(
         &tmp_dir,
@@ -1892,7 +1892,7 @@ access = "deny"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_batch_write_rejects_legacy_profile_tables() -> Result<()> {
-    let tmp_dir = TempDir::new()?;
+    let tmp_dir = app_test_support::create_codex_home()?;
     let codex_home = tmp_dir.path().canonicalize()?;
     write_config(
         &tmp_dir,
@@ -1957,7 +1957,7 @@ model = "gpt-5.3-spark"
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_batch_write_updates_multiple_desktop_settings() -> Result<()> {
-    let tmp_dir = TempDir::new()?;
+    let tmp_dir = app_test_support::create_codex_home()?;
     let codex_home = tmp_dir.path().canonicalize()?;
     write_config(&tmp_dir, "")?;
 

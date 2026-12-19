@@ -186,7 +186,7 @@ timeout = 5
 
 #[tokio::test]
 async fn hooks_list_shows_discovered_hook() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     write_user_hook_config(codex_home.path())?;
 
@@ -246,7 +246,7 @@ async fn hooks_list_shows_discovered_hook() -> Result<()> {
 
 #[tokio::test]
 async fn hooks_list_shows_discovered_plugin_hook() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     write_plugin_hook_config(
         codex_home.path(),
@@ -337,7 +337,7 @@ async fn plugin_upgrade_refreshes_hook_runtime_for_loaded_session() -> Result<()
         create_final_assistant_message_sse_response("Version 2")?,
     ];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let marketplace = TempDir::new()?;
     let plugin_source = marketplace.path().join("demo");
     let hook_log_path = codex_home.path().join("plugin-hook-versions.log");
@@ -558,7 +558,7 @@ async fn automatic_marketplace_upgrade_refreshes_hook_runtime_for_loaded_session
         create_final_assistant_message_sse_response("Version 2")?,
     ])
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let marketplace = TempDir::new()?;
     let git_wrapper = TempDir::new()?;
     let hook_log_path = codex_home.path().join("plugin-hook-versions.log");
@@ -726,7 +726,7 @@ source = "{}"
 
 #[tokio::test]
 async fn hooks_list_shows_discovered_plugin_mcp_tool_hook() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     write_plugin_hook_config(
         codex_home.path(),
@@ -820,7 +820,7 @@ async fn hooks_list_shows_discovered_plugin_mcp_tool_hook() -> Result<()> {
 
 #[tokio::test]
 async fn hooks_list_warms_plugin_capabilities_for_thread_start() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     write_plugin_hook_config(
         codex_home.path(),
@@ -891,7 +891,7 @@ async fn hooks_list_warms_plugin_capabilities_for_thread_start() -> Result<()> {
 
 #[tokio::test]
 async fn hooks_list_shows_plugin_hook_load_warnings() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     write_plugin_hook_config(codex_home.path(), "{ not-json")?;
 
@@ -922,7 +922,7 @@ async fn hooks_list_shows_plugin_hook_load_warnings() -> Result<()> {
 
 #[tokio::test]
 async fn hooks_list_uses_each_cwds_effective_feature_enablement() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let workspace = TempDir::new()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
@@ -1020,7 +1020,7 @@ timeout = 5
 
 #[tokio::test]
 async fn hooks_list_uses_root_repo_hooks_for_linked_worktrees() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let workspace = TempDir::new()?;
     let repo_root = workspace.path().join("repo");
     let worktree_root = workspace.path().join("worktree");
@@ -1108,7 +1108,7 @@ async fn hooks_list_uses_root_repo_hooks_for_linked_worktrees() -> Result<()> {
 
 #[tokio::test]
 async fn config_batch_write_toggles_user_hook() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     write_user_hook_config(codex_home.path())?;
 
@@ -1201,7 +1201,7 @@ async fn config_batch_write_updates_hook_trust_for_loaded_session() -> Result<()
         create_final_assistant_message_sse_response("Modified turn")?,
     ];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let hook_script_path = codex_home.path().join("user_prompt_submit_hook.py");
     let hook_log_path = codex_home.path().join("user_prompt_submit_hook_log.jsonl");
     std::fs::write(
@@ -1404,7 +1404,7 @@ async fn config_batch_write_disables_hook_for_loaded_session() -> Result<()> {
         create_final_assistant_message_sse_response("Second turn")?,
     ];
     let server = create_mock_responses_server_sequence_unchecked(responses).await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let hook_script_path = codex_home.path().join("user_prompt_submit_hook.py");
     let hook_log_path = codex_home.path().join("user_prompt_submit_hook_log.jsonl");
     std::fs::write(

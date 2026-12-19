@@ -16,12 +16,11 @@ use codex_utils_absolute_path::test_support::PathExt;
 use pretty_assertions::assert_eq;
 use std::path::Path;
 use std::sync::Arc;
-use tempfile::TempDir;
 
 #[tokio::test]
 async fn thread_memory_mode_set_updates_loaded_thread_state() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config("suppress_unstable_features_warning = true")
         .enable_feature(Feature::Sqlite)
@@ -59,7 +58,7 @@ async fn thread_memory_mode_set_updates_loaded_thread_state() -> Result<()> {
 #[tokio::test]
 async fn thread_memory_mode_set_updates_stored_thread_state() -> Result<()> {
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config("suppress_unstable_features_warning = true")
         .enable_feature(Feature::Sqlite)

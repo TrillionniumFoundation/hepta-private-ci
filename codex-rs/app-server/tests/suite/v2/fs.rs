@@ -71,7 +71,7 @@ fn absolute_path(path: PathBuf) -> AbsolutePathBuf {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_get_metadata_returns_only_used_fields() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let file_path = codex_home.path().join("note.txt");
     std::fs::write(&file_path, "hello")?;
 
@@ -125,7 +125,7 @@ async fn fs_get_metadata_returns_only_used_fields() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_methods_return_error_when_local_environment_is_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let absolute_file = codex_home.path().join("absolute.txt");
 
     let mut mcp = TestAppServer::builder()
@@ -149,7 +149,7 @@ async fn fs_methods_return_error_when_local_environment_is_disabled() -> Result<
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_get_metadata_reports_symlink() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let file_path = codex_home.path().join("note.txt");
     let symlink_path = codex_home.path().join("note-link.txt");
     std::fs::write(&file_path, "hello")?;
@@ -177,7 +177,7 @@ async fn fs_get_metadata_reports_symlink() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_methods_cover_current_fs_utils_surface() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_dir = codex_home.path().join("source");
     let nested_dir = source_dir.join("nested");
     let source_file = source_dir.join("root.txt");
@@ -328,7 +328,7 @@ async fn fs_methods_cover_current_fs_utils_surface() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_write_file_accepts_base64_bytes() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let file_path = codex_home.path().join("blob.bin");
     let bytes = [0_u8, 1, 2, 255];
 
@@ -370,7 +370,7 @@ async fn fs_write_file_accepts_base64_bytes() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_write_file_rejects_invalid_base64() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let file_path = codex_home.path().join("blob.bin");
 
     let mut mcp = initialized_mcp(&codex_home).await?;
@@ -399,7 +399,7 @@ async fn fs_write_file_rejects_invalid_base64() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_methods_reject_relative_paths() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let absolute_file = codex_home.path().join("absolute.txt");
     std::fs::write(&absolute_file, "hello")?;
 
@@ -523,7 +523,7 @@ async fn fs_methods_reject_relative_paths() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_copy_rejects_directory_without_recursive() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_dir = codex_home.path().join("source");
     std::fs::create_dir_all(&source_dir)?;
 
@@ -550,7 +550,7 @@ async fn fs_copy_rejects_directory_without_recursive() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_copy_rejects_copying_directory_into_descendant() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_dir = codex_home.path().join("source");
     std::fs::create_dir_all(source_dir.join("nested"))?;
 
@@ -578,7 +578,7 @@ async fn fs_copy_rejects_copying_directory_into_descendant() -> Result<()> {
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_copy_preserves_symlinks_in_recursive_copy() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_dir = codex_home.path().join("source");
     let nested_dir = source_dir.join("nested");
     let copied_dir = codex_home.path().join("copied");
@@ -610,7 +610,7 @@ async fn fs_copy_preserves_symlinks_in_recursive_copy() -> Result<()> {
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_copy_ignores_unknown_special_files_in_recursive_copy() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let source_dir = codex_home.path().join("source");
     let copied_dir = codex_home.path().join("copied");
     std::fs::create_dir_all(&source_dir)?;
@@ -651,7 +651,7 @@ async fn fs_copy_ignores_unknown_special_files_in_recursive_copy() -> Result<()>
 #[cfg(unix)]
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_copy_rejects_standalone_fifo_source() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let fifo_path = codex_home.path().join("named-pipe");
     let output = Command::new("mkfifo").arg(&fifo_path).output()?;
     if !output.status.success() {
@@ -683,7 +683,7 @@ async fn fs_copy_rejects_standalone_fifo_source() -> Result<()> {
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_watch_directory_reports_changed_child_paths_and_unwatch_stops_notifications()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let git_dir = codex_home.path().join("repo").join(".git");
     let fetch_head = git_dir.join("FETCH_HEAD");
     std::fs::create_dir_all(&git_dir)?;
@@ -751,7 +751,7 @@ async fn fs_watch_directory_reports_changed_child_paths_and_unwatch_stops_notifi
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_watch_file_reports_atomic_replace_events() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let git_dir = codex_home.path().join("repo").join(".git");
     let head_path = git_dir.join("HEAD");
     std::fs::create_dir_all(&git_dir)?;
@@ -791,7 +791,7 @@ async fn fs_watch_file_reports_atomic_replace_events() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_watch_allows_missing_file_targets() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let git_dir = codex_home.path().join("repo").join(".git");
     let fetch_head = git_dir.join("FETCH_HEAD");
     std::fs::create_dir_all(&git_dir)?;
@@ -830,7 +830,7 @@ async fn fs_watch_allows_missing_file_targets() -> Result<()> {
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn fs_watch_rejects_relative_paths() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = initialized_mcp(&codex_home).await?;
 
     let watch_id = mcp

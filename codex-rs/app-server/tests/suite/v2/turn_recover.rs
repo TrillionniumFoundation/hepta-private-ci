@@ -70,7 +70,7 @@ const ORIGINAL_USER_TEXT: &str = "continue this exact interrupted turn";
 #[tokio::test]
 async fn turn_recover_requires_hepta_turn_recovery_feature() -> Result<()> {
     let server = MockServer::start().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config(r#"approvals_reviewer = "user""#)
         .write(codex_home.path())?;
@@ -851,7 +851,7 @@ async fn assert_cold_recovery_obeys_current_profile(
             )?);
         }
         let server = create_delayed_first_responses_server(responses).await;
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         write_recovery_permission_config(
             &server,
             codex_home.path(),
@@ -1059,7 +1059,7 @@ fn write_recovery_permission_config(
 }
 
 async fn configured_app(server: &MockServer) -> Result<(TestAppServer, TempDir)> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_recovery_fixture_config(server, codex_home.path())?;
     let app = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -1070,7 +1070,7 @@ async fn configured_app(server: &MockServer) -> Result<(TestAppServer, TempDir)>
 }
 
 async fn configured_app_with_resume_hook(server: &MockServer) -> Result<(TestAppServer, TempDir)> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     write_recovery_fixture_config(server, codex_home.path())?;
     write_resume_session_start_hook(codex_home.path())?;
     let app = TestAppServer::builder()

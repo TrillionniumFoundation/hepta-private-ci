@@ -14,7 +14,6 @@ use codex_app_server_protocol::UserInput;
 use core_test_support::responses;
 use core_test_support::skip_if_no_network;
 use pretty_assertions::assert_eq;
-use tempfile::TempDir;
 use tokio::time::Duration;
 use tokio::time::timeout;
 
@@ -36,7 +35,7 @@ async fn current_time_read_round_trip_adds_reminder_to_model_input() -> Result<(
         create_final_assistant_message_sse_response("Done")?,
     )
     .await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_extra_config(
             r#"[features.current_time_reminder]

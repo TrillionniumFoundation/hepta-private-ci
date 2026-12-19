@@ -210,7 +210,7 @@ async fn send_installed_request(
 }
 
 fn configured_codex_home(base_url: &str) -> Result<TempDir> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("config.toml"),
         format!(

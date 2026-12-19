@@ -811,7 +811,6 @@ mod tests {
     use codex_exec_server::ExecServerRuntimePaths;
     use pretty_assertions::assert_eq;
     use std::path::Path;
-    use tempfile::TempDir;
 
     async fn build_test_config(codex_home: &Path) -> Config {
         match ConfigBuilder::default()
@@ -833,7 +832,7 @@ mod tests {
         session_source: SessionSource,
         channel_capacity: usize,
     ) -> InProcessClientHandle {
-        let codex_home = TempDir::new().expect("temp dir");
+        let codex_home = app_test_support::create_codex_home().expect("temp dir");
         let config = Arc::new(build_test_config(codex_home.path()).await);
         let state_db = codex_rollout::state_db::try_init(config.as_ref())
             .await

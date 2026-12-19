@@ -602,13 +602,11 @@ fn passive_failure_snapshot_survives_closed_admission_but_refuses_busy_and_poiso
         grant: grant(),
         model_digest: digest.to_string(),
     };
-    let physical = SmolLmRuntimeIdentityV1::from(&pin);
-    let scope = pin.compatibility_digest();
     let port = SmolLmNeuralReadPortV1 {
+        physical: SmolLmRuntimeIdentityV1::from(&pin),
+        scope: pin.compatibility_digest(),
         pin: Some(pin),
         model_id: "not-loaded".to_owned(),
-        physical,
-        scope,
         worker: Mutex::new(
             InferenceWorker::new(
                 now_ms().unwrap(),
@@ -638,3 +636,6 @@ fn passive_failure_snapshot_survives_closed_admission_but_refuses_busy_and_poiso
     assert!(port.first_exchange_failure().is_err());
     assert!(issuer.bindings.lock().unwrap().is_empty());
 }
+
+#[path = "smollm_neural_settled_read_tests.rs"]
+mod settled_read;

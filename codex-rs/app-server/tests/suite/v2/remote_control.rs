@@ -48,7 +48,6 @@ use futures::SinkExt;
 use futures::StreamExt;
 use pretty_assertions::assert_eq;
 use serial_test::serial;
-use tempfile::TempDir;
 use tokio::io::AsyncBufReadExt;
 use tokio::io::AsyncReadExt;
 use tokio::io::AsyncWriteExt;
@@ -127,7 +126,7 @@ async fn assert_remote_control_disabled_by_requirements(
 
 #[tokio::test]
 async fn managed_requirements_reject_all_remote_control_rpcs() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
         "allow_remote_control = false\n",
@@ -183,7 +182,7 @@ async fn managed_requirements_reject_all_remote_control_rpcs() -> Result<()> {
 #[tokio::test]
 async fn managed_requirements_allow_remote_control_true_does_not_enable_or_block_it() -> Result<()>
 {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
         "allow_remote_control = true\n",
@@ -207,7 +206,7 @@ async fn managed_requirements_allow_remote_control_true_does_not_enable_or_block
 #[tokio::test]
 #[serial]
 async fn explicit_remote_control_startup_fails_when_disabled_by_requirements() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
         "allow_remote_control = false\n",
@@ -254,7 +253,7 @@ async fn explicit_remote_control_startup_fails_when_disabled_by_requirements() -
 
 #[tokio::test]
 async fn listen_off_honors_persisted_remote_control_enable() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let listener = configured_remote_control_listener(codex_home.path()).await?;
     let websocket_url = format!(
         "ws://{}/backend-api/wham/remote/control/server",
@@ -297,7 +296,7 @@ async fn listen_off_honors_persisted_remote_control_enable() -> Result<()> {
 
 #[tokio::test]
 async fn listen_off_ignores_persisted_enable_when_disabled_by_requirements() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let listener = configured_remote_control_listener(codex_home.path()).await?;
     std::fs::write(
         codex_home.path().join("requirements.toml"),
@@ -353,7 +352,7 @@ async fn listen_off_ignores_persisted_enable_when_disabled_by_requirements() -> 
 #[tokio::test]
 async fn listen_off_exits_without_persisted_remote_control_enable() -> Result<()> {
     for persisted_preference in [None, Some(false)] {
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         let listener = configured_remote_control_listener(codex_home.path()).await?;
         if let Some(remote_control_enabled) = persisted_preference {
             let websocket_url = format!(
@@ -392,7 +391,7 @@ async fn listen_off_exits_without_persisted_remote_control_enable() -> Result<()
 
 #[tokio::test]
 async fn remote_control_disable_returns_disabled_status() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let _listener = configured_remote_control_listener(codex_home.path()).await?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -416,7 +415,7 @@ async fn remote_control_disable_returns_disabled_status() -> Result<()> {
 
 #[tokio::test]
 async fn remote_control_status_read_returns_disabled_status() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .without_auto_env()
@@ -439,7 +438,7 @@ async fn remote_control_status_read_returns_disabled_status() -> Result<()> {
 
 #[tokio::test]
 async fn remote_control_enable_returns_connecting_status() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = BlockingRemoteControlBackend::start(codex_home.path()).await?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -471,7 +470,7 @@ async fn remote_control_enable_returns_connecting_status() -> Result<()> {
 
 #[tokio::test]
 async fn stdio_eof_exits_with_remote_control_connection() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = ConnectedRemoteControlBackend::start(codex_home.path()).await?;
     let mut app_server = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -492,7 +491,7 @@ async fn stdio_eof_exits_with_remote_control_connection() -> Result<()> {
 
 #[tokio::test]
 async fn disable_waits_for_in_flight_durable_enable() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = BlockingRemoteControlBackend::start(codex_home.path()).await?;
     let websocket_url = backend.websocket_url().to_string();
     let state_db = StateRuntime::init(
@@ -529,7 +528,7 @@ async fn disable_waits_for_in_flight_durable_enable() -> Result<()> {
 
 #[tokio::test]
 async fn rpc_updates_durable_preference_but_ephemeral_does_not() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = BlockingRemoteControlBackend::start(codex_home.path()).await?;
     let websocket_url = backend.websocket_url().to_string();
     let state_db = StateRuntime::init(
@@ -596,7 +595,7 @@ async fn rpc_updates_durable_preference_but_ephemeral_does_not() -> Result<()> {
 
 #[tokio::test]
 async fn remote_control_status_read_returns_connecting_status_after_enable() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = BlockingRemoteControlBackend::start(codex_home.path()).await?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -630,7 +629,7 @@ async fn remote_control_status_read_returns_connecting_status_after_enable() -> 
 
 #[tokio::test]
 async fn remote_control_pairing_start_returns_pairing_artifacts() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = PairingRemoteControlBackend::start(codex_home.path()).await?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -727,7 +726,7 @@ async fn remote_control_pairing_start_returns_pairing_artifacts() -> Result<()> 
 
 #[tokio::test]
 async fn pairing_start_works_after_ephemeral_enable() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = PairingRemoteControlBackend::start(codex_home.path()).await?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -768,7 +767,7 @@ async fn pairing_start_works_after_ephemeral_enable() -> Result<()> {
 
 #[tokio::test]
 async fn remote_control_client_management_works_while_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let mut backend = ClientManagementRemoteControlBackend::start(codex_home.path()).await?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())

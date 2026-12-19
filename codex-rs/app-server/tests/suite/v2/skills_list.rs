@@ -130,7 +130,7 @@ fn write_cached_local_curated_plugin_with_skill(
 
 #[tokio::test]
 async fn skills_list_disabled_bundled_skills_preserves_shared_system_skill_cache() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     let mut enabled_mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -219,7 +219,7 @@ async fn skills_list_disabled_bundled_skills_preserves_shared_system_skill_cache
 
 #[tokio::test]
 async fn skills_list_uses_each_cwds_bundled_skills_configuration() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let disabled_cwd = TempDir::new()?;
     let enabled_cwd = TempDir::new()?;
 
@@ -271,7 +271,7 @@ async fn skills_list_uses_each_cwds_bundled_skills_configuration() -> Result<()>
 
 #[tokio::test]
 async fn skills_list_runtime_enable_refreshes_shared_system_skill_cache() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     let stale_skill_path = codex_home
         .path()
@@ -363,7 +363,7 @@ async fn skills_list_runtime_enable_refreshes_shared_system_skill_cache() -> Res
 
 #[tokio::test]
 async fn runtime_remote_plugin_toggle_updates_local_curated_plugin_skills() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     let server = MockServer::start().await;
     write_cached_local_curated_plugin_with_skill(codex_home.path(), "openai-curated")?;
@@ -480,7 +480,7 @@ enabled = true
 
 #[tokio::test]
 async fn skills_list_loads_remote_installed_plugin_skills_from_cache() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     let server = MockServer::start().await;
     let expected_skill_path =
@@ -665,7 +665,7 @@ async fn skills_list_loads_remote_installed_plugin_skills_from_cache() -> Result
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn config_reads_complete_alongside_skills_list_request() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
@@ -720,7 +720,7 @@ async fn config_reads_complete_alongside_skills_list_request() -> Result<()> {
 
 #[tokio::test]
 async fn skills_list_skips_cwd_roots_when_environment_disabled() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     write_skill(&codex_home, "home-skill")?;
     let repo_skill_dir = cwd.path().join(".codex/skills/repo-skill");
@@ -766,7 +766,7 @@ async fn skills_list_skips_cwd_roots_when_environment_disabled() -> Result<()> {
 
 #[tokio::test]
 async fn skills_list_accepts_relative_cwds() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let relative_cwd = std::path::PathBuf::from("relative-cwd");
     std::fs::create_dir_all(codex_home.path().join(&relative_cwd))?;
 
@@ -797,7 +797,7 @@ async fn skills_list_preserves_requested_cwd_order() -> Result<()> {
         Ok(()),
         "skills/list currently requires host-native cwd paths for workspace config"
     );
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let first_cwd = TempDir::new()?;
     let second_cwd = TempDir::new()?;
     write_skill(&codex_home, "shared-skill")?;
@@ -917,7 +917,7 @@ async fn skills_list_force_reload_refreshes_cached_plugin_roots() -> Result<()> 
         Ok(()),
         "skills/list currently requires host-native cwd paths for workspace config"
     );
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let first_cwd = TempDir::new()?;
     let second_cwd = TempDir::new()?;
     write_cached_local_curated_plugin_with_skill(codex_home.path(), "openai-api-curated")?;
@@ -996,7 +996,7 @@ enabled = true
 #[tokio::test]
 async fn skills_list_uses_cached_result_after_session_default_writes_until_force_reload()
 -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
 
     let mut mcp = TestAppServer::builder()
@@ -1106,7 +1106,7 @@ async fn skills_list_uses_cached_result_after_session_default_writes_until_force
 
 #[tokio::test]
 async fn skills_extra_roots_set_updates_process_runtime_roots() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let cwd = TempDir::new()?;
     let extra_root = TempDir::new()?;
     let extra_skills_root = extra_root.path().join("skills");
@@ -1235,7 +1235,7 @@ async fn skills_changed_notification_is_emitted_after_skill_change() -> Result<(
     );
 
     let server = create_mock_responses_server_repeating_assistant("Done").await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&server.uri())
         .with_root_config(&format!("chatgpt_base_url = \"{}\"", server.uri()))
         .write(codex_home.path())?;

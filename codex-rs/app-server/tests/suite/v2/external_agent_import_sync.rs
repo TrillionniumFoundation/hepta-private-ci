@@ -53,7 +53,7 @@ struct ImportFixture {
 
 impl ImportFixture {
     async fn new() -> Result<Self> {
-        let codex_home = TempDir::new()?;
+        let codex_home = app_test_support::create_codex_home()?;
         let project_root = codex_home.path().join("repo");
         std::fs::create_dir_all(&project_root)?;
         let session_path = codex_home

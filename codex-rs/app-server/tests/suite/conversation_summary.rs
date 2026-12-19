@@ -33,7 +33,6 @@ use pretty_assertions::assert_eq;
 use std::path::Path;
 use std::path::PathBuf;
 use std::sync::Arc;
-use tempfile::TempDir;
 use uuid::Uuid;
 
 const FILENAME_TS: &str = "2025-01-02T12-00-00";
@@ -74,7 +73,7 @@ fn normalized_summary_path(mut summary: ConversationSummary) -> Result<Conversat
 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn get_conversation_summary_by_thread_id_reads_rollout() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let conversation_id = create_fake_rollout(
         codex_home.path(),
         FILENAME_TS,
@@ -114,7 +113,7 @@ async fn get_conversation_summary_by_thread_id_reads_rollout() -> Result<()> {
 
 #[tokio::test]
 async fn get_conversation_summary_by_thread_id_reads_pathless_store_thread() -> Result<()> {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let store_id = Uuid::new_v4().to_string();
     create_config_toml_with_in_memory_thread_store(codex_home.path(), &store_id)?;
     let store = InMemoryThreadStore::for_id(store_id.clone());
@@ -206,7 +205,7 @@ async fn get_conversation_summary_by_thread_id_reads_pathless_store_thread() -> 
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn get_conversation_summary_by_relative_rollout_path_resolves_from_codex_home() -> Result<()>
 {
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let conversation_id = create_fake_rollout(
         codex_home.path(),
         FILENAME_TS,

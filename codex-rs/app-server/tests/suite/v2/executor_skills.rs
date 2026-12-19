@@ -25,7 +25,6 @@ use futures::StreamExt;
 use futures::TryStreamExt;
 use pretty_assertions::assert_eq;
 use serde_json::json;
-use tempfile::TempDir;
 use tokio::time::timeout;
 
 use super::analytics::mount_analytics_capture;
@@ -94,7 +93,7 @@ async fn exercise_executor_skill(scenario: ExecutorSkillScenario) -> Result<()> 
     }
 
     let server = responses::start_mock_server().await;
-    let codex_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
     let denied_skill_dir = codex_home.path().join("denied-skill");
     let denied_skill_permission = if scenario == ExecutorSkillScenario::RestrictedVisible {
         // Some platforms allow their scratch directories even under a

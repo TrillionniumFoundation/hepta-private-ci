@@ -225,7 +225,7 @@ mod tests {
 
     #[tokio::test]
     async fn enabled_product_without_existing_evidence_store_fails_closed_without_creating_it() {
-        let temp = tempfile::TempDir::new().expect("temporary state home");
+        let temp = app_test_support::create_codex_home().expect("temporary state home");
         let sqlite = codex_state::SqliteConfig::new_for_testing(
             AbsolutePathBuf::try_from(temp.path().to_path_buf()).expect("absolute state home"),
         );
@@ -250,7 +250,7 @@ mod tests {
 
     #[tokio::test]
     async fn enabled_product_reads_an_explicitly_composed_empty_store() {
-        let temp = tempfile::TempDir::new().expect("temporary state home");
+        let temp = app_test_support::create_codex_home().expect("temporary state home");
         let sqlite = codex_state::SqliteConfig::new_for_testing(
             AbsolutePathBuf::try_from(temp.path().to_path_buf()).expect("absolute state home"),
         );

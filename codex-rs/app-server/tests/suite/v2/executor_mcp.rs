@@ -123,8 +123,8 @@ async fn selected_executor_discovers_browser_mcp_with_executor_only_bearer_token
     let http_server_handle = tokio::spawn(async move {
         let _ = axum::serve(http_listener, http_router).await;
     });
-    let codex_home = TempDir::new()?;
-    let executor_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
+    let executor_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses_server.uri())
         .with_sandbox_mode("danger-full-access")
         .write(codex_home.path())?;
@@ -241,8 +241,8 @@ async fn selected_executor_discovers_browser_mcp_with_executor_only_bearer_token
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn legacy_executor_skips_required_browser_and_keeps_host_owned_mcp() -> Result<()> {
     let responses_server = responses::start_mock_server().await;
-    let codex_home = TempDir::new()?;
-    let executor_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
+    let executor_home = app_test_support::create_codex_home()?;
 
     let http_listener = TcpListener::bind("127.0.0.1:0").await?;
     let mcp_url = format!("http://{}/mcp", http_listener.local_addr()?);
@@ -419,8 +419,8 @@ async fn legacy_executor_skips_required_browser_and_keeps_host_owned_mcp() -> Re
 #[tokio::test(flavor = "multi_thread", worker_threads = 2)]
 async fn guardian_review_does_not_discover_executor_mcp() -> Result<()> {
     let responses_server = responses::start_mock_server().await;
-    let codex_home = TempDir::new()?;
-    let executor_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
+    let executor_home = app_test_support::create_codex_home()?;
     MockResponsesConfig::new(&responses_server.uri())
         .with_approval_policy("on-request")
         .with_root_config("approvals_reviewer = \"auto_review\"")
@@ -638,8 +638,8 @@ async fn selected_executor_plugin_exposes_its_mcps_only_to_that_thread() -> Resu
     let global_callback_listener = TcpListener::bind("127.0.0.1:0").await?;
     let global_callback_port = global_callback_listener.local_addr()?.port();
     drop(plugin_callback_listener);
-    let codex_home = TempDir::new()?;
-    let executor_home = TempDir::new()?;
+    let codex_home = app_test_support::create_codex_home()?;
+    let executor_home = app_test_support::create_codex_home()?;
     std::fs::write(
         executor_home.path().join("config.toml"),
         format!(
