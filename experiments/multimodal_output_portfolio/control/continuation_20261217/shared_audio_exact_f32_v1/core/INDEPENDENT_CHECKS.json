@@ -1,0 +1,184 @@
+{
+  "schema": "hepta.exact-audio-core.control-static-checks.v1",
+  "source": {
+    "sha": "24d78de93ed90d6de1df95518d6c5b1cf6493497",
+    "bytes": 11820,
+    "sha256": "807522648f78fbc9a107cb256c11be9396032b88bb2de0c26eb0041558d36339",
+    "lines": 232
+  },
+  "baseline": {
+    "sha": "88841fdc44faf88454eceadd61cc8fe455728187",
+    "bytes": 10440,
+    "sha256": "a3f82bcc1a54949f61cd7e04344521b89e6e04c7978a11df4f8d94c4e55b7414",
+    "lines": 220
+  },
+  "delta": {
+    "sha": "6b08aaefcde2e8ba894c9a1c8b440706fcba64b5",
+    "bytes": 24066,
+    "sha256": "e0abcc3ceb35e8d37641c20fcc0e6e6666ed7e84ccec1fb5059e84b9f5fc2a95",
+    "lines": 71
+  },
+  "contract": {
+    "sha": "a6ef795bbe4e321dc192944da16001c2729184a9",
+    "bytes": 8848,
+    "sha256": "5e5f18d1bf4ab7cd5b444600be7a63df0027279d92b25899f6aa6e09880ac336",
+    "lines": 62
+  },
+  "checks": [
+    {
+      "name": "forward_0",
+      "passed": true
+    },
+    {
+      "name": "forward_1",
+      "passed": true
+    },
+    {
+      "name": "forward_2",
+      "passed": true
+    },
+    {
+      "name": "whole_forward_postimage",
+      "passed": true
+    },
+    {
+      "name": "reverse_0",
+      "passed": true
+    },
+    {
+      "name": "reverse_1",
+      "passed": true
+    },
+    {
+      "name": "reverse_2",
+      "passed": true
+    },
+    {
+      "name": "whole_reverse_preimage",
+      "passed": true
+    },
+    {
+      "name": "four_helpers_whole_bytes_equal",
+      "passed": true
+    },
+    {
+      "name": "ordered_key_span",
+      "passed": true,
+      "value": "2164260866"
+    },
+    {
+      "name": "exact_endpoint_and_signed_zero_bits",
+      "passed": true
+    },
+    {
+      "name": "32_worst_halvings_finish",
+      "passed": true
+    },
+    {
+      "name": "head_attempt_cap",
+      "passed": true
+    },
+    {
+      "name": "quantization_cap",
+      "passed": true
+    },
+    {
+      "name": "cumulative_output_words",
+      "passed": true
+    },
+    {
+      "name": "full_comparison_count",
+      "passed": true
+    },
+    {
+      "name": "caller_tree_plus_core_heads",
+      "passed": true
+    },
+    {
+      "name": "actual64_full_nonzero_original_coefficients",
+      "passed": true
+    },
+    {
+      "name": "actual_pairs_disjoint_and_same_feedback_bin",
+      "passed": true
+    },
+    {
+      "name": "all15_integer_residual_sums_zero",
+      "passed": true
+    },
+    {
+      "name": "actual_whole_residual_sha",
+      "passed": true
+    },
+    {
+      "name": "independent_conservative_progress_union_under_cap",
+      "passed": true,
+      "detail": {
+        "bytes": 219100,
+        "cap": 262144,
+        "shape_is_not_actual_result": true,
+        "includes_12_bytes_per_exception_codepoint": true
+      }
+    },
+    {
+      "name": "exact64_not_at_most64",
+      "passed": true
+    },
+    {
+      "name": "no_amplitude_shrink_or_pair_subset",
+      "passed": true
+    },
+    {
+      "name": "actual_head_argument_preinnovation_and_audio",
+      "passed": true
+    },
+    {
+      "name": "attempts_before_call_returns_after_call",
+      "passed": true
+    },
+    {
+      "name": "python_codec_rounding_literal",
+      "passed": true
+    },
+    {
+      "name": "full_final_mismatch_sum_not_short_circuit",
+      "passed": true
+    },
+    {
+      "name": "normal_unknown_before_success_marker",
+      "passed": true
+    },
+    {
+      "name": "full_match_required_before_installed_marker",
+      "passed": true
+    },
+    {
+      "name": "finally_all_original_bias_words_restore",
+      "passed": true
+    },
+    {
+      "name": "bounded_exception_progress",
+      "passed": true
+    },
+    {
+      "name": "no_R8_or_training_acceptance_claim",
+      "passed": true
+    },
+    {
+      "name": "deadline_checked_before_query_and_success",
+      "passed": true
+    }
+  ],
+  "passed": 34,
+  "failed": 0,
+  "execution": {
+    "core": false,
+    "model": false,
+    "AST": false,
+    "solver": false,
+    "H": false,
+    "CI": false,
+    "ref": false
+  },
+  "scope": "Exact-only core plus fixed normalized residual metadata; runner/source-environment/baseline608payload/finalCE+32floor admission remain independent obligations."
+}

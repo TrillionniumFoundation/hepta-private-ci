@@ -1,0 +1,60 @@
+{
+  "schema": "hepta.signed32-ndu.root-engineering-review.v1",
+  "actual_execution": false,
+  "source_commit": "c55ae4afb97681fba69ea9114c91cb8082e2d5ed",
+  "base_commit": "6c7b8adfd8470c8162ac7da665708b3c2ba331b0",
+  "literal_roundtrips": [
+    {
+      "key": "helper",
+      "replacements": 20,
+      "before_sha256": "dd512c6a1d7d75eb048fd7b484c3a019a646d120aa742ddbb9205f080b6a60d2",
+      "after": {
+        "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_ndu_actions_v1/run_signed32_monotone_ndu_ci.py",
+        "bytes": 32497,
+        "sha256": "5abc8c4a7b4073170593769f25b1c189255dd282f9c4667629e8def1eba7e2ca",
+        "git_blob": "bc5d17e2ebcb88e848cf00b71a74950000559f5f"
+      },
+      "complete_forward_and_reverse": true
+    },
+    {
+      "key": "workflow",
+      "replacements": 9,
+      "before_sha256": "4dab44660dd763a0b8e99ee8beeadfe7b98b18820117d335b3f1f6eb0bae296f",
+      "after": {
+        "path": ".github/workflows/ndu-signed32-monotone-engineering-v1.yml",
+        "bytes": 10150,
+        "sha256": "7170d27c6a9195abb43882346d953934fe8c6e58fabfa78ff3963dce471c421e",
+        "git_blob": "31272207ba6728f61bdb7b8f71c34e56fc8f1b67"
+      },
+      "complete_forward_and_reverse": true
+    }
+  ],
+  "verified_source_pins": 78,
+  "source_bytes": 1149620,
+  "required_unique_test_leaves": 55,
+  "fixed_source_diff_paths": [
+    "codex-rs/hepta-ndu/src/lib.rs",
+    "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow.rs",
+    "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow_tests.rs",
+    "experiments/multimodal_output_portfolio/control/CURRENT_STATUS_20261214_ZH.md",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/AUTHOR_CHECKS.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/CONTRACT.md",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/DELIVERY.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/EXACT_DELTA.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/READING_LEDGER.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/ROOT_REVIEW_ZH.md",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/ROOT_SOURCE_CHECKS.json",
+    "experiments/multimodal_output_portfolio/control/continuation_20261217/signed32_monotone_step_v1/SOURCE.patch"
+  ],
+  "fixed_rust_write_scope": [
+    "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow.rs",
+    "codex-rs/hepta-ndu/src/signed32_monotone_step_shadow_tests.rs",
+    "codex-rs/hepta-ndu/src/lib.rs"
+  ],
+  "old_required_tests_preserved": true,
+  "rust_tests_execution_pending": true,
+  "original_test_fix_fmt_commands_preserved": true,
+  "original_timeout_capture_junit_logic_preserved": true,
+  "postprocessed_content_tested": false,
+  "physical_memory_or_aggregate_cpu_limit_claimed": false
+}
