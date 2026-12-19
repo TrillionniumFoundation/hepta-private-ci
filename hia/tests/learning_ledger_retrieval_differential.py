@@ -21,7 +21,7 @@ import learning_ledger_support as support
 
 MODULE = "learning_ledger_retrieval"
 SYMBOL = "codex_hia_" + MODULE
-CORE_SHA256 = "049933d6b3aa147b8b04a0287998de04e181fbd6be9e58c545cfcbe1acc121b6"
+CORE_SHA256 = "c66c365258cfa07db576a6e115ef7eb31e11461025d3d3279f7964dffdffce4a"
 CATEGORIES = dict(original_decision=2876, capacity_refusal=64, abi_refusal=186)
 
 

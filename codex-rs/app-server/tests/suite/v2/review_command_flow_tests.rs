@@ -66,6 +66,14 @@ async fn review_start_command_item_tracks_parent_turn_and_completion() -> Result
 
     let codex_home = TempDir::new()?;
     create_config_toml(codex_home.path(), &server.uri())?;
+    // Windows without a sandbox backend rejects unmatched commands under
+    // read-only/never. Explicitly permit this fixture's diagnostic command.
+    let rules_dir = codex_home.path().join("rules");
+    std::fs::create_dir_all(&rules_dir)?;
+    std::fs::write(
+        rules_dir.join("default.rules"),
+        format!(r#"prefix_rule(pattern=["echo", "{output_marker}"], decision="allow")"#),
+    )?;
     let mut mcp = TestAppServer::builder()
         .with_codex_home(codex_home.path())
         .build_initialized()

@@ -80,8 +80,14 @@ def build(root, output, compiler, source, checked, compile_stage, inspect_object
         extra["naming_recipe_sha256"] = naming_builder.emit(
             "fd_transfer", policy, obj, POLICY, "borrowed-buffers-u32-v1")
         del commands[0]
+    executed = []
     for command in commands:
-        subprocess.run(command, check=True, capture_output=True, timeout=60)
+        if naming_builder is not None and command[:2] == ["objcopy", "--redefine-sym=hia_fd_transfer_v1=" + ENTRY]:
+            extra["adapter_naming_recipe_sha256"] = naming_builder.remainders.emit_fd_adapter(raw_adapter, adapter)
+        else:
+            subprocess.run(command, check=True, capture_output=True, timeout=60)
+            executed.append(command)
+    commands = executed
     policy_raw, adapter_raw = policy.read_bytes(), adapter.read_bytes()
     if (inspect_symbols(policy_raw, "ELF64", 62) !=
             {"defined": frozenset([POLICY]), "undefined": frozenset()}):

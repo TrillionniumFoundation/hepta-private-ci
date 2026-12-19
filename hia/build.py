@@ -1,7 +1,9 @@
 """Build the checked HIA components with a pinned compiler checkout.
 
 The default builds a Python-created B0 seed, then three native HIA compiler
-generations. B3 compiles each component to ELF; GNU ld only links the object.
+generations. B3 compiles each component to ELF. The explicit shared-link option
+selects the repository HIA linker for pure products; legacy/FD/bootstrap GNU ld
+boundaries remain separate.
 --seed-only is an explicitly labelled development path, never a selfhost claim.
 Build outputs belong outside the source tree and are not committed.
 """
@@ -17,6 +19,7 @@ import tempfile
 
 import native_archive_backend as archive_backend
 import native_elf_naming_backend as naming_backend
+import native_elf_shared_backend as shared_backend
 
 
 ROOT = Path(__file__).resolve().parent
@@ -214,9 +217,11 @@ def main():
                         help="explicit checked HIA archive selection; independent of source producer")
     parser.add_argument("--native-elf-naming", type=Path,
                         help="explicit HIA ELF naming selection; independent of producer and archive")
+    parser.add_argument("--native-elf-shared", type=Path,
+                        help="explicit repository HIA shared linker; independent of producer, archive and naming")
     args = parser.parse_args()
-    if args.seed_only and (args.native_archive or args.native_elf_naming):
-        parser.error("native archive/ELF naming requires the actual native B1/B2/B3 build")
+    if args.seed_only and (args.native_archive or args.native_elf_naming or args.native_elf_shared):
+        parser.error("native archive/ELF naming/shared linking requires the actual native B1/B2/B3 build")
     lock_path = ROOT / "toolchain.json"
     lock_bytes = lock_path.read_bytes()
     driver_path = Path(__file__)
@@ -230,7 +235,11 @@ def main():
     archive_inputs = {p: p.read_bytes() for p in (archive_driver, archive_helper)}
     naming_driver = ROOT / "native_elf_naming_backend.py"
     naming_helper = ROOT / "cargo_native_elf_naming.rs"
-    naming_inputs = {p: p.read_bytes() for p in (naming_driver, naming_helper)}
+    remainder_helper = ROOT / "cargo_native_elf_remainders.rs"
+    naming_inputs = {p: p.read_bytes() for p in (naming_driver, naming_helper, remainder_helper)}
+    shared_driver = ROOT / "native_elf_shared_backend.py"
+    shared_helper = ROOT / "cargo_native_elf_shared.rs"
+    shared_inputs = {p: p.read_bytes() for p in (shared_driver, shared_helper)}
     lock = json.loads(lock_bytes)
     platform_inputs = fd_build.capture(ROOT, lock)
     expected_bootstrap = lock.get("bootstrap_sha256")
@@ -255,7 +264,8 @@ def main():
     from hepta.object_symbols import inspect_object_symbols
 
     record = {
-        "schema": (naming_backend.SCHEMA if args.native_elf_naming else
+        "schema": (shared_backend.SCHEMA if args.native_elf_shared else
+                   naming_backend.SCHEMA if args.native_elf_naming else
                    archive_backend.SCHEMA if args.native_archive else "codex.hia.native-build.v1"), "status": "building",
         "toolchain": lock, "toolchain_lock_sha256": hashlib.sha256(lock_bytes).hexdigest(),
         "build_driver_sha256": hashlib.sha256(driver_bytes).hexdigest(),
@@ -265,8 +275,12 @@ def main():
         "archive_cargo_helper_sha256": hashlib.sha256(archive_inputs[archive_helper]).hexdigest(),
         "archive_backend": archive_backend.MODE if args.native_archive else archive_backend.LEGACY,
         "object_naming": naming_backend.MODE if args.native_elf_naming else naming_backend.LEGACY,
+        "shared_linking": shared_backend.MODE if args.native_elf_shared else shared_backend.LEGACY,
+        "shared_driver_sha256": hashlib.sha256(shared_inputs[shared_driver]).hexdigest(),
+        "shared_cargo_helper_sha256": hashlib.sha256(shared_inputs[shared_helper]).hexdigest(),
         "naming_driver_sha256": hashlib.sha256(naming_inputs[naming_driver]).hexdigest(),
         "naming_cargo_helper_sha256": hashlib.sha256(naming_inputs[naming_helper]).hexdigest(),
+        "remainder_cargo_helper_sha256": hashlib.sha256(naming_inputs[remainder_helper]).hexdigest(),
         "build_mode": "seed-only" if args.seed_only else "native-selfhost",
         "bootstrap_generations": [], "modules": {},
         "whole_codex_rewritten": False, "production_dispatch_migrated": False,
@@ -303,21 +317,31 @@ def main():
         source_inputs[producer_helper_path] = producer_helper_bytes
         source_inputs.update(archive_inputs)
         source_inputs.update(naming_inputs)
+        source_inputs.update(shared_inputs)
         archive_engine = archive_backend.NativeArchive(
             ROOT, args.native_archive, hepta, lock, assemble_program,
-            selfhost_object_source, entry_profile, invoke) if args.native_archive else None
+            selfhost_object_source, entry_profile, invoke, text_section) if args.native_archive else None
         if archive_engine is not None:
             source_inputs.update(archive_engine.inputs)
         naming_engine = naming_backend.NativeElfNaming(
             ROOT, args.native_elf_naming, hepta, lock, assemble_program,
-            selfhost_object_source, entry_profile, invoke) if args.native_elf_naming else None
+            selfhost_object_source, entry_profile, invoke, text_section) if args.native_elf_naming else None
         if naming_engine is not None:
+            naming_engine.remainders.bootstrap(
+                output, compiler, compile_stage, inspect_selfhost_object,
+                source_cli_selected=bool(args.native_source_producer))
             source_inputs.update(naming_engine.inputs)
+        shared_engine = shared_backend.NativeElfShared(
+            ROOT, args.native_elf_shared, hepta, lock, assemble_program,
+            selfhost_object_source, entry_profile, text_section, archive_member) if args.native_elf_shared else None
+        if shared_engine is not None:
+            source_inputs.update(shared_engine.inputs)
         component_compile = compile_stage
         if args.native_source_producer:
             import native_source_producer as producer
 
-            record.update(schema=(naming_backend.SCHEMA if naming_engine is not None else
+            record.update(schema=(shared_backend.SCHEMA if shared_engine is not None else
+                                  naming_backend.SCHEMA if naming_engine is not None else
                                   archive_backend.SCHEMA if archive_engine is not None else producer.SCHEMA),
                           build_mode=producer.MODE)
             prepared = {}
@@ -331,8 +355,11 @@ def main():
                 prepared[archive_backend.AUXILIARY] = archive_engine.prepared
             if naming_engine is not None:
                 prepared[naming_backend.AUXILIARY] = naming_engine.prepared
+            if shared_engine is not None:
+                prepared[shared_backend.AUXILIARY] = shared_engine.prepared
             component_compile, receipt_sha, producer_inputs = producer.compile_components(
-                args.native_source_producer, compiler, prepared, output)
+                args.native_source_producer, compiler, prepared, output,
+                text_builder=naming_engine.remainders if naming_engine is not None else None)
             record["native_producer_receipt_sha256"] = receipt_sha
             source_inputs.update(producer_inputs)
         if archive_engine is not None:
@@ -343,6 +370,10 @@ def main():
             naming_engine.build(output, compiler, component_compile, inspect_selfhost_object,
                                 record["build_mode"], record.get("native_producer_receipt_sha256"))
             source_inputs.update(naming_engine.inputs)
+        if shared_engine is not None:
+            shared_engine.build(output, compiler, component_compile, inspect_selfhost_object,
+                                record["build_mode"], record.get("native_producer_receipt_sha256"))
+            source_inputs.update(shared_engine.inputs)
         for name in lock["modules"]:
             source_path = ROOT / f"{name}.hepta"
             source = source_path.read_bytes()
@@ -366,11 +397,15 @@ def main():
                 row["object_inventory"] = (inspect_scalar_object(obj.read_bytes())
                                            if profile == "u64-pair-to-u64-v1"
                                            else inspect_selfhost_object(obj.read_bytes()))
-                command = ["ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z", "noexecstack",
-                           "-z", "relro", "-z", "now", "--build-id=none", str(obj), "-o", str(library)]
-                subprocess.run(command, check=True, capture_output=True, timeout=60)
-                row["link_command"] = command
-                row["linker_role"] = "links HIA-emitted object; no C/Rust code generation"
+                if shared_engine is None:
+                    command = ["ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z", "noexecstack",
+                               "-z", "relro", "-z", "now", "--build-id=none", "--hash-style=gnu", str(obj), "-o", str(library)]
+                    subprocess.run(command, check=True, capture_output=True, timeout=60)
+                    row["link_command"] = command
+                    row["linker_role"] = "links HIA-emitted object; no C/Rust code generation"
+                else:
+                    row["shared_raw_recipe_sha256"] = shared_engine.emit(name, "raw", library, obj, "f0")
+                    row["linker_role"] = "repository HIA emits complete closed ET_DYN; no ld for this product"
                 # Each HIA component exports f0. Rename the generated ELF entry
                 # for simultaneous linkage; all algorithm code remains HIA.
                 public_symbol = f"codex_hia_{name}"
@@ -416,13 +451,20 @@ def main():
                 if archive_member(archive_bytes) != named_bytes:
                     raise ValueError("archive member differs from the HIA object")
                 named_library = output / f"lib{public_symbol}.so"
-                named_link_command = [
-                    "ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z",
-                    "noexecstack", "-z", "relro", "-z", "now", "--build-id=none",
-                    *(["--undefined=" + public_symbol, str(archive)] if archive_engine is not None else [str(named_obj)]),
-                    "-o", str(named_library),
-                ]
-                subprocess.run(named_link_command, check=True, capture_output=True, timeout=60)
+                named_link_command = None
+                if shared_engine is None:
+                    named_link_command = [
+                        "ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z",
+                        "noexecstack", "-z", "relro", "-z", "now", "--build-id=none", "--hash-style=gnu",
+                        *(["--undefined=" + public_symbol, str(archive)] if archive_engine is not None else [str(named_obj)]),
+                        "-o", str(named_library),
+                    ]
+                    subprocess.run(named_link_command, check=True, capture_output=True, timeout=60)
+                else:
+                    row["shared_named_recipe_sha256"] = shared_engine.emit(
+                        name, "namespaced", named_library, named_obj, public_symbol,
+                        archive=archive, archive_backend=record["archive_backend"],
+                        archive_recipe=row.get("archive_recipe_sha256"))
                 row["codex_link_abi"] = {
                     "symbol": public_symbol, "library": named_library.name,
                     "object": named_obj.name, "archive": archive.name,
@@ -433,7 +475,8 @@ def main():
                     "object_sha256": digest(named_obj),
                     "library_sha256": digest(named_library),
                     "naming_backend": record["object_naming"],
-                    "link_command": named_link_command,
+                    **({"link_command": named_link_command} if named_link_command is not None else
+                       {"shared_recipe_sha256": row["shared_named_recipe_sha256"]}),
                     "scope": "ELF namespaced symbol; HIA-compiled machine implementation",
                 }
                 if naming_engine is None:
@@ -460,6 +503,10 @@ def main():
                 [*lock["modules"], *lock.get("platform_components", [])])
             record["native_elf_naming_module_count"] = len(naming_engine.rows)
             source_inputs.update(naming_engine.inputs)
+        if shared_engine is not None:
+            record["native_elf_shared_receipt_sha256"] = shared_engine.finish(lock["modules"])
+            record["native_elf_shared_module_count"] = len(shared_engine.rows)
+            source_inputs.update(shared_engine.inputs)
         if git(hepta, "rev-parse", "HEAD") != lock["revision"] or git(hepta, "status", "--porcelain"):
             raise RuntimeError("Hepta checkout changed during build")
         if (lock_path.read_bytes() != lock_bytes or driver_path.read_bytes() != driver_bytes

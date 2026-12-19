@@ -325,11 +325,26 @@ class AgentdProfileTests(unittest.TestCase):
         self.assertEqual(other[other.index("--run-ignored") + 1], "all")
 
     def test_real_nextest_executes_mutually_exclusive_profiles_and_cfg_only_cases(self):
-        # A zero-dependency Rust harness validates the actual nextest filter,
-        # feature, JUnit and profile-union behavior. It is not an Agentd receipt.
+        # A local Rust harness executes profile filtering and frozen process
+        # bindings through the real pipeline. It is not an Agentd product receipt.
         workspace = self.root / "codex-rs"
         crate = workspace / "hepta-agentd"
-        (workspace / "Cargo.toml").write_text('[workspace]\nmembers=["hepta-agentd","cli"]\nresolver="2"\n')
+        units = fixture.validate.agentd_test_support.UNITS
+        members = ["hepta-agentd", "cli"] + [relative for package, relative in units.items()
+                                             if package != policy.PACKAGE]
+        (workspace / "Cargo.toml").write_text(
+            '[workspace]\nmembers=' + json.dumps(members) + '\nresolver="2"\n')
+        for package, relative in units.items():
+            if package == policy.PACKAGE:
+                continue
+            dependency = workspace / relative
+            (dependency / "src").mkdir(parents=True)
+            (dependency / "Cargo.toml").write_text(
+                f'[package]\nname="{package}"\nversion="0.0.0"\nedition="2021"\n'
+                '[features]\nhia-native=[]\n')
+            (dependency / "src/lib.rs").write_text("// Local feature-closure fixture.\n")
+        native_features = ["dep:codex-utils-hia-native"] + [
+            package + "/hia-native" for package in units if package != policy.PACKAGE]
         cli = workspace / "cli"
         cli.mkdir()
         (cli / "Cargo.toml").write_text(
@@ -341,11 +356,22 @@ class AgentdProfileTests(unittest.TestCase):
                  'edition="2021"\nautotests=false\n[lib]\npath="fixture/lib.rs"\ndoctest=false\n'
                  '[features]\ndefault = ["production-cognitive-write"]\n'
                  'production-cognitive-write = []\n'
-                 'qualification-cognitive-write = ["production-cognitive-write"]\nhia-native=[]\n')
+                 'qualification-cognitive-write = ["production-cognitive-write"]\nhia-native='
+                 + json.dumps(native_features) + '\n'
+                 '[[bin]]\nname="codex-hepta-agentd"\npath="fixture/main.rs"\ntest=false\n'
+                 '[dependencies]\n')
+        for package, relative in units.items():
+            if package != policy.PACKAGE:
+                optional = ", optional=true" if package == "codex-utils-hia-native" else ""
+                cargo += f'{package}={{path="../{relative}"{optional}}}\n'
         for binary in ("optional_module_restart", "cognitive_product_e2e", "terminal_cell_owner", "cfg_empty"):
             cargo += f'[[test]]\nname="{binary}"\npath="fixture/{binary}.rs"\n'
         (crate / "Cargo.toml").write_text(cargo)
         (crate / "fixture").mkdir()
+        (crate / "fixture/main.rs").write_text(
+            'fn main() { println!("{}:{}:{}", cfg!(feature="hia-native"), '
+            'cfg!(feature="production-cognitive-write"), '
+            'cfg!(feature="qualification-cognitive-write")); }\n')
         (crate / "fixture/cfg_empty.rs").write_text("// A compiled target with no cases.\n")
         (crate / "fixture/lib.rs").write_text('''
 #[cfg(test)] mod cognitive_context { mod core { mod tests {
@@ -377,6 +403,13 @@ class AgentdProfileTests(unittest.TestCase):
             '.env("HIA_FIXTURE_CHILD","1").status().unwrap().success()); }\n')
         product = '''
 fn source_built_cli() {
+    let agentd = std::env::var("CARGO_BIN_EXE_codex-hepta-agentd").unwrap();
+    assert_eq!(agentd, std::env::var("CARGO_BIN_EXE_codex_hepta_agentd").unwrap());
+    let output = std::process::Command::new(agentd).output().unwrap();
+    assert!(output.status.success());
+    assert_eq!(std::str::from_utf8(&output.stdout).unwrap().trim(),
+        format!("{}:{}:{}", cfg!(feature="hia-native"), cfg!(feature="production-cognitive-write"),
+            cfg!(feature="qualification-cognitive-write")));
     let output = std::process::Command::new(std::env::var("HEPTA_COGNITIVE_TEST_CODEX_EXE").unwrap())
         .output().unwrap();
     assert!(output.status.success());
@@ -447,6 +480,26 @@ fn source_built_cli() {
             history = next(case for case in ET.parse(production["result"]["junit"]).iter("testcase")
                            if case.get("name") == policy.HISTORY[1])
             self.assertGreaterEqual(float(history.get("time")), 0.3)
+            prefix = ("native-" if native else "default-") + policy.PACKAGE
+            planned = next(row["result"] for row in run.summary["stages"]
+                           if row["name"] == prefix + "-offline-plan")
+            for profile in policy.PROFILES:
+                post = next(row["result"] for row in run.summary["stages"]
+                            if row["name"] == prefix + "-" + profile + "-support-posthash")
+                self.assertEqual(post["runtime"]["actual_bound_tests"],
+                                 planned["profiles"][profile]["selected_test_count"])
+            transport = output / "transported"
+            for directory in ("logs", "reports"):
+                shutil.copytree(output / directory, transport / directory)
+            target = Path(run.summary["cargo_targets"]["native" if native else "default"])
+            target.rename(target.with_name(target.name + "-unavailable"))
+            (output / "agentd-process-support").rename(output / "retired-process-support")
+            fixture.validate.validation_matrix.check_evidence(self.root, transport, {
+                "stages": run.summary["stages"],
+                "plan": {"consumer_modes": ["native" if native else "default"], "reports": {},
+                         "junit": {prefix + "-" + profile: {
+                             "package": policy.PACKAGE, "mode": "native" if native else "default",
+                             "profile": profile} for profile in policy.PROFILES}}})
 
 
 if __name__ == "__main__":

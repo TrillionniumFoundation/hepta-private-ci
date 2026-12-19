@@ -1,0 +1,69 @@
+{
+  "schema": "codex.hia.neuron-interval-plan-buffer-contract.v1",
+  "module": "neuron_interval_plan",
+  "semantic_reference": "9f8d40f3f3ff8ddbf2cb6b804385a2169a6a315c:codex-rs/hepta-neuron/src/continuous_time.rs",
+  "source_bytes": 11085,
+  "source_sha256": "7462f41c3bf39f9e039c0b509b5afdbc66ecd3d78eba0244301f02d28089f04f",
+  "request": {
+    "bytes": 96,
+    "endian": "little",
+    "words": [
+      "schema=1",
+      "mode: value=0, grid=1, age=2",
+      "sequence:u64",
+      "start_micros:u64",
+      "end_micros:u64",
+      "maximum_gap_micros:1..2^53-1",
+      "forecast_horizon_micros:1..2^53-1",
+      "step_micros:0 for value, 1..maximum_gap for sampled",
+      "max_substeps:0 for value, 1..4096 for sampled",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "reply": {
+    "bytes": 128,
+    "words": [
+      "schema=1",
+      "status",
+      "elapsed_micros or 0",
+      "substep_micros or 0",
+      "substeps or 0",
+      "echo request word 1",
+      "echo request word 2",
+      "echo request word 3",
+      "echo request word 4",
+      "echo request word 5",
+      "echo request word 6",
+      "echo request word 7",
+      "echo request word 8",
+      "reserved=0",
+      "reserved=0",
+      "reserved=0"
+    ]
+  },
+  "statuses": {
+    "0": "success",
+    "1": "Arithmetic",
+    "2": "NonIncreasingTime",
+    "3": "GapExceeded",
+    "4": "GridMisaligned",
+    "5": "SubstepLimit"
+  },
+  "error_order": [
+    "sequence increment overflow",
+    "non-increasing end",
+    "gap exceeded",
+    "end plus forecast overflow",
+    "grid alignment",
+    "substep budget"
+  ],
+  "abi_rejection": {
+    "4294967295": "invalid shape/header/profile/workspace",
+    "4294967294": "valid request with output shorter than 128 bytes",
+    "output_unchanged": true
+  },
+  "workspace_bytes": 0,
+  "scope": "Integer decision after existing identity/profile bindings. No checkpoint codec, digest, persistence, research law or product activation change."
+}

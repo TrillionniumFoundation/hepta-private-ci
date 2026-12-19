@@ -3,12 +3,15 @@ import hashlib
 import json
 from pathlib import Path
 import struct
-import subprocess
 
-MODE = "native-hia-elf-name-v1"
+import native_elf_remainders_backend as remainder_backend
+
+MODE = "native-hia-elf-name-v2"
 LEGACY = "gnu-objcopy-f0"
-SCHEMA = "codex.hia.native-build.v4"
+SCHEMA = "codex.hia.native-build.v5"
 AUXILIARY = "native_elf_naming_kernel"
+IMAGE_FORMAT = "flat-x86-64"
+IMAGE_CUSTODY = "Python copies the admitted pinned object's .text unchanged"
 CAPACITY = 1 << 20
 LINK_FIELDS = ("naming_backend", "naming_backend_receipt_sha256", "naming_recipe_sha256")
 INPUTS = {
@@ -31,10 +34,12 @@ def sha(raw):
 
 
 def link_fields(record, row):
-    if record["schema"] != SCHEMA:
+    if record["schema"] not in (SCHEMA, "codex.hia.native-build.v6"):
         return {}
+    if record["schema"] == "codex.hia.native-build.v6" and record.get("object_naming") == LEGACY:
+        return {"naming_backend": LEGACY}
     if record.get("object_naming") != MODE:
-        raise ValueError("v4 requires its explicit native ELF naming backend")
+        raise ValueError("v5 requires its explicit native ELF naming backend")
     return {
         "naming_backend": MODE,
         "naming_backend_receipt_sha256": record["native_elf_naming_receipt_sha256"],
@@ -43,8 +48,9 @@ def link_fields(record, row):
 
 
 class NativeElfNaming:
-    def __init__(self, root, config_path, hepta, lock, assemble, object_source, profile, invoke):
+    def __init__(self, root, config_path, hepta, lock, assemble, object_source, profile, invoke, text_section):
         self.root, self.hepta, self.lock, self.invoke = Path(root), Path(hepta), lock, invoke
+        self.text_section = text_section
         self.inputs = {self.root / name: (self.root / name).read_bytes() for name in INPUTS.values()}
         self.config_path = Path(config_path).resolve(strict=True)
         selected = self.config_path.read_bytes()
@@ -54,10 +60,11 @@ class NativeElfNaming:
         self.inputs[self.config_path] = selected
         self.config = json.loads(selected)
         fields = {"schema", "backend", "revision", "compiler_sha256", "source_sha256",
-                  "contract_sha256", "kernel_object_sha256", "kernel_library_sha256",
-                  "observer_sha256", "observer_driver_sha256"}
+                  "contract_sha256", "kernel_object_sha256", "kernel_image_sha256", "image_format",
+                  "observer_sha256", "observer_driver_sha256", "remainder_selection_sha256"}
         if (set(self.config) != fields or
-                self.config["schema"] != "codex.hia.native-elf-naming-selection.v1" or
+                self.config["schema"] != "codex.hia.native-elf-naming-selection.v3" or
+                self.config["image_format"] != IMAGE_FORMAT or
                 self.config["backend"] != MODE or self.config["revision"] != lock["revision"] or
                 self.config["compiler_sha256"] != lock["bootstrap_sha256"] or
                 lock["target"] != "x86_64-unknown-linux-gnu" or AUXILIARY in lock["modules"]):
@@ -77,6 +84,12 @@ class NativeElfNaming:
         self.core_sha256 = checked.sha256
         profile({"modules": [AUXILIARY]}, AUXILIARY, checked.as_dict())
         self.prepared = object_source(self.source, checked.as_dict())
+        self.remainders = remainder_backend.NativeElfRemainders(
+            self.root, self.hepta, lock, assemble, object_source, profile, invoke, text_section)
+        remainder_selection = self.remainders.inputs[self.root / "native_elf_remainders.selection.json"]
+        if sha(remainder_selection) != self.config["remainder_selection_sha256"]:
+            raise ValueError("native ELF remainder selection differs from the selected naming bundle")
+        self.inputs.update(self.remainders.inputs)
         self.rows = {}
         self.directory = None
 
@@ -101,26 +114,29 @@ class NativeElfNaming:
         inventory = inspect_object(raw)
         if sha(raw) != self.config["kernel_object_sha256"]:
             raise ValueError("fresh native ELF naming object differs from selected qualified bytes")
-        self.library = self.directory / "kernel.so"
-        command = ["ld", "-m", "elf_x86_64", "-shared", "-z", "defs", "-z", "noexecstack",
-                   "-z", "relro", "-z", "now", "--build-id=none", str(obj), "-o", str(self.library)]
-        subprocess.run(command, check=True, capture_output=True, timeout=60)
-        library_bytes = self.library.read_bytes()
-        if sha(library_bytes) != self.config["kernel_library_sha256"]:
-            raise ValueError("fresh native ELF naming library differs from selected qualified bytes")
+        image_bytes = self.text_section(raw)
+        if (type(image_bytes) is not bytes
+                or sha(image_bytes) != self.config["kernel_image_sha256"]
+                or sha(image_bytes) != inventory["text_sha256"]
+                or image_bytes != raw[inventory["text_offset"]:inventory["text_offset"] + inventory["text_bytes"]]):
+            raise ValueError("fresh native ELF naming flat image differs from selected object text")
+        self.image = self.directory / "kernel.image.bin"
+        with self.image.open("xb") as stream:
+            stream.write(image_bytes)
         self.inputs[obj] = raw
-        self.inputs[self.library] = library_bytes
+        self.inputs[self.image] = image_bytes
         compilation_raw = (json.dumps(compilation, indent=2, sort_keys=True) + "\n").encode()
         (self.directory / "kernel-compilation.json").write_bytes(compilation_raw)
         self.kernel = {
-            "schema": "codex.hia.native-elf-naming-kernel.v1", "status": "built",
+            "schema": "codex.hia.native-elf-naming-kernel.v2", "status": "built",
             "backend": MODE, "compile_mode": compile_mode, "compiler_sha256": sha(compiler_bytes),
             "source_sha256": sha(self.source), "prepared_source_sha256": sha(self.prepared),
             "core_sha256": self.core_sha256, "object_sha256": sha(raw), "object_bytes": len(raw),
-            "library_sha256": sha(library_bytes), "library_bytes": len(library_bytes),
+            "image_sha256": sha(image_bytes), "image_bytes": len(image_bytes),
             "compilation_sha256": sha(compilation_raw), "entry_profile": "borrowed-buffers-u32-v1",
             "auxiliary": AUXILIARY, "source_unchanged": True, "object_inventory": inventory,
-            "link_command": command, "bootstrap": "this build's actual locked B1/B2/B3",
+            "image_format": IMAGE_FORMAT, "ld_invoked": False, "image_custody": IMAGE_CUSTODY,
+            "bootstrap": "this build's actual locked B1/B2/B3",
             "whole_native_delivery_qualified": False,
         }
         if compile_mode == "native-selfhost-source-bundle-v1":
@@ -151,8 +167,8 @@ class NativeElfNaming:
         if capacity > CAPACITY:
             raise ValueError("ELF naming input/output exceeds the unchanged observer budget")
         result, output = self.invoke(
-            self.directory / "calls", name, self.library, packet,
-            image_format="linked-selfhost", capacity=capacity, workspace_size=0)
+            self.directory / "calls", name, self.image, packet,
+            image_format="flat-x86-64", capacity=capacity, workspace_size=0)
         size = result.get("core_u32")
         limits = {"cpu_seconds": 10, "address_bytes": 256 << 20, "core_dumpable": False,
                   "stack_bytes": 8 << 20, "output_capacity": capacity, "workspace_bytes": 0}
@@ -160,9 +176,9 @@ class NativeElfNaming:
             "status": "returned", "abi_status": 0, "return_encoding": "zero-extended-u32",
             "source_unchanged": True, "forbidden_compiler_modules_loaded": [],
             "input_sha256": sha(packet), "source_sha256": sha(packet), "input_bytes": len(packet),
-            "artifact_sha256": self.config["kernel_library_sha256"],
-            "image_sha256": self.config["kernel_library_sha256"],
-            "runner_sha256": self.config["observer_sha256"], "format": "linked-selfhost",
+            "artifact_sha256": self.config["kernel_image_sha256"],
+            "image_sha256": self.config["kernel_image_sha256"],
+            "runner_sha256": self.config["observer_sha256"], "format": "flat-x86-64",
             "limits": limits,
         }
         if (type(size) is not int or not 64 <= size <= capacity or
@@ -181,10 +197,10 @@ class NativeElfNaming:
         invocation = self.directory / "calls" / (name + ".receipt.json")
         request = self.directory / "calls" / (name + ".request.json")
         recipe = {
-            "schema": "codex.hia.native-elf-naming-emission.v1", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-naming-emission.v2", "status": "built", "backend": MODE,
             "module": name, "entry_profile": profile, "symbol": symbol,
             "kernel_receipt_sha256": self.kernel_sha256,
-            "library_sha256": self.config["kernel_library_sha256"],
+            "image_sha256": self.config["kernel_image_sha256"],
             "input_object_sha256": sha(original), "input_object_bytes": len(original),
             "packet_sha256": sha(packet), "packet_bytes": len(packet),
             "output_capacity": capacity, "output_bytes": size, "object_sha256": sha(named),
@@ -204,16 +220,17 @@ class NativeElfNaming:
         if any(p.read_bytes() != raw for p, raw in self.inputs.items()):
             raise ValueError("native ELF naming captured inputs changed before admission")
         receipt = {
-            "schema": "codex.hia.native-elf-naming-backend.v1", "status": "built", "backend": MODE,
+            "schema": "codex.hia.native-elf-naming-backend.v3", "status": "built", "backend": MODE,
             "revision": self.lock["revision"], "compiler_sha256": self.config["compiler_sha256"],
+            "remainder_backend_receipt_sha256": self.remainders.finish(),
             "kernel_receipt_sha256": self.kernel_sha256, "kernel_object_sha256": self.kernel["object_sha256"],
-            "kernel_library_sha256": self.kernel["library_sha256"],
+            "kernel_image_sha256": self.kernel["image_sha256"],
             "observer_sha256": self.config["observer_sha256"],
             "observer_driver_sha256": self.config["observer_driver_sha256"],
             "selection_sha256": sha(self.inputs[self.config_path]), "module_count": len(self.rows),
             "modules": list(self.rows), "inputs_unchanged": True, "runtime_python": True,
             "runtime_objcopy": False, "whole_native_delivery_qualified": False,
-            "host_owner": "Python framing/custody/receipts and unchanged pinned disposable observer; GNU ld links the kernel",
+            "host_owner": "Python framing/custody/receipts, unchanged object text copy and pinned disposable observer running the flat image",
             "native_owner": "HIA closed ELF admission, symbol naming, empty scalar relocation removal and output bytes",
         }
         receipt.update({key: sha(self.inputs[self.root / name]) for key, name in INPUTS.items()})

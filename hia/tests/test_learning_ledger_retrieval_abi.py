@@ -20,7 +20,7 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 MODULE = "learning_ledger_retrieval"
 SYMBOL = "codex_hia_learning_ledger_retrieval"
-CORE_SHA256 = "049933d6b3aa147b8b04a0287998de04e181fbd6be9e58c545cfcbe1acc121b6"
+CORE_SHA256 = "c66c365258cfa07db576a6e115ef7eb31e11461025d3d3279f7964dffdffce4a"
 CORPUS_SHA256 = "2300b45fee8b6f7173a0e4e1d98b19822e678b8c30bb39cf1439ae859ad5e7c7"
 CATEGORIES = {"original_decision": 2876, "capacity_refusal": 64, "abi_refusal": 186}
 

@@ -99,7 +99,7 @@ def select(config_path, compiler):
     return values, captured
 
 
-def compile_components(config_path, compiler, sources, output):
+def compile_components(config_path, compiler, sources, output, *, text_builder=None):
     """Compile a closed batch under the original limits, with no fallback."""
     values, captured = select(config_path, compiler)
     root = Path(__file__).resolve().parent
@@ -125,7 +125,16 @@ def compile_components(config_path, compiler, sources, output):
     receipt.update({"budget_" + key: value for key, value in budget.LIMITS.items()})
     fd = -1
     try:
-        image, commands = budget.wrap(values["producer"], directory)
+        if text_builder is None:
+            image, commands = budget.wrap(values["producer"], directory)
+        else:
+            receipt.update(
+                schema="codex.hia.native-source-producer.v3",
+                startup_text_backend="native-hia-elf-remainders-v1",
+                host_owner="Python selection, Core precheck, framing, ELF entry wrapping, custody and receipts; GNU as for fixed startup adapter",
+                native_owner="HIA launcher .text extraction, source package admission and object compilation")
+            image, commands = budget.wrap(values["producer"], directory, text_builder=text_builder)
+            receipt["launcher_text_recipe_sha256"] = text_builder.rows["launcher_text"]
         (directory / "execution.elf").write_bytes(image)
         (directory / "sources.hiapack").write_bytes(wire)
         fd = os.memfd_create("codex-hia-native-producer", os.MFD_ALLOW_SEALING)

@@ -34,7 +34,7 @@ block control(cs:readbuf,co:mutbuf,cc:mutbuf)
   cp1:bool = bool.and(cr0,cr1)
   cgood:bool = bool.and(cp0,cp1)
   branch cgood fields(cs,co) invalid()
-block fields(fs:readbuf,fo:mutbuf)
+block fields(fs:readbuf,field_output:mutbuf)
   f0:usize = const() {"value":0}
   f8:usize = const() {"value":8}
   f16:usize = const() {"value":16}
@@ -60,7 +60,7 @@ block fields(fs:readbuf,fo:mutbuf)
   fps:bool = bool.and(fap,fdp)
   fflags:bool = bool.and(fexok,fpubok)
   fgood:bool = bool.and(fps,fflags)
-  branch fgood lengths(fs,fo,fnc,fnl,fns,fnd,fpa,fpd,fex,fpub) invalid()
+  branch fgood lengths(fs,field_output,fnc,fnl,fns,fnd,fpa,fpd,fex,fpub) invalid()
 block lengths(ls:readbuf,lo:mutbuf,lnc:u64,lnl:u64,lns:u64,lnd:u64,lpa:u64,lpd:u64,lex:u64,lpub:u64)
   llen:usize = buffer.len(ls)
   lheader:usize = const() {"value":64}
@@ -98,11 +98,11 @@ block limits(bs:readbuf,bo:mutbuf,bnc:u64,bnl:u64,bns:u64,bnd:u64,bpa:u64,bpd:u6
   bgood:bool = bool.and(bcs,bdok)
   berr:u64 = const() {"value":1}
   branch bgood assignment_probability(bs,bo,bnc,bnl,bns,bnd,bpa,bpd,bex,bpub) finish(bo,berr)
-block assignment_probability(as:readbuf,ao:mutbuf,anc:u64,anl:u64,ans:u64,and:u64,apa:u64,apd:u64,aex:u64,apub:u64)
+block assignment_probability(as:readbuf,ao:mutbuf,assignment_candidate_count:u64,anl:u64,ans:u64,and:u64,apa:u64,apd:u64,aex:u64,apub:u64)
   azero:u64 = const() {"value":0}
   aok:bool = compare.ne(apa,azero)
   aerr:u64 = const() {"value":2}
-  branch aok delivery_probability(as,ao,anc,anl,ans,and,apd,aex,apub) finish(ao,aerr)
+  branch aok delivery_probability(as,ao,assignment_candidate_count,anl,ans,and,apd,aex,apub) finish(ao,aerr)
 block delivery_probability(ds:readbuf,do:mutbuf,dnc:u64,dnl:u64,dns:u64,dnd:u64,dpd:u64,dex:u64,dpub:u64)
   dzero:u64 = const() {"value":0}
   dok:bool = compare.ne(dpd,dzero)

@@ -24,6 +24,7 @@ const H_Q24: i64 = 8 * Q24;
 const MAX_PREDICTION_ERROR_Q24: i64 = 16 * Q24;
 const PPM: u64 = 1_000_000;
 const MAX_INPUT_FEATURES: usize = 512;
+#[cfg(not(feature = "hia-native"))]
 const MAX_MODULATORS: usize = 8;
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -181,7 +182,16 @@ impl NeuronRuntimeConfigV1 {
             || self.head_digest != native.model_digest
             || self.normalization_digest != native.normalization_digest
             || self.native_config_digest != native.digest().map_err(JournalError::Mechanism)?
-            || self.state_width != native.width
+            || self.numeric_contract_invalid(native)
+        {
+            return Err(NeuronRuntimeError::InvalidConfig);
+        }
+        self.calibration.validate(self.generation)
+    }
+
+    #[cfg(not(feature = "hia-native"))]
+    fn numeric_contract_invalid(&self, native: &SparseConfig) -> bool {
+        self.state_width != native.width
             || !(1..=MAX_INPUT_FEATURES).contains(&self.input_feature_dimension)
             || !(1..=MAX_MODULATORS).contains(&self.modulator_dimension)
             || self.resource_envelope.p95_latency_micros == 0
@@ -189,10 +199,11 @@ impl NeuronRuntimeConfigV1 {
             || self.resource_envelope.transient_allocation_bytes == 0
             || self.resource_envelope.checkpoint_bytes == 0
             || !(1_000_000..=4_000_000).contains(&self.resource_envelope.write_amplification_ppm)
-        {
-            return Err(NeuronRuntimeError::InvalidConfig);
-        }
-        self.calibration.validate(self.generation)
+    }
+
+    #[cfg(feature = "hia-native")]
+    fn numeric_contract_invalid(&self, native: &SparseConfig) -> bool {
+        config_native::numeric_contract_invalid(self, native.width)
     }
 }
 
@@ -541,6 +552,7 @@ pub(crate) fn validate_model_output(
     Ok(())
 }
 
+#[cfg(not(feature = "hia-native"))]
 pub(crate) fn calibrate(
     profile: &NeuronCalibrationProfileV1,
     receipt: &SparseSignalReceipt,
@@ -565,6 +577,15 @@ pub(crate) fn calibrate(
         || receipt.active_fraction_ppm > profile.maximum_active_ppm
         || receipt.projection_count > profile.maximum_projection_count;
     Ok((confidence_ppm, ood_ppm, abstain))
+}
+
+#[cfg(feature = "hia-native")]
+pub(crate) fn calibrate(
+    profile: &NeuronCalibrationProfileV1,
+    receipt: &SparseSignalReceipt,
+    sequence: u64,
+) -> Result<(u32, u32, bool), NeuronRuntimeError> {
+    calibration_native::calibrate(profile, receipt, sequence)
 }
 
 pub(crate) fn subject_scope_digest(subject: &StableId) -> Result<Digest32, NeuronRuntimeError> {
@@ -608,3 +629,15 @@ fn push_id(bytes: &mut Vec<u8>, value: &StableId) -> Result<(), NeuronRuntimeErr
     bytes.extend_from_slice(raw);
     Ok(())
 }
+
+#[cfg(feature = "hia-native")]
+#[path = "runtime_calibration_native.rs"]
+mod calibration_native;
+
+#[cfg(feature = "hia-native")]
+#[path = "runtime_config_native.rs"]
+mod config_native;
+
+#[cfg(test)]
+#[path = "runtime_config_original.rs"]
+pub(crate) mod config_original;

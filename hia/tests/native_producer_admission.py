@@ -10,7 +10,8 @@ from native_source_producer import EVIDENCE, MODE, SCHEMA, SOURCES, unpack
 from native_producer_budget import LIMITS, PROFILE
 from native_archive_admission import fixture_inputs as archive_fixture_inputs
 from native_archive_backend import AUXILIARY, MODE as ARCHIVE_MODE, SCHEMA as ARCHIVE_SCHEMA, LEGACY as ARCHIVE_LEGACY
-from native_elf_naming_backend import AUXILIARY as NAMING_AUXILIARY, MODE as NAMING_MODE, SCHEMA as NAMING_SCHEMA
+from native_elf_naming_backend import AUXILIARY as NAMING_AUXILIARY, MODE as NAMING_MODE, SCHEMA as NAMING_SCHEMA, LEGACY as NAMING_LEGACY
+from native_elf_shared_backend import AUXILIARY as SHARED_AUXILIARY, MODE as SHARED_MODE, SCHEMA as SHARED_SCHEMA
 
 
 def require(value, message):
@@ -20,10 +21,15 @@ def require(value, message):
 
 def native_mode(build):
     pair = (build.get("schema"), build.get("build_mode"))
-    if pair[0] == NAMING_SCHEMA:
+    if pair[0] == SHARED_SCHEMA:
+        require(pair[1] in ("native-selfhost", MODE) and build.get("shared_linking") == SHARED_MODE and
+                build.get("object_naming") in (NAMING_MODE, NAMING_LEGACY) and
+                build.get("archive_backend") in (ARCHIVE_LEGACY, ARCHIVE_MODE),
+                "v6 requires exact shared linker and independent native producer/archive/naming choices")
+    elif pair[0] == NAMING_SCHEMA:
         require(pair[1] in ("native-selfhost", MODE) and build.get("object_naming") == NAMING_MODE and
                 build.get("archive_backend") in (ARCHIVE_LEGACY, ARCHIVE_MODE),
-                "v4 requires exact native naming, archive choice and native compiler mode")
+                "v5 requires exact native naming, archive choice and native compiler mode")
     elif pair[0] == ARCHIVE_SCHEMA:
         require(pair[1] in ("native-selfhost", MODE) and build.get("archive_backend") == ARCHIVE_MODE,
                 "archive build requires its exact backend and native compiler mode")
@@ -49,7 +55,8 @@ def admit(directory, build, source_root=HIA):
             "source producer requires the actual locked fixed point")
     selected = directory / "native-producer"
     receipt = json.loads(bind(selected / "producer-receipt.json", build["native_producer_receipt_sha256"]))
-    fixed = {"schema": "codex.hia.native-source-producer.v2", "status": "built",
+    native_launcher = build["object_naming"] == NAMING_MODE
+    fixed = {"schema": "codex.hia.native-source-producer.v3" if native_launcher else "codex.hia.native-source-producer.v2", "status": "built",
              "build_mode": MODE, "compiler_sha256": build["compiler_sha256"],
              "budget_profile": PROFILE, "limits": LIMITS, "returncode": 0,
              "stderr_bytes": 0, "seals": 15, "inputs_unchanged": True,
@@ -92,8 +99,10 @@ def admit(directory, build, source_root=HIA):
     names = build["toolchain"]["modules"] + build["toolchain"].get("platform_components", [])
     if build["archive_backend"] == ARCHIVE_MODE:
         names = [*names, AUXILIARY]
-    if build["schema"] == NAMING_SCHEMA:
+    if build["object_naming"] == NAMING_MODE:
         names = [*names, NAMING_AUXILIARY]
+    if build["schema"] == SHARED_SCHEMA:
+        names = [*names, SHARED_AUXILIARY]
     require(set(receipt["sources"]) == set(receipt["objects"]) == set(names) and
             set(requests) == {n + ".hepta" for n in names} and
             set(results) == {n + suffix for n in names for suffix in (".hepta", ".hepta.bin")},
@@ -102,6 +111,7 @@ def admit(directory, build, source_root=HIA):
         auxiliary_sources = {
             AUXILIARY: "experimental/native_archive/archive_emit.hepta",
             NAMING_AUXILIARY: "experimental/native_elf_naming/normalize.hepta",
+            SHARED_AUXILIARY: "experimental/native_elf_shared_stream/link_shared_stream.hepta",
         }
         source_path = auxiliary_sources.get(name, name + ".hepta")
         source = (source_root / source_path).read_bytes()
@@ -113,6 +123,14 @@ def admit(directory, build, source_root=HIA):
         require(observed == expected == requests[name + ".hepta"] == results[name + ".hepta"] and
                 raw == results[name + ".hepta.bin"] and len(raw) == receipt["objects"][name]["bytes"],
                 "actual native batch source/object differs: " + name)
+    if native_launcher:
+        from native_elf_remainders_admission import admit as admit_remainders, decode
+        parent = decode(bind(directory / "native-elf-naming/backend.json", build["native_elf_naming_receipt_sha256"]))
+        primary = decode(bind(source_root / "native_elf_naming.selection.json", parent["naming_selection_sha256"]))
+        inputs.update(admit_remainders(directory, build, parent, primary, source_root))
+    else:
+        require("startup_text_backend" not in receipt and "launcher_text_recipe_sha256" not in receipt,
+                "legacy producer claims native launcher evidence")
     return inputs
 
 

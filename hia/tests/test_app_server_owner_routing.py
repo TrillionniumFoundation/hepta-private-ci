@@ -91,13 +91,14 @@ raise SystemExit(7 if failed else 0)
                 return None
             return run.stage("default-codex-app-server-selection", depends=dependencies,
                              check=lambda _: self.selection)
-        def recheck(repo, config, environment, state):
+        def recheck(repo, config, environment, state, completed=False):
             self.rechecks.append(state["marker"])
             if hashlib.sha256(Path(state["marker"]).read_bytes()).hexdigest() != self.hash:
                 raise ValueError("original support bytes changed")
             return {"unchanged": True}
         with patch.object(support, "prepare_support", side_effect=prepare), \
              patch.object(support, "recheck", side_effect=recheck), \
+             patch.object(support, "admit_runtime", side_effect=lambda repo, config, environment, state, selection, output: recheck(repo, config, environment, state)), \
              patch.object(validate, "prepare_selection", side_effect=selected):
             validate.owner_tests(self.run, self.repo,
                                  [{"package": policy.PACKAGE}, {"package": "codex-independent"}],

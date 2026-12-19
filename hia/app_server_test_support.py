@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import socket
+import shutil
 import stat
 import subprocess
 import tempfile
@@ -187,6 +188,14 @@ def admit_artifacts(repo, target, native, path):
                 and str(executable) in item.get("filenames", []), "App support ELF is not this Cargo artifact")
         record = file_record(executable)
         require(record["bytes"] > 0 and record["mode"] & 0o111, "App support ELF is not executable")
+        with executable.open("rb") as stream:
+            header = stream.read(64)
+        require(len(header) == 64 and header[:7] == b"\x7fELF\x02\x01\x01"
+                and int.from_bytes(header[16:18], "little") in (2, 3)
+                and int.from_bytes(header[18:20], "little") == 62
+                and int.from_bytes(header[20:24], "little") == 1
+                and int.from_bytes(header[52:54], "little") == 64,
+                "App support Cargo artifact is not a Linux x86-64 ELF")
         binaries[name] = {**record, "package_id": package_id, "target": artifact,
                           "features": features, "profile": profile}
     require(set(binaries) == set(SUPPORT), "all nine current App support binaries are required")
@@ -195,6 +204,192 @@ def admit_artifacts(repo, target, native, path):
             "App dependency library artifact is missing")
     require(bool(units["codex-utils-hia-native"]) == native, "App bridge artifacts differ from the mode")
     return {"binaries": binaries, "units": units, "native": native, "cargo_messages": file_record(path)}
+
+
+def freeze_artifacts(admitted, directory):
+    """Keep admitted production helpers independent of later Cargo test builds."""
+    directory.mkdir(mode=0o700)
+    frozen = {}
+    for name, original in admitted["binaries"].items():
+        source = Path(original["path"])
+        before = file_record(source)
+        require(all(before[key] == original[key]
+                    for key in ("path", "bytes", "sha256", "mode")),
+                "App Cargo artifact changed before freezing: " + name)
+        destination = directory / name
+        with source.open("rb") as reader, destination.open("xb") as writer:
+            shutil.copyfileobj(reader, writer, 1024 * 1024)
+        destination.chmod(0o500)
+        copied = file_record(destination)
+        after = file_record(source)
+        require(copied["bytes"] == original["bytes"] and copied["sha256"] == original["sha256"]
+                and all(after[key] == original[key]
+                        for key in ("path", "bytes", "sha256", "mode")),
+                "App Cargo artifact changed while freezing: " + name)
+        frozen[name] = {**original, **copied}
+    return {**admitted, "cargo_binaries": admitted["binaries"], "binaries": frozen}
+
+
+def runtime_identity(path):
+    info = Path(path).lstat()
+    require(stat.S_ISREG(info.st_mode) and info.st_mode & 0o111,
+            "App runtime input is not a regular executable")
+    return [getattr(info, key) for key in
+            ("st_dev", "st_ino", "st_size", "st_mode", "st_mtime_ns", "st_ctime_ns")]
+
+
+_RUNTIME_BODY = r'''
+import fcntl,hashlib,json,os,sys
+from pathlib import Path
+def require(condition, message):
+    if not condition: raise RuntimeError(message)
+raw=Path(METADATA).read_bytes()
+require(hashlib.sha256(raw).hexdigest()==METADATA_SHA,"App runtime metadata changed")
+data=json.loads(raw)
+require(type(data.get("creation_mask")) is int and data["creation_mask"]==0o077,
+        "App runtime private creation mask differs")
+os.umask(data["creation_mask"])
+creation_mask=os.umask(data["creation_mask"])
+require(creation_mask==0o077,"App runtime private creation mask was not applied")
+require(len(sys.argv)>1,"App runner needs its compiled test executable")
+binary=str(Path(sys.argv[1]).resolve(strict=True))
+require(binary in data["tests"],"App runner received an unadmitted test executable")
+for path, expected in data["identities"].items():
+    info=Path(path).lstat()
+    actual=[getattr(info,key) for key in ("st_dev","st_ino","st_size","st_mode","st_mtime_ns","st_ctime_ns")]
+    require(actual==expected,"App runtime executable identity changed")
+arguments=sys.argv[2:]
+suite=data["tests"][binary]
+if "--exact" in arguments:
+    cases=[argument for argument in arguments if not argument.startswith("-")]
+    flags=[argument for argument in arguments if argument.startswith("-")]
+    require(len(cases)==1 and [suite,cases[0]] in data["selected_ids"],
+            "App runner received an unadmitted exact test")
+    require(flags.count("--exact")==1 and len(flags)==len(set(flags))
+            and all(flag in {"--exact","--nocapture","--ignored","--include-ignored",
+                             "--show-output","--quiet","-q"} for flag in flags),
+            "App runner received an unreviewed exact invocation")
+    row={"binary":suite,"case":cases[0],"pid":os.getpid(),"metadata_sha256":METADATA_SHA,
+         "creation_mask":creation_mask}
+    fd=os.open(AUDIT,os.O_WRONLY|os.O_APPEND|os.O_CREAT|os.O_NOFOLLOW|os.O_CLOEXEC,0o600)
+    try:
+        fcntl.flock(fd,fcntl.LOCK_EX)
+        payload=(json.dumps(row,sort_keys=True)+"\n").encode()
+        require(os.write(fd,payload)==len(payload),"App runtime audit write was incomplete")
+    finally: os.close(fd)
+else:
+    normalized=[]
+    index=0
+    while index<len(arguments):
+        flag=arguments[index]
+        if flag=="--format":
+            require(index+1<len(arguments) and arguments[index+1]=="terse",
+                    "App runner received an unreviewed list format")
+            normalized.append("--format=terse")
+            index+=2
+        else:
+            normalized.append(flag)
+            index+=1
+    require(normalized and normalized.count("--list")==1
+            and len(normalized)==len(set(normalized))
+            and all(flag in {"--list","--format=terse","--ignored","--include-ignored"}
+                    for flag in normalized),"App runner received an unreviewed invocation")
+environment=os.environ.copy()
+environment.update(data["bindings"])
+os.execve(binary,[binary,*arguments],environment)
+'''
+
+
+def bind_runtime(repo, environment, state, selection, output):
+    """Bind helpers after nextest installs its own CARGO_BIN_EXE variables."""
+    inventory = Path(selection["inventory"])
+    require(file_record(inventory)["sha256"] == selection["inventory_sha256"],
+            "App compiled test inventory changed")
+    suites = json.loads(inventory.read_text())["rust-suites"]
+    tests, test_records = {}, {}
+    for binary, suite in suites.items():
+        executable = Path(suite["binary-path"]).resolve(strict=True)
+        record = file_record(executable)
+        require(record["bytes"] > 0 and record["mode"] & 0o111
+                and str(executable) not in tests, "App compiled test executable is invalid")
+        tests[str(executable)] = binary
+        test_records[binary] = record
+    selected = selection["selected_test_ids"]
+    require(selected and all(binary in suites for binary, _ in selected),
+            "App runtime selection lacks a compiled binary")
+    bindings = {key: record["path"] for name, record in state["support"]["binaries"].items()
+                for key in env_keys(name)}
+    paths = set(tests) | set(bindings.values())
+    identities = {path: runtime_identity(path) for path in sorted(paths)}
+    version = subprocess.check_output(["rustc", "-vV"], cwd=repo / "codex-rs",
+                                      env=environment, text=True)
+    hosts = [line.removeprefix("host: ") for line in version.splitlines() if line.startswith("host: ")]
+    require(len(hosts) == 1 and hosts[0] and all(c.isalnum() or c in "_-" for c in hosts[0]),
+            "App runtime host triple is invalid")
+    require(not environment.get("CARGO_BUILD_TARGET"), "App runtime target must be the compiled host")
+    runner_key = "CARGO_TARGET_" + hosts[0].upper().replace("-", "_") + "_RUNNER"
+    require(not any(value for key, value in environment.items()
+                    if key.startswith("CARGO_TARGET_") and key.endswith("_RUNNER")),
+            "App runtime refuses an inherited target runner")
+    prefix = ("native-" if state["support"]["native"] else "default-") + fixture.PACKAGE
+    reports = output / "reports"
+    reports.mkdir(exist_ok=True)
+    metadata = reports / (prefix + "-runtime.json")
+    wrapper = reports / (prefix + "-runtime.py")
+    audit = reports / (prefix + "-runtime.jsonl")
+    require(all(not p.exists() for p in (metadata, wrapper, audit)),
+            "preserve the earlier App runtime binding attempt")
+    payload = {"schema": "codex.hia.app-support-runtime.v2", "tests": tests,
+               "selected_ids": selected, "bindings": bindings, "identities": identities,
+               "inventory_sha256": selection["inventory_sha256"], "creation_mask": 0o077}
+    with metadata.open("x") as stream:
+        json.dump(payload, stream, sort_keys=True)
+        stream.write("\n")
+    metadata.chmod(0o400)
+    metadata_record = file_record(metadata)
+    source = ("#!/usr/bin/python3\nMETADATA=" + repr(str(metadata)) + "\nMETADATA_SHA="
+              + repr(metadata_record["sha256"]) + "\nAUDIT=" + repr(str(audit)) + "\n" + _RUNTIME_BODY)
+    with wrapper.open("x") as stream:
+        stream.write(source)
+    wrapper.chmod(0o500)
+    environment[runner_key] = str(wrapper)
+    state["runtime"] = {"metadata": metadata_record, "wrapper": file_record(wrapper),
+                        "audit": str(audit), "runner_key": runner_key, "tests": test_records,
+                        "selected_ids": selected}
+
+
+def admit_runtime(repo, config, environment, state, selection, output):
+    recheck(repo, config, environment, state)
+    bind_runtime(repo, environment, state, selection, output)
+    return recheck(repo, config, environment, state)
+
+
+def recheck_runtime(environment, runtime, completed):
+    for key in ("metadata", "wrapper"):
+        require(file_record(runtime[key]["path"]) == runtime[key], "App runtime binding input changed")
+    require(environment.get(runtime["runner_key"]) == runtime["wrapper"]["path"],
+            "App runtime runner changed")
+    for row in runtime["tests"].values():
+        require(file_record(row["path"]) == row, "App compiled test binary changed")
+    result = {"metadata": runtime["metadata"], "wrapper": runtime["wrapper"],
+              "test_binary_count": len(runtime["tests"]), "tests": runtime["tests"],
+              "completion_checked": completed}
+    if completed:
+        path = Path(runtime["audit"])
+        record = file_record(path)
+        rows = [json.loads(line) for line in path.read_text().splitlines()]
+        require(file_record(path) == record, "App runtime audit changed during verification")
+        require(rows and all(set(row) == {"binary", "case", "pid", "metadata_sha256", "creation_mask"}
+                            and type(row["pid"]) is int and row["pid"] > 0
+                            and row["metadata_sha256"] == runtime["metadata"]["sha256"]
+                             and type(row["creation_mask"]) is int and row["creation_mask"] == 0o077 for row in rows),
+                "App runtime audit is not bound to the selected metadata")
+        observed = [[row["binary"], row["case"]] for row in rows]
+        require(sorted(observed) == runtime["selected_ids"]
+                and len({tuple(row) for row in observed}) == len(observed),
+                "App runtime executions differ from the complete compiled selection")
+        result.update(audit=record, actual_bound_tests=len(observed))
+    return result
 
 
 def prepare_environment(environment, output, name):
@@ -278,8 +473,9 @@ def prepare_support(run, repo, native, config, environment, dependencies):
                     repo / "codex-rs/app-server/tests/suite/zsh"],
                     cwd=repo, env=environment, depends=(ready,), check=admit_zsh)
     def admit(item):
-        state["support"] = admit_artifacts(repo, Path(environment["CARGO_TARGET_DIR"]), native,
-                                            Path(item["stdout"]))
+        admitted = admit_artifacts(repo, Path(environment["CARGO_TARGET_DIR"]), native,
+                                   Path(item["stdout"]))
+        state["support"] = freeze_artifacts(admitted, run.output / (name + "-support-binaries"))
         for binary, record in state["support"]["binaries"].items():
             for key in env_keys(binary):
                 environment[key] = record["path"]
@@ -289,7 +485,7 @@ def prepare_support(run, repo, native, config, environment, dependencies):
     return environment, dependencies + (ready, zsh, built), state
 
 
-def recheck(repo, config, environment, state):
+def recheck(repo, config, environment, state, completed=False):
     require(state.get("inputs") == source_record(repo, config), "App source, lock, or configuration changed")
     records = {}
     for name, expected in state["support"]["binaries"].items():
@@ -299,4 +495,69 @@ def recheck(repo, config, environment, state):
                 "App support binary bytes or runtime binding changed: " + name)
         records[name] = actual
     require(file_record(state["zsh"]["path"]) == state["zsh"], "App zsh fixture changed")
-    return {"inputs_unchanged": True, "binaries": records, "zsh": state["zsh"]}
+    result = {"inputs_unchanged": True, "binaries": records, "zsh": state["zsh"]}
+    if "runtime" in state:
+        result["runtime"] = recheck_runtime(environment, state["runtime"], completed)
+    else:
+        require(not completed, "App runtime binding was not prepared")
+    return result
+
+def replay_runtime(root, prefix, selection, built, post):
+    """Recheck compact binding evidence after its execution host is unavailable."""
+    runtime = post.get("runtime", {})
+    require(runtime.get("completion_checked") is True, "App runtime completion is missing")
+    saved = {}
+    for key, suffix in (("metadata", ".json"), ("wrapper", ".py"), ("audit", ".jsonl")):
+        record = runtime[key]
+        expected_name = prefix + "-runtime" + suffix
+        require(Path(record["path"]).name == expected_name, "App runtime evidence name differs")
+        path = root / "reports" / expected_name
+        current = file_record(path)
+        require(all(current[name] == record[name] for name in ("bytes", "sha256")),
+                "App transported runtime bytes changed: " + key)
+        saved[key] = path
+    data = json.loads(saved["metadata"].read_text())
+    require(data["schema"] == "codex.hia.app-support-runtime.v2"
+            and type(data.get("creation_mask")) is int and data["creation_mask"] == 0o077
+            and data["inventory_sha256"] == selection["inventory_sha256"]
+            and data["selected_ids"] == selection["selected_test_ids"],
+            "App transported runtime selection differs")
+    require(set(built["binaries"]) == set(built["cargo_binaries"]) == set(SUPPORT),
+            "App frozen helper inventory is incomplete")
+    bindings = {}
+    for name, copy in built["binaries"].items():
+        original = built["cargo_binaries"][name]
+        require(copy["path"] != original["path"] and copy["mode"] == 0o500
+                and all(copy[key] == original[key] for key in
+                        ("bytes", "sha256", "package_id", "target", "features", "profile")),
+                "App frozen helper differs from its original Cargo artifact")
+        require(all(post["binaries"][name][key] == copy[key]
+                    for key in ("path", "bytes", "sha256", "mode")),
+                "App frozen helper posthash differs")
+        for key in env_keys(name):
+            bindings[key] = copy["path"]
+    require(data["bindings"] == bindings, "App transported helper bindings differ")
+    inventory = root / "logs" / (prefix + "-selection.stdout")
+    require(file_record(inventory)["sha256"] == data["inventory_sha256"],
+            "App transported compiled inventory differs")
+    suites = json.loads(inventory.read_text())["rust-suites"]
+    require(data["tests"] == {suite["binary-path"]: name for name, suite in suites.items()}
+            and set(runtime["tests"]) == set(suites)
+            and runtime["test_binary_count"] == len(suites),
+            "App transported compiled executable inventory differs")
+    for name, record in runtime["tests"].items():
+        require(record["path"] == suites[name]["binary-path"] and record["bytes"] > 0
+                and isinstance(record["sha256"], str) and len(record["sha256"]) == 64,
+                "App compiled executable identity receipt differs")
+    rows = [json.loads(line) for line in saved["audit"].read_text().splitlines()]
+    require(rows and all(set(row) == {"binary", "case", "pid", "metadata_sha256", "creation_mask"}
+                        and type(row["pid"]) is int and row["pid"] > 0
+                        and row["metadata_sha256"] == runtime["metadata"]["sha256"]
+                             and type(row["creation_mask"]) is int and row["creation_mask"] == 0o077 for row in rows),
+            "App transported runtime audit binding differs")
+    observed = [[row["binary"], row["case"]] for row in rows]
+    require(sorted(observed) == selection["selected_test_ids"]
+            and len({tuple(row) for row in observed}) == len(observed)
+            and runtime["actual_bound_tests"] == len(observed),
+            "App transported runtime executions differ from the complete compiled selection")
+    return {"actual_bound_tests": len(observed), "frozen_helpers": len(built["binaries"])}

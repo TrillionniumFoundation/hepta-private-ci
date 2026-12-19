@@ -4,6 +4,8 @@
 include!("cargo_native_producer.rs");
 include!("cargo_native_archive.rs");
 include!("cargo_native_elf_naming.rs");
+include!("cargo_native_elf_remainders.rs");
+include!("cargo_native_elf_shared.rs");
 
 const HIA_LINK_FIELDS: &[&str] = &[
     "module",
@@ -459,6 +461,7 @@ pub fn link_native(module: &str) {
         &archive,
     );
     hia_admit_elf_naming(&root, &dir, report, &link, &object, &symbol);
+    hia_admit_elf_shared(&root, &dir, report, &link, &object, &archive, &symbol);
     // Link captured bytes from Cargo's directory, not the mutable source path.
     let out = std::path::PathBuf::from(
         std::env::var_os("OUT_DIR").unwrap_or_else(|| panic!("Cargo output directory")),

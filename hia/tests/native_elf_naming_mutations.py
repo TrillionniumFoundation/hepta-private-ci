@@ -64,6 +64,12 @@ def rejected_cases(directory, module, check):
         ("backend-runtime-objcopy", parent / "backend.json", ("runtime_objcopy",), True),
         ("backend-hidden-python", parent / "backend.json", ("runtime_python",), False),
         ("kernel-compile-mode", parent / "kernel.json", ("compile_mode",), "seed-only"),
+        ("kernel-format", parent / "kernel.json", ("image_format",), "linked-selfhost"),
+        ("kernel-ld", parent / "kernel.json", ("ld_invoked",), True),
+        ("kernel-ld-type", parent / "kernel.json", ("ld_invoked",), 0),
+        ("kernel-custody", parent / "kernel.json", ("image_custody",), "GNU ld"),
+        ("request-linked-image", parent / "calls" / (module + ".request.json"), ("format",), "linked-selfhost"),
+        ("request-old-image-path", parent / "calls" / (module + ".request.json"), ("image",), "/old/native-elf-naming/kernel.so"),
         ("kernel-compilation-status", parent / "kernel-compilation.json", ("status",), "failed"),
         ("recipe-objcopy-fallback", parent / (module + ".json"), ("objcopy_invoked",), True),
         ("recipe-symbol", parent / (module + ".json"), ("symbol",), "codex_hia_wrong"),
@@ -106,3 +112,5 @@ def rejected_cases(directory, module, check):
         finally:
             for original, raw in originals.items():
                 original.write_bytes(raw)
+    from native_elf_remainders_mutations import rejected_cases as remainder_cases
+    remainder_cases(directory, check)
