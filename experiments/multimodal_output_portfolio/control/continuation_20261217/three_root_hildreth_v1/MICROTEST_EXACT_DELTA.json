@@ -1,0 +1,23 @@
+{
+  "schema": "hepta.exact-text-replacement.v1",
+  "before": {
+    "bytes": 5601,
+    "sha256": "2357bc6f15688e4c8fd48de54c57afa3adccb0a0fa4aee180cb03a03c675c2fa",
+    "git_blob": "dd1145adbb07d1996ddad8cc2de46380c6720acd",
+    "lines": 118
+  },
+  "after": {
+    "bytes": 6211,
+    "sha256": "3a83d465804211685e60595f1e3c6813147c21046d8e2796bd5106bfbef56bbc",
+    "git_blob": "5ae228799abf48730841e4136f9bb4c362843542",
+    "lines": 128
+  },
+  "changes": [
+    {
+      "old": "    # Box example has empty intersection; it checks the invariant, never feasibility.\n",
+      "new": "    # An active single constraint must be revisited even with a negative deficit.\n    old_lam, old_x, a, b = F(2), F(2), F(1), F(1)\n    gradient = b-a*old_x\n    priority = abs(gradient) if old_lam > 0 else max(F(0), gradient)\n    new_lam = max(F(0), old_lam+gradient/(a*a))\n    new_x = old_x+(new_lam-old_lam)*a\n    need(priority == 1 and gradient == -1 and (new_lam,new_x) == (F(1),F(1)),\n         \"active nonpair multiplier decreases despite satisfied primal constraint\")\n    rows.append({\"case\":\"active_nonpair_negative_gradient\",\"old_lambda\":\"2\",\n                 \"new_lambda\":\"1\",\"x\":\"1\",\"priority\":\"1\"})\n    # Box example has empty intersection; it checks the invariant, never feasibility.\n"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true
+}

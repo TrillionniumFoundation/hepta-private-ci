@@ -1,0 +1,1828 @@
+{
+  "schema": "hepta.hildreth.worker-parent-independent-static-checks.v1",
+  "candidate_delivery": "8edd16e65b89f1fd09bf3d08b315070252776c0c",
+  "scope": "String/byte/hash/JSON/replay/finite-count checks only; no Python import/AST/candidate execution/H/ref",
+  "count": 408,
+  "passed": true,
+  "failed": [],
+  "details": {
+    "replay": [
+      {
+        "path": "WORKER_EXACT_DELTA.json",
+        "changes": 10,
+        "occurrences": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "PARENT_EXACT_DELTA.json",
+        "changes": 21,
+        "occurrences": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "RUN_EXACT_DELTA.json",
+        "changes": 2,
+        "occurrences": [
+          1,
+          1
+        ],
+        "forward_exact": true,
+        "reverse_exact": true
+      },
+      {
+        "path": "MATERIALIZER_EXACT_DELTA.json",
+        "changes": 1,
+        "occurrences": [
+          10
+        ],
+        "forward_exact": true,
+        "reverse_exact": true
+      }
+    ],
+    "unchanged_functions": {
+      "worker": [
+        "need",
+        "sha",
+        "canonical",
+        "no_duplicates",
+        "parse",
+        "read_relative",
+        "load_sources",
+        "load_bank",
+        "unchanged",
+        "record_cost"
+      ],
+      "parent": [
+        "need",
+        "ident",
+        "read",
+        "encoded",
+        "put",
+        "alarm",
+        "resource_state",
+        "load_module",
+        "output_schedule",
+        "inventory_output"
+      ]
+    },
+    "capacity": {
+      "source_bytes": 169581,
+      "child_file_count": 485,
+      "child_caps_sum": 100104332,
+      "parent_reserved": 524288,
+      "whole_output": 100663296,
+      "headroom": 34676,
+      "proposal_union_bytes_including_LF": 28665,
+      "proposal_cap": 32768,
+      "proposal_headroom": 4103,
+      "staged_files": 18,
+      "staged_new": 10,
+      "staged_external": 8,
+      "staged_raw": 323305,
+      "materializer_stdin": 435985
+    }
+  },
+  "checks": [
+    {
+      "name": "36 files control/admit_training_inputs.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files control/admit_training_inputs.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files control/admit_training_inputs.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files control/admit_training_inputs.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files control/frozen_phase.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files control/frozen_phase.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files control/frozen_phase.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files control/frozen_phase.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_codecs.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_codecs.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_codecs.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_codecs.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_tree.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_tree.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_tree.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_tree.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/empirical_entropic_interval.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/empirical_entropic_interval.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/empirical_entropic_interval.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/empirical_entropic_interval.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files OUTPUT_CAPS.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files OUTPUT_CAPS.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files OUTPUT_CAPS.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files OUTPUT_CAPS.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_model.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_model.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_model.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_model.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_worker.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_worker.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_worker.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/neural_media_worker.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/SOURCE_MANIFEST.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/SOURCE_MANIFEST.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/SOURCE_MANIFEST.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files sources/SOURCE_MANIFEST.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files control/run_training_parent.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files control/run_training_parent.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files control/run_training_parent.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files control/run_training_parent.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files PARENT_EXACT_DELTA.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files PARENT_EXACT_DELTA.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files PARENT_EXACT_DELTA.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files PARENT_EXACT_DELTA.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MODEL_EXACT_DELTA.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MODEL_EXACT_DELTA.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MODEL_EXACT_DELTA.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MODEL_EXACT_DELTA.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files WORKER_EXACT_DELTA.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files WORKER_EXACT_DELTA.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files WORKER_EXACT_DELTA.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files WORKER_EXACT_DELTA.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_BOUND.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_BOUND.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_BOUND.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_BOUND.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files SOURCE_CLOSURE.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files SOURCE_CLOSURE.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files SOURCE_CLOSURE.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files SOURCE_CLOSURE.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files PROCESS.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files PROCESS.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files PROCESS.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files PROCESS.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files PROPOSAL_JSON_CAP_PROJECTION.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files PROPOSAL_JSON_CAP_PROJECTION.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files PROPOSAL_JSON_CAP_PROJECTION.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files PROPOSAL_JSON_CAP_PROJECTION.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files BUDGET.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files BUDGET.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files BUDGET.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files BUDGET.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_EXACT_DELTA.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_EXACT_DELTA.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_EXACT_DELTA.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files RUN_EXACT_DELTA.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files materialize_eighteen_inputs.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files materialize_eighteen_inputs.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files materialize_eighteen_inputs.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files materialize_eighteen_inputs.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_EXACT_DELTA.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_EXACT_DELTA.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_EXACT_DELTA.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_EXACT_DELTA.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_INPUT.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_INPUT.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_INPUT.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_INPUT.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_PROCESS.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_PROCESS.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_PROCESS.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_PROCESS.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CREATE.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CREATE.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CREATE.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CREATE.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MKDIR_PROCESS.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MKDIR_PROCESS.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MKDIR_PROCESS.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MKDIR_PROCESS.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST.py bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST.py sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST.py LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_CONTRACT.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_CONTRACT.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_CONTRACT.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_CONTRACT.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_EXACT_DELTA.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_EXACT_DELTA.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_EXACT_DELTA.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MICROTEST_EXACT_DELTA.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files HILDRETH_CONTRACT_ZH.md bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files HILDRETH_CONTRACT_ZH.md sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files HILDRETH_CONTRACT_ZH.md git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files HILDRETH_CONTRACT_ZH.md LF",
+      "passed": true
+    },
+    {
+      "name": "36 files METHOD_ZH.md bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files METHOD_ZH.md sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files METHOD_ZH.md git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files METHOD_ZH.md LF",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_BUILD_HISTORY.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_BUILD_HISTORY.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_BUILD_HISTORY.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_BUILD_HISTORY.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files STAGING_FILES.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files STAGING_FILES.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files STAGING_FILES.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files STAGING_FILES.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CONTRACT_ZH.md bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CONTRACT_ZH.md sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CONTRACT_ZH.md git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files MATERIALIZER_CONTRACT_ZH.md LF",
+      "passed": true
+    },
+    {
+      "name": "36 files COLAB_STATIC_COMPATIBILITY_ZH.md bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files COLAB_STATIC_COMPATIBILITY_ZH.md sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files COLAB_STATIC_COMPATIBILITY_ZH.md git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files COLAB_STATIC_COMPATIBILITY_ZH.md LF",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_DATA_CHECKS.json bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_DATA_CHECKS.json sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_DATA_CHECKS.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files STATIC_DATA_CHECKS.json LF",
+      "passed": true
+    },
+    {
+      "name": "36 files static_text_data_checks.js bytes",
+      "passed": true
+    },
+    {
+      "name": "36 files static_text_data_checks.js sha256",
+      "passed": true
+    },
+    {
+      "name": "36 files static_text_data_checks.js git_blob",
+      "passed": true
+    },
+    {
+      "name": "36 files static_text_data_checks.js LF",
+      "passed": true
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json before identity",
+      "passed": true
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 1",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 2",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 3",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 4",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 5",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 6",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 7",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 8",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 9",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json preimage 10",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json forward all text",
+      "passed": true
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 1",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 2",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 3",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 4",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 5",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 6",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 7",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 8",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 9",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse preimage 10",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "WORKER_EXACT_DELTA.json reverse all text",
+      "passed": true
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json before identity",
+      "passed": true
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 1",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 2",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 3",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 4",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 5",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 6",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 7",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 8",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 9",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 10",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 11",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 12",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 13",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 14",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 15",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 16",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 17",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 18",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 19",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 20",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json preimage 21",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json forward all text",
+      "passed": true
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 1",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 2",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 3",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 4",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 5",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 6",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 7",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 8",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 9",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 10",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 11",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 12",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 13",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 14",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 15",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 16",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 17",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 18",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 19",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 20",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse preimage 21",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "PARENT_EXACT_DELTA.json reverse all text",
+      "passed": true
+    },
+    {
+      "name": "RUN_EXACT_DELTA.json before identity",
+      "passed": true
+    },
+    {
+      "name": "RUN_EXACT_DELTA.json preimage 1",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "RUN_EXACT_DELTA.json preimage 2",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "RUN_EXACT_DELTA.json forward all text",
+      "passed": true
+    },
+    {
+      "name": "RUN_EXACT_DELTA.json reverse preimage 1",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "RUN_EXACT_DELTA.json reverse preimage 2",
+      "passed": true,
+      "actual": 1
+    },
+    {
+      "name": "RUN_EXACT_DELTA.json reverse all text",
+      "passed": true
+    },
+    {
+      "name": "MATERIALIZER_EXACT_DELTA.json before identity",
+      "passed": true
+    },
+    {
+      "name": "MATERIALIZER_EXACT_DELTA.json preimage 1",
+      "passed": true,
+      "actual": 10
+    },
+    {
+      "name": "MATERIALIZER_EXACT_DELTA.json forward all text",
+      "passed": true
+    },
+    {
+      "name": "MATERIALIZER_EXACT_DELTA.json reverse preimage 1",
+      "passed": true,
+      "actual": 10
+    },
+    {
+      "name": "MATERIALIZER_EXACT_DELTA.json reverse all text",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged need",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged sha",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged canonical",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged no_duplicates",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged parse",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged read_relative",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged load_sources",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged load_bank",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged unchanged",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged record_cost",
+      "passed": true
+    },
+    {
+      "name": "worker unchanged Output class",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged need",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged ident",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged read",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged encoded",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged put",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged alarm",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged resource_state",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged load_module",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged output_schedule",
+      "passed": true
+    },
+    {
+      "name": "parent unchanged inventory_output",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external python",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external runtime_lock",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external bank_root",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external bank_manifest",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external bank_result",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external producer_source_manifest",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external producer_sources",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external origin_originals",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external limits",
+      "passed": true
+    },
+    {
+      "name": "RUN unchanged external runtime_restoration",
+      "passed": true
+    },
+    {
+      "name": "RUN exactly twelve fields",
+      "passed": true
+    },
+    {
+      "name": "limits three way equal",
+      "passed": true
+    },
+    {
+      "name": "closure nine",
+      "passed": true
+    },
+    {
+      "name": "closure control/run_training_parent.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure control/run_training_parent.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure control/run_training_parent.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure control/admit_training_inputs.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure control/admit_training_inputs.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure control/admit_training_inputs.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure control/frozen_phase.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure control/frozen_phase.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure control/frozen_phase.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_codecs.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_codecs.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_codecs.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_model.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_model.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_model.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_tree.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_tree.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_tree.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_worker.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_worker.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure sources/neural_media_worker.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure sources/empirical_entropic_interval.py bytes",
+      "passed": true
+    },
+    {
+      "name": "closure sources/empirical_entropic_interval.py sha256",
+      "passed": true
+    },
+    {
+      "name": "closure sources/empirical_entropic_interval.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure sources/SOURCE_MANIFEST.json bytes",
+      "passed": true
+    },
+    {
+      "name": "closure sources/SOURCE_MANIFEST.json sha256",
+      "passed": true
+    },
+    {
+      "name": "closure sources/SOURCE_MANIFEST.json git_blob",
+      "passed": true
+    },
+    {
+      "name": "closure total",
+      "passed": true,
+      "actual": 169581
+    },
+    {
+      "name": "parent ADMISSION_SHA",
+      "passed": true
+    },
+    {
+      "name": "parent PHASE_SHA",
+      "passed": true
+    },
+    {
+      "name": "parent MANIFEST_SHA",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_codecs.py bytes",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_codecs.py sha256",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_codecs.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_model.py bytes",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_model.py sha256",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_model.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_tree.py bytes",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_tree.py sha256",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_tree.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_worker.py bytes",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_worker.py sha256",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest neural_media_worker.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest empirical_entropic_interval.py bytes",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest empirical_entropic_interval.py sha256",
+      "passed": true
+    },
+    {
+      "name": "five scientific manifest empirical_entropic_interval.py git_blob",
+      "passed": true
+    },
+    {
+      "name": "process parent pin",
+      "passed": true
+    },
+    {
+      "name": "process RUN pin",
+      "passed": true
+    },
+    {
+      "name": "process paths",
+      "passed": true
+    },
+    {
+      "name": "process resource timeout_seconds",
+      "passed": true
+    },
+    {
+      "name": "process resource memory_max_bytes",
+      "passed": true
+    },
+    {
+      "name": "process resource cpu_quota_percent",
+      "passed": true
+    },
+    {
+      "name": "process resource nice",
+      "passed": true
+    },
+    {
+      "name": "independent exact 485 schedule",
+      "passed": true
+    },
+    {
+      "name": "independent cap sum",
+      "passed": true
+    },
+    {
+      "name": "96MiB reserved arithmetic",
+      "passed": true
+    },
+    {
+      "name": "checkpoint bytes",
+      "passed": true
+    },
+    {
+      "name": "complete files",
+      "passed": true
+    },
+    {
+      "name": "fixed trees",
+      "passed": true
+    },
+    {
+      "name": "group/rival count",
+      "passed": true,
+      "actual": {
+        "groups": 369,
+        "rivals": 66027
+      }
+    },
+    {
+      "name": "sweep count",
+      "passed": true
+    },
+    {
+      "name": "16 proposal totals",
+      "passed": true
+    },
+    {
+      "name": "four generation base matrices",
+      "passed": true
+    },
+    {
+      "name": "proposal full union includes LF",
+      "passed": true
+    },
+    {
+      "name": "proposal capacity unchanged",
+      "passed": true
+    },
+    {
+      "name": "proposal 48 probes",
+      "passed": true
+    },
+    {
+      "name": "proposal 16 gradient blocks",
+      "passed": true
+    },
+    {
+      "name": "bounded edited-word squared digits",
+      "passed": true,
+      "actual": 97
+    },
+    {
+      "name": "proposal statics not measured",
+      "passed": true
+    },
+    {
+      "name": "materializer PROCESS stdin exact",
+      "passed": true
+    },
+    {
+      "name": "materializer argv exact code",
+      "passed": true
+    },
+    {
+      "name": "materializer argv source/input hashes",
+      "passed": true
+    },
+    {
+      "name": "materializer CREATE exact code",
+      "passed": true
+    },
+    {
+      "name": "materializer CREATE absent",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/run_training_parent.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/run_training_parent.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/admit_training_inputs.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/admit_training_inputs.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/frozen_phase.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/control/frozen_phase.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_codecs.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_codecs.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_model.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_model.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_tree.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_tree.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_worker.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/neural_media_worker.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/empirical_entropic_interval.py identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/empirical_entropic_interval.py",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/SOURCE_MANIFEST.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/sources/SOURCE_MANIFEST.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/preparation_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/encoding_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_history.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_start.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/runtime_installation_terminal.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json",
+      "passed": true
+    },
+    {
+      "name": "materializer external RUN match /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-training-origins-20261218-v11/root_bank_reception.json",
+      "passed": true
+    },
+    {
+      "name": "materializer payload /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/RUN_BOUND.json identity",
+      "passed": true
+    },
+    {
+      "name": "materializer per input cap /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "name": "materializer new payload RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "name": "materializer index /home/qian-qi/HeptaRuntimeTasks/ndu-neural-media-three-root-hildreth-20261218-v1/RUN_BOUND.json",
+      "passed": true
+    },
+    {
+      "name": "materializer 18 exact unique",
+      "passed": true
+    },
+    {
+      "name": "materializer total and caps",
+      "passed": true
+    },
+    {
+      "name": "materializer outer limits",
+      "passed": true
+    },
+    {
+      "name": "external ninth runtime not materialized",
+      "passed": true
+    }
+  ]
+}

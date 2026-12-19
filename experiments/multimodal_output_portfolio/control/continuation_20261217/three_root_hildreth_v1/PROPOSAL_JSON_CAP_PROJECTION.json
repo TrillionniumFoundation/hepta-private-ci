@@ -1,0 +1,990 @@
+{
+  "schema": "hepta.three-root-hildreth.proposal-json-bound.v1",
+  "not_actual_output": true,
+  "synthetic_union_shape": {
+    "objective": "continuous-soft-policy-factorized",
+    "surrogate_value_f64_bits": "ffffffffffffffff",
+    "gradient_l2_f64_bits": "ffffffffffffffff",
+    "scale_f64_bits": "ffffffffffffffff",
+    "step": "1/8",
+    "global_norm_cap": "1/1",
+    "parameter_clip": [
+      "-4",
+      "4"
+    ],
+    "gradient_commitment_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "gradient_blocks": [
+      {
+        "name": "adapter_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "adapter_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "flow1_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "flow1_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "flow2_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "flow2_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "policy_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "policy_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head0_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head0_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head1_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head1_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head2_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head2_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head3_w",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      },
+      {
+        "name": "head3_b",
+        "gradient_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+        "gradient_bytes": 3308492
+      }
+    ],
+    "full_gradient_arrays_saved": false,
+    "actual_serialized_objective_gradient_claimed": false,
+    "self_normalized_ratio_gradient": false,
+    "soft_step_metadata_scope": "pre-repair candidate only",
+    "nominal_soft_step_and_new_edit_radius": [
+      "1/8",
+      "8"
+    ],
+    "total_proposal_norm_certified": false,
+    "root_text_repair": {
+      "schema": "post-soft-three-root-hildreth-v1",
+      "method": "persistent-nnqp2-box-dykstra-v1",
+      "dtype": "torch.float64",
+      "gamma": "1/256",
+      "generation_margin": "1/128",
+      "combined_edit_radius": "8",
+      "radius_is_new_proposal_parameter": false,
+      "old_step_applies_to_soft_part_only": false,
+      "full_inequality_qp_minimum_claimed": false,
+      "infeasibility_claimed": false,
+      "f32_edit_minimum_claimed": false,
+      "root_scope": "eight train roots x (0,-1,+1)",
+      "anchors": 369,
+      "legal_competitors_per_probe": 66027,
+      "slots": 25,
+      "view_order": [
+        0,
+        -1,
+        1
+      ],
+      "root_columns": [
+        "video_id",
+        "base_h_f32_sha256",
+        "target_sha256",
+        "target_bytes"
+      ],
+      "roots": [
+        [
+          "P06_02",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          10
+        ],
+        [
+          "P09_01",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          14
+        ],
+        [
+          "P14_03",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          13
+        ],
+        [
+          "P08_25",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          9
+        ],
+        [
+          "P15_11",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          24
+        ],
+        [
+          "P16_02",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          21
+        ],
+        [
+          "P12_05",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          13
+        ],
+        [
+          "P22_105",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          11
+        ]
+      ],
+      "view_columns": [
+        "packet_index",
+        "innovation",
+        "private_feature_f32_sha256"
+      ],
+      "views": [
+        [
+          0,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          0,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          0,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          1,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          1,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          1,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          2,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          2,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          2,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          3,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          3,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          3,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          4,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          4,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          4,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          5,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          5,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          5,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          6,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          6,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          6,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          7,
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          7,
+          -1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ],
+        [
+          7,
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+        ]
+      ],
+      "probe_columns": [
+        "view_index",
+        "head_f32_sha256",
+        "payload_hex",
+        "payload_sha256",
+        "minimum_margin_integer_units_2pow_minus149",
+        "target_equal"
+      ],
+      "before": [
+        [
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          2,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          3,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          4,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          5,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          6,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          7,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          8,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          9,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          10,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          11,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          12,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          13,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          14,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          15,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          16,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          17,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          18,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          19,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          20,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          21,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          22,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          23,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ]
+      ],
+      "before_certified": false,
+      "after": [
+        [
+          0,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          1,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          2,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          3,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          4,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          5,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          6,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          7,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          8,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          9,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          10,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          11,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          12,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          13,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          14,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          15,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          16,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          17,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          18,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          19,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          20,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          21,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          22,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ],
+        [
+          23,
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "-99999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+          false
+        ]
+      ],
+      "probe_whole_finite_head_required": false,
+      "root_initial_calls": 16,
+      "root_head_calls": 48,
+      "root_byte_decodes": 48,
+      "private_feature_views_constructed": 24,
+      "lstsq_calls": 0,
+      "sweep_cap": 64,
+      "group_cap": 23616,
+      "constraint_scan_cap": 4225728,
+      "solver_cpu_cap_seconds": 4,
+      "solver_wall_cap_seconds": 8,
+      "solver_caps_are_cooperative_and_share_outer_deadline": false,
+      "solver_order": "position, packet order, innovation (0,-1,+1)",
+      "rival_tie_rule": "largest projected KKT residual, then smallest token ID",
+      "solver_slot_columns": [
+        "position",
+        "active_views",
+        "groups_visited",
+        "dual_block_changes",
+        "maximum_observed_deficit_f64_bits"
+      ],
+      "solver_slots": [
+        [
+          0,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          1,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          2,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          3,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          4,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          5,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          6,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          7,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          8,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          9,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          10,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          11,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          12,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          13,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          14,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          15,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          16,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          17,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          18,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          19,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          20,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          21,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          22,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          23,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ],
+        [
+          24,
+          24,
+          1536,
+          1536,
+          "ffffffffffffffff"
+        ]
+      ],
+      "applied": false,
+      "fallback": "unchanged soft candidate",
+      "actual_tree_evaluations_added": 0,
+      "evaluation_targets_used": false,
+      "soft_checkpoint_saved": false,
+      "external_radius_replay_from_final_checkpoint_alone": false,
+      "external_full_margin_replay_from_hashes_alone": false,
+      "parameter_word_layout": "64x257x17: 16 weights then bias",
+      "soft_text_parameter_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "sweeps_completed": 64,
+      "groups_visited": 23616,
+      "constraints_scanned": 4225728,
+      "box_projection_calls": 47232,
+      "solver_stop": "stationary_complete_sweep",
+      "solver_cpu_seconds_f64_bits": "ffffffffffffffff",
+      "solver_wall_seconds_f64_bits": "ffffffffffffffff",
+      "generation_edit_norm_f64_bits": "ffffffffffffffff",
+      "all_parameters_in_box": false,
+      "edit_squared_integer_units_2pow_minus298": "9999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999999",
+      "radius_squared_integer_bound": "32592575621351777380295131014550050576823494298654980010178247189670100796213387298934358016",
+      "edited_words_compared": 109225,
+      "unchanged_tail_exact": false,
+      "radius_passed_exact_f32": false,
+      "trial_text_parameter_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "after_certified": false,
+      "rejection": "actual F32 legal margin or decoded target mismatch",
+      "nontext_parameters_unchanged": false,
+      "certified_retained_text_paths_per_context": 57,
+      "root_certificate_is_not_full_tree_acceptance": false,
+      "total_repair_cpu_seconds_f64_bits": "ffffffffffffffff",
+      "total_repair_wall_seconds_f64_bits": "ffffffffffffffff",
+      "repair_cost_included_in_worker_total": false,
+      "cost_scope": "post-soft probes, paired dual/box updates, reconstruction, exact F32 certificate and copy",
+      "generation_ball_projection": false,
+      "partner_rule": "nearest F64 feature distance, then group index",
+      "normalized_gram_determinant_floor": "1/1099511627776",
+      "dual_reconstruction_relative_tolerance": "1/4294967296",
+      "persistent_shared_multipliers": false,
+      "persistent_box_residual": false,
+      "active_multiplier_cap": 47232,
+      "dual_reconstruction_group_cap": 369,
+      "dual_reconstruction_support_cap": 47232,
+      "dual_reconstruction_completed": false,
+      "multiplier_values_saved": false,
+      "dual_lower_bound_certified": false,
+      "exact_floating_dual_invariant_claimed": false,
+      "ball_projection_calls": 0,
+      "dual_block_visits": 23616,
+      "dual_block_changes": 23616,
+      "paired_block_solves": 23616,
+      "single_block_solves": 23616,
+      "degenerate_pair_fallbacks": 23616,
+      "nnqp_candidates_compared": 118080,
+      "active_multiplier_peak": 47232,
+      "active_multipliers": 47232,
+      "reconstruction_groups_completed": 369,
+      "reconstruction_support_entries": 47232,
+      "dual_reconstruction_max_abs_f64_bits": "ffffffffffffffff",
+      "dual_reconstruction_tolerance_f64_bits": "ffffffffffffffff",
+      "multiplier_support_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "boxed_dual_f64_point_bits": "ffffffffffffffff"
+    },
+    "old_checkpoint_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+    "candidate_checkpoint_sha256": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+  },
+  "compact_ascii_bytes": 28665,
+  "cap_bytes": 32768,
+  "headroom": 4103,
+  "reason": [
+    "All mutually exclusive early-return and successful-return fields included together.",
+    "48 actual probe rows use maximum 126-character payload hex, 90-character signed margin integer, 64-character hashes; row flags use longer false spelling.",
+    "All 16 original gradient blocks retained at conservative maximum seven-digit byte counts; two checkpoint hashes included.",
+    "25 slots each use conservative 24 active views and four-digit visited/update counts; F64 observations are fixed 16-character hex, not variable JSON floats.",
+    "Combined radius squared uses exact fixed value; edit squared uses 100 digits, above bounded 109225 differences of two F32 parameters in [-4,4].",
+    "No claims that this diagnostic shape is a valid outcome, that runtime RSS is bounded by JSON, or that a failed publication must produce this object.",
+    "New persistent dual/reconstruction counters, hash and four 16-character F64 words included; singular branches coexist in this conservative union."
+  ],
+  "counts": {
+    "probe_rows": 48,
+    "root_rows": 8,
+    "view_rows": 24,
+    "slot_rows": 25,
+    "original_gradient_blocks": 16
+  }
+}

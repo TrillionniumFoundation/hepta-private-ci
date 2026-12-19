@@ -1,0 +1,59 @@
+{
+  "schema": "hepta.exact-text-replacement.v1",
+  "before": {
+    "bytes": 29541,
+    "sha256": "1fce928c50d41e692592b378ad34dea6364a189c2be7dba09aa992837c45f446",
+    "git_blob": "c6eb7f94f5284e50afbe6b667897b784248da82c",
+    "lines": 534
+  },
+  "after": {
+    "bytes": 31839,
+    "sha256": "2399a9e6e264766c5238e9b7f43d8c5d0f5b5627e514e6d1362eeb797bee4500",
+    "git_blob": "918b9ac785932df0dc97e65e075d972037c5792b",
+    "lines": 562
+  },
+  "changes": [
+    {
+      "old": "\"\"\"Three-root inequality V1: fixed soft step plus bounded sparse repair and unchanged gates.",
+      "new": "\"\"\"Three-root Hildreth V1: persistent paired duals, original soft step and unchanged gates."
+    },
+    {
+      "old": "\"natural-neural-media-finite-ndu-three-root-inequality-v1\"",
+      "new": "\"natural-neural-media-finite-ndu-three-root-hildreth-v1\""
+    },
+    {
+      "old": "                   \"proposal_solver_halfspace_updates\": 0,\n                   \"proposal_solver_stops\": {\"completed_fixed_sweeps\": 0, \"solver_cpu_budget\": 0,\n                                             \"solver_wall_budget\": 0, \"nonfinite_generation\": 0},",
+      "new": "                   \"proposal_solver_blocks\": 0,\n                   \"proposal_solver_block_changes\": 0,\n                   \"proposal_solver_paired_blocks\": 0,\n                   \"proposal_solver_single_blocks\": 0,\n                   \"proposal_solver_degenerate_pairs\": 0,\n                   \"proposal_solver_box_projections\": 0,\n                   \"proposal_solver_nnqp_candidates\": 0,\n                   \"proposal_solver_reconstruction_groups\": 0,\n                   \"proposal_solver_reconstruction_support\": 0,\n                   \"proposal_solver_stops\": {\"completed_fixed_sweeps\": 0, \"stationary_complete_sweep\": 0,\n                                             \"solver_cpu_budget\": 0, \"solver_wall_budget\": 0,\n                                             \"nonfinite_generation\": 0, \"dual_reconstruction_drift\": 0},"
+    },
+    {
+      "old": "repair[\"schema\"] == \"post-soft-three-root-margin-inequality-v1\"",
+      "new": "repair[\"schema\"] == \"post-soft-three-root-hildreth-v1\""
+    },
+    {
+      "old": "                 and 0 <= repair[\"halfspace_updates\"] <= repair[\"groups_visited\"]",
+      "new": "                 and 0 <= repair[\"dual_block_changes\"] <= repair[\"dual_block_visits\"] <= repair[\"groups_visited\"]\n                 and repair[\"paired_block_solves\"]+repair[\"single_block_solves\"] == repair[\"dual_block_visits\"]\n                 and 0 <= repair[\"degenerate_pair_fallbacks\"] <= repair[\"single_block_solves\"]\n                 and repair[\"box_projection_calls\"] == 2*repair[\"dual_block_changes\"]\n                 and 0 <= repair[\"reconstruction_groups_completed\"] <= 369\n                 and 0 <= repair[\"reconstruction_support_entries\"] <= 47232\n                 and repair[\"generation_ball_projection\"] is False\n                 and repair[\"dual_lower_bound_certified\"] is False"
+    },
+    {
+      "old": "                                        (\"halfspace_updates\", \"proposal_solver_halfspace_updates\")):",
+      "new": "                                        (\"dual_block_visits\", \"proposal_solver_blocks\"),\n                                        (\"dual_block_changes\", \"proposal_solver_block_changes\"),\n                                        (\"paired_block_solves\", \"proposal_solver_paired_blocks\"),\n                                        (\"single_block_solves\", \"proposal_solver_single_blocks\"),\n                                        (\"degenerate_pair_fallbacks\", \"proposal_solver_degenerate_pairs\"),\n                                        (\"box_projection_calls\", \"proposal_solver_box_projections\"),\n                                        (\"nnqp_candidates_compared\", \"proposal_solver_nnqp_candidates\"),\n                                        (\"reconstruction_groups_completed\", \"proposal_solver_reconstruction_groups\"),\n                                        (\"reconstruction_support_entries\", \"proposal_solver_reconstruction_support\")):"
+    },
+    {
+      "old": "\"proposal_contract\": \"one original soft step then one bounded three-root sparse inequality candidate\"",
+      "new": "\"proposal_contract\": \"one original soft step then one bounded persistent paired-dual text candidate\""
+    },
+    {
+      "old": "\"repair_solver\": {\"method\": \"cyclic-most-violated-halfspace-box-ball-v1\",\n                                      \"dtype\": \"float64\", \"view_order\": [0, -1, 1], \"sweeps\": 64,\n                                      \"generation_margin\": \"1/128\", \"generation_radius\": \"8191/1024\",\n                                      \"cpu_seconds\": 4, \"wall_seconds\": 8, \"cooperative_caps\": True},",
+      "new": "\"repair_solver\": {\"method\": \"persistent-nnqp2-box-dykstra-v1\",\n                                      \"dtype\": \"float64\", \"view_order\": [0, -1, 1], \"sweeps\": 64,\n                                      \"generation_margin\": \"1/128\", \"generation_ball_projection\": False,\n                                      \"persistent_multipliers\": True, \"persistent_box_residual\": True,\n                                      \"cpu_seconds\": 4, \"wall_seconds\": 8, \"cooperative_caps\": True},"
+    },
+    {
+      "old": "          and sum(REPORT[\"proposal_solver_stops\"].values()) == 16",
+      "new": "          and 0 <= REPORT[\"proposal_solver_blocks\"] <= 377856\n          and 0 <= REPORT[\"proposal_solver_reconstruction_groups\"] <= 5904\n          and 0 <= REPORT[\"proposal_solver_reconstruction_support\"] <= 755712\n          and sum(REPORT[\"proposal_solver_stops\"].values()) == 16"
+    },
+    {
+      "old": "\"neural-media-artifact-manifest-three-root-inequality-v1\"",
+      "new": "\"neural-media-artifact-manifest-three-root-hildreth-v1\""
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true
+}

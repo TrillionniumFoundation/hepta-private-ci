@@ -1,0 +1,11 @@
+# Colab 既有 profile 对本Hildreth三根视图包的静态适配界限
+- 本次没有 H、cloud evaluate/inspect、账号/路由/资源配置操作。ROOT 报告的新 CPU evaluate ready/authenticated/eligible，不能替代本包的实际资源与环境准入。
+- 已有正常发现入口为 rog 上 /home/qian-qi/.local/bin/hepta-compute；旧命令及 probe 仅作历史接口事实。原 probe Git1847bf32ecd10bb0fe54c712f1e9d09a18abdf23记录 CPython3.13.18、torch2.14.1+cu130、numpy2.4.6、Pillow13、无av、FSIZE软硬32MiB，不把这些历史观测写成未来租约。
+- 新任务消费冻结的295件编码银行（总2,767,770B）与9源，不下载/加载1.49GB基础编码器权重。最大新科学输出是3,308,492B checkpoint，原单件cap4MiB也低于32MiB。因此旧大权重整文件阻断不能移用于本小银行训练任务；仍不通过拆文件规避FSIZE。
+- 计算路径中的模型只import torch及标准库，codec/tree/interval为固定源码；不调用av、ffmpeg、基础encoder或远程模型API。av缺少不直接解释worker数学路径能否运行。
+- 但当前完整admission51318c39e852753ffb2c5ed098b25cd6d85b5bfb不只检查直接import：它要求精确desktop解释器路径、3.12.3、原binary SHA、完整已安装distribution map与固定runtime lock，并核实际v3恢复来源。worker明确torch2.14.1+cpu。已有Colab3.13.18/+cu130与这些谓词不相符。
+- parent21d8a51d85ecda8c7c1d9ee8e6c6b8da1aa886ab实际要求Linux cgroup v2 memory.max为有限数字≤1GiB、cpu.max比率≤1、单affinity、nice15、CPU480/481及4MiB FSIZE；这些属于当前程序准入，不是文档建议。
+- 当前没有证据证明Colab正常CPU profile能向本任务提供同义的1GiB cgroup hard memory界、600秒外层/576秒共享时钟及进程组终止观察。把RLIMIT_AS设1GiB、torch线程设1、普通超时或平台总内存配额都不能冒称上述同一组保证。
+- 现成精确PROCESS因此仍为desktop；不能只换host/路径、忽略版本或删资源门后声称运行了本冻结包。此处actual_colab_admissible=null，profile_equivalent_memory_limit=null；没有准备可派发云请求。
+- 若另行适配，应独立冻结云环境来源/每个输入原字、明确Torch变体和Python差异、实际监督资源与正常终态，并用新source/RUN身份；不得伪造desktop恢复receipt或降低原科学接受门。是否值得适配应在正常资源观察后由ROOT决定。
+- finite floor oracle是另一个小stdlib任务，与这份Torch/银行/desktop来源合同分开；上述版本和来源阻断不说明小oracle不可运行。

@@ -1,0 +1,103 @@
+{
+  "schema": "hepta.exact-text-replacement.v1",
+  "before": {
+    "bytes": 31018,
+    "sha256": "e6143f4dc58f2b46b865564e8fe029296b53e4e3969ca843c18e434a201af896",
+    "git_blob": "59c5d8c12381cae74bdb23868ac022ea3174d96b",
+    "lines": 490
+  },
+  "after": {
+    "bytes": 33666,
+    "sha256": "b548502e6f540f51bc7443ca70b7cb2a714d3afd5fd762c50239d7b32bf58d3c",
+    "git_blob": "21d8a51d85ecda8c7c1d9ee8e6c6b8da1aa886ab",
+    "lines": 523
+  },
+  "changes": [
+    {
+      "old": "              (\"halfspace_updates\", \"proposal_solver_halfspace_updates\"))",
+      "new": "              (\"dual_block_visits\", \"proposal_solver_blocks\"),\n              (\"dual_block_changes\", \"proposal_solver_block_changes\"),\n              (\"paired_block_solves\", \"proposal_solver_paired_blocks\"),\n              (\"single_block_solves\", \"proposal_solver_single_blocks\"),\n              (\"degenerate_pair_fallbacks\", \"proposal_solver_degenerate_pairs\"),\n              (\"box_projection_calls\", \"proposal_solver_box_projections\"),\n              (\"nnqp_candidates_compared\", \"proposal_solver_nnqp_candidates\"),\n              (\"reconstruction_groups_completed\", \"proposal_solver_reconstruction_groups\"),\n              (\"reconstruction_support_entries\", \"proposal_solver_reconstruction_support\"))"
+    },
+    {
+      "old": "    stops = {k: 0 for k in (\"completed_fixed_sweeps\", \"solver_cpu_budget\",\n                            \"solver_wall_budget\", \"nonfinite_generation\")}\n    reasons = tuple(stops)[1:]+(\"F32 parameter box; no post-certificate clamp\",",
+      "new": "    complete_stops = (\"completed_fixed_sweeps\", \"stationary_complete_sweep\")\n    stops = {k: 0 for k in complete_stops+(\"solver_cpu_budget\", \"solver_wall_budget\",\n                                         \"nonfinite_generation\", \"dual_reconstruction_drift\")}\n    reasons = tuple(stops)[2:]+(\"F32 parameter box; no post-certificate clamp\","
+    },
+    {
+      "old": "\"cyclic-most-violated-halfspace-box-ball-v1\"",
+      "new": "\"persistent-nnqp2-box-dykstra-v1\""
+    },
+    {
+      "old": "                 and (row[\"gamma\"], row[\"generation_margin\"], row[\"combined_edit_radius\"],\n                      row[\"generation_radius\"]) == (\"1/256\", \"1/128\", \"8\", \"8191/1024\")",
+      "new": "                 and (row[\"gamma\"], row[\"generation_margin\"], row[\"combined_edit_radius\"])\n                     == (\"1/256\", \"1/128\", \"8\")\n                 and row[\"generation_ball_projection\"] is False and row[\"ball_projection_calls\"] == 0\n                 and row[\"persistent_shared_multipliers\"] is True and row[\"persistent_box_residual\"] is True\n                 and row[\"normalized_gram_determinant_floor\"] == \"1/1099511627776\"\n                 and row[\"dual_reconstruction_relative_tolerance\"] == \"1/4294967296\"\n                 and (row[\"active_multiplier_cap\"], row[\"dual_reconstruction_group_cap\"],\n                      row[\"dual_reconstruction_support_cap\"]) == (47232, 369, 47232)"
+    },
+    {
+      "old": "                 and row[\"probe_whole_finite_head_required\"] is True, \"limited certificate scope\")",
+      "new": "                 and row[\"probe_whole_finite_head_required\"] is True\n                 and row[\"multiplier_values_saved\"] is False and row[\"dual_lower_bound_certified\"] is False\n                 and row[\"exact_floating_dual_invariant_claimed\"] is False, \"limited certificate scope\")"
+    },
+    {
+      "old": "                     \"halfspace_updates\", \"maximum_projected_deficit_f64_bits\"], \"compact table layouts\")",
+      "new": "                     \"dual_block_changes\", \"maximum_observed_deficit_f64_bits\"], \"compact table layouts\")"
+    },
+    {
+      "old": "                 and all(type(row[k]) is int for k in (\"box_projection_calls\", \"ball_checks\", \"ball_rescales\")),",
+      "new": "                 and all(type(row[k]) is int for k in (\"active_multiplier_peak\", \"active_multipliers\")),"
+    },
+    {
+      "old": "                 and row[\"ball_checks\"] == sweeps and 0 <= row[\"ball_rescales\"] <= sweeps\n                 and 0 <= row[\"halfspace_updates\"] <= n\n                 and row[\"box_projection_calls\"] == 2*row[\"halfspace_updates\"]+row[\"ball_rescales\"],",
+      "new": "                 and 0 <= row[\"dual_block_changes\"] <= row[\"dual_block_visits\"] <= n\n                 and row[\"paired_block_solves\"]+row[\"single_block_solves\"] == row[\"dual_block_visits\"]\n                 and 0 <= row[\"degenerate_pair_fallbacks\"] <= row[\"single_block_solves\"]\n                 and row[\"box_projection_calls\"] == 2*row[\"dual_block_changes\"]\n                 and row[\"paired_block_solves\"] <= row[\"nnqp_candidates_compared\"] <= 5*row[\"paired_block_solves\"]\n                 and 0 <= row[\"active_multipliers\"] <= row[\"active_multiplier_peak\"]\n                     <= min(66027, 2*row[\"dual_block_changes\"])\n                 and 0 <= row[\"reconstruction_groups_completed\"] <= 369\n                 and 0 <= row[\"reconstruction_support_entries\"] <= row[\"active_multipliers\"]\n                 and type(row[\"dual_reconstruction_completed\"]) is bool,"
+    },
+    {
+      "old": "            need(updates == row[\"halfspace_updates\"]",
+      "new": "            need(updates == row[\"dual_block_changes\"]"
+    },
+    {
+      "old": "            if row[\"solver_stop\"] == \"completed_fixed_sweeps\":\n                need(sweeps == 64 and n == 23616 and row[\"constraints_scanned\"] == 4225728\n                     and hx(row[\"generation_edit_norm_f64_bits\"], 16), \"all declared fixed sweeps completed\")",
+      "new": "            if row[\"solver_stop\"] == \"completed_fixed_sweeps\":\n                need(sweeps == 64 and n == 23616 and row[\"constraints_scanned\"] == 4225728,\n                     \"all declared fixed sweeps completed\")\n            if row[\"solver_stop\"] in complete_stops:\n                need(1 <= sweeps <= 64 and n == 369*sweeps\n                     and row[\"dual_reconstruction_completed\"] is True\n                     and row[\"reconstruction_groups_completed\"] == 369\n                     and row[\"reconstruction_support_entries\"] == row[\"active_multipliers\"]\n                     and hx(row[\"multiplier_support_sha256\"], 64)\n                     and all(hx(row[k], 16) for k in (\"generation_edit_norm_f64_bits\",\n                         \"dual_reconstruction_max_abs_f64_bits\", \"dual_reconstruction_tolerance_f64_bits\",\n                         \"boxed_dual_f64_point_bits\")), \"complete point reconstruction, not a dual certificate\")"
+    },
+    {
+      "old": "                need(row[\"solver_stop\"] == \"completed_fixed_sweeps\"",
+      "new": "                need(row[\"solver_stop\"] in complete_stops"
+    },
+    {
+      "old": "                     and (row[\"solver_stop\"] == \"completed_fixed_sweeps\"",
+      "new": "                     and (row[\"solver_stop\"] in complete_stops"
+    },
+    {
+      "old": "\"\"\"One three-root inequality training child; unchanged gates, limits and lifecycle.\"\"\"",
+      "new": "\"\"\"One three-root Hildreth training child; unchanged gates, limits and lifecycle.\"\"\""
+    },
+    {
+      "old": "\"post-soft-three-root-margin-inequality-v1\"",
+      "new": "\"post-soft-three-root-hildreth-v1\""
+    },
+    {
+      "old": "710c7c40444861a9cb2e1c161cc87a9bd4fce0abc9c08187ef7e39a5eaf5c5e8",
+      "new": "c6937d7aff07e023fcd362fd10b99640e3624fd41b6256171e29375c458a7002"
+    },
+    {
+      "old": "fixed three-root inequality source manifest",
+      "new": "fixed three-root Hildreth source manifest"
+    },
+    {
+      "old": "\"neural-media-artifact-manifest-three-root-inequality-v1\"",
+      "new": "\"neural-media-artifact-manifest-three-root-hildreth-v1\""
+    },
+    {
+      "old": "\"natural-neural-media-finite-ndu-three-root-inequality-v1\"",
+      "new": "\"natural-neural-media-finite-ndu-three-root-hildreth-v1\""
+    },
+    {
+      "old": "\"hepta.neural-media.three-root-inequality.parent.v1\"",
+      "new": "\"hepta.neural-media.three-root-hildreth.parent.v1\""
+    },
+    {
+      "old": "\"hepta.neural-media.three-root-inequality.training-plan.v1\"",
+      "new": "\"hepta.neural-media.three-root-hildreth.training-plan.v1\""
+    },
+    {
+      "old": "\"hepta.neural-media.three-root-inequality.parent-artifacts.v1\"",
+      "new": "\"hepta.neural-media.three-root-hildreth.parent-artifacts.v1\""
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true
+}
