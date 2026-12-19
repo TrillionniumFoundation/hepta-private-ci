@@ -33,6 +33,8 @@ activation_pending="false"
 activation_current_changed="false"
 activation_codex_changed="false"
 activation_code_mode_host_changed="false"
+activation_release_dir=""
+activation_release_backup=""
 
 step() {
   printf '==> %s\n' "$1"
@@ -797,9 +799,26 @@ restore_activation_path() {
   fi
 }
 
+begin_activation() {
+  if [ "$activation_pending" = "true" ]; then
+    return
+  fi
+  snapshot_activation_path "$CURRENT_LINK" "$tmp_dir/activation-current"
+  snapshot_activation_path "$BIN_PATH" "$tmp_dir/activation-codex"
+  snapshot_activation_path "$CODE_MODE_HOST_BIN_PATH" "$tmp_dir/activation-code-mode-host"
+  activation_pending="true"
+}
+
 rollback_activation() {
   # The install lock remains held until every changed activation path is restored.
   rollback_failed="false"
+  if [ -n "$activation_release_backup" ] &&
+    { [ -e "$activation_release_backup/release" ] || [ -L "$activation_release_backup/release" ]; }; then
+    if ! rm -rf "$activation_release_dir" ||
+      ! mv "$activation_release_backup/release" "$activation_release_dir"; then
+      rollback_failed="true"
+    fi
+  fi
   if [ "$activation_code_mode_host_changed" = "true" ]; then
     restore_activation_path "$CODE_MODE_HOST_BIN_PATH" "$tmp_dir/activation-code-mode-host" "$BIN_DIR/.codex.rollback-host.$$" || rollback_failed="true"
   fi
@@ -978,6 +997,21 @@ handle_conflicting_install() {
   fi
 }
 
+replace_release_dir() {
+  begin_activation
+  if [ -e "$1" ] || [ -L "$1" ]; then
+    activation_release_dir="$1"
+    activation_release_backup="$(mktemp -d "$RELEASES_DIR/.rollback.XXXXXX")"
+    mv "$1" "$activation_release_backup/release"
+  fi
+  if ! mv "$2" "$1"; then
+    if [ -n "$activation_release_backup" ]; then
+      warn "Could not replace $1; restoring previous release from $activation_release_backup/release"
+    fi
+    return 1
+  fi
+}
+
 install_package_release() {
   release_dir="$1"
   archive_path="$2"
@@ -996,10 +1030,7 @@ install_package_release() {
   fi
   ln -sf "bin/codex" "$stage_release/codex"
 
-  if [ -e "$release_dir" ] || [ -L "$release_dir" ]; then
-    rm -rf "$release_dir"
-  fi
-  mv "$stage_release" "$release_dir"
+  replace_release_dir "$release_dir" "$stage_release"
 }
 
 install_legacy_platform_npm_release() {
@@ -1023,10 +1054,7 @@ install_legacy_platform_npm_release() {
     chmod 0755 "$stage_release/codex-resources/bwrap"
   fi
 
-  if [ -e "$release_dir" ] || [ -L "$release_dir" ]; then
-    rm -rf "$release_dir"
-  fi
-  mv "$stage_release" "$release_dir"
+  replace_release_dir "$release_dir" "$stage_release"
 }
 
 release_dir_is_complete() {
@@ -1072,8 +1100,7 @@ update_current_link() {
   release_dir="$1"
   tmp_link="$STANDALONE_ROOT/.current.$$"
 
-  snapshot_activation_path "$CURRENT_LINK" "$tmp_dir/activation-current"
-  activation_pending="true"
+  begin_activation
   activation_current_changed="true"
   replace_path_with_symlink "$CURRENT_LINK" "$release_dir" "$tmp_link"
 }
@@ -1094,12 +1121,10 @@ update_visible_command() {
   tmp_link="$BIN_DIR/.codex.$$"
   codex_relative_path="$(release_codex_relative_path "$release_dir")"
 
-  snapshot_activation_path "$BIN_PATH" "$tmp_dir/activation-codex"
   activation_codex_changed="true"
   replace_path_with_symlink "$BIN_PATH" "$CURRENT_LINK/$codex_relative_path" "$tmp_link"
 
   if [ "$os" = "darwin" ] && [ -x "$release_dir/bin/codex-code-mode-host" ]; then
-    snapshot_activation_path "$CODE_MODE_HOST_BIN_PATH" "$tmp_dir/activation-code-mode-host"
     activation_code_mode_host_changed="true"
     replace_path_with_symlink \
       "$CODE_MODE_HOST_BIN_PATH" \
@@ -1107,7 +1132,6 @@ update_visible_command() {
       "$tmp_link"
   elif [ "$(readlink "$CODE_MODE_HOST_BIN_PATH" 2>/dev/null || true)" = \
     "$CURRENT_LINK/bin/codex-code-mode-host" ]; then
-    snapshot_activation_path "$CODE_MODE_HOST_BIN_PATH" "$tmp_dir/activation-code-mode-host"
     activation_code_mode_host_changed="true"
     rm -f "$CODE_MODE_HOST_BIN_PATH"
   fi
@@ -1203,10 +1227,16 @@ cleanup() {
   cleanup_rollback_failed="false"
   if [ "$activation_pending" = "true" ] && ! rollback_activation; then
     warn "Could not restore the previous installation. Retained activation snapshot at $tmp_dir"
+    if [ -n "$activation_release_backup" ]; then
+      warn "Retained release snapshot directory at $activation_release_backup"
+    fi
     cleanup_rollback_failed="true"
     cleanup_status=1
   fi
   release_install_lock
+  if [ -n "$activation_release_backup" ] && [ "$cleanup_rollback_failed" = "false" ]; then
+    rm -rf "$activation_release_backup"
+  fi
   if [ -n "$tmp_dir" ] && [ "$cleanup_rollback_failed" = "false" ]; then
     rm -rf "$tmp_dir"
   fi
