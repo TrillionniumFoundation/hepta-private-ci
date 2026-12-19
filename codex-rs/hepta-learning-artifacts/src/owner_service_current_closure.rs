@@ -30,6 +30,7 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
+        self.ensure_observation_guard()?;
         let previous_recovery = self.recovery_required.clone();
         match self.host.recover_publication(&request.operation_id) {
             Ok(Some(recovery))
@@ -58,15 +59,20 @@ impl LearningArtifactOwnerService {
                 | ArtifactOwnerHostError::PublicationClosedWithoutAcknowledgement),
             ) => {
                 self.recovery_required = previous_recovery;
+                self.release_settled_observation()?;
                 return Err(error.into());
             }
-            Err(error) => return Err(error.into()),
+            Err(error) => {
+                self.release_settled_observation()?;
+                return Err(error.into());
+            }
         };
         // RegistryDurable can lag a fully written CURRENT. Install the actual
         // newest registry, not the stale in-process predecessor or a pretend ACK.
         let registry = self.host.recover_current_registry(now)?;
         self.registry = registry;
         self.recovery_required = None;
+        self.release_settled_observation()?;
         Ok(closed)
     }
 }

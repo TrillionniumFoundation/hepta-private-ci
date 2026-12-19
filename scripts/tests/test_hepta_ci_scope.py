@@ -332,6 +332,18 @@ class ScopeTests(unittest.TestCase):
             self.assertIn("docs/new name.md", paths)
             self.assertTrue(select(paths)["inference"])
 
+    def test_original_control_ndu_publication_suite_remains_serial_and_nonempty(self):
+        gate = (
+            Path(__file__).resolve().parents[2]
+            / ".github/workflows/hepta-architecture-convergence.yml"
+        ).read_text(encoding="utf-8")
+        owner_key = "control-ndu-atomic-owner.json"
+        self.assertIn(owner_key, gate)
+        owner_line = next(line for line in gate.splitlines() if owner_key in line)
+        self.assertIn("--minimum-tests 30", owner_line)
+        self.assertIn("just test --locked -p codex-hepta-control-plane", owner_line)
+        self.assertIn("--lib ndu_publication --retries 0 --test-threads 1", owner_line)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -27,12 +27,22 @@ def smoke_step():
 
 
 class V8SmokeToolchainTests(unittest.TestCase):
-    def invoke(self, target, host, sandbox, *, missing=False, exit_code=0):
+    def invoke(
+        self,
+        target,
+        host,
+        sandbox,
+        *,
+        missing=False,
+        exit_code=0,
+        workspace_channel="1.99.0",
+        seed_target_cache=False,
+    ):
         with TemporaryDirectory() as directory:
             root = Path(directory).resolve()
             (root / "codex-rs").mkdir()
             (root / "codex-rs/rust-toolchain.toml").write_text(
-                '[toolchain]\nchannel = "1.99.0"\n'
+                f'[toolchain]\nchannel = "{workspace_channel}"\n'
             )
             dependency = root / "registry/v8-150.4.0"
             dependency.mkdir(parents=True)
@@ -46,6 +56,17 @@ class V8SmokeToolchainTests(unittest.TestCase):
                 (stage / "src_binding_fixture.rs").touch()
             temporary = root / "job-temp"
             temporary.mkdir()
+            legacy_target = temporary / f"rusty-v8-cargo-smoke-{target}-{sandbox}"
+            isolated_target = temporary / (
+                f"rusty-v8-cargo-smoke-{target}-{sandbox}-rustc-{workspace_channel}"
+            )
+            other_target = temporary / (
+                f"rusty-v8-cargo-smoke-{target}-{sandbox}-rustc-1.91.0"
+            )
+            if seed_target_cache:
+                for target_dir in (legacy_target, isolated_target, other_target):
+                    target_dir.mkdir()
+                    (target_dir / "previous-compiler-artifact").write_text("stale")
             binary_dir = root / "bin"
             binary_dir.mkdir()
             uname = binary_dir / "uname"
@@ -74,6 +95,9 @@ class V8SmokeToolchainTests(unittest.TestCase):
                 "'RUSTY_V8_SRC_BINDING_PATH')\n"
                 "record={'args':sys.argv[1:],'cwd':os.getcwd(),"
                 "'env':{k:os.environ.get(k) for k in keys}}\n"
+                "target=pathlib.Path(os.environ['CARGO_TARGET_DIR'])\n"
+                "record['target_entries']=sorted(p.name for p in target.iterdir()) "
+                "if target.is_dir() else None\n"
                 "os.chdir(os.environ['SPY_DEPENDENCY'])\n"
                 "record['dependency_toolchain']=os.environ.get('RUSTUP_TOOLCHAIN')\n"
                 "pathlib.Path(os.environ['SPY_OUTPUT']).write_text(json.dumps(record))\n"
@@ -106,9 +130,14 @@ class V8SmokeToolchainTests(unittest.TestCase):
             )
             record = json.loads(output.read_text()) if output.exists() else None
             if record is not None:
-                record["expected_target_dir"] = str(
-                    temporary / f"rusty-v8-cargo-smoke-{target}-{sandbox}"
-                )
+                record["expected_target_dir"] = str(isolated_target)
+                record["expected_isolated_target_dir"] = str(isolated_target)
+                record["legacy_cache_preserved"] = (
+                    legacy_target / "previous-compiler-artifact"
+                ).is_file()
+                record["other_compiler_cache_preserved"] = (
+                    other_target / "previous-compiler-artifact"
+                ).is_file()
                 record["expected_cwd"] = str(root / "codex-rs")
                 record["expected_archive"] = str(stage / "librusty_v8_fixture.a.gz")
                 record["expected_binding"] = str(stage / "src_binding_fixture.rs")
@@ -153,6 +182,27 @@ class V8SmokeToolchainTests(unittest.TestCase):
         )
         self.assertEqual(result.returncode, 37)
         self.assertEqual(record["env"]["RUSTUP_TOOLCHAIN"], "1.99.0")
+
+    def test_actual_shell_cleans_only_the_selected_compiler_target(self):
+        for channel in ("1.99.0", "1.100.0"):
+            with self.subTest(channel=channel):
+                result, record = self.invoke(
+                    "x86_64-unknown-linux-gnu",
+                    "x86_64",
+                    "true",
+                    workspace_channel=channel,
+                    seed_target_cache=True,
+                )
+                self.assertEqual(result.returncode, 0, result.stdout)
+                self.assertEqual(
+                    record["env"]["CARGO_TARGET_DIR"],
+                    record["expected_isolated_target_dir"],
+                )
+                self.assertEqual(record["target_entries"], [])
+                self.assertTrue(record["legacy_cache_preserved"])
+                self.assertTrue(record["other_compiler_cache_preserved"])
+                self.assertEqual(record["env"]["RUSTUP_TOOLCHAIN"], channel)
+                self.assertEqual(record["dependency_toolchain"], channel)
 
 
 if __name__ == "__main__":

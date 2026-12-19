@@ -26,6 +26,7 @@ impl LearningArtifactOwnerService {
     fn enable_original_read_view(
         mut service: Self,
     ) -> Result<Self, LearningArtifactOwnerServiceError> {
+        service.ensure_observation_guard()?;
         let recovered = service.host.recover_original_withdrawal_frontier(
             &service.withdrawal_registry,
             service.storage_binding,
@@ -38,6 +39,7 @@ impl LearningArtifactOwnerService {
             service.storage_binding,
         )?;
         service.original_withdrawal_frontier = Some(service.withdrawal_registry.clone());
+        service.release_settled_observation()?;
         Ok(service)
     }
 

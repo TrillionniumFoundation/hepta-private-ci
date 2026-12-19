@@ -211,6 +211,7 @@ impl LearningArtifactOwnerService {
         self.host
             .stage_compatibility_registration(&preview, &mut staged, now)?;
         crate::publication_registry_suffix::validate_registry_suffix(preview.intent(), &staged)?;
+        self.ensure_observation_guard()?;
         self.require_original_withdrawal()?;
         let now = self.sample_original_time(clock)?;
         self.recovery_required = Some(context.operation_id.clone());
@@ -340,6 +341,7 @@ impl LearningArtifactOwnerService {
         if self.draining {
             return Err(LearningArtifactOwnerServiceError::ShuttingDown.into());
         }
+        self.ensure_observation_guard()?;
         let before = self.read_original_registry_durable_inner(&prepared.context, clock)?;
         if before.observed_unix_millis() < prepared.observed.observed_unix_millis() {
             self.original_preparation_fenced
@@ -385,6 +387,7 @@ impl LearningArtifactOwnerService {
         self.recovery_required = None;
         self.original_preparation_active = None;
         self.successful_requests = self.successful_requests.saturating_add(1);
+        self.release_settled_observation()?;
         Ok(receipt)
     }
 

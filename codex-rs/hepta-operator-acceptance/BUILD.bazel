@@ -22,10 +22,7 @@ rust_test(
         "//conditions:default": [],
     }),
     tags = ["no-remote-cache"],
-    deps = [
-        "@crates//:pretty_assertions",
-        "@crates//:tempfile",
-    ],
+    deps = all_crate_deps(normal_dev = True),
 )
 
 rust_binary(

@@ -4,6 +4,7 @@
 //! and deterministic request validation precede the first durable checkpoint.
 //! A terminal retry is a receipt lookup, never permission to execute again.
 
+use crate::owner_host::owner_observation::CurrentObservationGuardV1;
 use std::error::Error as StdError;
 use std::fmt;
 use std::path::PathBuf;
@@ -60,6 +61,8 @@ mod original_publication_readback_tests;
 
 #[path = "owner_service_clock.rs"]
 mod clock;
+#[path = "owner_service_observation.rs"]
+mod observation;
 use clock::PublicationClock;
 
 #[path = "owner_service_status.rs"]
@@ -118,6 +121,7 @@ pub struct LearningArtifactOwnerServiceStatusV1 {
 
 pub struct LearningArtifactOwnerService {
     host: LearningArtifactOwnerHost,
+    observation_guard: Option<CurrentObservationGuardV1>,
     withdrawal_registry: DatasetWithdrawalRegistry,
     withdrawal_persistence_uncertain: bool,
     #[cfg(target_os = "linux")]
@@ -204,6 +208,8 @@ impl LearningArtifactOwnerService {
                 )?,
             }
         };
+        let observation_guard = Some(host.acquire_current_observation_exclusive()?);
+        host.reconcile_readable_acknowledgements()?;
         let draining = host.has_durable_drain(config.storage_binding)?;
         let registry = host.recover_current_registry(config.now)?;
         if complete_provenance {
@@ -240,8 +246,9 @@ impl LearningArtifactOwnerService {
             .first()
             .map(|checkpoint| checkpoint.operation_id.clone());
         host.persist_withdrawal_floor(&config.withdrawal_registry, config.storage_binding)?;
-        Ok(Self {
+        let mut service = Self {
             host,
+            observation_guard,
             withdrawal_registry: config.withdrawal_registry,
             withdrawal_persistence_uncertain: false,
             #[cfg(target_os = "linux")]
@@ -259,7 +266,9 @@ impl LearningArtifactOwnerService {
             original_preparation_instance: Arc::new(()),
             original_preparation_fenced: AtomicBool::new(false),
             original_preparation_active: None,
-        })
+        };
+        service.release_settled_observation()?;
+        Ok(service)
     }
 
     #[must_use]
@@ -283,6 +292,7 @@ impl LearningArtifactOwnerService {
                 operation_id.clone(),
             ));
         }
+        let observation = self.observe_settled_current()?;
         let mut view = self.host.current_registry_view(now)?;
         if self.host.requires_complete_provenance() {
             let provenance =
@@ -295,6 +305,7 @@ impl LearningArtifactOwnerService {
                 provenance.eligible_until,
             );
         }
+        observation.validate()?;
         Ok(view)
     }
 
@@ -316,6 +327,7 @@ impl LearningArtifactOwnerService {
                 operation_id.clone(),
             ));
         }
+        let observation = self.observe_settled_current()?;
         if now < self.last_now {
             return Err(LearningArtifactOwnerServiceError::NonMonotonicTime);
         }
@@ -334,6 +346,7 @@ impl LearningArtifactOwnerService {
         if self.host.requires_complete_provenance() {
             view.revalidate_provenance_currentness(self.withdrawal_registry.head_digest(), now)?;
         }
+        observation.validate()?;
         Ok(())
     }
 
@@ -359,6 +372,7 @@ impl LearningArtifactOwnerService {
         });
         LearningArtifactOwnerServiceStatusV1 {
             ready: !self.draining
+                && self.observation_guard.is_none()
                 && !self.withdrawal_persistence_uncertain
                 && !self.original_preparation_fenced.load(Ordering::Acquire)
                 && self.recovery_required.is_none()
@@ -389,7 +403,9 @@ impl LearningArtifactOwnerService {
     /// stop as durable. The writer fence remains held.
     pub fn begin_drain_durable(&mut self) -> Result<(), LearningArtifactOwnerServiceError> {
         self.begin_shutdown();
+        self.ensure_observation_guard()?;
         self.host.persist_durable_drain(self.storage_binding)?;
+        self.release_settled_observation()?;
         Ok(())
     }
 
@@ -414,6 +430,7 @@ impl LearningArtifactOwnerService {
         {
             return Err(LearningArtifactOwnerServiceError::WithdrawalFrontierConflict);
         }
+        self.ensure_observation_guard()?;
         #[cfg(target_os = "linux")]
         if let Some(before) = &self.original_withdrawal_frontier
             && self.withdrawal_persistence_uncertain
@@ -446,6 +463,7 @@ impl LearningArtifactOwnerService {
             self.original_withdrawal_frontier = Some(self.withdrawal_registry.clone());
         }
         self.withdrawal_persistence_uncertain = false;
+        self.release_settled_observation()?;
         Ok(())
     }
 
@@ -562,6 +580,7 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
+        self.ensure_observation_guard()?;
         let operation_id = request.operation_id.clone();
         if let Err(error) = self.host.require_unretired_operation(&operation_id) {
             self.rejected_requests = self.rejected_requests.saturating_add(1);
@@ -574,10 +593,11 @@ impl LearningArtifactOwnerService {
             ) {
                 self.recovery_required = Some(operation_id);
             }
+            self.release_settled_observation()?;
             return Err(error.into());
         }
         let mut clock = PublicationClock::new(request.now, source);
-        match self.publish_inner(&mut request, &payload, state_changes, &mut clock) {
+        let result = match self.publish_inner(&mut request, &payload, state_changes, &mut clock) {
             Ok(receipt) => {
                 self.recovery_required = None;
                 self.successful_requests = self.successful_requests.saturating_add(1);
@@ -616,7 +636,9 @@ impl LearningArtifactOwnerService {
                 }
                 Err(error)
             }
-        }
+        };
+        self.release_settled_observation()?;
+        result
     }
 
     fn refresh_publication_time(
@@ -653,6 +675,8 @@ impl LearningArtifactOwnerService {
                     state_changes.unwrap_or(&[]),
                 )?;
                 payload.recheck_ack(&self.host, &recovery.checkpoint, request)?;
+                self.host
+                    .reconcile_acknowledged_publication(&recovery.checkpoint)?;
                 if self.recovery_required.is_some() {
                     self.registry = self.host.recover_current_registry(request.now)?;
                 }
@@ -1136,3 +1160,7 @@ mod tests;
 #[cfg(test)]
 #[path = "owner_service_original_publication_tests.rs"]
 mod original_publication_tests;
+
+#[cfg(test)]
+#[path = "owner_service_observation_tests.rs"]
+mod observation_tests;

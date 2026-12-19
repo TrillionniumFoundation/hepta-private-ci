@@ -327,8 +327,12 @@ jobs:
             cd codex-rs
             # Use the workspace compiler even inside a registry crate's source tree.
             workspace_toolchain="$(env -u RUSTUP_TOOLCHAIN rustup show active-toolchain)"
+            # Isolate compiler artifacts and clear only this disposable smoke target.
+            smoke_target_dir="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}-rustc-${workspace_toolchain%% *}"
+            rm -rf -- "${smoke_target_dir}"
+            mkdir -p -- "${smoke_target_dir}"
             RUSTUP_TOOLCHAIN="${workspace_toolchain%% *}" \
-            CARGO_TARGET_DIR="${RUNNER_TEMP}/rusty-v8-cargo-smoke-${TARGET}-${SANDBOX}" \
+            CARGO_TARGET_DIR="${smoke_target_dir}" \
             RUSTY_V8_ARCHIVE="${GITHUB_WORKSPACE}/${archive}" \
             RUSTY_V8_SRC_BINDING_PATH="${GITHUB_WORKSPACE}/${binding}" \
             "${CARGO_WORKSPACE_TOOLCHAIN}" "${cargo_args[@]}"

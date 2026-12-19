@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use super::*;
 
 fn id(value: &str) -> StableId {
@@ -214,3 +216,6 @@ fn queue_releases_idle_scope_metadata_and_reuses_retired_scopes() {
 
 #[path = "cell_batch_original_owner_tests.rs"]
 mod original_owners;
+
+#[path = "cell_batch_source_family_tests.rs"]
+mod source_families;

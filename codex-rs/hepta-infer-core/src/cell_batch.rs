@@ -114,7 +114,7 @@ impl ImmutableFeatureSnapshotV1 {
     }
 }
 
-/// A same-generation batch of immutable feature snapshots.
+/// A same-generation, same-encoder batch of immutable feature snapshots.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct FeatureBatchV1 {
     generation: Generation,
@@ -439,6 +439,8 @@ impl FairCellQueueV1 {
                 continue;
             };
             let Some(request) = queue.pop_front() else {
+                // Retire stale empty lanes without changing active scope order.
+                self.queues.remove(&scope);
                 continue;
             };
             if !accept(&request) {

@@ -200,6 +200,13 @@ def select(paths: Iterable[str], *, force_full: bool = False) -> dict[str, bool]
             selected.update(GROUPS)
             continue
 
+        # The retired NDU native lane included its own policy regression.
+        # Keep that explicit even when no opaque Cargo consumer widens scope.
+        if path == "scripts/test_hepta_ndu_portfolio_ci.py":
+            selected.update(PACKAGE_GROUPS["hepta-ndu"])
+            derived = True
+            continue
+
         if path.startswith("scripts/hepta_ci_") or path.startswith(
             ".github/workflows/"
         ):

@@ -29,6 +29,7 @@ impl LearningArtifactOwnerService {
                 blocked.clone(),
             ));
         }
+        self.ensure_observation_guard()?;
         let previous_recovery = self.recovery_required.clone();
         match self.host.recover_publication(operation) {
             Ok(Some(recovery))
@@ -54,11 +55,16 @@ impl LearningArtifactOwnerService {
             Ok(receipt) => receipt,
             Err(error @ ArtifactOwnerHostError::PublicationClosedWithoutAcknowledgement) => {
                 self.recovery_required = previous_recovery;
+                self.release_settled_observation()?;
                 return Err(error.into());
             }
-            Err(error) => return Err(error.into()),
+            Err(error) => {
+                self.release_settled_observation()?;
+                return Err(error.into());
+            }
         };
         self.recovery_required = None;
+        self.release_settled_observation()?;
         Ok(receipt)
     }
 }

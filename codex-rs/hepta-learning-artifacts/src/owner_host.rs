@@ -16,6 +16,8 @@ use std::fs::TryLockError;
 use std::io::Read;
 use std::io::Write;
 #[cfg(unix)]
+use std::os::unix::fs::DirBuilderExt;
+#[cfg(unix)]
 use std::os::unix::fs::MetadataExt;
 #[cfg(unix)]
 use std::os::unix::fs::OpenOptionsExt;
@@ -72,8 +74,12 @@ pub use read_channel::ArtifactRootReadClientV1;
 #[cfg(target_os = "linux")]
 pub use read_channel::RootArtifactCurrentReadV1;
 
+#[path = "owner_acknowledgement.rs"]
+mod acknowledgement;
 #[path = "owner_current_reader.rs"]
 mod current_reader;
+#[path = "owner_observation.rs"]
+pub(crate) mod owner_observation;
 
 #[path = "owner_host_preparation.rs"]
 mod original_preparation;
@@ -441,6 +447,9 @@ impl ArtifactOwnerVerifierV1 {
 pub struct LearningArtifactOwnerHost {
     root: PathBuf,
     writer_fence: File,
+    observation_fence: owner_observation::CurrentObservationFenceV1,
+    #[cfg(test)]
+    pub(crate) acknowledgement_sync_fault: std::sync::atomic::AtomicBool,
     verifier: ArtifactOwnerVerifierV1,
     lease: SignedArtifactWriterLeaseV1,
     verified_lease: VerifiedArtifactWriterLeaseV1,
@@ -508,7 +517,13 @@ impl LearningArtifactOwnerHost {
         required_current_head: Option<SignedCurrentArtifactHeadV1>,
         now: u64,
     ) -> Result<Self, ArtifactOwnerHostError> {
-        fs::create_dir_all(root.as_ref())?;
+        // Creation permissions must not depend on the service manager's umask.
+        // DirBuilder leaves existing paths and their permissions unchanged.
+        let mut directories = fs::DirBuilder::new();
+        directories.recursive(/*recursive*/ true);
+        #[cfg(unix)]
+        directories.mode(/*mode*/ 0o700);
+        directories.create(root.as_ref())?;
         let root = fs::canonicalize(root)?;
         for directory in [
             "writer",
@@ -538,9 +553,14 @@ impl LearningArtifactOwnerHost {
             Err(TryLockError::Error(error)) => return Err(error.into()),
         }
         verify_owner_file(&writer_fence, &fence_path)?;
+        let observation_fence =
+            owner_observation::CurrentObservationFenceV1::create_for_writer(&root)?;
         Ok(Self {
             root,
             writer_fence,
+            observation_fence,
+            #[cfg(test)]
+            acknowledgement_sync_fault: std::sync::atomic::AtomicBool::new(/*v*/ false),
             verifier,
             lease,
             verified_lease,
@@ -1094,34 +1114,7 @@ impl LearningArtifactOwnerHost {
         if self.complete_provenance_required {
             return admission_recovery::recovery_required_operations(self);
         }
-        let mut operation_ids = BTreeSet::new();
-        for entry in fs::read_dir(self.root.join("transactions"))? {
-            let entry = entry?;
-            let path = entry.path();
-            let metadata = fs::symlink_metadata(&path)?;
-            if metadata.file_type().is_symlink() || !metadata.is_file() {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            if path.extension().and_then(|value| value.to_str()) != Some("checkpoint") {
-                continue;
-            }
-            let checkpoint = decode_checkpoint(&read_small_record(&path, MAX_SMALL_RECORD_BYTES)?)?;
-            if path != self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase) {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            operation_ids.insert(checkpoint.operation_id);
-        }
-        // Startup and explicit recovery must agree on the latest valid phase.
-        let mut pending = Vec::new();
-        for operation_id in operation_ids {
-            let recovery = self
-                .recover_publication(&operation_id)?
-                .ok_or(ArtifactOwnerHostError::CheckpointMissing)?;
-            if recovery.checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged {
-                pending.push(recovery.checkpoint);
-            }
-        }
-        Ok(pending)
+        self.store_reader().recovery_required_operations()
     }
 
     pub fn recover_publication(
@@ -1140,44 +1133,7 @@ impl LearningArtifactOwnerHost {
                 authority: AuthorityPosture::DENY_ALL,
             }));
         }
-        let mut latest = None;
-        let mut missing_seen = false;
-        let mut invariant: Option<(Digest32, Digest32, Digest32, Digest32, Digest32)> = None;
-        for phase in ordered_phases() {
-            let path = self.checkpoint_path(operation_id, phase);
-            let bytes = match read_small_record(&path, MAX_SMALL_RECORD_BYTES) {
-                Ok(bytes) => bytes,
-                Err(ArtifactOwnerHostError::Io(std::io::ErrorKind::NotFound)) => {
-                    missing_seen = true;
-                    continue;
-                }
-                Err(error) => return Err(error),
-            };
-            if missing_seen {
-                return Err(ArtifactOwnerHostError::CheckpointGap);
-            }
-            let checkpoint = decode_checkpoint(&bytes)?;
-            if checkpoint.operation_id != *operation_id || checkpoint.phase != phase {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            let key = (
-                checkpoint.intent_digest,
-                checkpoint.admission_digest,
-                checkpoint.withdrawal_scope_digest,
-                checkpoint.withdrawal_head_digest,
-                checkpoint.expected_registry_predecessor_head,
-            );
-            if invariant.is_some_and(|value| value != key) {
-                return Err(ArtifactOwnerHostError::CheckpointMismatch);
-            }
-            invariant = Some(key);
-            latest = Some(checkpoint);
-        }
-        Ok(latest.map(|checkpoint| ArtifactOwnerRecoveryV1 {
-            requires_exact_snapshot: checkpoint.phase != ArtifactPublicationPhaseV1::Acknowledged,
-            checkpoint,
-            authority: AuthorityPosture::DENY_ALL,
-        }))
+        self.store_reader().recover_publication(operation_id)
     }
 
     /// Resume only when the caller can reproduce the exact digest-bound
@@ -1214,9 +1170,20 @@ impl LearningArtifactOwnerHost {
         let checkpoint =
             checkpoint_from_snapshot(&transaction.snapshot(), self.verified_lease.lease_digest);
         let bytes = encode_checkpoint(&checkpoint);
-        write_create_only_or_exact(
+        write_create_only_or_exact_before_sync(
             &self.checkpoint_path(&checkpoint.operation_id, checkpoint.phase),
             &bytes,
+            || {
+                #[cfg(test)]
+                if checkpoint.phase == ArtifactPublicationPhaseV1::Acknowledged
+                    && self
+                        .acknowledgement_sync_fault
+                        .swap(/*val*/ false, std::sync::atomic::Ordering::Relaxed)
+                {
+                    return Err(ArtifactOwnerHostError::Indeterminate);
+                }
+                Ok(())
+            },
         )
     }
 
@@ -1225,12 +1192,7 @@ impl LearningArtifactOwnerHost {
         operation_id: &StableId,
         phase: ArtifactPublicationPhaseV1,
     ) -> PathBuf {
-        let operation_digest = Digest32::of_bytes(operation_id.as_str().as_bytes());
-        self.root.join("transactions").join(format!(
-            "{}-{}.checkpoint",
-            operation_digest,
-            phase_code(phase)
-        ))
+        self.store_reader().checkpoint_path(operation_id, phase)
     }
 
     fn persist_signed_head_record(
@@ -1543,7 +1505,10 @@ fn ensure_real_directory(root: &Path, name: &str) -> Result<(), ArtifactOwnerHos
             }
         }
         Err(error) if error.kind() == std::io::ErrorKind::NotFound => {
-            fs::create_dir(&path)?;
+            let mut directory = fs::DirBuilder::new();
+            #[cfg(unix)]
+            directory.mode(/*mode*/ 0o700);
+            directory.create(&path)?;
         }
         Err(error) => return Err(error.into()),
     }
@@ -1595,6 +1560,14 @@ fn sync_recovered_owner_file(file: &File, path: &Path) -> Result<(), ArtifactOwn
 }
 
 fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactOwnerHostError> {
+    write_create_only_or_exact_before_sync(path, bytes, || Ok(()))
+}
+
+fn write_create_only_or_exact_before_sync(
+    path: &Path,
+    bytes: &[u8],
+    before_sync: impl FnOnce() -> Result<(), ArtifactOwnerHostError>,
+) -> Result<(), ArtifactOwnerHostError> {
     let mut options = OpenOptions::new();
     options.read(true).write(true).create_new(true);
     #[cfg(unix)]
@@ -1602,7 +1575,9 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
     match options.open(path) {
         Ok(mut file) => {
             file.write_all(bytes)
-                .and_then(|()| file.sync_all())
+                .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
+            before_sync()?;
+            file.sync_all()
                 .map_err(|_| ArtifactOwnerHostError::Indeterminate)?;
         }
         Err(error) if error.kind() == std::io::ErrorKind::AlreadyExists => {
@@ -1610,6 +1585,7 @@ fn write_create_only_or_exact(path: &Path, bytes: &[u8]) -> Result<(), ArtifactO
             if existing != bytes {
                 return Err(ArtifactOwnerHostError::IdentityConflict);
             }
+            before_sync()?;
             sync_recovered_owner_file(&file, path)?;
         }
         Err(error) => return Err(error.into()),
@@ -1659,7 +1635,7 @@ fn open_owner_file_read_only(path: &Path) -> std::io::Result<File> {
     let mut options = OpenOptions::new();
     options.read(true);
     #[cfg(unix)]
-    options.custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC);
+    options.custom_flags(libc::O_NOFOLLOW | libc::O_CLOEXEC | libc::O_NONBLOCK);
     options.open(path)
 }
 
@@ -1765,6 +1741,10 @@ pub enum ArtifactOwnerHostError {
     SignerRevoked,
     WriterLeaseContext,
     WriterFenceBusy,
+    CurrentObservationFence,
+    CurrentObservationBusy,
+    CurrentObservationUnsettled,
+    UnsupportedObservationPlatform,
     WithdrawalFloorConflict,
     RegistryPredecessorMismatch,
     CurrentHeadContext,

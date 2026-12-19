@@ -108,8 +108,28 @@ impl FeatureCacheV1 {
             if existing != &snapshot {
                 return Err(CellWorkerError::FeatureSnapshotConflict);
             }
-        } else if self.entries.len() >= MAX_INDEX_ENTRIES {
+        }
+        // Advancing a scope makes all its older feature snapshots unreadable.
+        // Reclaim their slots at admission, not only on explicit cutovers.
+        let advances_scope = self
+            .scope_high_watermarks
+            .get(&scope_id)
+            .is_some_and(|previous| previous.get() < generation.get());
+        // Validate capacity before changing entries or fences. Only this
+        // scope's retired keys may release capacity for its successor.
+        if !self.entries.contains_key(&key)
+            && self.entries.len() >= MAX_INDEX_ENTRIES
+            && !(advances_scope
+                && self.entries.iter().any(|(cached_key, cached)| {
+                    cached_key.scope_id == scope_id && cached.generation().get() < generation.get()
+                }))
+        {
             return Err(CellWorkerError::IndexCapacity);
+        }
+        if advances_scope {
+            self.entries.retain(|cached_key, cached| {
+                cached_key.scope_id != scope_id || cached.generation() == generation
+            });
         }
         self.entries.insert(key, snapshot);
         self.scope_high_watermarks.insert(scope_id, generation);
@@ -171,18 +191,37 @@ impl FeatureCacheV1 {
         Ok(())
     }
 
-    /// A globally coordinated cutover; callers with independent scope
-    /// generations must use `invalidate_scope_generation` instead.
-    pub fn invalidate_generation(&mut self, generation: Generation) {
-        // Keep a monotone floor. Clearing an entry is not permission to
-        // reintroduce an older snapshot under the same or another cache key.
-        self.minimum_generation = Some(
-            self.minimum_generation
-                .filter(|minimum| minimum.get() > generation.get())
-                .unwrap_or(generation),
-        );
+    /// Checked fleet-wide cutover. Reject a stale epoch before changing any
+    /// entries or fences. A global cutover must not evict a newer scoped
+    /// snapshot, even when its own floor has not advanced yet.
+    ///
+    /// Scopes with independent timelines must instead use
+    /// `invalidate_scope_generation`.
+    pub fn try_invalidate_generation(
+        &mut self,
+        generation: Generation,
+    ) -> Result<(), CellWorkerError> {
+        if self
+            .minimum_generation
+            .is_some_and(|minimum| generation.get() < minimum.get())
+            || self
+                .scope_high_watermarks
+                .values()
+                .any(|current| generation.get() < current.get())
+        {
+            return Err(CellWorkerError::StaleFeatureGeneration);
+        }
+        self.minimum_generation = Some(generation);
         self.entries
             .retain(|_, snapshot| snapshot.generation() == generation);
+        Ok(())
+    }
+
+    /// Compatibility entry point: a stale fleet-wide cutover is a no-op, never
+    /// a destructive eviction. New Control callers must use the checked API
+    /// to observe and reject stale cutover requests explicitly.
+    pub fn invalidate_generation(&mut self, generation: Generation) {
+        let _ = self.try_invalidate_generation(generation);
     }
 
     #[must_use]
@@ -305,6 +344,9 @@ pub struct GroupCommitMetricsV1 {
     pub groups_drained: u64,
     /// Activations removed from the queue; not verified worker completions.
     pub activations_drained: u64,
+    /// Original dequeue API spelling for the same scheduling counts.
+    pub groups_dequeued: u64,
+    pub activations_dequeued: u64,
     /// Original preparation API spelling for the same dequeued scheduling count.
     pub groups_prepared: u64,
     pub activations_prepared: u64,
@@ -337,6 +379,8 @@ impl SharedWorkerPoolV1 {
             metrics: GroupCommitMetricsV1 {
                 groups_drained: 0,
                 activations_drained: 0,
+                groups_dequeued: 0,
+                activations_dequeued: 0,
                 groups_prepared: 0,
                 activations_prepared: 0,
                 groups_committed: 0,
@@ -365,6 +409,8 @@ impl SharedWorkerPoolV1 {
                 .metrics
                 .activations_drained
                 .saturating_add(requests.len() as u64);
+            self.metrics.groups_dequeued = self.metrics.groups_drained;
+            self.metrics.activations_dequeued = self.metrics.activations_drained;
             self.metrics.groups_prepared = self.metrics.groups_drained;
             self.metrics.activations_prepared = self.metrics.activations_drained;
         }

@@ -73,8 +73,17 @@ fn stale_feature_generation_is_not_readable() {
     assert!(cache.get(&key, generation(/*value*/ 2)).is_some());
     cache.invalidate_generation(generation(/*value*/ 2));
     assert_eq!(cache.len(), 1);
+    assert_eq!(
+        cache.try_invalidate_generation(generation(/*value*/ 1)),
+        Err(CellWorkerError::StaleFeatureGeneration),
+    );
     cache.invalidate_generation(generation(/*value*/ 1));
-    assert_eq!(cache.len(), 0);
+    assert_eq!(
+        cache.len(),
+        1,
+        "stale cutover must not destroy live features"
+    );
+    assert!(cache.get(&key, generation(/*value*/ 2)).is_some());
 }
 
 #[test]
@@ -96,6 +105,10 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
         SharedWorkerPoolV1::new(/*maximum_queue*/ 16_384, MAX_BATCH_ITEMS + 1),
         Err(CellWorkerError::Queue(CellBatchError::BatchCapacity)),
         "one worker dispatch must not exceed the bounded feature microbatch",
+    );
+    assert_eq!(
+        SharedWorkerPoolV1::new(/*maximum_queue*/ 16_384, usize::MAX),
+        Err(CellWorkerError::Queue(CellBatchError::BatchCapacity)),
     );
     assert_eq!(
         SharedWorkerPoolV1::new(/*maximum_queue*/ 1, /*maximum_batch*/ 0),
@@ -121,6 +134,8 @@ fn worker_microbatch_limit_matches_immutable_feature_batch() {
         pool.metrics().activations_prepared,
         (MAX_BATCH_ITEMS + 1) as u64
     );
+    assert_eq!(pool.metrics().groups_dequeued, 2);
+    assert_eq!(pool.metrics().activations_dequeued, 1025);
     assert_eq!(pool.metrics().groups_committed, 0);
     assert_eq!(pool.metrics().activations_committed, 0);
 }
@@ -136,6 +151,8 @@ fn shared_pool_reports_group_and_drop_metrics() {
     );
     let batch = pool.drain();
     assert_eq!(batch.requests.len(), 1);
+    assert_eq!(pool.metrics().groups_dequeued, 1);
+    assert_eq!(pool.metrics().activations_dequeued, 1);
     assert_eq!(pool.metrics().groups_prepared, 1);
     assert_eq!(pool.metrics().activations_prepared, 1);
     assert_eq!(pool.metrics().groups_drained, 1);
@@ -147,6 +164,8 @@ fn shared_pool_reports_group_and_drop_metrics() {
     // Empty drains and additional unexecuted work must never fabricate a
     // durable group-commit receipt, even if the work was grouped successfully.
     assert!(pool.drain().requests.is_empty());
+    assert_eq!(pool.metrics().groups_dequeued, 1);
+    assert_eq!(pool.metrics().groups_committed, 0);
     assert_eq!(pool.metrics().groups_prepared, 1);
     pool.submit(request(/*index*/ 3, "scope:b"))
         .expect("second submit");
@@ -154,6 +173,8 @@ fn shared_pool_reports_group_and_drop_metrics() {
     assert_eq!(pool.metrics().groups_prepared, 2);
     assert_eq!(pool.metrics().activations_prepared, 2);
     assert_eq!(pool.metrics().groups_drained, 2);
+    assert_eq!(pool.metrics().groups_dequeued, 2);
+    assert_eq!(pool.metrics().activations_dequeued, 2);
     assert_eq!(pool.metrics().activations_drained, 2);
     assert_eq!(pool.metrics().groups_committed, 0);
     assert_eq!(pool.metrics().activations_committed, 0);
@@ -320,8 +341,16 @@ fn cache_cutover_keeps_monotone_floor_across_scopes_and_eviction() {
     cache
         .insert(id("scope:a"), snapshot(3))
         .expect("current generation");
+    assert_eq!(
+        cache.try_invalidate_generation(generation(/*value*/ 2)),
+        Err(CellWorkerError::StaleFeatureGeneration),
+    );
     cache.invalidate_generation(generation(/*value*/ 2));
-    assert!(cache.is_empty());
+    assert_eq!(
+        cache.len(),
+        1,
+        "a stale cutover must leave live data intact"
+    );
 
     // A stale invalidation request must not lower the epoch floor.
     assert_eq!(
@@ -550,6 +579,8 @@ fn shared_worker_does_not_mix_generations_or_skip_deferred_scope_heads() {
     assert!(pool.drain().requests.is_empty());
 
     // An empty drain and deferred incompatible heads are not dropped.
+    assert_eq!(pool.metrics().groups_dequeued, 2);
+    assert_eq!(pool.metrics().activations_dequeued, 5);
     assert_eq!(pool.metrics().groups_prepared, 2);
     assert_eq!(pool.metrics().activations_prepared, 5);
     assert_eq!(pool.metrics().groups_drained, 2);
@@ -670,3 +701,6 @@ fn retired_model_and_cell_eviction_are_idempotent() {
 
 #[path = "cell_worker_original_owner_tests.rs"]
 mod original_owners;
+
+#[path = "cell_worker_source_family_tests.rs"]
+mod source_families;
