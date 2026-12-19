@@ -36,6 +36,9 @@ def main():
         "hia_ndu_arithmetic_zh.md": "HIA_NDU_ARITHMETIC_ZH.md",
         "ce_population_policy_gap_zh.md": "CE_POPULATION_POLICY_GAP_ZH.md",
         "terminal_label_ridge_error_zh.md": "TERMINAL_LABEL_RIDGE_ERROR_ZH.md",
+        "single_row_ridge_closed_form_zh.md": "SINGLE_ROW_RIDGE_CLOSED_FORM_ZH.md",
+        "single_row_ridge_implementation_g_zh.md": "SINGLE_ROW_RIDGE_IMPLEMENTATION_G_ZH.md",
+        "ndu_scope_counterexamples_zh.md": "NDU_SCOPE_COUNTEREXAMPLES_ZH.md",
     }.items():
         add(root / "ndu-audit-evidence" / source, target)
     runtime = root / "runtime_evidence"
@@ -52,7 +55,7 @@ def main():
     for path in sorted(runtime.rglob("NATIVE_*DELIVERY.json")):
         if path.parent != runtime:
             add(path)
-    for directory in ["common_clock_attempt1", "common_clock_attempt2", "ce_mean_anchor_attempt1", "ce_moment_anchor_attempt1"]:
+    for directory in ["common_clock_attempt1", "common_clock_attempt2", "ce_mean_anchor_attempt1", "ce_moment_anchor_attempt1", "native_ad3f_cli_build_env_failure"]:
         add(runtime / directory / "DELIVERY.json")
     for name in ["ndu_common_noise_calibration.py", "PROTOCOL.md", "results.json"]:
         add(runtime / "common_clock_attempt2" / name)

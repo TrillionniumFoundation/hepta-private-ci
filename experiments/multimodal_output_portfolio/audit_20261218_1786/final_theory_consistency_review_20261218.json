@@ -1,0 +1,178 @@
+{
+  "schema": "hepta.ndu.final-theory-consistency-review.v1",
+  "review_date": "2026-12-18",
+  "timezone": "America/New_York",
+  "reviewer": "/root/ndu_theory",
+  "scope": "specified mathematical and implementation-scope statements, not a new engineering or scientific execution gate",
+  "report_snapshot": {
+    "path": "/workspace/scratch/1786ac297790/Hepta_NDU_Multimodal_Portfolio_Audit_20261218_ZH.md",
+    "sha256": "a3cb1609864b168b8a0e40212ebfc510501b094b93bf6a10918200b7b6296672",
+    "bytes": 80215,
+    "lines": 671,
+    "sections": [
+      {
+        "section": "3",
+        "heading": "## 3. 从 encoder 初值到全局 NDU",
+        "start_line": 57,
+        "end_line": 119,
+        "sha256_utf8_including_heading": "398740b84675a39c9bdd41b5bd76b96e331a278566ab88d80ccf910ba10329df",
+        "bytes": 5667
+      },
+      {
+        "section": "4",
+        "heading": "## 4. 共同噪声、资源时钟与可解控制核",
+        "start_line": 120,
+        "end_line": 243,
+        "sha256_utf8_including_heading": "359034725d348cbb91b6a8732c33b489bf6c031f1d8af76249d1b36243941ea7",
+        "bytes": 10312
+      },
+      {
+        "section": "5",
+        "heading": "## 5. 训练如何与推理接起来",
+        "start_line": 244,
+        "end_line": 441,
+        "sha256_utf8_including_heading": "15659da2c3413dbcdfd536c9be5319806a97a71bf18967e19e2f71b08316b78d",
+        "bytes": 18802
+      },
+      {
+        "section": "6.6",
+        "heading": "### 6.6 已选 action 的数据不能冒充全部 action 监督",
+        "start_line": 494,
+        "end_line": 503,
+        "sha256_utf8_including_heading": "61f4c45ef0e3283c0e28aa9b099aa84d467d94354771ce22f36d8776c593d63a",
+        "bytes": 1896
+      },
+      {
+        "section": "6.7",
+        "heading": "### 6.7 已发布的历史数据读取与真实 masked 参数求解",
+        "start_line": 504,
+        "end_line": 518,
+        "sha256_utf8_including_heading": "7b61688f07efd83f1c57626e6d19d4ababadaf53ac0cb982556b7bcdcbd7c74a",
+        "bytes": 2373
+      },
+      {
+        "section": "6.10",
+        "heading": "### 6.10 签署终局 Outcome 到独立 critic 候选",
+        "start_line": 533,
+        "end_line": 542,
+        "sha256_utf8_including_heading": "cfefe601510d3aedec9dc831e4b34dc6144a49afb7cf52886a7884fcd1953fd6",
+        "bytes": 2271
+      },
+      {
+        "section": "6.11",
+        "heading": "### 6.11 完整 critic 权重的持久发布、文件重开和当前评价",
+        "start_line": 543,
+        "end_line": 550,
+        "sha256_utf8_including_heading": "f606ab1aaa110a397ec85b808f3422418f7feae31858e140c42e40f6d713b3df",
+        "bytes": 1636
+      },
+      {
+        "section": "6.12",
+        "heading": "### 6.12 单样本 critic 的全整数闭式结构",
+        "start_line": 551,
+        "end_line": 564,
+        "sha256_utf8_including_heading": "5310de137678e5269f90d6494038610bde73208a0c31c9507b0a3d1d36c7560a",
+        "bytes": 2243
+      }
+    ],
+    "section_hash_convention": "exact UTF-8 heading and content through the next heading of equal or higher level"
+  },
+  "root_corrections_record": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/final_theory_scope_corrections_20261218.json",
+    "sha256": "784e6d6ac3ff542ea828255332838e983f0caf324c7c947c7f21f60073981891",
+    "report_snapshot_matches_recorded_after_sha256": false,
+    "recorded_after_snapshot_role": "original pre-reference snapshot; original evidence file is unchanged",
+    "pre_reference_report_sha256": "8b4f6e165ea0705bd2867f092646bd685c603be3dbd9e641919435ea0f21632c"
+  },
+  "findings": [
+    {
+      "section": "5.2",
+      "finding": "one-step projection was conflated with instantaneous continuous BSDE Z",
+      "resolution": "explicit increment-coordinate regression coefficient with coordinate/discretization/consistency conditions",
+      "status": "resolved"
+    },
+    {
+      "section": "5.6",
+      "finding": "zero-risk negative-half-variance reduction was stated as a necessary condition",
+      "resolution": "sufficient zero-risk reduction under regularity; other base points use their sensitivity calculation",
+      "status": "resolved"
+    },
+    {
+      "section": "5.6",
+      "finding": "density/score conditions were stated as necessary for every change in path law",
+      "resolution": "density method explicitly optional; same-driver pathwise tangents separately qualified",
+      "status": "resolved"
+    },
+    {
+      "section": "5.7",
+      "finding": "population critic bound did not name the fixed-target action-value benchmark",
+      "resolution": "fixed-target q* benchmark distinguished from true controlled optimal continuation and its errors",
+      "status": "resolved"
+    },
+    {
+      "section": "6.10",
+      "finding": "single row parameter bound could be read as a full head output-vector bound",
+      "resolution": "bound and resulting scalar prediction are explicitly per fitted action row, with residual/direct alternatives",
+      "status": "resolved"
+    }
+  ],
+  "sensitivity_appendix": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/general_ndu_sensitivity_zh.md",
+    "sha256": "410f9ce85d8864831f311b865620b334d1266f382e5c5fb6655f2806042ec417",
+    "prior_sha256": "f12a88574e1cda4233979d72f4bfa654eec89503a6bc22ccc46c9cb983f29cb1",
+    "only_two_declared_prose_edits_verified_by_reverse_reconstruction": true,
+    "displayed_formulas_changed": false,
+    "envelope_zero_risk_sign": "maximum fixed-policy derivative equals negative one-half of minimum total-return variance among mean-optimal policies, under the stated envelope conditions"
+  },
+  "consistent_conclusions": [
+    "general scalar NDU sensitivity and entropic special case remain distinct",
+    "controlled encoder sufficiency is conditional on the declared operators/actions/state and admissible policy class",
+    "HJB and STOP require dynamic-programming/pasting and the stated scalar comparison conditions",
+    "common physical clock, relaxed time averaging and binary execution retain distinct covariance/cost semantics",
+    "inference fixes selected weights; the training loop updates and evaluates candidates under a fixed external objective",
+    "eta-zero masked ridge concerns a fixed empirical selected-action parameter problem, not all-action targets or general NDU optimality",
+    "G direct raw parameter bounds compose with the per-action label/evaluation error formula; old residual diagnostics and historical fit identities remain distinct"
+  ],
+  "g_reference": {
+    "commit": "615a755b6e1764e6462b50c30fb3b2a5f6dc72c2",
+    "source_modified_by_review": false,
+    "native_execution_claimed_by_review": false
+  },
+  "analytic_examples": {
+    "path": "/workspace/scratch/1786ac297790/ndu-audit-evidence/ndu_scope_counterexamples_zh.md",
+    "sha256": "5370c68a0a06f507f0b73a73f16cd1f1798dded8febb00fdbac7d0a12bd0d209",
+    "examples": [
+      "Z_reg=t+h/2 versus Z_t=t",
+      "Gaussian CE derivative is negative half variance at every finite risk parameter",
+      "theta*W has a pathwise tangent despite mutually singular full continuous-path laws"
+    ],
+    "independent_peer": {
+      "agent": "/root/ndu_code_audit",
+      "result": "passed_read_only_review",
+      "required_corrections": [],
+      "checked": [
+        "conditional projection and h^3/12 residual",
+        "Gaussian CE and BSDE signs at all finite rho",
+        "positive diffusion parameter and disjoint quadratic-variation path events",
+        "continuous-path versus finite-dimensional law distinction",
+        "C_b^1 derivative dominated by |W_T|"
+      ]
+    }
+  },
+  "remaining_required_math_corrections_in_reviewed_scope": [],
+  "report_or_existing_proof_modified_by_reviewer": false,
+  "scientific_source_or_results_modified": false,
+  "sampling_parameter_scan_or_model_fit_executed": false,
+  "conclusion": "The five required scope corrections are applied consistently; no remaining required mathematical correction was found in the reviewed sections.",
+  "reference_only_followup": {
+    "section": "5.2",
+    "added_text": " 一步回归的有限步长差异、非零风险的 Gaussian 等式和路径重参数化的解析例子见 [NDU_SCOPE_COUNTEREXAMPLES_ZH.md](NDU_SCOPE_COUNTEREXAMPLES_ZH.md)。",
+    "pre_reference_report_sha256": "8b4f6e165ea0705bd2867f092646bd685c603be3dbd9e641919435ea0f21632c",
+    "current_report_sha256": "a3cb1609864b168b8a0e40212ebfc510501b094b93bf6a10918200b7b6296672",
+    "removing_only_the_reference_sentence_reproduces_pre_reference_fullhash": true,
+    "only_section_5_hash_changed": true,
+    "mathematical_formulas_or_conclusions_changed": false,
+    "previous_review_sha256": "dd1eb81e3b00ee49602559b03cf5a8a90ab959070822711df8227ccefe068b54"
+  },
+  "review_frozen": true
+}

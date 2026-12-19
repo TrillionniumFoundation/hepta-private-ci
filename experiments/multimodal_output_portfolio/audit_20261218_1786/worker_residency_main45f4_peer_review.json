@@ -1,0 +1,58 @@
+{
+  "schema": "hepta.worker-residency-main45f4.independent-peer.v1",
+  "comparison_anchor": "14454b96147fb56f24b9ac83fc61c0b08a2cc6d7",
+  "main_commit": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+  "f_commit": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+  "preview_sha256": "01d996ddf6859c238632dd8d9aaf1732af6a1cd91e9c99657a0bf790622966c0",
+  "candidate_files": [
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker.rs",
+      "candidate_sha256": "ae1b25e39c9af05aa7e859a9739141c5828367d4c1e038f1b65265771de1758a",
+      "explicit_three_way_exit": 0,
+      "matches_root_candidate": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_batch.rs",
+      "candidate_sha256": "8b125fb136750d29b12abbcb6c3ad8b3c3274e0c802d0bff6e8d824658956e20",
+      "explicit_three_way_exit": 0,
+      "matches_root_candidate": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_shared_v2.rs",
+      "candidate_sha256": "22fa9c574f5403110f369250e458745e07f04f6d3757cba4dc7abdc56a6b7929",
+      "explicit_three_way_exit": 0,
+      "matches_root_candidate": true
+    },
+    {
+      "path": "codex-rs/hepta-infer-worker-host/src/model_worker_tests.rs",
+      "candidate_sha256": "9228b3bb56ba4c1d3bee142ce115db26bf1266b4ea8dcf914cbce0b1db2f7201",
+      "explicit_three_way_exit": 0,
+      "matches_root_candidate": true
+    }
+  ],
+  "conflicts": [],
+  "f_lacks_the_residency_fix": true,
+  "f_worker_equals_e_worker": true,
+  "source_worktrees_or_index_modified": false,
+  "scope": "Explicit four-file observed main delta; no computed merge-base, full-main integration or native-pass claim.",
+  "findings": [
+    "Single text observation must preserve max(loaded handle resident, driver observed).",
+    "Single feature result must return the already checked selected resident maximum.",
+    "Batch feature result must preserve the loaded-selected resident floor.",
+    "Shared V3 result must normalize the resident field before its observation digest is computed.",
+    "F bridge/cache module exports and existing F shared-input cohort test structure remain present in the clean candidate."
+  ],
+  "f32_receipt_impact": {
+    "prediction": "No expected numerical or cost-field changes for the existing real Gated CPU fixture.",
+    "source_evidence": [
+      "model_worker_gated.rs:238-247 loads its actual owned tensor footprint into the handle",
+      "model_worker_gated.rs:283,324,379 already return handle.observed_memory_bytes",
+      "neuron_feature_control_tests.rs:49-75 delegates actual Gated load/feature and does not lower its resident report",
+      "neuron_feature_control_tests.rs:262-305 checks actual outputs, original cost and cold readback without a second execution"
+    ],
+    "changed_domain": "New worker observations from drivers that report resident memory below the loaded handle floor. Existing durable receipts are not rewritten.",
+    "limits": "Static expectation only; H needs its own actual fixed-source native gate."
+  },
+  "rust_executed": false,
+  "scientific_execution": false
+}

@@ -43,6 +43,6 @@ R_i=-Qh_i+\sum_{j=1}^dG_{ij}\widehat t_j+NPQ(\widehat t_i-t_{0i}),
 
 ## 3. 当前执行状态
 
-目录、后端与语言定义已实际读取。源、cost policy 和 workload 已取得原 artifact；objective 原请求仍没有可确认终态。2026-12-18 21:47:52 America/New_York 的主机健康观测显示 x230 SSH timeout。原请求和原 job 身份保留于 `hia_reserve/OPERATION_RECORD.json`，没有以新 key 重派。此前一个无显式语言 schema 的 describe 命中了 2026-11-22 的旧失败记录；后续显式 v8 describe 已成功，旧失败不作为当前安装不可用的证据。
+目录、后端与语言定义已实际读取。源、cost policy 和 workload 已取得原 artifact；objective 原请求仍没有可确认终态。2026-12-18 21:47:52 America/New_York 的健康观测为 x230 SSH timeout；截至 22:31:40 的进一步原请求观察已到达远端 helper，但返回原 job 目录不存在。同一 HIA tool、原 request key 和完全相同字节仍返回 HIA_OPERATION_UNKNOWN。原件保留于 `hia_reserve/OPERATION_RECORD.json`；没有分配替代请求，也不把目录缺失推定为执行成功或失败。此前一个无显式语言 schema 的 describe 命中了 2026-11-22 的旧失败记录；后续显式 v8 describe 已成功，旧失败不作为当前安装不可用的证据。
 
 本轮截至这条记录未进行该 HIA Core 的 admission、机器码生成、native proof、工作负载执行或采用。15 个冻结案例不能写成 15 项已通过；代码数学推导也不能写成后端已通过。后续恢复观察时继续使用原 artifact request identity；源和 workload 不随结果改动。

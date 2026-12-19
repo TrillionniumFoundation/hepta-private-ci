@@ -1,0 +1,46 @@
+{
+  "status": "mathematical_and_exact_fraction_peer_passed",
+  "baseline_commit": "d8a26c1aac33956999375a1846f766b493e242ca",
+  "artifact_sha256": {
+    "single_row_ridge_closed_form_zh.md": "b45397d646712bba9424bb14af61595268d175867621fdfe9c0ec5cf8909ba1b",
+    "verify_single_row_ridge.py": "cc641165a384b1038ffccbe3c72d07634aac3de05eea7f374b907563da28afab",
+    "verify_single_row_ridge_result.json": "6a95b235b7b1707ba40170f0b1befae48f22ca4201ecc13dac289c0be24807a1"
+  },
+  "scope": {
+    "grid_cases": 3645,
+    "dimension_65_boundary_cases": 24,
+    "standalone_signed_half_ties": 5,
+    "input_domain_valid_cases": 3669,
+    "full_matrix_entries": 134205,
+    "zero_normal_equation_rows": 12495,
+    "failed_checks": 0
+  },
+  "mathematical_findings": [
+    "For one observed sample and positive lambda, the regularized Hessian is positive definite and the stated rank-one update is the unique unconstrained minimizer.",
+    "The raw-word identities D=PQ+sum(a_i^2), C=Qb-sum(a_i*p_i), N_i=p_i*D+a_i*C have the correct Q24 scaling.",
+    "Euclidean quotient/remainder ties-to-even handles both signs and agrees with Fraction.round on all coordinates and five signed half-grid fixtures.",
+    "The direct remainder norm gives the smallest integer raw L2 bound; d<=65 ensures E<=5, independently of the finite examples.",
+    "The declared analytic input-domain bounds and arithmetic prefixes fit checked i128; raw rounded words also fit i64, but must still pass the separate existing head range check.",
+    "The original residual L1/(PQ) bound is sound but can be much looser on the same exact rounded candidate; replacing its acceptance gate requires the full single-row structure and a checked direct proof.",
+    "Recovering a_i=G_i,bias/Q and b=h_bias/Q is valid only for the original N=1, unit-weight, bias-one construction; divisibility, full rank-one Gram/RHS consistency and domain must be checked before use.",
+    "No measured speed, Rust acceptance, or actual Cholesky comparison follows from these identities."
+  ],
+  "finite_observations": {
+    "maximum_direct_integer_bound": 4,
+    "analytic_maximum_direct_integer_bound": 5,
+    "maximum_checked_i128_magnitude_bits": 125,
+    "outside_exact_head_cases": 12,
+    "outside_rounded_head_cases": 12,
+    "head_compatible_cases": 3657,
+    "head_compatible_old_bound_exceeds_maximum_config_cases": 4
+  },
+  "unchanged": "Frozen Rust and scientific protocols were not modified; no Rust or scientific experiment was executed.",
+  "proposed_G_peer_requirements": [
+    "N=1 structure and input-domain validation",
+    "checked i128 arithmetic and negative ties-to-even",
+    "exact direct remainder bound and deployment range rejection without clipping",
+    "retain the actual original residual diagnostic",
+    "preserve N>1 proposal and acceptance semantics",
+    "explicit version or provenance for changed bound semantics"
+  ]
+}

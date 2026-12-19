@@ -1,0 +1,102 @@
+{
+  "schema": "hepta.single-row-ridge.independent-code-peer.v1",
+  "reviewer": "/root/ndu_code_audit",
+  "status": "static_source_peer_passed",
+  "source_base_commit": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+  "source_worktree": "/workspace/scratch/1786ac297790/ndu-single-row-ridge",
+  "files": {
+    "codex-rs/hepta-neuron/src/lib.rs": {
+      "sha256": "89beb015aa930ffa53109a35cf4e8c7ca9d0efbc423896e6bd2ce282645eaa6b",
+      "bytes": 18263,
+      "lines": 480
+    },
+    "codex-rs/hepta-neuron/src/masked_head_learning.rs": {
+      "sha256": "fe516054808769c11715c46288da0d53239a7fa737d81b15a90a1d66c97ac328",
+      "bytes": 7675,
+      "lines": 171
+    },
+    "codex-rs/hepta-neuron/src/masked_head_learning_tests.rs": {
+      "sha256": "ce1a065a4649d337bbb7eda5cc0acf5fe56d9c9ba8da745386d6729ca22cd3ec",
+      "bytes": 7762,
+      "lines": 142
+    },
+    "codex-rs/hepta-neuron/src/masked_head_ridge.rs": {
+      "sha256": "2a731f304eea47a632f14ccce36b000206508da9b4cfb9cdb006980c8864b1d6",
+      "bytes": 10394,
+      "lines": 204
+    },
+    "codex-rs/hepta-neuron/src/masked_head_single_row.rs": {
+      "sha256": "675c15188bd998ec559631b91a8c9e92df38b1fbe48e927424d73db6e9db1f04",
+      "bytes": 4994,
+      "lines": 99
+    },
+    "codex-rs/hepta-neuron/src/masked_head_single_row_tests.rs": {
+      "sha256": "b527286c19d30e8dde6e53dfd5b19d45deee5ff91b2722f6957bb08d949da574",
+      "bytes": 9721,
+      "lines": 178
+    }
+  },
+  "new_test_count": 6,
+  "new_test_names": [
+    "signed_half_ties_use_even_raw_words_and_zero_budget_rejects_noninteger_optima",
+    "declared_65_dimensional_boundary_02_passes_direct_error_and_keeps_large_residual",
+    "all_65_half_grid_coordinates_require_the_attainable_bound_five",
+    "out_of_head_domain_exact_candidate_is_rejected_without_clipping",
+    "mixed_unobserved_single_and_multiple_actions_keep_their_distinct_methods",
+    "direct_proof_requires_complete_single_row_statistics_and_bias_divisibility"
+  ],
+  "required_corrections_remaining": [],
+  "checks": {
+    "complete_statistics": "N=1, dimension 2..65, exact slice sizes, positive bounded lambda, bounded prior/features/target, bias Q, divisibility, every Gram/RHS entry and target square are checked before using the direct proof.",
+    "exact_arithmetic": "Checked i128 D, correction, numerator, Euclidean signed ties-to-even and squared rounding remainders; no floating-point proposal on the N=1 path.",
+    "direct_bound": "The minimal integer E in 0..=5 is computed from the exact remainder norm, then compared with the configured bound. The large configured maximum is not squared into D^2.",
+    "actual_residual": "The original checked integer deployment residual is still computed and retained; its diagnostic is never replaced by a fabricated zero.",
+    "parameter_domain": "Final deployment words must satisfy the existing head range; no clipping is performed.",
+    "multiple_samples": "N>1 Cholesky proposal, quantization, checked residual arithmetic and acceptance/rejection inequalities remain as before. New method metadata and v2 fit digest are explicitly intentional.",
+    "unobserved_actions": "N=0 remains byte-preserved prior with no solve diagnostics. Unrelated action/value/uncertainty rows and the abstain threshold remain unchanged.",
+    "provenance": "Explicit error-method enum and v2 fit digest tag distinguish the direct and residual methods; historical v1 fit records are not rewritten."
+  },
+  "attainable_E5_fixture": {
+    "feature_width": 64,
+    "features_q24": "all Q",
+    "prior_augmented_q24": "all 0",
+    "target_q24": 33,
+    "lambda_q24": "Q",
+    "Q": 16777216,
+    "exact_raw_coordinates": "65 coordinates all 1/2",
+    "rounded_coordinates": "all 0, ties-to-even",
+    "squared_raw_l2_error": "65/4",
+    "minimum_integer_raw_l2_bound": 5,
+    "residual_l1": "2145 * Q^2",
+    "expected_native_behavior": "configuration 5 accepts and configuration 4 rejects; static test inspected, not executed"
+  },
+  "constructor_search": {
+    "completed": true,
+    "scope": "All codex-rs paths in fixed F tree; not an unqualified claim about external downstream consumers.",
+    "commit": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+    "pattern": "MaskedHeadActionFitV1",
+    "command": "git -c http.sslVerify=false grep -n -F MaskedHeadActionFitV1 2fe0a484856dfb70c5bd750607aeb7150ed88b49 -- codex-rs",
+    "exit_code": 0,
+    "findings": "Only the original solver constructor and three original test constructors require the new field; other matches are the type definition, exports and vector type. All repository constructors found are updated."
+  },
+  "mathematical_evidence": {
+    "peer_review_file": "single_row_ridge_peer_review.json",
+    "peer_review_sha256": "837609ad60cced31a69454b7989971d93931e76deb53a360c6008784a2d4071c",
+    "witness_file": "single_row_ridge_native_witnesses.json",
+    "witness_sha256": "a22288311d43aeac21d8039cfb7f62a585dd96f2bbc041d16ba5b2c96e913bf3"
+  },
+  "separate_H_worker_integration": {
+    "commit": "d1e19908696c216ed5ef5582af746630ab9e1690",
+    "tree": "6773081028fbe5e92502b74a34ee2e5bb39faccb",
+    "scope": "Published four-file worker residency change is separate from these six neuron files; it is not a native validation result for G."
+  },
+  "source_modified_by_reviewer": false,
+  "native_executed": false,
+  "rust_compiled_by_reviewer": false,
+  "scientific_execution": false,
+  "limits": [
+    "This records source and mathematical peer review, not a native test pass.",
+    "No speed or actual Rust Cholesky comparison is claimed.",
+    "The method remains a selected-action fixed-feature eta=0 conditional-mean candidate, not an adopted policy or general global NDU learner."
+  ]
+}

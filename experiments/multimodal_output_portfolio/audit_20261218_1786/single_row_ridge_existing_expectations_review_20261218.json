@@ -1,0 +1,136 @@
+{
+  "schema": "hepta.single-row-ridge.existing-expectations-review.v1",
+  "review_kind": "read-only static compatibility review",
+  "reviewer": "ndu_code_audit",
+  "source": {
+    "repository": "TrillionniumFoundation/hepta-private-ci",
+    "fixed_f_commit": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+    "fixed_f_tree": "fd17c75af85e4d0b9ef3ade47596d9a61befe2b5",
+    "search_scope": "The complete codex-rs subtree of the fixed F Git tree; not limited to a sparse working directory.",
+    "search_provenance": "Searches and referenced source reads were completed earlier in this task. This file records those completed observations; its creation does not rerun tests or scientific work."
+  },
+  "searches": [
+    {
+      "operation": "git grep -n -F",
+      "pattern": "hepta.masked-head.ridge.mean-q24.bias-prior.v1",
+      "revision": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+      "pathspec": "codex-rs",
+      "exit_code": 0,
+      "output_truncated": false,
+      "hits": [
+        {
+          "path": "codex-rs/hepta-neuron/src/masked_head_ridge.rs",
+          "line": 103,
+          "role": "Original solver fit-digest domain literal."
+        }
+      ],
+      "conclusion": "No other source or test in codex-rs depends on the original domain literal."
+    },
+    {
+      "operation": "git grep -n -F",
+      "pattern": "fit_digest",
+      "revision": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+      "pathspec": "codex-rs",
+      "exit_code": 0,
+      "output_truncated": false,
+      "hits": [
+        {
+          "path": "codex-rs/hepta-neuron/src/masked_head_ridge.rs",
+          "line": 38,
+          "role": "Fit result field."
+        },
+        {
+          "path": "codex-rs/hepta-neuron/src/masked_head_ridge.rs",
+          "line": 115,
+          "role": "Fit digest construction."
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication.rs",
+          "line": 70,
+          "role": "Publication descriptor field."
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication.rs",
+          "line": 152,
+          "role": "Copies the current fit digest."
+        },
+        {
+          "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication.rs",
+          "line": 164,
+          "role": "Includes the current fit digest in publication lineage."
+        }
+      ],
+      "conclusion": "No fixed fit-digest golden assertion was found in the complete search scope."
+    },
+    {
+      "operation": "git grep -n -E",
+      "pattern": "solve_masked_head_ridge_v1|MaskedHeadRidgeFitV1",
+      "revision": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+      "pathspec": "codex-rs",
+      "exit_code": 0,
+      "output_truncated": false,
+      "observed_usage_groups": [
+        "Original solver, result type and public exports.",
+        "hepta-neuron masked_head_learning_tests.rs and masked_head_f32_tests.rs.",
+        "hepta-agentd cell_terminal_head.rs imports, result storage and the numerical solve call."
+      ],
+      "conclusion": "No additional test caller with an old N=1 numerical or fit-digest expectation was found."
+    }
+  ],
+  "test_expectations": [
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_tests.rs",
+      "locations": [
+        "40-64",
+        "101-116",
+        "169-180"
+      ],
+      "observed": "The successful N=1 path checks generation, action identity/counts, unchanged rows, a payload round trip derived from the current candidate, positive selected logit, zero unselected logit, and fixed untouched auxiliary outputs. The late-abstain case checks the selected action and preserved rows. The invalid-config case retains its existing rejection.",
+      "old_n1_parameter_or_hash_golden": false,
+      "important_distinction": "The fixed auxiliary outputs Q/16 and Q/8 are retained prior-head rows, not historical Cholesky outputs."
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication_tests.rs",
+      "locations": [
+        "21",
+        "37-48",
+        "64"
+      ],
+      "observed": "The expected head is cloned from the current attempt result, then used for evaluation and cold-load equality. The different-numeric-fit digest is an intentionally incorrect lineage value in a negative test.",
+      "old_n1_parameter_or_hash_golden": false
+    },
+    {
+      "path": "codex-rs/hepta-agentd/src/cell_terminal_head_publication_test_support.rs",
+      "locations": [
+        "41-95"
+      ],
+      "observed": "The fixture performs the current solve and derives the descriptor, payload, manifest lineage, registry head and signature from that result.",
+      "conclusion": "The approved G fit-digest domain change propagates consistently through the current-derived publication oracle."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_f32_tests.rs",
+      "locations": [
+        "59-72"
+      ],
+      "observed": "Two feature inputs each contribute one row for each of two selected actions: each observed action has N=2. The test does not pin a fit digest or fitted coefficient vector.",
+      "conclusion": "This real 43-dimensional F32 fixture uses the retained multiple-sample solver path."
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_learning_tests.rs",
+      "observed": "Existing successful exact parameter/residual golden assertions use N=2. G preserves their numerical path and values while adding the approved method field to the three original diagnostic constructors. N=1 invalid-prior/configuration tests bind rejection behavior, not the old fitted coefficient vector.",
+      "n2_numerical_goldens_retained": true
+    }
+  ],
+  "conclusion": {
+    "static_compatibility": "passed",
+    "additional_e_or_f_expected_value_changes_required": false,
+    "scope": "Existing codex-rs source references and test expectations for the approved G N=1 proposal/rounding change and versioned fit-digest domain. This is not a native execution result.",
+    "fit_identity_note": "G intentionally creates a different fit identity. The review establishes that E/F tests derive the associated publication expectations from the current result; it does not equate old and new fit identities."
+  },
+  "execution": {
+    "source_modified": false,
+    "native_tests_run": false,
+    "scientific_fit_or_sampling_run": false,
+    "native_pass_claimed": false
+  }
+}

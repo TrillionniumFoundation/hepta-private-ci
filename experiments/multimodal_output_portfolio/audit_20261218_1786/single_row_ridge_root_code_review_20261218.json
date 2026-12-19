@@ -1,0 +1,56 @@
+{
+  "schema": "hepta.single-row-ridge.root-code-review.v1",
+  "source_base": "2fe0a484856dfb70c5bd750607aeb7150ed88b49",
+  "publication_parent": "d1e19908696c216ed5ef5582af746630ab9e1690",
+  "files": [
+    {
+      "path": "codex-rs/hepta-neuron/src/lib.rs",
+      "sha256": "89beb015aa930ffa53109a35cf4e8c7ca9d0efbc423896e6bd2ce282645eaa6b",
+      "bytes": 18263,
+      "lines": 480
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_learning.rs",
+      "sha256": "fe516054808769c11715c46288da0d53239a7fa737d81b15a90a1d66c97ac328",
+      "bytes": 7675,
+      "lines": 171
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_learning_tests.rs",
+      "sha256": "ce1a065a4649d337bbb7eda5cc0acf5fe56d9c9ba8da745386d6729ca22cd3ec",
+      "bytes": 7762,
+      "lines": 142
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_ridge.rs",
+      "sha256": "2a731f304eea47a632f14ccce36b000206508da9b4cfb9cdb006980c8864b1d6",
+      "bytes": 10394,
+      "lines": 204
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_single_row.rs",
+      "sha256": "675c15188bd998ec559631b91a8c9e92df38b1fbe48e927424d73db6e9db1f04",
+      "bytes": 4994,
+      "lines": 99
+    },
+    {
+      "path": "codex-rs/hepta-neuron/src/masked_head_single_row_tests.rs",
+      "sha256": "b527286c19d30e8dde6e53dfd5b19d45deee5ff91b2722f6957bb08d949da574",
+      "bytes": 9721,
+      "lines": 178
+    }
+  ],
+  "review": "Read both new files and the complete four-file tracked diff. Exact full-statistic reconstruction, checked i128, signed ties-even and direct squared remainder bound agree with the algebra. N>1 numerical path retained; method tag is bound in v2 fit digest. Original residual kept. Full candidate equality tests cover non-action rows and threshold.",
+  "new_test_functions": [
+    "signed_half_ties_use_even_raw_words_and_zero_budget_rejects_noninteger_optima",
+    "declared_65_dimensional_boundary_02_passes_direct_error_and_keeps_large_residual",
+    "all_65_half_grid_coordinates_require_the_attainable_bound_five",
+    "out_of_head_domain_exact_candidate_is_rejected_without_clipping",
+    "mixed_unobserved_single_and_multiple_actions_keep_their_distinct_methods",
+    "direct_proof_requires_complete_single_row_statistics_and_bias_divisibility"
+  ],
+  "diff_check_exit": 0,
+  "native_executed": false,
+  "speedup_measured": false,
+  "blocking_findings": []
+}
