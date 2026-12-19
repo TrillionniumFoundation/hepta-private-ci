@@ -1,0 +1,117 @@
+{
+  "schema": "rust-consolidation-historical-ci-source/v1",
+  "source_commit": "1c4eeae8fcee707eabab52bc22a6ac27630b56db",
+  "source_tree": "792314f6cb1672531892ce001f5cb1adced65f81",
+  "source_refs": [
+    "test/hepta-normal-final-20261103"
+  ],
+  "original_execution_binding": {
+    "kind": "fixed-source final scoped Bazel diagnostic",
+    "pins": {
+      "head": "817e91bbf184a36e7546b5ea8ba16d9042269d30",
+      "base": "3a81000aae08c658276958d678874aca4db5eedd",
+      "prospective_merge": "2acb1024920e9dde820aa337cd6f677fa0afd397",
+      "tested_tree": "ce7d4cebb6e88618ca28628318e99eb0edb58453",
+      "dependency_declaration": "dc69725d957c79d8737eb5fbedfe6f213252317a",
+      "dependency_workflow": "4a78bf9314197ef5a8ea97f67134fdac6795589f",
+      "dependency_run": "41664243615",
+      "dependency_artifact": "13245890316"
+    },
+    "tool_pin": "Bazel 9.3.0 and source-defined GNU/musl target platforms",
+    "permissions": {
+      "contents": "read",
+      "actions": "read"
+    },
+    "scope": "Eight diagnostic scopes contain 61 selected native entries: Robrix 2, IPC 1, operator 25, Core headers 4, Infer 25, Exec discovery 1, Exec filesystem 1 and Supervisord 2.",
+    "summary": "Historical diagnostic for four fixed-source matrix cells. It binds the harness, source commit, tree, bounded checkout, dependency artifact and native case list. It records scoped native results, not a current workspace or required-CI qualification.",
+    "write_scope": "Runner-local dependency import, Bazel output and evidence files; Actions artifact upload. No Git ref or repository publication command.",
+    "reader_boundary": "The authored reader demands one run/shard/attempt, original native names and counts, no ignored entries or skip marker, and one discovered ELF. It keeps the two Supervisord native entries including the child entry. These authored checks have not been executed in this consolidation review.",
+    "sha": "1c4eeae8fcee707eabab52bc22a6ac27630b56db",
+    "trigger": {
+      "event": "push",
+      "branch": "test/hepta-normal-final-20261103"
+    },
+    "declared_pins_are_historical_source_not_observed_current_artifacts": true
+  },
+  "preserved_files": [
+    {
+      "original_path": ".github/workflows/hepta-pinned-normal-final.yml",
+      "archive_path": "qualification/rust-consolidation/historical-diagnostics/1c4eeae8fcee707eabab52bc22a6ac27630b56db/.github/workflows/hepta-pinned-normal-final.yml",
+      "mode": "100644",
+      "blob_oid": "672e962196d0520249902e46513aff18fbd5ef24",
+      "bytes": 27221,
+      "sha256": "d7e10d0d6e4ba5f8d561544aa4da4ad387cbef76e9460d95571bfc7bb3bcf358"
+    }
+  ],
+  "original_commits": [
+    {
+      "sha": "1c4eeae8fcee707eabab52bc22a6ac27630b56db",
+      "parents": [
+        "817e91bbf184a36e7546b5ea8ba16d9042269d30"
+      ],
+      "raw_bytes": 611,
+      "raw_sha256": "f13be9aabc96e8d5ab1a3e5f331c331b4b5f38a783084addd95b78eeb6cc1f3e",
+      "raw_utf8": "tree 792314f6cb1672531892ce001f5cb1adced65f81\nparent 817e91bbf184a36e7546b5ea8ba16d9042269d30\nauthor Tomasrgbsf <273673612+Tomasrgbsf@users.noreply.github.com> 1793733872 -0500\ncommitter Tomasrgbsf <273673612+Tomasrgbsf@users.noreply.github.com> 1793733872 -0500\n\nci: verify pinned expanded normal controls on source and actual merge\n\nSeparate no-PR observation harness for eight reviewed ordinary targets. Preserve original target labels, budgets, exact native names, one-attempt outcomes and source identity; record ELF identity before strict log interpretation. Required qualification checks remain separate.",
+      "parent_deltas": [
+        {
+          "parent": "817e91bbf184a36e7546b5ea8ba16d9042269d30",
+          "paths": [
+            ".github/workflows/hepta-pinned-normal-final.yml"
+          ],
+          "patch_bytes": 27905,
+          "patch_sha256": "88493d658916f71b02c820bdfc078ac800c2890ccab69f5c57357ca161f2b0e2"
+        }
+      ]
+    }
+  ],
+  "review_base": {
+    "commit": "89d7f3dceb483f068eecc1badaa8e9296f5ff200",
+    "tree": "5dc868cc284b53ad2b24fa812e8710495e69e75c",
+    "original_source_audit_commit": "c802bf9f152a2796a33042cdb95e5265ebc55a1f"
+  },
+  "guard": {
+    "tips": 1650,
+    "guard_sha256": "1dc6918ae1c6a22fd1a6c632c4b10ce22c345d13f39f01c52ac22ff64e7c48f6",
+    "main_exclusion": "45f4d808197b04a6a68ba4b2ac3d6f0c80944573",
+    "combined_source_ancestry_intersection": []
+  },
+  "disposition": {
+    "historical_source_preservation": true,
+    "active_workflow_installed": false,
+    "original_workflow_executed": false,
+    "external_old_dependency_fetched": false,
+    "remote_writes_performed_by_review": false,
+    "current_qualification_granted": false,
+    "production_rust_payload_changes": false,
+    "active_gate_states_preserved": [
+      {
+        "path": ".github/workflows/Dockerfile.bazel",
+        "state": {
+          "mode": "100644",
+          "oid": "51c199dcc3d8928d742e6b9a75ed55c7cee7aa25"
+        }
+      },
+      {
+        "path": ".github/workflows/bazel.yml",
+        "state": {
+          "mode": "100644",
+          "oid": "f5def0a018571fe53f7db2b2a71510a81943f1e8"
+        }
+      },
+      {
+        "path": ".github/workflows/blocking-ci.yml",
+        "state": {
+          "mode": "100644",
+          "oid": "9c5b43d5e906e1be601a1f4bb8ea26fe5fbe57ce"
+        }
+      },
+      {
+        "path": ".github/workflows/hepta-architecture-convergence.yml",
+        "state": {
+          "mode": "100644",
+          "oid": "aadb637de4d5e402213eba45815bfab08d771449"
+        }
+      }
+    ]
+  }
+}
