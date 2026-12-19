@@ -1,0 +1,4 @@
+    def policy(self, h, remaining, mask):
+        extra = h.new_tensor([remaining / 2, (2 - remaining) / 2])
+        return torch.softmax(1.5 * torch.tanh(
+            self.linear("policy", torch.cat((h, extra, mask)))), dim=0)
