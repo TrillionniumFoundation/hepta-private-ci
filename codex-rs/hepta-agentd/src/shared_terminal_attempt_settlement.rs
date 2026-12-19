@@ -33,7 +33,7 @@ impl SharedTerminalRuntimeBootstrapV1 {
         self.owner.require_identity(identity)?;
         if self.owner.terminal_attempts.is_some() { return Err(Error::Binding("attempt store already attached")); }
         let scope = Digest32::of_bytes(format!("hepta.terminal-attempt-owner.v1:{}:{}",
-            identity.agent_id, codex_hepta_memory::workspace_binding_digest(&identity.workspace)).as_bytes());
+            identity.agent_id, codex_hepta_memory::workspace_binding_digest(&identity.workspace).as_str()).as_bytes());
         self.owner.terminal_attempts = Some(TerminalAttemptOwnerV1 {
             store: TerminalAttemptStoreV1::open(journal, witness, scope, mode)?, active: None, legacy_active: false, management_active: false,
         });

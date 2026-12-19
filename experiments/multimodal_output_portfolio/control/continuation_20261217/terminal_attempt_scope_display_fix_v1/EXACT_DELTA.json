@@ -1,0 +1,28 @@
+{
+  "schema": "hepta.terminal-attempt-scope-display-fix.delta.v1",
+  "source_commit": "f430cbd333d46f53f505372a935e78e062937b0c",
+  "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+  "before": {
+    "bytes": 9923,
+    "sha256": "2adf78f3ce050dfc23c842dfba82ab9ddc732426a8bebef570e406874b59886f",
+    "git_blob": "ad753c1dcc4d6a61132198758b0e0b98eb1091f2",
+    "lines": 163
+  },
+  "after": {
+    "bytes": 9932,
+    "sha256": "91ddea45c00394c0d9ffde1783985da1bd66fd387b6e6c0d71b3c2b27b4a9014",
+    "git_blob": "d0a2a558ca394fd94a5f5cbedc6c87ee8b206dc4",
+    "lines": 163
+  },
+  "replacements": [
+    {
+      "before": "            identity.agent_id, codex_hepta_memory::workspace_binding_digest(&identity.workspace)).as_bytes());",
+      "after": "            identity.agent_id, codex_hepta_memory::workspace_binding_digest(&identity.workspace).as_str()).as_bytes());"
+    }
+  ],
+  "forward_exact": true,
+  "reverse_exact": true,
+  "added_lines": 1,
+  "removed_lines": 1,
+  "candidate_executed": false
+}

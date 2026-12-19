@@ -1,0 +1,88 @@
+{
+  "schema": "hepta.terminal-attempt-scope-display-fix.delivery.v1",
+  "status": "PREPARED_STATIC_FIX_WITH_INDEPENDENT_PEER",
+  "repository": "TrillionniumFoundation/hepta-private-ci",
+  "base_commit": "f430cbd333d46f53f505372a935e78e062937b0c",
+  "base_tree": "4a31ca7dde7fc95553c7bccfbd51830853047302",
+  "fresh_preimage_observation": {
+    "commit": "843c1a7a592d7a612f7f903666ffc9a3bb44d9dc",
+    "git_blob": "ad753c1dcc4d6a61132198758b0e0b98eb1091f2",
+    "full_bytes_identical": true
+  },
+  "files": [
+    {
+      "path": "codex-rs/hepta-agentd/src/shared_terminal_attempt_settlement.rs",
+      "role": "production",
+      "preimage": "ad753c1dcc4d6a61132198758b0e0b98eb1091f2",
+      "bytes": 9932,
+      "sha256": "91ddea45c00394c0d9ffde1783985da1bd66fd387b6e6c0d71b3c2b27b4a9014",
+      "git_blob": "d0a2a558ca394fd94a5f5cbedc6c87ee8b206dc4",
+      "lines": 163
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_scope_display_fix_v1/CONTRACT_ZH.md",
+      "role": "review",
+      "bytes": 2885,
+      "sha256": "acaa92febbdf95c28e33af5728d62758fadcdf72f03d64885e9ecdd0b968a3c7",
+      "git_blob": "2cba433a68408bbce11880864276360e932b7db7",
+      "lines": 25
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_scope_display_fix_v1/FIX.patch",
+      "role": "review",
+      "bytes": 1016,
+      "sha256": "198fa64763d598c29ab8ac972815ce4d764ce76f3125ea1d14709bef5492c621",
+      "git_blob": "8a986e88d03e98c00b8c42ecaefd5bbec584e38f",
+      "lines": 12
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_scope_display_fix_v1/EXACT_DELTA.json",
+      "role": "review",
+      "bytes": 1028,
+      "sha256": "c08c6417c65e9d9945b8f81b7e7c575da63db01e92c689f2e69dc558093b9fdb",
+      "git_blob": "7aaf9b53a3b0cb3c728e6e416b0f7870c21c729e",
+      "lines": 28
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_scope_display_fix_v1/SOURCE_IDENTITIES.json",
+      "role": "review",
+      "bytes": 2995,
+      "sha256": "f21dbfa0abc562a6d9ee8c41040404fb727f29e9c7671b73b7e0b0c72cef924a",
+      "git_blob": "e3fd4c12250b02d30589495d20129a66a102ca92",
+      "lines": 90
+    },
+    {
+      "path": "experiments/multimodal_output_portfolio/control/continuation_20261217/terminal_attempt_scope_display_fix_v1/INDEPENDENT_PEER_ZH.md",
+      "role": "independent_peer",
+      "bytes": 2059,
+      "sha256": "13e5f15caecbeb3e1af2ac5e72f941176b96d0c3072237f77562d8a902e13ac6",
+      "git_blob": "374a855f78347428265ad9d6d1ca1d4fb918d6ef",
+      "lines": 18
+    }
+  ],
+  "production_added_lines": 1,
+  "production_removed_lines": 1,
+  "source_bytes_delta": 9,
+  "nonmechanical_source_plus_contract_change_lines": 27,
+  "root_only_tree_commit_ref": true,
+  "candidate_executed": false,
+  "compiled": false,
+  "tested": false,
+  "formatted": false,
+  "local_materialized": false,
+  "all_payload_git_readback_equal": true,
+  "actual_failure": {
+    "run": 50398509641,
+    "stderr_git_blob": "89e0520edaf5fd91047157fa27b60db4daac5117",
+    "stage": "cargo test --no-run compilation",
+    "exit_code": 101,
+    "test_cases_executed": 0,
+    "fix": "not_started",
+    "fmt": "not_started"
+  },
+  "claims": [
+    "Only the observed Sha256Digest Display argument is replaced by its actual public canonical as_str() API.",
+    "Historical aeea, Prompt and V3 source copies retain the original expression; their artifacts and results are unchanged.",
+    "Candidate does not assert whole-crate compilation/test success or migrate existing journal scope."
+  ]
+}
