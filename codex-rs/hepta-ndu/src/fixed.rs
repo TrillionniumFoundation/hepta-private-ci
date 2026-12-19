@@ -9,7 +9,10 @@ const HALF_SCALE: i128 = SCALE / 2;
 
 /// Multiplies two signed Q32 values with round-to-nearest, ties-to-even.
 #[cfg(any(not(feature = "hia-native"), test))]
-pub(crate) fn mul_q32_ties_even_reference(left: FixedQ32, right: FixedQ32) -> Result<FixedQ32, NduError> {
+pub(crate) fn mul_q32_ties_even_reference(
+    left: FixedQ32,
+    right: FixedQ32,
+) -> Result<FixedQ32, NduError> {
     let product = i128::from(left.raw()) * i128::from(right.raw());
     let negative = product.is_negative();
     let magnitude = product.checked_abs().ok_or(NduError::Arithmetic)?;

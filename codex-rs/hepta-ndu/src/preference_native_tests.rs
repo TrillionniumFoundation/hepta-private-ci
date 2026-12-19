@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
@@ -63,7 +65,10 @@ fn native_boundary_rejects_malformed_success_and_error_frames() {
         let mut bad = good.clone();
         bad[position] = value;
         assert!(
-            matches!(decode_reply(state(), &bad), Err(NduError::NativeBoundary(_))),
+            matches!(
+                decode_reply(state(), &bad),
+                Err(NduError::NativeBoundary(_))
+            ),
             "malformed word {position} was admitted"
         );
     }
@@ -74,7 +79,9 @@ fn native_boundary_rejects_malformed_success_and_error_frames() {
         [good.clone(), vec![0]].concat(),
         vec![1, 1, 1, 0, 0, 0, 0, 0],
         vec![1, 1, 2, 64, 4097, 3073, 4097, 0],
-        vec![1, 1, 0, 2, 4097, 2000, 4097, 0, 3073, 0, 1024, 2000, 0, 2097],
+        vec![
+            1, 1, 0, 2, 4097, 2000, 4097, 0, 3073, 0, 1024, 2000, 0, 2097,
+        ],
     ] {
         assert!(matches!(
             decode_reply(state(), &bad),

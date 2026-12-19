@@ -119,7 +119,11 @@ fn decode_reply(
         1 => {
             if words.len() != HEADER_WORDS
                 || words[3..].iter().any(|word| *word != 0)
-                || state.revision.get().checked_add(u64::from(MAX_ITERATIONS)).is_some()
+                || state
+                    .revision
+                    .get()
+                    .checked_add(u64::from(MAX_ITERATIONS))
+                    .is_some()
             {
                 return Err(boundary("native NDU preference arithmetic reply differs"));
             }
@@ -176,12 +180,17 @@ fn decode_success(
             return Err(boundary("native NDU preference unchanged reply differs"));
         }
     } else if initial_residual <= RESIDUAL_TOLERANCE_RAW as u64 {
-        return Err(boundary("native NDU preference iterated an already converged input"));
+        return Err(boundary(
+            "native NDU preference iterated an already converged input",
+        ));
     }
     let mut receipts = Vec::with_capacity(iterations as usize);
     let mut total_projections = 0_u64;
     let mut last_residual = initial_residual;
-    for (index, record) in words[HEADER_WORDS..].chunks_exact(2 + dimensions).enumerate() {
+    for (index, record) in words[HEADER_WORDS..]
+        .chunks_exact(2 + dimensions)
+        .enumerate()
+    {
         let iteration = index as u32 + 1;
         let residual = record[0];
         let projections = record[1];
@@ -199,7 +208,9 @@ fn decode_success(
         for (old, raw) in state.values.iter().zip(&record[2..]) {
             let value = *raw as i64;
             if !(-FixedQ32::ONE.raw()..=FixedQ32::ONE.raw()).contains(&value) {
-                return Err(boundary("native NDU preference value is outside its admitted range"));
+                return Err(boundary(
+                    "native NDU preference value is outside its admitted range",
+                ));
             }
             next_values.push(AxisValue {
                 axis: old.axis.clone(),

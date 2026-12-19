@@ -1,3 +1,5 @@
+use pretty_assertions::assert_eq;
+
 use codex_hepta_types::FixedQ32;
 use codex_hepta_types::Revision;
 use codex_hepta_types::StableId;
@@ -73,7 +75,13 @@ fn full_native_preference_matches_original_rust_states_receipts_and_errors() {
     }
     compare(&[0; 5], &[4097, 2, 6, -2, -6], 1 << 30, 1);
     compare(&[0; 5], &[one, 8, 24, -8, -24], 1 << 28, 1);
-    for revision in [u64::MAX, u64::MAX - 1, u64::MAX - 2, u64::MAX - 63, u64::MAX - 64] {
+    for revision in [
+        u64::MAX,
+        u64::MAX - 1,
+        u64::MAX - 2,
+        u64::MAX - 63,
+        u64::MAX - 64,
+    ] {
         for delta in [0, 4096, 4097, one] {
             compare(&[0], &[delta], 1 << 28, revision);
             compare(&[0], &[delta], 1 << 30, revision);
@@ -102,7 +110,11 @@ fn native_preference_deterministic_vectors_keep_every_original_digest() {
             1 => 1 << 30,
             _ => (1 << 28) + (next() % ((1 << 30) - (1 << 28) + 1)) as i64,
         };
-        let revision = if case % 5 == 0 { u64::MAX - next() % 65 } else { 1 };
+        let revision = if case % 5 == 0 {
+            u64::MAX - next() % 65
+        } else {
+            1
+        };
         compare(&current, &target, eta, revision);
     }
 }
