@@ -49,7 +49,7 @@ pub(crate) fn paired(name: &str) -> FrozenPairedPlanV1 {
     })
     .expect("paired fixture")
 }
-fn ope(name: &str, cohort: Digest32) -> CrossFoldPlanReceiptV1 {
+pub(super) fn ope(name: &str, cohort: Digest32) -> CrossFoldPlanReceiptV1 {
     freeze_cross_fold_plan(CrossFoldPlanV1 {
         plan_id: id(name),
         claim_scope: EvaluationClaimScopeV1::Qualification,

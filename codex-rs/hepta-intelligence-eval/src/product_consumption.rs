@@ -91,6 +91,13 @@ pub(super) fn product_qualification_bundle(
     temporal: &ProductTemporalEvaluationReceiptV1,
     context: &ProductQualificationContextV1,
 ) -> Result<IndependentEvaluationBundleV1, ProductEvaluationError> {
+    if temporal
+        .execution_evaluator
+        .as_ref()
+        .is_some_and(|evaluator| evaluator != &context.evaluator)
+    {
+        return Err(ProductEvaluationError::Binding("execution evaluator"));
+    }
     temporal.validate_integrity()?;
     let frozen = &temporal.product_plan.frozen_plan;
     Ok(IndependentEvaluationBundleV1 {

@@ -19,6 +19,7 @@ codex_rust_crate(
         "fixtures/hcsn_qvi/*.golden",
         "fixtures/hcsn_qvi/*.hcsnq",
     ]),
+    unit_test_extra_binaries = ["//codex-rs/hepta-infer-worker-host:hepta-joint-propose"],
 )
 
 exports_files(

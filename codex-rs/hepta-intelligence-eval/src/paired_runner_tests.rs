@@ -15,7 +15,7 @@ use ed25519_dalek::SigningKey;
 use std::cell::Cell;
 use std::rc::Rc;
 
-fn trust(shared_controller: bool) -> LearningEvidenceVerifierV1 {
+pub(super) fn trust(shared_controller: bool) -> LearningEvidenceVerifierV1 {
     let roles = [
         LearningEvidenceRoleV1::Generator,
         LearningEvidenceRoleV1::Observer,
@@ -58,7 +58,7 @@ fn trust(shared_controller: bool) -> LearningEvidenceVerifierV1 {
     })
     .expect("local fixture trust")
 }
-fn sign(
+pub(super) fn sign(
     verifier: &LearningEvidenceVerifierV1,
     index: u8,
     payload: &[u8],

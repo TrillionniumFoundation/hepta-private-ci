@@ -39,15 +39,30 @@ fn invalid(s: &'static str) -> PairedEvaluationError {
     PairedEvaluationError::Profile(PairedProfileError(s))
 }
 
+/// Host adapter for one immutable engineering bundle. Implementations retain
+/// independent signed input admission and data custody; a receipt alone grants
+/// neither. The runner supplies and rechecks its original current-owner borrow.
 pub trait PairedFinalHoldoutProviderV1 {
     /// Metadata only: canonical source cohort and exact already escrowed bundle.
     fn identities(&mut self) -> Result<(Digest32, Digest32), ProductProviderErrorV1>;
-    /// May release observations only after the existing authoritative CAS succeeds.
-    /// Exact idempotent retries must return the same frozen bundle.
+    /// Compatibility entry for trusted in-process adapters. A public receipt
+    /// remains data. Production providers use the original-owner entry below.
+    /// Exact retries must return the same previously observed frozen bundle.
     fn release_after_consumption(
         &mut self,
-        receipt: &PairedHoldoutJournalReceiptV1,
-    ) -> Result<(PairedDataV1, SignedLearningEvidenceV1), ProductProviderErrorV1>;
+        _receipt: &PairedHoldoutJournalReceiptV1,
+    ) -> Result<(PairedDataV1, SignedLearningEvidenceV1), ProductProviderErrorV1> {
+        Err(ProductProviderErrorV1::Rejected)
+    }
+
+    /// Release separately admitted data while borrowing the actual current
+    /// owner. This does not authenticate a caller-supplied physical CAS store.
+    fn release_after_original_consumption(
+        &mut self,
+        consumed: OriginalPairedFinalHoldoutConsumptionV1<'_>,
+    ) -> Result<(PairedDataV1, SignedLearningEvidenceV1), ProductProviderErrorV1> {
+        consumed.with_current_consumption(|_, _, receipt| self.release_after_consumption(receipt))
+    }
 }
 
 #[derive(Clone, Debug, Eq, PartialEq)]
@@ -150,6 +165,8 @@ impl SignedPairedEvaluationV1 {
         Ok(())
     }
 }
+/// Persist the distinct signed engineering profile through the host evidence
+/// owner. Implementations report a digest only after durable publication.
 pub trait PairedEvaluationEvidenceSinkV1 {
     /// Same host evidence owner, but an explicitly distinct payload profile.
     /// Nonzero digest only after durable publication; reject/uncertain writes fail.
@@ -260,9 +277,8 @@ where
     let holdout = owner
         .consume_paired(plan)
         .map_err(PairedEvaluationError::Holdout)?;
-    let (data, observer_outcomes) = provider
-        .release_after_consumption(&holdout)
-        .map_err(PairedEvaluationError::Provider)?;
+    let (data, observer_outcomes) =
+        holdout_release::release_original_frozen_paired_holdout(owner, plan, &holdout, provider)?;
     if &data.manifest != manifest {
         return Err(invalid("released manifest changed"));
     }
@@ -398,3 +414,11 @@ fn push_interval(bytes: &mut Vec<u8>, value: &Option<PairedBoundedIntervalV1>) {
 #[cfg(test)]
 #[path = "paired_runner_tests.rs"]
 mod tests;
+
+#[path = "paired_holdout_release.rs"]
+mod holdout_release;
+pub use holdout_release::OriginalPairedFinalHoldoutConsumptionV1;
+
+#[cfg(test)]
+#[path = "paired_release_current_tests.rs"]
+mod release_current_tests;

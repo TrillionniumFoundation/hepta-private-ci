@@ -68,8 +68,13 @@ pub use fenced_holdout_file::LockedFileCasErrorV1;
 pub use fenced_holdout_file::LockedFileFinalHoldoutCasStoreV1;
 mod ope;
 mod product_cohort;
+mod product_execution_file;
+mod product_execution_store;
 mod product_publication;
+mod product_qualification_use;
 mod product_runner;
+#[cfg(any(test, feature = "qualification-file-observation"))]
+mod qualification_file_observation;
 mod risk_budget;
 pub use risk_budget::BudgetedFinalHoldoutCasStoreV1;
 pub use risk_budget::FinalHoldoutRiskAnchorV1;
@@ -353,10 +358,10 @@ fn evaluate(mut request: EvaluationRequest) -> Result<EvaluationReceipt, Error> 
         }
     }
 
-    let disposition = if !failed_metrics.is_empty() {
-        Disposition::Ineligible
-    } else if insufficient {
+    let disposition = if insufficient {
         Disposition::InsufficientEvidence
+    } else if !failed_metrics.is_empty() {
+        Disposition::Ineligible
     } else {
         Disposition::EligibleForFurtherReview
     };
@@ -472,3 +477,39 @@ pub use structural_comparison::StructuralMutationKindV1;
 pub use structural_comparison::assess_signed_structural_comparison_v1;
 pub use structural_comparison::structural_comparison_plan_signing_payload_v1;
 pub use structural_comparison::structural_comparison_signing_payload_v1;
+
+pub use paired_runner::OriginalPairedFinalHoldoutConsumptionV1;
+pub use product_execution_file::LockedFileProductEvaluationExecutionErrorV1;
+pub use product_execution_file::LockedFileProductEvaluationExecutionStoreV1;
+pub use product_execution_file::ProductEvaluationExecutionAnchorV1;
+pub use product_execution_file::ReadOnlyProductEvaluationExecutionStoreV1;
+pub use product_execution_file::decode_original_product_evaluation_execution_image_v1;
+pub use product_execution_file::decode_original_product_evaluation_execution_records_v1;
+pub use product_execution_store::MAX_PRODUCT_EVALUATION_EXECUTION_BYTES_V1;
+pub use product_execution_store::ProductEvaluationExecutionClaimV1;
+pub use product_execution_store::ProductEvaluationExecutionKeyV1;
+pub use product_execution_store::ProductEvaluationExecutionStateV1;
+pub use product_execution_store::ProductEvaluationExecutionStoreErrorV1;
+pub use product_execution_store::ProductEvaluationExecutionStoreV1;
+pub use product_qualification_use::revalidate_product_qualification_v1;
+pub use product_runner::OnPolicyArmBindingV1;
+pub use product_runner::OnPolicyArmProvenanceV1;
+pub use product_runner::OnPolicyEvaluationArmInputsV1;
+pub use product_runner::OnPolicyPairContractV1;
+pub use product_runner::OnPolicyPairingContractV1;
+pub use product_runner::OnPolicyTemporalComparisonInputsV1;
+pub use product_runner::OriginalFinalHoldoutConsumptionV1;
+pub use product_runner::OriginalProductQualificationCommitmentsV1;
+pub use product_runner::ProductComparisonModeV1;
+pub use product_runner::ProductEvaluationPolicyBindingsV2;
+pub use product_runner::ProductEvaluationPolicyCommitmentsV2;
+pub use product_runner::ProductEvaluationPolicyContextV2;
+pub use product_runner::ProductEvaluationPolicyInputV2;
+pub use product_runner::ProductEvaluationPolicyV2;
+pub use product_runner::execution::OriginalProductEvaluationExecutionEvidenceV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestationRequestV1;
+pub use product_runner::execution::ProductEvaluationExecutionAttestorV1;
+pub use product_runner::execution::ProductEvaluationExecutionErrorV1;
+pub use product_runner::execution::ProductEvaluationExecutionRequestV1;
+pub use product_runner::execution::product_evaluation_execution_key_v1;
+pub use product_runner::freeze_paired_on_policy_product_evaluation_plan_v1;
