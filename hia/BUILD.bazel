@@ -224,3 +224,12 @@ filegroup(
     ],
     visibility = ["//codex-rs/hepta-infer-core:__pkg__"],
 )
+
+filegroup(
+    name = "ndu_recursive_original_fixture",
+    srcs = [
+        "tests/fixtures/ndu_recursive/original_evaluate.rs.txt",
+        "tests/fixtures/ndu_recursive/original_mul.rs.txt",
+    ],
+    visibility = ["//codex-rs/hepta-ndu:__pkg__"],
+)

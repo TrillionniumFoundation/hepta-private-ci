@@ -79,6 +79,7 @@ impl Error for NativeAbiError {}
     feature = "cognitive-context-lease",
     feature = "ndu-pareto",
     feature = "ndu-scalarization",
+    feature = "ndu-recursive",
     feature = "numeric-rescale",
     feature = "neuron-sparse",
     feature = "neuron-plasticity",
@@ -336,3 +337,8 @@ pub use native_dispatch_admission::native_dispatch_admission;
 mod native_event_admission;
 #[cfg(feature = "native-event-admission")]
 pub use native_event_admission::native_event_admission;
+
+#[cfg(feature = "ndu-recursive")]
+mod ndu_recursive;
+#[cfg(feature = "ndu-recursive")]
+pub use ndu_recursive::ndu_recursive;
