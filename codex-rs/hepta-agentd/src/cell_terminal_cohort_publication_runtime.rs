@@ -15,6 +15,13 @@ use crate::AgentdSharedReplayHostV1;
 use crate::IntuitionPolicyLearningSink;
 use super::*;
 
+#[path = "cell_terminal_cohort_metric.rs"]
+mod metric;
+pub use metric::CellTerminalHeldoutActionMetricV1;
+pub use metric::CellTerminalHeldoutErrorV1;
+pub use metric::CellTerminalHeldoutMetricV1;
+pub use metric::CellTerminalHeldoutRowV1;
+
 /// Only this checked wrapper exposes evaluation. Head parameters come from the
 /// actual published file, while K cohort provenance still needs host-retained inputs.
 /// Every evaluation repeats successive current owner reads. No cross-owner

@@ -25,6 +25,10 @@ pub use publication::CellTerminalCohortPublicationBindingV1;
 pub use publication::CellTerminalCohortPublicationDescriptorV1;
 pub use publication::CellTerminalCohortHeadLoadSpecV1;
 pub use publication::PublishedCellTerminalCohortHeadV1;
+pub use publication::CellTerminalHeldoutActionMetricV1;
+pub use publication::CellTerminalHeldoutErrorV1;
+pub use publication::CellTerminalHeldoutMetricV1;
+pub use publication::CellTerminalHeldoutRowV1;
 pub use publication::LoadedCellTerminalCohortHeadV1;
 
 struct FrozenData {

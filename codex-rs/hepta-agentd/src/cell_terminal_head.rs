@@ -47,6 +47,10 @@ pub use cohort::CellTerminalCohortPublicationBindingV1;
 pub use cohort::CellTerminalCohortPublicationDescriptorV1;
 pub use cohort::CellTerminalCohortHeadLoadSpecV1;
 pub use cohort::PublishedCellTerminalCohortHeadV1;
+pub use cohort::CellTerminalHeldoutActionMetricV1;
+pub use cohort::CellTerminalHeldoutErrorV1;
+pub use cohort::CellTerminalHeldoutMetricV1;
+pub use cohort::CellTerminalHeldoutRowV1;
 pub use cohort::LoadedCellTerminalCohortHeadV1;
 
 #[path = "cell_terminal_head_publication.rs"]

@@ -53,7 +53,7 @@ pub(super) async fn prepare() -> Prepared {
 
 // The independent fixture authority signs the exact declared registration.
 // Production L receives this existing signed request and owns no signing key.
-fn publication_request(descriptor: &CellTerminalCohortPublicationDescriptorV1, owner: &artifacts::LearningArtifactOwnerService)
+pub(super) fn publication_request(descriptor: &CellTerminalCohortPublicationDescriptorV1, owner: &artifacts::LearningArtifactOwnerService)
     -> artifacts::LearningArtifactPublishRequestV1
 {
     let now = now_ms().expect("host clock");

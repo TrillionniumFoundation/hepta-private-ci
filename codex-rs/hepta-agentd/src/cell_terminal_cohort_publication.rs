@@ -16,6 +16,10 @@ use super::cell_terminal_head_scope_v1;
 
 #[path = "cell_terminal_cohort_publication_runtime.rs"]
 mod runtime;
+pub use runtime::CellTerminalHeldoutActionMetricV1;
+pub use runtime::CellTerminalHeldoutErrorV1;
+pub use runtime::CellTerminalHeldoutMetricV1;
+pub use runtime::CellTerminalHeldoutRowV1;
 pub use runtime::LoadedCellTerminalCohortHeadV1;
 
 use crate::CellTerminalHeadPublicationErrorV1 as Error;
