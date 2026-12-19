@@ -101,7 +101,7 @@ def fit(encoder, inputs, labels, protected, readout, bias, mode, protocol,
                                      "protection": protection_error is not None and protection_error <= settings["relative_protection_residual_tolerance"],
                                      "raw": raw_error is not None and raw_error <= settings["relative_raw_target_residual_tolerance"],
                                      "logits": logit_error is not None and logit_error <= settings["relative_logit_target_residual_tolerance"],
-                                     "mean_ce_decrease": decrease > guard}
+                                     "mean_ce_decrease": bool(decrease > guard)}
                             candidate.update({"actual_train": next_metrics, "mean_ce_decrease": decrease,
                                               "minimum_example_ce_decrease": float(np.min(current_losses - next_losses)),
                                               "ce_roundoff_guard": guard, "relative_raw_target_residual": raw_error,

@@ -12,11 +12,15 @@ import platform
 import sys
 
 
-def read_frozen(protocol_path):
+def read_frozen(protocol_path, manifest_path=None):
     protocol = json.loads(protocol_path.read_text())
     if protocol["status"] != "frozen":
         raise ValueError("a published frozen protocol is required")
-    manifest_path = protocol_path.parent / protocol["source_manifest"]
+    declared_manifest = (protocol_path.parent / protocol["source_manifest"]).resolve()
+    if manifest_path is None:
+        manifest_path = declared_manifest
+    elif manifest_path.resolve() != declared_manifest:
+        raise ValueError("the explicit manifest must match the protocol source_manifest")
     manifest = json.loads(manifest_path.read_text())
     protocol_entries = [item for item in manifest["files"]
                         if (protocol_path.parent / item["path"]).resolve() == protocol_path.resolve()]
@@ -36,8 +40,8 @@ def read_frozen(protocol_path):
                       "source_files": manifest["files"]}
 
 
-def run(protocol_path, output):
-    protocol, identity = read_frozen(protocol_path)
+def run(protocol_path, output, manifest_path=None):
+    protocol, identity = read_frozen(protocol_path, manifest_path)
     output.mkdir(parents=True, exist_ok=False)
     import numpy as np
     import scipy
@@ -146,7 +150,7 @@ def run(protocol_path, output):
                         entry[key] = record[key]
                 report["cases"].append(entry)
                 save_report()
-        _, after = read_frozen(protocol_path)
+        _, after = read_frozen(protocol_path, manifest_path)
         report["sources_unchanged"] = after == identity
         report["torch_imported"] = any(name == "torch" or name.startswith("torch.") for name in sys.modules)
         expected = len(protocol["seeds"]) * len(protocol["cases"])
@@ -173,6 +177,9 @@ def run(protocol_path, output):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--protocol", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path,
+                        help="optional explicit manifest; must match the protocol declaration")
     parser.add_argument("--output", type=Path, required=True)
     arguments = parser.parse_args()
-    run(arguments.protocol.resolve(), arguments.output.resolve())
+    run(arguments.protocol.resolve(), arguments.output.resolve(),
+        arguments.manifest.resolve() if arguments.manifest is not None else None)
