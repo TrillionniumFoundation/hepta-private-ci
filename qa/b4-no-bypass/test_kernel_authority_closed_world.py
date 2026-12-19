@@ -223,5 +223,59 @@ class KernelAuthorityClosedWorldTests(unittest.TestCase):
                 )
 
 
+    def test_original_control_wal_uses_pinned_dirfd_for_both_children(self) -> None:
+        # Local owner writes must never resolve the journal or owner-lock by
+        # a second mutable absolute pathname after checking a private parent.
+        # The actual rename/rebind proof remains the native Unix test below.
+        relative = "codex-rs/hepta-control-plane/src/ndu_publication.rs"
+        code = self.lexical_code(relative)
+        bootstrap = code.find("fn open_production_with_directory_hook(")
+        self.assertGreaterEqual(bootstrap, 0, "pinned directory owner missing")
+        # Bound this proof to the bootstrap body. The restored read-only
+        # orphan inspector has its own separately audited openat calls.
+        brace = code.find("{", bootstrap)
+        self.assertGreaterEqual(brace, 0, "original bootstrap body missing")
+        end = CALLER_PROOF._matching_delimiter(code, brace, "{", "}")
+        self.assertIsNotNone(end, "original bootstrap body is unbalanced")
+        assert end is not None
+        live = code[bootstrap : end + 1]
+        self.assertIn(
+            "control_parent_dir_identity(&parent_dir, parent)",
+            live,
+            "the pinned parent path must be rechecked after child opens",
+        )
+        self.assertRegex(
+            live,
+            r"unixfs::openat\(\s*&parent_dir,\s*"
+            r"lock_path\s*\.file_name\(\)",
+            "owner-lock must be opened relative to the original dirfd",
+        )
+        self.assertRegex(
+            live,
+            r"unixfs::openat\(\s*&parent_dir,\s*"
+            r"path\.file_name\(\)",
+            "original WAL must be opened relative to the same dirfd",
+        )
+        self.assertEqual(
+            live.count("unixfs::openat("),
+            2,
+            "adding an unreviewed Control file opener is an authority change",
+        )
+        self.assertGreaterEqual(
+            live.count("OFlags::NOFOLLOW"),
+            3,
+            "original directory and both children require no-follow flags",
+        )
+        self.assertNotIn("lock_options.open(", live)
+        self.assertNotIn("journal_options.open(", live)
+        native = (
+            ROOT / "codex-rs/hepta-control-plane/src/ndu_publication_tests.rs"
+        ).read_text(encoding="utf-8")
+        self.assertIn(
+            "fn pinned_dirfd_keeps_original_wal_bootstrap_out_of_rebound_directory()",
+            native,
+            "deterministic Unix postcheck directory-rebind fixture missing",
+        )
+
 if __name__ == "__main__":
     unittest.main()
