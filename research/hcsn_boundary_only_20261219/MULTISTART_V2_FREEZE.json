@@ -1,0 +1,66 @@
+{
+  "schema": "hcsn.joint-multistart.prefreeze.v2",
+  "status": "frozen-before-qualification",
+  "protocol": {
+    "schema": "hcsn.boundary-only.joint-multistart.v2",
+    "development_seed": 1301,
+    "development_note": "Previously exposed v1 qualification failure; no longer unseen.",
+    "qualification_seeds": [
+      2301,
+      2302,
+      2303
+    ],
+    "initial_vectors": [
+      [
+        -0.5,
+        1.2,
+        0.2,
+        0.25,
+        -0.05
+      ],
+      [
+        0.5,
+        1.2,
+        0.2,
+        0.25,
+        -0.05
+      ]
+    ],
+    "selection": "Smallest finite final training loss; no heldout selection.",
+    "maximum_iterations_per_start": 80,
+    "minimum_train_loss_reduction": 1000.0,
+    "minimum_heldout_loss_reduction": 1000.0,
+    "reference_initial_loss": "Original negative-W start on the same data.",
+    "baseline_scientific_commit": "02f19cdf8a9dd6a674a2e4030fdf15bfd1b161ba",
+    "original_runner_sha256": "576210aae3d5d4785c9b961cce50ee893941152fd7710396b1d56c1f5d37c1f0",
+    "cost_scope": "Both attempts, including generation, checks, verification and persistence.",
+    "scope": "Noiseless matched two-cell generator; known prescribed full initial states."
+  },
+  "development_source_snapshot": "joint_multistart_development_v2/run_joint_multistart_original.py",
+  "development_seed_1301_already_exposed": true,
+  "new_qualification_executed": false,
+  "files": [
+    {
+      "path": "research/hcsn_boundary_only_20261219/run_joint_multistart.py",
+      "bytes": 9471,
+      "sha256": "abef89769c39777f66f8f43739a1e3971c423cd2704668f9b2e6b6137322dc5e"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/test_joint_multistart.py",
+      "bytes": 2267,
+      "sha256": "2b171dbf461448de37ffa757e23a12a00025eda721d7e8f7775afc6a01766bde"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/cloud/local_multistart_execution.py",
+      "bytes": 14547,
+      "sha256": "4a1ccc52948a200ba23108278f97ba7cc647ee190758bec4905040659909cf13"
+    },
+    {
+      "path": "research/hcsn_boundary_only_20261219/cloud/LOCAL_MULTISTART_EXECUTION_ZH.md",
+      "bytes": 4109,
+      "sha256": "9f314d90c5415af6cb9c2095b627ee9d4d3d172c518fba5d46486d34cae6246f"
+    }
+  ],
+  "original_scientific_dependencies": "SOURCE_FREEZE.json",
+  "published_commit": "Recorded separately in execution receipt after remote publication"
+}
