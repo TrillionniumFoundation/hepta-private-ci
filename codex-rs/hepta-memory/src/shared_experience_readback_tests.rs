@@ -19,16 +19,18 @@ use crate::cognitive_test_support::source;
 use crate::cognitive_test_support::workspace;
 use pretty_assertions::assert_eq;
 
-async fn replay_fixture() -> (
+type TestResult<T = ()> = Result<T, Box<dyn std::error::Error + Send + Sync>>;
+
+async fn replay_fixture() -> TestResult<(
     tempfile::TempDir,
     CognitiveStore,
     CognitiveAccess,
     SharedExperienceGrantV1,
     SharedExperienceUseV1,
-) {
-    let temp = tempfile::tempdir().unwrap();
-    let owner = agent_id(41);
-    let store = CognitiveStore::open(&layout(&temp, &owner)).await.unwrap();
+)> {
+    let temp = tempfile::tempdir()?;
+    let owner = agent_id(/*suffix*/ 41);
+    let store = CognitiveStore::open(&layout(&temp, &owner)).await?;
     let access = CognitiveAccess::agent_private(owner);
     let citation = store
         .append_source(
@@ -39,8 +41,7 @@ async fn replay_fixture() -> (
                 "original evidence",
             ),
         )
-        .await
-        .unwrap();
+        .await?;
     let memory = store
         .remember_memory(
             &access,
@@ -53,28 +54,29 @@ async fn replay_fixture() -> (
                 ),
             },
         )
-        .await
-        .unwrap();
+        .await?;
     let request = SharedExperienceGrantV1 {
         memory_id: memory.id.memory_id,
         memory_revision: 1,
-        consumer: FederationConsumerAccess::new(agent_id(42), workspace("readback.consumer")),
+        consumer: FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 42),
+            workspace("readback.consumer"),
+        ),
         purpose: SharedExperiencePurposeV1::Replay {
             parameter_scope: "cell.action-head".into(),
-            artifact_consumer: agent_id(42),
+            artifact_consumer: agent_id(/*suffix*/ 42),
         },
-        expires_at_unix_seconds: now().unwrap() + 3600,
+        expires_at_unix_seconds: now()? + 3600,
     };
     let receipt = store
-        .grant_shared_experience(&access, &request, 0)
-        .await
-        .unwrap();
-    (temp, store, access, request, receipt)
+        .grant_shared_experience(&access, &request, /*expected_revision*/ 0)
+        .await?;
+    Ok((temp, store, access, request, receipt))
 }
 
 #[tokio::test]
-async fn pinned_readback_reopens_original_owner_and_preserves_exact_receipt() {
-    let (temp, store, access, request, receipt) = replay_fixture().await;
+async fn pinned_readback_reopens_original_owner_and_preserves_exact_receipt() -> TestResult {
+    let (temp, store, access, request, receipt) = replay_fixture().await?;
     let pin = receipt.readback().unwrap();
     let bytes = pin.to_bytes().unwrap();
     assert!(
@@ -135,13 +137,14 @@ async fn pinned_readback_reopens_original_owner_and_preserves_exact_receipt() {
         )
         .is_err()
     );
+    Ok(())
 }
 
 #[tokio::test]
-async fn pinned_readback_refuses_context_changes_and_stale_authority() {
-    let (temp, store, access, mut request, receipt) = replay_fixture().await;
+async fn pinned_readback_refuses_context_changes_and_stale_authority() -> TestResult {
+    let (temp, store, access, mut request, receipt) = replay_fixture().await?;
     let pin = receipt.readback().unwrap();
-    let other_owner = CognitiveStore::open(&layout(&temp, &agent_id(43)))
+    let other_owner = CognitiveStore::open(&layout(&temp, &agent_id(/*suffix*/ 43)))
         .await
         .unwrap();
     assert!(matches!(
@@ -149,8 +152,11 @@ async fn pinned_readback_refuses_context_changes_and_stale_authority() {
         Err(CognitiveStoreError::AccessDenied(message)) if message == "wrong shared source owner"
     ));
     for consumer in [
-        FederationConsumerAccess::new(agent_id(44), request.consumer.workspace_sha256().clone()),
-        FederationConsumerAccess::new(agent_id(42), workspace("other.workspace")),
+        FederationConsumerAccess::new(
+            agent_id(/*suffix*/ 44),
+            request.consumer.workspace_sha256().clone(),
+        ),
+        FederationConsumerAccess::new(agent_id(/*suffix*/ 42), workspace("other.workspace")),
     ] {
         assert!(matches!(
             store
@@ -163,11 +169,11 @@ async fn pinned_readback_refuses_context_changes_and_stale_authority() {
         SharedExperiencePurposeV1::Recall,
         SharedExperiencePurposeV1::Replay {
             parameter_scope: "other.head".into(),
-            artifact_consumer: agent_id(42),
+            artifact_consumer: agent_id(/*suffix*/ 42),
         },
         SharedExperiencePurposeV1::Replay {
             parameter_scope: "cell.action-head".into(),
-            artifact_consumer: agent_id(44),
+            artifact_consumer: agent_id(/*suffix*/ 44),
         },
     ] {
         assert!(matches!(
@@ -180,7 +186,7 @@ async fn pinned_readback_refuses_context_changes_and_stale_authority() {
     let mut recall_request = request.clone();
     recall_request.purpose = SharedExperiencePurposeV1::Recall;
     let recall = store
-        .grant_shared_experience(&access, &recall_request, 0)
+        .grant_shared_experience(&access, &recall_request, /*expected_revision*/ 0)
         .await
         .unwrap();
     assert!(matches!(
@@ -204,7 +210,7 @@ async fn pinned_readback_refuses_context_changes_and_stale_authority() {
     ));
     request.expires_at_unix_seconds += 1;
     let renewed = store
-        .grant_shared_experience(&access, &request, 1)
+        .grant_shared_experience(&access, &request, /*expected_revision*/ 1)
         .await
         .unwrap();
     assert!(matches!(
@@ -246,11 +252,12 @@ async fn pinned_readback_refuses_context_changes_and_stale_authority() {
             .await,
         Err(CognitiveStoreError::AccessDenied(_))
     ));
+    Ok(())
 }
 
 #[tokio::test]
-async fn pinned_readback_binds_full_memory_and_refuses_memory_successor() {
-    let (_temp, store, access, request, receipt) = replay_fixture().await;
+async fn pinned_readback_binds_full_memory_and_refuses_memory_successor() -> TestResult {
+    let (_temp, store, access, request, receipt) = replay_fixture().await?;
     let pin = receipt.readback().unwrap();
     // The support digest deliberately excludes these observation fields. A
     // historical readback must still bind them, preserving full receipt equality.
@@ -295,7 +302,7 @@ async fn pinned_readback_binds_full_memory_and_refuses_memory_successor() {
         .correct_memory(
             &access,
             &receipt.memory.id.memory_id,
-            1,
+            /*expected_revision*/ 1,
             &memory_revision(
                 CognitiveScope::AgentPrivate,
                 "corrected original evidence",
@@ -310,4 +317,5 @@ async fn pinned_readback_binds_full_memory_and_refuses_memory_successor() {
     );
     assert!(matches!(store.revalidate_shared_experience(&receipt).await,
         Err(CognitiveStoreError::Conflict(message)) if message == "shared source changed or withdrawn"));
+    Ok(())
 }

@@ -29,6 +29,15 @@ use crate::EventBuffer;
 use crate::RunReceipt;
 use crate::RuntimeComposition;
 
+#[path = "notes_objective_state.rs"]
+mod notes_objective;
+pub use notes_objective::AgentdNotesObjectiveConfig;
+#[path = "desktop_objective_state.rs"]
+mod desktop_objective;
+pub use desktop_objective::AgentdDesktopObjectiveConfig;
+#[path = "state_finite_application.rs"]
+mod finite_application;
+
 #[path = "state_control.rs"]
 mod control;
 #[path = "state_generation_read.rs"]
@@ -44,6 +53,10 @@ pub(crate) use objective_current::CurrentObjectiveReadV1;
 
 pub(crate) struct AgentdState {
     physical_runtime: std::sync::OnceLock<intelligence_physical::PhysicalRuntimeBindingV1>,
+    pub(crate) notes_objective: std::sync::OnceLock<AgentdNotesObjectiveConfig>,
+    pub(crate) desktop_objective: std::sync::OnceLock<AgentdDesktopObjectiveConfig>,
+    #[cfg(target_os = "linux")]
+    app_server_ready_notify: tokio::sync::Notify,
     pub(crate) context_plans: crate::cognitive_context::ContextPlanningHostV1,
     pub(crate) intelligence_product:
         std::sync::OnceLock<Arc<crate::AgentdIntelligenceProductRunnerV1>>,
@@ -214,6 +227,10 @@ impl AgentdState {
         })?;
         let prompt_pipeline = Arc::new(prompt_pipeline);
         Ok(Self {
+            notes_objective: std::sync::OnceLock::new(),
+            desktop_objective: std::sync::OnceLock::new(),
+            #[cfg(target_os = "linux")]
+            app_server_ready_notify: tokio::sync::Notify::new(),
             context_plans: crate::cognitive_context::ContextPlanningHostV1::default(),
             authbus: std::sync::OnceLock::new(),
             intelligence_product: std::sync::OnceLock::new(),
@@ -450,12 +467,16 @@ impl AgentdState {
             let generation_before_read = self
                 .runtime
                 .lock()
-                .map_err(poisoned_state)?
+                .map_err(poisoned_state)
+                .inspect_err(|_| crate::control::record_generation_failure())?
                 .current_generation;
-            match self.apply_generation_observation(
-                generation_before_read,
-                self.registry.load_agent(&self.identity.agent_id),
-            )? {
+            match self
+                .apply_generation_observation(
+                    generation_before_read,
+                    self.registry.load_agent(&self.identity.agent_id),
+                )
+                .inspect_err(|_| crate::control::record_generation_failure())?
+            {
                 GenerationObservationOutcome::Applied => return Ok(()),
                 GenerationObservationOutcome::Superseded => {}
             }
@@ -467,7 +488,8 @@ impl AgentdState {
             let generation_before_read = self
                 .runtime
                 .lock()
-                .map_err(poisoned_state)?
+                .map_err(poisoned_state)
+                .inspect_err(|_| crate::control::record_generation_failure())?
                 .current_generation;
             let registry = self.registry.clone();
             let agent_id = self.identity.agent_id.clone();
@@ -483,7 +505,10 @@ impl AgentdState {
                     "agent control observation worker is unavailable".to_string(),
                 )
             })?;
-            match self.apply_generation_observation(generation_before_read, record)? {
+            match self
+                .apply_generation_observation(generation_before_read, record)
+                .inspect_err(|_| crate::control::record_generation_failure())?
+            {
                 GenerationObservationOutcome::Applied => return Ok(()),
                 GenerationObservationOutcome::Superseded => {}
             }
@@ -554,6 +579,10 @@ impl AgentdState {
         if runtime.current_generation != record.lifecycle.generation
             || runtime.lifecycle != record.lifecycle.lifecycle
         {
+            // Even Health can reconcile a new lifecycle and begin draining runs.
+            // Record the real owner boundary before the first mutation, not at
+            // the start of the read-only registry worker or every snapshot query.
+            crate::control::record_owner_entry();
             runtime.current_generation = record.lifecycle.generation;
             runtime.lifecycle = record.lifecycle.lifecycle;
             if runtime.lifecycle != AgentLifecycle::Running {
@@ -649,6 +678,8 @@ impl AgentdState {
                 .lock()
                 .map_err(poisoned_state)?
                 .push(AgentdEventKind::AppServerReady);
+            #[cfg(target_os = "linux")]
+            self.app_server_ready_notify.notify_waiters();
         }
         Ok(())
     }
@@ -726,6 +757,7 @@ impl AgentdState {
     }
 
     pub(crate) fn mark_fenced(&self) {
+        crate::control::record_generation_failure();
         if let Some(cell) = self.native_memory_cell.get() {
             cell.cancellation.cancel();
         }
@@ -735,6 +767,8 @@ impl AgentdState {
             runtime.admission_open = false;
             runtime.fenced = true;
         }
+        #[cfg(target_os = "linux")]
+        self.app_server_ready_notify.notify_waiters();
         if let Ok(mut events) = self.events.lock() {
             events.push(AgentdEventKind::GenerationFenced);
         }

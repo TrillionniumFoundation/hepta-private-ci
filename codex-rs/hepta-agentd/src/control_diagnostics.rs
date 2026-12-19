@@ -1,4 +1,5 @@
-//! Failure-only control diagnostics. No request content or authority enters this state.
+//! Failure-only control observations. Request content and authority are never retained.
+//! Owner entry and internal generation failure control joined-handler failure retention.
 
 use std::future::Future;
 use std::sync::Arc;
@@ -8,6 +9,13 @@ use std::sync::atomic::Ordering;
 use std::time::Instant;
 
 use crate::AgentdError;
+use crate::AgentdMethod;
+
+const REQUEST_UNDECODED: u8 = 0;
+const SNAPSHOT_METHOD: u8 = 1;
+const OWNER_PENDING: u8 = 2;
+const OWNER_ENTERED: u8 = 3;
+const GENERATION_FAILED: u8 = 4;
 
 tokio::task_local! {
     static OBSERVATION: Arc<ConnectionObservation>;
@@ -32,6 +40,7 @@ pub(super) struct ConnectionObservation {
     started: Instant,
     phase: AtomicU8,
     phase_started_ms: AtomicU64,
+    dispatch: AtomicU8,
 }
 
 impl Default for ConnectionObservation {
@@ -40,15 +49,72 @@ impl Default for ConnectionObservation {
             started: Instant::now(),
             phase: AtomicU8::new(ControlPhase::ReadFrame as u8),
             phase_started_ms: AtomicU64::default(),
+            dispatch: AtomicU8::new(REQUEST_UNDECODED),
         }
     }
 }
 
 impl ConnectionObservation {
     fn record(&self, phase: ControlPhase) {
+        if matches!(phase, ControlPhase::Dispatch) {
+            // Non-snapshot methods cross their owner boundary here. Generation
+            // reconciliation can already have entered an owner change or failed;
+            // this later phase must never erase that stronger observation.
+            let _ = self.dispatch.compare_exchange(
+                OWNER_PENDING,
+                OWNER_ENTERED,
+                Ordering::Relaxed,
+                Ordering::Relaxed,
+            );
+        }
         let elapsed = self.elapsed_ms();
         self.phase_started_ms.store(elapsed, Ordering::Relaxed);
         self.phase.store(phase as u8, Ordering::Relaxed);
+    }
+
+    fn request(&self, method: &AgentdMethod) {
+        // These exact dispatch branches return local observations, but their
+        // preceding generation refresh can still mutate owner state. That real
+        // boundary is recorded separately. Other/future methods stay owner-bound.
+        // This is not authorization, admission, or proof of effect absence.
+        let next = if matches!(
+            method,
+            AgentdMethod::Capabilities
+                | AgentdMethod::Health
+                | AgentdMethod::Lifecycle
+                | AgentdMethod::Readiness
+                | AgentdMethod::SessionIngress
+                | AgentdMethod::Events { .. }
+        ) {
+            SNAPSHOT_METHOD
+        } else {
+            OWNER_PENDING
+        };
+        // One bounded frame per connection. Do not let a later observation
+        // overwrite an entered owner boundary, even if a caller is changed.
+        let _ = self.dispatch.compare_exchange(
+            REQUEST_UNDECODED,
+            next,
+            Ordering::Relaxed,
+            Ordering::Relaxed,
+        );
+    }
+
+    fn owner_entry(&self) {
+        self.dispatch.fetch_max(OWNER_ENTERED, Ordering::Relaxed);
+    }
+
+    fn generation_failure(&self) {
+        self.dispatch
+            .fetch_max(GENERATION_FAILED, Ordering::Relaxed);
+    }
+
+    fn generation_failed(&self) -> bool {
+        self.dispatch.load(Ordering::Relaxed) == GENERATION_FAILED
+    }
+
+    pub(super) fn retain_join_failure(&self) -> bool {
+        self.dispatch.load(Ordering::Relaxed) >= OWNER_ENTERED
     }
 
     fn elapsed_ms(&self) -> u64 {
@@ -86,9 +152,27 @@ pub(super) async fn observe<F: Future>(
     OBSERVATION.scope(observation, future).await
 }
 
+pub(super) fn record_request(method: &AgentdMethod) {
+    let _ = OBSERVATION.try_with(|observation| observation.request(method));
+}
+
+pub(crate) fn record_owner_entry() {
+    let _ = OBSERVATION.try_with(|observation| observation.owner_entry());
+}
+
+pub(crate) fn record_generation_failure() {
+    let _ = OBSERVATION.try_with(|observation| observation.generation_failure());
+}
+
+pub(super) fn generation_failed() -> bool {
+    OBSERVATION
+        .try_with(|observation| observation.generation_failed())
+        .unwrap_or(false)
+}
+
 pub(crate) fn record_phase(phase: ControlPhase) {
-    // Direct in-process callers have no socket observation. This is diagnostic
-    // state only; it neither grants authority nor changes their dispatch.
+    // Direct in-process callers have no socket observation. This does not grant
+    // authority, change owner dispatch, or create a drain/effect receipt.
     let _ = OBSERVATION.try_with(|observation| observation.record(phase));
 }
 

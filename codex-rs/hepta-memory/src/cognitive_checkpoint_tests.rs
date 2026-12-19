@@ -435,3 +435,7 @@ mod fenced_sender_tests;
 
 #[path = "cognitive_checkpoint_replay_control_tests.rs"]
 mod replay_control_tests;
+
+#[cfg(unix)]
+#[path = "cognitive_checkpoint_android_entry_tests.rs"]
+mod android_entry_tests;

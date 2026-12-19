@@ -72,6 +72,9 @@ fn durable_evidence_path_options(path: &Path) -> SqliteConnectOptions {
 #[path = "sqlite_commit_guard.rs"]
 mod commit_guard;
 
+#[path = "sqlite_resource_custody.rs"]
+mod resource_custody;
+
 const LOGS_DB_FILENAME: &str = "logs_2.sqlite";
 const GOALS_DB_FILENAME: &str = "goals_1.sqlite";
 const MEMORIES_DB_FILENAME: &str = "memories_1.sqlite";

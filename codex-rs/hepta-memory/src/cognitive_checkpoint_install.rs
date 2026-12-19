@@ -18,6 +18,8 @@ pub struct InstalledRootCheckpointImage {
     pointer: File,
     root: PathBuf,
     _guard: CognitiveStoreOpenGuard,
+    // Last: release only after every installation descriptor and guard.
+    _writer_custody: Option<Arc<File>>,
 }
 
 impl InstalledRootCheckpointImage {
@@ -201,7 +203,7 @@ impl CognitiveStore {
                 "installed bytes differ from retained independent material",
             ));
         }
-        validate_image(&path, &image.cut).await?;
+        validate_image(&path, &image.cut, image.writer_custody.as_ref()).await?;
         preserve_pointer(
             root,
             path.file_name()
@@ -226,6 +228,7 @@ impl CognitiveStore {
             pointer,
             root: root.to_path_buf(),
             _guard: guard,
+            _writer_custody: image.writer_custody.clone(),
         };
         Ok(installed)
     }
@@ -260,7 +263,7 @@ async fn reopen_installation(
             "unreleased generation differs from independent pre-crash material",
         ));
     }
-    validate_image(&path, &image.cut).await?;
+    validate_image(&path, &image.cut, image.writer_custody.as_ref()).await?;
     let pointer_path = root.join(".cognitive-active-v1");
     let pointer_identity = installation_file(&pointer_path, owner)?;
     let pointer = OpenOptions::new()
@@ -286,6 +289,7 @@ async fn reopen_installation(
         pointer,
         root: root.to_path_buf(),
         _guard: guard,
+        _writer_custody: image.writer_custody.clone(),
     })
 }
 

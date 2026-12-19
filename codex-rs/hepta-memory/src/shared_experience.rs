@@ -290,7 +290,13 @@ impl CognitiveStore {
         key: &Sha256Digest,
         purpose: &SharedExperiencePurposeV1,
     ) -> Result<SharedExperienceUseV1, CognitiveStoreError> {
-        let mut tx = self.pool.begin().await.map_err(unavailable)?;
+        if self.commit_gate.is_managed() {
+            self.commit_gate.require_open()?;
+        }
+        // A managed Current observation must not acquire a Dirty ACK from the
+        // coordinated writer pool. This is the existing physical read-only
+        // pool, retained under the same owner recovery guard.
+        let mut tx = self.observation_pool().begin().await.map_err(unavailable)?;
         let row = self
             .read_shared_policy_tx(&mut tx, consumer, key, purpose)
             .await?;
@@ -298,6 +304,9 @@ impl CognitiveStore {
             .read_shared_memory_tx(&mut tx, consumer, key, purpose, row)
             .await?;
         tx.commit().await.map_err(unavailable)?;
+        if self.commit_gate.is_managed() {
+            self.commit_gate.require_open()?;
+        }
         result.revalidate_time_window(now()?)?;
         Ok(result)
     }
